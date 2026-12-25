@@ -21,7 +21,7 @@
       "key": "porcentagem-n2-recuperacao-1",
       "contentVersion": 103,
       "content": {
-        "title": "Porcentagem com base certa: novo encontro 1",
+        "title": "Subiu 12%, depois caiu 20%",
         "description": "Aplicar três estratégias em situações novas e observar o que já consegue resolver sem pistas.",
         "objectives": [
           {
@@ -602,7 +602,7 @@
       "key": "porcentagem-n2-recuperacao-2",
       "contentVersion": 103,
       "content": {
-        "title": "Porcentagem com base certa: novo encontro 2",
+        "title": "Dobrou e depois encolheu",
         "description": "Aplicar três estratégias em situações novas e observar o que já consegue resolver sem pistas.",
         "objectives": [
           {
@@ -2563,7 +2563,7 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 15,
-            "prerequisites": ["Missão anterior: proporcao-2."],
+            "prerequisites": ["Ter feito o desafio anterior deste assunto."],
             "supports": [
               "Ler o enunciado em voz alta quando necessário.",
               "Usar papel, desenhos ou materiais de apoio para organizar o raciocínio."
@@ -3203,7 +3203,7 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 15,
-            "prerequisites": ["Missão anterior: proporcao-2."],
+            "prerequisites": ["Ter feito o desafio anterior deste assunto."],
             "supports": [
               "Ler o enunciado em voz alta quando necessário.",
               "Usar papel, desenhos ou materiais de apoio para organizar o raciocínio."
@@ -4033,7 +4033,7 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 15,
-            "prerequisites": ["Missão anterior: proporcao-3."],
+            "prerequisites": ["Ter feito o desafio anterior deste assunto."],
             "supports": [
               "Ler o enunciado em voz alta quando necessário.",
               "Usar papel, desenhos ou materiais de apoio para organizar o raciocínio."
@@ -4662,7 +4662,7 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 15,
-            "prerequisites": ["Missão anterior: proporcao-3."],
+            "prerequisites": ["Ter feito o desafio anterior deste assunto."],
             "supports": [
               "Ler o enunciado em voz alta quando necessário.",
               "Usar papel, desenhos ou materiais de apoio para organizar o raciocínio."
@@ -5333,7 +5333,7 @@
       "key": "proporcao-recuperacao-1",
       "contentVersion": 103,
       "content": {
-        "title": "Razão e proporção: novo encontro 1",
+        "title": "Páginas em onze minutos",
         "description": "Aplicar três estratégias em situações novas e observar o que já consegue resolver sem pistas.",
         "objectives": [
           {
@@ -5928,7 +5928,7 @@
       "key": "proporcao-recuperacao-2",
       "contentVersion": 103,
       "content": {
-        "title": "Razão e proporção: novo encontro 2",
+        "title": "Tinta para 63 metros quadrados",
         "description": "Aplicar três estratégias em situações novas e observar o que já consegue resolver sem pistas.",
         "objectives": [
           {
@@ -6653,7 +6653,7 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 12,
-            "prerequisites": ["Missão anterior: restos-1."],
+            "prerequisites": ["Ter feito o desafio anterior deste assunto."],
             "supports": [
               "Ler o enunciado em voz alta quando necessário.",
               "Usar papel, desenhos ou materiais de apoio para organizar o raciocínio."
@@ -7173,7 +7173,7 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 12,
-            "prerequisites": ["Missão anterior: restos-1."],
+            "prerequisites": ["Ter feito o desafio anterior deste assunto."],
             "supports": [
               "Ler o enunciado em voz alta quando necessário.",
               "Usar papel, desenhos ou materiais de apoio para organizar o raciocínio."
@@ -7883,7 +7883,7 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 15,
-            "prerequisites": ["Missão anterior: restos-3."],
+            "prerequisites": ["Ter feito o desafio anterior deste assunto."],
             "supports": [
               "Ler o enunciado em voz alta quando necessário.",
               "Usar papel, desenhos ou materiais de apoio para organizar o raciocínio."
@@ -8524,7 +8524,7 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 15,
-            "prerequisites": ["Missão anterior: restos-3."],
+            "prerequisites": ["Ter feito o desafio anterior deste assunto."],
             "supports": [
               "Ler o enunciado em voz alta quando necessário.",
               "Usar papel, desenhos ou materiais de apoio para organizar o raciocínio."
@@ -9207,7 +9207,7 @@
       "key": "restos-recuperacao-1",
       "contentVersion": 103,
       "content": {
-        "title": "Restos e divisibilidade: novo encontro 1",
+        "title": "O 173 repartido em dúzias",
         "description": "Aplicar três estratégias em situações novas e observar o que já consegue resolver sem pistas.",
         "objectives": [
           {
@@ -9764,7 +9764,7 @@
       "key": "restos-recuperacao-2",
       "contentVersion": 103,
       "content": {
-        "title": "Restos e divisibilidade: novo encontro 2",
+        "title": "Reconstruir o número dividido",
         "description": "Aplicar três estratégias em situações novas e observar o que já consegue resolver sem pistas.",
         "objectives": [
           {
@@ -11673,7 +11673,7 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 12,
-            "prerequisites": ["Missão anterior: semelhanca-1."],
+            "prerequisites": ["Ter feito o desafio anterior deste assunto."],
             "supports": [
               "Ler o enunciado em voz alta quando necessário.",
               "Usar papel, desenhos ou materiais de apoio para organizar o raciocínio."
@@ -12204,7 +12204,7 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 12,
-            "prerequisites": ["Missão anterior: semelhanca-1."],
+            "prerequisites": ["Ter feito o desafio anterior deste assunto."],
             "supports": [
               "Ler o enunciado em voz alta quando necessário.",
               "Usar papel, desenhos ou materiais de apoio para organizar o raciocínio."
@@ -12777,7 +12777,7 @@
       "key": "semelhanca-recuperacao-1",
       "contentVersion": 103,
       "content": {
-        "title": "Semelhança e escala: novo encontro 1",
+        "title": "Quanto cresce o segundo lado?",
         "description": "Aplicar três estratégias em situações novas e observar o que já consegue resolver sem pistas.",
         "objectives": [
           {
@@ -13372,7 +13372,7 @@
       "key": "semelhanca-recuperacao-2",
       "contentVersion": 103,
       "content": {
-        "title": "Semelhança e escala: novo encontro 2",
+        "title": "Foto reduzida, mesma forma",
         "description": "Aplicar três estratégias em situações novas e observar o que já consegue resolver sem pistas.",
         "objectives": [
           {

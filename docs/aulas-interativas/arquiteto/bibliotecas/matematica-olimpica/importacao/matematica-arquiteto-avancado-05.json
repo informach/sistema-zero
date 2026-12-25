@@ -21,7 +21,7 @@
       "key": "mo.arquiteto.polinomio.advanced.5",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 90",
+        "title": "Terreno que ganha e perde metros",
         "description": "Escrever uma área como equação do 2º grau e escolher o valor que serve.",
         "objectives": [
           {
@@ -166,7 +166,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Polinomio",
+              "topic": "Polinômios",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -202,7 +202,7 @@
       "key": "mo.arquiteto.extremos.advanced.2",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 91",
+        "title": "Canteiro com um muro de graça",
         "description": "Achar a maior área possível e provar que não dá para passar dela.",
         "objectives": [
           {
@@ -328,7 +328,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Extremos",
+              "topic": "Maior e menor possível",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -364,7 +364,7 @@
       "key": "mo.arquiteto.porcentagem.advanced.2",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 92",
+        "title": "Segundo livro pela metade",
         "description": "Descobrir o desconto de verdade por trás de uma oferta.",
         "objectives": [
           {
@@ -545,7 +545,7 @@
       "key": "mo.arquiteto.porcentagem.advanced.3",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 93",
+        "title": "Quatro camisetas, duas lojas",
         "description": "Descobrir o desconto de verdade por trás de uma oferta.",
         "objectives": [
           {
@@ -724,7 +724,7 @@
       "key": "mo.arquiteto.porcentagem.advanced.4",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 94",
+        "title": "O boleto que atrasou três meses",
         "description": "Separar a multa, que entra uma vez, dos juros, que entram todo mês.",
         "objectives": [
           {
@@ -909,7 +909,7 @@
       "key": "mo.arquiteto.dados.advanced.5",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 95",
+        "title": "Um anúncio de até 70%",
         "description": "Calcular a média de verdade em um anúncio que mostra só o maior desconto.",
         "objectives": [
           {
@@ -1058,7 +1058,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Dados",
+              "topic": "Tabelas e gráficos",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -1094,7 +1094,7 @@
       "key": "mo.arquiteto.extremos.advanced.3",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 96",
+        "title": "Depois de 50 cartões, preço novo",
         "description": "Comparar as opções de uma oferta que muda com a quantidade.",
         "objectives": [
           {
@@ -1239,7 +1239,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Extremos",
+              "topic": "Maior e menor possível",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -1275,7 +1275,7 @@
       "key": "mo.arquiteto.angulos.advanced.2",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 97",
+        "title": "Os três cantos vistos por fora",
         "description": "Somar os ângulos de fora de um triângulo.",
         "objectives": [
           {
@@ -1409,7 +1409,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Angulos",
+              "topic": "Ângulos",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -1445,7 +1445,7 @@
       "key": "mo.arquiteto.angulos.advanced.3",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 98",
+        "title": "Duas linhas cortando cantos ao meio",
         "description": "Usar a bissetriz, a linha que corta um ângulo ao meio, para achar outro ângulo.",
         "objectives": [
           {
@@ -1590,7 +1590,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Angulos",
+              "topic": "Ângulos",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -1626,7 +1626,7 @@
       "key": "mo.arquiteto.semelhanca.advanced.2",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 99",
+        "title": "Mesmo ângulo, lados maiores",
         "description": "Reconhecer triângulos semelhantes por dois lados e pelo ângulo entre eles.",
         "objectives": [
           {
@@ -1769,7 +1769,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Semelhanca",
+              "topic": "Semelhança",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -1805,7 +1805,7 @@
       "key": "mo.arquiteto.semelhanca.advanced.3",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 100",
+        "title": "Um ângulo de 50° basta?",
         "description": "Reconhecer triângulos semelhantes por dois lados e pelo ângulo entre eles.",
         "objectives": [
           {
@@ -1948,7 +1948,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Semelhanca",
+              "topic": "Semelhança",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -1984,7 +1984,7 @@
       "key": "mo.arquiteto.semelhanca.advanced.4",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 101",
+        "title": "Uma ampulheta feita de segmentos",
         "description": "Usar a semelhança para achar uma medida que falta.",
         "objectives": [
           {
@@ -2129,7 +2129,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Semelhanca",
+              "topic": "Semelhança",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -2165,7 +2165,7 @@
       "key": "mo.arquiteto.semelhanca.advanced.5",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 102",
+        "title": "Cartão pequeno, sombra gigante",
         "description": "Usar a semelhança para achar uma medida que falta.",
         "objectives": [
           {
@@ -2291,7 +2291,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Semelhanca",
+              "topic": "Semelhança",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -2327,7 +2327,7 @@
       "key": "mo.arquiteto.circulo.advanced.2",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 103",
+        "title": "Fatia grande ou pizza pequena?",
         "description": "Comparar uma fatia de um círculo com um círculo menor.",
         "objectives": [
           {
@@ -2470,7 +2470,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Circulo",
+              "topic": "Círculo e circunferência",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -2506,7 +2506,7 @@
       "key": "mo.arquiteto.area.advanced.2",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 104",
+        "title": "Um lado cresce, o outro encolhe",
         "description": "Ver o que acontece com a área quando um lado cresce e o outro diminui.",
         "objectives": [
           {
@@ -2651,7 +2651,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Area",
+              "topic": "Área",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -2687,7 +2687,7 @@
       "key": "mo.arquiteto.area.advanced.3",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 105",
+        "title": "A faixa de fora do alvo",
         "description": "Achar a área de uma faixa entre dois círculos e comparar com outra área.",
         "objectives": [
           {
@@ -2836,7 +2836,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Area",
+              "topic": "Área",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -2872,7 +2872,7 @@
       "key": "mo.arquiteto.area.advanced.4",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 106",
+        "title": "Quadrado com o dobro da área",
         "description": "Descobrir por quanto multiplicar o lado para a área dobrar.",
         "objectives": [
           {
@@ -3015,7 +3015,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Area",
+              "topic": "Área",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -3051,7 +3051,7 @@
       "key": "mo.arquiteto.circulo.advanced.3",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 107",
+        "title": "Corda na bola, corda na Terra",
         "description": "Ver que o contorno cresce o mesmo tanto em qualquer círculo.",
         "objectives": [
           {
@@ -3194,7 +3194,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Circulo",
+              "topic": "Círculo e circunferência",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -3230,7 +3230,7 @@
       "key": "mo.arquiteto.circulo.advanced.4",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 108",
+        "title": "Círculos dentro do círculo",
         "description": "Comparar a área de vários círculos iguais com a de um círculo grande.",
         "objectives": [
           {
@@ -3356,7 +3356,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Circulo",
+              "topic": "Círculo e circunferência",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -3392,7 +3392,7 @@
       "key": "mo.arquiteto.circulo.advanced.5",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 109",
+        "title": "O rastro do limpador",
         "description": "Achar a área de um pedaço de anel.",
         "objectives": [
           {
@@ -3541,7 +3541,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Circulo",
+              "topic": "Círculo e circunferência",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -3577,7 +3577,7 @@
       "key": "mo.arquiteto.espacial.advanced.2",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 110",
+        "title": "Quantos copos a jarra enche?",
         "description": "Calcular o volume de um cilindro e repartir em copos.",
         "objectives": [
           {
@@ -3726,7 +3726,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Espacial",
+              "topic": "Figuras espaciais",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -3762,7 +3762,7 @@
       "key": "mo.arquiteto.espacial.advanced.3",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 111",
+        "title": "Piscina de fundo inclinado",
         "description": "Calcular o volume de um prisma que tem um trapézio como base.",
         "objectives": [
           {
@@ -3911,7 +3911,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Espacial",
+              "topic": "Figuras espaciais",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -3947,7 +3947,7 @@
       "key": "mo.arquiteto.espacial.advanced.4",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 112",
+        "title": "O retângulo dentro do cilindro",
         "description": "Descobrir a forma e a área de um corte de pé em um cilindro.",
         "objectives": [
           {
@@ -4092,7 +4092,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Espacial",
+              "topic": "Figuras espaciais",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -4128,7 +4128,7 @@
       "key": "mo.arquiteto.espacial.advanced.5",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 113",
+        "title": "Só o material do cano",
         "description": "Usar a área do corte para achar o volume de um cano.",
         "objectives": [
           {
@@ -4277,7 +4277,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Espacial",
+              "topic": "Figuras espaciais",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -4313,7 +4313,7 @@
       "key": "mo.arquiteto.espacial.advanced.6",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 114",
+        "title": "Água trocando de cilindro",
         "description": "Prever a altura da mesma água em outro cilindro.",
         "objectives": [
           {
@@ -4458,7 +4458,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Espacial",
+              "topic": "Figuras espaciais",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -4494,7 +4494,7 @@
       "key": "mo.arquiteto.espacial.advanced.7",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 115",
+        "title": "Tubo alto ou tubo largo?",
         "description": "Prever a altura da mesma água em outro cilindro.",
         "objectives": [
           {
@@ -4637,7 +4637,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Espacial",
+              "topic": "Figuras espaciais",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -4673,7 +4673,7 @@
       "key": "mo.arquiteto.espacial.advanced.8",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 116",
+        "title": "Taça cheia só até um terço",
         "description": "Usar a semelhança para comparar volumes.",
         "objectives": [
           {
@@ -4814,7 +4814,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Espacial",
+              "topic": "Figuras espaciais",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -4850,7 +4850,7 @@
       "key": "mo.arquiteto.cubos.advanced.2",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 117",
+        "title": "Quadrado de cima, triângulo de lado",
         "description": "Reconhecer um sólido pelas vistas de cima, de frente e de lado.",
         "objectives": [
           {
@@ -4993,7 +4993,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Cubos",
+              "topic": "Cubos, blocos e vistas",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -5029,7 +5029,7 @@
       "key": "mo.arquiteto.cubos.advanced.3",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 118",
+        "title": "Degraus vistos de frente",
         "description": "Contar o que aparece em cada vista de uma construção de cubos.",
         "objectives": [
           {
@@ -5170,7 +5170,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Cubos",
+              "topic": "Cubos, blocos e vistas",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -5206,7 +5206,7 @@
       "key": "mo.arquiteto.cubos.advanced.4",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 119",
+        "title": "Duas vistas, poucos cubos",
         "description": "Contar o que aparece em cada vista de uma construção de cubos.",
         "objectives": [
           {
@@ -5351,7 +5351,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Cubos",
+              "topic": "Cubos, blocos e vistas",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -5387,7 +5387,7 @@
       "key": "mo.arquiteto.cubos.advanced.5",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 120",
+        "title": "Só cubo inteiro entra na caixa",
         "description": "Descobrir quantas peças inteiras cabem em uma caixa.",
         "objectives": [
           {
@@ -5532,7 +5532,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Cubos",
+              "topic": "Cubos, blocos e vistas",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -5568,7 +5568,7 @@
       "key": "mo.arquiteto.cubos.advanced.6",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 121",
+        "title": "Um buraco no meio da face",
         "description": "Prever o que muda quando um cubo perde alguns cubinhos.",
         "objectives": [
           {
@@ -5711,7 +5711,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Cubos",
+              "topic": "Cubos, blocos e vistas",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -5747,7 +5747,7 @@
       "key": "mo.arquiteto.cubos.advanced.7",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 122",
+        "title": "Doze cubinhos, pouca superfície",
         "description": "Comparar blocos de mesmo volume e achar o que tem a menor área de fora.",
         "objectives": [
           {
@@ -5896,7 +5896,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Cubos",
+              "topic": "Cubos, blocos e vistas",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -5932,7 +5932,7 @@
       "key": "mo.arquiteto.cubos.advanced.8",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 123",
+        "title": "Do mínimo ao máximo de cubos",
         "description": "Achar o menor e o maior número de cubos que combinam com as vistas.",
         "objectives": [
           {
@@ -6058,7 +6058,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Cubos",
+              "topic": "Cubos, blocos e vistas",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -6094,7 +6094,7 @@
       "key": "mo.arquiteto.cubos.advanced.9",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 124",
+        "title": "Três cubos que não se cobrem",
         "description": "Achar o menor e o maior número de cubos que combinam com as vistas.",
         "objectives": [
           {
@@ -6243,7 +6243,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Cubos",
+              "topic": "Cubos, blocos e vistas",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -6279,7 +6279,7 @@
       "key": "mo.arquiteto.pitagoras.advanced.2",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 125",
+        "title": "A fita que sobe pelo tubo",
         "description": "Abrir um tubo para achar o menor comprimento de uma fita.",
         "objectives": [
           {
@@ -6424,7 +6424,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Pitagoras",
+              "topic": "Teorema de Pitágoras",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"

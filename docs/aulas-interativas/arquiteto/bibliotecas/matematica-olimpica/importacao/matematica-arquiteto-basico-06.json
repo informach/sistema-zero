@@ -21,7 +21,7 @@
       "key": "mo.arquiteto.divisao-euclidiana.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 159",
+        "title": "Dez vezes um número sem fim",
         "description": "Ligar a divisão, a fração e o número decimal que termina ou se repete.",
         "objectives": [
           {
@@ -162,7 +162,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Divisao euclidiana",
+              "topic": "Divisão com resto",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -198,7 +198,7 @@
       "key": "mo.arquiteto.divisao-euclidiana.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 160",
+        "title": "Um 7 que não acaba",
         "description": "Ligar a divisão, a fração e o número decimal que termina ou se repete.",
         "objectives": [
           {
@@ -339,7 +339,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Divisao euclidiana",
+              "topic": "Divisão com resto",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -375,7 +375,7 @@
       "key": "mo.arquiteto.divisao-euclidiana.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 161",
+        "title": "A vigésima casa da dízima",
         "description": "Ligar a divisão, a fração e o número decimal que termina ou se repete.",
         "objectives": [
           {
@@ -512,7 +512,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Divisao euclidiana",
+              "topic": "Divisão com resto",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"

@@ -21,8 +21,8 @@
       "key": "mo.construtor.calendario.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 88",
-        "description": "Resolver, conferir e explicar uma relação de calendario.",
+        "title": "Vinte e quatro dias de espera",
+        "description": "Calendário: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -162,7 +162,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Calendario",
+              "topic": "Calendário",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -198,8 +198,8 @@
       "key": "mo.construtor.calendario.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 89",
-        "description": "Resolver, conferir e explicar uma relação de calendario.",
+        "title": "Mais de um mês adiante",
+        "description": "Calendário: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -339,7 +339,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Calendario",
+              "topic": "Calendário",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -375,8 +375,8 @@
       "key": "mo.construtor.extremos.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 90",
-        "description": "Resolver, conferir e explicar uma relação de extremos.",
+        "title": "Três cartas, o maior número",
+        "description": "Maior e menor possível: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -513,7 +513,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Extremos",
+              "topic": "Maior e menor possível",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -549,8 +549,8 @@
       "key": "mo.construtor.extremos.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 91",
-        "description": "Resolver, conferir e explicar uma relação de extremos.",
+        "title": "O menor número das quatro cartas",
+        "description": "Maior e menor possível: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -687,7 +687,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Extremos",
+              "topic": "Maior e menor possível",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -723,7 +723,7 @@
       "key": "mo.construtor.extremos.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 92",
+        "title": "Quem encosta no cinco mil?",
         "description": "Resolver e conferir um problema sobre o número mais perto de 5.000.",
         "objectives": [
           {
@@ -857,7 +857,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Extremos",
+              "topic": "Maior e menor possível",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -893,8 +893,8 @@
       "key": "mo.construtor.extremos.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 93",
-        "description": "Resolver, conferir e explicar uma relação de extremos.",
+        "title": "Grande e ímpar",
+        "description": "Maior e menor possível: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1027,7 +1027,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Extremos",
+              "topic": "Maior e menor possível",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -1063,8 +1063,8 @@
       "key": "mo.construtor.poligonos.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 94",
-        "description": "Resolver, conferir e explicar uma relação de poligonos.",
+        "title": "Linhas que saem do canto dourado",
+        "description": "Polígonos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1193,7 +1193,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Poligonos",
+              "topic": "Polígonos",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -1229,8 +1229,8 @@
       "key": "mo.construtor.poligonos.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 95",
-        "description": "Resolver, conferir e explicar uma relação de poligonos.",
+        "title": "Seis cantos, quantos triângulos?",
+        "description": "Polígonos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1359,7 +1359,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Poligonos",
+              "topic": "Polígonos",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -1395,7 +1395,7 @@
       "key": "mo.construtor.poligonos.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 96",
+        "title": "Diagonais de cinco cantos",
         "description": "Resolver e conferir um problema sobre as diagonais de uma figura.",
         "objectives": [
           {
@@ -1529,7 +1529,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Poligonos",
+              "topic": "Polígonos",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -1565,8 +1565,8 @@
       "key": "mo.construtor.poligonos.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 97",
-        "description": "Resolver, conferir e explicar uma relação de poligonos.",
+        "title": "Sete triângulos, quantos cantos?",
+        "description": "Polígonos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1699,7 +1699,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Poligonos",
+              "topic": "Polígonos",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -1735,8 +1735,8 @@
       "key": "mo.construtor.gavetas.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 98",
-        "description": "Resolver, conferir e explicar uma relação de gavetas.",
+        "title": "Três bolinhas, duas caixas",
+        "description": "Garantir no pior caso: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1857,7 +1857,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Gavetas",
+              "topic": "Garantir no pior caso",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -1893,8 +1893,8 @@
       "key": "mo.construtor.gavetas.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 99",
-        "description": "Resolver, conferir e explicar uma relação de gavetas.",
+        "title": "A caixa mais cheia",
+        "description": "Garantir no pior caso: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2027,7 +2027,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Gavetas",
+              "topic": "Garantir no pior caso",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -2063,8 +2063,8 @@
       "key": "mo.construtor.gavetas.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 100",
-        "description": "Resolver, conferir e explicar uma relação de gavetas.",
+        "title": "Treze bolinhas bem espalhadas",
+        "description": "Garantir no pior caso: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2197,7 +2197,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Gavetas",
+              "topic": "Garantir no pior caso",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -2233,8 +2233,8 @@
       "key": "mo.construtor.gavetas.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 101",
-        "description": "Resolver, conferir e explicar uma relação de gavetas.",
+        "title": "Quinze crianças, sete dias",
+        "description": "Garantir no pior caso: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2367,7 +2367,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Gavetas",
+              "topic": "Garantir no pior caso",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"

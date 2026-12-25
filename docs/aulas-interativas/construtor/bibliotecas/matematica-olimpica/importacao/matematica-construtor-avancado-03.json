@@ -21,8 +21,8 @@
       "key": "mo.construtor.extremos.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 57",
-        "description": "Resolver, conferir e explicar uma relação de extremos.",
+        "title": "Como ter certeza do menor?",
+        "description": "Maior e menor possível: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -157,7 +157,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Extremos",
+              "topic": "Maior e menor possível",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -193,8 +193,8 @@
       "key": "mo.construtor.poligonos.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 58",
-        "description": "Resolver, conferir e explicar uma relação de poligonos.",
+        "title": "Debinha, Dedé e o quadrado",
+        "description": "Polígonos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -324,7 +324,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Poligonos",
+              "topic": "Polígonos",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -360,8 +360,8 @@
       "key": "mo.construtor.gavetas.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 59",
-        "description": "Resolver, conferir e explicar uma relação de gavetas.",
+        "title": "Seis peças na mesma caixa",
+        "description": "Garantir no pior caso: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -490,7 +490,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Gavetas",
+              "topic": "Garantir no pior caso",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -526,8 +526,8 @@
       "key": "mo.construtor.gavetas.advanced.2",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 60",
-        "description": "Resolver, conferir e explicar uma relação de gavetas.",
+        "title": "Uma trinca, três caixas",
+        "description": "Garantir no pior caso: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -656,7 +656,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Gavetas",
+              "topic": "Garantir no pior caso",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -692,8 +692,8 @@
       "key": "mo.construtor.gavetas.advanced.3",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 61",
-        "description": "Resolver, conferir e explicar uma relação de gavetas.",
+        "title": "Por que 12 cartas não bastam?",
+        "description": "Garantir no pior caso: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -823,7 +823,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Gavetas",
+              "topic": "Garantir no pior caso",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -859,8 +859,8 @@
       "key": "mo.construtor.gavetas.advanced.4",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 62",
-        "description": "Resolver, conferir e explicar uma relação de gavetas.",
+        "title": "Cinco caixas e uma certeza",
+        "description": "Garantir no pior caso: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -989,7 +989,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Gavetas",
+              "topic": "Garantir no pior caso",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"

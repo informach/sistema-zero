@@ -21,7 +21,7 @@
       "key": "mo.arquiteto.decimal.basic.5",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 162",
+        "title": "Disputa pelo menor número",
         "description": "Comparar números pequenos escritos com potências de 10.",
         "objectives": [
           {
@@ -164,7 +164,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Decimal",
+              "topic": "Algarismos e ordens do número",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -200,7 +200,7 @@
       "key": "mo.arquiteto.igualdade.basic.5",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 163",
+        "title": "De menos meio a um quarto",
         "description": "Completar uma igualdade com frações dos dois lados do zero.",
         "objectives": [
           {
@@ -341,7 +341,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Igualdade",
+              "topic": "Igualdades e balanças",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -377,7 +377,7 @@
       "key": "mo.arquiteto.multiplicar-decompor.basic.5",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 164",
+        "title": "Mais cinco, menos cinco",
         "description": "Reconhecer a multiplicação que faz sumir as partes do meio.",
         "objectives": [
           {
@@ -518,7 +518,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Multiplicar decompor",
+              "topic": "Multiplicar em partes",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -554,7 +554,7 @@
       "key": "mo.arquiteto.mdc.basic.5",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 165",
+        "title": "O companheiro do 20 no MDC",
         "description": "Descobrir um número a partir do maior divisor comum.",
         "objectives": [
           {
@@ -690,7 +690,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Mdc",
+              "topic": "Divisores e múltiplos em comum",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -726,7 +726,7 @@
       "key": "mo.arquiteto.medidas-unidades.basic.5",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 166",
+        "title": "Enchendo o tanque, minuto a minuto",
         "description": "Juntar volume, litros e tempo no mesmo problema.",
         "objectives": [
           {
@@ -870,7 +870,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Medidas unidades",
+              "topic": "Medidas e unidades",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -906,7 +906,7 @@
       "key": "mo.arquiteto.porcentagem.basic.5",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 167",
+        "title": "Quando 50 passa do inteiro",
         "description": "Voltar de uma porcentagem maior que 100% para o número do começo.",
         "objectives": [
           {
@@ -1087,7 +1087,7 @@
       "key": "mo.arquiteto.proporcao.basic.5",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 168",
+        "title": "Três tabelas, uma proporção",
         "description": "Reconhecer quando duas medidas são diretamente proporcionais.",
         "objectives": [
           {
@@ -1225,7 +1225,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Proporcao",
+              "topic": "Proporção",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -1261,7 +1261,7 @@
       "key": "mo.arquiteto.proporcao.basic.6",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 169",
+        "title": "Duas velocidades na mesma viagem",
         "description": "Calcular a velocidade média de uma viagem com duas velocidades.",
         "objectives": [
           {
@@ -1406,7 +1406,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Proporcao",
+              "topic": "Proporção",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -1442,7 +1442,7 @@
       "key": "mo.arquiteto.semelhanca.basic.5",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 170",
+        "title": "Desenho reduzido na copiadora",
         "description": "Ver o que acontece com a área quando os dois lados diminuem.",
         "objectives": [
           {
@@ -1583,7 +1583,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Semelhanca",
+              "topic": "Semelhança",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -1619,7 +1619,7 @@
       "key": "mo.arquiteto.sistemas.basic.5",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 171",
+        "title": "Um é o triplo do outro",
         "description": "Trocar uma letra pela outra para resolver duas contas juntas.",
         "objectives": [
           {
@@ -1760,7 +1760,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Sistemas",
+              "topic": "Sistemas de equações",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -1796,7 +1796,7 @@
       "key": "mo.arquiteto.funcao.basic.5",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 172",
+        "title": "Quais entradas dão 25?",
         "description": "Ver que duas entradas de uma função podem dar a mesma saída.",
         "objectives": [
           {
@@ -1939,7 +1939,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Funcao",
+              "topic": "Funções",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -1975,7 +1975,7 @@
       "key": "mo.arquiteto.potencias.basic.5",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 173",
+        "title": "Potência da potência",
         "description": "Calcular a potência de uma potência contando os fatores.",
         "objectives": [
           {
@@ -2116,7 +2116,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Potencias",
+              "topic": "Potências e raízes",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -2152,7 +2152,7 @@
       "key": "mo.arquiteto.paridade.basic.5",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 174",
+        "title": "Soma ímpar, e a multiplicação?",
         "description": "Usar par e ímpar para descobrir algo que vale sempre.",
         "objectives": [
           {
@@ -2283,7 +2283,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Paridade",
+              "topic": "Pares e ímpares",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -2319,7 +2319,7 @@
       "key": "mo.arquiteto.gavetas.basic.5",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 175",
+        "title": "Nenhum pote igual ao outro?",
         "description": "Mostrar que uma repetição é obrigatória.",
         "objectives": [
           {
@@ -2455,7 +2455,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Gavetas",
+              "topic": "Garantir no pior caso",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -2491,7 +2491,7 @@
       "key": "mo.arquiteto.combinatoria.basic.5",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 176",
+        "title": "Campeonato de ida e volta",
         "description": "Contar jogos quando a ordem da dupla importa.",
         "objectives": [
           {
@@ -2636,7 +2636,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Combinatoria",
+              "topic": "Combinatória",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -2672,7 +2672,7 @@
       "key": "mo.arquiteto.probabilidade.basic.5",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 177",
+        "title": "O saco que precisa de azul",
         "description": "Mudar um saco de fichas para chegar à chance que você quer.",
         "objectives": [
           {
@@ -2849,7 +2849,7 @@
       "key": "mo.arquiteto.angulos.basic.5",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 178",
+        "title": "Duas esquinas, uma equação",
         "description": "Escrever uma equação com ângulos de retas paralelas.",
         "objectives": [
           {
@@ -2990,7 +2990,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Angulos",
+              "topic": "Ângulos",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"

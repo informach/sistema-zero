@@ -21,8 +21,8 @@
       "key": "mo.realizador.decimal.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 01",
-        "description": "Resolver, conferir e explicar uma relação de decimal.",
+        "title": "Com zero, cinco e seis",
+        "description": "Algarismos e ordens do número: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -138,7 +138,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Decimal",
+              "topic": "Algarismos e ordens do número",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -174,8 +174,8 @@
       "key": "mo.realizador.decimal.advanced.2",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 02",
-        "description": "Resolver, conferir e explicar uma relação de decimal.",
+        "title": "Ímpares sem algarismo repetido",
+        "description": "Algarismos e ordens do número: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -291,7 +291,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Decimal",
+              "topic": "Algarismos e ordens do número",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -327,8 +327,8 @@
       "key": "mo.realizador.decimal.advanced.3",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 03",
-        "description": "Resolver, conferir e explicar uma relação de decimal.",
+        "title": "Soma de todos, sem somar todos",
+        "description": "Algarismos e ordens do número: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -444,7 +444,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Decimal",
+              "topic": "Algarismos e ordens do número",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -480,8 +480,8 @@
       "key": "mo.realizador.decimal.advanced.4",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 04",
-        "description": "Resolver, conferir e explicar uma relação de decimal.",
+        "title": "Menos ele mesmo ao contrário",
+        "description": "Algarismos e ordens do número: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -597,7 +597,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Decimal",
+              "topic": "Algarismos e ordens do número",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -633,8 +633,8 @@
       "key": "mo.realizador.igualdade.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 05",
-        "description": "Resolver, conferir e explicar uma relação de igualdade.",
+        "title": "Cinco peças e tudo empata",
+        "description": "Igualdades e balanças: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -750,7 +750,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Igualdade",
+              "topic": "Igualdades e balanças",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -786,8 +786,8 @@
       "key": "mo.realizador.igualdade.advanced.2",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 06",
-        "description": "Resolver, conferir e explicar uma relação de igualdade.",
+        "title": "Duas contas rumo ao mesmo saldo",
+        "description": "Igualdades e balanças: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -903,7 +903,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Igualdade",
+              "topic": "Igualdades e balanças",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -939,8 +939,8 @@
       "key": "mo.realizador.igualdade.advanced.3",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 07",
-        "description": "Resolver, conferir e explicar uma relação de igualdade.",
+        "title": "Três pesos, treze medidas",
+        "description": "Igualdades e balanças: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1056,7 +1056,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Igualdade",
+              "topic": "Igualdades e balanças",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -1092,8 +1092,8 @@
       "key": "mo.realizador.igualdade.advanced.4",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 08",
-        "description": "Resolver, conferir e explicar uma relação de igualdade.",
+        "title": "Tanque vazio em três horas",
+        "description": "Igualdades e balanças: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1209,7 +1209,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Igualdade",
+              "topic": "Igualdades e balanças",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -1245,8 +1245,8 @@
       "key": "mo.realizador.ciclo.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 09",
-        "description": "Resolver, conferir e explicar uma relação de ciclo.",
+        "title": "Último algarismo de um número imenso",
+        "description": "Sequências e padrões: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1362,7 +1362,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Ciclo",
+              "topic": "Sequências e padrões",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -1398,8 +1398,8 @@
       "key": "mo.realizador.ciclo.advanced.2",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 10",
-        "description": "Resolver, conferir e explicar uma relação de ciclo.",
+        "title": "Par divide, ímpar triplica e soma",
+        "description": "Sequências e padrões: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1515,7 +1515,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Ciclo",
+              "topic": "Sequências e padrões",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -1551,8 +1551,8 @@
       "key": "mo.realizador.ciclo.advanced.3",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 11",
-        "description": "Resolver, conferir e explicar uma relação de ciclo.",
+        "title": "Cem casas depois da vírgula",
+        "description": "Sequências e padrões: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1668,7 +1668,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Ciclo",
+              "topic": "Sequências e padrões",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -1704,8 +1704,8 @@
       "key": "mo.realizador.ciclo.advanced.4",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 12",
-        "description": "Resolver, conferir e explicar uma relação de ciclo.",
+        "title": "Que pulo visita os doze pontos?",
+        "description": "Sequências e padrões: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1821,7 +1821,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Ciclo",
+              "topic": "Sequências e padrões",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -1857,8 +1857,8 @@
       "key": "mo.realizador.fila.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 13",
-        "description": "Resolver, conferir e explicar uma relação de fila.",
+        "title": "Raízes e decimais na mesma reta",
+        "description": "Filas e posições: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1974,7 +1974,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Fila",
+              "topic": "Filas e posições",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -2010,8 +2010,8 @@
       "key": "mo.realizador.relogio.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 14",
-        "description": "Resolver, conferir e explicar uma relação de relogio.",
+        "title": "Menos de cinco passos do três",
+        "description": "Relógio e horas: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2127,7 +2127,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Relogio",
+              "topic": "Relógio e horas",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -2163,8 +2163,8 @@
       "key": "mo.realizador.relogio.advanced.2",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 15",
-        "description": "Resolver, conferir e explicar uma relação de relogio.",
+        "title": "Nove frações de uma vez só",
+        "description": "Relógio e horas: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2280,7 +2280,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Relogio",
+              "topic": "Relógio e horas",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -2316,8 +2316,8 @@
       "key": "mo.realizador.relogio.advanced.3",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 16",
-        "description": "Resolver, conferir e explicar uma relação de relogio.",
+        "title": "O pássaro entre dois trens",
+        "description": "Relógio e horas: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2433,7 +2433,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Relogio",
+              "topic": "Relógio e horas",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -2469,8 +2469,8 @@
       "key": "mo.realizador.relogio.advanced.4",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 17",
-        "description": "Resolver, conferir e explicar uma relação de relogio.",
+        "title": "Ponteiros um em cima do outro",
+        "description": "Relógio e horas: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2586,7 +2586,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Relogio",
+              "topic": "Relógio e horas",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -2622,8 +2622,8 @@
       "key": "mo.realizador.regua.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 18",
-        "description": "Resolver, conferir e explicar uma relação de regua.",
+        "title": "Quatro litros com jarras sem marca",
+        "description": "Medir com a régua: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2739,7 +2739,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Regua",
+              "topic": "Medir com a régua",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -2775,8 +2775,8 @@
       "key": "mo.realizador.contagem.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 19",
-        "description": "Resolver, conferir e explicar uma relação de contagem.",
+        "title": "E se AB valer como BA?",
+        "description": "Contagem: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2928,8 +2928,8 @@
       "key": "mo.realizador.contagem.advanced.2",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 20",
-        "description": "Resolver, conferir e explicar uma relação de contagem.",
+        "title": "Cinco pessoas na mesa redonda",
+        "description": "Contagem: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3081,8 +3081,8 @@
       "key": "mo.realizador.contagem.advanced.3",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 21",
-        "description": "Resolver, conferir e explicar uma relação de contagem.",
+        "title": "Pizza com pelo menos duas coberturas",
+        "description": "Contagem: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3234,8 +3234,8 @@
       "key": "mo.realizador.contagem.advanced.4",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 22",
-        "description": "Resolver, conferir e explicar uma relação de contagem.",
+        "title": "Triângulos entre duas paralelas",
+        "description": "Contagem: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3387,8 +3387,8 @@
       "key": "mo.realizador.caminhos.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 23",
-        "description": "Resolver, conferir e explicar uma relação de caminhos.",
+        "title": "Caminhos que evitam um ponto",
+        "description": "Caminhos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3540,8 +3540,8 @@
       "key": "mo.realizador.caminhos.advanced.2",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 24",
-        "description": "Resolver, conferir e explicar uma relação de caminhos.",
+        "title": "A casinha sai num traço só?",
+        "description": "Caminhos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3693,8 +3693,8 @@
       "key": "mo.realizador.caminhos.advanced.3",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 25",
-        "description": "Resolver, conferir e explicar uma relação de caminhos.",
+        "title": "Sem passar acima da diagonal",
+        "description": "Caminhos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3846,8 +3846,8 @@
       "key": "mo.realizador.transformacoes.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 26",
-        "description": "Resolver, conferir e explicar uma relação de transformacoes.",
+        "title": "Girar antes ou refletir antes?",
+        "description": "Transformações de figuras: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3963,7 +3963,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Transformacoes",
+              "topic": "Transformações de figuras",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -3999,8 +3999,8 @@
       "key": "mo.realizador.cubos.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 27",
-        "description": "Resolver, conferir e explicar uma relação de cubos.",
+        "title": "As vistas obrigam oito cubos?",
+        "description": "Cubos, blocos e vistas: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4116,7 +4116,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Cubos",
+              "topic": "Cubos, blocos e vistas",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -4152,8 +4152,8 @@
       "key": "mo.realizador.logica.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 28",
-        "description": "Resolver, conferir e explicar uma relação de logica.",
+        "title": "O contrário de todos é nenhum?",
+        "description": "Lógica: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4269,7 +4269,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Logica",
+              "topic": "Lógica",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -4305,8 +4305,8 @@
       "key": "mo.realizador.dados.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 29",
-        "description": "Resolver, conferir e explicar uma relação de dados.",
+        "title": "Chegou um 105 na lista",
+        "description": "Tabelas e gráficos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4422,7 +4422,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Dados",
+              "topic": "Tabelas e gráficos",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -4458,8 +4458,8 @@
       "key": "mo.realizador.dados.advanced.2",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 30",
-        "description": "Resolver, conferir e explicar uma relação de dados.",
+        "title": "Mesma média, turmas bem diferentes",
+        "description": "Tabelas e gráficos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4575,7 +4575,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Dados",
+              "topic": "Tabelas e gráficos",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -4611,8 +4611,8 @@
       "key": "mo.realizador.dados.advanced.3",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 31",
-        "description": "Resolver, conferir e explicar uma relação de dados.",
+        "title": "Ida a sessenta, volta a quarenta",
+        "description": "Tabelas e gráficos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4728,7 +4728,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Dados",
+              "topic": "Tabelas e gráficos",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -4764,8 +4764,8 @@
       "key": "mo.realizador.dados.advanced.4",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 32",
-        "description": "Resolver, conferir e explicar uma relação de dados.",
+        "title": "Somar três e dobrar tudo",
+        "description": "Tabelas e gráficos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4881,7 +4881,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Dados",
+              "topic": "Tabelas e gráficos",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -4917,8 +4917,8 @@
       "key": "mo.realizador.operacoes.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 33",
-        "description": "Resolver, conferir e explicar uma relação de operacoes.",
+        "title": "Daqui a um milhão de dias",
+        "description": "Operações: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5034,7 +5034,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Operacoes",
+              "topic": "Operações",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -5070,8 +5070,8 @@
       "key": "mo.realizador.operacoes.advanced.2",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 34",
-        "description": "Resolver, conferir e explicar uma relação de operacoes.",
+        "title": "Resto dois aqui, três ali",
+        "description": "Operações: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5187,7 +5187,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Operacoes",
+              "topic": "Operações",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -5223,8 +5223,8 @@
       "key": "mo.realizador.operacoes.advanced.3",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 35",
-        "description": "Resolver, conferir e explicar uma relação de operacoes.",
+        "title": "Restos que um quadrado nunca deixa",
+        "description": "Operações: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5340,7 +5340,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Operacoes",
+              "topic": "Operações",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"

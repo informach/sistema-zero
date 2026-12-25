@@ -21,8 +21,8 @@
       "key": "mo.inventor.calendario.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 125",
-        "description": "Resolver, conferir e explicar uma relação de calendário.",
+        "title": "Filme que passa das dez",
+        "description": "Calendário: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -195,7 +195,7 @@
       "key": "mo.inventor.calendario.intermediate.2",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 126",
+        "title": "Que horas o filme começou?",
         "description": "Resolver, conferir e explicar: horário de começo.",
         "objectives": [
           {
@@ -367,7 +367,7 @@
       "key": "mo.inventor.calendario.intermediate.3",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 127",
+        "title": "Sinais que se reencontram",
         "description": "Resolver, conferir e explicar: menor múltiplo comum.",
         "objectives": [
           {
@@ -541,7 +541,7 @@
       "key": "mo.inventor.calendario.intermediate.4",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 128",
+        "title": "Dois ônibus saem juntos",
         "description": "Resolver, conferir e explicar: menor múltiplo comum com horário.",
         "objectives": [
           {
@@ -713,8 +713,8 @@
       "key": "mo.inventor.extremos.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 129",
-        "description": "Resolver, conferir e explicar uma relação de extremos.",
+        "title": "Doze quadradinhos, menor volta",
+        "description": "Maior e menor possível: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -847,7 +847,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Extremos",
+              "topic": "Maior e menor possível",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"

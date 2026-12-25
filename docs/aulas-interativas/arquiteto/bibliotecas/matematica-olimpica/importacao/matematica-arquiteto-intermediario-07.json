@@ -21,7 +21,7 @@
       "key": "mo.arquiteto.cubos.intermediate.4",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 120",
+        "title": "Cubo maior, cubinhos sem tinta",
         "description": "Imaginar um cubo pintado e contar os cubinhos sem ver todos.",
         "objectives": [
           {
@@ -172,7 +172,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Cubos",
+              "topic": "Cubos, blocos e vistas",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -208,8 +208,8 @@
       "key": "mo.arquiteto.conjuntos.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 121",
-        "description": "Resolver, conferir e explicar uma relação de conjuntos.",
+        "title": "Usam um aplicativo ou os dois",
+        "description": "Conjuntos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -378,7 +378,7 @@
       "key": "mo.arquiteto.conjuntos.intermediate.2",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 122",
+        "title": "O meio da lista de gols",
         "description": "Resumir dados, ler um gráfico com cuidado e escolher uma amostra.",
         "objectives": [
           {
@@ -567,7 +567,7 @@
       "key": "mo.arquiteto.conjuntos.intermediate.3",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 123",
+        "title": "O gráfico que exagera",
         "description": "Resumir dados, ler um gráfico com cuidado e escolher uma amostra.",
         "objectives": [
           {
@@ -758,7 +758,7 @@
       "key": "mo.arquiteto.conjuntos.intermediate.4",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 124",
+        "title": "Quem responde pela escola inteira?",
         "description": "Resumir dados, ler um gráfico com cuidado e escolher uma amostra.",
         "objectives": [
           {
@@ -949,7 +949,7 @@
       "key": "mo.arquiteto.operacoes.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 125",
+        "title": "Tirando 36 do quadrado",
         "description": "Usar os pedaços da área para multiplicar somas e fazer contas de cabeça.",
         "objectives": [
           {
@@ -1092,7 +1092,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Operacoes",
+              "topic": "Operações",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -1128,7 +1128,7 @@
       "key": "mo.arquiteto.operacoes.intermediate.2",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 126",
+        "title": "Sem calcular nenhum quadrado",
         "description": "Fatorar: voltar do resultado para a multiplicação.",
         "objectives": [
           {
@@ -1279,7 +1279,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Operacoes",
+              "topic": "Operações",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -1315,7 +1315,7 @@
       "key": "mo.arquiteto.operacoes.intermediate.3",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 127",
+        "title": "O parêntese que falta",
         "description": "Fatorar: voltar do resultado para a multiplicação.",
         "objectives": [
           {
@@ -1462,7 +1462,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Operacoes",
+              "topic": "Operações",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -1498,7 +1498,7 @@
       "key": "mo.arquiteto.operacoes.intermediate.4",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 128",
+        "title": "Quem completa os dois parênteses?",
         "description": "Fatorar: voltar do resultado para a multiplicação.",
         "objectives": [
           {
@@ -1645,7 +1645,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Operacoes",
+              "topic": "Operações",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -1681,7 +1681,7 @@
       "key": "mo.arquiteto.medidas-unidades.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 129",
+        "title": "A solução além do zero",
         "description": "Fatorar: voltar do resultado para a multiplicação.",
         "objectives": [
           {
@@ -1824,7 +1824,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Medidas unidades",
+              "topic": "Medidas e unidades",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -1860,7 +1860,7 @@
       "key": "mo.arquiteto.medidas-unidades.intermediate.2",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 130",
+        "title": "Duas soluções, fique com a maior",
         "description": "Fatorar: voltar do resultado para a multiplicação.",
         "objectives": [
           {
@@ -2011,7 +2011,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Medidas unidades",
+              "topic": "Medidas e unidades",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -2047,7 +2047,7 @@
       "key": "mo.arquiteto.medidas-unidades.intermediate.3",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 131",
+        "title": "Dois números e seus quadrados",
         "description": "Fatorar: voltar do resultado para a multiplicação.",
         "objectives": [
           {
@@ -2198,7 +2198,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Medidas unidades",
+              "topic": "Medidas e unidades",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -2234,7 +2234,7 @@
       "key": "mo.arquiteto.medidas-unidades.intermediate.4",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 132",
+        "title": "Dois quadrados gigantes e vizinhos",
         "description": "Fatorar: voltar do resultado para a multiplicação.",
         "objectives": [
           {
@@ -2381,7 +2381,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Medidas unidades",
+              "topic": "Medidas e unidades",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -2417,7 +2417,7 @@
       "key": "mo.arquiteto.calendario.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 133",
+        "title": "Sinos das oito às duas",
         "description": "Usar MMC e MDC em encontros, engrenagens e pisos.",
         "objectives": [
           {
@@ -2551,7 +2551,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Calendario",
+              "topic": "Calendário",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -2587,7 +2587,7 @@
       "key": "mo.arquiteto.calendario.intermediate.2",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 134",
+        "title": "O próximo par de ônibus",
         "description": "Usar MMC e MDC em encontros, engrenagens e pisos.",
         "objectives": [
           {
@@ -2723,7 +2723,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Calendario",
+              "topic": "Calendário",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -2759,7 +2759,7 @@
       "key": "mo.arquiteto.calendario.intermediate.3",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 135",
+        "title": "Piso coberto sem cortar nada",
         "description": "Usar MMC e MDC em encontros, engrenagens e pisos.",
         "objectives": [
           {
@@ -2900,7 +2900,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Calendario",
+              "topic": "Calendário",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -2936,7 +2936,7 @@
       "key": "mo.arquiteto.calendario.intermediate.4",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 136",
+        "title": "Só um número passa nos três",
         "description": "Usar MMC e MDC em encontros, engrenagens e pisos.",
         "objectives": [
           {
@@ -3070,7 +3070,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Calendario",
+              "topic": "Calendário",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -3106,7 +3106,7 @@
       "key": "mo.arquiteto.extremos.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 137",
+        "title": "Do canto até a diagonal",
         "description": "Usar a mesma área de dois jeitos para achar uma distância.",
         "objectives": [
           {
@@ -3253,7 +3253,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Extremos",
+              "topic": "Maior e menor possível",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -3289,7 +3289,7 @@
       "key": "mo.arquiteto.trocas-posicionais.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 138",
+        "title": "Entre quais vizinhos mora √30?",
         "description": "Ler números muito grandes e muito pequenos, dízimas, raízes e potências.",
         "objectives": [
           {
@@ -3455,7 +3455,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Trocas posicionais",
+              "topic": "Contas com trocas",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -3491,7 +3491,7 @@
       "key": "mo.arquiteto.trocas-posicionais.intermediate.2",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 139",
+        "title": "Dividir centenas de milhões",
         "description": "Ler números muito grandes e muito pequenos, dízimas, raízes e potências.",
         "objectives": [
           {
@@ -3660,7 +3660,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Trocas posicionais",
+              "topic": "Contas com trocas",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -3696,7 +3696,7 @@
       "key": "mo.arquiteto.trocas-posicionais.intermediate.3",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 140",
+        "title": "Oito elevado a dois terços",
         "description": "Ler números muito grandes e muito pequenos, dízimas, raízes e potências.",
         "objectives": [
           {
@@ -3861,7 +3861,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Trocas posicionais",
+              "topic": "Contas com trocas",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -3897,7 +3897,7 @@
       "key": "mo.arquiteto.trocas-posicionais.intermediate.4",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 141",
+        "title": "Cinquenta e um de cabeça",
         "description": "Usar os pedaços da área para multiplicar somas e fazer contas de cabeça.",
         "objectives": [
           {
@@ -4048,7 +4048,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Trocas posicionais",
+              "topic": "Contas com trocas",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -4084,7 +4084,7 @@
       "key": "mo.arquiteto.multiplicar-decompor.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 142",
+        "title": "Dois a menos, dois a mais",
         "description": "Usar os pedaços da área para multiplicar somas e fazer contas de cabeça.",
         "objectives": [
           {
@@ -4231,7 +4231,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Multiplicar decompor",
+              "topic": "Multiplicar em partes",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -4267,7 +4267,7 @@
       "key": "mo.arquiteto.multiplicar-decompor.intermediate.2",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 143",
+        "title": "Abrindo dois parênteses",
         "description": "Usar os pedaços da área para multiplicar somas e fazer contas de cabeça.",
         "objectives": [
           {
@@ -4416,7 +4416,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Multiplicar decompor",
+              "topic": "Multiplicar em partes",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -4452,7 +4452,7 @@
       "key": "mo.arquiteto.multiplicar-decompor.intermediate.3",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 144",
+        "title": "Parêntese vezes ele mesmo",
         "description": "Usar os pedaços da área para multiplicar somas e fazer contas de cabeça.",
         "objectives": [
           {
@@ -4599,7 +4599,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Multiplicar decompor",
+              "topic": "Multiplicar em partes",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -4635,7 +4635,7 @@
       "key": "mo.arquiteto.multiplicar-decompor.intermediate.4",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 145",
+        "title": "Quase cem, ao quadrado",
         "description": "Usar os pedaços da área para multiplicar somas e fazer contas de cabeça.",
         "objectives": [
           {
@@ -4786,7 +4786,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Multiplicar decompor",
+              "topic": "Multiplicar em partes",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -4822,7 +4822,7 @@
       "key": "mo.arquiteto.divisao-euclidiana.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 146",
+        "title": "O fim de uma potência gigante",
         "description": "Usar o ciclo dos restos e o MMC para achar um número sem fazer a conta inteira.",
         "objectives": [
           {
@@ -4956,7 +4956,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Divisao euclidiana",
+              "topic": "Divisão com resto",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -4992,7 +4992,7 @@
       "key": "mo.arquiteto.divisao-euclidiana.intermediate.2",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 147",
+        "title": "Sobram três nas duas contas",
         "description": "Usar o ciclo dos restos e o MMC para achar um número sem fazer a conta inteira.",
         "objectives": [
           {
@@ -5130,7 +5130,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Divisao euclidiana",
+              "topic": "Divisão com resto",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -5166,7 +5166,7 @@
       "key": "mo.arquiteto.divisao-euclidiana.intermediate.3",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 148",
+        "title": "De 1 a 100, sobrando dois",
         "description": "Usar o ciclo dos restos e o MMC para achar um número sem fazer a conta inteira.",
         "objectives": [
           {
@@ -5300,7 +5300,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Divisao euclidiana",
+              "topic": "Divisão com resto",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -5336,7 +5336,7 @@
       "key": "mo.arquiteto.divisao-euclidiana.intermediate.4",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 149",
+        "title": "Vinte números e um resto",
         "description": "Usar o ciclo dos restos e o MMC para achar um número sem fazer a conta inteira.",
         "objectives": [
           {
@@ -5470,7 +5470,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Divisao euclidiana",
+              "topic": "Divisão com resto",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"

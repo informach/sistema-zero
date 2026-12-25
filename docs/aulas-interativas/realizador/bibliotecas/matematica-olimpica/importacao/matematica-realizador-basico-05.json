@@ -21,8 +21,8 @@
       "key": "mo.realizador.quadrados-magicos.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 141",
-        "description": "Resolver, conferir e explicar uma relação de quadrados magicos.",
+        "title": "Depósito numa conta no vermelho",
+        "description": "Quadrados mágicos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -151,7 +151,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Quadrados magicos",
+              "topic": "Quadrados mágicos",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -187,8 +187,8 @@
       "key": "mo.realizador.quadrados-magicos.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 142",
-        "description": "Resolver, conferir e explicar uma relação de quadrados magicos.",
+        "title": "Da noite gelada à tarde",
+        "description": "Quadrados mágicos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -317,7 +317,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Quadrados magicos",
+              "topic": "Quadrados mágicos",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -353,8 +353,8 @@
       "key": "mo.realizador.algoritmos.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 143",
-        "description": "Resolver, conferir e explicar uma relação de algoritmos.",
+        "title": "Entra cinco, sai quanto?",
+        "description": "Passos e máquinas de calcular: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -477,7 +477,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Algoritmos",
+              "topic": "Passos e máquinas de calcular",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -513,8 +513,8 @@
       "key": "mo.realizador.algoritmos.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 144",
-        "description": "Resolver, conferir e explicar uma relação de algoritmos.",
+        "title": "O que entrou na máquina?",
+        "description": "Passos e máquinas de calcular: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -644,7 +644,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Algoritmos",
+              "topic": "Passos e máquinas de calcular",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -680,8 +680,8 @@
       "key": "mo.realizador.algoritmos.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 145",
-        "description": "Resolver, conferir e explicar uma relação de algoritmos.",
+        "title": "Dobrando até passar de cinquenta",
+        "description": "Passos e máquinas de calcular: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -811,7 +811,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Algoritmos",
+              "topic": "Passos e máquinas de calcular",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -847,8 +847,8 @@
       "key": "mo.realizador.algoritmos.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 146",
-        "description": "Resolver, conferir e explicar uma relação de algoritmos.",
+        "title": "Entrada da família inteira",
+        "description": "Passos e máquinas de calcular: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -981,7 +981,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Algoritmos",
+              "topic": "Passos e máquinas de calcular",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -1017,8 +1017,8 @@
       "key": "mo.realizador.espacial.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 147",
-        "description": "Resolver, conferir e explicar uma relação de espacial.",
+        "title": "Três medidas, um volume",
+        "description": "Figuras espaciais: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1144,7 +1144,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Espacial",
+              "topic": "Figuras espaciais",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -1180,8 +1180,8 @@
       "key": "mo.realizador.espacial.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 148",
-        "description": "Resolver, conferir e explicar uma relação de espacial.",
+        "title": "Litros que cabem na caixa",
+        "description": "Figuras espaciais: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1307,7 +1307,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Espacial",
+              "topic": "Figuras espaciais",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -1343,8 +1343,8 @@
       "key": "mo.realizador.espacial.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 149",
-        "description": "Resolver, conferir e explicar uma relação de espacial.",
+        "title": "Sessenta centímetros de água",
+        "description": "Figuras espaciais: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1474,7 +1474,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Espacial",
+              "topic": "Figuras espaciais",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -1510,8 +1510,8 @@
       "key": "mo.realizador.espacial.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 150",
-        "description": "Resolver, conferir e explicar uma relação de espacial.",
+        "title": "Quanto cabe no copo reto?",
+        "description": "Figuras espaciais: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1637,7 +1637,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Espacial",
+              "topic": "Figuras espaciais",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -1673,8 +1673,8 @@
       "key": "mo.realizador.pitagoras.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 151",
-        "description": "Resolver, conferir e explicar uma relação de pitagoras.",
+        "title": "Do alto do poste ao chão",
+        "description": "Teorema de Pitágoras: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1803,7 +1803,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Pitagoras",
+              "topic": "Teorema de Pitágoras",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -1839,8 +1839,8 @@
       "key": "mo.realizador.pitagoras.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 152",
-        "description": "Resolver, conferir e explicar uma relação de pitagoras.",
+        "title": "Escada encostada na parede",
+        "description": "Teorema de Pitágoras: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1973,7 +1973,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Pitagoras",
+              "topic": "Teorema de Pitágoras",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -2009,8 +2009,8 @@
       "key": "mo.realizador.pitagoras.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 153",
-        "description": "Resolver, conferir e explicar uma relação de pitagoras.",
+        "title": "Diagonal de uma tela",
+        "description": "Teorema de Pitágoras: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2143,7 +2143,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Pitagoras",
+              "topic": "Teorema de Pitágoras",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -2179,8 +2179,8 @@
       "key": "mo.realizador.pitagoras.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 154",
-        "description": "Resolver, conferir e explicar uma relação de pitagoras.",
+        "title": "Atravessando a praça na diagonal",
+        "description": "Teorema de Pitágoras: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2314,7 +2314,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Pitagoras",
+              "topic": "Teorema de Pitágoras",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -2350,8 +2350,8 @@
       "key": "mo.realizador.semelhanca.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 155",
-        "description": "Resolver, conferir e explicar uma relação de semelhanca.",
+        "title": "Sete centímetros no mapa",
+        "description": "Semelhança: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2477,7 +2477,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Semelhanca",
+              "topic": "Semelhança",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -2513,8 +2513,8 @@
       "key": "mo.realizador.semelhanca.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 156",
-        "description": "Resolver, conferir e explicar uma relação de semelhanca.",
+        "title": "Ampliar a foto sem deformar",
+        "description": "Semelhança: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2643,7 +2643,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Semelhanca",
+              "topic": "Semelhança",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -2679,8 +2679,8 @@
       "key": "mo.realizador.semelhanca.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 157",
-        "description": "Resolver, conferir e explicar uma relação de semelhanca.",
+        "title": "Largura da porta no papel",
+        "description": "Semelhança: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2813,7 +2813,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Semelhanca",
+              "topic": "Semelhança",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -2849,8 +2849,8 @@
       "key": "mo.realizador.semelhanca.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 158",
-        "description": "Resolver, conferir e explicar uma relação de semelhanca.",
+        "title": "A sombra da árvore",
+        "description": "Semelhança: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2979,7 +2979,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Semelhanca",
+              "topic": "Semelhança",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -3015,8 +3015,8 @@
       "key": "mo.realizador.funcao.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 159",
-        "description": "Resolver, conferir e explicar uma relação de funcao.",
+        "title": "Entrega de seis quilômetros",
+        "description": "Funções: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3139,7 +3139,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Funcao",
+              "topic": "Funções",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -3175,8 +3175,8 @@
       "key": "mo.realizador.funcao.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 160",
-        "description": "Resolver, conferir e explicar uma relação de funcao.",
+        "title": "Trinta reais de entrega",
+        "description": "Funções: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3306,7 +3306,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Funcao",
+              "topic": "Funções",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -3342,8 +3342,8 @@
       "key": "mo.realizador.funcao.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 161",
-        "description": "Resolver, conferir e explicar uma relação de funcao.",
+        "title": "Conta de água acima do limite",
+        "description": "Funções: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3476,7 +3476,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Funcao",
+              "topic": "Funções",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -3512,8 +3512,8 @@
       "key": "mo.realizador.funcao.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 162",
-        "description": "Resolver, conferir e explicar uma relação de funcao.",
+        "title": "Tanque que esvazia aos poucos",
+        "description": "Funções: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3642,7 +3642,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Funcao",
+              "topic": "Funções",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -3678,8 +3678,8 @@
       "key": "mo.realizador.polinomio.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 163",
-        "description": "Resolver, conferir e explicar uma relação de polinomio.",
+        "title": "Trocando x por um",
+        "description": "Polinômios: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3805,7 +3805,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Polinomio",
+              "topic": "Polinômios",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -3841,8 +3841,8 @@
       "key": "mo.realizador.polinomio.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 164",
-        "description": "Resolver, conferir e explicar uma relação de polinomio.",
+        "title": "Quando x é negativo",
+        "description": "Polinômios: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3972,7 +3972,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Polinomio",
+              "topic": "Polinômios",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -4008,8 +4008,8 @@
       "key": "mo.realizador.polinomio.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 165",
-        "description": "Resolver, conferir e explicar uma relação de polinomio.",
+        "title": "Qual x zera a conta?",
+        "description": "Polinômios: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4139,7 +4139,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Polinomio",
+              "topic": "Polinômios",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -4175,8 +4175,8 @@
       "key": "mo.realizador.polinomio.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 166",
-        "description": "Resolver, conferir e explicar uma relação de polinomio.",
+        "title": "O melhor preço da banca",
+        "description": "Polinômios: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4313,7 +4313,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Polinomio",
+              "topic": "Polinômios",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -4349,8 +4349,8 @@
       "key": "mo.realizador.combinatoria.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 167",
-        "description": "Resolver, conferir e explicar uma relação de combinatoria.",
+        "title": "Duplas entre sete pessoas",
+        "description": "Combinatória: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4480,7 +4480,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Combinatoria",
+              "topic": "Combinatória",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -4516,8 +4516,8 @@
       "key": "mo.realizador.combinatoria.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 168",
-        "description": "Resolver, conferir e explicar uma relação de combinatoria.",
+        "title": "Todos contra todos",
+        "description": "Combinatória: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4647,7 +4647,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Combinatoria",
+              "topic": "Combinatória",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -4683,8 +4683,8 @@
       "key": "mo.realizador.combinatoria.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 169",
-        "description": "Resolver, conferir e explicar uma relação de combinatoria.",
+        "title": "Três sabores numa pizza só",
+        "description": "Combinatória: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4814,7 +4814,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Combinatoria",
+              "topic": "Combinatória",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -4850,8 +4850,8 @@
       "key": "mo.realizador.combinatoria.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 170",
-        "description": "Resolver, conferir e explicar uma relação de combinatoria.",
+        "title": "Primeiro e segundo lugar",
+        "description": "Combinatória: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4977,7 +4977,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Combinatoria",
+              "topic": "Combinatória",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -5013,8 +5013,8 @@
       "key": "mo.realizador.sistemas.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 171",
-        "description": "Resolver, conferir e explicar uma relação de sistemas.",
+        "title": "Soma dezesseis, diferença seis",
+        "description": "Sistemas de equações: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5144,7 +5144,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Sistemas",
+              "topic": "Sistemas de equações",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -5180,8 +5180,8 @@
       "key": "mo.realizador.sistemas.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 172",
-        "description": "Resolver, conferir e explicar uma relação de sistemas.",
+        "title": "Inteiras e meias na bilheteria",
+        "description": "Sistemas de equações: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5307,7 +5307,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Sistemas",
+              "topic": "Sistemas de equações",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -5343,8 +5343,8 @@
       "key": "mo.realizador.sistemas.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 173",
-        "description": "Resolver, conferir e explicar uma relação de sistemas.",
+        "title": "Dois cafés e um pão",
+        "description": "Sistemas de equações: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5473,7 +5473,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Sistemas",
+              "topic": "Sistemas de equações",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -5509,8 +5509,8 @@
       "key": "mo.realizador.sistemas.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 174",
-        "description": "Resolver, conferir e explicar uma relação de sistemas.",
+        "title": "Diferença entre dois quadrados",
+        "description": "Sistemas de equações: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5640,7 +5640,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Sistemas",
+              "topic": "Sistemas de equações",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -5676,8 +5676,8 @@
       "key": "mo.realizador.recorrencia.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 175",
-        "description": "Resolver, conferir e explicar uma relação de recorrencia.",
+        "title": "Lugares na décima fila",
+        "description": "Recorrências: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5807,7 +5807,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Recorrencia",
+              "topic": "Recorrências",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"

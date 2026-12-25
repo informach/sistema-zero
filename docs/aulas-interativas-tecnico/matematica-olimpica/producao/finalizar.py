@@ -26,11 +26,13 @@ def main():
     rows=[];voices=[];figures=0
     for band in BANDS:
         out=folder(band);bank=json.loads((bibliotecas(band)/'banco-autoral.json').read_text(encoding='utf8'));byid={q['id']:q for q in bank}
-        levelnumbers=Counter()
+        levelnumbers=Counter();lista=Path(__file__).parent/'nomes'/f'{band}.json'
+        nomes=json.loads(lista.read_text(encoding='utf8')) if lista.exists() else {}
         for q in bank:
             levelnumbers[q['difficulty']]+=1
             label={'basic':'Básico','intermediate':'Intermediário','advanced':'Avançado'}[q['difficulty']]
-            q['referenceLabel']=f'{label} · Desafio {levelnumbers[q["difficulty"]]:02d}'
+            # O nome do jogo sai de nomes/<faixa>.json; a Faísca e o Explorador guardam o rótulo antigo.
+            q['referenceLabel']=nomes.get(q['id'],f'{label} · Desafio {levelnumbers[q["difficulty"]]:02d}')
             fig=question_figure(q)
             if fig:
                 q['figure']=fig

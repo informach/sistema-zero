@@ -1190,7 +1190,7 @@ const data = [
     [],
     [],
     'numeric',
-    'Avançado · Desafio 01',
+    'Três algarismos trocando de lugar',
     [],
   ],
   [
@@ -1204,7 +1204,7 @@ const data = [
     [],
     [],
     'numeric',
-    'Avançado · Desafio 02',
+    'Senha com um sete no meio',
     [],
   ],
   [
@@ -1219,7 +1219,7 @@ const data = [
     ],
     [],
     'choice',
-    'Avançado · Desafio 03',
+    'Cadê o 045 na lista?',
     [],
   ],
   [
@@ -1233,7 +1233,7 @@ const data = [
     [],
     [],
     'numeric',
-    'Avançado · Desafio 04',
+    'Senha pode começar com zero',
     [],
   ],
   [
@@ -1247,7 +1247,7 @@ const data = [
     [],
     [],
     'numeric',
-    'Avançado · Desafio 05',
+    'Duas figurinhas e tudo empata',
     [],
   ],
   [
@@ -1261,7 +1261,7 @@ const data = [
     [],
     [],
     'numeric',
-    'Avançado · Desafio 06',
+    'Três bolinhas mudam de caixa',
     [],
   ],
   [
@@ -1279,7 +1279,7 @@ const data = [
     ],
     [],
     'choice',
-    'Avançado · Desafio 07',
+    'O empate das conchas',
     [],
   ],
   [
@@ -1293,7 +1293,7 @@ const data = [
     [],
     [],
     'numeric',
-    'Avançado · Desafio 08',
+    'Cinco cartas trocam de pilha',
     [],
   ],
   [
@@ -1307,7 +1307,7 @@ const data = [
     ['A 29ª', 'A 30ª', 'A 31ª', 'A 33ª'],
     [],
     'choice',
-    'Avançado · Desafio 09',
+    'Quando a estrela volta?',
     [],
   ],
   [
@@ -1321,7 +1321,7 @@ const data = [
     [],
     [],
     'numeric',
-    'Avançado · Desafio 10',
+    'À espera do próximo círculo',
     [],
   ],
   [
@@ -1335,7 +1335,7 @@ const data = [
     [],
     [],
     'numeric',
-    'Avançado · Desafio 11',
+    'Duas luzes piscando juntas',
     [],
   ],
   [
@@ -1346,7 +1346,7 @@ const data = [
     [],
     [],
     'numeric',
-    'Avançado · Desafio 12',
+    'Quem escapa da tabuada do quatro?',
     [],
   ],
   [
@@ -1360,7 +1360,7 @@ const data = [
     [],
     [],
     'numeric',
-    'Avançado · Desafio 13',
+    'A quinta que também é sétima',
     [],
   ],
   [
@@ -1374,7 +1374,7 @@ const data = [
     [],
     [],
     'numeric',
-    'Avançado · Desafio 14',
+    'Quatro toques do sino',
     [],
   ],
   [
@@ -1388,7 +1388,7 @@ const data = [
     [],
     [],
     'numeric',
-    'Avançado · Desafio 15',
+    'Cinco piscadas em 12 segundos',
     [],
   ],
   [
@@ -1402,7 +1402,7 @@ const data = [
     [],
     [],
     'numeric',
-    'Avançado · Desafio 16',
+    'À espera do sexto toque',
     [],
   ],
   [
@@ -1416,7 +1416,7 @@ const data = [
     [],
     [],
     'numeric',
-    'Avançado · Desafio 17',
+    'Meio minuto de sino',
     [],
   ],
   [
@@ -1434,7 +1434,7 @@ const data = [
     ],
     [],
     'choice',
-    'Avançado · Desafio 18',
+    'Uma mesa, duas medidas',
     [],
   ],
   [
@@ -1448,7 +1448,7 @@ const data = [
     [],
     [],
     'numeric',
-    'Avançado · Desafio 19',
+    'Primeiro metade, depois um terço',
     [],
   ],
   [
@@ -1462,7 +1462,7 @@ const data = [
     ['Dedé', 'Debinha', 'Ninguém. Os dois ficam com a mesma quantidade'],
     [],
     'choice',
-    'Avançado · Desafio 20',
+    'Mesmas frações, ordem trocada',
     [],
   ],
   [
@@ -1473,7 +1473,7 @@ const data = [
     ['A metade', 'Um terço', 'Um sexto'],
     [],
     'choice',
-    'Avançado · Desafio 21',
+    'Que parte das 48 sobrou?',
     [],
   ],
   [
@@ -1487,7 +1487,7 @@ const data = [
     [],
     [],
     'numeric',
-    'Avançado · Desafio 22',
+    'Restaram vinte peças',
     [],
   ],
   [
@@ -1501,7 +1501,7 @@ const data = [
     [],
     [],
     'numeric',
-    'Avançado · Desafio 23',
+    'Apaga dois, escreve a soma',
     [],
   ],
   [
@@ -1519,7 +1519,7 @@ const data = [
     ],
     [],
     'choice',
-    'Avançado · Desafio 24',
+    'Dobrou o lado, dobrou a área?',
     [],
   ],
   [
@@ -1530,7 +1530,7 @@ const data = [
     ['A fila', 'O quadrado de 2 por 2', 'Os dois têm o mesmo contorno'],
     [],
     'choice',
-    'Avançado · Desafio 25',
+    'Fila ou quadrado?',
     [],
   ],
   [
@@ -1544,7 +1544,7 @@ const data = [
     [],
     [],
     'numeric',
-    'Avançado · Desafio 26',
+    'A foto que cresceu sem esticar',
     [],
   ],
   [
@@ -1558,7 +1558,7 @@ const data = [
     ['1 por 7', '2 por 6', '3 por 5', '4 por 4'],
     [],
     'choice',
-    'Avançado · Desafio 27',
+    'Dezesseis metros de cerca',
     [],
   ],
   [
@@ -1569,7 +1569,7 @@ const data = [
     [],
     [],
     'numeric',
-    'Avançado · Desafio 28',
+    'Dez quadradinhos em fila',
     [],
   ],
   [
@@ -1583,7 +1583,7 @@ const data = [
     ['8', '7', '10', '12'],
     [],
     'choice',
-    'Avançado · Desafio 29',
+    'Todo par é múltiplo de quatro?',
     [],
   ],
   [
@@ -1597,7 +1597,7 @@ const data = [
     [],
     [],
     'numeric',
-    'Avançado · Desafio 30',
+    'Torres de frente e de lado',
     [],
   ],
   [
@@ -1615,7 +1615,7 @@ const data = [
     ],
     [],
     'choice',
-    'Avançado · Desafio 31',
+    'Girar e espelhar ou o contrário?',
     [],
   ],
   [
@@ -1629,7 +1629,7 @@ const data = [
     [],
     [],
     'numeric',
-    'Avançado · Desafio 32',
+    'Nem bola, nem natação',
     [],
   ],
   [
@@ -1643,7 +1643,7 @@ const data = [
     [],
     [],
     'numeric',
-    'Avançado · Desafio 33',
+    'Quem desenha e não canta',
     [],
   ],
   [
@@ -1657,7 +1657,7 @@ const data = [
     [],
     [],
     'numeric',
-    'Avançado · Desafio 34',
+    'Xadrez ou damas, só um',
     [],
   ],
   [
@@ -1671,7 +1671,7 @@ const data = [
     [],
     [],
     'numeric',
-    'Avançado · Desafio 35',
+    'Gato e cachorro na mesma casa',
     [],
   ],
   [
@@ -1685,7 +1685,7 @@ const data = [
     [],
     [],
     'numeric',
-    'Avançado · Desafio 36',
+    'AB e BA não são iguais',
     [],
   ],
   [
@@ -1699,7 +1699,7 @@ const data = [
     [],
     [],
     'numeric',
-    'Avançado · Desafio 37',
+    'Cinco amigos, quantas duplas?',
     [],
   ],
   [
@@ -1710,7 +1710,7 @@ const data = [
     ['1 em 4', '1 em 12', '2 em 4', '1 em 6'],
     [],
     'choice',
-    'Avançado · Desafio 38',
+    'Será que sai a dupla AB?',
     [],
   ],
   [
@@ -1724,7 +1724,7 @@ const data = [
     [],
     [],
     'numeric',
-    'Avançado · Desafio 39',
+    'Sete times, todos contra todos',
     [],
   ],
   [
@@ -1738,7 +1738,7 @@ const data = [
     [],
     [],
     'numeric',
-    'Avançado · Desafio 40',
+    'Quais passam pelo ponto rosa?',
     [],
   ],
   [
@@ -1752,7 +1752,7 @@ const data = [
     [],
     [],
     'numeric',
-    'Avançado · Desafio 41',
+    'Caminhos que fogem do rosa',
     [],
   ],
   [
@@ -1766,7 +1766,7 @@ const data = [
     [],
     [],
     'numeric',
-    'Avançado · Desafio 42',
+    'Quatro começos, dois finais',
     [],
   ],
   [
@@ -1786,7 +1786,7 @@ const data = [
     ],
     [],
     'choice',
-    'Avançado · Desafio 43',
+    'A frase falsa dos cartões',
     [],
   ],
   [
@@ -1800,7 +1800,7 @@ const data = [
     [],
     [],
     'numeric',
-    'Avançado · Desafio 44',
+    'Três dias com as mesmas páginas',
     [],
   ],
   [
@@ -1811,7 +1811,7 @@ const data = [
     [],
     [],
     'numeric',
-    'Avançado · Desafio 45',
+    'A média de gols de Dedé',
     [],
   ],
   [
@@ -1829,7 +1829,7 @@ const data = [
     ],
     [],
     'choice',
-    'Avançado · Desafio 46',
+    'Um dia sem ler nada',
     [],
   ],
   [
@@ -1843,7 +1843,7 @@ const data = [
     [],
     [],
     'numeric',
-    'Avançado · Desafio 47',
+    'Páginas que faltam para a média',
     [],
   ],
   [
@@ -1861,7 +1861,7 @@ const data = [
     ],
     [],
     'choice',
-    'Avançado · Desafio 48',
+    'Saquinhos de seis, resto seis?',
     [],
   ],
   [
@@ -1875,7 +1875,7 @@ const data = [
     [],
     [],
     'numeric',
-    'Avançado · Desafio 49',
+    'Pistas sobre as figurinhas de Dedé',
     [],
   ],
   [
@@ -1889,7 +1889,7 @@ const data = [
     [],
     [],
     'numeric',
-    'Avançado · Desafio 50',
+    'Adesivos aos milhares',
     [],
   ],
   [
@@ -1903,7 +1903,7 @@ const data = [
     ['R$ 2,00', 'R$ 4,00', 'R$ 2,20', 'R$ 2,50'],
     [],
     'choice',
-    'Avançado · Desafio 51',
+    'Dez reais para quatro amigos',
     [],
   ],
   [
@@ -1918,7 +1918,7 @@ const data = [
     ],
     [],
     'choice',
-    'Avançado · Desafio 52',
+    'A centena trocada em dezenas',
     [],
   ],
   [
@@ -1932,7 +1932,7 @@ const data = [
     ['R$ 3,25', 'R$ 3,65', 'R$ 2,90', 'R$ 12,00'],
     [],
     'choice',
-    'Avançado · Desafio 53',
+    'Um punhado de moedas misturadas',
     [],
   ],
   [
@@ -1946,7 +1946,7 @@ const data = [
     [],
     [],
     'numeric',
-    'Avançado · Desafio 54',
+    'Dois passageiros de sobra',
     [],
   ],
   [
@@ -1960,7 +1960,7 @@ const data = [
     [],
     [],
     'numeric',
-    'Avançado · Desafio 55',
+    'Clipe grande, clipe pequeno',
     [],
   ],
   [
@@ -1974,7 +1974,7 @@ const data = [
     [],
     [],
     'numeric',
-    'Avançado · Desafio 56',
+    'A viagem que virou o mês',
     [],
   ],
   [
@@ -1993,7 +1993,7 @@ const data = [
     ],
     [],
     'choice',
-    'Avançado · Desafio 57',
+    'Como ter certeza do menor?',
     [],
   ],
   [
@@ -2007,7 +2007,7 @@ const data = [
     ['Só Debinha', 'Só Dedé', 'Os dois'],
     [],
     'choice',
-    'Avançado · Desafio 58',
+    'Debinha, Dedé e o quadrado',
     [],
   ],
   [
@@ -2021,7 +2021,7 @@ const data = [
     [],
     [],
     'numeric',
-    'Avançado · Desafio 59',
+    'Seis peças na mesma caixa',
     [],
   ],
   [
@@ -2035,7 +2035,7 @@ const data = [
     [],
     [],
     'numeric',
-    'Avançado · Desafio 60',
+    'Uma trinca, três caixas',
     [],
   ],
   [
@@ -2053,7 +2053,7 @@ const data = [
     ],
     [],
     'choice',
-    'Avançado · Desafio 61',
+    'Por que 12 cartas não bastam?',
     [],
   ],
   [
@@ -2067,7 +2067,7 @@ const data = [
     [],
     [],
     'numeric',
-    'Avançado · Desafio 62',
+    'Cinco caixas e uma certeza',
     [],
   ],
   [

@@ -3,7 +3,7 @@ S=os.path.dirname(os.path.abspath(__file__)); f=sys.argv[1]; e=[]
 item={}
 for p in sorted(glob.glob(f'{S}/{f}-[0-9].jsonl')):
     for l in open(p,encoding='utf8'): x=json.loads(l); item[x['k']]=x
-N=json.load(open(f'{S}/{f}-nomes.json',encoding='utf8')); tem={t.lower() for t in json.load(open(f'{S}/{f}-ja-existem.json',encoding='utf8'))}
+N=json.load(open(f'{S}/../../../../matematica-olimpica/producao/nomes/{f}.json',encoding='utf8')); tem={t.lower() for t in json.load(open(f'{S}/{f}-ja-existem.json',encoding='utf8'))}
 n=lambda s:re.sub(r'[^a-z0-9 ]','',unicodedata.normalize('NFD',s.lower()).encode('ascii','ignore').decode()).strip()
 for k in item: 
     if k not in N: e.append('falta '+k)

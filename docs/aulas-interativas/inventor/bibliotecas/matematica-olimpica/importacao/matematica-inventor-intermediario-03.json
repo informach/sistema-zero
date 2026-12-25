@@ -5475,8 +5475,8 @@
       "key": "mo.inventor.fracoes.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 01",
-        "description": "Resolver, conferir e explicar uma relação de frações.",
+        "title": "Metade e depois um terço",
+        "description": "Frações: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5637,7 +5637,7 @@
       "key": "mo.inventor.fracoes.intermediate.2",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 02",
+        "title": "Dez peças no fim",
         "description": "Resolver, conferir e explicar: etapas de trás para a frente.",
         "objectives": [
           {
@@ -5811,7 +5811,7 @@
       "key": "mo.inventor.fracoes.intermediate.3",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 03",
+        "title": "Que fração do bloco ficou?",
         "description": "Resolver, conferir e explicar: fração que sobra do todo.",
         "objectives": [
           {
@@ -5985,7 +5985,7 @@
       "key": "mo.inventor.fracoes.intermediate.4",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 04",
+        "title": "O dinheiro de Júlio",
         "description": "Resolver, conferir e explicar: duas frações seguidas, de trás para a frente.",
         "objectives": [
           {
@@ -6159,8 +6159,8 @@
       "key": "mo.inventor.porcentagem.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 05",
-        "description": "Resolver, conferir e explicar uma relação de porcentagem.",
+        "title": "Mais 20%, menos 25%",
+        "description": "Porcentagem: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -6333,7 +6333,7 @@
       "key": "mo.inventor.porcentagem.intermediate.2",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 06",
+        "title": "Quanto era antes das mudanças?",
         "description": "Resolver, conferir e explicar: duas mudanças de trás para a frente.",
         "objectives": [
           {
@@ -6507,7 +6507,7 @@
       "key": "mo.inventor.porcentagem.intermediate.3",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 07",
+        "title": "O preço que não voltou igual",
         "description": "Resolver, conferir e explicar: mudanças que parecem se cancelar.",
         "objectives": [
           {
@@ -6681,7 +6681,7 @@
       "key": "mo.inventor.porcentagem.intermediate.4",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 08",
+        "title": "Dois descontos num só",
         "description": "Resolver, conferir e explicar: dois descontos num só.",
         "objectives": [
           {
@@ -6855,8 +6855,8 @@
       "key": "mo.inventor.proporcao.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 09",
-        "description": "Resolver, conferir e explicar uma relação de proporção.",
+        "title": "Três centímetros de mapa",
+        "description": "Proporção: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -7025,7 +7025,7 @@
       "key": "mo.inventor.proporcao.intermediate.2",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 10",
+        "title": "Duas casas no mapa",
         "description": "Resolver, conferir e explicar: da distância real para o mapa.",
         "objectives": [
           {
@@ -7199,7 +7199,7 @@
       "key": "mo.inventor.proporcao.intermediate.3",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 11",
+        "title": "Mais quatro cães para alimentar",
         "description": "Resolver, conferir e explicar: proporção inversa.",
         "objectives": [
           {
@@ -7373,7 +7373,7 @@
       "key": "mo.inventor.proporcao.intermediate.4",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 12",
+        "title": "Vinte litros de tinta laranja",
         "description": "Resolver, conferir e explicar: repartir em partes desiguais.",
         "objectives": [
           {
@@ -7547,7 +7547,7 @@
       "key": "mo.inventor.perimetro.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 13",
+        "title": "Cerca para um terreno quadrado",
         "description": "Resolver, conferir e explicar: da área para o lado, a raiz quadrada.",
         "objectives": [
           {
@@ -7721,7 +7721,7 @@
       "key": "mo.inventor.perimetro.intermediate.2",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 14",
+        "title": "Retângulo vira quadrado",
         "description": "Resolver, conferir e explicar: mesma área, outra forma.",
         "objectives": [
           {
@@ -7895,7 +7895,7 @@
       "key": "mo.inventor.perimetro.intermediate.3",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 15",
+        "title": "Dois quadrados colados",
         "description": "Resolver, conferir e explicar: contorno de trás para a frente.",
         "objectives": [
           {
@@ -8069,7 +8069,7 @@
       "key": "mo.inventor.perimetro.intermediate.4",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 16",
+        "title": "Três metros mais comprido",
         "description": "Resolver, conferir e explicar: do contorno para a área.",
         "objectives": [
           {
@@ -8243,8 +8243,8 @@
       "key": "mo.inventor.area.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 17",
-        "description": "Resolver, conferir e explicar uma relação de área.",
+        "title": "Falta um pedaço da placa",
+        "description": "Área: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -8417,7 +8417,7 @@
       "key": "mo.inventor.area.intermediate.2",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 18",
+        "title": "Um corte no lado de cima",
         "description": "Resolver, conferir e explicar: contorno com corte no meio.",
         "objectives": [
           {
@@ -8591,7 +8591,7 @@
       "key": "mo.inventor.area.intermediate.3",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 19",
+        "title": "A borda do quadro",
         "description": "Resolver, conferir e explicar: área de uma borda.",
         "objectives": [
           {

@@ -21,8 +21,8 @@
       "key": "mo.visionario.combinatoria.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 50",
-        "description": "Resolver, conferir e explicar um problema de contagem.",
+        "title": "Com quem Helena faz dupla?",
+        "description": "Combinatória: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -151,7 +151,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Combinatoria",
+              "topic": "Combinatória",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -187,8 +187,8 @@
       "key": "mo.visionario.combinatoria.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 51",
-        "description": "Resolver, conferir e explicar um problema de contagem.",
+        "title": "Oito times, turno e returno",
+        "description": "Combinatória: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -321,7 +321,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Combinatoria",
+              "topic": "Combinatória",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -357,8 +357,8 @@
       "key": "mo.visionario.combinatoria.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 52",
-        "description": "Resolver, conferir e explicar um problema de contagem.",
+        "title": "36 apertos de mão na festa",
+        "description": "Combinatória: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -491,7 +491,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Combinatoria",
+              "topic": "Combinatória",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -527,8 +527,8 @@
       "key": "mo.visionario.probabilidade.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 53",
-        "description": "Resolver, conferir e explicar um problema de probabilidade.",
+        "title": "Três A contra cinco B",
+        "description": "Probabilidade: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -690,8 +690,8 @@
       "key": "mo.visionario.probabilidade.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 54",
-        "description": "Resolver, conferir e explicar um problema de probabilidade.",
+        "title": "Mais que quatro no dado",
+        "description": "Probabilidade: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -868,8 +868,8 @@
       "key": "mo.visionario.probabilidade.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 55",
-        "description": "Resolver, conferir e explicar um problema de probabilidade.",
+        "title": "Saiu par, e passou de 3?",
+        "description": "Probabilidade: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1046,8 +1046,8 @@
       "key": "mo.visionario.probabilidade.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 56",
-        "description": "Resolver, conferir e explicar um problema de probabilidade.",
+        "title": "Passou de 2, e é par?",
+        "description": "Probabilidade: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1212,8 +1212,8 @@
       "key": "mo.visionario.condicional.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 57",
-        "description": "Resolver, conferir e explicar um problema de probabilidade.",
+        "title": "Deu soma 8, tinha um 6?",
+        "description": "Probabilidade condicional: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1346,7 +1346,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Condicional",
+              "topic": "Probabilidade condicional",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -1382,8 +1382,8 @@
       "key": "mo.visionario.trigonometria.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 58",
-        "description": "Resolver, conferir e explicar uma relação de trigonometria.",
+        "title": "Um seno escondido nos catetos",
+        "description": "Trigonometria: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1548,8 +1548,8 @@
       "key": "mo.visionario.trigonometria.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 59",
-        "description": "Resolver, conferir e explicar um problema de razões no triângulo retângulo.",
+        "title": "Tangente em frente ao maior cateto",
+        "description": "Trigonometria: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1714,8 +1714,8 @@
       "key": "mo.visionario.trigonometria.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 60",
-        "description": "Resolver, conferir e explicar um problema de razões no triângulo retângulo.",
+        "title": "Cosseno com os catetos na mão",
+        "description": "Trigonometria: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1888,8 +1888,8 @@
       "key": "mo.visionario.trigonometria.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 61",
-        "description": "Resolver, conferir e explicar um problema de razões no triângulo retângulo.",
+        "title": "Do seno para a tangente",
+        "description": "Trigonometria: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2066,8 +2066,8 @@
       "key": "mo.visionario.espacial.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 62",
-        "description": "Resolver, conferir e explicar um problema de volumes.",
+        "title": "Quanta água cabe na piscina?",
+        "description": "Figuras espaciais: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2196,7 +2196,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Espacial",
+              "topic": "Figuras espaciais",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -2232,8 +2232,8 @@
       "key": "mo.visionario.espacial.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 63",
-        "description": "Resolver, conferir e explicar um problema de volumes.",
+        "title": "A pilha de cartas que entortou",
+        "description": "Figuras espaciais: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2362,7 +2362,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Espacial",
+              "topic": "Figuras espaciais",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -2398,8 +2398,8 @@
       "key": "mo.visionario.espacial.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 64",
-        "description": "Resolver, conferir e explicar um problema de volumes.",
+        "title": "Caixa com tudo em dobro",
+        "description": "Figuras espaciais: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2528,7 +2528,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Espacial",
+              "topic": "Figuras espaciais",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -2564,8 +2564,8 @@
       "key": "mo.visionario.espacial.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 65",
-        "description": "Resolver, conferir e explicar um problema de volumes.",
+        "title": "A pedra que levanta a água",
+        "description": "Figuras espaciais: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2694,7 +2694,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Espacial",
+              "topic": "Figuras espaciais",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -2730,8 +2730,8 @@
       "key": "mo.visionario.analitica3d.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 66",
-        "description": "Resolver, conferir e explicar uma relação de analitica3d.",
+        "title": "Distância em três direções",
+        "description": "Geometria com coordenadas no espaço: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2868,7 +2868,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Analitica3d",
+              "topic": "Geometria com coordenadas no espaço",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -2904,8 +2904,8 @@
       "key": "mo.visionario.funcional.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 67",
-        "description": "Resolver, conferir e explicar um problema de funções.",
+        "title": "Um −3 ao quadrado, menos um",
+        "description": "Funções e equações funcionais: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3035,7 +3035,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Funcional",
+              "topic": "Funções e equações funcionais",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -3071,8 +3071,8 @@
       "key": "mo.visionario.funcional.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 68",
-        "description": "Resolver, conferir e explicar um problema de função em partes.",
+        "title": "Imposto só sobre o que passa",
+        "description": "Funções e equações funcionais: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3201,7 +3201,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Funcional",
+              "topic": "Funções e equações funcionais",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -3237,8 +3237,8 @@
       "key": "mo.visionario.funcional.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 69",
-        "description": "Resolver, conferir e explicar um problema de funções.",
+        "title": "Triplicar um número negativo",
+        "description": "Funções e equações funcionais: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3364,7 +3364,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Funcional",
+              "topic": "Funções e equações funcionais",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -3400,8 +3400,8 @@
       "key": "mo.visionario.funcional.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 70",
-        "description": "Resolver, conferir e explicar um problema de função em partes.",
+        "title": "Água mais cara depois do limite",
+        "description": "Funções e equações funcionais: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3530,7 +3530,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Funcional",
+              "topic": "Funções e equações funcionais",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -3566,8 +3566,8 @@
       "key": "mo.visionario.invariante.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 71",
-        "description": "Resolver, conferir e explicar uma relação de invariante.",
+        "title": "Par vira ímpar tirando duas?",
+        "description": "O que nunca muda: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3685,7 +3685,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Invariante",
+              "topic": "O que nunca muda",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -3721,8 +3721,8 @@
       "key": "mo.visionario.logica.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 72",
-        "description": "Resolver, conferir e explicar uma relação de logica.",
+        "title": "Um cartão triangular na mão",
+        "description": "Lógica: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3840,7 +3840,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Logica",
+              "topic": "Lógica",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -3876,8 +3876,8 @@
       "key": "mo.visionario.dados.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 73",
-        "description": "Resolver, conferir e explicar um problema de estatística.",
+        "title": "24 votos entre 40 pessoas",
+        "description": "Tabelas e gráficos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4006,7 +4006,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Dados",
+              "topic": "Tabelas e gráficos",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -4042,8 +4042,8 @@
       "key": "mo.visionario.dados.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 74",
-        "description": "Resolver, conferir e explicar um problema de estatística.",
+        "title": "A fatia de quem tem 60%",
+        "description": "Tabelas e gráficos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4172,7 +4172,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Dados",
+              "topic": "Tabelas e gráficos",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -4208,8 +4208,8 @@
       "key": "mo.visionario.dados.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 75",
-        "description": "Resolver, conferir e explicar um problema de estatística.",
+        "title": "Cinco notas, uma média",
+        "description": "Tabelas e gráficos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4338,7 +4338,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Dados",
+              "topic": "Tabelas e gráficos",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -4374,8 +4374,8 @@
       "key": "mo.visionario.dados.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 76",
-        "description": "Resolver, conferir e explicar um problema de estatística.",
+        "title": "Cinco notas, quem fica no meio?",
+        "description": "Tabelas e gráficos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4504,7 +4504,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Dados",
+              "topic": "Tabelas e gráficos",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -4540,8 +4540,8 @@
       "key": "mo.visionario.sistemas.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 77",
-        "description": "Resolver, conferir e explicar uma relação de sistemas.",
+        "title": "Soma nove, diferença três",
+        "description": "Sistemas de equações: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4674,7 +4674,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Sistemas",
+              "topic": "Sistemas de equações",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -4710,8 +4710,8 @@
       "key": "mo.visionario.sistemas.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 78",
-        "description": "Resolver, conferir e explicar um problema de sistemas.",
+        "title": "Carros e motos pelas rodas",
+        "description": "Sistemas de equações: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4840,7 +4840,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Sistemas",
+              "topic": "Sistemas de equações",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -4876,8 +4876,8 @@
       "key": "mo.visionario.sistemas.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 79",
-        "description": "Resolver, conferir e explicar um problema de sistemas.",
+        "title": "Um é o quádruplo do outro",
+        "description": "Sistemas de equações: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5006,7 +5006,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Sistemas",
+              "topic": "Sistemas de equações",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -5042,8 +5042,8 @@
       "key": "mo.visionario.sistemas.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 80",
-        "description": "Resolver, conferir e explicar um problema de sistemas.",
+        "title": "Duas pistas para o x",
+        "description": "Sistemas de equações: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5172,7 +5172,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Sistemas",
+              "topic": "Sistemas de equações",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -5208,8 +5208,8 @@
       "key": "mo.visionario.algoritmos.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 81",
-        "description": "Resolver, conferir e explicar uma relação de algoritmos.",
+        "title": "Entra 5 na máquina",
+        "description": "Passos e máquinas de calcular: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5342,7 +5342,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Algoritmos",
+              "topic": "Passos e máquinas de calcular",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -5378,8 +5378,8 @@
       "key": "mo.visionario.algoritmos.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 82",
-        "description": "Resolver, conferir e explicar um problema de funções.",
+        "title": "Saiu 17, o que entrou?",
+        "description": "Passos e máquinas de calcular: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5508,7 +5508,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Algoritmos",
+              "topic": "Passos e máquinas de calcular",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -5544,8 +5544,8 @@
       "key": "mo.visionario.algoritmos.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 83",
-        "description": "Resolver, conferir e explicar um problema de funções.",
+        "title": "Entra e sai igual",
+        "description": "Passos e máquinas de calcular: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5674,7 +5674,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Algoritmos",
+              "topic": "Passos e máquinas de calcular",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -5710,8 +5710,8 @@
       "key": "mo.visionario.algoritmos.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 84",
-        "description": "Resolver, conferir e explicar um problema de funções.",
+        "title": "Duas máquinas, ordem trocada",
+        "description": "Passos e máquinas de calcular: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5840,7 +5840,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Algoritmos",
+              "topic": "Passos e máquinas de calcular",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"

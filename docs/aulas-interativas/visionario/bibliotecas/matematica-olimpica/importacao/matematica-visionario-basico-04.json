@@ -21,8 +21,8 @@
       "key": "mo.visionario.repeticao-combinatoria.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 85",
-        "description": "Resolver, conferir e explicar um problema de contagem.",
+        "title": "Embaralhar A, A, B e C",
+        "description": "Combinações com repetição: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -151,7 +151,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Repeticao combinatoria",
+              "topic": "Combinações com repetição",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -187,8 +187,8 @@
       "key": "mo.visionario.radicais.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 86",
-        "description": "Resolver, conferir e explicar um problema de potências e raízes.",
+        "title": "Terreno quadrado, lado sumido",
+        "description": "Radicais: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -353,8 +353,8 @@
       "key": "mo.visionario.radicais.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 87",
-        "description": "Resolver, conferir e explicar um problema de potências e raízes.",
+        "title": "√72 em versão enxuta",
+        "description": "Radicais: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -519,8 +519,8 @@
       "key": "mo.visionario.radicais.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 88",
-        "description": "Resolver, conferir e explicar um problema de potências e raízes.",
+        "title": "Do volume à aresta do cubo",
+        "description": "Radicais: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -685,8 +685,8 @@
       "key": "mo.visionario.radicais.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 89",
-        "description": "Resolver, conferir e explicar um problema de potências e raízes.",
+        "title": "Uma raiz ou duas separadas?",
+        "description": "Radicais: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -848,8 +848,8 @@
       "key": "mo.visionario.decimal.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 90",
-        "description": "Resolver, conferir e explicar um problema de códigos e contagem.",
+        "title": "Código com um 7 no meio",
+        "description": "Algarismos e ordens do número: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -978,7 +978,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Decimal",
+              "topic": "Algarismos e ordens do número",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -1014,8 +1014,8 @@
       "key": "mo.visionario.decimal.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 91",
-        "description": "Resolver, conferir e explicar um problema de notação científica.",
+        "title": "Uma cidade em notação científica",
+        "description": "Algarismos e ordens do número: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1144,7 +1144,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Decimal",
+              "topic": "Algarismos e ordens do número",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -1180,8 +1180,8 @@
       "key": "mo.visionario.decimal.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 92",
-        "description": "Resolver, conferir e explicar um problema de códigos e contagem.",
+        "title": "Acima de 500 e tudo par",
+        "description": "Algarismos e ordens do número: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1310,7 +1310,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Decimal",
+              "topic": "Algarismos e ordens do número",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -1346,8 +1346,8 @@
       "key": "mo.visionario.decimal.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 93",
-        "description": "Resolver, conferir e explicar um problema de códigos e contagem.",
+        "title": "Senha que não começa com zero",
+        "description": "Algarismos e ordens do número: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1476,7 +1476,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Decimal",
+              "topic": "Algarismos e ordens do número",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -1512,8 +1512,8 @@
       "key": "mo.visionario.igualdade.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 94",
-        "description": "Resolver, conferir e explicar um problema de números negativos.",
+        "title": "Do vermelho aos 120 reais",
+        "description": "Igualdades e balanças: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1642,7 +1642,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Igualdade",
+              "topic": "Igualdades e balanças",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -1678,8 +1678,8 @@
       "key": "mo.visionario.igualdade.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 95",
-        "description": "Resolver, conferir e explicar um problema de equação.",
+        "title": "Dois quadrados vazios iguais",
+        "description": "Igualdades e balanças: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1808,7 +1808,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Igualdade",
+              "topic": "Igualdades e balanças",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -1844,8 +1844,8 @@
       "key": "mo.visionario.igualdade.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 96",
-        "description": "Resolver, conferir e explicar um problema de equação.",
+        "title": "Caixas na balança equilibrada",
+        "description": "Igualdades e balanças: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1974,7 +1974,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Igualdade",
+              "topic": "Igualdades e balanças",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -2010,8 +2010,8 @@
       "key": "mo.visionario.igualdade.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 97",
-        "description": "Resolver, conferir e explicar um problema de sistemas.",
+        "title": "Triângulo e quadrado viram números",
+        "description": "Igualdades e balanças: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2140,7 +2140,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Igualdade",
+              "topic": "Igualdades e balanças",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -2176,8 +2176,8 @@
       "key": "mo.visionario.fila.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 98",
-        "description": "Resolver, conferir e explicar um problema de posição em fila.",
+        "title": "Helena vista dos dois lados",
+        "description": "Filas e posições: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2306,7 +2306,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Fila",
+              "topic": "Filas e posições",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -2342,8 +2342,8 @@
       "key": "mo.visionario.fila.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 99",
-        "description": "Resolver, conferir e explicar um problema de posição em fila.",
+        "title": "Júlio contado de trás",
+        "description": "Filas e posições: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2472,7 +2472,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Fila",
+              "topic": "Filas e posições",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -2508,8 +2508,8 @@
       "key": "mo.visionario.fila.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 100",
-        "description": "Resolver, conferir e explicar um problema de posição em fila.",
+        "title": "Sete pessoas entre Dedé e Debinha",
+        "description": "Filas e posições: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2638,7 +2638,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Fila",
+              "topic": "Filas e posições",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -2674,8 +2674,8 @@
       "key": "mo.visionario.fila.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 101",
-        "description": "Resolver, conferir e explicar um problema de códigos e contagem.",
+        "title": "Numerar um livro de 120 páginas",
+        "description": "Filas e posições: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2804,7 +2804,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Fila",
+              "topic": "Filas e posições",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -2840,8 +2840,8 @@
       "key": "mo.visionario.fracoes.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 102",
-        "description": "Resolver, conferir e explicar um problema de frações.",
+        "title": "Três oitavos vão a pé",
+        "description": "Frações: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2970,7 +2970,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Fracoes",
+              "topic": "Frações",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -3006,8 +3006,8 @@
       "key": "mo.visionario.fracoes.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 103",
-        "description": "Resolver, conferir e explicar um problema de frações.",
+        "title": "35 litros a mais no tanque",
+        "description": "Frações: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3140,7 +3140,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Fracoes",
+              "topic": "Frações",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -3176,8 +3176,8 @@
       "key": "mo.visionario.fracoes.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 104",
-        "description": "Resolver, conferir e explicar um problema de trabalho em conjunto.",
+        "title": "Duas torneiras abertas juntas",
+        "description": "Frações: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3310,7 +3310,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Fracoes",
+              "topic": "Frações",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -3346,8 +3346,8 @@
       "key": "mo.visionario.fracoes.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 105",
-        "description": "Resolver, conferir e explicar um problema de misturas.",
+        "title": "Suco fraco pede mais polpa",
+        "description": "Frações: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3480,7 +3480,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Fracoes",
+              "topic": "Frações",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -3516,8 +3516,8 @@
       "key": "mo.visionario.ciclo.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 106",
-        "description": "Resolver, conferir e explicar uma relação de ciclo.",
+        "title": "Quarta parada, de três em três",
+        "description": "Sequências e padrões: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3646,7 +3646,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Ciclo",
+              "topic": "Sequências e padrões",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -3682,8 +3682,8 @@
       "key": "mo.visionario.ciclo.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 107",
-        "description": "Resolver, conferir e explicar um problema de sequências.",
+        "title": "Dez quadrados de palito",
+        "description": "Sequências e padrões: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3812,7 +3812,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Ciclo",
+              "topic": "Sequências e padrões",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -3848,8 +3848,8 @@
       "key": "mo.visionario.ciclo.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 108",
-        "description": "Resolver, conferir e explicar um problema de sequências.",
+        "title": "61 palitos viram quantos quadrados?",
+        "description": "Sequências e padrões: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3978,7 +3978,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Ciclo",
+              "topic": "Sequências e padrões",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -4014,8 +4014,8 @@
       "key": "mo.visionario.ciclo.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 109",
-        "description": "Resolver, conferir e explicar um problema de sequências.",
+        "title": "O oitavo triângulo de bolinhas",
+        "description": "Sequências e padrões: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4144,7 +4144,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Ciclo",
+              "topic": "Sequências e padrões",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -4180,8 +4180,8 @@
       "key": "mo.visionario.proporcao.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 110",
-        "description": "Resolver, conferir e explicar uma relação de proporcao.",
+        "title": "Duas claras para três escuras",
+        "description": "Proporção: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4318,7 +4318,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Proporcao",
+              "topic": "Proporção",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -4354,8 +4354,8 @@
       "key": "mo.visionario.proporcao.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 111",
-        "description": "Resolver, conferir e explicar um problema de razão e escala.",
+        "title": "Quantas claras entre quarenta?",
+        "description": "Proporção: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4484,7 +4484,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Proporcao",
+              "topic": "Proporção",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -4520,8 +4520,8 @@
       "key": "mo.visionario.proporcao.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 112",
-        "description": "Resolver, conferir e explicar um problema de razão e escala.",
+        "title": "Mais torneiras, menos horas",
+        "description": "Proporção: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4654,7 +4654,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Proporcao",
+              "topic": "Proporção",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -4690,8 +4690,8 @@
       "key": "mo.visionario.proporcao.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 113",
-        "description": "Resolver, conferir e explicar um problema de razão e escala.",
+        "title": "7 cm no mapa, quantos quilômetros?",
+        "description": "Proporção: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4824,7 +4824,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Proporcao",
+              "topic": "Proporção",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -4860,8 +4860,8 @@
       "key": "mo.visionario.mdc.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 114",
-        "description": "Resolver, conferir e explicar uma relação de mdc.",
+        "title": "Um divisor que serve aos dois",
+        "description": "Divisores e múltiplos em comum: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4994,7 +4994,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Mdc",
+              "topic": "Divisores e múltiplos em comum",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -5030,8 +5030,8 @@
       "key": "mo.visionario.mdc.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 115",
-        "description": "Resolver, conferir e explicar um problema de divisores e múltiplos.",
+        "title": "A maior placa sem cortar nada",
+        "description": "Divisores e múltiplos em comum: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5164,7 +5164,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Mdc",
+              "topic": "Divisores e múltiplos em comum",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -5200,8 +5200,8 @@
       "key": "mo.visionario.mdc.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 116",
-        "description": "Resolver, conferir e explicar um problema de divisores e múltiplos.",
+        "title": "Quantas placas cobrem o piso?",
+        "description": "Divisores e múltiplos em comum: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5330,7 +5330,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Mdc",
+              "topic": "Divisores e múltiplos em comum",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -5366,8 +5366,8 @@
       "key": "mo.visionario.mdc.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 117",
-        "description": "Resolver, conferir e explicar um problema de divisores e múltiplos.",
+        "title": "Achar o mmc pelo mdc",
+        "description": "Divisores e múltiplos em comum: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5496,7 +5496,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Mdc",
+              "topic": "Divisores e múltiplos em comum",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -5532,8 +5532,8 @@
       "key": "mo.visionario.contagem.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 118",
-        "description": "Resolver, conferir e explicar um problema de contagem.",
+        "title": "Entrada, prato e sobremesa",
+        "description": "Contagem: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5698,8 +5698,8 @@
       "key": "mo.visionario.contagem.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 119",
-        "description": "Resolver, conferir e explicar um problema de contagem.",
+        "title": "Duas letras e um algarismo",
+        "description": "Contagem: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",

@@ -21,8 +21,8 @@
       "key": "mo.inventor.contagem.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 55",
-        "description": "Resolver, conferir e explicar uma relação de contagem.",
+        "title": "Um par proibido",
+        "description": "Contagem: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -191,7 +191,7 @@
       "key": "mo.inventor.contagem.intermediate.2",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 56",
+        "title": "Quarenta e dois cartões diferentes",
         "description": "Resolver, conferir e explicar: contagem de trás para a frente.",
         "objectives": [
           {
@@ -365,7 +365,7 @@
       "key": "mo.inventor.contagem.intermediate.3",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 57",
+        "title": "A letra que evita o um",
         "description": "Resolver, conferir e explicar: contagem com restrição.",
         "objectives": [
           {
@@ -539,7 +539,7 @@
       "key": "mo.inventor.contagem.intermediate.4",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 58",
+        "title": "Quantos times em 28 jogos?",
         "description": "Resolver, conferir e explicar: pares de trás para a frente.",
         "objectives": [
           {
@@ -713,8 +713,8 @@
       "key": "mo.inventor.caminhos.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 59",
-        "description": "Resolver, conferir e explicar uma relação de caminhos.",
+        "title": "Cinco passos, várias rotas",
+        "description": "Caminhos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -879,7 +879,7 @@
       "key": "mo.inventor.caminhos.intermediate.2",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 60",
+        "title": "Passe antes na padaria",
         "description": "Resolver, conferir e explicar: caminhos com parada.",
         "objectives": [
           {
@@ -1049,7 +1049,7 @@
       "key": "mo.inventor.caminhos.intermediate.3",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 61",
+        "title": "Seis passos e uma esquina fechada",
         "description": "Resolver, conferir e explicar: caminhos com restrição.",
         "objectives": [
           {
@@ -1219,8 +1219,8 @@
       "key": "mo.inventor.probabilidade.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 62",
-        "description": "Resolver, conferir e explicar uma relação de probabilidade.",
+        "title": "Duas azuis sem devolver",
+        "description": "Probabilidade: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1393,7 +1393,7 @@
       "key": "mo.inventor.probabilidade.intermediate.2",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 63",
+        "title": "A ficha volta para a sacola",
         "description": "Resolver, conferir e explicar: chance com devolução.",
         "objectives": [
           {
@@ -1559,7 +1559,7 @@
       "key": "mo.inventor.probabilidade.intermediate.3",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 64",
+        "title": "Uma ficha de cada cor",
         "description": "Resolver, conferir e explicar: chance sem devolução.",
         "objectives": [
           {
@@ -1729,7 +1729,7 @@
       "key": "mo.inventor.probabilidade.intermediate.4",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 65",
+        "title": "Pelo menos um seis",
         "description": "Resolver, conferir e explicar: pelo menos um.",
         "objectives": [
           {
@@ -1903,8 +1903,8 @@
       "key": "mo.inventor.invariante.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 66",
-        "description": "Resolver, conferir e explicar uma relação de invariante.",
+        "title": "Dá para chegar ao doze?",
+        "description": "O que nunca muda: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2022,7 +2022,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Invariante",
+              "topic": "O que nunca muda",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -2058,8 +2058,8 @@
       "key": "mo.inventor.logica.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 67",
-        "description": "Resolver, conferir e explicar uma relação de lógica.",
+        "title": "Listras provam que é triângulo?",
+        "description": "Lógica: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2213,8 +2213,8 @@
       "key": "mo.inventor.dados.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 68",
-        "description": "Resolver, conferir e explicar uma relação de dados.",
+        "title": "Sempre a mesma pontuação",
+        "description": "Tabelas e gráficos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2343,7 +2343,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Dados",
+              "topic": "Tabelas e gráficos",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -2379,8 +2379,8 @@
       "key": "mo.inventor.dados.intermediate.2",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 69",
-        "description": "Resolver, conferir e explicar uma relação de dados.",
+        "title": "A média de quatro partidas",
+        "description": "Tabelas e gráficos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2513,7 +2513,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Dados",
+              "topic": "Tabelas e gráficos",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -2549,8 +2549,8 @@
       "key": "mo.inventor.dados.intermediate.3",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 70",
-        "description": "Resolver, conferir e explicar uma relação de dados.",
+        "title": "Quatro dias de leitura",
+        "description": "Tabelas e gráficos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2687,7 +2687,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Dados",
+              "topic": "Tabelas e gráficos",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -2723,8 +2723,8 @@
       "key": "mo.inventor.dados.intermediate.4",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 71",
-        "description": "Resolver, conferir e explicar uma relação de dados.",
+        "title": "Os pontos da terceira partida",
+        "description": "Tabelas e gráficos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2857,7 +2857,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Dados",
+              "topic": "Tabelas e gráficos",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -2893,8 +2893,8 @@
       "key": "mo.inventor.trocas-posicionais.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 72",
-        "description": "Resolver, conferir e explicar uma relação de trocas posicionais.",
+        "title": "Pedindo emprestado aos zeros",
+        "description": "Contas com trocas: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3035,7 +3035,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Trocas posicionais",
+              "topic": "Contas com trocas",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -3071,7 +3071,7 @@
       "key": "mo.inventor.trocas-posicionais.intermediate.2",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 73",
+        "title": "O número antes da retirada",
         "description": "Resolver, conferir e explicar: operação inversa com números grandes.",
         "objectives": [
           {
@@ -3205,7 +3205,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Trocas posicionais",
+              "topic": "Contas com trocas",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -3241,7 +3241,7 @@
       "key": "mo.inventor.trocas-posicionais.intermediate.3",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 74",
+        "title": "De olho, sem conta exata",
         "description": "Resolver, conferir e explicar: estimar arredondando.",
         "objectives": [
           {
@@ -3377,7 +3377,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Trocas posicionais",
+              "topic": "Contas com trocas",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -3413,7 +3413,7 @@
       "key": "mo.inventor.trocas-posicionais.intermediate.4",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 75",
+        "title": "Dois milhões em algarismos",
         "description": "Resolver, conferir e explicar: ler e escrever números grandes.",
         "objectives": [
           {
@@ -3549,7 +3549,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Trocas posicionais",
+              "topic": "Contas com trocas",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -3585,7 +3585,7 @@
       "key": "mo.inventor.multiplicar-decompor.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 76",
+        "title": "Quatro áreas num retângulo",
         "description": "Resolver, conferir e explicar: multiplicar por partes.",
         "objectives": [
           {
@@ -3759,7 +3759,7 @@
       "key": "mo.inventor.multiplicar-decompor.intermediate.2",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 77",
+        "title": "Das áreas de volta aos lados",
         "description": "Resolver, conferir e explicar: multiplicar por partes, de trás para a frente.",
         "objectives": [
           {
@@ -3933,7 +3933,7 @@
       "key": "mo.inventor.multiplicar-decompor.intermediate.3",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 78",
+        "title": "Vinte e cinco pelo atalho",
         "description": "Resolver, conferir e explicar: cálculo mental.",
         "objectives": [
           {
@@ -4107,7 +4107,7 @@
       "key": "mo.inventor.multiplicar-decompor.intermediate.4",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 79",
+        "title": "Doze quer virar quadrado",
         "description": "Resolver, conferir e explicar: quadrado perfeito.",
         "objectives": [
           {
@@ -4281,7 +4281,7 @@
       "key": "mo.inventor.divisao-euclidiana.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 80",
+        "title": "A sobra de 1123 por sete",
         "description": "Resolver, conferir e explicar: resto com número grande.",
         "objectives": [
           {
@@ -4451,7 +4451,7 @@
       "key": "mo.inventor.divisao-euclidiana.intermediate.2",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 81",
+        "title": "O vizinho divisível por sete",
         "description": "Resolver, conferir e explicar: o múltiplo mais perto.",
         "objectives": [
           {
@@ -4621,7 +4621,7 @@
       "key": "mo.inventor.divisao-euclidiana.intermediate.3",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 82",
+        "title": "O dobro muda o resto?",
         "description": "Resolver, conferir e explicar: conta com restos.",
         "objectives": [
           {
@@ -4791,7 +4791,7 @@
       "key": "mo.inventor.divisao-euclidiana.intermediate.4",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 83",
+        "title": "Mil e noventa pessoas em vans",
         "description": "Resolver, conferir e explicar: arredondar para cima.",
         "objectives": [
           {
@@ -4961,8 +4961,8 @@
       "key": "mo.inventor.poligonos.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 84",
-        "description": "Resolver, conferir e explicar uma relação de polígonos.",
+        "title": "Soma dos ângulos de sete lados",
+        "description": "Polígonos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5135,7 +5135,7 @@
       "key": "mo.inventor.poligonos.intermediate.2",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 85",
+        "title": "Cada ângulo do hexágono",
         "description": "Resolver, conferir e explicar: ângulo do polígono regular.",
         "objectives": [
           {
@@ -5309,7 +5309,7 @@
       "key": "mo.inventor.poligonos.intermediate.3",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 86",
+        "title": "Quantos lados somam 1080 graus?",
         "description": "Resolver, conferir e explicar: do ângulo para os lados.",
         "objectives": [
           {
@@ -5483,7 +5483,7 @@
       "key": "mo.inventor.poligonos.intermediate.4",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 87",
+        "title": "O robô vira quarenta graus",
         "description": "Resolver, conferir e explicar: desenhar um polígono passo a passo.",
         "objectives": [
           {
@@ -5657,7 +5657,7 @@
       "key": "mo.inventor.quadrados-magicos.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 88",
+        "title": "Letras no lugar de algarismos",
         "description": "Resolver, conferir e explicar: conta com algarismos escondidos.",
         "objectives": [
           {
@@ -5831,8 +5831,8 @@
       "key": "mo.inventor.algoritmos.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 89",
-        "description": "Resolver, conferir e explicar uma relação de algoritmos.",
+        "title": "A máquina devolveu treze",
+        "description": "Passos e máquinas de calcular: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5969,7 +5969,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Algoritmos",
+              "topic": "Passos e máquinas de calcular",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"

@@ -22,7 +22,7 @@
       "contentVersion": 1,
       "content": {
         "title": "Avançado · Desafio 32",
-        "description": "Resolver, conferir e explicar uma relação de dados.",
+        "description": "Tabelas e gráficos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -141,7 +141,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "explorador",
-              "topic": "Dados",
+              "topic": "Tabelas e gráficos",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -178,7 +178,7 @@
       "contentVersion": 1,
       "content": {
         "title": "Avançado · Desafio 33",
-        "description": "Resolver, conferir e explicar uma relação de operacoes.",
+        "description": "Operações: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -297,7 +297,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "explorador",
-              "topic": "Operacoes",
+              "topic": "Operações",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -334,7 +334,7 @@
       "contentVersion": 1,
       "content": {
         "title": "Avançado · Desafio 34",
-        "description": "Resolver, conferir e explicar uma relação de operacoes.",
+        "description": "Operações: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -453,7 +453,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "explorador",
-              "topic": "Operacoes",
+              "topic": "Operações",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -490,7 +490,7 @@
       "contentVersion": 1,
       "content": {
         "title": "Avançado · Desafio 35",
-        "description": "Resolver, conferir e explicar uma relação de operacoes.",
+        "description": "Operações: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -609,7 +609,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "explorador",
-              "topic": "Operacoes",
+              "topic": "Operações",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -646,7 +646,7 @@
       "contentVersion": 1,
       "content": {
         "title": "Avançado · Desafio 36",
-        "description": "Resolver, conferir e explicar uma relação de operacoes.",
+        "description": "Operações: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -765,7 +765,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "explorador",
-              "topic": "Operacoes",
+              "topic": "Operações",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -802,7 +802,7 @@
       "contentVersion": 1,
       "content": {
         "title": "Avançado · Desafio 37",
-        "description": "Resolver, conferir e explicar uma relação de medidas unidades.",
+        "description": "Medidas e unidades: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -921,7 +921,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "explorador",
-              "topic": "Medidas unidades",
+              "topic": "Medidas e unidades",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -958,7 +958,7 @@
       "contentVersion": 1,
       "content": {
         "title": "Avançado · Desafio 38",
-        "description": "Resolver, conferir e explicar uma relação de calendario.",
+        "description": "Calendário: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1077,7 +1077,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "explorador",
-              "topic": "Calendario",
+              "topic": "Calendário",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -1114,7 +1114,7 @@
       "contentVersion": 1,
       "content": {
         "title": "Avançado · Desafio 39",
-        "description": "Resolver, conferir e explicar uma relação de extremos.",
+        "description": "Maior e menor possível: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1233,7 +1233,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "explorador",
-              "topic": "Extremos",
+              "topic": "Maior e menor possível",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -1270,7 +1270,7 @@
       "contentVersion": 1,
       "content": {
         "title": "Avançado · Desafio 40",
-        "description": "Resolver, conferir e explicar uma relação de area.",
+        "description": "Área: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1389,7 +1389,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "explorador",
-              "topic": "Area",
+              "topic": "Área",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -1426,7 +1426,7 @@
       "contentVersion": 1,
       "content": {
         "title": "Avançado · Desafio 41",
-        "description": "Resolver, conferir e explicar uma relação de gavetas.",
+        "description": "Garantir no pior caso: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1545,7 +1545,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "explorador",
-              "topic": "Gavetas",
+              "topic": "Garantir no pior caso",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -1582,7 +1582,7 @@
       "contentVersion": 1,
       "content": {
         "title": "Avançado · Desafio 42",
-        "description": "Resolver, conferir e explicar uma relação de gavetas.",
+        "description": "Garantir no pior caso: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1701,7 +1701,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "explorador",
-              "topic": "Gavetas",
+              "topic": "Garantir no pior caso",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -1738,7 +1738,7 @@
       "contentVersion": 1,
       "content": {
         "title": "Avançado · Desafio 43",
-        "description": "Resolver, conferir e explicar uma relação de gavetas.",
+        "description": "Garantir no pior caso: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1857,7 +1857,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "explorador",
-              "topic": "Gavetas",
+              "topic": "Garantir no pior caso",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -1894,7 +1894,7 @@
       "contentVersion": 1,
       "content": {
         "title": "Avançado · Desafio 44",
-        "description": "Resolver, conferir e explicar uma relação de gavetas.",
+        "description": "Garantir no pior caso: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2013,7 +2013,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "explorador",
-              "topic": "Gavetas",
+              "topic": "Garantir no pior caso",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"

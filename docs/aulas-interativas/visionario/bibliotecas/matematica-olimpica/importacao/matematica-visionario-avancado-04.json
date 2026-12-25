@@ -21,8 +21,8 @@
       "key": "mo.visionario.decimal.advanced.4",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 51",
-        "description": "Resolver, conferir e explicar uma relação de decimal.",
+        "title": "Pares com algarismos à vontade",
+        "description": "Algarismos e ordens do número: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -151,7 +151,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Decimal",
+              "topic": "Algarismos e ordens do número",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -187,8 +187,8 @@
       "key": "mo.visionario.igualdade.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 52",
-        "description": "Resolver, conferir e explicar uma relação de igualdade.",
+        "title": "Três peças e tudo se iguala",
+        "description": "Igualdades e balanças: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -317,7 +317,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Igualdade",
+              "topic": "Igualdades e balanças",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -353,8 +353,8 @@
       "key": "mo.visionario.igualdade.advanced.2",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 53",
-        "description": "Resolver, conferir e explicar um problema de problemas de trás para a frente.",
+        "title": "Dobrar as fichas do outro",
+        "description": "Igualdades e balanças: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -487,7 +487,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Igualdade",
+              "topic": "Igualdades e balanças",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -523,8 +523,8 @@
       "key": "mo.visionario.igualdade.advanced.3",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 54",
-        "description": "Resolver, conferir e explicar um problema de trabalho em conjunto.",
+        "title": "Três torneiras, um tanque",
+        "description": "Igualdades e balanças: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -653,7 +653,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Igualdade",
+              "topic": "Igualdades e balanças",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -689,8 +689,8 @@
       "key": "mo.visionario.igualdade.advanced.4",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 55",
-        "description": "Resolver, conferir e explicar um problema de misturas.",
+        "title": "Suco cada vez mais aguado",
+        "description": "Igualdades e balanças: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -819,7 +819,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Igualdade",
+              "topic": "Igualdades e balanças",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -855,8 +855,8 @@
       "key": "mo.visionario.fila.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 56",
-        "description": "Resolver, conferir e explicar um problema de posições.",
+        "title": "Frente a frente na mesa redonda",
+        "description": "Filas e posições: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -989,7 +989,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Fila",
+              "topic": "Filas e posições",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -1025,8 +1025,8 @@
       "key": "mo.visionario.fracoes.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 57",
-        "description": "Resolver, conferir e explicar uma relação de fracoes.",
+        "title": "Metade antes ou um terço antes?",
+        "description": "Frações: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1156,7 +1156,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Fracoes",
+              "topic": "Frações",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -1192,8 +1192,8 @@
       "key": "mo.visionario.fracoes.advanced.2",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 58",
-        "description": "Resolver, conferir e explicar um problema de frações e somas sem fim.",
+        "title": "Somar metades sem parar",
+        "description": "Frações: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1322,7 +1322,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Fracoes",
+              "topic": "Frações",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -1358,8 +1358,8 @@
       "key": "mo.visionario.fracoes.advanced.3",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 59",
-        "description": "Resolver, conferir e explicar um problema de frações e somas sem fim.",
+        "title": "Um 27 que nunca para",
+        "description": "Frações: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1492,7 +1492,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Fracoes",
+              "topic": "Frações",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -1528,8 +1528,8 @@
       "key": "mo.visionario.fracoes.advanced.4",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 60",
-        "description": "Resolver, conferir e explicar uma relação de fracoes.",
+        "title": "Restam 24 de quantas peças?",
+        "description": "Frações: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1658,7 +1658,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Fracoes",
+              "topic": "Frações",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -1694,8 +1694,8 @@
       "key": "mo.visionario.ciclo.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 61",
-        "description": "Resolver, conferir e explicar uma relação de ciclo.",
+        "title": "A próxima estrela do padrão",
+        "description": "Sequências e padrões: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1824,7 +1824,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Ciclo",
+              "topic": "Sequências e padrões",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -1860,8 +1860,8 @@
       "key": "mo.visionario.ciclo.advanced.2",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 62",
-        "description": "Resolver, conferir e explicar uma relação de ciclo.",
+        "title": "Que símbolo mora na posição 100?",
+        "description": "Sequências e padrões: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1991,7 +1991,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Ciclo",
+              "topic": "Sequências e padrões",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -2027,8 +2027,8 @@
       "key": "mo.visionario.ciclo.advanced.3",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 63",
-        "description": "Resolver, conferir e explicar um problema de padrões que se repetem.",
+        "title": "Dois somam, um subtrai",
+        "description": "Sequências e padrões: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2161,7 +2161,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Ciclo",
+              "topic": "Sequências e padrões",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -2197,8 +2197,8 @@
       "key": "mo.visionario.ciclo.advanced.4",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 64",
-        "description": "Resolver, conferir e explicar um problema de padrões que se repetem.",
+        "title": "Cem algarismos de 123 repetido",
+        "description": "Sequências e padrões: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2331,7 +2331,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Ciclo",
+              "topic": "Sequências e padrões",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -2367,8 +2367,8 @@
       "key": "mo.visionario.proporcao.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 65",
-        "description": "Resolver, conferir e explicar uma relação de proporcao.",
+        "title": "Lados em dobro, e a área?",
+        "description": "Proporção: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2487,7 +2487,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Proporcao",
+              "topic": "Proporção",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -2523,8 +2523,8 @@
       "key": "mo.visionario.mdc.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 66",
-        "description": "Resolver, conferir e explicar uma relação de mdc.",
+        "title": "Duas tiras, o mesmo corte",
+        "description": "Divisores e múltiplos em comum: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2657,7 +2657,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Mdc",
+              "topic": "Divisores e múltiplos em comum",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -2693,8 +2693,8 @@
       "key": "mo.visionario.mdc.advanced.2",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 67",
-        "description": "Resolver, conferir e explicar um problema de maior divisor comum.",
+        "title": "Soma 60, mdc seis, quantos pares?",
+        "description": "Divisores e múltiplos em comum: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2823,7 +2823,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Mdc",
+              "topic": "Divisores e múltiplos em comum",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -2859,8 +2859,8 @@
       "key": "mo.visionario.mdc.advanced.3",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 68",
-        "description": "Resolver, conferir e explicar uma relação de mdc.",
+        "title": "Quantos pedaços nas duas tiras?",
+        "description": "Divisores e múltiplos em comum: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2993,7 +2993,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Mdc",
+              "topic": "Divisores e múltiplos em comum",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -3029,8 +3029,8 @@
       "key": "mo.visionario.mdc.advanced.4",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 69",
-        "description": "Resolver, conferir e explicar um problema de maior divisor comum.",
+        "title": "Duas potências menos um",
+        "description": "Divisores e múltiplos em comum: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3163,7 +3163,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Mdc",
+              "topic": "Divisores e múltiplos em comum",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -3199,8 +3199,8 @@
       "key": "mo.visionario.contagem.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 70",
-        "description": "Resolver, conferir e explicar uma relação de contagem.",
+        "title": "Trocar a ordem muda o código",
+        "description": "Contagem: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3365,8 +3365,8 @@
       "key": "mo.visionario.contagem.advanced.2",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 71",
-        "description": "Resolver, conferir e explicar uma relação de contagem.",
+        "title": "Letra A obrigatória",
+        "description": "Contagem: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3535,8 +3535,8 @@
       "key": "mo.visionario.contagem.advanced.3",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 72",
-        "description": "Resolver, conferir e explicar uma relação de contagem.",
+        "title": "AB e BA valem um",
+        "description": "Contagem: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3705,8 +3705,8 @@
       "key": "mo.visionario.contagem.advanced.4",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 73",
-        "description": "Resolver, conferir e explicar uma relação de contagem.",
+        "title": "Letra A proibida",
+        "description": "Contagem: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3875,8 +3875,8 @@
       "key": "mo.visionario.caminhos.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 74",
-        "description": "Resolver, conferir e explicar uma relação de caminhos.",
+        "title": "Rotas que fogem do meio",
+        "description": "Caminhos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4037,8 +4037,8 @@
       "key": "mo.visionario.caminhos.advanced.2",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 75",
-        "description": "Resolver, conferir e explicar uma relação de caminhos.",
+        "title": "Parada obrigatória no (2, 1)",
+        "description": "Caminhos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4207,8 +4207,8 @@
       "key": "mo.visionario.caminhos.advanced.3",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 76",
-        "description": "Resolver, conferir e explicar uma relação de caminhos.",
+        "title": "Desvio do ponto (3, 1)",
+        "description": "Caminhos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4373,8 +4373,8 @@
       "key": "mo.visionario.area.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 77",
-        "description": "Resolver, conferir e explicar uma relação de area.",
+        "title": "Triângulo e retângulo, mesma base",
+        "description": "Área: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4503,7 +4503,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Area",
+              "topic": "Área",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -4539,8 +4539,8 @@
       "key": "mo.visionario.coordenadas.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 78",
-        "description": "Resolver, conferir e explicar uma relação de coordenadas.",
+        "title": "Três vértices, uma distância só",
+        "description": "Coordenadas: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4695,8 +4695,8 @@
       "key": "mo.visionario.cubos.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 79",
-        "description": "Resolver, conferir e explicar uma relação de cubos.",
+        "title": "Duas vistas, quantos cubos?",
+        "description": "Cubos, blocos e vistas: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4815,7 +4815,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Cubos",
+              "topic": "Cubos, blocos e vistas",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -4851,8 +4851,8 @@
       "key": "mo.visionario.conjuntos.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 80",
-        "description": "Resolver, conferir e explicar uma relação de conjuntos.",
+        "title": "Nem A nem B",
+        "description": "Conjuntos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5021,8 +5021,8 @@
       "key": "mo.visionario.conjuntos.advanced.2",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 81",
-        "description": "Resolver, conferir e explicar uma relação de conjuntos.",
+        "title": "A, B ou os dois",
+        "description": "Conjuntos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5187,8 +5187,8 @@
       "key": "mo.visionario.conjuntos.advanced.3",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 82",
-        "description": "Resolver, conferir e explicar uma relação de conjuntos.",
+        "title": "Só A ou só B",
+        "description": "Conjuntos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5361,8 +5361,8 @@
       "key": "mo.visionario.conjuntos.advanced.4",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 83",
-        "description": "Resolver, conferir e explicar um problema de conjuntos.",
+        "title": "Três grupos e quem ficou fora",
+        "description": "Conjuntos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5531,8 +5531,8 @@
       "key": "mo.visionario.operacoes.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 84",
-        "description": "Resolver, conferir e explicar um problema de restos da divisão.",
+        "title": "Resto 7 muda de divisor",
+        "description": "Operações: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5661,7 +5661,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Operacoes",
+              "topic": "Operações",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -5697,8 +5697,8 @@
       "key": "mo.visionario.operacoes.advanced.2",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 85",
-        "description": "Resolver, conferir e explicar um problema de restos da divisão.",
+        "title": "3¹⁰⁰ repartido em grupos de oito",
+        "description": "Operações: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5827,7 +5827,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Operacoes",
+              "topic": "Operações",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"

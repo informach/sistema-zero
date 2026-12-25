@@ -21,7 +21,7 @@
       "key": "mo.inventor.angulos.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 50",
+        "title": "Dois lados iguais, que ângulos?",
         "description": "Resolver, conferir e explicar: triângulo com lados iguais.",
         "objectives": [
           {
@@ -191,7 +191,7 @@
       "key": "mo.inventor.angulos.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 51",
+        "title": "Que nome tem esse triângulo?",
         "description": "Resolver, conferir e explicar: tipos de triângulo.",
         "objectives": [
           {
@@ -358,7 +358,7 @@
       "key": "mo.inventor.angulos.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 52",
+        "title": "Uma avenida corta duas ruas",
         "description": "Resolver, conferir e explicar: ângulos com retas paralelas.",
         "objectives": [
           {
@@ -528,7 +528,7 @@
       "key": "mo.inventor.circulo.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 53",
+        "title": "Do raio ao diâmetro",
         "description": "Resolver, conferir e explicar: raio e diâmetro.",
         "objectives": [
           {
@@ -662,7 +662,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Círculo",
+              "topic": "Círculo e circunferência",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -698,7 +698,7 @@
       "key": "mo.inventor.circulo.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 54",
+        "title": "Quantos diâmetros dão a volta?",
         "description": "Resolver, conferir e explicar: o número π.",
         "objectives": [
           {
@@ -829,7 +829,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Círculo",
+              "topic": "Círculo e circunferência",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -865,7 +865,7 @@
       "key": "mo.inventor.circulo.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 55",
+        "title": "Todos a cinco centímetros",
         "description": "Resolver, conferir e explicar: pontos à mesma distância.",
         "objectives": [
           {
@@ -996,7 +996,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Círculo",
+              "topic": "Círculo e circunferência",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -1032,7 +1032,7 @@
       "key": "mo.inventor.circulo.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 56",
+        "title": "Dobras de um triângulo",
         "description": "Resolver, conferir e explicar: eixos de simetria de um triângulo.",
         "objectives": [
           {
@@ -1166,7 +1166,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Círculo",
+              "topic": "Círculo e circunferência",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -1202,8 +1202,8 @@
       "key": "mo.inventor.coordenadas.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 57",
-        "description": "Resolver, conferir e explicar uma relação de coordenadas.",
+        "title": "Três passos para a direita",
+        "description": "Coordenadas: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1372,7 +1372,7 @@
       "key": "mo.inventor.coordenadas.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 58",
+        "title": "Falta um canto do retângulo",
         "description": "Resolver, conferir e explicar: coordenadas do retângulo.",
         "objectives": [
           {
@@ -1544,7 +1544,7 @@
       "key": "mo.inventor.coordenadas.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 59",
+        "title": "Onde colocar o banco?",
         "description": "Resolver, conferir e explicar: ponto do meio.",
         "objectives": [
           {
@@ -1716,7 +1716,7 @@
       "key": "mo.inventor.coordenadas.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 60",
+        "title": "Um ponto no espelho",
         "description": "Resolver, conferir e explicar: reflexo no plano.",
         "objectives": [
           {
@@ -1888,7 +1888,7 @@
       "key": "mo.inventor.contagem.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 61",
+        "title": "Bandeira de três listras",
         "description": "Resolver, conferir e explicar: contagem com restrição.",
         "objectives": [
           {
@@ -2058,7 +2058,7 @@
       "key": "mo.inventor.contagem.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 62",
+        "title": "O cadeado que soma cinco",
         "description": "Resolver, conferir e explicar: contar códigos pela soma.",
         "objectives": [
           {
@@ -2224,7 +2224,7 @@
       "key": "mo.inventor.contagem.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 63",
+        "title": "Senha entre sessenta e oitenta",
         "description": "Resolver, conferir e explicar: código com pistas.",
         "objectives": [
           {
@@ -2398,7 +2398,7 @@
       "key": "mo.inventor.contagem.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 64",
+        "title": "Três rodas que somam três",
         "description": "Resolver, conferir e explicar: contar códigos pela soma.",
         "objectives": [
           {
@@ -2572,7 +2572,7 @@
       "key": "mo.inventor.caminhos.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 65",
+        "title": "Só um passo para cima",
         "description": "Resolver, conferir e explicar: contar caminhos.",
         "objectives": [
           {
@@ -2738,7 +2738,7 @@
       "key": "mo.inventor.caminhos.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 66",
+        "title": "Dois para lá, dois para cima",
         "description": "Resolver, conferir e explicar: contar caminhos.",
         "objectives": [
           {
@@ -2908,7 +2908,7 @@
       "key": "mo.inventor.caminhos.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 67",
+        "title": "Esquina fechada no caminho",
         "description": "Resolver, conferir e explicar: caminhos com restrição.",
         "objectives": [
           {
@@ -3078,7 +3078,7 @@
       "key": "mo.inventor.probabilidade.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 68",
+        "title": "Uma bola azul da urna",
         "description": "Resolver, conferir e explicar: chance como fração.",
         "objectives": [
           {
@@ -3248,7 +3248,7 @@
       "key": "mo.inventor.probabilidade.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 69",
+        "title": "Empate entre azuis e amarelas",
         "description": "Resolver, conferir e explicar: igualar as chances.",
         "objectives": [
           {
@@ -3418,7 +3418,7 @@
       "key": "mo.inventor.probabilidade.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 70",
+        "title": "Dois dados somando cinco",
         "description": "Resolver, conferir e explicar: chance com dois dados.",
         "objectives": [
           {
@@ -3592,7 +3592,7 @@
       "key": "mo.inventor.probabilidade.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 71",
+        "title": "Cinquenta giros de roleta",
         "description": "Resolver, conferir e explicar: frequência em porcentagem.",
         "objectives": [
           {
@@ -3762,8 +3762,8 @@
       "key": "mo.inventor.invariante.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 72",
-        "description": "Resolver, conferir e explicar uma relação de invariante.",
+        "title": "Duas peças a menos",
+        "description": "O que nunca muda: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3881,7 +3881,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Invariante",
+              "topic": "O que nunca muda",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -3917,8 +3917,8 @@
       "key": "mo.inventor.logica.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 73",
-        "description": "Resolver, conferir e explicar uma relação de lógica.",
+        "title": "Um cartão triangular, uma regra",
+        "description": "Lógica: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4072,7 +4072,7 @@
       "key": "mo.inventor.dados.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 74",
+        "title": "Turma B contra turma C",
         "description": "Resolver, conferir e explicar: gráfico de colunas com escala.",
         "objectives": [
           {
@@ -4206,7 +4206,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Dados",
+              "topic": "Tabelas e gráficos",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -4242,7 +4242,7 @@
       "key": "mo.inventor.dados.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 75",
+        "title": "Dia quente contra dia frio",
         "description": "Resolver, conferir e explicar: amplitude no gráfico.",
         "objectives": [
           {
@@ -4376,7 +4376,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Dados",
+              "topic": "Tabelas e gráficos",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -4412,7 +4412,7 @@
       "key": "mo.inventor.dados.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 76",
+        "title": "Gols repartidos por igual",
         "description": "Resolver, conferir e explicar: média.",
         "objectives": [
           {
@@ -4546,7 +4546,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Dados",
+              "topic": "Tabelas e gráficos",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -4582,7 +4582,7 @@
       "key": "mo.inventor.dados.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 77",
+        "title": "O que falta para a média",
         "description": "Resolver, conferir e explicar: valor que falta para a média.",
         "objectives": [
           {
@@ -4716,7 +4716,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Dados",
+              "topic": "Tabelas e gráficos",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -4752,7 +4752,7 @@
       "key": "mo.inventor.trocas-posicionais.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 78",
+        "title": "Um livro e um jogo",
         "description": "Resolver, conferir e explicar: somar decimais com trocas.",
         "objectives": [
           {
@@ -4890,7 +4890,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Trocas posicionais",
+              "topic": "Contas com trocas",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -4926,7 +4926,7 @@
       "key": "mo.inventor.trocas-posicionais.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 79",
+        "title": "O troco da nota de vinte",
         "description": "Resolver, conferir e explicar: troco com centavos.",
         "objectives": [
           {
@@ -5064,7 +5064,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Trocas posicionais",
+              "topic": "Contas com trocas",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -5100,7 +5100,7 @@
       "key": "mo.inventor.trocas-posicionais.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 80",
+        "title": "Lanches que cabem em 50 reais",
         "description": "Resolver, conferir e explicar: dinheiro com decimais.",
         "objectives": [
           {
@@ -5230,7 +5230,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Trocas posicionais",
+              "topic": "Contas com trocas",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -5266,7 +5266,7 @@
       "key": "mo.inventor.trocas-posicionais.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 81",
+        "title": "Exatamente 29 figurinhas",
         "description": "Resolver, conferir e explicar: embalagens e preço.",
         "objectives": [
           {
@@ -5400,7 +5400,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Trocas posicionais",
+              "topic": "Contas com trocas",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -5436,7 +5436,7 @@
       "key": "mo.inventor.multiplicar-decompor.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 82",
+        "title": "Quinze é dez mais cinco",
         "description": "Resolver, conferir e explicar: multiplicar por partes.",
         "objectives": [
           {
@@ -5606,7 +5606,7 @@
       "key": "mo.inventor.multiplicar-decompor.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 83",
+        "title": "As contas verdes do colar",
         "description": "Resolver, conferir e explicar: grupos que se repetem.",
         "objectives": [
           {
@@ -5776,7 +5776,7 @@
       "key": "mo.inventor.multiplicar-decompor.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 84",
+        "title": "Quem deixa resto um?",
         "description": "Resolver, conferir e explicar: restos.",
         "objectives": [
           {

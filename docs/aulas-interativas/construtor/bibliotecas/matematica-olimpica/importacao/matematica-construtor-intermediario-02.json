@@ -169,7 +169,7 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 15,
-            "prerequisites": ["Missão anterior: tempo-e-medidas-2."],
+            "prerequisites": ["Ter feito o desafio anterior deste assunto."],
             "supports": [
               "Ler o enunciado em voz alta quando necessário.",
               "Usar papel, desenhos ou materiais de apoio para organizar o raciocínio."
@@ -767,7 +767,7 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 15,
-            "prerequisites": ["Missão anterior: tempo-e-medidas-2."],
+            "prerequisites": ["Ter feito o desafio anterior deste assunto."],
             "supports": [
               "Ler o enunciado em voz alta quando necessário.",
               "Usar papel, desenhos ou materiais de apoio para organizar o raciocínio."
@@ -1549,7 +1549,7 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 15,
-            "prerequisites": ["Missão anterior: tempo-e-medidas-3."],
+            "prerequisites": ["Ter feito o desafio anterior deste assunto."],
             "supports": [
               "Ler o enunciado em voz alta quando necessário.",
               "Usar papel, desenhos ou materiais de apoio para organizar o raciocínio."
@@ -2151,7 +2151,7 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 15,
-            "prerequisites": ["Missão anterior: tempo-e-medidas-3."],
+            "prerequisites": ["Ter feito o desafio anterior deste assunto."],
             "supports": [
               "Ler o enunciado em voz alta quando necessário.",
               "Usar papel, desenhos ou materiais de apoio para organizar o raciocínio."
@@ -2949,7 +2949,7 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 18,
-            "prerequisites": ["Missão anterior: tempo-e-medidas-4."],
+            "prerequisites": ["Ter feito o desafio anterior deste assunto."],
             "supports": [
               "Ler o enunciado em voz alta quando necessário.",
               "Usar papel, desenhos ou materiais de apoio para organizar o raciocínio."
@@ -3549,7 +3549,7 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 18,
-            "prerequisites": ["Missão anterior: tempo-e-medidas-4."],
+            "prerequisites": ["Ter feito o desafio anterior deste assunto."],
             "supports": [
               "Ler o enunciado em voz alta quando necessário.",
               "Usar papel, desenhos ou materiais de apoio para organizar o raciocínio."
@@ -4191,7 +4191,7 @@
       "key": "tempo-e-medidas-recuperacao-1",
       "contentVersion": 103,
       "content": {
-        "title": "Tempo e medidas: novo encontro 1",
+        "title": "Oficina no meio da tarde",
         "description": "Aplicar três estratégias em situações novas e observar o que já consegue resolver sem pistas.",
         "objectives": [
           {
@@ -4708,7 +4708,7 @@
       "key": "tempo-e-medidas-recuperacao-2",
       "contentVersion": 103,
       "content": {
-        "title": "Tempo e medidas: novo encontro 2",
+        "title": "O filme das dez horas",
         "description": "Aplicar três estratégias em situações novas e observar o que já consegue resolver sem pistas.",
         "objectives": [
           {
@@ -12783,7 +12783,7 @@
       "key": "mo.construtor.decimal.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 01",
+        "title": "Quatro algarismos, o maior número",
         "description": "Resolver e conferir um problema sobre o maior número com as cartas.",
         "objectives": [
           {
@@ -12921,7 +12921,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Decimal",
+              "topic": "Algarismos e ordens do número",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -12957,7 +12957,7 @@
       "key": "mo.construtor.decimal.intermediate.2",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 02",
+        "title": "Pequeno com cinco algarismos",
         "description": "Resolver e conferir um problema sobre o menor número com as cartas.",
         "objectives": [
           {
@@ -13091,7 +13091,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Decimal",
+              "topic": "Algarismos e ordens do número",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -13127,7 +13127,7 @@
       "key": "mo.construtor.decimal.intermediate.3",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 03",
+        "title": "Pertinho de sessenta mil",
         "description": "Resolver e conferir um problema sobre o número mais perto de 60.000.",
         "objectives": [
           {
@@ -13261,7 +13261,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Decimal",
+              "topic": "Algarismos e ordens do número",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -13297,7 +13297,7 @@
       "key": "mo.construtor.decimal.intermediate.4",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 04",
+        "title": "Onde cabem doze dezenas?",
         "description": "Resolver e conferir um problema sobre o valor de cada algarismo.",
         "objectives": [
           {
@@ -13431,7 +13431,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Decimal",
+              "topic": "Algarismos e ordens do número",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -13467,7 +13467,7 @@
       "key": "mo.construtor.igualdade.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 05",
+        "title": "Três caixas contra uma",
         "description": "Resolver e conferir um problema sobre valores iguais dos dois lados.",
         "objectives": [
           {
@@ -13601,7 +13601,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Igualdade",
+              "topic": "Igualdades e balanças",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -13637,7 +13637,7 @@
       "key": "mo.construtor.igualdade.intermediate.2",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 06",
+        "title": "Três números coloridos",
         "description": "Resolver e conferir um problema sobre partes iguais e uma sobra.",
         "objectives": [
           {
@@ -13771,7 +13771,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Igualdade",
+              "topic": "Igualdades e balanças",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -13807,8 +13807,8 @@
       "key": "mo.construtor.igualdade.intermediate.3",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 07",
-        "description": "Resolver, conferir e explicar uma relação de igualdade.",
+        "title": "Uma caixa a mais deste lado",
+        "description": "Igualdades e balanças: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -13937,7 +13937,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Igualdade",
+              "topic": "Igualdades e balanças",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -13973,8 +13973,8 @@
       "key": "mo.construtor.igualdade.intermediate.4",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 08",
-        "description": "Resolver, conferir e explicar uma relação de igualdade.",
+        "title": "Pensei, dobrei e tirei cinco",
+        "description": "Igualdades e balanças: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -14103,7 +14103,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Igualdade",
+              "topic": "Igualdades e balanças",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -14139,8 +14139,8 @@
       "key": "mo.construtor.ciclo.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 09",
-        "description": "Resolver, conferir e explicar uma relação de ciclo.",
+        "title": "Figura número vinte e oito",
+        "description": "Sequências e padrões: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -14270,7 +14270,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Ciclo",
+              "topic": "Sequências e padrões",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -14306,7 +14306,7 @@
       "key": "mo.construtor.ciclo.intermediate.2",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 10",
+        "title": "Em que lugar está o 40?",
         "description": "Resolver e conferir um problema sobre a posição de um número na sequência.",
         "objectives": [
           {
@@ -14440,7 +14440,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Ciclo",
+              "topic": "Sequências e padrões",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"

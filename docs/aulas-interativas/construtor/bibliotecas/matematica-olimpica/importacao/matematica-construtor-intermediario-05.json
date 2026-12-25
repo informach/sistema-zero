@@ -21,8 +21,8 @@
       "key": "mo.construtor.divisao-euclidiana.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 81",
-        "description": "Resolver, conferir e explicar uma relação de divisao euclidiana.",
+        "title": "Adesivos sem pacote",
+        "description": "Divisão com resto: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -151,7 +151,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Divisao euclidiana",
+              "topic": "Divisão com resto",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -187,7 +187,7 @@
       "key": "mo.construtor.divisao-euclidiana.intermediate.2",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 82",
+        "title": "Todos a bordo para a festa",
         "description": "Resolver e conferir um problema sobre divisão com sobra e números grandes.",
         "objectives": [
           {
@@ -321,7 +321,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Divisao euclidiana",
+              "topic": "Divisão com resto",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -357,8 +357,8 @@
       "key": "mo.construtor.divisao-euclidiana.intermediate.3",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 83",
-        "description": "Resolver, conferir e explicar uma relação de divisao euclidiana.",
+        "title": "O último pacote de adesivos",
+        "description": "Divisão com resto: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -487,7 +487,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Divisao euclidiana",
+              "topic": "Divisão com resto",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -523,7 +523,7 @@
       "key": "mo.construtor.divisao-euclidiana.intermediate.4",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 84",
+        "title": "Voltas no trenzinho",
         "description": "Resolver e conferir um problema sobre dinheiro com centavos.",
         "objectives": [
           {
@@ -653,7 +653,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Divisao euclidiana",
+              "topic": "Divisão com resto",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -689,8 +689,8 @@
       "key": "mo.construtor.medidas-unidades.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 85",
-        "description": "Resolver, conferir e explicar uma relação de medidas unidades.",
+        "title": "Quanto ainda cabe na caixa?",
+        "description": "Medidas e unidades: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -822,7 +822,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Medidas unidades",
+              "topic": "Medidas e unidades",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -858,7 +858,7 @@
       "key": "mo.construtor.medidas-unidades.intermediate.2",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 86",
+        "title": "Arroz e feijão na mesma caixa",
         "description": "Resolver e conferir um problema sobre quilos e gramas com vírgula.",
         "objectives": [
           {
@@ -988,7 +988,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Medidas unidades",
+              "topic": "Medidas e unidades",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -1024,8 +1024,8 @@
       "key": "mo.construtor.medidas-unidades.intermediate.3",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 87",
-        "description": "Resolver, conferir e explicar uma relação de medidas unidades.",
+        "title": "Mais um pacote na sacola?",
+        "description": "Medidas e unidades: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1154,7 +1154,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Medidas unidades",
+              "topic": "Medidas e unidades",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -1190,8 +1190,8 @@
       "key": "mo.construtor.medidas-unidades.intermediate.4",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 88",
-        "description": "Resolver, conferir e explicar uma relação de medidas unidades.",
+        "title": "O livro que pesou demais",
+        "description": "Medidas e unidades: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1323,7 +1323,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Medidas unidades",
+              "topic": "Medidas e unidades",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -1359,8 +1359,8 @@
       "key": "mo.construtor.calendario.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 89",
-        "description": "Resolver, conferir e explicar uma relação de calendario.",
+        "title": "Apito final, que horas são?",
+        "description": "Calendário: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1495,7 +1495,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Calendario",
+              "topic": "Calendário",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -1531,8 +1531,8 @@
       "key": "mo.construtor.calendario.intermediate.2",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 90",
-        "description": "Resolver, conferir e explicar uma relação de calendario.",
+        "title": "Que horas acaba o teatro?",
+        "description": "Calendário: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1664,7 +1664,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Calendario",
+              "topic": "Calendário",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -1700,8 +1700,8 @@
       "key": "mo.construtor.calendario.intermediate.3",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 91",
-        "description": "Resolver, conferir e explicar uma relação de calendario.",
+        "title": "Que horas o filme começou?",
+        "description": "Calendário: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1836,7 +1836,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Calendario",
+              "topic": "Calendário",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -1872,8 +1872,8 @@
       "key": "mo.construtor.calendario.intermediate.4",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 92",
-        "description": "Resolver, conferir e explicar uma relação de calendario.",
+        "title": "Ônibus com parada no caminho",
+        "description": "Calendário: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2008,7 +2008,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Calendario",
+              "topic": "Calendário",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -2044,8 +2044,8 @@
       "key": "mo.construtor.extremos.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 93",
-        "description": "Resolver, conferir e explicar uma relação de extremos.",
+        "title": "O retângulo de menor contorno",
+        "description": "Maior e menor possível: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2174,7 +2174,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Extremos",
+              "topic": "Maior e menor possível",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -2210,8 +2210,8 @@
       "key": "mo.construtor.poligonos.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 94",
-        "description": "Resolver, conferir e explicar uma relação de poligonos.",
+        "title": "A folha dobrada duas vezes",
+        "description": "Polígonos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2341,7 +2341,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Poligonos",
+              "topic": "Polígonos",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -2377,8 +2377,8 @@
       "key": "mo.construtor.poligonos.intermediate.2",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 95",
-        "description": "Resolver, conferir e explicar uma relação de poligonos.",
+        "title": "Caça aos cantos retos",
+        "description": "Polígonos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2507,7 +2507,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Poligonos",
+              "topic": "Polígonos",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -2543,8 +2543,8 @@
       "key": "mo.construtor.poligonos.intermediate.3",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 96",
-        "description": "Resolver, conferir e explicar uma relação de poligonos.",
+        "title": "O quadrado perdeu uma ponta",
+        "description": "Polígonos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2673,7 +2673,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Poligonos",
+              "topic": "Polígonos",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -2709,8 +2709,8 @@
       "key": "mo.construtor.poligonos.intermediate.4",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 97",
-        "description": "Resolver, conferir e explicar uma relação de poligonos.",
+        "title": "Quatro cantos retos, quais figuras?",
+        "description": "Polígonos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2845,7 +2845,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Poligonos",
+              "topic": "Polígonos",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -2881,8 +2881,8 @@
       "key": "mo.construtor.gavetas.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 98",
-        "description": "Resolver, conferir e explicar uma relação de gavetas.",
+        "title": "Guardando bolinhas sem olhar",
+        "description": "Garantir no pior caso: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3011,7 +3011,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Gavetas",
+              "topic": "Garantir no pior caso",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -3047,7 +3047,7 @@
       "key": "mo.construtor.gavetas.intermediate.2",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 99",
+        "title": "A roleta para no azul?",
         "description": "Resolver e conferir um problema sobre a chance em uma roleta.",
         "objectives": [
           {
@@ -3183,7 +3183,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Gavetas",
+              "topic": "Garantir no pior caso",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -3219,8 +3219,8 @@
       "key": "mo.construtor.gavetas.intermediate.3",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 100",
-        "description": "Resolver, conferir e explicar uma relação de gavetas.",
+        "title": "Três meias da mesma cor",
+        "description": "Garantir no pior caso: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3349,7 +3349,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Gavetas",
+              "topic": "Garantir no pior caso",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -3385,7 +3385,7 @@
       "key": "mo.construtor.gavetas.intermediate.4",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 101",
+        "title": "Uva e limão no mesmo pote",
         "description": "Resolver e conferir um problema sobre o maior azar.",
         "objectives": [
           {
@@ -3519,7 +3519,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Gavetas",
+              "topic": "Garantir no pior caso",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"

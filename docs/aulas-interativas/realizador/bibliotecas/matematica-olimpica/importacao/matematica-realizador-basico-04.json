@@ -21,8 +21,8 @@
       "key": "mo.realizador.mdc.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 106",
-        "description": "Resolver, conferir e explicar uma relação de mdc.",
+        "title": "O maior que divide os dois",
+        "description": "Divisores e múltiplos em comum: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -152,7 +152,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Mdc",
+              "topic": "Divisores e múltiplos em comum",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -188,8 +188,8 @@
       "key": "mo.realizador.mdc.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 107",
-        "description": "Resolver, conferir e explicar uma relação de mdc.",
+        "title": "Cabos diferentes, pedaços iguais",
+        "description": "Divisores e múltiplos em comum: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -322,7 +322,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Mdc",
+              "topic": "Divisores e múltiplos em comum",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -358,8 +358,8 @@
       "key": "mo.realizador.mdc.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 108",
-        "description": "Resolver, conferir e explicar uma relação de mdc.",
+        "title": "Dois ônibus saindo juntos",
+        "description": "Divisores e múltiplos em comum: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -488,7 +488,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Mdc",
+              "topic": "Divisores e múltiplos em comum",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -524,8 +524,8 @@
       "key": "mo.realizador.mdc.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 109",
-        "description": "Resolver, conferir e explicar uma relação de mdc.",
+        "title": "A maior lajota sem corte",
+        "description": "Divisores e múltiplos em comum: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -658,7 +658,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Mdc",
+              "topic": "Divisores e múltiplos em comum",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -694,8 +694,8 @@
       "key": "mo.realizador.paridade.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 110",
-        "description": "Resolver, conferir e explicar uma relação de paridade.",
+        "title": "Falta o último algarismo",
+        "description": "Pares e ímpares: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -821,7 +821,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Paridade",
+              "topic": "Pares e ímpares",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -857,8 +857,8 @@
       "key": "mo.realizador.paridade.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 111",
-        "description": "Resolver, conferir e explicar uma relação de paridade.",
+        "title": "Complete para dividir por nove",
+        "description": "Pares e ímpares: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -984,7 +984,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Paridade",
+              "topic": "Pares e ímpares",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -1020,8 +1020,8 @@
       "key": "mo.realizador.paridade.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 112",
-        "description": "Resolver, conferir e explicar uma relação de paridade.",
+        "title": "Copos de boca para baixo",
+        "description": "Pares e ímpares: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1147,7 +1147,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Paridade",
+              "topic": "Pares e ímpares",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -1183,8 +1183,8 @@
       "key": "mo.realizador.paridade.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 113",
-        "description": "Resolver, conferir e explicar uma relação de paridade.",
+        "title": "Nove torres ligadas por cabos",
+        "description": "Pares e ímpares: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1310,7 +1310,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Paridade",
+              "topic": "Pares e ímpares",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -1346,8 +1346,8 @@
       "key": "mo.realizador.equacao.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 114",
-        "description": "Resolver, conferir e explicar uma relação de equacao.",
+        "title": "Três x mais cinco",
+        "description": "Equações: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1469,7 +1469,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Equacao",
+              "topic": "Equações",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -1505,8 +1505,8 @@
       "key": "mo.realizador.equacao.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 115",
-        "description": "Resolver, conferir e explicar uma relação de equacao.",
+        "title": "Três prestações e uma taxa",
+        "description": "Equações: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1635,7 +1635,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Equacao",
+              "topic": "Equações",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -1671,8 +1671,8 @@
       "key": "mo.realizador.equacao.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 116",
-        "description": "Resolver, conferir e explicar uma relação de equacao.",
+        "title": "Tem x dos dois lados",
+        "description": "Equações: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1798,7 +1798,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Equacao",
+              "topic": "Equações",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -1834,8 +1834,8 @@
       "key": "mo.realizador.equacao.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 117",
-        "description": "Resolver, conferir e explicar uma relação de equacao.",
+        "title": "Um número sem a quarta parte",
+        "description": "Equações: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1965,7 +1965,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Equacao",
+              "topic": "Equações",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -2001,8 +2001,8 @@
       "key": "mo.realizador.potencias.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 118",
-        "description": "Resolver, conferir e explicar uma relação de potencias.",
+        "title": "Dois à quinta",
+        "description": "Potências e raízes: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2128,7 +2128,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Potencias",
+              "topic": "Potências e raízes",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -2164,8 +2164,8 @@
       "key": "mo.realizador.potencias.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 119",
-        "description": "Resolver, conferir e explicar uma relação de potencias.",
+        "title": "Cada um avisa mais três",
+        "description": "Potências e raízes: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2295,7 +2295,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Potencias",
+              "topic": "Potências e raízes",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -2331,8 +2331,8 @@
       "key": "mo.realizador.potencias.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 120",
-        "description": "Resolver, conferir e explicar uma relação de potencias.",
+        "title": "Potências de dois multiplicadas",
+        "description": "Potências e raízes: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2458,7 +2458,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Potencias",
+              "topic": "Potências e raízes",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -2494,8 +2494,8 @@
       "key": "mo.realizador.potencias.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 121",
-        "description": "Resolver, conferir e explicar uma relação de potencias.",
+        "title": "Do Sol até a Terra",
+        "description": "Potências e raízes: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2621,7 +2621,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Potencias",
+              "topic": "Potências e raízes",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -2657,8 +2657,8 @@
       "key": "mo.realizador.angulos.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 122",
-        "description": "Resolver, conferir e explicar uma relação de angulos.",
+        "title": "Três ângulos, só dois medidos",
+        "description": "Ângulos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2787,7 +2787,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Angulos",
+              "topic": "Ângulos",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -2823,8 +2823,8 @@
       "key": "mo.realizador.angulos.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 123",
-        "description": "Resolver, conferir e explicar uma relação de angulos.",
+        "title": "Dois lados iguais e 40 graus",
+        "description": "Ângulos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2953,7 +2953,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Angulos",
+              "topic": "Ângulos",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -2989,8 +2989,8 @@
       "key": "mo.realizador.angulos.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 124",
-        "description": "Resolver, conferir e explicar uma relação de angulos.",
+        "title": "Duas ruas que se cruzam",
+        "description": "Ângulos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3119,7 +3119,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Angulos",
+              "topic": "Ângulos",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -3155,8 +3155,8 @@
       "key": "mo.realizador.angulos.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 125",
-        "description": "Resolver, conferir e explicar uma relação de angulos.",
+        "title": "Ponteiros às quatro em ponto",
+        "description": "Ângulos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3289,7 +3289,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Angulos",
+              "topic": "Ângulos",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -3325,8 +3325,8 @@
       "key": "mo.realizador.circulo.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 126",
-        "description": "Resolver, conferir e explicar uma relação de circulo.",
+        "title": "Quantos pi tem o círculo?",
+        "description": "Círculo e circunferência: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3481,7 +3481,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Circulo",
+              "topic": "Círculo e circunferência",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -3517,8 +3517,8 @@
       "key": "mo.realizador.circulo.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 127",
-        "description": "Resolver, conferir e explicar uma relação de circulo.",
+        "title": "Quanto anda uma roda?",
+        "description": "Círculo e circunferência: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3651,7 +3651,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Circulo",
+              "topic": "Círculo e circunferência",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -3687,8 +3687,8 @@
       "key": "mo.realizador.circulo.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 128",
-        "description": "Resolver, conferir e explicar uma relação de circulo.",
+        "title": "Pizza medida pelo diâmetro",
+        "description": "Círculo e circunferência: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3818,7 +3818,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Circulo",
+              "topic": "Círculo e circunferência",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -3854,8 +3854,8 @@
       "key": "mo.realizador.circulo.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 129",
-        "description": "Resolver, conferir e explicar uma relação de circulo.",
+        "title": "Disco com furo no centro",
+        "description": "Círculo e circunferência: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3985,7 +3985,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Circulo",
+              "topic": "Círculo e circunferência",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -4021,8 +4021,8 @@
       "key": "mo.realizador.coordenadas.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 130",
-        "description": "Resolver, conferir e explicar uma relação de coordenadas.",
+        "title": "Três casas para a direita",
+        "description": "Coordenadas: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4232,8 +4232,8 @@
       "key": "mo.realizador.coordenadas.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 131",
-        "description": "Resolver, conferir e explicar uma relação de coordenadas.",
+        "title": "Reflexo no espelho d’água",
+        "description": "Coordenadas: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4399,8 +4399,8 @@
       "key": "mo.realizador.coordenadas.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 132",
-        "description": "Resolver, conferir e explicar uma relação de coordenadas.",
+        "title": "Bem no meio das lojas",
+        "description": "Coordenadas: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4566,8 +4566,8 @@
       "key": "mo.realizador.coordenadas.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 133",
-        "description": "Resolver, conferir e explicar uma relação de coordenadas.",
+        "title": "Entrega pelo caminho mais curto",
+        "description": "Coordenadas: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4733,8 +4733,8 @@
       "key": "mo.realizador.probabilidade.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 134",
-        "description": "Resolver, conferir e explicar uma relação de probabilidade.",
+        "title": "Com prêmio ou sem prêmio",
+        "description": "Probabilidade: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4896,8 +4896,8 @@
       "key": "mo.realizador.probabilidade.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 135",
-        "description": "Resolver, conferir e explicar uma relação de probabilidade.",
+        "title": "Um prêmio a cada quatro",
+        "description": "Probabilidade: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5063,8 +5063,8 @@
       "key": "mo.realizador.probabilidade.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 136",
-        "description": "Resolver, conferir e explicar uma relação de probabilidade.",
+        "title": "Saiu par, será o seis?",
+        "description": "Probabilidade: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5226,8 +5226,8 @@
       "key": "mo.realizador.probabilidade.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 137",
-        "description": "Resolver, conferir e explicar uma relação de probabilidade.",
+        "title": "E se não chover?",
+        "description": "Probabilidade: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5389,8 +5389,8 @@
       "key": "mo.realizador.invariante.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 138",
-        "description": "Resolver, conferir e explicar uma relação de invariante.",
+        "title": "Duas peças a menos",
+        "description": "O que nunca muda: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5502,7 +5502,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Invariante",
+              "topic": "O que nunca muda",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -5538,8 +5538,8 @@
       "key": "mo.realizador.quadrados-magicos.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 139",
-        "description": "Resolver, conferir e explicar uma relação de quadrados magicos.",
+        "title": "O preço do terceiro item",
+        "description": "Quadrados mágicos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5665,7 +5665,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Quadrados magicos",
+              "topic": "Quadrados mágicos",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -5701,8 +5701,8 @@
       "key": "mo.realizador.quadrados-magicos.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 140",
-        "description": "Resolver, conferir e explicar uma relação de quadrados magicos.",
+        "title": "Conta maior que o saldo",
+        "description": "Quadrados mágicos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5831,7 +5831,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Quadrados magicos",
+              "topic": "Quadrados mágicos",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"

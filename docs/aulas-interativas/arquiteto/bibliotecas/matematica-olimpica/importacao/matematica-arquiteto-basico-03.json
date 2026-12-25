@@ -21,7 +21,7 @@
       "key": "mo.arquiteto.combinatoria.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 54",
+        "title": "Riscar o octógono por dentro",
         "description": "Organizar grupos que se cruzam e contar duplas sem repetir.",
         "objectives": [
           {
@@ -162,7 +162,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Combinatoria",
+              "topic": "Combinatória",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -198,7 +198,7 @@
       "key": "mo.arquiteto.combinatoria.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 55",
+        "title": "Quinze jogos, quantos times?",
         "description": "Organizar grupos que se cruzam e contar duplas sem repetir.",
         "objectives": [
           {
@@ -339,7 +339,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Combinatoria",
+              "topic": "Combinatória",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -375,7 +375,7 @@
       "key": "mo.arquiteto.combinatoria.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 56",
+        "title": "Trios com cinco pessoas",
         "description": "Organizar grupos que se cruzam e contar duplas sem repetir.",
         "objectives": [
           {
@@ -516,7 +516,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Combinatoria",
+              "topic": "Combinatória",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -552,8 +552,8 @@
       "key": "mo.arquiteto.probabilidade.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 57",
-        "description": "Resolver, conferir e explicar uma relação de probabilidade.",
+        "title": "Sem olhar, sai A?",
+        "description": "Probabilidade: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -726,7 +726,7 @@
       "key": "mo.arquiteto.probabilidade.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 58",
+        "title": "E se não chover amanhã?",
         "description": "Calcular a chance de um acontecimento a partir de todos os resultados possíveis.",
         "objectives": [
           {
@@ -903,7 +903,7 @@
       "key": "mo.arquiteto.probabilidade.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 59",
+        "title": "Cara e cara",
         "description": "Calcular a chance de um acontecimento a partir de todos os resultados possíveis.",
         "objectives": [
           {
@@ -1080,7 +1080,7 @@
       "key": "mo.arquiteto.probabilidade.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 60",
+        "title": "A fatia rosa da roleta",
         "description": "Calcular a chance de um acontecimento a partir de todos os resultados possíveis.",
         "objectives": [
           {
@@ -1257,8 +1257,8 @@
       "key": "mo.arquiteto.invariante.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 61",
-        "description": "Resolver, conferir e explicar uma relação de invariante.",
+        "title": "Saem dois, muda o quê?",
+        "description": "O que nunca muda: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1377,7 +1377,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Invariante",
+              "topic": "O que nunca muda",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -1413,8 +1413,8 @@
       "key": "mo.arquiteto.logica.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 62",
-        "description": "Resolver, conferir e explicar uma relação de logica.",
+        "title": "Júlio tirou um triângulo",
+        "description": "Lógica: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1544,7 +1544,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Logica",
+              "topic": "Lógica",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -1580,7 +1580,7 @@
       "key": "mo.arquiteto.dados.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 63",
+        "title": "Os gols do time de Dedé",
         "description": "Achar média, mediana e amplitude de um conjunto de dados.",
         "objectives": [
           {
@@ -1721,7 +1721,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Dados",
+              "topic": "Tabelas e gráficos",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -1757,7 +1757,7 @@
       "key": "mo.arquiteto.dados.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 64",
+        "title": "Da menor à maior nota",
         "description": "Achar média, mediana e amplitude de um conjunto de dados.",
         "objectives": [
           {
@@ -1899,7 +1899,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Dados",
+              "topic": "Tabelas e gráficos",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -1935,7 +1935,7 @@
       "key": "mo.arquiteto.dados.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 65",
+        "title": "Tem alguém de 40 no grupo",
         "description": "Achar média, mediana e amplitude de um conjunto de dados.",
         "objectives": [
           {
@@ -2076,7 +2076,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Dados",
+              "topic": "Tabelas e gráficos",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -2112,7 +2112,7 @@
       "key": "mo.arquiteto.dados.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 66",
+        "title": "Passar de quatro no dado",
         "description": "Calcular a chance de um acontecimento a partir de todos os resultados possíveis.",
         "objectives": [
           {
@@ -2257,7 +2257,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Dados",
+              "topic": "Tabelas e gráficos",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -2293,8 +2293,8 @@
       "key": "mo.arquiteto.espacial.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 67",
-        "description": "Resolver, conferir e explicar uma relação de espacial.",
+        "title": "Encher o bloco de cubinhos",
+        "description": "Figuras espaciais: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2427,7 +2427,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Espacial",
+              "topic": "Figuras espaciais",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -2463,7 +2463,7 @@
       "key": "mo.arquiteto.espacial.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 68",
+        "title": "O volume entrega a aresta",
         "description": "Calcular volumes e imaginar um sólido por outro lado, aberto ou desmontado.",
         "objectives": [
           {
@@ -2612,7 +2612,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Espacial",
+              "topic": "Figuras espaciais",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -2648,7 +2648,7 @@
       "key": "mo.arquiteto.espacial.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 69",
+        "title": "Dez centímetros de prisma",
         "description": "Calcular volumes e imaginar um sólido por outro lado, aberto ou desmontado.",
         "objectives": [
           {
@@ -2801,7 +2801,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Espacial",
+              "topic": "Figuras espaciais",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -2837,7 +2837,7 @@
       "key": "mo.arquiteto.espacial.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 70",
+        "title": "Do fundo ao topo do cilindro",
         "description": "Calcular volumes e imaginar um sólido por outro lado, aberto ou desmontado.",
         "objectives": [
           {
@@ -2986,7 +2986,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Espacial",
+              "topic": "Figuras espaciais",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -3022,8 +3022,8 @@
       "key": "mo.arquiteto.sistemas.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 71",
-        "description": "Resolver, conferir e explicar uma relação de sistemas.",
+        "title": "Somam 16, diferem em quatro",
+        "description": "Sistemas de equações: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3152,7 +3152,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Sistemas",
+              "topic": "Sistemas de equações",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -3188,7 +3188,7 @@
       "key": "mo.arquiteto.sistemas.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 72",
+        "title": "Carros e motos, 44 rodas",
         "description": "Descobrir números a partir de duas condições ao mesmo tempo.",
         "objectives": [
           {
@@ -3335,7 +3335,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Sistemas",
+              "topic": "Sistemas de equações",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -3371,7 +3371,7 @@
       "key": "mo.arquiteto.sistemas.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 73",
+        "title": "Duas contas com o mesmo y",
         "description": "Descobrir números a partir de duas condições ao mesmo tempo.",
         "objectives": [
           {
@@ -3518,7 +3518,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Sistemas",
+              "topic": "Sistemas de equações",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -3554,7 +3554,7 @@
       "key": "mo.arquiteto.sistemas.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 74",
+        "title": "Onde as retas se cruzam",
         "description": "Descobrir números a partir de duas condições ao mesmo tempo.",
         "objectives": [
           {
@@ -3703,7 +3703,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Sistemas",
+              "topic": "Sistemas de equações",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -3739,8 +3739,8 @@
       "key": "mo.arquiteto.algoritmos.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 75",
-        "description": "Resolver, conferir e explicar uma relação de algoritmos.",
+        "title": "Entrou o 6, sai o quê?",
+        "description": "Passos e máquinas de calcular: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3869,7 +3869,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Algoritmos",
+              "topic": "Passos e máquinas de calcular",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -3905,7 +3905,7 @@
       "key": "mo.arquiteto.algoritmos.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 76",
+        "title": "Um negativo entra na máquina",
         "description": "Usar uma função: achar a saída, voltar para a entrada e ler a regra na tabela e na reta.",
         "objectives": [
           {
@@ -4043,7 +4043,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Algoritmos",
+              "topic": "Passos e máquinas de calcular",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -4079,7 +4079,7 @@
       "key": "mo.arquiteto.algoritmos.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 77",
+        "title": "Saiu 1, entrou o quê?",
         "description": "Usar uma função: achar a saída, voltar para a entrada e ler a regra na tabela e na reta.",
         "objectives": [
           {
@@ -4220,7 +4220,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Algoritmos",
+              "topic": "Passos e máquinas de calcular",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -4256,7 +4256,7 @@
       "key": "mo.arquiteto.algoritmos.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 78",
+        "title": "Dentro do parêntese, menos quatro",
         "description": "Usar uma função: achar a saída, voltar para a entrada e ler a regra na tabela e na reta.",
         "objectives": [
           {
@@ -4397,7 +4397,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Algoritmos",
+              "topic": "Passos e máquinas de calcular",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -4433,7 +4433,7 @@
       "key": "mo.arquiteto.quadrados-magicos.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 79",
+        "title": "Canto vazio do quadrado mágico",
         "description": "Descobrir números a partir de duas condições ao mesmo tempo.",
         "objectives": [
           {
@@ -4577,7 +4577,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Quadrados magicos",
+              "topic": "Quadrados mágicos",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -4613,7 +4613,7 @@
       "key": "mo.arquiteto.quadrados-magicos.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 80",
+        "title": "Quadrado mágico que soma zero",
         "description": "Descobrir números a partir de duas condições ao mesmo tempo.",
         "objectives": [
           {
@@ -4757,7 +4757,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Quadrados magicos",
+              "topic": "Quadrados mágicos",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -4793,7 +4793,7 @@
       "key": "mo.arquiteto.quadrados-magicos.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 81",
+        "title": "O do meio de três seguidos",
         "description": "Descobrir números a partir de duas condições ao mesmo tempo.",
         "objectives": [
           {
@@ -4940,7 +4940,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Quadrados magicos",
+              "topic": "Quadrados mágicos",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -4976,7 +4976,7 @@
       "key": "mo.arquiteto.quadrados-magicos.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 82",
+        "title": "Um par para duas contas",
         "description": "Descobrir números a partir de duas condições ao mesmo tempo.",
         "objectives": [
           {
@@ -5125,7 +5125,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Quadrados magicos",
+              "topic": "Quadrados mágicos",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -5161,7 +5161,7 @@
       "key": "mo.arquiteto.poligonos.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 83",
+        "title": "O vizinho do ângulo de 70°",
         "description": "Usar a soma dos ângulos e as retas paralelas para achar um ângulo.",
         "objectives": [
           {
@@ -5304,7 +5304,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Poligonos",
+              "topic": "Polígonos",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -5340,7 +5340,7 @@
       "key": "mo.arquiteto.poligonos.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 84",
+        "title": "Somando os cantos do hexágono",
         "description": "Usar a soma dos ângulos e as retas paralelas para achar um ângulo.",
         "objectives": [
           {
@@ -5491,7 +5491,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Poligonos",
+              "topic": "Polígonos",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -5527,7 +5527,7 @@
       "key": "mo.arquiteto.poligonos.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 85",
+        "title": "Um canto do pentágono regular",
         "description": "Usar a soma dos ângulos e as retas paralelas para achar um ângulo.",
         "objectives": [
           {
@@ -5678,7 +5678,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Poligonos",
+              "topic": "Polígonos",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -5714,7 +5714,7 @@
       "key": "mo.arquiteto.poligonos.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 86",
+        "title": "O robô que fecha a figura",
         "description": "Usar a soma dos ângulos e as retas paralelas para achar um ângulo.",
         "objectives": [
           {
@@ -5861,7 +5861,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Poligonos",
+              "topic": "Polígonos",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -5897,7 +5897,7 @@
       "key": "mo.arquiteto.decimal.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 87",
+        "title": "Quatro milhões e meio, encurtado",
         "description": "Escrever números grandes e pequenos com potências de 10.",
         "objectives": [
           {
@@ -6044,7 +6044,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Decimal",
+              "topic": "Algarismos e ordens do número",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -6080,7 +6080,7 @@
       "key": "mo.arquiteto.decimal.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 88",
+        "title": "Desfazendo a notação científica",
         "description": "Escrever números grandes e pequenos com potências de 10.",
         "objectives": [
           {
@@ -6227,7 +6227,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Decimal",
+              "topic": "Algarismos e ordens do número",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"

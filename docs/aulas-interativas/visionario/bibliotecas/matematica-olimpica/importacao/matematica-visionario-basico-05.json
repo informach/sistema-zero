@@ -21,8 +21,8 @@
       "key": "mo.visionario.contagem.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 120",
-        "description": "Resolver, conferir e explicar um problema de contagem.",
+        "title": "Por B ou direto até C",
+        "description": "Contagem: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -187,8 +187,8 @@
       "key": "mo.visionario.contagem.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 121",
-        "description": "Resolver, conferir e explicar um problema de contagem.",
+        "title": "Bandeira sem cores vizinhas iguais",
+        "description": "Contagem: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -353,8 +353,8 @@
       "key": "mo.visionario.caminhos.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 122",
-        "description": "Resolver, conferir e explicar um problema de posição e caminhos.",
+        "title": "Quantos passos até (5, 5)?",
+        "description": "Caminhos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -519,8 +519,8 @@
       "key": "mo.visionario.caminhos.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 123",
-        "description": "Resolver, conferir e explicar um problema de posição e caminhos.",
+        "title": "Esquerda, para baixo, onde parou?",
+        "description": "Caminhos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -685,8 +685,8 @@
       "key": "mo.visionario.caminhos.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 124",
-        "description": "Resolver, conferir e explicar um problema de posição e caminhos.",
+        "title": "Quando subir na grade?",
+        "description": "Caminhos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -851,8 +851,8 @@
       "key": "mo.visionario.area.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 125",
-        "description": "Resolver, conferir e explicar um problema de áreas.",
+        "title": "Um terreno sem um canto",
+        "description": "Área: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -981,7 +981,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Area",
+              "topic": "Área",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -1017,8 +1017,8 @@
       "key": "mo.visionario.area.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 126",
-        "description": "Resolver, conferir e explicar um problema de áreas.",
+        "title": "10% no lado, quanto na área?",
+        "description": "Área: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1151,7 +1151,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Area",
+              "topic": "Área",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -1187,8 +1187,8 @@
       "key": "mo.visionario.area.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 127",
-        "description": "Resolver, conferir e explicar um problema de áreas.",
+        "title": "Só o contorno foi medido",
+        "description": "Área: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1317,7 +1317,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Area",
+              "topic": "Área",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -1353,8 +1353,8 @@
       "key": "mo.visionario.area.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 128",
-        "description": "Resolver, conferir e explicar um problema de ladrilhos.",
+        "title": "Hexágonos em volta de um ponto",
+        "description": "Área: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1483,7 +1483,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Area",
+              "topic": "Área",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -1519,8 +1519,8 @@
       "key": "mo.visionario.coordenadas.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 129",
-        "description": "Resolver, conferir e explicar um problema de transformações no plano.",
+        "title": "Espelho no eixo y",
+        "description": "Coordenadas: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1685,8 +1685,8 @@
       "key": "mo.visionario.coordenadas.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 130",
-        "description": "Resolver, conferir e explicar um problema de transformações no plano.",
+        "title": "Giro de 90° contra o relógio",
+        "description": "Coordenadas: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1851,8 +1851,8 @@
       "key": "mo.visionario.coordenadas.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 131",
-        "description": "Resolver, conferir e explicar um problema de transformações no plano.",
+        "title": "Meia volta na origem",
+        "description": "Coordenadas: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2017,8 +2017,8 @@
       "key": "mo.visionario.coordenadas.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 132",
-        "description": "Resolver, conferir e explicar um problema de transformações no plano.",
+        "title": "Três vezes mais longe da origem",
+        "description": "Coordenadas: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2183,8 +2183,8 @@
       "key": "mo.visionario.cubos.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 133",
-        "description": "Resolver, conferir e explicar um problema de volumes.",
+        "title": "Cubinhos com três faces pintadas",
+        "description": "Cubos, blocos e vistas: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2313,7 +2313,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Cubos",
+              "topic": "Cubos, blocos e vistas",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -2349,8 +2349,8 @@
       "key": "mo.visionario.cubos.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 134",
-        "description": "Resolver, conferir e explicar um problema de volumes.",
+        "title": "Só duas faces com tinta",
+        "description": "Cubos, blocos e vistas: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2479,7 +2479,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Cubos",
+              "topic": "Cubos, blocos e vistas",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -2515,8 +2515,8 @@
       "key": "mo.visionario.cubos.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 135",
-        "description": "Resolver, conferir e explicar um problema de volumes.",
+        "title": "Duas faces pintadas, cubo maior",
+        "description": "Cubos, blocos e vistas: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2645,7 +2645,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Cubos",
+              "topic": "Cubos, blocos e vistas",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -2681,8 +2681,8 @@
       "key": "mo.visionario.cubos.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 136",
-        "description": "Resolver, conferir e explicar um problema de volumes.",
+        "title": "Cubinhos que escaparam da tinta",
+        "description": "Cubos, blocos e vistas: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2811,7 +2811,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Cubos",
+              "topic": "Cubos, blocos e vistas",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -2847,8 +2847,8 @@
       "key": "mo.visionario.conjuntos.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 137",
-        "description": "Resolver, conferir e explicar um problema de conjuntos.",
+        "title": "28 pessoas, dois aplicativos",
+        "description": "Conjuntos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3017,8 +3017,8 @@
       "key": "mo.visionario.conjuntos.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 138",
-        "description": "Resolver, conferir e explicar um problema de conjuntos.",
+        "title": "Nem leem nem jogam",
+        "description": "Conjuntos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3187,8 +3187,8 @@
       "key": "mo.visionario.conjuntos.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 139",
-        "description": "Resolver, conferir e explicar um problema de conjuntos.",
+        "title": "De cada cem, quantos leem?",
+        "description": "Conjuntos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3353,8 +3353,8 @@
       "key": "mo.visionario.conjuntos.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 140",
-        "description": "Resolver, conferir e explicar um problema de conjuntos.",
+        "title": "Três clubes, três em todos",
+        "description": "Conjuntos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3519,8 +3519,8 @@
       "key": "mo.visionario.operacoes.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 141",
-        "description": "Resolver, conferir e explicar um problema de multiplicação em partes.",
+        "title": "47 × 12 em duas partes",
+        "description": "Operações: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3646,7 +3646,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Operacoes",
+              "topic": "Operações",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -3682,8 +3682,8 @@
       "key": "mo.visionario.operacoes.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 142",
-        "description": "Resolver, conferir e explicar um problema de multiplicação em partes.",
+        "title": "Uma dúzia de ingressos",
+        "description": "Operações: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3812,7 +3812,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Operacoes",
+              "topic": "Operações",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -3848,8 +3848,8 @@
       "key": "mo.visionario.operacoes.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 143",
-        "description": "Resolver, conferir e explicar um problema de estimativa.",
+        "title": "Quantos milhões na foto?",
+        "description": "Operações: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3978,7 +3978,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Operacoes",
+              "topic": "Operações",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -4014,8 +4014,8 @@
       "key": "mo.visionario.operacoes.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 144",
-        "description": "Resolver, conferir e explicar um problema de produtos notáveis.",
+        "title": "Que número acompanha o x?",
+        "description": "Operações: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4144,7 +4144,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Operacoes",
+              "topic": "Operações",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -4180,8 +4180,8 @@
       "key": "mo.visionario.medidas-unidades.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 145",
-        "description": "Resolver, conferir e explicar um problema de medidas e taxas.",
+        "title": "Baixar um arquivo de 1,5 GB",
+        "description": "Medidas e unidades: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4310,7 +4310,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Medidas unidades",
+              "topic": "Medidas e unidades",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -4346,8 +4346,8 @@
       "key": "mo.visionario.medidas-unidades.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 146",
-        "description": "Resolver, conferir e explicar um problema de medidas e taxas.",
+        "title": "72 km/h em um segundo",
+        "description": "Medidas e unidades: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4476,7 +4476,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Medidas unidades",
+              "topic": "Medidas e unidades",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -4512,8 +4512,8 @@
       "key": "mo.visionario.medidas-unidades.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 147",
-        "description": "Resolver, conferir e explicar um problema de medidas e taxas.",
+        "title": "Gente por quilômetro quadrado",
+        "description": "Medidas e unidades: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4642,7 +4642,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Medidas unidades",
+              "topic": "Medidas e unidades",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -4678,8 +4678,8 @@
       "key": "mo.visionario.medidas-unidades.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 148",
-        "description": "Resolver, conferir e explicar um problema de notação científica.",
+        "title": "Um zero vírgula cheio de zeros",
+        "description": "Medidas e unidades: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4812,7 +4812,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Medidas unidades",
+              "topic": "Medidas e unidades",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -4848,8 +4848,8 @@
       "key": "mo.visionario.calendario.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 149",
-        "description": "Resolver, conferir e explicar uma relação de calendario.",
+        "title": "Segunda-feira mais 45 dias",
+        "description": "Calendário: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4989,7 +4989,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Calendario",
+              "topic": "Calendário",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -5025,8 +5025,8 @@
       "key": "mo.visionario.calendario.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 150",
-        "description": "Resolver, conferir e explicar um problema de calendário e divisão com resto.",
+        "title": "Que dia foi há cem dias?",
+        "description": "Calendário: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5166,7 +5166,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Calendario",
+              "topic": "Calendário",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -5202,8 +5202,8 @@
       "key": "mo.visionario.calendario.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 151",
-        "description": "Resolver, conferir e explicar um problema de calendário e divisão com resto.",
+        "title": "O ano seguinte começa quando?",
+        "description": "Calendário: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5343,7 +5343,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Calendario",
+              "topic": "Calendário",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -5379,8 +5379,8 @@
       "key": "mo.visionario.calendario.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 152",
-        "description": "Resolver, conferir e explicar uma relação de calendario.",
+        "title": "Mil dias depois de segunda",
+        "description": "Calendário: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5520,7 +5520,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Calendario",
+              "topic": "Calendário",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -5556,8 +5556,8 @@
       "key": "mo.visionario.extremos.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 153",
-        "description": "Resolver, conferir e explicar um problema de posição dos algarismos.",
+        "title": "O maior ímpar possível",
+        "description": "Maior e menor possível: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5686,7 +5686,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Extremos",
+              "topic": "Maior e menor possível",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -5722,8 +5722,8 @@
       "key": "mo.visionario.extremos.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 154",
-        "description": "Resolver, conferir e explicar um problema de posição dos algarismos.",
+        "title": "Pequeno, mas múltiplo de cinco",
+        "description": "Maior e menor possível: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5856,7 +5856,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Extremos",
+              "topic": "Maior e menor possível",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"

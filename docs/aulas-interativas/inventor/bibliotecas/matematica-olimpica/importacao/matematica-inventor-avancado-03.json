@@ -21,8 +21,8 @@
       "key": "mo.inventor.contagem.advanced.2",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 35",
-        "description": "Resolver, conferir e explicar uma relação de contagem.",
+        "title": "Sete letras formando duplas",
+        "description": "Contagem: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -191,8 +191,8 @@
       "key": "mo.inventor.contagem.advanced.3",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 36",
-        "description": "Resolver, conferir e explicar uma relação de contagem.",
+        "title": "Oito letras, códigos de duas",
+        "description": "Contagem: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -361,8 +361,8 @@
       "key": "mo.inventor.contagem.advanced.4",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 37",
-        "description": "Resolver, conferir e explicar uma relação de contagem.",
+        "title": "AB e BA contam juntos",
+        "description": "Contagem: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -531,8 +531,8 @@
       "key": "mo.inventor.caminhos.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 38",
-        "description": "Resolver, conferir e explicar uma relação de caminhos.",
+        "title": "Rotas que passam pelo ponto",
+        "description": "Caminhos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -705,8 +705,8 @@
       "key": "mo.inventor.caminhos.advanced.2",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 39",
-        "description": "Resolver, conferir e explicar uma relação de caminhos.",
+        "title": "Rotas que evitam o ponto",
+        "description": "Caminhos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -875,8 +875,8 @@
       "key": "mo.inventor.caminhos.advanced.3",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 40",
-        "description": "Resolver, conferir e explicar uma relação de caminhos.",
+        "title": "Por que dois vezes dois?",
+        "description": "Caminhos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1030,8 +1030,8 @@
       "key": "mo.inventor.probabilidade.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 41",
-        "description": "Resolver, conferir e explicar uma relação de probabilidade.",
+        "title": "Sete em dois dados",
+        "description": "Probabilidade: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1204,8 +1204,8 @@
       "key": "mo.inventor.invariante.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 42",
-        "description": "Resolver, conferir e explicar uma relação de invariante.",
+        "title": "Um ganha, o outro perde",
+        "description": "O que nunca muda: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1335,7 +1335,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Invariante",
+              "topic": "O que nunca muda",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -1371,8 +1371,8 @@
       "key": "mo.inventor.logica.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 43",
-        "description": "Resolver, conferir e explicar uma relação de lógica.",
+        "title": "Como derrubar a frase de Dedé",
+        "description": "Lógica: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1526,8 +1526,8 @@
       "key": "mo.inventor.dados.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 44",
-        "description": "Resolver, conferir e explicar uma relação de dados.",
+        "title": "Uma partida fora do comum",
+        "description": "Tabelas e gráficos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1660,7 +1660,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Dados",
+              "topic": "Tabelas e gráficos",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -1696,7 +1696,7 @@
       "key": "mo.inventor.dados.advanced.2",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 45",
+        "title": "Quem saiu da média?",
         "description": "Resolver, conferir e explicar: tirar um valor da média.",
         "objectives": [
           {
@@ -1834,7 +1834,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Dados",
+              "topic": "Tabelas e gráficos",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -1870,7 +1870,7 @@
       "key": "mo.inventor.dados.advanced.3",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 46",
+        "title": "Pontos para subir a média",
         "description": "Resolver, conferir e explicar: o valor que muda a média.",
         "objectives": [
           {
@@ -2008,7 +2008,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Dados",
+              "topic": "Tabelas e gráficos",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -2044,8 +2044,8 @@
       "key": "mo.inventor.dados.advanced.4",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 47",
-        "description": "Resolver, conferir e explicar uma relação de dados.",
+        "title": "Média ou mediana, quem balança?",
+        "description": "Tabelas e gráficos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2163,7 +2163,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Dados",
+              "topic": "Tabelas e gráficos",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -2199,7 +2199,7 @@
       "key": "mo.inventor.trocas-posicionais.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 48",
+        "title": "A televisão de 40 polegadas",
         "description": "Resolver, conferir e explicar: trocar polegadas por centímetros.",
         "objectives": [
           {
@@ -2337,7 +2337,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Trocas posicionais",
+              "topic": "Contas com trocas",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -2373,7 +2373,7 @@
       "key": "mo.inventor.multiplicar-decompor.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 49",
+        "title": "Uma torneira pingando o dia todo",
         "description": "Resolver, conferir e explicar: minutos, horas e litros.",
         "objectives": [
           {
@@ -2547,8 +2547,8 @@
       "key": "mo.inventor.divisao-euclidiana.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 50",
-        "description": "Resolver, conferir e explicar uma relação de divisão com resto.",
+        "title": "Vans para ninguém ficar de fora",
+        "description": "Divisão com resto: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2717,8 +2717,8 @@
       "key": "mo.inventor.poligonos.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 51",
-        "description": "Resolver, conferir e explicar uma relação de polígonos.",
+        "title": "Soma certa, ângulos iguais?",
+        "description": "Polígonos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2872,8 +2872,8 @@
       "key": "mo.inventor.quadrados-magicos.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 52",
-        "description": "Resolver, conferir e explicar uma relação de quadrados mágicos.",
+        "title": "Por que o cinco no centro?",
+        "description": "Quadrados mágicos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3027,8 +3027,8 @@
       "key": "mo.inventor.algoritmos.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 53",
-        "description": "Resolver, conferir e explicar uma relação de algoritmos.",
+        "title": "Sempre o maior quadrado possível",
+        "description": "Passos e máquinas de calcular: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3165,7 +3165,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Algoritmos",
+              "topic": "Passos e máquinas de calcular",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -3201,8 +3201,8 @@
       "key": "mo.inventor.decimal.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 54",
-        "description": "Resolver, conferir e explicar uma relação de números decimais.",
+        "title": "Zero, quatro e cinco",
+        "description": "Algarismos e ordens do número: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3371,8 +3371,8 @@
       "key": "mo.inventor.decimal.advanced.2",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 55",
-        "description": "Resolver, conferir e explicar uma relação de números decimais.",
+        "title": "O menor de três algarismos",
+        "description": "Algarismos e ordens do número: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3541,8 +3541,8 @@
       "key": "mo.inventor.decimal.advanced.3",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 56",
-        "description": "Resolver, conferir e explicar uma relação de números decimais.",
+        "title": "Só valem os pares",
+        "description": "Algarismos e ordens do número: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3711,8 +3711,8 @@
       "key": "mo.inventor.decimal.advanced.4",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 57",
-        "description": "Resolver, conferir e explicar uma relação de números decimais.",
+        "title": "Maior número, nada repetido",
+        "description": "Algarismos e ordens do número: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3877,8 +3877,8 @@
       "key": "mo.inventor.igualdade.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 58",
-        "description": "Resolver, conferir e explicar uma relação de igualdade.",
+        "title": "Quatro peças mudam de coleção",
+        "description": "Igualdades e balanças: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4007,7 +4007,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Igualdade",
+              "topic": "Igualdades e balanças",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -4043,7 +4043,7 @@
       "key": "mo.inventor.igualdade.advanced.2",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 59",
+        "title": "A esfera ao lado dos cubos",
         "description": "Resolver, conferir e explicar: comparar duas pesagens.",
         "objectives": [
           {
@@ -4181,7 +4181,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Igualdade",
+              "topic": "Igualdades e balanças",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -4217,7 +4217,7 @@
       "key": "mo.inventor.igualdade.advanced.3",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 60",
+        "title": "Dois potes perdendo balas",
         "description": "Resolver, conferir e explicar: a diferença que não muda.",
         "objectives": [
           {
@@ -4355,7 +4355,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Igualdade",
+              "topic": "Igualdades e balanças",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -4391,7 +4391,7 @@
       "key": "mo.inventor.igualdade.advanced.4",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 61",
+        "title": "Duas contas, o mesmo resultado",
         "description": "Resolver, conferir e explicar: equação com o número dos dois lados.",
         "objectives": [
           {
@@ -4529,7 +4529,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Igualdade",
+              "topic": "Igualdades e balanças",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -4565,8 +4565,8 @@
       "key": "mo.inventor.fila.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 62",
-        "description": "Resolver, conferir e explicar uma relação de fila.",
+        "title": "Quinto de cá, sétimo de lá",
+        "description": "Filas e posições: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4699,7 +4699,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Fila",
+              "topic": "Filas e posições",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -4735,8 +4735,8 @@
       "key": "mo.inventor.ciclo.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 63",
-        "description": "Resolver, conferir e explicar uma relação de ciclo.",
+        "title": "Quando o círculo reaparece?",
+        "description": "Sequências e padrões: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4869,7 +4869,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Ciclo",
+              "topic": "Sequências e padrões",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -4905,8 +4905,8 @@
       "key": "mo.inventor.ciclo.advanced.2",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 64",
-        "description": "Resolver, conferir e explicar uma relação de ciclo.",
+        "title": "Lá na posição cem",
+        "description": "Sequências e padrões: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5036,7 +5036,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Ciclo",
+              "topic": "Sequências e padrões",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -5072,8 +5072,8 @@
       "key": "mo.inventor.ciclo.advanced.3",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 65",
-        "description": "Resolver, conferir e explicar uma relação de ciclo.",
+        "title": "Procurando a estrela anterior",
+        "description": "Sequências e padrões: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5202,7 +5202,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Ciclo",
+              "topic": "Sequências e padrões",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -5238,8 +5238,8 @@
       "key": "mo.inventor.ciclo.advanced.4",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 66",
-        "description": "Resolver, conferir e explicar uma relação de ciclo.",
+        "title": "Sem desenhar a fila inteira",
+        "description": "Sequências e padrões: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5357,7 +5357,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Ciclo",
+              "topic": "Sequências e padrões",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -5393,8 +5393,8 @@
       "key": "mo.inventor.espacial.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 67",
-        "description": "Resolver, conferir e explicar uma relação de figuras espaciais.",
+        "title": "Mais comprida e mais baixa",
+        "description": "Figuras espaciais: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5548,8 +5548,8 @@
       "key": "mo.inventor.conjuntos.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 68",
-        "description": "Resolver, conferir e explicar uma relação de conjuntos.",
+        "title": "Nem futebol nem vôlei",
+        "description": "Conjuntos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5718,7 +5718,7 @@
       "key": "mo.inventor.conjuntos.advanced.2",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 69",
+        "title": "Nem do dois, nem do três",
         "description": "Resolver, conferir e explicar: contar os que ficam de fora.",
         "objectives": [
           {

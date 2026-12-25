@@ -21,8 +21,8 @@
       "key": "mo.realizador.porcentagem.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 71",
-        "description": "Resolver, conferir e explicar uma relação de porcentagem.",
+        "title": "Preço final do serviço",
+        "description": "Porcentagem: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -191,8 +191,8 @@
       "key": "mo.realizador.porcentagem.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 72",
-        "description": "Resolver, conferir e explicar uma relação de porcentagem.",
+        "title": "À vista ou em seis vezes",
+        "description": "Porcentagem: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -357,8 +357,8 @@
       "key": "mo.realizador.porcentagem.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 73",
-        "description": "Resolver, conferir e explicar uma relação de porcentagem.",
+        "title": "O preço antes do desconto",
+        "description": "Porcentagem: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -523,8 +523,8 @@
       "key": "mo.realizador.proporcao.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 74",
-        "description": "Resolver, conferir e explicar uma relação de proporcao.",
+        "title": "Claras e escuras no piso",
+        "description": "Proporção: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -646,7 +646,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Proporcao",
+              "topic": "Proporção",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -682,8 +682,8 @@
       "key": "mo.realizador.proporcao.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 75",
-        "description": "Resolver, conferir e explicar uma relação de proporcao.",
+        "title": "Arroz para dez pessoas",
+        "description": "Proporção: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -816,7 +816,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Proporcao",
+              "topic": "Proporção",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -852,8 +852,8 @@
       "key": "mo.realizador.proporcao.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 76",
-        "description": "Resolver, conferir e explicar uma relação de proporcao.",
+        "title": "Oito minutos de máquina",
+        "description": "Proporção: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -979,7 +979,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Proporcao",
+              "topic": "Proporção",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -1015,8 +1015,8 @@
       "key": "mo.realizador.proporcao.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 77",
-        "description": "Resolver, conferir e explicar uma relação de proporcao.",
+        "title": "Mais um para limpar o galpão",
+        "description": "Proporção: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1142,7 +1142,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Proporcao",
+              "topic": "Proporção",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -1178,8 +1178,8 @@
       "key": "mo.realizador.perimetro.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 78",
-        "description": "Resolver, conferir e explicar uma relação de perimetro.",
+        "title": "Dando a volta no retângulo",
+        "description": "Perímetro: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1343,7 +1343,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Perimetro",
+              "topic": "Perímetro",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -1379,8 +1379,8 @@
       "key": "mo.realizador.perimetro.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 79",
-        "description": "Resolver, conferir e explicar uma relação de perimetro.",
+        "title": "Rodapé, menos na porta",
+        "description": "Perímetro: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1513,7 +1513,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Perimetro",
+              "topic": "Perímetro",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -1549,8 +1549,8 @@
       "key": "mo.realizador.perimetro.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 80",
-        "description": "Resolver, conferir e explicar uma relação de perimetro.",
+        "title": "Terreno com um lado conhecido",
+        "description": "Perímetro: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1679,7 +1679,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Perimetro",
+              "topic": "Perímetro",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -1715,8 +1715,8 @@
       "key": "mo.realizador.perimetro.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 81",
-        "description": "Resolver, conferir e explicar uma relação de perimetro.",
+        "title": "Contorno de um canteiro em L",
+        "description": "Perímetro: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1849,7 +1849,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Perimetro",
+              "topic": "Perímetro",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -1885,8 +1885,8 @@
       "key": "mo.realizador.conjuntos.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 82",
-        "description": "Resolver, conferir e explicar uma relação de conjuntos.",
+        "title": "Ônibus, bicicleta ou nenhum dos dois",
+        "description": "Conjuntos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2052,8 +2052,8 @@
       "key": "mo.realizador.conjuntos.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 83",
-        "description": "Resolver, conferir e explicar uma relação de conjuntos.",
+        "title": "Quem aprovou o horário novo",
+        "description": "Conjuntos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2219,8 +2219,8 @@
       "key": "mo.realizador.conjuntos.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 84",
-        "description": "Resolver, conferir e explicar uma relação de conjuntos.",
+        "title": "Cinco salários, um bem maior",
+        "description": "Conjuntos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2389,8 +2389,8 @@
       "key": "mo.realizador.conjuntos.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 85",
-        "description": "Resolver, conferir e explicar uma relação de conjuntos.",
+        "title": "Falta a quarta nota",
+        "description": "Conjuntos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2556,8 +2556,8 @@
       "key": "mo.realizador.trocas-posicionais.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 86",
-        "description": "Resolver, conferir e explicar uma relação de trocas posicionais.",
+        "title": "Somando a partir das unidades",
+        "description": "Contas com trocas: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2683,7 +2683,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Trocas posicionais",
+              "topic": "Contas com trocas",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -2719,8 +2719,8 @@
       "key": "mo.realizador.trocas-posicionais.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 87",
-        "description": "Resolver, conferir e explicar uma relação de trocas posicionais.",
+        "title": "Depois que o dinheiro sai",
+        "description": "Contas com trocas: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2853,7 +2853,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Trocas posicionais",
+              "topic": "Contas com trocas",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -2889,8 +2889,8 @@
       "key": "mo.realizador.trocas-posicionais.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 88",
-        "description": "Resolver, conferir e explicar uma relação de trocas posicionais.",
+        "title": "Troco para vinte reais",
+        "description": "Contas com trocas: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3027,7 +3027,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Trocas posicionais",
+              "topic": "Contas com trocas",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -3063,8 +3063,8 @@
       "key": "mo.realizador.trocas-posicionais.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 89",
-        "description": "Resolver, conferir e explicar uma relação de trocas posicionais.",
+        "title": "Três pacotes com centavos",
+        "description": "Contas com trocas: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3197,7 +3197,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Trocas posicionais",
+              "topic": "Contas com trocas",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -3233,8 +3233,8 @@
       "key": "mo.realizador.multiplicar-decompor.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 90",
-        "description": "Resolver, conferir e explicar uma relação de multiplicar decompor.",
+        "title": "Separe o dezesseis e multiplique",
+        "description": "Multiplicar em partes: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3360,7 +3360,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Multiplicar decompor",
+              "topic": "Multiplicar em partes",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -3396,8 +3396,8 @@
       "key": "mo.realizador.multiplicar-decompor.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 91",
-        "description": "Resolver, conferir e explicar uma relação de multiplicar decompor.",
+        "title": "Pagamento por 160 horas",
+        "description": "Multiplicar em partes: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3526,7 +3526,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Multiplicar decompor",
+              "topic": "Multiplicar em partes",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -3562,8 +3562,8 @@
       "key": "mo.realizador.multiplicar-decompor.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 92",
-        "description": "Resolver, conferir e explicar uma relação de multiplicar decompor.",
+        "title": "Um quilo do mesmo café",
+        "description": "Multiplicar em partes: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3692,7 +3692,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Multiplicar decompor",
+              "topic": "Multiplicar em partes",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -3728,8 +3728,8 @@
       "key": "mo.realizador.multiplicar-decompor.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 93",
-        "description": "Resolver, conferir e explicar uma relação de multiplicar decompor.",
+        "title": "Um a mais, um a menos",
+        "description": "Multiplicar em partes: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3855,7 +3855,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Multiplicar decompor",
+              "topic": "Multiplicar em partes",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -3891,8 +3891,8 @@
       "key": "mo.realizador.divisao-euclidiana.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 94",
-        "description": "Resolver, conferir e explicar uma relação de divisao euclidiana.",
+        "title": "Mil e tantas peças encaixotadas",
+        "description": "Divisão com resto: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4018,7 +4018,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Divisao euclidiana",
+              "topic": "Divisão com resto",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -4054,8 +4054,8 @@
       "key": "mo.realizador.divisao-euclidiana.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 95",
-        "description": "Resolver, conferir e explicar uma relação de divisao euclidiana.",
+        "title": "Vans para todo mundo",
+        "description": "Divisão com resto: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4181,7 +4181,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Divisao euclidiana",
+              "topic": "Divisão com resto",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -4217,8 +4217,8 @@
       "key": "mo.realizador.divisao-euclidiana.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 96",
-        "description": "Resolver, conferir e explicar uma relação de divisao euclidiana.",
+        "title": "Dívida em doze parcelas",
+        "description": "Divisão com resto: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4347,7 +4347,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Divisao euclidiana",
+              "topic": "Divisão com resto",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -4383,8 +4383,8 @@
       "key": "mo.realizador.divisao-euclidiana.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 97",
-        "description": "Resolver, conferir e explicar uma relação de divisao euclidiana.",
+        "title": "Pedaços inteiros de um rolo",
+        "description": "Divisão com resto: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4510,7 +4510,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Divisao euclidiana",
+              "topic": "Divisão com resto",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -4546,8 +4546,8 @@
       "key": "mo.realizador.poligonos.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 98",
-        "description": "Resolver, conferir e explicar uma relação de poligonos.",
+        "title": "Polígono fatiado em triângulos",
+        "description": "Polígonos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4673,7 +4673,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Poligonos",
+              "topic": "Polígonos",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -4709,8 +4709,8 @@
       "key": "mo.realizador.poligonos.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 99",
-        "description": "Resolver, conferir e explicar uma relação de poligonos.",
+        "title": "Ângulos de dentro do pentágono",
+        "description": "Polígonos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4843,7 +4843,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Poligonos",
+              "topic": "Polígonos",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -4879,8 +4879,8 @@
       "key": "mo.realizador.poligonos.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 100",
-        "description": "Resolver, conferir e explicar uma relação de poligonos.",
+        "title": "Cantos que não são vizinhos",
+        "description": "Polígonos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5010,7 +5010,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Poligonos",
+              "topic": "Polígonos",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -5046,8 +5046,8 @@
       "key": "mo.realizador.poligonos.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 101",
-        "description": "Resolver, conferir e explicar uma relação de poligonos.",
+        "title": "Hexágonos em volta de um ponto",
+        "description": "Polígonos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5177,7 +5177,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Poligonos",
+              "topic": "Polígonos",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -5213,8 +5213,8 @@
       "key": "mo.realizador.divisibilidade.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 102",
-        "description": "Resolver, conferir e explicar uma relação de divisibilidade.",
+        "title": "Trinta e um por seis",
+        "description": "Divisibilidade: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5376,8 +5376,8 @@
       "key": "mo.realizador.divisibilidade.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 103",
-        "description": "Resolver, conferir e explicar uma relação de divisibilidade.",
+        "title": "Cinquenta em grupos de oito",
+        "description": "Divisibilidade: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5539,8 +5539,8 @@
       "key": "mo.realizador.divisibilidade.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 104",
-        "description": "Resolver, conferir e explicar uma relação de divisibilidade.",
+        "title": "Daqui a cinquenta horas",
+        "description": "Divisibilidade: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5702,8 +5702,8 @@
       "key": "mo.realizador.divisibilidade.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 105",
-        "description": "Resolver, conferir e explicar uma relação de divisibilidade.",
+        "title": "Passa de cinquenta e deixa três",
+        "description": "Divisibilidade: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",

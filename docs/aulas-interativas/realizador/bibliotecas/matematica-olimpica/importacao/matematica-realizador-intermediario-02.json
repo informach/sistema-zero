@@ -21,8 +21,8 @@
       "key": "mo.realizador.cubos.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 36",
-        "description": "Resolver, conferir e explicar uma relação de cubos.",
+        "title": "Colunas de cubinhos na mesa",
+        "description": "Cubos, blocos e vistas: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -322,7 +322,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Cubos",
+              "topic": "Cubos, blocos e vistas",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -358,8 +358,8 @@
       "key": "mo.realizador.cubos.intermediate.2",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 37",
-        "description": "Resolver, conferir e explicar uma relação de cubos.",
+        "title": "Três furos no cubo",
+        "description": "Cubos, blocos e vistas: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -489,7 +489,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Cubos",
+              "topic": "Cubos, blocos e vistas",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -525,8 +525,8 @@
       "key": "mo.realizador.cubos.intermediate.3",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 38",
-        "description": "Resolver, conferir e explicar uma relação de cubos.",
+        "title": "Papel para forrar a caixa",
+        "description": "Cubos, blocos e vistas: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -659,7 +659,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Cubos",
+              "topic": "Cubos, blocos e vistas",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -695,8 +695,8 @@
       "key": "mo.realizador.cubos.intermediate.4",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 39",
-        "description": "Resolver, conferir e explicar uma relação de cubos.",
+        "title": "Uma folha vira caixa",
+        "description": "Cubos, blocos e vistas: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -829,7 +829,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Cubos",
+              "topic": "Cubos, blocos e vistas",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -865,8 +865,8 @@
       "key": "mo.realizador.logica.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 40",
-        "description": "Resolver, conferir e explicar uma relação de logica.",
+        "title": "Listrado, logo triangular?",
+        "description": "Lógica: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -981,7 +981,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Logica",
+              "topic": "Lógica",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -1017,8 +1017,8 @@
       "key": "mo.realizador.dados.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 41",
-        "description": "Resolver, conferir e explicar uma relação de dados.",
+        "title": "Medida que fica no meio",
+        "description": "Tabelas e gráficos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1144,7 +1144,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Dados",
+              "topic": "Tabelas e gráficos",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -1180,8 +1180,8 @@
       "key": "mo.realizador.dados.intermediate.2",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 42",
-        "description": "Resolver, conferir e explicar uma relação de dados.",
+        "title": "Média e mediana dos salários",
+        "description": "Tabelas e gráficos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1311,7 +1311,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Dados",
+              "topic": "Tabelas e gráficos",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -1347,8 +1347,8 @@
       "key": "mo.realizador.dados.intermediate.3",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 43",
-        "description": "Resolver, conferir e explicar uma relação de dados.",
+        "title": "Prova pesa três, trabalho pesa dois",
+        "description": "Tabelas e gráficos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1478,7 +1478,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Dados",
+              "topic": "Tabelas e gráficos",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -1514,8 +1514,8 @@
       "key": "mo.realizador.dados.intermediate.4",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 44",
-        "description": "Resolver, conferir e explicar uma relação de dados.",
+        "title": "O gráfico que exagera",
+        "description": "Tabelas e gráficos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1645,7 +1645,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Dados",
+              "topic": "Tabelas e gráficos",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -1681,8 +1681,8 @@
       "key": "mo.realizador.operacoes.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 45",
-        "description": "Resolver, conferir e explicar uma relação de operacoes.",
+        "title": "Caixas de no máximo seis",
+        "description": "Operações: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1808,7 +1808,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Operacoes",
+              "topic": "Operações",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -1844,8 +1844,8 @@
       "key": "mo.realizador.operacoes.intermediate.2",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 46",
-        "description": "Resolver, conferir e explicar uma relação de operacoes.",
+        "title": "O operador sobe com a carga",
+        "description": "Operações: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1975,7 +1975,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Operacoes",
+              "topic": "Operações",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -2011,8 +2011,8 @@
       "key": "mo.realizador.operacoes.intermediate.3",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 47",
-        "description": "Resolver, conferir e explicar uma relação de operacoes.",
+        "title": "Impressoras trabalhando juntas",
+        "description": "Operações: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2145,7 +2145,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Operacoes",
+              "topic": "Operações",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -2181,8 +2181,8 @@
       "key": "mo.realizador.operacoes.intermediate.4",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 48",
-        "description": "Resolver, conferir e explicar uma relação de operacoes.",
+        "title": "Concentrado em 36 litros de suco",
+        "description": "Operações: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2315,7 +2315,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Operacoes",
+              "topic": "Operações",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -2351,8 +2351,8 @@
       "key": "mo.realizador.medidas-unidades.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 49",
-        "description": "Resolver, conferir e explicar uma relação de medidas unidades.",
+        "title": "Quanto peso ainda cabe?",
+        "description": "Medidas e unidades: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2481,7 +2481,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Medidas unidades",
+              "topic": "Medidas e unidades",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -2517,8 +2517,8 @@
       "key": "mo.realizador.medidas-unidades.intermediate.2",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 50",
-        "description": "Resolver, conferir e explicar uma relação de medidas unidades.",
+        "title": "Gotas conforme o peso",
+        "description": "Medidas e unidades: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2651,7 +2651,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Medidas unidades",
+              "topic": "Medidas e unidades",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -2687,8 +2687,8 @@
       "key": "mo.realizador.medidas-unidades.intermediate.3",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 51",
-        "description": "Resolver, conferir e explicar uma relação de medidas unidades.",
+        "title": "Meia hora de chuveiro",
+        "description": "Medidas e unidades: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2821,7 +2821,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Medidas unidades",
+              "topic": "Medidas e unidades",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -2857,8 +2857,8 @@
       "key": "mo.realizador.medidas-unidades.intermediate.4",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 52",
-        "description": "Resolver, conferir e explicar uma relação de medidas unidades.",
+        "title": "Fotos em dois gigabytes",
+        "description": "Medidas e unidades: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2988,7 +2988,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Medidas unidades",
+              "topic": "Medidas e unidades",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -3024,8 +3024,8 @@
       "key": "mo.realizador.calendario.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 53",
-        "description": "Resolver, conferir e explicar uma relação de calendario.",
+        "title": "Evento que passa das dez",
+        "description": "Calendário: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3158,7 +3158,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Calendario",
+              "topic": "Calendário",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -3194,8 +3194,8 @@
       "key": "mo.realizador.calendario.intermediate.2",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 54",
-        "description": "Resolver, conferir e explicar uma relação de calendario.",
+        "title": "Plantão na segunda-feira",
+        "description": "Calendário: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3328,7 +3328,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Calendario",
+              "topic": "Calendário",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -3364,8 +3364,8 @@
       "key": "mo.realizador.calendario.intermediate.3",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 55",
-        "description": "Resolver, conferir e explicar uma relação de calendario.",
+        "title": "Quintas-feiras de março",
+        "description": "Calendário: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3491,7 +3491,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Calendario",
+              "topic": "Calendário",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -3527,8 +3527,8 @@
       "key": "mo.realizador.calendario.intermediate.4",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 56",
-        "description": "Resolver, conferir e explicar uma relação de calendario.",
+        "title": "Cinco dias sim, dois não",
+        "description": "Calendário: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3658,7 +3658,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Calendario",
+              "topic": "Calendário",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -3694,8 +3694,8 @@
       "key": "mo.realizador.extremos.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 57",
-        "description": "Resolver, conferir e explicar uma relação de extremos.",
+        "title": "Um muro no lugar da cerca",
+        "description": "Maior e menor possível: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3832,7 +3832,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Extremos",
+              "topic": "Maior e menor possível",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -3868,8 +3868,8 @@
       "key": "mo.realizador.area.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 58",
-        "description": "Resolver, conferir e explicar uma relação de area.",
+        "title": "Depois do recorte, quanto sobra?",
+        "description": "Área: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3999,7 +3999,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Area",
+              "topic": "Área",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -4035,8 +4035,8 @@
       "key": "mo.realizador.area.intermediate.2",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 59",
-        "description": "Resolver, conferir e explicar uma relação de area.",
+        "title": "Telhado em forma de trapézio",
+        "description": "Área: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4169,7 +4169,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Area",
+              "topic": "Área",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -4205,8 +4205,8 @@
       "key": "mo.realizador.area.intermediate.3",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 60",
-        "description": "Resolver, conferir e explicar uma relação de area.",
+        "title": "Dez por cento para as perdas",
+        "description": "Área: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4336,7 +4336,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Area",
+              "topic": "Área",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -4372,8 +4372,8 @@
       "key": "mo.realizador.area.intermediate.4",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 61",
-        "description": "Resolver, conferir e explicar uma relação de area.",
+        "title": "Triângulo marcado por coordenadas",
+        "description": "Área: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4503,7 +4503,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Area",
+              "topic": "Área",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -4539,8 +4539,8 @@
       "key": "mo.realizador.gavetas.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 62",
-        "description": "Resolver, conferir e explicar uma relação de gavetas.",
+        "title": "Pastas em cinco gavetas",
+        "description": "Garantir no pior caso: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4666,7 +4666,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Gavetas",
+              "topic": "Garantir no pior caso",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -4702,8 +4702,8 @@
       "key": "mo.realizador.gavetas.intermediate.2",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 63",
-        "description": "Resolver, conferir e explicar uma relação de gavetas.",
+        "title": "Três cartões da mesma cor",
+        "description": "Garantir no pior caso: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4833,7 +4833,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Gavetas",
+              "topic": "Garantir no pior caso",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -4869,8 +4869,8 @@
       "key": "mo.realizador.gavetas.intermediate.3",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 64",
-        "description": "Resolver, conferir e explicar uma relação de gavetas.",
+        "title": "Até sair um verde",
+        "description": "Garantir no pior caso: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5000,7 +5000,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Gavetas",
+              "topic": "Garantir no pior caso",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -5036,8 +5036,8 @@
       "key": "mo.realizador.gavetas.intermediate.4",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 65",
-        "description": "Resolver, conferir e explicar uma relação de gavetas.",
+        "title": "Cabos entre quatro bairros",
+        "description": "Garantir no pior caso: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5167,7 +5167,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Gavetas",
+              "topic": "Garantir no pior caso",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -5203,8 +5203,8 @@
       "key": "mo.realizador.fracoes.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 66",
-        "description": "Resolver, conferir e explicar uma relação de fracoes.",
+        "title": "Metade e um terço do resto",
+        "description": "Frações: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5330,7 +5330,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Fracoes",
+              "topic": "Frações",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -5366,8 +5366,8 @@
       "key": "mo.realizador.fracoes.intermediate.2",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 67",
-        "description": "Resolver, conferir e explicar uma relação de fracoes.",
+        "title": "Fração de uma fração de tinta",
+        "description": "Frações: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5497,7 +5497,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Fracoes",
+              "topic": "Frações",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -5533,8 +5533,8 @@
       "key": "mo.realizador.fracoes.intermediate.3",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 68",
-        "description": "Resolver, conferir e explicar uma relação de fracoes.",
+        "title": "Quantas doses tem a garrafa?",
+        "description": "Frações: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5664,7 +5664,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Fracoes",
+              "topic": "Frações",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -5700,8 +5700,8 @@
       "key": "mo.realizador.fracoes.intermediate.4",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 69",
-        "description": "Resolver, conferir e explicar uma relação de fracoes.",
+        "title": "Um terço não apareceu",
+        "description": "Frações: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5831,7 +5831,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Fracoes",
+              "topic": "Frações",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -5867,8 +5867,8 @@
       "key": "mo.realizador.porcentagem.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 70",
-        "description": "Resolver, conferir e explicar uma relação de porcentagem.",
+        "title": "Sobe vinte, desce vinte e cinco",
+        "description": "Porcentagem: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",

@@ -21,8 +21,8 @@
       "key": "mo.realizador.repeticao-combinatoria.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 106",
-        "description": "Resolver, conferir e explicar uma relação de repeticao combinatoria.",
+        "title": "Quatro peças iguais, três caixas",
+        "description": "Combinações com repetição: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -138,7 +138,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Repeticao combinatoria",
+              "topic": "Combinações com repetição",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -174,8 +174,8 @@
       "key": "mo.realizador.radicais.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 107",
-        "description": "Resolver, conferir e explicar uma relação de radicais.",
+        "title": "Raiz e quadrado se cancelam?",
+        "description": "Radicais: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",

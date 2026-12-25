@@ -21,7 +21,7 @@
       "key": "equacoes-em-recuperacao-1",
       "contentVersion": 103,
       "content": {
-        "title": "Equações e inequações: novo encontro 1",
+        "title": "A maior das duas raízes",
         "description": "Aplicar três estratégias em situações novas e observar o que já consegue resolver sem pistas.",
         "objectives": [
           {
@@ -598,7 +598,7 @@
       "key": "espaco-recuperacao-2",
       "contentVersion": 103,
       "content": {
-        "title": "Geometria espacial: novo encontro 2",
+        "title": "Arestas de um prisma pentagonal",
         "description": "Aplicar três estratégias em situações novas e observar o que já consegue resolver sem pistas.",
         "objectives": [
           {
@@ -1159,7 +1159,7 @@
       "key": "funcoes-recuperacao-2",
       "contentVersion": 103,
       "content": {
-        "title": "Funções e gráficos: novo encontro 2",
+        "title": "8 elevado a uma fração",
         "description": "Aplicar três estratégias em situações novas e observar o que já consegue resolver sem pistas.",
         "objectives": [
           {
@@ -2890,7 +2890,7 @@
       "key": "geometria-plana-recuperacao-1",
       "contentVersion": 103,
       "content": {
-        "title": "Geometria plana: novo encontro 1",
+        "title": "Ângulos 2x, 3x e 4x",
         "description": "Aplicar três estratégias em situações novas e observar o que já consegue resolver sem pistas.",
         "objectives": [
           {
@@ -3461,7 +3461,7 @@
       "key": "geometria-plana-recuperacao-2",
       "contentVersion": 103,
       "content": {
-        "title": "Geometria plana: novo encontro 2",
+        "title": "Virando 24° em cada canto",
         "description": "Aplicar três estratégias em situações novas e observar o que já consegue resolver sem pistas.",
         "objectives": [
           {
@@ -4032,7 +4032,7 @@
       "key": "inducao-recuperacao-1",
       "contentVersion": 103,
       "content": {
-        "title": "Indução e generalização: novo encontro 1",
+        "title": "Por onde começa a prova?",
         "description": "Aplicar três estratégias em situações novas e observar o que já consegue resolver sem pistas.",
         "objectives": [
           {
@@ -5793,7 +5793,7 @@
       "key": "recorrencias-recuperacao-1",
       "contentVersion": 103,
       "content": {
-        "title": "Sequências e recorrências: novo encontro 1",
+        "title": "Cada degrau leva mais peças",
         "description": "Aplicar três estratégias em situações novas e observar o que já consegue resolver sem pistas.",
         "objectives": [
           {
@@ -6378,7 +6378,7 @@
       "key": "recorrencias-recuperacao-2",
       "contentVersion": 103,
       "content": {
-        "title": "Sequências e recorrências: novo encontro 2",
+        "title": "Meio quilômetro a mais por dia",
         "description": "Aplicar três estratégias em situações novas e observar o que já consegue resolver sem pistas.",
         "objectives": [
           {
@@ -8167,7 +8167,7 @@
       "key": "trigonometria-recuperacao-1",
       "contentVersion": 103,
       "content": {
-        "title": "Trigonometria: novo encontro 1",
+        "title": "8, 17 e um seno",
         "description": "Aplicar três estratégias em situações novas e observar o que já consegue resolver sem pistas.",
         "objectives": [
           {
@@ -12317,8 +12317,8 @@
       "key": "mo.visionario.divisibilidade.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 01",
-        "description": "Resolver, conferir e explicar uma relação de divisibilidade.",
+        "title": "O que sobra de 40?",
+        "description": "Divisibilidade: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -12483,8 +12483,8 @@
       "key": "mo.visionario.divisibilidade.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 02",
-        "description": "Resolver, conferir e explicar um problema de restos.",
+        "title": "O relógio daqui a 100 horas",
+        "description": "Divisibilidade: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -12649,8 +12649,8 @@
       "key": "mo.visionario.divisibilidade.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 03",
-        "description": "Resolver, conferir e explicar um problema de restos.",
+        "title": "O resto 5 em grupos menores",
+        "description": "Divisibilidade: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -12815,8 +12815,8 @@
       "key": "mo.visionario.divisibilidade.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 04",
-        "description": "Resolver, conferir e explicar um problema de restos.",
+        "title": "Quase mil, com resto três",
+        "description": "Divisibilidade: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -12981,8 +12981,8 @@
       "key": "mo.visionario.gavetas.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 05",
-        "description": "Resolver, conferir e explicar um problema de gavetas.",
+        "title": "Sete livros, três prateleiras",
+        "description": "Garantir no pior caso: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -13111,7 +13111,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Gavetas",
+              "topic": "Garantir no pior caso",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -13147,8 +13147,8 @@
       "key": "mo.visionario.gavetas.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 06",
-        "description": "Resolver, conferir e explicar um problema de gavetas.",
+        "title": "25 pessoas, doze meses",
+        "description": "Garantir no pior caso: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -13277,7 +13277,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Gavetas",
+              "topic": "Garantir no pior caso",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -13313,8 +13313,8 @@
       "key": "mo.visionario.gavetas.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 07",
-        "description": "Resolver, conferir e explicar um problema de gavetas.",
+        "title": "Três livros juntos, com certeza",
+        "description": "Garantir no pior caso: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -13447,7 +13447,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Gavetas",
+              "topic": "Garantir no pior caso",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -13483,8 +13483,8 @@
       "key": "mo.visionario.gavetas.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 08",
-        "description": "Resolver, conferir e explicar um problema de gavetas.",
+        "title": "Trinta alunos, notas repetidas",
+        "description": "Garantir no pior caso: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -13613,7 +13613,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Gavetas",
+              "topic": "Garantir no pior caso",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -13649,8 +13649,8 @@
       "key": "mo.visionario.equacao.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 09",
-        "description": "Resolver, conferir e explicar uma relação de equacao.",
+        "title": "O triplo e mais cinco",
+        "description": "Equações: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -13791,7 +13791,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Equacao",
+              "topic": "Equações",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -13827,8 +13827,8 @@
       "key": "mo.visionario.equacao.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 10",
-        "description": "Resolver, conferir e explicar um problema de equações.",
+        "title": "O maior de três vizinhos",
+        "description": "Equações: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -13957,7 +13957,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Equacao",
+              "topic": "Equações",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -13993,8 +13993,8 @@
       "key": "mo.visionario.equacao.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 11",
-        "description": "Resolver, conferir e explicar um problema de equações.",
+        "title": "Incógnita dos dois lados",
+        "description": "Equações: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -14123,7 +14123,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Equacao",
+              "topic": "Equações",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -14159,8 +14159,8 @@
       "key": "mo.visionario.equacao.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 12",
-        "description": "Resolver, conferir e explicar um problema de equações.",
+        "title": "Um terço mais um quarto",
+        "description": "Equações: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -14289,7 +14289,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Equacao",
+              "topic": "Equações",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -14325,8 +14325,8 @@
       "key": "mo.visionario.potencias.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 13",
-        "description": "Resolver, conferir e explicar um problema de potências e raízes.",
+        "title": "O boato que dobra",
+        "description": "Potências e raízes: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -14459,7 +14459,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Potencias",
+              "topic": "Potências e raízes",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -14495,8 +14495,8 @@
       "key": "mo.visionario.potencias.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 14",
-        "description": "Resolver, conferir e explicar um problema de potências e raízes.",
+        "title": "Dividir potências de dois",
+        "description": "Potências e raízes: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -14625,7 +14625,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Potencias",
+              "topic": "Potências e raízes",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"

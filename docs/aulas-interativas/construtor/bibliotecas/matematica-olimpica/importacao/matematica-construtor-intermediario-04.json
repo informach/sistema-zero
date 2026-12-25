@@ -21,8 +21,8 @@
       "key": "mo.construtor.cubos.intermediate.2",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 46",
-        "description": "Resolver, conferir e explicar uma relação de cubos.",
+        "title": "Cubinhos para empatar as torres",
+        "description": "Cubos, blocos e vistas: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -277,7 +277,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Cubos",
+              "topic": "Cubos, blocos e vistas",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -313,8 +313,8 @@
       "key": "mo.construtor.cubos.intermediate.3",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 47",
-        "description": "Resolver, conferir e explicar uma relação de cubos.",
+        "title": "Passa cubinho de torre em torre",
+        "description": "Cubos, blocos e vistas: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -593,7 +593,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Cubos",
+              "topic": "Cubos, blocos e vistas",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -629,8 +629,8 @@
       "key": "mo.construtor.cubos.intermediate.4",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 48",
-        "description": "Resolver, conferir e explicar uma relação de cubos.",
+        "title": "A próxima torre tem mais um",
+        "description": "Cubos, blocos e vistas: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -933,7 +933,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Cubos",
+              "topic": "Cubos, blocos e vistas",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -969,8 +969,8 @@
       "key": "mo.construtor.transformacoes.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 49",
-        "description": "Resolver, conferir e explicar uma relação de transformacoes.",
+        "title": "Treze toques na roda-gigante",
+        "description": "Transformações de figuras: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1105,7 +1105,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Transformacoes",
+              "topic": "Transformações de figuras",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -1141,7 +1141,7 @@
       "key": "mo.construtor.transformacoes.intermediate.2",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 50",
+        "title": "Ponteiros em canto reto",
         "description": "Resolver e conferir um problema sobre canto reto no relógio.",
         "objectives": [
           {
@@ -1282,7 +1282,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Transformacoes",
+              "topic": "Transformações de figuras",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -1318,8 +1318,8 @@
       "key": "mo.construtor.transformacoes.intermediate.3",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 51",
-        "description": "Resolver, conferir e explicar uma relação de transformacoes.",
+        "title": "Onde para a cabine azul?",
+        "description": "Transformações de figuras: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1454,7 +1454,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Transformacoes",
+              "topic": "Transformações de figuras",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -1490,7 +1490,7 @@
       "key": "mo.construtor.transformacoes.intermediate.4",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 52",
+        "title": "O relógio visto no espelho",
         "description": "Resolver e conferir um problema sobre relógio no espelho.",
         "objectives": [
           {
@@ -1631,7 +1631,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Transformacoes",
+              "topic": "Transformações de figuras",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -1667,8 +1667,8 @@
       "key": "mo.construtor.conjuntos.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 53",
-        "description": "Resolver, conferir e explicar uma relação de conjuntos.",
+        "title": "Clube da bola e do xadrez",
+        "description": "Conjuntos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1833,7 +1833,7 @@
       "key": "mo.construtor.conjuntos.intermediate.2",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 54",
+        "title": "Bolinha tirada sem olhar",
         "description": "Resolver e conferir um problema sobre a cor com mais chance.",
         "objectives": [
           {
@@ -2005,8 +2005,8 @@
       "key": "mo.construtor.conjuntos.intermediate.3",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 55",
-        "description": "Resolver, conferir e explicar uma relação de conjuntos.",
+        "title": "Manga ou uva, nunca as duas",
+        "description": "Conjuntos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2171,8 +2171,8 @@
       "key": "mo.construtor.conjuntos.intermediate.4",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 56",
-        "description": "Resolver, conferir e explicar uma relação de conjuntos.",
+        "title": "Quem nada também corre?",
+        "description": "Conjuntos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2337,8 +2337,8 @@
       "key": "mo.construtor.contagem.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 57",
-        "description": "Resolver, conferir e explicar uma relação de contagem.",
+        "title": "Um crachá proibido",
+        "description": "Contagem: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2615,7 +2615,7 @@
       "key": "mo.construtor.contagem.intermediate.2",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 58",
+        "title": "Placares com vitória do Azul",
         "description": "Resolver e conferir um problema sobre todos os placares possíveis.",
         "objectives": [
           {
@@ -2869,8 +2869,8 @@
       "key": "mo.construtor.contagem.intermediate.3",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 59",
-        "description": "Resolver, conferir e explicar uma relação de contagem.",
+        "title": "A estrela perdeu duas molduras",
+        "description": "Contagem: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3179,8 +3179,8 @@
       "key": "mo.construtor.contagem.intermediate.4",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 60",
-        "description": "Resolver, conferir e explicar uma relação de contagem.",
+        "title": "O torneio de cinco times",
+        "description": "Contagem: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3561,8 +3561,8 @@
       "key": "mo.construtor.caminhos.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 61",
-        "description": "Resolver, conferir e explicar uma relação de caminhos.",
+        "title": "Um ponto fechado no caminho",
+        "description": "Caminhos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3727,8 +3727,8 @@
       "key": "mo.construtor.caminhos.intermediate.2",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 62",
-        "description": "Resolver, conferir e explicar uma relação de caminhos.",
+        "title": "Rotas do robô até a estrela",
+        "description": "Caminhos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3893,8 +3893,8 @@
       "key": "mo.construtor.caminhos.intermediate.3",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 63",
-        "description": "Resolver, conferir e explicar uma relação de caminhos.",
+        "title": "Parada obrigatória no ponto rosa",
+        "description": "Caminhos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4059,8 +4059,8 @@
       "key": "mo.construtor.logica.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 64",
-        "description": "Resolver, conferir e explicar uma relação de logica.",
+        "title": "Listrado é sempre triângulo?",
+        "description": "Lógica: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4190,7 +4190,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Logica",
+              "topic": "Lógica",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -4226,8 +4226,8 @@
       "key": "mo.construtor.dados.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 65",
-        "description": "Resolver, conferir e explicar uma relação de dados.",
+        "title": "Quem é o dono do cão?",
+        "description": "Tabelas e gráficos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4357,7 +4357,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Dados",
+              "topic": "Tabelas e gráficos",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -4393,8 +4393,8 @@
       "key": "mo.construtor.dados.intermediate.2",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 66",
-        "description": "Resolver, conferir e explicar uma relação de dados.",
+        "title": "Logo depois do primeiro lugar",
+        "description": "Tabelas e gráficos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4529,7 +4529,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Dados",
+              "topic": "Tabelas e gráficos",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -4565,8 +4565,8 @@
       "key": "mo.construtor.dados.intermediate.3",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 67",
-        "description": "Resolver, conferir e explicar uma relação de dados.",
+        "title": "Três caixas e uma verdade",
+        "description": "Tabelas e gráficos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4696,7 +4696,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Dados",
+              "topic": "Tabelas e gráficos",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -4732,8 +4732,8 @@
       "key": "mo.construtor.dados.intermediate.4",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 68",
-        "description": "Resolver, conferir e explicar uma relação de dados.",
+        "title": "Quem ficou com a uva?",
+        "description": "Tabelas e gráficos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4863,7 +4863,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Dados",
+              "topic": "Tabelas e gráficos",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -4899,8 +4899,8 @@
       "key": "mo.construtor.operacoes.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 69",
-        "description": "Resolver, conferir e explicar uma relação de operacoes.",
+        "title": "Treze bolas em caixas",
+        "description": "Operações: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5029,7 +5029,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Operacoes",
+              "topic": "Operações",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -5065,8 +5065,8 @@
       "key": "mo.construtor.operacoes.intermediate.2",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 70",
-        "description": "Resolver, conferir e explicar uma relação de operacoes.",
+        "title": "O barco de três lugares",
+        "description": "Operações: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5195,7 +5195,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Operacoes",
+              "topic": "Operações",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -5231,8 +5231,8 @@
       "key": "mo.construtor.operacoes.intermediate.3",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 71",
-        "description": "Resolver, conferir e explicar uma relação de operacoes.",
+        "title": "A página que não encheu",
+        "description": "Operações: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5361,7 +5361,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Operacoes",
+              "topic": "Operações",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -5397,8 +5397,8 @@
       "key": "mo.construtor.operacoes.intermediate.4",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 72",
-        "description": "Resolver, conferir e explicar uma relação de operacoes.",
+        "title": "Lugares vazios na última mesa",
+        "description": "Operações: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5527,7 +5527,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Operacoes",
+              "topic": "Operações",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -5563,8 +5563,8 @@
       "key": "mo.construtor.trocas-posicionais.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 73",
-        "description": "Resolver, conferir e explicar uma relação de trocas posicionais.",
+        "title": "Dois zeros no meio da conta",
+        "description": "Contas com trocas: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5693,7 +5693,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Trocas posicionais",
+              "topic": "Contas com trocas",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -5729,8 +5729,8 @@
       "key": "mo.construtor.trocas-posicionais.intermediate.2",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 74",
-        "description": "Resolver, conferir e explicar uma relação de trocas posicionais.",
+        "title": "Quanto falta para o álbum?",
+        "description": "Contas com trocas: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5859,7 +5859,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Trocas posicionais",
+              "topic": "Contas com trocas",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -5895,7 +5895,7 @@
       "key": "mo.construtor.trocas-posicionais.intermediate.3",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 75",
+        "title": "Uma cidade em número redondo",
         "description": "Resolver e conferir um problema sobre arredondar para a dezena de milhar.",
         "objectives": [
           {
@@ -6025,7 +6025,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Trocas posicionais",
+              "topic": "Contas com trocas",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -6061,7 +6061,7 @@
       "key": "mo.construtor.trocas-posicionais.intermediate.4",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 76",
+        "title": "Qual deles fica mais perto?",
         "description": "Resolver e conferir um problema sobre distância entre números grandes.",
         "objectives": [
           {
@@ -6191,7 +6191,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Trocas posicionais",
+              "topic": "Contas com trocas",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -6227,8 +6227,8 @@
       "key": "mo.construtor.multiplicar-decompor.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 77",
-        "description": "Resolver, conferir e explicar uma relação de multiplicar decompor.",
+        "title": "Um canteiro em quatro partes",
+        "description": "Multiplicar em partes: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -6357,7 +6357,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Multiplicar decompor",
+              "topic": "Multiplicar em partes",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -6393,7 +6393,7 @@
       "key": "mo.construtor.multiplicar-decompor.intermediate.2",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 78",
+        "title": "Tinta em três lados do cubinho",
         "description": "Resolver e conferir um problema sobre os cubinhos de um cubo pintado.",
         "objectives": [
           {
@@ -6527,7 +6527,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Multiplicar decompor",
+              "topic": "Multiplicar em partes",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -6563,8 +6563,8 @@
       "key": "mo.construtor.multiplicar-decompor.intermediate.3",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 79",
-        "description": "Resolver, conferir e explicar uma relação de multiplicar decompor.",
+        "title": "As partes que Dedé esqueceu",
+        "description": "Multiplicar em partes: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -6693,7 +6693,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Multiplicar decompor",
+              "topic": "Multiplicar em partes",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -6729,8 +6729,8 @@
       "key": "mo.construtor.multiplicar-decompor.intermediate.4",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 80",
-        "description": "Resolver, conferir e explicar uma relação de multiplicar decompor.",
+        "title": "Quantos azulejos no painel?",
+        "description": "Multiplicar em partes: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -6859,7 +6859,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Multiplicar decompor",
+              "topic": "Multiplicar em partes",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"

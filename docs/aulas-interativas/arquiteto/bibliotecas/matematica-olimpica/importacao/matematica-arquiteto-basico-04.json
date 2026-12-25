@@ -21,7 +21,7 @@
       "key": "mo.arquiteto.decimal.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 89",
+        "title": "Um milésimo como potência de dez",
         "description": "Escrever números grandes e pequenos com potências de 10.",
         "objectives": [
           {
@@ -168,7 +168,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Decimal",
+              "topic": "Algarismos e ordens do número",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -204,7 +204,7 @@
       "key": "mo.arquiteto.decimal.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 90",
+        "title": "Zeros demais antes do quatro",
         "description": "Escrever números grandes e pequenos com potências de 10.",
         "objectives": [
           {
@@ -351,7 +351,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Decimal",
+              "topic": "Algarismos e ordens do número",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -387,7 +387,7 @@
       "key": "mo.arquiteto.igualdade.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 91",
+        "title": "Do menos sete ao quatro",
         "description": "Somar e subtrair números negativos, decimais e frações para completar uma igualdade.",
         "objectives": [
           {
@@ -528,7 +528,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Igualdade",
+              "topic": "Igualdades e balanças",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -564,7 +564,7 @@
       "key": "mo.arquiteto.igualdade.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 92",
+        "title": "Somou e ficou negativo",
         "description": "Somar e subtrair números negativos, decimais e frações para completar uma igualdade.",
         "objectives": [
           {
@@ -705,7 +705,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Igualdade",
+              "topic": "Igualdades e balanças",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -741,7 +741,7 @@
       "key": "mo.arquiteto.igualdade.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 93",
+        "title": "Saindo de menos dois e meio",
         "description": "Somar e subtrair números negativos, decimais e frações para completar uma igualdade.",
         "objectives": [
           {
@@ -882,7 +882,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Igualdade",
+              "topic": "Igualdades e balanças",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -918,7 +918,7 @@
       "key": "mo.arquiteto.igualdade.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 94",
+        "title": "Tirar um número negativo",
         "description": "Somar e subtrair números negativos, decimais e frações para completar uma igualdade.",
         "objectives": [
           {
@@ -1055,7 +1055,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Igualdade",
+              "topic": "Igualdades e balanças",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -1091,7 +1091,7 @@
       "key": "mo.arquiteto.fila.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 95",
+        "title": "Quem está à esquerda de Dedé?",
         "description": "Contar posições sem esquecer as pontas e usar o pior caso para ter certeza.",
         "objectives": [
           {
@@ -1225,7 +1225,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Fila",
+              "topic": "Filas e posições",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -1261,7 +1261,7 @@
       "key": "mo.arquiteto.fila.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 96",
+        "title": "Seis pessoas separam Dedé e Debinha",
         "description": "Contar posições sem esquecer as pontas e usar o pior caso para ter certeza.",
         "objectives": [
           {
@@ -1395,7 +1395,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Fila",
+              "topic": "Filas e posições",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -1431,7 +1431,7 @@
       "key": "mo.arquiteto.fila.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 97",
+        "title": "Postes ao longo da cerca",
         "description": "Contar posições sem esquecer as pontas e usar o pior caso para ter certeza.",
         "objectives": [
           {
@@ -1561,7 +1561,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Fila",
+              "topic": "Filas e posições",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -1597,7 +1597,7 @@
       "key": "mo.arquiteto.fila.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 98",
+        "title": "A caixa mais cheia",
         "description": "Contar posições sem esquecer as pontas e usar o pior caso para ter certeza.",
         "objectives": [
           {
@@ -1731,7 +1731,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Fila",
+              "topic": "Filas e posições",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -1767,7 +1767,7 @@
       "key": "mo.arquiteto.fracoes.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 99",
+        "title": "Litros dentro da caixa",
         "description": "Usar litro, metro cúbico e unidades muito grandes ou muito pequenas em problemas de medida.",
         "objectives": [
           {
@@ -1927,7 +1927,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Fracoes",
+              "topic": "Frações",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -1963,7 +1963,7 @@
       "key": "mo.arquiteto.fracoes.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 100",
+        "title": "Um metro de cada lado",
         "description": "Usar litro, metro cúbico e unidades muito grandes ou muito pequenas em problemas de medida.",
         "objectives": [
           {
@@ -2119,7 +2119,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Fracoes",
+              "topic": "Frações",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -2155,7 +2155,7 @@
       "key": "mo.arquiteto.fracoes.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 101",
+        "title": "Cubo medido em mililitros",
         "description": "Usar litro, metro cúbico e unidades muito grandes ou muito pequenas em problemas de medida.",
         "objectives": [
           {
@@ -2311,7 +2311,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Fracoes",
+              "topic": "Frações",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -2347,7 +2347,7 @@
       "key": "mo.arquiteto.fracoes.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 102",
+        "title": "Um metro e meio de água",
         "description": "Usar litro, metro cúbico e unidades muito grandes ou muito pequenas em problemas de medida.",
         "objectives": [
           {
@@ -2503,7 +2503,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Fracoes",
+              "topic": "Frações",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -2539,7 +2539,7 @@
       "key": "mo.arquiteto.ciclo.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 103",
+        "title": "Subindo de quatro em quatro",
         "description": "Achar um termo distante de uma sequência ou de um ciclo pela regra.",
         "objectives": [
           {
@@ -2686,7 +2686,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Ciclo",
+              "topic": "Sequências e padrões",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -2722,7 +2722,7 @@
       "key": "mo.arquiteto.ciclo.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 104",
+        "title": "Direto ao vigésimo número",
         "description": "Achar um termo distante de uma sequência ou de um ciclo pela regra.",
         "objectives": [
           {
@@ -2869,7 +2869,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Ciclo",
+              "topic": "Sequências e padrões",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -2905,7 +2905,7 @@
       "key": "mo.arquiteto.ciclo.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 105",
+        "title": "Cada número nasce de dois",
         "description": "Achar um termo distante de uma sequência ou de um ciclo pela regra.",
         "objectives": [
           {
@@ -3049,7 +3049,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Ciclo",
+              "topic": "Sequências e padrões",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -3085,7 +3085,7 @@
       "key": "mo.arquiteto.ciclo.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 106",
+        "title": "Palitos para dez quadrados",
         "description": "Achar um termo distante de uma sequência ou de um ciclo pela regra.",
         "objectives": [
           {
@@ -3232,7 +3232,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Ciclo",
+              "topic": "Sequências e padrões",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -3268,7 +3268,7 @@
       "key": "mo.arquiteto.contagem.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 107",
+        "title": "Senha sem algarismo repetido",
         "description": "Contar possibilidades multiplicando as opções de cada escolha.",
         "objectives": [
           {
@@ -3449,7 +3449,7 @@
       "key": "mo.arquiteto.contagem.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 108",
+        "title": "Ímpares sem algarismo repetido",
         "description": "Contar possibilidades multiplicando as opções de cada escolha.",
         "objectives": [
           {
@@ -3626,7 +3626,7 @@
       "key": "mo.arquiteto.contagem.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 109",
+        "title": "Quatro algarismos trocando de lugar",
         "description": "Contar possibilidades multiplicando as opções de cada escolha.",
         "objectives": [
           {
@@ -3803,7 +3803,7 @@
       "key": "mo.arquiteto.contagem.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 110",
+        "title": "Códigos que começam com vogal",
         "description": "Contar possibilidades multiplicando as opções de cada escolha.",
         "objectives": [
           {
@@ -3984,7 +3984,7 @@
       "key": "mo.arquiteto.caminhos.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 111",
+        "title": "Da escola ao museu, pelo parque",
         "description": "Contar possibilidades multiplicando as opções de cada escolha.",
         "objectives": [
           {
@@ -4157,7 +4157,7 @@
       "key": "mo.arquiteto.caminhos.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 112",
+        "title": "Bonés, óculos e mochilas do Zappy",
         "description": "Contar possibilidades multiplicando as opções de cada escolha.",
         "objectives": [
           {
@@ -4330,7 +4330,7 @@
       "key": "mo.arquiteto.caminhos.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 113",
+        "title": "Senha que aceita repetição",
         "description": "Contar possibilidades multiplicando as opções de cada escolha.",
         "objectives": [
           {
@@ -4511,7 +4511,7 @@
       "key": "mo.arquiteto.porcentagem.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 114",
+        "title": "Quinze por cento de cabeça",
         "description": "Calcular porcentagens, taxas e aumentos.",
         "objectives": [
           {
@@ -4695,7 +4695,7 @@
       "key": "mo.arquiteto.porcentagem.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 115",
+        "title": "Doze em quarenta e oito",
         "description": "Calcular porcentagens, taxas e aumentos.",
         "objectives": [
           {
@@ -4875,7 +4875,7 @@
       "key": "mo.arquiteto.porcentagem.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 116",
+        "title": "O jogo ficou mais caro",
         "description": "Calcular porcentagens, taxas e aumentos.",
         "objectives": [
           {
@@ -5055,7 +5055,7 @@
       "key": "mo.arquiteto.porcentagem.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 117",
+        "title": "Debinha e as 36 perguntas",
         "description": "Calcular porcentagens, taxas e aumentos.",
         "objectives": [
           {
@@ -5242,7 +5242,7 @@
       "key": "mo.arquiteto.proporcao.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 118",
+        "title": "Uma hora dessa viagem",
         "description": "Calcular razões entre grandezas diferentes, como velocidade e densidade.",
         "objectives": [
           {
@@ -5382,7 +5382,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Proporcao",
+              "topic": "Proporção",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -5418,7 +5418,7 @@
       "key": "mo.arquiteto.proporcao.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 119",
+        "title": "Gente por quilômetro quadrado",
         "description": "Calcular razões entre grandezas diferentes, como velocidade e densidade.",
         "objectives": [
           {
@@ -5561,7 +5561,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Proporcao",
+              "topic": "Proporção",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -5597,7 +5597,7 @@
       "key": "mo.arquiteto.proporcao.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 120",
+        "title": "Quarenta minutos de ônibus",
         "description": "Calcular razões entre grandezas diferentes, como velocidade e densidade.",
         "objectives": [
           {
@@ -5748,7 +5748,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Proporcao",
+              "topic": "Proporção",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -5784,7 +5784,7 @@
       "key": "mo.arquiteto.proporcao.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 121",
+        "title": "Bateria caindo hora a hora",
         "description": "Calcular razões entre grandezas diferentes, como velocidade e densidade.",
         "objectives": [
           {
@@ -5931,7 +5931,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Proporcao",
+              "topic": "Proporção",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -5967,7 +5967,7 @@
       "key": "mo.arquiteto.area.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 122",
+        "title": "Quanto ocupa o paralelogramo?",
         "description": "Calcular áreas cortando e juntando figuras.",
         "objectives": [
           {
@@ -6104,7 +6104,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Area",
+              "topic": "Área",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -6140,7 +6140,7 @@
       "key": "mo.arquiteto.area.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 123",
+        "title": "Um triângulo de altura seis",
         "description": "Calcular áreas cortando e juntando figuras.",
         "objectives": [
           {
@@ -6281,7 +6281,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Area",
+              "topic": "Área",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"

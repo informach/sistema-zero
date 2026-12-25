@@ -1,1379 +1,1379 @@
 [
   {
     "id": "d46a03a4-4595-50f6-bb69-28df4e47572a",
-    "atividade": "Básico · Desafio 01",
+    "atividade": "Parafusos em centenas e dezenas",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "7a271b2e-6bb5-5a30-9524-7a045bb4c9f6",
-    "atividade": "Básico · Desafio 02",
+    "atividade": "Estoque sem dezenas soltas",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "4bdda8d6-9abe-5271-9d2d-373a75576cc9",
-    "atividade": "Básico · Desafio 03",
+    "atividade": "Parafusos em pacotes de dez",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "bdc5ef3d-ba39-5f6b-80d2-9e6a8ddbae76",
-    "atividade": "Básico · Desafio 04",
+    "atividade": "Quanto vale o cinco ali?",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "77e4d24b-03a7-5da5-895d-e99bfcdafeb5",
-    "atividade": "Básico · Desafio 54",
+    "atividade": "Onde entra o zero?",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "52efbf8e-26a0-5a76-b295-2803d2a91059",
-    "atividade": "Básico · Desafio 55",
+    "atividade": "Zero não abre o número",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "2b250bbd-2991-5b19-90ff-2ce523f9b424",
-    "atividade": "Básico · Desafio 56",
+    "atividade": "Grande, mas tem que ser par",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "bde3edbe-4bb7-5e90-b70c-33ed681ebba1",
-    "atividade": "Básico · Desafio 57",
+    "atividade": "Moradores contados em milhares",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "3d227c2c-1ad5-5696-9809-8d7fe91a53f6",
-    "atividade": "Básico · Desafio 13",
+    "atividade": "À frente do terceiro da fila",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "653d40a7-9209-58f5-8c9f-893fb1f708b8",
-    "atividade": "Básico · Desafio 14",
+    "atividade": "Sexto lugar, quantos antes?",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "9dc4b6ab-8223-51ac-a509-da8d7cc7a589",
-    "atividade": "Básico · Desafio 15",
+    "atividade": "Depois do nono da fila",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "f68749c3-94d5-5712-900e-815a6968bea3",
-    "atividade": "Básico · Desafio 16",
+    "atividade": "Quarta de cá, sétima de lá",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "4afbccf5-5a63-55cf-b1a0-1066bb522a4d",
-    "atividade": "Básico · Desafio 05",
+    "atividade": "Cinco mais quanto dá onze?",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "9b55cb7c-4cc5-5865-8de4-5b6b3483abb0",
-    "atividade": "Básico · Desafio 06",
+    "atividade": "Faltou a primeira parcela",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "68828494-77ec-5784-bc40-fb9e37f68439",
-    "atividade": "Básico · Desafio 07",
+    "atividade": "O número antes da subtração",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "69733dbf-eef3-548b-86ec-c0386f1f5042",
-    "atividade": "Básico · Desafio 08",
+    "atividade": "O número preso na conta",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "661f3a83-a3ef-57ed-9ed5-9dd05615bcce",
-    "atividade": "Básico · Desafio 86",
+    "atividade": "Somando a partir das unidades",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "fb05d140-e2f4-5e16-bbcc-7360a132d09d",
-    "atividade": "Básico · Desafio 87",
+    "atividade": "Depois que o dinheiro sai",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "7f1f01d5-54b6-511d-9a01-28cc375d3700",
-    "atividade": "Básico · Desafio 88",
+    "atividade": "Troco para vinte reais",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "be8e18d6-f5b5-5435-93d3-933978f47ea2",
-    "atividade": "Básico · Desafio 89",
+    "atividade": "Três pacotes com centavos",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "89ed7b3c-1119-5926-93d5-2144bbda449e",
-    "atividade": "Básico · Desafio 139",
+    "atividade": "O preço do terceiro item",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "a5e6d029-0773-51ad-b9e9-8073fe90b0ba",
-    "atividade": "Básico · Desafio 140",
+    "atividade": "Conta maior que o saldo",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "e3ae97a5-144e-56c4-afc1-132b12d4fbbd",
-    "atividade": "Básico · Desafio 141",
+    "atividade": "Depósito numa conta no vermelho",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "3c11352e-b9b9-5535-8750-9ef7f996c24e",
-    "atividade": "Básico · Desafio 142",
+    "atividade": "Da noite gelada à tarde",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "227ecaa9-2c51-5e8a-a728-fd5188fd39bc",
-    "atividade": "Básico · Desafio 42",
+    "atividade": "Cinco caixas de seis peças",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "a036d6e4-b88c-5269-a4dd-2a57dc72614f",
-    "atividade": "Básico · Desafio 43",
+    "atividade": "Doze caixas e cinco soltas",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "d0368718-69f0-50db-a834-90228e57070c",
-    "atividade": "Básico · Desafio 44",
+    "atividade": "Oito peças por caixa",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "95cdb4b5-2a62-5918-8cf5-735754474f77",
-    "atividade": "Básico · Desafio 45",
+    "atividade": "Três fotos faltando na tela",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "d1ce9c2b-42ca-50dd-8242-7ac21b1f90b7",
-    "atividade": "Básico · Desafio 90",
+    "atividade": "Separe o dezesseis e multiplique",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "768d3170-5112-5dd6-90b3-d74523cfbb10",
-    "atividade": "Básico · Desafio 91",
+    "atividade": "Pagamento por 160 horas",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "ab4b9c37-e24e-5dc2-b119-4a5b9596c832",
-    "atividade": "Básico · Desafio 92",
+    "atividade": "Um quilo do mesmo café",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "5306fa74-e6e8-5150-aca5-67ccede1b60c",
-    "atividade": "Básico · Desafio 93",
+    "atividade": "Um a mais, um a menos",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "4691820b-ac67-576e-9694-cef04dfae032",
-    "atividade": "Básico · Desafio 94",
+    "atividade": "Mil e tantas peças encaixotadas",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "cf1f26e7-4e06-5540-a320-2f986efbe90e",
-    "atividade": "Básico · Desafio 95",
+    "atividade": "Vans para todo mundo",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "04be3770-00f3-5087-bbf2-a49e293a891d",
-    "atividade": "Básico · Desafio 96",
+    "atividade": "Dívida em doze parcelas",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "75d45d68-0618-5515-978e-1e74edf57e4b",
-    "atividade": "Básico · Desafio 97",
+    "atividade": "Pedaços inteiros de um rolo",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "305e447a-dd53-55bb-8913-27c8f34fe092",
-    "atividade": "Básico · Desafio 102",
+    "atividade": "Trinta e um por seis",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "a25c1435-7bf9-5038-b543-2922ecc2ecb7",
-    "atividade": "Básico · Desafio 103",
+    "atividade": "Cinquenta em grupos de oito",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "061fcf2b-79f4-51bb-8e79-e0708872a31f",
-    "atividade": "Básico · Desafio 104",
+    "atividade": "Daqui a cinquenta horas",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "9effd27a-5175-5cc7-97b5-61addfc4a930",
-    "atividade": "Básico · Desafio 105",
+    "atividade": "Passa de cinquenta e deixa três",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "d2888d8c-431a-5366-be89-7e6fe3890c26",
-    "atividade": "Básico · Desafio 110",
+    "atividade": "Falta o último algarismo",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "9f8fcc67-c80e-5220-ad8d-0f5dec3f1c81",
-    "atividade": "Básico · Desafio 111",
+    "atividade": "Complete para dividir por nove",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "562aa7a9-332c-5dd7-b00c-05267372692c",
-    "atividade": "Básico · Desafio 17",
+    "atividade": "Primeira tarefa do turno",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "c044cebf-e4b7-54da-8799-0a46020545be",
-    "atividade": "Básico · Desafio 18",
+    "atividade": "Sete horas e cinquenta de turno",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "4176a61d-f820-5db7-92e3-b22bf9089a54",
-    "atividade": "Básico · Desafio 19",
+    "atividade": "Filme de 140 minutos",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "248a321b-dd94-58aa-80b9-f08c55b19634",
-    "atividade": "Básico · Desafio 20",
+    "atividade": "Duas vírgula cinco horas",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "f1ace87b-0d19-53d2-ac09-8b2bb3c57af7",
-    "atividade": "Básico · Desafio 50",
+    "atividade": "Vence daqui a 37 dias",
     "etapa": 0,
     "tipo": "choice",
     "transferencia": false
   },
   {
     "id": "2b5a098d-a440-5c2f-a10c-3b28f275fafe",
-    "atividade": "Básico · Desafio 51",
+    "atividade": "Hoje é quinta, vence quando?",
     "etapa": 0,
     "tipo": "choice",
     "transferencia": false
   },
   {
     "id": "b472258d-54fb-5ec2-9374-e6053c1b9b9d",
-    "atividade": "Básico · Desafio 52",
+    "atividade": "Vencimento só em julho",
     "etapa": 0,
     "tipo": "choice",
     "transferencia": false
   },
   {
     "id": "0a6f72c8-aea1-5947-a255-b4b12ef876c4",
-    "atividade": "Básico · Desafio 53",
+    "atividade": "De maio até o vencimento",
     "etapa": 0,
     "tipo": "choice",
     "transferencia": false
   },
   {
     "id": "744b9d5d-f3d2-5a73-8ee9-02aa05f3fce5",
-    "atividade": "Básico · Desafio 09",
+    "atividade": "Começa em cinco e vai subindo",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "5969bbab-7806-5da0-8020-bdb3267cb0b4",
-    "atividade": "Básico · Desafio 10",
+    "atividade": "Quarto ônibus depois das seis",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "88deadf3-8275-59ca-9995-473d74d560df",
-    "atividade": "Básico · Desafio 11",
+    "atividade": "Dez minutos olhando o semáforo",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "4493c13a-699f-52f2-96e5-d765a9343172",
-    "atividade": "Básico · Desafio 12",
+    "atividade": "Remédio de oito em oito horas",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "1a0bcb58-fe71-5bdc-912a-0828b56d83f4",
-    "atividade": "Básico · Desafio 21",
+    "atividade": "A fita que começa no cinco",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "f30471b6-4bdc-5add-8423-d5bec28caf51",
-    "atividade": "Básico · Desafio 22",
+    "atividade": "Medir sem partir do zero",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "19d0dd9f-4207-5538-ac87-440dcdc092dd",
-    "atividade": "Básico · Desafio 23",
+    "atividade": "Sete quadradinhos de parede",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "60a76ee0-6b27-5632-86ed-ad4a79d5c6a8",
-    "atividade": "Básico · Desafio 24",
+    "atividade": "Vasos de ponta a ponta",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "b1e4bc50-f235-5c3c-93f1-0cbf39d914fe",
-    "atividade": "Básico · Desafio 46",
+    "atividade": "De metro para centímetro",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "118b3401-1dcd-59ad-88b7-e3f9b434d9dd",
-    "atividade": "Básico · Desafio 47",
+    "atividade": "Uma jarra, quantos copos?",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "b2d35ccd-ad4d-531f-b813-86f622777c1a",
-    "atividade": "Básico · Desafio 48",
+    "atividade": "Prateleira quase no limite",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "e53fbc50-1eb7-513c-a384-44549bd53c67",
-    "atividade": "Básico · Desafio 49",
+    "atividade": "Baixando 600 megabytes",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "f2188742-8d8c-50f1-bc9f-74b9b0f94975",
-    "atividade": "Básico · Desafio 106",
+    "atividade": "O maior que divide os dois",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "b655c65e-852e-51b5-a10b-f10beb5575d1",
-    "atividade": "Básico · Desafio 107",
+    "atividade": "Cabos diferentes, pedaços iguais",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "d23c1af8-ea4c-5b04-b5a3-f69265dd64f3",
-    "atividade": "Básico · Desafio 108",
+    "atividade": "Dois ônibus saindo juntos",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "0f89fe77-6cf2-5149-b6e0-0e042193ec5d",
-    "atividade": "Básico · Desafio 109",
+    "atividade": "A maior lajota sem corte",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "d3ca288c-68ab-5a35-a6cb-5c62d80f9893",
-    "atividade": "Básico · Desafio 66",
+    "atividade": "Uma conta para seis",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "95905428-6dc1-54de-a81c-b25d0e8d2c0b",
-    "atividade": "Básico · Desafio 67",
+    "atividade": "Dois terços da conta",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "bea53075-b650-5ec9-93fb-72bf49b3e991",
-    "atividade": "Básico · Desafio 68",
+    "atividade": "Meio litro mais um quarto",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "dfe24703-4abe-5914-82da-575fff27e03f",
-    "atividade": "Básico · Desafio 69",
+    "atividade": "Quanto do trabalho ainda falta?",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "d1762fff-e8a6-555b-9292-e0c986fa208a",
-    "atividade": "Básico · Desafio 70",
+    "atividade": "Quinze por cento de desconto",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "b0cbb0e4-d9e6-5f57-ba11-b149068c07be",
-    "atividade": "Básico · Desafio 71",
+    "atividade": "Preço final do serviço",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "8d261705-aa0d-52a3-ab5e-b0324edd4a21",
-    "atividade": "Básico · Desafio 72",
+    "atividade": "À vista ou em seis vezes",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "3e164cce-9506-569c-80e2-a6c3755d41e6",
-    "atividade": "Básico · Desafio 73",
+    "atividade": "O preço antes do desconto",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "9989b49a-0a04-5ba2-a96c-ade573205e5f",
-    "atividade": "Básico · Desafio 74",
+    "atividade": "Claras e escuras no piso",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "8b0cf8ff-8fff-5595-b6fd-70a27314beb8",
-    "atividade": "Básico · Desafio 75",
+    "atividade": "Arroz para dez pessoas",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "56017457-d4e0-5850-bb46-1866a92a5a6b",
-    "atividade": "Básico · Desafio 76",
+    "atividade": "Oito minutos de máquina",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "dc34f720-d068-50d4-b997-82c16f2ced07",
-    "atividade": "Básico · Desafio 77",
+    "atividade": "Mais um para limpar o galpão",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "374a79c2-11c3-59e0-870a-feb275746bcb",
-    "atividade": "Básico · Desafio 155",
+    "atividade": "Sete centímetros no mapa",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "613fdfda-fe85-537e-a258-a9bbb2f2029a",
-    "atividade": "Básico · Desafio 156",
+    "atividade": "Ampliar a foto sem deformar",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "a4d775a0-3a32-5d66-8ce4-cb6f57e99d7c",
-    "atividade": "Básico · Desafio 157",
+    "atividade": "Largura da porta no papel",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "4ff66f36-9a9d-599a-aa86-1c8eaa144070",
-    "atividade": "Básico · Desafio 158",
+    "atividade": "A sombra da árvore",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "05f5017f-51f6-5718-b8e7-701020e68246",
-    "atividade": "Básico · Desafio 78",
+    "atividade": "Dando a volta no retângulo",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "6fe0c6b6-661c-5b5e-bbd7-147a80cfea8a",
-    "atividade": "Básico · Desafio 79",
+    "atividade": "Rodapé, menos na porta",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "4469eb1d-6418-5b3a-bde5-0dadf22ce922",
-    "atividade": "Básico · Desafio 80",
+    "atividade": "Terreno com um lado conhecido",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "33ccb38e-037e-5854-b0cd-bb5d3cb0a814",
-    "atividade": "Básico · Desafio 81",
+    "atividade": "Contorno de um canteiro em L",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "839179ba-529d-5d98-9ebe-57559b96659f",
-    "atividade": "Básico · Desafio 58",
+    "atividade": "Placas de meio metro no piso",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "36266daa-70f4-5f13-a334-2bab163c3201",
-    "atividade": "Básico · Desafio 59",
+    "atividade": "Canteiro com um canto faltando",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "bb8a0e24-e679-583b-b868-29c5417bf3a8",
-    "atividade": "Básico · Desafio 60",
+    "atividade": "Quantas latas para a parede?",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "398df533-9829-5828-8df9-53c4504be2d0",
-    "atividade": "Básico · Desafio 61",
+    "atividade": "E se o lado dobrar?",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "25f2176d-aa00-5e68-b220-950b385f0b9f",
-    "atividade": "Básico · Desafio 38",
+    "atividade": "Votos em A, B e C",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "199cc15c-03ed-5e0c-ab9b-4c4492158871",
-    "atividade": "Básico · Desafio 39",
+    "atividade": "Três contas de luz",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "a5bb7797-65be-52ca-b23f-1cc8503e4bf1",
-    "atividade": "Básico · Desafio 40",
+    "atividade": "A barra de maio",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "2e3a3f33-57ca-5a6e-88b2-60f5587063a5",
-    "atividade": "Básico · Desafio 41",
+    "atividade": "Do dia frio ao quente",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "961021d1-1d53-5607-acc1-59042ba7bb2e",
-    "atividade": "Básico · Desafio 82",
+    "atividade": "Ônibus, bicicleta ou nenhum dos dois",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "b01fdba3-0a63-51f3-8e67-c0eaf2050f70",
-    "atividade": "Básico · Desafio 83",
+    "atividade": "Quem aprovou o horário novo",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "20f532cd-2d2d-5b35-9539-40279dd33156",
-    "atividade": "Básico · Desafio 84",
+    "atividade": "Cinco salários, um bem maior",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "40cffe74-c916-51fc-b6f8-d3ceb343573e",
-    "atividade": "Básico · Desafio 85",
+    "atividade": "Falta a quarta nota",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "129fdbe4-790c-5fea-8783-9b12abbe4f4e",
-    "atividade": "Básico · Desafio 25",
+    "atividade": "Cinco tecidos e seis cores",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "733bbd9f-01ae-5ac5-938c-fc0d75645130",
-    "atividade": "Básico · Desafio 26",
+    "atividade": "Uma vogal e dois algarismos",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "72d7a5d5-daa9-5517-b3de-f6241947cc8e",
-    "atividade": "Básico · Desafio 27",
+    "atividade": "Dois algarismos, sem repetir",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "c3fb9771-d2c1-50bb-b4d7-693af8166ba8",
-    "atividade": "Básico · Desafio 28",
+    "atividade": "Com ou sem passar por B",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "47041627-ac06-5b4f-9bf2-5e879e1726e3",
-    "atividade": "Básico · Desafio 167",
+    "atividade": "Duplas entre sete pessoas",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "b061da90-ff3e-51c8-868b-2873d11bbd27",
-    "atividade": "Básico · Desafio 168",
+    "atividade": "Todos contra todos",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "124d6f1a-e561-504c-b522-f037b78bcf17",
-    "atividade": "Básico · Desafio 169",
+    "atividade": "Três sabores numa pizza só",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "35ba9561-31f8-51e4-bd26-83ab45d59a6a",
-    "atividade": "Básico · Desafio 170",
+    "atividade": "Primeiro e segundo lugar",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "0ecd0f41-8e07-53ce-848a-4daea5b2e33d",
-    "atividade": "Básico · Desafio 193",
+    "atividade": "Duas letras A, duas B",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "6a54992a-7b5c-5d9b-822a-0c5099ae0ab0",
-    "atividade": "Básico · Desafio 62",
+    "atividade": "Mais peças do que caixas",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "9ca024cb-beee-5107-a55b-10476a2b1730",
-    "atividade": "Básico · Desafio 63",
+    "atividade": "Dezessete peças bem espalhadas",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "e58afc8b-afbb-5f87-909a-d5145b72b093",
-    "atividade": "Básico · Desafio 64",
+    "atividade": "Meias na gaveta, sem olhar",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "d12ece78-4417-5612-a39b-39bdb0f353e4",
-    "atividade": "Básico · Desafio 65",
+    "atividade": "Aniversário no mesmo mês",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "d5b1f8e5-be33-5d01-8079-5e4c99674645",
-    "atividade": "Básico · Desafio 112",
+    "atividade": "Copos de boca para baixo",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "6eb9a841-dc5a-5699-9352-a76c169d0597",
-    "atividade": "Básico · Desafio 113",
+    "atividade": "Nove torres ligadas por cabos",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "d2bdb589-7d6f-57eb-b91e-b1d19acf1031",
-    "atividade": "Básico · Desafio 134",
+    "atividade": "Com prêmio ou sem prêmio",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "542be0de-ba92-5517-91d9-455e6f078be2",
-    "atividade": "Básico · Desafio 135",
+    "atividade": "Um prêmio a cada quatro",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "dca39dc8-9cd9-5f79-a7df-8b1d6726fd91",
-    "atividade": "Básico · Desafio 136",
+    "atividade": "Saiu par, será o seis?",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "bbc6acaa-15a5-55c2-987a-ad2402aaf022",
-    "atividade": "Básico · Desafio 137",
+    "atividade": "E se não chover?",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "6bfff298-64ed-5bc0-a280-6deb16d5853d",
-    "atividade": "Básico · Desafio 183",
+    "atividade": "Chance de somar sete",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "0d43e07e-0124-5fbb-80b1-a1be691c95f3",
-    "atividade": "Básico · Desafio 37",
+    "atividade": "Cartão triangular na mão",
     "etapa": 0,
     "tipo": "justification",
     "transferencia": false
   },
   {
     "id": "82892328-6ec0-5355-b9a7-d2054912c53d",
-    "atividade": "Básico · Desafio 138",
+    "atividade": "Duas peças a menos",
     "etapa": 0,
     "tipo": "justification",
     "transferencia": false
   },
   {
     "id": "14dc142d-496f-5683-aa03-78def45ea13b",
-    "atividade": "Básico · Desafio 143",
+    "atividade": "Entra cinco, sai quanto?",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "f5fef388-2377-507a-ab33-127b5766eeb1",
-    "atividade": "Básico · Desafio 144",
+    "atividade": "O que entrou na máquina?",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "5ee66d56-ea34-5b04-8213-f0a53e0531ca",
-    "atividade": "Básico · Desafio 145",
+    "atividade": "Dobrando até passar de cinquenta",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "5e8b920f-9ea6-5776-9531-68d21fee4bbb",
-    "atividade": "Básico · Desafio 146",
+    "atividade": "Entrada da família inteira",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "fc483caf-4243-564c-b53b-492e68048054",
-    "atividade": "Básico · Desafio 29",
+    "atividade": "Três à direita e dois acima",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "d0a2a207-5ca1-58af-8418-b86bbc347ac3",
-    "atividade": "Básico · Desafio 30",
+    "atividade": "Três passos, quantos trajetos?",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "d3bd7e7b-0661-5904-aa02-06ccb82bab16",
-    "atividade": "Básico · Desafio 31",
+    "atividade": "Canto a canto em quatro passos",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "921364e1-900b-56dd-939c-be82999a003d",
-    "atividade": "Básico · Desafio 130",
+    "atividade": "Três casas para a direita",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "9c0d35af-844b-5919-a957-7130b810d62f",
-    "atividade": "Básico · Desafio 131",
+    "atividade": "Reflexo no espelho d’água",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "145daea5-0a0e-5590-b0c3-727f7044eabf",
-    "atividade": "Básico · Desafio 132",
+    "atividade": "Bem no meio das lojas",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "10c8f848-035e-537a-afba-4326fa796866",
-    "atividade": "Básico · Desafio 133",
+    "atividade": "Entrega pelo caminho mais curto",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "69b16116-35a4-50cf-9bac-1d6b1d9afeab",
-    "atividade": "Básico · Desafio 32",
+    "atividade": "Um passo, um giro, um robô",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "d2c3419e-46c6-5892-8b39-895c56d0162d",
-    "atividade": "Básico · Desafio 189",
+    "atividade": "Cinco cópias, por favor",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "63126637-dc44-5d38-8c2c-d65e3e624d95",
-    "atividade": "Básico · Desafio 190",
+    "atividade": "Cópias por 42 reais",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "1443d99c-c974-528b-a4ed-c0ab60f12517",
-    "atividade": "Básico · Desafio 191",
+    "atividade": "Sete horas de serviço",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "ea3aecec-fe01-5c43-8a6f-33e3284444d1",
-    "atividade": "Básico · Desafio 192",
+    "atividade": "Cinco horas no estacionamento",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "f50d5575-165c-5d52-a079-0dcbeccb4bc9",
-    "atividade": "Básico · Desafio 159",
+    "atividade": "Entrega de seis quilômetros",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "c0cea6cf-c8ba-51c3-ade8-fbf23ef05f5e",
-    "atividade": "Básico · Desafio 160",
+    "atividade": "Trinta reais de entrega",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "67e6ea4d-40d3-56a2-90ca-c5a75bce25f9",
-    "atividade": "Básico · Desafio 161",
+    "atividade": "Conta de água acima do limite",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "5a963605-0295-5e53-b263-102e9a0ac8cf",
-    "atividade": "Básico · Desafio 162",
+    "atividade": "Tanque que esvazia aos poucos",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "240a7ac6-10df-5a85-bfb3-6e3850ec01b1",
-    "atividade": "Básico · Desafio 114",
+    "atividade": "Três x mais cinco",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "6d04d91d-a245-5c10-ba6b-2a11d7f1279d",
-    "atividade": "Básico · Desafio 115",
+    "atividade": "Três prestações e uma taxa",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "00935961-cee4-5403-864d-87984af35679",
-    "atividade": "Básico · Desafio 116",
+    "atividade": "Tem x dos dois lados",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "f5f08e5d-d4c8-5215-8241-5e9a072d62a3",
-    "atividade": "Básico · Desafio 117",
+    "atividade": "Um número sem a quarta parte",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "2c4c90d5-90c2-5d70-9990-1f8b92cfc9d1",
-    "atividade": "Básico · Desafio 171",
+    "atividade": "Soma dezesseis, diferença seis",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "170042b5-1abd-5bf0-8ed4-15a94a2c4448",
-    "atividade": "Básico · Desafio 172",
+    "atividade": "Inteiras e meias na bilheteria",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "e84f554e-3818-5624-b58f-f2a35817978f",
-    "atividade": "Básico · Desafio 173",
+    "atividade": "Dois cafés e um pão",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "15d0abe6-21cd-5829-b666-e390174f2fec",
-    "atividade": "Básico · Desafio 174",
+    "atividade": "Diferença entre dois quadrados",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "0606d12a-2db4-5149-9157-c3def7146e4b",
-    "atividade": "Básico · Desafio 118",
+    "atividade": "Dois à quinta",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "1dd9d8ce-83af-5965-8a28-0840ccafb7c4",
-    "atividade": "Básico · Desafio 119",
+    "atividade": "Cada um avisa mais três",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "8d85d0c6-4ef9-56a9-b7d1-c9915e311410",
-    "atividade": "Básico · Desafio 120",
+    "atividade": "Potências de dois multiplicadas",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "784c1836-ff19-549a-baea-ff7ca1bd836d",
-    "atividade": "Básico · Desafio 121",
+    "atividade": "Do Sol até a Terra",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "012ee651-15c2-5f22-835d-534582189449",
-    "atividade": "Básico · Desafio 194",
+    "atividade": "Lado de uma sala quadrada",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "324e4baf-6a43-50da-85ee-20110898889b",
-    "atividade": "Básico · Desafio 195",
+    "atividade": "Raiz espremida entre inteiros",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "ba701c75-0883-5612-95ef-d964456efe91",
-    "atividade": "Básico · Desafio 196",
+    "atividade": "Aresta de uma caixa cúbica",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "73683744-51f9-5bc8-b560-59f90efc176e",
-    "atividade": "Básico · Desafio 197",
+    "atividade": "Duas raízes, um número inteiro",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "c3ab5dd4-1407-52b7-aad4-11fbb2519c5e",
-    "atividade": "Básico · Desafio 163",
+    "atividade": "Trocando x por um",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "a7273a29-f7d7-5736-b4ef-492d42f82b73",
-    "atividade": "Básico · Desafio 164",
+    "atividade": "Quando x é negativo",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "32e5bd07-9527-5b42-82d8-ad4aa0e8575c",
-    "atividade": "Básico · Desafio 165",
+    "atividade": "Qual x zera a conta?",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "616dfbab-845e-5547-9a76-ae39c48fcbbd",
-    "atividade": "Básico · Desafio 166",
+    "atividade": "O melhor preço da banca",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "3021243e-1f21-5fb2-845d-3d6b20843bd3",
-    "atividade": "Básico · Desafio 175",
+    "atividade": "Lugares na décima fila",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "c44c11c2-8470-5599-b2eb-480199066094",
-    "atividade": "Básico · Desafio 176",
+    "atividade": "Descendo de quatro em quatro",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "b7d14fbb-0dd4-516e-a106-420167948d9a",
-    "atividade": "Básico · Desafio 177",
+    "atividade": "Do terceiro volta ao primeiro",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "5f2e11b4-ed83-546b-8f05-4e3053f1e8b7",
-    "atividade": "Básico · Desafio 178",
+    "atividade": "Poupança de janeiro a dezembro",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "5e33b6d2-8bfe-5fc2-8641-7db45300c5d6",
-    "atividade": "Básico · Desafio 179",
+    "atividade": "Sete ímpares somados",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "cdff3758-9f55-56ea-b534-7af2dcc550be",
-    "atividade": "Básico · Desafio 180",
+    "atividade": "Todos os números até vinte",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "cfbe422e-f1e3-5217-983f-0810e2b73e80",
-    "atividade": "Básico · Desafio 181",
+    "atividade": "Quadrados feitos de palitos",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "1870df16-d73d-5d17-b72e-08055b1b9754",
-    "atividade": "Básico · Desafio 182",
+    "atividade": "Dobrando até o oitavo termo",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "2a897e7d-c969-5d05-8108-e998ebc3fc77",
-    "atividade": "Básico · Desafio 122",
+    "atividade": "Três ângulos, só dois medidos",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "c474a174-34ff-5fe3-aed7-bab895c2e4ff",
-    "atividade": "Básico · Desafio 123",
+    "atividade": "Dois lados iguais e 40 graus",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "fd1e1835-f4fa-5f79-b7c2-b6728c5816ec",
-    "atividade": "Básico · Desafio 124",
+    "atividade": "Duas ruas que se cruzam",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "f2a3ab73-09a3-504a-ab33-59fc6b2a740e",
-    "atividade": "Básico · Desafio 125",
+    "atividade": "Ponteiros às quatro em ponto",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "6e55573b-1e62-527c-8749-5812aaaa2f8b",
-    "atividade": "Básico · Desafio 98",
+    "atividade": "Polígono fatiado em triângulos",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "ae90135a-31ca-5f5c-8be5-59c993ee33be",
-    "atividade": "Básico · Desafio 99",
+    "atividade": "Ângulos de dentro do pentágono",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "e83510af-8f80-51fe-92c5-b1f6839c7cca",
-    "atividade": "Básico · Desafio 100",
+    "atividade": "Cantos que não são vizinhos",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "dff85641-db48-5dd0-966e-d669bf5210c9",
-    "atividade": "Básico · Desafio 101",
+    "atividade": "Hexágonos em volta de um ponto",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "48ee9044-5419-50b1-8671-204658b33b95",
-    "atividade": "Básico · Desafio 126",
+    "atividade": "Quantos pi tem o círculo?",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "12eb9e8d-de66-5693-a01d-5592b72a3561",
-    "atividade": "Básico · Desafio 127",
+    "atividade": "Quanto anda uma roda?",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "ef4cec53-72f0-5d0f-ba9b-a9f06b2c9e95",
-    "atividade": "Básico · Desafio 128",
+    "atividade": "Pizza medida pelo diâmetro",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "83f0a825-8443-58a0-b7a5-bebe7685b98f",
-    "atividade": "Básico · Desafio 129",
+    "atividade": "Disco com furo no centro",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "da8dba0e-8433-584b-8c28-45261110e145",
-    "atividade": "Básico · Desafio 151",
+    "atividade": "Do alto do poste ao chão",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "bdd6d7de-8e71-5c96-8a0d-aed2946b09b3",
-    "atividade": "Básico · Desafio 152",
+    "atividade": "Escada encostada na parede",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "de7068da-3899-59ed-bab4-37b44fe1d774",
-    "atividade": "Básico · Desafio 153",
+    "atividade": "Diagonal de uma tela",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "4cc6caea-36f1-599f-be12-2ca9b40f0520",
-    "atividade": "Básico · Desafio 154",
+    "atividade": "Atravessando a praça na diagonal",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "92968d55-8636-594c-b0f7-90d873e199c2",
-    "atividade": "Básico · Desafio 184",
+    "atividade": "Triângulo de três, quatro e cinco",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "169dd9a9-f9ef-5889-80ec-7dc35d868cb6",
-    "atividade": "Básico · Desafio 185",
+    "atividade": "Seno sem o lado maior",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "37d076ed-b43b-5e9f-a339-5b3cf92f094f",
-    "atividade": "Básico · Desafio 186",
+    "atividade": "Rampa de trinta graus",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "8b33588a-a26a-50e8-8459-e1ec3f4ab324",
-    "atividade": "Básico · Desafio 187",
+    "atividade": "O lado encostado no ângulo",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "33a226fd-a734-5221-ada7-7208d496dc87",
-    "atividade": "Básico · Desafio 33",
+    "atividade": "Bloco cheio de cubinhos",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "7aabd94c-a1d3-5965-a318-ce3aa2de4023",
-    "atividade": "Básico · Desafio 34",
+    "atividade": "Quatro cantos a menos",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "309dbbe3-ed64-5767-93e0-d9040a69b028",
-    "atividade": "Básico · Desafio 35",
+    "atividade": "Cubinhos dentro do cubo",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "fbc1607a-e91a-506b-af76-f9f7bfe2827e",
-    "atividade": "Básico · Desafio 36",
+    "atividade": "Cubinhos que a tinta não alcança",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "88217eb5-bd42-5a04-ab24-f905ca2f8f72",
-    "atividade": "Básico · Desafio 147",
+    "atividade": "Três medidas, um volume",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "257f750a-0228-5869-8d16-3203d26b314a",
-    "atividade": "Básico · Desafio 148",
+    "atividade": "Litros que cabem na caixa",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "18f3b8cf-7da5-5613-bc6b-b26a24c08d98",
-    "atividade": "Básico · Desafio 149",
+    "atividade": "Sessenta centímetros de água",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "b6e23416-b926-5c22-b2ef-8781f1a87216",
-    "atividade": "Básico · Desafio 150",
+    "atividade": "Quanto cabe no copo reto?",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "6a4bc727-27f9-5a5c-b7eb-628227761703",
-    "atividade": "Básico · Desafio 188",
+    "atividade": "A maior vara na caixa",
     "etapa": 0,
     "tipo": "numeric",
     "transferencia": false

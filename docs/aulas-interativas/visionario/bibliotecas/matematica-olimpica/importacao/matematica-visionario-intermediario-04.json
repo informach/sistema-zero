@@ -21,8 +21,8 @@
       "key": "mo.visionario.gavetas.intermediate.2",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 03",
-        "description": "Resolver, conferir e explicar um problema de princípio da casa dos pombos.",
+        "title": "Cinco cartas do mesmo naipe",
+        "description": "Garantir no pior caso: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -155,7 +155,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Gavetas",
+              "topic": "Garantir no pior caso",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -191,8 +191,8 @@
       "key": "mo.visionario.gavetas.intermediate.3",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 04",
-        "description": "Resolver, conferir e explicar um problema de princípio da casa dos pombos.",
+        "title": "Três aniversários no mesmo mês",
+        "description": "Garantir no pior caso: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -325,7 +325,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Gavetas",
+              "topic": "Garantir no pior caso",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -361,8 +361,8 @@
       "key": "mo.visionario.gavetas.intermediate.4",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 05",
-        "description": "Resolver, conferir e explicar um problema de princípio da casa dos pombos.",
+        "title": "Duas meias brancas no escuro",
+        "description": "Garantir no pior caso: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -491,7 +491,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Gavetas",
+              "topic": "Garantir no pior caso",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -527,8 +527,8 @@
       "key": "mo.visionario.equacao.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 06",
-        "description": "Resolver, conferir e explicar uma relação de equacao.",
+        "title": "Dois números separados por oito",
+        "description": "Equações: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -661,7 +661,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Equacao",
+              "topic": "Equações",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -697,8 +697,8 @@
       "key": "mo.visionario.equacao.intermediate.2",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 07",
-        "description": "Resolver, conferir e explicar um problema de equações.",
+        "title": "Mãe com o triplo da idade",
+        "description": "Equações: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -831,7 +831,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Equacao",
+              "topic": "Equações",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -867,8 +867,8 @@
       "key": "mo.visionario.equacao.intermediate.3",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 08",
-        "description": "Resolver, conferir e explicar uma relação de equacao.",
+        "title": "Diferença maior que a soma",
+        "description": "Equações: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1001,7 +1001,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Equacao",
+              "topic": "Equações",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -1037,8 +1037,8 @@
       "key": "mo.visionario.equacao.intermediate.4",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 09",
-        "description": "Resolver, conferir e explicar um problema de sistemas.",
+        "title": "Três pares, uma soma só",
+        "description": "Equações: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1167,7 +1167,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Equacao",
+              "topic": "Equações",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -1203,8 +1203,8 @@
       "key": "mo.visionario.potencias.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 10",
-        "description": "Resolver, conferir e explicar um problema de radicais.",
+        "title": "√50 mora perto de quem?",
+        "description": "Potências e raízes: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1333,7 +1333,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Potencias",
+              "topic": "Potências e raízes",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -1369,8 +1369,8 @@
       "key": "mo.visionario.potencias.intermediate.2",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 11",
-        "description": "Resolver, conferir e explicar um problema de radicais.",
+        "title": "√45 por dentro",
+        "description": "Potências e raízes: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1496,7 +1496,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Potencias",
+              "topic": "Potências e raízes",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -1532,8 +1532,8 @@
       "key": "mo.visionario.potencias.intermediate.3",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 12",
-        "description": "Resolver, conferir e explicar um problema de expoente fracionário.",
+        "title": "16 elevado a três quartos",
+        "description": "Potências e raízes: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1666,7 +1666,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Potencias",
+              "topic": "Potências e raízes",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -1702,8 +1702,8 @@
       "key": "mo.visionario.potencias.intermediate.4",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 13",
-        "description": "Resolver, conferir e explicar um problema de radicais.",
+        "title": "Soma vezes diferença, com raízes",
+        "description": "Potências e raízes: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1832,7 +1832,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Potencias",
+              "topic": "Potências e raízes",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -1868,8 +1868,8 @@
       "key": "mo.visionario.angulos.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 14",
-        "description": "Resolver, conferir e explicar uma relação de angulos.",
+        "title": "Os cinco cantos de um pentágono",
+        "description": "Ângulos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2001,7 +2001,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Angulos",
+              "topic": "Ângulos",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -2037,8 +2037,8 @@
       "key": "mo.visionario.angulos.intermediate.2",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 15",
-        "description": "Resolver, conferir e explicar um problema de polígonos.",
+        "title": "1260° para quantos lados?",
+        "description": "Ângulos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2167,7 +2167,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Angulos",
+              "topic": "Ângulos",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -2203,8 +2203,8 @@
       "key": "mo.visionario.angulos.intermediate.3",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 16",
-        "description": "Resolver, conferir e explicar um problema de ladrilhamento.",
+        "title": "Polígonos que cobrem o chão",
+        "description": "Ângulos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2339,7 +2339,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Angulos",
+              "topic": "Ângulos",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -2375,8 +2375,8 @@
       "key": "mo.visionario.angulos.intermediate.4",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 17",
-        "description": "Resolver, conferir e explicar um problema de polígonos.",
+        "title": "Cada canto do octógono",
+        "description": "Ângulos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2505,7 +2505,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Angulos",
+              "topic": "Ângulos",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -2541,8 +2541,8 @@
       "key": "mo.visionario.pitagoras.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 18",
-        "description": "Resolver, conferir e explicar um problema de relações no triângulo retângulo.",
+        "title": "A altura que corta a hipotenusa",
+        "description": "Teorema de Pitágoras: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2671,7 +2671,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Pitagoras",
+              "topic": "Teorema de Pitágoras",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -2707,8 +2707,8 @@
       "key": "mo.visionario.pitagoras.intermediate.2",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 19",
-        "description": "Resolver, conferir e explicar um problema de teorema de Tales.",
+        "title": "Três ruas, duas avenidas",
+        "description": "Teorema de Pitágoras: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2837,7 +2837,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Pitagoras",
+              "topic": "Teorema de Pitágoras",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -2873,8 +2873,8 @@
       "key": "mo.visionario.pitagoras.intermediate.3",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 20",
-        "description": "Resolver, conferir e explicar um problema de semelhança.",
+        "title": "Metade da tela, mesma forma",
+        "description": "Teorema de Pitágoras: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3003,7 +3003,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Pitagoras",
+              "topic": "Teorema de Pitágoras",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -3039,8 +3039,8 @@
       "key": "mo.visionario.pitagoras.intermediate.4",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 21",
-        "description": "Resolver, conferir e explicar um problema de semelhança.",
+        "title": "Um quadrado dentro do triângulo",
+        "description": "Teorema de Pitágoras: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3169,7 +3169,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Pitagoras",
+              "topic": "Teorema de Pitágoras",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -3205,8 +3205,8 @@
       "key": "mo.visionario.circulo.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 22",
-        "description": "Resolver, conferir e explicar uma relação de circulo.",
+        "title": "Uma fatia de 90 graus",
+        "description": "Círculo e circunferência: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3335,7 +3335,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Circulo",
+              "topic": "Círculo e circunferência",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -3371,8 +3371,8 @@
       "key": "mo.visionario.circulo.intermediate.2",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 23",
-        "description": "Resolver, conferir e explicar um problema de círculo.",
+        "title": "Pista em forma de anel",
+        "description": "Círculo e circunferência: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3502,7 +3502,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Circulo",
+              "topic": "Círculo e circunferência",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -3538,8 +3538,8 @@
       "key": "mo.visionario.circulo.intermediate.3",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 24",
-        "description": "Resolver, conferir e explicar um problema de círculo.",
+        "title": "Raio 9, arco de 60°",
+        "description": "Círculo e circunferência: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3668,7 +3668,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Circulo",
+              "topic": "Círculo e circunferência",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -3704,8 +3704,8 @@
       "key": "mo.visionario.circulo.intermediate.4",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 25",
-        "description": "Resolver, conferir e explicar um problema de radianos.",
+        "title": "Radianos traduzidos em graus",
+        "description": "Círculo e circunferência: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3831,7 +3831,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Circulo",
+              "topic": "Círculo e circunferência",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -3867,8 +3867,8 @@
       "key": "mo.visionario.semelhanca.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 26",
-        "description": "Resolver, conferir e explicar uma relação de semelhanca.",
+        "title": "Dobrar os lados do triângulo",
+        "description": "Semelhança: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3997,7 +3997,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Semelhanca",
+              "topic": "Semelhança",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -4033,8 +4033,8 @@
       "key": "mo.visionario.semelhanca.intermediate.2",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 27",
-        "description": "Resolver, conferir e explicar um problema de semelhança.",
+        "title": "Quanto cresceu o logotipo?",
+        "description": "Semelhança: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4163,7 +4163,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Semelhanca",
+              "topic": "Semelhança",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -4199,8 +4199,8 @@
       "key": "mo.visionario.semelhanca.intermediate.3",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 28",
-        "description": "Resolver, conferir e explicar um problema de semelhança.",
+        "title": "Quantas maquetes enchem o prédio?",
+        "description": "Semelhança: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4329,7 +4329,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Semelhanca",
+              "topic": "Semelhança",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -4365,8 +4365,8 @@
       "key": "mo.visionario.semelhanca.intermediate.4",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 29",
-        "description": "Resolver, conferir e explicar um problema de homotetia.",
+        "title": "Uma figura 2,5 vezes maior",
+        "description": "Semelhança: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4495,7 +4495,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Semelhanca",
+              "topic": "Semelhança",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -4531,8 +4531,8 @@
       "key": "mo.visionario.funcao.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 30",
-        "description": "Resolver, conferir e explicar uma relação de funcao.",
+        "title": "Quando f e g concordam",
+        "description": "Funções: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4665,7 +4665,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Funcao",
+              "topic": "Funções",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -4701,8 +4701,8 @@
       "key": "mo.visionario.funcao.intermediate.2",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 31",
-        "description": "Resolver, conferir e explicar um problema de funções do 1º grau.",
+        "title": "Duas velas até empatar",
+        "description": "Funções: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4831,7 +4831,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Funcao",
+              "topic": "Funções",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -4867,8 +4867,8 @@
       "key": "mo.visionario.funcao.intermediate.3",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 32",
-        "description": "Resolver, conferir e explicar um problema de reta de tendência.",
+        "title": "Quatro horas a mais de estudo",
+        "description": "Funções: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4997,7 +4997,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Funcao",
+              "topic": "Funções",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -5033,8 +5033,8 @@
       "key": "mo.visionario.funcao.intermediate.4",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 33",
-        "description": "Resolver, conferir e explicar um problema de gráfico de dispersão.",
+        "title": "Cada ponto é um carro",
+        "description": "Funções: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5169,7 +5169,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Funcao",
+              "topic": "Funções",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -5205,8 +5205,8 @@
       "key": "mo.visionario.polinomio.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 34",
-        "description": "Resolver, conferir e explicar uma relação de polinomio.",
+        "title": "Quanto resta do cúbico?",
+        "description": "Polinômios: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5339,7 +5339,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Polinomio",
+              "topic": "Polinômios",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -5375,8 +5375,8 @@
       "key": "mo.visionario.polinomio.intermediate.2",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 35",
-        "description": "Resolver, conferir e explicar um problema de polinômios.",
+        "title": "O k que deixa sobrar vinte",
+        "description": "Polinômios: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5509,7 +5509,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Polinomio",
+              "topic": "Polinômios",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -5545,8 +5545,8 @@
       "key": "mo.visionario.polinomio.intermediate.3",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 36",
-        "description": "Resolver, conferir e explicar um problema de polinômios.",
+        "title": "Falta uma das três raízes",
+        "description": "Polinômios: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5676,7 +5676,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Polinomio",
+              "topic": "Polinômios",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -5712,8 +5712,8 @@
       "key": "mo.visionario.polinomio.intermediate.4",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 37",
-        "description": "Resolver, conferir e explicar um problema de polinômios.",
+        "title": "Dividir um x elevado a cem",
+        "description": "Polinômios: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5842,7 +5842,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Polinomio",
+              "topic": "Polinômios",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"

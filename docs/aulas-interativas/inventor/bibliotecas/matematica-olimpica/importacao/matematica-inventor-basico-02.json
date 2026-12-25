@@ -21,7 +21,7 @@
       "key": "mo.inventor.perimetro.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 15",
+        "title": "Contorno da sala recortada",
         "description": "Resolver, conferir e explicar: contorno de figura recortada.",
         "objectives": [
           {
@@ -191,7 +191,7 @@
       "key": "mo.inventor.perimetro.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 16",
+        "title": "Quanto espaço tem o triângulo?",
         "description": "Resolver, conferir e explicar: área do triângulo.",
         "objectives": [
           {
@@ -357,7 +357,7 @@
       "key": "mo.inventor.area.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 17",
+        "title": "Quanto cabe num paralelogramo?",
         "description": "Resolver, conferir e explicar: área do paralelogramo.",
         "objectives": [
           {
@@ -523,7 +523,7 @@
       "key": "mo.inventor.area.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 18",
+        "title": "Por dentro do trapézio",
         "description": "Resolver, conferir e explicar: área do trapézio.",
         "objectives": [
           {
@@ -697,7 +697,7 @@
       "key": "mo.inventor.area.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 19",
+        "title": "Dez voltas da roda",
         "description": "Resolver, conferir e explicar: volta da roda com π.",
         "objectives": [
           {
@@ -871,7 +871,7 @@
       "key": "mo.inventor.area.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 20",
+        "title": "De que tamanho é a roda?",
         "description": "Resolver, conferir e explicar: do contorno para o diâmetro.",
         "objectives": [
           {
@@ -1041,8 +1041,8 @@
       "key": "mo.inventor.cubos.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 21",
-        "description": "Resolver, conferir e explicar uma relação de cubos.",
+        "title": "Um bloco sem vazios",
+        "description": "Cubos, blocos e vistas: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1167,7 +1167,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Cubos",
+              "topic": "Cubos, blocos e vistas",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -1203,7 +1203,7 @@
       "key": "mo.inventor.cubos.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 22",
+        "title": "Cubinhos para fechar o bloco",
         "description": "Resolver, conferir e explicar: cubos que faltam.",
         "objectives": [
           {
@@ -1337,7 +1337,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Cubos",
+              "topic": "Cubos, blocos e vistas",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -1373,7 +1373,7 @@
       "key": "mo.inventor.cubos.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 23",
+        "title": "Torres vistas de frente",
         "description": "Resolver, conferir e explicar: da vista de cima à de frente.",
         "objectives": [
           {
@@ -1507,7 +1507,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Cubos",
+              "topic": "Cubos, blocos e vistas",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -1543,7 +1543,7 @@
       "key": "mo.inventor.cubos.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 24",
+        "title": "Arestas de um prisma",
         "description": "Resolver, conferir e explicar: faces, vértices e arestas.",
         "objectives": [
           {
@@ -1677,7 +1677,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Cubos",
+              "topic": "Cubos, blocos e vistas",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -1713,8 +1713,8 @@
       "key": "mo.inventor.divisibilidade.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 25",
-        "description": "Resolver, conferir e explicar uma relação de divisibilidade.",
+        "title": "O resto do vinte e um",
+        "description": "Divisibilidade: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1879,7 +1879,7 @@
       "key": "mo.inventor.divisibilidade.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 26",
+        "title": "Quanto sobra do 38?",
         "description": "Resolver, conferir e explicar: resto da divisão.",
         "objectives": [
           {
@@ -2049,7 +2049,7 @@
       "key": "mo.inventor.divisibilidade.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 27",
+        "title": "Cinquenta em grupos de oito",
         "description": "Resolver, conferir e explicar: resto da divisão.",
         "objectives": [
           {
@@ -2215,7 +2215,7 @@
       "key": "mo.inventor.divisibilidade.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 28",
+        "title": "Noventa e cinco em dúzias",
         "description": "Resolver, conferir e explicar: resto da divisão.",
         "objectives": [
           {
@@ -2385,8 +2385,8 @@
       "key": "mo.inventor.mdc.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 29",
-        "description": "Resolver, conferir e explicar uma relação de máximo divisor comum.",
+        "title": "O divisor que agrada aos dois",
+        "description": "Divisores e múltiplos em comum: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2559,7 +2559,7 @@
       "key": "mo.inventor.mdc.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 30",
+        "title": "Trinta alunos, ninguém sobrando",
         "description": "Resolver, conferir e explicar: divisores em situação.",
         "objectives": [
           {
@@ -2729,7 +2729,7 @@
       "key": "mo.inventor.mdc.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 31",
+        "title": "O maior pedaço das duas fitas",
         "description": "Resolver, conferir e explicar: maior divisor comum.",
         "objectives": [
           {
@@ -2903,7 +2903,7 @@
       "key": "mo.inventor.mdc.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 32",
+        "title": "Primos entre vinte e trinta",
         "description": "Resolver, conferir e explicar: números primos.",
         "objectives": [
           {
@@ -3073,7 +3073,7 @@
       "key": "mo.inventor.paridade.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 33",
+        "title": "Logo depois do quarenta",
         "description": "Resolver, conferir e explicar: número com resto pedido.",
         "objectives": [
           {
@@ -3207,7 +3207,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Paridade",
+              "topic": "Pares e ímpares",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -3243,7 +3243,7 @@
       "key": "mo.inventor.paridade.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 34",
+        "title": "Nove estrelas para cima",
         "description": "Resolver, conferir e explicar: o que não muda: par ou ímpar.",
         "objectives": [
           {
@@ -3379,7 +3379,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Paridade",
+              "topic": "Pares e ímpares",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -3415,7 +3415,7 @@
       "key": "mo.inventor.paridade.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 35",
+        "title": "O tabuleiro perdeu três casas",
         "description": "Resolver, conferir e explicar: dominós e cores.",
         "objectives": [
           {
@@ -3549,7 +3549,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Paridade",
+              "topic": "Pares e ímpares",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -3585,7 +3585,7 @@
       "key": "mo.inventor.paridade.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 36",
+        "title": "Um pedaço vira três",
         "description": "Resolver, conferir e explicar: o que não muda: par ou ímpar.",
         "objectives": [
           {
@@ -3721,7 +3721,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Paridade",
+              "topic": "Pares e ímpares",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -3757,7 +3757,7 @@
       "key": "mo.inventor.gavetas.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 37",
+        "title": "Os primos do oitenta e quatro",
         "description": "Resolver, conferir e explicar: o maior divisor primo.",
         "objectives": [
           {
@@ -3899,7 +3899,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Gavetas",
+              "topic": "Garantir no pior caso",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -3935,7 +3935,7 @@
       "key": "mo.inventor.gavetas.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 38",
+        "title": "Dezessete peças, cinco caixas",
         "description": "Resolver, conferir e explicar: garantir uma quantidade.",
         "objectives": [
           {
@@ -4069,7 +4069,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Gavetas",
+              "topic": "Garantir no pior caso",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -4105,7 +4105,7 @@
       "key": "mo.inventor.gavetas.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 39",
+        "title": "Garantia de três numa caixa",
         "description": "Resolver, conferir e explicar: o menor número que garante.",
         "objectives": [
           {
@@ -4239,7 +4239,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Gavetas",
+              "topic": "Garantir no pior caso",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -4275,7 +4275,7 @@
       "key": "mo.inventor.gavetas.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 40",
+        "title": "Duas meias azuis no escuro",
         "description": "Resolver, conferir e explicar: garantir no maior azar.",
         "objectives": [
           {
@@ -4413,7 +4413,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Gavetas",
+              "topic": "Garantir no pior caso",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -4449,7 +4449,7 @@
       "key": "mo.inventor.equacao.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 41",
+        "title": "Quem é o x?",
         "description": "Resolver, conferir e explicar: equação.",
         "objectives": [
           {
@@ -4583,7 +4583,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Equação",
+              "topic": "Equações",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -4619,7 +4619,7 @@
       "key": "mo.inventor.equacao.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 42",
+        "title": "Horas de bicicleta alugada",
         "description": "Resolver, conferir e explicar: equação em situação.",
         "objectives": [
           {
@@ -4753,7 +4753,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Equação",
+              "topic": "Equações",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -4789,7 +4789,7 @@
       "key": "mo.inventor.equacao.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 43",
+        "title": "Quarenta figurinhas para dois",
         "description": "Resolver, conferir e explicar: repartir em partes desiguais.",
         "objectives": [
           {
@@ -4923,7 +4923,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Equação",
+              "topic": "Equações",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -4959,7 +4959,7 @@
       "key": "mo.inventor.equacao.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 44",
+        "title": "Duas bolas e um cubo",
         "description": "Resolver, conferir e explicar: duas trocas na balança.",
         "objectives": [
           {
@@ -5093,7 +5093,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Equação",
+              "topic": "Equações",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -5129,7 +5129,7 @@
       "key": "mo.inventor.potencias.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 45",
+        "title": "Dois com um cinco em cima",
         "description": "Resolver, conferir e explicar: potências.",
         "objectives": [
           {
@@ -5263,7 +5263,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Potências",
+              "topic": "Potências e raízes",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -5299,7 +5299,7 @@
       "key": "mo.inventor.potencias.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 46",
+        "title": "Três ao cubo",
         "description": "Resolver, conferir e explicar: potências.",
         "objectives": [
           {
@@ -5433,7 +5433,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Potências",
+              "topic": "Potências e raízes",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -5469,7 +5469,7 @@
       "key": "mo.inventor.potencias.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 47",
+        "title": "Como termina essa potência?",
         "description": "Resolver, conferir e explicar: final que se repete.",
         "objectives": [
           {
@@ -5607,7 +5607,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Potências",
+              "topic": "Potências e raízes",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -5643,7 +5643,7 @@
       "key": "mo.inventor.potencias.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 48",
+        "title": "Uma árvore cheia de folhas",
         "description": "Resolver, conferir e explicar: potências em situação.",
         "objectives": [
           {
@@ -5777,7 +5777,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Potências",
+              "topic": "Potências e raízes",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -5813,8 +5813,8 @@
       "key": "mo.inventor.angulos.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 49",
-        "description": "Resolver, conferir e explicar uma relação de ângulos.",
+        "title": "Faltou o terceiro ângulo",
+        "description": "Ângulos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",

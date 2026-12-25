@@ -21,8 +21,8 @@
       "key": "mo.realizador.porcentagem.intermediate.2",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 71",
-        "description": "Resolver, conferir e explicar uma relação de porcentagem.",
+        "title": "Dívida que cresce todo mês",
+        "description": "Porcentagem: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -191,8 +191,8 @@
       "key": "mo.realizador.porcentagem.intermediate.3",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 72",
-        "description": "Resolver, conferir e explicar uma relação de porcentagem.",
+        "title": "De oitenta para noventa e dois",
+        "description": "Porcentagem: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -361,8 +361,8 @@
       "key": "mo.realizador.porcentagem.intermediate.4",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 73",
-        "description": "Resolver, conferir e explicar uma relação de porcentagem.",
+        "title": "Quanto custa parcelar o celular?",
+        "description": "Porcentagem: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -531,8 +531,8 @@
       "key": "mo.realizador.proporcao.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 74",
-        "description": "Resolver, conferir e explicar uma relação de proporcao.",
+        "title": "Escala de um para cinco mil",
+        "description": "Proporção: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -665,7 +665,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Proporcao",
+              "topic": "Proporção",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -701,8 +701,8 @@
       "key": "mo.realizador.proporcao.intermediate.2",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 75",
-        "description": "Resolver, conferir e explicar uma relação de proporcao.",
+        "title": "Trilha no mapa, trilha no chão",
+        "description": "Proporção: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -835,7 +835,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Proporcao",
+              "topic": "Proporção",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -871,8 +871,8 @@
       "key": "mo.realizador.proporcao.intermediate.3",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 76",
-        "description": "Resolver, conferir e explicar uma relação de proporcao.",
+        "title": "A sala dentro da maquete",
+        "description": "Proporção: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1005,7 +1005,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Proporcao",
+              "topic": "Proporção",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -1041,8 +1041,8 @@
       "key": "mo.realizador.proporcao.intermediate.4",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 77",
-        "description": "Resolver, conferir e explicar uma relação de proporcao.",
+        "title": "Jardim em escala",
+        "description": "Proporção: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1175,7 +1175,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Proporcao",
+              "topic": "Proporção",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -1211,8 +1211,8 @@
       "key": "mo.realizador.perimetro.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 78",
-        "description": "Resolver, conferir e explicar uma relação de perimetro.",
+        "title": "Quadrados colados por um lado",
+        "description": "Perímetro: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1341,7 +1341,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Perimetro",
+              "topic": "Perímetro",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -1377,8 +1377,8 @@
       "key": "mo.realizador.perimetro.intermediate.2",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 79",
-        "description": "Resolver, conferir e explicar uma relação de perimetro.",
+        "title": "Cerca num terreno em L",
+        "description": "Perímetro: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1511,7 +1511,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Perimetro",
+              "topic": "Perímetro",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -1547,8 +1547,8 @@
       "key": "mo.realizador.perimetro.intermediate.3",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 80",
-        "description": "Resolver, conferir e explicar uma relação de perimetro.",
+        "title": "Retas e meias-voltas da pista",
+        "description": "Perímetro: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1681,7 +1681,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Perimetro",
+              "topic": "Perímetro",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -1717,8 +1717,8 @@
       "key": "mo.realizador.perimetro.intermediate.4",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 81",
-        "description": "Resolver, conferir e explicar uma relação de perimetro.",
+        "title": "Quarenta metros de cerca",
+        "description": "Perímetro: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1851,7 +1851,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Perimetro",
+              "topic": "Perímetro",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -1887,8 +1887,8 @@
       "key": "mo.realizador.conjuntos.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 82",
-        "description": "Resolver, conferir e explicar uma relação de conjuntos.",
+        "title": "Quem usa A ou B",
+        "description": "Conjuntos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2050,8 +2050,8 @@
       "key": "mo.realizador.conjuntos.intermediate.2",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 83",
-        "description": "Resolver, conferir e explicar uma relação de conjuntos.",
+        "title": "Notícias, podcast ou os dois",
+        "description": "Conjuntos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2221,8 +2221,8 @@
       "key": "mo.realizador.conjuntos.intermediate.3",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 84",
-        "description": "Resolver, conferir e explicar uma relação de conjuntos.",
+        "title": "Jovens que não gostaram do filme",
+        "description": "Conjuntos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2388,8 +2388,8 @@
       "key": "mo.realizador.conjuntos.intermediate.4",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 85",
-        "description": "Resolver, conferir e explicar uma relação de conjuntos.",
+        "title": "Cinquenta respondem por oitocentos",
+        "description": "Conjuntos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2555,8 +2555,8 @@
       "key": "mo.realizador.trocas-posicionais.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 86",
-        "description": "Resolver, conferir e explicar uma relação de trocas posicionais.",
+        "title": "Subtração com zeros no meio",
+        "description": "Contas com trocas: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2686,7 +2686,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Trocas posicionais",
+              "topic": "Contas com trocas",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -2722,8 +2722,8 @@
       "key": "mo.realizador.trocas-posicionais.intermediate.2",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 87",
-        "description": "Resolver, conferir e explicar uma relação de trocas posicionais.",
+        "title": "Entrou, saiu, quanto ficou?",
+        "description": "Contas com trocas: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2853,7 +2853,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Trocas posicionais",
+              "topic": "Contas com trocas",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -2889,8 +2889,8 @@
       "key": "mo.realizador.trocas-posicionais.intermediate.3",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 88",
-        "description": "Resolver, conferir e explicar uma relação de trocas posicionais.",
+        "title": "Saldo que encolhe todo mês",
+        "description": "Contas com trocas: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3020,7 +3020,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Trocas posicionais",
+              "topic": "Contas com trocas",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -3056,8 +3056,8 @@
       "key": "mo.realizador.trocas-posicionais.intermediate.4",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 89",
-        "description": "Resolver, conferir e explicar uma relação de trocas posicionais.",
+        "title": "Pagar só parte do cartão",
+        "description": "Contas com trocas: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3194,7 +3194,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Trocas posicionais",
+              "topic": "Contas com trocas",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -3230,8 +3230,8 @@
       "key": "mo.realizador.multiplicar-decompor.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 90",
-        "description": "Resolver, conferir e explicar uma relação de multiplicar decompor.",
+        "title": "Retângulo partido em quatro",
+        "description": "Multiplicar em partes: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3357,7 +3357,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Multiplicar decompor",
+              "topic": "Multiplicar em partes",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -3393,8 +3393,8 @@
       "key": "mo.realizador.multiplicar-decompor.intermediate.2",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 91",
-        "description": "Resolver, conferir e explicar uma relação de multiplicar decompor.",
+        "title": "Perto de cinquenta vezes cinquenta",
+        "description": "Multiplicar em partes: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3524,7 +3524,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Multiplicar decompor",
+              "topic": "Multiplicar em partes",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -3560,8 +3560,8 @@
       "key": "mo.realizador.multiplicar-decompor.intermediate.3",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 92",
-        "description": "Resolver, conferir e explicar uma relação de multiplicar decompor.",
+        "title": "Caixas da manhã e da tarde",
+        "description": "Multiplicar em partes: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3691,7 +3691,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Multiplicar decompor",
+              "topic": "Multiplicar em partes",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -3727,8 +3727,8 @@
       "key": "mo.realizador.multiplicar-decompor.intermediate.4",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 93",
-        "description": "Resolver, conferir e explicar uma relação de multiplicar decompor.",
+        "title": "O número que fecha o quadrado",
+        "description": "Multiplicar em partes: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3854,7 +3854,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Multiplicar decompor",
+              "topic": "Multiplicar em partes",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -3890,8 +3890,8 @@
       "key": "mo.realizador.divisao-euclidiana.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 94",
-        "description": "Resolver, conferir e explicar uma relação de divisao euclidiana.",
+        "title": "Divide por sete e sobra quanto?",
+        "description": "Divisão com resto: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4013,7 +4013,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Divisao euclidiana",
+              "topic": "Divisão com resto",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -4049,8 +4049,8 @@
       "key": "mo.realizador.divisao-euclidiana.intermediate.2",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 95",
-        "description": "Resolver, conferir e explicar uma relação de divisao euclidiana.",
+        "title": "O final das potências de três",
+        "description": "Divisão com resto: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4180,7 +4180,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Divisao euclidiana",
+              "topic": "Divisão com resto",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -4216,8 +4216,8 @@
       "key": "mo.realizador.divisao-euclidiana.intermediate.3",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 96",
-        "description": "Resolver, conferir e explicar uma relação de divisao euclidiana.",
+        "title": "Que número foi dividido?",
+        "description": "Divisão com resto: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4347,7 +4347,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Divisao euclidiana",
+              "topic": "Divisão com resto",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -4383,8 +4383,8 @@
       "key": "mo.realizador.divisao-euclidiana.intermediate.4",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 97",
-        "description": "Resolver, conferir e explicar uma relação de divisao euclidiana.",
+        "title": "De um a cem, por seis",
+        "description": "Divisão com resto: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4514,7 +4514,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Divisao euclidiana",
+              "topic": "Divisão com resto",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -4550,8 +4550,8 @@
       "key": "mo.realizador.poligonos.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 98",
-        "description": "Resolver, conferir e explicar uma relação de poligonos.",
+        "title": "Por dentro do octógono",
+        "description": "Polígonos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4681,7 +4681,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Poligonos",
+              "topic": "Polígonos",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -4717,8 +4717,8 @@
       "key": "mo.realizador.poligonos.intermediate.2",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 99",
-        "description": "Resolver, conferir e explicar uma relação de poligonos.",
+        "title": "Robô que vira em cada canto",
+        "description": "Polígonos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4848,7 +4848,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Poligonos",
+              "topic": "Polígonos",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -4884,8 +4884,8 @@
       "key": "mo.realizador.poligonos.intermediate.3",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 100",
-        "description": "Resolver, conferir e explicar uma relação de poligonos.",
+        "title": "Doze ângulos iguais",
+        "description": "Polígonos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5018,7 +5018,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Poligonos",
+              "topic": "Polígonos",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -5054,8 +5054,8 @@
       "key": "mo.realizador.poligonos.intermediate.4",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 101",
-        "description": "Resolver, conferir e explicar uma relação de poligonos.",
+        "title": "Duas paralelas e um corte",
+        "description": "Polígonos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5185,7 +5185,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Poligonos",
+              "topic": "Polígonos",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -5221,8 +5221,8 @@
       "key": "mo.realizador.divisibilidade.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 102",
-        "description": "Resolver, conferir e explicar uma relação de divisibilidade.",
+        "title": "Resto do triplo mais um",
+        "description": "Divisibilidade: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5380,8 +5380,8 @@
       "key": "mo.realizador.mdc.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 103",
-        "description": "Resolver, conferir e explicar uma relação de mdc.",
+        "title": "Dois sinais, o mesmo instante",
+        "description": "Divisores e múltiplos em comum: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5518,7 +5518,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Mdc",
+              "topic": "Divisores e múltiplos em comum",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -5554,8 +5554,8 @@
       "key": "mo.realizador.mdc.intermediate.2",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 104",
-        "description": "Resolver, conferir e explicar uma relação de mdc.",
+        "title": "Três avisos às oito horas",
+        "description": "Divisores e múltiplos em comum: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5688,7 +5688,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Mdc",
+              "topic": "Divisores e múltiplos em comum",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -5724,8 +5724,8 @@
       "key": "mo.realizador.mdc.intermediate.3",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 105",
-        "description": "Resolver, conferir e explicar uma relação de mdc.",
+        "title": "Postes em volta do terreno",
+        "description": "Divisores e múltiplos em comum: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5855,7 +5855,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Mdc",
+              "topic": "Divisores e múltiplos em comum",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"

@@ -21,8 +21,8 @@
       "key": "mo.realizador.recorrencia.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 176",
-        "description": "Resolver, conferir e explicar uma relação de recorrencia.",
+        "title": "Descendo de quatro em quatro",
+        "description": "Recorrências: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -152,7 +152,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Recorrencia",
+              "topic": "Recorrências",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -188,8 +188,8 @@
       "key": "mo.realizador.recorrencia.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 177",
-        "description": "Resolver, conferir e explicar uma relação de recorrencia.",
+        "title": "Do terceiro volta ao primeiro",
+        "description": "Recorrências: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -319,7 +319,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Recorrencia",
+              "topic": "Recorrências",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -355,8 +355,8 @@
       "key": "mo.realizador.recorrencia.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 178",
-        "description": "Resolver, conferir e explicar uma relação de recorrencia.",
+        "title": "Poupança de janeiro a dezembro",
+        "description": "Recorrências: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -489,7 +489,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Recorrencia",
+              "topic": "Recorrências",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -525,8 +525,8 @@
       "key": "mo.realizador.inducao.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 179",
-        "description": "Resolver, conferir e explicar uma relação de inducao.",
+        "title": "Sete ímpares somados",
+        "description": "Indução: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -653,7 +653,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Inducao",
+              "topic": "Indução",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -689,8 +689,8 @@
       "key": "mo.realizador.inducao.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 180",
-        "description": "Resolver, conferir e explicar uma relação de inducao.",
+        "title": "Todos os números até vinte",
+        "description": "Indução: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -820,7 +820,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Inducao",
+              "topic": "Indução",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -856,8 +856,8 @@
       "key": "mo.realizador.inducao.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 181",
-        "description": "Resolver, conferir e explicar uma relação de inducao.",
+        "title": "Quadrados feitos de palitos",
+        "description": "Indução: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -987,7 +987,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Inducao",
+              "topic": "Indução",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -1023,8 +1023,8 @@
       "key": "mo.realizador.inducao.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 182",
-        "description": "Resolver, conferir e explicar uma relação de inducao.",
+        "title": "Dobrando até o oitavo termo",
+        "description": "Indução: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1154,7 +1154,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Inducao",
+              "topic": "Indução",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -1190,8 +1190,8 @@
       "key": "mo.realizador.condicional.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 183",
-        "description": "Resolver, conferir e explicar uma relação de condicional.",
+        "title": "Chance de somar sete",
+        "description": "Probabilidade condicional: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1317,7 +1317,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Condicional",
+              "topic": "Probabilidade condicional",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -1353,8 +1353,8 @@
       "key": "mo.realizador.trigonometria.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 184",
-        "description": "Resolver, conferir e explicar uma relação de trigonometria.",
+        "title": "Triângulo de três, quatro e cinco",
+        "description": "Trigonometria: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1520,8 +1520,8 @@
       "key": "mo.realizador.trigonometria.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 185",
-        "description": "Resolver, conferir e explicar uma relação de trigonometria.",
+        "title": "Seno sem o lado maior",
+        "description": "Trigonometria: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1687,8 +1687,8 @@
       "key": "mo.realizador.trigonometria.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 186",
-        "description": "Resolver, conferir e explicar uma relação de trigonometria.",
+        "title": "Rampa de trinta graus",
+        "description": "Trigonometria: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1857,8 +1857,8 @@
       "key": "mo.realizador.trigonometria.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 187",
-        "description": "Resolver, conferir e explicar uma relação de trigonometria.",
+        "title": "O lado encostado no ângulo",
+        "description": "Trigonometria: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2024,8 +2024,8 @@
       "key": "mo.realizador.analitica3d.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 188",
-        "description": "Resolver, conferir e explicar uma relação de analitica3d.",
+        "title": "A maior vara na caixa",
+        "description": "Geometria com coordenadas no espaço: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2155,7 +2155,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Analitica3d",
+              "topic": "Geometria com coordenadas no espaço",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -2191,8 +2191,8 @@
       "key": "mo.realizador.funcional.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 189",
-        "description": "Resolver, conferir e explicar uma relação de funcional.",
+        "title": "Cinco cópias, por favor",
+        "description": "Funções e equações funcionais: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2315,7 +2315,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Funcional",
+              "topic": "Funções e equações funcionais",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -2351,8 +2351,8 @@
       "key": "mo.realizador.funcional.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 190",
-        "description": "Resolver, conferir e explicar uma relação de funcional.",
+        "title": "Cópias por 42 reais",
+        "description": "Funções e equações funcionais: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2478,7 +2478,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Funcional",
+              "topic": "Funções e equações funcionais",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -2514,8 +2514,8 @@
       "key": "mo.realizador.funcional.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 191",
-        "description": "Resolver, conferir e explicar uma relação de funcional.",
+        "title": "Sete horas de serviço",
+        "description": "Funções e equações funcionais: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2644,7 +2644,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Funcional",
+              "topic": "Funções e equações funcionais",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -2680,8 +2680,8 @@
       "key": "mo.realizador.funcional.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 192",
-        "description": "Resolver, conferir e explicar uma relação de funcional.",
+        "title": "Cinco horas no estacionamento",
+        "description": "Funções e equações funcionais: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2814,7 +2814,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Funcional",
+              "topic": "Funções e equações funcionais",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -2850,8 +2850,8 @@
       "key": "mo.realizador.repeticao-combinatoria.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 193",
-        "description": "Resolver, conferir e explicar uma relação de repeticao combinatoria.",
+        "title": "Duas letras A, duas B",
+        "description": "Combinações com repetição: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2977,7 +2977,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Repeticao combinatoria",
+              "topic": "Combinações com repetição",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -3013,8 +3013,8 @@
       "key": "mo.realizador.radicais.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 194",
-        "description": "Resolver, conferir e explicar uma relação de radicais.",
+        "title": "Lado de uma sala quadrada",
+        "description": "Radicais: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3179,8 +3179,8 @@
       "key": "mo.realizador.radicais.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 195",
-        "description": "Resolver, conferir e explicar uma relação de radicais.",
+        "title": "Raiz espremida entre inteiros",
+        "description": "Radicais: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3342,8 +3342,8 @@
       "key": "mo.realizador.radicais.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 196",
-        "description": "Resolver, conferir e explicar uma relação de radicais.",
+        "title": "Aresta de uma caixa cúbica",
+        "description": "Radicais: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3508,8 +3508,8 @@
       "key": "mo.realizador.radicais.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 197",
-        "description": "Resolver, conferir e explicar uma relação de radicais.",
+        "title": "Duas raízes, um número inteiro",
+        "description": "Radicais: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",

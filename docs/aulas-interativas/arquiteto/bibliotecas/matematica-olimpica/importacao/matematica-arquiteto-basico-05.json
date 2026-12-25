@@ -21,7 +21,7 @@
       "key": "mo.arquiteto.area.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 124",
+        "title": "Dois lados paralelos, uma área",
         "description": "Calcular áreas cortando e juntando figuras.",
         "objectives": [
           {
@@ -166,7 +166,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Area",
+              "topic": "Área",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -202,7 +202,7 @@
       "key": "mo.arquiteto.area.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 125",
+        "title": "Losango medido pelas diagonais",
         "description": "Calcular áreas cortando e juntando figuras.",
         "objectives": [
           {
@@ -343,7 +343,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Area",
+              "topic": "Área",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -379,7 +379,7 @@
       "key": "mo.arquiteto.cubos.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 126",
+        "title": "Quem fica de costas para C?",
         "description": "Calcular volumes e imaginar um sólido por outro lado, aberto ou desmontado.",
         "objectives": [
           {
@@ -534,7 +534,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Cubos",
+              "topic": "Cubos, blocos e vistas",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -570,7 +570,7 @@
       "key": "mo.arquiteto.cubos.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 127",
+        "title": "O bloco visto de cima",
         "description": "Calcular volumes e imaginar um sólido por outro lado, aberto ou desmontado.",
         "objectives": [
           {
@@ -723,7 +723,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Cubos",
+              "topic": "Cubos, blocos e vistas",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -759,7 +759,7 @@
       "key": "mo.arquiteto.cubos.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 128",
+        "title": "Caixa com as medidas dobradas",
         "description": "Calcular volumes e imaginar um sólido por outro lado, aberto ou desmontado.",
         "objectives": [
           {
@@ -912,7 +912,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Cubos",
+              "topic": "Cubos, blocos e vistas",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -948,7 +948,7 @@
       "key": "mo.arquiteto.cubos.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 129",
+        "title": "Cubinhos que escaparam da tinta",
         "description": "Calcular volumes e imaginar um sólido por outro lado, aberto ou desmontado.",
         "objectives": [
           {
@@ -1101,7 +1101,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Cubos",
+              "topic": "Cubos, blocos e vistas",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -1137,7 +1137,7 @@
       "key": "mo.arquiteto.conjuntos.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 130",
+        "title": "Só violão, sem cantar",
         "description": "Organizar grupos que se cruzam e contar duplas sem repetir.",
         "objectives": [
           {
@@ -1314,7 +1314,7 @@
       "key": "mo.arquiteto.conjuntos.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 131",
+        "title": "Violão, canto ou os dois",
         "description": "Organizar grupos que se cruzam e contar duplas sem repetir.",
         "objectives": [
           {
@@ -1491,7 +1491,7 @@
       "key": "mo.arquiteto.conjuntos.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 132",
+        "title": "Nem tocam, nem cantam",
         "description": "Organizar grupos que se cruzam e contar duplas sem repetir.",
         "objectives": [
           {
@@ -1668,7 +1668,7 @@
       "key": "mo.arquiteto.conjuntos.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 133",
+        "title": "Só quatro pessoas, quantas duplas?",
         "description": "Organizar grupos que se cruzam e contar duplas sem repetir.",
         "objectives": [
           {
@@ -1849,7 +1849,7 @@
       "key": "mo.arquiteto.operacoes.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 134",
+        "title": "O 3 entra nos parênteses",
         "description": "Multiplicar em partes com números e letras e reconhecer produtos que voltam sempre.",
         "objectives": [
           {
@@ -1985,7 +1985,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Operacoes",
+              "topic": "Operações",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -2021,7 +2021,7 @@
       "key": "mo.arquiteto.operacoes.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 135",
+        "title": "Um x do lado de fora",
         "description": "Multiplicar em partes com números e letras e reconhecer produtos que voltam sempre.",
         "objectives": [
           {
@@ -2164,7 +2164,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Operacoes",
+              "topic": "Operações",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -2200,7 +2200,7 @@
       "key": "mo.arquiteto.operacoes.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 136",
+        "title": "Quase sete vezes cem",
         "description": "Multiplicar em partes com números e letras e reconhecer produtos que voltam sempre.",
         "objectives": [
           {
@@ -2344,7 +2344,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Operacoes",
+              "topic": "Operações",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -2380,7 +2380,7 @@
       "key": "mo.arquiteto.operacoes.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 137",
+        "title": "Faltou o termo do meio",
         "description": "Multiplicar em partes com números e letras e reconhecer produtos que voltam sempre.",
         "objectives": [
           {
@@ -2527,7 +2527,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Operacoes",
+              "topic": "Operações",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -2563,7 +2563,7 @@
       "key": "mo.arquiteto.medidas-unidades.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 138",
+        "title": "Água no aquário, em litros",
         "description": "Usar litro, metro cúbico e unidades muito grandes ou muito pequenas em problemas de medida.",
         "objectives": [
           {
@@ -2723,7 +2723,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Medidas unidades",
+              "topic": "Medidas e unidades",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -2759,7 +2759,7 @@
       "key": "mo.arquiteto.medidas-unidades.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 139",
+        "title": "Dois centímetros em micrômetros",
         "description": "Usar litro, metro cúbico e unidades muito grandes ou muito pequenas em problemas de medida.",
         "objectives": [
           {
@@ -2915,7 +2915,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Medidas unidades",
+              "topic": "Medidas e unidades",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -2951,7 +2951,7 @@
       "key": "mo.arquiteto.medidas-unidades.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 140",
+        "title": "O último vídeo cabe no cartão?",
         "description": "Usar litro, metro cúbico e unidades muito grandes ou muito pequenas em problemas de medida.",
         "objectives": [
           {
@@ -3104,7 +3104,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Medidas unidades",
+              "topic": "Medidas e unidades",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -3140,7 +3140,7 @@
       "key": "mo.arquiteto.medidas-unidades.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 141",
+        "title": "Um dia inteiro de pingos",
         "description": "Usar litro, metro cúbico e unidades muito grandes ou muito pequenas em problemas de medida.",
         "objectives": [
           {
@@ -3300,7 +3300,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Medidas unidades",
+              "topic": "Medidas e unidades",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -3336,8 +3336,8 @@
       "key": "mo.arquiteto.calendario.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 142",
-        "description": "Resolver, conferir e explicar uma relação de calendario.",
+        "title": "Segunda-feira mais 45 dias",
+        "description": "Calendário: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3472,7 +3472,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Calendario",
+              "topic": "Calendário",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -3508,7 +3508,7 @@
       "key": "mo.arquiteto.calendario.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 143",
+        "title": "Quarenta dias atrás",
         "description": "Achar um termo distante de uma sequência ou de um ciclo pela regra.",
         "objectives": [
           {
@@ -3657,7 +3657,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Calendario",
+              "topic": "Calendário",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -3693,7 +3693,7 @@
       "key": "mo.arquiteto.calendario.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 144",
+        "title": "As luzes azuis da fila",
         "description": "Achar um termo distante de uma sequência ou de um ciclo pela regra.",
         "objectives": [
           {
@@ -3840,7 +3840,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Calendario",
+              "topic": "Calendário",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -3876,7 +3876,7 @@
       "key": "mo.arquiteto.calendario.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 145",
+        "title": "Onde termina 2 elevado a 50?",
         "description": "Achar um termo distante de uma sequência ou de um ciclo pela regra.",
         "objectives": [
           {
@@ -4023,7 +4023,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Calendario",
+              "topic": "Calendário",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -4059,7 +4059,7 @@
       "key": "mo.arquiteto.extremos.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 146",
+        "title": "Trezentos e sessenta mil, bem escrito",
         "description": "Escrever números grandes e pequenos com potências de 10.",
         "objectives": [
           {
@@ -4208,7 +4208,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Extremos",
+              "topic": "Maior e menor possível",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -4244,7 +4244,7 @@
       "key": "mo.arquiteto.extremos.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 147",
+        "title": "Da Terra ao Sol em milhões",
         "description": "Escrever números grandes e pequenos com potências de 10.",
         "objectives": [
           {
@@ -4391,7 +4391,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Extremos",
+              "topic": "Maior e menor possível",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -4427,7 +4427,7 @@
       "key": "mo.arquiteto.extremos.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 148",
+        "title": "Multiplicando dois números enormes",
         "description": "Escrever números grandes e pequenos com potências de 10.",
         "objectives": [
           {
@@ -4570,7 +4570,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Extremos",
+              "topic": "Maior e menor possível",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -4606,7 +4606,7 @@
       "key": "mo.arquiteto.extremos.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 149",
+        "title": "Fio de cabelo contra bactéria",
         "description": "Escrever números grandes e pequenos com potências de 10.",
         "objectives": [
           {
@@ -4753,7 +4753,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Extremos",
+              "topic": "Maior e menor possível",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -4789,7 +4789,7 @@
       "key": "mo.arquiteto.trocas-posicionais.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 150",
+        "title": "De um meio a cinco sextos",
         "description": "Somar e subtrair números negativos, decimais e frações para completar uma igualdade.",
         "objectives": [
           {
@@ -4930,7 +4930,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Trocas posicionais",
+              "topic": "Contas com trocas",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -4966,7 +4966,7 @@
       "key": "mo.arquiteto.trocas-posicionais.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 151",
+        "title": "Tudo precisa dar zero",
         "description": "Somar e subtrair números negativos, decimais e frações para completar uma igualdade.",
         "objectives": [
           {
@@ -5107,7 +5107,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Trocas posicionais",
+              "topic": "Contas com trocas",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -5143,7 +5143,7 @@
       "key": "mo.arquiteto.trocas-posicionais.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 152",
+        "title": "Manhã abaixo de zero",
         "description": "Somar e subtrair números negativos, decimais e frações para completar uma igualdade.",
         "objectives": [
           {
@@ -5284,7 +5284,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Trocas posicionais",
+              "topic": "Contas com trocas",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -5320,7 +5320,7 @@
       "key": "mo.arquiteto.trocas-posicionais.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 153",
+        "title": "Mexeram nas parcelas da soma",
         "description": "Somar e subtrair números negativos, decimais e frações para completar uma igualdade.",
         "objectives": [
           {
@@ -5458,7 +5458,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Trocas posicionais",
+              "topic": "Contas com trocas",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -5494,7 +5494,7 @@
       "key": "mo.arquiteto.multiplicar-decompor.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 154",
+        "title": "Falta o último termo",
         "description": "Multiplicar em partes com números e letras e reconhecer produtos que voltam sempre.",
         "objectives": [
           {
@@ -5634,7 +5634,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Multiplicar decompor",
+              "topic": "Multiplicar em partes",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -5670,7 +5670,7 @@
       "key": "mo.arquiteto.multiplicar-decompor.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 155",
+        "title": "Um parêntese tira, outro soma",
         "description": "Multiplicar em partes com números e letras e reconhecer produtos que voltam sempre.",
         "objectives": [
           {
@@ -5814,7 +5814,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Multiplicar decompor",
+              "topic": "Multiplicar em partes",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -5850,7 +5850,7 @@
       "key": "mo.arquiteto.multiplicar-decompor.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 156",
+        "title": "Um parêntese ao quadrado",
         "description": "Multiplicar em partes com números e letras e reconhecer produtos que voltam sempre.",
         "objectives": [
           {
@@ -5993,7 +5993,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Multiplicar decompor",
+              "topic": "Multiplicar em partes",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -6029,7 +6029,7 @@
       "key": "mo.arquiteto.multiplicar-decompor.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 157",
+        "title": "Só a soma interessa",
         "description": "Multiplicar em partes com números e letras e reconhecer produtos que voltam sempre.",
         "objectives": [
           {
@@ -6176,7 +6176,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Multiplicar decompor",
+              "topic": "Multiplicar em partes",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -6212,7 +6212,7 @@
       "key": "mo.arquiteto.divisao-euclidiana.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 158",
+        "title": "A fração que termina",
         "description": "Ligar a divisão, a fração e o número decimal que termina ou se repete.",
         "objectives": [
           {
@@ -6355,7 +6355,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Divisao euclidiana",
+              "topic": "Divisão com resto",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"

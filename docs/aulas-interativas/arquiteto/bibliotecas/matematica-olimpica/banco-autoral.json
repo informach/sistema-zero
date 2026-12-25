@@ -16,7 +16,7 @@
     "difficulty": "basic",
     "variant": 1,
     "usage": "practice",
-    "referenceLabel": "Básico · Desafio 01"
+    "referenceLabel": "O 47 não fecha com seis"
   },
   {
     "topic": "divisibilidade",
@@ -35,7 +35,7 @@
     "difficulty": "basic",
     "variant": 2,
     "usage": "practice",
-    "referenceLabel": "Básico · Desafio 02"
+    "referenceLabel": "O 100 precisa de um empurrão"
   },
   {
     "topic": "divisibilidade",
@@ -54,7 +54,7 @@
     "difficulty": "basic",
     "variant": 3,
     "usage": "practice",
-    "referenceLabel": "Básico · Desafio 03"
+    "referenceLabel": "O algarismo que fecha duas divisões"
   },
   {
     "topic": "divisibilidade",
@@ -73,7 +73,7 @@
     "difficulty": "basic",
     "variant": 4,
     "usage": "practice",
-    "referenceLabel": "Básico · Desafio 04"
+    "referenceLabel": "Quem divide 36 sem sobra?"
   },
   {
     "topic": "divisibilidade",
@@ -92,7 +92,7 @@
     "difficulty": "intermediate",
     "variant": 1,
     "usage": "practice",
-    "referenceLabel": "Intermediário · Desafio 01"
+    "referenceLabel": "Triplicou, somou um, e o resto?"
   },
   {
     "topic": "divisibilidade",
@@ -113,7 +113,7 @@
     "difficulty": "advanced",
     "variant": 1,
     "usage": "practice",
-    "referenceLabel": "Avançado · Desafio 01"
+    "referenceLabel": "Vale para quaisquer três seguidos?"
   },
   {
     "topic": "mdc",
@@ -132,7 +132,7 @@
     "difficulty": "basic",
     "variant": 1,
     "usage": "practice",
-    "referenceLabel": "Básico · Desafio 05"
+    "referenceLabel": "O maior divisor em comum"
   },
   {
     "topic": "mdc",
@@ -151,7 +151,7 @@
     "difficulty": "basic",
     "variant": 2,
     "usage": "practice",
-    "referenceLabel": "Básico · Desafio 06"
+    "referenceLabel": "Canetas e lápis em kits iguais"
   },
   {
     "topic": "mdc",
@@ -170,7 +170,7 @@
     "difficulty": "basic",
     "variant": 3,
     "usage": "practice",
-    "referenceLabel": "Básico · Desafio 07"
+    "referenceLabel": "Um número que aceita cinco divisões"
   },
   {
     "topic": "mdc",
@@ -189,7 +189,7 @@
     "difficulty": "basic",
     "variant": 4,
     "usage": "practice",
-    "referenceLabel": "Básico · Desafio 08"
+    "referenceLabel": "Mudou o divisor, mudou o resto?"
   },
   {
     "topic": "mdc",
@@ -208,7 +208,7 @@
     "difficulty": "intermediate",
     "variant": 1,
     "usage": "practice",
-    "referenceLabel": "Intermediário · Desafio 02"
+    "referenceLabel": "Duas luzes piscam juntas"
   },
   {
     "topic": "mdc",
@@ -227,7 +227,7 @@
     "difficulty": "intermediate",
     "variant": 2,
     "usage": "practice",
-    "referenceLabel": "Intermediário · Desafio 03"
+    "referenceLabel": "Piscadas juntas em dois minutos"
   },
   {
     "topic": "mdc",
@@ -246,7 +246,7 @@
     "difficulty": "intermediate",
     "variant": 3,
     "usage": "practice",
-    "referenceLabel": "Intermediário · Desafio 04"
+    "referenceLabel": "Três ônibus saem ao mesmo tempo"
   },
   {
     "topic": "mdc",
@@ -265,7 +265,7 @@
     "difficulty": "intermediate",
     "variant": 4,
     "usage": "practice",
-    "referenceLabel": "Intermediário · Desafio 05"
+    "referenceLabel": "Engrenagens de volta ao começo"
   },
   {
     "topic": "mdc",
@@ -283,7 +283,7 @@
     "difficulty": "advanced",
     "variant": 1,
     "usage": "practice",
-    "referenceLabel": "Avançado · Desafio 02"
+    "referenceLabel": "Por que não um pedaço maior?"
   },
   {
     "topic": "mdc",
@@ -300,7 +300,7 @@
     "difficulty": "advanced",
     "variant": 2,
     "usage": "practice",
-    "referenceLabel": "Avançado · Desafio 03",
+    "referenceLabel": "Duas tiras, pedaços todos iguais",
     "value": 6.0
   },
   {
@@ -318,7 +318,7 @@
     "difficulty": "advanced",
     "variant": 3,
     "usage": "practice",
-    "referenceLabel": "Avançado · Desafio 04",
+    "referenceLabel": "Nenhum retalho nas duas tiras",
     "value": 9.0
   },
   {
@@ -336,7 +336,7 @@
     "difficulty": "advanced",
     "variant": 4,
     "usage": "practice",
-    "referenceLabel": "Avançado · Desafio 05",
+    "referenceLabel": "Contando os pedaços das duas tiras",
     "value": 5.0
   },
   {
@@ -356,7 +356,7 @@
     "difficulty": "basic",
     "variant": 1,
     "usage": "practice",
-    "referenceLabel": "Básico · Desafio 09"
+    "referenceLabel": "Ímpares vizinhos se somam"
   },
   {
     "topic": "paridade",
@@ -375,7 +375,7 @@
     "difficulty": "basic",
     "variant": 2,
     "usage": "practice",
-    "referenceLabel": "Básico · Desafio 10",
+    "referenceLabel": "Dedé soma sete ímpares",
     "choices": ["Par", "Ímpar", "Depende dos números"]
   },
   {
@@ -395,7 +395,7 @@
     "difficulty": "basic",
     "variant": 3,
     "usage": "practice",
-    "referenceLabel": "Básico · Desafio 11",
+    "referenceLabel": "A conta que sempre dá par",
     "choices": ["a + b", "b × b", "a × b", "a + 1"]
   },
   {
@@ -415,7 +415,7 @@
     "difficulty": "basic",
     "variant": 4,
     "usage": "practice",
-    "referenceLabel": "Básico · Desafio 12",
+    "referenceLabel": "Garantia de ímpar para qualquer n",
     "choices": ["n + 1", "2n + 1", "3n", "2n + 2"]
   },
   {
@@ -437,7 +437,7 @@
     "difficulty": "intermediate",
     "variant": 1,
     "usage": "practice",
-    "referenceLabel": "Intermediário · Desafio 06"
+    "referenceLabel": "Três ímpares podem dar par?"
   },
   {
     "topic": "paridade",
@@ -454,7 +454,7 @@
     "difficulty": "advanced",
     "variant": 1,
     "usage": "practice",
-    "referenceLabel": "Avançado · Desafio 06",
+    "referenceLabel": "Vinte e cinco casas, só dominós",
     "choices": [
       "Sim, com 12 dominós",
       "Sim, com 13 dominós",
@@ -479,7 +479,7 @@
     "difficulty": "basic",
     "variant": 1,
     "usage": "practice",
-    "referenceLabel": "Básico · Desafio 13"
+    "referenceLabel": "Vinte e cinco bolinhas, seis potes"
   },
   {
     "topic": "gavetas",
@@ -498,7 +498,7 @@
     "difficulty": "basic",
     "variant": 2,
     "usage": "practice",
-    "referenceLabel": "Básico · Desafio 14"
+    "referenceLabel": "Quarenta pessoas, doze meses"
   },
   {
     "topic": "gavetas",
@@ -517,7 +517,7 @@
     "difficulty": "basic",
     "variant": 3,
     "usage": "practice",
-    "referenceLabel": "Básico · Desafio 15"
+    "referenceLabel": "Meias misturadas no escuro"
   },
   {
     "topic": "gavetas",
@@ -536,7 +536,7 @@
     "difficulty": "basic",
     "variant": 4,
     "usage": "practice",
-    "referenceLabel": "Básico · Desafio 16"
+    "referenceLabel": "Três balas do mesmo sabor"
   },
   {
     "topic": "gavetas",
@@ -555,7 +555,7 @@
     "difficulty": "intermediate",
     "variant": 1,
     "usage": "practice",
-    "referenceLabel": "Intermediário · Desafio 07"
+    "referenceLabel": "Uma caixa com quatro, com certeza"
   },
   {
     "topic": "gavetas",
@@ -574,7 +574,7 @@
     "difficulty": "intermediate",
     "variant": 2,
     "usage": "practice",
-    "referenceLabel": "Intermediário · Desafio 08"
+    "referenceLabel": "Três aniversários no mesmo mês"
   },
   {
     "topic": "gavetas",
@@ -593,7 +593,7 @@
     "difficulty": "intermediate",
     "variant": 3,
     "usage": "practice",
-    "referenceLabel": "Intermediário · Desafio 09"
+    "referenceLabel": "Uma ficha de cada cor"
   },
   {
     "topic": "gavetas",
@@ -612,7 +612,7 @@
     "difficulty": "intermediate",
     "variant": 4,
     "usage": "practice",
-    "referenceLabel": "Intermediário · Desafio 10"
+    "referenceLabel": "Nove números, linhas empatadas"
   },
   {
     "topic": "gavetas",
@@ -633,7 +633,7 @@
     "difficulty": "advanced",
     "variant": 1,
     "usage": "practice",
-    "referenceLabel": "Avançado · Desafio 07"
+    "referenceLabel": "Tire uma e a garantia cai"
   },
   {
     "topic": "gavetas",
@@ -650,7 +650,7 @@
     "difficulty": "advanced",
     "variant": 2,
     "usage": "practice",
-    "referenceLabel": "Avançado · Desafio 08",
+    "referenceLabel": "Só duas caixas para encher",
     "value": 9.0
   },
   {
@@ -668,7 +668,7 @@
     "difficulty": "advanced",
     "variant": 3,
     "usage": "practice",
-    "referenceLabel": "Avançado · Desafio 09",
+    "referenceLabel": "Quinze peças bastam para garantir?",
     "choices": [
       "Sim: a conta 15 ÷ 3 garante",
       "Sim: uma caixa pode ficar com 15",
@@ -691,7 +691,7 @@
     "difficulty": "advanced",
     "variant": 4,
     "usage": "practice",
-    "referenceLabel": "Avançado · Desafio 10",
+    "referenceLabel": "A terceira peça na mesma caixa",
     "value": 9.0
   },
   {
@@ -711,7 +711,7 @@
     "difficulty": "basic",
     "variant": 1,
     "usage": "practice",
-    "referenceLabel": "Básico · Desafio 17"
+    "referenceLabel": "O x aparece dos dois lados"
   },
   {
     "topic": "equacao",
@@ -727,7 +727,7 @@
     "difficulty": "basic",
     "variant": 2,
     "usage": "practice",
-    "referenceLabel": "Básico · Desafio 18"
+    "referenceLabel": "Do 49 de volta ao x"
   },
   {
     "topic": "equacao",
@@ -743,7 +743,7 @@
     "difficulty": "basic",
     "variant": 3,
     "usage": "practice",
-    "referenceLabel": "Básico · Desafio 19"
+    "referenceLabel": "Um quadrado em dobro"
   },
   {
     "topic": "equacao",
@@ -762,7 +762,7 @@
     "difficulty": "basic",
     "variant": 4,
     "usage": "practice",
-    "referenceLabel": "Básico · Desafio 20"
+    "referenceLabel": "Três pares em fila"
   },
   {
     "topic": "equacao",
@@ -781,7 +781,7 @@
     "difficulty": "intermediate",
     "variant": 1,
     "usage": "practice",
-    "referenceLabel": "Intermediário · Desafio 11"
+    "referenceLabel": "O maior tem dois a mais"
   },
   {
     "topic": "equacao",
@@ -800,7 +800,7 @@
     "difficulty": "intermediate",
     "variant": 2,
     "usage": "practice",
-    "referenceLabel": "Intermediário · Desafio 12"
+    "referenceLabel": "A diferença passou da soma"
   },
   {
     "topic": "equacao",
@@ -819,7 +819,7 @@
     "difficulty": "intermediate",
     "variant": 3,
     "usage": "practice",
-    "referenceLabel": "Intermediário · Desafio 13"
+    "referenceLabel": "Retrato falado de um número"
   },
   {
     "topic": "equacao",
@@ -838,7 +838,7 @@
     "difficulty": "intermediate",
     "variant": 4,
     "usage": "practice",
-    "referenceLabel": "Intermediário · Desafio 14"
+    "referenceLabel": "As idades de pai e filho"
   },
   {
     "topic": "equacao",
@@ -855,7 +855,7 @@
     "difficulty": "advanced",
     "variant": 1,
     "usage": "practice",
-    "referenceLabel": "Avançado · Desafio 11",
+    "referenceLabel": "Da área de volta ao lado",
     "value": 6.0
   },
   {
@@ -873,7 +873,7 @@
     "difficulty": "advanced",
     "variant": 2,
     "usage": "practice",
-    "referenceLabel": "Avançado · Desafio 12",
+    "referenceLabel": "Quem, ao quadrado, vira 4?",
     "choices": ["Só o 2", "2 e −2", "2 e 4", "Só o 16"]
   },
   {
@@ -891,7 +891,7 @@
     "difficulty": "advanced",
     "variant": 3,
     "usage": "practice",
-    "referenceLabel": "Avançado · Desafio 13",
+    "referenceLabel": "O 3 não está sozinho",
     "value": -3.0
   },
   {
@@ -913,7 +913,7 @@
     "difficulty": "advanced",
     "variant": 4,
     "usage": "practice",
-    "referenceLabel": "Avançado · Desafio 14"
+    "referenceLabel": "Serve na conta e no quadrado?"
   },
   {
     "topic": "potencias",
@@ -932,7 +932,7 @@
     "difficulty": "basic",
     "variant": 1,
     "usage": "practice",
-    "referenceLabel": "Básico · Desafio 21"
+    "referenceLabel": "Seis fatores iguais a dois"
   },
   {
     "topic": "potencias",
@@ -951,7 +951,7 @@
     "difficulty": "basic",
     "variant": 2,
     "usage": "practice",
-    "referenceLabel": "Básico · Desafio 22"
+    "referenceLabel": "Juntando potências de dois"
   },
   {
     "topic": "potencias",
@@ -970,7 +970,7 @@
     "difficulty": "basic",
     "variant": 3,
     "usage": "practice",
-    "referenceLabel": "Básico · Desafio 23"
+    "referenceLabel": "O expoente zero entra na soma"
   },
   {
     "topic": "potencias",
@@ -989,7 +989,7 @@
     "difficulty": "basic",
     "variant": 4,
     "usage": "practice",
-    "referenceLabel": "Básico · Desafio 24"
+    "referenceLabel": "Quando o expoente fica negativo"
   },
   {
     "topic": "potencias",
@@ -1005,7 +1005,7 @@
     "difficulty": "intermediate",
     "variant": 1,
     "usage": "practice",
-    "referenceLabel": "Intermediário · Desafio 15"
+    "referenceLabel": "O 144 veio de um quadrado"
   },
   {
     "topic": "potencias",
@@ -1021,7 +1021,7 @@
     "difficulty": "intermediate",
     "variant": 2,
     "usage": "practice",
-    "referenceLabel": "Intermediário · Desafio 16"
+    "referenceLabel": "Negativo vezes ele mesmo"
   },
   {
     "topic": "potencias",
@@ -1040,7 +1040,7 @@
     "difficulty": "intermediate",
     "variant": 3,
     "usage": "practice",
-    "referenceLabel": "Intermediário · Desafio 17"
+    "referenceLabel": "Três vezes um quadrado"
   },
   {
     "topic": "potencias",
@@ -1059,7 +1059,7 @@
     "difficulty": "intermediate",
     "variant": 4,
     "usage": "practice",
-    "referenceLabel": "Intermediário · Desafio 18"
+    "referenceLabel": "O lado do tapete quadrado"
   },
   {
     "topic": "potencias",
@@ -1073,7 +1073,7 @@
     "difficulty": "advanced",
     "variant": 1,
     "usage": "practice",
-    "referenceLabel": "Avançado · Desafio 15",
+    "referenceLabel": "Raiz de uma soma, sem calculadora",
     "choices": ["Entre 5 e 6", "Entre 7 e 8", "Entre 8 e 9", "É 10, porque 6 + 4 = 10"]
   },
   {
@@ -1088,7 +1088,7 @@
     "difficulty": "advanced",
     "variant": 2,
     "usage": "practice",
-    "referenceLabel": "Avançado · Desafio 16",
+    "referenceLabel": "Dedé partiu a raiz em duas",
     "choices": [
       "2 × 5 = 10, e não 7",
       "√4 não é 2",
@@ -1112,7 +1112,7 @@
     "difficulty": "advanced",
     "variant": 3,
     "usage": "practice",
-    "referenceLabel": "Avançado · Desafio 17"
+    "referenceLabel": "Falta algo no desenho de Debinha"
   },
   {
     "topic": "potencias",
@@ -1129,7 +1129,7 @@
     "difficulty": "advanced",
     "variant": 4,
     "usage": "practice",
-    "referenceLabel": "Avançado · Desafio 18",
+    "referenceLabel": "Primeiro a soma ou a raiz?",
     "value": 5.0
   },
   {
@@ -1146,7 +1146,7 @@
     "difficulty": "basic",
     "variant": 1,
     "usage": "practice",
-    "referenceLabel": "Básico · Desafio 25",
+    "referenceLabel": "Faltou medir o terceiro ângulo",
     "figure": {
       "kind": "illustration",
       "title": "Observe e mostre sua ideia",
@@ -1198,7 +1198,7 @@
     "difficulty": "basic",
     "variant": 2,
     "usage": "practice",
-    "referenceLabel": "Básico · Desafio 26",
+    "referenceLabel": "O agudo que falta",
     "figure": {
       "kind": "illustration",
       "title": "Observe e mostre sua ideia",
@@ -1250,7 +1250,7 @@
     "difficulty": "basic",
     "variant": 3,
     "usage": "practice",
-    "referenceLabel": "Básico · Desafio 27",
+    "referenceLabel": "Um, o dobro e o triplo",
     "figure": {
       "kind": "illustration",
       "title": "Observe e mostre sua ideia",
@@ -1305,7 +1305,7 @@
     "difficulty": "basic",
     "variant": 4,
     "usage": "practice",
-    "referenceLabel": "Básico · Desafio 28",
+    "referenceLabel": "A avenida que corta duas ruas",
     "figure": {
       "kind": "illustration",
       "title": "Observe e mostre sua ideia",
@@ -1360,7 +1360,7 @@
     "difficulty": "intermediate",
     "variant": 1,
     "usage": "practice",
-    "referenceLabel": "Intermediário · Desafio 19"
+    "referenceLabel": "Oito cantos, uma soma"
   },
   {
     "topic": "angulos",
@@ -1379,7 +1379,7 @@
     "difficulty": "intermediate",
     "variant": 2,
     "usage": "practice",
-    "referenceLabel": "Intermediário · Desafio 20"
+    "referenceLabel": "Hexágono de cantos iguais"
   },
   {
     "topic": "angulos",
@@ -1398,7 +1398,7 @@
     "difficulty": "intermediate",
     "variant": 3,
     "usage": "practice",
-    "referenceLabel": "Intermediário · Desafio 21"
+    "referenceLabel": "Uma soma de ângulos, quantos lados?"
   },
   {
     "topic": "angulos",
@@ -1417,7 +1417,7 @@
     "difficulty": "intermediate",
     "variant": 4,
     "usage": "practice",
-    "referenceLabel": "Intermediário · Desafio 22"
+    "referenceLabel": "Todo canto mede 150°"
   },
   {
     "topic": "angulos",
@@ -1438,7 +1438,7 @@
     "difficulty": "advanced",
     "variant": 1,
     "usage": "practice",
-    "referenceLabel": "Avançado · Desafio 19"
+    "referenceLabel": "O lado que passou do canto"
   },
   {
     "topic": "pitagoras",
@@ -1457,7 +1457,7 @@
     "difficulty": "basic",
     "variant": 1,
     "usage": "practice",
-    "referenceLabel": "Básico · Desafio 29"
+    "referenceLabel": "Dois catetos pedem a hipotenusa"
   },
   {
     "topic": "pitagoras",
@@ -1476,7 +1476,7 @@
     "difficulty": "basic",
     "variant": 2,
     "usage": "practice",
-    "referenceLabel": "Básico · Desafio 30"
+    "referenceLabel": "Catetos quase iguais"
   },
   {
     "topic": "pitagoras",
@@ -1495,7 +1495,7 @@
     "difficulty": "basic",
     "variant": 3,
     "usage": "practice",
-    "referenceLabel": "Básico · Desafio 31"
+    "referenceLabel": "Até onde a escada alcança?"
   },
   {
     "topic": "pitagoras",
@@ -1514,7 +1514,7 @@
     "difficulty": "basic",
     "variant": 4,
     "usage": "practice",
-    "referenceLabel": "Básico · Desafio 32"
+    "referenceLabel": "O lado por trás da diagonal"
   },
   {
     "topic": "pitagoras",
@@ -1533,7 +1533,7 @@
     "difficulty": "intermediate",
     "variant": 1,
     "usage": "practice",
-    "referenceLabel": "Intermediário · Desafio 23"
+    "referenceLabel": "Um corte paralelo no triângulo"
   },
   {
     "topic": "pitagoras",
@@ -1552,7 +1552,7 @@
     "difficulty": "intermediate",
     "variant": 2,
     "usage": "practice",
-    "referenceLabel": "Intermediário · Desafio 24"
+    "referenceLabel": "O prédio medido pela sombra"
   },
   {
     "topic": "pitagoras",
@@ -1568,7 +1568,7 @@
     "difficulty": "intermediate",
     "variant": 3,
     "usage": "practice",
-    "referenceLabel": "Intermediário · Desafio 25"
+    "referenceLabel": "Cateto menor virou nove"
   },
   {
     "topic": "pitagoras",
@@ -1587,7 +1587,7 @@
     "difficulty": "intermediate",
     "variant": 4,
     "usage": "practice",
-    "referenceLabel": "Intermediário · Desafio 26"
+    "referenceLabel": "Dois para cinco nos lados"
   },
   {
     "topic": "pitagoras",
@@ -1608,7 +1608,7 @@
     "difficulty": "advanced",
     "variant": 1,
     "usage": "practice",
-    "referenceLabel": "Avançado · Desafio 20"
+    "referenceLabel": "Quais trios fazem canto reto?"
   },
   {
     "topic": "circulo",
@@ -1624,7 +1624,7 @@
     "difficulty": "basic",
     "variant": 1,
     "usage": "practice",
-    "referenceLabel": "Básico · Desafio 33",
+    "referenceLabel": "Quantos π cabem no círculo?",
     "figure": {
       "kind": "illustration",
       "title": "Observe e mostre sua ideia",
@@ -1672,7 +1672,7 @@
     "difficulty": "basic",
     "variant": 2,
     "usage": "practice",
-    "referenceLabel": "Básico · Desafio 34",
+    "referenceLabel": "Uma volta pela borda do círculo",
     "figure": {
       "kind": "illustration",
       "title": "Observe e mostre sua ideia",
@@ -1717,7 +1717,7 @@
     "difficulty": "basic",
     "variant": 3,
     "usage": "practice",
-    "referenceLabel": "Básico · Desafio 35",
+    "referenceLabel": "Um disco furado no meio",
     "figure": {
       "kind": "illustration",
       "title": "Observe e mostre sua ideia",
@@ -1762,7 +1762,7 @@
     "difficulty": "basic",
     "variant": 4,
     "usage": "practice",
-    "referenceLabel": "Básico · Desafio 36",
+    "referenceLabel": "Raio três vezes maior",
     "figure": {
       "kind": "illustration",
       "title": "Observe e mostre sua ideia",
@@ -1810,7 +1810,7 @@
     "difficulty": "intermediate",
     "variant": 1,
     "usage": "practice",
-    "referenceLabel": "Intermediário · Desafio 27"
+    "referenceLabel": "Uma fatia de canto reto"
   },
   {
     "topic": "circulo",
@@ -1826,7 +1826,7 @@
     "difficulty": "intermediate",
     "variant": 2,
     "usage": "practice",
-    "referenceLabel": "Intermediário · Desafio 28"
+    "referenceLabel": "Fatia de pizza medida em π"
   },
   {
     "topic": "circulo",
@@ -1845,7 +1845,7 @@
     "difficulty": "intermediate",
     "variant": 3,
     "usage": "practice",
-    "referenceLabel": "Intermediário · Desafio 29"
+    "referenceLabel": "A beirada da fatia"
   },
   {
     "topic": "circulo",
@@ -1864,7 +1864,7 @@
     "difficulty": "intermediate",
     "variant": 4,
     "usage": "practice",
-    "referenceLabel": "Intermediário · Desafio 30"
+    "referenceLabel": "Da área à abertura da fatia"
   },
   {
     "topic": "circulo",
@@ -1885,7 +1885,7 @@
     "difficulty": "advanced",
     "variant": 1,
     "usage": "practice",
-    "referenceLabel": "Avançado · Desafio 21"
+    "referenceLabel": "Dobrou o raio, e o resto?"
   },
   {
     "topic": "coordenadas",
@@ -1904,7 +1904,7 @@
     "difficulty": "basic",
     "variant": 1,
     "usage": "practice",
-    "referenceLabel": "Básico · Desafio 37",
+    "referenceLabel": "Três casas para a direita",
     "figure": {
       "kind": "illustration",
       "title": "Observe e mostre sua ideia",
@@ -1971,7 +1971,7 @@
     "difficulty": "basic",
     "variant": 2,
     "usage": "practice",
-    "referenceLabel": "Básico · Desafio 38",
+    "referenceLabel": "De ré no plano",
     "figure": {
       "kind": "illustration",
       "title": "Observe e mostre sua ideia",
@@ -2035,7 +2035,7 @@
     "difficulty": "basic",
     "variant": 3,
     "usage": "practice",
-    "referenceLabel": "Básico · Desafio 39",
+    "referenceLabel": "Oito casas abaixo",
     "figure": {
       "kind": "illustration",
       "title": "Observe e mostre sua ideia",
@@ -2102,7 +2102,7 @@
     "difficulty": "basic",
     "variant": 4,
     "usage": "practice",
-    "referenceLabel": "Básico · Desafio 40",
+    "referenceLabel": "O espelho no eixo y",
     "figure": {
       "kind": "illustration",
       "title": "Observe e mostre sua ideia",
@@ -2169,7 +2169,7 @@
     "difficulty": "intermediate",
     "variant": 1,
     "usage": "practice",
-    "referenceLabel": "Intermediário · Desafio 31"
+    "referenceLabel": "Em linha reta desde a origem"
   },
   {
     "topic": "coordenadas",
@@ -2185,7 +2185,7 @@
     "difficulty": "intermediate",
     "variant": 2,
     "usage": "practice",
-    "referenceLabel": "Intermediário · Desafio 32"
+    "referenceLabel": "Distância que cruza o eixo"
   },
   {
     "topic": "coordenadas",
@@ -2204,7 +2204,7 @@
     "difficulty": "intermediate",
     "variant": 3,
     "usage": "practice",
-    "referenceLabel": "Intermediário · Desafio 33"
+    "referenceLabel": "Preso no eixo x"
   },
   {
     "topic": "coordenadas",
@@ -2223,7 +2223,7 @@
     "difficulty": "intermediate",
     "variant": 4,
     "usage": "practice",
-    "referenceLabel": "Intermediário · Desafio 34"
+    "referenceLabel": "Volta completa no triângulo"
   },
   {
     "topic": "coordenadas",
@@ -2240,7 +2240,7 @@
     "difficulty": "advanced",
     "variant": 1,
     "usage": "practice",
-    "referenceLabel": "Avançado · Desafio 22",
+    "referenceLabel": "Do ponto médio ao canto reto",
     "value": 2.5
   },
   {
@@ -2257,7 +2257,7 @@
     "difficulty": "basic",
     "variant": 1,
     "usage": "practice",
-    "referenceLabel": "Básico · Desafio 41"
+    "referenceLabel": "Uma parede de seis centímetros"
   },
   {
     "topic": "semelhanca",
@@ -2273,7 +2273,7 @@
     "difficulty": "basic",
     "variant": 2,
     "usage": "practice",
-    "referenceLabel": "Básico · Desafio 42"
+    "referenceLabel": "Um prédio dentro da maquete"
   },
   {
     "topic": "semelhanca",
@@ -2292,7 +2292,7 @@
     "difficulty": "basic",
     "variant": 3,
     "usage": "practice",
-    "referenceLabel": "Básico · Desafio 43"
+    "referenceLabel": "Foto ampliada sem deformar"
   },
   {
     "topic": "semelhanca",
@@ -2308,7 +2308,7 @@
     "difficulty": "basic",
     "variant": 4,
     "usage": "practice",
-    "referenceLabel": "Básico · Desafio 44"
+    "referenceLabel": "Um quadrado de lado dobrado"
   },
   {
     "topic": "semelhanca",
@@ -2327,7 +2327,7 @@
     "difficulty": "intermediate",
     "variant": 1,
     "usage": "practice",
-    "referenceLabel": "Intermediário · Desafio 35"
+    "referenceLabel": "Triângulo com lados em dobro"
   },
   {
     "topic": "semelhanca",
@@ -2346,7 +2346,7 @@
     "difficulty": "intermediate",
     "variant": 2,
     "usage": "practice",
-    "referenceLabel": "Intermediário · Desafio 36"
+    "referenceLabel": "Todos os lados triplicam"
   },
   {
     "topic": "semelhanca",
@@ -2362,7 +2362,7 @@
     "difficulty": "intermediate",
     "variant": 3,
     "usage": "practice",
-    "referenceLabel": "Intermediário · Desafio 37"
+    "referenceLabel": "Comparar lados só pelas áreas"
   },
   {
     "topic": "semelhanca",
@@ -2378,7 +2378,7 @@
     "difficulty": "intermediate",
     "variant": 4,
     "usage": "practice",
-    "referenceLabel": "Intermediário · Desafio 38"
+    "referenceLabel": "Uma vez e meia maior"
   },
   {
     "topic": "semelhanca",
@@ -2399,7 +2399,7 @@
     "difficulty": "advanced",
     "variant": 1,
     "usage": "practice",
-    "referenceLabel": "Avançado · Desafio 23"
+    "referenceLabel": "Ligando os meios de dois lados"
   },
   {
     "topic": "funcao",
@@ -2415,7 +2415,7 @@
     "difficulty": "basic",
     "variant": 1,
     "usage": "practice",
-    "referenceLabel": "Básico · Desafio 45"
+    "referenceLabel": "Que entrada faz sair dez?"
   },
   {
     "topic": "funcao",
@@ -2431,7 +2431,7 @@
     "difficulty": "basic",
     "variant": 2,
     "usage": "practice",
-    "referenceLabel": "Básico · Desafio 46"
+    "referenceLabel": "Corrida com taxa fixa"
   },
   {
     "topic": "funcao",
@@ -2450,7 +2450,7 @@
     "difficulty": "basic",
     "variant": 3,
     "usage": "practice",
-    "referenceLabel": "Básico · Desafio 47",
+    "referenceLabel": "A regra escondida na tabela",
     "choices": ["y = 3x + 2", "y = x + 3", "y = 2x + 3", "y = 5x"]
   },
   {
@@ -2470,7 +2470,7 @@
     "difficulty": "basic",
     "variant": 4,
     "usage": "practice",
-    "referenceLabel": "Básico · Desafio 48"
+    "referenceLabel": "Um passo no x, quanto sobe?"
   },
   {
     "topic": "funcao",
@@ -2489,7 +2489,7 @@
     "difficulty": "intermediate",
     "variant": 1,
     "usage": "practice",
-    "referenceLabel": "Intermediário · Desafio 39"
+    "referenceLabel": "Duas máquinas, um só x"
   },
   {
     "topic": "funcao",
@@ -2505,7 +2505,7 @@
     "difficulty": "intermediate",
     "variant": 2,
     "usage": "practice",
-    "referenceLabel": "Intermediário · Desafio 40"
+    "referenceLabel": "Quando f alcança g"
   },
   {
     "topic": "funcao",
@@ -2524,7 +2524,7 @@
     "difficulty": "intermediate",
     "variant": 3,
     "usage": "practice",
-    "referenceLabel": "Intermediário · Desafio 41"
+    "referenceLabel": "Quando o quadrado é o quíntuplo"
   },
   {
     "topic": "funcao",
@@ -2540,7 +2540,7 @@
     "difficulty": "intermediate",
     "variant": 4,
     "usage": "practice",
-    "referenceLabel": "Intermediário · Desafio 42",
+    "referenceLabel": "Qual reta acerta o ponto?",
     "choices": ["y = x + 3", "y = 2x + 1", "y = 3x", "y = 2x − 1"]
   },
   {
@@ -2559,7 +2559,7 @@
     "difficulty": "advanced",
     "variant": 1,
     "usage": "practice",
-    "referenceLabel": "Avançado · Desafio 24"
+    "referenceLabel": "Até onde essa conta desce?"
   },
   {
     "topic": "funcao",
@@ -2576,7 +2576,7 @@
     "difficulty": "advanced",
     "variant": 2,
     "usage": "practice",
-    "referenceLabel": "Avançado · Desafio 25",
+    "referenceLabel": "O ponto mais baixo da conta",
     "value": 5.0
   },
   {
@@ -2594,7 +2594,7 @@
     "difficulty": "advanced",
     "variant": 3,
     "usage": "practice",
-    "referenceLabel": "Avançado · Desafio 26",
+    "referenceLabel": "Qual x derruba mais a conta?",
     "value": 3.0
   },
   {
@@ -2612,7 +2612,7 @@
     "difficulty": "advanced",
     "variant": 4,
     "usage": "practice",
-    "referenceLabel": "Avançado · Desafio 27",
+    "referenceLabel": "Por que nunca abaixo de três?",
     "choices": [
       "O x nunca é negativo",
       "Um quadrado nunca é negativo",
@@ -2634,7 +2634,7 @@
     "difficulty": "basic",
     "variant": 1,
     "usage": "practice",
-    "referenceLabel": "Básico · Desafio 49"
+    "referenceLabel": "Elevar a um meio"
   },
   {
     "topic": "polinomio",
@@ -2653,7 +2653,7 @@
     "difficulty": "basic",
     "variant": 2,
     "usage": "practice",
-    "referenceLabel": "Básico · Desafio 50"
+    "referenceLabel": "Um x negativo entra na conta"
   },
   {
     "topic": "polinomio",
@@ -2669,7 +2669,7 @@
     "difficulty": "basic",
     "variant": 3,
     "usage": "practice",
-    "referenceLabel": "Básico · Desafio 51"
+    "referenceLabel": "Quadrado menos quadrado"
   },
   {
     "topic": "polinomio",
@@ -2685,7 +2685,7 @@
     "difficulty": "basic",
     "variant": 4,
     "usage": "practice",
-    "referenceLabel": "Básico · Desafio 52"
+    "referenceLabel": "A bola aos três segundos"
   },
   {
     "topic": "polinomio",
@@ -2704,7 +2704,7 @@
     "difficulty": "intermediate",
     "variant": 1,
     "usage": "practice",
-    "referenceLabel": "Intermediário · Desafio 43"
+    "referenceLabel": "Zerar a conta com x positivo"
   },
   {
     "topic": "polinomio",
@@ -2720,7 +2720,7 @@
     "difficulty": "intermediate",
     "variant": 2,
     "usage": "practice",
-    "referenceLabel": "Intermediário · Desafio 44"
+    "referenceLabel": "Um cubo abre a soma"
   },
   {
     "topic": "polinomio",
@@ -2736,7 +2736,7 @@
     "difficulty": "intermediate",
     "variant": 3,
     "usage": "practice",
-    "referenceLabel": "Intermediário · Desafio 45"
+    "referenceLabel": "Três parcelas e um b negativo"
   },
   {
     "topic": "polinomio",
@@ -2752,7 +2752,7 @@
     "difficulty": "intermediate",
     "variant": 4,
     "usage": "practice",
-    "referenceLabel": "Intermediário · Desafio 46"
+    "referenceLabel": "Menos três no lugar do x"
   },
   {
     "topic": "polinomio",
@@ -2769,7 +2769,7 @@
     "difficulty": "advanced",
     "variant": 1,
     "usage": "practice",
-    "referenceLabel": "Avançado · Desafio 28",
+    "referenceLabel": "A maior das duas raízes",
     "value": 6.0
   },
   {
@@ -2787,7 +2787,7 @@
     "difficulty": "advanced",
     "variant": 2,
     "usage": "practice",
-    "referenceLabel": "Avançado · Desafio 29",
+    "referenceLabel": "Se o 2 zera, quem mais?",
     "value": 5.0
   },
   {
@@ -2805,7 +2805,7 @@
     "difficulty": "advanced",
     "variant": 3,
     "usage": "practice",
-    "referenceLabel": "Avançado · Desafio 30",
+    "referenceLabel": "Desmontar em dois parênteses",
     "choices": ["(x − 2)(x − 9)", "(x + 3)(x + 6)", "(x − 3)(x − 6)", "(x − 1)(x − 18)"]
   },
   {
@@ -2827,7 +2827,7 @@
     "difficulty": "advanced",
     "variant": 4,
     "usage": "practice",
-    "referenceLabel": "Avançado · Desafio 31"
+    "referenceLabel": "As raízes deixam rastro na conta"
   },
   {
     "topic": "combinatoria",
@@ -2846,7 +2846,7 @@
     "difficulty": "basic",
     "variant": 1,
     "usage": "practice",
-    "referenceLabel": "Básico · Desafio 53"
+    "referenceLabel": "Todas as duplas de oito"
   },
   {
     "topic": "combinatoria",
@@ -2865,7 +2865,7 @@
     "difficulty": "basic",
     "variant": 2,
     "usage": "practice",
-    "referenceLabel": "Básico · Desafio 54"
+    "referenceLabel": "Riscar o octógono por dentro"
   },
   {
     "topic": "combinatoria",
@@ -2884,7 +2884,7 @@
     "difficulty": "basic",
     "variant": 3,
     "usage": "practice",
-    "referenceLabel": "Básico · Desafio 55"
+    "referenceLabel": "Quinze jogos, quantos times?"
   },
   {
     "topic": "combinatoria",
@@ -2903,7 +2903,7 @@
     "difficulty": "basic",
     "variant": 4,
     "usage": "practice",
-    "referenceLabel": "Básico · Desafio 56"
+    "referenceLabel": "Trios com cinco pessoas"
   },
   {
     "topic": "combinatoria",
@@ -2922,7 +2922,7 @@
     "difficulty": "intermediate",
     "variant": 1,
     "usage": "practice",
-    "referenceLabel": "Intermediário · Desafio 47"
+    "referenceLabel": "Duas bolas em três caixas"
   },
   {
     "topic": "combinatoria",
@@ -2941,7 +2941,7 @@
     "difficulty": "intermediate",
     "variant": 2,
     "usage": "practice",
-    "referenceLabel": "Intermediário · Desafio 48"
+    "referenceLabel": "Mais uma bola, mesmas caixas"
   },
   {
     "topic": "combinatoria",
@@ -2960,7 +2960,7 @@
     "difficulty": "intermediate",
     "variant": 3,
     "usage": "practice",
-    "referenceLabel": "Intermediário · Desafio 49"
+    "referenceLabel": "Cinco balas para três crianças"
   },
   {
     "topic": "combinatoria",
@@ -2979,7 +2979,7 @@
     "difficulty": "intermediate",
     "variant": 4,
     "usage": "practice",
-    "referenceLabel": "Intermediário · Desafio 50"
+    "referenceLabel": "Júlio já está na equipe"
   },
   {
     "topic": "combinatoria",
@@ -2997,7 +2997,7 @@
     "difficulty": "advanced",
     "variant": 1,
     "usage": "practice",
-    "referenceLabel": "Avançado · Desafio 32"
+    "referenceLabel": "Dez pessoas, uma dupla proibida"
   },
   {
     "topic": "combinatoria",
@@ -3014,7 +3014,7 @@
     "difficulty": "advanced",
     "variant": 2,
     "usage": "practice",
-    "referenceLabel": "Avançado · Desafio 33",
+    "referenceLabel": "Seis pessoas, A longe de B",
     "value": 16.0
   },
   {
@@ -3033,7 +3033,7 @@
     "difficulty": "advanced",
     "variant": 3,
     "usage": "practice",
-    "referenceLabel": "Avançado · Desafio 34"
+    "referenceLabel": "Trios de sete, menos alguns"
   },
   {
     "topic": "combinatoria",
@@ -3050,7 +3050,7 @@
     "difficulty": "advanced",
     "variant": 4,
     "usage": "practice",
-    "referenceLabel": "Avançado · Desafio 35",
+    "referenceLabel": "Oito nomes e um veto",
     "value": 50.0
   },
   {
@@ -3070,7 +3070,7 @@
     "difficulty": "basic",
     "variant": 1,
     "usage": "practice",
-    "referenceLabel": "Básico · Desafio 57"
+    "referenceLabel": "Sem olhar, sai A?"
   },
   {
     "topic": "probabilidade",
@@ -3089,7 +3089,7 @@
     "difficulty": "basic",
     "variant": 2,
     "usage": "practice",
-    "referenceLabel": "Básico · Desafio 58"
+    "referenceLabel": "E se não chover amanhã?"
   },
   {
     "topic": "probabilidade",
@@ -3108,7 +3108,7 @@
     "difficulty": "basic",
     "variant": 3,
     "usage": "practice",
-    "referenceLabel": "Básico · Desafio 59"
+    "referenceLabel": "Cara e cara"
   },
   {
     "topic": "probabilidade",
@@ -3127,7 +3127,7 @@
     "difficulty": "basic",
     "variant": 4,
     "usage": "practice",
-    "referenceLabel": "Básico · Desafio 60"
+    "referenceLabel": "A fatia rosa da roleta"
   },
   {
     "topic": "probabilidade",
@@ -3146,7 +3146,7 @@
     "difficulty": "intermediate",
     "variant": 1,
     "usage": "practice",
-    "referenceLabel": "Intermediário · Desafio 51"
+    "referenceLabel": "A ficha volta ao saco"
   },
   {
     "topic": "probabilidade",
@@ -3165,7 +3165,7 @@
     "difficulty": "intermediate",
     "variant": 2,
     "usage": "practice",
-    "referenceLabel": "Intermediário · Desafio 52"
+    "referenceLabel": "A ficha não volta"
   },
   {
     "topic": "probabilidade",
@@ -3184,7 +3184,7 @@
     "difficulty": "intermediate",
     "variant": 3,
     "usage": "practice",
-    "referenceLabel": "Intermediário · Desafio 53"
+    "referenceLabel": "Pelo menos um seis"
   },
   {
     "topic": "probabilidade",
@@ -3203,7 +3203,7 @@
     "difficulty": "intermediate",
     "variant": 4,
     "usage": "practice",
-    "referenceLabel": "Intermediário · Desafio 54"
+    "referenceLabel": "Duas fichas, duas cores"
   },
   {
     "topic": "probabilidade",
@@ -3224,7 +3224,7 @@
     "difficulty": "advanced",
     "variant": 1,
     "usage": "practice",
-    "referenceLabel": "Avançado · Desafio 36"
+    "referenceLabel": "Toda soma tem a mesma chance?"
   },
   {
     "topic": "invariante",
@@ -3246,7 +3246,7 @@
     "difficulty": "basic",
     "variant": 1,
     "usage": "practice",
-    "referenceLabel": "Básico · Desafio 61"
+    "referenceLabel": "Saem dois, muda o quê?"
   },
   {
     "topic": "invariante",
@@ -3268,7 +3268,7 @@
     "difficulty": "intermediate",
     "variant": 1,
     "usage": "practice",
-    "referenceLabel": "Intermediário · Desafio 55"
+    "referenceLabel": "Saindo do 5, chega ao 12?"
   },
   {
     "topic": "invariante",
@@ -3286,7 +3286,7 @@
     "difficulty": "advanced",
     "variant": 1,
     "usage": "practice",
-    "referenceLabel": "Avançado · Desafio 37"
+    "referenceLabel": "Um ganha, outro perde, chega lá?"
   },
   {
     "topic": "logica",
@@ -3303,7 +3303,7 @@
     "difficulty": "basic",
     "variant": 1,
     "usage": "practice",
-    "referenceLabel": "Básico · Desafio 62",
+    "referenceLabel": "Júlio tirou um triângulo",
     "choices": ["Pode não ter listras", "É listrado", "Não dá para saber"]
   },
   {
@@ -3325,7 +3325,7 @@
     "difficulty": "intermediate",
     "variant": 1,
     "usage": "practice",
-    "referenceLabel": "Intermediário · Desafio 56"
+    "referenceLabel": "Listrado, logo triângulo?"
   },
   {
     "topic": "logica",
@@ -3346,7 +3346,7 @@
     "difficulty": "advanced",
     "variant": 1,
     "usage": "practice",
-    "referenceLabel": "Avançado · Desafio 38"
+    "referenceLabel": "O cartão que derruba a frase"
   },
   {
     "topic": "dados",
@@ -3362,7 +3362,7 @@
     "difficulty": "basic",
     "variant": 1,
     "usage": "practice",
-    "referenceLabel": "Básico · Desafio 63"
+    "referenceLabel": "Os gols do time de Dedé"
   },
   {
     "topic": "dados",
@@ -3378,7 +3378,7 @@
     "difficulty": "basic",
     "variant": 2,
     "usage": "practice",
-    "referenceLabel": "Básico · Desafio 64"
+    "referenceLabel": "Da menor à maior nota"
   },
   {
     "topic": "dados",
@@ -3397,7 +3397,7 @@
     "difficulty": "basic",
     "variant": 3,
     "usage": "practice",
-    "referenceLabel": "Básico · Desafio 65"
+    "referenceLabel": "Tem alguém de 40 no grupo"
   },
   {
     "topic": "dados",
@@ -3416,7 +3416,7 @@
     "difficulty": "basic",
     "variant": 4,
     "usage": "practice",
-    "referenceLabel": "Básico · Desafio 66"
+    "referenceLabel": "Passar de quatro no dado"
   },
   {
     "topic": "dados",
@@ -3435,7 +3435,7 @@
     "difficulty": "intermediate",
     "variant": 1,
     "usage": "practice",
-    "referenceLabel": "Intermediário · Desafio 57"
+    "referenceLabel": "Um dado que prefere o seis"
   },
   {
     "topic": "dados",
@@ -3454,7 +3454,7 @@
     "difficulty": "intermediate",
     "variant": 2,
     "usage": "practice",
-    "referenceLabel": "Intermediário · Desafio 58"
+    "referenceLabel": "Três moedas, duas caras"
   },
   {
     "topic": "dados",
@@ -3473,7 +3473,7 @@
     "difficulty": "intermediate",
     "variant": 3,
     "usage": "practice",
-    "referenceLabel": "Intermediário · Desafio 59",
+    "referenceLabel": "Quando a primeira não interfere",
     "choices": [
       "Tirar uma ficha, guardar e tirar outra",
       "Tirar duas fichas de uma vez",
@@ -3498,7 +3498,7 @@
     "difficulty": "intermediate",
     "variant": 4,
     "usage": "practice",
-    "referenceLabel": "Intermediário · Desafio 60"
+    "referenceLabel": "Duzentos giros da roleta"
   },
   {
     "topic": "dados",
@@ -3515,7 +3515,7 @@
     "difficulty": "advanced",
     "variant": 1,
     "usage": "practice",
-    "referenceLabel": "Avançado · Desafio 39",
+    "referenceLabel": "Quem sente mais o 106?",
     "choices": [
       "A mediana, porque a lista cresceu",
       "A média, porque o 106 entra na soma",
@@ -3535,7 +3535,7 @@
     "difficulty": "advanced",
     "variant": 2,
     "usage": "practice",
-    "referenceLabel": "Avançado · Desafio 40",
+    "referenceLabel": "Um 102 no meio dos pequenos",
     "value": 29.25
   },
   {
@@ -3553,7 +3553,7 @@
     "difficulty": "advanced",
     "variant": 3,
     "usage": "practice",
-    "referenceLabel": "Avançado · Desafio 41",
+    "referenceLabel": "Quem fica no meio agora?",
     "value": 7.5
   },
   {
@@ -3571,7 +3571,7 @@
     "difficulty": "advanced",
     "variant": 4,
     "usage": "practice",
-    "referenceLabel": "Avançado · Desafio 42",
+    "referenceLabel": "O empurrão do 104 na média",
     "value": 24.25
   },
   {
@@ -3588,7 +3588,7 @@
     "difficulty": "basic",
     "variant": 1,
     "usage": "practice",
-    "referenceLabel": "Básico · Desafio 67"
+    "referenceLabel": "Encher o bloco de cubinhos"
   },
   {
     "topic": "espacial",
@@ -3607,7 +3607,7 @@
     "difficulty": "basic",
     "variant": 2,
     "usage": "practice",
-    "referenceLabel": "Básico · Desafio 68"
+    "referenceLabel": "O volume entrega a aresta"
   },
   {
     "topic": "espacial",
@@ -3626,7 +3626,7 @@
     "difficulty": "basic",
     "variant": 3,
     "usage": "practice",
-    "referenceLabel": "Básico · Desafio 69"
+    "referenceLabel": "Dez centímetros de prisma"
   },
   {
     "topic": "espacial",
@@ -3645,7 +3645,7 @@
     "difficulty": "basic",
     "variant": 4,
     "usage": "practice",
-    "referenceLabel": "Básico · Desafio 70"
+    "referenceLabel": "Do fundo ao topo do cilindro"
   },
   {
     "topic": "espacial",
@@ -3664,7 +3664,7 @@
     "difficulty": "intermediate",
     "variant": 1,
     "usage": "practice",
-    "referenceLabel": "Intermediário · Desafio 61"
+    "referenceLabel": "Por dentro da barraca"
   },
   {
     "topic": "espacial",
@@ -3683,7 +3683,7 @@
     "difficulty": "intermediate",
     "variant": 2,
     "usage": "practice",
-    "referenceLabel": "Intermediário · Desafio 62"
+    "referenceLabel": "Quanto cabe nessa lata?"
   },
   {
     "topic": "espacial",
@@ -3699,7 +3699,7 @@
     "difficulty": "intermediate",
     "variant": 3,
     "usage": "practice",
-    "referenceLabel": "Intermediário · Desafio 63"
+    "referenceLabel": "Caixa-d’água cheia até a boca"
   },
   {
     "topic": "espacial",
@@ -3715,7 +3715,7 @@
     "difficulty": "intermediate",
     "variant": 4,
     "usage": "practice",
-    "referenceLabel": "Intermediário · Desafio 64"
+    "referenceLabel": "Pirâmide com a base do prisma"
   },
   {
     "topic": "espacial",
@@ -3733,7 +3733,7 @@
     "difficulty": "advanced",
     "variant": 1,
     "usage": "practice",
-    "referenceLabel": "Avançado · Desafio 43"
+    "referenceLabel": "Raio em dobro, altura pela metade"
   },
   {
     "topic": "sistemas",
@@ -3749,7 +3749,7 @@
     "difficulty": "basic",
     "variant": 1,
     "usage": "practice",
-    "referenceLabel": "Básico · Desafio 71"
+    "referenceLabel": "Somam 16, diferem em quatro"
   },
   {
     "topic": "sistemas",
@@ -3768,7 +3768,7 @@
     "difficulty": "basic",
     "variant": 2,
     "usage": "practice",
-    "referenceLabel": "Básico · Desafio 72"
+    "referenceLabel": "Carros e motos, 44 rodas"
   },
   {
     "topic": "sistemas",
@@ -3787,7 +3787,7 @@
     "difficulty": "basic",
     "variant": 3,
     "usage": "practice",
-    "referenceLabel": "Básico · Desafio 73"
+    "referenceLabel": "Duas contas com o mesmo y"
   },
   {
     "topic": "sistemas",
@@ -3806,7 +3806,7 @@
     "difficulty": "basic",
     "variant": 4,
     "usage": "practice",
-    "referenceLabel": "Básico · Desafio 74",
+    "referenceLabel": "Onde as retas se cruzam",
     "choices": ["(4, 2)", "(2, 4)", "(3, 3)", "(3, 6)"]
   },
   {
@@ -3826,7 +3826,7 @@
     "difficulty": "intermediate",
     "variant": 1,
     "usage": "practice",
-    "referenceLabel": "Intermediário · Desafio 65"
+    "referenceLabel": "Duas compras de ingresso"
   },
   {
     "topic": "sistemas",
@@ -3845,7 +3845,7 @@
     "difficulty": "intermediate",
     "variant": 2,
     "usage": "practice",
-    "referenceLabel": "Intermediário · Desafio 66"
+    "referenceLabel": "Oito peças por 19 reais"
   },
   {
     "topic": "sistemas",
@@ -3864,7 +3864,7 @@
     "difficulty": "intermediate",
     "variant": 3,
     "usage": "practice",
-    "referenceLabel": "Intermediário · Desafio 67",
+    "referenceLabel": "Um sistema, quantas saídas?",
     "choices": ["Nenhum", "Só um", "Só dois", "Infinitos pares"]
   },
   {
@@ -3884,7 +3884,7 @@
     "difficulty": "intermediate",
     "variant": 4,
     "usage": "practice",
-    "referenceLabel": "Intermediário · Desafio 68"
+    "referenceLabel": "Barco contra a correnteza"
   },
   {
     "topic": "sistemas",
@@ -3901,7 +3901,7 @@
     "difficulty": "advanced",
     "variant": 1,
     "usage": "practice",
-    "referenceLabel": "Avançado · Desafio 44",
+    "referenceLabel": "Quantos pares passam nas duas?",
     "choices": [
       "Um só: 2 e 2,5",
       "Um só: 1 e 3",
@@ -3923,7 +3923,7 @@
     "difficulty": "basic",
     "variant": 1,
     "usage": "practice",
-    "referenceLabel": "Básico · Desafio 75"
+    "referenceLabel": "Entrou o 6, sai o quê?"
   },
   {
     "topic": "algoritmos",
@@ -3939,7 +3939,7 @@
     "difficulty": "basic",
     "variant": 2,
     "usage": "practice",
-    "referenceLabel": "Básico · Desafio 76"
+    "referenceLabel": "Um negativo entra na máquina"
   },
   {
     "topic": "algoritmos",
@@ -3955,7 +3955,7 @@
     "difficulty": "basic",
     "variant": 3,
     "usage": "practice",
-    "referenceLabel": "Básico · Desafio 77"
+    "referenceLabel": "Saiu 1, entrou o quê?"
   },
   {
     "topic": "algoritmos",
@@ -3971,7 +3971,7 @@
     "difficulty": "basic",
     "variant": 4,
     "usage": "practice",
-    "referenceLabel": "Básico · Desafio 78"
+    "referenceLabel": "Dentro do parêntese, menos quatro"
   },
   {
     "topic": "algoritmos",
@@ -3990,7 +3990,7 @@
     "difficulty": "intermediate",
     "variant": 1,
     "usage": "practice",
-    "referenceLabel": "Intermediário · Desafio 69"
+    "referenceLabel": "Rodar a máquina ao contrário"
   },
   {
     "topic": "algoritmos",
@@ -4009,7 +4009,7 @@
     "difficulty": "intermediate",
     "variant": 2,
     "usage": "practice",
-    "referenceLabel": "Intermediário · Desafio 70"
+    "referenceLabel": "Quem foi triplicado?"
   },
   {
     "topic": "algoritmos",
@@ -4028,7 +4028,7 @@
     "difficulty": "intermediate",
     "variant": 3,
     "usage": "practice",
-    "referenceLabel": "Intermediário · Desafio 71"
+    "referenceLabel": "Somou cinco e saiu três"
   },
   {
     "topic": "algoritmos",
@@ -4047,7 +4047,7 @@
     "difficulty": "intermediate",
     "variant": 4,
     "usage": "practice",
-    "referenceLabel": "Intermediário · Desafio 72"
+    "referenceLabel": "Procura-se o 62 na sequência"
   },
   {
     "topic": "algoritmos",
@@ -4064,7 +4064,7 @@
     "difficulty": "advanced",
     "variant": 1,
     "usage": "practice",
-    "referenceLabel": "Avançado · Desafio 45",
+    "referenceLabel": "O resto herda os divisores",
     "choices": [
       "Porque 12 é menor que 18",
       "Porque 12 é par",
@@ -4086,7 +4086,7 @@
     "difficulty": "basic",
     "variant": 1,
     "usage": "practice",
-    "referenceLabel": "Básico · Desafio 79"
+    "referenceLabel": "Canto vazio do quadrado mágico"
   },
   {
     "topic": "quadrados-magicos",
@@ -4102,7 +4102,7 @@
     "difficulty": "basic",
     "variant": 2,
     "usage": "practice",
-    "referenceLabel": "Básico · Desafio 80"
+    "referenceLabel": "Quadrado mágico que soma zero"
   },
   {
     "topic": "quadrados-magicos",
@@ -4121,7 +4121,7 @@
     "difficulty": "basic",
     "variant": 3,
     "usage": "practice",
-    "referenceLabel": "Básico · Desafio 81"
+    "referenceLabel": "O do meio de três seguidos"
   },
   {
     "topic": "quadrados-magicos",
@@ -4140,7 +4140,7 @@
     "difficulty": "basic",
     "variant": 4,
     "usage": "practice",
-    "referenceLabel": "Básico · Desafio 82",
+    "referenceLabel": "Um par para duas contas",
     "choices": ["(3, 4)", "(5, 2)", "(4, 3)", "(3, 2)"]
   },
   {
@@ -4160,7 +4160,7 @@
     "difficulty": "intermediate",
     "variant": 1,
     "usage": "practice",
-    "referenceLabel": "Intermediário · Desafio 73"
+    "referenceLabel": "Vinte ímpares empilhados"
   },
   {
     "topic": "quadrados-magicos",
@@ -4181,7 +4181,7 @@
     "difficulty": "advanced",
     "variant": 1,
     "usage": "practice",
-    "referenceLabel": "Avançado · Desafio 46"
+    "referenceLabel": "Por que o centro é cinco?"
   },
   {
     "topic": "poligonos",
@@ -4200,7 +4200,7 @@
     "difficulty": "basic",
     "variant": 1,
     "usage": "practice",
-    "referenceLabel": "Básico · Desafio 83"
+    "referenceLabel": "O vizinho do ângulo de 70°"
   },
   {
     "topic": "poligonos",
@@ -4219,7 +4219,7 @@
     "difficulty": "basic",
     "variant": 2,
     "usage": "practice",
-    "referenceLabel": "Básico · Desafio 84"
+    "referenceLabel": "Somando os cantos do hexágono"
   },
   {
     "topic": "poligonos",
@@ -4238,7 +4238,7 @@
     "difficulty": "basic",
     "variant": 3,
     "usage": "practice",
-    "referenceLabel": "Básico · Desafio 85"
+    "referenceLabel": "Um canto do pentágono regular"
   },
   {
     "topic": "poligonos",
@@ -4257,7 +4257,7 @@
     "difficulty": "basic",
     "variant": 4,
     "usage": "practice",
-    "referenceLabel": "Básico · Desafio 86"
+    "referenceLabel": "O robô que fecha a figura"
   },
   {
     "topic": "poligonos",
@@ -4276,7 +4276,7 @@
     "difficulty": "intermediate",
     "variant": 1,
     "usage": "practice",
-    "referenceLabel": "Intermediário · Desafio 74"
+    "referenceLabel": "Entre duas ruas paralelas"
   },
   {
     "topic": "poligonos",
@@ -4295,7 +4295,7 @@
     "difficulty": "intermediate",
     "variant": 2,
     "usage": "practice",
-    "referenceLabel": "Intermediário · Desafio 75"
+    "referenceLabel": "Visto do centro e da borda"
   },
   {
     "topic": "poligonos",
@@ -4314,7 +4314,7 @@
     "difficulty": "intermediate",
     "variant": 3,
     "usage": "practice",
-    "referenceLabel": "Intermediário · Desafio 76"
+    "referenceLabel": "Isósceles de ponta fina"
   },
   {
     "topic": "poligonos",
@@ -4333,7 +4333,7 @@
     "difficulty": "intermediate",
     "variant": 4,
     "usage": "practice",
-    "referenceLabel": "Intermediário · Desafio 77"
+    "referenceLabel": "De borda a borda pelo centro"
   },
   {
     "topic": "poligonos",
@@ -4354,7 +4354,7 @@
     "difficulty": "advanced",
     "variant": 1,
     "usage": "practice",
-    "referenceLabel": "Avançado · Desafio 47"
+    "referenceLabel": "Paralelogramo partido pela diagonal"
   },
   {
     "topic": "decimal",
@@ -4373,7 +4373,7 @@
     "difficulty": "basic",
     "variant": 1,
     "usage": "practice",
-    "referenceLabel": "Básico · Desafio 87",
+    "referenceLabel": "Quatro milhões e meio, encurtado",
     "figure": {
       "kind": "illustration",
       "title": "Observe e mostre sua ideia",
@@ -4565,7 +4565,7 @@
     "difficulty": "basic",
     "variant": 2,
     "usage": "practice",
-    "referenceLabel": "Básico · Desafio 88",
+    "referenceLabel": "Desfazendo a notação científica",
     "figure": {
       "kind": "illustration",
       "title": "Observe e mostre sua ideia",
@@ -4712,7 +4712,7 @@
     "difficulty": "basic",
     "variant": 3,
     "usage": "practice",
-    "referenceLabel": "Básico · Desafio 89",
+    "referenceLabel": "Um milésimo como potência de dez",
     "figure": {
       "kind": "illustration",
       "title": "Observe e mostre sua ideia",
@@ -4889,7 +4889,7 @@
     "difficulty": "basic",
     "variant": 4,
     "usage": "practice",
-    "referenceLabel": "Básico · Desafio 90",
+    "referenceLabel": "Zeros demais antes do quatro",
     "figure": {
       "kind": "illustration",
       "title": "Observe e mostre sua ideia",
@@ -5036,7 +5036,7 @@
     "difficulty": "intermediate",
     "variant": 1,
     "usage": "practice",
-    "referenceLabel": "Intermediário · Desafio 78"
+    "referenceLabel": "Um segundo de luz"
   },
   {
     "topic": "decimal",
@@ -5055,7 +5055,7 @@
     "difficulty": "intermediate",
     "variant": 2,
     "usage": "practice",
-    "referenceLabel": "Intermediário · Desafio 79"
+    "referenceLabel": "Um 1 bem longe da vírgula"
   },
   {
     "topic": "decimal",
@@ -5074,7 +5074,7 @@
     "difficulty": "intermediate",
     "variant": 3,
     "usage": "practice",
-    "referenceLabel": "Intermediário · Desafio 80"
+    "referenceLabel": "Quatro sem fim"
   },
   {
     "topic": "decimal",
@@ -5090,7 +5090,7 @@
     "difficulty": "intermediate",
     "variant": 4,
     "usage": "practice",
-    "referenceLabel": "Intermediário · Desafio 81"
+    "referenceLabel": "Vinte e sete sem parar"
   },
   {
     "topic": "decimal",
@@ -5111,7 +5111,7 @@
     "difficulty": "advanced",
     "variant": 1,
     "usage": "practice",
-    "referenceLabel": "Avançado · Desafio 48"
+    "referenceLabel": "Como saber que não falta nenhum?"
   },
   {
     "topic": "decimal",
@@ -5128,7 +5128,7 @@
     "difficulty": "advanced",
     "variant": 2,
     "usage": "practice",
-    "referenceLabel": "Avançado · Desafio 49",
+    "referenceLabel": "Três algarismos, e um é zero",
     "value": 4.0
   },
   {
@@ -5146,7 +5146,7 @@
     "difficulty": "advanced",
     "variant": 3,
     "usage": "practice",
-    "referenceLabel": "Avançado · Desafio 50",
+    "referenceLabel": "Três algarismos, só os pares",
     "value": 3.0
   },
   {
@@ -5164,7 +5164,7 @@
     "difficulty": "advanced",
     "variant": 4,
     "usage": "practice",
-    "referenceLabel": "Avançado · Desafio 51",
+    "referenceLabel": "Agora o algarismo pode repetir",
     "value": 18.0
   },
   {
@@ -5184,7 +5184,7 @@
     "difficulty": "basic",
     "variant": 1,
     "usage": "practice",
-    "referenceLabel": "Básico · Desafio 91"
+    "referenceLabel": "Do menos sete ao quatro"
   },
   {
     "topic": "igualdade",
@@ -5203,7 +5203,7 @@
     "difficulty": "basic",
     "variant": 2,
     "usage": "practice",
-    "referenceLabel": "Básico · Desafio 92"
+    "referenceLabel": "Somou e ficou negativo"
   },
   {
     "topic": "igualdade",
@@ -5219,7 +5219,7 @@
     "difficulty": "basic",
     "variant": 3,
     "usage": "practice",
-    "referenceLabel": "Básico · Desafio 93"
+    "referenceLabel": "Saindo de menos dois e meio"
   },
   {
     "topic": "igualdade",
@@ -5238,7 +5238,7 @@
     "difficulty": "basic",
     "variant": 4,
     "usage": "practice",
-    "referenceLabel": "Básico · Desafio 94"
+    "referenceLabel": "Tirar um número negativo"
   },
   {
     "topic": "igualdade",
@@ -5254,7 +5254,7 @@
     "difficulty": "intermediate",
     "variant": 1,
     "usage": "practice",
-    "referenceLabel": "Intermediário · Desafio 82"
+    "referenceLabel": "Sabendo o y, achar o x"
   },
   {
     "topic": "igualdade",
@@ -5273,7 +5273,7 @@
     "difficulty": "intermediate",
     "variant": 2,
     "usage": "practice",
-    "referenceLabel": "Intermediário · Desafio 83",
+    "referenceLabel": "Dois pontos e a fórmula",
     "choices": ["y = 4x + 3", "y = 6x + 4", "y = 3x + 4", "y = 2x + 10"]
   },
   {
@@ -5293,7 +5293,7 @@
     "difficulty": "intermediate",
     "variant": 3,
     "usage": "practice",
-    "referenceLabel": "Intermediário · Desafio 84"
+    "referenceLabel": "Chute para o alto"
   },
   {
     "topic": "igualdade",
@@ -5312,7 +5312,7 @@
     "difficulty": "intermediate",
     "variant": 4,
     "usage": "practice",
-    "referenceLabel": "Intermediário · Desafio 85"
+    "referenceLabel": "Uma reta sobe, outra desce"
   },
   {
     "topic": "igualdade",
@@ -5330,7 +5330,7 @@
     "difficulty": "advanced",
     "variant": 1,
     "usage": "practice",
-    "referenceLabel": "Avançado · Desafio 52"
+    "referenceLabel": "Seis figurinhas e tudo se iguala"
   },
   {
     "topic": "igualdade",
@@ -5344,7 +5344,7 @@
     "difficulty": "advanced",
     "variant": 2,
     "usage": "practice",
-    "referenceLabel": "Avançado · Desafio 53",
+    "referenceLabel": "O número somado ao seu avesso",
     "value": 12.0
   },
   {
@@ -5366,7 +5366,7 @@
     "difficulty": "advanced",
     "variant": 3,
     "usage": "practice",
-    "referenceLabel": "Avançado · Desafio 54"
+    "referenceLabel": "O 9 aparece sempre, por quê?"
   },
   {
     "topic": "igualdade",
@@ -5383,7 +5383,7 @@
     "difficulty": "advanced",
     "variant": 4,
     "usage": "practice",
-    "referenceLabel": "Avançado · Desafio 55",
+    "referenceLabel": "O triplo que acaba em empate",
     "value": 12.0
   },
   {
@@ -5403,7 +5403,7 @@
     "difficulty": "basic",
     "variant": 1,
     "usage": "practice",
-    "referenceLabel": "Básico · Desafio 95"
+    "referenceLabel": "Quem está à esquerda de Dedé?"
   },
   {
     "topic": "fila",
@@ -5422,7 +5422,7 @@
     "difficulty": "basic",
     "variant": 2,
     "usage": "practice",
-    "referenceLabel": "Básico · Desafio 96"
+    "referenceLabel": "Seis pessoas separam Dedé e Debinha"
   },
   {
     "topic": "fila",
@@ -5441,7 +5441,7 @@
     "difficulty": "basic",
     "variant": 3,
     "usage": "practice",
-    "referenceLabel": "Básico · Desafio 97"
+    "referenceLabel": "Postes ao longo da cerca"
   },
   {
     "topic": "fila",
@@ -5460,7 +5460,7 @@
     "difficulty": "basic",
     "variant": 4,
     "usage": "practice",
-    "referenceLabel": "Básico · Desafio 98"
+    "referenceLabel": "A caixa mais cheia"
   },
   {
     "topic": "fila",
@@ -5479,7 +5479,7 @@
     "difficulty": "intermediate",
     "variant": 1,
     "usage": "practice",
-    "referenceLabel": "Intermediário · Desafio 86"
+    "referenceLabel": "Entre Debinha e Dedé"
   },
   {
     "topic": "fila",
@@ -5498,7 +5498,7 @@
     "difficulty": "intermediate",
     "variant": 2,
     "usage": "practice",
-    "referenceLabel": "Intermediário · Desafio 87"
+    "referenceLabel": "Quem vem antes, Debinha ou Dedé?"
   },
   {
     "topic": "fila",
@@ -5517,7 +5517,7 @@
     "difficulty": "intermediate",
     "variant": 3,
     "usage": "practice",
-    "referenceLabel": "Intermediário · Desafio 88"
+    "referenceLabel": "Dedé no fim da fila"
   },
   {
     "topic": "fila",
@@ -5536,7 +5536,7 @@
     "difficulty": "intermediate",
     "variant": 4,
     "usage": "practice",
-    "referenceLabel": "Intermediário · Desafio 89",
+    "referenceLabel": "Calçada molhada, choveu?",
     "choices": [
       "Choveu, com certeza",
       "Pode ter chovido, mas não é certeza",
@@ -5562,7 +5562,7 @@
     "difficulty": "advanced",
     "variant": 1,
     "usage": "practice",
-    "referenceLabel": "Avançado · Desafio 56"
+    "referenceLabel": "Quinto de cá, sétimo de lá"
   },
   {
     "topic": "fracoes",
@@ -5581,7 +5581,7 @@
     "difficulty": "basic",
     "variant": 1,
     "usage": "practice",
-    "referenceLabel": "Básico · Desafio 99"
+    "referenceLabel": "Litros dentro da caixa"
   },
   {
     "topic": "fracoes",
@@ -5600,7 +5600,7 @@
     "difficulty": "basic",
     "variant": 2,
     "usage": "practice",
-    "referenceLabel": "Básico · Desafio 100"
+    "referenceLabel": "Um metro de cada lado"
   },
   {
     "topic": "fracoes",
@@ -5616,7 +5616,7 @@
     "difficulty": "basic",
     "variant": 3,
     "usage": "practice",
-    "referenceLabel": "Básico · Desafio 101"
+    "referenceLabel": "Cubo medido em mililitros"
   },
   {
     "topic": "fracoes",
@@ -5632,7 +5632,7 @@
     "difficulty": "basic",
     "variant": 4,
     "usage": "practice",
-    "referenceLabel": "Básico · Desafio 102"
+    "referenceLabel": "Um metro e meio de água"
   },
   {
     "topic": "fracoes",
@@ -5651,7 +5651,7 @@
     "difficulty": "intermediate",
     "variant": 1,
     "usage": "practice",
-    "referenceLabel": "Intermediário · Desafio 90"
+    "referenceLabel": "Uma coleção encolhendo em duas etapas"
   },
   {
     "topic": "fracoes",
@@ -5670,7 +5670,7 @@
     "difficulty": "intermediate",
     "variant": 2,
     "usage": "practice",
-    "referenceLabel": "Intermediário · Desafio 91"
+    "referenceLabel": "Pessoas na fatia do ônibus"
   },
   {
     "topic": "fracoes",
@@ -5689,7 +5689,7 @@
     "difficulty": "intermediate",
     "variant": 3,
     "usage": "practice",
-    "referenceLabel": "Intermediário · Desafio 92",
+    "referenceLabel": "Um gráfico para a temperatura",
     "choices": ["Pizza", "Tabela de contagem", "Linhas"]
   },
   {
@@ -5709,7 +5709,7 @@
     "difficulty": "intermediate",
     "variant": 4,
     "usage": "practice",
-    "referenceLabel": "Intermediário · Desafio 93"
+    "referenceLabel": "Os mais altos em porcentagem"
   },
   {
     "topic": "fracoes",
@@ -5730,7 +5730,7 @@
     "difficulty": "advanced",
     "variant": 1,
     "usage": "practice",
-    "referenceLabel": "Avançado · Desafio 57"
+    "referenceLabel": "Ordem trocada, mesma sobra"
   },
   {
     "topic": "fracoes",
@@ -5747,7 +5747,7 @@
     "difficulty": "advanced",
     "variant": 2,
     "usage": "practice",
-    "referenceLabel": "Avançado · Desafio 58",
+    "referenceLabel": "Metade, depois um terço do resto",
     "value": 8.0
   },
   {
@@ -5762,7 +5762,7 @@
     "difficulty": "advanced",
     "variant": 3,
     "usage": "practice",
-    "referenceLabel": "Avançado · Desafio 59",
+    "referenceLabel": "Um terço sai na frente",
     "value": 12.0
   },
   {
@@ -5780,7 +5780,7 @@
     "difficulty": "advanced",
     "variant": 4,
     "usage": "practice",
-    "referenceLabel": "Avançado · Desafio 60",
+    "referenceLabel": "Metade antes ou um terço antes?",
     "choices": ["Com Dedé", "Com Debinha", "Sobra igual", "Não dá para saber"]
   },
   {
@@ -5800,7 +5800,7 @@
     "difficulty": "basic",
     "variant": 1,
     "usage": "practice",
-    "referenceLabel": "Básico · Desafio 103"
+    "referenceLabel": "Subindo de quatro em quatro"
   },
   {
     "topic": "ciclo",
@@ -5816,7 +5816,7 @@
     "difficulty": "basic",
     "variant": 2,
     "usage": "practice",
-    "referenceLabel": "Básico · Desafio 104"
+    "referenceLabel": "Direto ao vigésimo número"
   },
   {
     "topic": "ciclo",
@@ -5832,7 +5832,7 @@
     "difficulty": "basic",
     "variant": 3,
     "usage": "practice",
-    "referenceLabel": "Básico · Desafio 105"
+    "referenceLabel": "Cada número nasce de dois"
   },
   {
     "topic": "ciclo",
@@ -5851,7 +5851,7 @@
     "difficulty": "basic",
     "variant": 4,
     "usage": "practice",
-    "referenceLabel": "Básico · Desafio 106"
+    "referenceLabel": "Palitos para dez quadrados"
   },
   {
     "topic": "ciclo",
@@ -5868,7 +5868,7 @@
     "difficulty": "intermediate",
     "variant": 1,
     "usage": "practice",
-    "referenceLabel": "Intermediário · Desafio 94",
+    "referenceLabel": "Quarenta e duas figuras em fila",
     "choices": ["Estrela", "Círculo", "Quadrado"]
   },
   {
@@ -5886,7 +5886,7 @@
     "difficulty": "intermediate",
     "variant": 2,
     "usage": "practice",
-    "referenceLabel": "Intermediário · Desafio 95",
+    "referenceLabel": "No lugar 43, qual figura?",
     "choices": ["Estrela", "Círculo", "Quadrado"]
   },
   {
@@ -5904,7 +5904,7 @@
     "difficulty": "intermediate",
     "variant": 3,
     "usage": "practice",
-    "referenceLabel": "Intermediário · Desafio 96",
+    "referenceLabel": "Só os círculos da fila",
     "value": 15.0
   },
   {
@@ -5923,7 +5923,7 @@
     "difficulty": "intermediate",
     "variant": 4,
     "usage": "practice",
-    "referenceLabel": "Intermediário · Desafio 97"
+    "referenceLabel": "Chegar ao 45 sem desenhar"
   },
   {
     "topic": "ciclo",
@@ -5940,7 +5940,7 @@
     "difficulty": "advanced",
     "variant": 1,
     "usage": "practice",
-    "referenceLabel": "Avançado · Desafio 61",
+    "referenceLabel": "Quem ocupa a posição 42?",
     "choices": ["★", "●", "■"]
   },
   {
@@ -5958,7 +5958,7 @@
     "difficulty": "advanced",
     "variant": 2,
     "usage": "practice",
-    "referenceLabel": "Avançado · Desafio 62",
+    "referenceLabel": "De uma estrela até a próxima",
     "value": 46.0
   },
   {
@@ -5976,7 +5976,7 @@
     "difficulty": "advanced",
     "variant": 3,
     "usage": "practice",
-    "referenceLabel": "Avançado · Desafio 63",
+    "referenceLabel": "Quantas bolinhas nesse trecho?",
     "value": 6.0
   },
   {
@@ -5998,7 +5998,7 @@
     "difficulty": "advanced",
     "variant": 4,
     "usage": "practice",
-    "referenceLabel": "Avançado · Desafio 64"
+    "referenceLabel": "Onde o quadrado reaparece?"
   },
   {
     "topic": "contagem",
@@ -6014,7 +6014,7 @@
     "difficulty": "basic",
     "variant": 1,
     "usage": "practice",
-    "referenceLabel": "Básico · Desafio 107",
+    "referenceLabel": "Senha sem algarismo repetido",
     "figure": {
       "kind": "illustration",
       "title": "Observe e mostre sua ideia",
@@ -6241,7 +6241,7 @@
     "difficulty": "basic",
     "variant": 2,
     "usage": "practice",
-    "referenceLabel": "Básico · Desafio 108",
+    "referenceLabel": "Ímpares sem algarismo repetido",
     "figure": {
       "kind": "illustration",
       "title": "Observe e mostre sua ideia",
@@ -6356,7 +6356,7 @@
     "difficulty": "basic",
     "variant": 3,
     "usage": "practice",
-    "referenceLabel": "Básico · Desafio 109",
+    "referenceLabel": "Quatro algarismos trocando de lugar",
     "figure": {
       "kind": "illustration",
       "title": "Observe e mostre sua ideia",
@@ -6535,7 +6535,7 @@
     "difficulty": "basic",
     "variant": 4,
     "usage": "practice",
-    "referenceLabel": "Básico · Desafio 110",
+    "referenceLabel": "Códigos que começam com vogal",
     "figure": {
       "kind": "illustration",
       "title": "Observe e mostre sua ideia",
@@ -6666,7 +6666,7 @@
     "difficulty": "intermediate",
     "variant": 1,
     "usage": "practice",
-    "referenceLabel": "Intermediário · Desafio 98",
+    "referenceLabel": "O par que não combina",
     "figure": {
       "kind": "illustration",
       "title": "Observe e mostre sua ideia",
@@ -6893,7 +6893,7 @@
     "difficulty": "intermediate",
     "variant": 2,
     "usage": "practice",
-    "referenceLabel": "Intermediário · Desafio 99",
+    "referenceLabel": "Um zero atrapalha os ímpares",
     "figure": {
       "kind": "illustration",
       "title": "Observe e mostre sua ideia",
@@ -7008,7 +7008,7 @@
     "difficulty": "intermediate",
     "variant": 3,
     "usage": "practice",
-    "referenceLabel": "Intermediário · Desafio 100",
+    "referenceLabel": "Senhas que têm algum sete",
     "figure": {
       "kind": "illustration",
       "title": "Observe e mostre sua ideia",
@@ -7187,7 +7187,7 @@
     "difficulty": "intermediate",
     "variant": 4,
     "usage": "practice",
-    "referenceLabel": "Intermediário · Desafio 101",
+    "referenceLabel": "Debinha longe das pontas",
     "figure": {
       "kind": "illustration",
       "title": "Observe e mostre sua ideia",
@@ -7320,7 +7320,7 @@
     "difficulty": "advanced",
     "variant": 1,
     "usage": "practice",
-    "referenceLabel": "Avançado · Desafio 65"
+    "referenceLabel": "Com cargo e sem cargo"
   },
   {
     "topic": "contagem",
@@ -7337,7 +7337,7 @@
     "difficulty": "advanced",
     "variant": 2,
     "usage": "practice",
-    "referenceLabel": "Avançado · Desafio 66",
+    "referenceLabel": "AB e BA contam como dois",
     "value": 12.0
   },
   {
@@ -7355,7 +7355,7 @@
     "difficulty": "advanced",
     "variant": 3,
     "usage": "practice",
-    "referenceLabel": "Avançado · Desafio 67",
+    "referenceLabel": "Cinco pessoas, duas a duas",
     "value": 10.0
   },
   {
@@ -7373,7 +7373,7 @@
     "difficulty": "advanced",
     "variant": 4,
     "usage": "practice",
-    "referenceLabel": "Avançado · Desafio 68",
+    "referenceLabel": "Damas de todos contra todos",
     "value": 15.0
   },
   {
@@ -7393,7 +7393,7 @@
     "difficulty": "basic",
     "variant": 1,
     "usage": "practice",
-    "referenceLabel": "Básico · Desafio 111"
+    "referenceLabel": "Da escola ao museu, pelo parque"
   },
   {
     "topic": "caminhos",
@@ -7412,7 +7412,7 @@
     "difficulty": "basic",
     "variant": 2,
     "usage": "practice",
-    "referenceLabel": "Básico · Desafio 112"
+    "referenceLabel": "Bonés, óculos e mochilas do Zappy"
   },
   {
     "topic": "caminhos",
@@ -7428,7 +7428,7 @@
     "difficulty": "basic",
     "variant": 3,
     "usage": "practice",
-    "referenceLabel": "Básico · Desafio 113"
+    "referenceLabel": "Senha que aceita repetição"
   },
   {
     "topic": "caminhos",
@@ -7447,7 +7447,7 @@
     "difficulty": "intermediate",
     "variant": 1,
     "usage": "practice",
-    "referenceLabel": "Intermediário · Desafio 102"
+    "referenceLabel": "Quatro à direita, dois acima"
   },
   {
     "topic": "caminhos",
@@ -7466,7 +7466,7 @@
     "difficulty": "intermediate",
     "variant": 2,
     "usage": "practice",
-    "referenceLabel": "Intermediário · Desafio 103"
+    "referenceLabel": "O robô com parada obrigatória"
   },
   {
     "topic": "caminhos",
@@ -7485,7 +7485,7 @@
     "difficulty": "intermediate",
     "variant": 3,
     "usage": "practice",
-    "referenceLabel": "Intermediário · Desafio 104"
+    "referenceLabel": "Triângulos em oito pontos"
   },
   {
     "topic": "caminhos",
@@ -7506,7 +7506,7 @@
     "difficulty": "advanced",
     "variant": 1,
     "usage": "practice",
-    "referenceLabel": "Avançado · Desafio 69"
+    "referenceLabel": "Passar ou não por aquela esquina"
   },
   {
     "topic": "caminhos",
@@ -7523,7 +7523,7 @@
     "difficulty": "advanced",
     "variant": 2,
     "usage": "practice",
-    "referenceLabel": "Avançado · Desafio 70",
+    "referenceLabel": "Caminhos com parada no meio",
     "value": 4.0
   },
   {
@@ -7541,7 +7541,7 @@
     "difficulty": "advanced",
     "variant": 3,
     "usage": "practice",
-    "referenceLabel": "Avançado · Desafio 71",
+    "referenceLabel": "Desviando de um ponto da malha",
     "value": 4.0
   },
   {
@@ -7558,7 +7558,7 @@
     "difficulty": "basic",
     "variant": 1,
     "usage": "practice",
-    "referenceLabel": "Básico · Desafio 114"
+    "referenceLabel": "Quinze por cento de cabeça"
   },
   {
     "topic": "porcentagem",
@@ -7574,7 +7574,7 @@
     "difficulty": "basic",
     "variant": 2,
     "usage": "practice",
-    "referenceLabel": "Básico · Desafio 115"
+    "referenceLabel": "Doze em quarenta e oito"
   },
   {
     "topic": "porcentagem",
@@ -7590,7 +7590,7 @@
     "difficulty": "basic",
     "variant": 3,
     "usage": "practice",
-    "referenceLabel": "Básico · Desafio 116"
+    "referenceLabel": "O jogo ficou mais caro"
   },
   {
     "topic": "porcentagem",
@@ -7606,7 +7606,7 @@
     "difficulty": "basic",
     "variant": 4,
     "usage": "practice",
-    "referenceLabel": "Básico · Desafio 117"
+    "referenceLabel": "Debinha e as 36 perguntas"
   },
   {
     "topic": "porcentagem",
@@ -7625,7 +7625,7 @@
     "difficulty": "intermediate",
     "variant": 1,
     "usage": "practice",
-    "referenceLabel": "Intermediário · Desafio 105"
+    "referenceLabel": "Seiscentos sobe, depois desce"
   },
   {
     "topic": "porcentagem",
@@ -7644,7 +7644,7 @@
     "difficulty": "intermediate",
     "variant": 2,
     "usage": "practice",
-    "referenceLabel": "Intermediário · Desafio 106"
+    "referenceLabel": "O caminho de volta do preço"
   },
   {
     "topic": "porcentagem",
@@ -7660,7 +7660,7 @@
     "difficulty": "intermediate",
     "variant": 3,
     "usage": "practice",
-    "referenceLabel": "Intermediário · Desafio 107"
+    "referenceLabel": "Mil reais rendendo três anos"
   },
   {
     "topic": "porcentagem",
@@ -7676,7 +7676,7 @@
     "difficulty": "intermediate",
     "variant": 4,
     "usage": "practice",
-    "referenceLabel": "Intermediário · Desafio 108"
+    "referenceLabel": "O celular que perde valor"
   },
   {
     "topic": "porcentagem",
@@ -7697,7 +7697,7 @@
     "difficulty": "advanced",
     "variant": 1,
     "usage": "practice",
-    "referenceLabel": "Avançado · Desafio 72"
+    "referenceLabel": "O vaivém de 20% no tênis"
   },
   {
     "topic": "proporcao",
@@ -7713,7 +7713,7 @@
     "difficulty": "basic",
     "variant": 1,
     "usage": "practice",
-    "referenceLabel": "Básico · Desafio 118"
+    "referenceLabel": "Uma hora dessa viagem"
   },
   {
     "topic": "proporcao",
@@ -7732,7 +7732,7 @@
     "difficulty": "basic",
     "variant": 2,
     "usage": "practice",
-    "referenceLabel": "Básico · Desafio 119"
+    "referenceLabel": "Gente por quilômetro quadrado"
   },
   {
     "topic": "proporcao",
@@ -7751,7 +7751,7 @@
     "difficulty": "basic",
     "variant": 3,
     "usage": "practice",
-    "referenceLabel": "Básico · Desafio 120"
+    "referenceLabel": "Quarenta minutos de ônibus"
   },
   {
     "topic": "proporcao",
@@ -7770,7 +7770,7 @@
     "difficulty": "basic",
     "variant": 4,
     "usage": "practice",
-    "referenceLabel": "Básico · Desafio 121"
+    "referenceLabel": "Bateria caindo hora a hora"
   },
   {
     "topic": "proporcao",
@@ -7789,7 +7789,7 @@
     "difficulty": "intermediate",
     "variant": 1,
     "usage": "practice",
-    "referenceLabel": "Intermediário · Desafio 109"
+    "referenceLabel": "Três centímetros de mapa"
   },
   {
     "topic": "proporcao",
@@ -7808,7 +7808,7 @@
     "difficulty": "intermediate",
     "variant": 2,
     "usage": "practice",
-    "referenceLabel": "Intermediário · Desafio 110"
+    "referenceLabel": "Duas cidades no mapa"
   },
   {
     "topic": "proporcao",
@@ -7827,7 +7827,7 @@
     "difficulty": "intermediate",
     "variant": 3,
     "usage": "practice",
-    "referenceLabel": "Intermediário · Desafio 111"
+    "referenceLabel": "Um minuto de rio"
   },
   {
     "topic": "proporcao",
@@ -7846,7 +7846,7 @@
     "difficulty": "intermediate",
     "variant": 4,
     "usage": "practice",
-    "referenceLabel": "Intermediário · Desafio 112"
+    "referenceLabel": "Sala medida na planta"
   },
   {
     "topic": "proporcao",
@@ -7864,7 +7864,7 @@
     "difficulty": "advanced",
     "variant": 1,
     "usage": "practice",
-    "referenceLabel": "Avançado · Desafio 73"
+    "referenceLabel": "Dedé diz que a área dobrou"
   },
   {
     "topic": "area",
@@ -7883,7 +7883,7 @@
     "difficulty": "basic",
     "variant": 1,
     "usage": "practice",
-    "referenceLabel": "Básico · Desafio 122",
+    "referenceLabel": "Quanto ocupa o paralelogramo?",
     "figure": {
       "kind": "illustration",
       "title": "Observe e mostre sua ideia",
@@ -8103,7 +8103,7 @@
     "difficulty": "basic",
     "variant": 2,
     "usage": "practice",
-    "referenceLabel": "Básico · Desafio 123",
+    "referenceLabel": "Um triângulo de altura seis",
     "figure": {
       "kind": "illustration",
       "title": "Observe e mostre sua ideia",
@@ -8211,7 +8211,7 @@
     "difficulty": "basic",
     "variant": 3,
     "usage": "practice",
-    "referenceLabel": "Básico · Desafio 124",
+    "referenceLabel": "Dois lados paralelos, uma área",
     "figure": {
       "kind": "illustration",
       "title": "Observe e mostre sua ideia",
@@ -8383,7 +8383,7 @@
     "difficulty": "basic",
     "variant": 4,
     "usage": "practice",
-    "referenceLabel": "Básico · Desafio 125",
+    "referenceLabel": "Losango medido pelas diagonais",
     "figure": {
       "kind": "illustration",
       "title": "Observe e mostre sua ideia",
@@ -8507,7 +8507,7 @@
     "difficulty": "intermediate",
     "variant": 1,
     "usage": "practice",
-    "referenceLabel": "Intermediário · Desafio 113"
+    "referenceLabel": "Caminho na borda do jardim"
   },
   {
     "topic": "area",
@@ -8526,7 +8526,7 @@
     "difficulty": "intermediate",
     "variant": 2,
     "usage": "practice",
-    "referenceLabel": "Intermediário · Desafio 114"
+    "referenceLabel": "Um círculo justo no quadrado"
   },
   {
     "topic": "area",
@@ -8545,7 +8545,7 @@
     "difficulty": "intermediate",
     "variant": 3,
     "usage": "practice",
-    "referenceLabel": "Intermediário · Desafio 115"
+    "referenceLabel": "Triângulo tombado para a direita"
   },
   {
     "topic": "area",
@@ -8564,7 +8564,7 @@
     "difficulty": "intermediate",
     "variant": 4,
     "usage": "practice",
-    "referenceLabel": "Intermediário · Desafio 116"
+    "referenceLabel": "Área 36, menor volta possível"
   },
   {
     "topic": "area",
@@ -8578,7 +8578,7 @@
     "difficulty": "advanced",
     "variant": 1,
     "usage": "practice",
-    "referenceLabel": "Avançado · Desafio 74",
+    "referenceLabel": "Uma praça em forma de anel",
     "value": 16.0
   },
   {
@@ -8598,7 +8598,7 @@
     "difficulty": "basic",
     "variant": 1,
     "usage": "practice",
-    "referenceLabel": "Básico · Desafio 126",
+    "referenceLabel": "Quem fica de costas para C?",
     "figure": {
       "kind": "illustration",
       "title": "Observe e mostre sua ideia",
@@ -8663,7 +8663,7 @@
     "difficulty": "basic",
     "variant": 2,
     "usage": "practice",
-    "referenceLabel": "Básico · Desafio 127",
+    "referenceLabel": "O bloco visto de cima",
     "figure": {
       "kind": "illustration",
       "title": "Observe e mostre sua ideia",
@@ -8730,7 +8730,7 @@
     "difficulty": "basic",
     "variant": 3,
     "usage": "practice",
-    "referenceLabel": "Básico · Desafio 128",
+    "referenceLabel": "Caixa com as medidas dobradas",
     "figure": {
       "kind": "illustration",
       "title": "Observe e mostre sua ideia",
@@ -8797,7 +8797,7 @@
     "difficulty": "basic",
     "variant": 4,
     "usage": "practice",
-    "referenceLabel": "Básico · Desafio 129",
+    "referenceLabel": "Cubinhos que escaparam da tinta",
     "figure": {
       "kind": "illustration",
       "title": "Observe e mostre sua ideia",
@@ -8864,7 +8864,7 @@
     "difficulty": "intermediate",
     "variant": 1,
     "usage": "practice",
-    "referenceLabel": "Intermediário · Desafio 117",
+    "referenceLabel": "Pintados de um lado só",
     "figure": {
       "kind": "illustration",
       "title": "Observe e mostre sua ideia",
@@ -9081,7 +9081,7 @@
     "difficulty": "intermediate",
     "variant": 2,
     "usage": "practice",
-    "referenceLabel": "Intermediário · Desafio 118",
+    "referenceLabel": "Duas faces com tinta",
     "figure": {
       "kind": "illustration",
       "title": "Observe e mostre sua ideia",
@@ -9199,7 +9199,7 @@
     "difficulty": "intermediate",
     "variant": 3,
     "usage": "practice",
-    "referenceLabel": "Intermediário · Desafio 119",
+    "referenceLabel": "Pintados por três lados",
     "figure": {
       "kind": "illustration",
       "title": "Observe e mostre sua ideia",
@@ -9344,7 +9344,7 @@
     "difficulty": "intermediate",
     "variant": 4,
     "usage": "practice",
-    "referenceLabel": "Intermediário · Desafio 120",
+    "referenceLabel": "Cubo maior, cubinhos sem tinta",
     "figure": {
       "kind": "illustration",
       "title": "Observe e mostre sua ideia",
@@ -9512,7 +9512,7 @@
     "difficulty": "advanced",
     "variant": 1,
     "usage": "practice",
-    "referenceLabel": "Avançado · Desafio 75"
+    "referenceLabel": "Cilindro e cone, mesmo corte"
   },
   {
     "topic": "conjuntos",
@@ -9528,7 +9528,7 @@
     "difficulty": "basic",
     "variant": 1,
     "usage": "practice",
-    "referenceLabel": "Básico · Desafio 130"
+    "referenceLabel": "Só violão, sem cantar"
   },
   {
     "topic": "conjuntos",
@@ -9547,7 +9547,7 @@
     "difficulty": "basic",
     "variant": 2,
     "usage": "practice",
-    "referenceLabel": "Básico · Desafio 131"
+    "referenceLabel": "Violão, canto ou os dois"
   },
   {
     "topic": "conjuntos",
@@ -9566,7 +9566,7 @@
     "difficulty": "basic",
     "variant": 3,
     "usage": "practice",
-    "referenceLabel": "Básico · Desafio 132"
+    "referenceLabel": "Nem tocam, nem cantam"
   },
   {
     "topic": "conjuntos",
@@ -9585,7 +9585,7 @@
     "difficulty": "basic",
     "variant": 4,
     "usage": "practice",
-    "referenceLabel": "Básico · Desafio 133"
+    "referenceLabel": "Só quatro pessoas, quantas duplas?"
   },
   {
     "topic": "conjuntos",
@@ -9604,7 +9604,7 @@
     "difficulty": "intermediate",
     "variant": 1,
     "usage": "practice",
-    "referenceLabel": "Intermediário · Desafio 121"
+    "referenceLabel": "Usam um aplicativo ou os dois"
   },
   {
     "topic": "conjuntos",
@@ -9623,7 +9623,7 @@
     "difficulty": "intermediate",
     "variant": 2,
     "usage": "practice",
-    "referenceLabel": "Intermediário · Desafio 122"
+    "referenceLabel": "O meio da lista de gols"
   },
   {
     "topic": "conjuntos",
@@ -9642,7 +9642,7 @@
     "difficulty": "intermediate",
     "variant": 3,
     "usage": "practice",
-    "referenceLabel": "Intermediário · Desafio 123",
+    "referenceLabel": "O gráfico que exagera",
     "choices": ["3 vezes", "O dobro", "Cerca de 10%", "90%"]
   },
   {
@@ -9662,7 +9662,7 @@
     "difficulty": "intermediate",
     "variant": 4,
     "usage": "practice",
-    "referenceLabel": "Intermediário · Desafio 124",
+    "referenceLabel": "Quem responde pela escola inteira?",
     "choices": [
       "Todos os alunos do 9º ano",
       "10 alunos sorteados de cada ano",
@@ -9689,7 +9689,7 @@
     "difficulty": "advanced",
     "variant": 1,
     "usage": "practice",
-    "referenceLabel": "Avançado · Desafio 76"
+    "referenceLabel": "Xadrez, damas e quem sobra"
   },
   {
     "topic": "conjuntos",
@@ -9706,7 +9706,7 @@
     "difficulty": "advanced",
     "variant": 2,
     "usage": "practice",
-    "referenceLabel": "Avançado · Desafio 77",
+    "referenceLabel": "Nem xadrez, nem damas",
     "value": 2.0
   },
   {
@@ -9724,7 +9724,7 @@
     "difficulty": "advanced",
     "variant": 3,
     "usage": "practice",
-    "referenceLabel": "Avançado · Desafio 78",
+    "referenceLabel": "Fiéis a um jogo só",
     "value": 16.0
   },
   {
@@ -9742,7 +9742,7 @@
     "difficulty": "advanced",
     "variant": 4,
     "usage": "practice",
-    "referenceLabel": "Avançado · Desafio 79",
+    "referenceLabel": "Quem joga xadrez e damas?",
     "value": 3.0
   },
   {
@@ -9759,7 +9759,7 @@
     "difficulty": "basic",
     "variant": 1,
     "usage": "practice",
-    "referenceLabel": "Básico · Desafio 134"
+    "referenceLabel": "O 3 entra nos parênteses"
   },
   {
     "topic": "operacoes",
@@ -9775,7 +9775,7 @@
     "difficulty": "basic",
     "variant": 2,
     "usage": "practice",
-    "referenceLabel": "Básico · Desafio 135"
+    "referenceLabel": "Um x do lado de fora"
   },
   {
     "topic": "operacoes",
@@ -9791,7 +9791,7 @@
     "difficulty": "basic",
     "variant": 3,
     "usage": "practice",
-    "referenceLabel": "Básico · Desafio 136"
+    "referenceLabel": "Quase sete vezes cem"
   },
   {
     "topic": "operacoes",
@@ -9810,7 +9810,7 @@
     "difficulty": "basic",
     "variant": 4,
     "usage": "practice",
-    "referenceLabel": "Básico · Desafio 137"
+    "referenceLabel": "Faltou o termo do meio"
   },
   {
     "topic": "operacoes",
@@ -9829,7 +9829,7 @@
     "difficulty": "intermediate",
     "variant": 1,
     "usage": "practice",
-    "referenceLabel": "Intermediário · Desafio 125"
+    "referenceLabel": "Tirando 36 do quadrado"
   },
   {
     "topic": "operacoes",
@@ -9848,7 +9848,7 @@
     "difficulty": "intermediate",
     "variant": 2,
     "usage": "practice",
-    "referenceLabel": "Intermediário · Desafio 126"
+    "referenceLabel": "Sem calcular nenhum quadrado"
   },
   {
     "topic": "operacoes",
@@ -9867,7 +9867,7 @@
     "difficulty": "intermediate",
     "variant": 3,
     "usage": "practice",
-    "referenceLabel": "Intermediário · Desafio 127"
+    "referenceLabel": "O parêntese que falta"
   },
   {
     "topic": "operacoes",
@@ -9886,7 +9886,7 @@
     "difficulty": "intermediate",
     "variant": 4,
     "usage": "practice",
-    "referenceLabel": "Intermediário · Desafio 128"
+    "referenceLabel": "Quem completa os dois parênteses?"
   },
   {
     "topic": "operacoes",
@@ -9900,7 +9900,7 @@
     "difficulty": "advanced",
     "variant": 1,
     "usage": "practice",
-    "referenceLabel": "Avançado · Desafio 80",
+    "referenceLabel": "Sem saber A nem B",
     "choices": [
       "Sim: 4 é um resto possível",
       "Sim: sobrou o mesmo que o grupo",
@@ -9921,7 +9921,7 @@
     "difficulty": "advanced",
     "variant": 2,
     "usage": "practice",
-    "referenceLabel": "Avançado · Desafio 81",
+    "referenceLabel": "Quadrado de um número desconhecido",
     "value": 2.0
   },
   {
@@ -9936,7 +9936,7 @@
     "difficulty": "advanced",
     "variant": 3,
     "usage": "practice",
-    "referenceLabel": "Avançado · Desafio 82",
+    "referenceLabel": "O 777 esconde um primo",
     "value": 37.0
   },
   {
@@ -9955,7 +9955,7 @@
     "difficulty": "advanced",
     "variant": 4,
     "usage": "practice",
-    "referenceLabel": "Avançado · Desafio 83"
+    "referenceLabel": "De n só sabemos o resto"
   },
   {
     "topic": "medidas-unidades",
@@ -9974,7 +9974,7 @@
     "difficulty": "basic",
     "variant": 1,
     "usage": "practice",
-    "referenceLabel": "Básico · Desafio 138"
+    "referenceLabel": "Água no aquário, em litros"
   },
   {
     "topic": "medidas-unidades",
@@ -9993,7 +9993,7 @@
     "difficulty": "basic",
     "variant": 2,
     "usage": "practice",
-    "referenceLabel": "Básico · Desafio 139"
+    "referenceLabel": "Dois centímetros em micrômetros"
   },
   {
     "topic": "medidas-unidades",
@@ -10009,7 +10009,7 @@
     "difficulty": "basic",
     "variant": 3,
     "usage": "practice",
-    "referenceLabel": "Básico · Desafio 140"
+    "referenceLabel": "O último vídeo cabe no cartão?"
   },
   {
     "topic": "medidas-unidades",
@@ -10028,7 +10028,7 @@
     "difficulty": "basic",
     "variant": 4,
     "usage": "practice",
-    "referenceLabel": "Básico · Desafio 141"
+    "referenceLabel": "Um dia inteiro de pingos"
   },
   {
     "topic": "medidas-unidades",
@@ -10044,7 +10044,7 @@
     "difficulty": "intermediate",
     "variant": 1,
     "usage": "practice",
-    "referenceLabel": "Intermediário · Desafio 129"
+    "referenceLabel": "A solução além do zero"
   },
   {
     "topic": "medidas-unidades",
@@ -10063,7 +10063,7 @@
     "difficulty": "intermediate",
     "variant": 2,
     "usage": "practice",
-    "referenceLabel": "Intermediário · Desafio 130"
+    "referenceLabel": "Duas soluções, fique com a maior"
   },
   {
     "topic": "medidas-unidades",
@@ -10082,7 +10082,7 @@
     "difficulty": "intermediate",
     "variant": 3,
     "usage": "practice",
-    "referenceLabel": "Intermediário · Desafio 131"
+    "referenceLabel": "Dois números e seus quadrados"
   },
   {
     "topic": "medidas-unidades",
@@ -10101,7 +10101,7 @@
     "difficulty": "intermediate",
     "variant": 4,
     "usage": "practice",
-    "referenceLabel": "Intermediário · Desafio 132"
+    "referenceLabel": "Dois quadrados gigantes e vizinhos"
   },
   {
     "topic": "medidas-unidades",
@@ -10115,7 +10115,7 @@
     "difficulty": "advanced",
     "variant": 1,
     "usage": "practice",
-    "referenceLabel": "Avançado · Desafio 84",
+    "referenceLabel": "Resto 1 nas duas divisões",
     "value": 9.0
   },
   {
@@ -10134,7 +10134,7 @@
     "difficulty": "basic",
     "variant": 1,
     "usage": "practice",
-    "referenceLabel": "Básico · Desafio 142"
+    "referenceLabel": "Segunda-feira mais 45 dias"
   },
   {
     "topic": "calendario",
@@ -10152,7 +10152,7 @@
     "difficulty": "basic",
     "variant": 2,
     "usage": "practice",
-    "referenceLabel": "Básico · Desafio 143"
+    "referenceLabel": "Quarenta dias atrás"
   },
   {
     "topic": "calendario",
@@ -10170,7 +10170,7 @@
     "difficulty": "basic",
     "variant": 3,
     "usage": "practice",
-    "referenceLabel": "Básico · Desafio 144",
+    "referenceLabel": "As luzes azuis da fila",
     "value": 25.0
   },
   {
@@ -10189,7 +10189,7 @@
     "difficulty": "basic",
     "variant": 4,
     "usage": "practice",
-    "referenceLabel": "Básico · Desafio 145",
+    "referenceLabel": "Onde termina 2 elevado a 50?",
     "value": 4.0
   },
   {
@@ -10209,7 +10209,7 @@
     "difficulty": "intermediate",
     "variant": 1,
     "usage": "practice",
-    "referenceLabel": "Intermediário · Desafio 133"
+    "referenceLabel": "Sinos das oito às duas"
   },
   {
     "topic": "calendario",
@@ -10228,7 +10228,7 @@
     "difficulty": "intermediate",
     "variant": 2,
     "usage": "practice",
-    "referenceLabel": "Intermediário · Desafio 134",
+    "referenceLabel": "O próximo par de ônibus",
     "choices": ["10h15", "9h51", "10h21", "10h03"]
   },
   {
@@ -10248,7 +10248,7 @@
     "difficulty": "intermediate",
     "variant": 3,
     "usage": "practice",
-    "referenceLabel": "Intermediário · Desafio 135"
+    "referenceLabel": "Piso coberto sem cortar nada"
   },
   {
     "topic": "calendario",
@@ -10267,7 +10267,7 @@
     "difficulty": "intermediate",
     "variant": 4,
     "usage": "practice",
-    "referenceLabel": "Intermediário · Desafio 136"
+    "referenceLabel": "Só um número passa nos três"
   },
   {
     "topic": "calendario",
@@ -10288,7 +10288,7 @@
     "difficulty": "advanced",
     "variant": 1,
     "usage": "practice",
-    "referenceLabel": "Avançado · Desafio 85"
+    "referenceLabel": "MDC, MMC e um número sumido"
   },
   {
     "topic": "extremos",
@@ -10307,7 +10307,7 @@
     "difficulty": "basic",
     "variant": 1,
     "usage": "practice",
-    "referenceLabel": "Básico · Desafio 146",
+    "referenceLabel": "Trezentos e sessenta mil, bem escrito",
     "choices": ["36 × 10⁴", "0,36 × 10⁶", "3,6 × 10⁵", "360 × 10³"]
   },
   {
@@ -10327,7 +10327,7 @@
     "difficulty": "basic",
     "variant": 2,
     "usage": "practice",
-    "referenceLabel": "Básico · Desafio 147"
+    "referenceLabel": "Da Terra ao Sol em milhões"
   },
   {
     "topic": "extremos",
@@ -10346,7 +10346,7 @@
     "difficulty": "basic",
     "variant": 3,
     "usage": "practice",
-    "referenceLabel": "Básico · Desafio 148"
+    "referenceLabel": "Multiplicando dois números enormes"
   },
   {
     "topic": "extremos",
@@ -10365,7 +10365,7 @@
     "difficulty": "basic",
     "variant": 4,
     "usage": "practice",
-    "referenceLabel": "Básico · Desafio 149"
+    "referenceLabel": "Fio de cabelo contra bactéria"
   },
   {
     "topic": "extremos",
@@ -10384,7 +10384,7 @@
     "difficulty": "intermediate",
     "variant": 1,
     "usage": "practice",
-    "referenceLabel": "Intermediário · Desafio 137"
+    "referenceLabel": "Do canto até a diagonal"
   },
   {
     "topic": "extremos",
@@ -10402,7 +10402,7 @@
     "difficulty": "advanced",
     "variant": 1,
     "usage": "practice",
-    "referenceLabel": "Avançado · Desafio 86"
+    "referenceLabel": "Doze quadradinhos, quantos retângulos?"
   },
   {
     "topic": "trocas-posicionais",
@@ -10421,7 +10421,7 @@
     "difficulty": "basic",
     "variant": 1,
     "usage": "practice",
-    "referenceLabel": "Básico · Desafio 150"
+    "referenceLabel": "De um meio a cinco sextos"
   },
   {
     "topic": "trocas-posicionais",
@@ -10437,7 +10437,7 @@
     "difficulty": "basic",
     "variant": 2,
     "usage": "practice",
-    "referenceLabel": "Básico · Desafio 151"
+    "referenceLabel": "Tudo precisa dar zero"
   },
   {
     "topic": "trocas-posicionais",
@@ -10453,7 +10453,7 @@
     "difficulty": "basic",
     "variant": 3,
     "usage": "practice",
-    "referenceLabel": "Básico · Desafio 152"
+    "referenceLabel": "Manhã abaixo de zero"
   },
   {
     "topic": "trocas-posicionais",
@@ -10469,7 +10469,7 @@
     "difficulty": "basic",
     "variant": 4,
     "usage": "practice",
-    "referenceLabel": "Básico · Desafio 153"
+    "referenceLabel": "Mexeram nas parcelas da soma"
   },
   {
     "topic": "trocas-posicionais",
@@ -10485,7 +10485,7 @@
     "difficulty": "intermediate",
     "variant": 1,
     "usage": "practice",
-    "referenceLabel": "Intermediário · Desafio 138"
+    "referenceLabel": "Entre quais vizinhos mora √30?"
   },
   {
     "topic": "trocas-posicionais",
@@ -10504,7 +10504,7 @@
     "difficulty": "intermediate",
     "variant": 2,
     "usage": "practice",
-    "referenceLabel": "Intermediário · Desafio 139"
+    "referenceLabel": "Dividir centenas de milhões"
   },
   {
     "topic": "trocas-posicionais",
@@ -10523,7 +10523,7 @@
     "difficulty": "intermediate",
     "variant": 3,
     "usage": "practice",
-    "referenceLabel": "Intermediário · Desafio 140"
+    "referenceLabel": "Oito elevado a dois terços"
   },
   {
     "topic": "trocas-posicionais",
@@ -10542,7 +10542,7 @@
     "difficulty": "intermediate",
     "variant": 4,
     "usage": "practice",
-    "referenceLabel": "Intermediário · Desafio 141"
+    "referenceLabel": "Cinquenta e um de cabeça"
   },
   {
     "topic": "trocas-posicionais",
@@ -10556,7 +10556,7 @@
     "difficulty": "advanced",
     "variant": 1,
     "usage": "practice",
-    "referenceLabel": "Avançado · Desafio 87",
+    "referenceLabel": "Duas letras no lugar dos algarismos",
     "choices": ["a + b", "a × b", "10a + b", "10b + a"]
   },
   {
@@ -10573,7 +10573,7 @@
     "difficulty": "basic",
     "variant": 1,
     "usage": "practice",
-    "referenceLabel": "Básico · Desafio 154"
+    "referenceLabel": "Falta o último termo"
   },
   {
     "topic": "multiplicar-decompor",
@@ -10589,7 +10589,7 @@
     "difficulty": "basic",
     "variant": 2,
     "usage": "practice",
-    "referenceLabel": "Básico · Desafio 155"
+    "referenceLabel": "Um parêntese tira, outro soma"
   },
   {
     "topic": "multiplicar-decompor",
@@ -10608,7 +10608,7 @@
     "difficulty": "basic",
     "variant": 3,
     "usage": "practice",
-    "referenceLabel": "Básico · Desafio 156"
+    "referenceLabel": "Um parêntese ao quadrado"
   },
   {
     "topic": "multiplicar-decompor",
@@ -10627,7 +10627,7 @@
     "difficulty": "basic",
     "variant": 4,
     "usage": "practice",
-    "referenceLabel": "Básico · Desafio 157"
+    "referenceLabel": "Só a soma interessa"
   },
   {
     "topic": "multiplicar-decompor",
@@ -10643,7 +10643,7 @@
     "difficulty": "intermediate",
     "variant": 1,
     "usage": "practice",
-    "referenceLabel": "Intermediário · Desafio 142"
+    "referenceLabel": "Dois a menos, dois a mais"
   },
   {
     "topic": "multiplicar-decompor",
@@ -10659,7 +10659,7 @@
     "difficulty": "intermediate",
     "variant": 2,
     "usage": "practice",
-    "referenceLabel": "Intermediário · Desafio 143",
+    "referenceLabel": "Abrindo dois parênteses",
     "choices": ["x² + 12", "x² + 7x + 7", "x² + 7x + 12", "x² + 12x + 7"]
   },
   {
@@ -10679,7 +10679,7 @@
     "difficulty": "intermediate",
     "variant": 3,
     "usage": "practice",
-    "referenceLabel": "Intermediário · Desafio 144"
+    "referenceLabel": "Parêntese vezes ele mesmo"
   },
   {
     "topic": "multiplicar-decompor",
@@ -10695,7 +10695,7 @@
     "difficulty": "intermediate",
     "variant": 4,
     "usage": "practice",
-    "referenceLabel": "Intermediário · Desafio 145"
+    "referenceLabel": "Quase cem, ao quadrado"
   },
   {
     "topic": "multiplicar-decompor",
@@ -10709,7 +10709,7 @@
     "difficulty": "advanced",
     "variant": 1,
     "usage": "practice",
-    "referenceLabel": "Avançado · Desafio 88",
+    "referenceLabel": "Inverter, subtrair e comparar",
     "choices": ["20 × 10 + 6 × 4", "26 × 10 + 26 × 4", "26 × 10 + 4", "26 × 1 + 26 × 4"],
     "value": 9.0
   },
@@ -10730,7 +10730,7 @@
     "difficulty": "basic",
     "variant": 1,
     "usage": "practice",
-    "referenceLabel": "Básico · Desafio 158",
+    "referenceLabel": "A fração que termina",
     "choices": ["2/3", "3/8", "5/6", "1/7"]
   },
   {
@@ -10750,7 +10750,7 @@
     "difficulty": "basic",
     "variant": 2,
     "usage": "practice",
-    "referenceLabel": "Básico · Desafio 159"
+    "referenceLabel": "Dez vezes um número sem fim"
   },
   {
     "topic": "divisao-euclidiana",
@@ -10766,7 +10766,7 @@
     "difficulty": "basic",
     "variant": 3,
     "usage": "practice",
-    "referenceLabel": "Básico · Desafio 160"
+    "referenceLabel": "Um 7 que não acaba"
   },
   {
     "topic": "divisao-euclidiana",
@@ -10785,7 +10785,7 @@
     "difficulty": "basic",
     "variant": 4,
     "usage": "practice",
-    "referenceLabel": "Básico · Desafio 161"
+    "referenceLabel": "A vigésima casa da dízima"
   },
   {
     "topic": "divisao-euclidiana",
@@ -10804,7 +10804,7 @@
     "difficulty": "intermediate",
     "variant": 1,
     "usage": "practice",
-    "referenceLabel": "Intermediário · Desafio 146"
+    "referenceLabel": "O fim de uma potência gigante"
   },
   {
     "topic": "divisao-euclidiana",
@@ -10823,7 +10823,7 @@
     "difficulty": "intermediate",
     "variant": 2,
     "usage": "practice",
-    "referenceLabel": "Intermediário · Desafio 147"
+    "referenceLabel": "Sobram três nas duas contas"
   },
   {
     "topic": "divisao-euclidiana",
@@ -10842,7 +10842,7 @@
     "difficulty": "intermediate",
     "variant": 3,
     "usage": "practice",
-    "referenceLabel": "Intermediário · Desafio 148"
+    "referenceLabel": "De 1 a 100, sobrando dois"
   },
   {
     "topic": "divisao-euclidiana",
@@ -10861,7 +10861,7 @@
     "difficulty": "intermediate",
     "variant": 4,
     "usage": "practice",
-    "referenceLabel": "Intermediário · Desafio 149"
+    "referenceLabel": "Vinte números e um resto"
   },
   {
     "topic": "divisao-euclidiana",
@@ -10878,7 +10878,7 @@
     "difficulty": "advanced",
     "variant": 1,
     "usage": "practice",
-    "referenceLabel": "Avançado · Desafio 89",
+    "referenceLabel": "Três divisões, sempre sobra um",
     "value": 121.0
   },
   {
@@ -10896,7 +10896,7 @@
     "difficulty": "basic",
     "variant": 5,
     "usage": "practice",
-    "referenceLabel": "Básico · Desafio 162",
+    "referenceLabel": "Disputa pelo menor número",
     "choices": ["3 × 10⁻²", "5 × 10⁻³", "0,02", "2 × 10⁻¹"]
   },
   {
@@ -10911,7 +10911,7 @@
     "difficulty": "basic",
     "variant": 5,
     "usage": "practice",
-    "referenceLabel": "Básico · Desafio 163",
+    "referenceLabel": "De menos meio a um quarto",
     "value": 0.75
   },
   {
@@ -10929,7 +10929,7 @@
     "difficulty": "basic",
     "variant": 5,
     "usage": "practice",
-    "referenceLabel": "Básico · Desafio 164",
+    "referenceLabel": "Mais cinco, menos cinco",
     "value": 25.0
   },
   {
@@ -10947,7 +10947,7 @@
     "difficulty": "basic",
     "variant": 5,
     "usage": "practice",
-    "referenceLabel": "Básico · Desafio 165",
+    "referenceLabel": "O companheiro do 20 no MDC",
     "choices": ["30", "40", "15", "12"]
   },
   {
@@ -10965,7 +10965,7 @@
     "difficulty": "basic",
     "variant": 5,
     "usage": "practice",
-    "referenceLabel": "Básico · Desafio 166",
+    "referenceLabel": "Enchendo o tanque, minuto a minuto",
     "value": 80.0
   },
   {
@@ -10983,7 +10983,7 @@
     "difficulty": "basic",
     "variant": 5,
     "usage": "practice",
-    "referenceLabel": "Básico · Desafio 167",
+    "referenceLabel": "Quando 50 passa do inteiro",
     "value": 40.0
   },
   {
@@ -11001,7 +11001,7 @@
     "difficulty": "basic",
     "variant": 5,
     "usage": "practice",
-    "referenceLabel": "Básico · Desafio 168",
+    "referenceLabel": "Três tabelas, uma proporção",
     "choices": ["No A", "No B", "No C"]
   },
   {
@@ -11019,7 +11019,7 @@
     "difficulty": "basic",
     "variant": 6,
     "usage": "practice",
-    "referenceLabel": "Básico · Desafio 169",
+    "referenceLabel": "Duas velocidades na mesma viagem",
     "value": 70.0
   },
   {
@@ -11037,7 +11037,7 @@
     "difficulty": "basic",
     "variant": 5,
     "usage": "practice",
-    "referenceLabel": "Básico · Desafio 170",
+    "referenceLabel": "Desenho reduzido na copiadora",
     "value": 0.25
   },
   {
@@ -11055,7 +11055,7 @@
     "difficulty": "basic",
     "variant": 5,
     "usage": "practice",
-    "referenceLabel": "Básico · Desafio 171",
+    "referenceLabel": "Um é o triplo do outro",
     "value": 18.0
   },
   {
@@ -11073,7 +11073,7 @@
     "difficulty": "basic",
     "variant": 5,
     "usage": "practice",
-    "referenceLabel": "Básico · Desafio 172",
+    "referenceLabel": "Quais entradas dão 25?",
     "choices": ["Só o 5", "5 e −5", "12,5 e −12,5", "625"]
   },
   {
@@ -11091,7 +11091,7 @@
     "difficulty": "basic",
     "variant": 5,
     "usage": "practice",
-    "referenceLabel": "Básico · Desafio 173",
+    "referenceLabel": "Potência da potência",
     "value": 6.0
   },
   {
@@ -11109,7 +11109,7 @@
     "difficulty": "basic",
     "variant": 5,
     "usage": "practice",
-    "referenceLabel": "Básico · Desafio 174",
+    "referenceLabel": "Soma ímpar, e a multiplicação?",
     "choices": ["É sempre par", "É sempre ímpar", "Pode ser par ou ímpar"]
   },
   {
@@ -11127,7 +11127,7 @@
     "difficulty": "basic",
     "variant": 5,
     "usage": "practice",
-    "referenceLabel": "Básico · Desafio 175",
+    "referenceLabel": "Nenhum pote igual ao outro?",
     "choices": [
       "Sim: 30 é maior que 9",
       "Sim: basta deixar um pote vazio",
@@ -11150,7 +11150,7 @@
     "difficulty": "basic",
     "variant": 5,
     "usage": "practice",
-    "referenceLabel": "Básico · Desafio 176",
+    "referenceLabel": "Campeonato de ida e volta",
     "value": 12.0
   },
   {
@@ -11168,7 +11168,7 @@
     "difficulty": "basic",
     "variant": 5,
     "usage": "practice",
-    "referenceLabel": "Básico · Desafio 177",
+    "referenceLabel": "O saco que precisa de azul",
     "value": 4.0
   },
   {
@@ -11186,7 +11186,7 @@
     "difficulty": "basic",
     "variant": 5,
     "usage": "practice",
-    "referenceLabel": "Básico · Desafio 178",
+    "referenceLabel": "Duas esquinas, uma equação",
     "value": 40.0
   },
   {
@@ -11204,7 +11204,7 @@
     "difficulty": "advanced",
     "variant": 5,
     "usage": "practice",
-    "referenceLabel": "Avançado · Desafio 90",
+    "referenceLabel": "Terreno que ganha e perde metros",
     "value": 7.0
   },
   {
@@ -11223,7 +11223,7 @@
     "difficulty": "advanced",
     "variant": 2,
     "usage": "practice",
-    "referenceLabel": "Avançado · Desafio 91"
+    "referenceLabel": "Canteiro com um muro de graça"
   },
   {
     "topic": "porcentagem",
@@ -11240,7 +11240,7 @@
     "difficulty": "advanced",
     "variant": 2,
     "usage": "practice",
-    "referenceLabel": "Avançado · Desafio 92",
+    "referenceLabel": "Segundo livro pela metade",
     "value": 25.0
   },
   {
@@ -11258,7 +11258,7 @@
     "difficulty": "advanced",
     "variant": 3,
     "usage": "practice",
-    "referenceLabel": "Avançado · Desafio 93",
+    "referenceLabel": "Quatro camisetas, duas lojas",
     "choices": ["Na B, por R$ 150", "Na A, por R$ 140", "Dá o mesmo nas duas", "Na A, por R$ 170"]
   },
   {
@@ -11273,7 +11273,7 @@
     "difficulty": "advanced",
     "variant": 4,
     "usage": "practice",
-    "referenceLabel": "Avançado · Desafio 94",
+    "referenceLabel": "O boleto que atrasou três meses",
     "value": 210.0
   },
   {
@@ -11291,7 +11291,7 @@
     "difficulty": "advanced",
     "variant": 5,
     "usage": "practice",
-    "referenceLabel": "Avançado · Desafio 95",
+    "referenceLabel": "Um anúncio de até 70%",
     "value": 12.4
   },
   {
@@ -11309,7 +11309,7 @@
     "difficulty": "advanced",
     "variant": 3,
     "usage": "practice",
-    "referenceLabel": "Avançado · Desafio 96",
+    "referenceLabel": "Depois de 50 cartões, preço novo",
     "value": 76.5
   },
   {
@@ -11327,7 +11327,7 @@
     "difficulty": "advanced",
     "variant": 2,
     "usage": "practice",
-    "referenceLabel": "Avançado · Desafio 97",
+    "referenceLabel": "Os três cantos vistos por fora",
     "value": 360.0
   },
   {
@@ -11345,7 +11345,7 @@
     "difficulty": "advanced",
     "variant": 3,
     "usage": "practice",
-    "referenceLabel": "Avançado · Desafio 98",
+    "referenceLabel": "Duas linhas cortando cantos ao meio",
     "value": 130.0
   },
   {
@@ -11363,7 +11363,7 @@
     "difficulty": "advanced",
     "variant": 2,
     "usage": "practice",
-    "referenceLabel": "Avançado · Desafio 99",
+    "referenceLabel": "Mesmo ângulo, lados maiores",
     "choices": [
       "Não: as medidas são diferentes",
       "Não: um cresce 2 cm e o outro, 3 cm",
@@ -11386,7 +11386,7 @@
     "difficulty": "advanced",
     "variant": 3,
     "usage": "practice",
-    "referenceLabel": "Avançado · Desafio 100",
+    "referenceLabel": "Um ângulo de 50° basta?",
     "choices": [
       "Sim: os dois têm lados iguais",
       "Nem sempre: depende de onde fica o 50°",
@@ -11409,7 +11409,7 @@
     "difficulty": "advanced",
     "variant": 4,
     "usage": "practice",
-    "referenceLabel": "Avançado · Desafio 101",
+    "referenceLabel": "Uma ampulheta feita de segmentos",
     "value": 12.0
   },
   {
@@ -11431,7 +11431,7 @@
     "difficulty": "advanced",
     "variant": 5,
     "usage": "practice",
-    "referenceLabel": "Avançado · Desafio 102"
+    "referenceLabel": "Cartão pequeno, sombra gigante"
   },
   {
     "topic": "circulo",
@@ -11448,7 +11448,7 @@
     "difficulty": "advanced",
     "variant": 2,
     "usage": "practice",
-    "referenceLabel": "Avançado · Desafio 103",
+    "referenceLabel": "Fatia grande ou pizza pequena?",
     "choices": [
       "A fatia da pizza grande",
       "A pizza pequena inteira",
@@ -11471,7 +11471,7 @@
     "difficulty": "advanced",
     "variant": 2,
     "usage": "practice",
-    "referenceLabel": "Avançado · Desafio 104",
+    "referenceLabel": "Um lado cresce, o outro encolhe",
     "value": 4.0
   },
   {
@@ -11489,7 +11489,7 @@
     "difficulty": "advanced",
     "variant": 3,
     "usage": "practice",
-    "referenceLabel": "Avançado · Desafio 105",
+    "referenceLabel": "A faixa de fora do alvo",
     "value": 5.0
   },
   {
@@ -11507,7 +11507,7 @@
     "difficulty": "advanced",
     "variant": 4,
     "usage": "practice",
-    "referenceLabel": "Avançado · Desafio 106",
+    "referenceLabel": "Quadrado com o dobro da área",
     "choices": ["Por 2", "Por √2, perto de 1,41", "Por 1,5", "Por 4"]
   },
   {
@@ -11525,7 +11525,7 @@
     "difficulty": "advanced",
     "variant": 3,
     "usage": "practice",
-    "referenceLabel": "Avançado · Desafio 107",
+    "referenceLabel": "Corda na bola, corda na Terra",
     "choices": [
       "A da Terra: muitos quilômetros",
       "A da bola: ela é pequena",
@@ -11552,7 +11552,7 @@
     "difficulty": "advanced",
     "variant": 4,
     "usage": "practice",
-    "referenceLabel": "Avançado · Desafio 108"
+    "referenceLabel": "Círculos dentro do círculo"
   },
   {
     "topic": "circulo",
@@ -11569,7 +11569,7 @@
     "difficulty": "advanced",
     "variant": 5,
     "usage": "practice",
-    "referenceLabel": "Avançado · Desafio 109",
+    "referenceLabel": "O rastro do limpador",
     "value": 500.0
   },
   {
@@ -11587,7 +11587,7 @@
     "difficulty": "advanced",
     "variant": 2,
     "usage": "practice",
-    "referenceLabel": "Avançado · Desafio 110",
+    "referenceLabel": "Quantos copos a jarra enche?",
     "value": 31.0
   },
   {
@@ -11605,7 +11605,7 @@
     "difficulty": "advanced",
     "variant": 3,
     "usage": "practice",
-    "referenceLabel": "Avançado · Desafio 111",
+    "referenceLabel": "Piscina de fundo inclinado",
     "value": 75000.0
   },
   {
@@ -11623,7 +11623,7 @@
     "difficulty": "advanced",
     "variant": 4,
     "usage": "practice",
-    "referenceLabel": "Avançado · Desafio 112",
+    "referenceLabel": "O retângulo dentro do cilindro",
     "value": 48.0
   },
   {
@@ -11641,7 +11641,7 @@
     "difficulty": "advanced",
     "variant": 5,
     "usage": "practice",
-    "referenceLabel": "Avançado · Desafio 113",
+    "referenceLabel": "Só o material do cano",
     "value": 200.0
   },
   {
@@ -11659,7 +11659,7 @@
     "difficulty": "advanced",
     "variant": 6,
     "usage": "practice",
-    "referenceLabel": "Avançado · Desafio 114",
+    "referenceLabel": "Água trocando de cilindro",
     "value": 3.0
   },
   {
@@ -11677,7 +11677,7 @@
     "difficulty": "advanced",
     "variant": 7,
     "usage": "practice",
-    "referenceLabel": "Avançado · Desafio 115",
+    "referenceLabel": "Tubo alto ou tubo largo?",
     "choices": [
       "No fino e alto",
       "No largo e baixo",
@@ -11700,7 +11700,7 @@
     "difficulty": "advanced",
     "variant": 8,
     "usage": "practice",
-    "referenceLabel": "Avançado · Desafio 116",
+    "referenceLabel": "Taça cheia só até um terço",
     "value": 10.0
   },
   {
@@ -11718,7 +11718,7 @@
     "difficulty": "advanced",
     "variant": 2,
     "usage": "practice",
-    "referenceLabel": "Avançado · Desafio 117",
+    "referenceLabel": "Quadrado de cima, triângulo de lado",
     "choices": ["Cone", "Cubo", "Pirâmide de base quadrada", "Prisma de base triangular"]
   },
   {
@@ -11736,7 +11736,7 @@
     "difficulty": "advanced",
     "variant": 3,
     "usage": "practice",
-    "referenceLabel": "Avançado · Desafio 118",
+    "referenceLabel": "Degraus vistos de frente",
     "value": 10.0
   },
   {
@@ -11754,7 +11754,7 @@
     "difficulty": "advanced",
     "variant": 4,
     "usage": "practice",
-    "referenceLabel": "Avançado · Desafio 119",
+    "referenceLabel": "Duas vistas, poucos cubos",
     "value": 5.0
   },
   {
@@ -11772,7 +11772,7 @@
     "difficulty": "advanced",
     "variant": 5,
     "usage": "practice",
-    "referenceLabel": "Avançado · Desafio 120",
+    "referenceLabel": "Só cubo inteiro entra na caixa",
     "value": 8.0
   },
   {
@@ -11790,7 +11790,7 @@
     "difficulty": "advanced",
     "variant": 6,
     "usage": "practice",
-    "referenceLabel": "Avançado · Desafio 121",
+    "referenceLabel": "Um buraco no meio da face",
     "choices": [
       "Fica igual",
       "Diminui 1 quadradinho",
@@ -11813,7 +11813,7 @@
     "difficulty": "advanced",
     "variant": 7,
     "usage": "practice",
-    "referenceLabel": "Avançado · Desafio 122",
+    "referenceLabel": "Doze cubinhos, pouca superfície",
     "value": 32.0
   },
   {
@@ -11832,7 +11832,7 @@
     "difficulty": "advanced",
     "variant": 8,
     "usage": "practice",
-    "referenceLabel": "Avançado · Desafio 123"
+    "referenceLabel": "Do mínimo ao máximo de cubos"
   },
   {
     "topic": "cubos",
@@ -11849,7 +11849,7 @@
     "difficulty": "advanced",
     "variant": 9,
     "usage": "practice",
-    "referenceLabel": "Avançado · Desafio 124",
+    "referenceLabel": "Três cubos que não se cobrem",
     "value": 6.0
   },
   {
@@ -11867,7 +11867,7 @@
     "difficulty": "advanced",
     "variant": 2,
     "usage": "practice",
-    "referenceLabel": "Avançado · Desafio 125",
+    "referenceLabel": "A fita que sobe pelo tubo",
     "value": 17.0
   }
 ]

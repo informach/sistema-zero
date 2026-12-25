@@ -21,7 +21,7 @@
       "key": "mo.arquiteto.igualdade.intermediate.4",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 85",
+        "title": "Uma reta sobe, outra desce",
         "description": "Ligar a fórmula, os pontos e o gráfico de uma função.",
         "objectives": [
           {
@@ -168,7 +168,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Igualdade",
+              "topic": "Igualdades e balanças",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -204,8 +204,8 @@
       "key": "mo.arquiteto.fila.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 86",
-        "description": "Resolver, conferir e explicar uma relação de fila.",
+        "title": "Entre Debinha e Dedé",
+        "description": "Filas e posições: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -342,7 +342,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Fila",
+              "topic": "Filas e posições",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -378,7 +378,7 @@
       "key": "mo.arquiteto.fila.intermediate.2",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 87",
+        "title": "Quem vem antes, Debinha ou Dedé?",
         "description": "Descobrir posições em uma fila e concluir só o que as pistas garantem.",
         "objectives": [
           {
@@ -512,7 +512,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Fila",
+              "topic": "Filas e posições",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -548,7 +548,7 @@
       "key": "mo.arquiteto.fila.intermediate.3",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 88",
+        "title": "Dedé no fim da fila",
         "description": "Descobrir posições em uma fila e concluir só o que as pistas garantem.",
         "objectives": [
           {
@@ -686,7 +686,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Fila",
+              "topic": "Filas e posições",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -722,7 +722,7 @@
       "key": "mo.arquiteto.fila.intermediate.4",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 89",
+        "title": "Calçada molhada, choveu?",
         "description": "Descobrir posições em uma fila e concluir só o que as pistas garantem.",
         "objectives": [
           {
@@ -853,7 +853,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Fila",
+              "topic": "Filas e posições",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -889,8 +889,8 @@
       "key": "mo.arquiteto.fracoes.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 90",
-        "description": "Resolver, conferir e explicar uma relação de fracoes.",
+        "title": "Uma coleção encolhendo em duas etapas",
+        "description": "Frações: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1019,7 +1019,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Fracoes",
+              "topic": "Frações",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -1055,7 +1055,7 @@
       "key": "mo.arquiteto.fracoes.intermediate.2",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 91",
+        "title": "Pessoas na fatia do ônibus",
         "description": "Ler e escolher gráficos e juntar dados em classes.",
         "objectives": [
           {
@@ -1208,7 +1208,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Fracoes",
+              "topic": "Frações",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -1244,7 +1244,7 @@
       "key": "mo.arquiteto.fracoes.intermediate.3",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 92",
+        "title": "Um gráfico para a temperatura",
         "description": "Ler e escolher gráficos e juntar dados em classes.",
         "objectives": [
           {
@@ -1394,7 +1394,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Fracoes",
+              "topic": "Frações",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -1430,7 +1430,7 @@
       "key": "mo.arquiteto.fracoes.intermediate.4",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 93",
+        "title": "Os mais altos em porcentagem",
         "description": "Ler e escolher gráficos e juntar dados em classes.",
         "objectives": [
           {
@@ -1587,7 +1587,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Fracoes",
+              "topic": "Frações",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -1623,8 +1623,8 @@
       "key": "mo.arquiteto.ciclo.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 94",
-        "description": "Resolver, conferir e explicar uma relação de ciclo.",
+        "title": "Quarenta e duas figuras em fila",
+        "description": "Sequências e padrões: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1754,7 +1754,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Ciclo",
+              "topic": "Sequências e padrões",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -1790,8 +1790,8 @@
       "key": "mo.arquiteto.ciclo.intermediate.2",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 95",
-        "description": "Resolver, conferir e explicar uma relação de ciclo.",
+        "title": "No lugar 43, qual figura?",
+        "description": "Sequências e padrões: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1921,7 +1921,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Ciclo",
+              "topic": "Sequências e padrões",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -1957,8 +1957,8 @@
       "key": "mo.arquiteto.ciclo.intermediate.3",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 96",
-        "description": "Resolver, conferir e explicar uma relação de ciclo.",
+        "title": "Só os círculos da fila",
+        "description": "Sequências e padrões: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2095,7 +2095,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Ciclo",
+              "topic": "Sequências e padrões",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -2131,8 +2131,8 @@
       "key": "mo.arquiteto.ciclo.intermediate.4",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 97",
-        "description": "Resolver, conferir e explicar uma relação de ciclo.",
+        "title": "Chegar ao 45 sem desenhar",
+        "description": "Sequências e padrões: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2250,7 +2250,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Ciclo",
+              "topic": "Sequências e padrões",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -2286,8 +2286,8 @@
       "key": "mo.arquiteto.contagem.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 98",
-        "description": "Resolver, conferir e explicar uma relação de contagem.",
+        "title": "O par que não combina",
+        "description": "Contagem: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2668,7 +2668,7 @@
       "key": "mo.arquiteto.contagem.intermediate.2",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 99",
+        "title": "Um zero atrapalha os ímpares",
         "description": "Contar possibilidades com uma condição: sem repetir, com um lugar proibido ou tirando o que não serve.",
         "objectives": [
           {
@@ -2849,7 +2849,7 @@
       "key": "mo.arquiteto.contagem.intermediate.3",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 100",
+        "title": "Senhas que têm algum sete",
         "description": "Contar possibilidades com uma condição: sem repetir, com um lugar proibido ou tirando o que não serve.",
         "objectives": [
           {
@@ -3026,7 +3026,7 @@
       "key": "mo.arquiteto.contagem.intermediate.4",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 101",
+        "title": "Debinha longe das pontas",
         "description": "Contar possibilidades com uma condição: sem repetir, com um lugar proibido ou tirando o que não serve.",
         "objectives": [
           {
@@ -3203,8 +3203,8 @@
       "key": "mo.arquiteto.caminhos.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 102",
-        "description": "Resolver, conferir e explicar uma relação de caminhos.",
+        "title": "Quatro à direita, dois acima",
+        "description": "Caminhos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3369,7 +3369,7 @@
       "key": "mo.arquiteto.caminhos.intermediate.2",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 103",
+        "title": "O robô com parada obrigatória",
         "description": "Contar grupos e caminhos em que a ordem não faz diferença.",
         "objectives": [
           {
@@ -3546,7 +3546,7 @@
       "key": "mo.arquiteto.caminhos.intermediate.3",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 104",
+        "title": "Triângulos em oito pontos",
         "description": "Contar grupos e caminhos em que a ordem não faz diferença.",
         "objectives": [
           {
@@ -3727,8 +3727,8 @@
       "key": "mo.arquiteto.porcentagem.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 105",
-        "description": "Resolver, conferir e explicar uma relação de porcentagem.",
+        "title": "Seiscentos sobe, depois desce",
+        "description": "Porcentagem: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3901,7 +3901,7 @@
       "key": "mo.arquiteto.porcentagem.intermediate.2",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 106",
+        "title": "O caminho de volta do preço",
         "description": "Juntar aumentos e quedas seguidas com multiplicações.",
         "objectives": [
           {
@@ -4084,7 +4084,7 @@
       "key": "mo.arquiteto.porcentagem.intermediate.3",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 107",
+        "title": "Mil reais rendendo três anos",
         "description": "Juntar aumentos e quedas seguidas com multiplicações.",
         "objectives": [
           {
@@ -4267,7 +4267,7 @@
       "key": "mo.arquiteto.porcentagem.intermediate.4",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 108",
+        "title": "O celular que perde valor",
         "description": "Juntar aumentos e quedas seguidas com multiplicações.",
         "objectives": [
           {
@@ -4450,8 +4450,8 @@
       "key": "mo.arquiteto.proporcao.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 109",
-        "description": "Resolver, conferir e explicar uma relação de proporcao.",
+        "title": "Três centímetros de mapa",
+        "description": "Proporção: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4591,7 +4591,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Proporcao",
+              "topic": "Proporção",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -4627,7 +4627,7 @@
       "key": "mo.arquiteto.proporcao.intermediate.2",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 110",
+        "title": "Duas cidades no mapa",
         "description": "Usar escalas e trocar unidades de comprimento, área e volume.",
         "objectives": [
           {
@@ -4783,7 +4783,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Proporcao",
+              "topic": "Proporção",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -4819,7 +4819,7 @@
       "key": "mo.arquiteto.proporcao.intermediate.3",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 111",
+        "title": "Um minuto de rio",
         "description": "Usar escalas e trocar unidades de comprimento, área e volume.",
         "objectives": [
           {
@@ -4975,7 +4975,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Proporcao",
+              "topic": "Proporção",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -5011,7 +5011,7 @@
       "key": "mo.arquiteto.proporcao.intermediate.4",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 112",
+        "title": "Sala medida na planta",
         "description": "Usar escalas e trocar unidades de comprimento, área e volume.",
         "objectives": [
           {
@@ -5167,7 +5167,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Proporcao",
+              "topic": "Proporção",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -5203,7 +5203,7 @@
       "key": "mo.arquiteto.area.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 113",
+        "title": "Caminho na borda do jardim",
         "description": "Achar distâncias, contornos e áreas no plano e em figuras recortadas.",
         "objectives": [
           {
@@ -5350,7 +5350,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Area",
+              "topic": "Área",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -5386,7 +5386,7 @@
       "key": "mo.arquiteto.area.intermediate.2",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 114",
+        "title": "Um círculo justo no quadrado",
         "description": "Achar distâncias, contornos e áreas no plano e em figuras recortadas.",
         "objectives": [
           {
@@ -5533,7 +5533,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Area",
+              "topic": "Área",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -5569,7 +5569,7 @@
       "key": "mo.arquiteto.area.intermediate.3",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 115",
+        "title": "Triângulo tombado para a direita",
         "description": "Achar distâncias, contornos e áreas no plano e em figuras recortadas.",
         "objectives": [
           {
@@ -5716,7 +5716,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Area",
+              "topic": "Área",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -5752,7 +5752,7 @@
       "key": "mo.arquiteto.area.intermediate.4",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 116",
+        "title": "Área 36, menor volta possível",
         "description": "Achar distâncias, contornos e áreas no plano e em figuras recortadas.",
         "objectives": [
           {
@@ -5903,7 +5903,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Area",
+              "topic": "Área",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -5939,7 +5939,7 @@
       "key": "mo.arquiteto.cubos.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 117",
+        "title": "Pintados de um lado só",
         "description": "Imaginar um cubo pintado e contar os cubinhos sem ver todos.",
         "objectives": [
           {
@@ -6090,7 +6090,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Cubos",
+              "topic": "Cubos, blocos e vistas",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -6126,7 +6126,7 @@
       "key": "mo.arquiteto.cubos.intermediate.2",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 118",
+        "title": "Duas faces com tinta",
         "description": "Imaginar um cubo pintado e contar os cubinhos sem ver todos.",
         "objectives": [
           {
@@ -6273,7 +6273,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Cubos",
+              "topic": "Cubos, blocos e vistas",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -6309,7 +6309,7 @@
       "key": "mo.arquiteto.cubos.intermediate.3",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 119",
+        "title": "Pintados por três lados",
         "description": "Imaginar um cubo pintado e contar os cubinhos sem ver todos.",
         "objectives": [
           {
@@ -6452,7 +6452,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Cubos",
+              "topic": "Cubos, blocos e vistas",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"

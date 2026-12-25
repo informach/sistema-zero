@@ -21,8 +21,8 @@
       "key": "mo.realizador.analitica3d.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 176",
-        "description": "Resolver, conferir e explicar uma relação de analitica3d.",
+        "title": "Um ponto em três direções",
+        "description": "Geometria com coordenadas no espaço: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -148,7 +148,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Analitica3d",
+              "topic": "Geometria com coordenadas no espaço",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -184,8 +184,8 @@
       "key": "mo.realizador.analitica3d.intermediate.2",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 177",
-        "description": "Resolver, conferir e explicar uma relação de analitica3d.",
+        "title": "Distância até o drone",
+        "description": "Geometria com coordenadas no espaço: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -318,7 +318,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Analitica3d",
+              "topic": "Geometria com coordenadas no espaço",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -354,8 +354,8 @@
       "key": "mo.realizador.analitica3d.intermediate.3",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 178",
-        "description": "Resolver, conferir e explicar uma relação de analitica3d.",
+        "title": "A formiga na caixa",
+        "description": "Geometria com coordenadas no espaço: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -488,7 +488,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Analitica3d",
+              "topic": "Geometria com coordenadas no espaço",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -524,8 +524,8 @@
       "key": "mo.realizador.analitica3d.intermediate.4",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 179",
-        "description": "Resolver, conferir e explicar uma relação de analitica3d.",
+        "title": "Um ponto na superfície da esfera",
+        "description": "Geometria com coordenadas no espaço: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -655,7 +655,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Analitica3d",
+              "topic": "Geometria com coordenadas no espaço",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -691,8 +691,8 @@
       "key": "mo.realizador.funcional.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 180",
-        "description": "Resolver, conferir e explicar uma relação de funcional.",
+        "title": "Se f de um vale cinco",
+        "description": "Funções e equações funcionais: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -818,7 +818,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Funcional",
+              "topic": "Funções e equações funcionais",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -854,8 +854,8 @@
       "key": "mo.realizador.funcional.intermediate.2",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 181",
-        "description": "Resolver, conferir e explicar uma relação de funcional.",
+        "title": "Uma função dentro dela mesma",
+        "description": "Funções e equações funcionais: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -985,7 +985,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Funcional",
+              "topic": "Funções e equações funcionais",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -1021,8 +1021,8 @@
       "key": "mo.realizador.funcional.intermediate.3",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 182",
-        "description": "Resolver, conferir e explicar uma relação de funcional.",
+        "title": "Função com duas regras",
+        "description": "Funções e equações funcionais: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1156,7 +1156,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Funcional",
+              "topic": "Funções e equações funcionais",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -1192,8 +1192,8 @@
       "key": "mo.realizador.funcional.intermediate.4",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 183",
-        "description": "Resolver, conferir e explicar uma relação de funcional.",
+        "title": "Parábola que mudou de lugar",
+        "description": "Funções e equações funcionais: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1323,7 +1323,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Funcional",
+              "topic": "Funções e equações funcionais",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -1359,8 +1359,8 @@
       "key": "mo.realizador.repeticao-combinatoria.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 184",
-        "description": "Resolver, conferir e explicar uma relação de repeticao combinatoria.",
+        "title": "Seis plantões para três pessoas",
+        "description": "Combinações com repetição: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1490,7 +1490,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Repeticao combinatoria",
+              "topic": "Combinações com repetição",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -1526,8 +1526,8 @@
       "key": "mo.realizador.repeticao-combinatoria.intermediate.2",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 185",
-        "description": "Resolver, conferir e explicar uma relação de repeticao combinatoria.",
+        "title": "Vinte reais sem moedas",
+        "description": "Combinações com repetição: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1657,7 +1657,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Repeticao combinatoria",
+              "topic": "Combinações com repetição",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -1693,8 +1693,8 @@
       "key": "mo.realizador.repeticao-combinatoria.intermediate.3",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 186",
-        "description": "Resolver, conferir e explicar uma relação de repeticao combinatoria.",
+        "title": "Caminhão de doze toneladas",
+        "description": "Combinações com repetição: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1831,7 +1831,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Repeticao combinatoria",
+              "topic": "Combinações com repetição",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -1867,8 +1867,8 @@
       "key": "mo.realizador.repeticao-combinatoria.intermediate.4",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 187",
-        "description": "Resolver, conferir e explicar uma relação de repeticao combinatoria.",
+        "title": "Quatro tarefas, duas máquinas",
+        "description": "Combinações com repetição: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2001,7 +2001,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Repeticao combinatoria",
+              "topic": "Combinações com repetição",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -2037,8 +2037,8 @@
       "key": "mo.realizador.radicais.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 188",
-        "description": "Resolver, conferir e explicar uma relação de radicais.",
+        "title": "Raiz quadrada que não fecha",
+        "description": "Radicais: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2204,8 +2204,8 @@
       "key": "mo.realizador.radicais.intermediate.2",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 189",
-        "description": "Resolver, conferir e explicar uma relação de radicais.",
+        "title": "Aviso que dobra a cada hora",
+        "description": "Radicais: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2374,8 +2374,8 @@
       "key": "mo.realizador.radicais.intermediate.3",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 190",
-        "description": "Resolver, conferir e explicar uma relação de radicais.",
+        "title": "Quinhentos segundos de luz",
+        "description": "Radicais: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2541,8 +2541,8 @@
       "key": "mo.realizador.radicais.intermediate.4",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 191",
-        "description": "Resolver, conferir e explicar uma relação de radicais.",
+        "title": "Quatro pontos a mais no tremor",
+        "description": "Radicais: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",

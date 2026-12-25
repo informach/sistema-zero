@@ -127,7 +127,7 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 12,
-            "prerequisites": ["Missão anterior: simetria-1."],
+            "prerequisites": ["Ter feito o desafio anterior deste assunto."],
             "supports": [
               "Ler o enunciado em voz alta quando necessário.",
               "Usar papel, desenhos ou materiais de apoio para organizar o raciocínio."
@@ -496,7 +496,7 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 12,
-            "prerequisites": ["Missão anterior: simetria-1."],
+            "prerequisites": ["Ter feito o desafio anterior deste assunto."],
             "supports": [
               "Ler o enunciado em voz alta quando necessário.",
               "Usar papel, desenhos ou materiais de apoio para organizar o raciocínio."
@@ -1061,7 +1061,7 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 15,
-            "prerequisites": ["Missão anterior: simetria-2."],
+            "prerequisites": ["Ter feito o desafio anterior deste assunto."],
             "supports": [
               "Ler o enunciado em voz alta quando necessário.",
               "Usar papel, desenhos ou materiais de apoio para organizar o raciocínio."
@@ -1674,7 +1674,7 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 15,
-            "prerequisites": ["Missão anterior: simetria-2."],
+            "prerequisites": ["Ter feito o desafio anterior deste assunto."],
             "supports": [
               "Ler o enunciado em voz alta quando necessário.",
               "Usar papel, desenhos ou materiais de apoio para organizar o raciocínio."
@@ -2329,7 +2329,7 @@
       "key": "simetria-recuperacao-1",
       "contentVersion": 103,
       "content": {
-        "title": "Simetria e transformações: novo encontro 1",
+        "title": "O espelho passa pelo dois",
         "description": "Aplicar três estratégias em situações novas e observar o que já consegue resolver sem pistas.",
         "objectives": [
           {
@@ -2886,7 +2886,7 @@
       "key": "simetria-recuperacao-2",
       "contentVersion": 103,
       "content": {
-        "title": "Simetria e transformações: novo encontro 2",
+        "title": "Onde está o espelho?",
         "description": "Aplicar três estratégias em situações novas e observar o que já consegue resolver sem pistas.",
         "objectives": [
           {

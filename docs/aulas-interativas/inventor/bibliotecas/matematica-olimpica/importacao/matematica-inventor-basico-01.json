@@ -919,7 +919,7 @@
       "key": "fracoes-recuperacao-1",
       "contentVersion": 103,
       "content": {
-        "title": "Frações e referência: novo encontro 1",
+        "title": "Poesia no carrinho de livros",
         "description": "Aplicar três estratégias em situações novas e observar o que já consegue resolver sem pistas.",
         "objectives": [
           {
@@ -1440,7 +1440,7 @@
       "key": "fracoes-recuperacao-2",
       "contentVersion": 103,
       "content": {
-        "title": "Frações e referência: novo encontro 2",
+        "title": "Sementes examinadas pela equipe",
         "description": "Aplicar três estratégias em situações novas e observar o que já consegue resolver sem pistas.",
         "objectives": [
           {
@@ -1945,7 +1945,7 @@
       "key": "medidas-recuperacao-2",
       "contentVersion": 103,
       "content": {
-        "title": "Área e perímetro: novo encontro 2",
+        "title": "Canteiro de 84 metros quadrados",
         "description": "Aplicar três estratégias em situações novas e observar o que já consegue resolver sem pistas.",
         "objectives": [
           {
@@ -10644,7 +10644,7 @@
       "key": "mo.inventor.fracoes.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 01",
+        "title": "Três quintos contra dois terços",
         "description": "Resolver, conferir e explicar: comparar frações do mesmo inteiro.",
         "objectives": [
           {
@@ -10811,7 +10811,7 @@
       "key": "mo.inventor.fracoes.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 02",
+        "title": "Painel pintado em dois turnos",
         "description": "Resolver, conferir e explicar: somar frações com partes diferentes.",
         "objectives": [
           {
@@ -10977,7 +10977,7 @@
       "key": "mo.inventor.fracoes.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 03",
+        "title": "Dois cortes na mesma fita",
         "description": "Resolver, conferir e explicar: fração do que sobrou.",
         "objectives": [
           {
@@ -11147,7 +11147,7 @@
       "key": "mo.inventor.fracoes.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 04",
+        "title": "Da parte à fita inteira",
         "description": "Resolver, conferir e explicar: do pedaço para o inteiro.",
         "objectives": [
           {
@@ -11317,8 +11317,8 @@
       "key": "mo.inventor.porcentagem.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 05",
-        "description": "Resolver, conferir e explicar uma relação de porcentagem.",
+        "title": "Um pedaço de oitenta",
+        "description": "Porcentagem: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -11484,7 +11484,7 @@
       "key": "mo.inventor.porcentagem.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 06",
+        "title": "Quinze por cento de cabeça",
         "description": "Resolver, conferir e explicar: 15% por partes.",
         "objectives": [
           {
@@ -11658,7 +11658,7 @@
       "key": "mo.inventor.porcentagem.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 07",
+        "title": "O boné com desconto",
         "description": "Resolver, conferir e explicar: preço com desconto.",
         "objectives": [
           {
@@ -11828,7 +11828,7 @@
       "key": "mo.inventor.porcentagem.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 08",
+        "title": "Sementes que nasceram",
         "description": "Resolver, conferir e explicar: da fração para a porcentagem.",
         "objectives": [
           {
@@ -12002,7 +12002,7 @@
       "key": "mo.inventor.proporcao.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 09",
+        "title": "Quatro claras puxam cinco escuras",
         "description": "Resolver, conferir e explicar: razão.",
         "objectives": [
           {
@@ -12172,7 +12172,7 @@
       "key": "mo.inventor.proporcao.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 10",
+        "title": "Nove centímetros de estrada",
         "description": "Resolver, conferir e explicar: escala do mapa.",
         "objectives": [
           {
@@ -12346,7 +12346,7 @@
       "key": "mo.inventor.proporcao.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 11",
+        "title": "Seis torneiras no tanque",
         "description": "Resolver, conferir e explicar: proporção inversa.",
         "objectives": [
           {
@@ -12516,7 +12516,7 @@
       "key": "mo.inventor.proporcao.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 12",
+        "title": "Dois pintores a menos",
         "description": "Resolver, conferir e explicar: proporção inversa.",
         "objectives": [
           {
@@ -12686,8 +12686,8 @@
       "key": "mo.inventor.perimetro.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 13",
-        "description": "Resolver, conferir e explicar uma relação de perímetro.",
+        "title": "A volta do retângulo",
+        "description": "Perímetro: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -12856,7 +12856,7 @@
       "key": "mo.inventor.perimetro.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 14",
+        "title": "Uma sala sem um canto",
         "description": "Resolver, conferir e explicar: área de figura recortada.",
         "objectives": [
           {

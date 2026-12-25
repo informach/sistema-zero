@@ -357,8 +357,8 @@
       "key": "mo.inventor.fracoes.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 01",
-        "description": "Resolver, conferir e explicar uma relação de frações.",
+        "title": "Metade antes ou terço antes?",
+        "description": "Frações: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -523,7 +523,7 @@
       "key": "mo.inventor.fracoes.advanced.2",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 02",
+        "title": "Quanto cai para voltar?",
         "description": "Resolver, conferir e explicar: desfazer um aumento.",
         "objectives": [
           {
@@ -697,7 +697,7 @@
       "key": "mo.inventor.fracoes.advanced.3",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 03",
+        "title": "Um suco aguado demais",
         "description": "Resolver, conferir e explicar: mudar a mistura.",
         "objectives": [
           {
@@ -867,7 +867,7 @@
       "key": "mo.inventor.fracoes.advanced.4",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 04",
+        "title": "De 25% direto para 40%",
         "description": "Resolver, conferir e explicar: da parte para outra parte.",
         "objectives": [
           {
@@ -1038,8 +1038,8 @@
       "key": "mo.inventor.porcentagem.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 05",
-        "description": "Resolver, conferir e explicar uma relação de porcentagem.",
+        "title": "Sobe 20%, desce 20%",
+        "description": "Porcentagem: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1208,8 +1208,8 @@
       "key": "mo.inventor.proporcao.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 06",
-        "description": "Resolver, conferir e explicar uma relação de proporção.",
+        "title": "Dedé e a área dobrada",
+        "description": "Proporção: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1363,8 +1363,8 @@
       "key": "mo.inventor.perimetro.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 07",
-        "description": "Resolver, conferir e explicar uma relação de perímetro.",
+        "title": "Oito quadradinhos enfileirados",
+        "description": "Perímetro: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1533,7 +1533,7 @@
       "key": "mo.inventor.perimetro.advanced.2",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 08",
+        "title": "Quantos antigos cabem no novo?",
         "description": "Resolver, conferir e explicar: ampliar e contar quantos cabem.",
         "objectives": [
           {
@@ -1707,7 +1707,7 @@
       "key": "mo.inventor.perimetro.advanced.3",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 09",
+        "title": "Quatro viram dez, e seis?",
         "description": "Resolver, conferir e explicar: ampliar uma figura.",
         "objectives": [
           {
@@ -1881,7 +1881,7 @@
       "key": "mo.inventor.perimetro.advanced.4",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 10",
+        "title": "Metade a mais em cada lado",
         "description": "Resolver, conferir e explicar: porcentagem de aumento da área.",
         "objectives": [
           {
@@ -2055,8 +2055,8 @@
       "key": "mo.inventor.area.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 11",
-        "description": "Resolver, conferir e explicar uma relação de área.",
+        "title": "Um triângulo de base oito",
+        "description": "Área: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2225,8 +2225,8 @@
       "key": "mo.inventor.cubos.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 12",
-        "description": "Resolver, conferir e explicar uma relação de cubos.",
+        "title": "Poucos cubos, a mesma vista",
+        "description": "Cubos, blocos e vistas: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2359,7 +2359,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Cubos",
+              "topic": "Cubos, blocos e vistas",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -2395,8 +2395,8 @@
       "key": "mo.inventor.divisibilidade.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 13",
-        "description": "Resolver, conferir e explicar uma relação de divisibilidade.",
+        "title": "Três seguidos na tabuada do três",
+        "description": "Divisibilidade: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2550,8 +2550,8 @@
       "key": "mo.inventor.mdc.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 14",
-        "description": "Resolver, conferir e explicar uma relação de máximo divisor comum.",
+        "title": "Duas tiras, pedaços iguais",
+        "description": "Divisores e múltiplos em comum: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2720,7 +2720,7 @@
       "key": "mo.inventor.mdc.advanced.2",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 15",
+        "title": "Quadrados que gastam a folha toda",
         "description": "Resolver, conferir e explicar: maior quadrado que cabe.",
         "objectives": [
           {
@@ -2894,7 +2894,7 @@
       "key": "mo.inventor.mdc.advanced.3",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 16",
+        "title": "Sacolas iguais de uva e coco",
         "description": "Resolver, conferir e explicar: repartir sem sobra.",
         "objectives": [
           {
@@ -3068,7 +3068,7 @@
       "key": "mo.inventor.mdc.advanced.4",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 17",
+        "title": "Três fitas sem desperdício",
         "description": "Resolver, conferir e explicar: cortar três fitas.",
         "objectives": [
           {
@@ -3242,8 +3242,8 @@
       "key": "mo.inventor.paridade.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 18",
-        "description": "Resolver, conferir e explicar uma relação de paridade.",
+        "title": "O dominó cobre o tabuleiro todo?",
+        "description": "Pares e ímpares: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3373,7 +3373,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Paridade",
+              "topic": "Pares e ímpares",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -3409,7 +3409,7 @@
       "key": "mo.inventor.gavetas.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 19",
+        "title": "Quantas meias pretas na gaveta?",
         "description": "Resolver, conferir e explicar: quantas pretas havia.",
         "objectives": [
           {
@@ -3547,7 +3547,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Gavetas",
+              "topic": "Garantir no pior caso",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -3583,7 +3583,7 @@
       "key": "mo.inventor.gavetas.advanced.2",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 20",
+        "title": "Cinco chaves, cinco cadeados",
         "description": "Resolver, conferir e explicar: testes no maior azar.",
         "objectives": [
           {
@@ -3721,7 +3721,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Gavetas",
+              "topic": "Garantir no pior caso",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -3757,7 +3757,7 @@
       "key": "mo.inventor.gavetas.advanced.3",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 21",
+        "title": "Sete números e um resto repetido",
         "description": "Resolver, conferir e explicar: restos como caixas.",
         "objectives": [
           {
@@ -3895,7 +3895,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Gavetas",
+              "topic": "Garantir no pior caso",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -3931,7 +3931,7 @@
       "key": "mo.inventor.gavetas.advanced.4",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 22",
+        "title": "Duas de uva, uma de limão",
         "description": "Resolver, conferir e explicar: garantia com dois pedidos.",
         "objectives": [
           {
@@ -4069,7 +4069,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Gavetas",
+              "topic": "Garantir no pior caso",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -4105,8 +4105,8 @@
       "key": "mo.inventor.equacao.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 23",
-        "description": "Resolver, conferir e explicar uma relação de equação.",
+        "title": "Da área até o lado",
+        "description": "Equações: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4239,7 +4239,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Equação",
+              "topic": "Equações",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -4275,7 +4275,7 @@
       "key": "mo.inventor.equacao.advanced.2",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 24",
+        "title": "Quadrado de lado quebrado",
         "description": "Resolver, conferir e explicar: raiz que não é exata.",
         "objectives": [
           {
@@ -4413,7 +4413,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Equação",
+              "topic": "Equações",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -4449,7 +4449,7 @@
       "key": "mo.inventor.equacao.advanced.3",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 25",
+        "title": "Quadrados perfeitos até cem",
         "description": "Resolver, conferir e explicar: quadrados perfeitos.",
         "objectives": [
           {
@@ -4587,7 +4587,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Equação",
+              "topic": "Equações",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -4623,7 +4623,7 @@
       "key": "mo.inventor.equacao.advanced.4",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 26",
+        "title": "De 40 até um quadrado perfeito",
         "description": "Resolver, conferir e explicar: chegar a um quadrado perfeito.",
         "objectives": [
           {
@@ -4761,7 +4761,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Equação",
+              "topic": "Equações",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -4797,8 +4797,8 @@
       "key": "mo.inventor.potencias.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 27",
-        "description": "Resolver, conferir e explicar uma relação de potências.",
+        "title": "Dois quadrados viram um",
+        "description": "Potências e raízes: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4931,7 +4931,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Potências",
+              "topic": "Potências e raízes",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -4967,8 +4967,8 @@
       "key": "mo.inventor.potencias.advanced.2",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 28",
-        "description": "Resolver, conferir e explicar uma relação de potências.",
+        "title": "Juntar quadrados, formar outro",
+        "description": "Potências e raízes: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5101,7 +5101,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Potências",
+              "topic": "Potências e raízes",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -5137,8 +5137,8 @@
       "key": "mo.inventor.potencias.advanced.3",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 29",
-        "description": "Resolver, conferir e explicar uma relação de potências.",
+        "title": "Quadrado pequeno mais quadrado grande",
+        "description": "Potências e raízes: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5271,7 +5271,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Potências",
+              "topic": "Potências e raízes",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -5307,8 +5307,8 @@
       "key": "mo.inventor.potencias.advanced.4",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 30",
-        "description": "Resolver, conferir e explicar uma relação de potências.",
+        "title": "Dá para montar lado seis?",
+        "description": "Potências e raízes: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5426,7 +5426,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Potências",
+              "topic": "Potências e raízes",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -5462,8 +5462,8 @@
       "key": "mo.inventor.angulos.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 31",
-        "description": "Resolver, conferir e explicar uma relação de ângulos.",
+        "title": "O ângulo do lado de fora",
+        "description": "Ângulos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5636,7 +5636,7 @@
       "key": "mo.inventor.circulo.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 32",
+        "title": "Cubos que a vista não conta",
         "description": "Resolver, conferir e explicar: o máximo de cubos com as mesmas vistas.",
         "objectives": [
           {
@@ -5770,7 +5770,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Círculo",
+              "topic": "Círculo e circunferência",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -5806,8 +5806,8 @@
       "key": "mo.inventor.coordenadas.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 33",
-        "description": "Resolver, conferir e explicar uma relação de coordenadas.",
+        "title": "Parada no meio do caminho",
+        "description": "Coordenadas: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5973,8 +5973,8 @@
       "key": "mo.inventor.contagem.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 34",
-        "description": "Resolver, conferir e explicar uma relação de contagem.",
+        "title": "AB e BA contam separado",
+        "description": "Contagem: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",

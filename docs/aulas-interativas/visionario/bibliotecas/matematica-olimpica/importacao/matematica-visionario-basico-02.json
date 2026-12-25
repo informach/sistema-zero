@@ -21,8 +21,8 @@
       "key": "mo.visionario.potencias.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 15",
-        "description": "Resolver, conferir e explicar um problema de potências e raízes.",
+        "title": "Metade do remédio vai embora",
+        "description": "Potências e raízes: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -155,7 +155,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Potencias",
+              "topic": "Potências e raízes",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -191,8 +191,8 @@
       "key": "mo.visionario.potencias.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 16",
-        "description": "Resolver, conferir e explicar um problema de potências e raízes.",
+        "title": "Quantos algarismos nesse gigante?",
+        "description": "Potências e raízes: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -321,7 +321,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Potencias",
+              "topic": "Potências e raízes",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -357,8 +357,8 @@
       "key": "mo.visionario.angulos.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 17",
-        "description": "Resolver, conferir e explicar uma relação de angulos.",
+        "title": "33° e 57° pedem um terceiro",
+        "description": "Ângulos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -530,7 +530,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Angulos",
+              "topic": "Ângulos",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -566,8 +566,8 @@
       "key": "mo.visionario.angulos.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 18",
-        "description": "Resolver, conferir e explicar um problema de ângulos.",
+        "title": "Ângulos que crescem vinte graus",
+        "description": "Ângulos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -693,7 +693,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Angulos",
+              "topic": "Ângulos",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -729,8 +729,8 @@
       "key": "mo.visionario.angulos.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 19",
-        "description": "Resolver, conferir e explicar um problema de ângulos.",
+        "title": "Um ângulo agudo, dobro do outro",
+        "description": "Ângulos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -859,7 +859,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Angulos",
+              "topic": "Ângulos",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -895,8 +895,8 @@
       "key": "mo.visionario.angulos.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 20",
-        "description": "Resolver, conferir e explicar um problema de ângulos.",
+        "title": "Quatro vezes maior, na mesma reta",
+        "description": "Ângulos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1022,7 +1022,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Angulos",
+              "topic": "Ângulos",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -1058,8 +1058,8 @@
       "key": "mo.visionario.pitagoras.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 21",
-        "description": "Resolver, conferir e explicar uma relação de pitagoras.",
+        "title": "9 e 12 em ângulo reto",
+        "description": "Teorema de Pitágoras: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1199,7 +1199,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Pitagoras",
+              "topic": "Teorema de Pitágoras",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -1235,8 +1235,8 @@
       "key": "mo.visionario.pitagoras.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 22",
-        "description": "Resolver, conferir e explicar um problema de teorema de Pitágoras.",
+        "title": "O cateto que falta",
+        "description": "Teorema de Pitágoras: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1369,7 +1369,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Pitagoras",
+              "topic": "Teorema de Pitágoras",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -1405,8 +1405,8 @@
       "key": "mo.visionario.pitagoras.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 23",
-        "description": "Resolver, conferir e explicar um problema de teorema de Pitágoras.",
+        "title": "Escada quase em pé no muro",
+        "description": "Teorema de Pitágoras: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1535,7 +1535,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Pitagoras",
+              "topic": "Teorema de Pitágoras",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -1571,8 +1571,8 @@
       "key": "mo.visionario.pitagoras.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 24",
-        "description": "Resolver, conferir e explicar um problema de teorema de Pitágoras.",
+        "title": "A diagonal da tela",
+        "description": "Teorema de Pitágoras: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1701,7 +1701,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Pitagoras",
+              "topic": "Teorema de Pitágoras",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -1737,8 +1737,8 @@
       "key": "mo.visionario.circulo.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 25",
-        "description": "Resolver, conferir e explicar uma relação de circulo.",
+        "title": "Um círculo medido em π",
+        "description": "Círculo e circunferência: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1908,7 +1908,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Circulo",
+              "topic": "Círculo e circunferência",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -1944,8 +1944,8 @@
       "key": "mo.visionario.circulo.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 26",
-        "description": "Resolver, conferir e explicar um problema de círculo.",
+        "title": "O contorno da roda",
+        "description": "Círculo e circunferência: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2074,7 +2074,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Circulo",
+              "topic": "Círculo e circunferência",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -2110,8 +2110,8 @@
       "key": "mo.visionario.circulo.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 27",
-        "description": "Resolver, conferir e explicar um problema de círculo.",
+        "title": "Quantas pequenas valem a grande?",
+        "description": "Círculo e circunferência: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2240,7 +2240,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Circulo",
+              "topic": "Círculo e circunferência",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -2276,8 +2276,8 @@
       "key": "mo.visionario.circulo.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 28",
-        "description": "Resolver, conferir e explicar um problema de círculo.",
+        "title": "Da área para o contorno",
+        "description": "Círculo e circunferência: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2406,7 +2406,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Circulo",
+              "topic": "Círculo e circunferência",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -2442,8 +2442,8 @@
       "key": "mo.visionario.semelhanca.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 29",
-        "description": "Resolver, conferir e explicar uma relação de semelhanca.",
+        "title": "Um lado ampliado três vezes",
+        "description": "Semelhança: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2579,7 +2579,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Semelhanca",
+              "topic": "Semelhança",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -2615,8 +2615,8 @@
       "key": "mo.visionario.semelhanca.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 30",
-        "description": "Resolver, conferir e explicar um problema de razão e escala.",
+        "title": "Triplicou por fora, e por dentro?",
+        "description": "Semelhança: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2745,7 +2745,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Semelhanca",
+              "topic": "Semelhança",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -2781,8 +2781,8 @@
       "key": "mo.visionario.semelhanca.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 31",
-        "description": "Resolver, conferir e explicar um problema de razão e escala.",
+        "title": "Da maquete à parede real",
+        "description": "Semelhança: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2911,7 +2911,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Semelhanca",
+              "topic": "Semelhança",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -2947,8 +2947,8 @@
       "key": "mo.visionario.semelhanca.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 32",
-        "description": "Resolver, conferir e explicar um problema de razão e escala.",
+        "title": "Caixinha de 2 cm³ na maquete",
+        "description": "Semelhança: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3077,7 +3077,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Semelhanca",
+              "topic": "Semelhança",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -3113,8 +3113,8 @@
       "key": "mo.visionario.funcao.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 33",
-        "description": "Resolver, conferir e explicar um problema de funções.",
+        "title": "Primeiro g, depois f",
+        "description": "Funções: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3247,7 +3247,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Funcao",
+              "topic": "Funções",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -3283,8 +3283,8 @@
       "key": "mo.visionario.funcao.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 34",
-        "description": "Resolver, conferir e explicar um problema de domínio de funções.",
+        "title": "Um x barrado na entrada",
+        "description": "Funções: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3417,7 +3417,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Funcao",
+              "topic": "Funções",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -3453,8 +3453,8 @@
       "key": "mo.visionario.funcao.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 35",
-        "description": "Resolver, conferir e explicar um problema de função quadrática.",
+        "title": "Nunca abaixo de quanto?",
+        "description": "Funções: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3587,7 +3587,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Funcao",
+              "topic": "Funções",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -3623,8 +3623,8 @@
       "key": "mo.visionario.funcao.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 36",
-        "description": "Resolver, conferir e explicar um problema de funções.",
+        "title": "Que x leva a 13?",
+        "description": "Funções: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3753,7 +3753,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Funcao",
+              "topic": "Funções",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -3789,8 +3789,8 @@
       "key": "mo.visionario.polinomio.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 37",
-        "description": "Resolver, conferir e explicar uma relação de polinomio.",
+        "title": "Ponha 1 no lugar do x",
+        "description": "Polinômios: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3919,7 +3919,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Polinomio",
+              "topic": "Polinômios",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -3955,8 +3955,8 @@
       "key": "mo.visionario.polinomio.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 38",
-        "description": "Resolver, conferir e explicar uma relação de polinomio.",
+        "title": "Um −2 entra no polinômio",
+        "description": "Polinômios: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4089,7 +4089,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Polinomio",
+              "topic": "Polinômios",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -4125,8 +4125,8 @@
       "key": "mo.visionario.polinomio.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 39",
-        "description": "Resolver, conferir e explicar uma relação de polinomio.",
+        "title": "Troque x por quatro",
+        "description": "Polinômios: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4259,7 +4259,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Polinomio",
+              "topic": "Polinômios",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -4295,8 +4295,8 @@
       "key": "mo.visionario.polinomio.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 40",
-        "description": "Resolver, conferir e explicar um problema de polinômios.",
+        "title": "O k que zera P(2)",
+        "description": "Polinômios: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4422,7 +4422,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Polinomio",
+              "topic": "Polinômios",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -4458,8 +4458,8 @@
       "key": "mo.visionario.recorrencia.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 41",
-        "description": "Resolver, conferir e explicar uma relação de recorrencia.",
+        "title": "Saltos de três até o décimo",
+        "description": "Recorrências: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4584,7 +4584,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Recorrencia",
+              "topic": "Recorrências",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -4620,8 +4620,8 @@
       "key": "mo.visionario.recorrencia.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 42",
-        "description": "Resolver, conferir e explicar um problema de sequências.",
+        "title": "Vinte, dezessete, catorze e daí?",
+        "description": "Recorrências: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4750,7 +4750,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Recorrencia",
+              "topic": "Recorrências",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -4786,8 +4786,8 @@
       "key": "mo.visionario.recorrencia.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 43",
-        "description": "Resolver, conferir e explicar um problema de sequências.",
+        "title": "Quinto e nono revelam o primeiro",
+        "description": "Recorrências: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4916,7 +4916,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Recorrencia",
+              "topic": "Recorrências",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -4952,8 +4952,8 @@
       "key": "mo.visionario.recorrencia.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 44",
-        "description": "Resolver, conferir e explicar um problema de sequências.",
+        "title": "Somar dez termos de uma vez",
+        "description": "Recorrências: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5082,7 +5082,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Recorrencia",
+              "topic": "Recorrências",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -5118,8 +5118,8 @@
       "key": "mo.visionario.inducao.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 45",
-        "description": "Resolver, conferir e explicar uma relação de inducao.",
+        "title": "Ímpares que montam quadrados",
+        "description": "Indução: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5260,7 +5260,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Inducao",
+              "topic": "Indução",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -5296,8 +5296,8 @@
       "key": "mo.visionario.inducao.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 46",
-        "description": "Resolver, conferir e explicar um problema de somas de sequências.",
+        "title": "Só ímpares, até o dezenove",
+        "description": "Indução: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5426,7 +5426,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Inducao",
+              "topic": "Indução",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -5462,8 +5462,8 @@
       "key": "mo.visionario.inducao.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 47",
-        "description": "Resolver, conferir e explicar um problema de somas de sequências.",
+        "title": "Só pares, até o dezesseis",
+        "description": "Indução: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5592,7 +5592,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Inducao",
+              "topic": "Indução",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -5628,8 +5628,8 @@
       "key": "mo.visionario.inducao.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 48",
-        "description": "Resolver, conferir e explicar um problema de somas de sequências.",
+        "title": "Ímpares que já começam grandes",
+        "description": "Indução: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5758,7 +5758,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Inducao",
+              "topic": "Indução",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -5794,8 +5794,8 @@
       "key": "mo.visionario.combinatoria.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 49",
-        "description": "Resolver, conferir e explicar uma relação de combinatoria.",
+        "title": "Duplas entre cinco pessoas",
+        "description": "Combinatória: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5928,7 +5928,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Combinatoria",
+              "topic": "Combinatória",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"

@@ -12227,8 +12227,8 @@
       "key": "mo.visionario.divisibilidade.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 01",
-        "description": "Resolver, conferir e explicar uma relação de divisibilidade.",
+        "title": "O resto depois do triplo",
+        "description": "Divisibilidade: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -12393,8 +12393,8 @@
       "key": "mo.visionario.gavetas.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 02",
-        "description": "Resolver, conferir e explicar uma relação de gavetas.",
+        "title": "Quatro peças na mesma caixa",
+        "description": "Garantir no pior caso: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -12523,7 +12523,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Gavetas",
+              "topic": "Garantir no pior caso",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"

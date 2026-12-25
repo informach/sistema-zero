@@ -21,7 +21,7 @@
       "key": "mo.arquiteto.combinatoria.intermediate.4",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 50",
+        "title": "Júlio já está na equipe",
         "description": "Contar grupos e caminhos em que a ordem não faz diferença.",
         "objectives": [
           {
@@ -162,7 +162,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Combinatoria",
+              "topic": "Combinatória",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -198,7 +198,7 @@
       "key": "mo.arquiteto.probabilidade.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 51",
+        "title": "A ficha volta ao saco",
         "description": "Calcular a chance de dois acontecimentos, com e sem devolver.",
         "objectives": [
           {
@@ -377,7 +377,7 @@
       "key": "mo.arquiteto.probabilidade.intermediate.2",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 52",
+        "title": "A ficha não volta",
         "description": "Calcular a chance de dois acontecimentos, com e sem devolver.",
         "objectives": [
           {
@@ -560,7 +560,7 @@
       "key": "mo.arquiteto.probabilidade.intermediate.3",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 53",
+        "title": "Pelo menos um seis",
         "description": "Calcular a chance de dois acontecimentos, com e sem devolver.",
         "objectives": [
           {
@@ -747,7 +747,7 @@
       "key": "mo.arquiteto.probabilidade.intermediate.4",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 54",
+        "title": "Duas fichas, duas cores",
         "description": "Calcular a chance de dois acontecimentos, com e sem devolver.",
         "objectives": [
           {
@@ -930,8 +930,8 @@
       "key": "mo.arquiteto.invariante.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 55",
-        "description": "Resolver, conferir e explicar uma relação de invariante.",
+        "title": "Saindo do 5, chega ao 12?",
+        "description": "O que nunca muda: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1050,7 +1050,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Invariante",
+              "topic": "O que nunca muda",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -1086,8 +1086,8 @@
       "key": "mo.arquiteto.logica.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 56",
-        "description": "Resolver, conferir e explicar uma relação de logica.",
+        "title": "Listrado, logo triângulo?",
+        "description": "Lógica: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1205,7 +1205,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Logica",
+              "topic": "Lógica",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -1241,7 +1241,7 @@
       "key": "mo.arquiteto.dados.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 57",
+        "title": "Um dado que prefere o seis",
         "description": "Calcular a chance de dois acontecimentos, com e sem devolver.",
         "objectives": [
           {
@@ -1388,7 +1388,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Dados",
+              "topic": "Tabelas e gráficos",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -1424,7 +1424,7 @@
       "key": "mo.arquiteto.dados.intermediate.2",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 58",
+        "title": "Três moedas, duas caras",
         "description": "Calcular a chance de dois acontecimentos, com e sem devolver.",
         "objectives": [
           {
@@ -1571,7 +1571,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Dados",
+              "topic": "Tabelas e gráficos",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -1607,7 +1607,7 @@
       "key": "mo.arquiteto.dados.intermediate.3",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 59",
+        "title": "Quando a primeira não interfere",
         "description": "Calcular a chance de dois acontecimentos, com e sem devolver.",
         "objectives": [
           {
@@ -1756,7 +1756,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Dados",
+              "topic": "Tabelas e gráficos",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -1792,7 +1792,7 @@
       "key": "mo.arquiteto.dados.intermediate.4",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 60",
+        "title": "Duzentos giros da roleta",
         "description": "Calcular a chance de dois acontecimentos, com e sem devolver.",
         "objectives": [
           {
@@ -1939,7 +1939,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Dados",
+              "topic": "Tabelas e gráficos",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -1975,7 +1975,7 @@
       "key": "mo.arquiteto.espacial.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 61",
+        "title": "Por dentro da barraca",
         "description": "Achar o volume de prismas, cilindros e pirâmides, e passar para litros.",
         "objectives": [
           {
@@ -2128,7 +2128,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Espacial",
+              "topic": "Figuras espaciais",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -2164,7 +2164,7 @@
       "key": "mo.arquiteto.espacial.intermediate.2",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 62",
+        "title": "Quanto cabe nessa lata?",
         "description": "Achar o volume de prismas, cilindros e pirâmides, e passar para litros.",
         "objectives": [
           {
@@ -2317,7 +2317,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Espacial",
+              "topic": "Figuras espaciais",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -2353,7 +2353,7 @@
       "key": "mo.arquiteto.espacial.intermediate.3",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 63",
+        "title": "Caixa-d’água cheia até a boca",
         "description": "Achar o volume de prismas, cilindros e pirâmides, e passar para litros.",
         "objectives": [
           {
@@ -2506,7 +2506,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Espacial",
+              "topic": "Figuras espaciais",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -2542,7 +2542,7 @@
       "key": "mo.arquiteto.espacial.intermediate.4",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 64",
+        "title": "Pirâmide com a base do prisma",
         "description": "Achar o volume de prismas, cilindros e pirâmides, e passar para litros.",
         "objectives": [
           {
@@ -2691,7 +2691,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Espacial",
+              "topic": "Figuras espaciais",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -2727,8 +2727,8 @@
       "key": "mo.arquiteto.sistemas.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 65",
-        "description": "Resolver, conferir e explicar uma relação de sistemas.",
+        "title": "Duas compras de ingresso",
+        "description": "Sistemas de equações: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2865,7 +2865,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Sistemas",
+              "topic": "Sistemas de equações",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -2901,7 +2901,7 @@
       "key": "mo.arquiteto.sistemas.intermediate.2",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 66",
+        "title": "Oito peças por 19 reais",
         "description": "Escrever e resolver um sistema de duas equações.",
         "objectives": [
           {
@@ -3048,7 +3048,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Sistemas",
+              "topic": "Sistemas de equações",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -3084,7 +3084,7 @@
       "key": "mo.arquiteto.sistemas.intermediate.3",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 67",
+        "title": "Um sistema, quantas saídas?",
         "description": "Escrever e resolver um sistema de duas equações.",
         "objectives": [
           {
@@ -3233,7 +3233,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Sistemas",
+              "topic": "Sistemas de equações",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -3269,7 +3269,7 @@
       "key": "mo.arquiteto.sistemas.intermediate.4",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 68",
+        "title": "Barco contra a correnteza",
         "description": "Escrever e resolver um sistema de duas equações.",
         "objectives": [
           {
@@ -3412,7 +3412,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Sistemas",
+              "topic": "Sistemas de equações",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -3448,8 +3448,8 @@
       "key": "mo.arquiteto.algoritmos.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 69",
-        "description": "Resolver, conferir e explicar uma relação de algoritmos.",
+        "title": "Rodar a máquina ao contrário",
+        "description": "Passos e máquinas de calcular: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3590,7 +3590,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Algoritmos",
+              "topic": "Passos e máquinas de calcular",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -3626,7 +3626,7 @@
       "key": "mo.arquiteto.algoritmos.intermediate.2",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 70",
+        "title": "Quem foi triplicado?",
         "description": "Seguir uma regra passo a passo e voltar do resultado para o começo.",
         "objectives": [
           {
@@ -3773,7 +3773,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Algoritmos",
+              "topic": "Passos e máquinas de calcular",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -3809,7 +3809,7 @@
       "key": "mo.arquiteto.algoritmos.intermediate.3",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 71",
+        "title": "Somou cinco e saiu três",
         "description": "Seguir uma regra passo a passo e voltar do resultado para o começo.",
         "objectives": [
           {
@@ -3964,7 +3964,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Algoritmos",
+              "topic": "Passos e máquinas de calcular",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -4000,7 +4000,7 @@
       "key": "mo.arquiteto.algoritmos.intermediate.4",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 72",
+        "title": "Procura-se o 62 na sequência",
         "description": "Seguir uma regra passo a passo e voltar do resultado para o começo.",
         "objectives": [
           {
@@ -4147,7 +4147,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Algoritmos",
+              "topic": "Passos e máquinas de calcular",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -4183,7 +4183,7 @@
       "key": "mo.arquiteto.quadrados-magicos.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 73",
+        "title": "Vinte ímpares empilhados",
         "description": "Seguir uma regra passo a passo e voltar do resultado para o começo.",
         "objectives": [
           {
@@ -4334,7 +4334,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Quadrados magicos",
+              "topic": "Quadrados mágicos",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -4370,7 +4370,7 @@
       "key": "mo.arquiteto.poligonos.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 74",
+        "title": "Entre duas ruas paralelas",
         "description": "Achar ângulos com ruas paralelas, triângulos e círculos.",
         "objectives": [
           {
@@ -4513,7 +4513,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Poligonos",
+              "topic": "Polígonos",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -4549,7 +4549,7 @@
       "key": "mo.arquiteto.poligonos.intermediate.2",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 75",
+        "title": "Visto do centro e da borda",
         "description": "Achar ângulos com ruas paralelas, triângulos e círculos.",
         "objectives": [
           {
@@ -4692,7 +4692,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Poligonos",
+              "topic": "Polígonos",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -4728,7 +4728,7 @@
       "key": "mo.arquiteto.poligonos.intermediate.3",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 76",
+        "title": "Isósceles de ponta fina",
         "description": "Achar ângulos com ruas paralelas, triângulos e círculos.",
         "objectives": [
           {
@@ -4875,7 +4875,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Poligonos",
+              "topic": "Polígonos",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -4911,7 +4911,7 @@
       "key": "mo.arquiteto.poligonos.intermediate.4",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 77",
+        "title": "De borda a borda pelo centro",
         "description": "Achar ângulos com ruas paralelas, triângulos e círculos.",
         "objectives": [
           {
@@ -5054,7 +5054,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Poligonos",
+              "topic": "Polígonos",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -5090,7 +5090,7 @@
       "key": "mo.arquiteto.decimal.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 78",
+        "title": "Um segundo de luz",
         "description": "Ler números muito grandes e muito pequenos, dízimas, raízes e potências.",
         "objectives": [
           {
@@ -5255,7 +5255,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Decimal",
+              "topic": "Algarismos e ordens do número",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -5291,7 +5291,7 @@
       "key": "mo.arquiteto.decimal.intermediate.2",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 79",
+        "title": "Um 1 bem longe da vírgula",
         "description": "Ler números muito grandes e muito pequenos, dízimas, raízes e potências.",
         "objectives": [
           {
@@ -5456,7 +5456,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Decimal",
+              "topic": "Algarismos e ordens do número",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -5492,7 +5492,7 @@
       "key": "mo.arquiteto.decimal.intermediate.3",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 80",
+        "title": "Quatro sem fim",
         "description": "Ler números muito grandes e muito pequenos, dízimas, raízes e potências.",
         "objectives": [
           {
@@ -5657,7 +5657,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Decimal",
+              "topic": "Algarismos e ordens do número",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -5693,7 +5693,7 @@
       "key": "mo.arquiteto.decimal.intermediate.4",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 81",
+        "title": "Vinte e sete sem parar",
         "description": "Ler números muito grandes e muito pequenos, dízimas, raízes e potências.",
         "objectives": [
           {
@@ -5862,7 +5862,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Decimal",
+              "topic": "Algarismos e ordens do número",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -5898,7 +5898,7 @@
       "key": "mo.arquiteto.igualdade.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 82",
+        "title": "Sabendo o y, achar o x",
         "description": "Ligar a fórmula, os pontos e o gráfico de uma função.",
         "objectives": [
           {
@@ -6042,7 +6042,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Igualdade",
+              "topic": "Igualdades e balanças",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -6078,7 +6078,7 @@
       "key": "mo.arquiteto.igualdade.intermediate.2",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 83",
+        "title": "Dois pontos e a fórmula",
         "description": "Ligar a fórmula, os pontos e o gráfico de uma função.",
         "objectives": [
           {
@@ -6227,7 +6227,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Igualdade",
+              "topic": "Igualdades e balanças",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -6263,7 +6263,7 @@
       "key": "mo.arquiteto.igualdade.intermediate.3",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 84",
+        "title": "Chute para o alto",
         "description": "Ligar a fórmula, os pontos e o gráfico de uma função.",
         "objectives": [
           {
@@ -6410,7 +6410,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Igualdade",
+              "topic": "Igualdades e balanças",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"

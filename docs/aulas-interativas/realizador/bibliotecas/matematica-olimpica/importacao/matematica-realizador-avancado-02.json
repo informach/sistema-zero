@@ -21,8 +21,8 @@
       "key": "mo.realizador.operacoes.advanced.4",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 36",
-        "description": "Resolver, conferir e explicar uma relação de operacoes.",
+        "title": "Zeros no fim da conta gigante",
+        "description": "Operações: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -138,7 +138,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Operacoes",
+              "topic": "Operações",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -174,8 +174,8 @@
       "key": "mo.realizador.medidas-unidades.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 37",
-        "description": "Resolver, conferir e explicar uma relação de medidas unidades.",
+        "title": "Mais gente ou mais aperto?",
+        "description": "Medidas e unidades: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -291,7 +291,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Medidas unidades",
+              "topic": "Medidas e unidades",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -327,8 +327,8 @@
       "key": "mo.realizador.calendario.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 38",
-        "description": "Resolver, conferir e explicar uma relação de calendario.",
+        "title": "Um século de anos bissextos",
+        "description": "Calendário: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -444,7 +444,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Calendario",
+              "topic": "Calendário",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -480,8 +480,8 @@
       "key": "mo.realizador.extremos.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 39",
-        "description": "Resolver, conferir e explicar uma relação de extremos.",
+        "title": "Um exemplo já prova o menor?",
+        "description": "Maior e menor possível: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -597,7 +597,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Extremos",
+              "topic": "Maior e menor possível",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -633,8 +633,8 @@
       "key": "mo.realizador.area.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 40",
-        "description": "Resolver, conferir e explicar uma relação de area.",
+        "title": "Triângulo e retângulo de mesma base",
+        "description": "Área: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -750,7 +750,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Area",
+              "topic": "Área",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -786,8 +786,8 @@
       "key": "mo.realizador.gavetas.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 41",
-        "description": "Resolver, conferir e explicar uma relação de gavetas.",
+        "title": "Seis na mesma caixa, com certeza",
+        "description": "Garantir no pior caso: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -903,7 +903,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Gavetas",
+              "topic": "Garantir no pior caso",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -939,8 +939,8 @@
       "key": "mo.realizador.gavetas.advanced.2",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 42",
-        "description": "Resolver, conferir e explicar uma relação de gavetas.",
+        "title": "Entre cinco números, sempre um par",
+        "description": "Garantir no pior caso: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1056,7 +1056,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Gavetas",
+              "topic": "Garantir no pior caso",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -1092,8 +1092,8 @@
       "key": "mo.realizador.gavetas.advanced.3",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 43",
-        "description": "Resolver, conferir e explicar uma relação de gavetas.",
+        "title": "Dez na festa e um empate",
+        "description": "Garantir no pior caso: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1209,7 +1209,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Gavetas",
+              "topic": "Garantir no pior caso",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -1245,8 +1245,8 @@
       "key": "mo.realizador.gavetas.advanced.4",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 44",
-        "description": "Resolver, conferir e explicar uma relação de gavetas.",
+        "title": "Cinco pontos apertados no quadrado",
+        "description": "Garantir no pior caso: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1362,7 +1362,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Gavetas",
+              "topic": "Garantir no pior caso",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -1398,8 +1398,8 @@
       "key": "mo.realizador.fracoes.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 45",
-        "description": "Resolver, conferir e explicar uma relação de fracoes.",
+        "title": "Metade e terço em ordens trocadas",
+        "description": "Frações: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1515,7 +1515,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Fracoes",
+              "topic": "Frações",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -1551,8 +1551,8 @@
       "key": "mo.realizador.fracoes.advanced.2",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 46",
-        "description": "Resolver, conferir e explicar uma relação de fracoes.",
+        "title": "A melancia que secou ao sol",
+        "description": "Frações: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1668,7 +1668,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Fracoes",
+              "topic": "Frações",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -1704,8 +1704,8 @@
       "key": "mo.realizador.fracoes.advanced.3",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 47",
-        "description": "Resolver, conferir e explicar uma relação de fracoes.",
+        "title": "Subiu dez, subiu dez, quanto desce?",
+        "description": "Frações: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1821,7 +1821,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Fracoes",
+              "topic": "Frações",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -1857,8 +1857,8 @@
       "key": "mo.realizador.fracoes.advanced.4",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 48",
-        "description": "Resolver, conferir e explicar uma relação de fracoes.",
+        "title": "Dois bancos, os mesmos mil reais",
+        "description": "Frações: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1974,7 +1974,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Fracoes",
+              "topic": "Frações",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -2010,8 +2010,8 @@
       "key": "mo.realizador.porcentagem.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 49",
-        "description": "Resolver, conferir e explicar uma relação de porcentagem.",
+        "title": "Dois remédios, jovens e idosos",
+        "description": "Porcentagem: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2163,8 +2163,8 @@
       "key": "mo.realizador.proporcao.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 50",
-        "description": "Resolver, conferir e explicar uma relação de proporcao.",
+        "title": "Dobrou o lado, dobrou a área?",
+        "description": "Proporção: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2280,7 +2280,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Proporcao",
+              "topic": "Proporção",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -2316,8 +2316,8 @@
       "key": "mo.realizador.perimetro.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 51",
-        "description": "Resolver, conferir e explicar uma relação de perimetro.",
+        "title": "Menor volta para a mesma área",
+        "description": "Perímetro: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2433,7 +2433,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Perimetro",
+              "topic": "Perímetro",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -2469,8 +2469,8 @@
       "key": "mo.realizador.perimetro.advanced.2",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 52",
-        "description": "Resolver, conferir e explicar uma relação de perimetro.",
+        "title": "Um quadrado dentro do outro",
+        "description": "Perímetro: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2586,7 +2586,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Perimetro",
+              "topic": "Perímetro",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -2622,8 +2622,8 @@
       "key": "mo.realizador.perimetro.advanced.3",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 53",
-        "description": "Resolver, conferir e explicar uma relação de perimetro.",
+        "title": "A folha entre dois arcos",
+        "description": "Perímetro: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2739,7 +2739,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Perimetro",
+              "topic": "Perímetro",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -2775,8 +2775,8 @@
       "key": "mo.realizador.perimetro.advanced.4",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 54",
-        "description": "Resolver, conferir e explicar uma relação de perimetro.",
+        "title": "Um ponto e quatro triângulos",
+        "description": "Perímetro: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2892,7 +2892,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Perimetro",
+              "topic": "Perímetro",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -2928,8 +2928,8 @@
       "key": "mo.realizador.conjuntos.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 55",
-        "description": "Resolver, conferir e explicar uma relação de conjuntos.",
+        "title": "Nem A nem B",
+        "description": "Conjuntos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3081,8 +3081,8 @@
       "key": "mo.realizador.conjuntos.advanced.2",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 56",
-        "description": "Resolver, conferir e explicar uma relação de conjuntos.",
+        "title": "Jornal, rádio, TV ou nada",
+        "description": "Conjuntos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3234,8 +3234,8 @@
       "key": "mo.realizador.conjuntos.advanced.3",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 57",
-        "description": "Resolver, conferir e explicar uma relação de conjuntos.",
+        "title": "Até mil, por três ou cinco",
+        "description": "Conjuntos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3387,8 +3387,8 @@
       "key": "mo.realizador.conjuntos.advanced.4",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 58",
-        "description": "Resolver, conferir e explicar uma relação de conjuntos.",
+        "title": "Celular, carro, casa e emprego",
+        "description": "Conjuntos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3540,8 +3540,8 @@
       "key": "mo.realizador.trocas-posicionais.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 59",
-        "description": "Resolver, conferir e explicar uma relação de trocas posicionais.",
+        "title": "Só zeros e uns",
+        "description": "Contas com trocas: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3657,7 +3657,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Trocas posicionais",
+              "topic": "Contas com trocas",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -3693,8 +3693,8 @@
       "key": "mo.realizador.multiplicar-decompor.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 60",
-        "description": "Resolver, conferir e explicar uma relação de multiplicar decompor.",
+        "title": "Some um e vira quadrado",
+        "description": "Multiplicar em partes: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3810,7 +3810,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Multiplicar decompor",
+              "topic": "Multiplicar em partes",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -3846,8 +3846,8 @@
       "key": "mo.realizador.divisao-euclidiana.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 61",
-        "description": "Resolver, conferir e explicar uma relação de divisao euclidiana.",
+        "title": "Caixas de nove e de sete",
+        "description": "Divisão com resto: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3963,7 +3963,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Divisao euclidiana",
+              "topic": "Divisão com resto",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -3999,8 +3999,8 @@
       "key": "mo.realizador.poligonos.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 62",
-        "description": "Resolver, conferir e explicar uma relação de poligonos.",
+        "title": "Soma certa, ângulos iguais?",
+        "description": "Polígonos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4116,7 +4116,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Poligonos",
+              "topic": "Polígonos",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -4152,8 +4152,8 @@
       "key": "mo.realizador.divisibilidade.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 63",
-        "description": "Resolver, conferir e explicar uma relação de divisibilidade.",
+        "title": "Somar ou multiplicar três seguidos",
+        "description": "Divisibilidade: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4305,8 +4305,8 @@
       "key": "mo.realizador.mdc.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 64",
-        "description": "Resolver, conferir e explicar uma relação de mdc.",
+        "title": "Tiras iguais sem sobrar nada",
+        "description": "Divisores e múltiplos em comum: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4422,7 +4422,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Mdc",
+              "topic": "Divisores e múltiplos em comum",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -4458,8 +4458,8 @@
       "key": "mo.realizador.mdc.advanced.2",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 65",
-        "description": "Resolver, conferir e explicar uma relação de mdc.",
+        "title": "Engrenagens com uma marca cada",
+        "description": "Divisores e múltiplos em comum: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4575,7 +4575,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Mdc",
+              "topic": "Divisores e múltiplos em comum",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -4611,8 +4611,8 @@
       "key": "mo.realizador.mdc.advanced.3",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 66",
-        "description": "Resolver, conferir e explicar uma relação de mdc.",
+        "title": "Quadradinhos no caminho da diagonal",
+        "description": "Divisores e múltiplos em comum: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4728,7 +4728,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Mdc",
+              "topic": "Divisores e múltiplos em comum",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -4764,8 +4764,8 @@
       "key": "mo.realizador.mdc.advanced.4",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 67",
-        "description": "Resolver, conferir e explicar uma relação de mdc.",
+        "title": "Um milímetro que muda a área",
+        "description": "Divisores e múltiplos em comum: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4881,7 +4881,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Mdc",
+              "topic": "Divisores e múltiplos em comum",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -4917,8 +4917,8 @@
       "key": "mo.realizador.paridade.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 68",
-        "description": "Resolver, conferir e explicar uma relação de paridade.",
+        "title": "Cobrir o tabuleiro com dominós",
+        "description": "Pares e ímpares: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5034,7 +5034,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Paridade",
+              "topic": "Pares e ímpares",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -5070,8 +5070,8 @@
       "key": "mo.realizador.equacao.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 69",
-        "description": "Resolver, conferir e explicar uma relação de equacao.",
+        "title": "Falta alguém na solução?",
+        "description": "Equações: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5187,7 +5187,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Equacao",
+              "topic": "Equações",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -5223,8 +5223,8 @@
       "key": "mo.realizador.equacao.advanced.2",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 70",
-        "description": "Resolver, conferir e explicar uma relação de equacao.",
+        "title": "A solução que não serve",
+        "description": "Equações: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5340,7 +5340,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Equacao",
+              "topic": "Equações",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"

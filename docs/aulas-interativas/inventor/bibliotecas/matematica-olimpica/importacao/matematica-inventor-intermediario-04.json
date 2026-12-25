@@ -21,7 +21,7 @@
       "key": "mo.inventor.area.intermediate.4",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 20",
+        "title": "Um quadrado inclinado na malha",
         "description": "Resolver, conferir e explicar: área de figura inclinada.",
         "objectives": [
           {
@@ -195,7 +195,7 @@
       "key": "mo.inventor.cubos.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 21",
+        "title": "A face de baixo do dado",
         "description": "Resolver, conferir e explicar: faces opostas do dado.",
         "objectives": [
           {
@@ -333,7 +333,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Cubos",
+              "topic": "Cubos, blocos e vistas",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -369,7 +369,7 @@
       "key": "mo.inventor.cubos.intermediate.2",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 22",
+        "title": "Faces que ninguém vê",
         "description": "Resolver, conferir e explicar: dados empilhados.",
         "objectives": [
           {
@@ -507,7 +507,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Cubos",
+              "topic": "Cubos, blocos e vistas",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -543,7 +543,7 @@
       "key": "mo.inventor.cubos.intermediate.3",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 23",
+        "title": "Quinze arestas e uma base",
         "description": "Resolver, conferir e explicar: arestas de trás para a frente.",
         "objectives": [
           {
@@ -681,7 +681,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Cubos",
+              "topic": "Cubos, blocos e vistas",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -717,7 +717,7 @@
       "key": "mo.inventor.cubos.intermediate.4",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 24",
+        "title": "Uma caixa cheia de água",
         "description": "Resolver, conferir e explicar: volume e litros.",
         "objectives": [
           {
@@ -855,7 +855,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Cubos",
+              "topic": "Cubos, blocos e vistas",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -891,8 +891,8 @@
       "key": "mo.inventor.divisibilidade.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 25",
-        "description": "Resolver, conferir e explicar uma relação de divisibilidade.",
+        "title": "O resto depois do triplo",
+        "description": "Divisibilidade: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1065,7 +1065,7 @@
       "key": "mo.inventor.mdc.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 26",
+        "title": "A cidade mais gelada",
         "description": "Resolver, conferir e explicar: comparar números negativos.",
         "objectives": [
           {
@@ -1232,7 +1232,7 @@
       "key": "mo.inventor.mdc.intermediate.2",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 27",
+        "title": "Do frio da manhã à tarde",
         "description": "Resolver, conferir e explicar: somar com negativos.",
         "objectives": [
           {
@@ -1406,7 +1406,7 @@
       "key": "mo.inventor.mdc.intermediate.3",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 28",
+        "title": "Elevador abaixo do térreo",
         "description": "Resolver, conferir e explicar: subtrair com negativos.",
         "objectives": [
           {
@@ -1580,7 +1580,7 @@
       "key": "mo.inventor.mdc.intermediate.4",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 29",
+        "title": "Dois jogadores no negativo",
         "description": "Resolver, conferir e explicar: distância entre negativos.",
         "objectives": [
           {
@@ -1750,8 +1750,8 @@
       "key": "mo.inventor.paridade.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 30",
-        "description": "Resolver, conferir e explicar uma relação de paridade.",
+        "title": "Três ímpares podem somar par?",
+        "description": "Pares e ímpares: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1869,7 +1869,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Paridade",
+              "topic": "Pares e ímpares",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -1905,8 +1905,8 @@
       "key": "mo.inventor.gavetas.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 31",
-        "description": "Resolver, conferir e explicar uma relação de gavetas.",
+        "title": "Quatro peças na mesma caixa",
+        "description": "Garantir no pior caso: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2039,7 +2039,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Gavetas",
+              "topic": "Garantir no pior caso",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -2075,7 +2075,7 @@
       "key": "mo.inventor.gavetas.intermediate.2",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 32",
+        "title": "Dezesseis peças, quantas caixas?",
         "description": "Resolver, conferir e explicar: garantia de trás para a frente.",
         "objectives": [
           {
@@ -2209,7 +2209,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Gavetas",
+              "topic": "Garantir no pior caso",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -2245,7 +2245,7 @@
       "key": "mo.inventor.gavetas.intermediate.3",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 33",
+        "title": "Um lápis de cada cor",
         "description": "Resolver, conferir e explicar: garantir uma de cada.",
         "objectives": [
           {
@@ -2383,7 +2383,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Gavetas",
+              "topic": "Garantir no pior caso",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -2419,7 +2419,7 @@
       "key": "mo.inventor.gavetas.intermediate.4",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 34",
+        "title": "Três bolas iguais no escuro",
         "description": "Resolver, conferir e explicar: garantir quando uma cor tem poucas.",
         "objectives": [
           {
@@ -2557,7 +2557,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Gavetas",
+              "topic": "Garantir no pior caso",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -2593,7 +2593,7 @@
       "key": "mo.inventor.equacao.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 35",
+        "title": "Júlio perdendo pontos",
         "description": "Resolver, conferir e explicar: multiplicar um negativo.",
         "objectives": [
           {
@@ -2727,7 +2727,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Equação",
+              "topic": "Equações",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -2763,7 +2763,7 @@
       "key": "mo.inventor.equacao.intermediate.2",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 36",
+        "title": "Parênteses no fim da conta",
         "description": "Resolver, conferir e explicar: ordem das contas.",
         "objectives": [
           {
@@ -2897,7 +2897,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Equação",
+              "topic": "Equações",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -2933,8 +2933,8 @@
       "key": "mo.inventor.equacao.intermediate.3",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 37",
-        "description": "Resolver, conferir e explicar uma relação de equação.",
+        "title": "Somam nove, diferem três",
+        "description": "Equações: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3063,7 +3063,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Equação",
+              "topic": "Equações",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -3099,7 +3099,7 @@
       "key": "mo.inventor.equacao.intermediate.4",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 38",
+        "title": "Trocaram base e expoente",
         "description": "Resolver, conferir e explicar: potências numa expressão.",
         "objectives": [
           {
@@ -3237,7 +3237,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Equação",
+              "topic": "Equações",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -3273,7 +3273,7 @@
       "key": "mo.inventor.potencias.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 39",
+        "title": "Duas peças iguais no prato",
         "description": "Resolver, conferir e explicar: igualdade na balança.",
         "objectives": [
           {
@@ -3407,7 +3407,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Potências",
+              "topic": "Potências e raízes",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -3443,7 +3443,7 @@
       "key": "mo.inventor.potencias.intermediate.2",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 40",
+        "title": "Peças nos dois pratos",
         "description": "Resolver, conferir e explicar: incógnita dos dois lados.",
         "objectives": [
           {
@@ -3581,7 +3581,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Potências",
+              "topic": "Potências e raízes",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -3617,7 +3617,7 @@
       "key": "mo.inventor.potencias.intermediate.3",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 41",
+        "title": "Estrelas, luas e bolas",
         "description": "Resolver, conferir e explicar: trocas na balança.",
         "objectives": [
           {
@@ -3755,7 +3755,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Potências",
+              "topic": "Potências e raízes",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -3791,7 +3791,7 @@
       "key": "mo.inventor.potencias.intermediate.4",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 42",
+        "title": "Somou sete e deu três",
         "description": "Resolver, conferir e explicar: igualdade com negativo.",
         "objectives": [
           {
@@ -3925,7 +3925,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Potências",
+              "topic": "Potências e raízes",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -3961,7 +3961,7 @@
       "key": "mo.inventor.angulos.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 43",
+        "title": "Três varetas que se fecham",
         "description": "Resolver, conferir e explicar: quando três lados fecham um triângulo.",
         "objectives": [
           {
@@ -4128,7 +4128,7 @@
       "key": "mo.inventor.angulos.intermediate.2",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 44",
+        "title": "Até onde vai a terceira vareta?",
         "description": "Resolver, conferir e explicar: quando três lados fecham um triângulo.",
         "objectives": [
           {
@@ -4302,7 +4302,7 @@
       "key": "mo.inventor.angulos.intermediate.3",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 45",
+        "title": "Vinte graus a mais",
         "description": "Resolver, conferir e explicar: ângulos do triângulo em etapas.",
         "objectives": [
           {
@@ -4476,7 +4476,7 @@
       "key": "mo.inventor.angulos.intermediate.4",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 46",
+        "title": "Um é o dobro do outro",
         "description": "Resolver, conferir e explicar: ângulos entre paralelas.",
         "objectives": [
           {
@@ -4650,7 +4650,7 @@
       "key": "mo.inventor.circulo.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 47",
+        "title": "Pizza de oito fatias",
         "description": "Resolver, conferir e explicar: ângulo de um setor.",
         "objectives": [
           {
@@ -4788,7 +4788,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Círculo",
+              "topic": "Círculo e circunferência",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -4824,7 +4824,7 @@
       "key": "mo.inventor.circulo.intermediate.2",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 48",
+        "title": "Fatias de sessenta graus",
         "description": "Resolver, conferir e explicar: quantos setores completam o círculo.",
         "objectives": [
           {
@@ -4962,7 +4962,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Círculo",
+              "topic": "Círculo e circunferência",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -4998,7 +4998,7 @@
       "key": "mo.inventor.circulo.intermediate.3",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 49",
+        "title": "Quem vai de ônibus?",
         "description": "Resolver, conferir e explicar: gráfico de setores.",
         "objectives": [
           {
@@ -5136,7 +5136,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Círculo",
+              "topic": "Círculo e circunferência",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -5172,8 +5172,8 @@
       "key": "mo.inventor.circulo.intermediate.4",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 50",
-        "description": "Resolver, conferir e explicar uma relação de círculo.",
+        "title": "A área de uma fatia",
+        "description": "Círculo e circunferência: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5302,7 +5302,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Círculo",
+              "topic": "Círculo e circunferência",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -5338,7 +5338,7 @@
       "key": "mo.inventor.coordenadas.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 51",
+        "title": "Robô em linha reta",
         "description": "Resolver, conferir e explicar: distância na mesma linha.",
         "objectives": [
           {
@@ -5508,7 +5508,7 @@
       "key": "mo.inventor.coordenadas.intermediate.2",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 52",
+        "title": "Subindo sem virar",
         "description": "Resolver, conferir e explicar: distância na mesma coluna.",
         "objectives": [
           {
@@ -5678,7 +5678,7 @@
       "key": "mo.inventor.coordenadas.intermediate.3",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 53",
+        "title": "O robô volta ao começo",
         "description": "Resolver, conferir e explicar: volta de uma figura no plano.",
         "objectives": [
           {
@@ -5852,7 +5852,7 @@
       "key": "mo.inventor.coordenadas.intermediate.4",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 54",
+        "title": "Com parada antes do fim",
         "description": "Resolver, conferir e explicar: distância com parada.",
         "objectives": [
           {

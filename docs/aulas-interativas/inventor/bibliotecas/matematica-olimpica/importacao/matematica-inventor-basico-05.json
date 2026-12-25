@@ -21,7 +21,7 @@
       "key": "mo.inventor.espacial.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 120",
+        "title": "Litros de um aquário",
         "description": "Resolver, conferir e explicar: volume em litros.",
         "objectives": [
           {
@@ -191,7 +191,7 @@
       "key": "mo.inventor.espacial.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 121",
+        "title": "O cubo de aresta dobrada",
         "description": "Resolver, conferir e explicar: dobrar a aresta.",
         "objectives": [
           {
@@ -357,7 +357,7 @@
       "key": "mo.inventor.conjuntos.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 122",
+        "title": "Quem joga xadrez?",
         "description": "Resolver, conferir e explicar: dois grupos no diagrama.",
         "objectives": [
           {
@@ -527,7 +527,7 @@
       "key": "mo.inventor.conjuntos.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 123",
+        "title": "Bola, corda ou as duas",
         "description": "Resolver, conferir e explicar: dois grupos no diagrama.",
         "objectives": [
           {
@@ -697,7 +697,7 @@
       "key": "mo.inventor.conjuntos.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 124",
+        "title": "Sem gato e sem cachorro",
         "description": "Resolver, conferir e explicar: quem ficou fora dos grupos.",
         "objectives": [
           {
@@ -867,7 +867,7 @@
       "key": "mo.inventor.conjuntos.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 125",
+        "title": "Dois esportes, nem mais nem menos",
         "description": "Resolver, conferir e explicar: três grupos no diagrama.",
         "objectives": [
           {
@@ -1037,7 +1037,7 @@
       "key": "mo.inventor.operacoes.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 126",
+        "title": "A turma do futebol",
         "description": "Resolver, conferir e explicar: três grupos no diagrama.",
         "objectives": [
           {
@@ -1207,7 +1207,7 @@
       "key": "mo.inventor.operacoes.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 127",
+        "title": "Quantas só gostam de natação?",
         "description": "Resolver, conferir e explicar: três grupos no diagrama.",
         "objectives": [
           {
@@ -1373,7 +1373,7 @@
       "key": "mo.inventor.operacoes.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 128",
+        "title": "Pão doce não combina com limão",
         "description": "Resolver, conferir e explicar: contagem com restrição.",
         "objectives": [
           {
@@ -1543,7 +1543,7 @@
       "key": "mo.inventor.operacoes.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 129",
+        "title": "Dois algarismos diferentes",
         "description": "Resolver, conferir e explicar: contagem com restrição.",
         "objectives": [
           {
@@ -1709,7 +1709,7 @@
       "key": "mo.inventor.medidas-unidades.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 130",
+        "title": "Oito graus mais quente",
         "description": "Resolver, conferir e explicar: números negativos no termômetro.",
         "objectives": [
           {
@@ -1879,7 +1879,7 @@
       "key": "mo.inventor.medidas-unidades.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 131",
+        "title": "Elevador que desce e depois sobe",
         "description": "Resolver, conferir e explicar: números negativos nos andares.",
         "objectives": [
           {
@@ -2049,7 +2049,7 @@
       "key": "mo.inventor.medidas-unidades.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 132",
+        "title": "A marca laranja da reta",
         "description": "Resolver, conferir e explicar: fração na reta numérica.",
         "objectives": [
           {
@@ -2219,7 +2219,7 @@
       "key": "mo.inventor.medidas-unidades.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 133",
+        "title": "Copos de uma garrafa",
         "description": "Resolver, conferir e explicar: litros e mililitros.",
         "objectives": [
           {
@@ -2389,8 +2389,8 @@
       "key": "mo.inventor.calendario.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 134",
-        "description": "Resolver, conferir e explicar uma relação de calendário.",
+        "title": "Trinta dias depois da segunda",
+        "description": "Calendário: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2566,7 +2566,7 @@
       "key": "mo.inventor.calendario.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 135",
+        "title": "Viagem de junho a julho",
         "description": "Resolver, conferir e explicar: intervalo de dias.",
         "objectives": [
           {
@@ -2736,7 +2736,7 @@
       "key": "mo.inventor.calendario.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 136",
+        "title": "Vinte dias atrás",
         "description": "Resolver, conferir e explicar: dia da semana para trás.",
         "objectives": [
           {
@@ -2908,7 +2908,7 @@
       "key": "mo.inventor.calendario.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 137",
+        "title": "Terça-feira e mais sessenta dias",
         "description": "Resolver, conferir e explicar: dia da semana mais longe.",
         "objectives": [
           {
@@ -3085,7 +3085,7 @@
       "key": "mo.inventor.extremos.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 138",
+        "title": "Maior, mas tem de ser ímpar",
         "description": "Resolver, conferir e explicar: formar números com regra.",
         "objectives": [
           {
@@ -3219,7 +3219,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Extremos",
+              "topic": "Maior e menor possível",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -3255,7 +3255,7 @@
       "key": "mo.inventor.extremos.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 139",
+        "title": "Pequeno e par",
         "description": "Resolver, conferir e explicar: formar números com regra.",
         "objectives": [
           {
@@ -3389,7 +3389,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Extremos",
+              "topic": "Maior e menor possível",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -3425,7 +3425,7 @@
       "key": "mo.inventor.extremos.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 140",
+        "title": "Um número escrito com letras",
         "description": "Resolver, conferir e explicar: outro sistema de numeração.",
         "objectives": [
           {
@@ -3559,7 +3559,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Extremos",
+              "topic": "Maior e menor possível",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -3595,7 +3595,7 @@
       "key": "mo.inventor.extremos.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 141",
+        "title": "Três algarismos que somam dez",
         "description": "Resolver, conferir e explicar: formar números com regra.",
         "objectives": [
           {
@@ -3729,7 +3729,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Extremos",
+              "topic": "Maior e menor possível",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"

@@ -21,7 +21,7 @@
       "key": "mo.inventor.conjuntos.advanced.3",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 70",
+        "title": "Suco e leite em porcentagem",
         "description": "Resolver, conferir e explicar: dois grupos com porcentagem.",
         "objectives": [
           {
@@ -195,8 +195,8 @@
       "key": "mo.inventor.conjuntos.advanced.4",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 71",
-        "description": "Resolver, conferir e explicar uma relação de conjuntos.",
+        "title": "Música, teatro ou nenhum",
+        "description": "Conjuntos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -350,8 +350,8 @@
       "key": "mo.inventor.operacoes.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 72",
-        "description": "Resolver, conferir e explicar uma relação de operações.",
+        "title": "Esta divisão já terminou?",
+        "description": "Operações: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -517,8 +517,8 @@
       "key": "mo.inventor.operacoes.advanced.2",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 73",
-        "description": "Resolver, conferir e explicar uma relação de operações.",
+        "title": "O maior resto que cabe",
+        "description": "Operações: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -691,8 +691,8 @@
       "key": "mo.inventor.operacoes.advanced.3",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 74",
-        "description": "Resolver, conferir e explicar uma relação de operações.",
+        "title": "Oito grupos e três sobrando",
+        "description": "Operações: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -861,8 +861,8 @@
       "key": "mo.inventor.operacoes.advanced.4",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 75",
-        "description": "Resolver, conferir e explicar uma relação de operações.",
+        "title": "Resto quatro, jamais",
+        "description": "Operações: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1016,7 +1016,7 @@
       "key": "mo.inventor.medidas-unidades.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 76",
+        "title": "Blocos grandes, blocos pequenos",
         "description": "Resolver, conferir e explicar: a mesma medida com duas unidades.",
         "objectives": [
           {
@@ -1190,8 +1190,8 @@
       "key": "mo.inventor.calendario.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 77",
-        "description": "Resolver, conferir e explicar uma relação de calendário.",
+        "title": "Acampamento na virada do mês",
+        "description": "Calendário: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1364,7 +1364,7 @@
       "key": "mo.inventor.extremos.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 78",
+        "title": "Mesma volta, espaço maior",
         "description": "Resolver, conferir e explicar: maior área com o mesmo contorno.",
         "objectives": [
           {
@@ -1502,7 +1502,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Extremos",
+              "topic": "Maior e menor possível",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"

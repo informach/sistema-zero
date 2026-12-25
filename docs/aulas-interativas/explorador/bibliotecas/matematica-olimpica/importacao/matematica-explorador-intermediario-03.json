@@ -22,7 +22,7 @@
       "contentVersion": 1,
       "content": {
         "title": "Intermediário · Desafio 39",
-        "description": "Resolver, conferir e explicar uma relação de cubos.",
+        "description": "Cubos, blocos e vistas: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -264,7 +264,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "explorador",
-              "topic": "Cubos",
+              "topic": "Cubos, blocos e vistas",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -301,7 +301,7 @@
       "contentVersion": 1,
       "content": {
         "title": "Intermediário · Desafio 40",
-        "description": "Resolver, conferir e explicar uma relação de logica.",
+        "description": "Lógica: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -419,7 +419,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "explorador",
-              "topic": "Logica",
+              "topic": "Lógica",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -456,7 +456,7 @@
       "contentVersion": 1,
       "content": {
         "title": "Intermediário · Desafio 41",
-        "description": "Resolver, conferir e explicar uma relação de dados.",
+        "description": "Tabelas e gráficos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -572,7 +572,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "explorador",
-              "topic": "Dados",
+              "topic": "Tabelas e gráficos",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -609,7 +609,7 @@
       "contentVersion": 1,
       "content": {
         "title": "Intermediário · Desafio 42",
-        "description": "Resolver, conferir e explicar uma relação de dados.",
+        "description": "Tabelas e gráficos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -725,7 +725,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "explorador",
-              "topic": "Dados",
+              "topic": "Tabelas e gráficos",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -762,7 +762,7 @@
       "contentVersion": 1,
       "content": {
         "title": "Intermediário · Desafio 43",
-        "description": "Resolver, conferir e explicar uma relação de dados.",
+        "description": "Tabelas e gráficos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -878,7 +878,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "explorador",
-              "topic": "Dados",
+              "topic": "Tabelas e gráficos",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -915,7 +915,7 @@
       "contentVersion": 1,
       "content": {
         "title": "Intermediário · Desafio 44",
-        "description": "Resolver, conferir e explicar uma relação de dados.",
+        "description": "Tabelas e gráficos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1031,7 +1031,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "explorador",
-              "topic": "Dados",
+              "topic": "Tabelas e gráficos",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -1068,7 +1068,7 @@
       "contentVersion": 1,
       "content": {
         "title": "Intermediário · Desafio 45",
-        "description": "Resolver, conferir e explicar uma relação de operacoes.",
+        "description": "Operações: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1184,7 +1184,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "explorador",
-              "topic": "Operacoes",
+              "topic": "Operações",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -1221,7 +1221,7 @@
       "contentVersion": 1,
       "content": {
         "title": "Intermediário · Desafio 46",
-        "description": "Resolver, conferir e explicar uma relação de operacoes.",
+        "description": "Operações: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1337,7 +1337,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "explorador",
-              "topic": "Operacoes",
+              "topic": "Operações",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -1374,7 +1374,7 @@
       "contentVersion": 1,
       "content": {
         "title": "Intermediário · Desafio 47",
-        "description": "Resolver, conferir e explicar uma relação de operacoes.",
+        "description": "Operações: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1490,7 +1490,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "explorador",
-              "topic": "Operacoes",
+              "topic": "Operações",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -1527,7 +1527,7 @@
       "contentVersion": 1,
       "content": {
         "title": "Intermediário · Desafio 48",
-        "description": "Resolver, conferir e explicar uma relação de operacoes.",
+        "description": "Operações: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1643,7 +1643,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "explorador",
-              "topic": "Operacoes",
+              "topic": "Operações",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -1680,7 +1680,7 @@
       "contentVersion": 1,
       "content": {
         "title": "Intermediário · Desafio 49",
-        "description": "Resolver, conferir e explicar uma relação de medidas unidades.",
+        "description": "Medidas e unidades: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1799,7 +1799,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "explorador",
-              "topic": "Medidas unidades",
+              "topic": "Medidas e unidades",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -1836,7 +1836,7 @@
       "contentVersion": 1,
       "content": {
         "title": "Intermediário · Desafio 50",
-        "description": "Resolver, conferir e explicar uma relação de medidas unidades.",
+        "description": "Medidas e unidades: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1955,7 +1955,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "explorador",
-              "topic": "Medidas unidades",
+              "topic": "Medidas e unidades",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -1992,7 +1992,7 @@
       "contentVersion": 1,
       "content": {
         "title": "Intermediário · Desafio 51",
-        "description": "Resolver, conferir e explicar uma relação de medidas unidades.",
+        "description": "Medidas e unidades: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2111,7 +2111,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "explorador",
-              "topic": "Medidas unidades",
+              "topic": "Medidas e unidades",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -2148,7 +2148,7 @@
       "contentVersion": 1,
       "content": {
         "title": "Intermediário · Desafio 52",
-        "description": "Resolver, conferir e explicar uma relação de medidas unidades.",
+        "description": "Medidas e unidades: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2267,7 +2267,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "explorador",
-              "topic": "Medidas unidades",
+              "topic": "Medidas e unidades",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -2304,7 +2304,7 @@
       "contentVersion": 1,
       "content": {
         "title": "Intermediário · Desafio 53",
-        "description": "Resolver, conferir e explicar uma relação de calendario.",
+        "description": "Calendário: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2423,7 +2423,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "explorador",
-              "topic": "Calendario",
+              "topic": "Calendário",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -2460,7 +2460,7 @@
       "contentVersion": 1,
       "content": {
         "title": "Intermediário · Desafio 54",
-        "description": "Resolver, conferir e explicar uma relação de calendario.",
+        "description": "Calendário: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2579,7 +2579,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "explorador",
-              "topic": "Calendario",
+              "topic": "Calendário",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -2616,7 +2616,7 @@
       "contentVersion": 1,
       "content": {
         "title": "Intermediário · Desafio 55",
-        "description": "Resolver, conferir e explicar uma relação de calendario.",
+        "description": "Calendário: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2735,7 +2735,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "explorador",
-              "topic": "Calendario",
+              "topic": "Calendário",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -2772,7 +2772,7 @@
       "contentVersion": 1,
       "content": {
         "title": "Intermediário · Desafio 56",
-        "description": "Resolver, conferir e explicar uma relação de calendario.",
+        "description": "Calendário: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2891,7 +2891,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "explorador",
-              "topic": "Calendario",
+              "topic": "Calendário",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -2928,7 +2928,7 @@
       "contentVersion": 1,
       "content": {
         "title": "Intermediário · Desafio 57",
-        "description": "Resolver, conferir e explicar uma relação de extremos.",
+        "description": "Maior e menor possível: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3044,7 +3044,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "explorador",
-              "topic": "Extremos",
+              "topic": "Maior e menor possível",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -3081,7 +3081,7 @@
       "contentVersion": 1,
       "content": {
         "title": "Intermediário · Desafio 58",
-        "description": "Resolver, conferir e explicar uma relação de area.",
+        "description": "Área: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3197,7 +3197,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "explorador",
-              "topic": "Area",
+              "topic": "Área",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -3234,7 +3234,7 @@
       "contentVersion": 1,
       "content": {
         "title": "Intermediário · Desafio 59",
-        "description": "Resolver, conferir e explicar uma relação de area.",
+        "description": "Área: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3350,7 +3350,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "explorador",
-              "topic": "Area",
+              "topic": "Área",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -3387,7 +3387,7 @@
       "contentVersion": 1,
       "content": {
         "title": "Intermediário · Desafio 60",
-        "description": "Resolver, conferir e explicar uma relação de area.",
+        "description": "Área: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3503,7 +3503,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "explorador",
-              "topic": "Area",
+              "topic": "Área",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -3540,7 +3540,7 @@
       "contentVersion": 1,
       "content": {
         "title": "Intermediário · Desafio 61",
-        "description": "Resolver, conferir e explicar uma relação de area.",
+        "description": "Área: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3656,7 +3656,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "explorador",
-              "topic": "Area",
+              "topic": "Área",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -3693,7 +3693,7 @@
       "contentVersion": 1,
       "content": {
         "title": "Intermediário · Desafio 62",
-        "description": "Resolver, conferir e explicar uma relação de gavetas.",
+        "description": "Garantir no pior caso: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3809,7 +3809,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "explorador",
-              "topic": "Gavetas",
+              "topic": "Garantir no pior caso",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -3846,7 +3846,7 @@
       "contentVersion": 1,
       "content": {
         "title": "Intermediário · Desafio 63",
-        "description": "Resolver, conferir e explicar uma relação de gavetas.",
+        "description": "Garantir no pior caso: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3962,7 +3962,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "explorador",
-              "topic": "Gavetas",
+              "topic": "Garantir no pior caso",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -3999,7 +3999,7 @@
       "contentVersion": 1,
       "content": {
         "title": "Intermediário · Desafio 64",
-        "description": "Resolver, conferir e explicar uma relação de gavetas.",
+        "description": "Garantir no pior caso: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4115,7 +4115,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "explorador",
-              "topic": "Gavetas",
+              "topic": "Garantir no pior caso",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -4152,7 +4152,7 @@
       "contentVersion": 1,
       "content": {
         "title": "Intermediário · Desafio 65",
-        "description": "Resolver, conferir e explicar uma relação de gavetas.",
+        "description": "Garantir no pior caso: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4268,7 +4268,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "explorador",
-              "topic": "Gavetas",
+              "topic": "Garantir no pior caso",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"

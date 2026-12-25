@@ -1177,7 +1177,7 @@
       "key": "contagem-inicial-recuperacao-1",
       "contentVersion": 103,
       "content": {
-        "title": "Contar com organização: novo encontro 1",
+        "title": "Rodas de sete bicicletas",
         "description": "Aplicar três estratégias em situações novas e observar o que já consegue resolver sem pistas.",
         "objectives": [
           {
@@ -1706,7 +1706,7 @@
       "key": "contagem-inicial-recuperacao-2",
       "contentVersion": 103,
       "content": {
-        "title": "Contar com organização: novo encontro 2",
+        "title": "Três pães a menos na bandeja",
         "description": "Aplicar três estratégias em situações novas e observar o que já consegue resolver sem pistas.",
         "objectives": [
           {
@@ -2243,7 +2243,7 @@
       "key": "tabelas-recuperacao-1",
       "contentVersion": 103,
       "content": {
-        "title": "Ler tabelas: novo encontro 1",
+        "title": "Terça-feira na biblioteca",
         "description": "Aplicar três estratégias em situações novas e observar o que já consegue resolver sem pistas.",
         "objectives": [
           {
@@ -2760,7 +2760,7 @@
       "key": "tabelas-recuperacao-2",
       "contentVersion": 103,
       "content": {
-        "title": "Ler tabelas: novo encontro 2",
+        "title": "Suco, água ou leite",
         "description": "Aplicar três estratégias em situações novas e observar o que já consegue resolver sem pistas.",
         "objectives": [
           {
@@ -8197,8 +8197,8 @@
       "key": "mo.construtor.decimal.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 01",
-        "description": "Resolver, conferir e explicar uma relação de decimal.",
+        "title": "Um número todo desmontado",
+        "description": "Algarismos e ordens do número: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -8470,7 +8470,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Decimal",
+              "topic": "Algarismos e ordens do número",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -8506,8 +8506,8 @@
       "key": "mo.construtor.decimal.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 02",
-        "description": "Resolver, conferir e explicar uma relação de decimal.",
+        "title": "Quatro milhares e mais um pouco",
+        "description": "Algarismos e ordens do número: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -8749,7 +8749,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Decimal",
+              "topic": "Algarismos e ordens do número",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -8785,8 +8785,8 @@
       "key": "mo.construtor.decimal.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 03",
-        "description": "Resolver, conferir e explicar uma relação de decimal.",
+        "title": "Montando um número bem grande",
+        "description": "Algarismos e ordens do número: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -9062,7 +9062,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Decimal",
+              "topic": "Algarismos e ordens do número",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -9098,8 +9098,8 @@
       "key": "mo.construtor.decimal.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 04",
-        "description": "Resolver, conferir e explicar uma relação de decimal.",
+        "title": "Treze centenas num número só",
+        "description": "Algarismos e ordens do número: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -9405,7 +9405,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Decimal",
+              "topic": "Algarismos e ordens do número",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -9441,8 +9441,8 @@
       "key": "mo.construtor.igualdade.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 05",
-        "description": "Resolver, conferir e explicar uma relação de igualdade.",
+        "title": "Duas bolinhas contra oito",
+        "description": "Igualdades e balanças: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -9571,7 +9571,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Igualdade",
+              "topic": "Igualdades e balanças",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -9607,8 +9607,8 @@
       "key": "mo.construtor.igualdade.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 06",
-        "description": "Resolver, conferir e explicar uma relação de igualdade.",
+        "title": "Um pacote e 35 gramas",
+        "description": "Igualdades e balanças: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -9737,7 +9737,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Igualdade",
+              "topic": "Igualdades e balanças",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -9773,8 +9773,8 @@
       "key": "mo.construtor.igualdade.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 07",
-        "description": "Resolver, conferir e explicar uma relação de igualdade.",
+        "title": "Caixas que valem bolinhas",
+        "description": "Igualdades e balanças: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -9907,7 +9907,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Igualdade",
+              "topic": "Igualdades e balanças",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -9943,8 +9943,8 @@
       "key": "mo.construtor.igualdade.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 08",
-        "description": "Resolver, conferir e explicar uma relação de igualdade.",
+        "title": "Caixas dos dois lados",
+        "description": "Igualdades e balanças: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -10077,7 +10077,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Igualdade",
+              "topic": "Igualdades e balanças",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -10113,8 +10113,8 @@
       "key": "mo.construtor.ciclo.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 09",
-        "description": "Resolver, conferir e explicar uma relação de ciclo.",
+        "title": "Subindo de três em três",
+        "description": "Sequências e padrões: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -10243,7 +10243,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Ciclo",
+              "topic": "Sequências e padrões",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -10279,8 +10279,8 @@
       "key": "mo.construtor.ciclo.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 10",
-        "description": "Resolver, conferir e explicar uma relação de ciclo.",
+        "title": "Cinco, nove, treze e depois?",
+        "description": "Sequências e padrões: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -10409,7 +10409,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Ciclo",
+              "topic": "Sequências e padrões",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -10445,8 +10445,8 @@
       "key": "mo.construtor.ciclo.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 11",
-        "description": "Resolver, conferir e explicar uma relação de ciclo.",
+        "title": "Longe, lá no décimo número",
+        "description": "Sequências e padrões: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -10579,7 +10579,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Ciclo",
+              "topic": "Sequências e padrões",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -10615,8 +10615,8 @@
       "key": "mo.construtor.ciclo.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 12",
-        "description": "Resolver, conferir e explicar uma relação de ciclo.",
+        "title": "Descendo de quatro em quatro",
+        "description": "Sequências e padrões: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -10749,7 +10749,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Ciclo",
+              "topic": "Sequências e padrões",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -10785,8 +10785,8 @@
       "key": "mo.construtor.fila.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 13",
-        "description": "Resolver, conferir e explicar uma relação de fila.",
+        "title": "Quem está na frente de Debinha?",
+        "description": "Filas e posições: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -10915,7 +10915,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Fila",
+              "topic": "Filas e posições",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -10951,8 +10951,8 @@
       "key": "mo.construtor.fila.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 14",
-        "description": "Resolver, conferir e explicar uma relação de fila.",
+        "title": "A turma atrás de Dedé",
+        "description": "Filas e posições: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -11081,7 +11081,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Fila",
+              "topic": "Filas e posições",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -11117,8 +11117,8 @@
       "key": "mo.construtor.fila.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 15",
-        "description": "Resolver, conferir e explicar uma relação de fila.",
+        "title": "Seis na frente, quatro atrás",
+        "description": "Filas e posições: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -11247,7 +11247,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Fila",
+              "topic": "Filas e posições",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -11283,8 +11283,8 @@
       "key": "mo.construtor.fila.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 16",
-        "description": "Resolver, conferir e explicar uma relação de fila.",
+        "title": "Entre Dedé e Debinha",
+        "description": "Filas e posições: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -11413,7 +11413,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Fila",
+              "topic": "Filas e posições",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -11449,8 +11449,8 @@
       "key": "mo.construtor.relogio.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 17",
-        "description": "Resolver, conferir e explicar uma relação de relogio.",
+        "title": "Vinte e cinco minutos de pintura",
+        "description": "Relógio e horas: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -11585,7 +11585,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Relogio",
+              "topic": "Relógio e horas",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"

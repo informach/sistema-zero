@@ -21,8 +21,8 @@
       "key": "mo.realizador.espacial.intermediate.4",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 141",
-        "description": "Resolver, conferir e explicar uma relação de espacial.",
+        "title": "Arestas de doze pentágonos",
+        "description": "Figuras espaciais: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -152,7 +152,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Espacial",
+              "topic": "Figuras espaciais",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -188,8 +188,8 @@
       "key": "mo.realizador.pitagoras.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 142",
-        "description": "Resolver, conferir e explicar uma relação de pitagoras.",
+        "title": "Um lado e a diagonal",
+        "description": "Teorema de Pitágoras: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -315,7 +315,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Pitagoras",
+              "topic": "Teorema de Pitágoras",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -351,8 +351,8 @@
       "key": "mo.realizador.pitagoras.intermediate.2",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 143",
-        "description": "Resolver, conferir e explicar uma relação de pitagoras.",
+        "title": "Altura de um telhado",
+        "description": "Teorema de Pitágoras: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -485,7 +485,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Pitagoras",
+              "topic": "Teorema de Pitágoras",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -521,8 +521,8 @@
       "key": "mo.realizador.pitagoras.intermediate.3",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 144",
-        "description": "Resolver, conferir e explicar uma relação de pitagoras.",
+        "title": "A reta que só encosta",
+        "description": "Teorema de Pitágoras: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -655,7 +655,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Pitagoras",
+              "topic": "Teorema de Pitágoras",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -691,8 +691,8 @@
       "key": "mo.realizador.pitagoras.intermediate.4",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 145",
-        "description": "Resolver, conferir e explicar uma relação de pitagoras.",
+        "title": "Cabo entre dois postes",
+        "description": "Teorema de Pitágoras: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -825,7 +825,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Pitagoras",
+              "topic": "Teorema de Pitágoras",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -861,8 +861,8 @@
       "key": "mo.realizador.semelhanca.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 146",
-        "description": "Resolver, conferir e explicar uma relação de semelhanca.",
+        "title": "Um triângulo e sua cópia maior",
+        "description": "Semelhança: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -988,7 +988,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Semelhanca",
+              "topic": "Semelhança",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -1024,8 +1024,8 @@
       "key": "mo.realizador.semelhanca.intermediate.2",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 147",
-        "description": "Resolver, conferir e explicar uma relação de semelhanca.",
+        "title": "Nove vezes a área",
+        "description": "Semelhança: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1158,7 +1158,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Semelhanca",
+              "topic": "Semelhança",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -1194,8 +1194,8 @@
       "key": "mo.realizador.semelhanca.intermediate.3",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 148",
-        "description": "Resolver, conferir e explicar uma relação de semelhanca.",
+        "title": "Caixa-d’água em miniatura",
+        "description": "Semelhança: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1325,7 +1325,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Semelhanca",
+              "topic": "Semelhança",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -1361,8 +1361,8 @@
       "key": "mo.realizador.semelhanca.intermediate.4",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 149",
-        "description": "Resolver, conferir e explicar uma relação de semelhanca.",
+        "title": "Quantos comem da pizza grande?",
+        "description": "Semelhança: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1488,7 +1488,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Semelhanca",
+              "topic": "Semelhança",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -1524,8 +1524,8 @@
       "key": "mo.realizador.funcao.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 150",
-        "description": "Resolver, conferir e explicar uma relação de funcao.",
+        "title": "Plano A ou plano B",
+        "description": "Funções: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1655,7 +1655,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Funcao",
+              "topic": "Funções",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -1691,8 +1691,8 @@
       "key": "mo.realizador.funcao.intermediate.2",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 151",
-        "description": "Resolver, conferir e explicar uma relação de funcao.",
+        "title": "Por dia ou por quilômetro",
+        "description": "Funções: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1825,7 +1825,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Funcao",
+              "topic": "Funções",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -1861,8 +1861,8 @@
       "key": "mo.realizador.funcao.intermediate.3",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 152",
-        "description": "Resolver, conferir e explicar uma relação de funcao.",
+        "title": "Peças que pagam o mês",
+        "description": "Funções: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1992,7 +1992,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Funcao",
+              "topic": "Funções",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -2028,8 +2028,8 @@
       "key": "mo.realizador.funcao.intermediate.4",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 153",
-        "description": "Resolver, conferir e explicar uma relação de funcao.",
+        "title": "Carro que perde valor",
+        "description": "Funções: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2162,7 +2162,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Funcao",
+              "topic": "Funções",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -2198,8 +2198,8 @@
       "key": "mo.realizador.polinomio.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 154",
-        "description": "Resolver, conferir e explicar uma relação de polinomio.",
+        "title": "Resto sem fazer a divisão",
+        "description": "Polinômios: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2325,7 +2325,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Polinomio",
+              "topic": "Polinômios",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -2361,8 +2361,8 @@
       "key": "mo.realizador.polinomio.intermediate.2",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 155",
-        "description": "Resolver, conferir e explicar uma relação de polinomio.",
+        "title": "Quadrados grandes, conta curta",
+        "description": "Polinômios: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2492,7 +2492,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Polinomio",
+              "topic": "Polinômios",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -2528,8 +2528,8 @@
       "key": "mo.realizador.polinomio.intermediate.3",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 156",
-        "description": "Resolver, conferir e explicar uma relação de polinomio.",
+        "title": "O x do menor resultado",
+        "description": "Polinômios: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2659,7 +2659,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Polinomio",
+              "topic": "Polinômios",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -2695,8 +2695,8 @@
       "key": "mo.realizador.polinomio.intermediate.4",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 157",
-        "description": "Resolver, conferir e explicar uma relação de polinomio.",
+        "title": "Somam nove, multiplicadas dão vinte",
+        "description": "Polinômios: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2826,7 +2826,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Polinomio",
+              "topic": "Polinômios",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -2862,8 +2862,8 @@
       "key": "mo.realizador.combinatoria.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 158",
-        "description": "Resolver, conferir e explicar uma relação de combinatoria.",
+        "title": "Pode sobrar caixa vazia",
+        "description": "Combinatória: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2989,7 +2989,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Combinatoria",
+              "topic": "Combinatória",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -3025,8 +3025,8 @@
       "key": "mo.realizador.combinatoria.intermediate.2",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 159",
-        "description": "Resolver, conferir e explicar uma relação de combinatoria.",
+        "title": "Sete pessoas, grupos de três",
+        "description": "Combinatória: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3156,7 +3156,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Combinatoria",
+              "topic": "Combinatória",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -3192,8 +3192,8 @@
       "key": "mo.realizador.combinatoria.intermediate.3",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 160",
-        "description": "Resolver, conferir e explicar uma relação de combinatoria.",
+        "title": "Dois do atendimento, um da entrega",
+        "description": "Combinatória: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3323,7 +3323,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Combinatoria",
+              "topic": "Combinatória",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -3359,8 +3359,8 @@
       "key": "mo.realizador.combinatoria.intermediate.4",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 161",
-        "description": "Resolver, conferir e explicar uma relação de combinatoria.",
+        "title": "Helena e Júlio já se viram",
+        "description": "Combinatória: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3490,7 +3490,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Combinatoria",
+              "topic": "Combinatória",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -3526,8 +3526,8 @@
       "key": "mo.realizador.sistemas.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 162",
-        "description": "Resolver, conferir e explicar uma relação de sistemas.",
+        "title": "Ingressos inteiros e reduzidos",
+        "description": "Sistemas de equações: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3657,7 +3657,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Sistemas",
+              "topic": "Sistemas de equações",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -3693,8 +3693,8 @@
       "key": "mo.realizador.sistemas.intermediate.2",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 163",
-        "description": "Resolver, conferir e explicar uma relação de sistemas.",
+        "title": "Mais água no suco",
+        "description": "Sistemas de equações: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3827,7 +3827,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Sistemas",
+              "topic": "Sistemas de equações",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -3863,8 +3863,8 @@
       "key": "mo.realizador.sistemas.intermediate.3",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 164",
-        "description": "Resolver, conferir e explicar uma relação de sistemas.",
+        "title": "Terreno mais comprido que largo",
+        "description": "Sistemas de equações: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3997,7 +3997,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Sistemas",
+              "topic": "Sistemas de equações",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -4033,8 +4033,8 @@
       "key": "mo.realizador.sistemas.intermediate.4",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 165",
-        "description": "Resolver, conferir e explicar uma relação de sistemas.",
+        "title": "Somam vinte, e os quadrados?",
+        "description": "Sistemas de equações: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4164,7 +4164,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Sistemas",
+              "topic": "Sistemas de equações",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -4200,8 +4200,8 @@
       "key": "mo.realizador.recorrencia.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 166",
-        "description": "Resolver, conferir e explicar uma relação de recorrencia.",
+        "title": "Cada termo soma dois anteriores",
+        "description": "Recorrências: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4323,7 +4323,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Recorrencia",
+              "topic": "Recorrências",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -4359,8 +4359,8 @@
       "key": "mo.realizador.recorrencia.intermediate.2",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 167",
-        "description": "Resolver, conferir e explicar uma relação de recorrencia.",
+        "title": "Cadeiras de um teatro inteiro",
+        "description": "Recorrências: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4494,7 +4494,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Recorrencia",
+              "topic": "Recorrências",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -4530,8 +4530,8 @@
       "key": "mo.realizador.recorrencia.intermediate.3",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 168",
-        "description": "Resolver, conferir e explicar uma relação de recorrencia.",
+        "title": "Quinta batida da bola",
+        "description": "Recorrências: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4664,7 +4664,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Recorrencia",
+              "topic": "Recorrências",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -4700,8 +4700,8 @@
       "key": "mo.realizador.recorrencia.intermediate.4",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 169",
-        "description": "Resolver, conferir e explicar uma relação de recorrencia.",
+        "title": "Latas empilhadas em triângulo",
+        "description": "Recorrências: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4831,7 +4831,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Recorrencia",
+              "topic": "Recorrências",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -4867,8 +4867,8 @@
       "key": "mo.realizador.inducao.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 170",
-        "description": "Resolver, conferir e explicar uma relação de inducao.",
+        "title": "Chega o próximo ímpar",
+        "description": "Indução: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4984,7 +4984,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Inducao",
+              "topic": "Indução",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -5020,8 +5020,8 @@
       "key": "mo.realizador.condicional.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 171",
-        "description": "Resolver, conferir e explicar uma relação de condicional.",
+        "title": "Peça acusada, peça com defeito?",
+        "description": "Probabilidade condicional: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5151,7 +5151,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Condicional",
+              "topic": "Probabilidade condicional",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -5187,8 +5187,8 @@
       "key": "mo.realizador.trigonometria.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 172",
-        "description": "Resolver, conferir e explicar uma relação de trigonometria.",
+        "title": "Dois lados e trinta graus",
+        "description": "Trigonometria: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5357,8 +5357,8 @@
       "key": "mo.realizador.trigonometria.intermediate.2",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 173",
-        "description": "Resolver, conferir e explicar uma relação de trigonometria.",
+        "title": "Altura do prédio sem subir",
+        "description": "Trigonometria: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5527,8 +5527,8 @@
       "key": "mo.realizador.trigonometria.intermediate.3",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 174",
-        "description": "Resolver, conferir e explicar uma relação de trigonometria.",
+        "title": "Sessenta graus entre dois lados",
+        "description": "Trigonometria: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5697,8 +5697,8 @@
       "key": "mo.realizador.trigonometria.intermediate.4",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 175",
-        "description": "Resolver, conferir e explicar uma relação de trigonometria.",
+        "title": "Água mais alta no porto",
+        "description": "Trigonometria: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",

@@ -21,8 +21,8 @@
       "key": "mo.realizador.mdc.intermediate.4",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 106",
-        "description": "Resolver, conferir e explicar uma relação de mdc.",
+        "title": "Sempre sobra um",
+        "description": "Divisores e múltiplos em comum: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -152,7 +152,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Mdc",
+              "topic": "Divisores e múltiplos em comum",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -188,8 +188,8 @@
       "key": "mo.realizador.paridade.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 107",
-        "description": "Resolver, conferir e explicar uma relação de paridade.",
+        "title": "Três ímpares somando par?",
+        "description": "Pares e ímpares: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -304,7 +304,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Paridade",
+              "topic": "Pares e ímpares",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -340,8 +340,8 @@
       "key": "mo.realizador.equacao.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 108",
-        "description": "Resolver, conferir e explicar uma relação de equacao.",
+        "title": "Dois números quase iguais",
+        "description": "Equações: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -471,7 +471,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Equacao",
+              "topic": "Equações",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -507,8 +507,8 @@
       "key": "mo.realizador.equacao.intermediate.2",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 109",
-        "description": "Resolver, conferir e explicar uma relação de equacao.",
+        "title": "Metade é um terço mais oito",
+        "description": "Equações: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -638,7 +638,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Equacao",
+              "topic": "Equações",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -674,8 +674,8 @@
       "key": "mo.realizador.equacao.intermediate.3",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 110",
-        "description": "Resolver, conferir e explicar uma relação de equacao.",
+        "title": "O dobro da idade de Dedé",
+        "description": "Equações: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -808,7 +808,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Equacao",
+              "topic": "Equações",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -844,8 +844,8 @@
       "key": "mo.realizador.equacao.intermediate.4",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 111",
-        "description": "Resolver, conferir e explicar uma relação de equacao.",
+        "title": "Entrada, brinquedos e cinquenta reais",
+        "description": "Equações: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -975,7 +975,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Equacao",
+              "topic": "Equações",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -1011,8 +1011,8 @@
       "key": "mo.realizador.potencias.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 112",
-        "description": "Resolver, conferir e explicar uma relação de potencias.",
+        "title": "Ele vezes ele dá cem",
+        "description": "Potências e raízes: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1138,7 +1138,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Potencias",
+              "topic": "Potências e raízes",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -1174,8 +1174,8 @@
       "key": "mo.realizador.potencias.intermediate.2",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 113",
-        "description": "Resolver, conferir e explicar uma relação de potencias.",
+        "title": "Raiz de dois vezes outra raiz",
+        "description": "Potências e raízes: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1305,7 +1305,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Potencias",
+              "topic": "Potências e raízes",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -1341,8 +1341,8 @@
       "key": "mo.realizador.potencias.intermediate.3",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 114",
-        "description": "Resolver, conferir e explicar uma relação de potencias.",
+        "title": "Raiz de 75 em outra forma",
+        "description": "Potências e raízes: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1472,7 +1472,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Potencias",
+              "topic": "Potências e raízes",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -1508,8 +1508,8 @@
       "key": "mo.realizador.potencias.intermediate.4",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 115",
-        "description": "Resolver, conferir e explicar uma relação de potencias.",
+        "title": "Descendo abaixo do expoente zero",
+        "description": "Potências e raízes: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1639,7 +1639,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Potencias",
+              "topic": "Potências e raízes",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -1675,8 +1675,8 @@
       "key": "mo.realizador.angulos.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 116",
-        "description": "Resolver, conferir e explicar uma relação de angulos.",
+        "title": "Ângulos proporcionais no triângulo",
+        "description": "Ângulos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1809,7 +1809,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Angulos",
+              "topic": "Ângulos",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -1845,8 +1845,8 @@
       "key": "mo.realizador.angulos.intermediate.2",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 117",
-        "description": "Resolver, conferir e explicar uma relação de angulos.",
+        "title": "Dois octógonos e mais uma peça",
+        "description": "Ângulos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1976,7 +1976,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Angulos",
+              "topic": "Ângulos",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -2012,8 +2012,8 @@
       "key": "mo.realizador.angulos.intermediate.3",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 118",
-        "description": "Resolver, conferir e explicar uma relação de angulos.",
+        "title": "Do centro e da borda",
+        "description": "Ângulos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2146,7 +2146,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Angulos",
+              "topic": "Ângulos",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -2182,8 +2182,8 @@
       "key": "mo.realizador.angulos.intermediate.4",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 119",
-        "description": "Resolver, conferir e explicar uma relação de angulos.",
+        "title": "Uma ponta cortada do pentágono",
+        "description": "Ângulos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2316,7 +2316,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Angulos",
+              "topic": "Ângulos",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -2352,8 +2352,8 @@
       "key": "mo.realizador.circulo.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 120",
-        "description": "Resolver, conferir e explicar uma relação de circulo.",
+        "title": "Fatia de noventa graus",
+        "description": "Círculo e circunferência: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2483,7 +2483,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Circulo",
+              "topic": "Círculo e circunferência",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -2519,8 +2519,8 @@
       "key": "mo.realizador.circulo.intermediate.2",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 121",
-        "description": "Resolver, conferir e explicar uma relação de circulo.",
+        "title": "Pista em curva",
+        "description": "Círculo e circunferência: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2650,7 +2650,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Circulo",
+              "topic": "Círculo e circunferência",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -2686,8 +2686,8 @@
       "key": "mo.realizador.circulo.intermediate.3",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 122",
-        "description": "Resolver, conferir e explicar uma relação de circulo.",
+        "title": "Maior círculo numa chapa quadrada",
+        "description": "Círculo e circunferência: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2820,7 +2820,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Circulo",
+              "topic": "Círculo e circunferência",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -2856,8 +2856,8 @@
       "key": "mo.realizador.circulo.intermediate.4",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 123",
-        "description": "Resolver, conferir e explicar uma relação de circulo.",
+        "title": "Trezentas voltas da roda",
+        "description": "Círculo e circunferência: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2990,7 +2990,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Circulo",
+              "topic": "Círculo e circunferência",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -3026,8 +3026,8 @@
       "key": "mo.realizador.coordenadas.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 124",
-        "description": "Resolver, conferir e explicar uma relação de coordenadas.",
+        "title": "Em linha reta até B",
+        "description": "Coordenadas: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3189,8 +3189,8 @@
       "key": "mo.realizador.coordenadas.intermediate.2",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 125",
-        "description": "Resolver, conferir e explicar uma relação de coordenadas.",
+        "title": "Distância entre dois pontos",
+        "description": "Coordenadas: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3356,8 +3356,8 @@
       "key": "mo.realizador.coordenadas.intermediate.3",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 126",
-        "description": "Resolver, conferir e explicar uma relação de coordenadas.",
+        "title": "Quanto a reta sobe?",
+        "description": "Coordenadas: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3523,8 +3523,8 @@
       "key": "mo.realizador.coordenadas.intermediate.4",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 127",
-        "description": "Resolver, conferir e explicar uma relação de coordenadas.",
+        "title": "Um ponto na borda do círculo",
+        "description": "Coordenadas: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3690,8 +3690,8 @@
       "key": "mo.realizador.probabilidade.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 128",
-        "description": "Resolver, conferir e explicar uma relação de probabilidade.",
+        "title": "Dois prêmios seguidos",
+        "description": "Probabilidade: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3861,8 +3861,8 @@
       "key": "mo.realizador.probabilidade.intermediate.2",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 129",
-        "description": "Resolver, conferir e explicar uma relação de probabilidade.",
+        "title": "Ao menos uma cara",
+        "description": "Probabilidade: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4024,8 +4024,8 @@
       "key": "mo.realizador.probabilidade.intermediate.3",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 130",
-        "description": "Resolver, conferir e explicar uma relação de probabilidade.",
+        "title": "Vale a pena a rifa?",
+        "description": "Probabilidade: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4194,8 +4194,8 @@
       "key": "mo.realizador.probabilidade.intermediate.4",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 131",
-        "description": "Resolver, conferir e explicar uma relação de probabilidade.",
+        "title": "Duas tentativas, algum prêmio",
+        "description": "Probabilidade: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4361,8 +4361,8 @@
       "key": "mo.realizador.invariante.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 132",
-        "description": "Resolver, conferir e explicar uma relação de invariante.",
+        "title": "De cinco até doze peças",
+        "description": "O que nunca muda: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4478,7 +4478,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Invariante",
+              "topic": "O que nunca muda",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -4514,8 +4514,8 @@
       "key": "mo.realizador.quadrados-magicos.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 133",
-        "description": "Resolver, conferir e explicar uma relação de quadrados magicos.",
+        "title": "Três linhas, a mesma soma",
+        "description": "Quadrados mágicos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4641,7 +4641,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Quadrados magicos",
+              "topic": "Quadrados mágicos",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -4677,8 +4677,8 @@
       "key": "mo.realizador.algoritmos.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 134",
-        "description": "Resolver, conferir e explicar uma relação de algoritmos.",
+        "title": "Saiu dezesseis da máquina",
+        "description": "Passos e máquinas de calcular: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4808,7 +4808,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Algoritmos",
+              "topic": "Passos e máquinas de calcular",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -4844,8 +4844,8 @@
       "key": "mo.realizador.algoritmos.intermediate.2",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 135",
-        "description": "Resolver, conferir e explicar uma relação de algoritmos.",
+        "title": "Metades até ficar abaixo de dez",
+        "description": "Passos e máquinas de calcular: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4975,7 +4975,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Algoritmos",
+              "topic": "Passos e máquinas de calcular",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -5011,8 +5011,8 @@
       "key": "mo.realizador.algoritmos.intermediate.3",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 136",
-        "description": "Resolver, conferir e explicar uma relação de algoritmos.",
+        "title": "Luz mais cara depois dos cem",
+        "description": "Passos e máquinas de calcular: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5145,7 +5145,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Algoritmos",
+              "topic": "Passos e máquinas de calcular",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -5181,8 +5181,8 @@
       "key": "mo.realizador.algoritmos.intermediate.4",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 137",
-        "description": "Resolver, conferir e explicar uma relação de algoritmos.",
+        "title": "Quadrado menos cinco na máquina",
+        "description": "Passos e máquinas de calcular: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5312,7 +5312,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Algoritmos",
+              "topic": "Passos e máquinas de calcular",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -5348,8 +5348,8 @@
       "key": "mo.realizador.espacial.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 138",
-        "description": "Resolver, conferir e explicar uma relação de espacial.",
+        "title": "Pirâmide larga e baixa",
+        "description": "Figuras espaciais: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5475,7 +5475,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Espacial",
+              "topic": "Figuras espaciais",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -5511,8 +5511,8 @@
       "key": "mo.realizador.espacial.intermediate.2",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 139",
-        "description": "Resolver, conferir e explicar uma relação de espacial.",
+        "title": "Do cone para o copo",
+        "description": "Figuras espaciais: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5645,7 +5645,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Espacial",
+              "topic": "Figuras espaciais",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -5681,8 +5681,8 @@
       "key": "mo.realizador.espacial.intermediate.3",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 140",
-        "description": "Resolver, conferir e explicar uma relação de espacial.",
+        "title": "Pedra no fundo do aquário",
+        "description": "Figuras espaciais: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5815,7 +5815,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Espacial",
+              "topic": "Figuras espaciais",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"

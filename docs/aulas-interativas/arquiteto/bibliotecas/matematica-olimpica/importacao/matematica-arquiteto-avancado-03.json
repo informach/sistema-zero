@@ -21,8 +21,8 @@
       "key": "mo.arquiteto.semelhanca.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 23",
-        "description": "Resolver, conferir e explicar uma relação de semelhanca.",
+        "title": "Ligando os meios de dois lados",
+        "description": "Semelhança: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -140,7 +140,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Semelhanca",
+              "topic": "Semelhança",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -176,8 +176,8 @@
       "key": "mo.arquiteto.funcao.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 24",
-        "description": "Resolver, conferir e explicar uma relação de funcao.",
+        "title": "Até onde essa conta desce?",
+        "description": "Funções: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -295,7 +295,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Funcao",
+              "topic": "Funções",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -331,8 +331,8 @@
       "key": "mo.arquiteto.funcao.advanced.2",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 25",
-        "description": "Resolver, conferir e explicar uma relação de funcao.",
+        "title": "O ponto mais baixo da conta",
+        "description": "Funções: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -469,7 +469,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Funcao",
+              "topic": "Funções",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -505,8 +505,8 @@
       "key": "mo.arquiteto.funcao.advanced.3",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 26",
-        "description": "Resolver, conferir e explicar uma relação de funcao.",
+        "title": "Qual x derruba mais a conta?",
+        "description": "Funções: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -635,7 +635,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Funcao",
+              "topic": "Funções",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -671,8 +671,8 @@
       "key": "mo.arquiteto.funcao.advanced.4",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 27",
-        "description": "Resolver, conferir e explicar uma relação de funcao.",
+        "title": "Por que nunca abaixo de três?",
+        "description": "Funções: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -807,7 +807,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Funcao",
+              "topic": "Funções",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -843,8 +843,8 @@
       "key": "mo.arquiteto.polinomio.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 28",
-        "description": "Resolver, conferir e explicar uma relação de polinomio.",
+        "title": "A maior das duas raízes",
+        "description": "Polinômios: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -981,7 +981,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Polinomio",
+              "topic": "Polinômios",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -1017,8 +1017,8 @@
       "key": "mo.arquiteto.polinomio.advanced.2",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 29",
-        "description": "Resolver, conferir e explicar uma relação de polinomio.",
+        "title": "Se o 2 zera, quem mais?",
+        "description": "Polinômios: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1155,7 +1155,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Polinomio",
+              "topic": "Polinômios",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -1191,8 +1191,8 @@
       "key": "mo.arquiteto.polinomio.advanced.3",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 30",
-        "description": "Resolver, conferir e explicar uma relação de polinomio.",
+        "title": "Desmontar em dois parênteses",
+        "description": "Polinômios: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1327,7 +1327,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Polinomio",
+              "topic": "Polinômios",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -1363,8 +1363,8 @@
       "key": "mo.arquiteto.polinomio.advanced.4",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 31",
-        "description": "Resolver, conferir e explicar uma relação de polinomio.",
+        "title": "As raízes deixam rastro na conta",
+        "description": "Polinômios: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1482,7 +1482,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Polinomio",
+              "topic": "Polinômios",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -1518,8 +1518,8 @@
       "key": "mo.arquiteto.combinatoria.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 32",
-        "description": "Resolver, conferir e explicar uma relação de combinatoria.",
+        "title": "Dez pessoas, uma dupla proibida",
+        "description": "Combinatória: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1637,7 +1637,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Combinatoria",
+              "topic": "Combinatória",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -1673,8 +1673,8 @@
       "key": "mo.arquiteto.combinatoria.advanced.2",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 33",
-        "description": "Resolver, conferir e explicar uma relação de combinatoria.",
+        "title": "Seis pessoas, A longe de B",
+        "description": "Combinatória: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1807,7 +1807,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Combinatoria",
+              "topic": "Combinatória",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -1843,8 +1843,8 @@
       "key": "mo.arquiteto.combinatoria.advanced.3",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 34",
-        "description": "Resolver, conferir e explicar uma relação de combinatoria.",
+        "title": "Trios de sete, menos alguns",
+        "description": "Combinatória: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1962,7 +1962,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Combinatoria",
+              "topic": "Combinatória",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -1998,8 +1998,8 @@
       "key": "mo.arquiteto.combinatoria.advanced.4",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 35",
-        "description": "Resolver, conferir e explicar uma relação de combinatoria.",
+        "title": "Oito nomes e um veto",
+        "description": "Combinatória: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2132,7 +2132,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Combinatoria",
+              "topic": "Combinatória",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -2168,8 +2168,8 @@
       "key": "mo.arquiteto.probabilidade.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 36",
-        "description": "Resolver, conferir e explicar uma relação de probabilidade.",
+        "title": "Toda soma tem a mesma chance?",
+        "description": "Probabilidade: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2323,8 +2323,8 @@
       "key": "mo.arquiteto.invariante.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 37",
-        "description": "Resolver, conferir e explicar uma relação de invariante.",
+        "title": "Um ganha, outro perde, chega lá?",
+        "description": "O que nunca muda: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2442,7 +2442,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Invariante",
+              "topic": "O que nunca muda",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -2478,8 +2478,8 @@
       "key": "mo.arquiteto.logica.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 38",
-        "description": "Resolver, conferir e explicar uma relação de logica.",
+        "title": "O cartão que derruba a frase",
+        "description": "Lógica: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2597,7 +2597,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Logica",
+              "topic": "Lógica",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -2633,8 +2633,8 @@
       "key": "mo.arquiteto.dados.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 39",
-        "description": "Resolver, conferir e explicar uma relação de dados.",
+        "title": "Quem sente mais o 106?",
+        "description": "Tabelas e gráficos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2769,7 +2769,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Dados",
+              "topic": "Tabelas e gráficos",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -2805,8 +2805,8 @@
       "key": "mo.arquiteto.dados.advanced.2",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 40",
-        "description": "Resolver, conferir e explicar uma relação de dados.",
+        "title": "Um 102 no meio dos pequenos",
+        "description": "Tabelas e gráficos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2939,7 +2939,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Dados",
+              "topic": "Tabelas e gráficos",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -2975,8 +2975,8 @@
       "key": "mo.arquiteto.dados.advanced.3",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 41",
-        "description": "Resolver, conferir e explicar uma relação de dados.",
+        "title": "Quem fica no meio agora?",
+        "description": "Tabelas e gráficos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3113,7 +3113,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Dados",
+              "topic": "Tabelas e gráficos",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -3149,8 +3149,8 @@
       "key": "mo.arquiteto.dados.advanced.4",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 42",
-        "description": "Resolver, conferir e explicar uma relação de dados.",
+        "title": "O empurrão do 104 na média",
+        "description": "Tabelas e gráficos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3283,7 +3283,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Dados",
+              "topic": "Tabelas e gráficos",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -3319,8 +3319,8 @@
       "key": "mo.arquiteto.espacial.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 43",
-        "description": "Resolver, conferir e explicar uma relação de espacial.",
+        "title": "Raio em dobro, altura pela metade",
+        "description": "Figuras espaciais: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3438,7 +3438,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Espacial",
+              "topic": "Figuras espaciais",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -3474,8 +3474,8 @@
       "key": "mo.arquiteto.sistemas.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 44",
-        "description": "Resolver, conferir e explicar uma relação de sistemas.",
+        "title": "Quantos pares passam nas duas?",
+        "description": "Sistemas de equações: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3610,7 +3610,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Sistemas",
+              "topic": "Sistemas de equações",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -3646,8 +3646,8 @@
       "key": "mo.arquiteto.algoritmos.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 45",
-        "description": "Resolver, conferir e explicar uma relação de algoritmos.",
+        "title": "O resto herda os divisores",
+        "description": "Passos e máquinas de calcular: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3782,7 +3782,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Algoritmos",
+              "topic": "Passos e máquinas de calcular",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -3818,8 +3818,8 @@
       "key": "mo.arquiteto.quadrados-magicos.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 46",
-        "description": "Resolver, conferir e explicar uma relação de quadrados magicos.",
+        "title": "Por que o centro é cinco?",
+        "description": "Quadrados mágicos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3937,7 +3937,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Quadrados magicos",
+              "topic": "Quadrados mágicos",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -3973,7 +3973,7 @@
       "key": "mo.arquiteto.poligonos.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 47",
+        "title": "Paralelogramo partido pela diagonal",
         "description": "Provar propriedades do paralelogramo com triângulos iguais.",
         "objectives": [
           {
@@ -4099,7 +4099,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Poligonos",
+              "topic": "Polígonos",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -4135,8 +4135,8 @@
       "key": "mo.arquiteto.decimal.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 48",
-        "description": "Resolver, conferir e explicar uma relação de decimal.",
+        "title": "Como saber que não falta nenhum?",
+        "description": "Algarismos e ordens do número: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4254,7 +4254,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Decimal",
+              "topic": "Algarismos e ordens do número",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -4290,8 +4290,8 @@
       "key": "mo.arquiteto.decimal.advanced.2",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 49",
-        "description": "Resolver, conferir e explicar uma relação de decimal.",
+        "title": "Três algarismos, e um é zero",
+        "description": "Algarismos e ordens do número: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4420,7 +4420,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Decimal",
+              "topic": "Algarismos e ordens do número",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -4456,8 +4456,8 @@
       "key": "mo.arquiteto.decimal.advanced.3",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 50",
-        "description": "Resolver, conferir e explicar uma relação de decimal.",
+        "title": "Três algarismos, só os pares",
+        "description": "Algarismos e ordens do número: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4586,7 +4586,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Decimal",
+              "topic": "Algarismos e ordens do número",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -4622,8 +4622,8 @@
       "key": "mo.arquiteto.decimal.advanced.4",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 51",
-        "description": "Resolver, conferir e explicar uma relação de decimal.",
+        "title": "Agora o algarismo pode repetir",
+        "description": "Algarismos e ordens do número: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4756,7 +4756,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Decimal",
+              "topic": "Algarismos e ordens do número",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -4792,8 +4792,8 @@
       "key": "mo.arquiteto.igualdade.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 52",
-        "description": "Resolver, conferir e explicar uma relação de igualdade.",
+        "title": "Seis figurinhas e tudo se iguala",
+        "description": "Igualdades e balanças: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4911,7 +4911,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Igualdade",
+              "topic": "Igualdades e balanças",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -4947,7 +4947,7 @@
       "key": "mo.arquiteto.igualdade.advanced.2",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 53",
+        "title": "O número somado ao seu avesso",
         "description": "Usar letras no lugar dos algarismos e provar uma regra.",
         "objectives": [
           {
@@ -5085,7 +5085,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Igualdade",
+              "topic": "Igualdades e balanças",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -5121,7 +5121,7 @@
       "key": "mo.arquiteto.igualdade.advanced.3",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 54",
+        "title": "O 9 aparece sempre, por quê?",
         "description": "Usar letras no lugar dos algarismos e provar uma regra.",
         "objectives": [
           {
@@ -5247,7 +5247,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Igualdade",
+              "topic": "Igualdades e balanças",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -5283,8 +5283,8 @@
       "key": "mo.arquiteto.igualdade.advanced.4",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 55",
-        "description": "Resolver, conferir e explicar uma relação de igualdade.",
+        "title": "O triplo que acaba em empate",
+        "description": "Igualdades e balanças: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5417,7 +5417,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Igualdade",
+              "topic": "Igualdades e balanças",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -5453,8 +5453,8 @@
       "key": "mo.arquiteto.fila.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 56",
-        "description": "Resolver, conferir e explicar uma relação de fila.",
+        "title": "Quinto de cá, sétimo de lá",
+        "description": "Filas e posições: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5572,7 +5572,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Fila",
+              "topic": "Filas e posições",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -5608,8 +5608,8 @@
       "key": "mo.arquiteto.fracoes.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 57",
-        "description": "Resolver, conferir e explicar uma relação de fracoes.",
+        "title": "Ordem trocada, mesma sobra",
+        "description": "Frações: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5727,7 +5727,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Fracoes",
+              "topic": "Frações",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"

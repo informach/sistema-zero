@@ -21,8 +21,8 @@
       "key": "mo.construtor.relogio.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 18",
-        "description": "Resolver, conferir e explicar uma relação de relogio.",
+        "title": "Um filme bem curtinho",
+        "description": "Relógio e horas: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -157,7 +157,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Relogio",
+              "topic": "Relógio e horas",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -193,8 +193,8 @@
       "key": "mo.construtor.relogio.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 19",
-        "description": "Resolver, conferir e explicar uma relação de relogio.",
+        "title": "Treino antes e depois das dez",
+        "description": "Relógio e horas: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -334,7 +334,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Relogio",
+              "topic": "Relógio e horas",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -370,8 +370,8 @@
       "key": "mo.construtor.relogio.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 20",
-        "description": "Resolver, conferir e explicar uma relação de relogio.",
+        "title": "Quando a música começou?",
+        "description": "Relógio e horas: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -511,7 +511,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Relogio",
+              "topic": "Relógio e horas",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -547,8 +547,8 @@
       "key": "mo.construtor.regua.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 21",
-        "description": "Resolver, conferir e explicar uma relação de regua.",
+        "title": "Fita que começa no três",
+        "description": "Medir com a régua: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -827,7 +827,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Regua",
+              "topic": "Medir com a régua",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -863,8 +863,8 @@
       "key": "mo.construtor.regua.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 22",
-        "description": "Resolver, conferir e explicar uma relação de regua.",
+        "title": "Do dois ao sete na régua",
+        "description": "Medir com a régua: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1117,7 +1117,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Regua",
+              "topic": "Medir com a régua",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -1153,7 +1153,7 @@
       "key": "mo.construtor.regua.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 23",
+        "title": "Fita que para entre duas marcas",
         "description": "Resolver e conferir um problema sobre medida com meio centímetro.",
         "objectives": [
           {
@@ -1433,7 +1433,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Regua",
+              "topic": "Medir com a régua",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -1469,8 +1469,8 @@
       "key": "mo.construtor.regua.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 24",
-        "description": "Resolver, conferir e explicar uma relação de regua.",
+        "title": "Onde a fita termina?",
+        "description": "Medir com a régua: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1775,7 +1775,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Regua",
+              "topic": "Medir com a régua",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -1811,8 +1811,8 @@
       "key": "mo.construtor.fracoes.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 25",
-        "description": "Resolver, conferir e explicar uma relação de fracoes.",
+        "title": "Doze centímetros em seis pedaços",
+        "description": "Frações: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1944,7 +1944,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Fracoes",
+              "topic": "Frações",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -1980,7 +1980,7 @@
       "key": "mo.construtor.fracoes.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 26",
+        "title": "Metade em cima e embaixo",
         "description": "Resolver e conferir um problema sobre metade de uma figura.",
         "objectives": [
           {
@@ -2110,7 +2110,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Fracoes",
+              "topic": "Frações",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -2146,8 +2146,8 @@
       "key": "mo.construtor.fracoes.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 27",
-        "description": "Resolver, conferir e explicar uma relação de fracoes.",
+        "title": "Três partes de uma fita cortada",
+        "description": "Frações: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2283,7 +2283,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Fracoes",
+              "topic": "Frações",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -2319,8 +2319,8 @@
       "key": "mo.construtor.fracoes.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 28",
-        "description": "Resolver, conferir e explicar uma relação de fracoes.",
+        "title": "De que tamanho era a fita?",
+        "description": "Frações: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2456,7 +2456,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Fracoes",
+              "topic": "Frações",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -2492,8 +2492,8 @@
       "key": "mo.construtor.porcentagem.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 29",
-        "description": "Resolver, conferir e explicar uma relação de porcentagem.",
+        "title": "Um pedaço chamado 25%",
+        "description": "Porcentagem: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2658,8 +2658,8 @@
       "key": "mo.construtor.porcentagem.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 30",
-        "description": "Resolver, conferir e explicar uma relação de porcentagem.",
+        "title": "Cinquenta por cento de sessenta",
+        "description": "Porcentagem: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2824,8 +2824,8 @@
       "key": "mo.construtor.porcentagem.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 31",
-        "description": "Resolver, conferir e explicar uma relação de porcentagem.",
+        "title": "Três pedaços fazem 75%",
+        "description": "Porcentagem: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2994,8 +2994,8 @@
       "key": "mo.construtor.porcentagem.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 32",
-        "description": "Resolver, conferir e explicar uma relação de porcentagem.",
+        "title": "Dez por cento, uma fatia fina",
+        "description": "Porcentagem: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3164,8 +3164,8 @@
       "key": "mo.construtor.proporcao.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 33",
-        "description": "Resolver, conferir e explicar uma relação de proporcao.",
+        "title": "Duas claras, seis escuras",
+        "description": "Proporção: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3294,7 +3294,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Proporcao",
+              "topic": "Proporção",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -3330,8 +3330,8 @@
       "key": "mo.construtor.proporcao.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 34",
-        "description": "Resolver, conferir e explicar uma relação de proporcao.",
+        "title": "Três claras para cinco escuras",
+        "description": "Proporção: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3460,7 +3460,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Proporcao",
+              "topic": "Proporção",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -3496,7 +3496,7 @@
       "key": "mo.construtor.proporcao.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 35",
+        "title": "O mosaico no espelho",
         "description": "Resolver e conferir um problema sobre simetria no espelho.",
         "objectives": [
           {
@@ -3630,7 +3630,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Proporcao",
+              "topic": "Proporção",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -3666,8 +3666,8 @@
       "key": "mo.construtor.proporcao.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 36",
-        "description": "Resolver, conferir e explicar uma relação de proporcao.",
+        "title": "Das escuras para as claras",
+        "description": "Proporção: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3800,7 +3800,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Proporcao",
+              "topic": "Proporção",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -3836,8 +3836,8 @@
       "key": "mo.construtor.perimetro.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 37",
-        "description": "Resolver, conferir e explicar uma relação de perimetro.",
+        "title": "Cartão baixinho e comprido",
+        "description": "Perímetro: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4000,7 +4000,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Perimetro",
+              "topic": "Perímetro",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -4036,8 +4036,8 @@
       "key": "mo.construtor.perimetro.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 38",
-        "description": "Resolver, conferir e explicar uma relação de perimetro.",
+        "title": "Um cartão de lados iguais",
+        "description": "Perímetro: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4200,7 +4200,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Perimetro",
+              "topic": "Perímetro",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -4236,8 +4236,8 @@
       "key": "mo.construtor.perimetro.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 39",
-        "description": "Resolver, conferir e explicar uma relação de perimetro.",
+        "title": "A volta completa no cartão",
+        "description": "Perímetro: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4404,7 +4404,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Perimetro",
+              "topic": "Perímetro",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -4440,8 +4440,8 @@
       "key": "mo.construtor.perimetro.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 40",
-        "description": "Resolver, conferir e explicar uma relação de perimetro.",
+        "title": "Do contorno até o lado",
+        "description": "Perímetro: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4608,7 +4608,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Perimetro",
+              "topic": "Perímetro",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -4644,8 +4644,8 @@
       "key": "mo.construtor.area.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 41",
-        "description": "Resolver, conferir e explicar uma relação de area.",
+        "title": "Duas fileiras cobrem o chão",
+        "description": "Área: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4879,7 +4879,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Area",
+              "topic": "Área",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -4915,8 +4915,8 @@
       "key": "mo.construtor.area.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 42",
-        "description": "Resolver, conferir e explicar uma relação de area.",
+        "title": "Chão de três fileiras",
+        "description": "Área: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5126,7 +5126,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Area",
+              "topic": "Área",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -5162,8 +5162,8 @@
       "key": "mo.construtor.area.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 43",
-        "description": "Resolver, conferir e explicar uma relação de area.",
+        "title": "O que o tapete não cobre",
+        "description": "Área: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5429,7 +5429,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Area",
+              "topic": "Área",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -5465,8 +5465,8 @@
       "key": "mo.construtor.area.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 44",
-        "description": "Resolver, conferir e explicar uma relação de area.",
+        "title": "Chão com um canto faltando",
+        "description": "Área: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5804,7 +5804,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Area",
+              "topic": "Área",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -5840,8 +5840,8 @@
       "key": "mo.construtor.cubos.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 45",
-        "description": "Resolver, conferir e explicar uma relação de cubos.",
+        "title": "Um cubo feito de cubinhos",
+        "description": "Cubos, blocos e vistas: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -6018,7 +6018,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Cubos",
+              "topic": "Cubos, blocos e vistas",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -6054,8 +6054,8 @@
       "key": "mo.construtor.cubos.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 46",
-        "description": "Resolver, conferir e explicar uma relação de cubos.",
+        "title": "O bloco de dois andares",
+        "description": "Cubos, blocos e vistas: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -6232,7 +6232,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Cubos",
+              "topic": "Cubos, blocos e vistas",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -6268,8 +6268,8 @@
       "key": "mo.construtor.cubos.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 47",
-        "description": "Resolver, conferir e explicar uma relação de cubos.",
+        "title": "Três andares de cubinhos",
+        "description": "Cubos, blocos e vistas: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -6450,7 +6450,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Cubos",
+              "topic": "Cubos, blocos e vistas",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -6486,8 +6486,8 @@
       "key": "mo.construtor.cubos.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 48",
-        "description": "Resolver, conferir e explicar uma relação de cubos.",
+        "title": "A caixa já tem cubinhos",
+        "description": "Cubos, blocos e vistas: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -6668,7 +6668,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Cubos",
+              "topic": "Cubos, blocos e vistas",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -6704,8 +6704,8 @@
       "key": "mo.construtor.transformacoes.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 49",
-        "description": "Resolver, conferir e explicar uma relação de transformacoes.",
+        "title": "Sete quartos de volta",
+        "description": "Transformações de figuras: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -6840,7 +6840,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Transformacoes",
+              "topic": "Transformações de figuras",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -6876,8 +6876,8 @@
       "key": "mo.construtor.conjuntos.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 50",
-        "description": "Resolver, conferir e explicar uma relação de conjuntos.",
+        "title": "A criança que faz os dois",
+        "description": "Conjuntos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -7042,8 +7042,8 @@
       "key": "mo.construtor.conjuntos.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 51",
-        "description": "Resolver, conferir e explicar uma relação de conjuntos.",
+        "title": "Bola, natação ou as duas?",
+        "description": "Conjuntos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -7208,8 +7208,8 @@
       "key": "mo.construtor.conjuntos.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 52",
-        "description": "Resolver, conferir e explicar uma relação de conjuntos.",
+        "title": "Quem não joga e não nada?",
+        "description": "Conjuntos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",

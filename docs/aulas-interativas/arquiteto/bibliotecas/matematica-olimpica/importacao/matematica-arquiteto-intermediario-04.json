@@ -21,8 +21,8 @@
       "key": "mo.arquiteto.potencias.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 15",
-        "description": "Resolver, conferir e explicar uma relação de potencias.",
+        "title": "O 144 veio de um quadrado",
+        "description": "Potências e raízes: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -163,7 +163,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Potencias",
+              "topic": "Potências e raízes",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -199,7 +199,7 @@
       "key": "mo.arquiteto.potencias.intermediate.2",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 16",
+        "title": "Negativo vezes ele mesmo",
         "description": "Resolver equações com x² usando a raiz quadrada.",
         "objectives": [
           {
@@ -333,7 +333,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Potencias",
+              "topic": "Potências e raízes",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -369,7 +369,7 @@
       "key": "mo.arquiteto.potencias.intermediate.3",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 17",
+        "title": "Três vezes um quadrado",
         "description": "Resolver equações com x² usando a raiz quadrada.",
         "objectives": [
           {
@@ -510,7 +510,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Potencias",
+              "topic": "Potências e raízes",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -546,7 +546,7 @@
       "key": "mo.arquiteto.potencias.intermediate.4",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 18",
+        "title": "O lado do tapete quadrado",
         "description": "Resolver equações com x² usando a raiz quadrada.",
         "objectives": [
           {
@@ -687,7 +687,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Potencias",
+              "topic": "Potências e raízes",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -723,8 +723,8 @@
       "key": "mo.arquiteto.angulos.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 19",
-        "description": "Resolver, conferir e explicar uma relação de angulos.",
+        "title": "Oito cantos, uma soma",
+        "description": "Ângulos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -868,7 +868,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Angulos",
+              "topic": "Ângulos",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -904,7 +904,7 @@
       "key": "mo.arquiteto.angulos.intermediate.2",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 20",
+        "title": "Hexágono de cantos iguais",
         "description": "Achar os ângulos de um polígono regular e descobrir quantos lados ele tem.",
         "objectives": [
           {
@@ -1054,7 +1054,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Angulos",
+              "topic": "Ângulos",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -1090,7 +1090,7 @@
       "key": "mo.arquiteto.angulos.intermediate.3",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 21",
+        "title": "Uma soma de ângulos, quantos lados?",
         "description": "Achar os ângulos de um polígono regular e descobrir quantos lados ele tem.",
         "objectives": [
           {
@@ -1237,7 +1237,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Angulos",
+              "topic": "Ângulos",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -1273,7 +1273,7 @@
       "key": "mo.arquiteto.angulos.intermediate.4",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 22",
+        "title": "Todo canto mede 150°",
         "description": "Achar os ângulos de um polígono regular e descobrir quantos lados ele tem.",
         "objectives": [
           {
@@ -1420,7 +1420,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Angulos",
+              "topic": "Ângulos",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -1456,7 +1456,7 @@
       "key": "mo.arquiteto.pitagoras.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 23",
+        "title": "Um corte paralelo no triângulo",
         "description": "Usar o Teorema de Tales e a semelhança para achar medidas.",
         "objectives": [
           {
@@ -1603,7 +1603,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Pitagoras",
+              "topic": "Teorema de Pitágoras",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -1639,7 +1639,7 @@
       "key": "mo.arquiteto.pitagoras.intermediate.2",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 24",
+        "title": "O prédio medido pela sombra",
         "description": "Usar o Teorema de Tales e a semelhança para achar medidas.",
         "objectives": [
           {
@@ -1786,7 +1786,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Pitagoras",
+              "topic": "Teorema de Pitágoras",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -1822,7 +1822,7 @@
       "key": "mo.arquiteto.pitagoras.intermediate.3",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 25",
+        "title": "Cateto menor virou nove",
         "description": "Usar o Teorema de Tales e a semelhança para achar medidas.",
         "objectives": [
           {
@@ -1969,7 +1969,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Pitagoras",
+              "topic": "Teorema de Pitágoras",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -2005,7 +2005,7 @@
       "key": "mo.arquiteto.pitagoras.intermediate.4",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 26",
+        "title": "Dois para cinco nos lados",
         "description": "Usar o Teorema de Tales e a semelhança para achar medidas.",
         "objectives": [
           {
@@ -2152,7 +2152,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Pitagoras",
+              "topic": "Teorema de Pitágoras",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -2188,8 +2188,8 @@
       "key": "mo.arquiteto.circulo.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 27",
-        "description": "Resolver, conferir e explicar uma relação de circulo.",
+        "title": "Uma fatia de canto reto",
+        "description": "Círculo e circunferência: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2330,7 +2330,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Circulo",
+              "topic": "Círculo e circunferência",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -2366,7 +2366,7 @@
       "key": "mo.arquiteto.circulo.intermediate.2",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 28",
+        "title": "Fatia de pizza medida em π",
         "description": "Achar a área e o arco de uma fatia do círculo.",
         "objectives": [
           {
@@ -2513,7 +2513,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Circulo",
+              "topic": "Círculo e circunferência",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -2549,7 +2549,7 @@
       "key": "mo.arquiteto.circulo.intermediate.3",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 29",
+        "title": "A beirada da fatia",
         "description": "Achar a área e o arco de uma fatia do círculo.",
         "objectives": [
           {
@@ -2696,7 +2696,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Circulo",
+              "topic": "Círculo e circunferência",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -2732,7 +2732,7 @@
       "key": "mo.arquiteto.circulo.intermediate.4",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 30",
+        "title": "Da área à abertura da fatia",
         "description": "Achar a área e o arco de uma fatia do círculo.",
         "objectives": [
           {
@@ -2879,7 +2879,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Circulo",
+              "topic": "Círculo e circunferência",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -2915,7 +2915,7 @@
       "key": "mo.arquiteto.coordenadas.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 31",
+        "title": "Em linha reta desde a origem",
         "description": "Usar o Teorema de Pitágoras com desenhos e pontos do plano.",
         "objectives": [
           {
@@ -3098,7 +3098,7 @@
       "key": "mo.arquiteto.coordenadas.intermediate.2",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 32",
+        "title": "Distância que cruza o eixo",
         "description": "Achar distâncias, contornos e áreas no plano e em figuras recortadas.",
         "objectives": [
           {
@@ -3281,7 +3281,7 @@
       "key": "mo.arquiteto.coordenadas.intermediate.3",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 33",
+        "title": "Preso no eixo x",
         "description": "Achar distâncias, contornos e áreas no plano e em figuras recortadas.",
         "objectives": [
           {
@@ -3464,7 +3464,7 @@
       "key": "mo.arquiteto.coordenadas.intermediate.4",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 34",
+        "title": "Volta completa no triângulo",
         "description": "Achar distâncias, contornos e áreas no plano e em figuras recortadas.",
         "objectives": [
           {
@@ -3647,8 +3647,8 @@
       "key": "mo.arquiteto.semelhanca.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 35",
-        "description": "Resolver, conferir e explicar uma relação de semelhanca.",
+        "title": "Triângulo com lados em dobro",
+        "description": "Semelhança: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3789,7 +3789,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Semelhanca",
+              "topic": "Semelhança",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -3825,7 +3825,7 @@
       "key": "mo.arquiteto.semelhanca.intermediate.2",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 36",
+        "title": "Todos os lados triplicam",
         "description": "Descobrir o que acontece com a área quando todos os lados mudam.",
         "objectives": [
           {
@@ -3968,7 +3968,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Semelhanca",
+              "topic": "Semelhança",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -4004,7 +4004,7 @@
       "key": "mo.arquiteto.semelhanca.intermediate.3",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 37",
+        "title": "Comparar lados só pelas áreas",
         "description": "Descobrir o que acontece com a área quando todos os lados mudam.",
         "objectives": [
           {
@@ -4148,7 +4148,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Semelhanca",
+              "topic": "Semelhança",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -4184,7 +4184,7 @@
       "key": "mo.arquiteto.semelhanca.intermediate.4",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 38",
+        "title": "Uma vez e meia maior",
         "description": "Descobrir o que acontece com a área quando todos os lados mudam.",
         "objectives": [
           {
@@ -4331,7 +4331,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Semelhanca",
+              "topic": "Semelhança",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -4367,8 +4367,8 @@
       "key": "mo.arquiteto.funcao.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 39",
-        "description": "Resolver, conferir e explicar uma relação de funcao.",
+        "title": "Duas máquinas, um só x",
+        "description": "Funções: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4505,7 +4505,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Funcao",
+              "topic": "Funções",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -4541,7 +4541,7 @@
       "key": "mo.arquiteto.funcao.intermediate.2",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 40",
+        "title": "Quando f alcança g",
         "description": "Trocar as letras por números, mesmo negativos.",
         "objectives": [
           {
@@ -4688,7 +4688,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Funcao",
+              "topic": "Funções",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -4724,7 +4724,7 @@
       "key": "mo.arquiteto.funcao.intermediate.3",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 41",
+        "title": "Quando o quadrado é o quíntuplo",
         "description": "Trocar as letras por números, mesmo negativos.",
         "objectives": [
           {
@@ -4871,7 +4871,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Funcao",
+              "topic": "Funções",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -4907,7 +4907,7 @@
       "key": "mo.arquiteto.funcao.intermediate.4",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 42",
+        "title": "Qual reta acerta o ponto?",
         "description": "Ligar a fórmula, os pontos e o gráfico de uma função.",
         "objectives": [
           {
@@ -5056,7 +5056,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Funcao",
+              "topic": "Funções",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -5092,7 +5092,7 @@
       "key": "mo.arquiteto.polinomio.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 43",
+        "title": "Zerar a conta com x positivo",
         "description": "Resolver equações com x² usando a raiz quadrada.",
         "objectives": [
           {
@@ -5233,7 +5233,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Polinomio",
+              "topic": "Polinômios",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -5269,7 +5269,7 @@
       "key": "mo.arquiteto.polinomio.intermediate.2",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 44",
+        "title": "Um cubo abre a soma",
         "description": "Trocar as letras por números, mesmo negativos.",
         "objectives": [
           {
@@ -5416,7 +5416,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Polinomio",
+              "topic": "Polinômios",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -5452,7 +5452,7 @@
       "key": "mo.arquiteto.polinomio.intermediate.3",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 45",
+        "title": "Três parcelas e um b negativo",
         "description": "Trocar as letras por números, mesmo negativos.",
         "objectives": [
           {
@@ -5599,7 +5599,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Polinomio",
+              "topic": "Polinômios",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -5635,7 +5635,7 @@
       "key": "mo.arquiteto.polinomio.intermediate.4",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 46",
+        "title": "Menos três no lugar do x",
         "description": "Trocar as letras por números, mesmo negativos.",
         "objectives": [
           {
@@ -5779,7 +5779,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Polinomio",
+              "topic": "Polinômios",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -5815,7 +5815,7 @@
       "key": "mo.arquiteto.combinatoria.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 47",
+        "title": "Duas bolas em três caixas",
         "description": "Contar grupos e caminhos em que a ordem não faz diferença.",
         "objectives": [
           {
@@ -5948,7 +5948,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Combinatoria",
+              "topic": "Combinatória",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -5984,7 +5984,7 @@
       "key": "mo.arquiteto.combinatoria.intermediate.2",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 48",
+        "title": "Mais uma bola, mesmas caixas",
         "description": "Contar grupos e caminhos em que a ordem não faz diferença.",
         "objectives": [
           {
@@ -6129,7 +6129,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Combinatoria",
+              "topic": "Combinatória",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -6165,7 +6165,7 @@
       "key": "mo.arquiteto.combinatoria.intermediate.3",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 49",
+        "title": "Cinco balas para três crianças",
         "description": "Contar grupos e caminhos em que a ordem não faz diferença.",
         "objectives": [
           {
@@ -6306,7 +6306,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Combinatoria",
+              "topic": "Combinatória",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"

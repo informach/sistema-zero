@@ -21,8 +21,8 @@
       "key": "mo.construtor.conjuntos.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 53",
-        "description": "Resolver, conferir e explicar uma relação de conjuntos.",
+        "title": "Todo mundo joga ou nada",
+        "description": "Conjuntos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -191,8 +191,8 @@
       "key": "mo.construtor.contagem.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 54",
-        "description": "Resolver, conferir e explicar uma relação de contagem.",
+        "title": "Adesivos de símbolo e moldura",
+        "description": "Contagem: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -469,7 +469,7 @@
       "key": "mo.construtor.contagem.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 55",
+        "title": "Adesivos com três escolhas",
         "description": "Resolver e conferir um problema sobre todas as combinações.",
         "objectives": [
           {
@@ -723,7 +723,7 @@
       "key": "mo.construtor.contagem.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 56",
+        "title": "A soma preferida das roletas",
         "description": "Resolver e conferir um problema sobre chance com duas roletas.",
         "objectives": [
           {
@@ -1033,8 +1033,8 @@
       "key": "mo.construtor.contagem.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 57",
-        "description": "Resolver, conferir e explicar uma relação de contagem.",
+        "title": "A estrela sem moldura redonda",
+        "description": "Contagem: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1419,8 +1419,8 @@
       "key": "mo.construtor.caminhos.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 58",
-        "description": "Resolver, conferir e explicar uma relação de caminhos.",
+        "title": "O robô desvia das pedras",
+        "description": "Caminhos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1585,8 +1585,8 @@
       "key": "mo.construtor.caminhos.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 59",
-        "description": "Resolver, conferir e explicar uma relação de caminhos.",
+        "title": "Onde o robô para?",
+        "description": "Caminhos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1762,8 +1762,8 @@
       "key": "mo.construtor.caminhos.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 60",
-        "description": "Resolver, conferir e explicar uma relação de caminhos.",
+        "title": "Quantos passos até a casa F4?",
+        "description": "Caminhos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1932,7 +1932,7 @@
       "key": "mo.construtor.logica.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 61",
+        "title": "Quatro amigos em ordem",
         "description": "Resolver e conferir um problema sobre ordem numa fila.",
         "objectives": [
           {
@@ -2068,7 +2068,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Logica",
+              "topic": "Lógica",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -2104,8 +2104,8 @@
       "key": "mo.construtor.dados.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 62",
-        "description": "Resolver, conferir e explicar uma relação de dados.",
+        "title": "Coluna parada entre dois números",
+        "description": "Tabelas e gráficos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2234,7 +2234,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Dados",
+              "topic": "Tabelas e gráficos",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -2270,8 +2270,8 @@
       "key": "mo.construtor.dados.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 63",
-        "description": "Resolver, conferir e explicar uma relação de dados.",
+        "title": "Bola, boneca ou pipa",
+        "description": "Tabelas e gráficos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2400,7 +2400,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Dados",
+              "topic": "Tabelas e gráficos",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -2436,8 +2436,8 @@
       "key": "mo.construtor.dados.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 64",
-        "description": "Resolver, conferir e explicar uma relação de dados.",
+        "title": "Leituras de março a maio",
+        "description": "Tabelas e gráficos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2570,7 +2570,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Dados",
+              "topic": "Tabelas e gráficos",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -2606,8 +2606,8 @@
       "key": "mo.construtor.dados.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 65",
-        "description": "Resolver, conferir e explicar uma relação de dados.",
+        "title": "Quem votou no laranja?",
+        "description": "Tabelas e gráficos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2740,7 +2740,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Dados",
+              "topic": "Tabelas e gráficos",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -2776,8 +2776,8 @@
       "key": "mo.construtor.operacoes.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 66",
-        "description": "Resolver, conferir e explicar uma relação de operacoes.",
+        "title": "Duas caixas com seis peças",
+        "description": "Operações: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2906,7 +2906,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Operacoes",
+              "topic": "Operações",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -2942,8 +2942,8 @@
       "key": "mo.construtor.operacoes.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 67",
-        "description": "Resolver, conferir e explicar uma relação de operacoes.",
+        "title": "Cinco peças em cada caixa",
+        "description": "Operações: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3072,7 +3072,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Operacoes",
+              "topic": "Operações",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -3108,7 +3108,7 @@
       "key": "mo.construtor.operacoes.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 68",
+        "title": "Caixa grande, caixa pequena",
         "description": "Resolver e conferir um problema sobre quantidades em que uma é o dobro da outra.",
         "objectives": [
           {
@@ -3238,7 +3238,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Operacoes",
+              "topic": "Operações",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -3274,8 +3274,8 @@
       "key": "mo.construtor.operacoes.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 69",
-        "description": "Resolver, conferir e explicar uma relação de operacoes.",
+        "title": "Cadernos em caixas e soltos",
+        "description": "Operações: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3408,7 +3408,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Operacoes",
+              "topic": "Operações",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -3444,8 +3444,8 @@
       "key": "mo.construtor.trocas-posicionais.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 70",
-        "description": "Resolver, conferir e explicar uma relação de trocas posicionais.",
+        "title": "Junta dez, vira dezena",
+        "description": "Contas com trocas: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3574,7 +3574,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Trocas posicionais",
+              "topic": "Contas com trocas",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -3610,7 +3610,7 @@
       "key": "mo.construtor.trocas-posicionais.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 71",
+        "title": "Um suco e um pão",
         "description": "Resolver e conferir um problema sobre preço com centavos.",
         "objectives": [
           {
@@ -3746,7 +3746,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Trocas posicionais",
+              "topic": "Contas com trocas",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -3782,7 +3782,7 @@
       "key": "mo.construtor.trocas-posicionais.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 72",
+        "title": "O troco do lanche",
         "description": "Resolver e conferir um problema sobre troco com centavos.",
         "objectives": [
           {
@@ -3923,7 +3923,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Trocas posicionais",
+              "topic": "Contas com trocas",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -3959,8 +3959,8 @@
       "key": "mo.construtor.trocas-posicionais.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 73",
-        "description": "Resolver, conferir e explicar uma relação de trocas posicionais.",
+        "title": "Os pontos que Dedé ganhou",
+        "description": "Contas com trocas: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4093,7 +4093,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Trocas posicionais",
+              "topic": "Contas com trocas",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -4129,8 +4129,8 @@
       "key": "mo.construtor.multiplicar-decompor.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 74",
-        "description": "Resolver, conferir e explicar uma relação de multiplicar decompor.",
+        "title": "Duas continhas em vez de uma",
+        "description": "Multiplicar em partes: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4259,7 +4259,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Multiplicar decompor",
+              "topic": "Multiplicar em partes",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -4295,8 +4295,8 @@
       "key": "mo.construtor.multiplicar-decompor.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 75",
-        "description": "Resolver, conferir e explicar uma relação de multiplicar decompor.",
+        "title": "Treze vira dez mais três",
+        "description": "Multiplicar em partes: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4425,7 +4425,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Multiplicar decompor",
+              "topic": "Multiplicar em partes",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -4461,8 +4461,8 @@
       "key": "mo.construtor.multiplicar-decompor.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 76",
-        "description": "Resolver, conferir e explicar uma relação de multiplicar decompor.",
+        "title": "Primeiro vinte, depois sete",
+        "description": "Multiplicar em partes: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4595,7 +4595,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Multiplicar decompor",
+              "topic": "Multiplicar em partes",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -4631,8 +4631,8 @@
       "key": "mo.construtor.multiplicar-decompor.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 77",
-        "description": "Resolver, conferir e explicar uma relação de multiplicar decompor.",
+        "title": "Dezesseis ônibus lotados",
+        "description": "Multiplicar em partes: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4765,7 +4765,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Multiplicar decompor",
+              "topic": "Multiplicar em partes",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -4801,8 +4801,8 @@
       "key": "mo.construtor.divisao-euclidiana.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 78",
-        "description": "Resolver, conferir e explicar uma relação de divisao euclidiana.",
+        "title": "Caixas cheias de ovos",
+        "description": "Divisão com resto: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4931,7 +4931,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Divisao euclidiana",
+              "topic": "Divisão com resto",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -4967,8 +4967,8 @@
       "key": "mo.construtor.divisao-euclidiana.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 79",
-        "description": "Resolver, conferir e explicar uma relação de divisao euclidiana.",
+        "title": "Van para todo mundo",
+        "description": "Divisão com resto: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5097,7 +5097,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Divisao euclidiana",
+              "topic": "Divisão com resto",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -5133,8 +5133,8 @@
       "key": "mo.construtor.divisao-euclidiana.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 80",
-        "description": "Resolver, conferir e explicar uma relação de divisao euclidiana.",
+        "title": "Grupos de sete num número grande",
+        "description": "Divisão com resto: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5267,7 +5267,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Divisao euclidiana",
+              "topic": "Divisão com resto",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -5303,8 +5303,8 @@
       "key": "mo.construtor.divisao-euclidiana.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 81",
-        "description": "Resolver, conferir e explicar uma relação de divisao euclidiana.",
+        "title": "Figurinhas fora do pacote",
+        "description": "Divisão com resto: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5437,7 +5437,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Divisao euclidiana",
+              "topic": "Divisão com resto",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -5473,8 +5473,8 @@
       "key": "mo.construtor.medidas-unidades.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 82",
-        "description": "Resolver, conferir e explicar uma relação de medidas unidades.",
+        "title": "Dois metros em centímetros",
+        "description": "Medidas e unidades: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5606,7 +5606,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Medidas unidades",
+              "topic": "Medidas e unidades",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -5642,7 +5642,7 @@
       "key": "mo.construtor.medidas-unidades.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 83",
+        "title": "Um tapete de metro e meio",
         "description": "Resolver e conferir um problema sobre metros e centímetros.",
         "objectives": [
           {
@@ -5775,7 +5775,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Medidas unidades",
+              "topic": "Medidas e unidades",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -5811,8 +5811,8 @@
       "key": "mo.construtor.medidas-unidades.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 84",
-        "description": "Resolver, conferir e explicar uma relação de medidas unidades.",
+        "title": "Uma corda em pedaços iguais",
+        "description": "Medidas e unidades: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5945,7 +5945,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Medidas unidades",
+              "topic": "Medidas e unidades",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -5981,8 +5981,8 @@
       "key": "mo.construtor.medidas-unidades.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 85",
-        "description": "Resolver, conferir e explicar uma relação de medidas unidades.",
+        "title": "A sobra da fita de Debinha",
+        "description": "Medidas e unidades: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -6118,7 +6118,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Medidas unidades",
+              "topic": "Medidas e unidades",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -6154,8 +6154,8 @@
       "key": "mo.construtor.calendario.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 86",
-        "description": "Resolver, conferir e explicar uma relação de calendario.",
+        "title": "Segunda, mais dezesseis dias",
+        "description": "Calendário: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -6295,7 +6295,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Calendario",
+              "topic": "Calendário",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -6331,8 +6331,8 @@
       "key": "mo.construtor.calendario.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 87",
-        "description": "Resolver, conferir e explicar uma relação de calendario.",
+        "title": "Um salto de dezoito dias",
+        "description": "Calendário: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -6472,7 +6472,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Calendario",
+              "topic": "Calendário",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"

@@ -21,7 +21,7 @@
       "key": "mo.inventor.multiplicar-decompor.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 85",
+        "title": "Um buraco no meio do número",
         "description": "Resolver, conferir e explicar: divisível por 3.",
         "objectives": [
           {
@@ -195,8 +195,8 @@
       "key": "mo.inventor.divisao-euclidiana.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 86",
-        "description": "Resolver, conferir e explicar uma relação de divisão com resto.",
+        "title": "Quantos setes completos?",
+        "description": "Divisão com resto: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -361,7 +361,7 @@
       "key": "mo.inventor.divisao-euclidiana.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 87",
+        "title": "Que algarismo falta para o nove?",
         "description": "Resolver, conferir e explicar: divisível por 9.",
         "objectives": [
           {
@@ -531,7 +531,7 @@
       "key": "mo.inventor.divisao-euclidiana.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 88",
+        "title": "Três sim, nove não",
         "description": "Resolver, conferir e explicar: divisível por 3 e não por 9.",
         "objectives": [
           {
@@ -703,7 +703,7 @@
       "key": "mo.inventor.divisao-euclidiana.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 89",
+        "title": "Dois, um, cinco, sem parar",
         "description": "Resolver, conferir e explicar: soma de um grupo que se repete.",
         "objectives": [
           {
@@ -873,7 +873,7 @@
       "key": "mo.inventor.poligonos.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 90",
+        "title": "Ângulo amarelo, ângulo azul",
         "description": "Resolver, conferir e explicar: ângulos com retas paralelas.",
         "objectives": [
           {
@@ -1039,8 +1039,8 @@
       "key": "mo.inventor.poligonos.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 91",
-        "description": "Resolver, conferir e explicar uma relação de polígonos.",
+        "title": "Oito lados cortados em triângulos",
+        "description": "Polígonos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1205,7 +1205,7 @@
       "key": "mo.inventor.poligonos.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 92",
+        "title": "O quarto ângulo",
         "description": "Resolver, conferir e explicar: ângulos do quadrilátero.",
         "objectives": [
           {
@@ -1371,7 +1371,7 @@
       "key": "mo.inventor.poligonos.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 93",
+        "title": "Ponteiros às quatro em ponto",
         "description": "Resolver, conferir e explicar: ângulos do relógio.",
         "objectives": [
           {
@@ -1545,8 +1545,8 @@
       "key": "mo.inventor.quadrados-magicos.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 94",
-        "description": "Resolver, conferir e explicar uma relação de quadrados mágicos.",
+        "title": "Um lugar vazio no quadrado mágico",
+        "description": "Quadrados mágicos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1715,7 +1715,7 @@
       "key": "mo.inventor.quadrados-magicos.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 95",
+        "title": "Tudo soma dezoito",
         "description": "Resolver, conferir e explicar: quadrado mágico.",
         "objectives": [
           {
@@ -1885,7 +1885,7 @@
       "key": "mo.inventor.quadrados-magicos.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 96",
+        "title": "Vinte e um em toda linha",
         "description": "Resolver, conferir e explicar: quadrado mágico em dois passos.",
         "objectives": [
           {
@@ -2055,7 +2055,7 @@
       "key": "mo.inventor.quadrados-magicos.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 97",
+        "title": "Qual é a soma mágica?",
         "description": "Resolver, conferir e explicar: quadrado mágico sem a soma.",
         "objectives": [
           {
@@ -2225,8 +2225,8 @@
       "key": "mo.inventor.algoritmos.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 98",
-        "description": "Resolver, conferir e explicar uma relação de algoritmos.",
+        "title": "O quatro entra na máquina",
+        "description": "Passos e máquinas de calcular: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2359,7 +2359,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Algoritmos",
+              "topic": "Passos e máquinas de calcular",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -2395,7 +2395,7 @@
       "key": "mo.inventor.algoritmos.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 99",
+        "title": "Saiu vinte, entrou quanto?",
         "description": "Resolver, conferir e explicar: máquina de trás para a frente.",
         "objectives": [
           {
@@ -2529,7 +2529,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Algoritmos",
+              "topic": "Passos e máquinas de calcular",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -2565,7 +2565,7 @@
       "key": "mo.inventor.algoritmos.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 100",
+        "title": "Nove no fluxograma",
         "description": "Resolver, conferir e explicar: fluxograma.",
         "objectives": [
           {
@@ -2695,7 +2695,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Algoritmos",
+              "topic": "Passos e máquinas de calcular",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -2731,7 +2731,7 @@
       "key": "mo.inventor.algoritmos.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 101",
+        "title": "Duas passagens pelo fluxograma",
         "description": "Resolver, conferir e explicar: fluxograma com repetição.",
         "objectives": [
           {
@@ -2865,7 +2865,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Algoritmos",
+              "topic": "Passos e máquinas de calcular",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -2901,7 +2901,7 @@
       "key": "mo.inventor.decimal.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 102",
+        "title": "Quinze dezenas num número só",
         "description": "Resolver, conferir e explicar: trocas entre as casas.",
         "objectives": [
           {
@@ -3071,7 +3071,7 @@
       "key": "mo.inventor.decimal.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 103",
+        "title": "Décimos que passam de dez",
         "description": "Resolver, conferir e explicar: casas depois da vírgula.",
         "objectives": [
           {
@@ -3241,7 +3241,7 @@
       "key": "mo.inventor.decimal.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 104",
+        "title": "A centena mais próxima",
         "description": "Resolver, conferir e explicar: arredondar.",
         "objectives": [
           {
@@ -3411,7 +3411,7 @@
       "key": "mo.inventor.decimal.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 105",
+        "title": "Quem ganha, 0,8 ou 0,75?",
         "description": "Resolver, conferir e explicar: comparar decimais.",
         "objectives": [
           {
@@ -3578,7 +3578,7 @@
       "key": "mo.inventor.igualdade.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 106",
+        "title": "Quanto falta ao sete?",
         "description": "Resolver, conferir e explicar: igualdade.",
         "objectives": [
           {
@@ -3708,7 +3708,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Igualdade",
+              "topic": "Igualdades e balanças",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -3744,7 +3744,7 @@
       "key": "mo.inventor.igualdade.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 107",
+        "title": "Catorze é o dobro de quem?",
         "description": "Resolver, conferir e explicar: igualdade com vezes.",
         "objectives": [
           {
@@ -3874,7 +3874,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Igualdade",
+              "topic": "Igualdades e balanças",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -3910,7 +3910,7 @@
       "key": "mo.inventor.igualdade.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 108",
+        "title": "O número dobrou e ganhou três",
         "description": "Resolver, conferir e explicar: equação de dois passos.",
         "objectives": [
           {
@@ -4044,7 +4044,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Igualdade",
+              "topic": "Igualdades e balanças",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -4080,7 +4080,7 @@
       "key": "mo.inventor.igualdade.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 109",
+        "title": "Triplicou e perdeu quatro",
         "description": "Resolver, conferir e explicar: equação de dois passos.",
         "objectives": [
           {
@@ -4214,7 +4214,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Igualdade",
+              "topic": "Igualdades e balanças",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -4250,7 +4250,7 @@
       "key": "mo.inventor.fila.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 110",
+        "title": "Debinha vista das duas pontas",
         "description": "Resolver, conferir e explicar: posição na fila.",
         "objectives": [
           {
@@ -4380,7 +4380,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Fila",
+              "topic": "Filas e posições",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -4416,7 +4416,7 @@
       "key": "mo.inventor.fila.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 111",
+        "title": "Bola, corda e peteca",
         "description": "Resolver, conferir e explicar: tabela de pistas.",
         "objectives": [
           {
@@ -4552,7 +4552,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Fila",
+              "topic": "Filas e posições",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -4588,7 +4588,7 @@
       "key": "mo.inventor.fila.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 112",
+        "title": "Só uma fala é verdade",
         "description": "Resolver, conferir e explicar: verdade ou mentira.",
         "objectives": [
           {
@@ -4719,7 +4719,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Fila",
+              "topic": "Filas e posições",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -4755,7 +4755,7 @@
       "key": "mo.inventor.fila.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 113",
+        "title": "Gato, cão, peixe e ave",
         "description": "Resolver, conferir e explicar: tabela de pistas.",
         "objectives": [
           {
@@ -4891,7 +4891,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Fila",
+              "topic": "Filas e posições",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -4927,7 +4927,7 @@
       "key": "mo.inventor.ciclo.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 114",
+        "title": "O décimo da sequência",
         "description": "Resolver, conferir e explicar: termo distante da sequência.",
         "objectives": [
           {
@@ -5061,7 +5061,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Ciclo",
+              "topic": "Sequências e padrões",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -5097,7 +5097,7 @@
       "key": "mo.inventor.ciclo.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 115",
+        "title": "Em que lugar está o quarenta?",
         "description": "Resolver, conferir e explicar: posição na sequência.",
         "objectives": [
           {
@@ -5231,7 +5231,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Ciclo",
+              "topic": "Sequências e padrões",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -5267,7 +5267,7 @@
       "key": "mo.inventor.ciclo.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 116",
+        "title": "Luz azul, luz verde",
         "description": "Resolver, conferir e explicar: menor múltiplo comum.",
         "objectives": [
           {
@@ -5401,7 +5401,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Ciclo",
+              "topic": "Sequências e padrões",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -5437,7 +5437,7 @@
       "key": "mo.inventor.ciclo.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 117",
+        "title": "Dois sinais em uma hora",
         "description": "Resolver, conferir e explicar: múltiplos comuns.",
         "objectives": [
           {
@@ -5571,7 +5571,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Ciclo",
+              "topic": "Sequências e padrões",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -5607,7 +5607,7 @@
       "key": "mo.inventor.espacial.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 118",
+        "title": "As pontas da pirâmide",
         "description": "Resolver, conferir e explicar: faces, vértices e arestas.",
         "objectives": [
           {
@@ -5773,7 +5773,7 @@
       "key": "mo.inventor.espacial.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 119",
+        "title": "O espaço dentro da caixa",
         "description": "Resolver, conferir e explicar: volume.",
         "objectives": [
           {

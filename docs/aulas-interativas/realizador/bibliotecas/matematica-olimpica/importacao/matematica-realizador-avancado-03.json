@@ -21,8 +21,8 @@
       "key": "mo.realizador.equacao.advanced.3",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 71",
-        "description": "Resolver, conferir e explicar uma relação de equacao.",
+        "title": "Reta e curva, quantos toques?",
+        "description": "Equações: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -138,7 +138,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Equacao",
+              "topic": "Equações",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -174,8 +174,8 @@
       "key": "mo.realizador.equacao.advanced.4",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 72",
-        "description": "Resolver, conferir e explicar uma relação de equacao.",
+        "title": "Bolos, tortas e o maior lucro",
+        "description": "Equações: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -291,7 +291,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Equacao",
+              "topic": "Equações",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -327,8 +327,8 @@
       "key": "mo.realizador.potencias.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 73",
-        "description": "Resolver, conferir e explicar uma relação de potencias.",
+        "title": "Raiz da soma, soma das raízes",
+        "description": "Potências e raízes: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -444,7 +444,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Potencias",
+              "topic": "Potências e raízes",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -480,8 +480,8 @@
       "key": "mo.realizador.potencias.advanced.2",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 74",
-        "description": "Resolver, conferir e explicar uma relação de potencias.",
+        "title": "Dois à trigésima contra um bilhão",
+        "description": "Potências e raízes: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -597,7 +597,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Potencias",
+              "topic": "Potências e raízes",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -633,8 +633,8 @@
       "key": "mo.realizador.potencias.advanced.3",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 75",
-        "description": "Resolver, conferir e explicar uma relação de potencias.",
+        "title": "Três logs a partir de um",
+        "description": "Potências e raízes: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -750,7 +750,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Potencias",
+              "topic": "Potências e raízes",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -786,8 +786,8 @@
       "key": "mo.realizador.potencias.advanced.4",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 76",
-        "description": "Resolver, conferir e explicar uma relação de potencias.",
+        "title": "Tirando a raiz de baixo",
+        "description": "Potências e raízes: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -903,7 +903,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Potencias",
+              "topic": "Potências e raízes",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -939,8 +939,8 @@
       "key": "mo.realizador.angulos.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 77",
-        "description": "Resolver, conferir e explicar uma relação de angulos.",
+        "title": "Abrindo o ângulo entre dois lados",
+        "description": "Ângulos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1056,7 +1056,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Angulos",
+              "topic": "Ângulos",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -1092,8 +1092,8 @@
       "key": "mo.realizador.circulo.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 78",
-        "description": "Resolver, conferir e explicar uma relação de circulo.",
+        "title": "Raio em dobro, volta e área",
+        "description": "Círculo e circunferência: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1209,7 +1209,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Circulo",
+              "topic": "Círculo e circunferência",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -1245,8 +1245,8 @@
       "key": "mo.realizador.coordenadas.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 79",
-        "description": "Resolver, conferir e explicar uma relação de coordenadas.",
+        "title": "À mesma distância dos três cantos",
+        "description": "Coordenadas: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1398,8 +1398,8 @@
       "key": "mo.realizador.probabilidade.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 80",
-        "description": "Resolver, conferir e explicar uma relação de probabilidade.",
+        "title": "Toda soma tem a mesma chance?",
+        "description": "Probabilidade: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1551,8 +1551,8 @@
       "key": "mo.realizador.invariante.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 81",
-        "description": "Resolver, conferir e explicar uma relação de invariante.",
+        "title": "Um sobe, o outro desce",
+        "description": "O que nunca muda: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1668,7 +1668,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Invariante",
+              "topic": "O que nunca muda",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -1704,8 +1704,8 @@
       "key": "mo.realizador.quadrados-magicos.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 82",
-        "description": "Resolver, conferir e explicar uma relação de quadrados magicos.",
+        "title": "O centro do quadrado mágico",
+        "description": "Quadrados mágicos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1821,7 +1821,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Quadrados magicos",
+              "topic": "Quadrados mágicos",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -1857,8 +1857,8 @@
       "key": "mo.realizador.algoritmos.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 83",
-        "description": "Resolver, conferir e explicar uma relação de algoritmos.",
+        "title": "Por que Euclides dá certo?",
+        "description": "Passos e máquinas de calcular: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1974,7 +1974,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Algoritmos",
+              "topic": "Passos e máquinas de calcular",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -2010,8 +2010,8 @@
       "key": "mo.realizador.espacial.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 84",
-        "description": "Resolver, conferir e explicar uma relação de espacial.",
+        "title": "Cone cheio até a meia altura",
+        "description": "Figuras espaciais: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2127,7 +2127,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Espacial",
+              "topic": "Figuras espaciais",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -2163,8 +2163,8 @@
       "key": "mo.realizador.pitagoras.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 85",
-        "description": "Resolver, conferir e explicar uma relação de pitagoras.",
+        "title": "Prova sem olhar o desenho",
+        "description": "Teorema de Pitágoras: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2280,7 +2280,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Pitagoras",
+              "topic": "Teorema de Pitágoras",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -2316,8 +2316,8 @@
       "key": "mo.realizador.semelhanca.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 86",
-        "description": "Resolver, conferir e explicar uma relação de semelhanca.",
+        "title": "Ligando os meios de dois lados",
+        "description": "Semelhança: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2433,7 +2433,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Semelhanca",
+              "topic": "Semelhança",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -2469,8 +2469,8 @@
       "key": "mo.realizador.funcao.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 87",
-        "description": "Resolver, conferir e explicar uma relação de funcao.",
+        "title": "Onde a conta chega ao mínimo",
+        "description": "Funções: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2586,7 +2586,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Funcao",
+              "topic": "Funções",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -2622,8 +2622,8 @@
       "key": "mo.realizador.funcao.advanced.2",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 88",
-        "description": "Resolver, conferir e explicar uma relação de funcao.",
+        "title": "O ponto mais alto da bola",
+        "description": "Funções: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2739,7 +2739,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Funcao",
+              "topic": "Funções",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -2775,8 +2775,8 @@
       "key": "mo.realizador.funcao.advanced.3",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 89",
-        "description": "Resolver, conferir e explicar uma relação de funcao.",
+        "title": "Uma volta na roda-gigante",
+        "description": "Funções: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2892,7 +2892,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Funcao",
+              "topic": "Funções",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -2928,8 +2928,8 @@
       "key": "mo.realizador.funcao.advanced.4",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 90",
-        "description": "Resolver, conferir e explicar uma relação de funcao.",
+        "title": "O remédio chega a zero?",
+        "description": "Funções: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3045,7 +3045,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Funcao",
+              "topic": "Funções",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -3081,8 +3081,8 @@
       "key": "mo.realizador.polinomio.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 91",
-        "description": "Resolver, conferir e explicar uma relação de polinomio.",
+        "title": "Duas raízes e uma conferência",
+        "description": "Polinômios: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3198,7 +3198,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Polinomio",
+              "topic": "Polinômios",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -3234,8 +3234,8 @@
       "key": "mo.realizador.polinomio.advanced.2",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 92",
-        "description": "Resolver, conferir e explicar uma relação de polinomio.",
+        "title": "Uma solução abre as outras",
+        "description": "Polinômios: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3351,7 +3351,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Polinomio",
+              "topic": "Polinômios",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -3387,8 +3387,8 @@
       "key": "mo.realizador.polinomio.advanced.3",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 93",
-        "description": "Resolver, conferir e explicar uma relação de polinomio.",
+        "title": "Soluções que ninguém precisa achar",
+        "description": "Polinômios: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3504,7 +3504,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Polinomio",
+              "topic": "Polinômios",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -3540,8 +3540,8 @@
       "key": "mo.realizador.polinomio.advanced.4",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 94",
-        "description": "Resolver, conferir e explicar uma relação de polinomio.",
+        "title": "Dois valores e um resto",
+        "description": "Polinômios: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3657,7 +3657,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Polinomio",
+              "topic": "Polinômios",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -3693,8 +3693,8 @@
       "key": "mo.realizador.combinatoria.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 95",
-        "description": "Resolver, conferir e explicar uma relação de combinatoria.",
+        "title": "Dois que não podem ficar juntos",
+        "description": "Combinatória: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3810,7 +3810,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Combinatoria",
+              "topic": "Combinatória",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -3846,8 +3846,8 @@
       "key": "mo.realizador.combinatoria.advanced.2",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 96",
-        "description": "Resolver, conferir e explicar uma relação de combinatoria.",
+        "title": "Todas as cartas no envelope errado",
+        "description": "Combinatória: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3963,7 +3963,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Combinatoria",
+              "topic": "Combinatória",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -3999,8 +3999,8 @@
       "key": "mo.realizador.combinatoria.advanced.3",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 97",
-        "description": "Resolver, conferir e explicar uma relação de combinatoria.",
+        "title": "Quatro algarismos que somam quatro",
+        "description": "Combinatória: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4116,7 +4116,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Combinatoria",
+              "topic": "Combinatória",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -4152,8 +4152,8 @@
       "key": "mo.realizador.combinatoria.advanced.4",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 98",
-        "description": "Resolver, conferir e explicar uma relação de combinatoria.",
+        "title": "Dez degraus de um ou dois",
+        "description": "Combinatória: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4269,7 +4269,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Combinatoria",
+              "topic": "Combinatória",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -4305,8 +4305,8 @@
       "key": "mo.realizador.sistemas.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 99",
-        "description": "Resolver, conferir e explicar uma relação de sistemas.",
+        "title": "Oito ou nove muda tudo",
+        "description": "Sistemas de equações: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4422,7 +4422,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Sistemas",
+              "topic": "Sistemas de equações",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -4458,8 +4458,8 @@
       "key": "mo.realizador.recorrencia.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 100",
-        "description": "Resolver, conferir e explicar uma relação de recorrencia.",
+        "title": "Restos que voltam ao começo",
+        "description": "Recorrências: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4575,7 +4575,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Recorrencia",
+              "topic": "Recorrências",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -4611,8 +4611,8 @@
       "key": "mo.realizador.inducao.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 101",
-        "description": "Resolver, conferir e explicar uma relação de inducao.",
+        "title": "Uma prova para todo n",
+        "description": "Indução: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4728,7 +4728,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Inducao",
+              "topic": "Indução",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -4764,8 +4764,8 @@
       "key": "mo.realizador.condicional.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 102",
-        "description": "Resolver, conferir e explicar uma relação de condicional.",
+        "title": "Par, múltiplo de três ou ambos",
+        "description": "Probabilidade condicional: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4881,7 +4881,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Condicional",
+              "topic": "Probabilidade condicional",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -4917,8 +4917,8 @@
       "key": "mo.realizador.trigonometria.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 103",
-        "description": "Resolver, conferir e explicar uma relação de trigonometria.",
+        "title": "Dois lados e a área máxima",
+        "description": "Trigonometria: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5070,8 +5070,8 @@
       "key": "mo.realizador.analitica3d.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 104",
-        "description": "Resolver, conferir e explicar uma relação de analitica3d.",
+        "title": "A reta encontra o plano?",
+        "description": "Geometria com coordenadas no espaço: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5187,7 +5187,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Analitica3d",
+              "topic": "Geometria com coordenadas no espaço",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -5223,8 +5223,8 @@
       "key": "mo.realizador.funcional.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 105",
-        "description": "Resolver, conferir e explicar uma relação de funcional.",
+        "title": "Descobrindo f nas frações",
+        "description": "Funções e equações funcionais: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5340,7 +5340,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Funcional",
+              "topic": "Funções e equações funcionais",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"

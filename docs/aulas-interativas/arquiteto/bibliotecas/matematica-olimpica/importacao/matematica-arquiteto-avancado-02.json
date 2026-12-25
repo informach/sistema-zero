@@ -4469,8 +4469,8 @@
       "key": "mo.arquiteto.divisibilidade.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 01",
-        "description": "Resolver, conferir e explicar uma relação de divisibilidade.",
+        "title": "Vale para quaisquer três seguidos?",
+        "description": "Divisibilidade: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4624,8 +4624,8 @@
       "key": "mo.arquiteto.mdc.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 02",
-        "description": "Resolver, conferir e explicar uma relação de mdc.",
+        "title": "Por que não um pedaço maior?",
+        "description": "Divisores e múltiplos em comum: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4743,7 +4743,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Mdc",
+              "topic": "Divisores e múltiplos em comum",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -4779,8 +4779,8 @@
       "key": "mo.arquiteto.mdc.advanced.2",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 03",
-        "description": "Resolver, conferir e explicar uma relação de mdc.",
+        "title": "Duas tiras, pedaços todos iguais",
+        "description": "Divisores e múltiplos em comum: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4917,7 +4917,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Mdc",
+              "topic": "Divisores e múltiplos em comum",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -4953,8 +4953,8 @@
       "key": "mo.arquiteto.mdc.advanced.3",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 04",
-        "description": "Resolver, conferir e explicar uma relação de mdc.",
+        "title": "Nenhum retalho nas duas tiras",
+        "description": "Divisores e múltiplos em comum: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5091,7 +5091,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Mdc",
+              "topic": "Divisores e múltiplos em comum",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -5127,8 +5127,8 @@
       "key": "mo.arquiteto.mdc.advanced.4",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 05",
-        "description": "Resolver, conferir e explicar uma relação de mdc.",
+        "title": "Contando os pedaços das duas tiras",
+        "description": "Divisores e múltiplos em comum: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5261,7 +5261,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Mdc",
+              "topic": "Divisores e múltiplos em comum",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -5297,8 +5297,8 @@
       "key": "mo.arquiteto.paridade.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 06",
-        "description": "Resolver, conferir e explicar uma relação de paridade.",
+        "title": "Vinte e cinco casas, só dominós",
+        "description": "Pares e ímpares: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5433,7 +5433,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Paridade",
+              "topic": "Pares e ímpares",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -5469,8 +5469,8 @@
       "key": "mo.arquiteto.gavetas.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 07",
-        "description": "Resolver, conferir e explicar uma relação de gavetas.",
+        "title": "Tire uma e a garantia cai",
+        "description": "Garantir no pior caso: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5588,7 +5588,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Gavetas",
+              "topic": "Garantir no pior caso",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -5624,8 +5624,8 @@
       "key": "mo.arquiteto.gavetas.advanced.2",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 08",
-        "description": "Resolver, conferir e explicar uma relação de gavetas.",
+        "title": "Só duas caixas para encher",
+        "description": "Garantir no pior caso: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5754,7 +5754,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Gavetas",
+              "topic": "Garantir no pior caso",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -5790,8 +5790,8 @@
       "key": "mo.arquiteto.gavetas.advanced.3",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 09",
-        "description": "Resolver, conferir e explicar uma relação de gavetas.",
+        "title": "Quinze peças bastam para garantir?",
+        "description": "Garantir no pior caso: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5926,7 +5926,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Gavetas",
+              "topic": "Garantir no pior caso",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -5962,8 +5962,8 @@
       "key": "mo.arquiteto.gavetas.advanced.4",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 10",
-        "description": "Resolver, conferir e explicar uma relação de gavetas.",
+        "title": "A terceira peça na mesma caixa",
+        "description": "Garantir no pior caso: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -6096,7 +6096,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Gavetas",
+              "topic": "Garantir no pior caso",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -6132,8 +6132,8 @@
       "key": "mo.arquiteto.equacao.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 11",
-        "description": "Resolver, conferir e explicar uma relação de equacao.",
+        "title": "Da área de volta ao lado",
+        "description": "Equações: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -6266,7 +6266,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Equacao",
+              "topic": "Equações",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -6302,8 +6302,8 @@
       "key": "mo.arquiteto.equacao.advanced.2",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 12",
-        "description": "Resolver, conferir e explicar uma relação de equacao.",
+        "title": "Quem, ao quadrado, vira 4?",
+        "description": "Equações: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -6438,7 +6438,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Equacao",
+              "topic": "Equações",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -6474,8 +6474,8 @@
       "key": "mo.arquiteto.equacao.advanced.3",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 13",
-        "description": "Resolver, conferir e explicar uma relação de equacao.",
+        "title": "O 3 não está sozinho",
+        "description": "Equações: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -6608,7 +6608,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Equacao",
+              "topic": "Equações",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -6644,8 +6644,8 @@
       "key": "mo.arquiteto.equacao.advanced.4",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 14",
-        "description": "Resolver, conferir e explicar uma relação de equacao.",
+        "title": "Serve na conta e no quadrado?",
+        "description": "Equações: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -6763,7 +6763,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Equacao",
+              "topic": "Equações",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -6799,8 +6799,8 @@
       "key": "mo.arquiteto.potencias.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 15",
-        "description": "Resolver, conferir e explicar uma relação de potencias.",
+        "title": "Raiz de uma soma, sem calculadora",
+        "description": "Potências e raízes: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -6932,7 +6932,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Potencias",
+              "topic": "Potências e raízes",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -6968,8 +6968,8 @@
       "key": "mo.arquiteto.potencias.advanced.2",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 16",
-        "description": "Resolver, conferir e explicar uma relação de potencias.",
+        "title": "Dedé partiu a raiz em duas",
+        "description": "Potências e raízes: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -7104,7 +7104,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Potencias",
+              "topic": "Potências e raízes",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -7140,8 +7140,8 @@
       "key": "mo.arquiteto.potencias.advanced.3",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 17",
-        "description": "Resolver, conferir e explicar uma relação de potencias.",
+        "title": "Falta algo no desenho de Debinha",
+        "description": "Potências e raízes: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -7259,7 +7259,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Potencias",
+              "topic": "Potências e raízes",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -7295,8 +7295,8 @@
       "key": "mo.arquiteto.potencias.advanced.4",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 18",
-        "description": "Resolver, conferir e explicar uma relação de potencias.",
+        "title": "Primeiro a soma ou a raiz?",
+        "description": "Potências e raízes: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -7429,7 +7429,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Potencias",
+              "topic": "Potências e raízes",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -7465,8 +7465,8 @@
       "key": "mo.arquiteto.angulos.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 19",
-        "description": "Resolver, conferir e explicar uma relação de angulos.",
+        "title": "O lado que passou do canto",
+        "description": "Ângulos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -7584,7 +7584,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Angulos",
+              "topic": "Ângulos",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -7620,8 +7620,8 @@
       "key": "mo.arquiteto.pitagoras.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 20",
-        "description": "Resolver, conferir e explicar uma relação de pitagoras.",
+        "title": "Quais trios fazem canto reto?",
+        "description": "Teorema de Pitágoras: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -7739,7 +7739,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Pitagoras",
+              "topic": "Teorema de Pitágoras",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -7775,8 +7775,8 @@
       "key": "mo.arquiteto.circulo.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 21",
-        "description": "Resolver, conferir e explicar uma relação de circulo.",
+        "title": "Dobrou o raio, e o resto?",
+        "description": "Círculo e circunferência: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -7894,7 +7894,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Circulo",
+              "topic": "Círculo e circunferência",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -7930,8 +7930,8 @@
       "key": "mo.arquiteto.coordenadas.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 22",
-        "description": "Resolver, conferir e explicar uma relação de coordenadas.",
+        "title": "Do ponto médio ao canto reto",
+        "description": "Coordenadas: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",

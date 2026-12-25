@@ -3621,7 +3621,7 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 12,
-            "prerequisites": ["Missão anterior: proporcao-1."],
+            "prerequisites": ["Ter feito o desafio anterior deste assunto."],
             "supports": [
               "Ler o enunciado em voz alta quando necessário.",
               "Usar papel, desenhos ou materiais de apoio para organizar o raciocínio."
@@ -4121,7 +4121,7 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 12,
-            "prerequisites": ["Missão anterior: proporcao-1."],
+            "prerequisites": ["Ter feito o desafio anterior deste assunto."],
             "supports": [
               "Ler o enunciado em voz alta quando necessário.",
               "Usar papel, desenhos ou materiais de apoio para organizar o raciocínio."
@@ -10451,7 +10451,7 @@
       "key": "mo.arquiteto.divisibilidade.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 01",
+        "title": "O 47 não fecha com seis",
         "description": "Usar divisores, múltiplos, MDC, MMC e restos para resolver um problema.",
         "objectives": [
           {
@@ -10621,7 +10621,7 @@
       "key": "mo.arquiteto.divisibilidade.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 02",
+        "title": "O 100 precisa de um empurrão",
         "description": "Usar divisores, múltiplos, MDC, MMC e restos para resolver um problema.",
         "objectives": [
           {
@@ -10791,7 +10791,7 @@
       "key": "mo.arquiteto.divisibilidade.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 03",
+        "title": "O algarismo que fecha duas divisões",
         "description": "Usar divisores, múltiplos, MDC, MMC e restos para resolver um problema.",
         "objectives": [
           {
@@ -10961,7 +10961,7 @@
       "key": "mo.arquiteto.divisibilidade.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 04",
+        "title": "Quem divide 36 sem sobra?",
         "description": "Usar divisores, múltiplos, MDC, MMC e restos para resolver um problema.",
         "objectives": [
           {
@@ -11131,8 +11131,8 @@
       "key": "mo.arquiteto.mdc.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 05",
-        "description": "Resolver, conferir e explicar uma relação de mdc.",
+        "title": "O maior divisor em comum",
+        "description": "Divisores e múltiplos em comum: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -11273,7 +11273,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Mdc",
+              "topic": "Divisores e múltiplos em comum",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -11309,7 +11309,7 @@
       "key": "mo.arquiteto.mdc.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 06",
+        "title": "Canetas e lápis em kits iguais",
         "description": "Usar divisores, múltiplos, MDC, MMC e restos para resolver um problema.",
         "objectives": [
           {
@@ -11443,7 +11443,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Mdc",
+              "topic": "Divisores e múltiplos em comum",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -11479,7 +11479,7 @@
       "key": "mo.arquiteto.mdc.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 07",
+        "title": "Um número que aceita cinco divisões",
         "description": "Usar divisores, múltiplos, MDC, MMC e restos para resolver um problema.",
         "objectives": [
           {
@@ -11617,7 +11617,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Mdc",
+              "topic": "Divisores e múltiplos em comum",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -11653,7 +11653,7 @@
       "key": "mo.arquiteto.mdc.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 08",
+        "title": "Mudou o divisor, mudou o resto?",
         "description": "Usar divisores, múltiplos, MDC, MMC e restos para resolver um problema.",
         "objectives": [
           {
@@ -11783,7 +11783,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Mdc",
+              "topic": "Divisores e múltiplos em comum",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -11819,7 +11819,7 @@
       "key": "mo.arquiteto.paridade.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 09",
+        "title": "Ímpares vizinhos se somam",
         "description": "Provar com letras quando uma conta dá sempre par, ímpar ou múltiplo.",
         "objectives": [
           {
@@ -11960,7 +11960,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Paridade",
+              "topic": "Pares e ímpares",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -11996,7 +11996,7 @@
       "key": "mo.arquiteto.paridade.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 10",
+        "title": "Dedé soma sete ímpares",
         "description": "Provar com letras quando uma conta dá sempre par, ímpar ou múltiplo.",
         "objectives": [
           {
@@ -12134,7 +12134,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Paridade",
+              "topic": "Pares e ímpares",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -12170,7 +12170,7 @@
       "key": "mo.arquiteto.paridade.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 11",
+        "title": "A conta que sempre dá par",
         "description": "Provar com letras quando uma conta dá sempre par, ímpar ou múltiplo.",
         "objectives": [
           {
@@ -12313,7 +12313,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Paridade",
+              "topic": "Pares e ímpares",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -12349,7 +12349,7 @@
       "key": "mo.arquiteto.paridade.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 12",
+        "title": "Garantia de ímpar para qualquer n",
         "description": "Provar com letras quando uma conta dá sempre par, ímpar ou múltiplo.",
         "objectives": [
           {
@@ -12492,7 +12492,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Paridade",
+              "topic": "Pares e ímpares",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -12528,7 +12528,7 @@
       "key": "mo.arquiteto.gavetas.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 13",
+        "title": "Vinte e cinco bolinhas, seis potes",
         "description": "Contar posições sem esquecer as pontas e usar o pior caso para ter certeza.",
         "objectives": [
           {
@@ -12662,7 +12662,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Gavetas",
+              "topic": "Garantir no pior caso",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -12698,7 +12698,7 @@
       "key": "mo.arquiteto.gavetas.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 14",
+        "title": "Quarenta pessoas, doze meses",
         "description": "Contar posições sem esquecer as pontas e usar o pior caso para ter certeza.",
         "objectives": [
           {
@@ -12832,7 +12832,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Gavetas",
+              "topic": "Garantir no pior caso",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -12868,7 +12868,7 @@
       "key": "mo.arquiteto.gavetas.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 15",
+        "title": "Meias misturadas no escuro",
         "description": "Contar posições sem esquecer as pontas e usar o pior caso para ter certeza.",
         "objectives": [
           {
@@ -13002,7 +13002,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Gavetas",
+              "topic": "Garantir no pior caso",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -13038,7 +13038,7 @@
       "key": "mo.arquiteto.gavetas.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 16",
+        "title": "Três balas do mesmo sabor",
         "description": "Contar posições sem esquecer as pontas e usar o pior caso para ter certeza.",
         "objectives": [
           {
@@ -13172,7 +13172,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Gavetas",
+              "topic": "Garantir no pior caso",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -13208,7 +13208,7 @@
       "key": "mo.arquiteto.equacao.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 17",
+        "title": "O x aparece dos dois lados",
         "description": "Resolver equações com a letra dos dois lados ou ao quadrado.",
         "objectives": [
           {
@@ -13355,7 +13355,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Equacao",
+              "topic": "Equações",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -13391,7 +13391,7 @@
       "key": "mo.arquiteto.equacao.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 18",
+        "title": "Do 49 de volta ao x",
         "description": "Resolver equações com a letra dos dois lados ou ao quadrado.",
         "objectives": [
           {
@@ -13534,7 +13534,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Equacao",
+              "topic": "Equações",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"

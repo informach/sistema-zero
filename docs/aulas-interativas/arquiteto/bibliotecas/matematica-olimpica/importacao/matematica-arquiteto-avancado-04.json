@@ -21,8 +21,8 @@
       "key": "mo.arquiteto.fracoes.advanced.2",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 58",
-        "description": "Resolver, conferir e explicar uma relação de fracoes.",
+        "title": "Metade, depois um terço do resto",
+        "description": "Frações: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -155,7 +155,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Fracoes",
+              "topic": "Frações",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -191,8 +191,8 @@
       "key": "mo.arquiteto.fracoes.advanced.3",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 59",
-        "description": "Resolver, conferir e explicar uma relação de fracoes.",
+        "title": "Um terço sai na frente",
+        "description": "Frações: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -321,7 +321,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Fracoes",
+              "topic": "Frações",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -357,8 +357,8 @@
       "key": "mo.arquiteto.fracoes.advanced.4",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 60",
-        "description": "Resolver, conferir e explicar uma relação de fracoes.",
+        "title": "Metade antes ou um terço antes?",
+        "description": "Frações: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -493,7 +493,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Fracoes",
+              "topic": "Frações",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -529,8 +529,8 @@
       "key": "mo.arquiteto.ciclo.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 61",
-        "description": "Resolver, conferir e explicar uma relação de ciclo.",
+        "title": "Quem ocupa a posição 42?",
+        "description": "Sequências e padrões: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -660,7 +660,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Ciclo",
+              "topic": "Sequências e padrões",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -696,8 +696,8 @@
       "key": "mo.arquiteto.ciclo.advanced.2",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 62",
-        "description": "Resolver, conferir e explicar uma relação de ciclo.",
+        "title": "De uma estrela até a próxima",
+        "description": "Sequências e padrões: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -826,7 +826,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Ciclo",
+              "topic": "Sequências e padrões",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -862,8 +862,8 @@
       "key": "mo.arquiteto.ciclo.advanced.3",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 63",
-        "description": "Resolver, conferir e explicar uma relação de ciclo.",
+        "title": "Quantas bolinhas nesse trecho?",
+        "description": "Sequências e padrões: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -996,7 +996,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Ciclo",
+              "topic": "Sequências e padrões",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -1032,8 +1032,8 @@
       "key": "mo.arquiteto.ciclo.advanced.4",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 64",
-        "description": "Resolver, conferir e explicar uma relação de ciclo.",
+        "title": "Onde o quadrado reaparece?",
+        "description": "Sequências e padrões: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1151,7 +1151,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Ciclo",
+              "topic": "Sequências e padrões",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -1187,8 +1187,8 @@
       "key": "mo.arquiteto.contagem.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 65",
-        "description": "Resolver, conferir e explicar uma relação de contagem.",
+        "title": "Com cargo e sem cargo",
+        "description": "Contagem: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1342,8 +1342,8 @@
       "key": "mo.arquiteto.contagem.advanced.2",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 66",
-        "description": "Resolver, conferir e explicar uma relação de contagem.",
+        "title": "AB e BA contam como dois",
+        "description": "Contagem: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1512,8 +1512,8 @@
       "key": "mo.arquiteto.contagem.advanced.3",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 67",
-        "description": "Resolver, conferir e explicar uma relação de contagem.",
+        "title": "Cinco pessoas, duas a duas",
+        "description": "Contagem: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1682,8 +1682,8 @@
       "key": "mo.arquiteto.contagem.advanced.4",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 68",
-        "description": "Resolver, conferir e explicar uma relação de contagem.",
+        "title": "Damas de todos contra todos",
+        "description": "Contagem: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1852,8 +1852,8 @@
       "key": "mo.arquiteto.caminhos.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 69",
-        "description": "Resolver, conferir e explicar uma relação de caminhos.",
+        "title": "Passar ou não por aquela esquina",
+        "description": "Caminhos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2007,8 +2007,8 @@
       "key": "mo.arquiteto.caminhos.advanced.2",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 70",
-        "description": "Resolver, conferir e explicar uma relação de caminhos.",
+        "title": "Caminhos com parada no meio",
+        "description": "Caminhos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2173,8 +2173,8 @@
       "key": "mo.arquiteto.caminhos.advanced.3",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 71",
-        "description": "Resolver, conferir e explicar uma relação de caminhos.",
+        "title": "Desviando de um ponto da malha",
+        "description": "Caminhos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2343,8 +2343,8 @@
       "key": "mo.arquiteto.porcentagem.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 72",
-        "description": "Resolver, conferir e explicar uma relação de porcentagem.",
+        "title": "O vaivém de 20% no tênis",
+        "description": "Porcentagem: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2498,8 +2498,8 @@
       "key": "mo.arquiteto.proporcao.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 73",
-        "description": "Resolver, conferir e explicar uma relação de proporcao.",
+        "title": "Dedé diz que a área dobrou",
+        "description": "Proporção: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2617,7 +2617,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Proporcao",
+              "topic": "Proporção",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -2653,7 +2653,7 @@
       "key": "mo.arquiteto.area.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 74",
+        "title": "Uma praça em forma de anel",
         "description": "Achar a área de um anel tirando um círculo do outro.",
         "objectives": [
           {
@@ -2798,7 +2798,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Area",
+              "topic": "Área",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -2834,7 +2834,7 @@
       "key": "mo.arquiteto.cubos.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 75",
+        "title": "Cilindro e cone, mesmo corte",
         "description": "Comparar o corte de um cilindro com o de um cone.",
         "objectives": [
           {
@@ -2953,7 +2953,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Cubos",
+              "topic": "Cubos, blocos e vistas",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -2989,8 +2989,8 @@
       "key": "mo.arquiteto.conjuntos.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 76",
-        "description": "Resolver, conferir e explicar uma relação de conjuntos.",
+        "title": "Xadrez, damas e quem sobra",
+        "description": "Conjuntos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3144,8 +3144,8 @@
       "key": "mo.arquiteto.conjuntos.advanced.2",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 77",
-        "description": "Resolver, conferir e explicar uma relação de conjuntos.",
+        "title": "Nem xadrez, nem damas",
+        "description": "Conjuntos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3314,8 +3314,8 @@
       "key": "mo.arquiteto.conjuntos.advanced.3",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 78",
-        "description": "Resolver, conferir e explicar uma relação de conjuntos.",
+        "title": "Fiéis a um jogo só",
+        "description": "Conjuntos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3484,8 +3484,8 @@
       "key": "mo.arquiteto.conjuntos.advanced.4",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 79",
-        "description": "Resolver, conferir e explicar uma relação de conjuntos.",
+        "title": "Quem joga xadrez e damas?",
+        "description": "Conjuntos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3654,7 +3654,7 @@
       "key": "mo.arquiteto.operacoes.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 80",
+        "title": "Sem saber A nem B",
         "description": "Fazer contas só com os restos e explicar por que a regra vale sempre.",
         "objectives": [
           {
@@ -3788,7 +3788,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Operacoes",
+              "topic": "Operações",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -3824,7 +3824,7 @@
       "key": "mo.arquiteto.operacoes.advanced.2",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 81",
+        "title": "Quadrado de um número desconhecido",
         "description": "Fazer contas só com os restos e explicar por que a regra vale sempre.",
         "objectives": [
           {
@@ -3951,7 +3951,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Operacoes",
+              "topic": "Operações",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -3987,7 +3987,7 @@
       "key": "mo.arquiteto.operacoes.advanced.3",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 82",
+        "title": "O 777 esconde um primo",
         "description": "Fazer contas só com os restos e explicar por que a regra vale sempre.",
         "objectives": [
           {
@@ -4125,7 +4125,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Operacoes",
+              "topic": "Operações",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -4161,7 +4161,7 @@
       "key": "mo.arquiteto.operacoes.advanced.4",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 83",
+        "title": "De n só sabemos o resto",
         "description": "Fazer contas só com os restos e explicar por que a regra vale sempre.",
         "objectives": [
           {
@@ -4280,7 +4280,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Operacoes",
+              "topic": "Operações",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -4316,7 +4316,7 @@
       "key": "mo.arquiteto.medidas-unidades.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 84",
+        "title": "Resto 1 nas duas divisões",
         "description": "Juntar dois restos e ligar o MDC ao MMC.",
         "objectives": [
           {
@@ -4450,7 +4450,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Medidas unidades",
+              "topic": "Medidas e unidades",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -4486,7 +4486,7 @@
       "key": "mo.arquiteto.calendario.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 85",
+        "title": "MDC, MMC e um número sumido",
         "description": "Juntar dois restos e ligar o MDC ao MMC.",
         "objectives": [
           {
@@ -4605,7 +4605,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Calendario",
+              "topic": "Calendário",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -4641,8 +4641,8 @@
       "key": "mo.arquiteto.extremos.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 86",
-        "description": "Resolver, conferir e explicar uma relação de extremos.",
+        "title": "Doze quadradinhos, quantos retângulos?",
+        "description": "Maior e menor possível: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4760,7 +4760,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Extremos",
+              "topic": "Maior e menor possível",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -4796,7 +4796,7 @@
       "key": "mo.arquiteto.trocas-posicionais.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 87",
+        "title": "Duas letras no lugar dos algarismos",
         "description": "Usar letras no lugar dos algarismos e provar uma regra.",
         "objectives": [
           {
@@ -4939,7 +4939,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Trocas posicionais",
+              "topic": "Contas com trocas",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -4975,7 +4975,7 @@
       "key": "mo.arquiteto.multiplicar-decompor.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 88",
+        "title": "Inverter, subtrair e comparar",
         "description": "Usar letras no lugar dos algarismos e provar uma regra.",
         "objectives": [
           {
@@ -5116,7 +5116,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Multiplicar decompor",
+              "topic": "Multiplicar em partes",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -5152,7 +5152,7 @@
       "key": "mo.arquiteto.divisao-euclidiana.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 89",
+        "title": "Três divisões, sempre sobra um",
         "description": "Fazer contas só com os restos e explicar por que a regra vale sempre.",
         "objectives": [
           {
@@ -5286,7 +5286,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Divisao euclidiana",
+              "topic": "Divisão com resto",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"

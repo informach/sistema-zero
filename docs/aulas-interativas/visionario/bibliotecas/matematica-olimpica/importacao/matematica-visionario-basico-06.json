@@ -21,8 +21,8 @@
       "key": "mo.visionario.extremos.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 155",
-        "description": "Resolver, conferir e explicar um problema de posição dos algarismos.",
+        "title": "73924 perde dois algarismos",
+        "description": "Maior e menor possível: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -151,7 +151,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Extremos",
+              "topic": "Maior e menor possível",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -187,8 +187,8 @@
       "key": "mo.visionario.extremos.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 156",
-        "description": "Resolver, conferir e explicar um problema de produto máximo.",
+        "title": "Soma 15, produto no máximo",
+        "description": "Maior e menor possível: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -317,7 +317,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Extremos",
+              "topic": "Maior e menor possível",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -353,8 +353,8 @@
       "key": "mo.visionario.trocas-posicionais.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 157",
-        "description": "Resolver, conferir e explicar um problema de números decimais.",
+        "title": "Duas encomendas, uma pesagem",
+        "description": "Contas com trocas: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -483,7 +483,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Trocas posicionais",
+              "topic": "Contas com trocas",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -519,8 +519,8 @@
       "key": "mo.visionario.trocas-posicionais.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 158",
-        "description": "Resolver, conferir e explicar um problema de porcentagem.",
+        "title": "O fone que subiu 25%",
+        "description": "Contas com trocas: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -649,7 +649,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Trocas posicionais",
+              "topic": "Contas com trocas",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -685,8 +685,8 @@
       "key": "mo.visionario.trocas-posicionais.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 159",
-        "description": "Resolver, conferir e explicar um problema de porcentagem.",
+        "title": "De 20% para 25% de bicicleta",
+        "description": "Contas com trocas: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -815,7 +815,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Trocas posicionais",
+              "topic": "Contas com trocas",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -851,8 +851,8 @@
       "key": "mo.visionario.trocas-posicionais.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 160",
-        "description": "Resolver, conferir e explicar um problema de porcentagem.",
+        "title": "O grupo da bicicleta cresceu quanto?",
+        "description": "Contas com trocas: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -981,7 +981,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Trocas posicionais",
+              "topic": "Contas com trocas",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -1017,8 +1017,8 @@
       "key": "mo.visionario.multiplicar-decompor.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 161",
-        "description": "Resolver, conferir e explicar um problema de produtos notáveis.",
+        "title": "O buraco no quadrado da soma",
+        "description": "Multiplicar em partes: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1147,7 +1147,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Multiplicar decompor",
+              "topic": "Multiplicar em partes",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -1183,8 +1183,8 @@
       "key": "mo.visionario.multiplicar-decompor.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 162",
-        "description": "Resolver, conferir e explicar um problema de porcentagem.",
+        "title": "15% de 260 de cabeça",
+        "description": "Multiplicar em partes: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1310,7 +1310,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Multiplicar decompor",
+              "topic": "Multiplicar em partes",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -1346,8 +1346,8 @@
       "key": "mo.visionario.multiplicar-decompor.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 163",
-        "description": "Resolver, conferir e explicar um problema de porcentagem.",
+        "title": "Quanto custava antes do desconto?",
+        "description": "Multiplicar em partes: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1476,7 +1476,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Multiplicar decompor",
+              "topic": "Multiplicar em partes",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -1512,8 +1512,8 @@
       "key": "mo.visionario.multiplicar-decompor.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 164",
-        "description": "Resolver, conferir e explicar um problema de porcentagem.",
+        "title": "Ação que sobe e cai 10%",
+        "description": "Multiplicar em partes: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1642,7 +1642,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Multiplicar decompor",
+              "topic": "Multiplicar em partes",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -1678,8 +1678,8 @@
       "key": "mo.visionario.divisao-euclidiana.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 165",
-        "description": "Resolver, conferir e explicar uma relação de divisao euclidiana.",
+        "title": "Quantos setes cabem em 1063?",
+        "description": "Divisão com resto: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1820,7 +1820,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Divisao euclidiana",
+              "topic": "Divisão com resto",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -1856,8 +1856,8 @@
       "key": "mo.visionario.divisao-euclidiana.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 166",
-        "description": "Resolver, conferir e explicar um problema de divisão com sobra.",
+        "title": "Ninguém fica fora do ônibus",
+        "description": "Divisão com resto: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1986,7 +1986,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Divisao euclidiana",
+              "topic": "Divisão com resto",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -2022,8 +2022,8 @@
       "key": "mo.visionario.divisao-euclidiana.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 167",
-        "description": "Resolver, conferir e explicar um problema de divisão com sobra.",
+        "title": "Mil figurinhas para sete",
+        "description": "Divisão com resto: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2152,7 +2152,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Divisao euclidiana",
+              "topic": "Divisão com resto",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -2188,8 +2188,8 @@
       "key": "mo.visionario.divisao-euclidiana.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 168",
-        "description": "Resolver, conferir e explicar um problema de restos.",
+        "title": "Quantos deixam resto 1 até 100?",
+        "description": "Divisão com resto: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2318,7 +2318,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Divisao euclidiana",
+              "topic": "Divisão com resto",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -2354,8 +2354,8 @@
       "key": "mo.visionario.quadrados-magicos.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 169",
-        "description": "Resolver, conferir e explicar um problema de quadrados mágicos.",
+        "title": "Do canto 8 ao canto oposto",
+        "description": "Quadrados mágicos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2484,7 +2484,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Quadrados magicos",
+              "topic": "Quadrados mágicos",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -2520,8 +2520,8 @@
       "key": "mo.visionario.quadrados-magicos.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 170",
-        "description": "Resolver, conferir e explicar um problema de quadrados mágicos.",
+        "title": "Só o centro foi dado",
+        "description": "Quadrados mágicos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2650,7 +2650,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Quadrados magicos",
+              "topic": "Quadrados mágicos",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -2686,8 +2686,8 @@
       "key": "mo.visionario.quadrados-magicos.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 171",
-        "description": "Resolver, conferir e explicar um problema de quadrados mágicos.",
+        "title": "Falta um na linha de cima",
+        "description": "Quadrados mágicos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2816,7 +2816,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Quadrados magicos",
+              "topic": "Quadrados mágicos",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -2852,8 +2852,8 @@
       "key": "mo.visionario.quadrados-magicos.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 172",
-        "description": "Resolver, conferir e explicar um problema de quadrados mágicos.",
+        "title": "Quem mora abaixo do 7?",
+        "description": "Quadrados mágicos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2982,7 +2982,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Quadrados magicos",
+              "topic": "Quadrados mágicos",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -3686,8 +3686,8 @@
       "key": "mo.visionario.operacoes.basic.5",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 173",
-        "description": "Resolver, conferir e explicar um problema de multiplicação.",
+        "title": "98 × 15 pelo caminho curto",
+        "description": "Operações: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3856,8 +3856,8 @@
       "key": "mo.visionario.planilha.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 174",
-        "description": "Resolver, conferir e explicar um problema de planilha.",
+        "title": "A2 vezes B2 na planilha",
+        "description": "Planilhas: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3997,7 +3997,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Planilha",
+              "topic": "Planilhas",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -4033,8 +4033,8 @@
       "key": "mo.visionario.repeticao-combinatoria.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 175",
-        "description": "Resolver, conferir e explicar um problema de contagem.",
+        "title": "Três casas, só dois números",
+        "description": "Combinações com repetição: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4203,8 +4203,8 @@
       "key": "mo.visionario.repeticao-combinatoria.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 176",
-        "description": "Resolver, conferir e explicar um problema de contagem.",
+        "title": "OVO embaralhado",
+        "description": "Combinações com repetição: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4369,8 +4369,8 @@
       "key": "mo.visionario.repeticao-combinatoria.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 177",
-        "description": "Resolver, conferir e explicar um problema de contagem.",
+        "title": "Fichas azuis e rosas em fila",
+        "description": "Combinações com repetição: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4539,8 +4539,8 @@
       "key": "mo.visionario.coordenadas.basic.5",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 178",
-        "description": "Resolver, conferir e explicar um problema de coordenadas.",
+        "title": "Cortar caminho de A até B",
+        "description": "Coordenadas: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4709,8 +4709,8 @@
       "key": "mo.visionario.coordenadas.basic.6",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 179",
-        "description": "Resolver, conferir e explicar um problema de coordenadas.",
+        "title": "M no meio, falta o B",
+        "description": "Coordenadas: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4879,8 +4879,8 @@
       "key": "mo.visionario.gavetas.basic.5",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 180",
-        "description": "Resolver, conferir e explicar um problema de gavetas.",
+        "title": "Seis mensagens em cinco dias",
+        "description": "Garantir no pior caso: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5009,7 +5009,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Gavetas",
+              "topic": "Garantir no pior caso",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -5045,8 +5045,8 @@
       "key": "mo.visionario.gavetas.basic.6",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 181",
-        "description": "Resolver, conferir e explicar um problema de gavetas.",
+        "title": "Oito inteiros e seus restos",
+        "description": "Garantir no pior caso: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5179,7 +5179,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Gavetas",
+              "topic": "Garantir no pior caso",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -5215,8 +5215,8 @@
       "key": "mo.visionario.gavetas.basic.7",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 182",
-        "description": "Resolver, conferir e explicar um problema de gavetas.",
+        "title": "Mesmo dia do mês, com certeza",
+        "description": "Garantir no pior caso: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5353,7 +5353,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Gavetas",
+              "topic": "Garantir no pior caso",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -5389,8 +5389,8 @@
       "key": "mo.visionario.gavetas.basic.8",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 183",
-        "description": "Resolver, conferir e explicar um problema de gavetas.",
+        "title": "Seis notas iguais garantidas",
+        "description": "Garantir no pior caso: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5523,7 +5523,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Gavetas",
+              "topic": "Garantir no pior caso",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -5559,8 +5559,8 @@
       "key": "mo.visionario.condicional.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 184",
-        "description": "Resolver, conferir e explicar um problema de chance.",
+        "title": "Soma 4 com números iguais",
+        "description": "Probabilidade condicional: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5737,8 +5737,8 @@
       "key": "mo.visionario.condicional.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 185",
-        "description": "Resolver, conferir e explicar um problema de chance.",
+        "title": "Quem faz inglês faz espanhol?",
+        "description": "Probabilidade condicional: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5915,8 +5915,8 @@
       "key": "mo.visionario.condicional.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 186",
-        "description": "Resolver, conferir e explicar um problema de chance.",
+        "title": "Marcada como spam, mas é?",
+        "description": "Probabilidade condicional: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -6089,8 +6089,8 @@
       "key": "mo.visionario.programa.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 187",
-        "description": "Resolver, conferir e explicar um problema de programa.",
+        "title": "Idade certa e convite na mão",
+        "description": "Programas: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -6232,7 +6232,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Programa",
+              "topic": "Programas",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -6268,8 +6268,8 @@
       "key": "mo.visionario.programa.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 188",
-        "description": "Resolver, conferir e explicar um problema de programa.",
+        "title": "Um dia de janela aberta",
+        "description": "Programas: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -6411,7 +6411,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Programa",
+              "topic": "Programas",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"

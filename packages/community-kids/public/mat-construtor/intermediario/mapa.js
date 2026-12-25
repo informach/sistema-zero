@@ -397,7 +397,7 @@ const data = [
     [],
     [],
     'numeric',
-    'Balanças e trocas: novo encontro 1',
+    'Caixa e peso contra onze quilos',
     [],
   ],
   [
@@ -408,7 +408,7 @@ const data = [
     [],
     [],
     'numeric',
-    'Balanças e trocas: novo encontro 1',
+    'Caixa e peso contra onze quilos',
     [],
   ],
   [
@@ -422,7 +422,7 @@ const data = [
     ['Verde', 'Azul', 'Amarelo'],
     [],
     'choice',
-    'Balanças e trocas: novo encontro 1',
+    'Caixa e peso contra onze quilos',
     [],
   ],
   [
@@ -433,7 +433,7 @@ const data = [
     [],
     [],
     'numeric',
-    'Balanças e trocas: novo encontro 2',
+    'Duas caixas gêmeas em equilíbrio',
     [],
   ],
   [
@@ -444,7 +444,7 @@ const data = [
     [],
     [],
     'numeric',
-    'Balanças e trocas: novo encontro 2',
+    'Duas caixas gêmeas em equilíbrio',
     [],
   ],
   [
@@ -458,7 +458,7 @@ const data = [
     ['T', 'S', 'R'],
     [],
     'choice',
-    'Balanças e trocas: novo encontro 2',
+    'Duas caixas gêmeas em equilíbrio',
     [],
   ],
   [
@@ -1139,7 +1139,7 @@ const data = [
     [],
     [],
     'numeric',
-    'Caminhos e escolhas: novo encontro 1',
+    'Da casa à escola pela praça',
     [],
   ],
   [
@@ -1150,7 +1150,7 @@ const data = [
     [],
     [],
     'numeric',
-    'Caminhos e escolhas: novo encontro 1',
+    'Da casa à escola pela praça',
     [],
   ],
   [
@@ -1164,7 +1164,7 @@ const data = [
     [],
     [],
     'numeric',
-    'Caminhos e escolhas: novo encontro 1',
+    'Da casa à escola pela praça',
     [],
   ],
   [
@@ -1175,7 +1175,7 @@ const data = [
     [],
     [],
     'numeric',
-    'Caminhos e escolhas: novo encontro 2',
+    'Três portas e três escadas',
     [],
   ],
   [
@@ -1186,7 +1186,7 @@ const data = [
     [],
     [],
     'numeric',
-    'Caminhos e escolhas: novo encontro 2',
+    'Três portas e três escadas',
     [],
   ],
   [
@@ -1197,7 +1197,7 @@ const data = [
     [],
     [],
     'numeric',
-    'Caminhos e escolhas: novo encontro 2',
+    'Três portas e três escadas',
     [],
   ],
   [
@@ -1447,7 +1447,7 @@ const data = [
     [],
     [],
     'numeric',
-    'Montar figuras: novo encontro 1',
+    'Azuis e amarelos no desenho',
     [],
   ],
   [
@@ -1458,7 +1458,7 @@ const data = [
     [],
     [],
     'numeric',
-    'Montar figuras: novo encontro 1',
+    'Azuis e amarelos no desenho',
     [],
   ],
   [
@@ -1469,7 +1469,7 @@ const data = [
     [],
     [],
     'numeric',
-    'Montar figuras: novo encontro 1',
+    'Azuis e amarelos no desenho',
     [],
   ],
   [
@@ -1480,7 +1480,7 @@ const data = [
     [],
     [],
     'numeric',
-    'Montar figuras: novo encontro 2',
+    'Um tapete azul e amarelo',
     [],
   ],
   [
@@ -1494,7 +1494,7 @@ const data = [
     [],
     [],
     'numeric',
-    'Montar figuras: novo encontro 2',
+    'Um tapete azul e amarelo',
     [],
   ],
   [
@@ -1505,7 +1505,7 @@ const data = [
     [],
     [],
     'numeric',
-    'Montar figuras: novo encontro 2',
+    'Um tapete azul e amarelo',
     [],
   ],
   [
@@ -2222,7 +2222,7 @@ const data = [
     [],
     [],
     'numeric',
-    'Localizar e mover: novo encontro 1',
+    'O robô que volta três casas',
     [],
   ],
   [
@@ -2236,7 +2236,7 @@ const data = [
     ['Norte', 'Leste', 'Oeste'],
     [],
     'choice',
-    'Localizar e mover: novo encontro 1',
+    'O robô que volta três casas',
     [],
   ],
   [
@@ -2250,7 +2250,7 @@ const data = [
     [],
     [],
     'numeric',
-    'Localizar e mover: novo encontro 1',
+    'O robô que volta três casas',
     [],
   ],
   [
@@ -2264,7 +2264,7 @@ const data = [
     [],
     [],
     'numeric',
-    'Localizar e mover: novo encontro 2',
+    'Vai, volta e vai',
     [],
   ],
   [
@@ -2275,7 +2275,7 @@ const data = [
     ['Leste', 'Sul', 'Norte'],
     [],
     'choice',
-    'Localizar e mover: novo encontro 2',
+    'Vai, volta e vai',
     [],
   ],
   [
@@ -2286,7 +2286,7 @@ const data = [
     [],
     [],
     'numeric',
-    'Localizar e mover: novo encontro 2',
+    'Vai, volta e vai',
     [],
   ],
   [
@@ -2450,7 +2450,7 @@ const data = [
     [],
     [],
     'numeric',
-    'Descobrir padrões: novo encontro 1',
+    'Depois do vinte vem quem?',
     [],
   ],
   [
@@ -2464,7 +2464,7 @@ const data = [
     ['Flor', 'As duas juntas', 'Folha'],
     [],
     'choice',
-    'Descobrir padrões: novo encontro 1',
+    'Depois do vinte vem quem?',
     [],
   ],
   [
@@ -2475,7 +2475,7 @@ const data = [
     [],
     [],
     'numeric',
-    'Descobrir padrões: novo encontro 1',
+    'Depois do vinte vem quem?',
     [],
   ],
   [
@@ -2486,7 +2486,7 @@ const data = [
     [],
     [],
     'numeric',
-    'Descobrir padrões: novo encontro 2',
+    'Escada de sete em sete',
     [],
   ],
   [
@@ -2500,7 +2500,7 @@ const data = [
     ['Amarelo', 'Azul', 'Vermelho'],
     [],
     'choice',
-    'Descobrir padrões: novo encontro 2',
+    'Escada de sete em sete',
     [],
   ],
   [
@@ -2511,7 +2511,7 @@ const data = [
     [],
     [],
     'numeric',
-    'Descobrir padrões: novo encontro 2',
+    'Escada de sete em sete',
     [],
   ],
   [
@@ -3564,7 +3564,7 @@ const data = [
     [],
     [],
     'numeric',
-    'Tempo e medidas: novo encontro 1',
+    'Oficina no meio da tarde',
     [],
   ],
   [
@@ -3575,7 +3575,7 @@ const data = [
     [],
     [],
     'numeric',
-    'Tempo e medidas: novo encontro 1',
+    'Oficina no meio da tarde',
     [],
   ],
   [
@@ -3589,7 +3589,7 @@ const data = [
     [],
     [],
     'numeric',
-    'Tempo e medidas: novo encontro 1',
+    'Oficina no meio da tarde',
     [],
   ],
   [
@@ -3600,7 +3600,7 @@ const data = [
     ['10h85', '11h25', '11h15', '11h45'],
     [],
     'choice',
-    'Tempo e medidas: novo encontro 2',
+    'O filme das dez horas',
     [],
   ],
   [
@@ -3611,7 +3611,7 @@ const data = [
     [],
     [],
     'numeric',
-    'Tempo e medidas: novo encontro 2',
+    'O filme das dez horas',
     [],
   ],
   [
@@ -3622,7 +3622,7 @@ const data = [
     [],
     [],
     'numeric',
-    'Tempo e medidas: novo encontro 2',
+    'O filme das dez horas',
     [],
   ],
   [
@@ -3972,7 +3972,7 @@ const data = [
     [],
     [],
     'numeric',
-    'Intermediário · Desafio 01',
+    'Quatro algarismos, o maior número',
     [],
   ],
   [
@@ -3986,7 +3986,7 @@ const data = [
     [],
     [],
     'numeric',
-    'Intermediário · Desafio 02',
+    'Pequeno com cinco algarismos',
     [],
   ],
   [
@@ -4000,7 +4000,7 @@ const data = [
     [],
     [],
     'numeric',
-    'Intermediário · Desafio 03',
+    'Pertinho de sessenta mil',
     [],
   ],
   [
@@ -4011,7 +4011,7 @@ const data = [
     [],
     [],
     'numeric',
-    'Intermediário · Desafio 04',
+    'Onde cabem doze dezenas?',
     [],
   ],
   [
@@ -4025,7 +4025,7 @@ const data = [
     [],
     [],
     'numeric',
-    'Intermediário · Desafio 05',
+    'Três caixas contra uma',
     [],
   ],
   [
@@ -4039,7 +4039,7 @@ const data = [
     [],
     [],
     'numeric',
-    'Intermediário · Desafio 06',
+    'Três números coloridos',
     [],
   ],
   [
@@ -4050,7 +4050,7 @@ const data = [
     [],
     [],
     'numeric',
-    'Intermediário · Desafio 07',
+    'Uma caixa a mais deste lado',
     [],
   ],
   [
@@ -4064,7 +4064,7 @@ const data = [
     [],
     [],
     'numeric',
-    'Intermediário · Desafio 08',
+    'Pensei, dobrei e tirei cinco',
     [],
   ],
   [
@@ -4078,7 +4078,7 @@ const data = [
     ['Estrela', 'Círculo', 'Quadrado'],
     [],
     'choice',
-    'Intermediário · Desafio 09',
+    'Figura número vinte e oito',
     [],
   ],
   [
@@ -4092,7 +4092,7 @@ const data = [
     [],
     [],
     'numeric',
-    'Intermediário · Desafio 10',
+    'Em que lugar está o 40?',
     [],
   ],
   [
@@ -4103,7 +4103,7 @@ const data = [
     [],
     [],
     'numeric',
-    'Intermediário · Desafio 11',
+    'Somando de meio em meio',
     [],
   ],
   [
@@ -4117,7 +4117,7 @@ const data = [
     ['Estrela', 'Círculo', 'Quadrado'],
     [],
     'choice',
-    'Intermediário · Desafio 12',
+    'Quem ocupa o lugar 31?',
     [],
   ],
   [
@@ -4131,7 +4131,7 @@ const data = [
     [],
     [],
     'numeric',
-    'Intermediário · Desafio 13',
+    'Quantos separam Debinha de Dedé?',
     [],
   ],
   [
@@ -4142,7 +4142,7 @@ const data = [
     [],
     [],
     'numeric',
-    'Intermediário · Desafio 14',
+    'Uma fila em três pedaços',
     [],
   ],
   [
@@ -4156,7 +4156,7 @@ const data = [
     [],
     [],
     'numeric',
-    'Intermediário · Desafio 15',
+    'Fila contada das duas pontas',
     [],
   ],
   [
@@ -4167,7 +4167,7 @@ const data = [
     [],
     [],
     'numeric',
-    'Intermediário · Desafio 16',
+    'Dedé bem no meio',
     [],
   ],
   [
@@ -4181,7 +4181,7 @@ const data = [
     [],
     [],
     'numeric',
-    'Intermediário · Desafio 17',
+    'Um passeio em minutos',
     [],
   ],
   [
@@ -4195,7 +4195,7 @@ const data = [
     ['1 hora e 15 minutos', '1 hora e 45 minutos', '2 horas e 15 minutos', '1 hora e 85 minutos'],
     [],
     'choice',
-    'Intermediário · Desafio 18',
+    'Quanto tempo na natação?',
     [],
   ],
   [
@@ -4206,7 +4206,7 @@ const data = [
     [],
     [],
     'numeric',
-    'Intermediário · Desafio 19',
+    'Vinte minutos para o lanche',
     [],
   ],
   [
@@ -4217,7 +4217,7 @@ const data = [
     [],
     [],
     'numeric',
-    'Intermediário · Desafio 20',
+    'Vôlei mais longo que futebol',
     [],
   ],
   [
@@ -4231,7 +4231,7 @@ const data = [
     [],
     [],
     'numeric',
-    'Intermediário · Desafio 21',
+    'Medida que começa quebrada',
     [],
   ],
   [
@@ -4245,7 +4245,7 @@ const data = [
     [],
     [],
     'numeric',
-    'Intermediário · Desafio 22',
+    'Largada na marca dois e meio',
     [],
   ],
   [
@@ -4259,7 +4259,7 @@ const data = [
     [],
     [],
     'numeric',
-    'Intermediário · Desafio 23',
+    'Três quartos no tracinho certo',
     [],
   ],
   [
@@ -4273,7 +4273,7 @@ const data = [
     [],
     [],
     'numeric',
-    'Intermediário · Desafio 24',
+    'O sétimo tracinho da reta',
     [],
   ],
   [
@@ -4287,7 +4287,7 @@ const data = [
     [],
     [],
     'numeric',
-    'Intermediário · Desafio 25',
+    'Um terço do que sobrou',
     [],
   ],
   [
@@ -4301,7 +4301,7 @@ const data = [
     [],
     [],
     'numeric',
-    'Intermediário · Desafio 26',
+    'Quantas peças Debinha gastou?',
     [],
   ],
   [
@@ -4315,7 +4315,7 @@ const data = [
     [],
     [],
     'numeric',
-    'Intermediário · Desafio 27',
+    'Barras iguais, cortes diferentes',
     [],
   ],
   [
@@ -4329,7 +4329,7 @@ const data = [
     [],
     [],
     'numeric',
-    'Intermediário · Desafio 28',
+    'Dez peças depois dos gastos',
     [],
   ],
   [
@@ -4343,7 +4343,7 @@ const data = [
     ['Debinha', 'Dedé', 'Os dois comeram igual'],
     [],
     'choice',
-    'Intermediário · Desafio 29',
+    'Quem comeu mais chocolate?',
     [],
   ],
   [
@@ -4354,7 +4354,7 @@ const data = [
     [],
     [],
     'numeric',
-    'Intermediário · Desafio 30',
+    'O jogo em promoção',
     [],
   ],
   [
@@ -4368,7 +4368,7 @@ const data = [
     [],
     [],
     'numeric',
-    'Intermediário · Desafio 31',
+    'Subiu, depois caiu',
     [],
   ],
   [
@@ -4382,7 +4382,7 @@ const data = [
     [],
     [],
     'numeric',
-    'Intermediário · Desafio 32',
+    'Troco da mochila com desconto',
     [],
   ],
   [
@@ -4393,7 +4393,7 @@ const data = [
     [],
     [],
     'numeric',
-    'Intermediário · Desafio 33',
+    'Uma rua de três centímetros',
     [],
   ],
   [
@@ -4407,7 +4407,7 @@ const data = [
     [],
     [],
     'numeric',
-    'Intermediário · Desafio 34',
+    'Entre o três e o quatro',
     [],
   ],
   [
@@ -4418,7 +4418,7 @@ const data = [
     [],
     [],
     'numeric',
-    'Intermediário · Desafio 35',
+    'Como a rua cabe no mapa?',
     [],
   ],
   [
@@ -4429,7 +4429,7 @@ const data = [
     [],
     [],
     'numeric',
-    'Intermediário · Desafio 36',
+    'Dois pedaços de caminho no mapa',
     [],
   ],
   [
@@ -4443,7 +4443,7 @@ const data = [
     [],
     [],
     'numeric',
-    'Intermediário · Desafio 37',
+    'Duas mesas e uma fita',
     [],
   ],
   [
@@ -4454,7 +4454,7 @@ const data = [
     [],
     [],
     'numeric',
-    'Intermediário · Desafio 38',
+    'Fita em volta de três mesas',
     [],
   ],
   [
@@ -4465,7 +4465,7 @@ const data = [
     [],
     [],
     'numeric',
-    'Intermediário · Desafio 39',
+    'Dois tapetes encostados',
     [],
   ],
   [
@@ -4479,7 +4479,7 @@ const data = [
     [],
     [],
     'numeric',
-    'Intermediário · Desafio 40',
+    'Tapetes em forma de L',
     [],
   ],
   [
@@ -4490,7 +4490,7 @@ const data = [
     [],
     [],
     'numeric',
-    'Intermediário · Desafio 41',
+    'Um buraco no piso',
     [],
   ],
   [
@@ -4501,7 +4501,7 @@ const data = [
     [],
     [],
     'numeric',
-    'Intermediário · Desafio 42',
+    'A volta toda do tapete',
     [],
   ],
   [
@@ -4515,7 +4515,7 @@ const data = [
     [],
     [],
     'numeric',
-    'Intermediário · Desafio 43',
+    'Dois pedaços a menos no piso',
     [],
   ],
   [
@@ -4526,7 +4526,7 @@ const data = [
     [],
     [],
     'numeric',
-    'Intermediário · Desafio 44',
+    'O pedaço que saiu do piso',
     [],
   ],
   [
@@ -4537,7 +4537,7 @@ const data = [
     [],
     [],
     'numeric',
-    'Intermediário · Desafio 45',
+    'Torres em escadinha',
     [],
   ],
   [
@@ -4548,7 +4548,7 @@ const data = [
     [],
     [],
     'numeric',
-    'Intermediário · Desafio 46',
+    'Cubinhos para empatar as torres',
     [],
   ],
   [
@@ -4562,7 +4562,7 @@ const data = [
     [],
     [],
     'numeric',
-    'Intermediário · Desafio 47',
+    'Passa cubinho de torre em torre',
     [],
   ],
   [
@@ -4573,7 +4573,7 @@ const data = [
     [],
     [],
     'numeric',
-    'Intermediário · Desafio 48',
+    'A próxima torre tem mais um',
     [],
   ],
   [
@@ -4587,7 +4587,7 @@ const data = [
     ['Em cima', 'À direita', 'Embaixo', 'À esquerda'],
     [],
     'choice',
-    'Intermediário · Desafio 49',
+    'Treze toques na roda-gigante',
     [],
   ],
   [
@@ -4601,7 +4601,7 @@ const data = [
     ['6 horas', '4 horas', '9 horas', '12 horas', '1 hora'],
     [],
     'choice',
-    'Intermediário · Desafio 50',
+    'Ponteiros em canto reto',
     [],
   ],
   [
@@ -4615,7 +4615,7 @@ const data = [
     ['Em cima', 'À direita', 'Embaixo', 'À esquerda'],
     [],
     'choice',
-    'Intermediário · Desafio 51',
+    'Onde para a cabine azul?',
     [],
   ],
   [
@@ -4629,7 +4629,7 @@ const data = [
     ['4 horas', '8 horas', '10 horas', '2 horas', '7 horas'],
     [],
     'choice',
-    'Intermediário · Desafio 52',
+    'O relógio visto no espelho',
     [],
   ],
   [
@@ -4643,7 +4643,7 @@ const data = [
     [],
     [],
     'numeric',
-    'Intermediário · Desafio 53',
+    'Clube da bola e do xadrez',
     [],
   ],
   [
@@ -4657,7 +4657,7 @@ const data = [
     ['Vermelha', 'Verde', 'Azul', 'Todas têm a mesma chance'],
     [],
     'choice',
-    'Intermediário · Desafio 54',
+    'Bolinha tirada sem olhar',
     [],
   ],
   [
@@ -4668,7 +4668,7 @@ const data = [
     [],
     [],
     'numeric',
-    'Intermediário · Desafio 55',
+    'Manga ou uva, nunca as duas',
     [],
   ],
   [
@@ -4682,7 +4682,7 @@ const data = [
     [],
     [],
     'numeric',
-    'Intermediário · Desafio 56',
+    'Quem nada também corre?',
     [],
   ],
   [
@@ -4696,7 +4696,7 @@ const data = [
     [],
     [],
     'numeric',
-    'Intermediário · Desafio 57',
+    'Um crachá proibido',
     [],
   ],
   [
@@ -4710,7 +4710,7 @@ const data = [
     [],
     [],
     'numeric',
-    'Intermediário · Desafio 58',
+    'Placares com vitória do Azul',
     [],
   ],
   [
@@ -4724,7 +4724,7 @@ const data = [
     [],
     [],
     'numeric',
-    'Intermediário · Desafio 59',
+    'A estrela perdeu duas molduras',
     [],
   ],
   [
@@ -4738,7 +4738,7 @@ const data = [
     [],
     [],
     'numeric',
-    'Intermediário · Desafio 60',
+    'O torneio de cinco times',
     [],
   ],
   [
@@ -4752,7 +4752,7 @@ const data = [
     [],
     [],
     'numeric',
-    'Intermediário · Desafio 61',
+    'Um ponto fechado no caminho',
     [],
   ],
   [
@@ -4766,7 +4766,7 @@ const data = [
     [],
     [],
     'numeric',
-    'Intermediário · Desafio 62',
+    'Rotas do robô até a estrela',
     [],
   ],
   [
@@ -4780,7 +4780,7 @@ const data = [
     [],
     [],
     'numeric',
-    'Intermediário · Desafio 63',
+    'Parada obrigatória no ponto rosa',
     [],
   ],
   [
@@ -4794,7 +4794,7 @@ const data = [
     ['Sim', 'Não, pode ser um quadrado listrado', 'Não dá para existir cartão listrado'],
     [],
     'choice',
-    'Intermediário · Desafio 64',
+    'Listrado é sempre triângulo?',
     [],
   ],
   [
@@ -4808,7 +4808,7 @@ const data = [
     ['Debinha', 'Dedé', 'Júlio'],
     [],
     'choice',
-    'Intermediário · Desafio 65',
+    'Quem é o dono do cão?',
     [],
   ],
   [
@@ -4822,7 +4822,7 @@ const data = [
     ['Dedé', 'Debinha', 'Helena', 'Júlio'],
     [],
     'choice',
-    'Intermediário · Desafio 66',
+    'Logo depois do primeiro lugar',
     [],
   ],
   [
@@ -4836,7 +4836,7 @@ const data = [
     ['Na azul', 'Na verde', 'Na rosa'],
     [],
     'choice',
-    'Intermediário · Desafio 67',
+    'Três caixas e uma verdade',
     [],
   ],
   [
@@ -4847,7 +4847,7 @@ const data = [
     ['Dedé', 'Debinha', 'Júlio'],
     [],
     'choice',
-    'Intermediário · Desafio 68',
+    'Quem ficou com a uva?',
     [],
   ],
   [
@@ -4858,7 +4858,7 @@ const data = [
     [],
     [],
     'numeric',
-    'Intermediário · Desafio 69',
+    'Treze bolas em caixas',
     [],
   ],
   [
@@ -4872,7 +4872,7 @@ const data = [
     [],
     [],
     'numeric',
-    'Intermediário · Desafio 70',
+    'O barco de três lugares',
     [],
   ],
   [
@@ -4886,7 +4886,7 @@ const data = [
     [],
     [],
     'numeric',
-    'Intermediário · Desafio 71',
+    'A página que não encheu',
     [],
   ],
   [
@@ -4900,7 +4900,7 @@ const data = [
     [],
     [],
     'numeric',
-    'Intermediário · Desafio 72',
+    'Lugares vazios na última mesa',
     [],
   ],
   [
@@ -4914,7 +4914,7 @@ const data = [
     [],
     [],
     'numeric',
-    'Intermediário · Desafio 73',
+    'Dois zeros no meio da conta',
     [],
   ],
   [
@@ -4928,7 +4928,7 @@ const data = [
     [],
     [],
     'numeric',
-    'Intermediário · Desafio 74',
+    'Quanto falta para o álbum?',
     [],
   ],
   [
@@ -4942,7 +4942,7 @@ const data = [
     [],
     [],
     'numeric',
-    'Intermediário · Desafio 75',
+    'Uma cidade em número redondo',
     [],
   ],
   [
@@ -4956,7 +4956,7 @@ const data = [
     [],
     [],
     'numeric',
-    'Intermediário · Desafio 76',
+    'Qual deles fica mais perto?',
     [],
   ],
   [
@@ -4967,7 +4967,7 @@ const data = [
     [],
     [],
     'numeric',
-    'Intermediário · Desafio 77',
+    'Um canteiro em quatro partes',
     [],
   ],
   [
@@ -4981,7 +4981,7 @@ const data = [
     [],
     [],
     'numeric',
-    'Intermediário · Desafio 78',
+    'Tinta em três lados do cubinho',
     [],
   ],
   [
@@ -4992,7 +4992,7 @@ const data = [
     [],
     [],
     'numeric',
-    'Intermediário · Desafio 79',
+    'As partes que Dedé esqueceu',
     [],
   ],
   [
@@ -5003,7 +5003,7 @@ const data = [
     [],
     [],
     'numeric',
-    'Intermediário · Desafio 80',
+    'Quantos azulejos no painel?',
     [],
   ],
   [
@@ -5017,7 +5017,7 @@ const data = [
     [],
     [],
     'numeric',
-    'Intermediário · Desafio 81',
+    'Adesivos sem pacote',
     [],
   ],
   [
@@ -5028,7 +5028,7 @@ const data = [
     [],
     [],
     'numeric',
-    'Intermediário · Desafio 82',
+    'Todos a bordo para a festa',
     [],
   ],
   [
@@ -5042,7 +5042,7 @@ const data = [
     [],
     [],
     'numeric',
-    'Intermediário · Desafio 83',
+    'O último pacote de adesivos',
     [],
   ],
   [
@@ -5053,7 +5053,7 @@ const data = [
     [],
     [],
     'numeric',
-    'Intermediário · Desafio 84',
+    'Voltas no trenzinho',
     [],
   ],
   [
@@ -5064,7 +5064,7 @@ const data = [
     [],
     [],
     'numeric',
-    'Intermediário · Desafio 85',
+    'Quanto ainda cabe na caixa?',
     [],
   ],
   [
@@ -5078,7 +5078,7 @@ const data = [
     [],
     [],
     'numeric',
-    'Intermediário · Desafio 86',
+    'Arroz e feijão na mesma caixa',
     [],
   ],
   [
@@ -5092,7 +5092,7 @@ const data = [
     [],
     [],
     'numeric',
-    'Intermediário · Desafio 87',
+    'Mais um pacote na sacola?',
     [],
   ],
   [
@@ -5103,7 +5103,7 @@ const data = [
     [],
     [],
     'numeric',
-    'Intermediário · Desafio 88',
+    'O livro que pesou demais',
     [],
   ],
   [
@@ -5114,7 +5114,7 @@ const data = [
     ['10h15', '10h55', '11h15', '9h115'],
     [],
     'choice',
-    'Intermediário · Desafio 89',
+    'Apito final, que horas são?',
     [],
   ],
   [
@@ -5125,7 +5125,7 @@ const data = [
     ['10h45', '10h60', '11h', '11h15'],
     [],
     'choice',
-    'Intermediário · Desafio 90',
+    'Que horas acaba o teatro?',
     [],
   ],
   [
@@ -5139,7 +5139,7 @@ const data = [
     ['10h25', '9h45', '12h25', '10h05'],
     [],
     'choice',
-    'Intermediário · Desafio 91',
+    'Que horas o filme começou?',
     [],
   ],
   [
@@ -5153,7 +5153,7 @@ const data = [
     ['11h10', '11h', '11h20', '10h95'],
     [],
     'choice',
-    'Intermediário · Desafio 92',
+    'Ônibus com parada no caminho',
     [],
   ],
   [
@@ -5167,7 +5167,7 @@ const data = [
     [],
     [],
     'numeric',
-    'Intermediário · Desafio 93',
+    'O retângulo de menor contorno',
     [],
   ],
   [
@@ -5181,7 +5181,7 @@ const data = [
     ['Não, ele é mais aberto', 'Não, ele é mais fechado', 'Sim, é um canto reto'],
     [],
     'choice',
-    'Intermediário · Desafio 94',
+    'A folha dobrada duas vezes',
     [],
   ],
   [
@@ -5195,7 +5195,7 @@ const data = [
     [],
     [],
     'numeric',
-    'Intermediário · Desafio 95',
+    'Caça aos cantos retos',
     [],
   ],
   [
@@ -5209,7 +5209,7 @@ const data = [
     [],
     [],
     'numeric',
-    'Intermediário · Desafio 96',
+    'O quadrado perdeu uma ponta',
     [],
   ],
   [
@@ -5223,7 +5223,7 @@ const data = [
     ['Só a figura C', 'As figuras A e C', 'As figuras B e D', 'Todas as quatro'],
     [],
     'choice',
-    'Intermediário · Desafio 97',
+    'Quatro cantos retos, quais figuras?',
     [],
   ],
   [
@@ -5237,7 +5237,7 @@ const data = [
     [],
     [],
     'numeric',
-    'Intermediário · Desafio 98',
+    'Guardando bolinhas sem olhar',
     [],
   ],
   [
@@ -5248,7 +5248,7 @@ const data = [
     ['3 em 5', '3 em 8', '5 em 8', '1 em 3'],
     [],
     'choice',
-    'Intermediário · Desafio 99',
+    'A roleta para no azul?',
     [],
   ],
   [
@@ -5259,7 +5259,7 @@ const data = [
     [],
     [],
     'numeric',
-    'Intermediário · Desafio 100',
+    'Três meias da mesma cor',
     [],
   ],
   [
@@ -5273,7 +5273,7 @@ const data = [
     [],
     [],
     'numeric',
-    'Intermediário · Desafio 101',
+    'Uva e limão no mesmo pote',
     [],
   ],
   [

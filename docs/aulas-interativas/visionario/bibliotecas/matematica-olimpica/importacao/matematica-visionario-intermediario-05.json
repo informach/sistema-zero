@@ -21,8 +21,8 @@
       "key": "mo.visionario.recorrencia.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 38",
-        "description": "Resolver, conferir e explicar uma relação de recorrencia.",
+        "title": "Cada termo soma os dois anteriores",
+        "description": "Recorrências: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -155,7 +155,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Recorrencia",
+              "topic": "Recorrências",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -191,8 +191,8 @@
       "key": "mo.visionario.recorrencia.intermediate.2",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 39",
-        "description": "Resolver, conferir e explicar um problema de sequências.",
+        "title": "Depois do 17 na lista",
+        "description": "Recorrências: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -321,7 +321,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Recorrencia",
+              "topic": "Recorrências",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -357,8 +357,8 @@
       "key": "mo.visionario.recorrencia.intermediate.3",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 40",
-        "description": "Resolver, conferir e explicar um problema de sequências.",
+        "title": "Quando a sequência fica negativa?",
+        "description": "Recorrências: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -487,7 +487,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Recorrencia",
+              "topic": "Recorrências",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -523,8 +523,8 @@
       "key": "mo.visionario.recorrencia.intermediate.4",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 41",
-        "description": "Resolver, conferir e explicar um problema de sequência de Fibonacci.",
+        "title": "Subir de um ou de dois",
+        "description": "Recorrências: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -657,7 +657,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Recorrencia",
+              "topic": "Recorrências",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -693,8 +693,8 @@
       "key": "mo.visionario.inducao.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 42",
-        "description": "Resolver, conferir e explicar uma relação de inducao.",
+        "title": "Mais um ímpar, mais um quadrado",
+        "description": "Indução: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -813,7 +813,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Inducao",
+              "topic": "Indução",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -849,8 +849,8 @@
       "key": "mo.visionario.combinatoria.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 43",
-        "description": "Resolver, conferir e explicar uma relação de combinatoria.",
+        "title": "Três objetos iguais, três caixas",
+        "description": "Combinatória: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -983,7 +983,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Combinatoria",
+              "topic": "Combinatória",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -1019,8 +1019,8 @@
       "key": "mo.visionario.combinatoria.intermediate.2",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 44",
-        "description": "Resolver, conferir e explicar um problema de combinação com repetição.",
+        "title": "Nenhuma caixa pode ficar vazia",
+        "description": "Combinatória: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1149,7 +1149,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Combinatoria",
+              "topic": "Combinatória",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -1185,8 +1185,8 @@
       "key": "mo.visionario.combinatoria.intermediate.3",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 45",
-        "description": "Resolver, conferir e explicar um problema de combinação com repetição.",
+        "title": "Três inteiros que somam sete",
+        "description": "Combinatória: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1315,7 +1315,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Combinatoria",
+              "topic": "Combinatória",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -1351,8 +1351,8 @@
       "key": "mo.visionario.combinatoria.intermediate.4",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 46",
-        "description": "Resolver, conferir e explicar um problema de combinação com repetição.",
+        "title": "Quatro objetos, quatro caixas",
+        "description": "Combinatória: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1485,7 +1485,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Combinatoria",
+              "topic": "Combinatória",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -1521,8 +1521,8 @@
       "key": "mo.visionario.probabilidade.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 47",
-        "description": "Resolver, conferir e explicar uma relação de probabilidade.",
+        "title": "Duas peças A sem devolver",
+        "description": "Probabilidade: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1687,8 +1687,8 @@
       "key": "mo.visionario.probabilidade.intermediate.2",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 48",
-        "description": "Resolver, conferir e explicar um problema de probabilidade.",
+        "title": "A peça volta para a urna",
+        "description": "Probabilidade: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1853,8 +1853,8 @@
       "key": "mo.visionario.probabilidade.intermediate.3",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 49",
-        "description": "Resolver, conferir e explicar um problema de probabilidade.",
+        "title": "Uma de cada tipo",
+        "description": "Probabilidade: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2031,8 +2031,8 @@
       "key": "mo.visionario.probabilidade.intermediate.4",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 50",
-        "description": "Resolver, conferir e explicar um problema de valor esperado.",
+        "title": "Quanto a rifa come por número?",
+        "description": "Probabilidade: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2194,8 +2194,8 @@
       "key": "mo.visionario.condicional.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 51",
-        "description": "Resolver, conferir e explicar um problema de chance em duas etapas.",
+        "title": "Quem almoça na escola",
+        "description": "Probabilidade condicional: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2332,7 +2332,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Condicional",
+              "topic": "Probabilidade condicional",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -2368,8 +2368,8 @@
       "key": "mo.visionario.trigonometria.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 52",
-        "description": "Resolver, conferir e explicar um problema de funções trigonométricas.",
+        "title": "Até onde a maré sobe?",
+        "description": "Trigonometria: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2535,8 +2535,8 @@
       "key": "mo.visionario.trigonometria.intermediate.2",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 53",
-        "description": "Resolver, conferir e explicar um problema de funções trigonométricas.",
+        "title": "Quando a onda se repete?",
+        "description": "Trigonometria: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2701,8 +2701,8 @@
       "key": "mo.visionario.trigonometria.intermediate.3",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 54",
-        "description": "Resolver, conferir e explicar um problema de funções trigonométricas.",
+        "title": "A primeira maré alta",
+        "description": "Trigonometria: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2871,8 +2871,8 @@
       "key": "mo.visionario.trigonometria.intermediate.4",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 55",
-        "description": "Resolver, conferir e explicar um problema de funções trigonométricas.",
+        "title": "O centro da roda-gigante",
+        "description": "Trigonometria: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3041,8 +3041,8 @@
       "key": "mo.visionario.espacial.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 56",
-        "description": "Resolver, conferir e explicar uma relação de espacial.",
+        "title": "Pirâmide baixa de base larga",
+        "description": "Figuras espaciais: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3175,7 +3175,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Espacial",
+              "topic": "Figuras espaciais",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -3211,8 +3211,8 @@
       "key": "mo.visionario.espacial.intermediate.2",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 57",
-        "description": "Resolver, conferir e explicar um problema de volumes.",
+        "title": "Moedas empurradas para o lado",
+        "description": "Figuras espaciais: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3338,7 +3338,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Espacial",
+              "topic": "Figuras espaciais",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -3374,8 +3374,8 @@
       "key": "mo.visionario.espacial.intermediate.3",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 58",
-        "description": "Resolver, conferir e explicar um problema de volumes.",
+        "title": "Um prisma de base triangular",
+        "description": "Figuras espaciais: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3508,7 +3508,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Espacial",
+              "topic": "Figuras espaciais",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -3544,8 +3544,8 @@
       "key": "mo.visionario.espacial.intermediate.4",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 59",
-        "description": "Resolver, conferir e explicar um problema de volumes.",
+        "title": "Quantos litros tem a lata?",
+        "description": "Figuras espaciais: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3675,7 +3675,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Espacial",
+              "topic": "Figuras espaciais",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -3711,8 +3711,8 @@
       "key": "mo.visionario.analitica3d.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 60",
-        "description": "Resolver, conferir e explicar uma relação de analitica3d.",
+        "title": "Um, dois, três por segundo",
+        "description": "Geometria com coordenadas no espaço: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3837,7 +3837,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Analitica3d",
+              "topic": "Geometria com coordenadas no espaço",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -3873,8 +3873,8 @@
       "key": "mo.visionario.analitica3d.intermediate.2",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 61",
-        "description": "Resolver, conferir e explicar um problema de geometria no espaço.",
+        "title": "Esse ponto alcança o plano?",
+        "description": "Geometria com coordenadas no espaço: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4004,7 +4004,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Analitica3d",
+              "topic": "Geometria com coordenadas no espaço",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -4040,8 +4040,8 @@
       "key": "mo.visionario.analitica3d.intermediate.3",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 62",
-        "description": "Resolver, conferir e explicar um problema de geometria no espaço.",
+        "title": "O caminho de volta à origem",
+        "description": "Geometria com coordenadas no espaço: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4170,7 +4170,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Analitica3d",
+              "topic": "Geometria com coordenadas no espaço",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -4206,8 +4206,8 @@
       "key": "mo.visionario.analitica3d.intermediate.4",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 63",
-        "description": "Resolver, conferir e explicar um problema de geometria no espaço.",
+        "title": "A coordenada que falta no plano",
+        "description": "Geometria com coordenadas no espaço: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4333,7 +4333,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Analitica3d",
+              "topic": "Geometria com coordenadas no espaço",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -4369,8 +4369,8 @@
       "key": "mo.visionario.funcional.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 64",
-        "description": "Resolver, conferir e explicar um problema de gráficos de funções.",
+        "title": "O mesmo desenho em outro lugar",
+        "description": "Funções e equações funcionais: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4503,7 +4503,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Funcional",
+              "topic": "Funções e equações funcionais",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -4539,8 +4539,8 @@
       "key": "mo.visionario.funcional.intermediate.2",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 65",
-        "description": "Resolver, conferir e explicar um problema de funções.",
+        "title": "Soma de entradas, produto de saídas",
+        "description": "Funções e equações funcionais: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4669,7 +4669,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Funcional",
+              "topic": "Funções e equações funcionais",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -4705,8 +4705,8 @@
       "key": "mo.visionario.funcional.intermediate.3",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 66",
-        "description": "Resolver, conferir e explicar um problema de funções.",
+        "title": "Cada dois a mais rendem cinco",
+        "description": "Funções e equações funcionais: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4836,7 +4836,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Funcional",
+              "topic": "Funções e equações funcionais",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -4872,8 +4872,8 @@
       "key": "mo.visionario.funcional.intermediate.4",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 67",
-        "description": "Resolver, conferir e explicar um problema de funções periódicas.",
+        "title": "Tudo volta a cada seis",
+        "description": "Funções e equações funcionais: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5003,7 +5003,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Funcional",
+              "topic": "Funções e equações funcionais",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -5039,8 +5039,8 @@
       "key": "mo.visionario.invariante.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 68",
-        "description": "Resolver, conferir e explicar uma relação de invariante.",
+        "title": "Sai do 5, chega ao 12?",
+        "description": "O que nunca muda: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5159,7 +5159,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Invariante",
+              "topic": "O que nunca muda",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -5195,8 +5195,8 @@
       "key": "mo.visionario.logica.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 69",
-        "description": "Resolver, conferir e explicar uma relação de logica.",
+        "title": "Listrado, logo triangular?",
+        "description": "Lógica: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5314,7 +5314,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Logica",
+              "topic": "Lógica",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -5350,8 +5350,8 @@
       "key": "mo.visionario.dados.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 70",
-        "description": "Resolver, conferir e explicar um problema de leitura crítica de gráficos.",
+        "title": "Uma barra três vezes maior?",
+        "description": "Tabelas e gráficos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5480,7 +5480,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Dados",
+              "topic": "Tabelas e gráficos",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -5516,8 +5516,8 @@
       "key": "mo.visionario.dados.intermediate.2",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 71",
-        "description": "Resolver, conferir e explicar um problema de pesquisa e amostra.",
+        "title": "Pesquisa na porta da biblioteca",
+        "description": "Tabelas e gráficos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5647,7 +5647,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Dados",
+              "topic": "Tabelas e gráficos",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -5683,8 +5683,8 @@
       "key": "mo.visionario.dados.intermediate.3",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 72",
-        "description": "Resolver, conferir e explicar um problema de pesquisa e amostra.",
+        "title": "Da amostra para a cidade",
+        "description": "Tabelas e gráficos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5817,7 +5817,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Dados",
+              "topic": "Tabelas e gráficos",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"

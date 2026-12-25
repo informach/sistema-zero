@@ -21,7 +21,7 @@
       "key": "mo.inventor.algoritmos.intermediate.2",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 90",
+        "title": "Máquina de três passos",
         "description": "Resolver, conferir e explicar: três contas de trás para a frente.",
         "objectives": [
           {
@@ -159,7 +159,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Algoritmos",
+              "topic": "Passos e máquinas de calcular",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -195,7 +195,7 @@
       "key": "mo.inventor.algoritmos.intermediate.3",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 91",
+        "title": "Entra e sai igual",
         "description": "Resolver, conferir e explicar: o que fica igual.",
         "objectives": [
           {
@@ -333,7 +333,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Algoritmos",
+              "topic": "Passos e máquinas de calcular",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -369,7 +369,7 @@
       "key": "mo.inventor.algoritmos.intermediate.4",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 92",
+        "title": "O número que Zappy pensou",
         "description": "Resolver, conferir e explicar: desfazer na ordem contrária.",
         "objectives": [
           {
@@ -507,7 +507,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Algoritmos",
+              "topic": "Passos e máquinas de calcular",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -543,7 +543,7 @@
       "key": "mo.inventor.decimal.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 93",
+        "title": "Senhas com zero na frente",
         "description": "Resolver, conferir e explicar: senha e número são diferentes.",
         "objectives": [
           {
@@ -717,7 +717,7 @@
       "key": "mo.inventor.decimal.intermediate.2",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 94",
+        "title": "Agora são números, não senhas",
         "description": "Resolver, conferir e explicar: o zero não começa um número.",
         "objectives": [
           {
@@ -887,7 +887,7 @@
       "key": "mo.inventor.decimal.intermediate.3",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 95",
+        "title": "Pares com quatro cartões",
         "description": "Resolver, conferir e explicar: começar pela casa que tem regra.",
         "objectives": [
           {
@@ -1061,7 +1061,7 @@
       "key": "mo.inventor.decimal.intermediate.4",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 96",
+        "title": "Pares com o zero no jogo",
         "description": "Resolver, conferir e explicar: separar em casos.",
         "objectives": [
           {
@@ -1235,7 +1235,7 @@
       "key": "mo.inventor.igualdade.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 97",
+        "title": "Um número mais o dobro",
         "description": "Resolver, conferir e explicar: da frase para a igualdade.",
         "objectives": [
           {
@@ -1369,7 +1369,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Igualdade",
+              "topic": "Igualdades e balanças",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -1405,7 +1405,7 @@
       "key": "mo.inventor.igualdade.intermediate.2",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 98",
+        "title": "Devolvendo cartões vermelhos",
         "description": "Resolver, conferir e explicar: tirar um negativo.",
         "objectives": [
           {
@@ -1543,7 +1543,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Igualdade",
+              "topic": "Igualdades e balanças",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -1579,7 +1579,7 @@
       "key": "mo.inventor.igualdade.intermediate.3",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 99",
+        "title": "Cada um com duas a mais",
         "description": "Resolver, conferir e explicar: problema com igualdade.",
         "objectives": [
           {
@@ -1717,7 +1717,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Igualdade",
+              "topic": "Igualdades e balanças",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -1753,7 +1753,7 @@
       "key": "mo.inventor.igualdade.intermediate.4",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 100",
+        "title": "Acertos, erros e 29 pontos",
         "description": "Resolver, conferir e explicar: negativos num problema.",
         "objectives": [
           {
@@ -1887,7 +1887,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Igualdade",
+              "topic": "Igualdades e balanças",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -1923,8 +1923,8 @@
       "key": "mo.inventor.fila.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 101",
-        "description": "Resolver, conferir e explicar uma relação de fila.",
+        "title": "Gente entre A e B",
+        "description": "Filas e posições: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2061,7 +2061,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Fila",
+              "topic": "Filas e posições",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -2097,7 +2097,7 @@
       "key": "mo.inventor.fila.intermediate.2",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 102",
+        "title": "Oito pessoas entre os dois",
         "description": "Resolver, conferir e explicar: posição de trás para a frente.",
         "objectives": [
           {
@@ -2235,7 +2235,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Fila",
+              "topic": "Filas e posições",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -2271,7 +2271,7 @@
       "key": "mo.inventor.fila.intermediate.3",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 103",
+        "title": "Dedé e Debinha, fila de dez",
         "description": "Resolver, conferir e explicar: quando as posições se cruzam.",
         "objectives": [
           {
@@ -2405,7 +2405,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Fila",
+              "topic": "Filas e posições",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -2441,7 +2441,7 @@
       "key": "mo.inventor.fila.intermediate.4",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 104",
+        "title": "Doze postes na rua",
         "description": "Resolver, conferir e explicar: contar espaços, não objetos.",
         "objectives": [
           {
@@ -2579,7 +2579,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Fila",
+              "topic": "Filas e posições",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -2615,8 +2615,8 @@
       "key": "mo.inventor.ciclo.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 105",
-        "description": "Resolver, conferir e explicar uma relação de ciclo.",
+        "title": "Quem cai no lugar 35?",
+        "description": "Sequências e padrões: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2746,7 +2746,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Ciclo",
+              "topic": "Sequências e padrões",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -2782,7 +2782,7 @@
       "key": "mo.inventor.ciclo.intermediate.2",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 106",
+        "title": "O décimo quinto círculo",
         "description": "Resolver, conferir e explicar: da ordem para a posição.",
         "objectives": [
           {
@@ -2920,7 +2920,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Ciclo",
+              "topic": "Sequências e padrões",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -2956,7 +2956,7 @@
       "key": "mo.inventor.ciclo.intermediate.3",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 107",
+        "title": "Círculos entre cinquenta símbolos",
         "description": "Resolver, conferir e explicar: contar dentro do padrão.",
         "objectives": [
           {
@@ -3090,7 +3090,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Ciclo",
+              "topic": "Sequências e padrões",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -3126,8 +3126,8 @@
       "key": "mo.inventor.ciclo.intermediate.4",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 108",
-        "description": "Resolver, conferir e explicar uma relação de ciclo.",
+        "title": "O símbolo número trinta e oito",
+        "description": "Sequências e padrões: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3246,7 +3246,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Ciclo",
+              "topic": "Sequências e padrões",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -3282,7 +3282,7 @@
       "key": "mo.inventor.espacial.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 109",
+        "title": "A água sobe com a pedra",
         "description": "Resolver, conferir e explicar: volume de um objeto na água.",
         "objectives": [
           {
@@ -3452,7 +3452,7 @@
       "key": "mo.inventor.espacial.intermediate.2",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 110",
+        "title": "Aquário pela metade",
         "description": "Resolver, conferir e explicar: litros num aquário pela metade.",
         "objectives": [
           {
@@ -3626,7 +3626,7 @@
       "key": "mo.inventor.espacial.intermediate.3",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 111",
+        "title": "Cubos numa caixa sem folga",
         "description": "Resolver, conferir e explicar: caber com unidades maiores.",
         "objectives": [
           {
@@ -3800,7 +3800,7 @@
       "key": "mo.inventor.espacial.intermediate.4",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 112",
+        "title": "Um bloco coberto de adesivo",
         "description": "Resolver, conferir e explicar: área de todas as faces.",
         "objectives": [
           {
@@ -3974,8 +3974,8 @@
       "key": "mo.inventor.conjuntos.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 113",
-        "description": "Resolver, conferir e explicar uma relação de conjuntos.",
+        "title": "Natação, futebol ou os dois",
+        "description": "Conjuntos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4144,7 +4144,7 @@
       "key": "mo.inventor.conjuntos.intermediate.2",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 114",
+        "title": "Oito fora dos dois esportes",
         "description": "Resolver, conferir e explicar: dois grupos, de trás para a frente.",
         "objectives": [
           {
@@ -4318,7 +4318,7 @@
       "key": "mo.inventor.conjuntos.intermediate.3",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 115",
+        "title": "Três esportes, crianças repetidas",
         "description": "Resolver, conferir e explicar: três grupos sem o desenho pronto.",
         "objectives": [
           {
@@ -4492,7 +4492,7 @@
       "key": "mo.inventor.conjuntos.intermediate.4",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 116",
+        "title": "Quem gosta de suco e leite?",
         "description": "Resolver, conferir e explicar: o mínimo em comum.",
         "objectives": [
           {
@@ -4666,8 +4666,8 @@
       "key": "mo.inventor.operacoes.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 117",
-        "description": "Resolver, conferir e explicar uma relação de operações.",
+        "title": "Poucas caixas para 21 peças",
+        "description": "Operações: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4832,7 +4832,7 @@
       "key": "mo.inventor.operacoes.intermediate.2",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 118",
+        "title": "Crianças, adultos e vans",
         "description": "Resolver, conferir e explicar: arredondar para cima.",
         "objectives": [
           {
@@ -5002,7 +5002,7 @@
       "key": "mo.inventor.operacoes.intermediate.3",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 119",
+        "title": "Só a última não encheu",
         "description": "Resolver, conferir e explicar: divisão de trás para a frente.",
         "objectives": [
           {
@@ -5172,7 +5172,7 @@
       "key": "mo.inventor.operacoes.intermediate.4",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 120",
+        "title": "Dois cartões que somam onze",
         "description": "Resolver, conferir e explicar: escolher as gavetas certas.",
         "objectives": [
           {
@@ -5346,7 +5346,7 @@
       "key": "mo.inventor.medidas-unidades.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 121",
+        "title": "Duas horas e meia pedalando",
         "description": "Resolver, conferir e explicar: distância e tempo.",
         "objectives": [
           {
@@ -5520,7 +5520,7 @@
       "key": "mo.inventor.medidas-unidades.intermediate.2",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 122",
+        "title": "Hora e meia de estrada",
         "description": "Resolver, conferir e explicar: velocidade.",
         "objectives": [
           {
@@ -5694,7 +5694,7 @@
       "key": "mo.inventor.medidas-unidades.intermediate.3",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 123",
+        "title": "Mais depressa, menos horas",
         "description": "Resolver, conferir e explicar: velocidade e tempo, proporção inversa.",
         "objectives": [
           {
@@ -5868,7 +5868,7 @@
       "key": "mo.inventor.medidas-unidades.intermediate.4",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 124",
+        "title": "Correndo um para o outro",
         "description": "Resolver, conferir e explicar: encontro de dois corredores.",
         "objectives": [
           {

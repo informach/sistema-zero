@@ -21,7 +21,7 @@
       "key": "mo.arquiteto.equacao.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 19",
+        "title": "Um quadrado em dobro",
         "description": "Resolver equações com a letra dos dois lados ou ao quadrado.",
         "objectives": [
           {
@@ -168,7 +168,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Equacao",
+              "topic": "Equações",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -204,7 +204,7 @@
       "key": "mo.arquiteto.equacao.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 20",
+        "title": "Três pares em fila",
         "description": "Resolver equações com a letra dos dois lados ou ao quadrado.",
         "objectives": [
           {
@@ -351,7 +351,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Equacao",
+              "topic": "Equações",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -387,8 +387,8 @@
       "key": "mo.arquiteto.potencias.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 21",
-        "description": "Resolver, conferir e explicar uma relação de potencias.",
+        "title": "Seis fatores iguais a dois",
+        "description": "Potências e raízes: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -525,7 +525,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Potencias",
+              "topic": "Potências e raízes",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -561,7 +561,7 @@
       "key": "mo.arquiteto.potencias.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 22",
+        "title": "Juntando potências de dois",
         "description": "Calcular potências, também com número do alto zero, negativo ou fração, e o valor de uma expressão.",
         "objectives": [
           {
@@ -714,7 +714,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Potencias",
+              "topic": "Potências e raízes",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -750,7 +750,7 @@
       "key": "mo.arquiteto.potencias.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 23",
+        "title": "O expoente zero entra na soma",
         "description": "Calcular potências, também com número do alto zero, negativo ou fração, e o valor de uma expressão.",
         "objectives": [
           {
@@ -903,7 +903,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Potencias",
+              "topic": "Potências e raízes",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -939,7 +939,7 @@
       "key": "mo.arquiteto.potencias.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 24",
+        "title": "Quando o expoente fica negativo",
         "description": "Calcular potências, também com número do alto zero, negativo ou fração, e o valor de uma expressão.",
         "objectives": [
           {
@@ -1092,7 +1092,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Potencias",
+              "topic": "Potências e raízes",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -1128,7 +1128,7 @@
       "key": "mo.arquiteto.angulos.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 25",
+        "title": "Faltou medir o terceiro ângulo",
         "description": "Usar a soma dos ângulos e as retas paralelas para achar um ângulo.",
         "objectives": [
           {
@@ -1278,7 +1278,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Angulos",
+              "topic": "Ângulos",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -1314,7 +1314,7 @@
       "key": "mo.arquiteto.angulos.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 26",
+        "title": "O agudo que falta",
         "description": "Usar a soma dos ângulos e as retas paralelas para achar um ângulo.",
         "objectives": [
           {
@@ -1464,7 +1464,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Angulos",
+              "topic": "Ângulos",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -1500,7 +1500,7 @@
       "key": "mo.arquiteto.angulos.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 27",
+        "title": "Um, o dobro e o triplo",
         "description": "Usar a soma dos ângulos e as retas paralelas para achar um ângulo.",
         "objectives": [
           {
@@ -1650,7 +1650,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Angulos",
+              "topic": "Ângulos",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -1686,7 +1686,7 @@
       "key": "mo.arquiteto.angulos.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 28",
+        "title": "A avenida que corta duas ruas",
         "description": "Usar a soma dos ângulos e as retas paralelas para achar um ângulo.",
         "objectives": [
           {
@@ -1836,7 +1836,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Angulos",
+              "topic": "Ângulos",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -1872,8 +1872,8 @@
       "key": "mo.arquiteto.pitagoras.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 29",
-        "description": "Resolver, conferir e explicar uma relação de pitagoras.",
+        "title": "Dois catetos pedem a hipotenusa",
+        "description": "Teorema de Pitágoras: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2009,7 +2009,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Pitagoras",
+              "topic": "Teorema de Pitágoras",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -2045,7 +2045,7 @@
       "key": "mo.arquiteto.pitagoras.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 30",
+        "title": "Catetos quase iguais",
         "description": "Usar a relação dos catetos com a hipotenusa para achar qualquer lado.",
         "objectives": [
           {
@@ -2195,7 +2195,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Pitagoras",
+              "topic": "Teorema de Pitágoras",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -2231,7 +2231,7 @@
       "key": "mo.arquiteto.pitagoras.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 31",
+        "title": "Até onde a escada alcança?",
         "description": "Usar a relação dos catetos com a hipotenusa para achar qualquer lado.",
         "objectives": [
           {
@@ -2381,7 +2381,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Pitagoras",
+              "topic": "Teorema de Pitágoras",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -2417,7 +2417,7 @@
       "key": "mo.arquiteto.pitagoras.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 32",
+        "title": "O lado por trás da diagonal",
         "description": "Usar a relação dos catetos com a hipotenusa para achar qualquer lado.",
         "objectives": [
           {
@@ -2567,7 +2567,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Pitagoras",
+              "topic": "Teorema de Pitágoras",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -2603,8 +2603,8 @@
       "key": "mo.arquiteto.circulo.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 33",
-        "description": "Resolver, conferir e explicar uma relação de circulo.",
+        "title": "Quantos π cabem no círculo?",
+        "description": "Círculo e circunferência: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2766,7 +2766,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Circulo",
+              "topic": "Círculo e circunferência",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -2802,7 +2802,7 @@
       "key": "mo.arquiteto.circulo.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 34",
+        "title": "Uma volta pela borda do círculo",
         "description": "Calcular o contorno e a área do círculo e comparar raios.",
         "objectives": [
           {
@@ -2943,7 +2943,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Circulo",
+              "topic": "Círculo e circunferência",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -2979,7 +2979,7 @@
       "key": "mo.arquiteto.circulo.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 35",
+        "title": "Um disco furado no meio",
         "description": "Calcular o contorno e a área do círculo e comparar raios.",
         "objectives": [
           {
@@ -3124,7 +3124,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Circulo",
+              "topic": "Círculo e circunferência",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -3160,7 +3160,7 @@
       "key": "mo.arquiteto.circulo.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 36",
+        "title": "Raio três vezes maior",
         "description": "Calcular o contorno e a área do círculo e comparar raios.",
         "objectives": [
           {
@@ -3297,7 +3297,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Circulo",
+              "topic": "Círculo e circunferência",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -3333,8 +3333,8 @@
       "key": "mo.arquiteto.coordenadas.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 37",
-        "description": "Resolver, conferir e explicar uma relação de coordenadas.",
+        "title": "Três casas para a direita",
+        "description": "Coordenadas: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3551,7 +3551,7 @@
       "key": "mo.arquiteto.coordenadas.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 38",
+        "title": "De ré no plano",
         "description": "Mover e refletir pontos no plano, também com números negativos.",
         "objectives": [
           {
@@ -3728,7 +3728,7 @@
       "key": "mo.arquiteto.coordenadas.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 39",
+        "title": "Oito casas abaixo",
         "description": "Mover e refletir pontos no plano, também com números negativos.",
         "objectives": [
           {
@@ -3905,7 +3905,7 @@
       "key": "mo.arquiteto.coordenadas.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 40",
+        "title": "O espelho no eixo y",
         "description": "Mover e refletir pontos no plano, também com números negativos.",
         "objectives": [
           {
@@ -4082,7 +4082,7 @@
       "key": "mo.arquiteto.semelhanca.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 41",
+        "title": "Uma parede de seis centímetros",
         "description": "Usar escala, ampliação e razão para achar medidas de verdade.",
         "objectives": [
           {
@@ -4228,7 +4228,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Semelhanca",
+              "topic": "Semelhança",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -4264,7 +4264,7 @@
       "key": "mo.arquiteto.semelhanca.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 42",
+        "title": "Um prédio dentro da maquete",
         "description": "Usar escala, ampliação e razão para achar medidas de verdade.",
         "objectives": [
           {
@@ -4414,7 +4414,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Semelhanca",
+              "topic": "Semelhança",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -4450,7 +4450,7 @@
       "key": "mo.arquiteto.semelhanca.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 43",
+        "title": "Foto ampliada sem deformar",
         "description": "Usar escala, ampliação e razão para achar medidas de verdade.",
         "objectives": [
           {
@@ -4596,7 +4596,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Semelhanca",
+              "topic": "Semelhança",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -4632,7 +4632,7 @@
       "key": "mo.arquiteto.semelhanca.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 44",
+        "title": "Um quadrado de lado dobrado",
         "description": "Usar escala, ampliação e razão para achar medidas de verdade.",
         "objectives": [
           {
@@ -4779,7 +4779,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Semelhanca",
+              "topic": "Semelhança",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -4815,7 +4815,7 @@
       "key": "mo.arquiteto.funcao.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 45",
+        "title": "Que entrada faz sair dez?",
         "description": "Usar uma função: achar a saída, voltar para a entrada e ler a regra na tabela e na reta.",
         "objectives": [
           {
@@ -4952,7 +4952,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Funcao",
+              "topic": "Funções",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -4988,7 +4988,7 @@
       "key": "mo.arquiteto.funcao.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 46",
+        "title": "Corrida com taxa fixa",
         "description": "Usar uma função: achar a saída, voltar para a entrada e ler a regra na tabela e na reta.",
         "objectives": [
           {
@@ -5129,7 +5129,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Funcao",
+              "topic": "Funções",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -5165,7 +5165,7 @@
       "key": "mo.arquiteto.funcao.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 47",
+        "title": "A regra escondida na tabela",
         "description": "Usar uma função: achar a saída, voltar para a entrada e ler a regra na tabela e na reta.",
         "objectives": [
           {
@@ -5308,7 +5308,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Funcao",
+              "topic": "Funções",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -5344,7 +5344,7 @@
       "key": "mo.arquiteto.funcao.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 48",
+        "title": "Um passo no x, quanto sobe?",
         "description": "Usar uma função: achar a saída, voltar para a entrada e ler a regra na tabela e na reta.",
         "objectives": [
           {
@@ -5485,7 +5485,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Funcao",
+              "topic": "Funções",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -5521,7 +5521,7 @@
       "key": "mo.arquiteto.polinomio.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 49",
+        "title": "Elevar a um meio",
         "description": "Calcular potências, também com número do alto zero, negativo ou fração, e o valor de uma expressão.",
         "objectives": [
           {
@@ -5670,7 +5670,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Polinomio",
+              "topic": "Polinômios",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -5706,7 +5706,7 @@
       "key": "mo.arquiteto.polinomio.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 50",
+        "title": "Um x negativo entra na conta",
         "description": "Calcular potências, também com número do alto zero, negativo ou fração, e o valor de uma expressão.",
         "objectives": [
           {
@@ -5859,7 +5859,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Polinomio",
+              "topic": "Polinômios",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -5895,7 +5895,7 @@
       "key": "mo.arquiteto.polinomio.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 51",
+        "title": "Quadrado menos quadrado",
         "description": "Calcular potências, também com número do alto zero, negativo ou fração, e o valor de uma expressão.",
         "objectives": [
           {
@@ -6045,7 +6045,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Polinomio",
+              "topic": "Polinômios",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -6081,7 +6081,7 @@
       "key": "mo.arquiteto.polinomio.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 52",
+        "title": "A bola aos três segundos",
         "description": "Calcular potências, também com número do alto zero, negativo ou fração, e o valor de uma expressão.",
         "objectives": [
           {
@@ -6234,7 +6234,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Polinomio",
+              "topic": "Polinômios",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -6270,8 +6270,8 @@
       "key": "mo.arquiteto.combinatoria.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 53",
-        "description": "Resolver, conferir e explicar uma relação de combinatoria.",
+        "title": "Todas as duplas de oito",
+        "description": "Combinatória: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -6408,7 +6408,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Combinatoria",
+              "topic": "Combinatória",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"

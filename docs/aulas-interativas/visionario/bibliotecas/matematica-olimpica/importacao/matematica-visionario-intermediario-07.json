@@ -21,8 +21,8 @@
       "key": "mo.visionario.ciclo.intermediate.3",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 108",
-        "description": "Resolver, conferir e explicar um problema de dízimas periódicas.",
+        "title": "Centésima casa de um sétimo",
+        "description": "Sequências e padrões: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -155,7 +155,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Ciclo",
+              "topic": "Sequências e padrões",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -191,8 +191,8 @@
       "key": "mo.visionario.ciclo.intermediate.4",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 109",
-        "description": "Resolver, conferir e explicar um problema de ciclos.",
+        "title": "Pulos de cinco na roda",
+        "description": "Sequências e padrões: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -321,7 +321,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Ciclo",
+              "topic": "Sequências e padrões",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -357,8 +357,8 @@
       "key": "mo.visionario.proporcao.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 110",
-        "description": "Resolver, conferir e explicar uma relação de proporcao.",
+        "title": "Três centímetros de mapa",
+        "description": "Proporção: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -494,7 +494,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Proporcao",
+              "topic": "Proporção",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -530,8 +530,8 @@
       "key": "mo.visionario.proporcao.intermediate.2",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 111",
-        "description": "Resolver, conferir e explicar um problema de escalas.",
+        "title": "Seis quilômetros dentro do mapa",
+        "description": "Proporção: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -660,7 +660,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Proporcao",
+              "topic": "Proporção",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -696,8 +696,8 @@
       "key": "mo.visionario.proporcao.intermediate.3",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 112",
-        "description": "Resolver, conferir e explicar um problema de escalas.",
+        "title": "Um terreno na planta",
+        "description": "Proporção: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -826,7 +826,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Proporcao",
+              "topic": "Proporção",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -862,8 +862,8 @@
       "key": "mo.visionario.proporcao.intermediate.4",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 113",
-        "description": "Resolver, conferir e explicar um problema de escalas.",
+        "title": "Ilha inchada perto do polo",
+        "description": "Proporção: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -988,7 +988,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Proporcao",
+              "topic": "Proporção",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -1024,8 +1024,8 @@
       "key": "mo.visionario.mdc.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 114",
-        "description": "Resolver, conferir e explicar uma relação de mdc.",
+        "title": "Quando os sinais tocam juntos?",
+        "description": "Divisores e múltiplos em comum: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1161,7 +1161,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Mdc",
+              "topic": "Divisores e múltiplos em comum",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -1197,8 +1197,8 @@
       "key": "mo.visionario.mdc.intermediate.2",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 115",
-        "description": "Resolver, conferir e explicar um problema de múltiplos comuns.",
+        "title": "Voltas até o reencontro",
+        "description": "Divisores e múltiplos em comum: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1327,7 +1327,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Mdc",
+              "topic": "Divisores e múltiplos em comum",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -1363,8 +1363,8 @@
       "key": "mo.visionario.mdc.intermediate.3",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 116",
-        "description": "Resolver, conferir e explicar um problema de múltiplos comuns.",
+        "title": "Três luzes piscando juntas",
+        "description": "Divisores e múltiplos em comum: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1497,7 +1497,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Mdc",
+              "topic": "Divisores e múltiplos em comum",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -1533,8 +1533,8 @@
       "key": "mo.visionario.mdc.intermediate.4",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 117",
-        "description": "Resolver, conferir e explicar um problema de múltiplos comuns.",
+        "title": "Dez minutos de sinais juntos",
+        "description": "Divisores e múltiplos em comum: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1663,7 +1663,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Mdc",
+              "topic": "Divisores e múltiplos em comum",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -1699,8 +1699,8 @@
       "key": "mo.visionario.contagem.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 118",
-        "description": "Resolver, conferir e explicar uma relação de contagem.",
+        "title": "Um par proibido",
+        "description": "Contagem: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1957,8 +1957,8 @@
       "key": "mo.visionario.contagem.intermediate.2",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 119",
-        "description": "Resolver, conferir e explicar um problema de contagem.",
+        "title": "Algarismos vizinhos nunca iguais",
+        "description": "Contagem: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2127,8 +2127,8 @@
       "key": "mo.visionario.contagem.intermediate.3",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 120",
-        "description": "Resolver, conferir e explicar um problema de contagem.",
+        "title": "Cadeado testado até o fim",
+        "description": "Contagem: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2297,8 +2297,8 @@
       "key": "mo.visionario.contagem.intermediate.4",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 121",
-        "description": "Resolver, conferir e explicar um problema de contagem.",
+        "title": "Três ímpares e um par",
+        "description": "Contagem: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2467,8 +2467,8 @@
       "key": "mo.visionario.caminhos.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 122",
-        "description": "Resolver, conferir e explicar uma relação de caminhos.",
+        "title": "Dois à direita, dois acima",
+        "description": "Caminhos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2633,8 +2633,8 @@
       "key": "mo.visionario.caminhos.intermediate.2",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 123",
-        "description": "Resolver, conferir e explicar um problema de contagem.",
+        "title": "Caminhos que passam pelo (1, 1)",
+        "description": "Caminhos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2799,8 +2799,8 @@
       "key": "mo.visionario.caminhos.intermediate.3",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 124",
-        "description": "Resolver, conferir e explicar um problema de contagem.",
+        "title": "Dois traços e três pontos",
+        "description": "Caminhos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2969,8 +2969,8 @@
       "key": "mo.visionario.area.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 125",
-        "description": "Resolver, conferir e explicar uma relação de area.",
+        "title": "Retângulo com um pedaço a menos",
+        "description": "Área: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3103,7 +3103,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Area",
+              "topic": "Área",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -3139,8 +3139,8 @@
       "key": "mo.visionario.area.intermediate.2",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 126",
-        "description": "Resolver, conferir e explicar um problema de áreas e contornos.",
+        "title": "Só a moldura da foto",
+        "description": "Área: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3266,7 +3266,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Area",
+              "topic": "Área",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -3302,8 +3302,8 @@
       "key": "mo.visionario.area.intermediate.3",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 127",
-        "description": "Resolver, conferir e explicar um problema de áreas e contornos.",
+        "title": "Área 36, contorno mínimo",
+        "description": "Área: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3432,7 +3432,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Area",
+              "topic": "Área",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -3468,8 +3468,8 @@
       "key": "mo.visionario.area.intermediate.4",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 128",
-        "description": "Resolver, conferir e explicar um problema de áreas e contornos.",
+        "title": "Contorno igual à área",
+        "description": "Área: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3595,7 +3595,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Area",
+              "topic": "Área",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -3631,8 +3631,8 @@
       "key": "mo.visionario.coordenadas.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 129",
-        "description": "Resolver, conferir e explicar uma relação de coordenadas.",
+        "title": "Direto do zero ao (18, 24)",
+        "description": "Coordenadas: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3801,8 +3801,8 @@
       "key": "mo.visionario.coordenadas.intermediate.2",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 130",
-        "description": "Resolver, conferir e explicar um problema de distância no plano.",
+        "title": "Do segundo ao primeiro quadrante",
+        "description": "Coordenadas: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3967,8 +3967,8 @@
       "key": "mo.visionario.coordenadas.intermediate.3",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 131",
-        "description": "Resolver, conferir e explicar um problema de menor caminho.",
+        "title": "Encostar no eixo e seguir",
+        "description": "Coordenadas: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4133,8 +4133,8 @@
       "key": "mo.visionario.coordenadas.intermediate.4",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 132",
-        "description": "Resolver, conferir e explicar um problema de circunferência no plano.",
+        "title": "Do centro até a borda",
+        "description": "Coordenadas: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4296,8 +4296,8 @@
       "key": "mo.visionario.cubos.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 133",
-        "description": "Resolver, conferir e explicar um problema de superfícies.",
+        "title": "Três cubos colados em fila",
+        "description": "Cubos, blocos e vistas: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4426,7 +4426,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Cubos",
+              "topic": "Cubos, blocos e vistas",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -4462,8 +4462,8 @@
       "key": "mo.visionario.cubos.intermediate.2",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 134",
-        "description": "Resolver, conferir e explicar um problema de superfícies.",
+        "title": "Papelão para uma caixa sem tampa",
+        "description": "Cubos, blocos e vistas: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4593,7 +4593,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Cubos",
+              "topic": "Cubos, blocos e vistas",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -4629,8 +4629,8 @@
       "key": "mo.visionario.cubos.intermediate.3",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 135",
-        "description": "Resolver, conferir e explicar um problema de superfícies.",
+        "title": "Uma face pintada e nada mais",
+        "description": "Cubos, blocos e vistas: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4763,7 +4763,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Cubos",
+              "topic": "Cubos, blocos e vistas",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -4799,8 +4799,8 @@
       "key": "mo.visionario.cubos.intermediate.4",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 136",
-        "description": "Resolver, conferir e explicar um problema de superfícies.",
+        "title": "Um furo de lado a lado",
+        "description": "Cubos, blocos e vistas: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4933,7 +4933,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Cubos",
+              "topic": "Cubos, blocos e vistas",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -4969,8 +4969,8 @@
       "key": "mo.visionario.conjuntos.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 137",
-        "description": "Resolver, conferir e explicar um problema de medidas de dispersão.",
+        "title": "Média 7 nos dois times",
+        "description": "Conjuntos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5136,8 +5136,8 @@
       "key": "mo.visionario.conjuntos.intermediate.2",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 138",
-        "description": "Resolver, conferir e explicar um problema de média ponderada.",
+        "title": "Provas de pesos diferentes",
+        "description": "Conjuntos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5306,8 +5306,8 @@
       "key": "mo.visionario.conjuntos.intermediate.3",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 139",
-        "description": "Resolver, conferir e explicar um problema de medidas de dispersão.",
+        "title": "Quão longe da média?",
+        "description": "Conjuntos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5476,8 +5476,8 @@
       "key": "mo.visionario.conjuntos.intermediate.4",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 140",
-        "description": "Resolver, conferir e explicar um problema de medidas de dispersão.",
+        "title": "Oito números e um desvio",
+        "description": "Conjuntos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5646,8 +5646,8 @@
       "key": "mo.visionario.operacoes.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 141",
-        "description": "Resolver, conferir e explicar um problema de taxas.",
+        "title": "Ida rápida, volta lenta",
+        "description": "Operações: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5776,7 +5776,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Operacoes",
+              "topic": "Operações",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -5812,8 +5812,8 @@
       "key": "mo.visionario.operacoes.intermediate.2",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 142",
-        "description": "Resolver, conferir e explicar um problema de misturas.",
+        "title": "Suco forte com suco fraco",
+        "description": "Operações: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5942,7 +5942,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Operacoes",
+              "topic": "Operações",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"

@@ -21,8 +21,8 @@
       "key": "mo.visionario.fluxograma.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 189",
-        "description": "Resolver, conferir e explicar um problema de fluxograma.",
+        "title": "O 7 chega ao fluxograma",
+        "description": "Fluxogramas: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -162,7 +162,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Fluxograma",
+              "topic": "Fluxogramas",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -198,8 +198,8 @@
       "key": "mo.visionario.logica.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 190",
-        "description": "Resolver, conferir e explicar um problema de lógica.",
+        "title": "Um cartão liso diante da regra",
+        "description": "Lógica: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -370,8 +370,8 @@
       "key": "mo.visionario.logica.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 191",
-        "description": "Resolver, conferir e explicar um problema de lógica.",
+        "title": "Desmentir a frase dos listrados",
+        "description": "Lógica: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -542,8 +542,8 @@
       "key": "mo.visionario.invariante.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 192",
-        "description": "Resolver, conferir e explicar um problema de restos.",
+        "title": "Quinze peças, tiradas aos pares",
+        "description": "O que nunca muda: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -676,7 +676,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Invariante",
+              "topic": "O que nunca muda",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -712,8 +712,8 @@
       "key": "mo.visionario.invariante.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 193",
-        "description": "Resolver, conferir e explicar um problema de invariantes.",
+        "title": "Apagar dois, escrever a soma",
+        "description": "O que nunca muda: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -846,7 +846,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Invariante",
+              "topic": "O que nunca muda",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -882,8 +882,8 @@
       "key": "mo.visionario.programa.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 194",
-        "description": "Resolver, conferir e explicar um problema de programa.",
+        "title": "Um laço que tira três",
+        "description": "Programas: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1027,7 +1027,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Programa",
+              "topic": "Programas",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -1063,8 +1063,8 @@
       "key": "mo.visionario.programa.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 195",
-        "description": "Resolver, conferir e explicar um problema de programa.",
+        "title": "De onde veio o 34?",
+        "description": "Programas: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1208,7 +1208,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Programa",
+              "topic": "Programas",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -1244,8 +1244,8 @@
       "key": "mo.visionario.planilha.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 196",
-        "description": "Resolver, conferir e explicar um problema de planilha.",
+        "title": "O que havia na A2?",
+        "description": "Planilhas: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1385,7 +1385,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Planilha",
+              "topic": "Planilhas",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -1421,8 +1421,8 @@
       "key": "mo.visionario.polinomio.basic.5",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 197",
-        "description": "Resolver, conferir e explicar um problema de polinômios.",
+        "title": "Que grau sai dessa multiplicação?",
+        "description": "Polinômios: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1591,8 +1591,8 @@
       "key": "mo.visionario.polinomio.basic.6",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 198",
-        "description": "Resolver, conferir e explicar um problema de polinômios.",
+        "title": "Só o termo em x²",
+        "description": "Polinômios: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1765,8 +1765,8 @@
       "key": "mo.visionario.inducao.basic.5",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 199",
-        "description": "Resolver, conferir e explicar um problema de somas.",
+        "title": "De um a dez, somando tudo",
+        "description": "Indução: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1939,8 +1939,8 @@
       "key": "mo.visionario.programa.basic.5",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 200",
-        "description": "Resolver, conferir e explicar um problema de programa.",
+        "title": "O que s acumula no laço",
+        "description": "Programas: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2080,7 +2080,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Programa",
+              "topic": "Programas",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -2116,8 +2116,8 @@
       "key": "mo.visionario.programa.basic.6",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 201",
-        "description": "Resolver, conferir e explicar um problema de programa.",
+        "title": "Dobra, tira 1, quatro vezes",
+        "description": "Programas: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2261,7 +2261,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Programa",
+              "topic": "Programas",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -2297,8 +2297,8 @@
       "key": "mo.visionario.inducao.basic.6",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 202",
-        "description": "Resolver, conferir e explicar um problema de indução.",
+        "title": "Quando 2ⁿ deixa n² para trás",
+        "description": "Indução: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2471,8 +2471,8 @@
       "key": "mo.visionario.circulo.basic.5",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 203",
-        "description": "Resolver, conferir e explicar um problema de círculos.",
+        "title": "O raio por trás de 49π",
+        "description": "Círculo e circunferência: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2601,7 +2601,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Círculo",
+              "topic": "Círculo e circunferência",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -2637,8 +2637,8 @@
       "key": "mo.visionario.circulo.basic.6",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 204",
-        "description": "Resolver, conferir e explicar um problema de círculos.",
+        "title": "Triplicar o raio estica a volta",
+        "description": "Círculo e circunferência: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2767,7 +2767,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Círculo",
+              "topic": "Círculo e circunferência",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -2803,8 +2803,8 @@
       "key": "mo.visionario.circulo.basic.7",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 205",
-        "description": "Resolver, conferir e explicar um problema de círculos.",
+        "title": "Círculo que encosta nos quatro lados",
+        "description": "Círculo e circunferência: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2937,7 +2937,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Círculo",
+              "topic": "Círculo e circunferência",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -2973,8 +2973,8 @@
       "key": "mo.visionario.circulo.basic.8",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 206",
-        "description": "Resolver, conferir e explicar um problema de círculos.",
+        "title": "Quanto mede o arco de 60°?",
+        "description": "Círculo e circunferência: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3107,7 +3107,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Círculo",
+              "topic": "Círculo e circunferência",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -3143,8 +3143,8 @@
       "key": "mo.visionario.circulo.basic.9",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 207",
-        "description": "Resolver, conferir e explicar um problema de círculos.",
+        "title": "Os cantos que o círculo deixa",
+        "description": "Círculo e circunferência: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3277,7 +3277,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Círculo",
+              "topic": "Círculo e circunferência",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -3313,8 +3313,8 @@
       "key": "mo.visionario.trigonometria.basic.5",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 208",
-        "description": "Resolver, conferir e explicar um problema de trigonometria.",
+        "title": "O cateto em frente aos 30°",
+        "description": "Trigonometria: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3483,8 +3483,8 @@
       "key": "mo.visionario.trigonometria.basic.6",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 209",
-        "description": "Resolver, conferir e explicar um problema de trigonometria.",
+        "title": "Um poste medido pela sombra",
+        "description": "Trigonometria: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3657,8 +3657,8 @@
       "key": "mo.visionario.trigonometria.basic.7",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 210",
-        "description": "Resolver, conferir e explicar um problema de trigonometria.",
+        "title": "Losango bem inclinado",
+        "description": "Trigonometria: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3827,8 +3827,8 @@
       "key": "mo.visionario.trigonometria.basic.8",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 211",
-        "description": "Resolver, conferir e explicar um problema de trigonometria.",
+        "title": "Abertura de 120° entre dois lados",
+        "description": "Trigonometria: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4005,8 +4005,8 @@
       "key": "mo.visionario.cubos.basic.5",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 212",
-        "description": "Resolver, conferir e explicar um problema de cubos.",
+        "title": "Duas camadas de cubos",
+        "description": "Cubos, blocos e vistas: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4139,7 +4139,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Cubos",
+              "topic": "Cubos, blocos e vistas",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -4175,8 +4175,8 @@
       "key": "mo.visionario.cubos.basic.6",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 213",
-        "description": "Resolver, conferir e explicar um problema de cubos.",
+        "title": "Um cubo sem os cantos",
+        "description": "Cubos, blocos e vistas: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4313,7 +4313,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Cubos",
+              "topic": "Cubos, blocos e vistas",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -4349,8 +4349,8 @@
       "key": "mo.visionario.cubos.basic.7",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 214",
-        "description": "Resolver, conferir e explicar um problema de cubos.",
+        "title": "Tirar um canto muda a casca?",
+        "description": "Cubos, blocos e vistas: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4487,7 +4487,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "visionario",
-              "topic": "Cubos",
+              "topic": "Cubos, blocos e vistas",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -4523,8 +4523,8 @@
       "key": "mo.visionario.vistas.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 215",
-        "description": "Resolver, conferir e explicar um problema de vistas.",
+        "title": "Triângulo de frente, círculo de cima",
+        "description": "Vistas: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4695,8 +4695,8 @@
       "key": "mo.visionario.vistas.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 216",
-        "description": "Resolver, conferir e explicar um problema de vistas.",
+        "title": "Quatro cubos em L",
+        "description": "Vistas: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4865,8 +4865,8 @@
       "key": "mo.visionario.vistas.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 217",
-        "description": "Resolver, conferir e explicar um problema de vistas.",
+        "title": "Torres vistas de frente",
+        "description": "Vistas: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5035,8 +5035,8 @@
       "key": "mo.visionario.projecoes.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 218",
-        "description": "Resolver, conferir e explicar um problema de projeções de mapa.",
+        "title": "Um cilindro em volta do globo",
+        "description": "Projeções de mapa: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5214,8 +5214,8 @@
       "key": "mo.visionario.projecoes.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 219",
-        "description": "Resolver, conferir e explicar um problema de projeções de mapa.",
+        "title": "Groenlândia do tamanho da África?",
+        "description": "Projeções de mapa: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5387,8 +5387,8 @@
       "key": "mo.visionario.projecoes.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 220",
-        "description": "Resolver, conferir e explicar um problema de projeções de mapa.",
+        "title": "Na latitude 60°, tudo mais largo",
+        "description": "Projeções de mapa: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",

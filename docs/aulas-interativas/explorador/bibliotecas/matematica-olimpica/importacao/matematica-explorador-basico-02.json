@@ -22,7 +22,7 @@
       "contentVersion": 1,
       "content": {
         "title": "Básico · Desafio 20",
-        "description": "Resolver, conferir e explicar uma relação de relogio.",
+        "description": "Relógio e horas: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -138,7 +138,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "explorador",
-              "topic": "Relogio",
+              "topic": "Relógio e horas",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -175,7 +175,7 @@
       "contentVersion": 1,
       "content": {
         "title": "Básico · Desafio 21",
-        "description": "Resolver, conferir e explicar uma relação de regua.",
+        "description": "Medir com a régua: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -441,7 +441,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "explorador",
-              "topic": "Regua",
+              "topic": "Medir com a régua",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -478,7 +478,7 @@
       "contentVersion": 1,
       "content": {
         "title": "Básico · Desafio 22",
-        "description": "Resolver, conferir e explicar uma relação de regua.",
+        "description": "Medir com a régua: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -770,7 +770,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "explorador",
-              "topic": "Regua",
+              "topic": "Medir com a régua",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -807,7 +807,7 @@
       "contentVersion": 1,
       "content": {
         "title": "Básico · Desafio 23",
-        "description": "Resolver, conferir e explicar uma relação de regua.",
+        "description": "Medir com a régua: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1060,7 +1060,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "explorador",
-              "topic": "Regua",
+              "topic": "Medir com a régua",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -1097,7 +1097,7 @@
       "contentVersion": 1,
       "content": {
         "title": "Básico · Desafio 24",
-        "description": "Resolver, conferir e explicar uma relação de regua.",
+        "description": "Medir com a régua: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1376,7 +1376,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "explorador",
-              "topic": "Regua",
+              "topic": "Medir com a régua",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -1413,7 +1413,7 @@
       "contentVersion": 1,
       "content": {
         "title": "Básico · Desafio 25",
-        "description": "Resolver, conferir e explicar uma relação de contagem.",
+        "description": "Contagem: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1702,7 +1702,7 @@
       "contentVersion": 1,
       "content": {
         "title": "Básico · Desafio 26",
-        "description": "Resolver, conferir e explicar uma relação de contagem.",
+        "description": "Contagem: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2063,7 +2063,7 @@
       "contentVersion": 1,
       "content": {
         "title": "Básico · Desafio 27",
-        "description": "Resolver, conferir e explicar uma relação de contagem.",
+        "description": "Contagem: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2312,7 +2312,7 @@
       "contentVersion": 1,
       "content": {
         "title": "Básico · Desafio 28",
-        "description": "Resolver, conferir e explicar uma relação de contagem.",
+        "description": "Contagem: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2625,7 +2625,7 @@
       "contentVersion": 1,
       "content": {
         "title": "Básico · Desafio 29",
-        "description": "Resolver, conferir e explicar uma relação de caminhos.",
+        "description": "Caminhos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2778,7 +2778,7 @@
       "contentVersion": 1,
       "content": {
         "title": "Básico · Desafio 30",
-        "description": "Resolver, conferir e explicar uma relação de caminhos.",
+        "description": "Caminhos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2931,7 +2931,7 @@
       "contentVersion": 1,
       "content": {
         "title": "Básico · Desafio 31",
-        "description": "Resolver, conferir e explicar uma relação de caminhos.",
+        "description": "Caminhos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3084,7 +3084,7 @@
       "contentVersion": 1,
       "content": {
         "title": "Básico · Desafio 32",
-        "description": "Resolver, conferir e explicar uma relação de transformacoes.",
+        "description": "Transformações de figuras: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3200,7 +3200,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "explorador",
-              "topic": "Transformacoes",
+              "topic": "Transformações de figuras",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -3237,7 +3237,7 @@
       "contentVersion": 1,
       "content": {
         "title": "Básico · Desafio 33",
-        "description": "Resolver, conferir e explicar uma relação de cubos.",
+        "description": "Cubos, blocos e vistas: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3401,7 +3401,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "explorador",
-              "topic": "Cubos",
+              "topic": "Cubos, blocos e vistas",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -3438,7 +3438,7 @@
       "contentVersion": 1,
       "content": {
         "title": "Básico · Desafio 34",
-        "description": "Resolver, conferir e explicar uma relação de cubos.",
+        "description": "Cubos, blocos e vistas: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3602,7 +3602,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "explorador",
-              "topic": "Cubos",
+              "topic": "Cubos, blocos e vistas",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -3639,7 +3639,7 @@
       "contentVersion": 1,
       "content": {
         "title": "Básico · Desafio 35",
-        "description": "Resolver, conferir e explicar uma relação de cubos.",
+        "description": "Cubos, blocos e vistas: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3803,7 +3803,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "explorador",
-              "topic": "Cubos",
+              "topic": "Cubos, blocos e vistas",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -3840,7 +3840,7 @@
       "contentVersion": 1,
       "content": {
         "title": "Básico · Desafio 36",
-        "description": "Resolver, conferir e explicar uma relação de cubos.",
+        "description": "Cubos, blocos e vistas: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4004,7 +4004,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "explorador",
-              "topic": "Cubos",
+              "topic": "Cubos, blocos e vistas",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -4041,7 +4041,7 @@
       "contentVersion": 1,
       "content": {
         "title": "Básico · Desafio 37",
-        "description": "Resolver, conferir e explicar uma relação de logica.",
+        "description": "Lógica: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4156,7 +4156,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "explorador",
-              "topic": "Logica",
+              "topic": "Lógica",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -4193,7 +4193,7 @@
       "contentVersion": 1,
       "content": {
         "title": "Básico · Desafio 38",
-        "description": "Resolver, conferir e explicar uma relação de dados.",
+        "description": "Tabelas e gráficos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4309,7 +4309,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "explorador",
-              "topic": "Dados",
+              "topic": "Tabelas e gráficos",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -4346,7 +4346,7 @@
       "contentVersion": 1,
       "content": {
         "title": "Básico · Desafio 39",
-        "description": "Resolver, conferir e explicar uma relação de dados.",
+        "description": "Tabelas e gráficos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4462,7 +4462,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "explorador",
-              "topic": "Dados",
+              "topic": "Tabelas e gráficos",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -4499,7 +4499,7 @@
       "contentVersion": 1,
       "content": {
         "title": "Básico · Desafio 40",
-        "description": "Resolver, conferir e explicar uma relação de dados.",
+        "description": "Tabelas e gráficos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4615,7 +4615,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "explorador",
-              "topic": "Dados",
+              "topic": "Tabelas e gráficos",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -4652,7 +4652,7 @@
       "contentVersion": 1,
       "content": {
         "title": "Básico · Desafio 41",
-        "description": "Resolver, conferir e explicar uma relação de dados.",
+        "description": "Tabelas e gráficos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4768,7 +4768,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "explorador",
-              "topic": "Dados",
+              "topic": "Tabelas e gráficos",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -4805,7 +4805,7 @@
       "contentVersion": 1,
       "content": {
         "title": "Básico · Desafio 42",
-        "description": "Resolver, conferir e explicar uma relação de operacoes.",
+        "description": "Operações: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4921,7 +4921,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "explorador",
-              "topic": "Operacoes",
+              "topic": "Operações",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -4958,7 +4958,7 @@
       "contentVersion": 1,
       "content": {
         "title": "Básico · Desafio 43",
-        "description": "Resolver, conferir e explicar uma relação de operacoes.",
+        "description": "Operações: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5074,7 +5074,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "explorador",
-              "topic": "Operacoes",
+              "topic": "Operações",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -5111,7 +5111,7 @@
       "contentVersion": 1,
       "content": {
         "title": "Básico · Desafio 44",
-        "description": "Resolver, conferir e explicar uma relação de operacoes.",
+        "description": "Operações: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5227,7 +5227,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "explorador",
-              "topic": "Operacoes",
+              "topic": "Operações",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -5264,7 +5264,7 @@
       "contentVersion": 1,
       "content": {
         "title": "Básico · Desafio 45",
-        "description": "Resolver, conferir e explicar uma relação de operacoes.",
+        "description": "Operações: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5380,7 +5380,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "explorador",
-              "topic": "Operacoes",
+              "topic": "Operações",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -5417,7 +5417,7 @@
       "contentVersion": 1,
       "content": {
         "title": "Básico · Desafio 46",
-        "description": "Resolver, conferir e explicar uma relação de medidas unidades.",
+        "description": "Medidas e unidades: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5536,7 +5536,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "explorador",
-              "topic": "Medidas unidades",
+              "topic": "Medidas e unidades",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -5573,7 +5573,7 @@
       "contentVersion": 1,
       "content": {
         "title": "Básico · Desafio 47",
-        "description": "Resolver, conferir e explicar uma relação de medidas unidades.",
+        "description": "Medidas e unidades: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5692,7 +5692,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "explorador",
-              "topic": "Medidas unidades",
+              "topic": "Medidas e unidades",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -5729,7 +5729,7 @@
       "contentVersion": 1,
       "content": {
         "title": "Básico · Desafio 48",
-        "description": "Resolver, conferir e explicar uma relação de medidas unidades.",
+        "description": "Medidas e unidades: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5848,7 +5848,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "explorador",
-              "topic": "Medidas unidades",
+              "topic": "Medidas e unidades",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -5885,7 +5885,7 @@
       "contentVersion": 1,
       "content": {
         "title": "Básico · Desafio 49",
-        "description": "Resolver, conferir e explicar uma relação de medidas unidades.",
+        "description": "Medidas e unidades: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -6004,7 +6004,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "explorador",
-              "topic": "Medidas unidades",
+              "topic": "Medidas e unidades",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -6041,7 +6041,7 @@
       "contentVersion": 1,
       "content": {
         "title": "Básico · Desafio 50",
-        "description": "Resolver, conferir e explicar uma relação de calendario.",
+        "description": "Calendário: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -6157,7 +6157,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "explorador",
-              "topic": "Calendario",
+              "topic": "Calendário",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -6194,7 +6194,7 @@
       "contentVersion": 1,
       "content": {
         "title": "Básico · Desafio 51",
-        "description": "Resolver, conferir e explicar uma relação de calendario.",
+        "description": "Calendário: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -6310,7 +6310,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "explorador",
-              "topic": "Calendario",
+              "topic": "Calendário",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -6347,7 +6347,7 @@
       "contentVersion": 1,
       "content": {
         "title": "Básico · Desafio 52",
-        "description": "Resolver, conferir e explicar uma relação de calendario.",
+        "description": "Calendário: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -6463,7 +6463,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "explorador",
-              "topic": "Calendario",
+              "topic": "Calendário",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -6500,7 +6500,7 @@
       "contentVersion": 1,
       "content": {
         "title": "Básico · Desafio 53",
-        "description": "Resolver, conferir e explicar uma relação de calendario.",
+        "description": "Calendário: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -6616,7 +6616,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "explorador",
-              "topic": "Calendario",
+              "topic": "Calendário",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -6653,7 +6653,7 @@
       "contentVersion": 1,
       "content": {
         "title": "Básico · Desafio 54",
-        "description": "Resolver, conferir e explicar uma relação de extremos.",
+        "description": "Maior e menor possível: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -6769,7 +6769,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "explorador",
-              "topic": "Extremos",
+              "topic": "Maior e menor possível",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"

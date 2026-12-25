@@ -96,7 +96,7 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 25,
-            "prerequisites": ["Missão anterior: problemas-com-desenho-5."],
+            "prerequisites": ["Ter feito o desafio anterior deste assunto."],
             "supports": [
               "Ler o enunciado em voz alta quando necessário.",
               "Usar papel, desenhos ou materiais de apoio para organizar o raciocínio."
@@ -255,7 +255,7 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 25,
-            "prerequisites": ["Missão anterior: problemas-com-desenho-5."],
+            "prerequisites": ["Ter feito o desafio anterior deste assunto."],
             "supports": [
               "Ler o enunciado em voz alta quando necessário.",
               "Usar papel, desenhos ou materiais de apoio para organizar o raciocínio."
@@ -537,7 +537,7 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 25,
-            "prerequisites": ["Missão anterior: sequencias-iniciais-5."],
+            "prerequisites": ["Ter feito o desafio anterior deste assunto."],
             "supports": [
               "Ler o enunciado em voz alta quando necessário.",
               "Usar papel, desenhos ou materiais de apoio para organizar o raciocínio."
@@ -696,7 +696,7 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 25,
-            "prerequisites": ["Missão anterior: sequencias-iniciais-5."],
+            "prerequisites": ["Ter feito o desafio anterior deste assunto."],
             "supports": [
               "Ler o enunciado em voz alta quando necessário.",
               "Usar papel, desenhos ou materiais de apoio para organizar o raciocínio."
@@ -1057,7 +1057,7 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 15,
-            "prerequisites": ["Missão anterior: problemas-com-desenho-3."],
+            "prerequisites": ["Ter feito o desafio anterior deste assunto."],
             "supports": [
               "Ler o enunciado em voz alta quando necessário.",
               "Usar papel, desenhos ou materiais de apoio para organizar o raciocínio."
@@ -1628,7 +1628,7 @@
             "baseline": null,
             "solution": null,
             "estimatedMinutes": 15,
-            "prerequisites": ["Missão anterior: problemas-com-desenho-3."],
+            "prerequisites": ["Ter feito o desafio anterior deste assunto."],
             "supports": [
               "Ler o enunciado em voz alta quando necessário.",
               "Usar papel, desenhos ou materiais de apoio para organizar o raciocínio."
@@ -2612,7 +2612,7 @@
       "contentVersion": 1,
       "content": {
         "title": "Avançado · Desafio 01",
-        "description": "Resolver, conferir e explicar uma relação de decimal.",
+        "description": "Algarismos e ordens do número: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2731,7 +2731,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "explorador",
-              "topic": "Decimal",
+              "topic": "Algarismos e ordens do número",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -2768,7 +2768,7 @@
       "contentVersion": 1,
       "content": {
         "title": "Avançado · Desafio 02",
-        "description": "Resolver, conferir e explicar uma relação de decimal.",
+        "description": "Algarismos e ordens do número: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2887,7 +2887,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "explorador",
-              "topic": "Decimal",
+              "topic": "Algarismos e ordens do número",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -2924,7 +2924,7 @@
       "contentVersion": 1,
       "content": {
         "title": "Avançado · Desafio 03",
-        "description": "Resolver, conferir e explicar uma relação de decimal.",
+        "description": "Algarismos e ordens do número: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3043,7 +3043,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "explorador",
-              "topic": "Decimal",
+              "topic": "Algarismos e ordens do número",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -3080,7 +3080,7 @@
       "contentVersion": 1,
       "content": {
         "title": "Avançado · Desafio 04",
-        "description": "Resolver, conferir e explicar uma relação de decimal.",
+        "description": "Algarismos e ordens do número: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3199,7 +3199,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "explorador",
-              "topic": "Decimal",
+              "topic": "Algarismos e ordens do número",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -3236,7 +3236,7 @@
       "contentVersion": 1,
       "content": {
         "title": "Avançado · Desafio 05",
-        "description": "Resolver, conferir e explicar uma relação de igualdade.",
+        "description": "Igualdades e balanças: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3355,7 +3355,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "explorador",
-              "topic": "Igualdade",
+              "topic": "Igualdades e balanças",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -3392,7 +3392,7 @@
       "contentVersion": 1,
       "content": {
         "title": "Avançado · Desafio 06",
-        "description": "Resolver, conferir e explicar uma relação de igualdade.",
+        "description": "Igualdades e balanças: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3511,7 +3511,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "explorador",
-              "topic": "Igualdade",
+              "topic": "Igualdades e balanças",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -3548,7 +3548,7 @@
       "contentVersion": 1,
       "content": {
         "title": "Avançado · Desafio 07",
-        "description": "Resolver, conferir e explicar uma relação de igualdade.",
+        "description": "Igualdades e balanças: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3667,7 +3667,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "explorador",
-              "topic": "Igualdade",
+              "topic": "Igualdades e balanças",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -3704,7 +3704,7 @@
       "contentVersion": 1,
       "content": {
         "title": "Avançado · Desafio 08",
-        "description": "Resolver, conferir e explicar uma relação de igualdade.",
+        "description": "Igualdades e balanças: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3823,7 +3823,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "explorador",
-              "topic": "Igualdade",
+              "topic": "Igualdades e balanças",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -3860,7 +3860,7 @@
       "contentVersion": 1,
       "content": {
         "title": "Avançado · Desafio 09",
-        "description": "Resolver, conferir e explicar uma relação de ciclo.",
+        "description": "Sequências e padrões: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3979,7 +3979,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "explorador",
-              "topic": "Ciclo",
+              "topic": "Sequências e padrões",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -4016,7 +4016,7 @@
       "contentVersion": 1,
       "content": {
         "title": "Avançado · Desafio 10",
-        "description": "Resolver, conferir e explicar uma relação de ciclo.",
+        "description": "Sequências e padrões: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4135,7 +4135,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "explorador",
-              "topic": "Ciclo",
+              "topic": "Sequências e padrões",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -4172,7 +4172,7 @@
       "contentVersion": 1,
       "content": {
         "title": "Avançado · Desafio 11",
-        "description": "Resolver, conferir e explicar uma relação de ciclo.",
+        "description": "Sequências e padrões: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4291,7 +4291,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "explorador",
-              "topic": "Ciclo",
+              "topic": "Sequências e padrões",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -4328,7 +4328,7 @@
       "contentVersion": 1,
       "content": {
         "title": "Avançado · Desafio 12",
-        "description": "Resolver, conferir e explicar uma relação de ciclo.",
+        "description": "Sequências e padrões: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4447,7 +4447,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "explorador",
-              "topic": "Ciclo",
+              "topic": "Sequências e padrões",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -4484,7 +4484,7 @@
       "contentVersion": 1,
       "content": {
         "title": "Avançado · Desafio 13",
-        "description": "Resolver, conferir e explicar uma relação de fila.",
+        "description": "Filas e posições: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4603,7 +4603,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "explorador",
-              "topic": "Fila",
+              "topic": "Filas e posições",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -4640,7 +4640,7 @@
       "contentVersion": 1,
       "content": {
         "title": "Avançado · Desafio 14",
-        "description": "Resolver, conferir e explicar uma relação de relogio.",
+        "description": "Relógio e horas: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4759,7 +4759,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "explorador",
-              "topic": "Relogio",
+              "topic": "Relógio e horas",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -4796,7 +4796,7 @@
       "contentVersion": 1,
       "content": {
         "title": "Avançado · Desafio 15",
-        "description": "Resolver, conferir e explicar uma relação de relogio.",
+        "description": "Relógio e horas: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4915,7 +4915,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "explorador",
-              "topic": "Relogio",
+              "topic": "Relógio e horas",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -4952,7 +4952,7 @@
       "contentVersion": 1,
       "content": {
         "title": "Avançado · Desafio 16",
-        "description": "Resolver, conferir e explicar uma relação de relogio.",
+        "description": "Relógio e horas: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5071,7 +5071,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "explorador",
-              "topic": "Relogio",
+              "topic": "Relógio e horas",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -5108,7 +5108,7 @@
       "contentVersion": 1,
       "content": {
         "title": "Avançado · Desafio 17",
-        "description": "Resolver, conferir e explicar uma relação de relogio.",
+        "description": "Relógio e horas: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5227,7 +5227,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "explorador",
-              "topic": "Relogio",
+              "topic": "Relógio e horas",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -5264,7 +5264,7 @@
       "contentVersion": 1,
       "content": {
         "title": "Avançado · Desafio 18",
-        "description": "Resolver, conferir e explicar uma relação de regua.",
+        "description": "Medir com a régua: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5383,7 +5383,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "explorador",
-              "topic": "Regua",
+              "topic": "Medir com a régua",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -5420,7 +5420,7 @@
       "contentVersion": 1,
       "content": {
         "title": "Avançado · Desafio 19",
-        "description": "Resolver, conferir e explicar uma relação de contagem.",
+        "description": "Contagem: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5576,7 +5576,7 @@
       "contentVersion": 1,
       "content": {
         "title": "Avançado · Desafio 20",
-        "description": "Resolver, conferir e explicar uma relação de contagem.",
+        "description": "Contagem: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5732,7 +5732,7 @@
       "contentVersion": 1,
       "content": {
         "title": "Avançado · Desafio 21",
-        "description": "Resolver, conferir e explicar uma relação de contagem.",
+        "description": "Contagem: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5888,7 +5888,7 @@
       "contentVersion": 1,
       "content": {
         "title": "Avançado · Desafio 22",
-        "description": "Resolver, conferir e explicar uma relação de contagem.",
+        "description": "Contagem: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -6044,7 +6044,7 @@
       "contentVersion": 1,
       "content": {
         "title": "Avançado · Desafio 23",
-        "description": "Resolver, conferir e explicar uma relação de caminhos.",
+        "description": "Caminhos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -6200,7 +6200,7 @@
       "contentVersion": 1,
       "content": {
         "title": "Avançado · Desafio 24",
-        "description": "Resolver, conferir e explicar uma relação de caminhos.",
+        "description": "Caminhos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -6356,7 +6356,7 @@
       "contentVersion": 1,
       "content": {
         "title": "Avançado · Desafio 25",
-        "description": "Resolver, conferir e explicar uma relação de caminhos.",
+        "description": "Caminhos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -6512,7 +6512,7 @@
       "contentVersion": 1,
       "content": {
         "title": "Avançado · Desafio 26",
-        "description": "Resolver, conferir e explicar uma relação de transformacoes.",
+        "description": "Transformações de figuras: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -6631,7 +6631,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "explorador",
-              "topic": "Transformacoes",
+              "topic": "Transformações de figuras",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -6668,7 +6668,7 @@
       "contentVersion": 1,
       "content": {
         "title": "Avançado · Desafio 27",
-        "description": "Resolver, conferir e explicar uma relação de cubos.",
+        "description": "Cubos, blocos e vistas: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -6787,7 +6787,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "explorador",
-              "topic": "Cubos",
+              "topic": "Cubos, blocos e vistas",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -6824,7 +6824,7 @@
       "contentVersion": 1,
       "content": {
         "title": "Avançado · Desafio 28",
-        "description": "Resolver, conferir e explicar uma relação de logica.",
+        "description": "Lógica: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -6943,7 +6943,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "explorador",
-              "topic": "Logica",
+              "topic": "Lógica",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -6980,7 +6980,7 @@
       "contentVersion": 1,
       "content": {
         "title": "Avançado · Desafio 29",
-        "description": "Resolver, conferir e explicar uma relação de dados.",
+        "description": "Tabelas e gráficos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -7099,7 +7099,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "explorador",
-              "topic": "Dados",
+              "topic": "Tabelas e gráficos",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -7136,7 +7136,7 @@
       "contentVersion": 1,
       "content": {
         "title": "Avançado · Desafio 30",
-        "description": "Resolver, conferir e explicar uma relação de dados.",
+        "description": "Tabelas e gráficos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -7255,7 +7255,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "explorador",
-              "topic": "Dados",
+              "topic": "Tabelas e gráficos",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -7292,7 +7292,7 @@
       "contentVersion": 1,
       "content": {
         "title": "Avançado · Desafio 31",
-        "description": "Resolver, conferir e explicar uma relação de dados.",
+        "description": "Tabelas e gráficos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -7411,7 +7411,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "explorador",
-              "topic": "Dados",
+              "topic": "Tabelas e gráficos",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"

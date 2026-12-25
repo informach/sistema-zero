@@ -7779,8 +7779,8 @@
       "key": "mo.arquiteto.divisibilidade.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 01",
-        "description": "Resolver, conferir e explicar uma relação de divisibilidade.",
+        "title": "Triplicou, somou um, e o resto?",
+        "description": "Divisibilidade: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -7953,7 +7953,7 @@
       "key": "mo.arquiteto.mdc.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 02",
+        "title": "Duas luzes piscam juntas",
         "description": "Usar MMC e MDC em encontros, engrenagens e pisos.",
         "objectives": [
           {
@@ -8090,7 +8090,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Mdc",
+              "topic": "Divisores e múltiplos em comum",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -8126,7 +8126,7 @@
       "key": "mo.arquiteto.mdc.intermediate.2",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 03",
+        "title": "Piscadas juntas em dois minutos",
         "description": "Usar MMC e MDC em encontros, engrenagens e pisos.",
         "objectives": [
           {
@@ -8264,7 +8264,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Mdc",
+              "topic": "Divisores e múltiplos em comum",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -8300,7 +8300,7 @@
       "key": "mo.arquiteto.mdc.intermediate.3",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 04",
+        "title": "Três ônibus saem ao mesmo tempo",
         "description": "Usar MMC e MDC em encontros, engrenagens e pisos.",
         "objectives": [
           {
@@ -8441,7 +8441,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Mdc",
+              "topic": "Divisores e múltiplos em comum",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -8477,7 +8477,7 @@
       "key": "mo.arquiteto.mdc.intermediate.4",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 05",
+        "title": "Engrenagens de volta ao começo",
         "description": "Usar MMC e MDC em encontros, engrenagens e pisos.",
         "objectives": [
           {
@@ -8611,7 +8611,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Mdc",
+              "topic": "Divisores e múltiplos em comum",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -8647,8 +8647,8 @@
       "key": "mo.arquiteto.paridade.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 06",
-        "description": "Resolver, conferir e explicar uma relação de paridade.",
+        "title": "Três ímpares podem dar par?",
+        "description": "Pares e ímpares: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -8766,7 +8766,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Paridade",
+              "topic": "Pares e ímpares",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -8802,8 +8802,8 @@
       "key": "mo.arquiteto.gavetas.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 07",
-        "description": "Resolver, conferir e explicar uma relação de gavetas.",
+        "title": "Uma caixa com quatro, com certeza",
+        "description": "Garantir no pior caso: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -8940,7 +8940,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Gavetas",
+              "topic": "Garantir no pior caso",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -8976,7 +8976,7 @@
       "key": "mo.arquiteto.gavetas.intermediate.2",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 08",
+        "title": "Três aniversários no mesmo mês",
         "description": "Garantir um resultado pensando no pior caso.",
         "objectives": [
           {
@@ -9110,7 +9110,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Gavetas",
+              "topic": "Garantir no pior caso",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -9146,7 +9146,7 @@
       "key": "mo.arquiteto.gavetas.intermediate.3",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 09",
+        "title": "Uma ficha de cada cor",
         "description": "Garantir um resultado pensando no pior caso.",
         "objectives": [
           {
@@ -9284,7 +9284,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Gavetas",
+              "topic": "Garantir no pior caso",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -9320,7 +9320,7 @@
       "key": "mo.arquiteto.gavetas.intermediate.4",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 10",
+        "title": "Nove números, linhas empatadas",
         "description": "Garantir um resultado pensando no pior caso.",
         "objectives": [
           {
@@ -9458,7 +9458,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Gavetas",
+              "topic": "Garantir no pior caso",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -9494,8 +9494,8 @@
       "key": "mo.arquiteto.equacao.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 11",
-        "description": "Resolver, conferir e explicar uma relação de equacao.",
+        "title": "O maior tem dois a mais",
+        "description": "Equações: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -9632,7 +9632,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Equacao",
+              "topic": "Equações",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -9668,7 +9668,7 @@
       "key": "mo.arquiteto.equacao.intermediate.2",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 12",
+        "title": "A diferença passou da soma",
         "description": "Escrever e resolver um sistema de duas equações.",
         "objectives": [
           {
@@ -9815,7 +9815,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Equacao",
+              "topic": "Equações",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -9851,7 +9851,7 @@
       "key": "mo.arquiteto.equacao.intermediate.3",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 13",
+        "title": "Retrato falado de um número",
         "description": "Escrever e resolver um sistema de duas equações.",
         "objectives": [
           {
@@ -10002,7 +10002,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Equacao",
+              "topic": "Equações",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -10038,7 +10038,7 @@
       "key": "mo.arquiteto.equacao.intermediate.4",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 14",
+        "title": "As idades de pai e filho",
         "description": "Escrever e resolver um sistema de duas equações.",
         "objectives": [
           {
@@ -10185,7 +10185,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Equacao",
+              "topic": "Equações",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
