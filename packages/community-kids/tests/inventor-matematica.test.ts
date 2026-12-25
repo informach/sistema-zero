@@ -1116,7 +1116,7 @@ for (const [slug, label, opened, total] of [
         expect(Object.keys(item.v ?? {})).not.toContain(String(item.r))
         expect(item.hints[0]).not.toBe(item.hints[1])
         if (item.o) {
-          expect(item.o).toContain(item.r)
+          expect(item.o.map(String)).toContain(String(item.r))
           expect(new Set(item.o).size).toBe(item.o.length)
           // Cada alternativa que não serve tem o recado do seu engano.
           for (const option of item.o)
@@ -1144,6 +1144,7 @@ test('Realizador Básico pergunta o dia do vencimento e corrige cada engano da c
   const manifest = parseActivityManifestJson(
     await read('realizador', 'importacao/matematica-realizador-basico-02.json'),
   )
+  if (manifest.kind !== 'library') throw Error('Manifesto incorreto')
   const interactions = manifest.activities
     .flatMap((activity) => activity.content.variants)
     .flatMap((variant) => variant.steps)

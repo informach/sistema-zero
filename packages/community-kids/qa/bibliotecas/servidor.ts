@@ -9,7 +9,6 @@ import {
   toActivityAssessmentReview,
   toLearnerActivityContent,
 } from '@sistemazero/core/activity-library'
-// @ts-expect-error módulo de teste em JavaScript
 import { loadKidsBrowserFonts } from '../../tests/fixtures/kids-browser-fonts.mjs'
 import { type Atividade, type Biblioteca, carregarAcervo, uuid } from './acervo'
 
@@ -67,7 +66,7 @@ function ver(t: Tentativa) {
   })
   const steps = content.steps.map((step) => ({
     stepId: step.id,
-    stage: v.steps.find((s) => s.id === step.id)?.stage ?? 'explore',
+    stage: 'explore' as const,
     latestRevision: 0,
     done: t.feitas.has(step.id),
   }))

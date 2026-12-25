@@ -221,7 +221,7 @@ test('Avançado: pergunta aberta com conta só compara o texto depois do número
   for (const { id, pede, solto } of casos) {
     const certos = pede.map(({ v }) => v)
     expect([id, recado(id, certos)]).toEqual([id, ''])
-    if (solto) expect([id, recado(id, certos.toReversed())]).toEqual([id, ''])
+    if (solto) expect([id, recado(id, [...certos].reverse())]).toEqual([id, ''])
     expect(recado(id, [])).toContain('escreva um número')
     for (const [k, { e }] of pede.entries())
       for (const engano of ['987654', ...(e ?? []).map(([valor]) => valor)]) {

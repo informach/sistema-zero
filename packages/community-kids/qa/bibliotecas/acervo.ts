@@ -136,7 +136,7 @@ export function carregarAcervo() {
               : 'activities' in manifesto
                 ? (manifesto.activities as never[])
                 : []
-          for (const atividade of lista as {
+          for (const atividade of lista as unknown as {
             key: string
             content: Parameters<typeof materializeActivityManifestContent>[0]
           }[]) {

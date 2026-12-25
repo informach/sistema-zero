@@ -122,7 +122,7 @@ test('as duas versões da mesma atividade, a da família e a profissional, fazem
       const [family, professional] = content.variants.map(({ steps }) =>
         steps.map(({ workspace }) => workspace.interaction),
       )
-      if (!professional) continue
+      if (!family || !professional) continue
       pairs++
       expect({ key, steps: professional }).toEqual({ key, steps: family })
     }

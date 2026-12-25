@@ -40,11 +40,13 @@ function naTela<T>(nivel: string, codigo: string): T {
 
 function interacoes(nivel: string, partes: number, casos: { atividade: string; etapa: number }[]) {
   const atividades = new Map(
-    Array.from({ length: partes }, (_, k) =>
-      parseActivityManifestJson(
+    Array.from({ length: partes }, (_, k) => {
+      const manifesto = parseActivityManifestJson(
         readFileSync(resolve(docs, `matematica-inventor-${nivel}-0${k + 1}.json`), 'utf8'),
-      ).activities.map((a) => [a.content.title, a] as const),
-    ).flat(),
+      )
+      if (manifesto.kind !== 'library') throw Error('Manifesto incorreto')
+      return manifesto.activities.map((a) => [a.content.title, a] as const)
+    }).flat(),
   )
   return (caso: number): ActivityInteractionDefinition => {
     const alvo = casos[caso]
