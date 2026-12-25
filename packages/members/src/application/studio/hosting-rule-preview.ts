@@ -2,7 +2,7 @@ import { canonicalJson, sha256Hex } from '@sistemazero/core/creations'
 import type { RightsInterval } from '@sistemazero/core/multiplayer/hosted-play'
 import type { GrantEvidence } from '../../domain/access-rights/access-facts'
 import type { EntitlementState } from '../../domain/entitlement/entitlement.aggregate'
-import { HostedPlayService } from './hosted-play.service'
+import { type HostedPlayAdultFamilyPackage, HostedPlayService } from './hosted-play.service'
 
 /**
  * MP-28: a prévia (somente leitura) do que a regra de hospedagem muda nas contas existentes. Roda a
@@ -69,6 +69,8 @@ export async function previewHostingRule(input: {
   }
   entitlements: { listByUserId(userId: string): Promise<{ toSnapshot(): EntitlementState }[]> }
   profileEvidence: (profileId: string) => Promise<readonly GrantEvidence[]>
+  /** MP-11 (Passo 2): o pacote da Família do adulto, quando o script tem o Auth. */
+  adultFamilyPackage?: HostedPlayAdultFamilyPackage
   now: Date
 }): Promise<HostingRulePreview> {
   const byKey = new Map(input.publications.map((p) => [`${p.audience}:${p.playId}`, p]))
@@ -88,6 +90,7 @@ export async function previewHostingRule(input: {
     kidsRegistry: input.kidsRegistry,
     entitlements: input.entitlements,
     profileEvidence: input.profileEvidence,
+    ...(input.adultFamilyPackage ? { adultFamilyPackage: input.adultFamilyPackage } : {}),
     clock: () => input.now,
     rule: 'enforced',
   })

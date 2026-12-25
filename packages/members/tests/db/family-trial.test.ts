@@ -6,6 +6,7 @@ import { TRIAL_MS } from '../../src/domain/access-rights/family-trial'
 import { DrizzleAccessRightsRepository } from '../../src/infrastructure/persistence/drizzle/access-rights.repository'
 import {
   adultFamilyPackageUntilOn,
+  familyPackageIntervalsOn,
   learnerFamilyPackageUntilOn,
 } from '../../src/infrastructure/persistence/drizzle/adult-family-package'
 import { DrizzleFamilyProfileSourcesReader } from '../../src/infrastructure/persistence/drizzle/family-profile-sources.reader'
@@ -90,6 +91,17 @@ test.skipIf(!accessRightsDatabaseUrl)(
         now + TRIAL_MS,
       )
       expect(await adultAccess([familyId], now + TRIAL_MS)).toBeNull()
+      // MP-11 (Passo 2): o período do pacote entra no T do jogo do adulto, também depois do fim.
+      const trialPeriod = {
+        startsAt: new Date(now).toISOString(),
+        endsAt: new Date(now + TRIAL_MS).toISOString(),
+      }
+      expect(await familyPackageIntervalsOn(db, [familyId])).toMatchObject([trialPeriod])
+      expect(await familyPackageIntervalsOn(db, [randomUUID(), familyId])).toMatchObject([
+        trialPeriod,
+      ])
+      expect(await familyPackageIntervalsOn(db, [randomUUID()])).toEqual([])
+      expect(await familyPackageIntervalsOn(db, [])).toEqual([])
       const rights = new DrizzleAccessRightsRepository(db)
       for (const profileId of profileIds) {
         const evidence = await rights.profileEvidence(profileId)
