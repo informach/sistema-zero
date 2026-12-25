@@ -4833,6 +4833,7 @@
   .kz-no-palco {
     position: absolute;
     inset: 0;
+    container: kz-no-palco / size;
     display: grid;
     overflow: auto;
     padding: calc(var(--fx-vao) * 0.6);
@@ -4862,6 +4863,22 @@
     align-items: center;
     justify-content: center;
     gap: calc(var(--fx-vao) * 0.45);
+  }
+  /* O X do jogo que parou só aparece quando sobra altura: a frase e os botões vêm antes. */
+  .kz-no-palco__sinal {
+    display: grid;
+    place-items: center;
+    width: 3.625rem;
+    height: 3.625rem;
+    border-radius: 50%;
+    background: color-mix(in oklab, var(--kz-vermelho) 15%, #fff);
+    color: var(--kz-vermelho-degrau);
+    font-size: 1.5rem;
+  }
+  @container kz-no-palco (height < 19rem) {
+    .kz-no-palco__sinal {
+      display: none;
+    }
   }
 
   /* ── Lembrar de uma coisa, dentro da janela ou embaixo do trabalho ── */
