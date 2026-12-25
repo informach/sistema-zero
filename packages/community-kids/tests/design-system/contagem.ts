@@ -33,6 +33,16 @@ const DAS_FERRAMENTAS = ['studio', 'pinta', 'molda', 'pensa', 'ui'].map((p) => `
 /** As peças; e os jogos das bibliotecas, que entram na trava com o lote deles. */
 const FORA = /^packages\/(?:ui\/src\/kids|member-shell\/src\/components\/activity-library)\//
 
+/**
+ * O que abre por cima sem ser a peça `Janela`, com o motivo. Só entra aqui o que a peça não cobre.
+ */
+const PROPRIAS: Record<string, string> = {
+  'packages/studio/src/official-extensions/cena-viva/TrazerExplorador.tsx':
+    'a gaveta sobe por dentro do palco, e a mesa dos blocos continua em uso',
+  'packages/studio/src/projects/galeria/jogar.tsx':
+    'o jogo ocupa a tela inteira e pode ir para a tela cheia do navegador',
+}
+
 export function contar(): Trava {
   const trava: Trava = { telas: {}, folhas: {}, porFaixa: {} }
   const arquivos = execFileSync(
@@ -65,6 +75,7 @@ export function contar(): Trava {
     const contagem: Partial<Record<Desenho, number>> = {}
     for (const [desenho, busca] of Object.entries(DESENHOS) as [Desenho, RegExp][]) {
       if (desenho === 'cor' && !doKids) continue
+      if (desenho === 'janela' && PROPRIAS[nome]) continue
       const vezes = texto.match(busca)?.length ?? 0
       if (vezes) contagem[desenho] = vezes
     }

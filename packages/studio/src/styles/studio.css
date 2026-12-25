@@ -14,7 +14,7 @@
  */
 
 /* O lado do jogo do Explorador, claro. */
-@import "./explorador.css";
+@import "./kids.css";
 
 /*
  * Paleta SISTEMA ZERO (alinhada ao tema kids novo, o mesmo do Funil Kids).
@@ -3568,7 +3568,7 @@
   }
 
   /* A gaveta "Trazer do Pinta / do Molda" da Faísca (canvas de 16/12/2026; a do Explorador é
-     `.sz-trazer-jogo`, em `explorador.css`). Sobe do palco, por
+     `.sz-trazer-jogo`, em `kids.css`). Sobe do palco, por
      cima dele inteiro; um véu escurece o palco e um toque nele fecha. */
   .sz-cena-gaveta {
     position: absolute;

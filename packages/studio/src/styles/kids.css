@@ -1,7 +1,7 @@
 /*
- * O lado do jogo do Estúdio no Explorador (canvas dele, página 7c, 24/12/2026): claro, com as peças
- * do design system (`@sistemazero/ui/kids`). Aqui fica só o que é do Estúdio: a disposição, os
- * cartões de personagem e de cenário e a bandeja. Cores e medidas saem da régua da faixa (`--fx-*`,
+ * O lado do jogo do Estúdio com as peças do design system (`@sistemazero/ui/kids`). Hoje quem usa é
+ * o Explorador (canvas dele, página 7c, 24/12/2026). Aqui fica só o que é do Estúdio: a disposição,
+ * os cartões de personagem e de cenário e a bandeja. Cores e medidas saem da régua da faixa (`--fx-*`,
  * `--kz-*`) e da paleta (`--sz-*`); o host importa `kids/regua.css` e `kids/pecas.css`.
  *
  * O palco (Rodar, Parar, Começo, estrelas e a cena) é desenhado dentro da prévia:

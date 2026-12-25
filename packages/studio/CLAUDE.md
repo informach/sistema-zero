@@ -61,7 +61,7 @@ Recibo: `docs/qa/multiplayer/MP-51-REFERENCIAS-20261224.md`; guia da equipe:
 - **Mesa:** Achar os blocos, Aumentar, Diminuir e Lixeira são botões de verdade (`BotoesDaMesa`), fora do SVG. Os
   controles do Blockly ficam escondidos. A lixeira é `[data-sz-lixeira]`: roteiro e teste procuram por ela, e não
   por `.blocklyTrash`, que continua nas outras faixas.
-- **Jogo:** `.sz-jogo` em `styles/explorador.css`. O selo é `[data-sz-selo-do-jogo]`; o lembrete é o `.sz-lembrete`;
+- **Jogo:** `.sz-jogo` em `styles/kids.css`. O selo é `[data-sz-selo-do-jogo]`; o lembrete é o `.sz-lembrete`;
   Personagens e Cenários estão em `ArrumacaoExplorador.tsx`, com as ações escritas ao lado do título. Quando falta
   altura, quem diminui é a cena.
 - **Recados por cima do jogo:** `AvisoDaPrevia` (travou, preparando, não abriu) e `ProStageState` (parou). No Kids
