@@ -354,7 +354,7 @@ function PensaBlockSession({
               <div role="alert" className="p-4">
                 <p>Não foi possível abrir o quadro desta aula.</p>
                 <Button variant="outline" onClick={() => setAttempt((value) => value + 1)}>
-                  Tentar novamente
+                  Tentar de novo
                 </Button>
               </div>
             }
@@ -372,7 +372,7 @@ function PensaBlockSession({
                 loadOutdated ? window.location.reload() : setAttempt((value) => value + 1)
               }
             >
-              {loadOutdated ? 'Atualizar página' : 'Tentar novamente'}
+              {loadOutdated ? 'Atualizar página' : 'Tentar de novo'}
             </Button>
           </div>
         ) : adapter ? (

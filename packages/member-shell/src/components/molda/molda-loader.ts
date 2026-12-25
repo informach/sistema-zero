@@ -10,7 +10,7 @@ export type MoldaLessonModuleLoadResult =
   | { module: MoldaLessonModule }
   | { module: null; error: unknown }
 
-/** Captura falhas do chunk para a aula oferecer "Tentar novamente" sem rejeição não tratada. */
+/** Captura falhas do chunk para a aula oferecer "Tentar de novo" sem rejeição não tratada. */
 export async function loadMoldaLessonModule(
   loader: MoldaLessonModuleLoader = () => import('@sistemazero/molda/lesson'),
 ): Promise<MoldaLessonModuleLoadResult> {

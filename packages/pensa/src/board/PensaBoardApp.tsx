@@ -522,7 +522,7 @@ function BoardWorkspace({
                   : state.refresh().catch(() => setNotice('Não foi possível atualizar a lista.')))
             }
           >
-            Tentar novamente
+            Tentar de novo
           </button>
           {state.board ? (
             <button

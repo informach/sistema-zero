@@ -671,7 +671,7 @@ export function PintaBlockView({
                   variant="outline"
                   onClick={() => setLoadAttempt((attempt) => attempt + 1)}
                 >
-                  Tentar novamente
+                  Tentar de novo
                 </Button>
               </div>
             }
