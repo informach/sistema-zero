@@ -7,7 +7,7 @@ import {
   type OrdemDaGaleria,
   regrasDaGaleria,
 } from './assunto'
-import type { DadosDaGaleria, ItemDaGaleria, OpcaoDaCriacao } from './tipos'
+import type { AvisoDaGaleria, DadosDaGaleria, ItemDaGaleria, OpcaoDaCriacao } from './tipos'
 
 /** Quanto tempo o aviso com volta fica na tela depois do "Tirar daqui". */
 export const DESFAZER_MS = 6000
@@ -19,13 +19,6 @@ const semAcento = (texto: string) =>
     .replace(/[\u0300-\u036f]/g, '')
     .toLocaleLowerCase('pt-BR')
 
-export interface AvisoDaGaleria {
-  texto: string
-  /** O que o Ouvir lê: sem o nome da criação. */
-  fala: string
-  falha?: boolean
-  acao?: { nome: string; aoTocar: () => void }
-}
 export type JanelaDaGaleria = { tipo: 'opcoes' | 'nome' | 'presa' | 'apagar'; id: string }
 
 const sem = (ids: ReadonlySet<string>, fora: string) => new Set([...ids].filter((i) => i !== fora))
@@ -46,6 +39,7 @@ export function useGaleria(
     presa,
     caixa,
     filtros = [],
+    aviso: daFerramenta = null,
     ordem: guardada,
   }: DadosDaGaleria,
 ) {
@@ -57,7 +51,7 @@ export function useGaleria(
   const [busca, setBusca] = useState('')
   const termo = useDeferredValue(busca).trim()
   const [escolhas, setEscolhas] = useState<Readonly<Record<string, string>>>({})
-  const [todas, setTodas] = useState(false)
+  const [levas, setLevas] = useState(1)
   const [naCaixa, setNaCaixa] = useState(false)
   const [voltou, setVoltou] = useState(false)
   const [janela, setJanela] = useState<JanelaDaGaleria | null>(null)
@@ -81,6 +75,9 @@ export function useGaleria(
     // O que não deu certo espera a pessoa ler e tentar de novo.
     relogioDoAviso.current = novo.falha ? null : setTimeout(() => setAviso(null), ms)
   }, [])
+  useEffect(() => {
+    if (daFerramenta) avisar(daFerramenta)
+  }, [daFerramenta, avisar])
   const deuCerto = (texto: string) => avisar({ texto, fala: texto })
   const naoDeu = useCallback(
     (texto: string, tentar: () => void) =>
@@ -311,8 +308,8 @@ export function useGaleria(
       ordem,
       setOrdem,
     },
-    todas,
-    verTodas: () => setTodas(true),
+    levas,
+    verMais: () => setLevas((antes) => antes + 1),
     abrir,
     abrindo,
     pararDeAbrir: () => setAbrindo(null),
