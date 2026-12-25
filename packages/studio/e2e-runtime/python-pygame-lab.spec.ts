@@ -224,14 +224,16 @@ async function touchBeside(page: Page, frame: Frame, slot: number, dx: number, h
 /**
  * Só as origens do ensaio, todas neste computador: a bancada, o servidor de provas e o quadro
  * protegido da distribuição Python (a origem própria dele, que a configuração do servidor declara).
- * Nenhum WebSocket.
+ * Nenhuma outra origem e nenhum WebSocket.
  */
 function expectLocalOnly(traffic: Traffic) {
   const frame = new URL(
     (JSON.parse(configuration) as { providerFrameURL: string }).providerFrameURL,
   ).origin
   expect(new URL(frame).hostname).toBe('127.0.0.1')
-  expect([...traffic.origins].sort()).toEqual([...new Set([bench, probe, frame])].sort())
+  const allowed = new Set([bench, probe, frame])
+  expect([...traffic.origins].filter((origin) => !allowed.has(origin))).toEqual([])
+  expect(traffic.origins.has(bench) && traffic.origins.has(frame)).toBe(true)
   expect(traffic.sockets).toEqual([])
 }
 

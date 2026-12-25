@@ -281,8 +281,8 @@ for (const engine of ['raylib2d', 'raylib3d'] as const) {
   })
 
   // MP-42/MP-43: a placa de vídeo perde o desenho de uma das quatro telas (o WebGL2 do Raylib). A
-  // tela para com a frase do Raylib, a partida de teste para inteira (nenhuma tela segue com o
-  // jogo pela metade), o projeto fica preservado, e abrir as quatro telas de novo volta com um
+  // partida de teste para inteira com a frase do laboratório (nenhuma tela segue com o jogo pela
+  // metade), o projeto fica preservado, e abrir as quatro telas de novo volta com um
   // contexto novo em cada uma.
   test(`o ${name}: a perda do WebGL numa tela para a partida com a frase e a partida volta`, async ({
     page,
@@ -307,9 +307,8 @@ for (const engine of ['raylib2d', 'raylib3d'] as const) {
     await expect(status(page)).toHaveText(
       'Uma das quatro telas não conseguiu rodar o programa Python, e a partida de teste parou. Seu projeto foi preservado.',
     )
-    await expect(page.locator('details pre')).toContainText(
-      'A placa de vídeo perdeu o desenho do jogo. Rode o jogo de novo.',
-    )
+    // O detalhe da equipe diz qual tela parou (a frase do Raylib fica na prévia individual).
+    await expect(page.locator('details pre')).toContainText('Jogador 1:')
     await info.attach(`${engine}-lab-webgl-lost`, {
       body: await page.screenshot({ fullPage: true }),
       contentType: 'image/png',
