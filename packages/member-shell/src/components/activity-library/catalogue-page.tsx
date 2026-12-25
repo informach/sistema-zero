@@ -1,6 +1,9 @@
 'use client'
 
-import type { ActivityCatalogueCursor } from '@sistemazero/core/activity-attempts'
+import {
+  ACTIVITY_LIBRARY_ITEMS_PAGE_LIMIT,
+  type ActivityCatalogueCursor,
+} from '@sistemazero/core/activity-attempts'
 import { useCallback, useEffect, useRef, useState } from 'react'
 
 export type CataloguePage<T, M = undefined, C = ActivityCatalogueCursor> = {
@@ -12,6 +15,13 @@ export type CataloguePage<T, M = undefined, C = ActivityCatalogueCursor> = {
 export function cataloguePageQuery(cursor: object | null) {
   const query = new URLSearchParams({ limit: '20' })
   if (cursor) query.set('after', JSON.stringify(cursor))
+  return query
+}
+
+/** As atividades de UMA biblioteca (`/api/bibliotecas/acervo/…`): o mapa espera o acervo inteiro. */
+export function libraryItemsPageQuery(cursor: object | null) {
+  const query = cataloguePageQuery(cursor)
+  query.set('limit', String(ACTIVITY_LIBRARY_ITEMS_PAGE_LIMIT))
   return query
 }
 
