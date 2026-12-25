@@ -283,7 +283,6 @@ async function segurar(
   enquanto: () => Promise<void>,
 ) {
   await expect(controle).toBeVisible({ timeout: 15_000 })
-  await controle.scrollIntoViewIfNeeded()
   const caixa = await controle.boundingBox()
   if (!caixa) throw new Error('O direcional não está na tela.')
   const x = caixa.x + caixa.width / 2
@@ -311,16 +310,34 @@ async function segurar(
   }
 }
 
-/** Anda para a direita pelo toque e mede o tempo até o servidor mover o personagem na tela. */
+/**
+ * Anda para a direita pelo toque e mede o tempo até o servidor mover o personagem na tela. No
+ * celular o jogo fica em cima da barra da partida e a página pode estar rolada para baixo (as
+ * reações): o jogo volta para a tela pela página (o quadro do jogo fora da tela não desenha no
+ * Chromium, e a espera de estabilidade do Playwright dentro dele não acabaria).
+ */
 async function andar(pessoa: PessoaNoAparelho, browserName: string, nome: string) {
+  await pessoa.page.getByRole('region', { name: 'Jogo' }).scrollIntoViewIfNeeded()
   const screen = await screenOf(pessoa.page)
   const antes = await facts(screen)
   const direita = tela(pessoa.page).getByRole('button', { name: 'Mover para a direita' })
   await segurar(pessoa.page, browserName, direita, async () => {
     const inicio = performance.now()
-    await expect
-      .poll(async () => (await facts(screen)).x, { timeout: 20_000, intervals: [20] })
-      .toBeGreaterThan(antes.x + 2)
+    try {
+      await expect
+        .poll(async () => (await facts(screen)).x, { timeout: 20_000, intervals: [20] })
+        .toBeGreaterThan(antes.x + 2)
+    } catch (error) {
+      const depois = await facts(screen).catch((falha: unknown) => String(falha))
+      const apertado = await direita.getAttribute('aria-pressed').catch(() => null)
+      const toque = await tela(pessoa.page)
+        .locator('body')
+        .getAttribute('data-toque-real')
+        .catch(() => null)
+      throw new Error(
+        `${String(error)}\nantes: ${JSON.stringify(antes)}\ndepois: ${JSON.stringify(depois)}\ndireita apertada: ${apertado}; toque real no jogo: ${toque}\nrede: ${JSON.stringify(pessoa.rede.contagem())}; sockets: ${pessoa.rede.sockets()}`,
+      )
+    }
     medir(nome, inicio)
   })
   return antes
@@ -502,6 +519,10 @@ test('MP-57: a criança no tablet e o convidado no celular, com toque, em duas r
   await cabeNaLargura(visitor.page, 'a partida no celular')
   await semBarreiras(kid.page, '[data-sala-de-jogo]', 'a partida no tablet')
   await cabeNaLargura(kid.page, 'a partida no tablet')
+
+  // A reação rolou a página do celular para baixo e o jogo ficou fora da tela: de volta a ele, o
+  // personagem anda de novo.
+  await andar(visitor, browserName, 'convidado_toque_depois_de_rolar_ms')
 
   // A piscada da rede do convidado: 3 s sem nada passar, sem o socket cair. Ele continua na mesma
   // conexão (nenhuma volta) e o personagem anda de novo.
