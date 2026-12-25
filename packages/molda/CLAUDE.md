@@ -410,6 +410,9 @@ A peça é da ui (`@sistemazero/ui/editor-frame`: `EditorFrameHeader`/`Bar`/`Foo
 no fim do `tool-chrome.css`); o dado chega em `MoldaHostChrome.frame?: EditorFrameInfo | null`
 (`core/hostChrome.ts`). Só a conta adulta do Família manda; sem `frame` o DOM é o de sempre.
 
+- **No Kids** a oficina original (Realizador e o bloco de aula) e o céu, a textura e o modelo antigo
+  usam as peças da ui: `scene/BarraDaOficina.tsx`, `TelaDoEditor` (`EditorTopBar.tsx`) e
+  `.mld-original*` no `molda.css`. No Realizador o último botão é "Ver modelo"; nas outras, "Pronto!".
 - **Onde:** a oficina (`SceneWorkshop` → `SceneWorkshopBar` com `frame`), só quando há `onExit`
   (o bloco de aula ignora a moldura), e o `EditorTopBar` (céu e textura, que o adulto abre pela
   galeria; sem rodapé). A Faísca e o Explorador têm a oficina deles e não leem a moldura.

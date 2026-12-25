@@ -462,9 +462,12 @@ seção manda nas de baixo quando elas falarem de aparência, de régua, de cart
 - **Tela menor:** nada vira aba. No tablet em pé a coluna desce para baixo da folha; no celular a tela
   rola, a folha tem altura própria, as opções do instrumento correm numa linha e os instrumentos
   ficam presos embaixo.
-- **Realizador, mapas e peças:** é o editor original, com a mesma barra de nomes e as mesmas janelas.
+- **Realizador, mapas e peças:** é o editor original com a mesma tela no Kids: `BarraOriginal`, os
+  instrumentos com cor e palavra (`ToolButton instrument`) e `.pin-original*` no `pinta.css`. No
+  Realizador o último botão é "Ver desenho" (`VerODesenho`); nas outras faixas, "Pronto!". Fora do
+  Kids (`usePecasDoKids()` falso) nada muda.
 - As telas em navegador ficam em `community-kids/tests/galerias-de-verdade-browser.mjs --so=pinta`
-  (`PintaDentro` e `PintaPixel`).
+  (`PintaDentro`, `PintaPixel` e `PintaMapa`).
 
 ## O Pinta do Inventor (17/12/2026, canvas "Pinta e Molda para o Inventor")
 
