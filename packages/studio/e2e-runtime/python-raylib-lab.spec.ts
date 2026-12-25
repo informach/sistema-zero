@@ -279,4 +279,51 @@ for (const engine of ['raylib2d', 'raylib3d'] as const) {
     })
     expect(errors).toEqual([])
   })
+
+  // MP-42/MP-43: a placa de vídeo perde o desenho de uma das quatro telas (o WebGL2 do Raylib). A
+  // tela para com a frase do Raylib, a partida de teste para inteira (nenhuma tela segue com o
+  // jogo pela metade), o projeto fica preservado, e abrir as quatro telas de novo volta com um
+  // contexto novo em cada uma.
+  test(`o ${name}: a perda do WebGL numa tela para a partida com a frase e a partida volta`, async ({
+    page,
+  }, info) => {
+    test.setTimeout(600_000)
+    const errors: string[] = []
+    await openLab(page, engine, errors)
+    await everyoneOnEveryScreen(page)
+    const one = await screen(page, 1)
+    const lost = await one.evaluate(() => {
+      const canvas = [...document.querySelectorAll('canvas')].find(
+        (item) => item.dataset.szLayer !== 'partida',
+      )
+      const gl = canvas?.getContext('webgl2')
+      const extension = gl?.getExtension('WEBGL_lose_context')
+      if (!extension) return false
+      extension.loseContext()
+      return true
+    })
+    expect(lost).toBe(true)
+    await expect(status(page)).toHaveAttribute('data-phase', 'failed', { timeout: 60_000 })
+    await expect(status(page)).toHaveText(
+      'Uma das quatro telas não conseguiu rodar o programa Python, e a partida de teste parou. Seu projeto foi preservado.',
+    )
+    await expect(page.locator('details pre')).toContainText(
+      'A placa de vídeo perdeu o desenho do jogo. Rode o jogo de novo.',
+    )
+    await info.attach(`${engine}-lab-webgl-lost`, {
+      body: await page.screenshot({ fullPage: true }),
+      contentType: 'image/png',
+    })
+    // Na partida parada, Recomeçar fica desligado: encerrar e abrir de novo.
+    await expect(page.getByRole('button', { name: 'Recomeçar', exact: true })).toBeDisabled()
+    await page.getByRole('button', { name: 'Encerrar', exact: true }).click()
+    await expect(page.locator('iframe[title^="Tela do Jogador"]')).toHaveCount(0)
+    await page.getByRole('button', { name: 'Abrir as quatro telas', exact: true }).click()
+    await waitPlaying(page)
+    await expect(page.locator('iframe[title^="Tela do Jogador"]')).toHaveCount(4)
+    await everyoneOnEveryScreen(page)
+    await page.getByRole('button', { name: 'Encerrar', exact: true }).click()
+    await expect(page.locator('iframe[title^="Tela do Jogador"]')).toHaveCount(0)
+    expect(errors).toEqual([])
+  })
 }
