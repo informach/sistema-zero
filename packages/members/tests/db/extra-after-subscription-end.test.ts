@@ -9,7 +9,8 @@
  * períodos pagos dela, terminando no fim pago, sem a carência, como a base.
  *
  * A base chega antes das extras (o funil só entrega o ciclo da extra com a entrega da base daquele
- * ciclo concluída); as entregas da extra e o encerramento vêm em todas as ordens, com reentregas.
+ * ciclo concluída); o ciclo da extra e o encerramento vêm nas duas ordens, com reentregas, e a extra
+ * cotada antes do encerramento também pode chegar depois dele.
  */
 import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
@@ -33,13 +34,6 @@ import { accessRightsDatabaseUrl, openAccessRightsDatabase } from './access-righ
 const CYCLE_1 = { startsAt: '2026-12-01T12:05:00.000Z', endsAt: '2027-01-01T12:05:00.000Z' }
 const CYCLE_2 = { startsAt: '2027-01-01T12:05:00.000Z', endsAt: '2027-02-01T12:05:00.000Z' }
 const EXTRA_START = '2026-12-15T12:00:00.000Z'
-
-function permutations<T>(items: readonly T[]): T[][] {
-  if (items.length <= 1) return [[...items]]
-  return items.flatMap((item, index) =>
-    permutations(items.filter((_, i) => i !== index)).map((rest) => [item, ...rest]),
-  )
-}
 
 const offer = () => ({
   productId: randomUUID(),
@@ -131,20 +125,25 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       if (database) await database.close()
     }, 30_000)
 
-    /** A base com os dois ciclos entregues; a extra (dois ciclos) e o encerramento, por entregar. */
+    /**
+     * A família: a base mensal e a criança extra que entra no meio do primeiro ciclo, cotada na
+     * versão da base daquele momento (a 1). `extraFirst` entrega o ciclo 1 da base, a extra e o
+     * ciclo 2 da base, nessa ordem (como o funil: a extra do ciclo só com a base do ciclo entregue).
+     * Ficam por entregar o ciclo 2 da extra (com a versão da base do recibo do ciclo 2) e o
+     * encerramento a pedido.
+     */
     async function household() {
       const familyId = randomUUID()
       const beneficiary = { kind: 'family' as const, familyId }
       const base = baseComponent()
       const baseOrder = randomUUID()
       const baseId = purchaseSourceId(baseOrder, base.id)
-      const baseVersions: number[] = []
-      for (const [index, period] of [CYCLE_1, CYCLE_2].entries()) {
+      const baseCycle = async (generation: number, period: typeof CYCLE_1) => {
         const receipt = await service.fulfill({
           operationId: randomUUID(),
           orderId: baseOrder,
           componentId: base.id,
-          generation: index + 1,
+          generation,
           snapshotSha256: 'd'.repeat(64),
           component: base,
           parentComponent: null,
@@ -153,54 +152,62 @@ describe.skipIf(!accessRightsDatabaseUrl)(
           period,
         })
         if (receipt.status !== 'completed') throw new Error(`base: ${JSON.stringify(receipt)}`)
-        baseVersions.push(receipt.source.version)
+        return receipt.source.version
       }
       const extra = extraComponent(baseId)
       const extraOrder = randomUUID()
-      const extraSteps: Step[] = [
-        {
-          kind: 'cycle',
-          label: 'extra1',
-          command: {
-            operationId: randomUUID(),
-            orderId: extraOrder,
-            componentId: extra.id,
-            generation: 1,
-            snapshotSha256: 'e'.repeat(64),
-            component: extra,
-            parentComponent: null,
-            beneficiary,
-            fundedAt: EXTRA_START,
-            period: { startsAt: EXTRA_START, endsAt: CYCLE_1.endsAt },
-          },
+      const extra1: Step = {
+        kind: 'cycle',
+        label: 'extra1',
+        command: {
+          operationId: randomUUID(),
+          orderId: extraOrder,
+          componentId: extra.id,
+          generation: 1,
+          snapshotSha256: 'e'.repeat(64),
+          component: extra,
+          parentComponent: null,
+          beneficiary,
+          fundedAt: EXTRA_START,
+          period: { startsAt: EXTRA_START, endsAt: CYCLE_1.endsAt },
         },
-        {
-          kind: 'cycle',
-          label: 'extra2',
-          command: {
-            operationId: randomUUID(),
-            orderId: extraOrder,
-            componentId: extra.id,
-            generation: 2,
-            snapshotSha256: 'e'.repeat(64),
-            // O que o funil manda: a versão da base no recibo da entrega do MESMO ciclo.
-            component: riderCycleComponent(extra, {
-              licenseVersion: baseVersions[1]!,
-              periodEndsAt: CYCLE_2.endsAt,
-            }),
-            parentComponent: null,
-            beneficiary,
-            fundedAt: CYCLE_2.startsAt,
-            period: CYCLE_2,
-          },
+      }
+      const extra2Id = randomUUID()
+      const extra2 = (baseVersion: number): Step => ({
+        kind: 'cycle',
+        label: 'extra2',
+        command: {
+          operationId: extra2Id,
+          orderId: extraOrder,
+          componentId: extra.id,
+          generation: 2,
+          snapshotSha256: 'e'.repeat(64),
+          // O que o funil manda: a versão da base no recibo da entrega do MESMO ciclo.
+          component: riderCycleComponent(extra, {
+            licenseVersion: baseVersion,
+            periodEndsAt: CYCLE_2.endsAt,
+          }),
+          parentComponent: null,
+          beneficiary,
+          fundedAt: CYCLE_2.startsAt,
+          period: CYCLE_2,
         },
-      ]
+      })
       const end: Step = {
         kind: 'end',
         label: 'renovação-parada',
         command: { operationId: randomUUID(), orderId: baseOrder, componentId: base.id },
       }
-      return { extraOrder, extraId: extra.id, extraSteps, end }
+      return { extraOrder, extraId: extra.id, baseCycle, extra1, extra2, end }
+    }
+
+    /** A base do ciclo 1, a extra entregue (completa) e a base do ciclo 2: devolve o ciclo 2 da extra. */
+    async function extraFirst(h: Awaited<ReturnType<typeof household>>) {
+      await h.baseCycle(1, CYCLE_1)
+      const first = await deliver([h.extra1])
+      if (first.receipts[0]?.status !== 'completed')
+        throw new Error(`extra1: ${JSON.stringify(first)}`)
+      return h.extra2(await h.baseCycle(2, CYCLE_2))
     }
 
     async function deliver(queue: Step[]) {
@@ -255,24 +262,24 @@ describe.skipIf(!accessRightsDatabaseUrl)(
 
     test('o ciclo da extra pago antes do encerramento e entregue depois entra, até o fim pago', async () => {
       const h = await household()
-      const [extra1, extra2] = h.extraSteps as [Step, Step]
-      const { receipts, log } = await deliver([extra1, h.end, extra2])
-      expect(log).toEqual(['extra1:ok', 'renovação-parada:ok', 'extra2:ok'])
-      expect(receipts.map((receipt) => receipt.status)).toEqual(['completed', 'completed'])
+      const extra2 = await extraFirst(h)
+      const { receipts, log } = await deliver([h.end, extra2])
+      expect(log).toEqual(['renovação-parada:ok', 'extra2:ok'])
+      expect(receipts.map((receipt) => receipt.status)).toEqual(['completed'])
       // O mês pago da extra não se perde, e ela termina com a base: no fim pago, sem a carência.
       expect(await coverage(h.extraOrder, h.extraId)).toEqual([
         { startsAt: EXTRA_START, endsAt: CYCLE_2.endsAt },
       ])
     }, 120_000)
 
-    test('todas as ordens da extra e do encerramento, com reentregas, convergem para o fim pago', async () => {
+    test('as duas ordens do ciclo da extra e do encerramento, com reentregas, convergem para o fim pago', async () => {
       const failures: string[] = []
-      for (const order of permutations([0, 1, 2])) {
+      for (const endFirst of [true, false]) {
         const h = await household()
-        const steps = [...h.extraSteps, h.end]
-        const queue = order.map((index) => steps[index]!)
-        // O outbox reentrega a mesma operação.
-        queue.push(steps[order[0]!]!, steps[order[2]!]!)
+        const extra2 = await extraFirst(h)
+        const queue = endFirst ? [h.end, extra2] : [extra2, h.end]
+        // O outbox reentrega a mesma operação (inclusive a extra do ciclo 1, já entregue).
+        queue.push(h.extra1, queue[0]!, queue[1]!)
         const { log, receipts } = await deliver(queue)
         const actual = await coverage(h.extraOrder, h.extraId)
         const expected = [{ startsAt: EXTRA_START, endsAt: CYCLE_2.endsAt }]
@@ -287,10 +294,21 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       if (failures.length) throw new Error(failures.join('\n'))
     }, 240_000)
 
+    test('a extra cotada antes do encerramento e entregue depois dele entra, até o fim pago', async () => {
+      const h = await household()
+      await h.baseCycle(1, CYCLE_1)
+      const { receipts, log } = await deliver([h.end, h.extra1])
+      expect(log).toEqual(['renovação-parada:ok', 'extra1:ok'])
+      expect(receipts.map((receipt) => receipt.status)).toEqual(['completed'])
+      expect(await coverage(h.extraOrder, h.extraId)).toEqual([
+        { startsAt: EXTRA_START, endsAt: CYCLE_1.endsAt },
+      ])
+    }, 120_000)
+
     test('sem encerramento, nada muda: a extra segue a base com a carência de sempre', async () => {
       const h = await household()
-      const { receipts } = await deliver([...h.extraSteps])
-      expect(receipts.map((receipt) => receipt.status)).toEqual(['completed', 'completed'])
+      const { receipts } = await deliver([await extraFirst(h)])
+      expect(receipts.map((receipt) => receipt.status)).toEqual(['completed'])
       expect(await coverage(h.extraOrder, h.extraId)).toEqual([
         { startsAt: EXTRA_START, endsAt: familyGraceAccessEnd(CYCLE_2.endsAt) },
       ])
@@ -299,24 +317,13 @@ describe.skipIf(!accessRightsDatabaseUrl)(
     test('a marca de encerramento de OUTRA base não libera a extra com a versão velha', async () => {
       const h = await household()
       const other = await household()
-      await deliver([h.extraSteps[0]!, other.end])
-      // A base desta extra não foi encerrada: a versão cotada velha continua indo para revisão.
-      const stale = h.extraSteps[1]!
+      await other.baseCycle(1, CYCLE_1)
+      await deliver([other.end])
+      await extraFirst(h)
+      // A base desta extra não foi encerrada: a versão cotada velha (a 1) vai para revisão.
+      const stale = h.extra2(1)
       if (stale.kind !== 'cycle') throw new Error('ciclo esperado')
-      const component = stale.command.component
-      if (
-        component.delivery.kind !== 'family_profile_extension' ||
-        component.delivery.parent.kind !== 'existing_family_license'
-      )
-        throw new Error('extra esperada')
-      const receipt = await service.fulfill({
-        ...stale.command,
-        component: riderCycleComponent(PurchasedOfferComponentSchema.parse(component), {
-          licenseVersion: component.delivery.parent.expectedLicenseVersion - 1,
-          periodEndsAt: CYCLE_2.endsAt,
-        }),
-      })
-      expect(receipt.status).toBe('needs_review')
+      expect((await service.fulfill(stale.command)).status).toBe('needs_review')
     }, 120_000)
   },
 )
