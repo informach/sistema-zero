@@ -5,6 +5,7 @@ import {
   bigint,
   boolean,
   check,
+  customType,
   foreignKey,
   index,
   integer,
@@ -24,6 +25,12 @@ export const multiplayer = pgSchema('multiplayer')
 const instant = (name: string) => timestamp(name, { withTimezone: true })
 // PostgreSQL CHECK accepts NULL. Protocol and binding predicates must be explicitly true.
 const strictCheck = (name: string, predicate: SQL) => check(name, sql`(${predicate}) is true`)
+/** Bytes crus (`bytea`): o postgres.js entrega `Buffer`, a aplicação usa `Uint8Array`. */
+const bytes = customType<{ data: Uint8Array; driverData: Buffer }>({
+  dataType: () => 'bytea',
+  toDriver: (value) => Buffer.from(value.buffer, value.byteOffset, value.byteLength),
+  fromDriver: (value) => new Uint8Array(value),
+})
 
 export const rooms = multiplayer.table(
   'rooms',
@@ -680,10 +687,21 @@ export const roomInputBatches = multiplayer.table(
     firstCursor: bigint('first_cursor', { mode: 'number' }).notNull(),
     lastCursor: bigint('last_cursor', { mode: 'number' }).notNull(),
     ...privateBlobColumns(),
+    /**
+     * MP-58: a cauda do diário mora aqui, cifrada (os mesmos bytes que iriam ao armazenamento
+     * privado, com o mesmo `blob_ref` como dado autenticado), gravada na MESMA transação que
+     * confere a posse e sobe a posição durável. O objeto do R2 fica só para os checkpoints; a
+     * compactação depois de cada checkpoint apaga estas linhas. Nulo: lote antigo, no R2.
+     */
+    inlineBlob: bytes('inline_blob'),
     createdAt: instant('created_at').notNull().defaultNow(),
   },
   (t) => [
     primaryKey({ columns: [t.roomId, t.generation, t.firstTick, t.lastTick] }),
+    strictCheck(
+      'room_input_inline_size',
+      sql`${t.inlineBlob} is null or octet_length(${t.inlineBlob}) = ${t.storedBytes}`,
+    ),
     unique('room_input_blob_uq').on(t.blobRef),
     strictCheck(
       'room_input_tick_range',

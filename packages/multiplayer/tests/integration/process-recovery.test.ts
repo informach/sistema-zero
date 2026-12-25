@@ -102,6 +102,8 @@ async function scenario(
     rules?: unknown
     /** O armazenamento privado como o processo A o vê (B sempre usa o de verdade). */
     blobsOfA?: (store: CheckpointBlobStore) => CheckpointBlobStore
+    /** MP-58: a gravação da cauda do diário (no banco) como o processo A a vê. */
+    journalOfA?: (store: RoomRuntimeStore) => RoomRuntimeStore
   } = {},
 ) {
   const rules = options.rules ?? race2d
@@ -114,7 +116,7 @@ async function scenario(
   const a = await startRooms({
     rig,
     checkpoints: options.blobsOfA ? options.blobsOfA(checkpoints) : checkpoints,
-    wrapRuntimeStore: fault.wrap,
+    wrapRuntimeStore: (store) => fault.wrap(options.journalOfA ? options.journalOfA(store) : store),
     journalKeys: journalRing('k-old'),
   })
   let aStopped = false
@@ -413,6 +415,8 @@ dbTest(
         flaky.blobs = new FlakyBlobs(store)
         return flaky.blobs
       },
+      // MP-58: a cauda do diário (no banco) cai junto com o armazenamento.
+      journalOfA: (store) => flaky.blobs!.journal(store),
     })
     // Uma ação confirmada (ACK depois do diário) antes da falha.
     host.send(ROOM_CLIENT_MESSAGES.command, collect(uuidN(31)))

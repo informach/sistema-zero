@@ -156,6 +156,8 @@ export class Histogram<S extends LabelSpec = Record<never, never>> extends Metri
 
 /** Baldes em milissegundos: do tick de 30 Hz (33 ms) até a criação de sala (10 s da borda). */
 const MS_BUCKETS = [1, 2, 5, 10, 20, 33, 50, 100, 250, 500, 1_000, 2_000, 5_000, 10_000]
+/** Baldes finos (MP-58): os orçamentos de 2 ms, 5 ms e 20 ms caem num limite exato. */
+const FINE_MS_BUCKETS = [0.25, 0.5, 1, 1.5, 2, 3, 4, 5, 7.5, 10, 15, 20, 33, 50, 100, 250, 1_000]
 
 const ERROR_CODES = Object.keys(MULTIPLAYER_ERRORS)
 const CAUSES = [...CAPACITY_REFUSAL_CAUSES, 'none']
@@ -212,13 +214,33 @@ export class MultiplayerMetrics {
   })
   readonly journalBytes = new Counter(
     'mp_journal_bytes_total',
-    'Bytes gravados no armazenamento privado (diário e checkpoints).',
+    'Bytes gravados no armazenamento privado (os checkpoints; o diário vai ao banco, MP-58).',
   )
   readonly journalWrites = new Counter(
     'mp_journal_writes_total',
-    'Gravações no armazenamento privado (diário e checkpoints).',
+    'Gravações no armazenamento privado (os checkpoints; o diário vai ao banco, MP-58).',
   )
   readonly logBytes = new Counter('mp_log_bytes_total', 'Bytes de log escritos pelo serviço.')
+  /** MP-58: o tempo de parede do passo dentro do kernel, por dimensão do jogo. */
+  readonly kernelWorkMs = new Histogram(
+    'mp_kernel_work_ms',
+    'Passo dentro do kernel por tick (parede), sem a ida e volta ao processo (ms).',
+    FINE_MS_BUCKETS,
+    { dimension: ['2d', '3d'] },
+  )
+  /** MP-58: a CPU por tick da sala (a CPU do passo no processo do kernel), por dimensão. */
+  readonly kernelCpuMs = new Histogram(
+    'mp_kernel_cpu_ms',
+    'CPU do passo de jogo no processo do kernel, por tick (ms).',
+    FINE_MS_BUCKETS,
+    { dimension: ['2d', '3d'] },
+  )
+  /** MP-58: o atraso do laço de eventos do processo (o relógio de 50 ms que chegou tarde). */
+  readonly eventLoopLagMs = new Histogram(
+    'mp_event_loop_lag_ms',
+    'Atraso do laço de eventos do processo do serviço (ms).',
+    FINE_MS_BUCKETS,
+  )
   readonly gauges: Gauge[]
   readonly #metrics: Metric[]
 
@@ -252,6 +274,9 @@ export class MultiplayerMetrics {
       this.journalBytes,
       this.journalWrites,
       this.logBytes,
+      this.kernelWorkMs,
+      this.kernelCpuMs,
+      this.eventLoopLagMs,
       ...this.gauges,
     ]
   }

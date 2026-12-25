@@ -16,7 +16,6 @@ import type {
   RoomCommandMessage,
   RoomInputMessage,
 } from '@sistemazero/multiplayer-client/room-protocol'
-import { createRecipientSnapshot } from '@sistemazero/multiplayer-sim/recipient'
 import type { AuthoritySnapshot, JournalFrame } from '../../domain/ports/checkpoint.port'
 import {
   type RoomKernel,
@@ -24,6 +23,7 @@ import {
   type RoomKernelFactory,
   type RoomKernelStep,
 } from '../../domain/ports/room-kernel.port'
+import { projectRecipients } from './recipient-projection'
 
 /**
  * A autoridade de UMA sala online (MP-18): monta o frame canônico de cada tick, roda o kernel e
@@ -39,6 +39,13 @@ import {
  * O que NÃO existe aqui: rede, banco, identidade e prazo. A sala do Colyseus diz qual vaga mandou
  * cada mensagem; o processo do kernel impõe os prazos.
  */
+
+/**
+ * MP-58: quantas ações recentes a sala lembra para não enquadrar a mesma duas vezes. Um reenvio só
+ * acontece na volta da conexão (prazo de 60 s); no ritmo máximo da sala (5 ações por segundo por
+ * pessoa, 4 pessoas), 4.096 ações cobrem mais de 3 minutos. A retomada carrega as mesmas últimas.
+ */
+export const FRAMED_OPERATIONS_KEPT = 4096
 
 /** Janela de rebobinar autorizada pelo broker (200 ms = 6 ticks), como na sala local. */
 export const REWIND_WINDOW_TICKS = Math.floor(
@@ -88,6 +95,10 @@ export interface TickReport {
    * a sala só entrega o estado e confirma depois que o diário até ele ficou durável.
    */
   irreversible: boolean
+  /** MP-58: o tempo do passo dentro do kernel (ms), quando o kernel o informa. */
+  kernelWorkMs?: number
+  /** MP-58: a CPU do passo no processo do kernel (ms). */
+  kernelCpuMs?: number
 }
 
 /** Resposta à ação recebida: entrou na fila, já espera, ou já está confirmada (reenvio). */
@@ -172,7 +183,11 @@ export class RoomAuthority {
   #roundSeed: KernelSeed | null = null
   #roundPlayers: PlayerSlot[] = []
   #roundHost: PlayerSlot | null = null
-  /** Ações que já entraram num quadro (perfil|operação → posição), em todas as rodadas. */
+  /**
+   * Ações que já entraram num quadro (perfil|operação → posição), as mais recentes. MP-58: o mapa
+   * guardava TODAS as ações da vida da sala (o soak de 5 h 30 cresceu cerca de 120 MB por hora);
+   * agora guarda as últimas `FRAMED_OPERATIONS_KEPT`, na ordem em que entraram.
+   */
   readonly #framed = new Map<string, number>()
   #durableSeq = 0
 
@@ -218,7 +233,18 @@ export class RoomAuthority {
   /** Ações já confirmadas em outra geração (do diário no banco): reenvio não entra de novo. */
   rememberConfirmed(entries: readonly { profileId: string; operationId: string }[]): void {
     for (const entry of entries)
-      this.#framed.set(`${entry.profileId.toLowerCase()}|${entry.operationId.toLowerCase()}`, 0)
+      this.#frame(`${entry.profileId.toLowerCase()}|${entry.operationId.toLowerCase()}`, 0)
+  }
+
+  /** Anota a ação como enquadrada e esquece as mais antigas além do teto (ordem de entrada). */
+  #frame(key: string, seq: number) {
+    this.#framed.delete(key)
+    this.#framed.set(key, seq)
+    while (this.#framed.size > FRAMED_OPERATIONS_KEPT) {
+      const oldest = this.#framed.keys().next().value
+      if (oldest === undefined) break
+      this.#framed.delete(oldest)
+    }
   }
   /** Comandos que chegaram e ainda não foram para um frame. */
   get queuedCommands(): number {
@@ -419,19 +445,22 @@ export class RoomAuthority {
     throw error instanceof RoomKernelError ? error : new RoomKernelError('SERVICE_UNAVAILABLE')
   }
 
-  #recipient(result: RoomKernelStep, slot: PlayerSlot, seatEpoch: number): ConfirmedSnapshot {
-    // A projeção lê só o estado público, o privado do destinatário, efeitos e resultados. O frame
-    // autoritativo bruto fica no processo do kernel e nunca chega aqui.
-    return createRecipientSnapshot(
-      { ...result, authoritativeFrame: new Uint8Array(0) },
+  #recipients(
+    result: RoomKernelStep,
+    recipients: readonly { slot: PlayerSlot; seatEpoch: number }[],
+  ): Map<PlayerSlot, ConfirmedSnapshot> {
+    // A projeção lê só o estado público, o privado de cada destinatário, efeitos e resultados. O
+    // frame autoritativo bruto fica no processo do kernel e nunca chega aqui. O público é conferido
+    // uma vez por tick, não uma por destinatário (MP-58).
+    return projectRecipients(
+      result,
       {
         simulationId: this.config.simulationId,
         processGeneration: this.config.processGeneration,
         kernelHash: this.config.kernelHash,
         rulesHash: this.config.rulesHash,
-        playerSlot: slot,
-        seatEpoch,
       },
+      recipients,
     )
   }
 
@@ -494,18 +523,19 @@ export class RoomAuthority {
         this.#state = readState(result.publicState)
         const deliveries: Delivery[] = []
         for (const slot of players) {
-          const seatEpoch = this.#epochOf(slot)
-          const occupant = this.#occupants.get(slot) ?? `slot:${slot}`
-          this.#seats.set(slot, seatEpoch)
-          this.#seatOwner.set(slot, occupant)
+          this.#seats.set(slot, this.#epochOf(slot))
+          this.#seatOwner.set(slot, this.#occupants.get(slot) ?? `slot:${slot}`)
+        }
+        const recipients = players.map((slot) => ({ slot, seatEpoch: this.#epochOf(slot) }))
+        const projected = this.#recipients(result, recipients)
+        for (const { slot, seatEpoch } of recipients)
           deliveries.push({
             slot,
             seatEpoch,
-            occupant,
-            snapshot: this.#recipient(result, slot, seatEpoch),
+            occupant: this.#occupants.get(slot) ?? `slot:${slot}`,
+            snapshot: projected.get(slot)!,
             urgent: true,
           })
-        }
         // Quem entrou na janela do começo entra pela janela segura; quem saiu sai por evento.
         for (const slot of this.#pendingJoins) this.#roster.delete(slot)
         this.#status = 'running'
@@ -562,7 +592,7 @@ export class RoomAuthority {
       const key = operationKey(owner, message.command.operationId)
       // A mesma ação nunca entra em dois quadros (nem depois de uma retomada).
       if (this.#framed.has(key)) continue
-      this.#framed.set(key, this.#seq + 1)
+      this.#frame(key, this.#seq + 1)
       this.#cursor++
       commands.push({
         playerSlot: message.slot,
@@ -713,11 +743,16 @@ export class RoomAuthority {
             frame.events.length > 0 ||
             result.effects.length > 0 ||
             result.outcomes.length > 0,
+          ...(result.workMs === undefined ? {} : { kernelWorkMs: result.workMs }),
+          ...(result.cpuMs === undefined ? {} : { kernelCpuMs: result.cpuMs }),
         }
         this.#settleEvents(result, report)
-        for (const [slot, seatEpoch] of this.#seats) {
-          if (!result.privateStates.has(slot)) continue
-          const snapshot = this.#recipient(result, slot, seatEpoch)
+        const recipients = [...this.#seats]
+          .filter(([slot]) => result.privateStates.has(slot))
+          .map(([slot, seatEpoch]) => ({ slot, seatEpoch }))
+        const projected = this.#recipients(result, recipients)
+        for (const { slot, seatEpoch } of recipients) {
+          const snapshot = projected.get(slot)!
           report.deliveries.push({
             slot,
             seatEpoch,
@@ -923,7 +958,7 @@ export class RoomAuthority {
     for (const [slot, owner] of entry.owners) this.#seatOwner.set(slot, owner)
     for (const command of entry.frame.commands) {
       const owner = this.#seatOwner.get(command.playerSlot) ?? `slot:${command.playerSlot}`
-      this.#framed.set(operationKey(owner, command.operationId), entry.seq)
+      this.#frame(operationKey(owner, command.operationId), entry.seq)
       this.#cursor = Math.max(this.#cursor, command.cursor)
     }
     for (const input of entry.frame.inputs) this.#lastServerSeq.set(input.playerSlot, input.seq)

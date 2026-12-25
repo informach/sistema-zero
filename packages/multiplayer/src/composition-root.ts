@@ -10,6 +10,7 @@ import { AdminRoomsService } from './application/admin/admin-rooms.service'
 import { InvitationService } from './application/invitations/invitation.service'
 import { type CapacityAlert, CapacityMonitor } from './application/operations/capacity-monitor'
 import {
+  type ActiveCapacity,
   type CapacityNode,
   CapacityPolicy,
   CERTIFIED_CAPACITY,
@@ -28,7 +29,7 @@ import { SubjectPurgeService } from './application/privacy/purge.service'
 import { PrivacyRetentionService } from './application/privacy/retention.service'
 import {
   CHECKPOINT_FORMAT_VERSION,
-  JOURNAL_FORMAT_VERSION,
+  JOURNAL_STORAGE_VERSION,
 } from './application/recovery/checkpoint.service'
 import { JournalRetentionService } from './application/recovery/journal-retention.service'
 import { RoomRecoveryService } from './application/recovery/recover-room.service'
@@ -121,6 +122,8 @@ const PRIVACY_RETENTION_INTERVAL_MS = 60 * 60_000
 const TOMBSTONE_RECONCILE_INTERVAL_MS = 6 * 60 * 60_000
 /** MP-54: a cada quanto o consumo do contêiner é lido (CPU e memória integrada no tempo). */
 const USAGE_SAMPLE_INTERVAL_MS = 10_000
+/** MP-58: o relógio que mede o atraso do laço de eventos (chegou tarde = laço ocupado). */
+const EVENT_LOOP_PROBE_MS = 50
 /** MP-54: a cada quanto o consumo medido vai para a linha da hora. */
 const USAGE_FLUSH_INTERVAL_MS = 60_000
 /** MP-54: a cada quanto a capacidade global é contada (os alertas de 70/85/95%). */
@@ -190,6 +193,12 @@ export interface MultiplayerOverrides {
    * baixo (o kernel cheio no começo da partida), que a admissão normalmente não deixa acontecer.
    */
   capacityNode?: (node: CapacityNode) => CapacityNode
+  /**
+   * Só a certificação de carga (MP-58, `packages/multiplayer/load/`): a capacidade ativa do ensaio.
+   * A carga precisa passar do teto provisório para ACHAR o limite; o serviço de verdade nunca
+   * recebe isto (o teto vem do certificado no código e de `MP_MAX_ACTIVE_ROOMS`).
+   */
+  capacity?: ActiveCapacity
   /** Só testes: o relógio de parede dos direitos da sala aberta (MP-25: o corte exato em T). */
   wallClock?: () => number
   /**
@@ -320,10 +329,12 @@ export function createApplication(
     ledger.log(bytes)
   }
   const tracer = new Tracer({ emit: (event, details) => log(event, details) })
-  const activeCapacity = resolveActiveCapacity({
-    configured: env.MP_MAX_ACTIVE_ROOMS,
-    certificate: CERTIFIED_CAPACITY,
-  })
+  const activeCapacity =
+    overrides.capacity ??
+    resolveActiveCapacity({
+      configured: env.MP_MAX_ACTIVE_ROOMS,
+      certificate: CERTIFIED_CAPACITY,
+    })
   const capacityPolicy = new CapacityPolicy(activeCapacity)
   // A origem "projeto salvo" (Etapa 6.4): a cópia selada lida nos endereços que o BFF assinou,
   // conferida e compilada aqui. Sem a base do armazenamento, o tipo fica recusado. A publicação
@@ -600,6 +611,8 @@ export function createApplication(
   })
   const roomObserver: RoomObserver = {
     tickStep: (ms) => metrics.tickStepMs.observe(ms),
+    kernelWork: (ms, dimension) => metrics.kernelWorkMs.observe(ms, { dimension }),
+    kernelCpu: (ms, dimension) => metrics.kernelCpuMs.observe(ms, { dimension }),
     ack: (ms) => metrics.ackLatencyMs.observe(ms),
     reconnect: (ms) => metrics.reconnectMs.observe(ms),
     noticeClosed: (ms) => metrics.noticeCloseMs.observe(ms),
@@ -914,7 +927,7 @@ export function createApplication(
       address: advertisedNodeAddress(env.MP_NODE_ADDRESS, env.PORT, allowLoopback),
       release,
       kernelHash: pool.kernelHash,
-      formats: { checkpoint: CHECKPOINT_FORMAT_VERSION, journal: JOURNAL_FORMAT_VERSION },
+      formats: { checkpoint: CHECKPOINT_FORMAT_VERSION, journal: JOURNAL_STORAGE_VERSION },
       state,
       rooms: (await gateway.localRooms()).length,
       capacity: pool.capacity,
@@ -967,7 +980,7 @@ export function createApplication(
       close: async (roomId) => {
         await gateway?.shutdown(roomId, 'node-drained')
       },
-      formats: { checkpoint: CHECKPOINT_FORMAT_VERSION, journal: JOURNAL_FORMAT_VERSION },
+      formats: { checkpoint: CHECKPOINT_FORMAT_VERSION, journal: JOURNAL_STORAGE_VERSION },
       graceMs: env.MP_DRAIN_GRACE_MS,
       log,
     }).drainNode(processId)
@@ -1003,6 +1016,7 @@ export function createApplication(
   let purging: Promise<unknown> | undefined
   let guarding: Promise<unknown> | undefined
   let usageSample: ReturnType<typeof setInterval> | undefined
+  let loopProbe: ReturnType<typeof setInterval> | undefined
   let usageFlush: ReturnType<typeof setInterval> | undefined
   let capacityCheck: ReturnType<typeof setInterval> | undefined
   let budgetCheck: ReturnType<typeof setInterval> | undefined
@@ -1193,6 +1207,13 @@ export function createApplication(
       // MP-54: o consumo medido, a contagem global e o orçamento (só avisam; nada fecha sala).
       sampleUsage()
       usageSample = setInterval(sampleUsage, USAGE_SAMPLE_INTERVAL_MS)
+      // MP-58: o atraso do laço de eventos (o orçamento é p99 ≤ 20 ms sob carga).
+      let expected = performance.now() + EVENT_LOOP_PROBE_MS
+      loopProbe = setInterval(() => {
+        const at = performance.now()
+        metrics.eventLoopLagMs.observe(Math.max(0, at - expected))
+        expected = at + EVENT_LOOP_PROBE_MS
+      }, EVENT_LOOP_PROBE_MS)
       usageFlush = setInterval(() => void flushUsage(), USAGE_FLUSH_INTERVAL_MS)
       capacityCheck = setInterval(() => {
         if (checkingCapacity) return
@@ -1278,7 +1299,7 @@ export function createApplication(
       if (privacySweep) clearInterval(privacySweep)
       if (tombstoneSweep) clearInterval(tombstoneSweep)
       if (clockCheck) clearInterval(clockCheck)
-      for (const timer of [usageSample, usageFlush, capacityCheck, budgetCheck])
+      for (const timer of [usageSample, loopProbe, usageFlush, capacityCheck, budgetCheck])
         if (timer) clearInterval(timer)
       stopClosedRoomWatch?.()
       if (leasing)

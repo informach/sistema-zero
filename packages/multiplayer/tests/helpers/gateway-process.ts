@@ -129,6 +129,12 @@ export async function startGateway(
      * pedido) na saída do ensaio. Sem isto, a borda só registra erro e a saída é descartada.
      */
     accessLog?: boolean
+    /**
+     * Variáveis a mais da borda. O ensaio de carga (MP-58) liga `TRUST_PROXY`: cada jogador
+     * simulado chega com o próprio `x-forwarded-for`, como crianças em redes diferentes (sem isso,
+     * todos dividiriam o limite de upgrades do loopback).
+     */
+    env?: Record<string, string>
   } = {},
 ): Promise<GatewayProcess> {
   // `port`: a mesma borda de volta no mesmo endereço (o ensaio da queda no navegador).
@@ -181,6 +187,7 @@ export async function startGateway(
       MULTIPLAYER_URL: serviceEndpoint,
       MULTIPLAYER_INTERNAL_TOKEN: INTERNAL_TOKEN,
       MULTIPLAYER_SOCKET_ORIGINS: [GATEWAY_ORIGIN, ...(options.socketOrigins ?? [])].join(','),
+      ...options.env,
     },
     stdout: options.accessLog ? 'inherit' : 'ignore',
     stderr: 'pipe',

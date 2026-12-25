@@ -1,4 +1,4 @@
-import { and, asc, count, desc, eq, gt, isNull, lt, lte, ne, notExists } from 'drizzle-orm'
+import { and, asc, count, desc, eq, gt, isNull, lt, lte, ne, notExists, sql } from 'drizzle-orm'
 import type {
   CheckpointBlobLister,
   CheckpointBlobStore,
@@ -168,7 +168,7 @@ export class JournalRetentionService {
           .orderBy(desc(roomCheckpoints.tick), desc(roomCheckpoints.generation))
           .limit(KEPT_CHECKPOINTS)
         const reserve = kept.at(-1)
-        if (kept.length < KEPT_CHECKPOINTS || !reserve) return []
+        if (kept.length < KEPT_CHECKPOINTS || !reserve) return { keys: [], removed: 0 }
         const checkpoints = await tx
           .delete(roomCheckpoints)
           .where(and(eq(roomCheckpoints.roomId, roomId), lt(roomCheckpoints.tick, reserve.tick)))
@@ -180,12 +180,22 @@ export class JournalRetentionService {
           .where(
             and(eq(roomInputBatches.roomId, roomId), lte(roomInputBatches.lastTick, reserve.tick)),
           )
-          .returning({ blobRef: roomInputBatches.blobRef })
-        return [...checkpoints, ...batches].map((row) => row.blobRef)
+          .returning({
+            blobRef: roomInputBatches.blobRef,
+            stored: sql<boolean>`${roomInputBatches.inlineBlob} is null`,
+          })
+        // MP-58: o lote da cauda morava só na linha; nenhum objeto a apagar no armazenamento.
+        return {
+          keys: [
+            ...checkpoints.map((row) => row.blobRef),
+            ...batches.filter((row) => row.stored).map((row) => row.blobRef),
+          ],
+          removed: checkpoints.length + batches.length,
+        }
       })
       // Objeto que falhar ao apagar fica órfão e sai junto com a sala quando ela fechar.
-      await this.#deleteAll(doomed, false)
-      return doomed.length > 0
+      await this.#deleteAll(doomed.keys, false)
+      return doomed.removed > 0
     } finally {
       this.#compacting.delete(roomId)
     }
