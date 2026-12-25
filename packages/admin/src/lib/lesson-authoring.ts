@@ -88,7 +88,7 @@ export function lessonContentLabel(block: Block): string {
 export function completionBlockLabel(content: LessonBlockContent): string {
   switch (content.kind) {
     case 'video':
-      return 'Assistir a 90% do vídeo'
+      return 'Assistir a 95% do vídeo'
     case 'ebook':
       return 'Abrir o livro'
     case 'materials':

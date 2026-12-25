@@ -730,7 +730,7 @@ export function CourseFormDialog({
             <Field
               label="Ver o vídeo antes de fazer a parte"
               htmlFor="cvideobeforeactivity"
-              hint="O jogo pronto ou a experiência abre após assistir a 90% do vídeo da parte. Nos cursos do Faísca, a espera também vale para Estúdio, Pinta, Molda e Pensa. Depois, dá para rever o vídeo enquanto pratica. A prévia do Admin fica livre."
+              hint="Em qualquer faixa, o jogo, a experiência ou o editor (Estúdio, Pinta, Molda e Pensa) abre depois que o aluno assiste a 95% do vídeo da parte. Depois, ele pode rever o vídeo enquanto pratica. Desmarque para permitir que pratique desde o início. A prévia do Admin fica livre."
             >
               <label
                 htmlFor="cvideobeforeactivity"

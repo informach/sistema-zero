@@ -53,7 +53,7 @@ export type LocalWatched = Record<string, { revision: string; fraction: number }
  *
  * Relato dela: a faixa dizia "você já viu 0%" o vídeo inteiro e só no fim pulava para concluído.
  * A frase vem do members (`pendingItems`), e a página só relê o progresso do servidor quando o
- * vídeo cruza os 90%: a gravação de 10 em 10 s não atualiza a aula. Aqui a porcentagem da frase
+ * vídeo cruza os 95%: a gravação de 10 em 10 s não atualiza a aula. Aqui a porcentagem da frase
  * passa a ser a maior entre a guardada e a medida neste aparelho (`localWatched`).
  *
  * `videos` são os vídeos OBRIGATÓRIOS da parte, na ordem da aula (a mesma em que o core escreve os
@@ -115,7 +115,6 @@ export function videoGateFor({
   learningProgress,
   localWatched,
   enabled,
-  includeEditors = false,
   sectionCompleted,
 }: {
   /** Blocos ATIVOS da parte, na ordem dela. */
@@ -129,8 +128,6 @@ export function videoGateFor({
   localWatched?: LocalWatched
   /** O curso pediu e há player (a prévia e o ensaio do admin ficam sempre abertos). */
   enabled: boolean
-  /** A regra do curso do Faísca também cobre os editores, inclusive os compartilhados entre partes. */
-  includeEditors?: boolean
   /**
    * A parte já fechou (ou a aula inteira). Quem terminou antes de a opção ser ligada não volta a
    * encontrar a atividade trancada ao revisitar.
@@ -139,8 +136,7 @@ export function videoGateFor({
 }): VideoGate {
   if (!enabled || sectionCompleted) return ABERTA
   // A mesma classificação que põe os blocos à direita deixa a leitura e a galeria livres.
-  if (!blocks.some(ehAtividadeDeSecao) && !(includeEditors && blocks.some(ehEditorDeSecao)))
-    return ABERTA
+  if (!blocks.some(ehAtividadeDeSecao) && !blocks.some(ehEditorDeSecao)) return ABERTA
   // O primeiro vídeo que o progresso consegue acompanhar: sem revisão, nada é guardado e a
   // tranca nunca abriria.
   const video = blocks.find((b) => isPlayableVideo(b) && Boolean(b.blockRevision))

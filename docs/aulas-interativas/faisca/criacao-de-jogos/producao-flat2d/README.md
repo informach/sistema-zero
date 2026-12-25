@@ -351,9 +351,9 @@ Peças para desenhar junto do clipe que as usa: os quadrados no chão do quintal
 
 Comece cada parte diretamente pelo vídeo. Deixe o bloco “Conheça a aula” fora dos manifestos enquanto a apresentação estiver em revisão. Preserve a orientação do Zappy e a atividade da parte.
 
-No Admin, marque o curso como Faísca, ligue **Trancar a atividade até o vídeo ser visto** e mantenha a liberação de uma aula por vez. Na primeira visita, tanto o jogo pronto quanto o Estúdio esperam 90% do vídeo da própria parte. Cada novo vídeo tem sua espera, mesmo quando a criança continua o mesmo projeto.
+No Admin, marque o curso como Faísca, ligue **Trancar a atividade até o vídeo ser visto** e mantenha a liberação de uma aula por vez. Na primeira visita, tanto o jogo pronto quanto o Estúdio esperam 95% do vídeo da própria parte. Cada novo vídeo tem sua espera, mesmo quando a criança continua o mesmo projeto.
 
-Mostre os passos no vídeo e convide a criança a assistir primeiro. Ela poderá rever a demonstração enquanto faz. Confira com um perfil de aluno se o Zappy aparece com a opção de ouvir, se a ferramenta abre sem perder o projeto e se a parte concluída continua livre quando a criança volta. A prévia editorial permanece aberta.
+Dê a última instrução antes dos 5% finais, pois a atividade pode abrir nesse intervalo. Mostre os passos no vídeo e convide a criança a assistir primeiro. Ela poderá rever a demonstração enquanto faz. Confira com um perfil de aluno se o Zappy aparece com a opção de ouvir, se a ferramenta abre sem perder o projeto e se a parte concluída continua livre quando a criança volta. A prévia editorial permanece aberta.
 
 ## Pontos para conferir ao remontar os vídeos
 

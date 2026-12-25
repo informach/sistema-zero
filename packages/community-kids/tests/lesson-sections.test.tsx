@@ -326,9 +326,9 @@ describe('aula por seções', () => {
         />
       </LessonPlayerProvider>,
     )
-    // A regra dos 90% saiu de baixo do vídeo (02/10/2026): a faixa do rodapé já diz, na voz
+    // A regra dos 95% saiu de baixo do vídeo (02/10/2026): a faixa do rodapé já diz, na voz
     // da criança, quanto falta ("Veja o vídeo até o fim (você já viu 0%)").
-    expect(screen.queryByText(/assistido|veja 90%|Você pode continuar/)).toBeNull()
+    expect(screen.queryByText(/assistido|veja 95%|Você pode continuar/)).toBeNull()
   })
   test.each([
     false,

@@ -18,6 +18,7 @@
 export const gameKitMultiplayerDeclarations = `  var _multiplayerCharacterCreated;
   var _multiplayerEntityVisible;
   var _multiplayerPresentationFrame;
+  var _multiplayerCampaignView;
 `
 
 /** Dentro de `createCharacter`, antes de devolver o personagem. */
@@ -29,7 +30,15 @@ export const gameKitMultiplayerEntityVisible = `    if (_multiplayerEntityVisibl
 `
 
 /** No começo do quadro, antes da simulação local: a pose confirmada vale para o quadro todo. */
-export const gameKitMultiplayerFramePrepare = `      if (_multiplayerPresentationFrame) _multiplayerPresentationFrame.prepare();
+export const gameKitMultiplayerFramePrepare = `      if (_multiplayerCampaignView) _multiplayerCampaignView.hold();
+      if (_multiplayerPresentationFrame) _multiplayerPresentationFrame.prepare();
+`
+
+/**
+ * Depois do desenho da aventura local (que a partida desliga): a fase que o kernel decidiu, só o
+ * cenário (céu, morros e peças). Heróis, moedas, plataformas e marcas são as réplicas da partida.
+ */
+export const gameKitMultiplayerCampaignDraw = `    if (_multiplayerCampaignView) _multiplayerCampaignView.draw();
 `
 
 /** No fim do passe de mundo (com a câmera aplicada): as réplicas dos outros jogadores. */
@@ -65,6 +74,7 @@ export const gameKitMultiplayerHostRuntime = `  (function () {
     var fields = ['x', 'y', 'w', 'h', 'vx', 'vy', '_angle'];
     var generation = 1, count = 0, disposed = false;
     var following = null;
+    var campaignStage = null;
     var localCamera = { x: camera.x, y: camera.y, on: camera.on, worldW: camera.worldW, worldH: camera.worldH };
     var warnOut = typeof console.warn === 'function' ? console.warn.bind(console) : null;
     var reportError = typeof console.error === 'function' ? console.error.bind(console) : null;
@@ -141,6 +151,26 @@ export const gameKitMultiplayerHostRuntime = `  (function () {
       if (result.w <= 0 || result.h <= 0) unavailable('O tamanho confirmado do personagem é inválido.');
       return result;
     }
+    var campaignView = record({
+      // A cada quadro, antes do passo fixo: a aventura local continua parada, mesmo depois de um
+      // "jogar de novo" do projeto (que carrega a fase local outra vez).
+      hold: function () {
+        if (disposed || !campaignStage) return;
+        proCampaign.active = false;
+        proCampaign.transition = null;
+      },
+      draw: function () {
+        var stage = campaignStage;
+        if (disposed || !stage || !ctx2d) return;
+        var colors = proThemeColors(stage.theme);
+        ctx2d.fillStyle = colors[0]; ctx2d.fillRect(camera.x, camera.y, config.w, config.h);
+        ctx2d.fillStyle = colors[1];
+        for (var hill = 0; hill < 8; hill++) { var hx = Math.floor(camera.x / 96) * 96 + hill * 96; ctx2d.beginPath(); ctx2d.arc(hx, stage.height * 16 - 12, 46, Math.PI, 0); ctx2d.fill(); }
+        var firstCol = Math.max(0, Math.floor(camera.x / 16) - 1); var lastCol = Math.min(stage.width - 1, Math.ceil((camera.x + config.w) / 16) + 1);
+        var firstRow = Math.max(0, Math.floor(camera.y / 16) - 1); var lastRow = Math.min(stage.height - 1, Math.ceil((camera.y + config.h) / 16) + 1);
+        for (var r = firstRow; r <= lastRow; r++) for (var c = firstCol; c <= lastCol; c++) proDrawTile(stage.tiles[r].charAt(c), c * 16, r * 16, colors);
+      }
+    });
     function resetGeneration() {
       if (disposed) return;
       generation++;
@@ -224,9 +254,39 @@ export const gameKitMultiplayerHostRuntime = `  (function () {
         return stop;
       },
       reset: resetGeneration,
+      // A aventura na partida (MP-35, lote C): a fase é a do kernel, igual em todas as telas. A
+      // aventura local para (sem herói, inimigos, gatilhos nem tempo próprios) e a tela mostra o
+      // cenário da fase que o kernel decidiu; o resto são as réplicas da partida.
+      campaign: record({
+        stages: function () {
+          var out = [];
+          if (disposed) return freeze(out);
+          for (var i = 0; i < proCampaign.stageOrder.length; i++) {
+            var stage = proCampaign.stages[proCampaign.stageOrder[i]];
+            if (stage) out[out.length] = record({ id: stage.id, width: stage.width, height: stage.height });
+          }
+          return freeze(out);
+        },
+        show: function (index) {
+          if (disposed || typeof index !== 'number' || index !== (index | 0) || index < 0) return false;
+          var id = proCampaign.stageOrder[index];
+          var source = typeof id === 'string' ? proCampaign.stages[id] : null;
+          if (!source) return false;
+          campaignStage = proStageInstance(source);
+          _multiplayerCampaignView = campaignView;
+          campaignView.hold();
+          return true;
+        },
+        hide: function () {
+          campaignStage = null;
+          if (_multiplayerCampaignView === campaignView) _multiplayerCampaignView = undefined;
+        }
+      }),
       dispose: function () {
         if (disposed) return;
         disposed = true;
+        campaignStage = null;
+        if (_multiplayerCampaignView === campaignView) _multiplayerCampaignView = undefined;
         _multiplayerPresentationFrame = null;
         following = null;
         each(function (binding) { binding.release(); });

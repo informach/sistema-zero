@@ -97,11 +97,11 @@ describe('Vídeo antes da atividade — o que chega à aula', () => {
     return { ...built, ...seeded }
   }
 
-  test('só o curso do Faísca com a opção ligada pede vídeo antes dos editores', async () => {
+  test('a opção vale em qualquer faixa e deixa a prévia da equipe livre', async () => {
     for (const [band, flag, expected] of [
       ['faisca', true, true],
       ['faisca', false, false],
-      ['explorador', true, false],
+      ['explorador', true, true],
     ] as const) {
       const {
         app,
@@ -111,10 +111,10 @@ describe('Vídeo antes da atividade — o que chega à aula', () => {
       const path = `/members/courses/${slug}/lessons/${lesson1}`
       const response = await get(app, path, student)
       expect(response.status).toBe(200)
-      expect((await readJson(response)).videoBeforeEditors === true).toBe(expected)
+      expect((await readJson(response)).videoBeforeActivity === true).toBe(expected)
       const preview = await get(app, path, { ...staff, 'x-consumer-id': 'admin-bff' })
       expect(preview.status).toBe(200)
-      expect((await readJson(preview)).videoBeforeEditors === true).toBe(false)
+      expect((await readJson(preview)).videoBeforeActivity === true).toBe(false)
     }
   })
 

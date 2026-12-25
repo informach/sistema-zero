@@ -6,6 +6,7 @@
  * Tudo aqui é transitório: nada vai para o documento do projeto nem para o armazenamento.
  * Este módulo só é baixado quando a equipe abre a aba "Quatro jogadores".
  */
+
 import type { EngineDescriptor, RulesArtifact } from '@sistemazero/core/multiplayer'
 import { MULTIPLAYER_AUTHORING_VERSION } from '@sistemazero/core/multiplayer/compiler-contract'
 import { inspectExtensionRoles } from '@sistemazero/core/multiplayer/composition'
@@ -18,6 +19,7 @@ import { projectSourceKey } from '../../../state/projectSourceKey'
 import { findExtension } from '../../index'
 import { type AdapterSupport, isEngineHomologated } from '../adapterSupport'
 import { GAME_2D_PRESENTATION } from '../adapters/game2d'
+import { CAMPAIGN_APPEARANCE, isCampaignScenery } from '../adapters/game2dAdvancedCampaignIds'
 import { GAME_2D_ADVANCED_PRESENTATION } from '../adapters/game2dAdvancedPhysics'
 import type { Game2dReplicaAppearance } from '../adapters/game2dRuntimeBridge'
 import { GAME_3D_ADVANCED_PRESENTATION } from '../adapters/game3dAdvancedPresentation'
@@ -40,6 +42,7 @@ export type LabProblemCode =
   | 'world'
   | 'world-pending'
   | 'world-budget'
+  | 'campaign'
   | 'page'
   | 'python-screen'
   | 'python-runtime'
@@ -241,6 +244,13 @@ export function labAppearance(
     } else if (asset?.kind === 'capsule' && asset.radius > 0) {
       w = asset.radius * 2 * scale
       h = (asset.halfHeight + asset.radius) * 2 * scale
+    }
+    if (engineId === 'game-2d-advanced') {
+      // A aventura (MP-35): o chão e os espinhos são o cenário que o motor desenha; moedas,
+      // plataformas e marcas têm as cores da campanha.
+      if (isCampaignScenery(entity.id)) return { w, h, color: LAB_COLORS.world, hidden: true }
+      const campaign = CAMPAIGN_APPEARANCE[entity.id]
+      if (campaign) return { w, h, ...campaign }
     }
     return entity.owner === 'player'
       ? { w, h, color: LAB_COLORS.player, ownColor: LAB_COLORS.own }

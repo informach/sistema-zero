@@ -1043,8 +1043,6 @@ export interface LessonDetailView {
   learningProgress?: LessonLearningProgress
   /** Orientação do player. A prévia editorial recebe a opção desligada. */
   videoBeforeActivity?: boolean
-  /** Nos cursos do Faísca, a mesma espera de 90% se aplica aos editores da parte. */
-  videoBeforeEditors?: boolean
   id: string
   slug: string
   title: string

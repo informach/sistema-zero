@@ -501,7 +501,7 @@ function LessonStudioBlockView({
       : null
   // O que a semente lê do bloco, num ref (11/10/2026). O conteúdo chega com identidade NOVA a cada
   // `router.refresh()` da aula, mesmo sem mudar nada: nas dependências do efeito abaixo, toda
-  // atualização (Verificar, vídeo a 90%, quiz, envio) re-semeava o editor, e o `StudioCore`
+  // atualização (Verificar, vídeo a 95%, quiz, envio) re-semeava o editor, e o `StudioCore`
   // desmontava o Shell inteiro (blocos, código e prévia voltavam do zero; o relato foi "recarregou
   // os blocos"). Conteúdo novo DE VERDADE muda a revisão do bloco, e o player remonta pela `key`.
   const sementeRef = useRef({

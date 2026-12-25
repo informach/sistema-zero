@@ -3249,7 +3249,7 @@ O `kids-lesson-attachments.tsx` foi APAGADO e a linha de arquivo herdou o desenh
 mesmo ícone do card que ele substituiu): era "Materiais" até 06/10/2026 e "Baixe" por um dia, e a
 dona escolheu em 07/10 UM nome que sirva para arquivo, link do Como fazer, vídeo e recado, porque
 cada fase tem UM bloco de materiais só, que mistura os tipos. ⚠️ Materiais são opcionais por padrão; apenas os arquivos marcados
-pela autora como obrigatórios travam a seção, em conjunto com outros critérios como 90% do vídeo.
+pela autora como obrigatórios travam a seção, em conjunto com outros critérios como 95% do vídeo.
 O arquivo marcado mostra “Obrigatório para avançar”. ⚠️⚠️ O item de arquivo aponta para o
 ANEXO da aula pelo id e nunca carrega a URL — as regras, e o porquê, estão no CLAUDE.md do
 member-shell.
@@ -3799,14 +3799,13 @@ de lá); aqui mora a PELE e o Zappy.
   `aria-pressed="true"`, o fundo do menu (`--menu`) com tinta `--menu-texto`, o degrau num tom do
   menu e o ícone de TV no ouro. ⚠️ A regra antiga `.sz-lesson-video-pill` saiu junto.
 - Testes: `tests/lesson-video-gate.test.tsx` (a aula de verdade com um player de mentira e, na
-  tranca, um jogo pronto `project-play` de verdade, porque desde 06/10/2026 só jogo pronto e
-  experiência trancam (o Estúdio de mentira segue nos testes do flutuante): tranca, abre ao vivo, "Ver o vídeo", sem opção/sem
+  tranca, um jogo pronto `project-play` e um Estúdio vinculado à parte): tranca, abre ao vivo, "Ver o vídeo", sem opção/sem
   player, o MESMO nó do vídeo flutuando, interruptor, minimizar, Tab com a tela ampliada modal e o
   canto guardado por perfil) e, no Chromium, `e2e-scenes/lesson-video.spec.ts`: a página
   `/lesson-video` do harness monta a aula de verdade com um vídeo nativo de 6 s
   (`e2e-scenes/fixtures/video.webm`, gerado com `ffmpeg -f lavfi -i testsrc`) e o jogo pronto do
   Cadê à direita, no modo IMERSIVO (rodapé fixo, como a página de aula); o servidor do ensaio
-  devolve o progresso que recebe, então a tranca abre AO VIVO aos 90%. Cobre 1366×768, 390×844 e
+  devolve o progresso que recebe, então a tranca abre AO VIVO aos 95%. Cobre 1366×768, 390×844 e
   844×340 (celular deitado): o flutuante por cima da tela ampliada (o centro dele é ele mesmo), a
   conferência EXPLÍCITA de que ele não cobre o "Voltar à aula", o lugar do vídeo guardando a
   altura, o `<video>` sendo o mesmo e o tempo andando, o interruptor (o foco volta a ele ao
