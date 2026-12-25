@@ -16,23 +16,17 @@ bun --no-env-file qa/bibliotecas/textos.ts <pasta> [<mapas>]            # enunci
 - `<mapas>`: os dados que cada jogo de Matemática (Construtor em diante) carrega no navegador
   (`globalThis.eval('data')`), um `<faixa>-<nivel>.json` por mapa. É opcional: traz a dica do jogo.
 
-## Revisão completa pedida em 24/12/2026: onde parou
+## Revisão completa de 24/12/2026
 
-Pedido: revisar o conteúdo e a didática das bibliotecas e dos desafios de todas as faixas
-(Matemática: OBMEP e Canguru; Educação financeira: OLITEF; Computação: BNCC Computação), com
-atenção à facilidade de entender e de executar. É revisão: nada é alterado sem o ok da Helena.
-O visual é de outra sessão.
+Revisão de conteúdo e didática das bibliotecas e dos desafios das 7 faixas. Só analisou: nenhuma
+atividade mudou. O visual é de outra sessão. Tudo está em
+`docs/aulas-interativas-tecnico/qa/review-bibliotecas-2026-12-24/`:
 
-Pronto: a bancada, os textos de todas as bibliotecas e a régua (BNCC e Guia por faixa, programa das
-olimpíadas). Falta: terminar as fotos, revisar faixa por faixa, conferir os achados e escrever o
-relatório. Nenhuma biblioteca foi revisada ainda.
+- `RELATORIO.md`: o resultado, a regra da pergunta sempre à vista e a ordem dos consertos;
+- `pareceres/` e `achados/`: o detalhe de cada biblioteca, com o lugar, o problema e a sugestão;
+- `conferencia/`: a segunda conferência, independente, dos achados graves e altos;
+- `CRITERIOS.md`, `OLIMPIADAS.md` e `REGRAS-ATUAIS.md`: a régua usada.
 
-Já visto, a confirmar na revisão:
-
-- Vila das Moedas (Explorador): o enunciado "Coloque a maçã na cesta e veja a carteira." some quando
-  a criança toca na maçã e vira "Quantas moedas sobraram?". Não dá para rever a primeira frase, e a
-  tela já mostra "Sobram 4". A mesma troca (`ask` e depois `q`, ou `q` e depois `ask`) existe em
-  Finanças do Construtor em diante.
-- Matemática do Inventor, Intermediário: 64 dicas do jogo mostram o nome interno da família
-  ("Procure a relação central desta família: principio multiplicativo.").
-- Matemática do Construtor: muitas dicas são só "Leia de novo: o que a pergunta quer saber?".
+Quem for consertar: a dica escrita no manifesto de Matemática (Construtor em diante) não é a que
+aparece no jogo. A do jogo está em `public/mat-construtor/<nível>/` (use os `<mapas>`). Depois de
+arrumar, fotografe a rodada de novo e anote em "Consertos já feitos" do `RELATORIO.md`.
