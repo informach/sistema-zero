@@ -46,7 +46,7 @@ async function load(page: Page, source: MoldaSceneDocument, edit = true) {
     mimeType: 'application/json',
     buffer: Buffer.from(JSON.stringify(sceneToJson(source))),
   })
-  await page.getByRole('button', { name: `Modelo ${source.name}`, exact: true }).click()
+  await page.getByRole('button', { name: `Abrir ${source.name}`, exact: true }).click()
   await page.getByRole('button', { name: 'Escolher corpo', exact: true }).click()
   if (edit) await page.getByRole('button', { name: COPY.scene.editFaces, exact: true }).click()
 }
@@ -1043,10 +1043,10 @@ test('continuous reflection survives reopening, follows a generated-side extrusi
   expect(relation).toBeDefined()
   await page.getByRole('button', { name: 'Meus projetos', exact: true }).click()
   await expect(
-    page.getByRole('button', { name: 'Modelo Espelho contínuo', exact: true }),
+    page.getByRole('button', { name: 'Abrir Espelho contínuo', exact: true }),
   ).toBeVisible()
   await page.reload()
-  await page.getByRole('button', { name: 'Modelo Espelho contínuo', exact: true }).click()
+  await page.getByRole('button', { name: 'Abrir Espelho contínuo', exact: true }).click()
   await page.getByRole('button', { name: 'Escolher corpo', exact: true }).click()
   await page.getByRole('button', { name: COPY.scene.editFaces, exact: true }).click()
   await expect(panel.getByRole('button', { name: 'Espelho X ativo', exact: true })).toBeVisible()

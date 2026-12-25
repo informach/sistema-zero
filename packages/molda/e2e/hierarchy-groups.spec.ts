@@ -35,7 +35,7 @@ test.describe('organização por toque', () => {
       mimeType: 'application/json',
       buffer: Buffer.from(JSON.stringify(sceneToJson(source))),
     })
-    await page.getByRole('button', { name: `Modelo ${source.name}`, exact: true }).tap()
+    await page.getByRole('button', { name: `Abrir ${source.name}`, exact: true }).tap()
     await page.getByRole('tab', { name: 'Peças', exact: true }).tap()
     const tree = page.getByRole('region', { name: COPY.scene.hierarchy, exact: true })
     const tools = page.getByRole('group', { name: 'Organizar peças e grupos', exact: true })
@@ -71,7 +71,7 @@ for (const theme of ['light', 'dark']) {
       mimeType: 'application/json',
       buffer: Buffer.from(JSON.stringify(sceneToJson(source))),
     })
-    await page.getByRole('button', { name: `Modelo ${source.name}`, exact: true }).click()
+    await page.getByRole('button', { name: `Abrir ${source.name}`, exact: true }).click()
     const tree = page.getByRole('region', { name: COPY.scene.hierarchy, exact: true })
     const tools = page.getByRole('group', { name: 'Organizar peças e grupos', exact: true })
     const choose = (name: string) =>
@@ -151,7 +151,7 @@ for (const theme of ['light', 'dark']) {
     expect((await snapshot(page)).nodes).toEqual(grouped.nodes)
     await expect(page.getByText('Salvo', { exact: true })).toBeVisible()
     await page.reload()
-    await page.getByRole('button', { name: `Modelo ${source.name}`, exact: true }).click()
+    await page.getByRole('button', { name: `Abrir ${source.name}`, exact: true }).click()
     const restored = await snapshot(page)
     const canonical = readSceneDocument(grouped)
     if (canonical.status !== 'valid') throw new Error('Invalid saved project')

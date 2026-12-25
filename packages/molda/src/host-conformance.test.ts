@@ -75,12 +75,13 @@ describe('host kids', () => {
     // The host groups creative tools under Criar; keep the complete discovery path covered.
     expect(nav).toContain("href: '/criar'")
     expect(nav).toContain("'/molda'")
-    // Desde o redesenho do kids (10/09) nome, atalho, ícone e cor de cada oficina moram
-    // num mapa só, `TOOL_SIGNATURE`, e a página Criar o consome.
-    expect(read('packages/community-kids/src/lib/tool-signature.ts')).toMatch(
-      /molda:\s*\{[^}]*href:\s*'\/molda'/,
+    // Nome, caminho e desenho de cada ferramenta em Criar moram num mapa só.
+    expect(read('packages/community-kids/src/components/kids/criar/ferramentas.ts')).toContain(
+      "href: '/molda'",
     )
-    expect(read('packages/community-kids/src/app/(app)/criar/page.tsx')).toContain('TOOL_SIGNATURE')
+    expect(read('packages/community-kids/src/app/(app)/criar/page.tsx')).toContain(
+      'escolhasDoCriar',
+    )
   })
 })
 

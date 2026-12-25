@@ -160,7 +160,7 @@ export interface MoldaAppContextValue {
   persistence: MoldaPersistence
   /** A geração seguinte, para o que a galeria precisa dela além da lista. */
   scene: GallerySceneSource
-  /** O endereço pedia uma criação que não está mais aqui (só a galeria do Explorador mostra). */
+  /** O endereço pedia uma criação que não está mais aqui (a galeria conta). */
   missingModel?: boolean
   forgetMissingModel?(): void
 }

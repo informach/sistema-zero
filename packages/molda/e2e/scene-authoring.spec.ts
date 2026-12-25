@@ -20,7 +20,7 @@ test('timeline header changes repeat and duration with one undo each', async ({ 
     mimeType: 'application/json',
     buffer: Buffer.from(JSON.stringify(sceneToJson(source))),
   })
-  await page.getByRole('button', { name: 'Modelo Farol de teste', exact: true }).click()
+  await page.getByRole('button', { name: 'Abrir Farol de teste', exact: true }).click()
   await page.getByRole('button', { name: COPY.scene.animationMode, exact: true }).click()
   const timeline = page.getByRole('region', { name: COPY.scene.animationTimeline })
   await expect(timeline.getByRole('button', { name: COPY.scene.animationPoseRecord })).toBeVisible()
@@ -52,7 +52,7 @@ test('basic rings and scale preserve undo, and visible edge points cut two close
     mimeType: 'application/json',
     buffer: Buffer.from(JSON.stringify(sceneToJson(source))),
   })
-  await page.getByRole('button', { name: 'Modelo Girar e cortar', exact: true }).click()
+  await page.getByRole('button', { name: 'Abrir Girar e cortar', exact: true }).click()
   await page.getByRole('button', { name: 'Escolher corpo', exact: true }).click()
   await page.getByRole('button', { name: 'Girar', exact: true }).click()
   const ring = page
@@ -158,7 +158,7 @@ test('intermediate precision opens local axes, pivot Y, alignment and a worker-b
     mimeType: 'application/json',
     buffer: Buffer.from(JSON.stringify(sceneToJson({ ...animatedScene(), name: 'Precisão' }))),
   })
-  await page.getByRole('button', { name: 'Modelo Precisão', exact: true }).click()
+  await page.getByRole('button', { name: 'Abrir Precisão', exact: true }).click()
   await page.getByRole('button', { name: 'Escolher asa', exact: true }).click()
   const originalX = await page.getByLabel('Posição X', { exact: true }).inputValue()
   await page
@@ -211,7 +211,7 @@ test('advanced curves and UV keep the live stage, exact times and reversible gra
     mimeType: 'application/json',
     buffer: Buffer.from(JSON.stringify(sceneToJson({ ...animatedScene(), name: 'Curvas e UV' }))),
   })
-  await page.getByRole('button', { name: 'Modelo Curvas e UV', exact: true }).click()
+  await page.getByRole('button', { name: 'Abrir Curvas e UV', exact: true }).click()
   await page.getByRole('button', { name: 'Escolher corpo', exact: true }).click()
   const stage = page.locator('canvas').first()
   const originalCanvas = await stage.elementHandle()
@@ -283,7 +283,7 @@ test('paint uses the real UV grid, saved palette, temporary picker and one undo 
     mimeType: 'application/json',
     buffer: Buffer.from(JSON.stringify(sceneToJson({ ...animatedScene(), name: 'Pintura real' }))),
   })
-  await page.getByRole('button', { name: 'Modelo Pintura real', exact: true }).click()
+  await page.getByRole('button', { name: 'Abrir Pintura real', exact: true }).click()
   await page.getByRole('button', { name: 'Escolher corpo', exact: true }).click()
   await page.getByRole('button', { name: 'Pintar', exact: true }).click()
   await expect(
@@ -386,7 +386,7 @@ test('paint uses the real UV grid, saved palette, temporary picker and one undo 
   // Reload recovery has its own scenarios; this one verifies persisted paint controls.
   await expect(page.locator('.mld-save-status')).toHaveAttribute('data-state', 'saved')
   await page.goto('/?nivel=explorer&tema=escuro')
-  await page.getByRole('button', { name: 'Modelo Pintura real', exact: true }).click()
+  await page.getByRole('button', { name: 'Abrir Pintura real', exact: true }).click()
   await page.getByRole('button', { name: 'Pintar', exact: true }).click()
   await page.setViewportSize({ width: 1440, height: 900 })
   await expect(page.getByRole('button', { name: /Cor \d+ #f0352b/ })).toBeVisible()
@@ -407,7 +407,7 @@ test('basic authoring keeps the reference layout and exact imported key times', 
     mimeType: 'application/json',
     buffer: Buffer.from(JSON.stringify(sceneToJson(source))),
   })
-  await page.getByRole('button', { name: 'Modelo Fidelidade', exact: true }).click()
+  await page.getByRole('button', { name: 'Abrir Fidelidade', exact: true }).click()
   await page.getByRole('button', { name: 'Escolher corpo', exact: true }).click()
   await expect(page.getByLabel('Posição X', { exact: true })).toBeVisible()
   await expect(page.locator('canvas').first()).toBeVisible()
@@ -528,7 +528,7 @@ test('move and pivot handles commit one drag, cancel interruptions and work whil
     mimeType: 'application/json',
     buffer: Buffer.from(JSON.stringify(sceneToJson(source))),
   })
-  await page.getByRole('button', { name: 'Modelo Pivô real', exact: true }).click()
+  await page.getByRole('button', { name: 'Abrir Pivô real', exact: true }).click()
   await page.getByRole('button', { name: 'Escolher corpo', exact: true }).click()
   await expect(page.getByRole('button', { name: 'Mover', exact: true })).toBeEnabled()
   await page.getByRole('button', { name: 'Mover', exact: true }).click()
@@ -595,7 +595,7 @@ test('intermediate batch edits preview, cancel, confirm and undo without changin
     mimeType: 'application/json',
     buffer: Buffer.from(JSON.stringify(sceneToJson({ ...animatedScene(), name: 'Conjuntos' }))),
   })
-  await page.getByRole('button', { name: 'Modelo Conjuntos', exact: true }).click()
+  await page.getByRole('button', { name: 'Abrir Conjuntos', exact: true }).click()
   await page.getByRole('button', { name: 'Escolher corpo', exact: true }).click()
   await page.getByRole('button', { name: 'Animar', exact: true }).click()
   const prepareCopy = async () => {

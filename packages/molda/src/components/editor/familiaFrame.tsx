@@ -44,7 +44,7 @@ export function MoldaFrameCloudStatus({
   if (!status || (status.tone !== 'warn' && status.tone !== 'danger')) return null
   return (
     <span className="mld-frame-status">
-      <HostCloudStatus status={status} variant="bar" />
+      <HostCloudStatus status={status} />
     </span>
   )
 }
