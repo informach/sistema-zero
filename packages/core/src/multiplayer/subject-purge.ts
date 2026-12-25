@@ -16,10 +16,18 @@ import { PROFILE_REVOCATION_TOKEN_HEADER } from './profile-revocation'
  *   crianças NÃO entram por estar na conta: só os listados em `profileIds`.
  * - `profileIds`: os perfis que saem (as crianças apagadas junto, ou a criança da exclusão própria).
  *
+ * - `guest_removal` (MP-15, Passo 2): o Auth apaga DE VEZ o convidado gratuito que o responsável
+ *   apagou; o id do convidado vai em `profileIds`, sem conta (ele não tem conta própria).
+ *
  * Usa o mesmo token do aviso imediato (`MP_REVOCATION_TOKEN` no serviço,
  * `MULTIPLAYER_REVOCATION_TOKEN` no Members): quem o tem já é quem apaga as contas.
  */
-export const SUBJECT_PURGE_SOURCES = ['account_purge', 'adult_removal', 'learner_removal'] as const
+export const SUBJECT_PURGE_SOURCES = [
+  'account_purge',
+  'adult_removal',
+  'learner_removal',
+  'guest_removal',
+] as const
 export type SubjectPurgeSource = (typeof SUBJECT_PURGE_SOURCES)[number]
 
 export const SubjectPurgeCommandSchema = z

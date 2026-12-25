@@ -56,9 +56,17 @@ Provas em `tests/db/profile-hub-access.test.ts` e `tests/unit/access-check-clube
 entregar qualquer coisa que execute um jogo do Mural. O dono vem do post visível no Hub
 (`/hub/internal/play-check`, agora com `authorAccountId`) e, na criança, do registro dos perfis
 (`kidsRegistry`): conta divergente ou perfil fora do registro = dono não comprovado (`ambiguous`).
-As fontes: TODAS as matrículas da conta (pendente não conta; vencida até a marca de vencida;
-revogada até a revogação) e, na criança, as licenças confirmadas do perfil (`profileEvidence`, na
-interseção com a vaga). A conta é a de `resolveHostedPlayRule` (Core). `dormant` só nega quando
+No adulto, um id que o registro conhece como perfil infantil também não vira dono (MP-10, Passo 2).
+As fontes são só as do ESCOPO da publicação (MP-11 do Passo 2, 11 §4; substitui a "união de todas as
+fontes" da decisão 2 da MP-26): as matrículas do Estúdio Completo do público certo
+(`estudio-completo` na criança, `adult-estudio-completo` no adulto; pendente não conta; vencida até
+a marca de vencida; revogada até a revogação), na criança as licenças confirmadas do perfil que
+cobrem a ferramenta do Estúdio (`profileEvidence`, na interseção com a vaga) e, no adulto, os
+períodos do pacote base da Família das famílias que o Auth prova (`familyPackageIntervalsOn`).
+A conta é a de `resolveHostedPlayRule` (Core). As mesmas fontes dão o T da continuidade do projeto
+do Estúdio (`domain/creations/studio-work-continuity.ts`): salvar o projeto que já existia até
+T + 30 dias e abrir/baixar até T + 90 (rota do "Guardado na sua conta"; Pensa e a sala não passam
+por ela). Testes: `tests/unit/studio-work-continuity.test.ts`. `dormant` só nega quando
 `hostedPlayRuleMode(process.env)` é `enforced` (só a staging); nos outros ambientes a resposta é
 `observed` e o jogo segue aberto. Hub ou registro fora: `HOSTED_PLAY_UNAVAILABLE` (503), nunca "pode".
 MP-27: a mesma leitura do autor responde `POST /members/internal/multiplayer/publication-author`

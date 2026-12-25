@@ -5,8 +5,10 @@ Serviço de salas das partidas (porta 3019). Visão geral e deploy no [README](R
 
 ## Armadilhas
 
-- **Os limites moram no banco, não no código.** Três salas por autor (`author_room_slots`, slots 1
-  a 3), uma sala por anfitrião (`host_room_leases`, chave primária do anfitrião) e quatro lugares
+- **Os limites moram no banco, não no código.** Três salas por autor TIPADO (`author_room_slots`,
+  chave `(author_audience, profile_id, slot)`, slots 1 a 3; MP-09 do Passo 2, migration 0030: o
+  adulto `adult` e o perfil infantil `kids` com o mesmo UUID são dois autores; o escopo da
+  transação leva `authorAudience`, use `roomAuthorScope(sala, anfitriões)`), uma sala por anfitrião (`host_room_leases`, chave primária do anfitrião) e quatro lugares
   por sala (índice único dos participantes ativos). Nunca contar e depois inserir.
 - **Ordem dos locks.** `withRoomTransaction` toma o lock consultivo do AUTOR e depois o de cada
   anfitrião do escopo, em ordem de id, e trava as linhas de sala em ordem de id (`lockRoom`). Nunca
@@ -353,7 +355,7 @@ Serviço de salas das partidas (porta 3019). Visão geral e deploy no [README](R
   recibo nem o manifesto selados a carregam. O serviço prova a cópia (`sourceHash`). Ver o recibo da
   6.4 (ponto em aberto).
 
-- **Retomada (6.5, MP-23; cauda no banco desde a MP-58, migration 0030).** A sala anota cada quadro
+- **Retomada (6.5, MP-23; cauda no banco desde a MP-58, migration 0031).** A sala anota cada quadro
   do kernel no diário (`RoomJournalWriter`): lotes cifrados (AES-256-GCM, anel de chaves próprio
   `MP_JOURNAL_KEYS`: a primeira cifra, as outras decifram; o `key_id` vai em cada lote e checkpoint;
   id fora do anel fecha com `recovery-key-unknown`). O LOTE mora no banco

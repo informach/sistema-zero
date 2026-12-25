@@ -225,6 +225,8 @@ export function creationsRoutes(deps: CreationsRoutesDeps) {
               query.studioReader
                 ? { reader: query.studioReader, accountId: resolveAccountId(headers) }
                 : undefined,
+              // MP-11 (Passo 2): a pessoa abrindo o próprio projeto do Estúdio (até T + 90 dias).
+              { accountId: resolveAccountId(headers), privileged: isPrivilegedActor(headers) },
             ),
             // O leitor selado de agora (o da sala online do Multiplayer) recebe a fonte sempre.
             { explicit: query.studioReader === STUDIO_SEALED_STORAGE_READER },

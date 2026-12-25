@@ -31,6 +31,51 @@ dbTest(
 )
 
 dbTest(
+  'MP-09: a cota é do autor tipado; o mesmo UUID adulto e infantil não dividem slots nem salas',
+  async () => {
+    const rig = await createMultiplayerRig()
+    try {
+      const subject = randomUUID()
+      for (const audience of ['adult', 'kids'] as const)
+        for (const slot of [1, 2, 3])
+          await rig.db.insertAuthorSlot({ profileId: subject, slot, audience })
+      expect(await rig.db.countAuthorSlots(subject)).toBe(6)
+      // Sala adulta e sala infantil no mesmo slot do mesmo UUID: autores diferentes.
+      const adult = roomFixture({
+        authorAccountId: subject,
+        authorProfileId: subject,
+        authorSlot: 1,
+        audience: 'adult',
+      })
+      const child = roomFixture({ authorProfileId: subject, authorSlot: 1 })
+      await rig.db.insertRoom(adult)
+      await rig.db.insertRoom(child)
+      expect(
+        await sqlRejection(
+          rig.db.insertRoom(roomFixture({ authorProfileId: subject, authorSlot: 1 })),
+        ),
+      ).toEqual({ code: '23505', constraint: 'rooms_active_author_slot_uq' })
+      // O slot de um tipo nunca prende a sala do outro.
+      expect(
+        await sqlRejection(
+          rig.db
+            .sql`update multiplayer.author_room_slots set room_id=${child.id},generation=1,lease_until=now()+interval '1 minute' where author_audience='adult' and profile_id=${subject} and slot=1`,
+        ),
+      ).toEqual({ code: '23503', constraint: 'author_room_slot_binding_fk' })
+      expect(
+        await sqlRejection(
+          rig.db
+            .sql`insert into multiplayer.author_room_slots(author_audience,profile_id,slot) values ('team',${subject},1)`,
+        ),
+      ).toEqual({ code: '23514', constraint: 'author_room_slot_audience_allowed' })
+    } finally {
+      await rig.dispose()
+    }
+  },
+  30_000,
+)
+
+dbTest(
   'salas ativas também têm a cota final no banco, sem depender do registro de slots',
   async () => {
     const rig = await createMultiplayerRig()
@@ -132,7 +177,7 @@ dbTest(
           sql`insert into multiplayer.host_room_leases(host_profile_id,room_id,generation,lease_until) values (${host},${b.id},1,now()+interval '1 minute')`,
         ),
       ).toEqual({ code: '23505', constraint: 'host_room_leases_pkey' })
-      await sql`insert into multiplayer.author_room_slots(profile_id,slot,room_id,generation,lease_until) values (${a.authorProfileId},1,${a.id},1,now()+interval '1 minute')`
+      await sql`insert into multiplayer.author_room_slots(author_audience,profile_id,slot,room_id,generation,lease_until) values ('kids',${a.authorProfileId},1,${a.id},1,now()+interval '1 minute')`
       await sql`update multiplayer.rooms set generation=2,status='recovering',process_id=${randomUUID()} where id=${a.id}`
       const leases = await sql<
         { generation: string }[]

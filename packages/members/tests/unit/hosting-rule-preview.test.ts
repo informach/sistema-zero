@@ -17,8 +17,11 @@ const childC = '22222222-2222-4222-8222-00000000000c'
 const adultCovered = '44444444-4444-4444-8444-000000000001'
 const adultAsleep = '44444444-4444-4444-8444-000000000002'
 
-function entitlement(userId: string, expiresAt: string | null) {
+function entitlement(userId: string, expiresAt: string | null, audience: 'kids' | 'adult') {
   const state = {
+    // MP-11 (Passo 2): só a matrícula do Estúdio Completo deste público entra no T.
+    accessType: 'course',
+    courseRef: audience === 'adult' ? 'adult-estudio-completo' : 'estudio-completo',
     // Id estável: a mesma entrada precisa dar o mesmo hash.
     id: `${userId}:${expiresAt ?? 'sem-fim'}`,
     version: 1,
@@ -82,9 +85,11 @@ async function preview() {
     entitlements: {
       async listByUserId(userId) {
         reads.push(userId)
-        if (userId === family) return [entitlement(family, null)]
-        if (userId === adultCovered) return [entitlement(adultCovered, '2027-01-01T00:00:00.000Z')]
-        if (userId === adultAsleep) return [entitlement(adultAsleep, '2026-01-01T00:00:00.000Z')]
+        if (userId === family) return [entitlement(family, null, 'kids')]
+        if (userId === adultCovered)
+          return [entitlement(adultCovered, '2027-01-01T00:00:00.000Z', 'adult')]
+        if (userId === adultAsleep)
+          return [entitlement(adultAsleep, '2026-01-01T00:00:00.000Z', 'adult')]
         return []
       },
     },

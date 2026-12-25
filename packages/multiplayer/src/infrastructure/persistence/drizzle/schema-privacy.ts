@@ -27,7 +27,7 @@ export const subjectPurges = multiplayer.table(
     subjectId: uuid('subject_id').primaryKey(),
     scope: text('scope', { enum: ['account', 'profile'] }).notNull(),
     source: text('source', {
-      enum: ['account_purge', 'adult_removal', 'learner_removal', 'restore'],
+      enum: ['account_purge', 'adult_removal', 'learner_removal', 'guest_removal', 'restore'],
     }).notNull(),
     fencedAt: instant('fenced_at').notNull(),
     firstSweptAt: instant('first_swept_at'),
@@ -39,7 +39,7 @@ export const subjectPurges = multiplayer.table(
     check('subject_purge_scope_allowed', sql`(${t.scope} in ('account','profile')) is true`),
     check(
       'subject_purge_source_allowed',
-      sql`(${t.source} in ('account_purge','adult_removal','learner_removal','restore')) is true`,
+      sql`(${t.source} in ('account_purge','adult_removal','learner_removal','guest_removal','restore')) is true`,
     ),
     check(
       'subject_purge_order',

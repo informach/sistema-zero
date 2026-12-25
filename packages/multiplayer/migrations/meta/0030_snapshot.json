@@ -1,5 +1,5 @@
 {
-  "id": "9b8554c7-5929-4af2-82e9-60be4623b0f5",
+  "id": "6279632e-c8df-450f-a3b7-51290f30a2f8",
   "prevId": "b98f31ee-877a-44ad-a8f4-d83cff01faae",
   "version": "7",
   "dialect": "postgresql",
@@ -324,6 +324,12 @@
       "name": "author_room_slots",
       "schema": "multiplayer",
       "columns": {
+        "author_audience": {
+          "name": "author_audience",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
         "profile_id": {
           "name": "profile_id",
           "type": "uuid",
@@ -381,11 +387,13 @@
           "tableTo": "rooms",
           "schemaTo": "multiplayer",
           "columnsFrom": [
+            "author_audience",
             "profile_id",
             "slot",
             "room_id"
           ],
           "columnsTo": [
+            "audience",
             "author_profile_id",
             "author_slot",
             "id"
@@ -411,9 +419,10 @@
         }
       },
       "compositePrimaryKeys": {
-        "author_room_slots_profile_id_slot_pk": {
-          "name": "author_room_slots_profile_id_slot_pk",
+        "author_room_slots_author_audience_profile_id_slot_pk": {
+          "name": "author_room_slots_author_audience_profile_id_slot_pk",
           "columns": [
+            "author_audience",
             "profile_id",
             "slot"
           ]
@@ -425,6 +434,10 @@
         "author_room_slot_range": {
           "name": "author_room_slot_range",
           "value": "(\"multiplayer\".\"author_room_slots\".\"slot\" between 1 and 3) is true"
+        },
+        "author_room_slot_audience_allowed": {
+          "name": "author_room_slot_audience_allowed",
+          "value": "(\"multiplayer\".\"author_room_slots\".\"author_audience\" in ('kids','adult')) is true"
         },
         "author_room_slot_generation_range": {
           "name": "author_room_slot_generation_range",
@@ -1724,12 +1737,6 @@
           "primaryKey": false,
           "notNull": true
         },
-        "inline_blob": {
-          "name": "inline_blob",
-          "type": "bytea",
-          "primaryKey": false,
-          "notNull": false
-        },
         "created_at": {
           "name": "created_at",
           "type": "timestamp with time zone",
@@ -1793,10 +1800,6 @@
       },
       "policies": {},
       "checkConstraints": {
-        "room_input_inline_size": {
-          "name": "room_input_inline_size",
-          "value": "(\"multiplayer\".\"room_input_batches\".\"inline_blob\" is null or octet_length(\"multiplayer\".\"room_input_batches\".\"inline_blob\") = \"multiplayer\".\"room_input_batches\".\"stored_bytes\") is true"
-        },
         "room_input_tick_range": {
           "name": "room_input_tick_range",
           "value": "(\"multiplayer\".\"room_input_batches\".\"generation\" between 1 and 4294967295 and \"multiplayer\".\"room_input_batches\".\"first_tick\" between 0 and 4294967295 and \"multiplayer\".\"room_input_batches\".\"last_tick\" between \"multiplayer\".\"room_input_batches\".\"first_tick\" and 4294967295) is true"
@@ -2607,6 +2610,12 @@
           "name": "rooms_active_author_slot_uq",
           "columns": [
             {
+              "expression": "audience",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
               "expression": "author_profile_id",
               "isExpression": false,
               "asc": true,
@@ -2789,6 +2798,7 @@
           "name": "rooms_author_slot_id_uq",
           "nullsNotDistinct": false,
           "columns": [
+            "audience",
             "author_profile_id",
             "author_slot",
             "id"
@@ -3640,7 +3650,7 @@
         },
         "subject_purge_source_allowed": {
           "name": "subject_purge_source_allowed",
-          "value": "(\"multiplayer\".\"subject_purges\".\"source\" in ('account_purge','adult_removal','learner_removal','restore')) is true"
+          "value": "(\"multiplayer\".\"subject_purges\".\"source\" in ('account_purge','adult_removal','learner_removal','guest_removal','restore')) is true"
         },
         "subject_purge_order": {
           "name": "subject_purge_order",

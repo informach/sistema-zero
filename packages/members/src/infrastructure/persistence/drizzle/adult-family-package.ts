@@ -1,3 +1,4 @@
+import type { RightsInterval } from '@sistemazero/core/multiplayer/hosted-play'
 import { sql } from 'drizzle-orm'
 import { TRIAL_POLICY, trialSourceId } from '../../../domain/access-rights/family-trial'
 import { PURCHASE_FULFILLMENT_POLICY } from '../../../domain/commerce/purchase-delivery'
@@ -98,4 +99,74 @@ async function familyPackageUntilOn(
     where b.base_source_id is null
   `)
   return row?.until ? Number(row.until) : null
+}
+
+/**
+ * MP-11 (Passo 2): os PERÍODOS do pacote base da Família (o mesmo que o adulto usa no editor:
+ * catálogo digital da família, compra conferida com período gravado ou a experiência gratuita
+ * gravada), vigentes e passados, para o T do jogo hospedado do adulto. A vaga adicional (extra)
+ * não entra: é de criança. Fonte revogada (estorno) vale até a revogação.
+ */
+export async function familyPackageIntervalsOn(
+  db: Pick<Database, 'execute'>,
+  familyIds: readonly string[],
+): Promise<readonly RightsInterval[]> {
+  if (!familyIds.length) return []
+  const rows = await db.execute<{
+    grant_id: string
+    version: number
+    starts_at: string
+    ends_at: string | null
+    revoked_until: string | null
+  }>(sql`
+    select g.id as grant_id, s.version,
+      to_char(g.starts_at at time zone 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS.MS"Z"') as starts_at,
+      to_char(g.ends_at at time zone 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS.MS"Z"') as ends_at,
+      case when g.status = 'revoked' or s.state = 'revoked'
+        then to_char(coalesce(g.revoked_at, s.updated_at) at time zone 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS.MS"Z"')
+      end as revoked_until
+    from members.access_grant_sources s
+    join members.access_grants g on g.source_kind=s.kind and g.source_id=s.id
+      and g.beneficiary_kind=s.beneficiary_kind and g.beneficiary_id=s.beneficiary_id
+      and g.source_version=s.version
+    where s.beneficiary_kind='family' and s.beneficiary_id in (${sql.join(
+      familyIds.map((id) => sql`${id}::uuid`),
+      sql`,`,
+    )})
+      and g.resource='{"kind":"digital_catalog","audience":"family"}'::jsonb
+      and g.actions @> '["read","start"]'::jsonb
+      and (
+        (s.kind='purchase' and g.policy_version=${PURCHASE_FULFILLMENT_POLICY}
+          and exists (select 1 from members.purchase_source_periods term
+            where term.source_kind=s.kind and term.source_id=s.id)
+          and not exists (select 1 from members.purchase_source_periods term
+            where term.source_kind=s.kind and term.source_id=s.id and term.base_source_id is not null))
+        or (s.kind='manual' and g.policy_version=${TRIAL_POLICY}
+          and (s.beneficiary_id, s.id) in (${sql.join(
+            familyIds.map((id) => sql`(${id}::uuid, ${trialSourceId(id)}::uuid)`),
+            sql`,`,
+          )})
+          and exists (select 1 from members.family_trials t
+            where t.family_id=s.beneficiary_id and t.started_at=g.starts_at and t.ends_at=g.ends_at))
+      )
+    order by g.starts_at, g.id
+    limit 500
+  `)
+  return [...rows].flatMap((row) => {
+    const start = Date.parse(row.starts_at)
+    const ends = [row.ends_at, row.revoked_until]
+      .filter((value): value is string => value !== null)
+      .map((value) => Date.parse(value))
+    const end = ends.length ? Math.min(...ends) : null
+    if (!Number.isFinite(start) || (end !== null && end <= start)) return []
+    return [
+      {
+        startsAt: new Date(start).toISOString(),
+        endsAt: end === null ? null : new Date(end).toISOString(),
+        sourceId: `family-package:${row.grant_id}`,
+        sourceVersion: Math.max(1, Number(row.version)),
+        benefits: { singlePlayer: true, multiplayer: false },
+      },
+    ]
+  })
 }

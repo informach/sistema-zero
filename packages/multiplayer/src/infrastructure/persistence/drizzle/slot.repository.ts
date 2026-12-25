@@ -12,6 +12,7 @@ export class SlotRepository {
       .from(authorRoomSlots)
       .where(
         and(
+          eq(authorRoomSlots.authorAudience, this.context.scope.authorAudience),
           eq(authorRoomSlots.profileId, this.context.scope.authorProfileId),
           isNull(authorRoomSlots.roomId),
         ),
@@ -36,6 +37,7 @@ export class SlotRepository {
       .set({ roomId: input.roomId, generation: input.generation, leaseUntil: input.leaseUntil })
       .where(
         and(
+          eq(authorRoomSlots.authorAudience, c.scope.authorAudience),
           eq(authorRoomSlots.profileId, c.scope.authorProfileId),
           eq(authorRoomSlots.slot, input.slot),
           isNull(authorRoomSlots.roomId),
@@ -63,6 +65,7 @@ export class SlotRepository {
       .set({ roomId: null, leaseUntil: null })
       .where(
         and(
+          eq(authorRoomSlots.authorAudience, c.scope.authorAudience),
           eq(authorRoomSlots.profileId, c.scope.authorProfileId),
           eq(authorRoomSlots.roomId, roomId),
           eq(authorRoomSlots.generation, generation),

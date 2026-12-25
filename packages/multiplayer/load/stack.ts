@@ -344,8 +344,9 @@ export class LoadStack {
       select
         (select count(*)::int from (select room_id from multiplayer.author_room_slots
           where room_id is not null group by room_id having count(*) > 1) d) as double_slots,
-        ((select count(*)::int from (select author_profile_id from multiplayer.rooms
-          where status <> 'closed' group by author_profile_id having count(*) > 3) a)
+        ((select count(*)::int from (select author_audience, profile_id
+          from multiplayer.author_room_slots where room_id is not null
+          group by author_audience, profile_id having count(*) > 3) a)
          + (select count(*)::int from (select room_id from multiplayer.room_participants
           where status <> 'left' group by room_id having count(*) > 4) p)) as quota`
     return { doubleSlots: row?.double_slots ?? 0, quota: row?.quota ?? 0 }
