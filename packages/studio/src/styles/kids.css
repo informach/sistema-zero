@@ -299,6 +299,163 @@
       0 var(--fx-relevo) 0 var(--fx-contorno) var(--sz-card-step);
   }
 
+  /* ── Pôr no Mural: a capa de um lado e as palavras do outro ── */
+  .sz-publicar,
+  .sz-publicar__parte,
+  .sz-publicar__capa,
+  .sz-publicar__origem {
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--fx-vao) * 0.6);
+    min-width: 0;
+  }
+  .sz-publicar {
+    gap: calc(var(--fx-vao) * 0.8);
+    font-size: var(--fx-texto);
+  }
+  .sz-publicar__parte > div > .kz-botao {
+    justify-self: start;
+  }
+  .sz-publicar__origem {
+    gap: 0.35em;
+    font-weight: 800;
+  }
+  .sz-publicar__dois,
+  .sz-publicar__sobre {
+    display: grid;
+    gap: calc(var(--fx-vao) * 0.8);
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  .sz-publicar__capa > img,
+  .sz-publicar__sem-capa {
+    width: 100%;
+    margin: 0;
+    aspect-ratio: 16 / 10;
+    border-radius: var(--fx-raio);
+    background: var(--sz-ground);
+    object-fit: cover;
+  }
+  .sz-publicar__sem-capa {
+    display: grid;
+    place-items: center;
+    padding: 1rem;
+    color: var(--sz-ink-muted);
+    text-align: center;
+  }
+  .sz-publicar__foto {
+    width: min(18rem, 100%);
+    aspect-ratio: 16 / 10;
+    border-radius: var(--fx-raio);
+    object-fit: cover;
+  }
+  @media (width >= 48rem) {
+    .sz-publicar__dois {
+      grid-template-columns: minmax(0, 3fr) minmax(0, 4fr);
+    }
+    .sz-publicar__dois[data-sz-share-construtor] {
+      grid-template-columns: minmax(0, 4fr) minmax(0, 3fr);
+    }
+    .sz-publicar__sobre {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .sz-publicar__sobre > legend {
+      margin-bottom: calc(var(--fx-vao) * 0.4);
+    }
+  }
+
+  /* ── Materiais do jogo ── */
+  [data-sz-kids] .sz-materiais__conta.sz-materiais__conta {
+    color: var(--sz-ink-muted);
+    font-weight: 800;
+    font-size: var(--fx-apoio);
+  }
+  .sz-materiais__parte {
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--fx-vao) * 0.5);
+  }
+  .sz-materiais__grade {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
+    gap: calc(var(--fx-vao) * 0.6);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .sz-material {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6em;
+    min-width: 0;
+    padding: 0.6em;
+    border-radius: var(--fx-raio);
+    background: var(--sz-ground);
+    font-weight: 800;
+    font-size: var(--fx-apoio);
+  }
+  .sz-material > img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    border-radius: calc(var(--fx-raio) * 0.7);
+    background: var(--sz-card);
+    object-fit: contain;
+  }
+  .sz-material__miolo {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5em;
+    min-width: 0;
+  }
+  [data-sz-kids] .sz-material__acoes.sz-material__acoes {
+    gap: 0.6em 0.4em;
+  }
+  /* O que tem palavra ocupa a linha; os que são só desenho ficam juntos embaixo. */
+  .sz-material__acoes > .kz-painel-botao {
+    flex: 1 1 100%;
+    order: -1;
+    height: auto;
+    min-height: 2.75rem;
+    padding-block: 0.4em;
+    font-size: 0.875rem;
+    text-align: start;
+  }
+  .sz-material__acoes > :has(> .kz-selo) {
+    order: -2;
+  }
+  .sz-material .kz-campo__caixa {
+    min-height: 2.75rem;
+    padding-inline: 0.7em;
+    font-weight: 900;
+  }
+  .sz-material [data-papel="tirar"] {
+    color: var(--kz-vermelho);
+  }
+  .sz-material--linha {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  [data-sz-kids] .sz-material-pronto.sz-material-pronto {
+    min-height: 2.75rem;
+    border: 0;
+    border-radius: var(--fx-raio);
+    background: var(--sz-ground);
+    color: var(--sz-ink);
+    font-weight: 800;
+  }
+  [data-sz-kids] .sz-material-pronto.sz-material-pronto > span {
+    color: inherit;
+    font-size: 0.8125rem;
+  }
+  .sz-material-pronto:focus-visible {
+    outline: 3px solid var(--sz-ink);
+    outline-offset: 2px;
+  }
+
   /* ── "O que o texto quer dizer", embaixo do código (Inventor) ── */
   .sz-vocabulario {
     flex: none;

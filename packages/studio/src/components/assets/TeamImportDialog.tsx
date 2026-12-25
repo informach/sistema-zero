@@ -79,11 +79,7 @@ export function TeamImportDialog({ onClose, onImported }: TeamImportDialogProps)
       onClose={onClose}
       title={t('teamImport.title')}
       className="w-[680px] max-w-[92vw]"
-      footer={
-        <Button variant="ghost" size="sm" className="min-h-11" onClick={onClose}>
-          {t('teamImport.close')}
-        </Button>
-      }
+      closeLabel={t('teamImport.close')}
     >
       <div className="flex flex-col gap-3">
         <div className="flex flex-col gap-1">

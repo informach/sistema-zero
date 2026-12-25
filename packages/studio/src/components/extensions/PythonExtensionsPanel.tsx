@@ -1,5 +1,5 @@
 import { useLayoutEffect, useRef, useState } from 'react'
-import { Badge, Button, Modal } from '#ui'
+import { Badge, Button, ConfirmDialog, Modal } from '#ui'
 import { isPythonProject, type PythonProjectDocument } from '../../core/editableProject'
 import { PYTHON_EXTENSIONS } from '../../python/extensions/catalog'
 import {
@@ -193,11 +193,8 @@ export function PythonExtensionsPanel({ open, onClose }: ExtensionsPanelProps) {
         open={open}
         onClose={() => !pending && onClose()}
         title="Extensões Python"
-        footer={
-          <Button variant="ghost" size="sm" disabled={pending} onClick={onClose}>
-            Fechar
-          </Button>
-        }
+        closeLabel="Fechar"
+        kids={{ presa: Boolean(pending) }}
       >
         <p className="mb-4 text-sm text-sz-fg-soft">
           Os recursos de Programação já fazem parte do Python. Escolha uma extensão para acrescentar
@@ -255,25 +252,17 @@ export function PythonExtensionsPanel({ open, onClose }: ExtensionsPanelProps) {
           </p>
         )}
       </Modal>
-      <Modal
+      <ConfirmDialog
         open={open && !!removal}
-        onClose={() => !pending && setRemoval(null)}
         title="Remover extensão?"
-        footer={
-          <>
-            <Button variant="ghost" size="sm" disabled={pending} onClick={() => setRemoval(null)}>
-              Cancelar
-            </Button>
-            <Button
-              variant="danger"
-              size="sm"
-              disabled={pending}
-              onClick={() => removal && void change(removal.project, removal.extension, 'remove')}
-            >
-              Remover
-            </Button>
-          </>
-        }
+        confirmLabel="Remover"
+        cancelLabel="Cancelar"
+        onConfirm={() => {
+          if (removal) void change(removal.project, removal.extension, 'remove')
+        }}
+        onCancel={() => setRemoval(null)}
+        busy={Boolean(pending)}
+        danger
       >
         <p>
           Seu código continua salvo. Para executar os comandos desta extensão, você precisará
@@ -285,7 +274,7 @@ export function PythonExtensionsPanel({ open, onClose }: ExtensionsPanelProps) {
             {error}
           </p>
         )}
-      </Modal>
+      </ConfirmDialog>
     </>
   )
 }

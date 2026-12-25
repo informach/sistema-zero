@@ -1,4 +1,4 @@
-import { Botao, type PapelDoBotao, usePecasDoKids } from '@sistemazero/ui/kids'
+import { Botao, type Icone, type PapelDoBotao, usePecasDoKids } from '@sistemazero/ui/kids'
 import type { ButtonHTMLAttributes, JSX, ReactNode } from 'react'
 import { cn } from './cn'
 
@@ -7,6 +7,10 @@ type Variant = 'primary' | 'ghost' | 'danger' | 'subtle'
 export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: Variant
   size?: 'sm' | 'md'
+  /** O desenho antes da palavra, só no Kids. */
+  icone?: Icone
+  /** Só no Kids: o papel, quando não é o da variante (o azul de "Trazer do Pinta"). */
+  papel?: PapelDoBotao
   children: ReactNode
 }
 
@@ -27,6 +31,10 @@ const PAPEL: Record<Variant, PapelDoBotao> = {
   subtle: 'outro',
 }
 
+/** O texto dos outros apps começa com um emoji; no Kids quem ilustra é o desenho. */
+const EMOJI_NA_FRENTE = /^[^\p{L}\p{N}]+/u
+export const semEmoji = (texto: string): string => texto.replace(EMOJI_NA_FRENTE, '')
+
 const sizeClasses = {
   sm: 'h-8 px-3.5 py-1.5 text-sm gap-1.5',
   md: 'h-10 px-4 py-2 text-base gap-2',
@@ -35,14 +43,16 @@ const sizeClasses = {
 export function Button({
   variant = 'subtle',
   size = 'md',
+  icone,
+  papel,
   className,
   children,
   ...rest
 }: ButtonProps): JSX.Element {
   if (usePecasDoKids())
     return (
-      <Botao papel={PAPEL[variant]} icone={null} {...rest}>
-        {children}
+      <Botao papel={papel ?? PAPEL[variant]} icone={icone ?? null} {...rest}>
+        {icone && typeof children === 'string' ? semEmoji(children) : children}
       </Botao>
     )
   return (

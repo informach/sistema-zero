@@ -136,11 +136,7 @@ export function PintaImportDialog({
       onClose={close}
       title={t(cenario ? 'pintaImport.titleCenario' : 'pintaImport.title')}
       className="w-[680px] max-w-[92vw]"
-      footer={
-        <Button variant="ghost" size="sm" onClick={close}>
-          {t('pintaImport.close')}
-        </Button>
-      }
+      closeLabel={t('pintaImport.close')}
     >
       <div className="flex flex-col gap-3">
         <p className="text-sm text-sz-fg-soft">

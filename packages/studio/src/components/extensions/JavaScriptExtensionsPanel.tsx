@@ -13,7 +13,7 @@ import {
 } from '#extensions'
 import { generateProjectFiles } from '#generators'
 import { OFFICIAL_CATALOG } from '#official-extensions'
-import { Badge, Button, Modal } from '#ui'
+import { Badge, Button, ConfirmDialog, Modal } from '#ui'
 import { javaScriptProject } from '../../core/editableProject'
 import {
   CORE_EXAMPLE_SUMMARIES,
@@ -342,11 +342,7 @@ export function JavaScriptExtensionsPanel({ open, onClose }: ExtensionsPanelProp
         onClose={onClose}
         title={t('panel.extensions')}
         className="w-[640px] max-w-[90vw]"
-        footer={
-          <Button variant="ghost" size="sm" onClick={onClose}>
-            Fechar
-          </Button>
-        }
+        closeLabel="Fechar"
       >
         <p className="mb-3 text-xs italic text-sz-fg-mute">{t('extensions.officialOnly')}</p>
         {exampleRefusal ? (
@@ -558,23 +554,17 @@ export function JavaScriptExtensionsPanel({ open, onClose }: ExtensionsPanelProp
         )}
       </Modal>
 
-      <Modal
+      <ConfirmDialog
         open={pendingRemoval !== null}
-        onClose={() => setPendingRemoval(null)}
         title={t('extensions.confirmRemove')}
-        footer={
-          <>
-            <Button variant="ghost" size="sm" onClick={() => setPendingRemoval(null)}>
-              {t('extensions.cancel')}
-            </Button>
-            <Button variant="danger" size="sm" onClick={confirmRemove}>
-              {t('extensions.remove')}
-            </Button>
-          </>
-        }
+        confirmLabel={t('extensions.remove')}
+        cancelLabel={t('extensions.cancel')}
+        onConfirm={confirmRemove}
+        onCancel={() => setPendingRemoval(null)}
+        danger
       >
         {pendingRemoval && t('extensions.removeWarning', { count: pendingRemoval.count })}
-      </Modal>
+      </ConfirmDialog>
     </>
   )
 }

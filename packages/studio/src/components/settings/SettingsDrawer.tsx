@@ -1,7 +1,7 @@
 import type { JSX } from 'react'
 import { useEffect } from 'react'
 import { MAX_BLOCK_LEVEL } from '#core'
-import { Button, Modal } from '#ui'
+import { Modal } from '#ui'
 import { isPythonProject } from '../../core/editableProject'
 import { resolvePythonLearningLevel } from '../../python/learning'
 import { useProjectStore } from '../../state/projectStore'
@@ -44,11 +44,7 @@ export function SettingsDrawer({
       onClose={onClose}
       title="Configurações"
       className="w-[560px] max-w-[90vw]"
-      footer={
-        <Button variant="ghost" size="sm" onClick={onClose}>
-          Fechar
-        </Button>
-      }
+      closeLabel="Fechar"
     >
       {initialSection === 'ai' && !tutor.config && (
         <p role="status" className="mb-3 text-sm text-sz-fg-soft">

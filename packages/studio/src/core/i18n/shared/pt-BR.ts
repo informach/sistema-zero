@@ -416,6 +416,28 @@ export const ptBR: Record<string, string> = {
   'share.ai.button': 'Gerar resumo com o Zappy',
   'share.error': 'Não foi possível publicar: {reason}',
   'share.cancel': 'Cancelar',
+  // O vocabulário do Mural no Kids: "Pôr no Mural", como nas outras telas dele.
+  'share.kids.title': 'Pôr no Mural dos Criadores',
+  'share.kids.title.wall': 'Pôr no {wall}',
+  'share.kids.intro':
+    'O seu projeto aparece no Mural para a comunidade ver e ganha um link para mostrar para a família e os amigos jogarem.',
+  'share.kids.publish': 'Pôr no Mural',
+  'share.kids.cancel': 'Agora não',
+  'share.kids.keeps':
+    'Depois, você pode atualizar o jogo no Mural quando quiser: é só compartilhar de novo. O link e os comentários continuam os mesmos.',
+  'share.kids.done.title': 'Seu jogo está no Mural!',
+  'share.kids.done.title.wall': 'Seu jogo está no {wall}!',
+  'share.kids.done.body': 'Mostre para a família e os amigos: o link abre o jogo direto.',
+  'share.kids.updated.title': 'Seu jogo foi atualizado!',
+  'share.kids.moved.title': 'Seu jogo mudou de mural!',
+  'share.kids.review.title': 'Seu jogo foi para a equipe!',
+  'share.kids.review.body':
+    'Ela olha cada jogo antes de ele aparecer no Mural. Não precisa mandar de novo.',
+  'share.kids.family.title': 'O pedido foi para a sua família!',
+  'share.kids.family.body':
+    'Quando ela aprovar, volte aqui e compartilhe a mesma versão, com o mesmo texto e a mesma capa.',
+  'share.kids.back': 'Voltar para o jogo',
+  'share.kids.copyLink': 'Copiar o link de jogar',
   'share.back': 'Voltar',
   'share.next': 'Avançar',
   'share.publish': 'Publicar',
@@ -444,7 +466,7 @@ export const ptBR: Record<string, string> = {
   'share.origin.licensed': 'de outra pessoa, com a licença contada ({count})',
   'share.origin.upload': 'arquivos que enviei ({count})',
   'share.origin.recorded': 'sons que gravei ({count})',
-  'share.origin.note': 'Aparece no post, embaixo da descrição.',
+  'share.origin.note': 'Aparece no Mural, embaixo do resumo.',
   'share.retry': 'Tentar de novo',
   'share.updateAction': 'Atualizar no Mural',
   'share.update.title': 'Atualizar no Mural dos Criadores',

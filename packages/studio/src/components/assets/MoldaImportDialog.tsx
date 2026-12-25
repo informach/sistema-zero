@@ -103,11 +103,7 @@ export function MoldaImportDialog({ onClose, onImported }: MoldaImportDialogProp
       onClose={onClose}
       title={t('moldaImport.title')}
       className="w-[680px] max-w-[92vw]"
-      footer={
-        <Button variant="ghost" size="sm" onClick={onClose}>
-          {t('moldaImport.close')}
-        </Button>
-      }
+      closeLabel={t('moldaImport.close')}
     >
       <div className="flex flex-col gap-3">
         {erroDeAcesso && (

@@ -1011,11 +1011,8 @@ export function AssetsPanel({
       title={t('assets.title')}
       // O `!` vence o `max-w-[640px]` da base do Modal (o `cn` só junta as classes).
       className={trazerPagina ? 'w-[1180px] max-w-[96vw]!' : 'w-[680px] max-w-[92vw]'}
-      footer={
-        <Button variant="ghost" size="sm" onClick={onClose}>
-          Fechar
-        </Button>
-      }
+      closeLabel="Fechar"
+      kids={{ largura: trazerPagina ? 'inteira' : 'larga' }}
     >
       {!hasProject ? (
         <p className="text-sm text-sz-fg-soft">Abra um projeto para gerenciar os materiais.</p>
@@ -1099,7 +1096,7 @@ export function AssetsPanel({
                   baseId={tabsBaseId}
                 />
                 {/* A cota é do PROJETO inteiro, não de um tipo: fica fora das abas. */}
-                <span className="text-xs text-sz-fg-soft">
+                <span className="sz-materiais__conta text-xs text-sz-fg-soft">
                   {assets.length}/{PROJECT_ASSET_LIMITS.maxAssetsCount} arquivos · {budgetPct}% do
                   espaço
                 </span>

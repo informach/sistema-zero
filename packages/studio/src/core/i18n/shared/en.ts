@@ -377,6 +377,27 @@ export const en: Record<string, string> = {
   'share.ai.button': 'Generate summary with Zappy',
   'share.error': 'Could not publish: {reason}',
   'share.cancel': 'Cancel',
+  'share.kids.title': 'Put on the Creators Wall',
+  'share.kids.title.wall': 'Put on {wall}',
+  'share.kids.intro':
+    'Your project shows up on the Wall for the community and gets a link so family and friends can play.',
+  'share.kids.publish': 'Put on the Wall',
+  'share.kids.cancel': 'Not now',
+  'share.kids.keeps':
+    'Later you can update the game on the Wall whenever you want: just share it again. The link and the comments stay the same.',
+  'share.kids.done.title': 'Your game is on the Wall!',
+  'share.kids.done.title.wall': 'Your game is on {wall}!',
+  'share.kids.done.body': 'Show your family and friends: the link opens the game right away.',
+  'share.kids.updated.title': 'Your game was updated!',
+  'share.kids.moved.title': 'Your game moved to another wall!',
+  'share.kids.review.title': 'Your game went to the team!',
+  'share.kids.review.body':
+    'They look at every game before it shows up on the Wall. No need to send it again.',
+  'share.kids.family.title': 'The request went to your family!',
+  'share.kids.family.body':
+    'Once they approve it, come back and share the same version, with the same text and cover.',
+  'share.kids.back': 'Back to the game',
+  'share.kids.copyLink': 'Copy the play link',
   'share.back': 'Back',
   'share.next': 'Next',
   'share.publish': 'Publish',
