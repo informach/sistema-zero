@@ -146,11 +146,8 @@ describe('MainContainer: regime de altura + borda a borda dos apps embarcados', 
   })
 
   it('página comum é em FAIXAS: largura toda e ZERO padding lateral', () => {
-    // O `max-w-5xl` que travava aqui não sumiu, desceu um nível: quem centraliza
-    // na largura de leitura agora é a `KidsBand` de cada seção (mesmo
-    // `mx-auto w-full max-w-5xl px-4 md:px-8`). O <main> precisa ser mais LARGO que
-    // o texto para a cor da faixa sangrar até a borda — é a mudança estrutural do
-    // redesenho de 09/2026, e é a única razão pela qual a régua saiu daqui.
+    // Quem centraliza e dá a margem (`--fx-margem`) é a `KidsBand` de cada seção: o <main>
+    // precisa ser mais largo que o texto para a cor ir até a borda.
     const main = mainFor('/perfil')
     expect(main.className).toContain('w-full')
     expect(main.className).not.toContain('max-w-5xl')
@@ -175,9 +172,9 @@ describe('MainContainer: regime de altura + borda a borda dos apps embarcados', 
     expect(main.className).not.toContain('max-w-5xl')
   })
 
-  it('a sala da oficina ao vivo conserva o padding original', () => {
+  it('a sala da oficina ao vivo não põe margem dos lados: quem põe é a tela da sala', () => {
     const main = mainFor('/oficinas/aulas/oficina-1')
-    expect(main.classList.contains('md:px-8')).toBe(true)
+    expect(main.className).not.toContain('px-')
     expect(main.className).not.toContain('--kids-lesson-gutter')
   })
 

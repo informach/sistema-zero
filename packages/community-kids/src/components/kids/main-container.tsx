@@ -20,11 +20,8 @@ import { useFocusMode } from './focus-mode'
  *    quem centraliza e espaça agora é a `KidsBand` de cada seção. É o regime PADRÃO
  *    da área da criança desde o redesenho.
  *
- * ⚠️ O `max-w-5xl` que vivia aqui não sumiu: ele desceu para dentro da faixa
- * (`KidsBand`), que é o mesmo `mx-auto w-full max-w-5xl px-4 md:px-8`. A largura de
- * LEITURA é idêntica à de antes; o que mudou é que a COR passa a sangrar até a borda,
- * e para isso o fundo precisa ser mais largo que o texto. Uma página que ainda não
- * foi convertida fica com o conteúdo colado na borda até ganhar as suas faixas.
+ * ⚠️ Quem limita a largura e dá a margem (`--fx-margem`, a da faixa) é a `KidsBand`: a cor
+ * vai até a borda e o texto não. Uma página sem `KidsBand` fica com o conteúdo colado na borda.
  */
 export function MainContainer({ children }: { children: ReactNode }) {
   const pathname = usePathname() ?? ''
@@ -94,10 +91,11 @@ export function MainContainer({ children }: { children: ReactNode }) {
         // `kids-aula`: gancho da PELE da aula (fundo azul-claro + cartas brancas
         // por cima). A aula é do member-shell, compartilhada com a comunidade
         // adulta, então tudo o que é kids ali entra por CSS a partir daqui.
-        className={`kids-aula w-full flex-1 px-4 pt-6 pb-40 md:pt-8 md:pb-32 ${
+        // A sala põe a margem da faixa por dentro (`LiveRoomClient`), onde a faixa já é conhecida.
+        className={`kids-aula w-full flex-1 pt-6 pb-40 md:pt-8 md:pb-32 ${
           onLesson
-            ? 'md:px-(--kids-lesson-gutter) md:[--kids-lesson-gutter:2.5rem] lg:[--kids-lesson-gutter:2.75rem]'
-            : 'md:px-8'
+            ? 'px-4 md:px-(--kids-lesson-gutter) md:[--kids-lesson-gutter:2.5rem] lg:[--kids-lesson-gutter:2.75rem]'
+            : ''
         }`}
         // `data-sz-pagina`: tela da plataforma (não um editor), onde vale a pele da faixa.
         data-sz-pagina=""

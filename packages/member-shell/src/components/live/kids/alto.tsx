@@ -55,7 +55,7 @@ function BarraDaSala({ room, stale, outline, currentSection }: PropsDoAlto) {
   return (
     <Barra
       rotulo="A sala"
-      className="-mx-4 -mt-6 flex-wrap md:-mx-8 md:-mt-8 max-md:[--fx-titulo:1.375rem]"
+      className="-mx-(--fx-margem) -mt-6 flex-wrap md:-mt-8 max-md:[--fx-titulo:1.375rem]"
     >
       {/* Navegação COMPLETA de propósito: a câmera só é liberada pela política da rota da sala, e o
           cabeçalho vale para o documento carregado. */}

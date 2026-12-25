@@ -100,7 +100,7 @@ const TELAS: Record<string, () => ReactNode> = {
     </KidsBand>
   ),
   sala: () => (
-    <div className="kids-aula px-4 pt-6 pb-40 md:px-8 md:pt-8 md:pb-32">
+    <div className="kids-aula pt-6 pb-40 md:pt-8 md:pb-32">
       <LiveRoomClient
         sessionId="missao"
         initialRoom={sala(cenaDaSala)}
