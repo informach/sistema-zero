@@ -195,7 +195,8 @@ try {
   assert.equal(await page.getByRole('button', { name: 'Guardar', exact: true }).count(), 0)
   await page.screenshot({ path: join(artifacts, 'conflito-320.png'), fullPage: true })
   await page.getByRole('button', { name: 'Tentar de novo', exact: true }).click()
-  await page.getByLabel('Meu apelido', { exact: true }).waitFor()
+  // O campo de antes ainda está na tela por um instante: o Guardar só volta com o nome relido.
+  await page.getByRole('button', { name: 'Guardar', exact: true, disabled: false }).waitFor()
   assert.equal(await page.getByLabel('Meu apelido', { exact: true }).inputValue(), 'Estrela Azul')
   await page.getByLabel('Telefone, se quiser', { exact: true }).fill('11999990000')
   await page.getByRole('button', { name: 'Guardar', exact: true }).click()
