@@ -24,7 +24,8 @@ aba só dele no Chrome já logado (com porta de depuração) e pode parar e reco
 O roteiro `docs/aulas-interativas-tecnico/qa/publicar-bibliotecas-no-admin.js`
 roda dentro da página do Admin, com a sessão de quem está logado, e usa as mesmas rotas dos botões:
 
-1. importa todas as partes de todas as bibliotecas (a prévia vence quando a biblioteca muda);
+1. importa todas as partes de uma biblioteca (a prévia vence quando a biblioteca muda) e segue para a
+   próxima enquanto publica;
 2. para cada atividade, faz a prévia, registra a revisão e publica.
 
 Passos do agente:

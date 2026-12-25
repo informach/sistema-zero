@@ -91,12 +91,16 @@ const chamar = comRitmo(async (caminho, metodo, corpo) => {
         method: ${JSON.stringify(metodo)},
         headers: { 'content-type': 'application/json' },
         ${corpo === undefined ? '' : `body: ${JSON.stringify(JSON.stringify(corpo))},`}
-      }).then(async (r) => ({ status: r.status, valor: await r.json().catch(() => null) }))`,
+      }).then(
+        async (r) => ({ status: r.status, valor: await r.json().catch(() => null) }),
+        // Serviço reiniciando derruba a conexão: vale como indisponível e o mesmo pedido se repete.
+        () => ({ status: 503, valor: null }),
+      )`,
     )
     if (status < 400) return valor
     // O mesmo pedido, com o mesmo requestId: repetir não publica duas vezes.
-    if ([429, 502, 503, 504].includes(status) && tentativa < 9) {
-      await espera(2500 * tentativa)
+    if ([429, 502, 503, 504].includes(status) && tentativa < 20) {
+      await espera(Math.min(2500 * tentativa, 20_000))
       continue
     }
     const e = valor?.error ?? valor
