@@ -3766,3 +3766,51 @@
   padding-inline-start: 1.2em;
   text-align: start;
 }
+
+/* ── O editor original no Kids: a tela, a barra e os instrumentos são as peças da plataforma; aqui
+   fica só como a mesa dele se arruma em volta (as colunas, a folha e a faixa dos quadros). ── */
+[data-pinta-theme] .pin-original > .kz-ferramenta__mesa {
+  display: flex;
+  overflow: hidden;
+}
+[data-pinta-theme] .pin-original > .kz-ferramenta__mesa > :first-child {
+  min-width: 0;
+  flex: 1 1 0%;
+}
+[data-pinta-theme] .pin-original :is(.pin-work, .pin-stage) {
+  background: var(--sz-ground);
+}
+[data-pinta-theme] .pin-original .pin-col {
+  --kz-lado: var(--fx-ladrilho);
+  background: var(--sz-card);
+}
+[data-pinta-theme] .pin-original .pin-col--start .grid {
+  grid-template-columns: repeat(2, 5rem);
+  justify-items: stretch;
+  gap: calc(var(--fx-relevo) + 0.3rem) 0.6875rem;
+}
+[data-pinta-theme] .pin-original .pin-col--start .grid > :last-child:nth-child(odd) {
+  grid-column: auto;
+}
+[data-pinta-theme] .pin-original [role="toolbar"] > .kz-instrumento {
+  min-width: 5rem;
+}
+[data-pinta-theme] .pin-original__folha {
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+  flex: 1;
+  flex-direction: column;
+}
+[data-pinta-theme] .pin-original__linha {
+  padding: calc(var(--fx-vao) * 0.5) calc(var(--fx-vao) * 0.6) 0;
+}
+.kz-janela .pin-ver-o-desenho {
+  width: 100%;
+  height: min(60dvh, 36rem);
+}
+@container kz-ferramenta (width < 40rem) {
+  [data-pinta-theme] .pin-original > .kz-ferramenta__mesa {
+    flex-direction: column;
+  }
+}

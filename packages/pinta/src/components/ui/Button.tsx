@@ -1,4 +1,5 @@
 import { useCreatorPresentation } from '@sistemazero/ui/creator-presentation'
+import { Instrumento, usePecasDoKids } from '@sistemazero/ui/kids'
 /**
  * Botão base do Pinta: alvos ≥44px (público kids), variantes por token
  * `pin-*`. CTA primário usa a pill "3D" de sombra dura (.pin-btn-3d, espelho
@@ -6,6 +7,7 @@ import { useCreatorPresentation } from '@sistemazero/ui/creator-presentation'
  */
 import { clsx } from 'clsx'
 import type { ButtonHTMLAttributes, JSX, Ref } from 'react'
+import { corDoDesenho } from './corDoDesenho'
 import { type LucideIcon, Plus } from './icons'
 
 export type ButtonVariant =
@@ -183,6 +185,19 @@ export function ToolButton({
   tone?: IconButtonTone
 }): JSX.Element {
   const presentation = useCreatorPresentation()
+  const kids = usePecasDoKids()
+  if (instrument && kids)
+    return (
+      <Instrumento
+        {...props}
+        nome={label}
+        cor={corDoDesenho(Icon)}
+        desenho={<Icon />}
+        escolhido={active}
+        tecla={shortcut}
+        title={shortcut ? `${label} (${shortcut})` : undefined}
+      />
+    )
   const words = instrument && (presentation?.supports.words ?? false)
   const large = instrument && (presentation?.supports.largeControls ?? false)
   return (

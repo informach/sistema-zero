@@ -14,7 +14,10 @@ import type { ProntoDaFaixa } from './faisca/ProntoDaFaixa'
 
 const MudarONome = lazy(() => import('./MudarONome'))
 
-const NAO_GUARDOU = ['Ainda não guardei o seu desenho.', 'Ele continua aqui na tela.'] as const
+export const NAO_GUARDOU = [
+  'Ainda não guardei o seu desenho.',
+  'Ele continua aqui na tela.',
+] as const
 
 /**
  * A barra do alto do Pinta com um desenho aberto, da Faísca ao Visionário. Cada editor só diz os

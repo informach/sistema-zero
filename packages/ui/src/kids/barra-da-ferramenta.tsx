@@ -170,7 +170,8 @@ export function BarraDaFerramenta({
   /** O Ouvir da orientação, dentro da aula. */
   ouvir?: ReactNode
   ajuda?: AjudaDaFerramenta | null
-  desfazer: Volta
+  /** O cenário aberto em pedaços guarda cada gesto e não tem volta. */
+  desfazer?: Volta
   /** Na Faísca só há Desfazer. */
   refazer?: Volta
   /** Antes do último botão: "Usar no meu plano". */
@@ -335,7 +336,7 @@ export function BarraDaFerramenta({
             )}
           </>
         )}
-        {faixa === 'faisca' && !estreita ? (
+        {!desfazer ? null : faixa === 'faisca' && !estreita ? (
           <BotaoComFigura
             acao="desfazer"
             disabled={!desfazer.pode || parada}

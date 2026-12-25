@@ -6,6 +6,8 @@ import {
 import { useCreatorPresentation } from '@sistemazero/ui/creator-presentation'
 import { CreatorPresentationControls } from '@sistemazero/ui/creator-presentation-controls'
 import { EditorFrameBar, EditorFrameHeader } from '@sistemazero/ui/editor-frame'
+import { type AcaoDaBarra, TelaDaFerramenta, usePecasDoKids } from '@sistemazero/ui/kids'
+import { BarraOriginal, LinhaDoTrabalho, LugarDaLinha } from './BarraOriginal'
 import { CarinhasButton } from './Carinhas'
 import {
   FRAME_COPY,
@@ -321,6 +323,18 @@ function EditorFooter({
   )
 }
 
+/** No Kids, em cima da folha ficam as opções do desenho inteiro. */
+function Folha({ children }: { children: JSX.Element }): JSX.Element {
+  return usePecasDoKids() ? (
+    <div className="pin-original__folha">
+      <LugarDaLinha />
+      {children}
+    </div>
+  ) : (
+    children
+  )
+}
+
 function EditorBody({ asset }: { asset: PintaAsset }): JSX.Element {
   const wide = useMediaQuery('(min-width: 768px)')
   if (
@@ -337,7 +351,9 @@ function EditorBody({ asset }: { asset: PintaAsset }): JSX.Element {
         <div className="pin-work flex min-h-0 flex-1 flex-col">
           <div className="flex min-h-0 flex-1 items-stretch">
             <PixelLeftColumn />
-            <PixelCanvas />
+            <Folha>
+              <PixelCanvas />
+            </Folha>
             {/* A coluna existe também no CENÁRIO (que não tem prévia) porque é
                 onde moram camadas e cores; peças não têm camadas. */}
             {asset.kind === 'tileset' ? <TilesetRightColumn /> : <PixelRightColumn />}
@@ -373,7 +389,9 @@ function EditorBody({ asset }: { asset: PintaAsset }): JSX.Element {
           <VectorSelectionBar />
           <div className="flex min-h-0 flex-1 items-stretch">
             <VectorLeftColumn />
-            <VectorStage />
+            <Folha>
+              <VectorStage />
+            </Folha>
             <VectorRightColumn />
           </div>
           <EditorFooter asset={asset} />
@@ -403,12 +421,16 @@ function EditorTopbar({
   closing,
   editor,
   session,
+  linha,
 }: {
   onBack: () => void
   closing: boolean
   editor: WorkshopToolbarStore
   session: PintaSessionStore
+  linha: HTMLElement | null
 }): JSX.Element {
+  const kids = usePecasDoKids()
+  const band = useCreatorPresentation()?.band ?? 'realizador'
   const { adapter, gallery, lesson } = usePintaApp()
   const hostChrome = usePintaHostChrome()
   const frame = useEditorFrame()
@@ -662,6 +684,64 @@ function EditorTopbar({
           {resyncedNote}
           {commands}
         </EditorFrameBar>
+        {dialogs}
+      </>
+    )
+  }
+
+  if (kids) {
+    const acoes: AcaoDaBarra[] = []
+    if (canExport)
+      acoes.push({
+        id: 'baixar',
+        nome: COPY.editor.download,
+        icone: Download,
+        onClick: () => setExportOpen(true),
+      })
+    if (asset.kind === 'tilemap' && adapter.sendGameToStudio)
+      acoes.push({
+        id: 'jogar',
+        nome: COPY.tiles.playMap,
+        icone: Gamepad2,
+        parada: sending,
+        onClick: () => void handlePlayMap(),
+      })
+    if (sendsToStudio)
+      acoes.push({
+        id: 'estudio',
+        nome: sending ? COPY.sendToStudio.sending : COPY.editor.sendToStudio,
+        icone: Rocket,
+        parada: sending,
+        onClick: () => void handleSendToStudio(),
+      })
+    const doDesenho: AcaoDaBarra[] = [
+      {
+        id: 'atalhos',
+        nome: COPY.shortcuts.button,
+        icone: Keyboard,
+        onClick: () => setShortcutsOpen(true),
+      },
+    ]
+    if (resizeTarget)
+      doDesenho.unshift({
+        id: 'tamanho',
+        nome: COPY.editor.resize.button(resizeTarget.width, resizeTarget.height),
+        icone: Scaling,
+        onClick: () => setResizeOpen(true),
+      })
+    return (
+      <>
+        <BarraOriginal
+          faixa={band}
+          estado={editorState}
+          onBack={lesson ? null : onBack}
+          closing={closing}
+          comNome={canRename}
+          acoes={acoes}
+          doDesenho={doDesenho}
+          linha={linha}
+          avisoDoEstudio={resynced ? COPY.sendToStudio.resynced : null}
+        />
         {dialogs}
       </>
     )
@@ -925,6 +1005,8 @@ export function EditorScreen({
   })
   useLayoutEffect(() => (stores && 'listen' in stores ? stores.listen?.() : undefined), [stores])
   const [closing, setClosing] = useState(false)
+  const kids = usePecasDoKids()
+  const [linha, setLinha] = useState<HTMLElement | null>(null)
 
   // Asset sumiu (apagado em outra aba / id inválido)? Volta pra galeria.
   useEffect(() => {
@@ -1108,6 +1190,30 @@ export function EditorScreen({
         }
       />
     ) : null
+  const barraOriginal = (
+    <EditorTopbar
+      editor={stores.editor}
+      session={stores.session}
+      closing={closing}
+      onBack={back}
+      linha={linha}
+    />
+  )
+  const corpoOriginal = stores.projected ? (
+    <ProjectedMapWorkspace
+      editor={stores.editor}
+      catalog={catalog}
+      readOnly={(persistence.nativeWriterVersion ?? 0) < 9}
+    />
+  ) : region ? (
+    region.editor.getState().asset.kind === 'map-set' ? (
+      <RegionalSetEditor workspace={region} />
+    ) : (
+      <TilemapEditor regional={region} />
+    )
+  ) : (
+    <EditorBodyBound />
+  )
   const screen = (
     <>
       <AssetOpenMarker editor={stores.editor} />
@@ -1116,42 +1222,38 @@ export function EditorScreen({
       ) : editorContext && adapter.onChange ? (
         <AssetChangeReporter onChange={adapter.onChange} />
       ) : null}
-      <div className="flex min-h-0 flex-1 flex-col">
-        {faiscaVector ? (
-          <VectorEditorScope>
-            <FaiscaVectorEditor
+      {faiscaVector || faixaNoPixel || !kids || frame ? (
+        <div className="flex min-h-0 flex-1 flex-col">
+          {faiscaVector ? (
+            <VectorEditorScope>
+              <FaiscaVectorEditor
+                onBack={lesson ? null : back}
+                closing={closing}
+                band={faixaDoEditor ?? 'faisca'}
+              />
+            </VectorEditorScope>
+          ) : faixaNoPixel ? (
+            <FaiscaPixelEditor
               onBack={lesson ? null : back}
               closing={closing}
-              band={faixaDoEditor ?? 'faisca'}
+              band={faixaNoPixel}
             />
-          </VectorEditorScope>
-        ) : faixaNoPixel ? (
-          <FaiscaPixelEditor onBack={lesson ? null : back} closing={closing} band={faixaNoPixel} />
-        ) : (
-          <EditorTopbar
-            editor={stores.editor}
-            session={stores.session}
-            closing={closing}
-            onBack={back}
-          />
-        )}
-        {faiscaVector || faixaNoPixel ? null : stores.projected ? (
-          <ProjectedMapWorkspace
-            editor={stores.editor}
-            catalog={catalog}
-            readOnly={(persistence.nativeWriterVersion ?? 0) < 9}
-          />
-        ) : region ? (
-          region.editor.getState().asset.kind === 'map-set' ? (
-            <RegionalSetEditor workspace={region} />
           ) : (
-            <TilemapEditor regional={region} />
-          )
-        ) : (
-          <EditorBodyBound />
-        )}
-        {framedFooter}
-      </div>
+            <>
+              {barraOriginal}
+              {corpoOriginal}
+            </>
+          )}
+          {framedFooter}
+        </div>
+      ) : (
+        // O editor original no Kids: a moldura e a barra das outras telas em volta dos painéis dele.
+        <LinhaDoTrabalho.Provider value={setLinha}>
+          <TelaDaFerramenta nome={faixaAsset.name} className="pin-original" barra={barraOriginal}>
+            {corpoOriginal}
+          </TelaDaFerramenta>
+        </LinhaDoTrabalho.Provider>
+      )}
       {emDois ? (
         <Suspense fallback={null}>
           <DoisDesenhos

@@ -1,0 +1,45 @@
+import type { CorDeFuncao } from '@sistemazero/ui/kids'
+import {
+  BoxSelect,
+  Brush,
+  Circle,
+  Eraser,
+  Hexagon,
+  type LucideIcon,
+  MapPin,
+  MousePointer2,
+  PaintBucket,
+  Pencil,
+  PenLine,
+  PenTool,
+  Pipette,
+  Replace,
+  Shapes,
+  Slash,
+  Square,
+  SquareDashed,
+  Star,
+} from './icons'
+
+/** A cor de cada instrumento do editor original: a mesma que ele tem nas telas das faixas. */
+const COR = new Map<LucideIcon, CorDeFuncao>([
+  [MousePointer2, 'azul'],
+  [SquareDashed, 'azul'],
+  [PenTool, 'azul'],
+  [Pencil, 'laranja'],
+  [Brush, 'laranja'],
+  [PenLine, 'laranja'],
+  [Slash, 'teal'],
+  [Replace, 'teal'],
+  [Square, 'roxo'],
+  [BoxSelect, 'roxo'],
+  [Circle, 'roxo'],
+  [Hexagon, 'roxo'],
+  [Star, 'roxo'],
+  [Shapes, 'roxo'],
+  [PaintBucket, 'verde'],
+  [MapPin, 'verde'],
+  [Eraser, 'vermelho'],
+  [Pipette, 'rosa'],
+])
+export const corDoDesenho = (icone: LucideIcon): CorDeFuncao => COR.get(icone) ?? 'cinza'
