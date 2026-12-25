@@ -2610,6 +2610,7 @@
     box-shadow: none;
   }
   .kz-abas-da-tela > .kz-abas button {
+    min-width: max-content;
     min-height: var(--fx-ouvir);
     box-shadow: none;
   }
