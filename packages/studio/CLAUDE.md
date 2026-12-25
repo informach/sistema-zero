@@ -89,6 +89,44 @@ Recibo: `docs/qa/multiplayer/MP-51-REFERENCIAS-20261224.md`; guia da equipe:
   dinâmico de um módulo que o modo já carrega vira um pedaço próprio.
 - Texto da tela da criança: "a sala", "a sua vez", sem "servidor" nem "pais" (o teste confere).
 
+## O Estúdio nas peças do design system, do Construtor ao Realizador (25/12/2026)
+
+As telas são as dos canvases das faixas ("Editores"). Quem manda é `usePecasDoKids()`: ligado (community-kids,
+playground com `?faixa=`), o Estúdio usa `@sistemazero/ui/kids`; desligado (Admin, Família, testes), o desenho de
+sempre. `useTelaDoKids()` diz se a barra é a `BarraDaFaixa`: Explorador sempre, do Construtor em diante só no Kids,
+Faísca não.
+
+**Antes de desenhar algo, procure aqui.** Nenhuma tela do Estúdio monta botão, campo, aviso ou espera à mão:
+
+| Para | Use |
+|---|---|
+| Botão | `Button` (`ui-internal`): `variant` diz o papel, `icone` só aparece no Kids e tira o emoji do texto |
+| Janela | `Modal` e `ConfirmDialog`; `kids={{ largura }}` escolhe a medida; o X fecha, então `closeLabel` só vale fora do Kids |
+| Pé da janela | `PeDaJanela` (no Kids o principal vem primeiro) e `BotaoDeDesistir` ("Agora não") |
+| Escrever, escolher numa lista, marcar | `CampoDaJanela`, `ListaDaJanela`, `CaixinhaDaJanela` |
+| Coisas guardadas, uma por linha | `LinhasDaJanela` e `LinhaDaJanela` |
+| Nota e falha numa janela | `NotaDaJanela` |
+| Parte pequena abrindo | `Abrindo`; área inteira é `EditorSkeleton` ou `EsperaDoEstudio` |
+| Recado curto em cima de uma área | `AvisoDaArea`; a área que não abriu é `EstudioNaoAbriu` |
+| Problema do jogo ou do código | `layout/CartaoDeProblema` |
+| Abas da gaveta de baixo | `layout/AbasDaGaveta`, com o conteúdo de `classicDockTabs` ou do `ProDock` |
+| Alto do jogo e Rodar/Parar | `preview/CabecalhoDoJogo`; mostrar ou esconder o jogo é `useLadoDoJogo` |
+| Desenho do tipo de arquivo | `code/LadrilhoDoArquivo` |
+| Materiais do projeto | `assets/tabs/common` (`CartaoDoMaterial`, `GradeDosMateriais`, `AcaoDoMaterial`) |
+| Galerias de trazer | `assets/pecasDaGaleria` (procurar, cartão, "abrindo, não abriu, vazia", revisão do Molda) e `trazer/TrazerPecas` |
+| Extensão ou exemplo em "Mais blocos" | `extensions/CartaoDoConjunto` |
+
+- **CSS:** `styles/kids.css` (barra, jogo, painéis), `gavetas.css` (Blockly), `codigo.css` (Monaco), `pro.css` (Estúdio
+  de código) e `janelas.css`. As quatro últimas ficam fora de `@layer`: o CSS que o Blockly injeta e as utilitárias
+  venceriam. Toda regra que muda uma tela de outros apps começa em `[data-sz-kids]`.
+- **Gavetas:** `blockly/drawerCategory.ts` desenha a linha da coluna, `titledFlyout.ts` abre espaço para o título e
+  `blocks/AltoDaGaveta.tsx` escreve o nome e o "Fechar a gaveta". Os nomes das gavetas não mudam: os cursos gravados
+  falam deles.
+- **Painel do Zappy:** no Kids abre no lugar do jogo (`lugarDoPainel` do `Shell`, por portal), e não por cima.
+- **Textos:** `core/i18n/shared` é só o que a LISTA de projetos usa; o do editor mora em `editor` e o do código em
+  `pro`. Chave do editor em `shared` reprova `initialBundleBudget.test.ts` (120.000 bytes comprimidos).
+- ⚠️ No playground, os blocos Python, o Pro rodando e a imagem do Zappy não existem: fotografe até "Preparando".
+
 ## O Estúdio do Explorador no design system (25/12/2026)
 
 É a página 7c do canvas do Explorador. Vale no Estúdio livre e no bloco de aula, com as peças de
@@ -371,7 +409,7 @@ a parte das outras faixas. Decisões dela: a janela única "só 13+"; o "mudou n
 desenho do jogo ainda é diferente.
 - **A lógica de trazer saiu das janelas** (`components/assets/importers/`): `usePintaImporter`,
   `useMoldaImporter` e `useTeamImporter` (lista, cancelamento por projeto, `add`, `busyId`, erro).
-  As janelas antigas usam os mesmos hooks e seguem com os testes de antes. O `add` do Pinta aceita
+  As janelas de uma fonte só usam os mesmos hooks e seguem com os testes de antes. O `add` do Pinta aceita
   `{refresh}` ("Atualizar no jogo": troca a imagem, mantém o nome) e `{background}`; só fecha com
   `closeAfterAdd`. As regras puras moram em `trazer/trazerModel.ts` (busca sem acento, ordem,
   contagens, "mudou" = `drawing.updatedAt > asset.libRevision`, "Novo no Pinta" = fora do jogo e
@@ -390,7 +428,8 @@ desenho do jogo ainda é diferente.
   outros ("3 de 4 trazidos. Não deu certo: …"), o do projeto vira Atualizar, a revisão do Molda
   pergunta na barra. Copiar o nome de código. Abre da "Materiais do jogo" e do trilho do Pro
   (`ProAssetPaths`, só JavaScript).
-- Python, adultos, aulas sem faixa e Admin: as janelas de sempre.
+- Python, adultos, aulas sem faixa e Admin: as janelas `PintaImportDialog`, `MoldaImportDialog` e
+  `TeamImportDialog`, com o cartão e os avisos de `pecasDaGaleria.tsx`.
 - ⚠️ O `Modal` tem `max-w-[640px]` na base e o `cn` só junta classes: janela mais larga precisa do
   `!` (`max-w-[96vw]!`). Sem ele as duas janelas ficavam com 640 px (a prévia ia para cima).
 - ⚠️ O `accent-soft` do tema kids é um azul escuro: ficha escolhida é o azul chapado com texto claro.
