@@ -129,6 +129,10 @@ commit posterior, sem mudança dos artefatos funcionais qualificados.
   equivalência universal de programas nem de latência hospedada já comprovada.
 - **Publicação:** o runtime de staging pode sair de candidata interna cujo SHA
   inclui a staging remota atual e cuja mesma tentativa completa de CI passou.
+  Desde 24/12/2026 a candidata também pode estar atrás da staging (a staging anda a
+  cada push e cancela o CI anterior), desde que inclua a origem do último deploy
+  do runtime na staging (o run bem-sucedido mais novo deste fluxo fora da main):
+  assim nada do que já está no ar é desfeito. Divergente continua recusada.
   Cada amostra é ligada ao ID da imagem qualificada. Produção conserva a guarda
   main/PR/plano. Não há reconstrução de imagem nem atualização de variáveis no
   deploy. Antes de publicar, conferir novamente a versão ativa do Worker e a
