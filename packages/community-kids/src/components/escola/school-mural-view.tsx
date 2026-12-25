@@ -7,19 +7,50 @@ import {
   SCHOOL_WALL_VIEWS,
   type SchoolWallListView,
   type SchoolWallPostView,
+  type SchoolWallState,
   type SchoolWallView,
 } from '@sistemazero/core/institutions'
 import { EsperaSimples } from '@sistemazero/member-shell/components/estados/cartao-de-espera'
 import { EsqueletoDeCriacoes } from '@sistemazero/member-shell/components/estados/esqueletos-de-lista'
 import {
+  Abas,
+  Botao,
+  Cabecalho,
+  CartaoDeCriacao,
+  Foto,
+  Grade,
+  Ladrilho,
+  Lembrete,
+  Nota,
+  Recado,
+  Selo,
+  type TipoDoSelo,
+  Voltar,
+} from '@sistemazero/member-shell/components/kids'
+import {
   type SchoolWallRuntimeSend,
   schoolWallRuntimeFailureText,
 } from '@sistemazero/member-shell/lib/school-wall-runtime-host'
+import {
+  ChevronDown,
+  Clock,
+  Gamepad2,
+  Info,
+  LayoutGrid,
+  ListChecks,
+  type LucideIcon,
+  Play,
+  Send,
+  ShieldCheck,
+  TriangleAlert,
+  UserRound,
+  Users,
+} from 'lucide-react'
 import dynamic from 'next/dynamic'
 import Link from 'next/link'
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { cn } from '@/lib/cn'
-import { schoolWallListText, schoolWallTile } from '@/lib/school-wall'
+import { corDaPessoa } from '@/lib/cor-da-pessoa'
+import { schoolWallListText } from '@/lib/school-wall'
 import { useSchoolActivity, useSchoolApi } from './school-session'
 
 // D2: o mesmo player do mural do Escola (Clássico, Python e Pro, no quadro isolado da aula).
@@ -45,11 +76,18 @@ function playVersion(raw: unknown): { revision: number; contentFingerprint: stri
     : null
 }
 
-const CARD = 'flex flex-col gap-3 rounded-3xl border border-border bg-card p-5 shadow-sm'
-const BUTTON =
-  'kids-marca inline-flex min-h-12 items-center justify-center rounded-2xl px-5 font-bold text-lg disabled:opacity-60'
-const SECONDARY =
-  'inline-flex min-h-12 items-center justify-center rounded-2xl border-2 border-border bg-card px-5 font-bold disabled:opacity-60'
+const VIEW_ICONS: Record<SchoolWallView, LucideIcon> = {
+  todos: LayoutGrid,
+  turma: Users,
+  meus: UserRound,
+}
+const STATE_SEAL: Record<SchoolWallState, TipoDoSelo> = {
+  esperando: 'agora',
+  no_mural: 'feito',
+  mudou: 'lembrete',
+  recusado: 'neutro',
+  retirado: 'neutro',
+}
 /** Jogar no tablet: o iframe do jogo não conta como toque; até 30 minutos de jogo contam. */
 const PLAY_ACTIVITY_MS = 60_000
 const PLAY_ACTIVITY_LIMIT = 30
@@ -241,28 +279,24 @@ export function SchoolMuralView({ institutionName }: { institutionName: string |
 
   if (playing)
     return (
-      <section className="flex flex-col gap-4" aria-labelledby="k5-jogo">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="flex min-w-0 flex-col gap-1">
-            <h1 id="k5-jogo" className="sz-display text-[clamp(1.75rem,3.5vw,2.5rem)]">
+      <section className="flex flex-col gap-(--fx-vao)" aria-labelledby="k5-jogo">
+        <div className="flex items-center gap-[calc(var(--fx-vao)*0.6)]">
+          <Voltar como="button" rotulo={SCHOOL_WALL_TEXTS.close} onClick={closeGame} />
+          <div className="min-w-0">
+            <h1 id="k5-jogo" className="kz-titulo">
               {playing.post.title}
             </h1>
-            <p className="text-muted-foreground">
-              {playing.post.authorNickname} · {playing.post.className}
-            </p>
+            <p>{`${playing.post.authorNickname} · ${playing.post.className}`}</p>
           </div>
-          <button type="button" className={SECONDARY} onClick={closeGame}>
-            {SCHOOL_WALL_TEXTS.close}
-          </button>
         </div>
         {playing.kind === 'loading' ? <EsperaSimples frase="Preparando o jogo" /> : null}
         {playing.kind === 'error' ? (
-          <p role="alert" className="font-bold">
+          <Lembrete urgente icone={TriangleAlert}>
             {playing.text}
-          </p>
+          </Lembrete>
         ) : null}
         {playing.kind === 'ready' ? (
-          <div className="aspect-video w-full overflow-hidden rounded-3xl border border-border bg-black">
+          <div className="aspect-video w-full overflow-hidden rounded-(--fx-raio-carta) bg-black">
             <SchoolWallPlayer
               project={playing.project}
               title={playing.post.title}
@@ -286,142 +320,135 @@ export function SchoolMuralView({ institutionName }: { institutionName: string |
 
   return (
     <>
-      <div className="flex flex-wrap items-start justify-between gap-4">
-        <div className="flex min-w-0 flex-col gap-2">
-          <h1 className="sz-display text-[clamp(2rem,4vw,2.75rem)]">{title}</h1>
-          <p className="text-muted-foreground text-xl">{SCHOOL_WALL_TEXTS.subtitle}</p>
-        </div>
+      <Cabecalho titulo={title} frase={SCHOOL_WALL_TEXTS.subtitle} ouvir={null}>
         {list?.canPublish ? (
-          <button
-            type="button"
-            className={BUTTON}
+          <Botao
+            papel="seguir"
+            icone={Send}
             aria-expanded={steps}
             onClick={() => setSteps((open) => !open)}
           >
             {SCHOOL_WALL_TEXTS.publish}
-          </button>
+          </Botao>
         ) : null}
-      </div>
+      </Cabecalho>
       {steps ? (
-        <section className={CARD} aria-label={SCHOOL_WALL_TEXTS.publish}>
-          <p>{SCHOOL_WALL_TEXTS.publishSteps}</p>
-          <Link
-            href="/escola/atividades"
-            prefetch={false}
-            className="self-start font-bold underline"
-          >
-            Ir para Atividades
-          </Link>
-        </section>
+        <Lembrete
+          icone={Send}
+          acoes={
+            <Botao
+              como={Link}
+              papel="outro"
+              icone={ListChecks}
+              href="/escola/atividades"
+              prefetch={false}
+            >
+              Ir para Atividades
+            </Botao>
+          }
+        >
+          {SCHOOL_WALL_TEXTS.publishSteps}
+        </Lembrete>
       ) : null}
-      {list?.paused ? (
-        <p role="status" className="rounded-2xl bg-(--band-amarelo) px-4 py-3 font-bold">
-          {SCHOOL_WALL_TEXTS.paused}
-        </p>
-      ) : null}
-      <fieldset className="flex flex-wrap gap-2">
-        <legend className="sr-only">Que jogos ver</legend>
-        {SCHOOL_WALL_VIEWS.map((item) => (
-          <button
-            key={item}
-            type="button"
-            aria-pressed={view === item}
-            className={cn(
-              'min-h-11 rounded-full border-2 px-5 font-bold',
-              view === item ? 'kids-marca border-transparent' : 'border-border bg-card',
-            )}
-            onClick={() => {
-              setNotice(null)
-              setView(item)
-            }}
-          >
-            {SCHOOL_WALL_TEXTS.views[item]}
-          </button>
-        ))}
-      </fieldset>
+      {list?.paused ? <Lembrete icone={Clock}>{SCHOOL_WALL_TEXTS.paused}</Lembrete> : null}
+      <Abas
+        rotulo="Que jogos ver"
+        abas={SCHOOL_WALL_VIEWS.map((id) => ({
+          id,
+          nome: SCHOOL_WALL_TEXTS.views[id],
+          icone: VIEW_ICONS[id],
+        }))}
+        aberta={view}
+        onAbrir={(item) => {
+          setNotice(null)
+          setView(item)
+        }}
+      />
       {notice ? (
-        <p role="status" className="font-bold">
+        <Lembrete tom="mudou" icone={Info}>
           {notice}
-        </p>
+        </Lembrete>
       ) : null}
       {state.kind === 'loading' ? <EsqueletoDeCriacoes frase="Abrindo o mural" /> : null}
       {state.kind === 'error' ? (
-        <p role="alert" className="font-bold">
+        <Lembrete urgente icone={TriangleAlert}>
           {state.text}
-        </p>
+        </Lembrete>
       ) : null}
       {list && list.items.length === 0 && list.nextCursor === null ? (
-        <p className="text-muted-foreground text-lg">
-          {view === 'meus' ? SCHOOL_WALL_TEXTS.emptyMine : SCHOOL_WALL_TEXTS.empty}
-        </p>
+        <Recado
+          pose="happy"
+          titulo={view === 'meus' ? SCHOOL_WALL_TEXTS.emptyMine : SCHOOL_WALL_TEXTS.empty}
+          ouvir={null}
+        />
       ) : null}
       {list && list.items.length > 0 ? (
-        <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+        <Grade colunas={3} noTablet={2}>
           {list.items.map((post, index) => (
-            <li key={post.id} className={CARD}>
-              <div
-                className="flex h-36 items-center justify-center rounded-2xl px-4 text-center font-bold text-(--sz-kids-navy) text-xl"
-                style={{ background: schoolWallTile(index) }}
+            <li key={post.id}>
+              <CartaoDeCriacao
+                nome={post.title}
+                quando={
+                  <>
+                    <span>{post.authorNickname}</span> · <span>{post.className}</span>
+                  </>
+                }
+                // Nenhum arquivo do jogo sai para a lista: a figura entra no lugar da capa.
+                foto={<Foto figura={<Ladrilho icone={Gamepad2} cor={corDaPessoa(index)} />} />}
+                abrir={(foto, classe) => (
+                  <div aria-hidden className={classe}>
+                    {foto}
+                  </div>
+                )}
+                acoes={
+                  post.state === 'no_mural' || (post.mine && post.state === 'esperando') ? (
+                    <Botao papel="seguir" icone={Play} onClick={() => void play(post)}>
+                      {SCHOOL_WALL_TEXTS.play}
+                    </Botao>
+                  ) : null
+                }
               >
-                {post.title}
-              </div>
-              <div className="flex flex-wrap items-center justify-between gap-3">
-                <div className="flex min-w-0 flex-col">
-                  <p className="font-bold">{post.authorNickname}</p>
-                  <p className="text-muted-foreground text-sm">{post.className}</p>
-                </div>
-                {post.state === 'no_mural' || (post.mine && post.state === 'esperando') ? (
-                  <button type="button" className={BUTTON} onClick={() => void play(post)}>
-                    {SCHOOL_WALL_TEXTS.play}
-                  </button>
+                {post.mine && view === 'meus' ? (
+                  <div className="flex flex-col items-start gap-2 px-4 pb-4">
+                    <Selo tipo={STATE_SEAL[post.state]}>
+                      {SCHOOL_WALL_TEXTS.states[post.state]}
+                    </Selo>
+                    {post.reason ? <p>{post.reason}</p> : null}
+                    {post.state === 'esperando' ||
+                    post.state === 'no_mural' ||
+                    post.state === 'mudou' ? (
+                      <Botao papel="tirar" onClick={() => void withdraw(post)}>
+                        {SCHOOL_WALL_TEXTS.cancel}
+                      </Botao>
+                    ) : null}
+                  </div>
                 ) : null}
-              </div>
-              {post.mine && view === 'meus' ? (
-                <div className="flex flex-col gap-2">
-                  <p className="self-start rounded-full bg-(--band-menta) px-3 py-1 font-bold text-sm">
-                    {SCHOOL_WALL_TEXTS.states[post.state]}
-                  </p>
-                  {post.reason ? <p className="text-sm">{post.reason}</p> : null}
-                  {post.state === 'esperando' ||
-                  post.state === 'no_mural' ||
-                  post.state === 'mudou' ? (
-                    <button
-                      type="button"
-                      className="self-start font-bold underline"
-                      onClick={() => void withdraw(post)}
-                    >
-                      {SCHOOL_WALL_TEXTS.cancel}
-                    </button>
-                  ) : null}
-                </div>
-              ) : null}
+              </CartaoDeCriacao>
             </li>
           ))}
-        </ul>
+        </Grade>
       ) : null}
       {state.kind === 'ready' && state.list.nextCursor ? (
         <div className="flex flex-col items-start gap-2">
-          <button
-            type="button"
-            className={SECONDARY}
-            disabled={state.more === 'loading'}
+          <Botao
+            papel="outro"
+            icone={ChevronDown}
+            ocupado={state.more === 'loading' && SCHOOL_WALL_TEXTS.loadingMore}
             onClick={() => void loadMore(state.list)}
           >
-            {state.more === 'loading' ? SCHOOL_WALL_TEXTS.loadingMore : SCHOOL_WALL_TEXTS.more}
-          </button>
+            {SCHOOL_WALL_TEXTS.more}
+          </Botao>
           {state.more === 'error' ? (
-            <p role="alert" className="font-bold">
+            <Lembrete urgente icone={TriangleAlert}>
               {SCHOOL_WALL_TEXTS.moreUnavailable}
-            </p>
+            </Lembrete>
           ) : null}
         </div>
       ) : null}
-      <section className={CARD} aria-labelledby="k5-como">
-        <h2 id="k5-como" className="font-bold text-lg">
-          {SCHOOL_WALL_TEXTS.howTitle}
-        </h2>
-        <p className="text-muted-foreground">{SCHOOL_WALL_TEXTS.howText}</p>
-      </section>
+      <Nota icone={ShieldCheck} cor="verde">
+        <b className="kz-nome block">{SCHOOL_WALL_TEXTS.howTitle}</b>
+        <span>{SCHOOL_WALL_TEXTS.howText}</span>
+      </Nota>
     </>
   )
 }

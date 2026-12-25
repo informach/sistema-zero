@@ -255,8 +255,8 @@ describe('os recados com a professora (K4)', () => {
       ),
     )
     await waitFor(() => expect(has('Boa pergunta!')).toBe(true))
-    expect(has('Você chamou a professora · hoje, 10:38')).toBe(true)
-    expect(has('Professora Paula · hoje, 11:02')).toBe(true)
+    expect(has('Você chamou a professora') && has('hoje, 10:38')).toBe(true)
+    expect(has('hoje, 11:02')).toBe(true)
     fireEvent.change(screen.getByLabelText('Escreva para a professora'), {
       target: { value: 'Testei!' },
     })

@@ -25,7 +25,7 @@ describe('o ranking da turma no tablet (U3)', () => {
     const text = document.body.textContent ?? ''
     expect(text).toContain('3º ano A · o XP de dezembro. Você está em 3º!')
     expect(text).toContain('1.320 XP')
-    const mine = document.querySelector('li[aria-current="true"]')
+    const mine = document.querySelector('li[data-eu]')
     expect(mine?.textContent?.includes('Sofia C.') ?? false).toBe(true)
     expect(mine?.textContent?.includes('você') ?? false).toBe(true)
     expect(text).toContain('Desafio vale em dobro!')
