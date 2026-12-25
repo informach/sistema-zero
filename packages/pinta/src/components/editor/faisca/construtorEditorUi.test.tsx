@@ -134,7 +134,8 @@ async function abrir(
 const trilho = () => within(screen.getByRole('navigation', { name: COPY.faisca.tools }))
 const instrumento = (nome: string) => trilho().getByRole('button', { name: nome })
 const palco = () => screen.getByRole('img', { name: COPY.a11y.drawArea })
-const fala = () => document.querySelector('.pin-faisca-lado .kz-zappy-da-ferramenta p')?.textContent
+const fala = () =>
+  document.querySelector('.kz-lado-da-ferramenta .kz-zappy-da-ferramenta p')?.textContent
 const botao = (nome: string) => screen.getByRole('button', { name: nome }) as HTMLButtonElement
 /** O `onChange` do host vem depois do autosave (1 s): espera com folga. */
 const esperar = (fn: () => void) => waitFor(fn, { timeout: 3000 })

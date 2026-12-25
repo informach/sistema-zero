@@ -18,18 +18,11 @@ import { activeAnimationOf } from '../../../../core/assetEdit'
 import { PINTA_LIMITS, type PixelSpriteAsset, resolveAssetPalette } from '../../../../core/project'
 import { flattenCelsOrBlank } from '../../../../pixel/layers'
 import { useEditor, useEditorStores, useSession } from '../../editorContext'
-import { IconeMais, IconePapelDeSeda, IconeQuadros, IconeTocar } from '../icones'
+import { FilaDeQuadros } from '../../FilaDeQuadros'
+import { menosMovimento } from '../../menosMovimento'
+import { IconeMais, IconeTocar } from '../icones'
 import { PixelImagem } from './PixelImagem'
 import { PIXEL_FAIXA_COPY as P } from './pixelFaixaCopy'
-
-function menosMovimento(apoio: boolean): boolean {
-  if (apoio) return true
-  return (
-    typeof window !== 'undefined' &&
-    typeof window.matchMedia === 'function' &&
-    window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  )
-}
 
 /** O personagem de pixel aberto e a animação escolhida, ou `null` (cenário). */
 function usePersonagem() {
@@ -118,61 +111,34 @@ export function PixelQuadros({
   }
 
   return (
-    <section className="pin-faisca-quadros pin-pixel-quadros" aria-label={P.quadros}>
-      <span className="pin-faisca-quadros__titulo" aria-hidden="true">
-        <IconeQuadros />
-        {P.quadros}
-      </span>
-      {animation.frames.map((frame, index) => (
-        <button
-          // Os quadros não têm id; a posição é a identidade na faixa.
-          // biome-ignore lint/suspicious/noArrayIndexKey: o quadro é a posição dele
-          key={index}
-          type="button"
-          className="pin-faisca-quadro"
-          aria-label={P.quadro(index + 1)}
-          aria-pressed={index === atual}
-          onClick={() => escolherQuadro(index)}
-        >
+    <FilaDeQuadros
+      nome={P.quadros}
+      quadros={animation.frames.map((frame, index) => ({
+        nome: P.quadro(index + 1),
+        miniatura: (
           <PixelImagem
             face={asset.carinha}
             bitmap={flattenCelsOrBlank(frame, asset.layers)}
             colors={colors}
             className="pin-faisca-quadro__svg"
           />
-          <span className="pin-faisca-quadro__numero" aria-hidden="true">
-            {index + 1}
-          </span>
-        </button>
-      ))}
-      {total < max ? (
-        <button
-          type="button"
-          className="pin-faisca-quadro pin-faisca-quadro--novo"
-          aria-label={P.novoQuadro}
-          onClick={novoQuadro}
-        >
-          <IconeMais size={24} />
-        </button>
-      ) : null}
-      <span className="pin-pixel-contagem">{P.quadrosDe(total, max)}</span>
-      <span className="pin-faisca-espaco" />
-      {seda ? (
-        <button
-          type="button"
-          className="pin-faisca-seda"
-          aria-pressed={onion}
-          onClick={() => session.getState().toggleOnion()}
-        >
-          <IconePapelDeSeda />
-          {P.papelDeSeda}
-        </button>
-      ) : null}
-      <button type="button" className="pin-faisca-mexer" onClick={verMexer}>
-        <IconeTocar tocando={tocando} />
-        {tocando ? P.parar : P.verMexer}
-      </button>
-    </section>
+        ),
+      }))}
+      atual={atual}
+      onQuadro={escolherQuadro}
+      novo={total < max ? { nome: P.novoQuadro, palavra: !seda, onClick: novoQuadro } : null}
+      contagem={P.quadrosDe(total, max)}
+      seda={
+        seda
+          ? {
+              nome: P.papelDeSeda,
+              ligada: onion,
+              onClick: () => session.getState().toggleOnion(),
+            }
+          : null
+      }
+      mexer={{ nome: tocando ? P.parar : P.verMexer, tocando, onClick: verMexer }}
+    />
   )
 }
 

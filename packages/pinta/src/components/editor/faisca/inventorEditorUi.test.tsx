@@ -171,7 +171,7 @@ describe('o portão do Inventor', () => {
     ])
     expect(botoes[0]?.getAttribute('aria-pressed')).toBe('true')
     // A letra aparece no canto (apoio "Atalhos na tela", ligado ao abrir).
-    expect(botoes[7]?.querySelector('.pin-inventor-tecla')?.textContent).toBe('H')
+    expect(botoes[7]?.querySelector('.kz-instrumento__tecla')?.textContent).toBe('H')
     expect(screen.queryByRole('button', { name: /Todos os atalhos/ }) !== null).toBe(true)
   })
 
@@ -695,7 +695,7 @@ describe('os painéis', () => {
     expect(
       screen.queryByRole('button', { name: I.acao.girarDir })?.textContent?.includes('45°'),
     ).toBe(true)
-    expect(document.querySelector('.pin-faisca-trilho .pin-inventor-tecla') === null).toBe(true)
+    expect(document.querySelector('.kz-instrumento__tecla') === null).toBe(true)
     fireEvent.keyDown(document.body, { key: '?' })
     expect(screen.queryByRole('complementary', { name: I.atalhosTitulo }) !== null).toBe(true)
   })

@@ -1,4 +1,3 @@
-import type { IdDoPainel } from '@sistemazero/ui/kids'
 /**
  * O desenho em PIXEL de cada faixa (`FAIXA_NO_PIXEL`, 17/12/2026, plano §3): a casca da Faísca ao
  * Arquiteto para o personagem (`pixel-sprite`) e o cenário (`pixel-background`) de pixel. Mapas e
@@ -37,6 +36,16 @@ import type { IdDoPainel } from '@sistemazero/ui/kids'
 import { INVENTOR_CHECK_IDS, inventorCheckState } from '@sistemazero/core/creations/inventor-work'
 import { resumoDosTestes } from '@sistemazero/core/creations/visionario-work'
 import { PINTA_PIXEL_TOOL_NAMES } from '@sistemazero/core/creator-tools/tool-names'
+import {
+  Ajuste,
+  Ajustes,
+  type CorDeFuncao,
+  CoresDaFerramenta,
+  type IdDoPainel,
+  Instrumento,
+  Instrumentos,
+  LadoDaFerramenta,
+} from '@sistemazero/ui/kids'
 import { RodapeDaFerramenta, ZappyDaFerramenta } from '@sistemazero/ui/kids/galeria'
 import { type JSX, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { activeBitmapOf, withActiveCels } from '../../../../core/assetEdit'
@@ -149,16 +158,16 @@ import { PIXEL_FAIXA_COPY as P } from './pixelFaixaCopy'
 import { abrirEstudoNoPixel, passarParaArteNoPixel, sairDoEstudoNoPixel } from './versoesDoPixel'
 
 /** O ícone e o ladrilho de cada ferramenta (as cores da paleta da plataforma). */
-const VISUAL: Record<PixelToolDaFaixa['id'], { icon: LucideIcon; tile: string; ink: string }> = {
-  pencil: { icon: Pencil, tile: '#1B5CF3', ink: '#FFFFFF' },
-  eraser: { icon: Eraser, tile: '#C8246F', ink: '#FFFFFF' },
-  fill: { icon: PaintBucket, tile: '#0E7C86', ink: '#FFFFFF' },
-  recolor: { icon: Replace, tile: '#6D3BF5', ink: '#FFFFFF' },
-  select: { icon: SquareDashed, tile: '#0F1A33', ink: '#FFFFFF' },
-  line: { icon: Slash, tile: '#6D3BF5', ink: '#FFFFFF' },
-  rect: { icon: Square, tile: '#0B7A54', ink: '#FFFFFF' },
-  ellipse: { icon: Circle, tile: '#0B7A54', ink: '#FFFFFF' },
-  picker: { icon: Pipette, tile: '#FFC02E', ink: '#0F1A33' },
+const VISUAL: Record<PixelToolDaFaixa['id'], { icone: LucideIcon; cor: CorDeFuncao }> = {
+  pencil: { icone: Pencil, cor: 'laranja' },
+  eraser: { icone: Eraser, cor: 'vermelho' },
+  fill: { icone: PaintBucket, cor: 'verde' },
+  recolor: { icone: Replace, cor: 'teal' },
+  select: { icone: SquareDashed, cor: 'azul' },
+  line: { icone: Slash, cor: 'teal' },
+  rect: { icone: Square, cor: 'roxo' },
+  ellipse: { icone: Circle, cor: 'roxo' },
+  picker: { icone: Pipette, cor: 'rosa' },
 }
 
 /** As ferramentas que têm grossura (a régua da sessão vai de 1 a 3). */
@@ -781,38 +790,27 @@ function CascaDoPixel({
     const partes: JSX.Element[] = []
     if (band !== 'faisca' && COM_GROSSURA.has(tool)) {
       partes.push(
-        <fieldset key="grossura" className="pin-pixel-segmentos" aria-label={P.grossura}>
-          {[1, 2, 3].map((size) => (
-            <button
+        <Ajustes key="grossura" nome={P.grossura} colunas="linha">
+          {([1, 2, 3] as const).map((size) => (
+            <Ajuste
               key={size}
-              type="button"
-              className="pin-construtor-mini"
-              aria-pressed={brushSize === size}
+              nome={P.grossuras[size]}
+              escolhido={brushSize === size}
               onClick={() => session.getState().setBrushSize(size)}
-            >
-              <span
-                aria-hidden="true"
-                className="pin-pixel-ponto"
-                style={{ width: size * 5 + 4, height: size * 5 + 4 }}
-              />
-              {P.grossuras[size]}
-            </button>
+            />
           ))}
-        </fieldset>,
+        </Ajustes>,
       )
     }
     if ((tool === 'rect' || tool === 'ellipse') && temAjuste('filled')) {
       partes.push(
-        <button
+        <Ajuste
           key="cheia"
-          type="button"
-          className="pin-construtor-mini"
-          aria-pressed={filled}
+          nome={P.cheia}
+          desenho={<PaintRoller />}
+          escolhido={filled}
           onClick={() => session.getState().toggleFilled()}
-        >
-          <PaintRoller aria-hidden="true" className="size-5" />
-          {P.cheia}
-        </button>,
+        />,
       )
     }
     if (tool === 'select') {
@@ -836,31 +834,28 @@ function CascaDoPixel({
       ).filter((item) => temAjuste(item.id))
       if (giros.length)
         partes.push(
-          <fieldset
+          <Ajustes
             key="giros"
-            className="pin-pixel-segmentos"
-            aria-label={comPedaco ? P.girosPedaco : P.giros}
+            nome={comPedaco ? P.girosPedaco : P.giros}
+            colunas="linha"
             // Tocar aqui não desfaz a escolha do pedaço (o palco carimbaria antes do clique):
             // o atributo é o `PIXEL_KEEP_SELECTION_ATTR` do `PixelCanvas`.
             data-pin-mantem-selecao=""
           >
             {giros.map((item) => (
-              <button
+              <Ajuste
                 key={item.id}
-                type="button"
-                className="pin-construtor-mini"
+                nome={item.rotulo}
+                desenho={<item.icon />}
                 disabled={item.id === 'rotate' && !podeGirar}
                 onClick={() => girarOuEspelhar(item.id)}
-              >
-                <item.icon aria-hidden="true" className="size-5" />
-                {item.rotulo}
-              </button>
+              />
             ))}
-          </fieldset>,
+          </Ajustes>,
         )
     }
     return partes.length ? (
-      <div className="pin-faisca-carta pin-pixel-carta" data-pin-carta={tool}>
+      <div className="pin-pixel-carta" data-pin-carta={tool}>
         {partes}
       </div>
     ) : null
@@ -896,89 +891,82 @@ function CascaDoPixel({
         />
       }
       rodape={
-        zappyNoRodape ? (
-          <RodapeDaFerramenta
-            dica={dicaAberta ? dicaDoVisionario : fala}
-            ouvir={
-              !pedeDica || apoiosDoVisionario.ouvir
-                ? dicaAberta
-                  ? dicaDoVisionario
-                  : falaDoOuvir
-                : null
-            }
-            zappy={!pedeDica || dicaAberta}
-            pedirDica={
-              pedeDica
-                ? { aberta: dicaAberta, onClick: () => setDicaAberta(!dicaAberta) }
-                : undefined
-            }
-          />
-        ) : null
+        <>
+          {personagem && quadrosMax > 0 ? (
+            <PixelQuadros
+              max={quadrosMax}
+              seda={faixaChega(band, 'inventor')}
+              tocando={tocando}
+              onTocando={setTocando}
+              onFala={setRecado}
+            />
+          ) : null}
+          {zappyNoRodape ? (
+            <RodapeDaFerramenta
+              dica={dicaAberta ? dicaDoVisionario : fala}
+              ouvir={
+                !pedeDica || apoiosDoVisionario.ouvir
+                  ? dicaAberta
+                    ? dicaDoVisionario
+                    : falaDoOuvir
+                  : null
+              }
+              zappy={!pedeDica || dicaAberta}
+              pedirDica={
+                pedeDica
+                  ? { aberta: dicaAberta, onClick: () => setDicaAberta(!dicaAberta) }
+                  : undefined
+              }
+            />
+          ) : null}
+        </>
       }
       janelas={<Festa pronto={pronto} obra={<PixelImagem bitmap={desenho} colors={colors} />} />}
     >
-      <nav aria-label={P.ferramentas} className="pin-faisca-trilho">
+      <Instrumentos rotulo={P.ferramentas} colunas={faixaChega(band, 'inventor') ? 2 : 1}>
         {ferramentas.map((item) => {
-          const visual = VISUAL[item.id]
-          const Icone = visual.icon
+          const { icone: Icone, cor } = VISUAL[item.id]
           return (
-            <button
+            <Instrumento
               key={item.id}
-              type="button"
-              className="pin-faisca-inst"
-              aria-pressed={tool === item.id}
+              nome={item.nome}
+              cor={cor}
+              desenho={<Icone />}
+              escolhido={tool === item.id}
+              tecla={faixaChega(band, 'inventor') ? item.tecla : null}
               aria-keyshortcuts={item.tecla}
               title={`${item.nome} (${item.tecla})`}
               onClick={() => escolherFerramenta(item.id)}
-            >
-              <span
-                className="pin-faisca-lad"
-                style={{ background: visual.tile, color: visual.ink }}
-              >
-                <Icone aria-hidden="true" />
-              </span>
-              {item.nome}
-              {band === 'faisca' ? null : (
-                <span className="pin-pixel-tecla" aria-hidden="true">
-                  {item.tecla}
-                </span>
-              )}
-            </button>
+            />
           )
         })}
         {temAjuste('grid') || temAjuste('mirror') ? (
-          <fieldset className="pin-pixel-ajustes" aria-label={P.ajustes}>
+          <Ajustes nome={P.ajustes} className="pin-pixel-ajustes">
             {temAjuste('grid') ? (
-              <button
-                type="button"
-                className="pin-faisca-inst pin-pixel-ajuste"
-                aria-pressed={showGrid}
+              <Ajuste
+                nome={P.grade}
+                desenho={<Grid3x3 />}
+                escolhido={showGrid}
                 onClick={() => {
                   session.getState().toggleGrid()
                   setRecado(P.falaGrade(!showGrid))
                 }}
-              >
-                <Grid3x3 aria-hidden="true" />
-                {P.grade}
-              </button>
+              />
             ) : null}
             {temAjuste('mirror') ? (
-              <button
-                type="button"
-                className="pin-faisca-inst pin-pixel-ajuste"
-                aria-pressed={mirrorX}
+              <Ajuste
+                nome={P.espelho}
+                desenho={<FlipHorizontal />}
+                escolhido={mirrorX}
                 onClick={() => {
                   session.getState().toggleMirror()
                   setRecado(P.falaEspelho(!mirrorX))
                 }}
-              >
-                <FlipHorizontal aria-hidden="true" />
-                {P.espelho}
-              </button>
+              />
             ) : null}
-          </fieldset>
+          </Ajustes>
         ) : null}
-      </nav>
+      </Instrumentos>
       <div className="pin-faisca-centro">
         <div className="pin-faisca-opcoes">{carta}</div>
         {estudo ? (
@@ -993,17 +981,8 @@ function CascaDoPixel({
           <PixelCanvas control={pedacoRef} onSelectionChange={setSelecao} />
           {tocando ? <PixelTocador /> : null}
         </div>
-        {personagem && quadrosMax > 0 ? (
-          <PixelQuadros
-            max={quadrosMax}
-            seda={faixaChega(band, 'inventor')}
-            tocando={tocando}
-            onTocando={setTocando}
-            onFala={setRecado}
-          />
-        ) : null}
       </div>
-      <aside className="pin-faisca-lado">
+      <LadoDaFerramenta>
         {visionario ? (
           <FaseDoDesenhoBloco
             fase={fase}
@@ -1013,24 +992,20 @@ function CascaDoPixel({
             onVerTestes={() => abrirTestar('pessoas')}
           />
         ) : null}
-        <fieldset aria-label={P.cores} className="pin-faisca-cores">
-          {band !== 'faisca' ? <legend className="pin-faisca-rotulo">{P.cores}</legend> : null}
-          {(prototipo ? cinzas : coresDaFaixa(colors, band)).map((index) => {
+        <CoresDaFerramenta
+          nome={P.cores}
+          escrito={band === 'faisca' ? undefined : P.cores}
+          cores={(prototipo ? cinzas : coresDaFaixa(colors, band)).map((index) => {
             const hex = colors[index] ?? ''
-            const nome = nomes?.get(hex.toLowerCase()) ?? colorNameFor(hex)
-            return (
-              <button
-                key={index}
-                type="button"
-                className="pin-faisca-cor"
-                aria-label={nome}
-                aria-pressed={color === index}
-                style={{ background: hex }}
-                onClick={() => escolherCor(index)}
-              />
-            )
+            return {
+              id: String(index),
+              nome: nomes?.get(hex.toLowerCase()) ?? colorNameFor(hex),
+              hex,
+            }
           })}
-        </fieldset>
+          escolhida={String(color)}
+          onCor={(id) => escolherCor(Number(id))}
+        />
         {prototipo ? <p className="pin-construtor-dica">{P.cinzasNota}</p> : null}
         {arquiteto ? <CorComNome asset={asset} hex={corAtual} onFala={setRecado} /> : null}
         {faixaChega(band, 'construtor') ? <PixelCamadas onFala={setRecado} /> : null}
@@ -1039,7 +1014,7 @@ function CascaDoPixel({
           <IntencaoDoEstado asset={asset} onCommit={commitDoc} onFala={setRecado} />
         ) : null}
         {zappy}
-      </aside>
+      </LadoDaFerramenta>
       {painel === 'plano' ? (
         <PainelPlanoDoPixel asset={asset} onFala={setRecado} onFechar={() => setPainel(null)} />
       ) : null}

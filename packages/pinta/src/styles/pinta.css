@@ -1158,111 +1158,20 @@
 /* O botão de 68 px (o `.ib` do canvas). */
 
 /* ── A TELA COM UM DESENHO ABERTO (25/12/2026) ─────────────────────────────────────────────────
-   `TelaDoPinta`: a barra comum das ferramentas, os instrumentos, a folha, a coluna da direita e o
-   rodapé, de ponta a ponta. Os tamanhos são os da régua da faixa (`--fx-*`); aqui só fica o que é
-   próprio de um editor de desenho. */
+   A barra, os instrumentos, os ajustes, as cores, a coluna da direita e o rodapé são peças do
+   design system (`TelaDaFerramenta` e companhia, `pecas.css`). Aqui fica só o que é de um editor de
+   desenho: a folha, o que vai em volta dela e os quadros. */
 [data-pinta-theme] .pin-faisca {
-  container: pin-tela / inline-size;
-  --pfx-trilho: 8.25rem;
-  --pfx-lado: 17rem;
   --pfx-vao: var(--fx-vao, 1.5rem);
   --pfx-ouvir: var(--fx-ouvir, 2.75rem);
-  --pfx-ladrilho: var(--fx-ladrilho, 2.25rem);
   --pfx-texto: var(--fx-texto, 1rem);
   --pfx-apoio: var(--fx-apoio, 0.875rem);
-  --pfx-letra: calc(var(--fx-letra, 1rem) * 0.9);
   --pfx-acao: var(--sz-action, #1b5cf3);
   --pfx-acao-degrau: var(--sz-action-step, #1343b8);
   --pfx-acao-suave: var(--kz-acao-suave, #eef3ff);
 }
-[data-pinta-theme] .pin-faisca[data-pin-faixa="faisca"] {
-  --pfx-acao: #6d3bf5;
-  --pfx-acao-degrau: #4a1fc4;
-  --pfx-acao-suave: #e5e0f7;
-}
-[data-pinta-theme] .pin-faisca--explorador {
-  --pfx-trilho: 7.625rem;
-  --pfx-lado: 20.375rem;
-}
-[data-pinta-theme] .pin-faisca--construtor {
-  --pfx-trilho: 7.125rem;
-  --pfx-lado: 20.125rem;
-}
-[data-pinta-theme] .pin-faisca--inventor {
-  --pfx-trilho: 6.75rem;
-  --pfx-lado: 20.625rem;
-}
-[data-pinta-theme] .pin-faisca--arquiteto {
-  --pfx-trilho: 11.5rem;
-  --pfx-colunas: 2;
-  --pfx-lado: 21rem;
-}
-[data-pinta-theme] .pin-faisca--visionario {
-  --pfx-trilho: 15.75rem;
-  --pfx-colunas: 3;
-}
-[data-pinta-theme] .pin-faisca-linha {
-  position: relative;
-  display: flex;
-  min-width: 0;
-  min-height: 0;
-  flex: 1;
-}
 
-/* Os instrumentos. */
-[data-pinta-theme] .pin-faisca-trilho {
-  display: grid;
-  flex: none;
-  box-sizing: border-box;
-  width: var(--pfx-trilho);
-  grid-template-columns: repeat(var(--pfx-colunas, 1), minmax(0, 1fr));
-  align-content: start;
-  gap: calc(var(--pfx-relevo) + var(--pfx-vao) * 0.3) 0.6875rem;
-  padding: calc(var(--pfx-vao) * 0.6) 0.75rem 1.5rem;
-  overflow-y: auto;
-  background: var(--sz-card, #fff);
-  box-shadow: 2px 0 0 var(--pfx-linha);
-  scrollbar-width: none;
-}
-[data-pinta-theme] .pin-faisca-inst {
-  position: relative;
-  display: flex;
-  min-width: 0;
-  min-height: max(2.75rem, var(--pfx-toque));
-  flex: none;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 0.25rem;
-  padding: calc(var(--pfx-vao) * 0.28) 3px;
-  border: 0;
-  border-radius: var(--pfx-raio);
-  background: var(--sz-card, #fff);
-  color: var(--pfx-tinta);
-  font-size: max(0.875rem, calc(var(--pfx-apoio) * 0.92));
-  font-weight: 900;
-  line-height: 1.1;
-  box-shadow: var(--pfx-botao);
-}
-[data-pinta-theme] .pin-faisca-inst[aria-pressed="true"] {
-  background: var(--pfx-acao-suave);
-  box-shadow: var(--pfx-escolhido);
-}
-[data-pinta-theme] .pin-faisca-lad {
-  display: grid;
-  flex: none;
-  place-items: center;
-  width: var(--pfx-ladrilho);
-  height: var(--pfx-ladrilho);
-  border-radius: calc(var(--pfx-ladrilho) * 0.3);
-  box-shadow: inset 0 -4px 0 rgb(0 0 0 / 0.18);
-}
-[data-pinta-theme] .pin-faisca-lad > svg {
-  width: 58%;
-  height: 58%;
-}
-
-/* O meio: as opções do instrumento à esquerda da folha e, na Faísca, as poses à direita. */
+/* O meio: os ajustes do instrumento à esquerda da folha e, na Faísca, as poses à direita. */
 [data-pinta-theme] .pin-faisca-centro {
   position: relative;
   display: grid;
@@ -1273,19 +1182,29 @@
   grid-template-rows: minmax(0, 1fr);
   gap: calc(var(--pfx-vao) * 0.5);
   padding: calc(var(--pfx-vao) * 0.6);
-  background: var(--pfx-fundo);
 }
 [data-pinta-theme] .pin-faisca-opcoes {
-  display: flex;
   max-height: 100%;
   min-width: 0;
-  flex-direction: column;
   align-self: center;
   /* O contorno e o degrau dos botões não são cortados pela rolagem. */
   margin: -0.5rem;
-  padding: 0.5rem;
+  padding: 0.5rem 0.5rem 0.75rem;
   overflow-y: auto;
   scrollbar-width: none;
+}
+[data-pinta-theme] .pin-faisca-opcoes:empty {
+  padding: 0;
+}
+[data-pinta-theme] .pin-faisca[data-pin-faixa="faisca"] .pin-faisca-opcoes > * {
+  padding: 1rem 0.875rem 1.125rem;
+  border-radius: var(--pfx-raio);
+  background: var(--sz-card, #fff);
+  box-shadow: var(--pfx-botao);
+}
+[data-pinta-theme] .pin-faisca-ponto {
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 2px rgb(15 26 51 / 0.25);
 }
 [data-pinta-theme] .pin-faisca-folha {
   position: relative;
@@ -1298,85 +1217,29 @@
 }
 [data-pinta-theme] .pin-faisca--explorador .pin-faisca-centro {
   grid-template-columns: auto minmax(0, 1fr);
-  grid-template-rows: calc(var(--pfx-toque) + var(--pfx-relevo) + 2px) minmax(0, 1fr);
+  grid-template-rows: minmax(calc(var(--pfx-toque) + var(--pfx-relevo) + 2px), auto) minmax(0, 1fr);
 }
-[data-pinta-theme] .pin-faisca--explorador .pin-faisca-opcoes {
+[data-pinta-theme] .pin-faisca--explorador :is(.pin-faisca-opcoes, .pin-faisca-folha) {
   grid-row: 2;
 }
-/* A grossura fica na linha de cima, que já está lá em todos os instrumentos: a folha não pula. */
-[data-pinta-theme] .pin-faisca--explorador .pin-faisca-opcoes:has(.pin-faisca-ponto) {
+/* A grossura fica na linha de cima, que está lá em todos os instrumentos: a folha não pula. */
+[data-pinta-theme] .pin-faisca--explorador .pin-faisca-grossuras {
+  display: flex;
+}
+[data-pinta-theme]
+  .pin-faisca--explorador
+  .pin-faisca-opcoes:is(:has(> .pin-faisca-grossuras), :has(> .pin-pixel-carta)) {
   grid-column: 1 / -1;
   grid-row: 1;
+  max-height: none;
   align-self: start;
-}
-[data-pinta-theme] .pin-faisca--explorador .pin-faisca-folha {
-  grid-row: 2;
+  overflow: visible;
 }
 [data-pinta-theme] .pin-construtor-vista-botao {
   grid-column: 2;
   grid-row: 1;
   align-self: start;
   justify-self: end;
-}
-
-/* As opções: um botão embaixo do outro. */
-[data-pinta-theme] :is(.pin-faisca-carta, .pin-faisca-cores) {
-  min-width: 0;
-  margin: 0;
-  border: 0;
-}
-[data-pinta-theme] .pin-faisca-carta {
-  display: flex;
-  flex-direction: column;
-  gap: calc(var(--pfx-relevo) + var(--pfx-vao) * 0.25);
-  padding: 0;
-}
-[data-pinta-theme] .pin-faisca[data-pin-faixa="faisca"] .pin-faisca-carta {
-  padding: 1rem 0.875rem 1.125rem;
-  border-radius: var(--pfx-raio);
-  background: var(--sz-card, #fff);
-  box-shadow: var(--pfx-botao);
-}
-[data-pinta-theme] .pin-faisca-carta:has(.pin-faisca-ponto) {
-  align-items: center;
-}
-[data-pinta-theme] .pin-faisca--explorador .pin-faisca-carta:has(.pin-faisca-ponto) {
-  flex-direction: row;
-}
-[data-pinta-theme] .pin-faisca--explorador .pin-faisca-carta--mexer {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-[data-pinta-theme] .pin-faisca-ib {
-  display: inline-grid;
-  flex: none;
-  place-items: center;
-  width: var(--pfx-toque);
-  height: var(--pfx-toque);
-  padding: 0;
-  border: 0;
-  border-radius: var(--pfx-raio);
-  background: var(--sz-card, #fff);
-  color: var(--pfx-tinta);
-  text-decoration: none;
-  box-shadow: var(--pfx-botao);
-}
-[data-pinta-theme] .pin-faisca-ib[aria-pressed="true"] {
-  background: var(--pfx-acao-suave);
-  box-shadow: var(--pfx-escolhido);
-}
-[data-pinta-theme] .pin-faisca-ib > svg {
-  max-width: 52%;
-  max-height: 52%;
-}
-[data-pinta-theme] .pin-faisca-ctx {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.375rem;
-  font-size: var(--pfx-apoio);
-  font-weight: 900;
-  line-height: 1.1;
 }
 [data-pinta-theme] .pin-faisca-rotulo {
   margin: 0;
@@ -1386,107 +1249,60 @@
   font-weight: 900;
   line-height: 1.2;
 }
-[data-pinta-theme] .pin-faisca-espaco {
-  flex: 1;
-}
-[data-pinta-theme] .pin-faisca-divisoria {
-  flex: none;
-  align-self: stretch;
-  height: 2px;
-  background: var(--pfx-linha);
-}
 
-/* A coluna da direita: as cores, as partes ou camadas e o Zappy. Com um painel aberto, ela dá o
-   lugar. */
-[data-pinta-theme] .pin-faisca-lado {
-  display: flex;
-  box-sizing: border-box;
-  width: min(var(--pfx-lado), 34cqw);
-  flex: none;
-  flex-direction: column;
-  gap: calc(var(--pfx-vao) * 0.75);
-  padding: calc(var(--pfx-vao) * 0.7) calc(var(--pfx-vao) * 0.75);
-  overflow-y: auto;
-  background: var(--sz-card, #fff);
-  box-shadow: -2px 0 0 var(--pfx-linha);
-}
-[data-pinta-theme] .pin-faisca-linha:has(> .kz-lugar-do-painel > *) > .pin-faisca-lado {
-  display: none;
-}
-[data-pinta-theme] .pin-faisca-cores {
-  display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  justify-items: center;
-  gap: 0.6875rem 0.375rem;
-  padding: 0;
-}
-[data-pinta-theme] .pin-faisca-cores > legend {
-  margin-bottom: calc(var(--pfx-vao) * 0.4);
-}
-[data-pinta-theme] .pin-faisca-cor {
-  width: calc(var(--pfx-ouvir) * 0.84);
-  height: calc(var(--pfx-ouvir) * 0.84);
-  padding: 0;
-  border: 0;
-  border-radius: 50%;
-  box-shadow: inset 0 0 0 2px rgb(15 26 51 / 0.19);
-}
-[data-pinta-theme] .pin-faisca[data-pin-faixa="faisca"] .pin-faisca-cores {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.875rem;
-}
-[data-pinta-theme] .pin-faisca[data-pin-faixa="faisca"] .pin-faisca-cor {
-  width: 4.125rem;
-  height: 4.125rem;
-}
-[data-pinta-theme] .pin-faisca-cor[aria-pressed="true"] {
-  box-shadow:
-    0 0 0 3px #fff,
-    0 0 0 6px var(--pfx-tinta);
-}
-/* Os quadros: ao lado da folha na Faísca, no rodapé do Explorador em diante. */
+/* Os quadros: ao lado da folha na Faísca, no pé da ferramenta do Explorador em diante. */
 [data-pinta-theme] .pin-faisca-quadros {
   display: flex;
   flex: none;
   align-items: center;
-  gap: calc(var(--pfx-vao) * 0.45);
+  gap: calc(var(--pfx-vao) * 0.6);
   padding: calc(var(--pfx-vao) * 0.45) calc(var(--pfx-vao) * 0.7);
-  overflow-x: auto;
   background: var(--sz-card, #fff);
   box-shadow: 0 -2px 0 var(--pfx-linha);
 }
-[data-pinta-theme] .pin-faisca-centro > .pin-faisca-quadros {
-  border-radius: var(--pfx-raio);
-  box-shadow: var(--pfx-botao);
+[data-pinta-theme] .pin-faisca-quadros__lista {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: calc(var(--pfx-vao) * 0.45);
+  margin: -0.375rem;
+  padding: 0.375rem 0.375rem 0.5rem;
+  overflow-x: auto;
+  scrollbar-width: none;
 }
-[data-pinta-theme] .pin-faisca[data-pin-faixa="faisca"] .pin-faisca-quadros {
+[data-pinta-theme] .pin-faisca-quadros__fim {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 0.625rem;
+  margin-left: auto;
+}
+[data-pinta-theme] .pin-faisca-quadros--em-pe {
   max-height: 100%;
   flex-direction: column;
   align-self: center;
   grid-column: 3;
   padding: 0.875rem 0.75rem 1.125rem;
+  border-radius: var(--pfx-raio);
+  box-shadow: var(--pfx-botao);
+}
+[data-pinta-theme] .pin-faisca-quadros--em-pe > .pin-faisca-quadros__lista {
+  min-height: 0;
+  flex-direction: column;
   overflow: hidden auto;
 }
 [data-pinta-theme] .pin-faisca-quadros__titulo {
-  display: flex;
-  flex: none;
-  flex-direction: column;
-  align-items: center;
-  gap: 2px;
-  color: var(--pfx-rotulo, #46536e);
+  margin: 0;
   font-size: var(--pfx-apoio);
   font-weight: 900;
-}
-[data-pinta-theme] .pin-faisca-quadros__titulo > svg {
-  color: var(--pfx-acao);
 }
 [data-pinta-theme] .pin-faisca-quadro {
   position: relative;
   display: grid;
   flex: none;
   place-items: center;
-  width: calc(var(--pfx-toque) * 1.5);
-  height: calc(var(--pfx-toque) * 1.5);
+  width: calc(var(--pfx-toque) * 1.35);
+  height: calc(var(--pfx-toque) * 1.35);
   padding: 0;
   overflow: hidden;
   border: 0;
@@ -1518,44 +1334,6 @@
   line-height: 1.25rem;
   text-align: center;
 }
-[data-pinta-theme] :is(.pin-faisca-quadro--novo, .pin-faisca-seda) {
-  display: inline-flex;
-  width: auto;
-  height: auto;
-  min-width: var(--pfx-ouvir);
-  min-height: var(--pfx-ouvir);
-  flex: none;
-  align-items: center;
-  justify-content: center;
-  gap: 0.4em;
-  padding: 0 0.8em;
-  border: 0;
-  border-radius: calc(var(--pfx-raio) - 2px);
-  background: var(--sz-card, #fff);
-  color: var(--pfx-tinta);
-  font: 900 var(--pfx-letra) / 1.15 inherit;
-  font-family: inherit;
-  box-shadow: var(--pfx-botao);
-}
-[data-pinta-theme] .pin-faisca-seda[aria-pressed="true"] {
-  background: var(--pfx-acao-suave);
-  box-shadow: var(--pfx-escolhido);
-}
-[data-pinta-theme] .pin-faisca-mexer {
-  display: inline-flex;
-  min-height: var(--pfx-toque);
-  flex: none;
-  align-items: center;
-  gap: 0.5em;
-  padding: 0 1.2em;
-  border: 0;
-  border-radius: var(--pfx-raio);
-  background: var(--sz-action, #1b5cf3);
-  color: #fff;
-  font-size: var(--fx-letra, 1rem);
-  font-weight: 900;
-  box-shadow: 0 var(--pfx-relevo) 0 var(--sz-action-step, #1343b8);
-}
 
 /* "Seu desenho ficou pronto!": a janela sai do tema do Pinta. */
 .pin-pronto,
@@ -1565,107 +1343,30 @@
   height: 100%;
 }
 
-/* Janela baixa (o tablet deitado): os instrumentos ficam mais juntos e continuam todos à vista. */
-@media (height < 46rem) {
-  [data-pinta-theme] .pin-faisca {
-    --pfx-ladrilho: min(var(--fx-ladrilho, 2.25rem), 1.875rem);
-  }
-  [data-pinta-theme] .pin-faisca-trilho {
-    gap: calc(var(--pfx-relevo) + 0.3125rem) 0.5rem;
-    padding-block: 0.625rem 1rem;
-  }
-  [data-pinta-theme] .pin-faisca-inst {
-    min-height: 2.75rem;
-    gap: 1px;
-    padding-block: 0.25rem;
-  }
-}
-
-/* O tablet em pé: a coluna da direita desce para baixo da folha, com as cores numa linha só e o
-   Zappy ao lado. Nada vira aba: as mesmas partes, arrumadas de outro jeito. */
-@container pin-tela (width < 56rem) {
-  [data-pinta-theme] .pin-faisca-linha {
+/* Sem espaço, o Papel de seda e a Velocidade ficam um em cima do outro: a fila de quadros aparece. */
+@container kz-ferramenta (width < 62rem) {
+  [data-pinta-theme] .pin-faisca-quadros__fim:has(> .kz-ajuste + .kz-ajuste) {
     display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
-    grid-template-rows: minmax(0, 1fr) auto;
+    grid-template-columns: auto auto;
+    gap: calc(var(--pfx-relevo) + 0.375rem) 0.625rem;
   }
-  [data-pinta-theme] .pin-faisca-trilho {
-    grid-row: 1 / -1;
+  [data-pinta-theme] .pin-faisca-quadros__fim > .kz-ajuste + .kz-ajuste {
+    grid-row: 2;
   }
-  [data-pinta-theme] .pin-faisca-centro {
-    grid-column: 2;
-  }
-  [data-pinta-theme] .pin-faisca-lado {
-    width: auto;
-    max-height: 36dvh;
-    grid-column: 2;
-    box-shadow: 0 -2px 0 var(--pfx-linha);
-  }
-  [data-pinta-theme] .pin-faisca[data-pin-faixa] .pin-faisca-cores {
-    grid-template-columns: repeat(6, minmax(0, 1fr));
+  [data-pinta-theme] .pin-faisca-quadros__fim > .kz-ajuste ~ .kz-botao {
+    grid-row: 1 / span 2;
+    align-self: center;
   }
 }
 
-/* O celular: a página da ferramenta rola inteira, com os instrumentos sempre à vista. */
-@container pin-tela (width < 40rem) {
-  [data-pinta-theme] .pin-faisca-linha {
-    display: flex;
-    flex-direction: column;
-    overflow-y: auto;
-  }
-  [data-pinta-theme] .pin-faisca-linha > * {
-    flex: none;
-  }
-  [data-pinta-theme] .pin-faisca-trilho {
-    position: sticky;
-    bottom: 0;
-    z-index: 4;
-    display: flex;
-    width: auto;
-    order: 1;
-    gap: 0.5rem;
-    margin-top: auto;
-    padding: 0.5rem 0.5rem 0.75rem;
-    overflow-x: auto;
-    box-shadow: 0 -2px 0 var(--pfx-linha);
-  }
-  [data-pinta-theme] .pin-faisca-trilho > :is(p, h2, h3) {
-    display: none;
-  }
-  [data-pinta-theme] .pin-faisca-inst {
-    min-width: 3.5rem;
-    min-height: 4rem;
-    flex: 1 0 3.5rem;
-    padding: 0.25rem 1px;
-    font-size: 0.8125rem;
-    box-shadow: none;
-  }
-  [data-pinta-theme] .pin-faisca-inst[aria-pressed="true"] {
-    box-shadow: inset 0 0 0 3px var(--pfx-acao);
-  }
-  [data-pinta-theme] .pin-faisca-lado {
-    max-height: none;
-    padding: 0.5rem 1rem 1rem;
-    overflow: visible;
-    background: var(--pfx-fundo);
-    box-shadow: none;
-  }
+/* O celular: os ajustes passam para cima da folha, numa linha que corre. */
+@container kz-ferramenta (width < 40rem) {
   [data-pinta-theme] .pin-faisca-parte:not([data-ativa]) {
     background: var(--sz-card, #fff);
   }
-  [data-pinta-theme] .pin-faisca[data-pin-faixa] .pin-faisca-cores {
-    gap: 0.5rem;
-  }
-  [data-pinta-theme] .pin-faisca-cores > legend {
-    display: none;
-  }
-  [data-pinta-theme] .pin-faisca[data-pin-faixa] .pin-faisca-cor {
-    width: 2.75rem;
-    height: 2.75rem;
-  }
-  /* As opções passam para cima da folha, numa linha. */
   [data-pinta-theme] .pin-faisca[data-pin-faixa] .pin-faisca-centro {
     display: flex;
+    flex: none;
     flex-direction: column;
     gap: 0.75rem;
     padding: 0.75rem;
@@ -1677,22 +1378,40 @@
   [data-pinta-theme] .pin-faisca[data-pin-faixa] .pin-faisca-opcoes:empty {
     display: none;
   }
-  [data-pinta-theme] .pin-faisca[data-pin-faixa] .pin-faisca-carta {
+  [data-pinta-theme] .pin-faisca-opcoes .kz-ajustes {
     display: flex;
-    flex-direction: row;
     width: max-content;
+    flex-wrap: nowrap;
+  }
+  [data-pinta-theme] .pin-faisca-opcoes .kz-ajustes > legend {
+    display: none;
   }
   [data-pinta-theme] .pin-faisca[data-pin-faixa] .pin-faisca-folha {
     height: min(100cqw - 1.5rem, 58dvh);
     flex: none;
   }
-  [data-pinta-theme] .pin-faisca[data-pin-faixa] .pin-faisca-centro > .pin-faisca-quadros {
-    flex-direction: row;
-    align-self: stretch;
-    justify-content: center;
-    overflow: auto hidden;
+  [data-pinta-theme] .pin-pixel-ajustes {
+    display: contents;
   }
-  /* Do Inventor em diante: as tarefas em cima, as opções numa linha e a folha embaixo. */
+  [data-pinta-theme] .pin-faisca-quadros--em-pe,
+  [data-pinta-theme] .pin-faisca-quadros--em-pe > .pin-faisca-quadros__lista {
+    flex-direction: row;
+  }
+  /* Os quadros correm numa linha só, com o "Ver mexer" na frente. */
+  [data-pinta-theme] .pin-faisca-quadros {
+    gap: 0.75rem;
+    overflow-x: auto;
+  }
+  [data-pinta-theme]
+    .pin-faisca-quadros
+    > :is(.pin-faisca-quadros__lista, .pin-faisca-quadros__fim) {
+    display: contents;
+  }
+  [data-pinta-theme] .pin-faisca-quadros__fim > .kz-botao {
+    order: -1;
+    flex: none;
+  }
+  /* Do Inventor em diante: as tarefas em cima, os ajustes numa linha e a folha embaixo. */
   [data-pinta-theme] .pin-faisca[data-pin-faixa] .pin-mesa {
     flex: none;
     flex-direction: column;
@@ -1705,40 +1424,8 @@
   [data-pinta-theme] .pin-mesa > .pin-inventor-carta > .pin-inventor-segmentos {
     flex-flow: row nowrap;
   }
-  /* A Faísca tem os seis instrumentos grandes, em cima da folha, em duas linhas. */
-  [data-pinta-theme] .pin-faisca[data-pin-faixa="faisca"] .pin-faisca-linha > .kz-lugar-do-fim {
-    order: -2;
-    padding-top: 0.75rem;
-    background: var(--sz-card, #fff);
-  }
-  [data-pinta-theme] .pin-faisca[data-pin-faixa="faisca"] .pin-faisca-trilho {
-    position: static;
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    order: -1;
-    gap: 0.75rem 0.5rem;
-    margin: 0;
-    padding: 0.5rem 0.75rem 1rem;
-    box-shadow: 0 2px 0 var(--pfx-linha);
-  }
-  [data-pinta-theme] .pin-faisca[data-pin-faixa="faisca"] .pin-faisca-inst {
-    min-height: 5rem;
-    font-size: 1rem;
-    box-shadow: var(--pfx-botao);
-  }
-  [data-pinta-theme] .pin-faisca[data-pin-faixa="faisca"] .pin-faisca-inst[aria-pressed="true"] {
-    box-shadow: var(--pfx-escolhido);
-  }
 }
 
-[data-pinta-theme] .pin-faisca-ponto {
-  border-radius: 50%;
-  box-shadow: inset 0 0 0 2px rgb(15 26 51 / 0.25);
-}
-[data-pinta-theme] .pin-faisca-ctx--tirar,
-[data-pinta-theme] .pin-faisca-ctx--tirar .pin-faisca-ib {
-  color: #cf3f36;
-}
 /* O palco da Faísca: sem o fundo próprio (o da tela) e a folha com os cantos do canvas. */
 [data-pinta-theme] .pin-faisca .pin-stage {
   background: transparent;
@@ -1865,7 +1552,7 @@
   border-radius: calc(var(--pfx-raio) - 2px);
   background: var(--sz-card, #fff);
   color: var(--pfx-tinta);
-  font-size: var(--pfx-letra);
+  font-size: calc(var(--fx-letra, 1rem) * 0.9);
   font-weight: 900;
   box-shadow: var(--pfx-botao);
 }
@@ -1988,34 +1675,12 @@
   box-shadow: inset 0 0 0 2px var(--pfx-degrau);
 }
 
-/* As cartas: segmentos (Cheia/Contorno/Os dois, o balde) e o Pegar cor. */
-[data-pinta-theme] .pin-construtor-segmentos {
-  display: flex;
-  gap: 0.375rem;
-  margin: 0;
-  padding: 0;
-  border: 0;
-}
-[data-pinta-theme] .pin-construtor-segmento {
-  min-height: var(--pfx-toque);
-  padding: 0 0.875rem;
-  border: 0;
-  border-radius: 0.875rem;
-  background: #fff;
-  color: var(--pfx-tinta);
-  font-size: 0.875rem;
-  font-weight: 900;
-  box-shadow:
-    0 0 0 2px var(--pfx-linha),
-    0 3px 0 2px var(--pfx-degrau);
-}
-[data-pinta-theme] .pin-construtor-segmento[aria-pressed="true"] {
-  background: var(--pfx-acao-suave);
-  color: var(--pfx-acao-degrau);
-  box-shadow: 0 0 0 3px var(--pfx-acao);
-}
+/* O Pegar cor: a cor, a dica e "Guardar". */
 [data-pinta-theme] .pin-construtor-pegar {
-  align-items: center;
+  display: grid;
+  max-width: 9rem;
+  justify-items: center;
+  text-align: center;
   gap: 0.75rem;
 }
 [data-pinta-theme] .pin-construtor-pegar__cor {
@@ -2026,44 +1691,11 @@
   box-shadow: inset 0 0 0 3px rgb(15 26 51 / 0.14);
 }
 
-/* O Escolher: os três jeitos num trilho claro. */
-[data-pinta-theme] .pin-construtor-jeitos {
-  display: flex;
-  align-self: center;
-  gap: 0.25rem;
-  margin: 0;
-  padding: 0.25rem;
-  border: 0;
-  border-radius: 1.125rem;
-  background: #eff3f9;
-}
-[data-pinta-theme] .pin-construtor-jeito {
-  display: inline-flex;
-  min-width: 5.25rem;
-  min-height: var(--pfx-toque);
-  align-items: center;
-  justify-content: center;
-  gap: 0.375rem;
-  border: 0;
-  border-radius: 0.875rem;
-  background: #fff;
-  color: var(--pfx-tinta);
-  font-size: 0.875rem;
-  font-weight: 900;
-  box-shadow: var(--pfx-botao);
-}
-[data-pinta-theme] .pin-construtor-jeito[aria-pressed="true"] {
-  background: var(--pfx-acao-suave);
-  color: var(--pfx-acao-degrau);
-  box-shadow: 0 0 0 3px var(--pfx-acao);
-}
-
 /* A folha: a etiqueta do alvo, o Ver no cenário, o Prever e o Comparar. */
 [data-pinta-theme]
   .pin-construtor-folha
   > :is(
     .pin-construtor-etiqueta,
-    .pin-construtor-vista-botao,
     .pin-construtor-so-para-ver,
     .pin-construtor-prever,
     .pin-construtor-comparar
@@ -2090,28 +1722,6 @@
   background: var(--pfx-acao-suave);
   color: var(--pfx-acao-degrau);
   box-shadow: none;
-}
-[data-pinta-theme] .pin-construtor-vista-botao {
-  top: 0.75rem;
-  right: 0.75rem;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.375rem;
-  min-height: var(--pfx-lista, 2.75rem);
-  padding: 0 0.75rem;
-  border: 0;
-  border-radius: 0.875rem;
-  background: #fff;
-  color: var(--pfx-tinta);
-  font-size: 0.875rem;
-  font-weight: 900;
-  box-shadow:
-    0 0 0 2px var(--pfx-linha),
-    0 3px 0 2px var(--pfx-degrau);
-}
-[data-pinta-theme] .pin-construtor-vista-botao[aria-pressed="true"] {
-  background: var(--pfx-acao-suave);
-  color: var(--pfx-acao-degrau);
 }
 [data-pinta-theme] .pin-construtor-so-para-ver {
   bottom: 0.75rem;
@@ -2187,65 +1797,25 @@
 }
 
 /* Os quadros: a animação e o "O que muda", a lista, a velocidade. */
-[data-pinta-theme] .pin-construtor-quadros {
-  flex-wrap: wrap;
-  gap: 0.625rem;
-  padding: 0.5rem 0.75rem;
-}
-[data-pinta-theme] .pin-construtor-quadros__anim {
-  display: flex;
-  width: 8.25rem;
+[data-pinta-theme] .pin-construtor-anim {
+  display: grid;
   flex: none;
-  flex-direction: column;
-  gap: 0.25rem;
+  gap: calc(var(--pfx-relevo) + 0.375rem) 0.5rem;
+  position: relative;
 }
-[data-pinta-theme] .pin-construtor-quadros__anim .pin-construtor-mini {
-  justify-content: flex-start;
-}
-[data-pinta-theme] .pin-construtor-quadros__nome {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-[data-pinta-theme] .pin-construtor-muda {
-  min-height: 2rem;
-  padding: 2px 4px;
-  border: 0;
-  background: transparent;
-  color: #46536e;
-  font-size: 0.8125rem;
-  font-weight: 800;
-  line-height: 1.2;
-  text-align: left;
-}
-[data-pinta-theme] .pin-construtor-muda > b {
-  color: var(--pfx-tinta);
-  text-decoration: underline;
-  text-decoration-color: var(--pfx-degrau);
-  text-underline-offset: 3px;
-}
+/* A lista abre por cima da folha, encostada no botão da animação. */
 [data-pinta-theme] .pin-construtor-animacoes {
-  display: flex;
-  width: 100%;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.375rem;
-  margin: 0;
-  padding: 0;
-  border: 0;
-}
-[data-pinta-theme] .pin-construtor-quadros__lista {
-  display: flex;
-  min-width: 0;
-  flex: 1 1 18rem;
-  align-items: center;
-  gap: 0.5rem;
-  overflow-x: auto;
-  padding: 4px 2px;
-}
-[data-pinta-theme] .pin-construtor-vel__nome {
-  color: var(--pfx-tinta);
-  font-size: 0.9375rem;
+  position: absolute;
+  bottom: calc(100% + 0.75rem);
+  left: 0;
+  z-index: 5;
+  width: 15rem;
+  max-height: 50dvh;
+  padding: 1rem;
+  overflow-y: auto;
+  border-radius: var(--pfx-raio);
+  background: var(--sz-card, #fff);
+  box-shadow: var(--pfx-botao);
 }
 
 /* A coluna: as cores do projeto e as camadas. */
@@ -2280,8 +1850,6 @@
 }
 [data-pinta-theme] .pin-construtor-camadas {
   display: flex;
-  min-height: 0;
-  flex: 1;
   flex-direction: column;
   gap: 0.375rem;
   padding-top: 0.5rem;
@@ -2559,7 +2127,6 @@
 [data-pinta-theme] .pin-faisca--inventor {
   --pfx-toque: var(--fx-toque, 3.125rem);
   --pfx-toque-g: var(--fx-toque-g, 3.625rem);
-  --pfx-ladrilho: var(--fx-ladrilho, 2.25rem);
   --pfx-raio: var(--fx-raio, 0.9375rem);
   --pfx-relevo: var(--fx-relevo, 4px);
   --pfx-lista: 2.75rem;
@@ -2577,11 +2144,6 @@
   font-size: 0.6875rem;
   font-weight: 900;
   box-shadow: inset 0 0 0 1.5px var(--pfx-linha);
-}
-[data-pinta-theme] .pin-inventor-tecla--canto {
-  position: absolute;
-  top: 0.25rem;
-  right: 0.25rem;
 }
 
 /* O centro: as tarefas e a barra do palco, a carta da ferramenta, a folha ou a fase. */
@@ -2771,9 +2333,6 @@
 }
 
 /* A coluna da tarefa (332 px). */
-[data-pinta-theme] .pin-faisca--inventor .pin-inventor-lado {
-  gap: 0.75rem;
-}
 [data-pinta-theme] .pin-inventor-bloco {
   display: flex;
   flex-direction: column;
@@ -3154,10 +2713,6 @@
   color: var(--pfx-tinta);
   font-weight: 800;
 }
-[data-pinta-theme] .pin-inventor-lado-a-lado {
-  display: flex;
-  gap: 0.5rem;
-}
 [data-pinta-theme] .pin-inventor-comparada {
   display: flex;
   flex: 1;
@@ -3324,59 +2879,22 @@
   border-radius: var(--pfx-raio);
   background: rgb(255 255 255 / 0.94);
 }
+/* A Grade e o Espelho, no fim dos instrumentos. */
 [data-pinta-theme] .pin-pixel-ajustes {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.5rem;
-  margin: 0.5rem 0 0;
-  padding: 0.625rem 0 0;
-  border: 0;
+  grid-column: 1 / -1;
+  margin-top: 0.5rem;
+  padding-top: 0.875rem;
   border-top: 2px solid var(--pfx-linha);
 }
-[data-pinta-theme] .pin-pixel-ajuste {
-  min-height: var(--pfx-toque);
-  font-size: 0.875rem;
-}
-[data-pinta-theme] .pin-pixel-ajuste > svg {
-  width: 1.5rem;
-  height: 1.5rem;
-}
-[data-pinta-theme] .pin-pixel-tecla {
-  position: absolute;
-  top: 4px;
-  right: 6px;
-  min-width: 1.25rem;
-  padding: 0 4px;
-  border-radius: 6px;
-  background: #eff3f9;
-  color: #46536e;
-  font-size: 0.75rem;
-  font-weight: 900;
-  line-height: 1.25rem;
-}
 [data-pinta-theme] .pin-pixel-carta {
+  display: flex;
   flex-wrap: wrap;
   align-items: center;
-  max-width: 100%;
+  gap: 0.75rem;
 }
 [data-pinta-theme] .pin-pixel-dica {
   max-width: 22rem;
   margin: 0;
-}
-[data-pinta-theme] .pin-pixel-segmentos {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  min-width: 0;
-  margin: 0;
-  padding: 0;
-  border: 0;
-}
-[data-pinta-theme] .pin-pixel-ponto {
-  display: inline-block;
-  border-radius: 3px;
-  background: currentColor;
 }
 [data-pinta-theme] .pin-pixel-contagem {
   color: #46536e;
@@ -3603,20 +3121,6 @@
   --pin-arq-roxo-fundo: var(--pfx-acao-suave);
   --pin-arq-verde: #0b7a3e;
   --pin-arq-fio: #d6deea;
-}
-[data-pinta-theme] .pin-faisca--arquiteto .pin-arquiteto-trilho {
-  overflow-y: auto;
-  scrollbar-width: none;
-}
-[data-pinta-theme] .pin-arquiteto-nova-ponto {
-  position: absolute;
-  top: 0.25rem;
-  left: 0.375rem;
-  width: 0.625rem;
-  height: 0.625rem;
-  border-radius: 999px;
-  background: var(--pin-arq-verde, #0b7a3e);
-  box-shadow: 0 0 0 2px #fff;
 }
 [data-pinta-theme] .pin-arquiteto-centro {
   position: relative;
@@ -4120,21 +3624,8 @@
   font-size: 0.875rem;
   font-weight: 800;
 }
-[data-pinta-theme] .pin-visionario-nova {
-  position: absolute;
-  top: 0.25rem;
-  left: 0.25rem;
-  display: inline-block;
-  width: 0.5rem;
-  height: 0.5rem;
-  border-radius: 999px;
-  background: var(--pin-vis-faixa, #a3271f);
-}
 [data-pinta-theme] .pin-visionario-alinhar {
   position: relative;
-}
-[data-pinta-theme] .pin-visionario-alinhar .pin-visionario-nova {
-  position: static;
 }
 [data-pinta-theme] .pin-visionario-projeto {
   overflow: hidden;

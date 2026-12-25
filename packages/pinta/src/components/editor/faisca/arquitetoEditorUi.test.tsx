@@ -222,7 +222,7 @@ describe('o portão do Arquiteto', () => {
       'H',
     ])
     // As novas desta faixa levam a marca até a primeira vez (no nome acessível também).
-    const novas = botoes.filter((b) => b.querySelector('.pin-arquiteto-nova-ponto') !== null)
+    const novas = botoes.filter((b) => b.querySelector('.kz-instrumento__novo') !== null)
     expect(novas.map((b) => b.textContent?.replace(A.novaSr, '').replace(/[A-Z]$/, ''))).toEqual([
       'Pontos',
       'Caneta',
@@ -277,7 +277,7 @@ describe('o portão do Arquiteto', () => {
     expect(dica()).toBe(A.usarFala)
     const caneta = trilho().getByRole('button', { name: 'Caneta' })
     expect(caneta.getAttribute('aria-pressed')).toBe('true')
-    expect(caneta.querySelector('.pin-arquiteto-nova-ponto') === null).toBe(true)
+    expect(caneta.querySelector('.kz-instrumento__novo') === null).toBe(true)
     expect(localStorage.getItem('sz:pinta:arquiteto:usadas')).toBe('["caneta"]')
   })
 })

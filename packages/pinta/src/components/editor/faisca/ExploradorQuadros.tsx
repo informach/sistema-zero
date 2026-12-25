@@ -20,19 +20,11 @@ import { COPY } from '../../../core/copy'
 import type { VectorFrame } from '../../../core/project'
 import { VectorFrameSvg } from '../../../vector/VectorFrameSvg'
 import { useEditor, useEditorStores, useSession } from '../editorContext'
-import { IconeMais, IconePapelDeSeda, IconeQuadros, IconeTocar } from './icones'
+import { FilaDeQuadros } from '../FilaDeQuadros'
+import { menosMovimento } from '../menosMovimento'
 
 /** O teto do canvas: quatro quadros (o "Novo quadro" some no quarto). */
 export const QUADROS_MAX = 4
-
-function menosMovimento(apoio: boolean): boolean {
-  if (apoio) return true
-  return (
-    typeof window !== 'undefined' &&
-    typeof window.matchMedia === 'function' &&
-    window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  )
-}
 
 /** A animação do personagem vetorial aberto, ou `null` (cenário, peças). */
 function useAnimacao() {
@@ -120,24 +112,12 @@ export function ExploradorQuadros({
   }
 
   return (
-    <section className="pin-faisca-quadros" aria-label={titulo}>
-      {poses ? (
-        <span className="pin-faisca-quadros__titulo" aria-hidden="true">
-          <IconeQuadros />
-          {titulo}
-        </span>
-      ) : null}
-      {frames.map((frame, index) => (
-        <button
-          // Os quadros não têm id; a posição é a identidade na faixa.
-          // biome-ignore lint/suspicious/noArrayIndexKey: o quadro é a posição dele
-          key={index}
-          type="button"
-          className="pin-faisca-quadro"
-          aria-label={nome(index)}
-          aria-pressed={index === atual}
-          onClick={() => escolherQuadro(index)}
-        >
+    <FilaDeQuadros
+      nome={titulo}
+      emPe={poses}
+      quadros={frames.map((frame, index) => ({
+        nome: nome(index),
+        miniatura: (
           <VectorFrameSvg
             width={asset.frameWidth}
             face={asset.carinha}
@@ -145,42 +125,30 @@ export function ExploradorQuadros({
             shapes={frame as VectorFrame}
             className="pin-faisca-quadro__svg"
           />
-          <span className="pin-faisca-quadro__numero" aria-hidden="true">
-            {index + 1}
-          </span>
-        </button>
-      ))}
-      {total < limite ? (
-        <button
-          type="button"
-          className="pin-faisca-quadro pin-faisca-quadro--novo"
-          aria-label={novo}
-          onClick={novoQuadro}
-        >
-          <IconeMais size={24} />
-          {novo}
-        </button>
-      ) : null}
-      {poses ? null : (
-        <>
-          {' '}
-          <span className="pin-faisca-espaco" />
-          <button
-            type="button"
-            className="pin-faisca-seda"
-            aria-pressed={onion}
-            onClick={() => session.getState().toggleOnion()}
-          >
-            <IconePapelDeSeda />
-            {COPY.explorador.papelDeSeda}
-          </button>
-          <button type="button" className="pin-faisca-mexer" onClick={verMexer}>
-            <IconeTocar tocando={tocando} />
-            {tocando ? COPY.explorador.parar : COPY.explorador.verMexer}
-          </button>
-        </>
-      )}
-    </section>
+        ),
+      }))}
+      atual={atual}
+      onQuadro={escolherQuadro}
+      novo={total < limite ? { nome: novo, palavra: true, onClick: novoQuadro } : null}
+      seda={
+        poses
+          ? null
+          : {
+              nome: COPY.explorador.papelDeSeda,
+              ligada: onion,
+              onClick: () => session.getState().toggleOnion(),
+            }
+      }
+      mexer={
+        poses
+          ? undefined
+          : {
+              nome: tocando ? COPY.explorador.parar : COPY.explorador.verMexer,
+              tocando,
+              onClick: verMexer,
+            }
+      }
+    />
   )
 }
 

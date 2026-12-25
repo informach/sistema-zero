@@ -8,6 +8,7 @@
  * ⭐ Toda mudança do trabalho devolve um desenho NOVO: a tela grava com UM commit (um desfazer).
  * Os textos do trabalho são da criança: nunca vão à voz da plataforma.
  */
+
 import {
   ARQUITETO_VISTAS,
   ARQUITETO_WORK_LIMITS,
@@ -21,6 +22,7 @@ import {
   type ArquitetoWork,
 } from '@sistemazero/core/creations/arquiteto-work'
 import { PINTA_VECTOR_TOOL_NAMES } from '@sistemazero/core/creator-tools/tool-names'
+import type { CorDeFuncao } from '@sistemazero/ui/kids'
 import type { VectorFrame } from '../../../core/project'
 import { restoreVectorVersion, saveVectorVersion } from '../../../core/vectorVersions'
 import { boundsUnion, round2, shapeBounds, translateShape } from '../../../vector/geometry'
@@ -69,8 +71,7 @@ export interface ArquitetoToolInfo {
   /** O id da curadoria da aula (`core/toolCuration.ts`). */
   curadoria: string
   nova: boolean
-  tile: string
-  ink: string
+  cor: CorDeFuncao
   d: string
 }
 
@@ -81,21 +82,20 @@ function nomeDe(tool: keyof typeof PINTA_VECTOR_TOOL_NAMES) {
 function info(
   id: ArquitetoTool,
   vectorTool: VectorTool,
-  tile: string,
+  cor: CorDeFuncao,
   d: string,
-  extra: Partial<Pick<ArquitetoToolInfo, 'label' | 'tecla' | 'curadoria' | 'nova' | 'ink'>> = {},
+  extra: Partial<Pick<ArquitetoToolInfo, 'label' | 'tecla' | 'curadoria' | 'nova'>> = {},
 ): ArquitetoToolInfo {
   const dicionario = vectorTool in PINTA_VECTOR_TOOL_NAMES ? nomeDe(vectorTool as never) : null
   return {
     id,
     vectorTool,
-    tile,
+    cor,
     d,
     label: extra.label ?? dicionario?.nome ?? id,
     tecla: extra.tecla !== undefined ? extra.tecla : (dicionario?.tecla ?? null),
     curadoria: extra.curadoria ?? vectorTool,
     nova: extra.nova ?? false,
-    ink: extra.ink ?? '#FFFFFF',
   }
 }
 
@@ -105,17 +105,17 @@ function info(
  * grupo de arrastar (letra do Retângulo); Degradê e Misturar são ações na escolha, sem letra.
  */
 export const ARQUITETO_TOOLS: readonly ArquitetoToolInfo[] = [
-  info('escolher', 'select', '#1B5CF3', 'M5 3l13 8-6 1.5L9 19z'),
-  info('pontos', 'reshape', '#0B7A3E', 'M5 19L12 5l7 14', { nova: true }),
-  info('lapis', 'brush', '#6D3BF5', 'M4 20l1-5L16 4a2.1 2.1 0 0 1 3 3L8 18z'),
-  info('caneta', 'pen', '#0B7A3E', 'M12 19l7-7-7-7-7 7z', { nova: true }),
-  info('linha', 'line', '#6D3BF5', 'M5 19L19 5'),
-  info('formas', 'rect', '#6D3BF5', 'M4 4h7v7H4zM17.5 14a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7z', {
+  info('escolher', 'select', 'azul', 'M5 3l13 8-6 1.5L9 19z'),
+  info('pontos', 'reshape', 'azul', 'M5 19L12 5l7 14', { nova: true }),
+  info('lapis', 'brush', 'laranja', 'M4 20l1-5L16 4a2.1 2.1 0 0 1 3 3L8 18z'),
+  info('caneta', 'pen', 'laranja', 'M12 19l7-7-7-7-7 7z', { nova: true }),
+  info('linha', 'line', 'teal', 'M5 19L19 5'),
+  info('formas', 'rect', 'roxo', 'M4 4h7v7H4zM17.5 14a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7z', {
     label: C.tool.formas,
   }),
-  info('texto', 'text', '#0B7A3E', 'M5 6V4h14v2M12 4v16M9 20h6', { nova: true }),
-  info('balde', 'fill', '#0E7C86', 'M5 11l7-7 7 7-7 7z'),
-  info('degrade', 'select', '#0B7A3E', 'M4 4h16v16H4zM4 20L20 4', {
+  info('texto', 'text', 'noite', 'M5 6V4h14v2M12 4v16M9 20h6', { nova: true }),
+  info('balde', 'fill', 'verde', 'M5 11l7-7 7 7-7 7z'),
+  info('degrade', 'select', 'verde', 'M4 4h16v16H4zM4 20L20 4', {
     label: C.tool.degrade,
     tecla: null,
     curadoria: 'fill',
@@ -124,16 +124,16 @@ export const ARQUITETO_TOOLS: readonly ArquitetoToolInfo[] = [
   info(
     'misturar',
     'select',
-    '#0B7A3E',
+    'roxo',
     'M9 15a6 6 0 1 1 0-12 6 6 0 0 1 0 12zM15 21a6 6 0 1 1 0-12 6 6 0 0 1 0 12z',
     { label: C.tool.misturar, tecla: null, curadoria: 'select', nova: true },
   ),
-  info('apagar', 'eraser', '#C8246F', 'M7 20h10M5 15l9-9 5 5-9 9H7z'),
-  info('pegar', 'picker', '#0E7C86', 'M14 4l6 6-9 9H5v-6z'),
+  info('apagar', 'eraser', 'vermelho', 'M7 20h10M5 15l9-9 5 5-9 9H7z'),
+  info('pegar', 'picker', 'rosa', 'M14 4l6 6-9 9H5v-6z'),
   info(
     'mao',
     'pan',
-    '#46536E',
+    'cinza',
     'M8 13V6a2 2 0 0 1 4 0v5M12 11V4a2 2 0 0 1 4 0v8M16 12V7a2 2 0 0 1 4 0v7a7 7 0 0 1-14 0v-2a2 2 0 0 1 4 0',
   ),
 ]

@@ -59,7 +59,8 @@ async function abrir(
 const trilho = () => within(screen.getByRole('navigation', { name: COPY.faisca.tools }))
 const instrumento = (nome: string) => trilho().getByRole('button', { name: nome })
 const palco = () => screen.getByRole('img', { name: COPY.a11y.drawArea })
-const fala = () => document.querySelector('.pin-faisca-lado .kz-zappy-da-ferramenta p')?.textContent
+const fala = () =>
+  document.querySelector('.kz-lado-da-ferramenta .kz-zappy-da-ferramenta p')?.textContent
 
 /** happy-dom não faz layout: o palco ganha a medida do desenho (480 x 360, zoom 1). */
 function medirPalco(width = 480, height = 360): HTMLElement {
@@ -212,9 +213,8 @@ describe('o trilho e as cartas', () => {
     expect(
       within(mexer)
         .getAllByRole('button')
-        .map((b) => b.getAttribute('aria-label')),
+        .map((b) => b.getAttribute('aria-label') ?? b.textContent),
     ).toEqual(['Levar', 'Maior', 'Menor', 'Copiar', 'Na frente', 'Atrás', 'Tirar'])
-    // Os rótulos ficam embaixo dos ícones.
     expect(mexer.textContent).toBe('LevarMaiorMenorCopiarNa frenteAtrásTirar')
     fireEvent.click(instrumento('Apagar'))
     expect(grupo(COPY.faisca.thickness) !== null).toBe(true)

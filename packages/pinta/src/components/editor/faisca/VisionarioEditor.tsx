@@ -24,6 +24,7 @@
 
 import type { ArquitetoContexto, ArquitetoNota } from '@sistemazero/core/creations/arquiteto-work'
 import { resumoDosTestes } from '@sistemazero/core/creations/visionario-work'
+import { Instrumento, Instrumentos, LadoDaFerramenta } from '@sistemazero/ui/kids'
 import { RodapeDaFerramenta } from '@sistemazero/ui/kids/galeria'
 import { type JSX, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { COPY } from '../../../core/copy'
@@ -1051,10 +1052,7 @@ function VisionarioTela({
       }
       janelas={<Festa pronto={pronto} />}
     >
-      <nav
-        aria-label={COPY.faisca.tools}
-        className="pin-faisca-trilho pin-arquiteto-trilho pin-visionario-trilho"
-      >
+      <Instrumentos rotulo={COPY.faisca.tools} colunas={3} className="pin-visionario-trilho">
         {GRUPOS_DO_TRILHO.map((grupo) => {
           const doGrupo = ferramentas.filter((info) => info.grupo === grupo)
           if (doGrupo.length === 0) return null
@@ -1063,46 +1061,28 @@ function VisionarioTela({
               <p className="pin-visionario-grupo__nome" aria-hidden="true">
                 {V.grupos[grupo]}
               </p>
-              {doGrupo.map((info) => {
-                const marca = info.nova && !usadas.includes(info.id as NovidadeDoVisionario)
-                return (
-                  <button
-                    key={info.id}
-                    type="button"
-                    className="pin-faisca-inst"
-                    aria-pressed={tool === info.id}
-                    aria-keyshortcuts={info.tecla ?? undefined}
-                    title={A.ferramentaTitulo(info.label, info.tecla)}
-                    onClick={() => escolherFerramenta(info.id)}
-                  >
-                    <span
-                      className="pin-faisca-lad"
-                      style={{ background: info.tile, color: info.ink }}
-                    >
-                      <Traco d={info.d} size={20} />
-                    </span>
-                    {info.label}
-                    {marca ? (
-                      <>
-                        <span className="pin-visionario-nova" aria-hidden="true" />
-                        <span className="sr-only">{V.novaNestaFaixaSr}</span>
-                      </>
-                    ) : null}
-                    {apoios.atalhos && info.tecla ? (
-                      <span
-                        className="pin-inventor-tecla pin-inventor-tecla--canto"
-                        aria-hidden="true"
-                      >
-                        {info.tecla}
-                      </span>
-                    ) : null}
-                  </button>
-                )
-              })}
+              {doGrupo.map((info) => (
+                <Instrumento
+                  key={info.id}
+                  nome={info.label}
+                  cor={info.cor}
+                  desenho={<Traco d={info.d} size={20} />}
+                  escolhido={tool === info.id}
+                  tecla={apoios.atalhos ? info.tecla : null}
+                  novo={
+                    info.nova &&
+                    !usadas.includes(info.id as NovidadeDoVisionario) &&
+                    V.novaNestaFaixaSr
+                  }
+                  aria-keyshortcuts={info.tecla ?? undefined}
+                  title={A.ferramentaTitulo(info.label, info.tecla)}
+                  onClick={() => escolherFerramenta(info.id)}
+                />
+              ))}
             </fieldset>
           )
         })}
-      </nav>
+      </Instrumentos>
       <div className="pin-faisca-centro pin-inventor-centro pin-arquiteto-centro">
         {objetivo || publico ? (
           <p className="pin-visionario-projeto">{V.projeto(objetivo, publico)}</p>
@@ -1225,10 +1205,7 @@ function VisionarioTela({
           />
         ) : null}
       </div>
-      <aside
-        className="pin-faisca-lado pin-inventor-lado"
-        aria-label={tarefa === 'testar' ? V.subs[subVisivel] : V.colunaDa[tarefa]}
-      >
+      <LadoDaFerramenta rotulo={tarefa === 'testar' ? V.subs[subVisivel] : V.colunaDa[tarefa]}>
         {tarefa === 'desenhar' ? (
           <>
             <FaseDoDesenhoBloco
@@ -1349,7 +1326,7 @@ function VisionarioTela({
         ) : (
           <p className="pin-construtor-dica">{A.cenarioSemEstados}</p>
         )}
-      </aside>
+      </LadoDaFerramenta>
       {painel === 'proposta' ? (
         <PainelProposta
           asset={assetDaProposta}

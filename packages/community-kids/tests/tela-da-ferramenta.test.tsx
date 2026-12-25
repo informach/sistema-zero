@@ -1,0 +1,88 @@
+import { afterEach, describe, expect, mock, test } from 'bun:test'
+import {
+  Ajuste,
+  Ajustes,
+  CoresDaFerramenta,
+  Instrumento,
+  Instrumentos,
+  LadoDaFerramenta,
+  LugarDaFerramenta,
+  TelaDaFerramenta,
+} from '@sistemazero/ui/kids'
+import { cleanup, fireEvent, render, screen, within } from '@testing-library/react'
+import { Pencil } from 'lucide-react'
+
+afterEach(cleanup)
+
+describe('a tela de uma ferramenta', () => {
+  test('a barra, o trabalho, a coluna e o rodapé, com a janela fora do que para', () => {
+    render(
+      <TelaDaFerramenta
+        aria-label="Desenho"
+        barra={<header>Barra</header>}
+        rodape={<footer>Rodapé</footer>}
+        janelas={<div>Janela</div>}
+        parada
+      >
+        <Instrumentos rotulo="Instrumentos">
+          <Instrumento nome="Lápis" cor="azul" desenho={<Pencil />} escolhido tecla="B" />
+          <Instrumento nome="Balde" cor="verde" desenho={<Pencil />} escolhido={false} />
+        </Instrumentos>
+        <LadoDaFerramenta rotulo="Cores">
+          <p>Coluna</p>
+        </LadoDaFerramenta>
+      </TelaDaFerramenta>,
+    )
+    const tela = document.querySelector('.kz-ferramenta') as HTMLElement
+    expect(tela.getAttribute('aria-label')).toBe('Desenho')
+    expect(tela.textContent).toContain('Rodapé')
+    // A mesa parada não recebe toque; a barra e a janela aberta recebem.
+    expect(screen.getByText('Coluna').closest('[inert]') !== null).toBe(true)
+    expect(screen.getByText('Barra').closest('[inert]') === null).toBe(true)
+    expect(screen.getByText('Janela').closest('[inert]') === null).toBe(true)
+  })
+
+  test('o instrumento diz a tecla e se é o escolhido; o ajuste sem palavra tem nome', () => {
+    const girar = mock(() => {})
+    render(
+      <LugarDaFerramenta>
+        <Instrumentos rotulo="Instrumentos" colunas={2}>
+          <Instrumento nome="Lápis" cor="azul" desenho={<Pencil />} escolhido tecla="B" />
+        </Instrumentos>
+        <Ajustes nome="Como ela fica" escrito colunas={2}>
+          <Ajuste nome="Girar" desenho={<Pencil />} onClick={girar} />
+          <Ajuste nome="Médio" jeito="so-desenho" desenho={<Pencil />} escolhido />
+        </Ajustes>
+      </LugarDaFerramenta>,
+    )
+    const lapis = screen.getByRole('button', { name: 'Lápis' })
+    expect(lapis.getAttribute('aria-pressed')).toBe('true')
+    expect(lapis.querySelector('kbd')?.textContent).toBe('B')
+    const grupo = within(screen.getByRole('group', { name: 'Como ela fica' }))
+    expect(grupo.queryByText('Como ela fica') !== null).toBe(true)
+    const medio = grupo.getByRole('button', { name: 'Médio' })
+    expect(medio.textContent).toBe('')
+    expect(medio.getAttribute('aria-pressed')).toBe('true')
+    fireEvent.click(grupo.getByRole('button', { name: 'Girar' }))
+    expect(girar).toHaveBeenCalledTimes(1)
+  })
+
+  test('as cores: uma escolhida, cada uma com o nome', () => {
+    const cor = mock((_: string) => {})
+    render(
+      <CoresDaFerramenta
+        nome="Cores"
+        cores={[
+          { id: 'azul', nome: 'Azul', hex: '#1b5cf3' },
+          { id: 'verde', nome: 'Verde', hex: '#2fbf71' },
+        ]}
+        escolhida="verde"
+        onCor={cor}
+      />,
+    )
+    const cores = within(screen.getByRole('group', { name: 'Cores' }))
+    expect(cores.getByRole('button', { name: 'Verde' }).getAttribute('aria-pressed')).toBe('true')
+    fireEvent.click(cores.getByRole('button', { name: 'Azul' }))
+    expect(cor.mock.calls).toEqual([['azul']])
+  })
+})

@@ -28,6 +28,7 @@ import type {
   ArquitetoNota,
   ArquitetoSeta,
 } from '@sistemazero/core/creations/arquiteto-work'
+import { Instrumento, Instrumentos, LadoDaFerramenta } from '@sistemazero/ui/kids'
 import { RodapeDaFerramenta } from '@sistemazero/ui/kids/galeria'
 import { type JSX, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { COPY } from '../../../core/copy'
@@ -891,38 +892,22 @@ function ArquitetoTela({
       }
       janelas={<Festa pronto={pronto} />}
     >
-      <nav aria-label={COPY.faisca.tools} className="pin-faisca-trilho pin-arquiteto-trilho">
-        {ferramentas.map((info) => {
-          const marca = info.nova && !usadas.includes(info.id as FerramentaNova)
-          return (
-            <button
-              key={info.id}
-              type="button"
-              className="pin-faisca-inst"
-              aria-pressed={tool === info.id}
-              aria-keyshortcuts={info.tecla ?? undefined}
-              title={A.ferramentaTitulo(info.label, info.tecla)}
-              onClick={() => escolherFerramenta(info.id)}
-            >
-              <span className="pin-faisca-lad" style={{ background: info.tile, color: info.ink }}>
-                <Traco d={info.d} size={20} />
-              </span>
-              {info.label}
-              {marca ? (
-                <>
-                  <span className="pin-arquiteto-nova-ponto" aria-hidden="true" />
-                  <span className="sr-only">{A.novaSr}</span>
-                </>
-              ) : null}
-              {apoios.atalhos && info.tecla ? (
-                <span className="pin-inventor-tecla pin-inventor-tecla--canto" aria-hidden="true">
-                  {info.tecla}
-                </span>
-              ) : null}
-            </button>
-          )
-        })}
-      </nav>
+      <Instrumentos rotulo={COPY.faisca.tools} colunas={2}>
+        {ferramentas.map((info) => (
+          <Instrumento
+            key={info.id}
+            nome={info.label}
+            cor={info.cor}
+            desenho={<Traco d={info.d} size={20} />}
+            escolhido={tool === info.id}
+            tecla={apoios.atalhos ? info.tecla : null}
+            novo={info.nova && !usadas.includes(info.id as FerramentaNova) && A.novaSr}
+            aria-keyshortcuts={info.tecla ?? undefined}
+            title={A.ferramentaTitulo(info.label, info.tecla)}
+            onClick={() => escolherFerramenta(info.id)}
+          />
+        ))}
+      </Instrumentos>
       <div className="pin-faisca-centro pin-inventor-centro pin-arquiteto-centro">
         <div className="pin-inventor-palco-barra">
           <fieldset className="pin-inventor-tarefas" aria-label={A.tarefa}>
@@ -1044,7 +1029,7 @@ function ArquitetoTela({
           />
         ) : null}
       </div>
-      <aside className="pin-faisca-lado pin-inventor-lado" aria-label={A.colunaDa[tarefa]}>
+      <LadoDaFerramenta rotulo={A.colunaDa[tarefa]}>
         {tarefa === 'desenhar' ? (
           <PainelDesenhar
             mexendo={tool === 'escolher' || tool === 'pontos' || tool === 'misturar'}
@@ -1114,7 +1099,7 @@ function ArquitetoTela({
         ) : (
           <p className="pin-construtor-dica">{A.cenarioSemEstados}</p>
         )}
-      </aside>
+      </LadoDaFerramenta>
       {painel === 'decisoes' ? (
         <PainelDecisoes
           asset={asset}

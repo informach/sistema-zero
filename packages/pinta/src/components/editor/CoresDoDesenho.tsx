@@ -1,8 +1,9 @@
+import { CoresDaFerramenta } from '@sistemazero/ui/kids'
 import type { JSX } from 'react'
 import { COPY } from '../../core/copy'
 import { FAISCA_COLORS } from './faisca/faiscaEditor'
 
-/** As cores da coluna da direita. `rotulo` escreve "Cores" em cima delas (a Faísca não tem). */
+/** As cores do Pinta na coluna da direita. `rotulo` escreve "Cores" em cima delas. */
 export function CoresDoDesenho({
   nome = COPY.faisca.colors,
   cores = FAISCA_COLORS,
@@ -17,19 +18,12 @@ export function CoresDoDesenho({
   rotulo?: string
 }): JSX.Element {
   return (
-    <fieldset aria-label={nome} className="pin-faisca-cores">
-      {rotulo ? <legend className="pin-faisca-rotulo">{rotulo}</legend> : null}
-      {cores.map((item) => (
-        <button
-          key={item.hex}
-          type="button"
-          className="pin-faisca-cor"
-          aria-label={item.name}
-          aria-pressed={cor.toLowerCase() === item.hex.toLowerCase()}
-          style={{ background: item.hex }}
-          onClick={() => onCor(item.hex)}
-        />
-      ))}
-    </fieldset>
+    <CoresDaFerramenta
+      nome={nome}
+      escrito={rotulo}
+      cores={cores.map((item) => ({ id: item.hex, nome: item.name, hex: item.hex }))}
+      escolhida={cores.find((item) => item.hex.toLowerCase() === cor.toLowerCase())?.hex ?? null}
+      onCor={onCor}
+    />
   )
 }

@@ -22,6 +22,7 @@
  */
 
 import type { InventorCheckId } from '@sistemazero/core/creations/inventor-work'
+import { Instrumento, Instrumentos, LadoDaFerramenta } from '@sistemazero/ui/kids'
 import { RodapeDaFerramenta } from '@sistemazero/ui/kids/galeria'
 import { type JSX, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { COPY } from '../../../core/copy'
@@ -607,33 +608,23 @@ function InventorTela({
       }
       janelas={<Festa pronto={pronto} />}
     >
-      <nav aria-label={COPY.faisca.tools} className="pin-faisca-trilho">
+      <Instrumentos rotulo={COPY.faisca.tools}>
         {ferramentas.map((info) => (
-          <button
+          <Instrumento
             key={info.id}
-            type="button"
-            className="pin-faisca-inst"
-            aria-pressed={tool === info.id}
+            nome={info.label}
+            cor={info.cor}
+            desenho={
+              info.id === 'mao' ? <Traco d={MAO} size={20} /> : <IconeInstrumento tool={info.id} />
+            }
+            escolhido={tool === info.id}
+            tecla={apoios.atalhos ? info.tecla : null}
             aria-keyshortcuts={info.tecla}
             title={C.ferramentaTitulo(info.label, info.tecla)}
             onClick={() => escolherFerramenta(info.id)}
-          >
-            <span className="pin-faisca-lad" style={{ background: info.tile, color: info.ink }}>
-              {info.id === 'mao' ? (
-                <Traco d={MAO} size={20} />
-              ) : (
-                <IconeInstrumento tool={info.id} />
-              )}
-            </span>
-            {info.label}
-            {apoios.atalhos ? (
-              <span className="pin-inventor-tecla pin-inventor-tecla--canto" aria-hidden="true">
-                {info.tecla}
-              </span>
-            ) : null}
-          </button>
+          />
         ))}
-      </nav>
+      </Instrumentos>
       <div className="pin-faisca-centro pin-inventor-centro">
         <div className="pin-inventor-palco-barra">
           <fieldset className="pin-inventor-tarefas" aria-label={C.tarefa}>
@@ -768,7 +759,7 @@ function InventorTela({
           />
         ) : null}
       </div>
-      <aside className="pin-faisca-lado pin-inventor-lado" aria-label={C.painelDa[tarefa]}>
+      <LadoDaFerramenta rotulo={C.painelDa[tarefa]}>
         {tarefa === 'desenhar' ? (
           <PainelDesenhar
             mexendo={tool === 'escolher'}
@@ -806,7 +797,7 @@ function InventorTela({
             {...(aula.naAula ? {} : { onUsar: () => void usarNoJogo() })}
           />
         )}
-      </aside>
+      </LadoDaFerramenta>
       {painel === 'plano' ? (
         <PainelPlano
           asset={asset}

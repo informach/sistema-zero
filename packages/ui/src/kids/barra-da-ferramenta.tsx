@@ -54,6 +54,9 @@ interface Volta {
 const CELULAR = 640
 /** Abaixo disto os painéis, os Apoios e a ajuda entram em "Mais opções". */
 const TABLET = 896
+/** O que a barra ocupa sem os painéis (voltar, nome, Carinhas, desfazer, Pronto!) e cada painel. */
+const SEM_OS_PAINEIS = 620
+const CADA_PAINEL = 74
 
 /** A largura que a barra tem: a ferramenta também abre dentro da aula. */
 function useLargura() {
@@ -157,7 +160,9 @@ export function BarraDaFerramenta({
   const [caixa, largura] = useLargura()
   const [mais, setMais] = useState(false)
   const celular = largura < CELULAR
-  const estreita = celular || largura < TABLET
+  // Cada painel ocupa o lugar dele: com muitos, a barra só cabe inteira numa tela maior.
+  const estreita =
+    celular || largura < Math.max(TABLET, SEM_OS_PAINEIS + (paineis?.ids.length ?? 0) * CADA_PAINEL)
   const jovem = desde(faixa, 'construtor')
   const lugarDoFim = useLugarDoFim()
   const embaixo = celular ? lugarDoFim : null

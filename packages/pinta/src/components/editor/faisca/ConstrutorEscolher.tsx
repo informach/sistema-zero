@@ -11,6 +11,8 @@
  * O "Original" é o contorno tracejado do escolhido como estava antes da primeira mudança: só de
  * vista (`VectorStage overlay`), nunca no documento.
  */
+import { Ajuste, Ajustes } from '@sistemazero/ui/kids'
+import { Copy, Eye, Trash2 } from 'lucide-react'
 import { type JSX, type ReactNode, useState } from 'react'
 import { COPY } from '../../../core/copy'
 import { newId } from '../../../core/id'
@@ -452,77 +454,42 @@ export function useEscolherDoConstrutor({
   }
 }
 
-/** A carta do Escolher: Copiar, os três jeitos, as ações do jeito, Original e Tirar. */
+/** O Escolher: os três jeitos, as ações do jeito, Copiar, Original e Tirar. */
 export function CartaDoEscolher({ escolher }: { escolher: EscolherDoConstrutor }): JSX.Element {
   return (
-    <fieldset
-      aria-label={COPY.construtor.mudar}
-      className="pin-faisca-carta pin-faisca-carta--mexer pin-construtor-carta"
-    >
-      <span className="pin-faisca-ctx">
-        <button
-          type="button"
-          className="pin-faisca-ib"
-          aria-label={COPY.construtor.copiar}
-          onClick={escolher.copiar}
-        >
-          <Traco d="M8 8h12v12H8z M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" />
-        </button>
-        <span aria-hidden="true">{COPY.construtor.copiar}</span>
-      </span>
-      <span className="pin-faisca-divisoria" aria-hidden="true" />
-      <fieldset aria-label={COPY.construtor.jeitoDeMudar} className="pin-construtor-jeitos">
+    <Ajustes nome={COPY.construtor.mudar}>
+      <Ajustes nome={COPY.construtor.jeitoDeMudar}>
         {(Object.keys(ACOES_DO_JEITO) as Jeito[]).map((jeito) => (
-          <button
+          <Ajuste
             key={jeito}
-            type="button"
-            className="pin-construtor-jeito"
-            aria-pressed={escolher.jeito === jeito}
+            nome={COPY.construtor.jeito[jeito]}
+            desenho={<Traco d={ICONE_DO_JEITO[jeito]} />}
+            escolhido={escolher.jeito === jeito}
             onClick={() => escolher.setJeito(jeito)}
-          >
-            <Traco d={ICONE_DO_JEITO[jeito]} size={18} />
-            {COPY.construtor.jeito[jeito]}
-          </button>
+          />
         ))}
-      </fieldset>
-      {ACOES_DO_JEITO[escolher.jeito].map((acao) => (
-        <span key={acao} className="pin-faisca-ctx">
-          <button
-            type="button"
-            className="pin-faisca-ib"
+      </Ajustes>
+      <Ajustes nome={COPY.construtor.jeito[escolher.jeito]} colunas={2}>
+        {ACOES_DO_JEITO[escolher.jeito].map((acao) => (
+          <Ajuste
+            key={acao}
+            nome={COPY.construtor.acao[acao]}
             aria-label={COPY.construtor.acaoAria[acao]}
+            desenho={<Traco d={ICONE_DA_ACAO[acao]} />}
             onClick={() => escolher.pedir(acao)}
-          >
-            <Traco d={ICONE_DA_ACAO[acao]} />
-          </button>
-          <span aria-hidden="true">{COPY.construtor.acao[acao]}</span>
-        </span>
-      ))}
-      <span className="pin-faisca-divisoria" aria-hidden="true" />
-      <span className="pin-faisca-ctx">
-        <button
-          type="button"
-          className="pin-faisca-ib"
+          />
+        ))}
+        <Ajuste nome={COPY.construtor.copiar} desenho={<Copy />} onClick={escolher.copiar} />
+        <Ajuste
+          nome={COPY.construtor.original}
           aria-label={COPY.construtor.originalAria}
-          aria-pressed={escolher.original}
+          desenho={<Eye />}
+          escolhido={escolher.original}
           onClick={() => escolher.setOriginal(!escolher.original)}
-        >
-          <Traco d="M3 7a2 2 0 0 1 2-2h5v14H5a2 2 0 0 1-2-2z M12 5h7a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-7z" />
-        </button>
-        <span aria-hidden="true">{COPY.construtor.original}</span>
-      </span>
-      <span className="pin-faisca-ctx pin-faisca-ctx--tirar">
-        <button
-          type="button"
-          className="pin-faisca-ib"
-          aria-label={COPY.construtor.tirar}
-          onClick={escolher.tirar}
-        >
-          <Traco d="M4 7h16 M10 11v6M14 11v6 M6 7l1 13h10l1-13 M9 7V4h6v3" />
-        </button>
-        <span aria-hidden="true">{COPY.construtor.tirar}</span>
-      </span>
-    </fieldset>
+        />
+      </Ajustes>
+      <Ajuste nome={COPY.construtor.tirar} desenho={<Trash2 />} tirar onClick={escolher.tirar} />
+    </Ajustes>
   )
 }
 

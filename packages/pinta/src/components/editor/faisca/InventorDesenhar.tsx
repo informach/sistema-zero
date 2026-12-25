@@ -574,13 +574,11 @@ export function PainelDesenhar({
                   onClick={() => desenhar.aplicar(acao)}
                 >
                   <Traco d={ICONE[acao]} size={18} />
-                  {acao === 'girarEsq'
-                    ? C.giroCurto(-1, apoios.graus)
-                    : acao === 'girarDir'
-                      ? C.giroCurto(1, apoios.graus)
-                      : jeito === 'mover'
-                        ? null
-                        : C.acao[acao]}
+                  {acao === 'girarEsq' || acao === 'girarDir'
+                    ? C.giroCurto(apoios.graus)
+                    : jeito === 'mover'
+                      ? null
+                      : C.acao[acao]}
                 </button>
               ))}
             </div>

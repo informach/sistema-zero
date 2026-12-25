@@ -41,8 +41,16 @@
  */
 import { CENA_VIVA_PALCO_2D } from '@sistemazero/core/cena-art/defaults'
 import { CREATION_VERSION_LIMITS } from '@sistemazero/core/creations/named-versions'
-import { Botao } from '@sistemazero/ui/kids'
+import {
+  Ajuste,
+  Ajustes,
+  Botao,
+  Instrumento,
+  Instrumentos,
+  LadoDaFerramenta,
+} from '@sistemazero/ui/kids'
 import { ZappyDaFerramenta } from '@sistemazero/ui/kids/galeria'
+import { Eye } from 'lucide-react'
 import {
   type JSX,
   type PointerEvent,
@@ -95,7 +103,6 @@ import {
   CartaDoEscolher,
   CartaoPrever,
   EtiquetaDoAlvo,
-  Traco,
   useEscolherDoConstrutor,
 } from './ConstrutorEscolher'
 import {
@@ -183,22 +190,18 @@ function Trilho({
   onPick: (tool: TrilhoTool) => void
 }): JSX.Element {
   return (
-    <nav aria-label={COPY.faisca.tools} className="pin-faisca-trilho">
+    <Instrumentos rotulo={COPY.faisca.tools}>
       {ferramentas.map((info) => (
-        <button
+        <Instrumento
           key={info.id}
-          type="button"
-          className="pin-faisca-inst"
-          aria-pressed={tool === info.id}
+          nome={info.label}
+          cor={info.cor}
+          desenho={<IconeInstrumento tool={info.id} />}
+          escolhido={tool === info.id}
           onClick={() => onPick(info.id)}
-        >
-          <span className="pin-faisca-lad" style={{ background: info.tile, color: info.ink }}>
-            <IconeInstrumento tool={info.id} />
-          </span>
-          {info.label}
-        </button>
+        />
       ))}
-    </nav>
+    </Instrumentos>
   )
 }
 
@@ -211,6 +214,41 @@ const MEXER_ACOES: ReadonlyArray<{ acao: FaiscaMexerAcao; label: string }> = [
   { acao: 'atras', label: COPY.faisca.back2 },
   { acao: 'tirar', label: COPY.faisca.remove },
 ]
+
+/** A grossura do traço, com a cor de agora. */
+function Grossuras({
+  nome,
+  opcoes,
+  cor,
+  grossura,
+  onGrossura,
+}: {
+  nome: string
+  opcoes: readonly { label: string; width: number; dot: number }[]
+  cor: string
+  grossura: number
+  onGrossura: (width: number) => void
+}): JSX.Element {
+  return (
+    <Ajustes nome={nome} className="pin-faisca-grossuras">
+      {opcoes.map((item) => (
+        <Ajuste
+          key={item.label}
+          nome={item.label}
+          jeito="so-desenho"
+          desenho={
+            <span
+              className="pin-faisca-ponto"
+              style={{ width: item.dot, height: item.dot, background: cor }}
+            />
+          }
+          escolhido={grossura === item.width}
+          onClick={() => onGrossura(item.width)}
+        />
+      ))}
+    </Ajustes>
+  )
+}
 
 /** A carta do Escolher do Explorador, na ordem do canvas, todas com o rótulo embaixo. */
 const ESCOLHER_ACOES: ReadonlyArray<{ acao: FaiscaMexerAcao; label: string }> = [
@@ -251,85 +289,54 @@ function CartaDoExplorador({
 }): JSX.Element | null {
   if (tool === 'lapis' || tool === 'linha' || tool === 'apagar')
     return (
-      <fieldset aria-label={COPY.explorador.thickness} className="pin-faisca-carta">
-        <span className="pin-faisca-rotulo" aria-hidden="true">
-          {COPY.explorador.thickness}
-        </span>
-        {EXPLORADOR_THICKNESS.map((item) => (
-          <button
-            key={item.label}
-            type="button"
-            className="pin-faisca-ib"
-            aria-label={item.label}
-            aria-pressed={grossura === item.width}
-            onClick={() => onGrossura(item.width)}
-          >
-            <span
-              className="pin-faisca-ponto"
-              style={{ width: item.dot, height: item.dot, background: cor }}
-            />
-          </button>
-        ))}
-      </fieldset>
+      <Grossuras
+        nome={COPY.explorador.thickness}
+        opcoes={EXPLORADOR_THICKNESS}
+        cor={cor}
+        grossura={grossura}
+        onGrossura={onGrossura}
+      />
     )
   if (tool === 'formas')
     return (
-      <fieldset
-        aria-label={COPY.explorador.shapes}
-        className="pin-faisca-carta pin-faisca-carta--mexer"
-      >
+      <Ajustes nome={COPY.explorador.shapes}>
         {EXPLORADOR_FORMAS.filter((item) => formaLiberada(item, liberada)).map((item) => (
-          <span key={item} className="pin-faisca-ctx">
-            <button
-              type="button"
-              className="pin-faisca-ib"
-              aria-label={COPY.faisca.shape[item]}
-              aria-pressed={forma === item}
-              onClick={() => onForma(item)}
-            >
-              <IconeForma forma={item} cor={cor} cheia={cheia} />
-            </button>
-            <span aria-hidden="true">{COPY.faisca.shape[item]}</span>
-          </span>
+          <Ajuste
+            key={item}
+            nome={COPY.faisca.shape[item]}
+            desenho={<IconeForma forma={item} cor={cor} cheia={cheia} />}
+            escolhido={forma === item}
+            onClick={() => onForma(item)}
+          />
         ))}
-        <span className="pin-faisca-divisoria" aria-hidden="true" />
-        <span className="pin-faisca-ctx">
-          <button
-            type="button"
-            className="pin-faisca-ib"
-            aria-label={COPY.explorador.fillToggle}
-            aria-pressed={cheia}
-            onClick={onCheia}
-          >
-            <IconeCheia cheia={cheia} cor={cor} />
-          </button>
-          <span aria-hidden="true">{cheia ? COPY.explorador.cheia : COPY.explorador.contorno}</span>
-        </span>
-      </fieldset>
+        <Ajustes nome={COPY.construtor.comoFica} escrito>
+          {[true, false].map((id) => (
+            <Ajuste
+              key={String(id)}
+              nome={id ? COPY.explorador.cheia : COPY.explorador.contorno}
+              desenho={<IconeCheia cheia={id} cor={cor} />}
+              escolhido={cheia === id}
+              onClick={() => {
+                if (cheia !== id) onCheia()
+              }}
+            />
+          ))}
+        </Ajustes>
+      </Ajustes>
     )
   if (tool === 'escolher')
     return (
-      <fieldset
-        aria-label={COPY.explorador.change}
-        className="pin-faisca-carta pin-faisca-carta--mexer"
-      >
+      <Ajustes nome={COPY.explorador.change} colunas={2}>
         {ESCOLHER_ACOES.map(({ acao, label }) => (
-          <span
+          <Ajuste
             key={acao}
-            className={`pin-faisca-ctx${acao === 'tirar' ? ' pin-faisca-ctx--tirar' : ''}`}
-          >
-            <button
-              type="button"
-              className="pin-faisca-ib"
-              aria-label={label}
-              onClick={() => onMexer(acao)}
-            >
-              <IconeMexer acao={acao} />
-            </button>
-            <span aria-hidden="true">{label}</span>
-          </span>
+            nome={label}
+            desenho={<IconeMexer acao={acao} />}
+            tirar={acao === 'tirar'}
+            onClick={() => onMexer(acao)}
+          />
         ))}
-      </fieldset>
+      </Ajustes>
     )
   // Balde: a carta fica vazia (a faixa continua lá, a folha não pula).
   return null
@@ -362,94 +369,66 @@ function CartaDeOpcoes({
 }): JSX.Element | null {
   if (tool === 'lapis' || tool === 'apagar')
     return (
-      <fieldset aria-label={COPY.faisca.thickness} className="pin-faisca-carta">
-        {FAISCA_THICKNESS.map((item) => (
-          <button
-            key={item.label}
-            type="button"
-            className="pin-faisca-ib"
-            aria-label={item.label}
-            aria-pressed={grossura === item.width}
-            onClick={() => onGrossura(item.width)}
-          >
-            <span
-              className="pin-faisca-ponto"
-              style={{ width: item.dot, height: item.dot, background: cor }}
-            />
-          </button>
-        ))}
-      </fieldset>
+      <Grossuras
+        nome={COPY.faisca.thickness}
+        opcoes={FAISCA_THICKNESS}
+        cor={cor}
+        grossura={grossura}
+        onGrossura={onGrossura}
+      />
     )
   if (tool === 'formas')
     return (
-      <fieldset
-        aria-label={COPY.faisca.shapes}
-        className="pin-faisca-carta pin-faisca-carta--formas"
-      >
+      <Ajustes nome={COPY.faisca.shapes}>
         {onLinha ? (
-          <button
-            type="button"
-            className="pin-faisca-ib"
-            aria-label={COPY.tools.line}
-            aria-pressed={linhaAtiva}
+          <Ajuste
+            nome={COPY.tools.line}
+            jeito="so-desenho"
+            desenho={<IconeForma forma="linha" cor={cor} />}
+            escolhido={linhaAtiva}
             onClick={onLinha}
-          >
-            <IconeForma forma="linha" cor={cor} />
-          </button>
+          />
         ) : null}
         {formas.map((forma) => (
-          <button
+          <Ajuste
             key={forma}
-            type="button"
-            className="pin-faisca-ib"
-            aria-label={COPY.faisca.shape[forma]}
+            nome={COPY.faisca.shape[forma]}
+            jeito="so-desenho"
+            desenho={<IconeForma forma={forma} cor={cor} />}
             onClick={() => onForma(forma)}
-          >
-            <IconeForma forma={forma} cor={cor} />
-          </button>
+          />
         ))}
-      </fieldset>
+      </Ajustes>
     )
   if (tool === 'pecas')
     return (
-      <fieldset aria-label={COPY.faisca.pieces} className="pin-faisca-carta">
+      <Ajustes nome={COPY.faisca.pieces}>
         {FAISCA_PECAS.map((peca) => (
-          <button
+          <Ajuste
             key={peca}
-            type="button"
-            className="pin-faisca-ib"
-            aria-label={COPY.faisca.piece[peca]}
+            nome={COPY.faisca.piece[peca]}
+            jeito="so-desenho"
+            desenho={<IconePeca peca={peca} />}
             onClick={() => onPeca(peca)}
-          >
-            <IconePeca peca={peca} />
-          </button>
+          />
         ))}
-      </fieldset>
+      </Ajustes>
     )
   if (tool === 'mexer')
     return (
-      <fieldset
-        aria-label={COPY.faisca.change}
-        className="pin-faisca-carta pin-faisca-carta--mexer"
-      >
+      <Ajustes nome={COPY.faisca.change}>
         {MEXER_ACOES.map(({ acao, label }) => (
-          <span
+          <Ajuste
             key={acao}
-            className={`pin-faisca-ctx${acao === 'tirar' ? ' pin-faisca-ctx--tirar' : ''}`}
-          >
-            <button
-              type="button"
-              className="pin-faisca-ib"
-              aria-pressed={acao === 'levar' ? levar : undefined}
-              aria-label={label}
-              onClick={() => onMexer(acao)}
-            >
-              <IconeMexer acao={acao} />
-            </button>
-            <span aria-hidden="true">{label}</span>
-          </span>
+            nome={label}
+            jeito="embaixo"
+            desenho={<IconeMexer acao={acao} />}
+            escolhido={acao === 'levar' ? levar : undefined}
+            tirar={acao === 'tirar'}
+            onClick={() => onMexer(acao)}
+          />
         ))}
-      </fieldset>
+      </Ajustes>
     )
   // Balde: a carta fica vazia (a faixa continua lá, a folha não pula).
   return null
@@ -501,45 +480,23 @@ function CartaDoConstrutor({
 }): JSX.Element | null {
   if (tool === 'lapis' || tool === 'linha' || tool === 'apagar')
     return (
-      <fieldset aria-label={COPY.construtor.grossura} className="pin-faisca-carta">
-        <span className="pin-faisca-rotulo" aria-hidden="true">
-          {COPY.construtor.grossura}
-        </span>
-        {CONSTRUTOR_THICKNESS.map((item) => (
-          <span key={item.label} className="pin-faisca-ctx">
-            <button
-              type="button"
-              className="pin-faisca-ib"
-              aria-label={item.label}
-              aria-pressed={grossura === item.width}
-              onClick={() => onGrossura(item.width)}
-            >
-              <span
-                className="pin-faisca-ponto"
-                style={{ width: item.dot, height: item.dot, background: cor }}
-              />
-            </button>
-            <span aria-hidden="true">{item.label}</span>
-          </span>
-        ))}
-      </fieldset>
+      <Grossuras
+        nome={COPY.construtor.grossura}
+        opcoes={CONSTRUTOR_THICKNESS}
+        cor={cor}
+        grossura={grossura}
+        onGrossura={onGrossura}
+      />
     )
   if (tool === 'formas')
     return (
-      <fieldset
-        aria-label={COPY.construtor.formas}
-        className="pin-faisca-carta pin-faisca-carta--mexer"
-      >
+      <Ajustes nome={COPY.construtor.formas}>
         {CONSTRUTOR_FORMAS.filter((item) => liberada(item.tool)).map((item) => (
-          <span key={item.id} className="pin-faisca-ctx">
-            <button
-              type="button"
-              className="pin-faisca-ib"
-              aria-label={COPY.construtor.forma[item.id]}
-              aria-pressed={forma === item.id}
-              onClick={() => onForma(item.id)}
-            >
-              <svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true">
+          <Ajuste
+            key={item.id}
+            nome={COPY.construtor.forma[item.id]}
+            desenho={
+              <svg viewBox="0 0 24 24" aria-hidden="true">
                 <path
                   d={item.d}
                   fill={preenchimento === 'contorno' ? '#FFFFFF' : cor}
@@ -548,64 +505,46 @@ function CartaDoConstrutor({
                   strokeLinejoin="round"
                 />
               </svg>
-            </button>
-            <span aria-hidden="true">{COPY.construtor.forma[item.id]}</span>
-          </span>
+            }
+            escolhido={forma === item.id}
+            onClick={() => onForma(item.id)}
+          />
         ))}
-        <span className="pin-faisca-divisoria" aria-hidden="true" />
-        <div className="pin-faisca-ctx">
-          <fieldset aria-label={COPY.construtor.comoFica} className="pin-construtor-segmentos">
-            {(['cheia', 'contorno', 'osDois'] as const).map((id) => (
-              <button
-                key={id}
-                type="button"
-                className="pin-construtor-segmento"
-                aria-pressed={preenchimento === id}
-                onClick={() => onPreenchimento(id)}
-              >
-                {COPY.construtor.preenchimento[id]}
-              </button>
-            ))}
-          </fieldset>
-          <span aria-hidden="true">{COPY.construtor.comoFica}</span>
-        </div>
-      </fieldset>
+        <Ajustes nome={COPY.construtor.comoFica} escrito>
+          {(['cheia', 'contorno', 'osDois'] as const).map((id) => (
+            <Ajuste
+              key={id}
+              nome={COPY.construtor.preenchimento[id]}
+              escolhido={preenchimento === id}
+              onClick={() => onPreenchimento(id)}
+            />
+          ))}
+        </Ajustes>
+      </Ajustes>
     )
   if (tool === 'balde')
     return (
-      <fieldset aria-label={COPY.construtor.baldePinta} className="pin-faisca-carta">
-        <span className="pin-faisca-rotulo" aria-hidden="true">
-          {COPY.construtor.baldePinta}
-        </span>
+      <Ajustes nome={COPY.construtor.baldePinta} escrito>
         {(['fundo', 'contorno'] as const).map((id) => (
-          <button
+          <Ajuste
             key={id}
-            type="button"
-            className="pin-construtor-segmento"
-            aria-pressed={balde === id}
+            nome={COPY.construtor.baldeModo[id]}
+            escolhido={balde === id}
             onClick={() => onBalde(id)}
-          >
-            {COPY.construtor.baldeModo[id]}
-          </button>
+          />
         ))}
-      </fieldset>
+      </Ajustes>
     )
   if (tool === 'pegar')
     return (
-      <div className="pin-faisca-carta pin-construtor-pegar">
+      <div className="pin-construtor-pegar">
         <span
           className="pin-construtor-pegar__cor"
           style={{ background: cor }}
           aria-hidden="true"
         />
         <b>{COPY.construtor.pegarDica}</b>
-        <button
-          type="button"
-          className="pin-construtor-mini pin-construtor-mini--alto"
-          onClick={onGuardarCor}
-        >
-          {COPY.construtor.guardarCor}
-        </button>
+        <Ajuste nome={COPY.construtor.guardarCor} onClick={onGuardarCor} />
       </div>
     )
   return null
@@ -1731,18 +1670,13 @@ function EditorDasFaixas({
           )}
         </div>
         {construtor ? (
-          <button
-            type="button"
+          <Ajuste
             className="pin-construtor-vista-botao"
-            aria-pressed={vista !== null}
+            nome={personagem ? COPY.construtor.verNoCenario : COPY.construtor.verComPersonagem}
+            desenho={<Eye />}
+            escolhido={vista !== null}
             onClick={trocarVista}
-          >
-            <Traco
-              d="M3 6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z M3 16l5-5 4 4 3-3 6 6"
-              size={18}
-            />
-            {personagem ? COPY.construtor.verNoCenario : COPY.construtor.verComPersonagem}
-          </button>
+          />
         ) : null}
         {construtor ? (
           <div className="pin-faisca-folha pin-construtor-folha">
@@ -1789,7 +1723,7 @@ function EditorDasFaixas({
           <ExploradorQuadros poses tocando={tocando} onTocando={setTocando} onFala={setRecado} />
         ) : null}
       </div>
-      <aside className="pin-faisca-lado">
+      <LadoDaFerramenta>
         <CoresDoDesenho
           cor={cor}
           onCor={escolherCor}
@@ -1807,7 +1741,7 @@ function EditorDasFaixas({
         ) : null}
         {explorador ? <ExploradorPartes onFala={setRecado} /> : null}
         <ZappyDaFerramenta texto={fala} />
-      </aside>
+      </LadoDaFerramenta>
       {construtor && painel === 'apoios' ? (
         <PainelApoios
           apoios={apoios}

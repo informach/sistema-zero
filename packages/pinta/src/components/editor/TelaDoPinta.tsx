@@ -1,4 +1,4 @@
-import { LugarDaFerramenta, LugarDoFim, LugarDoPainel } from '@sistemazero/ui/kids'
+import { TelaDaFerramenta } from '@sistemazero/ui/kids'
 import { VozDaFerramenta } from '@sistemazero/ui/kids/galeria'
 import type { CSSProperties, JSX, ReactNode } from 'react'
 import { usePintaApp } from '../appContext'
@@ -51,24 +51,19 @@ export function TelaDoPinta({
   const { adapter } = usePintaApp()
   return (
     <VozDaFerramenta daAula={adapter.renderPlatformListen}>
-      <LugarDaFerramenta>
-        <div
-          className={`pin-faisca ${FAIXA[faixa][pixel ? 'pixel' : 'vetor']}${pixel ? ' pin-pixel' : ''} flex min-h-0 flex-1 flex-col`}
-          data-pin-faisca=""
-          data-pin-pixel={pixel ? '' : undefined}
-          data-pin-faixa={faixa}
-          style={style}
-        >
-          {barra}
-          <div className="pin-faisca-linha" inert={parada}>
-            {children}
-            <LugarDoFim />
-            <LugarDoPainel />
-          </div>
-          {rodape}
-          {janelas}
-        </div>
-      </LugarDaFerramenta>
+      <TelaDaFerramenta
+        className={`pin-faisca ${FAIXA[faixa][pixel ? 'pixel' : 'vetor']}${pixel ? ' pin-pixel' : ''}`}
+        data-pin-faisca=""
+        data-pin-pixel={pixel ? '' : undefined}
+        data-pin-faixa={faixa}
+        style={style}
+        barra={barra}
+        rodape={rodape}
+        janelas={janelas}
+        parada={parada}
+      >
+        {children}
+      </TelaDaFerramenta>
     </VozDaFerramenta>
   )
 }
