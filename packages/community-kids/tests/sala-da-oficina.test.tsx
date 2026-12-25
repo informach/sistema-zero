@@ -220,3 +220,9 @@ test('a sala não veio: diz, e tentar de novo pede outra vez', () => {
   const voltar = screen.getByRole('link', { name: 'Voltar para Oficinas' })
   expect(voltar.getAttribute('href')).toBe('/oficinas')
 })
+
+test('enquanto a sala abre, o Voltar já está na tela: no celular não há menu', () => {
+  abrir('faisca', null)
+  const voltar = screen.getByRole('link', { name: 'Voltar para Oficinas' })
+  expect(voltar.getAttribute('href')).toBe('/oficinas')
+})

@@ -1,6 +1,6 @@
 'use client'
 
-import { Botao, Janela, Ladrilho, Recado } from '@sistemazero/member-shell/components/kids'
+import { Botao, Janela, Ladrilho, Recado, Voltar } from '@sistemazero/member-shell/components/kids'
 import { ZappyOuvirButton } from '@sistemazero/member-shell/components/zappy-ouvir-button'
 import { House, Layers, RefreshCw, WifiOff } from 'lucide-react'
 import Link from 'next/link'
@@ -8,13 +8,18 @@ import { usePathname } from 'next/navigation'
 import { type ReactNode, useSyncExternalStore } from 'react'
 import { isFocusRoutePath } from '@/lib/focus-route'
 import { KidsBand } from '../kids-band'
+import { voltarPara } from '../nav'
 import { ChamarAdulto } from './chamar-adulto'
 import { useFaixa, useJovem } from './faixa'
-import { lugarDoCaminho } from './lugares'
+import { altoDoCaminho, aulaDoCaminho, lugarDoCaminho } from './lugares'
+import { menuDoLadoDesde } from './use-menu-da-pagina'
 
 function Pagina({ children }: { children: ReactNode }) {
   return (
-    <KidsBand tone="creme" innerClassName="flex min-h-[70dvh] flex-col justify-center">
+    <KidsBand
+      tone="creme"
+      innerClassName="flex min-h-[70dvh] flex-col justify-center gap-(--fx-vao)"
+    >
       {children}
     </KidsBand>
   )
@@ -25,6 +30,19 @@ const IrParaOInicio = ({ papel }: { papel: 'seguir' | 'outro' }) => (
     Ir para o Início
   </Botao>
 )
+
+/**
+ * A saída de onde o celular fica sem o menu: a aula, uma criação aberta, o personagem, o quarto e a
+ * sala ao vivo. Navegação completa: a sala só solta a câmera assim.
+ */
+function VoltarDoCelular({ caminho }: { caminho: string }) {
+  const faixa = useFaixa()
+  if (menuDoLadoDesde(caminho, false) !== 'md') return null
+  const curso = aulaDoCaminho(caminho)
+  const { href, label } =
+    (curso ? voltarPara(curso, 'o curso') : altoDoCaminho(caminho, faixa).voltar) ?? voltarPara('/')
+  return <Voltar href={href} rotulo={label} className="self-start md:hidden" />
+}
 
 /** Uma página que deu erro ao desenhar. O menu continua funcionando ao lado. */
 export function PaginaNaoAbriu({ tentarDeNovo }: { tentarDeNovo: () => void }) {
@@ -40,6 +58,7 @@ export function PaginaNaoAbriu({ tentarDeNovo }: { tentarDeNovo: () => void }) {
         ]
   return (
     <Pagina>
+      <VoltarDoCelular caminho={caminho} />
       <Recado
         falha
         daPagina={cor}
