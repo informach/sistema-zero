@@ -113,9 +113,11 @@ test('a correção de Computação só aparece após a entrega e diferencia acer
   expect(simulado.trechos).toEqual([{ inicio: 0, fim: 14 }])
   expect(simulado.questoes.every((q) => q.emFrases && q.alternativas.length === 4)).toBe(true)
   // O código da BNCC é do adulto: a criança vê só o tema.
-  expect(new Set(simulado.questoes.map((q) => q.tema))).toEqual(
-    new Set(['Pensamento Computacional', 'Mundo Digital', 'Cultura Digital']),
-  )
+  expect(new Set(simulado.questoes.map((q) => q.tema)).size).toBe(15)
+  expect(simulado.questoes.map((q) => q.tema).join(' ')).not.toMatch(/CO\d\d/)
+  expect(simulado.questoes[1]?.tema).toBe('Repetir os passos')
+  // Os desenhos das questões entram na tela da prova.
+  expect(simulado.questoes.filter((q) => q.figura?.kind === 'illustration')).toHaveLength(6)
   const abertura = textosDaAbertura(simulado, false)
   expect(abertura.cartoes[0]).toEqual(['15 questões', 'Você vai no seu tempo.'])
   expect(abertura.relogio).toBe('Não tem relógio na tela. Leva uns 45 minutos.')
@@ -130,10 +132,21 @@ test('a correção de Computação só aparece após a entrega e diferencia acer
   expect(correcao[1]?.escolha).toBe(wrong!.id)
   expect(correcao[2]?.escolha).toBeNull()
   expect(correcao.every((c) => c.certa && c.comoPensar && c.aula === null)).toBe(true)
-  expect(valeTreinar(simulado, correcao, 3)).toContain('2. Pensamento Computacional')
-  expect(textoDaSuaResposta(simulado.questoes[1]!, correcao[1]!)).toMatch(
-    /^[A-D]\. Essa não é a certa\.$/,
+  // "Treinar" leva ao jogo que treina aquela habilidade.
+  expect(correcao[1]?.jogo).toEqual({
+    chave: 201,
+    nivel: 'intermediario',
+    numero: 1,
+    titulo: 'O trem dos carimbos',
+  })
+  expect(valeTreinar(simulado, correcao, 3)).toContain(
+    '2. Repetir os passos · jogo O trem dos carimbos',
   )
+  // O porquê é o da alternativa marcada, e não o "como pensar".
+  const porque = second.interaction.solution.feedbackByChoiceId?.[wrong!.id]
+  expect(porque).toBeTruthy()
+  expect(porque).not.toBe(second.interaction.solution.explanation)
+  expect(textoDaSuaResposta(simulado.questoes[1]!, correcao[1]!)).toContain(porque!)
   const html = (view: typeof done) =>
     renderToStaticMarkup(createElement(ComputingAssessmentReview, { view }))
   expect(html(inProgress)).toBe('')
@@ -188,7 +201,8 @@ test.each([
     // "Deixar em branco" é pular: não aparece como alternativa nem na leitura do Zappy.
     expect(leituraDaQuestao(questao).join(' ')).not.toContain('Deixar em branco')
     // O código da BNCC é do adulto.
-    expect(questao.tema).toMatch(/^(Pensamento Computacional|Mundo Digital|Cultura Digital)$/)
+    expect(questao.tema).toBeTruthy()
+    expect(questao.tema).not.toMatch(/CO\d\d/)
   }
   const abertura =
     faixa === 'construtor'
@@ -221,16 +235,19 @@ test.each([
   if (!correcao) throw Error('Sem correção')
   expect(correcao.map((c) => c.acertou)).toEqual([true, ...Array(total - 1).fill(false)])
   expect(correcao.every((c) => c.certa && c.comoPensar && c.aula === null)).toBe(true)
-  // O porquê da errada é o "como pensar": uma vez só na tela.
-  const sua = /^[A-E]\. Essa não é a certa\.$/
-  expect(suaRespostaNoConstrutor(simulado.questoes[1]!, correcao[1]!)).toMatch(sua)
-  expect(suaRespostaNoArquiteto(simulado.questoes[1]!, correcao[1]!)).toMatch(sua)
-  // "Vale treinar" junta pelo tema e não promete jogo.
+  // O porquê é o da alternativa marcada.
+  const sua = daQuestao(1).solution.feedbackByChoiceId![errada]!
+  expect(sua).not.toBe(daQuestao(1).solution.explanation)
+  expect(suaRespostaNoConstrutor(simulado.questoes[1]!, correcao[1]!)).toContain(sua)
+  expect(suaRespostaNoArquiteto(simulado.questoes[1]!, correcao[1]!)).toContain(sua)
+  // Toda questão tem o seu jogo, e "Vale treinar" diz qual é.
+  expect(correcao.every((c) => c.jogo)).toBe(true)
   const vale = valeTreinarNoArquiteto(simulado, correcao, 4)
   expect(valeTreinarNoConstrutor(simulado, correcao, 4)).toEqual(vale)
   expect(valeTreinarNoInventor(simulado, correcao, 4)).toEqual(vale)
-  expect(vale.join(' ')).not.toContain('jogo')
-  expect(new Set(vale.flatMap((linha) => linha.match(/\d+/g) ?? [])).size).toBe(total - 1)
+  expect(vale[0]).toBe(`2. ${simulado.questoes[1]!.tema} · jogo ${correcao[1]!.jogo!.titulo}`)
+  expect(vale).toHaveLength(5)
+  expect(vale[4]).toBe(`e mais ${total - 5}: veja na correção`)
   expect(
     valeTreinarNoArquiteto(
       simulado,

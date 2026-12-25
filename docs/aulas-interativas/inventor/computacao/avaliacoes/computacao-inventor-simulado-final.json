@@ -28,7 +28,7 @@
         "criteria": [
           {
             "key": "q-1",
-            "statement": "Pensamento Computacional · EF06CO02",
+            "statement": "Contar com uma condição · EF06CO02",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -36,7 +36,7 @@
           },
           {
             "key": "q-2",
-            "statement": "Pensamento Computacional · EF07CO02",
+            "statement": "Achar o erro do limite · EF07CO02",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -44,7 +44,7 @@
           },
           {
             "key": "q-3",
-            "statement": "Pensamento Computacional · EF07CO04",
+            "statement": "Caminho com menos paradas · EF07CO04",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -52,7 +52,7 @@
           },
           {
             "key": "q-4",
-            "statement": "Mundo Digital · EF06CO07",
+            "statement": "Pacotes e o combinado do OK · EF06CO07",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -60,7 +60,7 @@
           },
           {
             "key": "q-5",
-            "statement": "Mundo Digital · EF07CO06",
+            "statement": "Uma rotina para vários casos · EF06CO06",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -68,7 +68,7 @@
           },
           {
             "key": "q-6",
-            "statement": "Mundo Digital · EF07CO07",
+            "statement": "Proteger a conta · EF07CO07",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -76,7 +76,7 @@
           },
           {
             "key": "q-7",
-            "statement": "Cultura Digital · EF06CO09",
+            "statement": "Conversar com quem discorda · EF07CO08",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -84,7 +84,7 @@
           },
           {
             "key": "q-8",
-            "statement": "Cultura Digital · EF07CO09",
+            "statement": "Humilhação no grupo · EF07CO09",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -92,7 +92,7 @@
           },
           {
             "key": "q-9",
-            "statement": "Cultura Digital · EF07CO10",
+            "statement": "Consertar e descartar · EF07CO10",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -123,7 +123,7 @@
           },
           {
             "framework": "BNCC",
-            "code": "EF07CO06",
+            "code": "EF06CO06",
             "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf"
           },
           {
@@ -133,7 +133,7 @@
           },
           {
             "framework": "BNCC",
-            "code": "EF06CO09",
+            "code": "EF07CO08",
             "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf"
           },
           {
@@ -144,6 +144,41 @@
           {
             "framework": "BNCC",
             "code": "EF07CO10",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF06CO05",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF06CO03",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF07CO06",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF07CO05",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF06CO04",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF06CO09",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF06CO10",
             "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf"
           }
         ],
@@ -183,26 +218,110 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um programa percorre 2, 7, 4 e 9. Sempre que o número é maior que 5, soma 1 ao contador, que inicia em 0. Qual é a saída?",
+                    "prompt": "Um programa recebe os pontos 2, 7, 4 e 9. A conta começa em 0 e aumenta 1 cada vez que o ponto é maior que 5. O que ele mostra no fim?",
                     "hints": [],
+                    "figure": {
+                      "title": "O programa",
+                      "description": "Conta começa em 0. Para cada ponto da lista 2, 7, 4, 9: se o ponto for maior que 5, soma 1 na conta. No fim, mostra a conta.",
+                      "kind": "illustration",
+                      "width": 520,
+                      "height": 300,
+                      "elements": [
+                        {
+                          "shape": "rect",
+                          "origin": [30, 28],
+                          "width": 460,
+                          "height": 42,
+                          "color": "violet",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [46, 56],
+                          "text": "conta começa em 0",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [30, 78],
+                          "width": 460,
+                          "height": 42,
+                          "color": "blue",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [46, 106],
+                          "text": "para cada ponto de 2, 7, 4, 9",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [66, 128],
+                          "width": 424,
+                          "height": 42,
+                          "color": "amber",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [82, 156],
+                          "text": "se o ponto for maior que 5",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [102, 178],
+                          "width": 388,
+                          "height": 42,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [118, 206],
+                          "text": "conta aumenta 1",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [30, 228],
+                          "width": 460,
+                          "height": 42,
+                          "color": "violet",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [46, 256],
+                          "text": "mostrar conta",
+                          "size": 22,
+                          "color": "ink"
+                        }
+                      ]
+                    },
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "7"
+                          "label": "16, a soma de 7 e 9"
                         },
                         {
                           "id": "opcao-2",
-                          "label": "16"
+                          "label": "4, a quantidade de pontos da lista"
                         },
                         {
                           "id": "opcao-3",
-                          "label": "4"
+                          "label": "9, o maior ponto da lista"
                         },
                         {
                           "id": "opcao-4",
-                          "label": "2"
+                          "label": "2, a quantidade de pontos maiores que 5"
                         },
                         {
                           "id": "blank",
@@ -213,12 +332,12 @@
                     "solution": {
                       "answerId": "opcao-4",
                       "feedbackByChoiceId": {
-                        "opcao-1": "Só 7 e 9 passam na condição. O contador registra duas ocorrências.",
-                        "opcao-2": "Só 7 e 9 passam na condição. O contador registra duas ocorrências.",
-                        "opcao-3": "Só 7 e 9 passam na condição. O contador registra duas ocorrências.",
+                        "opcao-1": "A conta aumenta 1 por vez. Ela não soma o valor dos pontos.",
+                        "opcao-2": "Só o 7 e o 9 passam na condição. O 2 e o 4 ficam de fora.",
+                        "opcao-3": "O programa não guarda os pontos. Ele guarda quantas vezes a condição valeu.",
                         "blank": "Ficou em branco."
                       },
-                      "explanation": "Só 7 e 9 passam na condição. O contador registra duas ocorrências."
+                      "explanation": "Entram os quatro pontos. Só 7 e 9 são maiores que 5, então a conta aumenta duas vezes. Sai o número 2."
                     }
                   }
                 },
@@ -240,26 +359,95 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um programa para listar os números de 1 a 5 começa em 1, imprime n e avança enquanto n < 5. Qual alteração inclui o 5 sem imprimir o 6?",
+                    "prompt": "Um programa deve mostrar os números de 1 a 5. Ele começa em 1, mostra o número e soma 1. Repete enquanto o número for menor que 5. O 5 não apareceu. O que mudar?",
                     "hints": [],
+                    "figure": {
+                      "title": "O programa",
+                      "description": "Número começa em 1. Repetir enquanto o número for menor que 5. Dentro da repetição: mostrar o número e somar 1 no número.",
+                      "kind": "illustration",
+                      "width": 520,
+                      "height": 300,
+                      "elements": [
+                        {
+                          "shape": "rect",
+                          "origin": [30, 50],
+                          "width": 460,
+                          "height": 42,
+                          "color": "violet",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [46, 78],
+                          "text": "número começa em 1",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [30, 100],
+                          "width": 460,
+                          "height": 42,
+                          "color": "blue",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [46, 128],
+                          "text": "repetir enquanto número menor que 5",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [66, 150],
+                          "width": 424,
+                          "height": 42,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [82, 178],
+                          "text": "mostrar número",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [66, 200],
+                          "width": 424,
+                          "height": 42,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [82, 228],
+                          "text": "número aumenta 1",
+                          "size": 22,
+                          "color": "ink"
+                        }
+                      ]
+                    },
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Começar em 0 com a mesma condição"
+                          "label": "Começar em 0, com a mesma repetição"
                         },
                         {
                           "id": "opcao-2",
-                          "label": "Executar enquanto n ≤ 5"
+                          "label": "Repetir enquanto o número for menor ou igual a 5"
                         },
                         {
                           "id": "opcao-3",
-                          "label": "Executar enquanto n < 4"
+                          "label": "Começar em 2 e repetir enquanto for menor que 6"
                         },
                         {
                           "id": "opcao-4",
-                          "label": "Somar 2 a cada volta"
+                          "label": "Somar 2 em cada volta"
                         },
                         {
                           "id": "blank",
@@ -270,12 +458,12 @@
                     "solution": {
                       "answerId": "opcao-2",
                       "feedbackByChoiceId": {
-                        "opcao-1": "Com a condição inclusiva, o 5 é executado e o 6 já fica fora.",
-                        "opcao-3": "Com a condição inclusiva, o 5 é executado e o 6 já fica fora.",
-                        "opcao-4": "Com a condição inclusiva, o 5 é executado e o 6 já fica fora.",
+                        "opcao-1": "Aparece o 0, mas a repetição ainda para antes do 5.",
+                        "opcao-3": "O 5 aparece, mas o 1 some.",
+                        "opcao-4": "Assim aparecem só 1 e 3. O 5 continua de fora.",
                         "blank": "Ficou em branco."
                       },
-                      "explanation": "Com a condição inclusiva, o 5 é executado e o 6 já fica fora."
+                      "explanation": "O erro está na hora de parar: com “menor que 5”, o 5 fica de fora. Com “menor ou igual a 5”, ele entra e o 6 não."
                     }
                   }
                 },
@@ -297,18 +485,127 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "No mapa, há ligações A–B, B–C e A–D. Cada ligação pode ser percorrida nos dois sentidos. Que caminho de D a C existe?",
+                    "prompt": "No mapa, há ligações entre A e B, B e C, A e D, D e E, E e C. Todas servem nos dois sentidos. Qual caminho vai de D até C com menos paradas no meio?",
                     "hints": [],
+                    "figure": {
+                      "title": "O mapa de ligações",
+                      "description": "Os pontos são A, B, C, D e E. Há ligações entre A e B, B e C, A e D, D e E, E e C.",
+                      "kind": "illustration",
+                      "width": 520,
+                      "height": 300,
+                      "elements": [
+                        {
+                          "shape": "line",
+                          "points": [[130, 70], [390, 70]],
+                          "color": "ink",
+                          "dashed": false
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[390, 70], [450, 220]],
+                          "color": "ink",
+                          "dashed": false
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[130, 70], [70, 220]],
+                          "color": "ink",
+                          "dashed": false
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[70, 220], [260, 240]],
+                          "color": "ink",
+                          "dashed": false
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[260, 240], [450, 220]],
+                          "color": "ink",
+                          "dashed": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [70, 220],
+                          "radius": 28,
+                          "color": "blue",
+                          "outline": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [62, 230],
+                          "text": "D",
+                          "size": 28,
+                          "color": "paper"
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [130, 70],
+                          "radius": 28,
+                          "color": "blue",
+                          "outline": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [122, 80],
+                          "text": "A",
+                          "size": 28,
+                          "color": "paper"
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [390, 70],
+                          "radius": 28,
+                          "color": "blue",
+                          "outline": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [382, 80],
+                          "text": "B",
+                          "size": 28,
+                          "color": "paper"
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [260, 240],
+                          "radius": 28,
+                          "color": "blue",
+                          "outline": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [252, 250],
+                          "text": "E",
+                          "size": 28,
+                          "color": "paper"
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [450, 220],
+                          "radius": 28,
+                          "color": "blue",
+                          "outline": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [442, 230],
+                          "text": "C",
+                          "size": 28,
+                          "color": "paper"
+                        }
+                      ]
+                    },
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "D, A, B, C"
+                          "label": "D, E, C"
                         },
                         {
                           "id": "opcao-2",
-                          "label": "D, B, C"
+                          "label": "D, A, B, C"
                         },
                         {
                           "id": "opcao-3",
@@ -316,7 +613,7 @@
                         },
                         {
                           "id": "opcao-4",
-                          "label": "D, A, C"
+                          "label": "D, B, C"
                         },
                         {
                           "id": "blank",
@@ -327,12 +624,12 @@
                     "solution": {
                       "answerId": "opcao-1",
                       "feedbackByChoiceId": {
-                        "opcao-2": "Esse caminho usa apenas ligações que aparecem no mapa.",
-                        "opcao-3": "Esse caminho usa apenas ligações que aparecem no mapa.",
-                        "opcao-4": "Esse caminho usa apenas ligações que aparecem no mapa.",
+                        "opcao-2": "Esse caminho existe, mas tem duas paradas no meio: A e B. Por E, há só uma.",
+                        "opcao-3": "Não há ligação direta entre D e C.",
+                        "opcao-4": "Não há ligação entre D e B.",
                         "blank": "Ficou em branco."
                       },
-                      "explanation": "Esse caminho usa apenas ligações que aparecem no mapa."
+                      "explanation": "Saindo de D, dá para ir a A ou a E. Por E, a próxima ligação já chega a C."
                     }
                   }
                 },
@@ -354,26 +651,128 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Três pedaços numerados de uma mensagem chegam na ordem 2, 3, 1. Como o destino recupera a mensagem?",
+                    "prompt": "Uma foto foi enviada em 5 pacotes numerados. O combinado é responder OK só quando a foto estiver completa. Chegaram os pacotes 4, 1, 5 e 2. O que o destino faz?",
                     "hints": [],
+                    "figure": {
+                      "title": "Os pacotes que chegaram",
+                      "description": "A foto foi dividida em 5 pacotes. Chegaram, nesta ordem, os pacotes 4, 1, 5 e 2.",
+                      "kind": "illustration",
+                      "width": 520,
+                      "height": 300,
+                      "elements": [
+                        {
+                          "shape": "text",
+                          "origin": [40, 60],
+                          "text": "Foto em 5 pacotes. Chegaram:",
+                          "size": 24,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [50, 100],
+                          "width": 84,
+                          "height": 84,
+                          "color": "blue",
+                          "outline": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [81, 156],
+                          "text": "4",
+                          "size": 40,
+                          "color": "paper"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [160, 100],
+                          "width": 84,
+                          "height": 84,
+                          "color": "blue",
+                          "outline": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [191, 156],
+                          "text": "1",
+                          "size": 40,
+                          "color": "paper"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [270, 100],
+                          "width": 84,
+                          "height": 84,
+                          "color": "blue",
+                          "outline": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [301, 156],
+                          "text": "5",
+                          "size": 40,
+                          "color": "paper"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [380, 100],
+                          "width": 84,
+                          "height": 84,
+                          "color": "blue",
+                          "outline": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [411, 156],
+                          "text": "2",
+                          "size": 40,
+                          "color": "paper"
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[50, 230], [460, 230]],
+                          "color": "teal",
+                          "dashed": false
+                        },
+                        {
+                          "shape": "polygon",
+                          "points": [[460, 230], [448, 224], [448, 236]],
+                          "color": "teal",
+                          "outline": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [50, 266],
+                          "text": "primeiro",
+                          "size": 20,
+                          "color": "teal"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [395, 266],
+                          "text": "último",
+                          "size": 20,
+                          "color": "teal"
+                        }
+                      ]
+                    },
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Usa sempre a ordem de chegada"
+                          "label": "Monta na ordem 4, 1, 5, 2 e responde OK"
                         },
                         {
                           "id": "opcao-2",
-                          "label": "Descarta os dois primeiros"
+                          "label": "Responde OK e espera o pacote 3"
                         },
                         {
                           "id": "opcao-3",
-                          "label": "Reúne os pedaços pela numeração"
+                          "label": "Pede o pacote 3 e só depois responde OK"
                         },
                         {
                           "id": "opcao-4",
-                          "label": "Transforma cada pedaço em uma mensagem distinta"
+                          "label": "Pede os 5 pacotes de novo"
                         },
                         {
                           "id": "blank",
@@ -384,12 +783,12 @@
                     "solution": {
                       "answerId": "opcao-3",
                       "feedbackByChoiceId": {
-                        "opcao-1": "A numeração permite reconstruir a ordem original.",
-                        "opcao-2": "A numeração permite reconstruir a ordem original.",
-                        "opcao-4": "A numeração permite reconstruir a ordem original.",
+                        "opcao-1": "A ordem certa é a dos números, e falta o pacote 3.",
+                        "opcao-2": "O OK diz que está completo. Quem enviou não vai mandar mais nada.",
+                        "opcao-4": "Quatro já chegaram. Repetir todos gasta rede à toa.",
                         "blank": "Ficou em branco."
                       },
-                      "explanation": "A numeração permite reconstruir a ordem original."
+                      "explanation": "Os números mostram o que falta e a ordem de montar. O OK só vale quando os cinco chegaram."
                     }
                   }
                 },
@@ -411,26 +810,26 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Dois dispositivos combinam que a resposta OK significa mensagem recebida. O que esse acordo ilustra?",
+                    "prompt": "Um jogo usa a rotina “desenhar janela” em 6 casas. A rotina sempre desenha 2 por 3. Agora cada casa precisa de uma janela de tamanho diferente. O que mudar?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "A quantidade de memória livre"
+                          "label": "Fazer 6 cópias da rotina, uma por tamanho"
                         },
                         {
                           "id": "opcao-2",
-                          "label": "Uma regra de protocolo compartilhada"
+                          "label": "Fazer a rotina receber a largura e a altura"
                         },
                         {
                           "id": "opcao-3",
-                          "label": "Uma marca específica de cabo"
+                          "label": "Trocar o 2 e o 3 por números maiores"
                         },
                         {
                           "id": "opcao-4",
-                          "label": "Um tipo de teclado"
+                          "label": "Desenhar cada janela sem usar a rotina"
                         },
                         {
                           "id": "blank",
@@ -441,17 +840,17 @@
                     "solution": {
                       "answerId": "opcao-2",
                       "feedbackByChoiceId": {
-                        "opcao-1": "Um protocolo define regras que os dispositivos precisam interpretar da mesma forma.",
-                        "opcao-3": "Um protocolo define regras que os dispositivos precisam interpretar da mesma forma.",
-                        "opcao-4": "Um protocolo define regras que os dispositivos precisam interpretar da mesma forma.",
+                        "opcao-1": "Funciona hoje. Mas cada conserto teria de ser feito 6 vezes.",
+                        "opcao-3": "Todas as janelas mudam juntas e continuam iguais entre si.",
+                        "opcao-4": "O mesmo desenho seria refeito em cada casa, e a rotina ficaria sem uso.",
                         "blank": "Ficou em branco."
                       },
-                      "explanation": "Um protocolo define regras que os dispositivos precisam interpretar da mesma forma."
+                      "explanation": "O que muda de uma casa para outra vira um valor que a rotina recebe. O jeito de desenhar fica num lugar só."
                     }
                   }
                 },
                 "learning": {
-                  "skillKey": "EF07CO06",
+                  "skillKey": "EF06CO06",
                   "problemFamilyKey": "simulado-inventor:computacao:q-5",
                   "purpose": "assessment",
                   "domain": "common",
@@ -468,26 +867,26 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um site avisa que sua sessão foi acessada em um aparelho desconhecido. Pelo canal oficial, qual ação ajuda a proteger a conta?",
+                    "prompt": "Um aviso diz que alguém entrou na sua conta em um aparelho desconhecido. Você abriu o site oficial e viu que é verdade. O que fazer primeiro?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Publicar o código de acesso no grupo"
+                          "label": "Trocar por uma senha que você já usa em outro site"
                         },
                         {
                           "id": "opcao-2",
-                          "label": "Reutilizar a mesma senha em todas as contas"
+                          "label": "Esperar para ver se acontece outra vez"
                         },
                         {
                           "id": "opcao-3",
-                          "label": "Encerrar a sessão desconhecida e usar autenticação em duas etapas"
+                          "label": "Encerrar essa sessão e criar uma senha nova"
                         },
                         {
                           "id": "opcao-4",
-                          "label": "Ignorar o aviso e deixar a sessão aberta"
+                          "label": "Apagar o aviso e continuar usando a conta"
                         },
                         {
                           "id": "blank",
@@ -498,12 +897,12 @@
                     "solution": {
                       "answerId": "opcao-3",
                       "feedbackByChoiceId": {
-                        "opcao-1": "As medidas reduzem acesso indevido e ajudam a impedir novas entradas.",
-                        "opcao-2": "As medidas reduzem acesso indevido e ajudam a impedir novas entradas.",
-                        "opcao-4": "As medidas reduzem acesso indevido e ajudam a impedir novas entradas.",
+                        "opcao-1": "Se essa senha também vazou, a pessoa entra de novo.",
+                        "opcao-2": "Enquanto você espera, a sessão desconhecida continua aberta.",
+                        "opcao-4": "Sem o aviso, você só deixa de ver. A pessoa continua na conta.",
                         "blank": "Ficou em branco."
                       },
-                      "explanation": "As medidas reduzem acesso indevido e ajudam a impedir novas entradas."
+                      "explanation": "Primeiro, tire quem entrou. Depois, feche a porta com uma senha nova e com a confirmação em duas etapas."
                     }
                   }
                 },
@@ -525,26 +924,26 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um colega publicou um resultado que você considera incorreto. Como responder com respeito?",
+                    "prompt": "Dedé quer contagem de tempo no jogo. No grupo, Debinha escreveu: “O tempo estraga tudo!”. Qual resposta de Dedé ajuda a conversa?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Zombar do colega em público"
+                          "label": "“Quem sabe jogar não tem medo do tempo.”"
                         },
                         {
                           "id": "opcao-2",
-                          "label": "Copiar o nome dele e chamar mais gente para reclamar"
+                          "label": "“Vamos votar agora e acabar com isso.”"
                         },
                         {
                           "id": "opcao-3",
-                          "label": "Repetir a mensagem em caixa alta sem explicar"
+                          "label": "“Tudo bem, façam do jeito de vocês.”"
                         },
                         {
                           "id": "opcao-4",
-                          "label": "Indicar o trecho e explicar a dúvida com evidências"
+                          "label": "“O que atrapalha você? E se der para desligar?”"
                         },
                         {
                           "id": "blank",
@@ -555,17 +954,17 @@
                     "solution": {
                       "answerId": "opcao-4",
                       "feedbackByChoiceId": {
-                        "opcao-1": "Criticar a informação com evidências preserva o respeito pela pessoa.",
-                        "opcao-2": "Criticar a informação com evidências preserva o respeito pela pessoa.",
-                        "opcao-3": "Criticar a informação com evidências preserva o respeito pela pessoa.",
+                        "opcao-1": "A frase fala de Debinha, e não da ideia. A conversa vira briga.",
+                        "opcao-2": "O voto decide, mas ninguém ouviu o que incomoda Debinha.",
+                        "opcao-3": "Parece gentil, mas encerra a conversa sem combinar nada.",
                         "blank": "Ficou em branco."
                       },
-                      "explanation": "Criticar a informação com evidências preserva o respeito pela pessoa."
+                      "explanation": "Perguntar o motivo mostra respeito, e uma proposta nova dá chance de atender aos dois."
                     }
                   }
                 },
                 "learning": {
-                  "skillKey": "EF06CO09",
+                  "skillKey": "EF07CO08",
                   "problemFamilyKey": "simulado-inventor:computacao:q-7",
                   "purpose": "assessment",
                   "domain": "common",
@@ -582,26 +981,26 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um grupo passa a enviar montagens humilhantes e repetidas sobre uma pessoa. Qual ação evita ampliar o dano?",
+                    "prompt": "Todo dia, um grupo recebe montagens que humilham a mesma pessoa. O que fazer?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Não repassar, denunciar e procurar apoio de um adulto de confiança"
+                          "label": "Não repassar, guardar a prova e contar a um adulto"
                         },
                         {
                           "id": "opcao-2",
-                          "label": "Compartilhar para ver o que outros dizem"
+                          "label": "Sair do grupo e não falar com ninguém"
                         },
                         {
                           "id": "opcao-3",
-                          "label": "Guardar para postar em outro momento"
+                          "label": "Repassar para mostrar como isso é errado"
                         },
                         {
                           "id": "opcao-4",
-                          "label": "Responder divulgando os dados do autor"
+                          "label": "Fazer uma montagem de quem começou"
                         },
                         {
                           "id": "blank",
@@ -612,12 +1011,12 @@
                     "solution": {
                       "answerId": "opcao-1",
                       "feedbackByChoiceId": {
-                        "opcao-2": "Não ampliar a circulação e buscar apoio são formas de enfrentar o abuso.",
-                        "opcao-3": "Não ampliar a circulação e buscar apoio são formas de enfrentar o abuso.",
-                        "opcao-4": "Não ampliar a circulação e buscar apoio são formas de enfrentar o abuso.",
+                        "opcao-2": "Você para de ver, mas a pessoa continua sendo humilhada.",
+                        "opcao-3": "Cada repasse leva a montagem a mais gente.",
+                        "opcao-4": "Vira outra humilhação, e o problema cresce.",
                         "blank": "Ficou em branco."
                       },
-                      "explanation": "Não ampliar a circulação e buscar apoio são formas de enfrentar o abuso."
+                      "explanation": "Sem repasse, a montagem para em você. Com a prova, o adulto consegue pedir a retirada e apoiar a pessoa."
                     }
                   }
                 },
@@ -639,26 +1038,26 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A escola tem computadores quebrados com baterias. Qual destino reduz os riscos do descarte?",
+                    "prompt": "O celular ainda funciona, mas a bateria dura pouco. O que gasta menos material e não deixa lixo perigoso?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "O lixo comum junto com alimentos"
+                          "label": "Trocar a bateria e pôr a velha no lixo comum"
                         },
                         {
                           "id": "opcao-2",
-                          "label": "Um ponto de coleta de eletrônicos apropriado"
+                          "label": "Trocar a bateria e levar a velha à coleta"
                         },
                         {
                           "id": "opcao-3",
-                          "label": "Um terreno aberto"
+                          "label": "Comprar outro e levar este à coleta"
                         },
                         {
                           "id": "opcao-4",
-                          "label": "Uma fogueira na escola"
+                          "label": "Comprar outro e guardar este na gaveta"
                         },
                         {
                           "id": "blank",
@@ -669,12 +1068,12 @@
                     "solution": {
                       "answerId": "opcao-2",
                       "feedbackByChoiceId": {
-                        "opcao-1": "Coleta apropriada encaminha peças e baterias a tratamento adequado.",
-                        "opcao-3": "Coleta apropriada encaminha peças e baterias a tratamento adequado.",
-                        "opcao-4": "Coleta apropriada encaminha peças e baterias a tratamento adequado.",
+                        "opcao-1": "O celular dura mais, mas a bateria no lixo comum pode vazar e pegar fogo.",
+                        "opcao-3": "A coleta ajuda. Mas fazer um celular inteiro gasta muito mais do que uma bateria.",
+                        "opcao-4": "Gasta um celular novo, e o material deste fica parado.",
                         "blank": "Ficou em branco."
                       },
-                      "explanation": "Coleta apropriada encaminha peças e baterias a tratamento adequado."
+                      "explanation": "Consertar aproveita quase tudo o que já foi fabricado. A bateria velha vai para a coleta de eletrônicos."
                     }
                   }
                 },
@@ -717,26 +1116,110 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um programa percorre 2, 7, 4 e 9. Sempre que o número é maior que 5, soma 1 ao contador, que inicia em 0. Qual é a saída?",
+                    "prompt": "Um programa recebe os pontos 2, 7, 4 e 9. A conta começa em 0 e aumenta 1 cada vez que o ponto é maior que 5. O que ele mostra no fim?",
                     "hints": [],
+                    "figure": {
+                      "title": "O programa",
+                      "description": "Conta começa em 0. Para cada ponto da lista 2, 7, 4, 9: se o ponto for maior que 5, soma 1 na conta. No fim, mostra a conta.",
+                      "kind": "illustration",
+                      "width": 520,
+                      "height": 300,
+                      "elements": [
+                        {
+                          "shape": "rect",
+                          "origin": [30, 28],
+                          "width": 460,
+                          "height": 42,
+                          "color": "violet",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [46, 56],
+                          "text": "conta começa em 0",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [30, 78],
+                          "width": 460,
+                          "height": 42,
+                          "color": "blue",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [46, 106],
+                          "text": "para cada ponto de 2, 7, 4, 9",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [66, 128],
+                          "width": 424,
+                          "height": 42,
+                          "color": "amber",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [82, 156],
+                          "text": "se o ponto for maior que 5",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [102, 178],
+                          "width": 388,
+                          "height": 42,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [118, 206],
+                          "text": "conta aumenta 1",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [30, 228],
+                          "width": 460,
+                          "height": 42,
+                          "color": "violet",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [46, 256],
+                          "text": "mostrar conta",
+                          "size": 22,
+                          "color": "ink"
+                        }
+                      ]
+                    },
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "7"
+                          "label": "16, a soma de 7 e 9"
                         },
                         {
                           "id": "opcao-2",
-                          "label": "16"
+                          "label": "4, a quantidade de pontos da lista"
                         },
                         {
                           "id": "opcao-3",
-                          "label": "4"
+                          "label": "9, o maior ponto da lista"
                         },
                         {
                           "id": "opcao-4",
-                          "label": "2"
+                          "label": "2, a quantidade de pontos maiores que 5"
                         },
                         {
                           "id": "blank",
@@ -747,12 +1230,12 @@
                     "solution": {
                       "answerId": "opcao-4",
                       "feedbackByChoiceId": {
-                        "opcao-1": "Só 7 e 9 passam na condição. O contador registra duas ocorrências.",
-                        "opcao-2": "Só 7 e 9 passam na condição. O contador registra duas ocorrências.",
-                        "opcao-3": "Só 7 e 9 passam na condição. O contador registra duas ocorrências.",
+                        "opcao-1": "A conta aumenta 1 por vez. Ela não soma o valor dos pontos.",
+                        "opcao-2": "Só o 7 e o 9 passam na condição. O 2 e o 4 ficam de fora.",
+                        "opcao-3": "O programa não guarda os pontos. Ele guarda quantas vezes a condição valeu.",
                         "blank": "Ficou em branco."
                       },
-                      "explanation": "Só 7 e 9 passam na condição. O contador registra duas ocorrências."
+                      "explanation": "Entram os quatro pontos. Só 7 e 9 são maiores que 5, então a conta aumenta duas vezes. Sai o número 2."
                     }
                   }
                 },
@@ -774,26 +1257,95 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um programa para listar os números de 1 a 5 começa em 1, imprime n e avança enquanto n < 5. Qual alteração inclui o 5 sem imprimir o 6?",
+                    "prompt": "Um programa deve mostrar os números de 1 a 5. Ele começa em 1, mostra o número e soma 1. Repete enquanto o número for menor que 5. O 5 não apareceu. O que mudar?",
                     "hints": [],
+                    "figure": {
+                      "title": "O programa",
+                      "description": "Número começa em 1. Repetir enquanto o número for menor que 5. Dentro da repetição: mostrar o número e somar 1 no número.",
+                      "kind": "illustration",
+                      "width": 520,
+                      "height": 300,
+                      "elements": [
+                        {
+                          "shape": "rect",
+                          "origin": [30, 50],
+                          "width": 460,
+                          "height": 42,
+                          "color": "violet",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [46, 78],
+                          "text": "número começa em 1",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [30, 100],
+                          "width": 460,
+                          "height": 42,
+                          "color": "blue",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [46, 128],
+                          "text": "repetir enquanto número menor que 5",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [66, 150],
+                          "width": 424,
+                          "height": 42,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [82, 178],
+                          "text": "mostrar número",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [66, 200],
+                          "width": 424,
+                          "height": 42,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [82, 228],
+                          "text": "número aumenta 1",
+                          "size": 22,
+                          "color": "ink"
+                        }
+                      ]
+                    },
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Começar em 0 com a mesma condição"
+                          "label": "Começar em 0, com a mesma repetição"
                         },
                         {
                           "id": "opcao-2",
-                          "label": "Executar enquanto n ≤ 5"
+                          "label": "Repetir enquanto o número for menor ou igual a 5"
                         },
                         {
                           "id": "opcao-3",
-                          "label": "Executar enquanto n < 4"
+                          "label": "Começar em 2 e repetir enquanto for menor que 6"
                         },
                         {
                           "id": "opcao-4",
-                          "label": "Somar 2 a cada volta"
+                          "label": "Somar 2 em cada volta"
                         },
                         {
                           "id": "blank",
@@ -804,12 +1356,12 @@
                     "solution": {
                       "answerId": "opcao-2",
                       "feedbackByChoiceId": {
-                        "opcao-1": "Com a condição inclusiva, o 5 é executado e o 6 já fica fora.",
-                        "opcao-3": "Com a condição inclusiva, o 5 é executado e o 6 já fica fora.",
-                        "opcao-4": "Com a condição inclusiva, o 5 é executado e o 6 já fica fora.",
+                        "opcao-1": "Aparece o 0, mas a repetição ainda para antes do 5.",
+                        "opcao-3": "O 5 aparece, mas o 1 some.",
+                        "opcao-4": "Assim aparecem só 1 e 3. O 5 continua de fora.",
                         "blank": "Ficou em branco."
                       },
-                      "explanation": "Com a condição inclusiva, o 5 é executado e o 6 já fica fora."
+                      "explanation": "O erro está na hora de parar: com “menor que 5”, o 5 fica de fora. Com “menor ou igual a 5”, ele entra e o 6 não."
                     }
                   }
                 },
@@ -831,18 +1383,127 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "No mapa, há ligações A–B, B–C e A–D. Cada ligação pode ser percorrida nos dois sentidos. Que caminho de D a C existe?",
+                    "prompt": "No mapa, há ligações entre A e B, B e C, A e D, D e E, E e C. Todas servem nos dois sentidos. Qual caminho vai de D até C com menos paradas no meio?",
                     "hints": [],
+                    "figure": {
+                      "title": "O mapa de ligações",
+                      "description": "Os pontos são A, B, C, D e E. Há ligações entre A e B, B e C, A e D, D e E, E e C.",
+                      "kind": "illustration",
+                      "width": 520,
+                      "height": 300,
+                      "elements": [
+                        {
+                          "shape": "line",
+                          "points": [[130, 70], [390, 70]],
+                          "color": "ink",
+                          "dashed": false
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[390, 70], [450, 220]],
+                          "color": "ink",
+                          "dashed": false
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[130, 70], [70, 220]],
+                          "color": "ink",
+                          "dashed": false
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[70, 220], [260, 240]],
+                          "color": "ink",
+                          "dashed": false
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[260, 240], [450, 220]],
+                          "color": "ink",
+                          "dashed": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [70, 220],
+                          "radius": 28,
+                          "color": "blue",
+                          "outline": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [62, 230],
+                          "text": "D",
+                          "size": 28,
+                          "color": "paper"
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [130, 70],
+                          "radius": 28,
+                          "color": "blue",
+                          "outline": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [122, 80],
+                          "text": "A",
+                          "size": 28,
+                          "color": "paper"
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [390, 70],
+                          "radius": 28,
+                          "color": "blue",
+                          "outline": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [382, 80],
+                          "text": "B",
+                          "size": 28,
+                          "color": "paper"
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [260, 240],
+                          "radius": 28,
+                          "color": "blue",
+                          "outline": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [252, 250],
+                          "text": "E",
+                          "size": 28,
+                          "color": "paper"
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [450, 220],
+                          "radius": 28,
+                          "color": "blue",
+                          "outline": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [442, 230],
+                          "text": "C",
+                          "size": 28,
+                          "color": "paper"
+                        }
+                      ]
+                    },
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "D, A, B, C"
+                          "label": "D, E, C"
                         },
                         {
                           "id": "opcao-2",
-                          "label": "D, B, C"
+                          "label": "D, A, B, C"
                         },
                         {
                           "id": "opcao-3",
@@ -850,7 +1511,7 @@
                         },
                         {
                           "id": "opcao-4",
-                          "label": "D, A, C"
+                          "label": "D, B, C"
                         },
                         {
                           "id": "blank",
@@ -861,12 +1522,12 @@
                     "solution": {
                       "answerId": "opcao-1",
                       "feedbackByChoiceId": {
-                        "opcao-2": "Esse caminho usa apenas ligações que aparecem no mapa.",
-                        "opcao-3": "Esse caminho usa apenas ligações que aparecem no mapa.",
-                        "opcao-4": "Esse caminho usa apenas ligações que aparecem no mapa.",
+                        "opcao-2": "Esse caminho existe, mas tem duas paradas no meio: A e B. Por E, há só uma.",
+                        "opcao-3": "Não há ligação direta entre D e C.",
+                        "opcao-4": "Não há ligação entre D e B.",
                         "blank": "Ficou em branco."
                       },
-                      "explanation": "Esse caminho usa apenas ligações que aparecem no mapa."
+                      "explanation": "Saindo de D, dá para ir a A ou a E. Por E, a próxima ligação já chega a C."
                     }
                   }
                 },
@@ -888,26 +1549,128 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Três pedaços numerados de uma mensagem chegam na ordem 2, 3, 1. Como o destino recupera a mensagem?",
+                    "prompt": "Uma foto foi enviada em 5 pacotes numerados. O combinado é responder OK só quando a foto estiver completa. Chegaram os pacotes 4, 1, 5 e 2. O que o destino faz?",
                     "hints": [],
+                    "figure": {
+                      "title": "Os pacotes que chegaram",
+                      "description": "A foto foi dividida em 5 pacotes. Chegaram, nesta ordem, os pacotes 4, 1, 5 e 2.",
+                      "kind": "illustration",
+                      "width": 520,
+                      "height": 300,
+                      "elements": [
+                        {
+                          "shape": "text",
+                          "origin": [40, 60],
+                          "text": "Foto em 5 pacotes. Chegaram:",
+                          "size": 24,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [50, 100],
+                          "width": 84,
+                          "height": 84,
+                          "color": "blue",
+                          "outline": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [81, 156],
+                          "text": "4",
+                          "size": 40,
+                          "color": "paper"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [160, 100],
+                          "width": 84,
+                          "height": 84,
+                          "color": "blue",
+                          "outline": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [191, 156],
+                          "text": "1",
+                          "size": 40,
+                          "color": "paper"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [270, 100],
+                          "width": 84,
+                          "height": 84,
+                          "color": "blue",
+                          "outline": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [301, 156],
+                          "text": "5",
+                          "size": 40,
+                          "color": "paper"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [380, 100],
+                          "width": 84,
+                          "height": 84,
+                          "color": "blue",
+                          "outline": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [411, 156],
+                          "text": "2",
+                          "size": 40,
+                          "color": "paper"
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[50, 230], [460, 230]],
+                          "color": "teal",
+                          "dashed": false
+                        },
+                        {
+                          "shape": "polygon",
+                          "points": [[460, 230], [448, 224], [448, 236]],
+                          "color": "teal",
+                          "outline": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [50, 266],
+                          "text": "primeiro",
+                          "size": 20,
+                          "color": "teal"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [395, 266],
+                          "text": "último",
+                          "size": 20,
+                          "color": "teal"
+                        }
+                      ]
+                    },
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Usa sempre a ordem de chegada"
+                          "label": "Monta na ordem 4, 1, 5, 2 e responde OK"
                         },
                         {
                           "id": "opcao-2",
-                          "label": "Descarta os dois primeiros"
+                          "label": "Responde OK e espera o pacote 3"
                         },
                         {
                           "id": "opcao-3",
-                          "label": "Reúne os pedaços pela numeração"
+                          "label": "Pede o pacote 3 e só depois responde OK"
                         },
                         {
                           "id": "opcao-4",
-                          "label": "Transforma cada pedaço em uma mensagem distinta"
+                          "label": "Pede os 5 pacotes de novo"
                         },
                         {
                           "id": "blank",
@@ -918,12 +1681,12 @@
                     "solution": {
                       "answerId": "opcao-3",
                       "feedbackByChoiceId": {
-                        "opcao-1": "A numeração permite reconstruir a ordem original.",
-                        "opcao-2": "A numeração permite reconstruir a ordem original.",
-                        "opcao-4": "A numeração permite reconstruir a ordem original.",
+                        "opcao-1": "A ordem certa é a dos números, e falta o pacote 3.",
+                        "opcao-2": "O OK diz que está completo. Quem enviou não vai mandar mais nada.",
+                        "opcao-4": "Quatro já chegaram. Repetir todos gasta rede à toa.",
                         "blank": "Ficou em branco."
                       },
-                      "explanation": "A numeração permite reconstruir a ordem original."
+                      "explanation": "Os números mostram o que falta e a ordem de montar. O OK só vale quando os cinco chegaram."
                     }
                   }
                 },
@@ -945,26 +1708,26 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Dois dispositivos combinam que a resposta OK significa mensagem recebida. O que esse acordo ilustra?",
+                    "prompt": "Um jogo usa a rotina “desenhar janela” em 6 casas. A rotina sempre desenha 2 por 3. Agora cada casa precisa de uma janela de tamanho diferente. O que mudar?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "A quantidade de memória livre"
+                          "label": "Fazer 6 cópias da rotina, uma por tamanho"
                         },
                         {
                           "id": "opcao-2",
-                          "label": "Uma regra de protocolo compartilhada"
+                          "label": "Fazer a rotina receber a largura e a altura"
                         },
                         {
                           "id": "opcao-3",
-                          "label": "Uma marca específica de cabo"
+                          "label": "Trocar o 2 e o 3 por números maiores"
                         },
                         {
                           "id": "opcao-4",
-                          "label": "Um tipo de teclado"
+                          "label": "Desenhar cada janela sem usar a rotina"
                         },
                         {
                           "id": "blank",
@@ -975,17 +1738,17 @@
                     "solution": {
                       "answerId": "opcao-2",
                       "feedbackByChoiceId": {
-                        "opcao-1": "Um protocolo define regras que os dispositivos precisam interpretar da mesma forma.",
-                        "opcao-3": "Um protocolo define regras que os dispositivos precisam interpretar da mesma forma.",
-                        "opcao-4": "Um protocolo define regras que os dispositivos precisam interpretar da mesma forma.",
+                        "opcao-1": "Funciona hoje. Mas cada conserto teria de ser feito 6 vezes.",
+                        "opcao-3": "Todas as janelas mudam juntas e continuam iguais entre si.",
+                        "opcao-4": "O mesmo desenho seria refeito em cada casa, e a rotina ficaria sem uso.",
                         "blank": "Ficou em branco."
                       },
-                      "explanation": "Um protocolo define regras que os dispositivos precisam interpretar da mesma forma."
+                      "explanation": "O que muda de uma casa para outra vira um valor que a rotina recebe. O jeito de desenhar fica num lugar só."
                     }
                   }
                 },
                 "learning": {
-                  "skillKey": "EF07CO06",
+                  "skillKey": "EF06CO06",
                   "problemFamilyKey": "simulado-inventor:computacao:q-5",
                   "purpose": "assessment",
                   "domain": "common",
@@ -1002,26 +1765,26 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um site avisa que sua sessão foi acessada em um aparelho desconhecido. Pelo canal oficial, qual ação ajuda a proteger a conta?",
+                    "prompt": "Um aviso diz que alguém entrou na sua conta em um aparelho desconhecido. Você abriu o site oficial e viu que é verdade. O que fazer primeiro?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Publicar o código de acesso no grupo"
+                          "label": "Trocar por uma senha que você já usa em outro site"
                         },
                         {
                           "id": "opcao-2",
-                          "label": "Reutilizar a mesma senha em todas as contas"
+                          "label": "Esperar para ver se acontece outra vez"
                         },
                         {
                           "id": "opcao-3",
-                          "label": "Encerrar a sessão desconhecida e usar autenticação em duas etapas"
+                          "label": "Encerrar essa sessão e criar uma senha nova"
                         },
                         {
                           "id": "opcao-4",
-                          "label": "Ignorar o aviso e deixar a sessão aberta"
+                          "label": "Apagar o aviso e continuar usando a conta"
                         },
                         {
                           "id": "blank",
@@ -1032,12 +1795,12 @@
                     "solution": {
                       "answerId": "opcao-3",
                       "feedbackByChoiceId": {
-                        "opcao-1": "As medidas reduzem acesso indevido e ajudam a impedir novas entradas.",
-                        "opcao-2": "As medidas reduzem acesso indevido e ajudam a impedir novas entradas.",
-                        "opcao-4": "As medidas reduzem acesso indevido e ajudam a impedir novas entradas.",
+                        "opcao-1": "Se essa senha também vazou, a pessoa entra de novo.",
+                        "opcao-2": "Enquanto você espera, a sessão desconhecida continua aberta.",
+                        "opcao-4": "Sem o aviso, você só deixa de ver. A pessoa continua na conta.",
                         "blank": "Ficou em branco."
                       },
-                      "explanation": "As medidas reduzem acesso indevido e ajudam a impedir novas entradas."
+                      "explanation": "Primeiro, tire quem entrou. Depois, feche a porta com uma senha nova e com a confirmação em duas etapas."
                     }
                   }
                 },
@@ -1059,26 +1822,26 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um colega publicou um resultado que você considera incorreto. Como responder com respeito?",
+                    "prompt": "Dedé quer contagem de tempo no jogo. No grupo, Debinha escreveu: “O tempo estraga tudo!”. Qual resposta de Dedé ajuda a conversa?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Zombar do colega em público"
+                          "label": "“Quem sabe jogar não tem medo do tempo.”"
                         },
                         {
                           "id": "opcao-2",
-                          "label": "Copiar o nome dele e chamar mais gente para reclamar"
+                          "label": "“Vamos votar agora e acabar com isso.”"
                         },
                         {
                           "id": "opcao-3",
-                          "label": "Repetir a mensagem em caixa alta sem explicar"
+                          "label": "“Tudo bem, façam do jeito de vocês.”"
                         },
                         {
                           "id": "opcao-4",
-                          "label": "Indicar o trecho e explicar a dúvida com evidências"
+                          "label": "“O que atrapalha você? E se der para desligar?”"
                         },
                         {
                           "id": "blank",
@@ -1089,17 +1852,17 @@
                     "solution": {
                       "answerId": "opcao-4",
                       "feedbackByChoiceId": {
-                        "opcao-1": "Criticar a informação com evidências preserva o respeito pela pessoa.",
-                        "opcao-2": "Criticar a informação com evidências preserva o respeito pela pessoa.",
-                        "opcao-3": "Criticar a informação com evidências preserva o respeito pela pessoa.",
+                        "opcao-1": "A frase fala de Debinha, e não da ideia. A conversa vira briga.",
+                        "opcao-2": "O voto decide, mas ninguém ouviu o que incomoda Debinha.",
+                        "opcao-3": "Parece gentil, mas encerra a conversa sem combinar nada.",
                         "blank": "Ficou em branco."
                       },
-                      "explanation": "Criticar a informação com evidências preserva o respeito pela pessoa."
+                      "explanation": "Perguntar o motivo mostra respeito, e uma proposta nova dá chance de atender aos dois."
                     }
                   }
                 },
                 "learning": {
-                  "skillKey": "EF06CO09",
+                  "skillKey": "EF07CO08",
                   "problemFamilyKey": "simulado-inventor:computacao:q-7",
                   "purpose": "assessment",
                   "domain": "common",
@@ -1116,26 +1879,26 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um grupo passa a enviar montagens humilhantes e repetidas sobre uma pessoa. Qual ação evita ampliar o dano?",
+                    "prompt": "Todo dia, um grupo recebe montagens que humilham a mesma pessoa. O que fazer?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Não repassar, denunciar e procurar apoio de um adulto de confiança"
+                          "label": "Não repassar, guardar a prova e contar a um adulto"
                         },
                         {
                           "id": "opcao-2",
-                          "label": "Compartilhar para ver o que outros dizem"
+                          "label": "Sair do grupo e não falar com ninguém"
                         },
                         {
                           "id": "opcao-3",
-                          "label": "Guardar para postar em outro momento"
+                          "label": "Repassar para mostrar como isso é errado"
                         },
                         {
                           "id": "opcao-4",
-                          "label": "Responder divulgando os dados do autor"
+                          "label": "Fazer uma montagem de quem começou"
                         },
                         {
                           "id": "blank",
@@ -1146,12 +1909,12 @@
                     "solution": {
                       "answerId": "opcao-1",
                       "feedbackByChoiceId": {
-                        "opcao-2": "Não ampliar a circulação e buscar apoio são formas de enfrentar o abuso.",
-                        "opcao-3": "Não ampliar a circulação e buscar apoio são formas de enfrentar o abuso.",
-                        "opcao-4": "Não ampliar a circulação e buscar apoio são formas de enfrentar o abuso.",
+                        "opcao-2": "Você para de ver, mas a pessoa continua sendo humilhada.",
+                        "opcao-3": "Cada repasse leva a montagem a mais gente.",
+                        "opcao-4": "Vira outra humilhação, e o problema cresce.",
                         "blank": "Ficou em branco."
                       },
-                      "explanation": "Não ampliar a circulação e buscar apoio são formas de enfrentar o abuso."
+                      "explanation": "Sem repasse, a montagem para em você. Com a prova, o adulto consegue pedir a retirada e apoiar a pessoa."
                     }
                   }
                 },
@@ -1173,26 +1936,26 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A escola tem computadores quebrados com baterias. Qual destino reduz os riscos do descarte?",
+                    "prompt": "O celular ainda funciona, mas a bateria dura pouco. O que gasta menos material e não deixa lixo perigoso?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "O lixo comum junto com alimentos"
+                          "label": "Trocar a bateria e pôr a velha no lixo comum"
                         },
                         {
                           "id": "opcao-2",
-                          "label": "Um ponto de coleta de eletrônicos apropriado"
+                          "label": "Trocar a bateria e levar a velha à coleta"
                         },
                         {
                           "id": "opcao-3",
-                          "label": "Um terreno aberto"
+                          "label": "Comprar outro e levar este à coleta"
                         },
                         {
                           "id": "opcao-4",
-                          "label": "Uma fogueira na escola"
+                          "label": "Comprar outro e guardar este na gaveta"
                         },
                         {
                           "id": "blank",
@@ -1203,12 +1966,12 @@
                     "solution": {
                       "answerId": "opcao-2",
                       "feedbackByChoiceId": {
-                        "opcao-1": "Coleta apropriada encaminha peças e baterias a tratamento adequado.",
-                        "opcao-3": "Coleta apropriada encaminha peças e baterias a tratamento adequado.",
-                        "opcao-4": "Coleta apropriada encaminha peças e baterias a tratamento adequado.",
+                        "opcao-1": "O celular dura mais, mas a bateria no lixo comum pode vazar e pegar fogo.",
+                        "opcao-3": "A coleta ajuda. Mas fazer um celular inteiro gasta muito mais do que uma bateria.",
+                        "opcao-4": "Gasta um celular novo, e o material deste fica parado.",
                         "blank": "Ficou em branco."
                       },
-                      "explanation": "Coleta apropriada encaminha peças e baterias a tratamento adequado."
+                      "explanation": "Consertar aproveita quase tudo o que já foi fabricado. A bateria velha vai para a coleta de eletrônicos."
                     }
                   }
                 },
@@ -1248,11 +2011,18 @@
             "EF07CO02",
             "EF07CO04",
             "EF06CO07",
-            "EF07CO06",
+            "EF06CO06",
             "EF07CO07",
-            "EF06CO09",
+            "EF07CO08",
             "EF07CO09",
-            "EF07CO10"
+            "EF07CO10",
+            "EF06CO05",
+            "EF06CO03",
+            "EF07CO06",
+            "EF07CO05",
+            "EF06CO04",
+            "EF06CO09",
+            "EF06CO10"
           ],
           "prerequisiteKeys": [],
           "trackKeys": [],

@@ -163,10 +163,11 @@ function interaction(i: number, j: number, row: string[]) {
       })
     case 4:
       if (j === 2)
-        return choice('camera-mic', {
-          'camera-pen': 'Foto e anotação',
-          'camera-mic': 'Foto e gravação',
-          'mic-pen': 'Gravação e anotação',
+        return choice('tablet-camera-mic', {
+          'desktop-camera-mic': 'Computador de mesa, com foto e gravação',
+          'tablet-camera-pen': 'Tablet, com foto e anotação',
+          'tablet-camera-mic': 'Tablet, com foto e gravação',
+          'tablet-mic-pen': 'Tablet, com gravação e anotação',
         })
       return choice(j === 0 ? 'camera' : 'mic', {
         camera: 'Tirar uma foto',

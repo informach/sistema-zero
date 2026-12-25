@@ -43,11 +43,11 @@
       "atividade": "computacao-visionario-intermediario-modelo",
       "titulo": "Como a sugestão foi feita?",
       "bncc": ["EM13CO10"],
-      "rodadas": ["O que conta como exemplo?", "Novos registros", "Uma pista que faltou"],
+      "rodadas": ["O que conta como exemplo?", "Novos registros", "A frase que soa certa"],
       "evidencias": [
         "Identifica os dados que sustentam a previsão.",
         "Modifica o conjunto de treino e acompanha a decisão.",
-        "Distingue padrões úteis, lacunas e decisão humana."
+        "Explica por que um texto de IA pode soar certo e estar errado, e confere antes de publicar."
       ]
     },
     {

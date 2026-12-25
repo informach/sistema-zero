@@ -296,7 +296,7 @@ function map() {
     total() +
     ' / 24</b>' +
     diaryBtn() +
-    tool('adult', 'Para o adulto', 'users', 'adult') +
+    tool('adult', 'Sobre esta biblioteca', 'users', 'adult') +
     listen() +
     '</div></header><section class="lanes">' +
     tracks
@@ -410,7 +410,7 @@ function render() {
     ) +
     '<div class="tools">' +
     diaryBtn() +
-    tool('adult', 'Para o adulto', 'users', 'adult', busy) +
+    tool('adult', 'Sobre esta biblioteca', 'users', 'adult', busy) +
     listen() +
     '</div></header><div class="say">' +
     zap(win ? 'celebrating' : tone ? 'thinking' : 'speaking') +
@@ -570,8 +570,12 @@ function coverage() {
   modal.className = 'matrix'
   modal.setAttribute('aria-label', 'Conferência da BNCC')
   modal.innerHTML =
-    btn('adult', 'Voltar para o adulto', icon('arrow-left') + 'Para o adulto', 'backAdult') +
-    '<p>Abrindo a conferência…</p>'
+    btn(
+      'adult',
+      'Voltar para Sobre esta biblioteca',
+      icon('arrow-left') + 'Sobre esta biblioteca',
+      'backAdult',
+    ) + '<p>Abrindo a conferência…</p>'
   modal.scrollTop = 0
   port.postMessage({ type: 'bncc' })
 }
@@ -1809,16 +1813,20 @@ function later(m, a, b, c) {
               '<b class="' + (a !== 0 || !i ? 'show' : '') + '">' + icon('play') + '15 min</b>',
           ) +
           '</div>' +
-          note('Fim sem intervenção · ' + (a === 0 ? '22h45' : '23h15'), 'result'),
-        option(0, 'Reprodução automática', ['Desligar', 'Manter']) +
+          note(
+            a === 0 ? 'Sem o vídeo automático, acabaria às 22h45' : 'Fim da sessão · 23h15',
+            'result',
+          ),
+        option(
+          0,
+          'Levou a sessão até 23h15',
+          ['Vídeo que começa sozinho', 'Contagem de curtidas', 'Aviso vermelho no ícone'],
+          'vertical',
+        ) +
           option(
             1,
-            'Como avaliar a mudança?',
-            [
-              'Usar curtidas para avaliar o sono',
-              'Comparar horários de uso e descanso',
-              'Presumir que o cansaço acabou',
-            ],
+            'Faz a pessoa se comparar',
+            ['Vídeo que começa sozinho', 'Contagem de curtidas', 'Aviso vermelho no ícone'],
             'vertical',
           ),
       )

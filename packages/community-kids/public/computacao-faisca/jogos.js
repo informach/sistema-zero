@@ -313,7 +313,7 @@ function illustrate(k) {
       a = tinyPhoto()
       break
     case 'adult':
-      a = friend(40, 47, 0.58, 1) + friend(74, 67, 0.35)
+      a = friend(40, 47, 0.58, 2) + friend(74, 67, 0.35)
       break
     case 'stop':
       a =
@@ -892,6 +892,7 @@ function dining(places) {
       }).join(''),
   )}${places.map((k) => `<div class="food f${k}">${pic(k)}</div>`).join('')}</div>`
 }
+// A Debinha (n = 1) tem dois coques, como nas outras telas. Com n = 2, a pessoa adulta.
 function friend(x, y, s, n = 0) {
   const hair = n ? '#512f31' : '#363057',
     skin = n ? '#9b5836' : '#ffba7f'
@@ -899,13 +900,15 @@ function friend(x, y, s, n = 0) {
     x,
     y,
     s,
-    ball(-38, -36, 23, hair) +
+    (n === 1 ? ball(-45, -70, 22, hair) + ball(46, -70, 22, hair) : '') +
+      ball(-38, -36, 23, hair) +
       ball(39, -36, 23, hair) +
       ball(0, -18, 59, hair) +
       path('M-56 77Q-55 25 0 24Q55 25 56 77Z', n ? '#ffc132' : '#8466ec') +
       ball(0, -8, 50, skin) +
       el(-23, -48, 32, 19, hair) +
       el(19, -51, 34, 24, hair) +
+      (n === 1 ? ball(-34, -58, 6, '#f57868') + ball(35, -58, 6, '#f57868') : '') +
       ball(-19, -10, 5, ink) +
       ball(19, -10, 5, ink) +
       line('M-9 7Q0 16 9 7', ink, 4) +

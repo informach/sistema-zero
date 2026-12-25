@@ -564,12 +564,12 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Cada lugar vira um ponto e cada ponte liga dois pontos nos dois sentidos. Convide a criança a representar outro bairro com barbante.",
+          "Cada lugar vira um ponto e cada ponte liga dois pontos nos dois sentidos. Convide a criança a retirar uma ponte e a contar os caminhos que sobram.",
           "Qual ponte você reconstruiria para chegar à feira? Existe outra opção?"
         ],
         "professionalGuidance": [
           "Construir um grafo, remover duas ligações e verificar caminhos e destinos acessíveis.",
-          "Cada lugar vira um ponto e cada ponte liga dois pontos nos dois sentidos. Convide a criança a representar outro bairro com barbante.",
+          "Cada lugar vira um ponto e cada ponte liga dois pontos nos dois sentidos. Convide a criança a retirar uma ponte e a contar os caminhos que sobram.",
           "Qual ponte você reconstruiria para chegar à feira? Existe outra opção?"
         ],
         "variants": [
@@ -737,7 +737,7 @@
                 "to": "intermediate"
               },
               "status": "reviewed",
-              "rationale": "Cada lugar vira um ponto e cada ponte liga dois pontos nos dois sentidos. Convide a criança a representar outro bairro com barbante.",
+              "rationale": "Cada lugar vira um ponto e cada ponte liga dois pontos nos dois sentidos. Convide a criança a retirar uma ponte e a contar os caminhos que sobram.",
               "objective": "Construir um grafo, remover duas ligações e verificar caminhos e destinos acessíveis.",
               "prerequisites": [
                 "Ler instruções curtas com apoio da narração e localizar uma célula pela linha e pela coluna."
@@ -1012,7 +1012,7 @@
         "criteria": [
           {
             "key": "rodada-1",
-            "statement": "Decodifica uma imagem binária.",
+            "statement": "Transforma uma palavra em números com a tabela de letras.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -1044,17 +1044,17 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "Cada bit vale 0 ou 1. Desenhe o ícone pintando os lugares com 1.",
+        "startingInstructions": "No computador, cada letra tem um número. Use a tabela e escreva CABA em números.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "A criança pinta o ícone, testa uma mistura de luz e ajusta um canal para obter outra cor. O painel usa três intensidades por canal entre as 256 possíveis. Peça outra combinação e teste em um editor de imagens.",
+          "A criança troca letras por números com uma tabela, testa uma mistura de luz e ajusta um canal para obter outra cor. A tabela de verdade se chama ASCII e tem um número para cada letra. O painel usa três intensidades por canal entre as 256 possíveis.",
           "O que acontece com o desenho quando muda só um canal de um pixel?"
         ],
         "professionalGuidance": [
           "Representar pixels com bits e misturar três canais de cor por coordenadas.",
-          "A criança pinta o ícone, testa uma mistura de luz e ajusta um canal para obter outra cor. O painel usa três intensidades por canal entre as 256 possíveis. Peça outra combinação e teste em um editor de imagens.",
+          "A criança troca letras por números com uma tabela, testa uma mistura de luz e ajusta um canal para obter outra cor. A tabela de verdade se chama ASCII e tem um número para cada letra. O painel usa três intensidades por canal entre as 256 possíveis.",
           "O que acontece com o desenho quando muda só um canal de um pixel?"
         ],
         "variants": [
@@ -1079,40 +1079,40 @@
             "steps": [
               {
                 "key": "rodada-1",
-                "title": "Leia os bits",
+                "title": "Letras em números",
                 "learnerDocument": null,
                 "workspace": {
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Leia os bits Cada bit vale 0 ou 1. Desenhe o ícone pintando os lugares com 1.",
+                    "prompt": "Letras em números No computador, cada letra tem um número. Use a tabela e escreva CABA em números.",
                     "hints": [
-                      "Leia a primeira linha, depois a segunda e a terceira. Zero deixa o quadrado vazio."
+                      "Qual é a primeira letra da palavra? Procure essa letra na tabela e leia o número ao lado."
                     ],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
-                          "id": "bits-010111010",
-                          "label": "Cruz de cinco pixels"
+                          "id": "letras-67-66-65-65",
+                          "label": "67, 66, 65, 65"
                         },
                         {
-                          "id": "bits-101010101",
-                          "label": "Quatro cantos e centro"
+                          "id": "letras-67-65-66-65",
+                          "label": "67, 65, 66, 65"
                         },
                         {
-                          "id": "bits-010101010",
-                          "label": "Cruz sem o centro"
+                          "id": "letras-65-66-67-68",
+                          "label": "65, 66, 67, 68"
                         }
                       ]
                     },
                     "solution": {
-                      "answerId": "bits-010111010",
+                      "answerId": "letras-67-65-66-65",
                       "feedbackByChoiceId": {
-                        "bits-101010101": "Leia a primeira linha, depois a segunda e a terceira. Zero deixa o quadrado vazio.",
-                        "bits-010101010": "Leia a primeira linha, depois a segunda e a terceira. Zero deixa o quadrado vazio."
+                        "letras-67-66-65-65": "Qual é a primeira letra da palavra? Procure essa letra na tabela e leia o número ao lado.",
+                        "letras-65-66-67-68": "Qual é a primeira letra da palavra? Procure essa letra na tabela e leia o número ao lado."
                       },
-                      "explanation": "O ícone apareceu. Cada quadrado da imagem é um pixel."
+                      "explanation": "CABA virou 67, 65, 66, 65. O computador guarda qualquer palavra assim, letra por letra."
                     }
                   }
                 },
@@ -1127,7 +1127,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Acenda um pixel Selecione o pixel na linha 1, coluna 2. Misture as luzes vermelha e verde para criar amarelo.",
+                    "prompt": "Acenda um pixel Cada quadrado da imagem é um pixel. Escolha o da linha 1, coluna 2, e misture as luzes vermelha e verde para criar amarelo.",
                     "hints": [
                       "Zero é luz apagada e 255 é luz no máximo. O amarelo usa duas luzes bem fortes. Qual fica apagada?"
                     ],
@@ -1227,7 +1227,7 @@
                 "to": "intermediate"
               },
               "status": "reviewed",
-              "rationale": "A criança pinta o ícone, testa uma mistura de luz e ajusta um canal para obter outra cor. O painel usa três intensidades por canal entre as 256 possíveis. Peça outra combinação e teste em um editor de imagens.",
+              "rationale": "A criança troca letras por números com uma tabela, testa uma mistura de luz e ajusta um canal para obter outra cor. A tabela de verdade se chama ASCII e tem um número para cada letra. O painel usa três intensidades por canal entre as 256 possíveis.",
               "objective": "Representar pixels com bits e misturar três canais de cor por coordenadas.",
               "prerequisites": [
                 "Ler instruções curtas com apoio da narração e localizar uma célula pela linha e pela coluna."
@@ -1584,11 +1584,11 @@
                       "choices": [
                         {
                           "id": "work-1",
-                          "label": "Maçã de Lia"
+                          "label": "Maçã da Helena"
                         },
                         {
                           "id": "work-0",
-                          "label": "Flor de Bia"
+                          "label": "Flor da Debinha"
                         }
                       ]
                     },
@@ -1597,7 +1597,7 @@
                       "feedbackByChoiceId": {
                         "work-1": "Leia a permissão de cada artista. Procure quem permite recortar e mostrar na feira."
                       },
-                      "explanation": "A flor de Bia permite recorte e exibição com crédito."
+                      "explanation": "A flor da Debinha permite recorte e exibição com crédito."
                     }
                   }
                 },
@@ -1621,11 +1621,11 @@
                       "choices": [
                         {
                           "id": "work-3",
-                          "label": "Batida de Caio"
+                          "label": "Batida do Dedé"
                         },
                         {
                           "id": "work-2",
-                          "label": "Sinos de Davi"
+                          "label": "Sinos do Júlio"
                         }
                       ]
                     },
@@ -1634,7 +1634,7 @@
                       "feedbackByChoiceId": {
                         "work-2": "Uso em casa é diferente de apresentação pública. Confira a condição do autor."
                       },
-                      "explanation": "A batida de Caio pode tocar na feira com crédito."
+                      "explanation": "A batida do Dedé pode tocar na feira com crédito."
                     }
                   }
                 },
@@ -1658,15 +1658,15 @@
                       "choices": [
                         {
                           "id": "credit-00",
-                          "label": "Lia e Caio"
+                          "label": "Helena e Dedé"
                         },
                         {
                           "id": "credit-11",
-                          "label": "Bia e Davi"
+                          "label": "Debinha e Júlio"
                         },
                         {
                           "id": "credit-10",
-                          "label": "Bia e Caio"
+                          "label": "Debinha e Dedé"
                         }
                       ]
                     },

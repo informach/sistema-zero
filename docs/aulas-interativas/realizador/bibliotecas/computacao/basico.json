@@ -17,11 +17,11 @@
       "contentVersion": 1,
       "content": {
         "title": "Reservas sem duplicar",
-        "description": "Duas oficinas compartilham o mesmo sistema de reservas. Reutilize a regra de saldo.",
+        "description": "Calcular as vagas que sobram e achar um erro na conta.",
         "objectives": [
           {
             "key": "jogar",
-            "observableResult": "Duas oficinas compartilham o mesmo sistema de reservas. Reutilize a regra de saldo.",
+            "observableResult": "Calcular as vagas que sobram e achar um erro na conta.",
             "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
           }
         ],
@@ -36,7 +36,7 @@
           },
           {
             "key": "rodada-2",
-            "statement": "Há 12 lugares e 5 inscritos. Cada novo pedido é de um casal, que ocupa 2 lugares. Quantos pedidos ainda cabem?",
+            "statement": "O programa guarda um número com o nome VAGAS. A sala tem 12 lugares e 5 inscritos, então VAGAS começa em 7. Cada pedido novo é de um casal e tira 2. Quantos pedidos ainda cabem?",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -44,7 +44,7 @@
           },
           {
             "key": "rodada-3",
-            "statement": "Justificar uma decisão no novo cenário. Outra sala tem 18 lugares e 14 inscrições. O que muda no programa?",
+            "statement": "Justificar uma decisão no novo cenário. O programa rodou em outra sala, com 18 lugares e 14 inscritos, e mostrou −4 vagas. Qual é o erro?",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -66,17 +66,17 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "Duas oficinas compartilham o mesmo sistema de reservas. Reutilize a regra de saldo.",
+        "startingInstructions": "Vagas livres são os lugares da sala menos os inscritos. Coloque em ordem os passos do programa que decide se ainda cabe gente.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Uma função de saldo recebe capacidade e inscrições. O novo resultado é quatro.",
+          "14 − 18 dá −4. O certo é lugares menos inscritos: 18 − 14 = 4. Corrigida, a mesma regra serve para qualquer sala.",
           "Que mudança faria você rever sua decisão?"
         ],
         "professionalGuidance": [
-          "Duas oficinas compartilham o mesmo sistema de reservas. Reutilize a regra de saldo.",
-          "Uma função de saldo recebe capacidade e inscrições. O novo resultado é quatro.",
+          "Calcular as vagas que sobram e achar um erro na conta.",
+          "14 − 18 dá −4. O certo é lugares menos inscritos: 18 − 14 = 4. Corrigida, a mesma regra serve para qualquer sala.",
           "Que mudança faria você rever sua decisão?"
         ],
         "variants": [
@@ -107,29 +107,31 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Duas oficinas compartilham o mesmo sistema de reservas. Reutilize a regra de saldo. Organize as ações em ordem de execução.",
-                    "hints": ["O que deve ser calculado antes de anunciar vagas?"],
+                    "prompt": "Vagas livres são os lugares da sala menos os inscritos. Coloque em ordem os passos do programa que decide se ainda cabe gente.",
+                    "hints": [
+                      "O programa só decide depois da conta. E a conta precisa de dois números."
+                    ],
                     "kind": "ordering",
                     "config": {
                       "steps": [
                         {
                           "id": "s0",
-                          "label": "Liberar só o saldo positivo"
+                          "label": "Se sobrar vaga, aceitar a inscrição"
                         },
                         {
                           "id": "s1",
-                          "label": "Ler limite e inscrições válidas"
+                          "label": "Ler quantos lugares e quantos inscritos"
                         },
                         {
                           "id": "s2",
-                          "label": "Subtrair inscrições do limite"
+                          "label": "Tirar os inscritos dos lugares"
                         }
                       ]
                     },
                     "solution": {
                       "mode": "exact",
                       "order": ["s1", "s2", "s0"],
-                      "explanation": "Ler limite e inscrições válidas → Subtrair inscrições do limite → Liberar só o saldo positivo"
+                      "explanation": "Ler quantos lugares e quantos inscritos → Tirar os inscritos dos lugares → Se sobrar vaga, aceitar a inscrição"
                     }
                   }
                 },
@@ -144,9 +146,9 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Há 12 lugares e 5 inscritos. Cada novo pedido é de um casal, que ocupa 2 lugares. Quantos pedidos ainda cabem?",
+                    "prompt": "O programa guarda um número com o nome VAGAS. A sala tem 12 lugares e 5 inscritos, então VAGAS começa em 7. Cada pedido novo é de um casal e tira 2. Quantos pedidos ainda cabem?",
                     "hints": [
-                      "Primeiro ache as vagas: 12 − 5. Depois conte quantas vezes cabem 2 lugares nelas."
+                      "Comece em 7 e tire 2 a cada pedido. Pare antes de ficar abaixo de zero."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -157,7 +159,7 @@
                       "value": 3,
                       "tolerance": 0,
                       "misreads": [],
-                      "explanation": "Novos pedidos = 3. 12 − 5 = 7 vagas. Três casais ocupam 6 lugares e sobra 1."
+                      "explanation": "Novos pedidos = 3. VAGAS passou por 7, 5, 3 e 1. Três casais ocupam 6 lugares e sobra 1."
                     }
                   }
                 },
@@ -172,34 +174,32 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Outra sala tem 18 lugares e 14 inscrições. O que muda no programa?",
-                    "hints": [
-                      "O que muda de uma sala para a outra: os números ou o jeito de calcular?"
-                    ],
+                    "prompt": "O programa rodou em outra sala, com 18 lugares e 14 inscritos, e mostrou −4 vagas. Qual é o erro?",
+                    "hints": ["Faça a conta com o 14 e o 18. Em que ordem ela dá −4?"],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "c0",
-                          "label": "Copiar as sete vagas da sala anterior"
+                          "label": "Ele guardou as vagas da sala anterior"
                         },
                         {
                           "id": "c1",
-                          "label": "Subtrair os lugares das inscrições"
+                          "label": "Ele fez a conta ao contrário"
                         },
                         {
                           "id": "c2",
-                          "label": "Trocar os dois dados e manter a regra"
+                          "label": "Ele esqueceu de ler os inscritos"
                         }
                       ]
                     },
                     "solution": {
-                      "answerId": "c2",
+                      "answerId": "c1",
                       "feedbackByChoiceId": {
-                        "c0": "Sete era o resultado de 12 lugares e 5 inscritos. Nesta sala os números são outros.",
-                        "c1": "14 menos 18 dá um número negativo. Vaga livre é o que sobra dos lugares."
+                        "c0": "A sala anterior começou com 7 vagas. Com esse erro, o programa mostraria 7, não −4.",
+                        "c2": "Sem os inscritos, ele mostraria 18, como se a sala estivesse vazia."
                       },
-                      "explanation": "Uma função de saldo recebe capacidade e inscrições. O novo resultado é quatro."
+                      "explanation": "14 − 18 dá −4. O certo é lugares menos inscritos: 18 − 14 = 4. Corrigida, a mesma regra serve para qualquer sala."
                     }
                   }
                 },
@@ -227,8 +227,8 @@
                 "to": "basic"
               },
               "status": "reviewed",
-              "rationale": "Uma função de saldo recebe capacidade e inscrições. O novo resultado é quatro.",
-              "objective": "Duas oficinas compartilham o mesmo sistema de reservas. Reutilize a regra de saldo.",
+              "rationale": "14 − 18 dá −4. O certo é lugares menos inscritos: 18 − 14 = 4. Corrigida, a mesma regra serve para qualquer sala.",
+              "objective": "Calcular as vagas que sobram e achar um erro na conta.",
               "prerequisites": [
                 "Interpretar tabelas, comparar quantidades e acompanhar uma sequência de ações."
               ],
@@ -246,11 +246,11 @@
       "contentVersion": 1,
       "content": {
         "title": "A lista de presença",
-        "description": "A mesma pessoa pode passar o cartão mais de uma vez. Gere um total por turno.",
+        "description": "Contar pessoas em uma lista com repetições.",
         "objectives": [
           {
             "key": "jogar",
-            "observableResult": "A mesma pessoa pode passar o cartão mais de uma vez. Gere um total por turno.",
+            "observableResult": "Contar pessoas em uma lista com repetições.",
             "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
           }
         ],
@@ -273,7 +273,7 @@
           },
           {
             "key": "rodada-3",
-            "statement": "Justificar uma decisão no novo cenário. Os códigos são A, B, A, C e B. Que resumo publicar?",
+            "statement": "Justificar uma decisão no novo cenário. Estas são as leituras do turno. Que resumo publicar?",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -295,17 +295,17 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "A mesma pessoa pode passar o cartão mais de uma vez. Gere um total por turno.",
+        "startingInstructions": "Cada vez que alguém passa o cartão, o sistema anota uma linha. A mesma pessoa pode passar duas vezes. Coloque em ordem os passos para contar quantas pessoas vieram no turno.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Um conjunto mantém A, B e C. O número de passagens responde a outra pergunta.",
+          "Os cartões são A, B e C. As cinco leituras respondem a outra pergunta: quantas vezes alguém passou.",
           "Que mudança faria você rever sua decisão?"
         ],
         "professionalGuidance": [
-          "A mesma pessoa pode passar o cartão mais de uma vez. Gere um total por turno.",
-          "Um conjunto mantém A, B e C. O número de passagens responde a outra pergunta.",
+          "Contar pessoas em uma lista com repetições.",
+          "Os cartões são A, B e C. As cinco leituras respondem a outra pergunta: quantas vezes alguém passou.",
           "Que mudança faria você rever sua decisão?"
         ],
         "variants": [
@@ -336,29 +336,31 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A mesma pessoa pode passar o cartão mais de uma vez. Gere um total por turno. Organize as ações em ordem de execução.",
-                    "hints": ["A chave identifica uma pessoa. Uma linha identifica uma passagem."],
+                    "prompt": "Cada vez que alguém passa o cartão, o sistema anota uma linha. A mesma pessoa pode passar duas vezes. Coloque em ordem os passos para contar quantas pessoas vieram no turno.",
+                    "hints": [
+                      "O código do cartão diz quem é a pessoa. Cada linha diz só que ela passou."
+                    ],
                     "kind": "ordering",
                     "config": {
                       "steps": [
                         {
                           "id": "s0",
-                          "label": "Agrupar pelo código do cartão"
+                          "label": "Juntar as linhas que têm o mesmo código"
                         },
                         {
                           "id": "s1",
-                          "label": "Contar grupos diferentes"
+                          "label": "Contar os grupos que se formaram"
                         },
                         {
                           "id": "s2",
-                          "label": "Carregar leituras do turno"
+                          "label": "Ler as linhas do turno, uma por uma, até acabar"
                         }
                       ]
                     },
                     "solution": {
                       "mode": "exact",
                       "order": ["s2", "s0", "s1"],
-                      "explanation": "Carregar leituras do turno → Agrupar pelo código do cartão → Contar grupos diferentes"
+                      "explanation": "Ler as linhas do turno, uma por uma, até acabar → Juntar as linhas que têm o mesmo código → Contar os grupos que se formaram"
                     }
                   }
                 },
@@ -399,7 +401,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Os códigos são A, B, A, C e B. Que resumo publicar?",
+                    "prompt": "Estas são as leituras do turno. Que resumo publicar?",
                     "hints": [
                       "Faça a lista dos cartões sem repetir nenhum código. Depois conte as leituras."
                     ],
@@ -426,7 +428,7 @@
                         "c1": "A e B se repetem, mas o cartão C também passou. Ele ficou fora da sua conta.",
                         "c2": "Cinco é o número de leituras. Os cartões A e B foram lidos duas vezes cada um."
                       },
-                      "explanation": "Um conjunto mantém A, B e C. O número de passagens responde a outra pergunta."
+                      "explanation": "Os cartões são A, B e C. As cinco leituras respondem a outra pergunta: quantas vezes alguém passou."
                     }
                   }
                 },
@@ -454,8 +456,8 @@
                 "to": "basic"
               },
               "status": "reviewed",
-              "rationale": "Um conjunto mantém A, B e C. O número de passagens responde a outra pergunta.",
-              "objective": "A mesma pessoa pode passar o cartão mais de uma vez. Gere um total por turno.",
+              "rationale": "Os cartões são A, B e C. As cinco leituras respondem a outra pergunta: quantas vezes alguém passou.",
+              "objective": "Contar pessoas em uma lista com repetições.",
               "prerequisites": [
                 "Interpretar tabelas, comparar quantidades e acompanhar uma sequência de ações."
               ],
@@ -473,11 +475,11 @@
       "contentVersion": 1,
       "content": {
         "title": "O formulário mínimo",
-        "description": "A lista de presença não precisa de documentos pessoais. Reduza os dados antes de compartilhar.",
+        "description": "Pedir só os dados necessários e reconhecer um golpe.",
         "objectives": [
           {
             "key": "jogar",
-            "observableResult": "A lista de presença não precisa de documentos pessoais. Reduza os dados antes de compartilhar.",
+            "observableResult": "Pedir só os dados necessários e reconhecer um golpe.",
             "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
           }
         ],
@@ -492,7 +494,7 @@
           },
           {
             "key": "rodada-2",
-            "statement": "De 8 campos, só código e turno são necessários. Mantenha apenas esses dois.",
+            "statement": "O formulário tem 8 campos, que são os espaços para preencher. Para a lista de presença, bastam o código e o turno. Quantos campos tirar?",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -500,7 +502,7 @@
           },
           {
             "key": "rodada-3",
-            "statement": "Justificar uma decisão no novo cenário. Um contato pede o código de acesso em nome da coordenação. Como proceder?",
+            "statement": "Justificar uma decisão no novo cenário. Chega por mensagem um boleto da cooperativa, com desconto só hoje. Quem recebe o dinheiro é uma pessoa que você não conhece. O que fazer?",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -522,17 +524,17 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "A lista de presença não precisa de documentos pessoais. Reduza os dados antes de compartilhar.",
+        "startingInstructions": "Um formulário pede dados das pessoas. Antes de usar, a equipe combina para que ele serve e quem vai ver as respostas. Coloque os passos em ordem.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "O código é pessoal. Relate o incidente sem expor a turma e consulte a equipe por um canal conhecido.",
+          "O golpe conta com a pressa. Quem confere por outro caminho não cai. Faça o mesmo com pedidos de Pix e de código.",
           "Que mudança faria você rever sua decisão?"
         ],
         "professionalGuidance": [
-          "A lista de presença não precisa de documentos pessoais. Reduza os dados antes de compartilhar.",
-          "O código é pessoal. Relate o incidente sem expor a turma e consulte a equipe por um canal conhecido.",
+          "Pedir só os dados necessários e reconhecer um golpe.",
+          "O golpe conta com a pressa. Quem confere por outro caminho não cai. Faça o mesmo com pedidos de Pix e de código.",
           "Que mudança faria você rever sua decisão?"
         ],
         "variants": [
@@ -563,31 +565,31 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A lista de presença não precisa de documentos pessoais. Reduza os dados antes de compartilhar. Organize as ações em ordem de execução.",
+                    "prompt": "Um formulário pede dados das pessoas. Antes de usar, a equipe combina para que ele serve e quem vai ver as respostas. Coloque os passos em ordem.",
                     "hints": [
-                      "A finalidade determina o que é necessário. A permissão vem sobre essa seleção."
+                      "Para saber o que é necessário, antes é preciso saber para que a lista serve."
                     ],
                     "kind": "ordering",
                     "config": {
                       "steps": [
                         {
                           "id": "s0",
-                          "label": "Restringir acesso à equipe responsável"
+                          "label": "Deixar só a equipe responsável ver a lista"
                         },
                         {
                           "id": "s1",
-                          "label": "Selecionar só os campos necessários"
+                          "label": "Escolher só os dados necessários"
                         },
                         {
                           "id": "s2",
-                          "label": "Definir a finalidade da lista"
+                          "label": "Dizer para que a lista serve"
                         }
                       ]
                     },
                     "solution": {
                       "mode": "exact",
                       "order": ["s2", "s1", "s0"],
-                      "explanation": "Definir a finalidade da lista → Selecionar só os campos necessários → Restringir acesso à equipe responsável"
+                      "explanation": "Dizer para que a lista serve → Escolher só os dados necessários → Deixar só a equipe responsável ver a lista"
                     }
                   }
                 },
@@ -602,18 +604,18 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "De 8 campos, só código e turno são necessários. Mantenha apenas esses dois.",
+                    "prompt": "O formulário tem 8 campos, que são os espaços para preencher. Para a lista de presença, bastam o código e o turno. Quantos campos tirar?",
                     "hints": ["Dos 8 campos, só 2 ficam. Conte os outros."],
                     "kind": "numeric",
                     "config": {
-                      "answerLabel": "Campos removidos",
+                      "answerLabel": "Campos retirados",
                       "acceptedForms": ["integer"]
                     },
                     "solution": {
                       "value": 6,
                       "tolerance": 0,
                       "misreads": [],
-                      "explanation": "Campos removidos = 6. 8 − 6 = 2. Ficaram só o código e o turno."
+                      "explanation": "Campos retirados = 6. 8 − 6 = 2. Ficaram só o código e o turno."
                     }
                   }
                 },
@@ -628,34 +630,32 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um contato pede o código de acesso em nome da coordenação. Como proceder?",
-                    "hints": [
-                      "Quem pediu é mesmo da coordenação? Pense em como descobrir isso sem responder ao contato que chegou."
-                    ],
+                    "prompt": "Chega por mensagem um boleto da cooperativa, com desconto só hoje. Quem recebe o dinheiro é uma pessoa que você não conhece. O que fazer?",
+                    "hints": ["Quem pode confirmar sem depender da mensagem que chegou?"],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "c0",
-                          "label": "Divulgar a mensagem com os dados da turma"
+                          "label": "Pagar logo, para não perder o desconto"
                         },
                         {
                           "id": "c1",
-                          "label": "Enviar metade do código para confirmar"
+                          "label": "Pedir a quem mandou que confirme o boleto"
                         },
                         {
                           "id": "c2",
-                          "label": "Recusar, avisar e conferir pelo canal oficial"
+                          "label": "Não pagar e ligar para o número que você já tem"
                         }
                       ]
                     },
                     "solution": {
                       "answerId": "c2",
                       "feedbackByChoiceId": {
-                        "c0": "Isso leva os dados da turma a mais gente. E ninguém conferiu se o pedido é verdadeiro.",
-                        "c1": "Metade do código já é uma parte do segredo. Você ainda não sabe quem está do outro lado."
+                        "c0": "A pressa é parte do golpe. Ninguém conferiu quem vai receber o dinheiro.",
+                        "c1": "Quem mandou um boleto falso também confirma o boleto falso."
                       },
-                      "explanation": "O código é pessoal. Relate o incidente sem expor a turma e consulte a equipe por um canal conhecido."
+                      "explanation": "O golpe conta com a pressa. Quem confere por outro caminho não cai. Faça o mesmo com pedidos de Pix e de código."
                     }
                   }
                 },
@@ -683,8 +683,8 @@
                 "to": "basic"
               },
               "status": "reviewed",
-              "rationale": "O código é pessoal. Relate o incidente sem expor a turma e consulte a equipe por um canal conhecido.",
-              "objective": "A lista de presença não precisa de documentos pessoais. Reduza os dados antes de compartilhar.",
+              "rationale": "O golpe conta com a pressa. Quem confere por outro caminho não cai. Faça o mesmo com pedidos de Pix e de código.",
+              "objective": "Pedir só os dados necessários e reconhecer um golpe.",
               "prerequisites": [
                 "Interpretar tabelas, comparar quantidades e acompanhar uma sequência de ações."
               ],
@@ -702,11 +702,11 @@
       "contentVersion": 1,
       "content": {
         "title": "O aviso corrigido",
-        "description": "Circula uma captura de tela antiga sobre o horário do mutirão. Prepare uma correção verificável.",
+        "description": "Corrigir um aviso errado com data e fonte.",
         "objectives": [
           {
             "key": "jogar",
-            "observableResult": "Circula uma captura de tela antiga sobre o horário do mutirão. Prepare uma correção verificável.",
+            "observableResult": "Corrigir um aviso errado com data e fonte.",
             "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
           }
         ],
@@ -729,7 +729,7 @@
           },
           {
             "key": "rodada-3",
-            "statement": "Justificar uma decisão no novo cenário. Qual é a melhor atualização no mural simulado?",
+            "statement": "Justificar uma decisão no novo cenário. Qual correção ajuda mais quem recebeu o aviso antigo?",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -751,17 +751,17 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "Circula uma captura de tela antiga sobre o horário do mutirão. Prepare uma correção verificável.",
+        "startingInstructions": "Circula nos grupos uma foto antiga, com o horário errado do mutirão. Coloque em ordem os passos para corrigir.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "A errata permite reconhecer a informação anterior e verificar o novo horário.",
+          "Quem lê reconhece o aviso antigo e consegue conferir o novo.",
           "Que mudança faria você rever sua decisão?"
         ],
         "professionalGuidance": [
-          "Circula uma captura de tela antiga sobre o horário do mutirão. Prepare uma correção verificável.",
-          "A errata permite reconhecer a informação anterior e verificar o novo horário.",
+          "Corrigir um aviso errado com data e fonte.",
+          "Quem lê reconhece o aviso antigo e consegue conferir o novo.",
           "Que mudança faria você rever sua decisão?"
         ],
         "variants": [
@@ -792,29 +792,29 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Circula uma captura de tela antiga sobre o horário do mutirão. Prepare uma correção verificável. Organize as ações em ordem de execução.",
-                    "hints": ["Um compartilhamento recente pode citar um aviso antigo."],
+                    "prompt": "Circula nos grupos uma foto antiga, com o horário errado do mutirão. Coloque em ordem os passos para corrigir.",
+                    "hints": ["Uma mensagem que chegou hoje pode mostrar um aviso antigo."],
                     "kind": "ordering",
                     "config": {
                       "steps": [
                         {
                           "id": "s0",
-                          "label": "Conferir a data e o horário vigentes"
+                          "label": "Conferir a data e o horário certos"
                         },
                         {
                           "id": "s1",
-                          "label": "Localizar o comunicado original"
+                          "label": "Achar o comunicado original"
                         },
                         {
                           "id": "s2",
-                          "label": "Publicar a errata nos canais usados"
+                          "label": "Mandar a correção aos mesmos grupos"
                         }
                       ]
                     },
                     "solution": {
                       "mode": "exact",
                       "order": ["s1", "s0", "s2"],
-                      "explanation": "Localizar o comunicado original → Conferir a data e o horário vigentes → Publicar a errata nos canais usados"
+                      "explanation": "Achar o comunicado original → Conferir a data e o horário certos → Mandar a correção aos mesmos grupos"
                     }
                   }
                 },
@@ -857,7 +857,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é a melhor atualização no mural simulado?",
+                    "prompt": "Qual correção ajuda mais quem recebeu o aviso antigo?",
                     "hints": [
                       "Pense em quem recebeu o aviso antigo. O que essa pessoa precisa ler para confiar no horário novo?"
                     ],
@@ -866,15 +866,15 @@
                       "choices": [
                         {
                           "id": "c0",
-                          "label": "Publicar horário correto, data, fonte e versão substituída"
+                          "label": "Mostrar o horário certo, a data, a fonte e o aviso que deixa de valer"
                         },
                         {
                           "id": "c1",
-                          "label": "Apagar a captura e não avisar quem a recebeu"
+                          "label": "Apagar a foto e não avisar quem já recebeu"
                         },
                         {
                           "id": "c2",
-                          "label": "Repassar a captura mais compartilhada"
+                          "label": "Repassar a foto mais compartilhada"
                         }
                       ]
                     },
@@ -882,9 +882,9 @@
                       "answerId": "c0",
                       "feedbackByChoiceId": {
                         "c1": "Os grupos que receberam o aviso antigo continuam com o horário errado.",
-                        "c2": "Ser muito compartilhada não deixa a captura certa. Ela mostra o horário antigo."
+                        "c2": "Ser muito compartilhada não deixa a foto certa. Ela mostra o horário antigo."
                       },
-                      "explanation": "A errata permite reconhecer a informação anterior e verificar o novo horário."
+                      "explanation": "Quem lê reconhece o aviso antigo e consegue conferir o novo."
                     }
                   }
                 },
@@ -912,8 +912,8 @@
                 "to": "basic"
               },
               "status": "reviewed",
-              "rationale": "A errata permite reconhecer a informação anterior e verificar o novo horário.",
-              "objective": "Circula uma captura de tela antiga sobre o horário do mutirão. Prepare uma correção verificável.",
+              "rationale": "Quem lê reconhece o aviso antigo e consegue conferir o novo.",
+              "objective": "Corrigir um aviso errado com data e fonte.",
               "prerequisites": [
                 "Interpretar tabelas, comparar quantidades e acompanhar uma sequência de ações."
               ],
@@ -931,11 +931,11 @@
       "contentVersion": 1,
       "content": {
         "title": "Um painel para todos",
-        "description": "Um gráfico usa somente cor. Prepare uma leitura equivalente por teclado e por voz.",
+        "description": "Fazer um gráfico que todos consigam ler.",
         "objectives": [
           {
             "key": "jogar",
-            "observableResult": "Um gráfico usa somente cor. Prepare uma leitura equivalente por teclado e por voz.",
+            "observableResult": "Fazer um gráfico que todos consigam ler.",
             "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
           }
         ],
@@ -958,7 +958,7 @@
           },
           {
             "key": "rodada-3",
-            "statement": "Justificar uma decisão no novo cenário. A barra de terça registra 12 e a de quarta 8 atendimentos. Qual descrição ajuda?",
+            "statement": "Justificar uma decisão no novo cenário. Qual frase descreve este gráfico para quem não pode vê-lo?",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -980,17 +980,17 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "Um gráfico usa somente cor. Prepare uma leitura equivalente por teclado e por voz.",
+        "startingInstructions": "Um gráfico mostra os dias só pela cor das barras. Quem não distingue as cores, ou ouve a tela, fica sem a informação. Coloque em ordem os passos para consertar.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Nomear os dias e quantificar a mudança dá acesso à comparação e evita generalizar dois dias.",
+          "A frase diz os dias, os números e a mudança. E não promete nada sobre as outras semanas.",
           "Que mudança faria você rever sua decisão?"
         ],
         "professionalGuidance": [
-          "Um gráfico usa somente cor. Prepare uma leitura equivalente por teclado e por voz.",
-          "Nomear os dias e quantificar a mudança dá acesso à comparação e evita generalizar dois dias.",
+          "Fazer um gráfico que todos consigam ler.",
+          "A frase diz os dias, os números e a mudança. E não promete nada sobre as outras semanas.",
           "Que mudança faria você rever sua decisão?"
         ],
         "variants": [
@@ -1021,14 +1021,14 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um gráfico usa somente cor. Prepare uma leitura equivalente por teclado e por voz. Organize as ações em ordem de execução.",
+                    "prompt": "Um gráfico mostra os dias só pela cor das barras. Quem não distingue as cores, ou ouve a tela, fica sem a informação. Coloque em ordem os passos para consertar.",
                     "hints": ["Primeiro descubra qual informação se perde."],
                     "kind": "ordering",
                     "config": {
                       "steps": [
                         {
                           "id": "s0",
-                          "label": "Identificar o que cada cor representa"
+                          "label": "Descobrir o que cada cor mostra"
                         },
                         {
                           "id": "s1",
@@ -1036,14 +1036,14 @@
                         },
                         {
                           "id": "s2",
-                          "label": "Associar rótulos e valores às categorias"
+                          "label": "Escrever o nome e o valor em cada barra"
                         }
                       ]
                     },
                     "solution": {
                       "mode": "exact",
                       "order": ["s0", "s2", "s1"],
-                      "explanation": "Identificar o que cada cor representa → Associar rótulos e valores às categorias → Testar a leitura sem ver as cores"
+                      "explanation": "Descobrir o que cada cor mostra → Escrever o nome e o valor em cada barra → Testar a leitura sem ver as cores"
                     }
                   }
                 },
@@ -1086,7 +1086,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A barra de terça registra 12 e a de quarta 8 atendimentos. Qual descrição ajuda?",
+                    "prompt": "Qual frase descreve este gráfico para quem não pode vê-lo?",
                     "hints": [
                       "Leia a descrição sem olhar para o gráfico. Dá para saber os dias e os números?"
                     ],
@@ -1113,7 +1113,7 @@
                         "c0": "O gráfico mostra uma terça e uma quarta. Dois dias não provam o que acontece sempre.",
                         "c2": "Quem não vê as cores não sabe qual dia é o verde e qual é o azul. Os números também ficaram de fora."
                       },
-                      "explanation": "Nomear os dias e quantificar a mudança dá acesso à comparação e evita generalizar dois dias."
+                      "explanation": "A frase diz os dias, os números e a mudança. E não promete nada sobre as outras semanas."
                     }
                   }
                 },
@@ -1141,8 +1141,8 @@
                 "to": "basic"
               },
               "status": "reviewed",
-              "rationale": "Nomear os dias e quantificar a mudança dá acesso à comparação e evita generalizar dois dias.",
-              "objective": "Um gráfico usa somente cor. Prepare uma leitura equivalente por teclado e por voz.",
+              "rationale": "A frase diz os dias, os números e a mudança. E não promete nada sobre as outras semanas.",
+              "objective": "Fazer um gráfico que todos consigam ler.",
               "prerequisites": [
                 "Interpretar tabelas, comparar quantidades e acompanhar uma sequência de ações."
               ],
@@ -1160,11 +1160,11 @@
       "contentVersion": 1,
       "content": {
         "title": "O grupo do turno",
-        "description": "A equipe recebe cobranças fora do expediente. Combine um canal de urgência e preserve o descanso.",
+        "description": "Combinar descanso, urgência e respeito no grupo.",
         "objectives": [
           {
             "key": "jogar",
-            "observableResult": "A equipe recebe cobranças fora do expediente. Combine um canal de urgência e preserve o descanso.",
+            "observableResult": "Combinar descanso, urgência e respeito no grupo.",
             "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
           }
         ],
@@ -1179,7 +1179,7 @@
           },
           {
             "key": "rodada-2",
-            "statement": "De 10 avisos noturnos, 2 são do plantão. Programe só os demais para a manhã.",
+            "statement": "Júlio anotou o próprio sono em 5 noites com o celular tocando e em 5 noites com ele no silencioso. Quantas horas de sono ele ganhou nas 5 noites?",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -1187,7 +1187,7 @@
           },
           {
             "key": "rodada-3",
-            "statement": "Justificar uma decisão no novo cenário. Uma colega é ridicularizada por não responder à noite. Qual intervenção protege a pessoa?",
+            "statement": "Justificar uma decisão no novo cenário. Zombaram de uma colega porque ela não responde à noite. O que protege essa pessoa?",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -1215,17 +1215,17 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "A equipe recebe cobranças fora do expediente. Combine um canal de urgência e preserve o descanso.",
+        "startingInstructions": "O grupo do trabalho toca fora do horário. A equipe quer descansar sem perder uma urgência. Coloque em ordem os passos do acordo.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Uma rede acolhedora combina limites de disponibilidade, apoio e proteção contra abuso.",
+          "Um grupo que acolhe respeita o horário de cada pessoa, apoia quem foi atingido e age contra o abuso.",
           "Que mudança faria você rever sua decisão?"
         ],
         "professionalGuidance": [
-          "A equipe recebe cobranças fora do expediente. Combine um canal de urgência e preserve o descanso.",
-          "Uma rede acolhedora combina limites de disponibilidade, apoio e proteção contra abuso.",
+          "Combinar descanso, urgência e respeito no grupo.",
+          "Um grupo que acolhe respeita o horário de cada pessoa, apoia quem foi atingido e age contra o abuso.",
           "Que mudança faria você rever sua decisão?"
         ],
         "variants": [
@@ -1256,18 +1256,18 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A equipe recebe cobranças fora do expediente. Combine um canal de urgência e preserve o descanso. Organize as ações em ordem de execução.",
+                    "prompt": "O grupo do trabalho toca fora do horário. A equipe quer descansar sem perder uma urgência. Coloque em ordem os passos do acordo.",
                     "hints": ["Uma regra para todos precisa considerar quem está de plantão."],
                     "kind": "ordering",
                     "config": {
                       "steps": [
                         {
                           "id": "s0",
-                          "label": "Testar o acordo e revisar as exceções"
+                          "label": "Testar o acordo e ajustar"
                         },
                         {
                           "id": "s1",
-                          "label": "Ouvir os turnos sobre interrupções"
+                          "label": "Ouvir quem trabalha em cada turno"
                         },
                         {
                           "id": "s2",
@@ -1278,7 +1278,7 @@
                     "solution": {
                       "mode": "exact",
                       "order": ["s1", "s2", "s0"],
-                      "explanation": "Ouvir os turnos sobre interrupções → Combinar o que é urgente e quem atende → Testar o acordo e revisar as exceções"
+                      "explanation": "Ouvir quem trabalha em cada turno → Combinar o que é urgente e quem atende → Testar o acordo e ajustar"
                     }
                   }
                 },
@@ -1293,18 +1293,18 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "De 10 avisos noturnos, 2 são do plantão. Programe só os demais para a manhã.",
-                    "hints": ["Separe os 2 avisos do plantão. Os outros podem esperar a manhã."],
+                    "prompt": "Júlio anotou o próprio sono em 5 noites com o celular tocando e em 5 noites com ele no silencioso. Quantas horas de sono ele ganhou nas 5 noites?",
+                    "hints": ["Ache o ganho de uma noite só. Depois conte as 5 noites."],
                     "kind": "numeric",
                     "config": {
-                      "answerLabel": "Avisos adiados",
+                      "answerLabel": "Horas ganhas nas 5 noites",
                       "acceptedForms": ["integer"]
                     },
                     "solution": {
-                      "value": 8,
+                      "value": 10,
                       "tolerance": 0,
                       "misreads": [],
-                      "explanation": "Avisos adiados = 8. 10 − 2 = 8 avisos esperam a manhã. Os 2 do plantão continuam chegando."
+                      "explanation": "Horas ganhas nas 5 noites = 10. 8 − 6 = 2 horas por noite, e 5 × 2 = 10. Poucas noites de uma pessoa só não provam que o celular era a única causa."
                     }
                   }
                 },
@@ -1319,7 +1319,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma colega é ridicularizada por não responder à noite. Qual intervenção protege a pessoa?",
+                    "prompt": "Zombaram de uma colega porque ela não responde à noite. O que protege essa pessoa?",
                     "hints": [
                       "Pense primeiro na pessoa e depois em quem pode agir sobre a mensagem."
                     ],
@@ -1346,7 +1346,7 @@
                         "c0": "Repostar leva a ofensa a mais gente. Quem você quer proteger?",
                         "c2": "Isso muda a regra do grupo, mas a ofensa continua lá."
                       },
-                      "explanation": "Uma rede acolhedora combina limites de disponibilidade, apoio e proteção contra abuso."
+                      "explanation": "Um grupo que acolhe respeita o horário de cada pessoa, apoia quem foi atingido e age contra o abuso."
                     }
                   }
                 },
@@ -1374,8 +1374,8 @@
                 "to": "basic"
               },
               "status": "reviewed",
-              "rationale": "Uma rede acolhedora combina limites de disponibilidade, apoio e proteção contra abuso.",
-              "objective": "A equipe recebe cobranças fora do expediente. Combine um canal de urgência e preserve o descanso.",
+              "rationale": "Um grupo que acolhe respeita o horário de cada pessoa, apoia quem foi atingido e age contra o abuso.",
+              "objective": "Combinar descanso, urgência e respeito no grupo.",
               "prerequisites": [
                 "Interpretar tabelas, comparar quantidades e acompanhar uma sequência de ações."
               ],

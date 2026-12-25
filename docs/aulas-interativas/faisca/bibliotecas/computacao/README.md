@@ -21,7 +21,7 @@ Os sete códigos correspondem ao recorte básico do planejamento. As mensagens e
 | --- | --- | --- | --- |
 | Ritmo | A batida que volta | Compõe o par, reconhece sua repetição e prevê onde o novo som aparece nas duas voltas. | EI03CO01, EI03CO04 (retomada) |
 | Ritmo | Luzes da festa | Continua o par em pegadas e luzes e testa outra sequência. | EI03CO01 |
-| Sons | A campainha | Chama a Bia com o botão da porta e com controles na tela. | EI03CO08 |
+| Sons | A campainha | Chama a Debinha com o botão da porta e com controles na tela. | EI03CO08 |
 | Sons | Um som de dois jeitos | Faz o tambor soar com toque e tecla, em qualquer ordem. | EI03CO09 |
 | Encontro | Pausa combinada | Ajusta o apoio e a altura da tela. Pode olhar para longe ou se espreguiçar. | EI03CO11 |
 | Encontro | O recado viajou | Guarda o convite, recupera a figura e transmite a ideia com dois sons. | EF01CO04, EI03CO01 |

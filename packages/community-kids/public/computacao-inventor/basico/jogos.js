@@ -1261,7 +1261,8 @@ const group = (n, t, names, wide = false) =>
 const showTitle = (a, b) => '<div class="sub"><b>' + a + '</b><span>' + b + '</span></div>'
 const entries = ['“07”', '+ 5', 'Sim', '“LUA”', 'Não', '+ 3'],
   types = [0, 1, 2, 0, 2, 1],
-  kinds = ['Texto', 'Número', 'Sim ou não']
+  kinds = ['Texto', 'Número', 'Sim ou não'],
+  outputs = ['O apelido', 'O total de pontos', 'Se houve bônus']
 const blocks = [
   'Se há estrela, somar 2',
   'Zerar pontos',
@@ -1309,9 +1310,7 @@ function sortGame() {
         ),
       ) +
       '</div>' +
-      (s.items.every((n) => n >= 0)
-        ? group(0, 'Saída · Qual é o tipo do total de pontos?', kinds)
-        : ''),
+      (s.items.every((n) => n >= 0) ? group(0, 'Saída do programa', outputs) : ''),
     cap('layers', 'Agrupe pelo uso') +
       join(
         kinds.map((name, i) =>
@@ -1634,7 +1633,7 @@ const chat = (i, t) =>
   '<div class="chat">' +
   face(i) +
   '<div><b>' +
-  ['Iara', 'Davi', 'Mel'][i] +
+  ['Debinha', 'Dedé', 'Júlio'][i] +
   '</b><p>' +
   t +
   '</p></div></div>'
@@ -1748,7 +1747,7 @@ function opinions() {
   if (!r)
     return block(
       cap('users', 'Sala mediada') + chat(1, chats[2]) + chat(2, chats[3]),
-      cap('ear', 'O motivo de cada um') + group(0, 'Davi', reasons) + group(1, 'Mel', reasons),
+      cap('ear', 'O motivo de cada um') + group(0, 'Dedé', reasons) + group(1, 'Júlio', reasons),
     )
   if (r === 1)
     return block(
@@ -1764,14 +1763,14 @@ function opinions() {
           'Entendo que você quer…',
           a === 1
             ? ['mudar a pontuação.', 'perceber a chegada.']
-            : ['ler os pontos.', 'tirar a linha de chegada.'],
+            : ['ler os pontos.', 'terminar logo a corrida.'],
         ) +
         group(
           2,
           'Minha razão',
           a === 1
-            ? ['Luz forte é coisa de iniciante.', 'A faixa deixa os números livres.']
-            : ['A luz destaca o fim da prova.', 'Você deveria prestar atenção.'],
+            ? ['A faixa é melhor e pronto.', 'A faixa deixa os números livres.']
+            : ['A luz destaca o fim da prova.', 'A luz é melhor e pronto.'],
           true,
         ),
     )
@@ -1803,7 +1802,7 @@ function opinions() {
                 : 'Li os oito pontos.',
           ) +
           '</div>'
-        : note('Sala simulada · Teste sua proposta com Davi e Mel.')),
+        : note('Sala simulada · Teste sua proposta com Dedé e Júlio.')),
     cap('gamepad-2', 'Estúdio de efeitos') +
       group(0, 'Sinal de chegada', ['Flash central', 'Faixa', 'Faíscas laterais', 'Sem efeito']) +
       group(1, 'Como avaliar?', ['Votar no mais bonito', 'Checar o fim e a leitura']) +
@@ -1859,7 +1858,7 @@ function falta() {
       'Falta escolher o trecho que diz o que sugere.',
     ][s.list.length]
   if (id === 3 && !r)
-    return a < 0 ? 'Falta escolher o motivo de Davi.' : 'Falta escolher o motivo de Mel.'
+    return a < 0 ? 'Falta escolher o motivo do Dedé.' : 'Falta escolher o motivo do Júlio.'
   if (a >= 0 && b >= 0 && !s.tested) {
     if (id === 2 && r === 2) return 'Falta testar a nova versão.'
     if (id === 3 && r === 2) return 'Falta simular com a turma.'
@@ -2084,8 +2083,8 @@ function describe() {
   if (!id)
     return (
       entries.map((v, i) => v + ' → ' + kinds[s.items[i]]).join(' · ') +
-      ' · Total → ' +
-      kinds[s.picks[0]]
+      ' · Saída → ' +
+      outputs[s.picks[0]]
     )
   if (id === 1)
     return r === 0

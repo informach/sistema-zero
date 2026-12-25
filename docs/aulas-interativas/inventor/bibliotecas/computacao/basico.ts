@@ -71,10 +71,10 @@ function interaction(i: number, j: number, row: string[]) {
       if (!j)
         return choice('types-012021-1', {
           'types-012021-1':
-            'Apelidos como texto, pontos como números, bônus lógico e total numérico',
-          'types-012021-0': 'Total como texto',
+            'Apelidos como texto, pontos como números, bônus lógico e o total como saída',
+          'types-012021-0': 'O apelido como saída',
           mixed: 'Tipos de entrada trocados',
-          'types-012021-2': 'Total lógico',
+          'types-012021-2': 'O bônus como saída',
         })
       if (j === 1)
         return choice('loop-8', {
@@ -139,7 +139,7 @@ function interaction(i: number, j: number, row: string[]) {
     case 3:
       if (!j)
         return choice('reasons-01', {
-          'reasons-01': 'Davi quer perceber o fim e Mel quer ler os pontos',
+          'reasons-01': 'Dedé quer perceber o fim e Júlio quer ler os pontos',
           'reasons-10': 'Inverter os motivos',
           'reasons-00': 'Ambos querem perceber o fim',
           'reasons-11': 'Ambos querem ler os pontos',

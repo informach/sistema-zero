@@ -81,26 +81,26 @@
       "rounds": [
         [
           "Quantos vizinhos?",
-          "Ligue Caio a Duda para unir os dois grupos. Depois marque o grau de Caio, ou seja, quantos vizinhos diretos ele tem.",
-          "Toque nos dois nomes para criar a ligação. Para achar o grau, conte só as linhas que chegam a Caio.",
-          "Caio tem três vizinhos diretos. A nova ligação também permite alcançar quem está no outro grupo."
+          "Ligue Helena a Júlio para unir os dois grupos. Depois marque o grau da Helena, ou seja, quantos vizinhos diretos ela tem.",
+          "Toque nos dois nomes para criar a ligação. Para achar o grau, conte só as linhas que chegam à Helena.",
+          "Helena tem três vizinhos diretos. A nova ligação também permite alcançar quem está no outro grupo."
         ],
         [
-          "Uma mensagem para Eva",
-          "Toque nos nomes para levar uma mensagem de Ana até Eva usando o menor número de ligações.",
-          "Siga as linhas. Observe se é preciso passar por Beto antes de chegar a Caio.",
+          "Uma mensagem para o Zappy",
+          "Toque nos nomes para levar uma mensagem da Debinha até o Zappy usando o menor número de ligações.",
+          "Siga as linhas. Observe se é preciso passar por Dedé antes de chegar à Helena.",
           "O caminho mais curto usa três ligações. Um caminho pode passar por vários vértices sem precisar visitar todos."
         ],
         [
           "Uma ponte na rede",
           "Escolha uma ligação, preveja quantos grupos vão restar e retire a linha. Encontre uma que separe a rede em dois grupos.",
           "Se houver outro caminho entre as pontas, a rede continuará unida. Procure a ligação que não tem desvio.",
-          "A ligação entre Caio e Duda era a única passagem. Ao retirá-la, a rede ficou com dois componentes, cada um conectado por dentro."
+          "A ligação entre Helena e Júlio era a única passagem. Ao retirá-la, a rede ficou com dois componentes, cada um conectado por dentro."
         ]
       ],
       "exemplos": [
-        "Exemplo: Rui tem linhas com Ana, Léo, Bia e Téo. São 4 vizinhos diretos, então o grau de Rui é 4.",
-        "Exemplo: de Lia a Téo há dois caminhos. Lia, Rui, Téo usa 2 ligações. Lia, Ana, Rui, Téo usa 3. O menor é o primeiro.",
+        "Exemplo: Dedé tem linhas com Debinha, Helena, Júlio e Zappy. São 4 vizinhos diretos, então o grau do Dedé é 4.",
+        "Exemplo: da Debinha ao Júlio há dois caminhos. Debinha, Dedé, Júlio usa 2 ligações. Debinha, Helena, Dedé, Júlio usa 3. O menor é o primeiro.",
         "Exemplo: três amigos formam um triângulo. Tirando uma linha, ainda há outro caminho. Se a linha é a única até um amigo, ele fica separado."
       ]
     },
@@ -129,7 +129,7 @@
           "Restaure a missão",
           "A pasta local ficou vazia. Extraia o pacote, abra a rota e use os detalhes para identificar a autoria e o destino.",
           "Extraia a cópia da nuvem. Abra rota.txt e compare o campo de autoria com o texto recuperado.",
-          "A versão recuperada é de Iara e leva à cratera Azul. A cópia preservou o conteúdo e os metadados."
+          "A versão recuperada é da Debinha e leva à cratera Azul. A cópia preservou o conteúdo e os metadados."
         ]
       ],
       "exemplos": [
@@ -155,9 +155,9 @@
         ],
         [
           "Revise os acessos",
-          "Proteja a conta simulada. Mantenha só o tablet da equipe conectado e exija uma confirmação nas próximas entradas.",
-          "Encerrar uma sessão retira o acesso atual. A segunda etapa protege entradas futuras. Faça as duas coisas.",
-          "A sessão estranha foi encerrada e a verificação extra ficou ativa. A equipe manteve o próprio acesso."
+          "Proteja a conta do jogo. Deixe conectado só o tablet da equipe, escolha uma senha difícil de adivinhar e ative as duas etapas.",
+          "Compare cada senha com o perfil público. Lembre também: se uma senha vaza em um jogo, ela pode ser testada em outro.",
+          "O aparelho desconhecido saiu. A senha nova não usa dados do perfil e só vale aqui. Com as duas etapas, saber a senha não basta para entrar."
         ],
         [
           "Uma entrada inesperada",
@@ -185,19 +185,19 @@
           "O padrão no grupo",
           "Leia o histórico fictício. Marque os dois momentos que mostram humilhação repetida contra a mesma pessoa.",
           "Uma crítica ao desenho pode ajudar. Procure momentos que expõem a pessoa, continuam depois de um pedido para parar e causam sofrimento.",
-          "A exposição de Lia continuou mesmo depois do pedido para parar. A repetição e o constrangimento são sinais de cyberbullying."
+          "A exposição da Debinha continuou mesmo depois do pedido para parar. A repetição e o constrangimento são sinais de cyberbullying."
         ],
         [
           "Apoie sem espalhar",
-          "Prepare uma resposta de apoio a Lia. Simule o envio e confira quem receberia a mensagem.",
+          "Prepare uma resposta de apoio à Debinha. Simule o envio e confira quem receberia a mensagem.",
           "Fale em particular, acolha a pessoa e ofereça companhia. Encaminhar o conteúdo para mais gente pode ampliar o dano.",
-          "A mensagem ficou só com Lia. Você ofereceu apoio sem responsabilizá-la nem repetir a imagem."
+          "A mensagem ficou só com a Debinha. Você ofereceu apoio sem responsabilizá-la nem repetir a imagem."
         ],
         [
           "Uma decisão em grupo",
-          "Compare as ideias de Davi e Mel. Escolha por onde começar, justifique e combine a próxima ação.",
-          "Acolher Lia e pedir ajuda podem acontecer em qualquer ordem. Compartilhar a imagem com a turma aumenta a exposição.",
-          "Você escolheu apoiar Lia em particular e pedir ajuda pelo canal oficial. Se a imagem continuar circulando, procure um adulto de confiança."
+          "Compare as ideias do Dedé e de outra pessoa da turma. Escolha por onde começar, justifique e combine a próxima ação.",
+          "Acolher a Debinha e pedir ajuda podem acontecer em qualquer ordem. Compartilhar a imagem com a turma aumenta a exposição.",
+          "Você escolheu apoiar a Debinha em particular e pedir ajuda pelo canal oficial. Se a imagem continuar circulando, procure um adulto de confiança."
         ]
       ],
       "exemplos": [
@@ -230,7 +230,7 @@
     ],
     [
       "Reconhece urgência e pedido de segredo e procura ajuda em canal oficial independente.",
-      "Experimenta a revogação de uma sessão e a ativação de uma segunda etapa.",
+      "Encerra uma sessão, escolhe uma senha difícil de adivinhar e ativa a segunda etapa.",
       "Testa a proteção diante de uma entrada inesperada e identifica a ajuda adequada."
     ],
     [
@@ -247,7 +247,7 @@
     "zero": "O rádio está na lista com carga zero. Que saída diferente você pode usar para um código que não existe?",
     "checkDates": "O mapa e a rota estão na pasta. Abra também a outra versão para comparar as datas antes de concluir.",
     "pair": "Você já marcou dois itens. Desmarque um deles para trocar.",
-    "connect": "Comece por Ana. Depois siga uma ligação de cada vez.",
+    "connect": "Comece pela Debinha. Depois siga uma ligação de cada vez.",
     "program": "Confira a ordem dos blocos. Primeiro vem a repetição, depois a comparação e por último a saída.",
     "target": "O destino fica dentro do arquivo. A autoria e a data são informações sobre ele. Confira os dois lugares.",
     "intro": "Escolha uma das seis atividades da Missão Órbita. Cada atividade tem três rodadas.",
@@ -264,7 +264,7 @@
     "code": "Percorra o vetor, compare a ficha e só então mostre a carga. Retire o bloco destacado para revisar.",
     "empty": "A busca por Z9 precisa terminar sem confundir uma ausência com uma carga zero. Confira também o teste de B2.",
     "edge": "Essa ligação não uniu os dois grupos pelos nomes pedidos. Toque novamente nas duas pontas para mudar.",
-    "degree": "Conte as ligações que saem de Caio, incluindo a que você criou.",
+    "degree": "Conte as ligações que saem da Helena, incluindo a que você criou.",
     "jump": "Esses dois nomes não têm uma ligação direta. Continue a partir do último nome do caminho.",
     "short": "Sua mensagem chegou. Há um caminho com menos ligações. Desfaça um passo e procure um atalho.",
     "split": "O desenho continua unido por outro caminho. Teste uma ligação sem desvio.",
@@ -276,18 +276,21 @@
     "help": "Procure ajuda por um canal que você já conhece. Não use contatos nem envie códigos pelo aviso suspeito.",
     "devices": "Compare os aparelhos. O tablet da equipe deve ficar conectado. O acesso desconhecido deve terminar.",
     "factor": "Uma sessão foi encerrada, mas ainda falta ativar a segunda etapa para a próxima entrada.",
-    "deny": "Se a equipe não pediu para entrar, recuse a solicitação. Nunca compartilhe um código de acesso.",
-    "pattern": "Procure a exposição repetida contra Lia. Uma sugestão para melhorar o trabalho tem outro efeito.",
-    "private": "Quem mais receberia o recado? Evite expor Lia ou repassar a imagem.",
-    "care": "A pessoa que sofreu a agressão não tem culpa. Escolha uma mensagem que ofereça ajuda sem fazer cobranças.",
-    "debate": "Escolha um motivo que combine com a ação. Precisamos tanto apoiar Lia quanto interromper a exposição com ajuda.",
-    "safe": "Repassar a imagem expõe Lia outra vez. Busque apoio e use um canal reservado com um adulto.",
+    "deny": "A equipe não pediu para entrar. Se aprovar, outra pessoa entra na conta.",
+    "pattern": "Procure a exposição repetida contra a Debinha. Uma sugestão para melhorar o trabalho tem outro efeito.",
+    "private": "Quem mais receberia o recado? Evite expor a Debinha ou repassar a imagem.",
+    "care": "Deixar para lá não tira a imagem do grupo. Qual mensagem oferece ajuda de verdade?",
+    "debate": "Escolha um motivo que combine com a ação. Precisamos tanto apoiar a Debinha quanto interromper a exposição com ajuda.",
+    "safe": "Repassar a imagem expõe a Debinha outra vez. Busque apoio e use um canal reservado com um adulto.",
     "pause": "Você pode voltar ao mapa a qualquer momento. Se algo assim acontecer, fale com um adulto de confiança.",
     "inspect": "Marque a primeira linha em que os pontos diferem do esperado. Que hipótese explica o resultado?",
-    "ready": "Confira o que aconteceu e compare com a sua previsão."
+    "ready": "Confira o que aconteceu e compare com a sua previsão.",
+    "calado": "A senha pode ter vazado. Se ninguém souber, a pessoa vai tentar entrar de novo.",
+    "senha": "Rex e 2015 estão no perfil público. Quem viu o perfil pode adivinhar essa senha.",
+    "repetida": "Se essa senha vazar no outro jogo, ela também abre esta conta. Procure uma que só exista aqui."
   },
   "voicesChat": [
-    "Eu falaria com Lia em particular para ela ter apoio.",
+    "Eu falaria com a Debinha em particular para ela ter apoio.",
     "Eu pediria ajuda a um adulto para interromper a circulação."
   ],
   "voiceCase": {
@@ -295,14 +298,14 @@
       "Aviso fictício. Você ganhou um item raro! Resgate em um minuto! Envie seu código de acesso. Tema espacial."
     ],
     "15": [
-      "Caso fictício. Lia ficou constrangida e parou de participar do grupo.",
-      "Segunda. Beto sugere aumentar o título do mapa.",
-      "Terça. O grupo espalha uma montagem para ridicularizar Lia.",
-      "Quarta. Mesmo após Lia pedir que parem, a montagem volta com novas piadas.",
+      "Caso fictício. Debinha ficou constrangida e parou de participar do grupo.",
+      "Segunda. Dedé sugere aumentar o título do mapa.",
+      "Terça. O grupo espalha uma montagem para ridicularizar a Debinha.",
+      "Quarta. Mesmo após a Debinha pedir que parem, a montagem volta com novas piadas.",
       "Quinta. A professora abre um canal reservado de apoio."
     ],
     "17": [
-      "Eu falaria com Lia em particular para ela ter apoio.",
+      "Eu falaria com a Debinha em particular para ela ter apoio.",
       "Eu pediria ajuda a um adulto para interromper a circulação."
     ]
   }

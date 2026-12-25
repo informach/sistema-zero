@@ -11,10 +11,10 @@
       "stops": ["Tipos de dados", "Programe o placar", "Duas partidas"],
       "rounds": [
         [
-          "Separe os dados",
-          "Toque em cada dado e no grupo certo. Depois escolha o tipo de dado que o placar devolve.",
-          "Aspas indicam texto. Um apelido pode parecer um número. Os pontos servem para calcular. O bônus responde a uma pergunta.",
-          "Você separou apelidos, pontos e bônus. O programa lê os três e devolve um total numérico."
+          "O que entra, o que sai",
+          "Toque em cada dado e no grupo certo. Depois escolha a saída, o que o programa calcula e mostra no fim.",
+          "Aspas indicam texto. Um apelido pode parecer um número. Os pontos entram na conta. O bônus responde sim ou não.",
+          "Os seis dados são as entradas: texto, número e sim ou não. A saída é o total, que o programa calcula com elas."
         ],
         [
           "Monte o programa",
@@ -41,7 +41,7 @@
       "bncc": "EF06CO07",
       "icon": "network",
       "area": "Redes",
-      "adult": "Use cartões numerados em dois trajetos. Troque a ordem de entrega e peça à criança que reconstrua a foto, explicando como percebeu a ausência de um pacote.",
+      "adult": "A criança envia a foto por dois caminhos, põe os pacotes em ordem pelo número e descobre qual deles falta. Pergunte como ela percebeu a ausência.",
       "stops": ["Dividir e enviar", "Reconstruir", "Recuperar"],
       "rounds": [
         [
@@ -80,7 +80,7 @@
       "rounds": [
         [
           "O que aconteceu?",
-          "Investigue o relato de Iara. Teste a mesma pista nas duas telas. Deixe selecionada a combinação que esconde os pontos.",
+          "Investigue o relato da Debinha. Teste a mesma pista nas duas telas. Deixe selecionada a combinação que esconde os pontos.",
           "Teste a mesma pista em telas de tamanhos diferentes. Em qual combinação o relógio cobre os pontos?",
           "Na pista de gelo, os pontos aparecem no computador e ficam cobertos no celular. Agora a equipe pode repetir o teste."
         ],
@@ -88,20 +88,20 @@
           "Reescreva o recado",
           "Troque o recado “Tá tudo errado!” por três trechos. Diga onde testou, o que viu e o que sugere.",
           "Comece pelo teste. Depois descreva o que aparece na tela. Termine com um pedido que a equipe possa experimentar.",
-          "Seu recado informa o contexto, descreve o problema e propõe uma ação. Iara tem como verificar a sugestão."
+          "Seu recado informa o contexto, descreve o problema e propõe uma ação. Debinha tem como verificar a sugestão."
         ],
         [
           "Responda à colega",
-          "Iara fez uma mudança. Teste a nova tela e monte uma resposta que reconheça a ajuda e combine a próxima verificação.",
+          "Debinha fez uma mudança. Teste a nova tela e monte uma resposta que reconheça a ajuda e combine a próxima verificação.",
           "Verifique se os dois números estão visíveis. Conte o resultado sem supor que a mudança funcionou em todos os aparelhos.",
-          "Você reconheceu a contribuição de Iara, informou o resultado e combinou outro teste."
+          "Você reconheceu a contribuição da Debinha, informou o resultado e combinou outro teste."
         ]
       ],
       "ask": "Como você contaria o mesmo problema a alguém que ainda não conhece a pista?",
       "exemplos": [
         "Exemplo: um botão some quando a frase é comprida. Para achar o problema, teste a mesma frase nas duas telas e mude uma coisa por vez.",
         "Exemplo: “Testei no celular pequeno. O botão Sair ficou fora da tela. Que tal subir um pouco?” Diz onde testou, o que viu e o que sugere.",
-        "Exemplo: “Obrigado, Léo! O botão agora aparece no celular. Falta olhar no tablet.” Agradece, conta o resultado e combina o próximo teste."
+        "Exemplo: “Obrigado, Dedé! O botão agora aparece no celular. Falta olhar no tablet.” Agradece, conta o resultado e combina o próximo teste."
       ]
     },
     {
@@ -141,7 +141,7 @@
   ],
   "evidence": [
     [
-      "Classifica texto, número e valor lógico nos dados de entrada e identifica a saída.",
+      "Classifica texto, número e valor lógico nas entradas e reconhece a saída do programa.",
       "Monta sequência, repetição e condição. Compara previsão e resultado.",
       "Localiza o primeiro estado incorreto e testa duas partidas sem apagar o apelido."
     ],
@@ -168,13 +168,13 @@
     "agreed": "Na votação, cada pessoa indicou se gostou do efeito. Isso mostra se as duas conseguiram usar o jogo?",
     "checkpoint": "Você marcou uma linha. O que o placar deve guardar de uma partida para outra?",
     "select": "Agora toque no grupo que combina com o dado selecionado.",
-    "outputPrompt": "Agora identifique o tipo de dado que o placar devolve ao calcular o total.",
+    "outputPrompt": "Esses seis dados entram no programa. O que ele calcula e mostra no fim?",
     "inspect": "Observe os valores em cada linha. Escolha a primeira diferença e mude a regra de início.",
     "pack": "Observe a posição destacada. Qual número deveria ocupar esse lugar? Desfaça as peças até poder corrigi-lo.",
     "ready": "Os blocos já estão no lugar. Faça uma previsão e execute o programa para conferir.",
     "intro": "Escolha uma atividade do Rali Lunar. Cada uma tem três rodadas.",
     "finish": "Você completou todas as atividades do Rali Lunar.",
-    "output": "Que tipo de dado permite somar os pontos do próximo lance ao total que já aparece no placar?",
+    "output": "Isso o jogo já recebe pronto. A saída é o que o programa calcula com as entradas.",
     "types": "Confira o cartão destacado. Ele serve para identificar alguém, calcular um total ou indicar se houve bônus?",
     "start": "A soma precisa de um valor inicial antes da primeira leitura. Toque no bloco destacado para retirá-lo.",
     "loop": "Leia os lances um a um. A soma e a verificação do bônus precisam ficar dentro da repetição.",
@@ -191,11 +191,11 @@
     "context": "Indique em qual pista e em qual tamanho de tela o problema apareceu.",
     "fact": "Descreva o que cobriu os pontos. Evite atribuir uma intenção a quem fez o jogo.",
     "request": "Qual frase sugere uma mudança que a colega pode testar sem ser atacada?",
-    "reply": "Reconheça o trabalho de Iara e diga apenas o que você conseguiu verificar.",
+    "reply": "Reconheça o trabalho da Debinha e diga apenas o que você conseguiu verificar.",
     "follow": "Ainda falta observar outra situação. Proponha um novo teste para a equipe simulada.",
     "views": "Volte às mensagens e compare cada motivo com as palavras da pessoa que escreveu.",
-    "other": "Essa frase não representa a preocupação de quem pensa diferente. Leia o motivo da outra pessoa.",
-    "respect": "Apresente uma razão para a sua escolha. Evite julgar a pessoa ou a habilidade dela.",
+    "other": "Essa frase não é o que a pessoa disse. Leia o motivo dela na mensagem.",
+    "respect": "Isso só diz do que você gosta. Escolha a frase que explica o motivo.",
     "invisible": "O placar ficou visível, mas não há nenhum sinal de chegada. Como destacar o fim da corrida?",
     "covered": "A chegada ficou evidente, mas o efeito cobriu os pontos. Experimente outra posição.",
     "poll": "Uma votação mede preferência. Como verificar se os dois objetivos foram atendidos?",

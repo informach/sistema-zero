@@ -6,58 +6,60 @@
     {
       "slug": "vagas",
       "title": "Reservas sem duplicar",
+      "treina": "Calcular as vagas que sobram e achar um erro na conta.",
       "bncc": ["EM13CO01", "EM13CO02"],
-      "context": "Duas oficinas compartilham o mesmo sistema de reservas. Reutilize a regra de saldo.",
+      "context": "Vagas livres são os lugares da sala menos os inscritos. Coloque em ordem os passos do programa que decide se ainda cabe gente.",
       "order": [
-        "Liberar só o saldo positivo",
-        "Ler limite e inscrições válidas",
-        "Subtrair inscrições do limite"
+        "Se sobrar vaga, aceitar a inscrição",
+        "Ler quantos lugares e quantos inscritos",
+        "Tirar os inscritos dos lugares"
       ],
       "sequence": [1, 2, 0],
-      "hint": "O que deve ser calculado antes de anunciar vagas?",
-      "prompt": "Há 12 lugares e 5 inscritos. Cada novo pedido é de um casal, que ocupa 2 lugares. Quantos pedidos ainda cabem?",
+      "hint": "O programa só decide depois da conta. E a conta precisa de dois números.",
+      "prompt": "O programa guarda um número com o nome VAGAS. A sala tem 12 lugares e 5 inscritos, então VAGAS começa em 7. Cada pedido novo é de um casal e tira 2. Quantos pedidos ainda cabem?",
       "param": "Novos pedidos",
       "min": 0,
       "max": 6,
       "target": 3,
       "model": "saldo",
-      "out": "Vagas livres",
-      "formula": "Primeiro ache as vagas: 12 − 5. Depois conte quantas vezes cabem 2 lugares nelas.",
-      "transfer": "Outra sala tem 18 lugares e 14 inscrições. O que muda no programa?",
+      "out": "VAGAS agora",
+      "formula": "Comece em 7 e tire 2 a cada pedido. Pare antes de ficar abaixo de zero.",
+      "transfer": "O programa rodou em outra sala, com 18 lugares e 14 inscritos, e mostrou −4 vagas. Qual é o erro?",
       "choices": [
-        "Copiar as sete vagas da sala anterior",
-        "Subtrair os lugares das inscrições",
-        "Trocar os dois dados e manter a regra"
+        "Ele guardou as vagas da sala anterior",
+        "Ele fez a conta ao contrário",
+        "Ele esqueceu de ler os inscritos"
       ],
-      "correct": 2,
-      "why": "Uma função de saldo recebe capacidade e inscrições. O novo resultado é quatro.",
+      "correct": 1,
+      "why": "14 − 18 dá −4. O certo é lugares menos inscritos: 18 − 14 = 4. Corrigida, a mesma regra serve para qualquer sala.",
       "replies": [
-        "Sete era o resultado de 12 lugares e 5 inscritos. Nesta sala os números são outros.",
-        "14 menos 18 dá um número negativo. Vaga livre é o que sobra dos lugares.",
-        ""
+        "A sala anterior começou com 7 vagas. Com esse erro, o programa mostraria 7, não −4.",
+        "",
+        "Sem os inscritos, ele mostraria 18, como se a sala estivesse vazia."
       ],
-      "clue": "O que muda de uma sala para a outra: os números ou o jeito de calcular?",
+      "clue": "Faça a conta com o 14 e o 18. Em que ordem ela dá −4?",
       "low": "Ainda cabe mais um casal na sala.",
       "high": "Com esse tanto de pedidos, a sala passa dos 12 lugares.",
-      "done": "12 − 5 = 7 vagas. Três casais ocupam 6 lugares e sobra 1.",
+      "done": "VAGAS passou por 7, 5, 3 e 1. Três casais ocupam 6 lugares e sobra 1.",
       "exemplos": [
         "Exemplo: para saber o troco, você lê o preço e o dinheiro que tem. Depois subtrai. Só então decide se dá para comprar outra coisa.",
-        "Exemplo: uma van tem 15 lugares e 4 já estão ocupados. Sobram 11. Uma família ocupa 3 lugares, então cabem 3 famílias e sobram 2 lugares.",
-        "Exemplo: o troco é sempre o dinheiro menos o preço. Se a compra muda, você troca os dois valores e mantém a conta."
+        "Exemplo: o caixa guarda as vendas em TOTAL, que começa em 0. Entram 8, 5 e 12 reais. TOTAL vira 8, depois 13, depois 25. Em VAGAS é o contrário: cada pedido tira.",
+        "Exemplo: a compra deu 8 reais e a pessoa pagou com 10. O caixa mostrou −2 de troco. Ele fez 8 − 10, e o certo é 10 − 8 = 2."
       ]
     },
     {
       "slug": "cadastro",
       "title": "A lista de presença",
+      "treina": "Contar pessoas em uma lista com repetições.",
       "bncc": ["EM13CO12", "EM13CO13"],
-      "context": "A mesma pessoa pode passar o cartão mais de uma vez. Gere um total por turno.",
+      "context": "Cada vez que alguém passa o cartão, o sistema anota uma linha. A mesma pessoa pode passar duas vezes. Coloque em ordem os passos para contar quantas pessoas vieram no turno.",
       "order": [
-        "Agrupar pelo código do cartão",
-        "Contar grupos diferentes",
-        "Carregar leituras do turno"
+        "Juntar as linhas que têm o mesmo código",
+        "Contar os grupos que se formaram",
+        "Ler as linhas do turno, uma por uma, até acabar"
       ],
       "sequence": [2, 0, 1],
-      "hint": "A chave identifica uma pessoa. Uma linha identifica uma passagem.",
+      "hint": "O código do cartão diz quem é a pessoa. Cada linha diz só que ela passou.",
       "prompt": "Em 18 leituras aparecem 14 cartões diferentes. Quantas leituras são repetidas?",
       "param": "Leituras repetidas",
       "min": 0,
@@ -66,14 +68,14 @@
       "model": "lista",
       "out": "Cartões diferentes",
       "formula": "Cada cartão conta uma vez só. Tire os 14 cartões das 18 leituras.",
-      "transfer": "Os códigos são A, B, A, C e B. Que resumo publicar?",
+      "transfer": "Estas são as leituras do turno. Que resumo publicar?",
       "choices": [
         "Três cartões distintos e cinco leituras",
         "Dois cartões porque só dois se repetem",
         "Cinco pessoas diferentes"
       ],
       "correct": 0,
-      "why": "Um conjunto mantém A, B e C. O número de passagens responde a outra pergunta.",
+      "why": "Os cartões são A, B e C. As cinco leituras respondem a outra pergunta: quantas vezes alguém passou.",
       "replies": [
         "",
         "A e B se repetem, mas o cartão C também passou. Ele ficou fora da sua conta.",
@@ -87,63 +89,76 @@
         "Exemplo: para contar os títulos de uma estante, você pega todos os livros, junta os iguais e só então conta os montes.",
         "Exemplo: em 9 leituras aparecem 7 cartões diferentes. 9 − 7 = 2, então 2 leituras são repetidas.",
         "Exemplo: nas leituras D, E e D passaram dois cartões, D e E. As leituras foram três."
+      ],
+      "quadro": [
+        null,
+        null,
+        [
+          ["1ª leitura", "A"],
+          ["2ª leitura", "B"],
+          ["3ª leitura", "A"],
+          ["4ª leitura", "C"],
+          ["5ª leitura", "B"]
+        ]
       ]
     },
     {
       "slug": "contato",
       "title": "O formulário mínimo",
+      "treina": "Pedir só os dados necessários e reconhecer um golpe.",
       "bncc": ["EM13CO08", "EM13CO26"],
-      "context": "A lista de presença não precisa de documentos pessoais. Reduza os dados antes de compartilhar.",
+      "context": "Um formulário pede dados das pessoas. Antes de usar, a equipe combina para que ele serve e quem vai ver as respostas. Coloque os passos em ordem.",
       "order": [
-        "Restringir acesso à equipe responsável",
-        "Selecionar só os campos necessários",
-        "Definir a finalidade da lista"
+        "Deixar só a equipe responsável ver a lista",
+        "Escolher só os dados necessários",
+        "Dizer para que a lista serve"
       ],
       "sequence": [2, 1, 0],
-      "hint": "A finalidade determina o que é necessário. A permissão vem sobre essa seleção.",
-      "prompt": "De 8 campos, só código e turno são necessários. Mantenha apenas esses dois.",
-      "param": "Campos removidos",
+      "hint": "Para saber o que é necessário, antes é preciso saber para que a lista serve.",
+      "prompt": "O formulário tem 8 campos, que são os espaços para preencher. Para a lista de presença, bastam o código e o turno. Quantos campos tirar?",
+      "param": "Campos retirados",
       "min": 0,
       "max": 8,
       "target": 6,
       "model": "campos",
-      "out": "Campos mantidos",
+      "out": "Campos que ficam",
       "formula": "Dos 8 campos, só 2 ficam. Conte os outros.",
-      "transfer": "Um contato pede o código de acesso em nome da coordenação. Como proceder?",
+      "transfer": "Chega por mensagem um boleto da cooperativa, com desconto só hoje. Quem recebe o dinheiro é uma pessoa que você não conhece. O que fazer?",
       "choices": [
-        "Divulgar a mensagem com os dados da turma",
-        "Enviar metade do código para confirmar",
-        "Recusar, avisar e conferir pelo canal oficial"
+        "Pagar logo, para não perder o desconto",
+        "Pedir a quem mandou que confirme o boleto",
+        "Não pagar e ligar para o número que você já tem"
       ],
       "correct": 2,
-      "why": "O código é pessoal. Relate o incidente sem expor a turma e consulte a equipe por um canal conhecido.",
+      "why": "O golpe conta com a pressa. Quem confere por outro caminho não cai. Faça o mesmo com pedidos de Pix e de código.",
       "replies": [
-        "Isso leva os dados da turma a mais gente. E ninguém conferiu se o pedido é verdadeiro.",
-        "Metade do código já é uma parte do segredo. Você ainda não sabe quem está do outro lado.",
+        "A pressa é parte do golpe. Ninguém conferiu quem vai receber o dinheiro.",
+        "Quem mandou um boleto falso também confirma o boleto falso.",
         ""
       ],
-      "clue": "Quem pediu é mesmo da coordenação? Pense em como descobrir isso sem responder ao contato que chegou.",
+      "clue": "Quem pode confirmar sem depender da mensagem que chegou?",
       "low": "Ainda ficou na lista um campo que ela não usa.",
       "high": "Saiu um campo necessário. A lista ficou sem o código ou sem o turno.",
       "done": "8 − 6 = 2. Ficaram só o código e o turno.",
       "exemplos": [
         "Exemplo: em uma entrega, decida primeiro para que serve o cadastro. Depois guarde só nome e endereço. Por fim, mostre os dados apenas a quem entrega.",
         "Exemplo: um formulário tem 9 campos e a entrega usa 4. 9 − 4 = 5 campos podem sair.",
-        "Exemplo: alguém escreve em nome do banco e pede a sua senha. Você não responde e liga para o número que já conhece."
+        "Exemplo: com a verificação em duas etapas, a conta pede a senha e um código que chega no seu celular. Quem só tem a senha não entra. Se alguém pedir esse código, não mande."
       ]
     },
     {
       "slug": "comunicado",
       "title": "O aviso corrigido",
+      "treina": "Corrigir um aviso errado com data e fonte.",
       "bncc": ["EM13CO14", "EM13CO20"],
-      "context": "Circula uma captura de tela antiga sobre o horário do mutirão. Prepare uma correção verificável.",
+      "context": "Circula nos grupos uma foto antiga, com o horário errado do mutirão. Coloque em ordem os passos para corrigir.",
       "order": [
-        "Conferir a data e o horário vigentes",
-        "Localizar o comunicado original",
-        "Publicar a errata nos canais usados"
+        "Conferir a data e o horário certos",
+        "Achar o comunicado original",
+        "Mandar a correção aos mesmos grupos"
       ],
       "sequence": [1, 0, 2],
-      "hint": "Um compartilhamento recente pode citar um aviso antigo.",
+      "hint": "Uma mensagem que chegou hoje pode mostrar um aviso antigo.",
       "prompt": "O aviso errado foi para 6 grupos e 2 já receberam a correção. Cada envio alcança 2 grupos. Quantos envios faltam?",
       "param": "Envios",
       "min": 0,
@@ -152,18 +167,18 @@
       "model": "errata",
       "out": "Grupos ainda sem correção",
       "formula": "Primeiro ache quantos grupos faltam: 6 − 2. Depois junte esses grupos de 2 em 2.",
-      "transfer": "Qual é a melhor atualização no mural simulado?",
+      "transfer": "Qual correção ajuda mais quem recebeu o aviso antigo?",
       "choices": [
-        "Publicar horário correto, data, fonte e versão substituída",
-        "Apagar a captura e não avisar quem a recebeu",
-        "Repassar a captura mais compartilhada"
+        "Mostrar o horário certo, a data, a fonte e o aviso que deixa de valer",
+        "Apagar a foto e não avisar quem já recebeu",
+        "Repassar a foto mais compartilhada"
       ],
       "correct": 0,
-      "why": "A errata permite reconhecer a informação anterior e verificar o novo horário.",
+      "why": "Quem lê reconhece o aviso antigo e consegue conferir o novo.",
       "replies": [
         "",
         "Os grupos que receberam o aviso antigo continuam com o horário errado.",
-        "Ser muito compartilhada não deixa a captura certa. Ela mostra o horário antigo."
+        "Ser muito compartilhada não deixa a foto certa. Ela mostra o horário antigo."
       ],
       "clue": "Pense em quem recebeu o aviso antigo. O que essa pessoa precisa ler para confiar no horário novo?",
       "low": "Ainda fica grupo sem a correção.",
@@ -178,12 +193,13 @@
     {
       "slug": "acesso",
       "title": "Um painel para todos",
+      "treina": "Fazer um gráfico que todos consigam ler.",
       "bncc": ["EM13CO15", "EM13CO21"],
-      "context": "Um gráfico usa somente cor. Prepare uma leitura equivalente por teclado e por voz.",
+      "context": "Um gráfico mostra os dias só pela cor das barras. Quem não distingue as cores, ou ouve a tela, fica sem a informação. Coloque em ordem os passos para consertar.",
       "order": [
-        "Identificar o que cada cor representa",
+        "Descobrir o que cada cor mostra",
         "Testar a leitura sem ver as cores",
-        "Associar rótulos e valores às categorias"
+        "Escrever o nome e o valor em cada barra"
       ],
       "sequence": [0, 2, 1],
       "hint": "Primeiro descubra qual informação se perde.",
@@ -195,14 +211,14 @@
       "model": "grafico",
       "out": "Textos que ainda faltam",
       "formula": "Primeiro ache as barras sem rótulo: 7 − 2. Cada uma pede dois textos.",
-      "transfer": "A barra de terça registra 12 e a de quarta 8 atendimentos. Qual descrição ajuda?",
+      "transfer": "Qual frase descreve este gráfico para quem não pode vê-lo?",
       "choices": [
         "A terça é sempre o dia de maior procura",
         "Terça teve 12 e quarta 8, uma queda de 4",
         "O verde supera o azul"
       ],
       "correct": 1,
-      "why": "Nomear os dias e quantificar a mudança dá acesso à comparação e evita generalizar dois dias.",
+      "why": "A frase diz os dias, os números e a mudança. E não promete nada sobre as outras semanas.",
       "replies": [
         "O gráfico mostra uma terça e uma quarta. Dois dias não provam o que acontece sempre.",
         "",
@@ -216,49 +232,60 @@
         "Exemplo: em um mapa, veja primeiro o que cada cor mostra. Depois escreva o nome ao lado dela. Por fim, confira se dá para entender em preto e branco.",
         "Exemplo: de 9 fotos, 5 já têm legenda. As outras 4 pedem título e data. 4 × 2 = 8 textos.",
         "Exemplo: em vez de dizer que a linha vermelha caiu, diga que choveu 30 mm em maio e 10 mm em junho."
+      ],
+      "quadro": [
+        null,
+        null,
+        [["Terça (barra verde)", "12 atendimentos"], ["Quarta (barra azul)", "8 atendimentos"]]
       ]
     },
     {
       "slug": "pausa",
       "title": "O grupo do turno",
+      "treina": "Combinar descanso, urgência e respeito no grupo.",
       "bncc": ["EM13CO23", "EM13CO24", "EM13CO25"],
-      "context": "A equipe recebe cobranças fora do expediente. Combine um canal de urgência e preserve o descanso.",
+      "context": "O grupo do trabalho toca fora do horário. A equipe quer descansar sem perder uma urgência. Coloque em ordem os passos do acordo.",
       "order": [
-        "Testar o acordo e revisar as exceções",
-        "Ouvir os turnos sobre interrupções",
+        "Testar o acordo e ajustar",
+        "Ouvir quem trabalha em cada turno",
         "Combinar o que é urgente e quem atende"
       ],
       "sequence": [1, 2, 0],
       "hint": "Uma regra para todos precisa considerar quem está de plantão.",
-      "prompt": "De 10 avisos noturnos, 2 são do plantão. Programe só os demais para a manhã.",
-      "param": "Avisos adiados",
+      "prompt": "Júlio anotou o próprio sono em 5 noites com o celular tocando e em 5 noites com ele no silencioso. Quantas horas de sono ele ganhou nas 5 noites?",
+      "param": "Horas ganhas nas 5 noites",
       "min": 0,
-      "max": 10,
-      "target": 8,
-      "model": "pausa",
-      "out": "Interrupções à noite",
-      "formula": "Separe os 2 avisos do plantão. Os outros podem esperar a manhã.",
-      "transfer": "Uma colega é ridicularizada por não responder à noite. Qual intervenção protege a pessoa?",
+      "max": 15,
+      "target": 10,
+      "model": "sono",
+      "out": "Horas a mais por noite",
+      "formula": "Ache o ganho de uma noite só. Depois conte as 5 noites.",
+      "transfer": "Zombaram de uma colega porque ela não responde à noite. O que protege essa pessoa?",
       "choices": [
         "Repostar o ataque para discutir com todos",
         "Acolher em privado, registrar o mínimo e acionar a moderação",
         "Exigir que todos mantenham alertas ligados"
       ],
       "correct": 1,
-      "why": "Uma rede acolhedora combina limites de disponibilidade, apoio e proteção contra abuso.",
+      "why": "Um grupo que acolhe respeita o horário de cada pessoa, apoia quem foi atingido e age contra o abuso.",
       "replies": [
         "Repostar leva a ofensa a mais gente. Quem você quer proteger?",
         "",
         "Isso muda a regra do grupo, mas a ofensa continua lá."
       ],
       "clue": "Pense primeiro na pessoa e depois em quem pode agir sobre a mensagem.",
-      "low": "Ainda toca à noite um aviso que não é do plantão.",
-      "high": "Assim o plantão deixa de receber um aviso dele.",
-      "done": "10 − 2 = 8 avisos esperam a manhã. Os 2 do plantão continuam chegando.",
+      "low": "Com esse total, o ganho de cada noite fica menor do que o anotado.",
+      "high": "Com esse total, o ganho de cada noite fica maior do que o anotado.",
+      "done": "8 − 6 = 2 horas por noite, e 5 × 2 = 10. Poucas noites de uma pessoa só não provam que o celular era a única causa.",
       "exemplos": [
         "Exemplo: antes de mudar o horário do treino, ouça quem joga. Depois combine a regra. Por fim, teste por uma semana e ajuste.",
-        "Exemplo: de 7 mensagens, 3 são urgentes. 7 − 3 = 4 podem esperar.",
+        "Exemplo: a pausa passou de 10 para 15 minutos. São 5 minutos a mais por dia. Em 4 dias, são 20.",
         "Exemplo: zombaram da foto de alguém no grupo. Você fala com a pessoa em particular, guarda a mensagem e avisa quem cuida do grupo."
+      ],
+      "quadro": [
+        null,
+        [["Celular tocando", "6 horas por noite"], ["Celular no silencioso", "8 horas por noite"]],
+        null
       ]
     }
   ]

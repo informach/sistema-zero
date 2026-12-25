@@ -78,12 +78,12 @@
     },
     {
       "title": "A fila do festival",
-      "area": "Busca e inserção",
+      "area": "Busca e ordenação",
       "bncc": "EF08CO03",
-      "stops": ["Buscar", "Inserir", "Ordenar"],
+      "stops": ["Buscar", "Ordenar", "Pela metade"],
       "icons": ["search", "list-ordered", "arrow-up-down"],
-      "adult": "Retome a lista do Básico. Conte as comparações feitas em cada busca e confira se o conjunto de reservas foi preservado depois da ordenação.",
-      "ask": "Se o código estiver no fim, quantas comparações a busca faz? E se ele não existir?",
+      "adult": "Retome a lista do Básico. Compare quantos cartões cada busca abre. A busca pela metade só funciona com a fila em ordem.",
+      "ask": "A busca abriu poucos cartões porque a fila estava em ordem. O que aconteceria com a fila embaralhada?",
       "rounds": [
         [
           "Busca sequencial",
@@ -93,24 +93,24 @@
           "Conte os códigos até encontrar o 23. Não é preciso percorrer o resto."
         ],
         [
-          "Abra espaço para o 23",
-          "Encaixe o código 23 na parte já ordenada. Escolha o que fazer com os números maiores.",
-          "Desloque os maiores para a direita. Preserve todas as reservas anteriores.",
-          "O 23 entrou entre 17 e 31. Os maiores mudaram de posição sem desaparecer.",
-          "Confira a ordem e a quantidade de reservas depois da inserção."
+          "Ordene a fila",
+          "Complete a ordenação por inserção: cada cartão entra no lugar certo da parte já ordenada. Preveja quantos cartões andam quando o 23 entrar.",
+          "Mova os maiores para abrir espaço. Na vez do 23, a parte ordenada tem 17, 31 e 42.",
+          "O 31 e o 42 andaram uma casa e o 23 entrou depois do 17. A fila ficou em ordem.",
+          "Veja qual trecho já estava em ordem e quem precisou andar."
         ],
         [
-          "Ordene a fila inteira",
-          "Complete a ordenação por inserção. Em seguida, decida o que a busca deve devolver para o código 99.",
-          "Mova os valores maiores que o cartão atual. Uma busca sem correspondência deve terminar sem retirar ninguém.",
-          "A fila ficou em ordem crescente. A busca terminou sem encontrar o 99 e preservou os cartões.",
-          "Veja qual trecho já estava em ordem. Procure o 99 sem inventar uma posição."
+          "Ache em poucas aberturas",
+          "A fila está em ordem crescente. Ache o 57 abrindo o menor número de cartões. Escolha por onde começar e que lado continuar.",
+          "Um cartão aberto no meio elimina metade da fila de uma vez. De que lado ficam os maiores?",
+          "Esta é a busca binária: cada abertura descarta metade. Com 7 cartões, bastam 3. Com 15, bastam 4.",
+          "Veja quantos cartões sobraram depois de cada abertura."
         ]
       ],
       "exemplos": [
         "Exemplo: para buscar o 8 em 5, 12, 8, 3, compare com 5, com 12 e com 8. São 3 comparações, e o último 3 nem é olhado.",
-        "Exemplo: para encaixar o 15 em 10, 20, 30, o 30 e o 20 andam uma casa para a direita. O 15 fica entre 10 e 20.",
-        "Exemplo: em 4, 9, 6, o 6 é menor que 9 e maior que 4. O 9 anda e fica 4, 6, 9. Buscar o 50 responde “não encontrado”."
+        "Exemplo: em 4, 9, 6, chega a vez do 6. Só o 9 é maior que ele. O 9 anda uma casa e fica 4, 6, 9. Um cartão andou.",
+        "Exemplo: para achar uma palavra no dicionário, abra no meio. Se ela vem antes, esqueça a segunda metade e abra o meio da primeira."
       ]
     },
     {
@@ -126,7 +126,7 @@
           "Caminho do ingresso",
           "O tablet da escola pede um ingresso ao servidor do estúdio. Monte o caminho a partir do tablet.",
           "Quem dessa lista fica dentro da escola? O tablet só fala direto com ele.",
-          "O pedido atravessou a rede da escola, o provedor e a rede do estúdio.",
+          "O tablet pede, por isso é o cliente. O servidor responde. No meio, o pedido passou pela escola e pelo provedor.",
           "Confira cada ligação entre vizinhos. O tablet não está na rede do servidor."
         ],
         [
@@ -137,17 +137,17 @@
           "Uma das rotas usa o trecho interrompido ou termina na rede local."
         ],
         [
-          "Sem internet na escola",
-          "O provedor ficou indisponível. A rede local continua ligada. Preveja quais serviços funcionam.",
-          "A impressora e o arquivo da escola estão na mesma rede que o tablet. O servidor do estúdio fica fora dela.",
-          "A impressora e o arquivo local continuam disponíveis. Gerar um novo ingresso remoto depende da internet.",
-          "Compare o destino de cada pedido com o ponto em que a conexão caiu."
+          "O nome sem endereço",
+          "O DNS é o serviço que troca o nome de um site pelo endereço dele. O DNS parou, e a internet continua ligada. O que ainda funciona?",
+          "Veja na tabela quais endereços o navegador já guardou.",
+          "A impressora fica na escola e não usa o DNS. O endereço da agenda já estava guardado. Para o festival falta o endereço, e o pedido nem sai.",
+          "Procure o pedido que ainda depende de uma resposta do DNS."
         ]
       ],
       "exemplos": [
         "Exemplo: uma carta sai da sua casa, vai ao correio do bairro, depois ao da outra cidade e só então chega ao destino.",
         "Exemplo: a rua A está fechada, então vá pela rua B. Na volta, use também uma rua aberta. A garagem não leva a lugar nenhum.",
-        "Exemplo: a rua de saída do prédio fechou. Dá para visitar o vizinho do andar. Não dá para ir ao mercado."
+        "Exemplo: a lista de contatos do celular sumiu. Dá para ligar para o número que você sabe de cor. Para os outros, não."
       ]
     },
     {
@@ -228,36 +228,36 @@
       "title": "Dados protegidos",
       "area": "Criptografia",
       "bncc": "EF09CO05",
-      "stops": ["Guardar", "Enviar", "Restringir"],
-      "icons": ["hard-drive", "shield-check", "lock"],
-      "adult": "Compare as duas camadas no esquema. A proteção de uma conexão não determina quem pode abrir o arquivo depois do envio.",
+      "stops": ["Cifrar", "Testar chaves", "Proteger"],
+      "icons": ["lock", "search", "shield-check"],
+      "adult": "O estudante cifra uma palavra, descobre a chave por tentativa e combina proteções reais. A proteção de uma conexão não determina quem pode abrir o arquivo depois do envio.",
       "ask": "Que risco continua existindo se a transmissão for protegida, mas a pasta estiver aberta a toda a escola?",
       "rounds": [
         [
-          "Uma cópia no disco",
-          "Proteja o conteúdo da cópia salva no computador desligado. Indique onde a proteção deve agir e o que ela cobre.",
-          "Pense no arquivo parado no disco. A conexão pode nem existir nesse momento.",
-          "A criptografia de armazenamento protege os dados gravados quando a chave não está disponível.",
-          "A proteção da conexão não cobre sozinha os dados que permanecem no disco."
+          "Recado cifrado",
+          "Cifrar é embaralhar um texto com uma chave. A chave aqui é 3: cada letra anda 3 casas para a frente no alfabeto. Como fica SALA?",
+          "Ache o S no alfabeto e conte três letras depois dele. Faça o mesmo com cada letra.",
+          "SALA virou VDOD. Quem sabe a chave volta 3 casas e lê o recado.",
+          "Conte as casas a partir da letra seguinte."
         ],
         [
-          "No caminho até o servidor",
-          "O arquivo vai para o servidor. Escolha a proteção da transmissão e indique o trecho que ela cobre.",
-          "Uma conexão protegida atua entre os pontos que se comunicam. A cópia salva precisa de uma decisão própria.",
-          "Uma conexão com TLS protege a transmissão entre o aplicativo e o servidor.",
-          "Separe o caminho percorrido das cópias que ficam nos dispositivos."
+          "Sem a chave",
+          "Alguém interceptou o recado FDVD e não sabe a chave. Teste as chaves até ler uma palavra. Depois diga quantas chaves existem.",
+          "Cada chave volta as letras um número de casas. Pense em quantas letras tem o alfabeto.",
+          "A chave era 3, e o recado, CASA. Com só 25 chaves, dá para testar todas. Uma cifra forte tem chaves demais para isso.",
+          "Leia o recado que aparece com cada chave."
         ],
         [
           "Quem ainda pode ler?",
-          "Apenas a edição precisa abrir o projeto. Proteja a cópia, o caminho e o acesso ao arquivo recebido.",
-          "Criptografia e autorização resolvem problemas diferentes. Quem tem permissão pode ver o conteúdo aberto.",
-          "Disco e conexão protegidos, acesso limitado à edição. Cada medida cobre um risco distinto.",
-          "Revise as três decisões. Um arquivo protegido ainda pode ser aberto por pessoas autorizadas."
+          "Apenas a edição pode abrir o projeto. Proteja a cópia salva, o caminho até o servidor e o acesso ao arquivo.",
+          "Cifrar e dar permissão resolvem problemas diferentes. Quem tem permissão vê o conteúdo aberto.",
+          "Cada medida cobre um risco. No TLS, a chave pública funciona como um cadeado aberto: qualquer pessoa fecha, e só o dono abre.",
+          "Revise as três decisões. Um arquivo cifrado ainda pode ser aberto por quem tem permissão."
         ]
       ],
       "exemplos": [
-        "Exemplo: um diário com cadeado fica protegido na gaveta. O cadeado não protege quando alguém lê o diário em voz alta pela rua.",
-        "Exemplo: um envelope lacrado protege a carta no caminho. Depois de aberta em cima da mesa, ela precisa de outro cuidado.",
+        "Exemplo: com a chave 1, OI vira PJ. O O anda uma casa e vira P. O I anda uma casa e vira J.",
+        "Exemplo: chegou PJ. Voltando 1 casa, dá OI, que é uma palavra. Voltando 2 casas, dá NH, que não quer dizer nada.",
         "Exemplo: um cofre guarda, um envelope lacrado protege no caminho e uma lista diz quem pode abrir. São três proteções diferentes."
       ]
     },
@@ -272,10 +272,10 @@
       "rounds": [
         [
           "Leia antes de aceitar",
-          "A turma não quer ver a peça em anúncios. Qual termo aceitar? E o que ele permite?",
-          "Destacar uma autoria não limita onde a imagem poderá ser usada. Confira a finalidade escrita.",
-          "O termo B só deixa usar a peça na sessão da turma. Para outro uso, é preciso pedir autorização.",
-          "Procure o termo que limita onde a peça pode aparecer. Prometer crédito não limita isso."
+          "Este app só serve para editar fotos. Quais três cláusulas pedem mais do que ele precisa? E o que fazer antes de aceitar?",
+          "Leia uma cláusula por vez. Para editar uma foto, o app precisa disso?",
+          "Editar fotos não depende de contatos, anúncios nem localização. O e-mail serve para o login, e apagar a conta é um direito seu.",
+          "Confira se cada cláusula escolhida pede algo que a edição de fotos não usa."
         ],
         [
           "Proponha uma regra",
@@ -293,7 +293,7 @@
         ]
       ],
       "exemplos": [
-        "Exemplo: “Citamos seu nome” não impede que a foto vá para um anúncio. “Uso só no mural da escola” diz onde ela pode aparecer.",
+        "Exemplo: um app de lanterna usa a luz da câmera. Isso faz sentido. Ler suas mensagens não ajuda a acender a luz.",
         "Exemplo: quem corrige a prova precisa escrever nela. Quem recebe a nota só precisa ver. Cada um com o acesso que usa.",
         "Exemplo: num texto impresso, a professora escreve bilhetes ao lado sem mexer nas frases. Comentar é diferente de editar."
       ]
@@ -360,16 +360,16 @@
         ],
         [
           "Uma notícia corre",
-          "Confira o horário na fonte autorizada e compare o alcance dos dois canais. Escolha onde compartilhar o cartaz.",
-          "A agenda da coordenação confirma o horário. Um canal aberto permite repasses fora do grupo autorizado.",
-          "Cartaz no mural simulado da turma. Uma publicação real exige autorização e orientação do educador.",
-          "Confira a agenda e o público. Um repasse sem fonte não substitui a confirmação da escola."
+          "Um boato diz que a sessão mudou. Cada pessoa manda o boato a 3 pessoas novas. Qual fonte vale? Quantas pessoas novas recebem no 3º repasse?",
+          "No 1º repasse são 3 pessoas novas. Cada uma delas manda a mais 3.",
+          "A agenda confirma as 15h. No boato, 3 × 3 × 3 = 27 pessoas novas no 3º repasse. Por isso, corrija cedo e avise quem repassou.",
+          "Confira a origem do horário e conte só quem recebe no 3º repasse."
         ]
       ],
       "exemplos": [
         "Exemplo: uma foto diz “não publicar” e um desenho diz “livre para a escola”. No jornal da escola entra o desenho.",
         "Exemplo: “Arte: Equipe Sol. Uso: só no 9º ano.” O crédito repete o nome da ficha, e o uso não passa do que ela permite.",
-        "Exemplo: a secretaria confirma a prova às 8h, e um repasse sem nome diz 9h. Vale a secretaria, que é quem marca a prova."
+        "Exemplo: cada pessoa conta a 2. São 2 pessoas novas no 1º repasse, 4 no 2º e 8 no 3º. O horário certo vem de quem marca o evento."
       ]
     }
   ],
@@ -386,13 +386,13 @@
     ],
     [
       "Implementa a busca sequencial com parada na igualdade.",
-      "Escolhe a posição e desloca a parte maior sem perder elementos.",
-      "Executa o algoritmo completo e trata a ausência."
+      "Ordena por inserção e conta os deslocamentos.",
+      "Aplica a busca binária em uma lista ordenada e prevê o pior caso."
     ],
     [
       "Traça um pedido entre redes e identifica a função do provedor.",
       "Seleciona uma rota alternativa de ida e volta.",
-      "Explica quais serviços dependem da internet."
+      "Explica o que o DNS faz e o que continua funcionando sem ele."
     ],
     [
       "Fragmenta a imagem e identifica a posição de cada pacote.",
@@ -405,12 +405,12 @@
       "Restaura e verifica versão, autoria e conteúdo."
     ],
     [
-      "Identifica a proteção de dados armazenados.",
-      "Diferencia proteção em trânsito e em repouso.",
-      "Combina as duas proteções com permissões de leitura."
+      "Cifra uma palavra com uma chave de deslocamento.",
+      "Decifra por tentativa e explica por que poucas chaves tornam a cifra fraca.",
+      "Combina proteção da cópia, do caminho e do acesso."
     ],
     [
-      "Relaciona uma cláusula a uma consequência de uso.",
+      "Encontra nos termos as cláusulas que pedem mais do que o app precisa.",
       "Define permissões mínimas e defende uma regra.",
       "Revê uma permissão diante de uma objeção e explica a mudança."
     ],
@@ -422,7 +422,7 @@
     [
       "Compõe uma peça e substitui uma imagem sem autorização.",
       "Documenta autoria e limites de uso no próprio material.",
-      "Avalia fonte, contexto e alcance antes de compartilhar na rede fechada."
+      "Confere a fonte e calcula como um boato cresce a cada repasse."
     ]
   ],
   "msg": {
@@ -460,12 +460,13 @@
       "Conte cada comparação, inclusive a do próprio código procurado."
     ],
     "7": [
-      "Confira se o número imediatamente anterior ao novo cartão é menor e o seguinte é maior.",
-      "A fila começou com três reservas. A chegada de mais uma deve deixar quatro."
+      "Veja se o trecho destacado está crescendo em ordem crescente.",
+      "Quando o 23 entrou, conte só os cartões maiores que ele."
     ],
     "8": [
-      "Veja se o trecho destacado está crescendo em ordem crescente.",
-      "Uma busca sem resultado não deve alterar as reservas."
+      "Abrindo desde o começo, cada cartão descarta só ele mesmo. O 57 foi o quinto aberto.",
+      "O 42 foi aberto. Os cartões dessa metade são todos menores que ele, e o 57 é maior.",
+      "Sobram 7, depois 3, depois 1. Conte uma abertura para cada vez."
     ],
     "10": [
       "O pedido precisa sair da rede da escola e chegar ao estúdio por uma ligação ativa.",
@@ -493,12 +494,12 @@
     ],
     "20": [
       "Qual medida protege a cópia mesmo com o computador desligado?",
-      "O arquivo está viajando entre sistemas. Qual medida protege a conexão?",
+      "O arquivo está viajando até o servidor. Qual medida protege o caminho?",
       "A proteção do caminho não escolhe quem pode abrir o arquivo depois."
     ],
     "21": [
-      "Procure a palavra anúncios e veja qual termo concede essa permissão.",
-      "Leia o limite de exibição previsto no termo que você escolheu."
+      "Uma das cláusulas que você marcou ajuda no login ou protege você. Leia os números de novo.",
+      "Assim o app ainda recebe contatos, fotos e localização. O que evita isso?"
     ],
     "22": [
       "A equipe consegue alterar o material que precisa editar?",
@@ -526,7 +527,20 @@
     ],
     "29": [
       "Quem pode confirmar o horário da sessão? Confira a origem da informação.",
-      "Compare o alcance do mural com a autorização que acompanha o cartaz."
+      "Conte só quem recebe no 3º repasse. Cada pessoa do 2º manda a 3 pessoas novas."
+    ],
+    "18": [
+      "O S anda três casas. Essa letra está a outra distância dele no alfabeto.",
+      "Nessa palavra, as letras não andaram três casas para a frente. Confira o primeiro A."
+    ],
+    "19": [
+      "Com essa chave, o recado continua sem formar uma palavra. Leia o quadro.",
+      "O alfabeto tem 26 letras. Andar 26 casas devolve o mesmo texto."
+    ],
+    "11": [
+      "A impressora está na rede da escola. O pedido até ela usa o nome de algum site?",
+      "O navegador não tem o endereço do festival. Sem o DNS, quem vai dizer qual é?",
+      "O endereço da agenda está na tabela. O navegador precisa perguntar de novo?"
     ]
   }
 }

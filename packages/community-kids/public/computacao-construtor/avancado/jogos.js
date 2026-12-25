@@ -408,13 +408,13 @@ function restore(d) {
   if (
     !int(d.rows, 1, 4) ||
     !int(d.cols, 1, 4) ||
-    !int(d.page, -1, 1) ||
+    !int(d.page, -1, 2) ||
     !int(d.focus, -1, id === 1 && r === 2 ? 3 : 2)
   )
     return
-  if (!valid(d.picks, 3, (id === 1 || id === 3) && !r ? 2 : 1, -1) || d.picks.length !== 3) return
+  if (!valid(d.picks, 3, 2, -1) || d.picks.length !== 3) return
   if (
-    !valid(d.seen, 2, 1) ||
+    !valid(d.seen, 3, 2) ||
     new Set(d.seen).size !== d.seen.length ||
     !valid(d.tests, 2, 2, -1) ||
     d.tests.length !== 2
@@ -424,7 +424,7 @@ function restore(d) {
   if (id === 4) {
     if (
       !valid(d.list, 4, r === 2 ? 8 : 3) ||
-      (r === 2 && !d.list.every((x, i) => x === routes[1][i + 1]))
+      (r === 2 && !d.list.every((x, i) => x === route[i + 1]))
     )
       return
   } else if (!valid(d.list, 3, 2) || new Set(d.list).size !== d.list.length) return
@@ -741,7 +741,11 @@ function answer(i, j, state) {
           ? (sound ? 'tested-' : 'waiting-') + pair
           : list.map((n) => ['sound', 'notice', 'stage'][n])
     case 4:
-      return !j ? 'bits-' + bits : j === 1 ? 'arrows-' + list.join('') : 'cells-' + list.join('')
+      return !j
+        ? 'luzes-' + bits.slice(0, 4)
+        : j === 1
+          ? 'arrows-' + list.join('')
+          : 'cells-' + list.join('')
     case 5:
       return seen.length < 2 ? 'unread' : 'news-' + (j === 2 ? pair : p[0])
     case 6:
@@ -1031,7 +1035,7 @@ function showPanel(mode) {
   const heading = writing
     ? 'Dê um título à tirinha'
     : talk
-      ? 'Duas respostas de Joana'
+      ? 'Duas respostas da Helena'
       : id === 9
         ? 'Quem pode usar?'
         : 'Compare as fontes'
@@ -1230,7 +1234,7 @@ async function download(i) {
     text(92, 162, heading, heading.length > 16 ? 30 : 42, white)
   if (comic) {
     const rows = [
-      ['Antes', 'Joana esperava a revelação do filme.', filmArt],
+      ['Antes', 'Helena esperava a revelação do filme.', filmArt],
       ['Hoje', 'Vê na hora. Sem cópia, pode perder a foto.', lens],
       ['E depois?', endText[end], end === 1 ? disk : faces[1]],
     ]
@@ -1273,7 +1277,7 @@ async function download(i) {
       })
     body +=
       text(84, 711, 'Fontes · Mapa de acesso e agenda de 15 de maio', 23) +
-      text(84, 752, 'Ilustração · Lia, com uso público autorizado', 23) +
+      text(84, 752, 'Ilustração · Debinha, com uso público autorizado', 23) +
       text(84, 800, 'Feira e permissões fictícias · Atividade educativa', 21, navy)
   } else {
     const { rows, cols, pattern } = studio,
@@ -1352,7 +1356,7 @@ const fresh = (round = r) => ({
   phase: 0,
   rows: round === 2 ? 2 : 1,
   cols: round ? 3 : 2,
-  bits: '100000000',
+  bits: '000000000',
   page: -1,
   seen: [],
   net: true,
@@ -1570,7 +1574,7 @@ function views() {
           pair(0, 'Parada entre Entrada e Arte', ['Jardim', 'Livros']),
   )
 }
-const visitors = ['Léo', 'Bia', 'Dani']
+const visitors = ['Dedé', 'Debinha', 'Helena']
 function reception() {
   if (!r) return sequence()
   return layout(
@@ -1600,11 +1604,11 @@ function reception() {
       '</div>',
     'Minha regra',
     r === 1
-      ? pair(0, 'Verificar', ['Cada pessoa', 'Só Léo']) +
+      ? pair(0, 'Verificar', ['Cada pessoa', 'Só Dedé']) +
           pair(1, 'Com ingresso', ['Balcão', 'Entra']) +
           note('Sem ingresso, use a outra saída.', 'ticket')
       : pair(0, 'Deixar entrar quem tem', ['Ingresso', 'Ingresso válido']) +
-          pair(1, 'Quem entra?', ['Só Bia', 'Léo e Bia']) +
+          pair(1, 'Quem entra?', ['Só Debinha', 'Dedé e Debinha']) +
           note('Repita para cada visitante.', 'repeat-2'),
   )
 }
@@ -1649,15 +1653,12 @@ function team() {
       pair(1, 'Quando avisar?', ['Após o teste', 'Ao montar']),
   )
 }
-const routes = [
-    [0, 1, 4, 7, 8],
-    [0, 3, 4, 7, 8],
-  ],
+const route = [0, 3, 4, 7, 8],
   dirs = ['arrow-down', 'arrow-right', 'arrow-up', 'arrow-left'],
   dirNames = ['Descer', 'Direita', 'Subir', 'Esquerda'],
   message = [0, 1, 0, 1]
 function routeGrid() {
-  const trace = r === 2 ? [0, ...s.list] : routes[r ? 1 : 0]
+  const trace = r === 2 ? [0, ...s.list] : route
   return (
     '<div class="walkMap">' +
     repeat(9, (i) => {
@@ -1705,6 +1706,36 @@ function routeGrid() {
     '</div>'
   )
 }
+/** O número em luzes: cada luz acesa soma o seu valor e vira 1 no código. */
+const luzes = [8, 4, 2, 1]
+const soma = () => luzes.reduce((t, v, i) => t + (s.bits[i] === '1' ? v : 0), 0)
+function contar() {
+  const acesas = luzes.filter((_, i) => s.bits[i] === '1')
+  return layout(
+    head('map-pinned', 'Mapa número 10') +
+      '<div class="tape">' +
+      repeat(4, (i) =>
+        choice(
+          'bit:' + i,
+          'Luz de valor ' + luzes[i] + (s.bits[i] === '1' ? ', acesa' : ', apagada'),
+          icon(s.bits[i] === '1' ? 'lightbulb' : 'circle-off') + luzes[i],
+          s.bits[i] === '1',
+          'arrow ' + (error === 'luz' ? 'bad' : ''),
+        ),
+      ) +
+      '</div>' +
+      note(acesas.length ? acesas.join(' + ') + ' = ' + soma() : 'Todas apagadas = 0', 'lightbulb'),
+    'Como o computador guarda',
+    '<div class="tape">' +
+      repeat(
+        4,
+        (i) =>
+          '<div class="arrow" role="img" aria-label="' + s.bits[i] + '">' + s.bits[i] + '</div>',
+      ) +
+      '</div>' +
+      note('1 acesa · 0 apagada', 'binary'),
+  )
+}
 function mapCode() {
   const tape = (a) =>
     '<div class="tape">' +
@@ -1723,23 +1754,10 @@ function mapCode() {
     ) +
     '</div>'
   return layout(
-    head('route', !r ? 'Rota original' : r === 1 ? 'Novo caminho' : 'Mapa recebido') + routeGrid(),
-    !r ? 'Código do mapa' : r === 1 ? 'Enviar setas' : 'Setas recebidas',
-    !r
-      ? '<div class="binaryGrid">' +
-          repeat(9, (i) =>
-            choice(
-              'bit:' + i,
-              'Casa ' + (i + 1) + ', ' + s.bits[i],
-              s.bits[i],
-              s.bits[i] === '1',
-              error === i ? 'bad' : '',
-            ),
-          ) +
-          '</div>' +
-          note('1 caminho · 0 vazio', 'binary')
-      : r === 1
-        ? tape(s.list) +
+    head('route', r === 1 ? 'Novo caminho' : 'Mapa recebido') + routeGrid(),
+    r === 1 ? 'Enviar setas' : 'Setas recebidas',
+    r === 1
+      ? tape(s.list) +
           '<div class="duo">' +
           join(
             dirs.map((v, i) =>
@@ -1747,7 +1765,7 @@ function mapCode() {
             ),
           ) +
           '</div>'
-        : tape(message) +
+      : tape(message) +
           tool('undo', 'Voltar um passo', 'undo-2', 'work', !s.list.length) +
           note('Siga uma seta de cada vez.', 'flag'),
   )
@@ -1791,31 +1809,32 @@ function documents() {
         '</p>'
       : pic(isTalk ? lens : id === 9 ? paint : magnifier) +
         '<strong>' +
-        (isTalk ? 'Pergunte a Joana' : id === 9 ? 'Confira as permissões' : 'Abra os resultados') +
+        (isTalk ? 'Pergunte à Helena' : id === 9 ? 'Confira as permissões' : 'Abra os resultados') +
         '</strong>') +
     '</div>'
   const questions =
     id === 5
       ? [
-          pair(0, 'Fonte', ['Postagem', 'Agenda']),
+          pair(0, 'Fonte', ['Postagem', 'Agenda', 'Feira antiga']),
           pair(0, 'Fonte', ['Rádio', 'Blog']),
-          pair(0, 'Dia', ['Domingo', 'Sábado']) + pair(1, 'Brindes', ['Incerto', 'Garantidos']),
+          pair(0, 'Dia', ['Domingo', 'Sábado']) +
+            pair(1, 'Brindes', ['Falta confirmar', 'Garantidos', 'Cancelados']),
         ][r]
       : id === 6
         ? !r
           ? pair(0, 'Primeira cena', ['Revelar filme', 'Ver na tela'])
-          : pair(0, 'Ganho', ['Nunca errar', 'Ver na hora']) +
-            pair(1, 'Cuidado', ['Fazer cópias', 'Apagar tudo'])
+          : pair(0, 'Ganho', ['Dispensar a cópia', 'Refazer na hora']) +
+            pair(1, 'Cuidado', ['Fazer cópias', 'Usar um só cartão'])
         : id === 8
           ? !r
             ? pair(0, 'Indicar', ['A · escada', 'B · rampa'])
             : pair(0, 'Início', ['10h', '9h']) + pair(1, 'Fonte', ['Convite', 'Agenda'])
-          : pair(0, 'Obra com crédito', ['Cartaz de Davi', 'Rampa de Lia'])
+          : pair(0, 'Obra com crédito', ['Cartaz do Dedé', 'Rampa da Debinha'])
   return layout(
     stage,
     sourcePrompt[id][r],
     questions +
-      (s.seen.length === 2
+      (s.seen.length === docs.length
         ? tool(
             'compare',
             isTalk ? 'Comparar respostas' : id === 9 ? 'Comparar permissões' : 'Comparar fontes',
@@ -1823,20 +1842,25 @@ function documents() {
             'compareSources',
           )
         : note(
-            s.seen.length + ' de 2 ' + (isTalk ? 'respostas' : 'fontes') + ' consultadas',
+            s.seen.length +
+              ' de ' +
+              docs.length +
+              ' ' +
+              (isTalk ? 'respostas' : 'fontes') +
+              ' consultadas',
             'book-open',
           )),
   )
 }
 const endText = ['A família recebe a foto mais cedo.', 'A equipe aprende a guardar cópias.'],
-  stripNames = ['Do filme à tela', 'O clique de Joana']
+  stripNames = ['Do filme à tela', 'O clique da Helena']
 function comics() {
   const [end, name] = s.picks
   return layout(
     head('panels-top-left', s.custom ? 'Minha tirinha' : stripNames[name] || 'Minha tirinha') +
       '<div class="comic">' +
       [
-        ['Antes', filmArt, 'Joana esperava a revelação.'],
+        ['Antes', filmArt, 'Helena esperava a revelação.'],
         ['Hoje', lens, 'Vê na hora. Sem cópia, pode perder a foto.'],
         [
           'E depois?',
@@ -1852,7 +1876,7 @@ function comics() {
       '</div>',
     'Roteiro',
     pair(0, 'Quem muda com a tecnologia?', ['Família', 'Equipe']) +
-      pair(1, safeTitle(s.custom) || 'Título', ['Do filme à tela', 'O clique de Joana']) +
+      pair(1, safeTitle(s.custom) || 'Título', ['Do filme à tela', 'O clique da Helena']) +
       tool('compose', s.custom ? 'Editar meu título' : 'Criar meu título', 'pencil', 'author'),
   )
 }
@@ -1896,7 +1920,8 @@ function tools() {
             'refresh-cw',
             'work',
             s.current,
-          ) + pair(0, 'Por que usar a cópia?', ['Abre sem rede', 'Muda sozinha'])
+          ) +
+          pair(0, 'Por que usar a cópia?', ['Abre sem rede', 'Muda sozinha', 'Traz avisos na hora'])
         : pair(0, !r ? 'Recebe o aviso ao vivo' : 'Ainda abre sem rede', ['Em rede', 'Salvo'])) +
       (!r ? note('Ontem era A. Hoje é B.', 'calendar-days') : ''),
   )
@@ -1933,8 +1958,8 @@ function guide() {
       : portrait
         ? 'Foto da turma · Uso interno'
         : r === 1
-          ? 'Desenho de Lia'
-          : (b === 0 ? 'Desenho de Lia' : 'Crédito ausente') +
+          ? 'Desenho da Debinha'
+          : (b === 0 ? 'Desenho da Debinha' : 'Crédito ausente') +
             (c === 1 ? ' · Feira aberta' : c === 0 ? ' · Só turma' : '')) +
     '</div></div>'
   )
@@ -1956,8 +1981,9 @@ function audit() {
     'Versão do guia',
     pair(0, 'Imagem', ['Foto da turma', 'Desenho']) +
       (r === 1
-        ? pair(1, 'Por que trocar?', ['Falta permissão', 'Por causa da cor'])
-        : pair(1, 'Crédito', ['Lia', 'Omitir']) + pair(2, 'Público', ['Só turma', 'Feira aberta'])),
+        ? pair(1, 'Por que trocar?', ['Falta permissão', 'Ficou escura', 'Falta cor'])
+        : pair(1, 'Crédito', ['Debinha', 'Omitir']) +
+          pair(2, 'Público', ['Só turma', 'Feira aberta'])),
   )
 }
 function challenge() {
@@ -1966,7 +1992,7 @@ function challenge() {
     views,
     reception,
     team,
-    mapCode,
+    !r ? contar : mapCode,
     documents,
     r === 2 ? comics : documents,
     tools,
@@ -2021,7 +2047,7 @@ function falta() {
         : 'Falta colocar um passo do plano.'
     case 4:
       return [
-        'Falta marcar o caminho azul.',
+        'Falta acender uma luz.',
         'Falta colocar uma seta.',
         'Falta tocar na próxima casa do mapa.',
       ][r]
@@ -2062,7 +2088,7 @@ function ready() {
   if (id === 1) return [three, s.list.length === 3, s.achou ? one : s.focus >= 0][r]
   if (id === 2) return !r ? s.list.length === 3 : two
   if (id === 3) return [three, two, s.list.length === 3][r]
-  if (id === 4) return !r ? s.bits !== '100000000' : s.list.length === 4
+  if (id === 4) return !r ? s.bits.includes('1') : s.list.length === 4
   if (id === 6 && r === 2) return one && (two || !!s.custom)
   if (id === 7) return one
   if ((id === 8 && r === 2) || (id === 9 && r === 2)) return three
@@ -2112,7 +2138,7 @@ function move(k, a, b) {
     case 'cell':
       if (id === 1) s.focus = a
       else if (a === s.list.at(-1)) s.list.pop()
-      else if (a === routes[1][s.list.length + 1]) s.list.push(a)
+      else if (a === route[s.list.length + 1]) s.list.push(a)
       else {
         tell(msg.lost, 'oops')
         error = a
@@ -2155,7 +2181,7 @@ function check() {
     const x = answers.findIndex((v, i) => v !== s.picks[i])
     return x < 0 ? win() : fail(Array.isArray(hints) ? hints[x] : hints, 'p' + x)
   }
-  if (sources[id]?.[r] && s.seen.length < 2) return feedback(msg.read, 'info')
+  if (s.seen.length < (sources[id]?.[r]?.length ?? 0)) return feedback(msg.read, 'info')
   switch (id) {
     case 1:
       if (!r) return expect([2, 1, 0], msg.record)
@@ -2175,8 +2201,7 @@ function check() {
       return expect([1, 1], [msg.before, msg.after])
     case 4:
       if (!r) {
-        const x = [...s.bits].findIndex((v, i) => (v === '1') !== routes[0].includes(i))
-        if (x >= 0) return fail(msg.bits, x)
+        if (soma() !== 10) return fail(msg.bits[soma()], 'luz')
       }
       return win()
     case 5:

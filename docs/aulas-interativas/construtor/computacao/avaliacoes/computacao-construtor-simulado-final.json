@@ -28,7 +28,7 @@
         "criteria": [
           {
             "key": "q-1",
-            "statement": "Pensamento Computacional · EF04CO01",
+            "statement": "Mapa e ficha · EF04CO01",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -36,7 +36,7 @@
           },
           {
             "key": "q-2",
-            "statement": "Pensamento Computacional · EF04CO03",
+            "statement": "Repetição dentro de repetição · EF04CO03",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -44,7 +44,7 @@
           },
           {
             "key": "q-3",
-            "statement": "Pensamento Computacional · EF05CO04",
+            "statement": "E, OU e NÃO · EF05CO03",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -52,7 +52,7 @@
           },
           {
             "key": "q-4",
-            "statement": "Mundo Digital · EF04CO05",
+            "statement": "Caminho pelas pontes · EF05CO02",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -60,7 +60,7 @@
           },
           {
             "key": "q-5",
-            "statement": "Mundo Digital · EF05CO05",
+            "statement": "Desenho em números · EF04CO05",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -68,7 +68,7 @@
           },
           {
             "key": "q-6",
-            "statement": "Mundo Digital · EF05CO06",
+            "statement": "Onde o arquivo ficou · EF05CO06",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -76,7 +76,7 @@
           },
           {
             "key": "q-7",
-            "statement": "Cultura Digital · EF04CO07",
+            "statement": "Só o dado necessário · EF04CO07",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -84,7 +84,7 @@
           },
           {
             "key": "q-8",
-            "statement": "Cultura Digital · EF04CO08",
+            "statement": "Informação confiável · EF05CO08",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -92,7 +92,7 @@
           },
           {
             "key": "q-9",
-            "statement": "Cultura Digital · EF05CO09",
+            "statement": "Usar a imagem de outra pessoa · EF05CO09",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -113,17 +113,17 @@
           },
           {
             "framework": "BNCC",
-            "code": "EF05CO04",
+            "code": "EF05CO03",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF05CO02",
             "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf"
           },
           {
             "framework": "BNCC",
             "code": "EF04CO05",
-            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf"
-          },
-          {
-            "framework": "BNCC",
-            "code": "EF05CO05",
             "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf"
           },
           {
@@ -138,12 +138,77 @@
           },
           {
             "framework": "BNCC",
-            "code": "EF04CO08",
+            "code": "EF05CO08",
             "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf"
           },
           {
             "framework": "BNCC",
             "code": "EF05CO09",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF04CO02",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF15CO02",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF05CO04",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF15CO03",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF05CO01",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF15CO01",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF04CO04",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF15CO05",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF05CO05",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF15CO06",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF04CO08",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF15CO08",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF15CO09",
             "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf"
           }
         ],
@@ -183,26 +248,262 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O mapa da feira é uma grade. As colunas vão de A a D. As linhas vão de 1 a 4, e a linha 1 fica no alto. A banca de frutas está em B3. Ela vai andar uma casa para a direita e uma para baixo. Onde ela fica?",
+                    "prompt": "No mapa da feira, a letra diz a coluna e o número diz a linha. A linha 1 fica no alto. A banca de frutas está em B3 e vai andar uma casa para a direita e uma para baixo. O que muda na ficha dela?",
                     "hints": [],
+                    "figure": {
+                      "title": "O mapa e a ficha da banca",
+                      "description": "O mapa tem as colunas A, B, C e D e as linhas 1, 2, 3 e 4, com a linha 1 no alto. A banca de frutas está em B3. A ficha diz: nome, Frutas; lugar, B3; aberta, sim.",
+                      "kind": "illustration",
+                      "width": 520,
+                      "height": 300,
+                      "elements": [
+                        {
+                          "shape": "text",
+                          "origin": [69, 36],
+                          "text": "A",
+                          "size": 24,
+                          "color": "blue"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [124, 36],
+                          "text": "B",
+                          "size": 24,
+                          "color": "blue"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [179, 36],
+                          "text": "C",
+                          "size": 24,
+                          "color": "blue"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [234, 36],
+                          "text": "D",
+                          "size": 24,
+                          "color": "blue"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [18, 83],
+                          "text": "1",
+                          "size": 24,
+                          "color": "blue"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [18, 138],
+                          "text": "2",
+                          "size": 24,
+                          "color": "blue"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [18, 193],
+                          "text": "3",
+                          "size": 24,
+                          "color": "blue"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [18, 248],
+                          "text": "4",
+                          "size": 24,
+                          "color": "blue"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [48, 48],
+                          "width": 55,
+                          "height": 55,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [103, 48],
+                          "width": 55,
+                          "height": 55,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [158, 48],
+                          "width": 55,
+                          "height": 55,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [213, 48],
+                          "width": 55,
+                          "height": 55,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [48, 103],
+                          "width": 55,
+                          "height": 55,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [103, 103],
+                          "width": 55,
+                          "height": 55,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [158, 103],
+                          "width": 55,
+                          "height": 55,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [213, 103],
+                          "width": 55,
+                          "height": 55,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [48, 158],
+                          "width": 55,
+                          "height": 55,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [103, 158],
+                          "width": 55,
+                          "height": 55,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [158, 158],
+                          "width": 55,
+                          "height": 55,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [213, 158],
+                          "width": 55,
+                          "height": 55,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [48, 213],
+                          "width": 55,
+                          "height": 55,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [103, 213],
+                          "width": 55,
+                          "height": 55,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [158, 213],
+                          "width": 55,
+                          "height": 55,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [213, 213],
+                          "width": 55,
+                          "height": 55,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [130, 185],
+                          "radius": 18,
+                          "color": "red",
+                          "outline": false
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [300, 70],
+                          "width": 205,
+                          "height": 160,
+                          "color": "violet",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [314, 104],
+                          "text": "Ficha da banca",
+                          "size": 22,
+                          "color": "violet"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [314, 142],
+                          "text": "nome: Frutas",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [314, 176],
+                          "text": "lugar: B3",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [314, 210],
+                          "text": "aberta: sim",
+                          "size": 22,
+                          "color": "ink"
+                        }
+                      ]
+                    },
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "C4"
+                          "label": "O lugar passa a ser C4"
                         },
                         {
                           "id": "opcao-2",
-                          "label": "C2"
+                          "label": "O lugar passa a ser C2"
                         },
                         {
                           "id": "opcao-3",
-                          "label": "A4"
+                          "label": "O lugar passa a ser B4"
                         },
                         {
                           "id": "opcao-4",
-                          "label": "B4"
+                          "label": "O nome passa a ser C4"
                         },
                         {
                           "id": "blank",
@@ -213,12 +514,12 @@
                     "solution": {
                       "answerId": "opcao-1",
                       "feedbackByChoiceId": {
-                        "opcao-2": "Para a direita, a letra muda de B para C. Para baixo, o número muda de 3 para 4.",
-                        "opcao-3": "Para a direita, a letra muda de B para C. Para baixo, o número muda de 3 para 4.",
-                        "opcao-4": "Para a direita, a letra muda de B para C. Para baixo, o número muda de 3 para 4.",
+                        "opcao-2": "A letra está certa. Mas a linha 1 fica no alto: para baixo, o 3 vira 4.",
+                        "opcao-3": "Faltou andar para a direita: a coluna B vira C.",
+                        "opcao-4": "A banca continua com o nome Frutas. O que mudou foi o lugar.",
                         "blank": "Ficou em branco."
                       },
-                      "explanation": "Para a direita, a letra muda de B para C. Para baixo, o número muda de 3 para 4."
+                      "explanation": "Para a direita, a letra muda de B para C. Para baixo, o número muda de 3 para 4. Só o campo “lugar” muda."
                     }
                   }
                 },
@@ -240,26 +541,95 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um robô faz 2 voltas. Em cada volta, repete 3 vezes o comando PULAR. Quantos pulos faz?",
+                    "prompt": "O robô repete 4 vezes a mesma volta. Em cada volta, ele pula 3 vezes e depois toca o sino 1 vez. Quantos pulos e quantos toques do sino ele faz ao todo?",
                     "hints": [],
+                    "figure": {
+                      "title": "O programa do robô",
+                      "description": "Repetir 4 vezes. Dentro: repetir 3 vezes o pulo e, depois dos pulos, tocar o sino 1 vez.",
+                      "kind": "illustration",
+                      "width": 520,
+                      "height": 300,
+                      "elements": [
+                        {
+                          "shape": "rect",
+                          "origin": [30, 50],
+                          "width": 460,
+                          "height": 42,
+                          "color": "violet",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [46, 78],
+                          "text": "Repetir 4 vezes",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [66, 100],
+                          "width": 424,
+                          "height": 42,
+                          "color": "blue",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [82, 128],
+                          "text": "Repetir 3 vezes",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [102, 150],
+                          "width": 388,
+                          "height": 42,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [118, 178],
+                          "text": "pular",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [66, 200],
+                          "width": 424,
+                          "height": 42,
+                          "color": "amber",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [82, 228],
+                          "text": "tocar o sino",
+                          "size": 22,
+                          "color": "ink"
+                        }
+                      ]
+                    },
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "2"
+                          "label": "12 pulos e 1 toque"
                         },
                         {
                           "id": "opcao-2",
-                          "label": "3"
+                          "label": "3 pulos e 4 toques"
                         },
                         {
                           "id": "opcao-3",
-                          "label": "5"
+                          "label": "7 pulos e 4 toques"
                         },
                         {
                           "id": "opcao-4",
-                          "label": "6"
+                          "label": "12 pulos e 4 toques"
                         },
                         {
                           "id": "blank",
@@ -270,12 +640,12 @@
                     "solution": {
                       "answerId": "opcao-4",
                       "feedbackByChoiceId": {
-                        "opcao-1": "Os três pulos do bloco interno acontecem em cada uma das duas voltas.",
-                        "opcao-2": "Os três pulos do bloco interno acontecem em cada uma das duas voltas.",
-                        "opcao-3": "Os três pulos do bloco interno acontecem em cada uma das duas voltas.",
+                        "opcao-1": "O sino está dentro da volta: ele toca 1 vez em cada uma das 4 voltas.",
+                        "opcao-2": "Os 3 pulos são de uma volta só. O robô faz 4 voltas.",
+                        "opcao-3": "Aqui o 4 e o 3 foram somados. São 3 pulos em cada uma das 4 voltas.",
                         "blank": "Ficou em branco."
                       },
-                      "explanation": "Os três pulos do bloco interno acontecem em cada uma das duas voltas."
+                      "explanation": "Em cada volta há 3 pulos e 1 toque. Em 4 voltas: 4 vezes 3 são 12 pulos, e 4 vezes 1 são 4 toques."
                     }
                   }
                 },
@@ -297,26 +667,26 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um boneco recolhe maçãs enquanto tem espaço na cesta. A cesta cabe 4 maçãs e começa com 3. O que acontece?",
+                    "prompt": "A porta da oficina tem esta regra: se a pessoa tem ingresso OU pulseira, E a ficha NÃO está vencida, a porta abre. Senão, fica fechada. Para quem a porta abre?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Recolhe quatro maçãs novas"
+                          "label": "Ingresso e pulseira, com a ficha vencida"
                         },
                         {
                           "id": "opcao-2",
-                          "label": "Recolhe uma maçã e para"
+                          "label": "Só pulseira, com a ficha em dia"
                         },
                         {
                           "id": "opcao-3",
-                          "label": "Para antes de recolher"
+                          "label": "Só ingresso, com a ficha vencida"
                         },
                         {
                           "id": "opcao-4",
-                          "label": "Recolhe até acabarem todas as maçãs"
+                          "label": "Sem ingresso nem pulseira, com a ficha em dia"
                         },
                         {
                           "id": "blank",
@@ -327,17 +697,17 @@
                     "solution": {
                       "answerId": "opcao-2",
                       "feedbackByChoiceId": {
-                        "opcao-1": "Depois de uma coleta, a cesta fica cheia e a condição fica falsa.",
-                        "opcao-3": "Depois de uma coleta, a cesta fica cheia e a condição fica falsa.",
-                        "opcao-4": "Depois de uma coleta, a cesta fica cheia e a condição fica falsa.",
+                        "opcao-1": "O E pede as duas partes. A ficha está vencida, então a porta fica fechada.",
+                        "opcao-3": "O ingresso vale, mas a ficha está vencida. Falta a segunda parte da regra.",
+                        "opcao-4": "A ficha está em dia, mas falta ter pelo menos um dos dois: ingresso ou pulseira.",
                         "blank": "Ficou em branco."
                       },
-                      "explanation": "Depois de uma coleta, a cesta fica cheia e a condição fica falsa."
+                      "explanation": "Com o OU, basta um dos dois: a pulseira já serve. Com o E, a ficha também precisa estar em dia."
                     }
                   }
                 },
                 "learning": {
-                  "skillKey": "EF05CO04",
+                  "skillKey": "EF05CO03",
                   "problemFamilyKey": "simulado-construtor:computacao:q-3",
                   "purpose": "assessment",
                   "domain": "common",
@@ -354,26 +724,134 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Em uma malha de 4 pixels, 1 significa pintado e 0 significa branco. Como guardar branco, pintado, pintado, branco?",
+                    "prompt": "As pontes ligam A e B, B e D, A e C, C e D. O carro da feira seguia a lista de paradas A, B, D. A ponte entre B e D fechou. Qual lista ainda leva de A até D?",
                     "hints": [],
+                    "figure": {
+                      "title": "As pontes",
+                      "description": "Os lugares são A, B, C e D. Há pontes entre A e B, B e D, A e C, C e D. A ponte entre B e D está fechada.",
+                      "kind": "illustration",
+                      "width": 520,
+                      "height": 300,
+                      "elements": [
+                        {
+                          "shape": "line",
+                          "points": [[70, 150], [260, 60]],
+                          "color": "ink",
+                          "dashed": false
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[260, 60], [450, 150]],
+                          "color": "ink",
+                          "dashed": false
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[70, 150], [260, 240]],
+                          "color": "ink",
+                          "dashed": false
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[260, 240], [450, 150]],
+                          "color": "ink",
+                          "dashed": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [70, 150],
+                          "radius": 28,
+                          "color": "blue",
+                          "outline": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [62, 160],
+                          "text": "A",
+                          "size": 28,
+                          "color": "paper"
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [260, 60],
+                          "radius": 28,
+                          "color": "blue",
+                          "outline": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [252, 70],
+                          "text": "B",
+                          "size": 28,
+                          "color": "paper"
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [260, 240],
+                          "radius": 28,
+                          "color": "blue",
+                          "outline": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [252, 250],
+                          "text": "C",
+                          "size": 28,
+                          "color": "paper"
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [450, 150],
+                          "radius": 28,
+                          "color": "blue",
+                          "outline": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [442, 160],
+                          "text": "D",
+                          "size": 28,
+                          "color": "paper"
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[338, 88], [372, 122]],
+                          "color": "red",
+                          "dashed": false
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[372, 88], [338, 122]],
+                          "color": "red",
+                          "dashed": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [384, 84],
+                          "text": "fechada",
+                          "size": 22,
+                          "color": "red"
+                        }
+                      ]
+                    },
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "0110"
+                          "label": "A, C, D"
                         },
                         {
                           "id": "opcao-2",
-                          "label": "1001"
+                          "label": "A, B, D"
                         },
                         {
                           "id": "opcao-3",
-                          "label": "1100"
+                          "label": "A, D"
                         },
                         {
                           "id": "opcao-4",
-                          "label": "0011"
+                          "label": "A, B, C, D"
                         },
                         {
                           "id": "blank",
@@ -384,17 +862,17 @@
                     "solution": {
                       "answerId": "opcao-1",
                       "feedbackByChoiceId": {
-                        "opcao-2": "O código deve respeitar a ordem dos quatro pixels e o significado da legenda.",
-                        "opcao-3": "O código deve respeitar a ordem dos quatro pixels e o significado da legenda.",
-                        "opcao-4": "O código deve respeitar a ordem dos quatro pixels e o significado da legenda.",
+                        "opcao-2": "Essa é a lista de antes. Ela usa a ponte entre B e D, que fechou.",
+                        "opcao-3": "Não há ponte direta entre A e D.",
+                        "opcao-4": "Não há ponte entre B e C.",
                         "blank": "Ficou em branco."
                       },
-                      "explanation": "O código deve respeitar a ordem dos quatro pixels e o significado da legenda."
+                      "explanation": "Siga a lista parada por parada: entre uma e outra precisa haver uma ponte aberta. De A para C e de C para D, há."
                     }
                   }
                 },
                 "learning": {
-                  "skillKey": "EF04CO05",
+                  "skillKey": "EF05CO02",
                   "problemFamilyKey": "simulado-construtor:computacao:q-4",
                   "purpose": "assessment",
                   "domain": "common",
@@ -411,26 +889,198 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Ao digitar o nome de um arquivo, qual parte recebe os toques como entrada?",
+                    "prompt": "Debinha enviou os sinais 010 111 010 para uma tela de 3 linhas com 3 quadrados. O combinado é: 1 pinta e 0 deixa branco, linha por linha, de cima para baixo. Que desenho aparece?",
                     "hints": [],
+                    "figure": {
+                      "title": "A tela de 9 quadrados",
+                      "description": "Uma tela vazia com 3 linhas de 3 quadrados, numerados de 1 a 9 da esquerda para a direita, de cima para baixo. Ao lado: 1 pinta e 0 deixa branco. Os sinais são 010, 111, 010.",
+                      "kind": "illustration",
+                      "width": 520,
+                      "height": 300,
+                      "elements": [
+                        {
+                          "shape": "rect",
+                          "origin": [40, 38],
+                          "width": 75,
+                          "height": 75,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [71, 83],
+                          "text": "1",
+                          "size": 22,
+                          "color": "teal"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [115, 38],
+                          "width": 75,
+                          "height": 75,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [146, 83],
+                          "text": "2",
+                          "size": 22,
+                          "color": "teal"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [190, 38],
+                          "width": 75,
+                          "height": 75,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [221, 83],
+                          "text": "3",
+                          "size": 22,
+                          "color": "teal"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [40, 113],
+                          "width": 75,
+                          "height": 75,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [71, 158],
+                          "text": "4",
+                          "size": 22,
+                          "color": "teal"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [115, 113],
+                          "width": 75,
+                          "height": 75,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [146, 158],
+                          "text": "5",
+                          "size": 22,
+                          "color": "teal"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [190, 113],
+                          "width": 75,
+                          "height": 75,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [221, 158],
+                          "text": "6",
+                          "size": 22,
+                          "color": "teal"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [40, 188],
+                          "width": 75,
+                          "height": 75,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [71, 233],
+                          "text": "7",
+                          "size": 22,
+                          "color": "teal"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [115, 188],
+                          "width": 75,
+                          "height": 75,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [146, 233],
+                          "text": "8",
+                          "size": 22,
+                          "color": "teal"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [190, 188],
+                          "width": 75,
+                          "height": 75,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [221, 233],
+                          "text": "9",
+                          "size": 22,
+                          "color": "teal"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [300, 80],
+                          "text": "1 pinta",
+                          "size": 24,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [300, 114],
+                          "text": "0 deixa branco",
+                          "size": 24,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [300, 176],
+                          "text": "Sinais:",
+                          "size": 24,
+                          "color": "blue"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [300, 212],
+                          "text": "010 111 010",
+                          "size": 28,
+                          "color": "blue"
+                        }
+                      ]
+                    },
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "O monitor"
+                          "label": "Uma letra X"
                         },
                         {
                           "id": "opcao-2",
-                          "label": "A caixa de som"
+                          "label": "Um quadrado com o meio branco"
                         },
                         {
                           "id": "opcao-3",
-                          "label": "O teclado"
+                          "label": "Um sinal de mais (+)"
                         },
                         {
                           "id": "opcao-4",
-                          "label": "A pastinha desenhada na tela"
+                          "label": "Só uma linha no meio"
                         },
                         {
                           "id": "blank",
@@ -441,17 +1091,17 @@
                     "solution": {
                       "answerId": "opcao-3",
                       "feedbackByChoiceId": {
-                        "opcao-1": "O teclado envia o texto digitado ao computador.",
-                        "opcao-2": "O teclado envia o texto digitado ao computador.",
-                        "opcao-4": "O teclado envia o texto digitado ao computador.",
+                        "opcao-1": "No X, a primeira linha seria 101, com os cantos pintados. Ela é 010.",
+                        "opcao-2": "Nesse desenho, a primeira linha seria 111. Aqui só o do meio está pintado.",
+                        "opcao-4": "A linha do meio é 111, mas em cima e embaixo também há um 1.",
                         "blank": "Ficou em branco."
                       },
-                      "explanation": "O teclado envia o texto digitado ao computador."
+                      "explanation": "Pinte linha por linha: em cima, só o do meio; no meio, os três; embaixo, só o do meio. Forma um sinal de mais."
                     }
                   }
                 },
                 "learning": {
-                  "skillKey": "EF05CO05",
+                  "skillKey": "EF04CO05",
                   "problemFamilyKey": "simulado-construtor:computacao:q-5",
                   "purpose": "assessment",
                   "domain": "common",
@@ -468,26 +1118,26 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Lia salvou um desenho só no disco do computador da escola. Por que ele não aparece em outro computador?",
+                    "prompt": "Júlio salvou o cartaz só no disco do computador da feira. Depois, ligou outro computador e não achou o cartaz. Por quê?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Todo desenho vira automaticamente um site"
+                          "label": "O processador do primeiro apagou o arquivo"
                         },
                         {
                           "id": "opcao-2",
-                          "label": "A cópia foi guardada apenas no primeiro computador"
+                          "label": "O arquivo ficou guardado só no disco do primeiro"
                         },
                         {
                           "id": "opcao-3",
-                          "label": "O segundo computador apaga desenhos do primeiro"
+                          "label": "O segundo não tem o programa que abre o cartaz"
                         },
                         {
                           "id": "opcao-4",
-                          "label": "O disco guarda somente nomes"
+                          "label": "O arquivo foi sozinho para a internet"
                         },
                         {
                           "id": "blank",
@@ -498,12 +1148,12 @@
                     "solution": {
                       "answerId": "opcao-2",
                       "feedbackByChoiceId": {
-                        "opcao-1": "O armazenamento local fica no dispositivo em que a cópia foi salva.",
-                        "opcao-3": "O armazenamento local fica no dispositivo em que a cópia foi salva.",
-                        "opcao-4": "O armazenamento local fica no dispositivo em que a cópia foi salva.",
+                        "opcao-1": "O processador faz contas e segue os programas. Quem guarda é o disco, e o arquivo continua lá.",
+                        "opcao-3": "Sem o programa, o arquivo apareceria e não abriria. Aqui ele nem está no segundo computador.",
+                        "opcao-4": "Ele foi salvo só no disco. Para ficar na internet, Júlio precisa enviar uma cópia.",
                         "blank": "Ficou em branco."
                       },
-                      "explanation": "O armazenamento local fica no dispositivo em que a cópia foi salva."
+                      "explanation": "O disco guarda o arquivo dentro daquele computador. Para abrir em outro, é preciso enviar uma cópia pela internet."
                     }
                   }
                 },
@@ -525,26 +1175,26 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma pesquisa da turma precisa só do meio de transporte usado para chegar à escola. O que deve ser registrado?",
+                    "prompt": "A turma quer saber quais transportes os estudantes usam para chegar à escola. O que a pesquisa deve registrar?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Nome completo e endereço de todos"
+                          "label": "O transporte e o nome de cada um"
                         },
                         {
                           "id": "opcao-2",
-                          "label": "Foto de cada estudante em casa"
+                          "label": "O transporte e a rua onde cada um mora"
                         },
                         {
                           "id": "opcao-3",
-                          "label": "Senha do responsável"
+                          "label": "O transporte e uma foto de cada um"
                         },
                         {
                           "id": "opcao-4",
-                          "label": "O meio de transporte, sem nome nem endereço"
+                          "label": "Só o meio de transporte de cada um"
                         },
                         {
                           "id": "blank",
@@ -555,12 +1205,12 @@
                     "solution": {
                       "answerId": "opcao-4",
                       "feedbackByChoiceId": {
-                        "opcao-1": "Colete apenas os dados necessários à pergunta da pesquisa.",
-                        "opcao-2": "Colete apenas os dados necessários à pergunta da pesquisa.",
-                        "opcao-3": "Colete apenas os dados necessários à pergunta da pesquisa.",
+                        "opcao-1": "A pergunta é sobre os transportes. O nome não ajuda a responder e mostra quem é quem.",
+                        "opcao-2": "A rua conta onde a pessoa mora, e a pesquisa não perguntou isso.",
+                        "opcao-3": "A foto mostra quem respondeu. Para contar os transportes, ela não faz falta.",
                         "blank": "Ficou em branco."
                       },
-                      "explanation": "Colete apenas os dados necessários à pergunta da pesquisa."
+                      "explanation": "Guarde só o que responde à pergunta. Dado que não foi guardado não se perde nem se espalha."
                     }
                   }
                 },
@@ -582,26 +1232,26 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Duas páginas dão horários diferentes da biblioteca. O que vale conferir primeiro?",
+                    "prompt": "Uma mensagem sem autor diz que amanhã não tem feira. O site da feira, com a data de hoje, diz que tem. O que fazer?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "O horário e a data de atualização na página oficial da biblioteca"
+                          "label": "Confiar no site e não repassar a mensagem"
                         },
                         {
                           "id": "opcao-2",
-                          "label": "O horário publicado em uma notícia antiga sobre a biblioteca"
+                          "label": "Repassar a mensagem para avisar todo mundo"
                         },
                         {
                           "id": "opcao-3",
-                          "label": "Qual apareceu primeiro na busca"
+                          "label": "Confiar na mensagem, que chegou depois"
                         },
                         {
                           "id": "opcao-4",
-                          "label": "Qual página tem a letra maior"
+                          "label": "Contar quantas pessoas já compartilharam"
                         },
                         {
                           "id": "blank",
@@ -612,17 +1262,17 @@
                     "solution": {
                       "answerId": "opcao-1",
                       "feedbackByChoiceId": {
-                        "opcao-2": "A fonte responsável e atualizada pode confirmar o horário vigente.",
-                        "opcao-3": "A fonte responsável e atualizada pode confirmar o horário vigente.",
-                        "opcao-4": "A fonte responsável e atualizada pode confirmar o horário vigente.",
+                        "opcao-2": "Ninguém sabe quem escreveu. Se for boato, você ajuda a espalhar.",
+                        "opcao-3": "Chegar depois não prova nada. O site tem dono e tem a data de hoje.",
+                        "opcao-4": "Muita gente também compartilha boato. O número não diz se é verdade.",
                         "blank": "Ficou em branco."
                       },
-                      "explanation": "A fonte responsável e atualizada pode confirmar o horário vigente."
+                      "explanation": "Procure quem publicou e quando. O site é de quem organiza a feira e foi atualizado hoje."
                     }
                   }
                 },
                 "learning": {
-                  "skillKey": "EF04CO08",
+                  "skillKey": "EF05CO08",
                   "problemFamilyKey": "simulado-construtor:computacao:q-8",
                   "purpose": "assessment",
                   "domain": "common",
@@ -639,26 +1289,26 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Você quer publicar um cartaz com uma ilustração encontrada na internet. O que deve conferir?",
+                    "prompt": "Você quer publicar um cartaz com um desenho que achou na internet. O que precisa conferir antes?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Se a imagem tem boa resolução apenas"
+                          "label": "Se muitas pessoas já usaram o mesmo desenho"
                         },
                         {
                           "id": "opcao-2",
-                          "label": "Se muitas pessoas copiaram"
+                          "label": "Se dá para pôr o nome da turma no lugar do autor"
                         },
                         {
                           "id": "opcao-3",
-                          "label": "Se a licença permite usar e publicar e se exige crédito"
+                          "label": "Se a licença deixa usar e se pede o nome do autor"
                         },
                         {
                           "id": "opcao-4",
-                          "label": "Se dá para cortar a assinatura"
+                          "label": "Se a imagem fica boa no tamanho do cartaz"
                         },
                         {
                           "id": "blank",
@@ -669,12 +1319,12 @@
                     "solution": {
                       "answerId": "opcao-3",
                       "feedbackByChoiceId": {
-                        "opcao-1": "Encontrar uma imagem na internet não dá automaticamente licença para publicar.",
-                        "opcao-2": "Encontrar uma imagem na internet não dá automaticamente licença para publicar.",
-                        "opcao-4": "Encontrar uma imagem na internet não dá automaticamente licença para publicar.",
+                        "opcao-1": "Outras pessoas terem usado não dá licença a você.",
+                        "opcao-2": "O desenho continua sendo de quem fez. Trocar o nome esconde o autor.",
+                        "opcao-4": "Isso ajuda o cartaz a ficar bonito, mas não diz se você pode usar.",
                         "blank": "Ficou em branco."
                       },
-                      "explanation": "Encontrar uma imagem na internet não dá automaticamente licença para publicar."
+                      "explanation": "Achar uma imagem na internet não dá licença para publicar. A licença diz o que pode e se é preciso dar o crédito."
                     }
                   }
                 },
@@ -717,26 +1367,262 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O mapa da feira é uma grade. As colunas vão de A a D. As linhas vão de 1 a 4, e a linha 1 fica no alto. A banca de frutas está em B3. Ela vai andar uma casa para a direita e uma para baixo. Onde ela fica?",
+                    "prompt": "No mapa da feira, a letra diz a coluna e o número diz a linha. A linha 1 fica no alto. A banca de frutas está em B3 e vai andar uma casa para a direita e uma para baixo. O que muda na ficha dela?",
                     "hints": [],
+                    "figure": {
+                      "title": "O mapa e a ficha da banca",
+                      "description": "O mapa tem as colunas A, B, C e D e as linhas 1, 2, 3 e 4, com a linha 1 no alto. A banca de frutas está em B3. A ficha diz: nome, Frutas; lugar, B3; aberta, sim.",
+                      "kind": "illustration",
+                      "width": 520,
+                      "height": 300,
+                      "elements": [
+                        {
+                          "shape": "text",
+                          "origin": [69, 36],
+                          "text": "A",
+                          "size": 24,
+                          "color": "blue"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [124, 36],
+                          "text": "B",
+                          "size": 24,
+                          "color": "blue"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [179, 36],
+                          "text": "C",
+                          "size": 24,
+                          "color": "blue"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [234, 36],
+                          "text": "D",
+                          "size": 24,
+                          "color": "blue"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [18, 83],
+                          "text": "1",
+                          "size": 24,
+                          "color": "blue"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [18, 138],
+                          "text": "2",
+                          "size": 24,
+                          "color": "blue"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [18, 193],
+                          "text": "3",
+                          "size": 24,
+                          "color": "blue"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [18, 248],
+                          "text": "4",
+                          "size": 24,
+                          "color": "blue"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [48, 48],
+                          "width": 55,
+                          "height": 55,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [103, 48],
+                          "width": 55,
+                          "height": 55,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [158, 48],
+                          "width": 55,
+                          "height": 55,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [213, 48],
+                          "width": 55,
+                          "height": 55,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [48, 103],
+                          "width": 55,
+                          "height": 55,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [103, 103],
+                          "width": 55,
+                          "height": 55,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [158, 103],
+                          "width": 55,
+                          "height": 55,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [213, 103],
+                          "width": 55,
+                          "height": 55,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [48, 158],
+                          "width": 55,
+                          "height": 55,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [103, 158],
+                          "width": 55,
+                          "height": 55,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [158, 158],
+                          "width": 55,
+                          "height": 55,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [213, 158],
+                          "width": 55,
+                          "height": 55,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [48, 213],
+                          "width": 55,
+                          "height": 55,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [103, 213],
+                          "width": 55,
+                          "height": 55,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [158, 213],
+                          "width": 55,
+                          "height": 55,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [213, 213],
+                          "width": 55,
+                          "height": 55,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [130, 185],
+                          "radius": 18,
+                          "color": "red",
+                          "outline": false
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [300, 70],
+                          "width": 205,
+                          "height": 160,
+                          "color": "violet",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [314, 104],
+                          "text": "Ficha da banca",
+                          "size": 22,
+                          "color": "violet"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [314, 142],
+                          "text": "nome: Frutas",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [314, 176],
+                          "text": "lugar: B3",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [314, 210],
+                          "text": "aberta: sim",
+                          "size": 22,
+                          "color": "ink"
+                        }
+                      ]
+                    },
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "C4"
+                          "label": "O lugar passa a ser C4"
                         },
                         {
                           "id": "opcao-2",
-                          "label": "C2"
+                          "label": "O lugar passa a ser C2"
                         },
                         {
                           "id": "opcao-3",
-                          "label": "A4"
+                          "label": "O lugar passa a ser B4"
                         },
                         {
                           "id": "opcao-4",
-                          "label": "B4"
+                          "label": "O nome passa a ser C4"
                         },
                         {
                           "id": "blank",
@@ -747,12 +1633,12 @@
                     "solution": {
                       "answerId": "opcao-1",
                       "feedbackByChoiceId": {
-                        "opcao-2": "Para a direita, a letra muda de B para C. Para baixo, o número muda de 3 para 4.",
-                        "opcao-3": "Para a direita, a letra muda de B para C. Para baixo, o número muda de 3 para 4.",
-                        "opcao-4": "Para a direita, a letra muda de B para C. Para baixo, o número muda de 3 para 4.",
+                        "opcao-2": "A letra está certa. Mas a linha 1 fica no alto: para baixo, o 3 vira 4.",
+                        "opcao-3": "Faltou andar para a direita: a coluna B vira C.",
+                        "opcao-4": "A banca continua com o nome Frutas. O que mudou foi o lugar.",
                         "blank": "Ficou em branco."
                       },
-                      "explanation": "Para a direita, a letra muda de B para C. Para baixo, o número muda de 3 para 4."
+                      "explanation": "Para a direita, a letra muda de B para C. Para baixo, o número muda de 3 para 4. Só o campo “lugar” muda."
                     }
                   }
                 },
@@ -774,26 +1660,95 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um robô faz 2 voltas. Em cada volta, repete 3 vezes o comando PULAR. Quantos pulos faz?",
+                    "prompt": "O robô repete 4 vezes a mesma volta. Em cada volta, ele pula 3 vezes e depois toca o sino 1 vez. Quantos pulos e quantos toques do sino ele faz ao todo?",
                     "hints": [],
+                    "figure": {
+                      "title": "O programa do robô",
+                      "description": "Repetir 4 vezes. Dentro: repetir 3 vezes o pulo e, depois dos pulos, tocar o sino 1 vez.",
+                      "kind": "illustration",
+                      "width": 520,
+                      "height": 300,
+                      "elements": [
+                        {
+                          "shape": "rect",
+                          "origin": [30, 50],
+                          "width": 460,
+                          "height": 42,
+                          "color": "violet",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [46, 78],
+                          "text": "Repetir 4 vezes",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [66, 100],
+                          "width": 424,
+                          "height": 42,
+                          "color": "blue",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [82, 128],
+                          "text": "Repetir 3 vezes",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [102, 150],
+                          "width": 388,
+                          "height": 42,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [118, 178],
+                          "text": "pular",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [66, 200],
+                          "width": 424,
+                          "height": 42,
+                          "color": "amber",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [82, 228],
+                          "text": "tocar o sino",
+                          "size": 22,
+                          "color": "ink"
+                        }
+                      ]
+                    },
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "2"
+                          "label": "12 pulos e 1 toque"
                         },
                         {
                           "id": "opcao-2",
-                          "label": "3"
+                          "label": "3 pulos e 4 toques"
                         },
                         {
                           "id": "opcao-3",
-                          "label": "5"
+                          "label": "7 pulos e 4 toques"
                         },
                         {
                           "id": "opcao-4",
-                          "label": "6"
+                          "label": "12 pulos e 4 toques"
                         },
                         {
                           "id": "blank",
@@ -804,12 +1759,12 @@
                     "solution": {
                       "answerId": "opcao-4",
                       "feedbackByChoiceId": {
-                        "opcao-1": "Os três pulos do bloco interno acontecem em cada uma das duas voltas.",
-                        "opcao-2": "Os três pulos do bloco interno acontecem em cada uma das duas voltas.",
-                        "opcao-3": "Os três pulos do bloco interno acontecem em cada uma das duas voltas.",
+                        "opcao-1": "O sino está dentro da volta: ele toca 1 vez em cada uma das 4 voltas.",
+                        "opcao-2": "Os 3 pulos são de uma volta só. O robô faz 4 voltas.",
+                        "opcao-3": "Aqui o 4 e o 3 foram somados. São 3 pulos em cada uma das 4 voltas.",
                         "blank": "Ficou em branco."
                       },
-                      "explanation": "Os três pulos do bloco interno acontecem em cada uma das duas voltas."
+                      "explanation": "Em cada volta há 3 pulos e 1 toque. Em 4 voltas: 4 vezes 3 são 12 pulos, e 4 vezes 1 são 4 toques."
                     }
                   }
                 },
@@ -831,26 +1786,26 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um boneco recolhe maçãs enquanto tem espaço na cesta. A cesta cabe 4 maçãs e começa com 3. O que acontece?",
+                    "prompt": "A porta da oficina tem esta regra: se a pessoa tem ingresso OU pulseira, E a ficha NÃO está vencida, a porta abre. Senão, fica fechada. Para quem a porta abre?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Recolhe quatro maçãs novas"
+                          "label": "Ingresso e pulseira, com a ficha vencida"
                         },
                         {
                           "id": "opcao-2",
-                          "label": "Recolhe uma maçã e para"
+                          "label": "Só pulseira, com a ficha em dia"
                         },
                         {
                           "id": "opcao-3",
-                          "label": "Para antes de recolher"
+                          "label": "Só ingresso, com a ficha vencida"
                         },
                         {
                           "id": "opcao-4",
-                          "label": "Recolhe até acabarem todas as maçãs"
+                          "label": "Sem ingresso nem pulseira, com a ficha em dia"
                         },
                         {
                           "id": "blank",
@@ -861,17 +1816,17 @@
                     "solution": {
                       "answerId": "opcao-2",
                       "feedbackByChoiceId": {
-                        "opcao-1": "Depois de uma coleta, a cesta fica cheia e a condição fica falsa.",
-                        "opcao-3": "Depois de uma coleta, a cesta fica cheia e a condição fica falsa.",
-                        "opcao-4": "Depois de uma coleta, a cesta fica cheia e a condição fica falsa.",
+                        "opcao-1": "O E pede as duas partes. A ficha está vencida, então a porta fica fechada.",
+                        "opcao-3": "O ingresso vale, mas a ficha está vencida. Falta a segunda parte da regra.",
+                        "opcao-4": "A ficha está em dia, mas falta ter pelo menos um dos dois: ingresso ou pulseira.",
                         "blank": "Ficou em branco."
                       },
-                      "explanation": "Depois de uma coleta, a cesta fica cheia e a condição fica falsa."
+                      "explanation": "Com o OU, basta um dos dois: a pulseira já serve. Com o E, a ficha também precisa estar em dia."
                     }
                   }
                 },
                 "learning": {
-                  "skillKey": "EF05CO04",
+                  "skillKey": "EF05CO03",
                   "problemFamilyKey": "simulado-construtor:computacao:q-3",
                   "purpose": "assessment",
                   "domain": "common",
@@ -888,26 +1843,134 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Em uma malha de 4 pixels, 1 significa pintado e 0 significa branco. Como guardar branco, pintado, pintado, branco?",
+                    "prompt": "As pontes ligam A e B, B e D, A e C, C e D. O carro da feira seguia a lista de paradas A, B, D. A ponte entre B e D fechou. Qual lista ainda leva de A até D?",
                     "hints": [],
+                    "figure": {
+                      "title": "As pontes",
+                      "description": "Os lugares são A, B, C e D. Há pontes entre A e B, B e D, A e C, C e D. A ponte entre B e D está fechada.",
+                      "kind": "illustration",
+                      "width": 520,
+                      "height": 300,
+                      "elements": [
+                        {
+                          "shape": "line",
+                          "points": [[70, 150], [260, 60]],
+                          "color": "ink",
+                          "dashed": false
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[260, 60], [450, 150]],
+                          "color": "ink",
+                          "dashed": false
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[70, 150], [260, 240]],
+                          "color": "ink",
+                          "dashed": false
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[260, 240], [450, 150]],
+                          "color": "ink",
+                          "dashed": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [70, 150],
+                          "radius": 28,
+                          "color": "blue",
+                          "outline": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [62, 160],
+                          "text": "A",
+                          "size": 28,
+                          "color": "paper"
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [260, 60],
+                          "radius": 28,
+                          "color": "blue",
+                          "outline": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [252, 70],
+                          "text": "B",
+                          "size": 28,
+                          "color": "paper"
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [260, 240],
+                          "radius": 28,
+                          "color": "blue",
+                          "outline": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [252, 250],
+                          "text": "C",
+                          "size": 28,
+                          "color": "paper"
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [450, 150],
+                          "radius": 28,
+                          "color": "blue",
+                          "outline": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [442, 160],
+                          "text": "D",
+                          "size": 28,
+                          "color": "paper"
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[338, 88], [372, 122]],
+                          "color": "red",
+                          "dashed": false
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[372, 88], [338, 122]],
+                          "color": "red",
+                          "dashed": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [384, 84],
+                          "text": "fechada",
+                          "size": 22,
+                          "color": "red"
+                        }
+                      ]
+                    },
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "0110"
+                          "label": "A, C, D"
                         },
                         {
                           "id": "opcao-2",
-                          "label": "1001"
+                          "label": "A, B, D"
                         },
                         {
                           "id": "opcao-3",
-                          "label": "1100"
+                          "label": "A, D"
                         },
                         {
                           "id": "opcao-4",
-                          "label": "0011"
+                          "label": "A, B, C, D"
                         },
                         {
                           "id": "blank",
@@ -918,17 +1981,17 @@
                     "solution": {
                       "answerId": "opcao-1",
                       "feedbackByChoiceId": {
-                        "opcao-2": "O código deve respeitar a ordem dos quatro pixels e o significado da legenda.",
-                        "opcao-3": "O código deve respeitar a ordem dos quatro pixels e o significado da legenda.",
-                        "opcao-4": "O código deve respeitar a ordem dos quatro pixels e o significado da legenda.",
+                        "opcao-2": "Essa é a lista de antes. Ela usa a ponte entre B e D, que fechou.",
+                        "opcao-3": "Não há ponte direta entre A e D.",
+                        "opcao-4": "Não há ponte entre B e C.",
                         "blank": "Ficou em branco."
                       },
-                      "explanation": "O código deve respeitar a ordem dos quatro pixels e o significado da legenda."
+                      "explanation": "Siga a lista parada por parada: entre uma e outra precisa haver uma ponte aberta. De A para C e de C para D, há."
                     }
                   }
                 },
                 "learning": {
-                  "skillKey": "EF04CO05",
+                  "skillKey": "EF05CO02",
                   "problemFamilyKey": "simulado-construtor:computacao:q-4",
                   "purpose": "assessment",
                   "domain": "common",
@@ -945,26 +2008,198 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Ao digitar o nome de um arquivo, qual parte recebe os toques como entrada?",
+                    "prompt": "Debinha enviou os sinais 010 111 010 para uma tela de 3 linhas com 3 quadrados. O combinado é: 1 pinta e 0 deixa branco, linha por linha, de cima para baixo. Que desenho aparece?",
                     "hints": [],
+                    "figure": {
+                      "title": "A tela de 9 quadrados",
+                      "description": "Uma tela vazia com 3 linhas de 3 quadrados, numerados de 1 a 9 da esquerda para a direita, de cima para baixo. Ao lado: 1 pinta e 0 deixa branco. Os sinais são 010, 111, 010.",
+                      "kind": "illustration",
+                      "width": 520,
+                      "height": 300,
+                      "elements": [
+                        {
+                          "shape": "rect",
+                          "origin": [40, 38],
+                          "width": 75,
+                          "height": 75,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [71, 83],
+                          "text": "1",
+                          "size": 22,
+                          "color": "teal"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [115, 38],
+                          "width": 75,
+                          "height": 75,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [146, 83],
+                          "text": "2",
+                          "size": 22,
+                          "color": "teal"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [190, 38],
+                          "width": 75,
+                          "height": 75,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [221, 83],
+                          "text": "3",
+                          "size": 22,
+                          "color": "teal"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [40, 113],
+                          "width": 75,
+                          "height": 75,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [71, 158],
+                          "text": "4",
+                          "size": 22,
+                          "color": "teal"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [115, 113],
+                          "width": 75,
+                          "height": 75,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [146, 158],
+                          "text": "5",
+                          "size": 22,
+                          "color": "teal"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [190, 113],
+                          "width": 75,
+                          "height": 75,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [221, 158],
+                          "text": "6",
+                          "size": 22,
+                          "color": "teal"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [40, 188],
+                          "width": 75,
+                          "height": 75,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [71, 233],
+                          "text": "7",
+                          "size": 22,
+                          "color": "teal"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [115, 188],
+                          "width": 75,
+                          "height": 75,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [146, 233],
+                          "text": "8",
+                          "size": 22,
+                          "color": "teal"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [190, 188],
+                          "width": 75,
+                          "height": 75,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [221, 233],
+                          "text": "9",
+                          "size": 22,
+                          "color": "teal"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [300, 80],
+                          "text": "1 pinta",
+                          "size": 24,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [300, 114],
+                          "text": "0 deixa branco",
+                          "size": 24,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [300, 176],
+                          "text": "Sinais:",
+                          "size": 24,
+                          "color": "blue"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [300, 212],
+                          "text": "010 111 010",
+                          "size": 28,
+                          "color": "blue"
+                        }
+                      ]
+                    },
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "O monitor"
+                          "label": "Uma letra X"
                         },
                         {
                           "id": "opcao-2",
-                          "label": "A caixa de som"
+                          "label": "Um quadrado com o meio branco"
                         },
                         {
                           "id": "opcao-3",
-                          "label": "O teclado"
+                          "label": "Um sinal de mais (+)"
                         },
                         {
                           "id": "opcao-4",
-                          "label": "A pastinha desenhada na tela"
+                          "label": "Só uma linha no meio"
                         },
                         {
                           "id": "blank",
@@ -975,17 +2210,17 @@
                     "solution": {
                       "answerId": "opcao-3",
                       "feedbackByChoiceId": {
-                        "opcao-1": "O teclado envia o texto digitado ao computador.",
-                        "opcao-2": "O teclado envia o texto digitado ao computador.",
-                        "opcao-4": "O teclado envia o texto digitado ao computador.",
+                        "opcao-1": "No X, a primeira linha seria 101, com os cantos pintados. Ela é 010.",
+                        "opcao-2": "Nesse desenho, a primeira linha seria 111. Aqui só o do meio está pintado.",
+                        "opcao-4": "A linha do meio é 111, mas em cima e embaixo também há um 1.",
                         "blank": "Ficou em branco."
                       },
-                      "explanation": "O teclado envia o texto digitado ao computador."
+                      "explanation": "Pinte linha por linha: em cima, só o do meio; no meio, os três; embaixo, só o do meio. Forma um sinal de mais."
                     }
                   }
                 },
                 "learning": {
-                  "skillKey": "EF05CO05",
+                  "skillKey": "EF04CO05",
                   "problemFamilyKey": "simulado-construtor:computacao:q-5",
                   "purpose": "assessment",
                   "domain": "common",
@@ -1002,26 +2237,26 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Lia salvou um desenho só no disco do computador da escola. Por que ele não aparece em outro computador?",
+                    "prompt": "Júlio salvou o cartaz só no disco do computador da feira. Depois, ligou outro computador e não achou o cartaz. Por quê?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Todo desenho vira automaticamente um site"
+                          "label": "O processador do primeiro apagou o arquivo"
                         },
                         {
                           "id": "opcao-2",
-                          "label": "A cópia foi guardada apenas no primeiro computador"
+                          "label": "O arquivo ficou guardado só no disco do primeiro"
                         },
                         {
                           "id": "opcao-3",
-                          "label": "O segundo computador apaga desenhos do primeiro"
+                          "label": "O segundo não tem o programa que abre o cartaz"
                         },
                         {
                           "id": "opcao-4",
-                          "label": "O disco guarda somente nomes"
+                          "label": "O arquivo foi sozinho para a internet"
                         },
                         {
                           "id": "blank",
@@ -1032,12 +2267,12 @@
                     "solution": {
                       "answerId": "opcao-2",
                       "feedbackByChoiceId": {
-                        "opcao-1": "O armazenamento local fica no dispositivo em que a cópia foi salva.",
-                        "opcao-3": "O armazenamento local fica no dispositivo em que a cópia foi salva.",
-                        "opcao-4": "O armazenamento local fica no dispositivo em que a cópia foi salva.",
+                        "opcao-1": "O processador faz contas e segue os programas. Quem guarda é o disco, e o arquivo continua lá.",
+                        "opcao-3": "Sem o programa, o arquivo apareceria e não abriria. Aqui ele nem está no segundo computador.",
+                        "opcao-4": "Ele foi salvo só no disco. Para ficar na internet, Júlio precisa enviar uma cópia.",
                         "blank": "Ficou em branco."
                       },
-                      "explanation": "O armazenamento local fica no dispositivo em que a cópia foi salva."
+                      "explanation": "O disco guarda o arquivo dentro daquele computador. Para abrir em outro, é preciso enviar uma cópia pela internet."
                     }
                   }
                 },
@@ -1059,26 +2294,26 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma pesquisa da turma precisa só do meio de transporte usado para chegar à escola. O que deve ser registrado?",
+                    "prompt": "A turma quer saber quais transportes os estudantes usam para chegar à escola. O que a pesquisa deve registrar?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Nome completo e endereço de todos"
+                          "label": "O transporte e o nome de cada um"
                         },
                         {
                           "id": "opcao-2",
-                          "label": "Foto de cada estudante em casa"
+                          "label": "O transporte e a rua onde cada um mora"
                         },
                         {
                           "id": "opcao-3",
-                          "label": "Senha do responsável"
+                          "label": "O transporte e uma foto de cada um"
                         },
                         {
                           "id": "opcao-4",
-                          "label": "O meio de transporte, sem nome nem endereço"
+                          "label": "Só o meio de transporte de cada um"
                         },
                         {
                           "id": "blank",
@@ -1089,12 +2324,12 @@
                     "solution": {
                       "answerId": "opcao-4",
                       "feedbackByChoiceId": {
-                        "opcao-1": "Colete apenas os dados necessários à pergunta da pesquisa.",
-                        "opcao-2": "Colete apenas os dados necessários à pergunta da pesquisa.",
-                        "opcao-3": "Colete apenas os dados necessários à pergunta da pesquisa.",
+                        "opcao-1": "A pergunta é sobre os transportes. O nome não ajuda a responder e mostra quem é quem.",
+                        "opcao-2": "A rua conta onde a pessoa mora, e a pesquisa não perguntou isso.",
+                        "opcao-3": "A foto mostra quem respondeu. Para contar os transportes, ela não faz falta.",
                         "blank": "Ficou em branco."
                       },
-                      "explanation": "Colete apenas os dados necessários à pergunta da pesquisa."
+                      "explanation": "Guarde só o que responde à pergunta. Dado que não foi guardado não se perde nem se espalha."
                     }
                   }
                 },
@@ -1116,26 +2351,26 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Duas páginas dão horários diferentes da biblioteca. O que vale conferir primeiro?",
+                    "prompt": "Uma mensagem sem autor diz que amanhã não tem feira. O site da feira, com a data de hoje, diz que tem. O que fazer?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "O horário e a data de atualização na página oficial da biblioteca"
+                          "label": "Confiar no site e não repassar a mensagem"
                         },
                         {
                           "id": "opcao-2",
-                          "label": "O horário publicado em uma notícia antiga sobre a biblioteca"
+                          "label": "Repassar a mensagem para avisar todo mundo"
                         },
                         {
                           "id": "opcao-3",
-                          "label": "Qual apareceu primeiro na busca"
+                          "label": "Confiar na mensagem, que chegou depois"
                         },
                         {
                           "id": "opcao-4",
-                          "label": "Qual página tem a letra maior"
+                          "label": "Contar quantas pessoas já compartilharam"
                         },
                         {
                           "id": "blank",
@@ -1146,17 +2381,17 @@
                     "solution": {
                       "answerId": "opcao-1",
                       "feedbackByChoiceId": {
-                        "opcao-2": "A fonte responsável e atualizada pode confirmar o horário vigente.",
-                        "opcao-3": "A fonte responsável e atualizada pode confirmar o horário vigente.",
-                        "opcao-4": "A fonte responsável e atualizada pode confirmar o horário vigente.",
+                        "opcao-2": "Ninguém sabe quem escreveu. Se for boato, você ajuda a espalhar.",
+                        "opcao-3": "Chegar depois não prova nada. O site tem dono e tem a data de hoje.",
+                        "opcao-4": "Muita gente também compartilha boato. O número não diz se é verdade.",
                         "blank": "Ficou em branco."
                       },
-                      "explanation": "A fonte responsável e atualizada pode confirmar o horário vigente."
+                      "explanation": "Procure quem publicou e quando. O site é de quem organiza a feira e foi atualizado hoje."
                     }
                   }
                 },
                 "learning": {
-                  "skillKey": "EF04CO08",
+                  "skillKey": "EF05CO08",
                   "problemFamilyKey": "simulado-construtor:computacao:q-8",
                   "purpose": "assessment",
                   "domain": "common",
@@ -1173,26 +2408,26 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Você quer publicar um cartaz com uma ilustração encontrada na internet. O que deve conferir?",
+                    "prompt": "Você quer publicar um cartaz com um desenho que achou na internet. O que precisa conferir antes?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Se a imagem tem boa resolução apenas"
+                          "label": "Se muitas pessoas já usaram o mesmo desenho"
                         },
                         {
                           "id": "opcao-2",
-                          "label": "Se muitas pessoas copiaram"
+                          "label": "Se dá para pôr o nome da turma no lugar do autor"
                         },
                         {
                           "id": "opcao-3",
-                          "label": "Se a licença permite usar e publicar e se exige crédito"
+                          "label": "Se a licença deixa usar e se pede o nome do autor"
                         },
                         {
                           "id": "opcao-4",
-                          "label": "Se dá para cortar a assinatura"
+                          "label": "Se a imagem fica boa no tamanho do cartaz"
                         },
                         {
                           "id": "blank",
@@ -1203,12 +2438,12 @@
                     "solution": {
                       "answerId": "opcao-3",
                       "feedbackByChoiceId": {
-                        "opcao-1": "Encontrar uma imagem na internet não dá automaticamente licença para publicar.",
-                        "opcao-2": "Encontrar uma imagem na internet não dá automaticamente licença para publicar.",
-                        "opcao-4": "Encontrar uma imagem na internet não dá automaticamente licença para publicar.",
+                        "opcao-1": "Outras pessoas terem usado não dá licença a você.",
+                        "opcao-2": "O desenho continua sendo de quem fez. Trocar o nome esconde o autor.",
+                        "opcao-4": "Isso ajuda o cartaz a ficar bonito, mas não diz se você pode usar.",
                         "blank": "Ficou em branco."
                       },
-                      "explanation": "Encontrar uma imagem na internet não dá automaticamente licença para publicar."
+                      "explanation": "Achar uma imagem na internet não dá licença para publicar. A licença diz o que pode e se é preciso dar o crédito."
                     }
                   }
                 },
@@ -1246,13 +2481,26 @@
           "skillKeys": [
             "EF04CO01",
             "EF04CO03",
-            "EF05CO04",
+            "EF05CO03",
+            "EF05CO02",
             "EF04CO05",
-            "EF05CO05",
             "EF05CO06",
             "EF04CO07",
+            "EF05CO08",
+            "EF05CO09",
+            "EF04CO02",
+            "EF15CO02",
+            "EF05CO04",
+            "EF15CO03",
+            "EF05CO01",
+            "EF15CO01",
+            "EF04CO04",
+            "EF15CO05",
+            "EF05CO05",
+            "EF15CO06",
             "EF04CO08",
-            "EF05CO09"
+            "EF15CO08",
+            "EF15CO09"
           ],
           "prerequisiteKeys": [],
           "trackKeys": [],

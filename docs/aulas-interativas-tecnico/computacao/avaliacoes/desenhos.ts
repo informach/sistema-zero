@@ -1,0 +1,540 @@
+/**
+ * Os desenhos das provas de Computação, em 520 por 300: só formas simples e texto curto, com a
+ * descrição que o Zappy lê. Nenhum desenho mostra a resposta.
+ */
+type Ponto = readonly [number, number]
+type Cor = 'ink' | 'primary' | 'teal' | 'amber' | 'blue' | 'violet' | 'green' | 'red' | 'paper'
+type Forma =
+  | { shape: 'circle'; center: Ponto; radius: number; color: Cor; outline: boolean }
+  | {
+      shape: 'rect'
+      origin: Ponto
+      width: number
+      height: number
+      color: Cor
+      outline: boolean
+    }
+  | { shape: 'polygon'; points: readonly Ponto[]; color: Cor; outline: boolean }
+  | { shape: 'line'; points: readonly Ponto[]; color: Cor; dashed: boolean }
+  | { shape: 'text'; origin: Ponto; text: string; size: number; color: Cor }
+export type Desenho = Readonly<{
+  kind: 'illustration'
+  width: 520
+  height: 300
+  title: string
+  description: string
+  elements: readonly Forma[]
+}>
+
+const desenho = (
+  title: string,
+  description: string,
+  ...elements: readonly (Forma | readonly Forma[])[]
+): Desenho => ({
+  kind: 'illustration',
+  width: 520,
+  height: 300,
+  title,
+  description,
+  elements: elements.flat() as Forma[],
+})
+
+const caixa = (
+  x: number,
+  y: number,
+  width: number,
+  height: number,
+  color: Cor = 'teal',
+  outline = true,
+): Forma => ({ shape: 'rect', origin: [x, y], width, height, color, outline })
+const bola = (
+  x: number,
+  y: number,
+  radius: number,
+  color: Cor = 'blue',
+  outline = true,
+): Forma => ({
+  shape: 'circle',
+  center: [x, y],
+  radius,
+  color,
+  outline,
+})
+const linha = (points: readonly Ponto[], color: Cor = 'ink', dashed = false): Forma => ({
+  shape: 'line',
+  points,
+  color,
+  dashed,
+})
+const forma = (points: readonly Ponto[], color: Cor, outline = false): Forma => ({
+  shape: 'polygon',
+  points,
+  color,
+  outline,
+})
+const texto = (x: number, y: number, text: string, size = 22, color: Cor = 'ink'): Forma => ({
+  shape: 'text',
+  origin: [Math.max(0, Math.round(x)), Math.round(y)],
+  text,
+  size,
+  color,
+})
+/** O texto no meio de um ponto: a largura é estimada pelo tamanho da letra. */
+const noMeio = (cx: number, cy: number, text: string, size = 22, color: Cor = 'ink') =>
+  texto(cx - (text.length * size * 0.54) / 2, cy + size * 0.35, text, size, color)
+
+const seta = (de: Ponto, ate: Ponto, color: Cor = 'ink'): Forma[] => {
+  const angulo = Math.atan2(ate[1] - de[1], ate[0] - de[0])
+  const ponta = (giro: number): Ponto => [
+    Math.round(ate[0] - 13 * Math.cos(angulo + giro)),
+    Math.round(ate[1] - 13 * Math.sin(angulo + giro)),
+  ]
+  return [linha([de, ate], color), forma([ate, ponta(0.45), ponta(-0.45)], color)]
+}
+
+const robo = (x: number, y: number): Forma[] => [
+  linha([
+    [x + 30, y],
+    [x + 30, y - 14],
+  ]),
+  bola(x + 30, y - 18, 5, 'amber', false),
+  caixa(x, y, 60, 46, 'blue', false),
+  bola(x + 18, y + 20, 7, 'paper', false),
+  bola(x + 42, y + 20, 7, 'paper', false),
+  linha(
+    [
+      [x + 18, y + 36],
+      [x + 42, y + 36],
+    ],
+    'paper',
+  ),
+  caixa(x + 6, y + 52, 48, 40, 'blue', false),
+  bola(x + 16, y + 100, 8, 'ink', false),
+  bola(x + 44, y + 100, 8, 'ink', false),
+]
+
+/** Um programa em linhas: o recuo mostra o que está dentro de quê. */
+const programa = (y: number, linhas: readonly (readonly [number, string, Cor?])[]): Forma[] =>
+  linhas.flatMap(([recuo, frase, cor = 'blue'], i) => [
+    caixa(30 + recuo * 36, y + i * 50, 460 - recuo * 36, 42, cor),
+    texto(46 + recuo * 36, y + 28 + i * 50, frase, 22),
+  ])
+
+/** As bolinhas com nome e as ligações, com o número de cada trecho quando houver. */
+const ligacoes = (
+  pontos: Readonly<Record<string, Ponto>>,
+  trechos: readonly (readonly [string, string, string?])[],
+): Forma[] => [
+  ...trechos.flatMap(([a, b, numero]) => {
+    const [x1, y1] = pontos[a] as Ponto
+    const [x2, y2] = pontos[b] as Ponto
+    const reta = linha([
+      [x1, y1],
+      [x2, y2],
+    ])
+    return numero
+      ? [
+          reta,
+          bola((x1 + x2) / 2, (y1 + y2) / 2, 20, 'paper', false),
+          noMeio((x1 + x2) / 2, (y1 + y2) / 2, numero, 24, 'red'),
+        ]
+      : [reta]
+  }),
+  ...Object.entries(pontos).flatMap(([nome, [x, y]]) => [
+    bola(x, y, 28, 'blue', false),
+    noMeio(x, y, nome, 28, 'paper'),
+  ]),
+]
+
+const tabela = (
+  x: number,
+  y: number,
+  larguras: readonly number[],
+  altura: number,
+  linhas: readonly (readonly string[])[],
+): Forma[] =>
+  linhas.flatMap((celulas, l) =>
+    celulas.flatMap((celula, c) => {
+      const inicio = x + larguras.slice(0, c).reduce((soma, n) => soma + n, 0)
+      const largura = larguras[c] as number
+      return [
+        caixa(inicio, y + l * altura, largura, altura, l ? 'teal' : 'blue'),
+        noMeio(inicio + largura / 2, y + (l + 0.5) * altura, celula, 22, l ? 'ink' : 'blue'),
+      ]
+    }),
+  )
+
+// ── Explorador ──
+export const plantaDaEscola = desenho(
+  'A planta da escola',
+  'A entrada fica embaixo, à esquerda. Um corredor passa no meio. Em cima há três salas: o banheiro, a sala de arte e a sala de leitura.',
+  caixa(20, 20, 480, 260, 'ink'),
+  caixa(20, 20, 150, 110),
+  noMeio(95, 75, 'Banheiro', 22),
+  caixa(170, 20, 165, 110),
+  noMeio(252, 75, 'Sala de arte', 22),
+  caixa(335, 20, 165, 110, 'amber'),
+  noMeio(417, 62, 'Sala de', 22),
+  noMeio(417, 90, 'leitura', 22),
+  noMeio(260, 160, 'Corredor', 22, 'teal'),
+  caixa(170, 190, 330, 90),
+  noMeio(335, 235, 'Pátio', 22),
+  noMeio(95, 235, 'Entrada', 22, 'red'),
+)
+export const roboRepete = desenho(
+  'O programa do robô',
+  'O robô tem um bloco escrito: repetir 2 vezes. Dentro do bloco há dois passos: avance e vire.',
+  robo(40, 90),
+  caixa(150, 60, 340, 190, 'violet'),
+  texto(170, 96, 'Repetir 2 vezes', 26, 'violet'),
+  caixa(190, 116, 280, 50, 'teal'),
+  texto(210, 149, 'avance', 24),
+  caixa(190, 180, 280, 50, 'teal'),
+  texto(210, 213, 'vire', 24),
+)
+const lapis = (x: number): Forma[] => [
+  caixa(x, 60, 22, 90, 'amber', false),
+  forma(
+    [
+      [x, 60],
+      [x + 22, 60],
+      [x + 11, 32],
+    ],
+    'ink',
+  ),
+]
+const borracha = (x: number): Forma[] => [
+  caixa(x, 200, 90, 46, 'red', false),
+  caixa(x + 60, 200, 30, 46, 'blue', false),
+]
+export const mesaDaTurma = desenho(
+  'A mesa',
+  'Na mesa há 5 lápis em cima e 2 borrachas embaixo.',
+  [60, 140, 220, 300, 380].flatMap(lapis),
+  borracha(130),
+  borracha(290),
+  linha([
+    [20, 275],
+    [500, 275],
+  ]),
+)
+export const roboEPorta = desenho(
+  'O robô e a porta',
+  'O robô está à esquerda e a porta, à direita. No meio, um ponto de interrogação: ninguém sabe quantos passos faltam.',
+  robo(40, 110),
+  linha(
+    [
+      [120, 210],
+      [370, 210],
+    ],
+    'teal',
+    true,
+  ),
+  noMeio(245, 165, '?', 60, 'amber'),
+  caixa(390, 70, 90, 150, 'violet', false),
+  bola(465, 150, 6, 'paper', false),
+  linha([
+    [20, 222],
+    [500, 222],
+  ]),
+)
+export const tabletAberto = desenho(
+  'O tablet',
+  'O tablet tem uma tela, um botão de ligar e uma caixinha de som. Na tela, está aberto um programa de pintar.',
+  caixa(60, 40, 330, 210, 'ink', false),
+  caixa(82, 60, 260, 170, 'paper', false),
+  bola(366, 145, 11, 'red', false),
+  linha(
+    [
+      [120, 262],
+      [170, 262],
+    ],
+    'ink',
+  ),
+  linha(
+    [
+      [120, 270],
+      [170, 270],
+    ],
+    'ink',
+  ),
+  noMeio(212, 88, 'Pintar', 24, 'violet'),
+  bola(120, 130, 14, 'red', false),
+  bola(120, 165, 14, 'amber', false),
+  bola(120, 200, 14, 'green', false),
+  linha(
+    [
+      [160, 190],
+      [200, 130],
+      [240, 180],
+      [290, 125],
+    ],
+    'blue',
+  ),
+  texto(408, 100, 'tela', 22),
+  linha(
+    [
+      [404, 94],
+      [330, 100],
+    ],
+    'amber',
+  ),
+  texto(408, 152, 'botão', 22),
+  linha([
+    [404, 146],
+    [380, 145],
+  ]),
+  texto(190, 284, 'caixinha de som', 22),
+  linha([
+    [184, 277],
+    [174, 268],
+  ]),
+)
+export const desenhoComEndereco = desenho(
+  'O desenho para o mural',
+  'Um desenho com uma casa, uma árvore e o sol. No canto de baixo está escrito: Rua das Flores, 12.',
+  caixa(20, 15, 480, 270, 'ink'),
+  bola(440, 65, 26, 'amber', false),
+  caixa(120, 130, 120, 90, 'red', false),
+  forma(
+    [
+      [105, 130],
+      [255, 130],
+      [180, 75],
+    ],
+    'violet',
+  ),
+  caixa(165, 165, 32, 55, 'paper', false),
+  caixa(330, 160, 18, 60, 'amber', false),
+  bola(339, 135, 36, 'green', false),
+  linha([
+    [40, 222],
+    [480, 222],
+  ]),
+  texto(40, 262, 'Rua das Flores, 12', 24),
+)
+
+// ── Construtor ──
+export const mapaDaFeira = desenho(
+  'O mapa e a ficha da banca',
+  'O mapa tem as colunas A, B, C e D e as linhas 1, 2, 3 e 4, com a linha 1 no alto. A banca de frutas está em B3. A ficha diz: nome, Frutas; lugar, B3; aberta, sim.',
+  ['A', 'B', 'C', 'D'].map((letra, i) => noMeio(75 + i * 55, 28, letra, 24, 'blue')),
+  ['1', '2', '3', '4'].map((numero, i) => noMeio(24, 75 + i * 55, numero, 24, 'blue')),
+  [0, 1, 2, 3].flatMap((l) => [0, 1, 2, 3].map((c) => caixa(48 + c * 55, 48 + l * 55, 55, 55))),
+  bola(130, 185, 18, 'red', false),
+  caixa(300, 70, 205, 160, 'violet'),
+  texto(314, 104, 'Ficha da banca', 22, 'violet'),
+  texto(314, 142, 'nome: Frutas', 22),
+  texto(314, 176, 'lugar: B3', 22),
+  texto(314, 210, 'aberta: sim', 22),
+)
+export const voltasComSino = desenho(
+  'O programa do robô',
+  'Repetir 4 vezes. Dentro: repetir 3 vezes o pulo e, depois dos pulos, tocar o sino 1 vez.',
+  programa(50, [
+    [0, 'Repetir 4 vezes', 'violet'],
+    [1, 'Repetir 3 vezes', 'blue'],
+    [2, 'pular', 'teal'],
+    [1, 'tocar o sino', 'amber'],
+  ]),
+)
+export const pontesDoBairro = desenho(
+  'As pontes',
+  'Os lugares são A, B, C e D. Há pontes entre A e B, B e D, A e C, C e D. A ponte entre B e D está fechada.',
+  ligacoes({ A: [70, 150], B: [260, 60], C: [260, 240], D: [450, 150] }, [
+    ['A', 'B'],
+    ['B', 'D'],
+    ['A', 'C'],
+    ['C', 'D'],
+  ]),
+  linha(
+    [
+      [338, 88],
+      [372, 122],
+    ],
+    'red',
+  ),
+  linha(
+    [
+      [372, 88],
+      [338, 122],
+    ],
+    'red',
+  ),
+  texto(384, 84, 'fechada', 22, 'red'),
+)
+export const telaDeNoveQuadrados = desenho(
+  'A tela de 9 quadrados',
+  'Uma tela vazia com 3 linhas de 3 quadrados, numerados de 1 a 9 da esquerda para a direita, de cima para baixo. Ao lado: 1 pinta e 0 deixa branco. Os sinais são 010, 111, 010.',
+  [0, 1, 2].flatMap((l) =>
+    [0, 1, 2].flatMap((c) => [
+      caixa(40 + c * 75, 38 + l * 75, 75, 75),
+      noMeio(77 + c * 75, 75 + l * 75, String(l * 3 + c + 1), 22, 'teal'),
+    ]),
+  ),
+  texto(300, 80, '1 pinta', 24),
+  texto(300, 114, '0 deixa branco', 24),
+  texto(300, 176, 'Sinais:', 24, 'blue'),
+  texto(300, 212, '010 111 010', 28, 'blue'),
+)
+
+// ── Inventor ──
+export const contaPontos = desenho(
+  'O programa',
+  'Conta começa em 0. Para cada ponto da lista 2, 7, 4, 9: se o ponto for maior que 5, soma 1 na conta. No fim, mostra a conta.',
+  programa(28, [
+    [0, 'conta começa em 0', 'violet'],
+    [0, 'para cada ponto de 2, 7, 4, 9', 'blue'],
+    [1, 'se o ponto for maior que 5', 'amber'],
+    [2, 'conta aumenta 1', 'teal'],
+    [0, 'mostrar conta', 'violet'],
+  ]),
+)
+export const mostraAteCinco = desenho(
+  'O programa',
+  'Número começa em 1. Repetir enquanto o número for menor que 5. Dentro da repetição: mostrar o número e somar 1 no número.',
+  programa(50, [
+    [0, 'número começa em 1', 'violet'],
+    [0, 'repetir enquanto número menor que 5', 'blue'],
+    [1, 'mostrar número', 'teal'],
+    [1, 'número aumenta 1', 'teal'],
+  ]),
+)
+export const mapaDeLigacoes = desenho(
+  'O mapa de ligações',
+  'Os pontos são A, B, C, D e E. Há ligações entre A e B, B e C, A e D, D e E, E e C.',
+  ligacoes({ D: [70, 220], A: [130, 70], B: [390, 70], E: [260, 240], C: [450, 220] }, [
+    ['A', 'B'],
+    ['B', 'C'],
+    ['A', 'D'],
+    ['D', 'E'],
+    ['E', 'C'],
+  ]),
+)
+export const pacotesDaFoto = desenho(
+  'Os pacotes que chegaram',
+  'A foto foi dividida em 5 pacotes. Chegaram, nesta ordem, os pacotes 4, 1, 5 e 2.',
+  texto(40, 60, 'Foto em 5 pacotes. Chegaram:', 24),
+  ['4', '1', '5', '2'].flatMap((n, i) => [
+    caixa(50 + i * 110, 100, 84, 84, 'blue', false),
+    noMeio(92 + i * 110, 142, n, 40, 'paper'),
+  ]),
+  seta([50, 230], [460, 230], 'teal'),
+  texto(50, 266, 'primeiro', 20, 'teal'),
+  texto(395, 266, 'último', 20, 'teal'),
+)
+
+// ── Arquiteto ──
+export const escadaDeSomas = desenho(
+  'A função soma',
+  'soma de 0 vale 0. Para os outros números, soma de n vale n mais soma de n menos 1.',
+  caixa(40, 50, 440, 80, 'violet'),
+  texto(64, 100, 'soma(0) = 0', 28),
+  caixa(40, 160, 440, 80, 'blue'),
+  texto(64, 210, 'soma(n) = n + soma(n − 1)', 28),
+)
+export const quinzeCodigos = desenho(
+  'Os 15 códigos em ordem',
+  'Quinze caixas em ordem, do menor código para o maior. A do meio está marcada: é a primeira que o programa abre.',
+  Array.from({ length: 15 }, (_, i) =>
+    caixa(20 + i * 32, 110, 32, 60, i === 7 ? 'amber' : 'teal', i !== 7),
+  ),
+  texto(20, 86, 'menor', 22),
+  texto(434, 86, 'maior', 22),
+  seta([260, 230], [260, 178], 'amber'),
+  noMeio(260, 252, 'primeira que abre', 22),
+)
+export const portaoComTempo = desenho(
+  'Os estados do portão',
+  'Dois estados: fechado e aberto. No fechado, o botão leva para aberto e começa a contar 10 segundos. No aberto, o botão recomeça a contagem. No fim dos 10 segundos, o portão volta para fechado.',
+  caixa(30, 110, 140, 70, 'ink'),
+  noMeio(100, 145, 'fechado', 26),
+  caixa(350, 110, 140, 70, 'green'),
+  noMeio(420, 145, 'aberto', 26),
+  seta([176, 128], [344, 128], 'blue'),
+  noMeio(260, 108, 'botão', 22, 'blue'),
+  seta([344, 164], [176, 164], 'red'),
+  noMeio(260, 192, 'fim dos 10 s', 22, 'red'),
+  linha(
+    [
+      [390, 110],
+      [390, 66],
+      [450, 66],
+    ],
+    'blue',
+  ),
+  seta([450, 66], [450, 106], 'blue'),
+  texto(236, 46, 'botão: recomeça a contagem', 18, 'blue'),
+)
+export const redeComTempos = desenho(
+  'A rede e os tempos',
+  'O tempo de cada trecho, em milissegundos: de A até B, 4; de B até D, 5; de A até C, 2; de C até D, 9.',
+  ligacoes({ A: [70, 150], B: [260, 60], C: [260, 240], D: [450, 150] }, [
+    ['A', 'B', '4'],
+    ['B', 'D', '5'],
+    ['A', 'C', '2'],
+    ['C', 'D', '9'],
+  ]),
+)
+
+// ── Visionário ──
+export const filaPorTurno = desenho(
+  'A fila por turno',
+  'Tabela com o turno e quantas pessoas chegam. Turno 1: chegam 5. Turno 2: chegam 2. No começo há 3 pessoas na fila, e a equipe atende até 4 por turno.',
+  texto(40, 50, 'Fila no começo: 3 pessoas', 24),
+  texto(40, 84, 'Atende até 4 por turno', 24),
+  tabela(40, 112, [180, 220], 52, [
+    ['Turno', 'Chegam'],
+    ['1', '5'],
+    ['2', '2'],
+  ]),
+)
+export const graficoCortado = desenho(
+  'O gráfico da postagem',
+  'Um gráfico com duas barras. A escala da esquerda vai de 97 até 100. A primeira barra marca 98 e a segunda, 99. A segunda barra parece ter o dobro da altura da primeira. Embaixo está escrito: fonte não informada.',
+  linha([
+    [90, 30],
+    [90, 230],
+    [470, 230],
+  ]),
+  ['97', '98', '99', '100'].flatMap((n, i) => [
+    texto(n === '100' ? 40 : 52, 238 - i * 60, n, 22),
+    linha(
+      [
+        [90, 230 - i * 60],
+        [470, 230 - i * 60],
+      ],
+      'teal',
+      true,
+    ),
+  ]),
+  caixa(150, 170, 90, 60, 'blue', false),
+  caixa(310, 110, 90, 120, 'red', false),
+  noMeio(195, 254, 'mês 1', 22),
+  noMeio(355, 254, 'mês 2', 22),
+  texto(150, 288, 'Fonte: não informada', 20, 'red'),
+)
+
+// ── Realizador ──
+export const chegadasNoEvento = desenho(
+  'As chegadas em um dia de evento',
+  'Tabela com a hora e quantas pessoas chegaram. Às 9 horas, 10 pessoas. Às 10 horas, 85. Às 11 horas, 25. A previsão era de 40 por hora.',
+  texto(60, 44, 'Previsão: 40 pessoas por hora', 24),
+  tabela(60, 66, [160, 240], 52, [
+    ['Hora', 'Chegaram'],
+    ['9h', '10'],
+    ['10h', '85'],
+    ['11h', '25'],
+  ]),
+)
+export const duasRotinas = desenho(
+  'As duas rotinas',
+  'Rotina A: para cada ficha, comparar com todas as outras. Rotina B: ler a lista inteira duas vezes.',
+  texto(30, 48, 'Rotina A', 24, 'violet'),
+  programa(62, [
+    [0, 'para cada ficha', 'violet'],
+    [1, 'comparar com todas as outras', 'violet'],
+  ]),
+  texto(30, 206, 'Rotina B', 24, 'blue'),
+  programa(220, [[0, 'ler a lista inteira 2 vezes', 'blue']]),
+)

@@ -638,7 +638,7 @@
                         },
                         {
                           "id": "rule-11",
-                          "label": "Verificar só Léo"
+                          "label": "Verificar só Dedé"
                         },
                         {
                           "id": "rule-00",
@@ -674,15 +674,15 @@
                       "choices": [
                         {
                           "id": "rule-01",
-                          "label": "Qualquer ingresso, Léo e Bia"
+                          "label": "Qualquer ingresso, Dedé e Debinha"
                         },
                         {
                           "id": "rule-11",
-                          "label": "Válido, Léo e Bia"
+                          "label": "Válido, Dedé e Debinha"
                         },
                         {
                           "id": "rule-10",
-                          "label": "Válido, só Bia"
+                          "label": "Válido, só Debinha"
                         }
                       ]
                     },
@@ -692,7 +692,7 @@
                         "rule-01": "Ter o ingresso já não basta. Verifique também se ele vale hoje.",
                         "rule-11": "Ter o ingresso já não basta. Verifique também se ele vale hoje."
                       },
-                      "explanation": "Só Bia entrou. Léo tinha ingresso, mas a data já tinha passado."
+                      "explanation": "Só Debinha entrou. Dedé tinha ingresso, mas a data já tinha passado."
                     }
                   }
                 },
@@ -991,7 +991,7 @@
         "criteria": [
           {
             "key": "rodada-1",
-            "statement": "Codifica as posições.",
+            "statement": "Representa um número com zeros e uns.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -1023,17 +1023,17 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "Toque nos números para marcar o caminho azul com 1. Deixe 0 nas outras casas.",
+        "startingInstructions": "Este é o mapa número 10. O computador guarda o 10 em quatro luzes, que valem 8, 4, 2 e 1. Acenda as que somam 10.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "A criança pode desenhar uma rota, anotar as setas e reconstruir o caminho sem olhar o original. O que muda sem a legenda ou o ponto de partida?",
+          "A criança conta com luzes que valem 8, 4, 2 e 1, envia uma rota em setas e reconstrói outra. São três jeitos de guardar informação no computador. O que muda sem a legenda ou o ponto de partida?",
           "Por que as mesmas setas podem levar a outro lugar se a bandeira mudar de posição?"
         ],
         "professionalGuidance": [
           "Codificar o trajeto em bits, transmitir o desvio com setas e recuperar o caminho.",
-          "A criança pode desenhar uma rota, anotar as setas e reconstruir o caminho sem olhar o original. O que muda sem a legenda ou o ponto de partida?",
+          "A criança conta com luzes que valem 8, 4, 2 e 1, envia uma rota em setas e reconstrói outra. São três jeitos de guardar informação no computador. O que muda sem a legenda ou o ponto de partida?",
           "Por que as mesmas setas podem levar a outro lugar se a bandeira mudar de posição?"
         ],
         "variants": [
@@ -1058,38 +1058,38 @@
             "steps": [
               {
                 "key": "rodada-1",
-                "title": "Guarde o caminho",
+                "title": "Luzes que contam",
                 "learnerDocument": null,
                 "workspace": {
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Guarde o caminho Toque nos números para marcar o caminho azul com 1. Deixe 0 nas outras casas.",
-                    "hints": ["Comece no alto à esquerda. Inclua a partida e o destino."],
+                    "prompt": "Luzes que contam Este é o mapa número 10. O computador guarda o 10 em quatro luzes, que valem 8, 4, 2 e 1. Acenda as que somam 10.",
+                    "hints": ["Comece pela luz maior que cabe no 10. Quanto falta depois dela?"],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
-                          "id": "bits-100010011",
-                          "label": "100 / 010 / 011"
+                          "id": "luzes-1001",
+                          "label": "1001"
                         },
                         {
-                          "id": "bits-110010011",
-                          "label": "110 / 010 / 011"
+                          "id": "luzes-1010",
+                          "label": "1010"
                         },
                         {
-                          "id": "bits-110010010",
-                          "label": "110 / 010 / 010"
+                          "id": "luzes-0110",
+                          "label": "0110"
                         }
                       ]
                     },
                     "solution": {
-                      "answerId": "bits-110010011",
+                      "answerId": "luzes-1010",
                       "feedbackByChoiceId": {
-                        "bits-100010011": "Comece no alto à esquerda. Inclua a partida e o destino.",
-                        "bits-110010010": "Comece no alto à esquerda. Inclua a partida e o destino."
+                        "luzes-1001": "Comece pela luz maior que cabe no 10. Quanto falta depois dela?",
+                        "luzes-0110": "Comece pela luz maior que cabe no 10. Quanto falta depois dela?"
                       },
-                      "explanation": "A grade de zeros e uns guardou as casas do caminho."
+                      "explanation": "8 mais 2 é 10. Luz acesa vale 1 e apagada vale 0: o 10 virou 1010."
                     }
                   }
                 },
@@ -1129,7 +1129,7 @@
                         "arrows-1001": "Comece descendo. Depois acompanhe as curvas azuis até a estrela.",
                         "arrows-0110": "Comece descendo. Depois acompanhe as curvas azuis até a estrela."
                       },
-                      "explanation": "A rota mudou. Você enviou quatro movimentos em vez de nove números."
+                      "explanation": "A rota mudou. Quatro setas bastaram para contar o caminho inteiro."
                     }
                   }
                 },
@@ -1200,7 +1200,7 @@
                 "to": "advanced"
               },
               "status": "reviewed",
-              "rationale": "A criança pode desenhar uma rota, anotar as setas e reconstruir o caminho sem olhar o original. O que muda sem a legenda ou o ponto de partida?",
+              "rationale": "A criança conta com luzes que valem 8, 4, 2 e 1, envia uma rota em setas e reconstrói outra. São três jeitos de guardar informação no computador. O que muda sem a legenda ou o ponto de partida?",
               "objective": "Codificar o trajeto em bits, transmitir o desvio com setas e recuperar o caminho.",
               "prerequisites": [
                 "Ler instruções curtas com apoio da narração e localizar uma célula pela linha e pela coluna."
@@ -1262,18 +1262,18 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "Dizem que a feira mudou de dia. Abra a postagem e a agenda. Escolha a fonte que permite conferir a data.",
+        "startingInstructions": "Dizem que a feira mudou de dia. Abra as três fontes. Escolha a que permite conferir a data deste ano.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "A busca é simulada. Para observar a habilidade na internet, acompanhe a criança na consulta de um evento real em duas fontes independentes. Evitem cadastros e dados pessoais.",
-          "Que outra fonte você consultaria com um adulto antes de repassar a mensagem?"
+          "A busca é simulada. A criança compara quem publicou, quando publicou e como cada fonte ficou sabendo.",
+          "Que outra fonte você abriria antes de repassar a mensagem?"
         ],
         "professionalGuidance": [
           "Verificar autoria e datas e separar uma confirmação independente de um boato.",
-          "A busca é simulada. Para observar a habilidade na internet, acompanhe a criança na consulta de um evento real em duas fontes independentes. Evitem cadastros e dados pessoais.",
-          "Que outra fonte você consultaria com um adulto antes de repassar a mensagem?"
+          "A busca é simulada. A criança compara quem publicou, quando publicou e como cada fonte ficou sabendo.",
+          "Que outra fonte você abriria antes de repassar a mensagem?"
         ],
         "variants": [
           {
@@ -1303,8 +1303,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Quem fez a postagem? Dizem que a feira mudou de dia. Abra a postagem e a agenda. Escolha a fonte que permite conferir a data.",
-                    "hints": ["Procure autoria, data e ligação com a organização do evento."],
+                    "prompt": "Quem fez a postagem? Dizem que a feira mudou de dia. Abra as três fontes. Escolha a que permite conferir a data deste ano.",
+                    "hints": [
+                      "Procure quem assina, a data da página e se ela fala da feira deste ano."
+                    ],
                     "kind": "choice",
                     "config": {
                       "choices": [
@@ -1317,6 +1319,10 @@
                           "label": "Agenda"
                         },
                         {
+                          "id": "news-2",
+                          "label": "Feira antiga"
+                        },
+                        {
                           "id": "unread",
                           "label": "Só uma fonte"
                         }
@@ -1325,10 +1331,11 @@
                     "solution": {
                       "answerId": "news-1",
                       "feedbackByChoiceId": {
-                        "news-0": "Procure autoria, data e ligação com a organização do evento.",
-                        "unread": "Procure autoria, data e ligação com a organização do evento."
+                        "news-0": "Procure quem assina, a data da página e se ela fala da feira deste ano.",
+                        "news-2": "Procure quem assina, a data da página e se ela fala da feira deste ano.",
+                        "unread": "Procure quem assina, a data da página e se ela fala da feira deste ano."
                       },
-                      "explanation": "A agenda é assinada e atual. Curtidas não confirmam a mudança."
+                      "explanation": "A agenda é assinada e atual. Curtidas e páginas antigas não confirmam a mudança."
                     }
                   }
                 },
@@ -1446,7 +1453,7 @@
                 "to": "advanced"
               },
               "status": "reviewed",
-              "rationale": "A busca é simulada. Para observar a habilidade na internet, acompanhe a criança na consulta de um evento real em duas fontes independentes. Evitem cadastros e dados pessoais.",
+              "rationale": "A busca é simulada. A criança compara quem publicou, quando publicou e como cada fonte ficou sabendo.",
               "objective": "Verificar autoria e datas e separar uma confirmação independente de um boato.",
               "prerequisites": [
                 "Ler instruções curtas com apoio da narração e localizar uma célula pela linha e pela coluna."
@@ -1513,12 +1520,12 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Entrevista simulada com Joana, fotógrafa. Após montar os quadrinhos, a criança pode recontar a mudança com as próprias palavras.",
+          "Entrevista simulada com Helena, fotógrafa. Após montar os quadrinhos, a criança pode recontar a mudança com as próprias palavras.",
           "Quem ganhou tempo com a câmera digital? Quem teve de aprender uma tarefa nova?"
         ],
         "professionalGuidance": [
           "Contar em quadrinhos o ganho, o risco e o impacto de uma mudança no trabalho.",
-          "Entrevista simulada com Joana, fotógrafa. Após montar os quadrinhos, a criança pode recontar a mudança com as próprias palavras.",
+          "Entrevista simulada com Helena, fotógrafa. Após montar os quadrinhos, a criança pode recontar a mudança com as próprias palavras.",
           "Quem ganhou tempo com a câmera digital? Quem teve de aprender uma tarefa nova?"
         ],
         "variants": [
@@ -1543,14 +1550,14 @@
             "steps": [
               {
                 "key": "rodada-1",
-                "title": "Entreviste Joana",
+                "title": "Entreviste Helena",
                 "learnerDocument": null,
                 "workspace": {
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Entreviste Joana Faça as duas perguntas à fotógrafa. Depois escolha a cena que mostra como era o trabalho antes.",
-                    "hints": ["O que Joana precisava esperar antes? Em qual cena isso acontece?"],
+                    "prompt": "Entreviste Helena Faça as duas perguntas à fotógrafa. Depois escolha a cena que mostra como era o trabalho antes.",
+                    "hints": ["O que Helena precisava esperar antes? Em qual cena isso acontece?"],
                     "kind": "choice",
                     "config": {
                       "choices": [
@@ -1571,8 +1578,8 @@
                     "solution": {
                       "answerId": "photo-0",
                       "feedbackByChoiceId": {
-                        "photo-1": "O que Joana precisava esperar antes? Em qual cena isso acontece?",
-                        "unread": "O que Joana precisava esperar antes? Em qual cena isso acontece?"
+                        "photo-1": "O que Helena precisava esperar antes? Em qual cena isso acontece?",
+                        "unread": "O que Helena precisava esperar antes? Em qual cena isso acontece?"
                       },
                       "explanation": "O filme precisava ser revelado. Isso mudava o tempo de espera das famílias."
                     }
@@ -1591,22 +1598,22 @@
                     "version": 1,
                     "prompt": "O que mudou? Ouça os dois lados da mudança. Escolha um ganho da câmera digital e um cuidado novo.",
                     "hints": [
-                      "Releia as duas respostas de Joana. O que ficou mais rápido? O que ela já perdeu uma vez?"
+                      "Releia as duas respostas da Helena. O que ficou mais rápido? O que ela já perdeu uma vez?"
                     ],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "photo-00",
-                          "label": "Nunca errar"
+                          "label": "Dispensar a cópia"
                         },
                         {
                           "id": "photo-11",
-                          "label": "Ver na hora e apagar"
+                          "label": "Refazer na hora e usar um só cartão"
                         },
                         {
                           "id": "photo-10",
-                          "label": "Ver na hora e fazer cópias"
+                          "label": "Refazer na hora e fazer cópias"
                         },
                         {
                           "id": "unread",
@@ -1617,11 +1624,11 @@
                     "solution": {
                       "answerId": "photo-10",
                       "feedbackByChoiceId": {
-                        "photo-00": "Releia as duas respostas de Joana. O que ficou mais rápido? O que ela já perdeu uma vez?",
-                        "photo-11": "Releia as duas respostas de Joana. O que ficou mais rápido? O que ela já perdeu uma vez?",
-                        "unread": "Releia as duas respostas de Joana. O que ficou mais rápido? O que ela já perdeu uma vez?"
+                        "photo-00": "Releia as duas respostas da Helena. O que ficou mais rápido? O que ela já perdeu uma vez?",
+                        "photo-11": "Releia as duas respostas da Helena. O que ficou mais rápido? O que ela já perdeu uma vez?",
+                        "unread": "Releia as duas respostas da Helena. O que ficou mais rápido? O que ela já perdeu uma vez?"
                       },
-                      "explanation": "Joana vê a foto na hora, mas agora precisa proteger os arquivos."
+                      "explanation": "Helena vê a foto na hora, mas agora precisa proteger os arquivos."
                     }
                   }
                 },
@@ -1689,7 +1696,7 @@
                 "to": "advanced"
               },
               "status": "reviewed",
-              "rationale": "Entrevista simulada com Joana, fotógrafa. Após montar os quadrinhos, a criança pode recontar a mudança com as próprias palavras.",
+              "rationale": "Entrevista simulada com Helena, fotógrafa. Após montar os quadrinhos, a criança pode recontar a mudança com as próprias palavras.",
               "objective": "Contar em quadrinhos o ganho, o risco e o impacto de uma mudança no trabalho.",
               "prerequisites": [
                 "Ler instruções curtas com apoio da narração e localizar uma célula pela linha e pela coluna."
@@ -2291,11 +2298,11 @@
                       "choices": [
                         {
                           "id": "rights-0",
-                          "label": "Cartaz de Davi"
+                          "label": "Cartaz do Dedé"
                         },
                         {
                           "id": "rights-1",
-                          "label": "Rampa de Lia"
+                          "label": "Rampa da Debinha"
                         },
                         {
                           "id": "unread",
@@ -2309,7 +2316,7 @@
                         "rights-0": "Dar crédito não substitui a permissão. Confira se a figura pode circular fora da sala.",
                         "unread": "Dar crédito não substitui a permissão. Confira se a figura pode circular fora da sala."
                       },
-                      "explanation": "O desenho de Lia permite uso público com crédito. A outra obra é restrita à sala."
+                      "explanation": "O desenho da Debinha permite uso público com crédito. A outra obra é restrita à sala."
                     }
                   }
                 },
@@ -2339,7 +2346,7 @@
                         },
                         {
                           "id": "rights-11",
-                          "label": "Trocar pela cor"
+                          "label": "Desenho porque a foto ficou escura"
                         }
                       ]
                     },
@@ -2385,7 +2392,7 @@
                         },
                         {
                           "id": "rights-101",
-                          "label": "Desenho de Lia para a feira com crédito"
+                          "label": "Desenho da Debinha para a feira com crédito"
                         }
                       ]
                     },

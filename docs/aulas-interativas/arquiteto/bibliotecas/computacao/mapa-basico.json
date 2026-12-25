@@ -55,10 +55,10 @@
       "atividade": "computacao-arquiteto-basico-alerta",
       "titulo": "Um alerta inesperado",
       "bncc": ["EF09CO04"],
-      "rodadas": ["Reconstrua o incidente", "Dois caminhos de risco", "Hora de interromper"],
+      "rodadas": ["Reconstrua o incidente", "Que ataque foi esse?", "Hora de interromper"],
       "evidencias": [
         "Ordena o relato e identifica uma possível execução de software malicioso.",
-        "Diferencia o efeito de um programa malicioso de uma tentativa de engano por mensagem.",
+        "Reconhece ransomware, spyware e excesso de pedidos pelo efeito de cada um.",
         "Interrompe a exposição e procura apoio em um canal verificado."
       ]
     },

@@ -106,7 +106,7 @@
       ],
       "exemplos": [
         "Exemplo: para contar os livros bons de uma caixa, tire os rasgados e depois conte. Se contar antes, os rasgados entram na conta.",
-        "Exemplo: a lista tem Ana cancelada, Ana válida e Rui válido. Tire a cancelada, junte os nomes repetidos e conte: 2 pessoas.",
+        "Exemplo: a lista tem Helena cancelada, Helena válida e Júlio válido. Tire a cancelada, junte os nomes repetidos e conte: 2 pessoas.",
         "Exemplo: o lote tem A válida, A válida, B cancelada e C válida. Sem a cancelada, sobram A, A e C. São 2 pessoas diferentes."
       ]
     },
@@ -277,17 +277,17 @@
           "Compare os intervalos antes, entre e depois das duas pausas. O limite vale para todos os blocos."
         ],
         [
-          "Depois do evento",
-          "A reprodução automática prolongou a sessão até tarde. Ajuste o aplicativo e escolha o que observar para avaliar a mudança.",
-          "Retire o início automático do próximo vídeo. Procure um sinal ligado ao horário de uso e ao descanso.",
-          "Desligar a reprodução automática pode facilitar a decisão de parar. Um registro de horários ajuda a avaliar o efeito, sem dar diagnóstico.",
-          "Uma configuração não garante como alguém vai se sentir. Use um registro de uso e descanso para comparar os dias."
+          "O que a tela quer?",
+          "Três recursos do aplicativo seguram a pessoa na tela. Qual deles levou a sessão até 23h15? Qual deles faz a pessoa se comparar com os outros?",
+          "Pense no que cada recurso faz sozinho: começa algo, mostra um número ou chama a atenção.",
+          "O vídeo que começa sozinho tira a hora de parar. A contagem de curtidas convida a se comparar. Mudou um ajuste? Anote por uma semana a hora em que parou e a hora em que dormiu.",
+          "Veja um recurso por vez e o que ele provoca em quem usa."
         ]
       ],
       "exemplos": [
         "Exemplo: durante uma prova, silencie os jogos e deixe tocar só a ligação da família.",
         "Exemplo: uma viagem de 90 minutos tem blocos de até 30. Duas paradas, aos 30 e aos 60, deixam três blocos de 30.",
-        "Exemplo: o jogo chamava a próxima fase sozinho. Desligue isso e anote, por uma semana, a hora em que você parou."
+        "Exemplo: num jogo, o placar com os amigos convida a se comparar. Já o prêmio que vence hoje dá pressa de entrar."
       ]
     }
   ],
@@ -330,7 +330,7 @@
     [
       "Relaciona notificações, interrupção e disponibilidade.",
       "Planeja pausas e interpreta a maior duração contínua de uso.",
-      "Relaciona uso noturno e descanso sem deduzir um diagnóstico."
+      "Relaciona recursos do aplicativo ao tempo de tela e à comparação com os outros."
     ]
   ],
   "msg": {
@@ -363,7 +363,7 @@
     "A previsão supõe até três atendimentos por turno sem interrupções.",
     "Há cinco avisos sociais e um aviso urgente em uma hora.",
     "Distribua duas pausas entre os minutos dez, vinte, trinta, quarenta e cinquenta.",
-    "Às dez e meia da noite, há três vídeos de quinze minutos na fila."
+    "Às 22h30 começou um vídeo de quinze minutos. Havia mais dois na fila."
   ],
   "why": [
     [
@@ -464,9 +464,9 @@
       "A sessão continua até completar uma hora. Confira o tempo depois da última pausa."
     ],
     [
-      "O próximo vídeo ainda começa sem uma decisão sua. Que configuração muda esse comportamento?",
-      "Curtidas medem reações de outras pessoas. Qual registro ajuda a comparar o descanso?",
-      "O ajuste pode ajudar, mas não garante o fim do cansaço. Escolha algo que possa observar ao longo do tempo."
+      "Às 22h45 o vídeo acabou, e a pessoa não tocou em nada. O que fez a sessão continuar?",
+      "Esse recurso prolonga a sessão. Qual deles mostra quanto os outros agradaram?",
+      "O aviso vermelho dá pressa de abrir. Qual recurso mostra quanto os outros agradaram?"
     ]
   ],
   "answers": [

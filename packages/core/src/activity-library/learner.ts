@@ -286,11 +286,14 @@ export function toActivityAssessmentReview(
             answerId: interaction.solution.answerId,
             explanation: interaction.solution.explanation,
             skillKey,
+            // O porquê de cada alternativa: vai com o tipo de engano (Matemática) e no simulado de
+            // Computação, que não separa os enganos por tipo.
+            ...(interaction.solution.errorKindByChoiceId ||
+            /^simulado-[a-z]+:computacao:/.test(family)
+              ? { feedbackByChoiceId: interaction.solution.feedbackByChoiceId }
+              : {}),
             ...(interaction.solution.errorKindByChoiceId
-              ? {
-                  feedbackByChoiceId: interaction.solution.feedbackByChoiceId,
-                  errorKindByChoiceId: interaction.solution.errorKindByChoiceId,
-                }
+              ? { errorKindByChoiceId: interaction.solution.errorKindByChoiceId }
               : {}),
             ...extras(interaction.solution),
           },

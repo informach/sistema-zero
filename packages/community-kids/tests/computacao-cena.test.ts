@@ -104,7 +104,7 @@ const plays = [
   [{ picks: [2, 1, 0] }, { list: [1, 2, 0] }, { focus: 3, picks: [0] }],
   [{ list: [1, 2, 0] }, { picks: [0, 1] }, { picks: [1, 0] }],
   [{ picks: [1, 2, 0] }, { sound: true, picks: [1, 1] }, { list: [2, 0, 1] }],
-  [{ bits: '110010011' }, { list: [0, 1, 0, 1] }, { list: [3, 4, 7, 8] }],
+  [{ bits: '101000000' }, { list: [0, 1, 0, 1] }, { list: [3, 4, 7, 8] }],
   [
     { seen, picks: [1] },
     { seen, picks: [0] },
@@ -126,6 +126,7 @@ test('o Core reconhece as trinta soluções e distingue erros nas dez atividades
   expect(verify(1, 2, { focus: 3, picks: [1] })).toBe('not_yet')
   expect(verify(2, 2, { picks: [1, 1] })).toBe('not_yet')
   expect(verify(3, 1, { sound: false, picks: [1, 1] })).toBe('not_yet')
+  expect(verify(4, 0, { bits: '100100000' })).toBe('not_yet')
   expect(verify(4, 1, { list: [1, 0, 0, 1] })).toBe('not_yet')
   expect(verify(5, 1, { seen: [0], picks: [0] })).toBe('not_yet')
   expect(verify(6, 2, { picks: [1, -1] })).toBe('not_yet')

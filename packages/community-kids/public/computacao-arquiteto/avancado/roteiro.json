@@ -45,19 +45,19 @@
       "bncc": "EF08CO01",
       "stops": ["Parar", "Chamar", "Retornar"],
       "icons": ["folder-open", "repeat-2", "arrow-right-left"],
-      "adult": "A função conta arquivos, inclusive os das subpastas. Pastas vazias não somam arquivos. Compare chamadas e retornos passo a passo.",
+      "adult": "A atividade começa com números e passa para pastas. A função conta arquivos, inclusive os das subpastas. Compare chamadas e retornos passo a passo.",
       "ask": "Por que a mesma função funciona em uma pasta vazia e em outra com várias camadas?",
       "rounds": [
         [
-          "Onde parar?",
-          "Uma função recebe um item e devolve um número. Para contar só arquivos, que número ela devolve em cada caso?",
-          "Conte só arquivos. Uma pasta vazia não tem nenhum.",
-          "O arquivo devolve um. Sem itens, a soma começa e termina em zero.",
-          "Uma pasta vazia não é um arquivo. Verifique os dois retornos."
+          "Escada de chamadas",
+          "Uma função recebe o número n. Se n for 0, ela devolve 0. Nos outros casos, devolve n + soma(n − 1), ou seja, chama a si mesma com um número menor. Quanto devolvem soma(1) e soma(4)?",
+          "Desça a escada até soma(0). Depois suba, somando cada n ao resultado que voltou.",
+          "soma(4) = 4 + soma(3). Descendo até soma(0) e subindo, os resultados são 0, 1, 3, 6 e 10. Sem a parada no zero, ela nunca terminaria.",
+          "Comece por soma(0) = 0 e suba um degrau de cada vez."
         ],
         [
           "Descer e voltar",
-          "Uma pasta pode conter outra pasta. Faça a função chamar a si mesma para contar cada item e juntar as respostas.",
+          "Conte os arquivos com uma função que chama a si mesma. Um arquivo devolve 1 e uma pasta vazia devolve 0. O que fazer com cada item da pasta?",
           "Uma chamada para a própria pasta voltaria ao mesmo lugar. Desça para cada filho e some os retornos.",
           "Isso é recursão. Cada chamada resolve uma parte menor até chegar a um arquivo ou a uma pasta vazia.",
           "Desça um nível por chamada. Acumule a resposta em vez de substituir o total."
@@ -71,7 +71,7 @@
         ]
       ],
       "exemplos": [
-        "Exemplo: uma função conta só lápis. Para um lápis, ela devolve 1. Para um estojo sem nada dentro, devolve 0.",
+        "Exemplo: dobro(0) = 1 e, nos outros casos, dobro(n) = 2 × dobro(n − 1). Então dobro(1) = 2 × 1 = 2, dobro(2) = 2 × 2 = 4 e dobro(3) = 2 × 4 = 8.",
         "Exemplo: para contar os lápis de uma mochila, abra cada estojo, conte o que há dentro e some. Se houver estojo dentro de estojo, repita.",
         "Exemplo: a pasta C tem 2 arquivos. A B tem 1 arquivo e a pasta C: 1 + 2 = 3. A A tem 4 arquivos e a pasta B: 4 + 3 = 7."
       ]
@@ -289,7 +289,7 @@
           "Priorize a escola com mais travessias sem rampa. Escolha um indicador para acompanhar a obra e prepare sua proposta.",
           "Compare o total de travessias sem rampa antes e depois da ação no mesmo entorno.",
           "A escola Sul tem três travessias sem rampa. Uma nova vistoria mostra se a intervenção melhorou o acesso.",
-          "Procure o local com mais travessias sem rampa e um indicador que possa ser medido de novo."
+          "Procure o local com mais travessias sem rampa e um indicador que mostre se o acesso mudou."
         ]
       ],
       "exemplos": [
@@ -363,7 +363,7 @@
           "Escolha o que fazer com os dois aparelhos. Preserve os dados pessoais e evite riscos durante o descarte.",
           "Reaproveite o que está seguro. Bateria estufada pode pegar fogo: não toque nela e peça ajuda.",
           "O tablet seguro pode voltar ao uso após a limpeza de dados. Um adulto deve acionar assistência especializada para a bateria.",
-          "Não ligue nem abra o aparelho danificado. Verifique se o outro precisa mesmo ser descartado."
+          "Pense nos dados que ficam no aparelho e no perigo de deixar a bateria parada."
         ]
       ],
       "exemplos": [
@@ -446,7 +446,7 @@
     "5": [
       "Palco contém uma foto e a pasta Som. Som contém uma trilha e duas pastas. Voz guarda um arquivo de fala. A outra pasta está vazia."
     ],
-    "6": ["Lia pediu uma vaga na sala Sol. Há duas vagas no total e uma já está ocupada."],
+    "6": ["Debinha pediu uma vaga na sala Sol. Há duas vagas no total e uma já está ocupada."],
     "7": [
       "Na sala Sol, há dois lugares e um ocupado. Na sala Mar, há quatro lugares e dois ocupados."
     ],
@@ -524,8 +524,8 @@
       "As duas tentaram usar o desvio ao mesmo tempo. Atrase a saída de uma delas."
     ],
     "3": [
-      "O item já é um arquivo. Quantos arquivos há nesse único item?",
-      "A pasta está vazia. Ela mesma não entra na contagem."
+      "soma(1) = 1 + soma(0). E soma(0) é o caso de parada, que devolve 0.",
+      "soma(4) = 4 + soma(3). Falta calcular soma(3), soma(2) e soma(1) antes de somar."
     ],
     "4": [
       "Chamar a função com a mesma pasta repete o problema sem parar. Tente descer um nível.",
@@ -607,7 +607,7 @@
     ],
     "23": [
       "Compare quantas travessias ainda estão sem rampa em cada escola.",
-      "Qual medida permite verificar a mudança nas travessias depois da obra?"
+      "Esse número mede o esforço da equipe. Uma obra cara pode deixar travessias sem rampa. O que mostra se o acesso mudou?"
     ],
     "24": [
       "Compare o preço do pacote com o orçamento disponível em cada região.",
@@ -630,8 +630,8 @@
       "Compare o valor de um ano de uso em cada plano. Ambos têm suporte."
     ],
     "29": [
-      "O primeiro aparelho funciona e tem suporte. Que destino preserva o aparelho e apaga os dados?",
-      "Uma bateria danificada não pode ir para o lixo comum. Alerte um adulto para buscar ajuda especializada."
+      "O aparelho pode voltar ao uso, mas ainda guarda fotos e senhas de quem o usou antes. O que falta fazer?",
+      "A bateria estufada pode pegar fogo mesmo guardada e sem uso. Quem sabe retirar com segurança?"
     ]
   },
   "tasks": [
@@ -658,11 +658,8 @@
       ]
     },
     {
-      "goal": [1, 0],
-      "groups": [
-        ["Se for arquivo, devolver", ["0", "1", "2"]],
-        ["Se a pasta estiver vazia", ["0", "1", "2"]]
-      ]
+      "goal": [1, 2],
+      "groups": [["soma(1) devolve", ["0", "1", "2"]], ["soma(4) devolve", ["4", "7", "10"]]]
     },
     {
       "goal": [0, 1],
@@ -791,7 +788,10 @@
       "goal": [1, 0],
       "groups": [
         ["Onde solicitar rampas primeiro?", ["Norte", "Sul"]],
-        ["Indicador após a obra", ["Travessias sem rampa", "Curtidas do projeto"]]
+        [
+          "Indicador após a obra",
+          ["Travessias sem rampa", "Dinheiro gasto na obra", "Reuniões feitas"]
+        ]
       ]
     },
     {
@@ -832,8 +832,8 @@
     {
       "goal": [0, 1],
       "groups": [
-        ["Tablet seguro e atualizado", ["Apagar dados e reusar", "Descartar"]],
-        ["Bateria estufada", ["Lixo comum", "Acionar assistência"]]
+        ["Tablet seguro e atualizado", ["Apagar dados e reusar", "Reusar como está"]],
+        ["Bateria estufada", ["Guardar para a próxima mostra", "Acionar assistência"]]
       ]
     }
   ]

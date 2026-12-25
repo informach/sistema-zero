@@ -301,17 +301,17 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "Uma função recebe um item e devolve um número. Para contar só arquivos, que número ela devolve em cada caso?",
+        "startingInstructions": "Uma função recebe o número n. Se n for 0, ela devolve 0. Nos outros casos, devolve n + soma(n − 1), ou seja, chama a si mesma com um número menor. Quanto devolvem soma(1) e soma(4)?",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "A função conta arquivos, inclusive os das subpastas. Pastas vazias não somam arquivos. Compare chamadas e retornos passo a passo.",
+          "A atividade começa com números e passa para pastas. A função conta arquivos, inclusive os das subpastas. Compare chamadas e retornos passo a passo.",
           "Por que a mesma função funciona em uma pasta vazia e em outra com várias camadas?"
         ],
         "professionalGuidance": [
           "Construir e acompanhar uma contagem recursiva com arquivos, pastas vazias e subpastas.",
-          "A função conta arquivos, inclusive os das subpastas. Pastas vazias não somam arquivos. Compare chamadas e retornos passo a passo.",
+          "A atividade começa com números e passa para pastas. A função conta arquivos, inclusive os das subpastas. Compare chamadas e retornos passo a passo.",
           "Por que a mesma função funciona em uma pasta vazia e em outra com várias camadas?"
         ],
         "variants": [
@@ -336,38 +336,40 @@
             "steps": [
               {
                 "key": "rodada-1",
-                "title": "Onde parar?",
+                "title": "Escada de chamadas",
                 "learnerDocument": null,
                 "workspace": {
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Onde parar? Uma função recebe um item e devolve um número. Para contar só arquivos, que número ela devolve em cada caso?",
-                    "hints": ["Conte só arquivos. Uma pasta vazia não tem nenhum."],
+                    "prompt": "Escada de chamadas Uma função recebe o número n. Se n for 0, ela devolve 0. Nos outros casos, devolve n + soma(n − 1), ou seja, chama a si mesma com um número menor. Quanto devolvem soma(1) e soma(4)?",
+                    "hints": [
+                      "Desça a escada até soma(0). Depois suba, somando cada n ao resultado que voltou."
+                    ],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
-                          "id": "valores-1-0",
-                          "label": "Arquivo · 1 / Pasta vazia · 0"
+                          "id": "valores-1-2",
+                          "label": "soma(1) · 1 / soma(4) · 2"
                         },
                         {
                           "id": "rever-0",
-                          "label": "Rever o valor de Arquivo"
+                          "label": "Rever o valor de soma(1)"
                         },
                         {
                           "id": "rever-1",
-                          "label": "Rever o valor de Pasta vazia"
+                          "label": "Rever o valor de soma(4)"
                         }
                       ]
                     },
                     "solution": {
-                      "answerId": "valores-1-0",
+                      "answerId": "valores-1-2",
                       "feedbackByChoiceId": {
-                        "rever-0": "Conte só arquivos. Uma pasta vazia não tem nenhum.",
-                        "rever-1": "Conte só arquivos. Uma pasta vazia não tem nenhum."
+                        "rever-0": "Desça a escada até soma(0). Depois suba, somando cada n ao resultado que voltou.",
+                        "rever-1": "Desça a escada até soma(0). Depois suba, somando cada n ao resultado que voltou."
                       },
-                      "explanation": "O arquivo devolve um. Sem itens, a soma começa e termina em zero."
+                      "explanation": "soma(4) = 4 + soma(3). Descendo até soma(0) e subindo, os resultados são 0, 1, 3, 6 e 10. Sem a parada no zero, ela nunca terminaria."
                     }
                   }
                 },
@@ -382,7 +384,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Descer e voltar Uma pasta pode conter outra pasta. Faça a função chamar a si mesma para contar cada item e juntar as respostas. Para cada item da pasta / Com o resultado",
+                    "prompt": "Descer e voltar Conte os arquivos com uma função que chama a si mesma. Um arquivo devolve 1 e uma pasta vazia devolve 0. O que fazer com cada item da pasta? Para cada item da pasta / Com o resultado",
                     "hints": [
                       "Uma chamada para a própria pasta voltaria ao mesmo lugar. Desça para cada filho e some os retornos."
                     ],
@@ -492,7 +494,7 @@
                 "to": "advanced"
               },
               "status": "reviewed",
-              "rationale": "A função conta arquivos, inclusive os das subpastas. Pastas vazias não somam arquivos. Compare chamadas e retornos passo a passo.",
+              "rationale": "A atividade começa com números e passa para pastas. A função conta arquivos, inclusive os das subpastas. Compare chamadas e retornos passo a passo.",
               "objective": "Construir e acompanhar uma contagem recursiva com arquivos, pastas vazias e subpastas.",
               "prerequisites": [
                 "Interpretar tabelas, comparar quantidades e acompanhar uma sequência de ações."
@@ -2066,7 +2068,11 @@
                         },
                         {
                           "id": "plano-0-1",
-                          "label": "Norte / Curtidas do projeto"
+                          "label": "Norte / Dinheiro gasto na obra"
+                        },
+                        {
+                          "id": "plano-0-2",
+                          "label": "Norte / Reuniões feitas"
                         },
                         {
                           "id": "plano-1-0",
@@ -2074,7 +2080,11 @@
                         },
                         {
                           "id": "plano-1-1",
-                          "label": "Sul / Curtidas do projeto"
+                          "label": "Sul / Dinheiro gasto na obra"
+                        },
+                        {
+                          "id": "plano-1-2",
+                          "label": "Sul / Reuniões feitas"
                         }
                       ]
                     },
@@ -2083,7 +2093,9 @@
                       "feedbackByChoiceId": {
                         "plano-0-0": "Compare o total de travessias sem rampa antes e depois da ação no mesmo entorno.",
                         "plano-0-1": "Compare o total de travessias sem rampa antes e depois da ação no mesmo entorno.",
-                        "plano-1-1": "Compare o total de travessias sem rampa antes e depois da ação no mesmo entorno."
+                        "plano-0-2": "Compare o total de travessias sem rampa antes e depois da ação no mesmo entorno.",
+                        "plano-1-1": "Compare o total de travessias sem rampa antes e depois da ação no mesmo entorno.",
+                        "plano-1-2": "Compare o total de travessias sem rampa antes e depois da ação no mesmo entorno."
                       },
                       "explanation": "A escola Sul tem três travessias sem rampa. Uma nova vistoria mostra se a intervenção melhorou o acesso."
                     }
@@ -2586,7 +2598,7 @@
                       "choices": [
                         {
                           "id": "plano-0-0",
-                          "label": "Apagar dados e reusar / Lixo comum"
+                          "label": "Apagar dados e reusar / Guardar para a próxima mostra"
                         },
                         {
                           "id": "plano-0-1",
@@ -2594,11 +2606,11 @@
                         },
                         {
                           "id": "plano-1-0",
-                          "label": "Descartar / Lixo comum"
+                          "label": "Reusar como está / Guardar para a próxima mostra"
                         },
                         {
                           "id": "plano-1-1",
-                          "label": "Descartar / Acionar assistência"
+                          "label": "Reusar como está / Acionar assistência"
                         }
                       ]
                     },

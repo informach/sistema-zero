@@ -116,7 +116,7 @@ test('o avaliador aceita as 30 soluções sem receber anotações pessoais', () 
     { picks: [2] },
     { marked: [3, 1, 0], picks: [1] },
     { picks: [2] },
-    { picks: [0, 1] },
+    { picks: [1, 1] },
     { picks: [0, 2] },
     { marked: [2] },
     { picks: [2, 1] },

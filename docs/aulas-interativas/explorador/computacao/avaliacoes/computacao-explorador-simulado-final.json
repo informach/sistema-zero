@@ -44,7 +44,7 @@
         "criteria": [
           {
             "key": "q-1",
-            "statement": "Pensamento Computacional · EF02CO01",
+            "statement": "O que o mapa mostra · EF02CO01",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -52,7 +52,7 @@
           },
           {
             "key": "q-2",
-            "statement": "Pensamento Computacional · EF02CO02",
+            "statement": "Repetir os passos · EF02CO02",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -60,7 +60,7 @@
           },
           {
             "key": "q-3",
-            "statement": "Pensamento Computacional · EF02CO03",
+            "statement": "Os comandos de cada máquina · EF02CO03",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -68,7 +68,7 @@
           },
           {
             "key": "q-4",
-            "statement": "Pensamento Computacional · EF03CO01",
+            "statement": "Verdadeiro ou falso · EF03CO01",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -76,7 +76,7 @@
           },
           {
             "key": "q-5",
-            "statement": "Pensamento Computacional · EF03CO02",
+            "statement": "Repetir até chegar · EF03CO02",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -84,7 +84,7 @@
           },
           {
             "key": "q-6",
-            "statement": "Pensamento Computacional · EF03CO03",
+            "statement": "Dividir o trabalho · EF03CO03",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -92,7 +92,7 @@
           },
           {
             "key": "q-7",
-            "statement": "Mundo Digital · EF02CO04",
+            "statement": "Peça ou programa · EF02CO04",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -100,7 +100,7 @@
           },
           {
             "key": "q-8",
-            "statement": "Mundo Digital · EF03CO04",
+            "statement": "O que o número conta · EF03CO04",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -108,7 +108,7 @@
           },
           {
             "key": "q-9",
-            "statement": "Mundo Digital · EF03CO05",
+            "statement": "Cada coisa no seu formato · EF03CO05",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -116,7 +116,7 @@
           },
           {
             "key": "q-10",
-            "statement": "Mundo Digital · EF03CO06",
+            "statement": "O que entra e o que sai · EF03CO06",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -124,7 +124,7 @@
           },
           {
             "key": "q-11",
-            "statement": "Cultura Digital · EF02CO05",
+            "statement": "O aparelho e o lugar · EF02CO05",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -132,7 +132,7 @@
           },
           {
             "key": "q-12",
-            "statement": "Cultura Digital · EF02CO06",
+            "statement": "Senha é segredo · EF02CO06",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -140,7 +140,7 @@
           },
           {
             "key": "q-13",
-            "statement": "Cultura Digital · EF03CO07",
+            "statement": "Palavras para a busca · EF03CO07",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -148,7 +148,7 @@
           },
           {
             "key": "q-14",
-            "statement": "Cultura Digital · EF03CO08",
+            "statement": "O convite que todos entendem · EF03CO08",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -156,7 +156,7 @@
           },
           {
             "key": "q-15",
-            "statement": "Cultura Digital · EF03CO09",
+            "statement": "O que não vai para a internet · EF03CO09",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -277,22 +277,120 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Ana desenha um mapa para achar a sala de leitura. O que o mapa precisa mostrar?",
+                    "prompt": "Debinha vai fazer um mapa para os colegas acharem a sala de leitura. O que o mapa precisa mostrar?",
                     "hints": [],
+                    "figure": {
+                      "title": "A planta da escola",
+                      "description": "A entrada fica embaixo, à esquerda. Um corredor passa no meio. Em cima há três salas: o banheiro, a sala de arte e a sala de leitura.",
+                      "kind": "illustration",
+                      "width": 520,
+                      "height": 300,
+                      "elements": [
+                        {
+                          "shape": "rect",
+                          "origin": [20, 20],
+                          "width": 480,
+                          "height": 260,
+                          "color": "ink",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [20, 20],
+                          "width": 150,
+                          "height": 110,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [47, 83],
+                          "text": "Banheiro",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [170, 20],
+                          "width": 165,
+                          "height": 110,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [181, 83],
+                          "text": "Sala de arte",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [335, 20],
+                          "width": 165,
+                          "height": 110,
+                          "color": "amber",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [375, 70],
+                          "text": "Sala de",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [375, 98],
+                          "text": "leitura",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [212, 168],
+                          "text": "Corredor",
+                          "size": 22,
+                          "color": "teal"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [170, 190],
+                          "width": 330,
+                          "height": 90,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [305, 243],
+                          "text": "Pátio",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [53, 243],
+                          "text": "Entrada",
+                          "size": 22,
+                          "color": "red"
+                        }
+                      ]
+                    },
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "A cor das meias de Ana"
+                          "label": "A cor da porta da sala"
                         },
                         {
                           "id": "opcao-2",
-                          "label": "O desenho de cada livro"
+                          "label": "Quantas janelas a escola tem"
                         },
                         {
                           "id": "opcao-3",
-                          "label": "O corredor que vai da entrada até a sala"
+                          "label": "O caminho da entrada até a sala"
                         },
                         {
                           "id": "opcao-4",
@@ -307,12 +405,12 @@
                     "solution": {
                       "answerId": "opcao-3",
                       "feedbackByChoiceId": {
-                        "opcao-1": "O mapa serve para chegar. Por isso, o caminho da entrada até a sala é o que não pode faltar.",
-                        "opcao-2": "O mapa serve para chegar. Por isso, o caminho da entrada até a sala é o que não pode faltar.",
-                        "opcao-4": "O mapa serve para chegar. Por isso, o caminho da entrada até a sala é o que não pode faltar.",
+                        "opcao-1": "A cor não diz por onde andar para chegar.",
+                        "opcao-2": "As janelas não levam ninguém até a sala.",
+                        "opcao-4": "O nome é da autora. Ele não ajuda a chegar.",
                         "blank": "Ficou em branco."
                       },
-                      "explanation": "O mapa serve para chegar. Por isso, o caminho da entrada até a sala é o que não pode faltar."
+                      "explanation": "O mapa serve para chegar. Por isso, o caminho da entrada até a sala não pode faltar."
                     }
                   }
                 },
@@ -334,8 +432,125 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O robô repete duas vezes estes passos: avance, vire. O que ele faz?",
+                    "prompt": "O robô repete 2 vezes estes passos: avance, vire. O que ele faz?",
                     "hints": [],
+                    "figure": {
+                      "title": "O programa do robô",
+                      "description": "O robô tem um bloco escrito: repetir 2 vezes. Dentro do bloco há dois passos: avance e vire.",
+                      "kind": "illustration",
+                      "width": 520,
+                      "height": 300,
+                      "elements": [
+                        {
+                          "shape": "line",
+                          "points": [[70, 90], [70, 76]],
+                          "color": "ink",
+                          "dashed": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [70, 72],
+                          "radius": 5,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [40, 90],
+                          "width": 60,
+                          "height": 46,
+                          "color": "blue",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [58, 110],
+                          "radius": 7,
+                          "color": "paper",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [82, 110],
+                          "radius": 7,
+                          "color": "paper",
+                          "outline": false
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[58, 126], [82, 126]],
+                          "color": "paper",
+                          "dashed": false
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [46, 142],
+                          "width": 48,
+                          "height": 40,
+                          "color": "blue",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [56, 190],
+                          "radius": 8,
+                          "color": "ink",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [84, 190],
+                          "radius": 8,
+                          "color": "ink",
+                          "outline": false
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [150, 60],
+                          "width": 340,
+                          "height": 190,
+                          "color": "violet",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [170, 96],
+                          "text": "Repetir 2 vezes",
+                          "size": 26,
+                          "color": "violet"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [190, 116],
+                          "width": 280,
+                          "height": 50,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [210, 149],
+                          "text": "avance",
+                          "size": 24,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [190, 180],
+                          "width": 280,
+                          "height": 50,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [210, 213],
+                          "text": "vire",
+                          "size": 24,
+                          "color": "ink"
+                        }
+                      ]
+                    },
                     "kind": "choice",
                     "config": {
                       "choices": [
@@ -353,7 +568,7 @@
                         },
                         {
                           "id": "opcao-4",
-                          "label": "Avance e vire uma vez só"
+                          "label": "Avance, vire"
                         },
                         {
                           "id": "blank",
@@ -364,9 +579,9 @@
                     "solution": {
                       "answerId": "opcao-1",
                       "feedbackByChoiceId": {
-                        "opcao-2": "Cada repetição faz os dois passos, na mesma ordem.",
-                        "opcao-3": "Cada repetição faz os dois passos, na mesma ordem.",
-                        "opcao-4": "Cada repetição faz os dois passos, na mesma ordem.",
+                        "opcao-2": "Ele não termina um passo para começar o outro. Faz os dois e depois repete os dois.",
+                        "opcao-3": "A ordem trocou. O primeiro passo é avance.",
+                        "opcao-4": "Assim ele fez uma vez só. O pedido é repetir 2 vezes.",
                         "blank": "Ficou em branco."
                       },
                       "explanation": "Cada repetição faz os dois passos, na mesma ordem."
@@ -391,7 +606,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A calculadora e um robô de brinquedo recebem o mesmo pedido: some 4 e 3. O que acontece?",
+                    "prompt": "Um robô de brinquedo só sabe andar e virar. Ele e a calculadora recebem o mesmo pedido: some 4 e 3. O que acontece?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
@@ -402,11 +617,11 @@
                         },
                         {
                           "id": "opcao-2",
-                          "label": "A calculadora mostra 7, e o robô não entende"
+                          "label": "A calculadora mostra 7 e o robô não entende"
                         },
                         {
                           "id": "opcao-3",
-                          "label": "O robô anda 7 passos, e a calculadora desliga"
+                          "label": "Os dois andam 7 passos"
                         },
                         {
                           "id": "opcao-4",
@@ -421,9 +636,9 @@
                     "solution": {
                       "answerId": "opcao-2",
                       "feedbackByChoiceId": {
-                        "opcao-1": "Cada máquina segue os comandos que conhece. Somar é um comando da calculadora.",
-                        "opcao-3": "Cada máquina segue os comandos que conhece. Somar é um comando da calculadora.",
-                        "opcao-4": "Cada máquina segue os comandos que conhece. Somar é um comando da calculadora.",
+                        "opcao-1": "O robô só sabe andar e virar. Ele não tem o comando de somar.",
+                        "opcao-3": "A calculadora não anda. E o robô não recebeu um pedido de andar.",
+                        "opcao-4": "A calculadora tem o comando de somar: 4 e 3 dão 7.",
                         "blank": "Ficou em branco."
                       },
                       "explanation": "Cada máquina segue os comandos que conhece. Somar é um comando da calculadora."
@@ -450,6 +665,123 @@
                     "version": 1,
                     "prompt": "Na mesa há 5 lápis e 2 borrachas. Qual frase é verdadeira?",
                     "hints": [],
+                    "figure": {
+                      "title": "A mesa",
+                      "description": "Na mesa há 5 lápis em cima e 2 borrachas embaixo.",
+                      "kind": "illustration",
+                      "width": 520,
+                      "height": 300,
+                      "elements": [
+                        {
+                          "shape": "rect",
+                          "origin": [60, 60],
+                          "width": 22,
+                          "height": 90,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "polygon",
+                          "points": [[60, 60], [82, 60], [71, 32]],
+                          "color": "ink",
+                          "outline": false
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [140, 60],
+                          "width": 22,
+                          "height": 90,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "polygon",
+                          "points": [[140, 60], [162, 60], [151, 32]],
+                          "color": "ink",
+                          "outline": false
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [220, 60],
+                          "width": 22,
+                          "height": 90,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "polygon",
+                          "points": [[220, 60], [242, 60], [231, 32]],
+                          "color": "ink",
+                          "outline": false
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [300, 60],
+                          "width": 22,
+                          "height": 90,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "polygon",
+                          "points": [[300, 60], [322, 60], [311, 32]],
+                          "color": "ink",
+                          "outline": false
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [380, 60],
+                          "width": 22,
+                          "height": 90,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "polygon",
+                          "points": [[380, 60], [402, 60], [391, 32]],
+                          "color": "ink",
+                          "outline": false
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [130, 200],
+                          "width": 90,
+                          "height": 46,
+                          "color": "red",
+                          "outline": false
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [190, 200],
+                          "width": 30,
+                          "height": 46,
+                          "color": "blue",
+                          "outline": false
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [290, 200],
+                          "width": 90,
+                          "height": 46,
+                          "color": "red",
+                          "outline": false
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [350, 200],
+                          "width": 30,
+                          "height": 46,
+                          "color": "blue",
+                          "outline": false
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[20, 275], [500, 275]],
+                          "color": "ink",
+                          "dashed": false
+                        }
+                      ]
+                    },
                     "kind": "choice",
                     "config": {
                       "choices": [
@@ -463,11 +795,11 @@
                         },
                         {
                           "id": "opcao-3",
-                          "label": "Não é verdade que há 5 lápis"
+                          "label": "Há 5 borrachas"
                         },
                         {
                           "id": "opcao-4",
-                          "label": "Não é verdade que há mais borrachas do que lápis"
+                          "label": "Não há 5 borrachas"
                         },
                         {
                           "id": "blank",
@@ -478,12 +810,12 @@
                     "solution": {
                       "answerId": "opcao-4",
                       "feedbackByChoiceId": {
-                        "opcao-1": "Há menos borrachas do que lápis. A frase “há mais borrachas” é falsa. Com “não é verdade que” na frente, ela fica verdadeira.",
-                        "opcao-2": "Há menos borrachas do que lápis. A frase “há mais borrachas” é falsa. Com “não é verdade que” na frente, ela fica verdadeira.",
-                        "opcao-3": "Há menos borrachas do que lápis. A frase “há mais borrachas” é falsa. Com “não é verdade que” na frente, ela fica verdadeira.",
+                        "opcao-1": "São 2 borrachas e 5 lápis. Há menos borrachas.",
+                        "opcao-2": "Há 5 lápis na mesa. Com o “não”, a frase ficou falsa.",
+                        "opcao-3": "As borrachas são 2. Os lápis é que são 5.",
                         "blank": "Ficou em branco."
                       },
-                      "explanation": "Há menos borrachas do que lápis. A frase “há mais borrachas” é falsa. Com “não é verdade que” na frente, ela fica verdadeira."
+                      "explanation": "Conte as borrachas: são 2. A frase “há 5 borrachas” é falsa. Com o “não”, ela fica verdadeira."
                     }
                   }
                 },
@@ -507,6 +839,112 @@
                     "version": 1,
                     "prompt": "O robô precisa chegar à porta, mas ninguém sabe quantos passos faltam. Qual ordem funciona?",
                     "hints": [],
+                    "figure": {
+                      "title": "O robô e a porta",
+                      "description": "O robô está à esquerda e a porta, à direita. No meio, um ponto de interrogação: ninguém sabe quantos passos faltam.",
+                      "kind": "illustration",
+                      "width": 520,
+                      "height": 300,
+                      "elements": [
+                        {
+                          "shape": "line",
+                          "points": [[70, 110], [70, 96]],
+                          "color": "ink",
+                          "dashed": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [70, 92],
+                          "radius": 5,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [40, 110],
+                          "width": 60,
+                          "height": 46,
+                          "color": "blue",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [58, 130],
+                          "radius": 7,
+                          "color": "paper",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [82, 130],
+                          "radius": 7,
+                          "color": "paper",
+                          "outline": false
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[58, 146], [82, 146]],
+                          "color": "paper",
+                          "dashed": false
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [46, 162],
+                          "width": 48,
+                          "height": 40,
+                          "color": "blue",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [56, 210],
+                          "radius": 8,
+                          "color": "ink",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [84, 210],
+                          "radius": 8,
+                          "color": "ink",
+                          "outline": false
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[120, 210], [370, 210]],
+                          "color": "teal",
+                          "dashed": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [229, 186],
+                          "text": "?",
+                          "size": 60,
+                          "color": "amber"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [390, 70],
+                          "width": 90,
+                          "height": 150,
+                          "color": "violet",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [465, 150],
+                          "radius": 6,
+                          "color": "paper",
+                          "outline": false
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[20, 222], [500, 222]],
+                          "color": "ink",
+                          "dashed": false
+                        }
+                      ]
+                    },
                     "kind": "choice",
                     "config": {
                       "choices": [
@@ -524,7 +962,7 @@
                         },
                         {
                           "id": "opcao-4",
-                          "label": "Vire para o lado e pare"
+                          "label": "Vire para a porta e pare"
                         },
                         {
                           "id": "blank",
@@ -535,9 +973,9 @@
                     "solution": {
                       "answerId": "opcao-1",
                       "feedbackByChoiceId": {
-                        "opcao-2": "Quando a gente não sabe a quantidade, a ordem diz o sinal de parar: até tocar na porta.",
-                        "opcao-3": "Quando a gente não sabe a quantidade, a ordem diz o sinal de parar: até tocar na porta.",
-                        "opcao-4": "Quando a gente não sabe a quantidade, a ordem diz o sinal de parar: até tocar na porta.",
+                        "opcao-2": "Podem faltar mais de 3 passos. O robô pararia no meio do caminho.",
+                        "opcao-3": "Falta o sinal de parar. Ele continuaria depois da porta.",
+                        "opcao-4": "Virar não tira o robô do lugar.",
                         "blank": "Ficou em branco."
                       },
                       "explanation": "Quando a gente não sabe a quantidade, a ordem diz o sinal de parar: até tocar na porta."
@@ -569,19 +1007,19 @@
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Gravar todos falando ao mesmo tempo"
+                          "label": "Gravar tudo e escrever as falas depois"
                         },
                         {
                           "id": "opcao-2",
-                          "label": "Gravar tudo e só depois pensar nas falas"
+                          "label": "Escrever as falas e gravar sem combinar quem fala"
                         },
                         {
                           "id": "opcao-3",
-                          "label": "Escrever as falas, gravar cada parte e juntar as gravações"
+                          "label": "Escrever as falas, gravar cada parte e juntar"
                         },
                         {
                           "id": "opcao-4",
-                          "label": "Escolher só a cor da capa"
+                          "label": "Gravar cada parte e deixar as partes separadas"
                         },
                         {
                           "id": "blank",
@@ -592,9 +1030,9 @@
                     "solution": {
                       "answerId": "opcao-3",
                       "feedbackByChoiceId": {
-                        "opcao-1": "Em partes pequenas, cada tarefa fica mais fácil. No fim, a turma junta tudo.",
-                        "opcao-2": "Em partes pequenas, cada tarefa fica mais fácil. No fim, a turma junta tudo.",
-                        "opcao-4": "Em partes pequenas, cada tarefa fica mais fácil. No fim, a turma junta tudo.",
+                        "opcao-1": "As falas vêm antes. Sem elas, ninguém sabe o que dizer na gravação.",
+                        "opcao-2": "Falta dizer quem grava cada parte. Todos podem falar ao mesmo tempo.",
+                        "opcao-4": "Falta juntar. Em pedaços, ninguém ouve a história inteira.",
                         "blank": "Ficou em branco."
                       },
                       "explanation": "Em partes pequenas, cada tarefa fica mais fácil. No fim, a turma junta tudo."
@@ -619,18 +1057,135 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O tablet tem uma tela de vidro e um programa de pintar. Qual deles é o software?",
+                    "prompt": "O tablet tem uma tela, um botão, uma caixinha de som e um programa de pintar. Qual deles é o software?",
                     "hints": [],
+                    "figure": {
+                      "title": "O tablet",
+                      "description": "O tablet tem uma tela, um botão de ligar e uma caixinha de som. Na tela, está aberto um programa de pintar.",
+                      "kind": "illustration",
+                      "width": 520,
+                      "height": 300,
+                      "elements": [
+                        {
+                          "shape": "rect",
+                          "origin": [60, 40],
+                          "width": 330,
+                          "height": 210,
+                          "color": "ink",
+                          "outline": false
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [82, 60],
+                          "width": 260,
+                          "height": 170,
+                          "color": "paper",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [366, 145],
+                          "radius": 11,
+                          "color": "red",
+                          "outline": false
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[120, 262], [170, 262]],
+                          "color": "ink",
+                          "dashed": false
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[120, 270], [170, 270]],
+                          "color": "ink",
+                          "dashed": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [173, 96],
+                          "text": "Pintar",
+                          "size": 24,
+                          "color": "violet"
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [120, 130],
+                          "radius": 14,
+                          "color": "red",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [120, 165],
+                          "radius": 14,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [120, 200],
+                          "radius": 14,
+                          "color": "green",
+                          "outline": false
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[160, 190], [200, 130], [240, 180], [290, 125]],
+                          "color": "blue",
+                          "dashed": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [408, 100],
+                          "text": "tela",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[404, 94], [330, 100]],
+                          "color": "amber",
+                          "dashed": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [408, 152],
+                          "text": "botão",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[404, 146], [380, 145]],
+                          "color": "ink",
+                          "dashed": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [190, 284],
+                          "text": "caixinha de som",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[184, 277], [174, 268]],
+                          "color": "ink",
+                          "dashed": false
+                        }
+                      ]
+                    },
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "A tela de vidro"
+                          "label": "A tela"
                         },
                         {
                           "id": "opcao-2",
-                          "label": "O botão do lado"
+                          "label": "O botão de ligar"
                         },
                         {
                           "id": "opcao-3",
@@ -649,12 +1204,12 @@
                     "solution": {
                       "answerId": "opcao-4",
                       "feedbackByChoiceId": {
-                        "opcao-1": "O software é o programa, que dá as instruções. A tela, o botão e a caixinha de som são peças do aparelho, o hardware.",
-                        "opcao-2": "O software é o programa, que dá as instruções. A tela, o botão e a caixinha de som são peças do aparelho, o hardware.",
-                        "opcao-3": "O software é o programa, que dá as instruções. A tela, o botão e a caixinha de som são peças do aparelho, o hardware.",
+                        "opcao-1": "A tela é uma peça: dá para tocar nela. Peça é hardware.",
+                        "opcao-2": "O botão é uma peça do aparelho. Peça é hardware.",
+                        "opcao-3": "A caixinha é uma peça que toca o som. Peça é hardware.",
                         "blank": "Ficou em branco."
                       },
-                      "explanation": "O software é o programa, que dá as instruções. A tela, o botão e a caixinha de som são peças do aparelho, o hardware."
+                      "explanation": "O software é o programa, que dá as instruções. A tela, o botão e a caixinha de som são as peças, o hardware."
                     }
                   }
                 },
@@ -676,14 +1231,14 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "No caderno da horta está escrito só o número 6. O que falta para a gente entender?",
+                    "prompt": "Na tela da horta aparece só o número 6. O que falta para a gente entender?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Escrever o 6 bem grande"
+                          "label": "Dizer em que dia o 6 foi escrito"
                         },
                         {
                           "id": "opcao-2",
@@ -691,11 +1246,11 @@
                         },
                         {
                           "id": "opcao-3",
-                          "label": "Pintar o 6 de verde"
+                          "label": "Escrever 6 e depois 7"
                         },
                         {
                           "id": "opcao-4",
-                          "label": "Escrever o 6 de novo"
+                          "label": "Escrever a palavra seis"
                         },
                         {
                           "id": "blank",
@@ -706,9 +1261,9 @@
                     "solution": {
                       "answerId": "opcao-2",
                       "feedbackByChoiceId": {
-                        "opcao-1": "O 6 sozinho é um dado. Quando a gente diz o que ele conta, ele vira uma informação.",
-                        "opcao-3": "O 6 sozinho é um dado. Quando a gente diz o que ele conta, ele vira uma informação.",
-                        "opcao-4": "O 6 sozinho é um dado. Quando a gente diz o que ele conta, ele vira uma informação.",
+                        "opcao-1": "O dia ajuda, mas ainda falta saber: são 6 o quê?",
+                        "opcao-3": "O 7 sozinho também não diz o que foi contado.",
+                        "opcao-4": "“Seis” diz o mesmo que 6. Ainda falta saber: seis o quê?",
                         "blank": "Ficou em branco."
                       },
                       "explanation": "O 6 sozinho é um dado. Quando a gente diz o que ele conta, ele vira uma informação."
@@ -744,15 +1299,15 @@
                         },
                         {
                           "id": "opcao-2",
-                          "label": "Uma foto"
+                          "label": "Uma foto do passarinho"
                         },
                         {
                           "id": "opcao-3",
-                          "label": "Um desenho"
+                          "label": "Um desenho do passarinho"
                         },
                         {
                           "id": "opcao-4",
-                          "label": "Uma lista de números"
+                          "label": "Um texto sobre o canto"
                         },
                         {
                           "id": "blank",
@@ -763,9 +1318,9 @@
                     "solution": {
                       "answerId": "opcao-1",
                       "feedbackByChoiceId": {
-                        "opcao-2": "A gravação de áudio guarda o som. A foto e o desenho guardam a imagem.",
-                        "opcao-3": "A gravação de áudio guarda o som. A foto e o desenho guardam a imagem.",
-                        "opcao-4": "A gravação de áudio guarda o som. A foto e o desenho guardam a imagem.",
+                        "opcao-2": "A foto guarda a imagem. Ela não tem som.",
+                        "opcao-3": "O desenho mostra como ele é. Ele não guarda o canto.",
+                        "opcao-4": "O texto guarda palavras. Amanhã não dá para ouvir o canto.",
                         "blank": "Ficou em branco."
                       },
                       "explanation": "A gravação de áudio guarda o som. A foto e o desenho guardam a imagem."
@@ -820,9 +1375,9 @@
                     "solution": {
                       "answerId": "opcao-3",
                       "feedbackByChoiceId": {
-                        "opcao-1": "O microfone é a peça de entrada: ele manda a voz para o computador. A tela é a saída.",
-                        "opcao-2": "O microfone é a peça de entrada: ele manda a voz para o computador. A tela é a saída.",
-                        "opcao-4": "O microfone é a peça de entrada: ele manda a voz para o computador. A tela é a saída.",
+                        "opcao-1": "A tela mostrou as palavras: ela é a saída. A voz entrou por outra peça.",
+                        "opcao-2": "A impressora põe no papel o que o computador manda. É saída.",
+                        "opcao-4": "A caixa de som toca o som para você. Ela não ouve a sua voz.",
                         "blank": "Ficou em branco."
                       },
                       "explanation": "O microfone é a peça de entrada: ele manda a voz para o computador. A tela é a saída."
@@ -858,15 +1413,15 @@
                         },
                         {
                           "id": "opcao-2",
-                          "label": "O celular, que é leve e cabe no bolso"
+                          "label": "O celular, que cabe no bolso"
                         },
                         {
                           "id": "opcao-3",
-                          "label": "A televisão da sala"
+                          "label": "O tablet grande, que não cabe na mochila"
                         },
                         {
                           "id": "opcao-4",
-                          "label": "A impressora"
+                          "label": "O notebook, que precisa de uma mesa"
                         },
                         {
                           "id": "blank",
@@ -877,9 +1432,9 @@
                     "solution": {
                       "answerId": "opcao-2",
                       "feedbackByChoiceId": {
-                        "opcao-1": "O aparelho combina com o lugar. O celular vai junto no passeio e mostra o mapa.",
-                        "opcao-3": "O aparelho combina com o lugar. O celular vai junto no passeio e mostra o mapa.",
-                        "opcao-4": "O aparelho combina com o lugar. O celular vai junto no passeio e mostra o mapa.",
+                        "opcao-1": "No caminho do parque não há tomada.",
+                        "opcao-3": "Você teria de levar o tablet na mão o passeio todo.",
+                        "opcao-4": "Andando, não há mesa para apoiar o notebook.",
                         "blank": "Ficou em branco."
                       },
                       "explanation": "O aparelho combina com o lugar. O celular vai junto no passeio e mostra o mapa."
@@ -911,7 +1466,7 @@
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Mando a senha só uma vez"
+                          "label": "Mando a senha, mas só uma vez"
                         },
                         {
                           "id": "opcao-2",
@@ -923,7 +1478,7 @@
                         },
                         {
                           "id": "opcao-4",
-                          "label": "Não mando a senha e conto a um adulto de confiança"
+                          "label": "Não mando e conto a um adulto de confiança"
                         },
                         {
                           "id": "blank",
@@ -934,9 +1489,9 @@
                     "solution": {
                       "answerId": "opcao-4",
                       "feedbackByChoiceId": {
-                        "opcao-1": "Quem tem a senha entra na sua conta. Por isso, a senha não se manda, nem um pedacinho.",
-                        "opcao-2": "Quem tem a senha entra na sua conta. Por isso, a senha não se manda, nem um pedacinho.",
-                        "opcao-3": "Quem tem a senha entra na sua conta. Por isso, a senha não se manda, nem um pedacinho.",
+                        "opcao-1": "Uma vez já basta para a pessoa entrar na sua conta.",
+                        "opcao-2": "Com o começo, fica mais fácil descobrir o resto.",
+                        "opcao-3": "A senha dela também é segredo. E a sua iria embora do mesmo jeito.",
                         "blank": "Ficou em branco."
                       },
                       "explanation": "Quem tem a senha entra na sua conta. Por isso, a senha não se manda, nem um pedacinho."
@@ -972,15 +1527,15 @@
                         },
                         {
                           "id": "opcao-2",
-                          "label": "animais legais"
+                          "label": "tartaruga desenho"
                         },
                         {
                           "id": "opcao-3",
-                          "label": "eu queria saber uma coisa"
+                          "label": "ovos receita"
                         },
                         {
                           "id": "opcao-4",
-                          "label": "fotos do mar"
+                          "label": "época de praia"
                         },
                         {
                           "id": "blank",
@@ -991,9 +1546,9 @@
                     "solution": {
                       "answerId": "opcao-1",
                       "feedbackByChoiceId": {
-                        "opcao-2": "As palavras mais importantes da pergunta ajudam a busca a achar a resposta.",
-                        "opcao-3": "As palavras mais importantes da pergunta ajudam a busca a achar a resposta.",
-                        "opcao-4": "As palavras mais importantes da pergunta ajudam a busca a achar a resposta.",
+                        "opcao-2": "A busca mostraria desenhos. Faltou falar dos ovos.",
+                        "opcao-3": "A busca mostraria comida. Faltou falar das tartarugas.",
+                        "opcao-4": "A busca mostraria viagens. Faltaram a tartaruga e os ovos.",
                         "blank": "Ficou em branco."
                       },
                       "explanation": "As palavras mais importantes da pergunta ajudam a busca a achar a resposta."
@@ -1025,11 +1580,11 @@
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Um texto bem comprido"
+                          "label": "Um texto com letras bem grandes"
                         },
                         {
                           "id": "opcao-2",
-                          "label": "Uma lista de palavras"
+                          "label": "Uma lista curta com a hora e o lugar"
                         },
                         {
                           "id": "opcao-3",
@@ -1037,7 +1592,7 @@
                         },
                         {
                           "id": "opcao-4",
-                          "label": "Um arquivo com o nome “convite”"
+                          "label": "Uma foto da festa do ano passado"
                         },
                         {
                           "id": "blank",
@@ -1048,9 +1603,9 @@
                     "solution": {
                       "answerId": "opcao-3",
                       "feedbackByChoiceId": {
-                        "opcao-1": "Cada formato serve para um jeito de receber o recado. Quem não lê pode ouvir o áudio.",
-                        "opcao-2": "Cada formato serve para um jeito de receber o recado. Quem não lê pode ouvir o áudio.",
-                        "opcao-4": "Cada formato serve para um jeito de receber o recado. Quem não lê pode ouvir o áudio.",
+                        "opcao-1": "As letras cresceram, mas ela ainda precisa ler.",
+                        "opcao-2": "A lista é curta, mas também é para ler.",
+                        "opcao-4": "A foto mostra outra festa. Ela não diz o dia nem a hora desta.",
                         "blank": "Ficou em branco."
                       },
                       "explanation": "Cada formato serve para um jeito de receber o recado. Quem não lê pode ouvir o áudio."
@@ -1077,12 +1632,86 @@
                     "version": 1,
                     "prompt": "No canto do seu desenho aparece o endereço da casa de um colega. Você quer pôr o desenho no mural da internet. O que fazer?",
                     "hints": [],
+                    "figure": {
+                      "title": "O desenho para o mural",
+                      "description": "Um desenho com uma casa, uma árvore e o sol. No canto de baixo está escrito: Rua das Flores, 12.",
+                      "kind": "illustration",
+                      "width": 520,
+                      "height": 300,
+                      "elements": [
+                        {
+                          "shape": "rect",
+                          "origin": [20, 15],
+                          "width": 480,
+                          "height": 270,
+                          "color": "ink",
+                          "outline": true
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [440, 65],
+                          "radius": 26,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [120, 130],
+                          "width": 120,
+                          "height": 90,
+                          "color": "red",
+                          "outline": false
+                        },
+                        {
+                          "shape": "polygon",
+                          "points": [[105, 130], [255, 130], [180, 75]],
+                          "color": "violet",
+                          "outline": false
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [165, 165],
+                          "width": 32,
+                          "height": 55,
+                          "color": "paper",
+                          "outline": false
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [330, 160],
+                          "width": 18,
+                          "height": 60,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [339, 135],
+                          "radius": 36,
+                          "color": "green",
+                          "outline": false
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[40, 222], [480, 222]],
+                          "color": "ink",
+                          "dashed": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [40, 262],
+                          "text": "Rua das Flores, 12",
+                          "size": 24,
+                          "color": "ink"
+                        }
+                      ]
+                    },
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Pôr assim mesmo, porque o endereço é pequeno"
+                          "label": "Pôr assim mesmo, porque a letra é pequena"
                         },
                         {
                           "id": "opcao-2",
@@ -1090,11 +1719,11 @@
                         },
                         {
                           "id": "opcao-3",
-                          "label": "Trocar só a cor do endereço"
+                          "label": "Cobrir o número da casa e deixar o nome da rua"
                         },
                         {
                           "id": "opcao-4",
-                          "label": "Mandar primeiro para um grupo grande"
+                          "label": "Mandar primeiro para o grupo da turma"
                         },
                         {
                           "id": "blank",
@@ -1105,9 +1734,9 @@
                     "solution": {
                       "answerId": "opcao-2",
                       "feedbackByChoiceId": {
-                        "opcao-1": "O endereço conta onde a pessoa mora. Mesmo pequeno, um estranho pode ler e copiar.",
-                        "opcao-3": "O endereço conta onde a pessoa mora. Mesmo pequeno, um estranho pode ler e copiar.",
-                        "opcao-4": "O endereço conta onde a pessoa mora. Mesmo pequeno, um estranho pode ler e copiar.",
+                        "opcao-1": "Na internet, dá para aumentar a imagem e ler o endereço.",
+                        "opcao-3": "O nome da rua também mostra onde ele mora.",
+                        "opcao-4": "O grupo também não precisa saber onde ele mora. E alguém pode mandar para mais gente.",
                         "blank": "Ficou em branco."
                       },
                       "explanation": "O endereço conta onde a pessoa mora. Mesmo pequeno, um estranho pode ler e copiar."
@@ -1153,22 +1782,120 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Ana desenha um mapa para achar a sala de leitura. O que o mapa precisa mostrar?",
+                    "prompt": "Debinha vai fazer um mapa para os colegas acharem a sala de leitura. O que o mapa precisa mostrar?",
                     "hints": [],
+                    "figure": {
+                      "title": "A planta da escola",
+                      "description": "A entrada fica embaixo, à esquerda. Um corredor passa no meio. Em cima há três salas: o banheiro, a sala de arte e a sala de leitura.",
+                      "kind": "illustration",
+                      "width": 520,
+                      "height": 300,
+                      "elements": [
+                        {
+                          "shape": "rect",
+                          "origin": [20, 20],
+                          "width": 480,
+                          "height": 260,
+                          "color": "ink",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [20, 20],
+                          "width": 150,
+                          "height": 110,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [47, 83],
+                          "text": "Banheiro",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [170, 20],
+                          "width": 165,
+                          "height": 110,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [181, 83],
+                          "text": "Sala de arte",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [335, 20],
+                          "width": 165,
+                          "height": 110,
+                          "color": "amber",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [375, 70],
+                          "text": "Sala de",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [375, 98],
+                          "text": "leitura",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [212, 168],
+                          "text": "Corredor",
+                          "size": 22,
+                          "color": "teal"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [170, 190],
+                          "width": 330,
+                          "height": 90,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [305, 243],
+                          "text": "Pátio",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [53, 243],
+                          "text": "Entrada",
+                          "size": 22,
+                          "color": "red"
+                        }
+                      ]
+                    },
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "A cor das meias de Ana"
+                          "label": "A cor da porta da sala"
                         },
                         {
                           "id": "opcao-2",
-                          "label": "O desenho de cada livro"
+                          "label": "Quantas janelas a escola tem"
                         },
                         {
                           "id": "opcao-3",
-                          "label": "O corredor que vai da entrada até a sala"
+                          "label": "O caminho da entrada até a sala"
                         },
                         {
                           "id": "opcao-4",
@@ -1183,12 +1910,12 @@
                     "solution": {
                       "answerId": "opcao-3",
                       "feedbackByChoiceId": {
-                        "opcao-1": "O mapa serve para chegar. Por isso, o caminho da entrada até a sala é o que não pode faltar.",
-                        "opcao-2": "O mapa serve para chegar. Por isso, o caminho da entrada até a sala é o que não pode faltar.",
-                        "opcao-4": "O mapa serve para chegar. Por isso, o caminho da entrada até a sala é o que não pode faltar.",
+                        "opcao-1": "A cor não diz por onde andar para chegar.",
+                        "opcao-2": "As janelas não levam ninguém até a sala.",
+                        "opcao-4": "O nome é da autora. Ele não ajuda a chegar.",
                         "blank": "Ficou em branco."
                       },
-                      "explanation": "O mapa serve para chegar. Por isso, o caminho da entrada até a sala é o que não pode faltar."
+                      "explanation": "O mapa serve para chegar. Por isso, o caminho da entrada até a sala não pode faltar."
                     }
                   }
                 },
@@ -1210,8 +1937,125 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O robô repete duas vezes estes passos: avance, vire. O que ele faz?",
+                    "prompt": "O robô repete 2 vezes estes passos: avance, vire. O que ele faz?",
                     "hints": [],
+                    "figure": {
+                      "title": "O programa do robô",
+                      "description": "O robô tem um bloco escrito: repetir 2 vezes. Dentro do bloco há dois passos: avance e vire.",
+                      "kind": "illustration",
+                      "width": 520,
+                      "height": 300,
+                      "elements": [
+                        {
+                          "shape": "line",
+                          "points": [[70, 90], [70, 76]],
+                          "color": "ink",
+                          "dashed": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [70, 72],
+                          "radius": 5,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [40, 90],
+                          "width": 60,
+                          "height": 46,
+                          "color": "blue",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [58, 110],
+                          "radius": 7,
+                          "color": "paper",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [82, 110],
+                          "radius": 7,
+                          "color": "paper",
+                          "outline": false
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[58, 126], [82, 126]],
+                          "color": "paper",
+                          "dashed": false
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [46, 142],
+                          "width": 48,
+                          "height": 40,
+                          "color": "blue",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [56, 190],
+                          "radius": 8,
+                          "color": "ink",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [84, 190],
+                          "radius": 8,
+                          "color": "ink",
+                          "outline": false
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [150, 60],
+                          "width": 340,
+                          "height": 190,
+                          "color": "violet",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [170, 96],
+                          "text": "Repetir 2 vezes",
+                          "size": 26,
+                          "color": "violet"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [190, 116],
+                          "width": 280,
+                          "height": 50,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [210, 149],
+                          "text": "avance",
+                          "size": 24,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [190, 180],
+                          "width": 280,
+                          "height": 50,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [210, 213],
+                          "text": "vire",
+                          "size": 24,
+                          "color": "ink"
+                        }
+                      ]
+                    },
                     "kind": "choice",
                     "config": {
                       "choices": [
@@ -1229,7 +2073,7 @@
                         },
                         {
                           "id": "opcao-4",
-                          "label": "Avance e vire uma vez só"
+                          "label": "Avance, vire"
                         },
                         {
                           "id": "blank",
@@ -1240,9 +2084,9 @@
                     "solution": {
                       "answerId": "opcao-1",
                       "feedbackByChoiceId": {
-                        "opcao-2": "Cada repetição faz os dois passos, na mesma ordem.",
-                        "opcao-3": "Cada repetição faz os dois passos, na mesma ordem.",
-                        "opcao-4": "Cada repetição faz os dois passos, na mesma ordem.",
+                        "opcao-2": "Ele não termina um passo para começar o outro. Faz os dois e depois repete os dois.",
+                        "opcao-3": "A ordem trocou. O primeiro passo é avance.",
+                        "opcao-4": "Assim ele fez uma vez só. O pedido é repetir 2 vezes.",
                         "blank": "Ficou em branco."
                       },
                       "explanation": "Cada repetição faz os dois passos, na mesma ordem."
@@ -1267,7 +2111,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A calculadora e um robô de brinquedo recebem o mesmo pedido: some 4 e 3. O que acontece?",
+                    "prompt": "Um robô de brinquedo só sabe andar e virar. Ele e a calculadora recebem o mesmo pedido: some 4 e 3. O que acontece?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
@@ -1278,11 +2122,11 @@
                         },
                         {
                           "id": "opcao-2",
-                          "label": "A calculadora mostra 7, e o robô não entende"
+                          "label": "A calculadora mostra 7 e o robô não entende"
                         },
                         {
                           "id": "opcao-3",
-                          "label": "O robô anda 7 passos, e a calculadora desliga"
+                          "label": "Os dois andam 7 passos"
                         },
                         {
                           "id": "opcao-4",
@@ -1297,9 +2141,9 @@
                     "solution": {
                       "answerId": "opcao-2",
                       "feedbackByChoiceId": {
-                        "opcao-1": "Cada máquina segue os comandos que conhece. Somar é um comando da calculadora.",
-                        "opcao-3": "Cada máquina segue os comandos que conhece. Somar é um comando da calculadora.",
-                        "opcao-4": "Cada máquina segue os comandos que conhece. Somar é um comando da calculadora.",
+                        "opcao-1": "O robô só sabe andar e virar. Ele não tem o comando de somar.",
+                        "opcao-3": "A calculadora não anda. E o robô não recebeu um pedido de andar.",
+                        "opcao-4": "A calculadora tem o comando de somar: 4 e 3 dão 7.",
                         "blank": "Ficou em branco."
                       },
                       "explanation": "Cada máquina segue os comandos que conhece. Somar é um comando da calculadora."
@@ -1326,6 +2170,123 @@
                     "version": 1,
                     "prompt": "Na mesa há 5 lápis e 2 borrachas. Qual frase é verdadeira?",
                     "hints": [],
+                    "figure": {
+                      "title": "A mesa",
+                      "description": "Na mesa há 5 lápis em cima e 2 borrachas embaixo.",
+                      "kind": "illustration",
+                      "width": 520,
+                      "height": 300,
+                      "elements": [
+                        {
+                          "shape": "rect",
+                          "origin": [60, 60],
+                          "width": 22,
+                          "height": 90,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "polygon",
+                          "points": [[60, 60], [82, 60], [71, 32]],
+                          "color": "ink",
+                          "outline": false
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [140, 60],
+                          "width": 22,
+                          "height": 90,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "polygon",
+                          "points": [[140, 60], [162, 60], [151, 32]],
+                          "color": "ink",
+                          "outline": false
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [220, 60],
+                          "width": 22,
+                          "height": 90,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "polygon",
+                          "points": [[220, 60], [242, 60], [231, 32]],
+                          "color": "ink",
+                          "outline": false
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [300, 60],
+                          "width": 22,
+                          "height": 90,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "polygon",
+                          "points": [[300, 60], [322, 60], [311, 32]],
+                          "color": "ink",
+                          "outline": false
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [380, 60],
+                          "width": 22,
+                          "height": 90,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "polygon",
+                          "points": [[380, 60], [402, 60], [391, 32]],
+                          "color": "ink",
+                          "outline": false
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [130, 200],
+                          "width": 90,
+                          "height": 46,
+                          "color": "red",
+                          "outline": false
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [190, 200],
+                          "width": 30,
+                          "height": 46,
+                          "color": "blue",
+                          "outline": false
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [290, 200],
+                          "width": 90,
+                          "height": 46,
+                          "color": "red",
+                          "outline": false
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [350, 200],
+                          "width": 30,
+                          "height": 46,
+                          "color": "blue",
+                          "outline": false
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[20, 275], [500, 275]],
+                          "color": "ink",
+                          "dashed": false
+                        }
+                      ]
+                    },
                     "kind": "choice",
                     "config": {
                       "choices": [
@@ -1339,11 +2300,11 @@
                         },
                         {
                           "id": "opcao-3",
-                          "label": "Não é verdade que há 5 lápis"
+                          "label": "Há 5 borrachas"
                         },
                         {
                           "id": "opcao-4",
-                          "label": "Não é verdade que há mais borrachas do que lápis"
+                          "label": "Não há 5 borrachas"
                         },
                         {
                           "id": "blank",
@@ -1354,12 +2315,12 @@
                     "solution": {
                       "answerId": "opcao-4",
                       "feedbackByChoiceId": {
-                        "opcao-1": "Há menos borrachas do que lápis. A frase “há mais borrachas” é falsa. Com “não é verdade que” na frente, ela fica verdadeira.",
-                        "opcao-2": "Há menos borrachas do que lápis. A frase “há mais borrachas” é falsa. Com “não é verdade que” na frente, ela fica verdadeira.",
-                        "opcao-3": "Há menos borrachas do que lápis. A frase “há mais borrachas” é falsa. Com “não é verdade que” na frente, ela fica verdadeira.",
+                        "opcao-1": "São 2 borrachas e 5 lápis. Há menos borrachas.",
+                        "opcao-2": "Há 5 lápis na mesa. Com o “não”, a frase ficou falsa.",
+                        "opcao-3": "As borrachas são 2. Os lápis é que são 5.",
                         "blank": "Ficou em branco."
                       },
-                      "explanation": "Há menos borrachas do que lápis. A frase “há mais borrachas” é falsa. Com “não é verdade que” na frente, ela fica verdadeira."
+                      "explanation": "Conte as borrachas: são 2. A frase “há 5 borrachas” é falsa. Com o “não”, ela fica verdadeira."
                     }
                   }
                 },
@@ -1383,6 +2344,112 @@
                     "version": 1,
                     "prompt": "O robô precisa chegar à porta, mas ninguém sabe quantos passos faltam. Qual ordem funciona?",
                     "hints": [],
+                    "figure": {
+                      "title": "O robô e a porta",
+                      "description": "O robô está à esquerda e a porta, à direita. No meio, um ponto de interrogação: ninguém sabe quantos passos faltam.",
+                      "kind": "illustration",
+                      "width": 520,
+                      "height": 300,
+                      "elements": [
+                        {
+                          "shape": "line",
+                          "points": [[70, 110], [70, 96]],
+                          "color": "ink",
+                          "dashed": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [70, 92],
+                          "radius": 5,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [40, 110],
+                          "width": 60,
+                          "height": 46,
+                          "color": "blue",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [58, 130],
+                          "radius": 7,
+                          "color": "paper",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [82, 130],
+                          "radius": 7,
+                          "color": "paper",
+                          "outline": false
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[58, 146], [82, 146]],
+                          "color": "paper",
+                          "dashed": false
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [46, 162],
+                          "width": 48,
+                          "height": 40,
+                          "color": "blue",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [56, 210],
+                          "radius": 8,
+                          "color": "ink",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [84, 210],
+                          "radius": 8,
+                          "color": "ink",
+                          "outline": false
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[120, 210], [370, 210]],
+                          "color": "teal",
+                          "dashed": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [229, 186],
+                          "text": "?",
+                          "size": 60,
+                          "color": "amber"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [390, 70],
+                          "width": 90,
+                          "height": 150,
+                          "color": "violet",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [465, 150],
+                          "radius": 6,
+                          "color": "paper",
+                          "outline": false
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[20, 222], [500, 222]],
+                          "color": "ink",
+                          "dashed": false
+                        }
+                      ]
+                    },
                     "kind": "choice",
                     "config": {
                       "choices": [
@@ -1400,7 +2467,7 @@
                         },
                         {
                           "id": "opcao-4",
-                          "label": "Vire para o lado e pare"
+                          "label": "Vire para a porta e pare"
                         },
                         {
                           "id": "blank",
@@ -1411,9 +2478,9 @@
                     "solution": {
                       "answerId": "opcao-1",
                       "feedbackByChoiceId": {
-                        "opcao-2": "Quando a gente não sabe a quantidade, a ordem diz o sinal de parar: até tocar na porta.",
-                        "opcao-3": "Quando a gente não sabe a quantidade, a ordem diz o sinal de parar: até tocar na porta.",
-                        "opcao-4": "Quando a gente não sabe a quantidade, a ordem diz o sinal de parar: até tocar na porta.",
+                        "opcao-2": "Podem faltar mais de 3 passos. O robô pararia no meio do caminho.",
+                        "opcao-3": "Falta o sinal de parar. Ele continuaria depois da porta.",
+                        "opcao-4": "Virar não tira o robô do lugar.",
                         "blank": "Ficou em branco."
                       },
                       "explanation": "Quando a gente não sabe a quantidade, a ordem diz o sinal de parar: até tocar na porta."
@@ -1445,19 +2512,19 @@
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Gravar todos falando ao mesmo tempo"
+                          "label": "Gravar tudo e escrever as falas depois"
                         },
                         {
                           "id": "opcao-2",
-                          "label": "Gravar tudo e só depois pensar nas falas"
+                          "label": "Escrever as falas e gravar sem combinar quem fala"
                         },
                         {
                           "id": "opcao-3",
-                          "label": "Escrever as falas, gravar cada parte e juntar as gravações"
+                          "label": "Escrever as falas, gravar cada parte e juntar"
                         },
                         {
                           "id": "opcao-4",
-                          "label": "Escolher só a cor da capa"
+                          "label": "Gravar cada parte e deixar as partes separadas"
                         },
                         {
                           "id": "blank",
@@ -1468,9 +2535,9 @@
                     "solution": {
                       "answerId": "opcao-3",
                       "feedbackByChoiceId": {
-                        "opcao-1": "Em partes pequenas, cada tarefa fica mais fácil. No fim, a turma junta tudo.",
-                        "opcao-2": "Em partes pequenas, cada tarefa fica mais fácil. No fim, a turma junta tudo.",
-                        "opcao-4": "Em partes pequenas, cada tarefa fica mais fácil. No fim, a turma junta tudo.",
+                        "opcao-1": "As falas vêm antes. Sem elas, ninguém sabe o que dizer na gravação.",
+                        "opcao-2": "Falta dizer quem grava cada parte. Todos podem falar ao mesmo tempo.",
+                        "opcao-4": "Falta juntar. Em pedaços, ninguém ouve a história inteira.",
                         "blank": "Ficou em branco."
                       },
                       "explanation": "Em partes pequenas, cada tarefa fica mais fácil. No fim, a turma junta tudo."
@@ -1495,18 +2562,135 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O tablet tem uma tela de vidro e um programa de pintar. Qual deles é o software?",
+                    "prompt": "O tablet tem uma tela, um botão, uma caixinha de som e um programa de pintar. Qual deles é o software?",
                     "hints": [],
+                    "figure": {
+                      "title": "O tablet",
+                      "description": "O tablet tem uma tela, um botão de ligar e uma caixinha de som. Na tela, está aberto um programa de pintar.",
+                      "kind": "illustration",
+                      "width": 520,
+                      "height": 300,
+                      "elements": [
+                        {
+                          "shape": "rect",
+                          "origin": [60, 40],
+                          "width": 330,
+                          "height": 210,
+                          "color": "ink",
+                          "outline": false
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [82, 60],
+                          "width": 260,
+                          "height": 170,
+                          "color": "paper",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [366, 145],
+                          "radius": 11,
+                          "color": "red",
+                          "outline": false
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[120, 262], [170, 262]],
+                          "color": "ink",
+                          "dashed": false
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[120, 270], [170, 270]],
+                          "color": "ink",
+                          "dashed": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [173, 96],
+                          "text": "Pintar",
+                          "size": 24,
+                          "color": "violet"
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [120, 130],
+                          "radius": 14,
+                          "color": "red",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [120, 165],
+                          "radius": 14,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [120, 200],
+                          "radius": 14,
+                          "color": "green",
+                          "outline": false
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[160, 190], [200, 130], [240, 180], [290, 125]],
+                          "color": "blue",
+                          "dashed": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [408, 100],
+                          "text": "tela",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[404, 94], [330, 100]],
+                          "color": "amber",
+                          "dashed": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [408, 152],
+                          "text": "botão",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[404, 146], [380, 145]],
+                          "color": "ink",
+                          "dashed": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [190, 284],
+                          "text": "caixinha de som",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[184, 277], [174, 268]],
+                          "color": "ink",
+                          "dashed": false
+                        }
+                      ]
+                    },
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "A tela de vidro"
+                          "label": "A tela"
                         },
                         {
                           "id": "opcao-2",
-                          "label": "O botão do lado"
+                          "label": "O botão de ligar"
                         },
                         {
                           "id": "opcao-3",
@@ -1525,12 +2709,12 @@
                     "solution": {
                       "answerId": "opcao-4",
                       "feedbackByChoiceId": {
-                        "opcao-1": "O software é o programa, que dá as instruções. A tela, o botão e a caixinha de som são peças do aparelho, o hardware.",
-                        "opcao-2": "O software é o programa, que dá as instruções. A tela, o botão e a caixinha de som são peças do aparelho, o hardware.",
-                        "opcao-3": "O software é o programa, que dá as instruções. A tela, o botão e a caixinha de som são peças do aparelho, o hardware.",
+                        "opcao-1": "A tela é uma peça: dá para tocar nela. Peça é hardware.",
+                        "opcao-2": "O botão é uma peça do aparelho. Peça é hardware.",
+                        "opcao-3": "A caixinha é uma peça que toca o som. Peça é hardware.",
                         "blank": "Ficou em branco."
                       },
-                      "explanation": "O software é o programa, que dá as instruções. A tela, o botão e a caixinha de som são peças do aparelho, o hardware."
+                      "explanation": "O software é o programa, que dá as instruções. A tela, o botão e a caixinha de som são as peças, o hardware."
                     }
                   }
                 },
@@ -1552,14 +2736,14 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "No caderno da horta está escrito só o número 6. O que falta para a gente entender?",
+                    "prompt": "Na tela da horta aparece só o número 6. O que falta para a gente entender?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Escrever o 6 bem grande"
+                          "label": "Dizer em que dia o 6 foi escrito"
                         },
                         {
                           "id": "opcao-2",
@@ -1567,11 +2751,11 @@
                         },
                         {
                           "id": "opcao-3",
-                          "label": "Pintar o 6 de verde"
+                          "label": "Escrever 6 e depois 7"
                         },
                         {
                           "id": "opcao-4",
-                          "label": "Escrever o 6 de novo"
+                          "label": "Escrever a palavra seis"
                         },
                         {
                           "id": "blank",
@@ -1582,9 +2766,9 @@
                     "solution": {
                       "answerId": "opcao-2",
                       "feedbackByChoiceId": {
-                        "opcao-1": "O 6 sozinho é um dado. Quando a gente diz o que ele conta, ele vira uma informação.",
-                        "opcao-3": "O 6 sozinho é um dado. Quando a gente diz o que ele conta, ele vira uma informação.",
-                        "opcao-4": "O 6 sozinho é um dado. Quando a gente diz o que ele conta, ele vira uma informação.",
+                        "opcao-1": "O dia ajuda, mas ainda falta saber: são 6 o quê?",
+                        "opcao-3": "O 7 sozinho também não diz o que foi contado.",
+                        "opcao-4": "“Seis” diz o mesmo que 6. Ainda falta saber: seis o quê?",
                         "blank": "Ficou em branco."
                       },
                       "explanation": "O 6 sozinho é um dado. Quando a gente diz o que ele conta, ele vira uma informação."
@@ -1620,15 +2804,15 @@
                         },
                         {
                           "id": "opcao-2",
-                          "label": "Uma foto"
+                          "label": "Uma foto do passarinho"
                         },
                         {
                           "id": "opcao-3",
-                          "label": "Um desenho"
+                          "label": "Um desenho do passarinho"
                         },
                         {
                           "id": "opcao-4",
-                          "label": "Uma lista de números"
+                          "label": "Um texto sobre o canto"
                         },
                         {
                           "id": "blank",
@@ -1639,9 +2823,9 @@
                     "solution": {
                       "answerId": "opcao-1",
                       "feedbackByChoiceId": {
-                        "opcao-2": "A gravação de áudio guarda o som. A foto e o desenho guardam a imagem.",
-                        "opcao-3": "A gravação de áudio guarda o som. A foto e o desenho guardam a imagem.",
-                        "opcao-4": "A gravação de áudio guarda o som. A foto e o desenho guardam a imagem.",
+                        "opcao-2": "A foto guarda a imagem. Ela não tem som.",
+                        "opcao-3": "O desenho mostra como ele é. Ele não guarda o canto.",
+                        "opcao-4": "O texto guarda palavras. Amanhã não dá para ouvir o canto.",
                         "blank": "Ficou em branco."
                       },
                       "explanation": "A gravação de áudio guarda o som. A foto e o desenho guardam a imagem."
@@ -1696,9 +2880,9 @@
                     "solution": {
                       "answerId": "opcao-3",
                       "feedbackByChoiceId": {
-                        "opcao-1": "O microfone é a peça de entrada: ele manda a voz para o computador. A tela é a saída.",
-                        "opcao-2": "O microfone é a peça de entrada: ele manda a voz para o computador. A tela é a saída.",
-                        "opcao-4": "O microfone é a peça de entrada: ele manda a voz para o computador. A tela é a saída.",
+                        "opcao-1": "A tela mostrou as palavras: ela é a saída. A voz entrou por outra peça.",
+                        "opcao-2": "A impressora põe no papel o que o computador manda. É saída.",
+                        "opcao-4": "A caixa de som toca o som para você. Ela não ouve a sua voz.",
                         "blank": "Ficou em branco."
                       },
                       "explanation": "O microfone é a peça de entrada: ele manda a voz para o computador. A tela é a saída."
@@ -1734,15 +2918,15 @@
                         },
                         {
                           "id": "opcao-2",
-                          "label": "O celular, que é leve e cabe no bolso"
+                          "label": "O celular, que cabe no bolso"
                         },
                         {
                           "id": "opcao-3",
-                          "label": "A televisão da sala"
+                          "label": "O tablet grande, que não cabe na mochila"
                         },
                         {
                           "id": "opcao-4",
-                          "label": "A impressora"
+                          "label": "O notebook, que precisa de uma mesa"
                         },
                         {
                           "id": "blank",
@@ -1753,9 +2937,9 @@
                     "solution": {
                       "answerId": "opcao-2",
                       "feedbackByChoiceId": {
-                        "opcao-1": "O aparelho combina com o lugar. O celular vai junto no passeio e mostra o mapa.",
-                        "opcao-3": "O aparelho combina com o lugar. O celular vai junto no passeio e mostra o mapa.",
-                        "opcao-4": "O aparelho combina com o lugar. O celular vai junto no passeio e mostra o mapa.",
+                        "opcao-1": "No caminho do parque não há tomada.",
+                        "opcao-3": "Você teria de levar o tablet na mão o passeio todo.",
+                        "opcao-4": "Andando, não há mesa para apoiar o notebook.",
                         "blank": "Ficou em branco."
                       },
                       "explanation": "O aparelho combina com o lugar. O celular vai junto no passeio e mostra o mapa."
@@ -1787,7 +2971,7 @@
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Mando a senha só uma vez"
+                          "label": "Mando a senha, mas só uma vez"
                         },
                         {
                           "id": "opcao-2",
@@ -1799,7 +2983,7 @@
                         },
                         {
                           "id": "opcao-4",
-                          "label": "Não mando a senha e conto a um adulto de confiança"
+                          "label": "Não mando e conto a um adulto de confiança"
                         },
                         {
                           "id": "blank",
@@ -1810,9 +2994,9 @@
                     "solution": {
                       "answerId": "opcao-4",
                       "feedbackByChoiceId": {
-                        "opcao-1": "Quem tem a senha entra na sua conta. Por isso, a senha não se manda, nem um pedacinho.",
-                        "opcao-2": "Quem tem a senha entra na sua conta. Por isso, a senha não se manda, nem um pedacinho.",
-                        "opcao-3": "Quem tem a senha entra na sua conta. Por isso, a senha não se manda, nem um pedacinho.",
+                        "opcao-1": "Uma vez já basta para a pessoa entrar na sua conta.",
+                        "opcao-2": "Com o começo, fica mais fácil descobrir o resto.",
+                        "opcao-3": "A senha dela também é segredo. E a sua iria embora do mesmo jeito.",
                         "blank": "Ficou em branco."
                       },
                       "explanation": "Quem tem a senha entra na sua conta. Por isso, a senha não se manda, nem um pedacinho."
@@ -1848,15 +3032,15 @@
                         },
                         {
                           "id": "opcao-2",
-                          "label": "animais legais"
+                          "label": "tartaruga desenho"
                         },
                         {
                           "id": "opcao-3",
-                          "label": "eu queria saber uma coisa"
+                          "label": "ovos receita"
                         },
                         {
                           "id": "opcao-4",
-                          "label": "fotos do mar"
+                          "label": "época de praia"
                         },
                         {
                           "id": "blank",
@@ -1867,9 +3051,9 @@
                     "solution": {
                       "answerId": "opcao-1",
                       "feedbackByChoiceId": {
-                        "opcao-2": "As palavras mais importantes da pergunta ajudam a busca a achar a resposta.",
-                        "opcao-3": "As palavras mais importantes da pergunta ajudam a busca a achar a resposta.",
-                        "opcao-4": "As palavras mais importantes da pergunta ajudam a busca a achar a resposta.",
+                        "opcao-2": "A busca mostraria desenhos. Faltou falar dos ovos.",
+                        "opcao-3": "A busca mostraria comida. Faltou falar das tartarugas.",
+                        "opcao-4": "A busca mostraria viagens. Faltaram a tartaruga e os ovos.",
                         "blank": "Ficou em branco."
                       },
                       "explanation": "As palavras mais importantes da pergunta ajudam a busca a achar a resposta."
@@ -1901,11 +3085,11 @@
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Um texto bem comprido"
+                          "label": "Um texto com letras bem grandes"
                         },
                         {
                           "id": "opcao-2",
-                          "label": "Uma lista de palavras"
+                          "label": "Uma lista curta com a hora e o lugar"
                         },
                         {
                           "id": "opcao-3",
@@ -1913,7 +3097,7 @@
                         },
                         {
                           "id": "opcao-4",
-                          "label": "Um arquivo com o nome “convite”"
+                          "label": "Uma foto da festa do ano passado"
                         },
                         {
                           "id": "blank",
@@ -1924,9 +3108,9 @@
                     "solution": {
                       "answerId": "opcao-3",
                       "feedbackByChoiceId": {
-                        "opcao-1": "Cada formato serve para um jeito de receber o recado. Quem não lê pode ouvir o áudio.",
-                        "opcao-2": "Cada formato serve para um jeito de receber o recado. Quem não lê pode ouvir o áudio.",
-                        "opcao-4": "Cada formato serve para um jeito de receber o recado. Quem não lê pode ouvir o áudio.",
+                        "opcao-1": "As letras cresceram, mas ela ainda precisa ler.",
+                        "opcao-2": "A lista é curta, mas também é para ler.",
+                        "opcao-4": "A foto mostra outra festa. Ela não diz o dia nem a hora desta.",
                         "blank": "Ficou em branco."
                       },
                       "explanation": "Cada formato serve para um jeito de receber o recado. Quem não lê pode ouvir o áudio."
@@ -1953,12 +3137,86 @@
                     "version": 1,
                     "prompt": "No canto do seu desenho aparece o endereço da casa de um colega. Você quer pôr o desenho no mural da internet. O que fazer?",
                     "hints": [],
+                    "figure": {
+                      "title": "O desenho para o mural",
+                      "description": "Um desenho com uma casa, uma árvore e o sol. No canto de baixo está escrito: Rua das Flores, 12.",
+                      "kind": "illustration",
+                      "width": 520,
+                      "height": 300,
+                      "elements": [
+                        {
+                          "shape": "rect",
+                          "origin": [20, 15],
+                          "width": 480,
+                          "height": 270,
+                          "color": "ink",
+                          "outline": true
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [440, 65],
+                          "radius": 26,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [120, 130],
+                          "width": 120,
+                          "height": 90,
+                          "color": "red",
+                          "outline": false
+                        },
+                        {
+                          "shape": "polygon",
+                          "points": [[105, 130], [255, 130], [180, 75]],
+                          "color": "violet",
+                          "outline": false
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [165, 165],
+                          "width": 32,
+                          "height": 55,
+                          "color": "paper",
+                          "outline": false
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [330, 160],
+                          "width": 18,
+                          "height": 60,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [339, 135],
+                          "radius": 36,
+                          "color": "green",
+                          "outline": false
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[40, 222], [480, 222]],
+                          "color": "ink",
+                          "dashed": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [40, 262],
+                          "text": "Rua das Flores, 12",
+                          "size": 24,
+                          "color": "ink"
+                        }
+                      ]
+                    },
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Pôr assim mesmo, porque o endereço é pequeno"
+                          "label": "Pôr assim mesmo, porque a letra é pequena"
                         },
                         {
                           "id": "opcao-2",
@@ -1966,11 +3224,11 @@
                         },
                         {
                           "id": "opcao-3",
-                          "label": "Trocar só a cor do endereço"
+                          "label": "Cobrir o número da casa e deixar o nome da rua"
                         },
                         {
                           "id": "opcao-4",
-                          "label": "Mandar primeiro para um grupo grande"
+                          "label": "Mandar primeiro para o grupo da turma"
                         },
                         {
                           "id": "blank",
@@ -1981,9 +3239,9 @@
                     "solution": {
                       "answerId": "opcao-2",
                       "feedbackByChoiceId": {
-                        "opcao-1": "O endereço conta onde a pessoa mora. Mesmo pequeno, um estranho pode ler e copiar.",
-                        "opcao-3": "O endereço conta onde a pessoa mora. Mesmo pequeno, um estranho pode ler e copiar.",
-                        "opcao-4": "O endereço conta onde a pessoa mora. Mesmo pequeno, um estranho pode ler e copiar.",
+                        "opcao-1": "Na internet, dá para aumentar a imagem e ler o endereço.",
+                        "opcao-3": "O nome da rua também mostra onde ele mora.",
+                        "opcao-4": "O grupo também não precisa saber onde ele mora. E alguém pode mandar para mais gente.",
                         "blank": "Ficou em branco."
                       },
                       "explanation": "O endereço conta onde a pessoa mora. Mesmo pequeno, um estranho pode ler e copiar."

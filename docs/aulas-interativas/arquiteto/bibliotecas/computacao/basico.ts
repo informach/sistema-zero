@@ -152,8 +152,8 @@ function interaction(i: number, j: number, row: string[]) {
         }
       if (j === 1)
         return choice('cases', {
-          other: 'Confundir os dois mecanismos',
-          cases: 'Indício de programa malicioso em A e engano por mensagem em B',
+          other: 'Trocar o nome de um ou mais ataques',
+          cases: 'Sequestro de arquivos em A, programa espião em B e excesso de pedidos em C',
         })
       return choice('official', {
         test: 'Abrir o convite',
@@ -170,11 +170,11 @@ function interaction(i: number, j: number, row: string[]) {
       if (j === 1)
         return choice('proposal', {
           proposal: 'Identificar o conflito e propor luz às 15h',
-          attack: 'Culpar a equipe',
-          expose: 'Divulgar a conversa',
+          attack: 'Reclamar sem dizer qual é o problema',
+          expose: 'Propor um horário que mantém as oficinas juntas',
         })
       return choice('before', {
-        dismiss: 'Ignorar o embarque',
+        dismiss: 'Prometer pressa em vez de reservar o tempo de embarque',
         late: 'Terminar depois do ônibus',
         before: 'Acolher a objeção e propor luz das 13h às 14h',
         tight: 'Terminar às 16h sem tempo para embarcar',

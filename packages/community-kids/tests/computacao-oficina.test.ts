@@ -112,7 +112,11 @@ const plays = [
   ],
   [{ links: ['AB', 'CD', 'BD', 'AC'] }, { sel: [0, 2, 3] }, { cut: true, sel: [2, 1] }],
   [{ bits: '101000101' }, { bits: '101010101' }, { bits: '101010101' }],
-  [{ bits: '010111010' }, { focus: 1, rgb: [255, 255, 0] }, { focus: 4, rgb: [255, 128, 0] }],
+  [
+    { letras: [67, 65, 66, 65] },
+    { focus: 1, rgb: [255, 255, 0] },
+    { focus: 4, rgb: [255, 128, 0] },
+  ],
   [{ picks: [1, 0] }, { picks: [0, 1] }, { picks: [0, 1] }],
   [{ media: 0 }, { media: 3 }, { picks: [1, 0] }],
   [
@@ -130,6 +134,7 @@ test('o Core avalia as 30 montagens e distingue os erros das dez missões', () =
   expect(verify(1, 2, { picks: [1, 1], sel: [0, 1, 2] })).toBe('not_yet')
   expect(verify(2, 1, { sel: [3, 2, 0] })).toBe('not_yet')
   expect(verify(3, 1, { bits: '101000101' })).toBe('not_yet')
+  expect(verify(4, 0, { letras: [67, 66, 65, 65] })).toBe('not_yet')
   expect(verify(4, 1, { focus: 3, rgb: [255, 255, 0] })).toBe('not_yet')
   expect(verify(5, 0, { picks: [0, 0] })).toBe('not_yet')
   expect(verify(6, 1, { media: 2 })).toBe('not_yet')

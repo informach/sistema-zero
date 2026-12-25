@@ -6,16 +6,17 @@
     {
       "slug": "gerador",
       "title": "Uma regra que cria regras",
+      "treina": "Fazer um programa que cria outros programas.",
       "bncc": ["EM13CO01", "EM13CO04"],
-      "context": "Gere rotinas de desconto para várias lojas a partir de um único modelo de programa.",
+      "context": "Cada loja dá um desconto diferente. Em vez de escrever um programa para cada uma, a equipe faz um molde que cria os programas. Coloque os passos em ordem.",
       "order": [
-        "Executar as funções geradas em uma venda de teste",
-        "Definir a função com uma taxa substituível",
-        "Gerar uma função por taxa selecionada"
+        "Testar os programas criados em uma venda",
+        "Fazer o molde com a taxa em branco",
+        "Criar um programa para cada taxa"
       ],
       "sequence": [1, 2, 0],
-      "hint": "O gerador recebe parâmetros e devolve programas. A venda só entra depois.",
-      "prompt": "O modelo gera a função que calcula 200 × (1 − taxa ÷ 100). Encontre a taxa inteira que devolve R$ 174.",
+      "hint": "O molde recebe a taxa e devolve um programa. A venda só entra depois.",
+      "prompt": "O molde criou um programa que tira uma porcentagem de uma compra de R$ 200. Com qual taxa inteira o preço final é R$ 174?",
       "param": "Taxa em porcentagem",
       "min": 0,
       "max": 20,
@@ -23,14 +24,14 @@
       "model": "taxa",
       "out": "Preço em reais",
       "formula": "Cada 1% de desconto tira 2 reais dos R$ 200. Quantos reais faltam tirar para chegar a R$ 174?",
-      "transfer": "Qual saída distingue um gerador de programas de uma calculadora de preços?",
+      "transfer": "O que mostra que o molde cria programas, e não só calcula um preço?",
       "choices": [
         "A média dos preços do dia",
         "O total da última venda com desconto",
-        "Uma função reutilizável com a taxa escolhida"
+        "Um programa com a taxa escolhida, pronto para outras vendas"
       ],
       "correct": 2,
-      "why": "A função gerada aceita novas entradas. É possível testá-la em outras vendas sem executar de novo o gerador.",
+      "why": "O programa criado calcula quantas vendas quiser, sem usar o molde outra vez.",
       "replies": [
         "A média é um número pronto. Ela não calcula a próxima venda.",
         "Esse total vale só para uma venda. Uma calculadora de preços também chega a ele.",
@@ -49,82 +50,84 @@
     {
       "slug": "limites",
       "title": "Quando interromper?",
+      "treina": "Decidir quando um programa deve parar.",
       "bncc": ["EM13CO05", "EM13CO10"],
-      "context": "Um classificador repete uma busca até encontrar um documento. Delimite o teste sem prometer uma conclusão impossível.",
+      "context": "Um programa procura fichas repetidas em um arquivo enorme e pode demorar demais. Coloque em ordem os passos de um teste com limite.",
       "order": [
-        "Executar até encontrar ou atingir o limite",
-        "Separar os inconclusivos para revisão humana",
-        "Definir o limite de operações"
+        "Rodar até terminar ou chegar ao limite",
+        "Separar o que ficou sem resposta para uma pessoa ver",
+        "Escolher o limite de comparações"
       ],
       "sequence": [2, 0, 1],
-      "hint": "Atingir o limite do teste não revela o futuro da execução.",
-      "prompt": "O teste tem 46 ms. Preparar a busca leva 6 ms e cada passo mais 3 ms. Ache o maior número de passos dentro do orçamento.",
-      "param": "Passos executados",
-      "min": 0,
-      "max": 20,
-      "target": 13,
-      "model": "tempo",
-      "out": "Tempo total em ms",
-      "formula": "Tire dos 46 ms os 6 da preparação. Depois veja quantos passos de 3 ms cabem no que sobrou.",
-      "transfer": "A busca não terminou no limite. O que é possível concluir?",
+      "hint": "Chegar ao limite não diz o que aconteceria depois. E o limite se escolhe antes de rodar.",
+      "prompt": "O programa compara cada ficha com todas as outras. Com 4 fichas, são 4 × 3 = 12 comparações. O limite é 60. Qual é o maior número de fichas que cabe?",
+      "param": "Fichas",
+      "min": 1,
+      "max": 12,
+      "target": 8,
+      "model": "pares",
+      "out": "Comparações",
+      "formula": "Com 5 fichas, são 5 × 4. Vá aumentando e pare antes de passar de 60.",
+      "transfer": "O programa chegou ao limite sem achar ficha repetida. O que dá para afirmar?",
       "choices": [
-        "Nesta entrada ainda não houve resposta no prazo",
+        "Até o limite, nenhuma repetida apareceu",
         "Nenhum programa desse tipo termina",
-        "O documento certamente não existe"
+        "Não existe ficha repetida no arquivo"
       ],
       "correct": 0,
-      "why": "Um teste finito pode ser inconclusivo. Nenhum algoritmo geral decide a parada de todos os programas para todas as entradas.",
+      "why": "O teste viu só uma parte. E nenhum programa consegue dizer, sobre todos os outros, se eles vão terminar.",
       "replies": [
         "",
-        "O teste acompanhou uma busca só. Ele não mostra o que acontece com todos os programas.",
-        "A busca parou por causa do limite. O documento pode estar na parte que ela não olhou."
+        "O teste acompanhou um programa só. Ele não mostra o que acontece com todos.",
+        "O teste parou por causa do limite. A repetida pode estar na parte que ele não comparou."
       ],
       "clue": "Separe o que o teste viu do que ele não chegou a ver.",
-      "low": "Ainda cabe mais um passo nos 46 ms.",
-      "high": "Com esses passos, o teste passa dos 46 ms.",
-      "done": "6 + 13 × 3 = 45 ms. Com mais um passo, seriam 48 ms.",
+      "low": "Ainda cabe mais uma ficha dentro das 60 comparações.",
+      "high": "Com essas fichas, o programa passa de 60 comparações.",
+      "done": "8 × 7 = 56 comparações. Com 9 fichas, seriam 72. De 4 para 8 fichas, o trabalho foi de 12 para 56.",
       "exemplos": [
         "Exemplo: ao procurar uma chave, combine o tempo máximo. Procure até achar ou até o tempo acabar. O que não apareceu vai para outra pessoa procurar.",
-        "Exemplo: o limite é 30 ms, a preparação leva 5 e cada passo leva 4. Sobram 25 ms. Cabem 6 passos, e o total é 29 ms.",
+        "Exemplo: cada pessoa manda um recado a cada uma das outras, e o limite é 15. Com 4 pessoas são 4 × 3 = 12 recados. Com 5, são 20. Cabem 4 pessoas.",
         "Exemplo: você olhou 10 gavetas e não achou a chave. Dá para dizer que ela não estava nessas 10. Das outras, você ainda não sabe."
       ]
     },
     {
       "slug": "robo",
       "title": "O carrinho da oficina",
+      "treina": "Usar a leitura de um sensor para frear na hora certa.",
       "bncc": ["EM13CO16", "EM13CO02"],
-      "context": "Programe um carrinho para entregar peças sem atingir a barreira. O sensor lê a distância antes da frenagem.",
+      "context": "Um carrinho entrega peças. O sensor mede a distância até a parede, e o programa decide quando frear. Coloque os passos em ordem.",
       "order": [
-        "Enviar ao motor a ordem de parar ou seguir",
-        "Comparar com a margem de frenagem",
-        "Ler a distância do sensor"
+        "Mandar o motor parar ou seguir",
+        "Comparar com a distância combinada",
+        "Ler a distância no sensor"
       ],
       "sequence": [2, 1, 0],
-      "hint": "O comando do motor depende da comparação feita com a leitura atual.",
-      "prompt": "A frenagem consome 3 m. O carrinho deve parar a pelo menos 2 m da parede. Ache a menor distância segura para acionar o freio.",
-      "param": "Distância de acionamento em m",
+      "hint": "O motor obedece à comparação, e a comparação precisa de uma leitura.",
+      "prompt": "Depois de frear, o carrinho ainda anda 3 m. Ele precisa parar a pelo menos 2 m da parede. Qual é a menor distância segura para frear?",
+      "param": "Distância para frear, em m",
       "min": 1,
       "max": 12,
       "target": 5,
       "model": "robo",
-      "out": "Distância final em m",
+      "out": "Distância final, em m",
       "formula": "O carrinho ainda anda 3 m depois de frear. Junte a distância que precisa sobrar.",
-      "transfer": "Com carga, a frenagem passa a 5 m. Como manter os mesmos 2 m livres?",
+      "transfer": "Com carga, o carrinho anda 5 m depois de frear. Como manter os mesmos 2 m livres?",
       "choices": [
-        "Reduzir a distância de acionamento para 3 m",
-        "Acionar a partir de 7 m e testar com carga",
-        "Acionar a partir de 5 m como antes"
+        "Frear a 3 m da parede",
+        "Frear a 7 m e testar com carga",
+        "Frear a 5 m, como antes"
       ],
       "correct": 1,
-      "why": "O limiar precisa acompanhar a carga. Teste uma leitura abaixo e outra acima da nova margem.",
+      "why": "5 + 2 = 7. O peso muda a distância. Teste uma leitura antes dos 7 m e outra depois.",
       "replies": [
-        "Com carga, o carrinho ainda anda 5 m depois de frear. Acionando a 3 m, ele bate.",
+        "Com carga, o carrinho ainda anda 5 m depois de frear. Freando a 3 m, ele bate.",
         "",
-        "A frenagem gasta os 5 m inteiros. Quanto sobra até a parede?"
+        "O carrinho anda os 5 m inteiros. Quanto sobra até a parede?"
       ],
       "clue": "Junte a distância que o carrinho anda freando com a que precisa sobrar.",
       "low": "Freando aí, não sobram 2 m até a parede.",
-      "high": "É seguro, mas dá para acionar o freio mais perto da parede.",
+      "high": "É seguro, mas dá para frear mais perto da parede.",
       "done": "3 + 2 = 5. Freando a 5 m, o carrinho para a 2 m da parede.",
       "exemplos": [
         "Exemplo: a porta automática percebe a pessoa, compara com a distância combinada e só então abre.",
@@ -135,36 +138,37 @@
     {
       "slug": "replica",
       "title": "Falha na central",
+      "treina": "Guardar cópias e testar se elas voltam.",
       "bncc": ["EM13CO07", "EM13CO08", "EM13CO11"],
-      "context": "Um posto replica seus registros em outra unidade. Simule uma pane e evite perder alterações recentes.",
+      "context": "Uma unidade guarda uma cópia dos registros em outro lugar. Se ela parar, a cópia assume. Coloque em ordem os passos para testar isso.",
       "order": [
-        "Simular a perda da unidade principal",
-        "Criar uma cópia com acesso restrito",
-        "Restaurar e conferir a última alteração"
+        "Desligar a unidade principal, em um teste",
+        "Fazer uma cópia que só a equipe acessa",
+        "Trazer a cópia de volta e conferir o último registro"
       ],
       "sequence": [1, 0, 2],
-      "hint": "Uma cópia que nunca foi restaurada ainda não foi testada.",
-      "prompt": "Entram 4 registros por minuto. Pode haver perda de no máximo 22 registros desde a cópia. Determine o maior intervalo inteiro seguro.",
-      "param": "Intervalo entre cópias em min",
+      "hint": "Uma cópia que nunca foi trazida de volta ainda não foi testada.",
+      "prompt": "Entram 4 registros por minuto. Se a unidade parar, a equipe aceita perder no máximo 22. De quantos em quantos minutos, no máximo, fazer a cópia?",
+      "param": "Minutos entre as cópias",
       "min": 1,
       "max": 12,
       "target": 5,
       "model": "copia",
-      "out": "Registros em risco",
+      "out": "Registros que podem se perder",
       "formula": "Cada minuto soma 4 registros. Multiplique até chegar perto de 22 sem passar.",
-      "transfer": "Se a taxa dobrar, qual intervalo inteiro máximo mantém o limite de 22?",
+      "transfer": "Agora entram 8 registros por minuto, e o limite continua 22. Qual é o maior intervalo, em minutos inteiros?",
       "choices": ["Três minutos", "Dois minutos", "Cinco minutos"],
       "correct": 1,
-      "why": "Oito por minuto em três minutos são 24 registros. Dois minutos limitam a exposição a 16.",
+      "why": "Em 2 minutos entram 16 registros. Em 3, seriam 24, acima de 22.",
       "replies": [
-        "Com a taxa dobrada, três minutos passam do limite de 22 registros.",
+        "Em três minutos entram 24 registros, e o limite é 22.",
         "",
         "Cinco minutos serviam para 4 registros por minuto. Agora entra o dobro."
       ],
-      "clue": "Dobre os 4 registros por minuto. Depois veja quantos minutos inteiros cabem em 22 registros.",
+      "clue": "Conte de 8 em 8 e pare antes de passar de 22.",
       "low": "É seguro, mas ainda cabe um intervalo maior.",
       "high": "Nesse intervalo, a perda pode passar de 22 registros.",
-      "done": "4 × 5 = 20 registros em risco. Com 6 minutos seriam 24, acima de 22.",
+      "done": "4 × 5 = 20 registros. Com 6 minutos seriam 24, acima de 22.",
       "exemplos": [
         "Exemplo: guarde uma cópia das fotos. Apague uma foto de teste. Depois recupere pela cópia e confira se a mais nova voltou.",
         "Exemplo: chegam 6 mensagens por minuto e a perda pode ser de até 20. Em 3 minutos são 18, e cabe. Em 4 são 24, e passa. O maior intervalo é 3.",
@@ -174,51 +178,58 @@
     {
       "slug": "triagem",
       "title": "Auditoria de triagem",
+      "treina": "Comparar os erros de um sistema em grupos diferentes.",
       "bncc": ["EM13CO06", "EM13CO12", "EM13CO13"],
-      "context": "Um sistema prioriza pedidos. Compare erros entre grupos de tamanhos diferentes antes de recomendar seu uso.",
+      "context": "Um sistema decide quais pedidos são atendidos primeiro. A equipe quer saber se ele erra mais com um grupo do que com outro. Coloque os passos em ordem.",
       "order": [
         "Separar os pedidos por grupo",
-        "Comparar taxas e investigar a diferença",
-        "Dividir erros pelo total de cada grupo"
+        "Comparar as porcentagens e investigar a diferença",
+        "Dividir os erros pelo total de cada grupo"
       ],
       "sequence": [0, 2, 1],
-      "hint": "Totais absolutos não permitem comparar grupos de tamanhos diferentes.",
-      "prompt": "No grupo A houve 6 erros em 60 casos. No B há 20 casos. Teste quantos erros em B igualam as taxas.",
+      "hint": "Seis erros em 60 pedidos não pesam o mesmo que seis erros em 20.",
+      "prompt": "Quantos erros no grupo B dão a mesma porcentagem de erros do grupo A?",
       "param": "Erros no grupo B",
       "min": 0,
       "max": 10,
       "target": 2,
       "model": "taxas",
-      "out": "Taxa de B em %",
-      "formula": "Ache a taxa de A: 6 erros em 60 casos. Depois procure a mesma taxa em 20 casos.",
-      "transfer": "As taxas ficaram iguais em uma amostra pequena. O que ainda precisa ser investigado?",
+      "out": "Erros do grupo B, em %",
+      "formula": "Ache a porcentagem de A: 6 erros em 60 pedidos. Depois procure a mesma em 20 pedidos.",
+      "transfer": "As porcentagens ficaram iguais, mas o grupo B tem só 20 pedidos. O que ainda falta olhar?",
       "choices": [
-        "Apenas a cor do gráfico do grupo A",
-        "Nada, as taxas provam que o sistema é justo",
-        "Tipos de erro, tamanho da amostra e impacto nas pessoas"
+        "Se o sistema responde mais rápido",
+        "Nada: a igualdade prova que ele é justo",
+        "Que erros são esses e o que eles causam a cada pessoa"
       ],
       "correct": 2,
-      "why": "Taxas iguais em uma amostra não garantem justiça. Verifique casos concretos e disponibilize revisão humana.",
+      "why": "Porcentagens iguais podem esconder erros diferentes. Olhe os casos e deixe uma pessoa rever as decisões.",
       "replies": [
-        "A cor do gráfico não mostra quem foi prejudicado pelos erros.",
-        "O grupo B tem só 20 casos. Um erro a mais já levaria a taxa dele de 10% para 15%.",
+        "A rapidez não mostra quem foi prejudicado pelos erros.",
+        "O grupo B tem só 20 pedidos. Um erro a mais já levaria a porcentagem dele de 10% para 15%.",
         ""
       ],
-      "clue": "Duas taxas iguais podem esconder erros diferentes. O que você olharia nos casos de cada grupo?",
-      "low": "A taxa de B ainda está menor que a de A.",
-      "high": "A taxa de B ficou maior que a de A.",
-      "done": "6 erros em 60 casos são 10%. Em 20 casos, 10% são 2 erros.",
+      "clue": "Um erro que atrasa e um erro que nega o pedido contam igual na porcentagem. E para a pessoa?",
+      "low": "A porcentagem de B ainda está menor que a de A.",
+      "high": "A porcentagem de B ficou maior que a de A.",
+      "done": "6 erros em 60 pedidos são 10%. Em 20 pedidos, 10% são 2 erros.",
       "exemplos": [
         "Exemplo: para comparar os erros de duas turmas, separe as provas por turma, divida os erros pelo total de cada uma e só então compare.",
         "Exemplo: 8 erros em 40 casos são 1 em cada 5. Em 15 casos, a mesma taxa são 3 erros.",
         "Exemplo: dois filtros de mensagem erram 5% cada. Um deixa passar propaganda e o outro apaga recado importante. A taxa é igual, o prejuízo não."
+      ],
+      "quadro": [
+        null,
+        [["Grupo A · 60 pedidos", "6 erros"], ["Grupo B · 20 pedidos", "? erros"]],
+        null
       ]
     },
     {
       "slug": "projeto",
       "title": "A proposta da cooperativa",
+      "treina": "Montar um cronograma com tarefas ao mesmo tempo.",
       "bncc": ["EM13CO17", "EM13CO18", "EM13CO19", "EM13CO22"],
-      "context": "Organize uma mostra digital entre duas equipes. Negocie o cronograma preservando a revisão acessível.",
+      "context": "Duas equipes fazem juntas uma mostra digital. Coloque em ordem os passos do cronograma, sem deixar a revisão de fora.",
       "order": [
         "Revisar a peça pronta com a equipe",
         "Listar as entregas (roteiro, áudio, ilustração)",
@@ -236,12 +247,12 @@
       "formula": "Tire dos 11 dias o roteiro e a revisão. O áudio corre nos dias que sobram, junto com a ilustração.",
       "transfer": "A equipe pede mais dois dias de áudio no plano de 11 dias. Qual proposta mantém a revisão?",
       "choices": [
-        "Apresentar o cronograma de 13 dias e negociar a data",
-        "Somar o áudio e a ilustração como se fossem sequenciais",
-        "Apagar a revisão sem avisar a equipe"
+        "Mostrar o cronograma de 13 dias e negociar a data",
+        "Somar o áudio e a ilustração, como se um viesse depois do outro",
+        "Tirar a revisão sem avisar a equipe"
       ],
       "correct": 0,
-      "why": "Em paralelo, a etapa mais longa governa a entrega. Preserve a revisão de créditos, legendas e transcrição.",
+      "why": "As duas tarefas correm juntas, e a mais longa manda no prazo. A revisão de créditos, legendas e texto do áudio continua.",
       "replies": [
         "",
         "O áudio e a ilustração acontecem ao mesmo tempo. Somar os dois aumenta o prazo sem motivo.",

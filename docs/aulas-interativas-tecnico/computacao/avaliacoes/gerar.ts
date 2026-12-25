@@ -4,12 +4,12 @@ import { ActivityManifestSchema } from '../../../../packages/core/src/activity-m
 import { AGE_BAND_DEFINITIONS } from '../../../../packages/core/src/age-bands'
 import { bnccSkillAppliesToBand, findBnccSkill } from '../../../../packages/core/src/bncc'
 import { formatarJson } from '../../qa/formatar-json'
-import { questoes } from './questoes'
+import { rodadaDoDesafio } from './desafio-faisca'
+import { type Questao, questoes } from './questoes'
 
 const namespace = 'sistemazero.computacao.avaliacoes'
 const documento =
   'https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf'
-const eixos = ['Pensamento Computacional', 'Mundo Digital', 'Cultura Digital'] as const
 const niveis = {
   faisca: [0, 1],
   explorador: [2, 3],
@@ -30,114 +30,87 @@ const posicoes = {
   realizador: [0, 2, 3, 1, 0, 3, 2, 1, 0],
 } as const
 
-// Quantas questões cada eixo tem, na ordem de `eixos`. O Explorador tem uma por habilidade do ano.
-const porEixo = {
-  faisca: [2, 2, 2],
-  explorador: [6, 4, 5],
-} as const
+/** Quantas questões cada encerramento tem. */
+const quantidades = { faisca: 6, explorador: 15 } as Readonly<Record<string, number>>
 
-const cenas = [
-  ['Fazer um buraco', 'Colocar a semente', 'Cobrir com terra'],
-  ['Palma', 'Pé', 'Palma', 'Pé', 'Palma', '?'],
-  ['Visor aceso', 'Botão de desligar', 'Visor apagado'],
-  ['Sino na tela', 'Toque ou tecla marcada'],
-  ['Foto em grupo', 'Pedido: guardar a foto'],
-  ['Olhos cansados', 'Hora de escolher'],
-]
 /** As faixas com conteúdo revisto depois da primeira importação, que sobem de versão. */
 const revistas = new Set<string>(['explorador', 'construtor', 'arquiteto', 'visionario'])
 const check = process.argv.includes('--check')
 
 for (const band of Object.keys(niveis) as (keyof typeof niveis)[]) {
   const faisca = band === 'faisca'
-  const partes = band === 'faisca' || band === 'explorador' ? porEixo[band] : [3, 3, 3]
-  const eixoDa = eixos.flatMap((eixo, i) => Array<string>(partes[i]!).fill(eixo))
   const contentVersion = revistas.has(band) ? 2 : 1
   const nome = AGE_BAND_DEFINITIONS[band].defaultName
   const slug = 'computacao-' + band + (faisca ? '-desafio-final' : '-simulado-final')
   const title = faisca ? 'Desafio final de Computação' : 'Simulado final de Computação'
   const objective = faisca
-    ? 'Resolver situações de passos, aparelhos e cuidado no uso de telas.'
+    ? 'Resolver situações de passos, aparelhos, segredos e cuidado no uso de telas.'
     : 'Aplicar conceitos de Computação a situações dos três eixos da BNCC.'
   const supports = faisca
-    ? ['Ouvir e apontar a escolha. Um adulto pode tocar na opção indicada pela criança.']
+    ? ['O Zappy lê a pergunta, cada carta e a dica. A criança toca na carta e já sabe se acertou.']
     : ['Leia ou ouça cada enunciado. Você pode pausar e retomar.']
-  const expected = questoes[band].length
-  if (expected !== eixoDa.length) throw Error('Quantidade incorreta em ' + band)
+  const daFaixa: readonly Questao[] = questoes[band]
+  if (daFaixa.length !== (quantidades[band] ?? 9)) throw Error('Quantidade incorreta em ' + band)
   const { minAge, maxAge } = AGE_BAND_DEFINITIONS[band]
   const [from, to] = niveis[band]
-  const criteria = questoes[band].map(([code], i) => ({
+  const criteria = daFaixa.map(({ codigo, tema }, i) => ({
     key: 'q-' + (i + 1),
-    statement: eixoDa[i] + ' · ' + code,
+    // A tela mostra só o tema; o código, no fim, é do adulto e diz a faixa da prova.
+    statement: tema + ' · ' + codigo,
     verification: 'interactive_check',
     scope: 'creator_action',
     requiresAuthorialChange: false,
     ruleRef: 'interactive-response-v1',
   }))
-  const steps = questoes[band].map(([code, prompt, correct, distractors, explanation], i) => {
-    const skill = findBnccSkill(code)
-    if (
-      !skill ||
-      skill.document !== 'computacao' ||
-      (band === 'realizador' ? !skill.years.includes('em') : !bnccSkillAppliesToBand(skill, band))
-    ) {
-      throw Error('Referência fora da faixa: ' + code + ' / ' + band)
+  const steps = daFaixa.map((questao, i) => {
+    const { codigo, enunciado, certa, erradas, comoPensar } = questao
+    for (const code of [codigo, ...(questao.outras ?? [])]) {
+      const skill = findBnccSkill(code)
+      if (
+        skill?.document !== 'computacao' ||
+        (band === 'realizador' ? !skill.years.includes('em') : !bnccSkillAppliesToBand(skill, band))
+      ) {
+        throw Error('Referência fora da faixa: ' + code + ' / ' + band)
+      }
     }
-    if (new Set([correct, ...distractors]).size !== (faisca ? 3 : 4))
-      throw Error('Alternativas repetidas ou ausentes: ' + code)
-    const options = [...distractors]
+    if (new Set([certa, ...erradas.map(([texto]) => texto)]).size !== (faisca ? 3 : 4))
+      throw Error('Alternativas repetidas ou ausentes: ' + codigo)
+    const options = erradas.map(([texto]) => texto)
     const position = posicoes[band][i]!
-    options.splice(position, 0, correct)
+    options.splice(position, 0, certa)
     const answerId = 'opcao-' + (position + 1)
     const choices = options.map((label, index) => ({ id: 'opcao-' + (index + 1), label }))
     if (!faisca) choices.push({ id: 'blank', label: 'Deixar em branco' })
     const feedbackByChoiceId = Object.fromEntries(
       choices
         .filter(({ id }) => id !== answerId)
-        .map(({ id }) => [id, id === 'blank' ? 'Ficou em branco.' : explanation]),
+        .map(({ id, label }) => [
+          id,
+          id === 'blank' ? 'Ficou em branco.' : erradas.find(([texto]) => texto === label)![1],
+        ]),
     )
-    const scene = faisca ? cenas[i] : undefined
     return {
       key: criteria[i]!.key,
       title: (faisca ? 'Situação ' : 'Questão ') + (i + 1),
       learnerDocument: null,
       workspace: {
         kind: 'interactive',
-        interaction: {
-          version: 1,
-          kind: 'choice',
-          prompt,
-          hints: [],
-          ...(scene
-            ? {
-                figure: {
-                  kind: 'illustration',
-                  width: 400,
-                  height: 240,
-                  title: 'Cartões da situação',
-                  description: scene.join('. ') + '.',
-                  elements: scene.flatMap((text, index) => [
-                    {
-                      shape: 'rect',
-                      origin: [12, 8 + index * 38],
-                      width: 376,
-                      height: 33,
-                      color: index % 2 === 0 ? 'teal' : 'blue',
-                      outline: true,
-                    },
-                    { shape: 'text', origin: [28, 31 + index * 38], text, size: 23, color: 'ink' },
-                  ]),
-                },
-              }
-            : {}),
-          config: { choices },
-          solution: { answerId, explanation, feedbackByChoiceId },
-        },
+        interaction: faisca
+          ? rodadaDoDesafio(i, position)
+          : {
+              version: 1,
+              kind: 'choice',
+              prompt: enunciado,
+              hints: [],
+              ...(questao.desenho ? { figure: questao.desenho } : {}),
+              config: { choices },
+              solution: { answerId, explanation: comoPensar, feedbackByChoiceId },
+            },
       },
       criterionKeys: [criteria[i]!.key],
       assets: [],
       learning: {
-        skillKey: code,
+        skillKey: codigo,
         problemFamilyKey: (faisca ? slug : 'simulado-' + band + ':computacao') + ':q-' + (i + 1),
         purpose: faisca ? 'guided-practice' : 'assessment',
         domain: 'common',
@@ -145,7 +118,12 @@ for (const band of Object.keys(niveis) as (keyof typeof niveis)[]) {
       },
     }
   })
-  const codes = [...new Set(questoes[band].map(([code]) => code))]
+  const codes = [
+    ...new Set([
+      ...daFaixa.map(({ codigo }) => codigo),
+      ...daFaixa.flatMap(({ outras }) => outras ?? []),
+    ]),
+  ]
   const manifest = ActivityManifestSchema.parse({
     schemaVersion: 1,
     kind: 'library',
@@ -181,7 +159,7 @@ for (const band of Object.keys(niveis) as (keyof typeof niveis)[]) {
             sourceDocument: documento,
           })),
           startingInstructions: faisca
-            ? 'Ouça uma história de cada vez, veja os cartões e mostre sua escolha. Você pode tentar de novo.'
+            ? 'São seis histórias, uma de cada vez. Ouça, olhe o desenho e toque numa carta. Pode tentar quantas vezes quiser.'
             : 'Escolha uma resposta ou marque “Deixar em branco”. Você pode rever suas escolhas antes de entregar. Confira as explicações depois da entrega.',
           playtestProcedure: [],
           homeGuide: null,
@@ -213,7 +191,7 @@ for (const band of Object.keys(niveis) as (keyof typeof niveis)[]) {
             key: audience === 'home' ? 'familia' : 'educador',
             title,
             modality: 'interactive',
-            interactionPolicy: { mode: faisca ? 'practice' : 'assessment' },
+            interactionPolicy: { mode: faisca ? 'mastery' : 'assessment' },
             audience,
             devices: ['desktop', 'tablet', 'phone'],
             format: 'solve',

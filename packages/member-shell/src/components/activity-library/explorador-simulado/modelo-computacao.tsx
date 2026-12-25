@@ -140,22 +140,40 @@ export const emLista = (numeros: readonly number[]) =>
     : `${numeros.slice(0, -1).join(', ')} e ${numeros[numeros.length - 1]}`
 
 /**
- * "Vale treinar" da prova de Computação: as erradas e as em branco, juntas pelo eixo da BNCC
- * ("Mundo Digital: questões 4 e 6"). Não promete jogo: o treino desta prova é a própria correção.
+ * "Vale treinar" da prova de Computação: as erradas e as em branco, com o tema e o jogo que treina
+ * aquilo ("4. Desenho em números · jogo Paleta em números"), até `limite`.
  */
 export function valeTreinarEmComputacao(
   simulado: Simulado,
   correcao: readonly Correcao[],
+  limite: number,
 ): string[] {
-  const porTema = new Map<string, number[]>()
-  for (const [i, questao] of simulado.questoes.entries()) {
-    if (correcao[i]?.acertou) continue
-    const tema = questao.tema ?? 'Computação'
-    porTema.set(tema, [...(porTema.get(tema) ?? []), questao.numero])
-  }
-  if (!porTema.size) return ['Nada. Você acertou todas!']
-  return [...porTema].map(
-    ([tema, numeros]) =>
-      `${tema}: ${numeros.length === 1 ? 'questão' : 'questões'} ${emLista(numeros)}`,
-  )
+  const erradas = simulado.questoes.flatMap((questao, i) => {
+    const c = correcao[i]
+    if (c?.acertou) return []
+    const tema = questao.tema ?? `Questão ${questao.numero}`
+    return [`${questao.numero}. ${tema}${c?.jogo ? ` · jogo ${c.jogo.titulo}` : ''}`]
+  })
+  if (!erradas.length) return ['Nada. Você acertou todas!']
+  const mais = erradas.length - limite
+  return [...erradas.slice(0, limite), ...(mais > 0 ? [`e mais ${mais}: veja na correção`] : [])]
 }
+
+/** Quantos números cabem no aviso; com mais do que isso, o plano da prova mostra quais são. */
+const NUMEROS_NO_AVISO = 6
+/** "Falta a questão 2" / "Faltam as questões 2 e 7" / "Faltam 9 questões" */
+export function quaisFaltam(resp: readonly unknown[]): string {
+  const numeros = resp.flatMap((r, i) => (r ? [] : [i + 1]))
+  if (numeros.length === 1) return `Falta a questão ${numeros[0]}`
+  return numeros.length <= NUMEROS_NO_AVISO
+    ? `Faltam as questões ${emLista(numeros)}`
+    : `Faltam ${numeros.length} questões`
+}
+
+/** O botão que guarda a resposta e abre a próxima questão. */
+export const rotuloDeSeguir = (simulado: Simulado, respondida: boolean, retrato: boolean) =>
+  !ehDeComputacao(simulado) || !respondida
+    ? 'Próxima'
+    : retrato
+      ? 'Guardar e seguir'
+      : 'Guardar e ir para a próxima'

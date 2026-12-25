@@ -99,9 +99,9 @@ const planos: Record<number, Record<string, string>> = {
   },
   10: { 1: 'Um exemplo', 2: 'Dois exemplos', 3: 'Três exemplos' },
   11: {
-    '0-1': 'Rever a rota, obras ausentes do treino',
-    '1-0': 'Seguir a IA, amostra suficiente',
-    '0-0': 'Rever a rota, amostra suficiente',
+    '0-1': 'Fechada, e conferir no aviso',
+    '1-0': 'Aberta, e perguntar à IA se tem certeza',
+    '1-1': 'Aberta, e conferir no aviso antes de publicar',
   },
   12: { '0-2': 'Contador e total', '0-0': 'Contador e norte', '0-1': 'Contador e sul' },
   13: { 2: 'Uma das duas leituras das 17 h', 1: 'A leitura das 16 h', 4: 'A leitura das 18 h' },
@@ -124,9 +124,9 @@ const planos: Record<number, Record<string, string>> = {
     '1-1': 'Sem crédito e sem telefones',
   },
   20: {
-    '0-1': 'Revogar Lua e preservar histórico',
-    '0-0': 'Revogar Lua e apagar histórico',
-    '1-1': 'Revogar equipe e preservar histórico',
+    '0-1': 'Retirar o acesso e preservar os comentários',
+    '0-0': 'Retirar o acesso e apagar os comentários',
+    '1-1': 'Trocar por edição e preservar os comentários',
   },
   21: {
     '1-0': 'Estação, obra no Sul',
@@ -153,7 +153,7 @@ const planos: Record<number, Record<string, string>> = {
   27: {
     '1-0': 'Agradecer e aceitar a ideia antes',
     '0-0': 'Pedir detalhes e aceitar a ideia antes',
-    '1-1': 'Agradecer e exigir presença',
+    '1-1': 'Agradecer e mandar a gravação depois',
   },
   28: {
     '1-1': 'Ocultar e denunciar à moderação',
@@ -162,8 +162,8 @@ const planos: Record<number, Record<string, string>> = {
   },
   29: {
     '0-1': 'Mensagem 42 e apoio privado',
-    '1-1': 'Lista de contatos e apoio privado',
-    '0-0': 'Mensagem 42 e marcação pública',
+    '1-1': 'Conversa inteira e apoio privado',
+    '0-0': 'Mensagem 42 e defesa em público',
   },
 }
 function interaction(i: number, j: number, row: string[]) {

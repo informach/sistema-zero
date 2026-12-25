@@ -17,7 +17,7 @@ A seleção de oito habilidades segue a matriz da faixa. O Ensino Médio tem 26 
 | O sistema em uma página | EM13CO21 | Produzir um infográfico que explicite o fluxo, as unidades e um limite do modelo de previsão. |
 | Atenção e bem-estar | EM13CO24 | Ajustar notificações e reprodução automática e planejar pausas para avaliar hábitos digitais. |
 
-Os dados são fictícios. As simulações de compartilhamento, denúncia e contato não enviam mensagens. O aluno toma todas as decisões. Em **Para o adulto**, é possível conferir as habilidades, registrar evidências e baixar o registro de observação.
+Os dados são fictícios. As simulações de compartilhamento, denúncia e contato não enviam mensagens. O aluno toma todas as decisões. Em **Sobre esta biblioteca**, é possível conferir as habilidades, registrar evidências e baixar o registro de observação.
 
 ## Cadastro e conferência do Básico
 
@@ -49,7 +49,7 @@ A atividade de mobilidade usa quatro medições do [contador de bicicletas da po
 ## Cadastro e conferência do Intermediário
 
 1. Importar [intermediario.json](intermediario.json) no Admin com a chave `computacao-visionario-intermediario`. Verificar os dez títulos e a variante **Explorar a Cidade em Movimento**. Publicar as atividades e a biblioteca e vinculá-la à trilha de Computação do Visionário.
-2. Conferir o [mapa de evidências](mapa-intermediario.json) e as 11 habilidades em **Para o adulto**. O registro de observação é temporário e pode ser baixado.
+2. Conferir o [mapa de evidências](mapa-intermediario.json) e as 11 habilidades em **Sobre esta biblioteca**. O registro de observação é temporário e pode ser baixado.
 3. No programa de reserva, baixar uma unidade antes de verificar o estoque. Conferir o caso sem bicicleta e corrigir a sequência. Voltar à trilha e verificar a estrela na conta. Em **Simular**, fazer uma previsão e reabrir no mesmo navegador. O diário e os rascunhos ficam no dispositivo.
 4. Testar o percurso pelo teclado e por toque, baixar o gráfico e o CSV e comparar os dados. Conferir que o título escolhido no aviso é retomado na correção do mural.
 
@@ -60,19 +60,19 @@ Na **Mostra Sustentável**, o estudante programa, testa e apresenta um projeto d
 | Atividade | BNCC | O que observar |
 | --- | --- | --- |
 | Gerador de formulários | EM13CO04 | Gerar regras de validação a partir de uma descrição e distinguir um ajuste de dados de uma alteração de programa. |
-| Quando o modelo deve parar | EM13CO05 | Comparar espera e exclusões em uma fila e oferecer revisão humana quando faltar uma informação. |
+| Quando o modelo deve parar | EM13CO05 | Distinguir o que dá para automatizar, o que demora demais e o que nenhum programa consegue decidir em todos os casos. |
 | Robô de irrigação | EM13CO16 | Programar a irrigação com dois limites de umidade, simular o circuito e testar uma parada segura. |
 | A mostra sustentável | EM13CO18 | Organizar entregas por dependência, incorporar uma revisão simulada e justificar a alteração do cronograma. |
 | Defesa da proposta | EM13CO19 | Usar medições e testes para responder a objeções e negociar uma proposta com um conselho simulado. |
 | Direitos na entrega | EM13CO26 | Verificar autoria, licença, finalidade e autorização antes de publicar uma montagem. |
 | Exposição digital | EM13CO22 | Produzir uma exposição acessível com ilustração, dados e transcrição, testar a navegação e publicá-la localmente. |
 
-As decisões sobre a fila retomam EM13CO06 e EM13CO11. A revisão de Lia e o conselho são simulados e dispensam outro participante. Para avaliar colaboração e negociação reais em EM13CO18 e EM13CO19, registre uma observação adicional em situação mediada, se houver oportunidade. Essa extensão é opcional. Os dados, as pessoas e as autorizações do projeto são fictícios.
+A revisão da Debinha e o conselho são simulados e dispensam outro participante. Para avaliar colaboração e negociação reais em EM13CO18 e EM13CO19, registre uma observação adicional em situação mediada, se houver oportunidade. Essa extensão é opcional. Os dados, as pessoas e as autorizações do projeto são fictícios.
 
 ## Cadastro e conferência do Avançado
 
 1. Importar [avancado.json](avancado.json) no Admin com a chave `computacao-visionario-avancado`. Conferir os sete títulos, a variante **Explorar a Mostra Sustentável** e as 21 rodadas no [mapa de evidências](mapa-avancado.json). Publicar as atividades e a biblioteca e vinculá-la à trilha do Visionário.
-2. Em **Para o adulto**, conferir as sete habilidades do Avançado e baixar as observações. Os três níveis do Visionário contemplam os 26 códigos do Ensino Médio.
+2. Em **Sobre esta biblioteca**, conferir as sete habilidades do Avançado e baixar as observações. Os três níveis do Visionário contemplam os 26 códigos do Ensino Médio.
 3. No robô, comparar a leitura de 54% com os limites de desligamento de 50% e 55%. Interromper o sinal em **Simular** e registrar uma previsão. Retomar no mesmo navegador e conferir o diário.
 4. Criar uma capa, conferir a transcrição e as duas telas da mostra. Publicar na sala local e baixar o cartaz em PNG e SVG. A exposição e os textos pessoais ficam neste navegador. As estrelas são recuperadas pelas tentativas da conta. Em outro aparelho, o aluno pode refazer a exposição sem perder estrelas.
 

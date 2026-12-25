@@ -107,7 +107,7 @@ function interaction(i: number, j: number, row: string[]) {
     })
   // Para tabelas, o mapa avalia cada célula e o manifesto registra o primeiro desvio.
   if (task.fields || (i === 1 && j === 0)) {
-    const labels = task.fields ?? ['Arquivo', 'Pasta vazia']
+    const labels = task.fields ?? ['soma(1)', 'soma(4)']
     const id = 'valores-' + task.goal.join('-')
     const values = task.goal.map((n, k) => labels[k] + ' · ' + (task.opts?.[n] ?? n))
     return choice(id, {

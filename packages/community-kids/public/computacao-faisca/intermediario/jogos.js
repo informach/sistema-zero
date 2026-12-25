@@ -81,6 +81,7 @@ function seaArt(phone) {
   return svg('0 0 1200 600', s, 'art')
 }
 const frame = (body, cl = '') => svg('0 0 100 100', body, cl)
+// A Debinha (n = 1) tem dois coques, como nas outras telas. Com n = 2, a pessoa adulta.
 function friend(x, y, s, n = 0) {
   const hair = n ? '#512f31' : '#363057',
     skin = n ? '#9b5836' : '#ffba7f'
@@ -88,13 +89,15 @@ function friend(x, y, s, n = 0) {
     x,
     y,
     s,
-    ball(-38, -36, 23, hair) +
+    (n === 1 ? ball(-45, -70, 22, hair) + ball(46, -70, 22, hair) : '') +
+      ball(-38, -36, 23, hair) +
       ball(39, -36, 23, hair) +
       ball(0, -18, 59, hair) +
       path('M-56 77Q-55 25 0 24Q55 25 56 77Z', n ? '#ffc132' : '#8466ec') +
       ball(0, -8, 50, skin) +
       el(-23, -48, 32, 19, hair) +
       el(19, -51, 34, 24, hair) +
+      (n === 1 ? ball(-34, -58, 6, '#f57868') + ball(35, -58, 6, '#f57868') : '') +
       ball(-19, -10, 5, ink) +
       ball(19, -10, 5, ink) +
       line('M-9 7Q0 16 9 7', ink, 4) +
@@ -972,7 +975,7 @@ function stageContent() {
     const base = wrap(
       house(ok, s.lamp) + (busy ? ringing() : ''),
       ok
-        ? 'Bia abriu a porta.'
+        ? 'Debinha abriu a porta.'
         : s.lamp
           ? 'A luz acendeu. A porta continua fechada.'
           : 'A porta está fechada.',
@@ -992,12 +995,12 @@ function stageContent() {
     const view = wrap(
       garden + (t === 'desk' && !s.correct ? eyeLine() : ''),
       s.pause
-        ? 'Bia no jardim.'
+        ? 'Debinha no jardim.'
         : t === 'feet' && !ok
-          ? 'Bia está com os pés no ar.'
+          ? 'Debinha está com os pés no ar.'
           : t === 'desk' && !ok
-            ? 'Bia está com a tela baixa.'
-            : 'Bia com apoio nos pés e a tela na altura do olhar.',
+            ? 'Debinha está com a tela baixa.'
+            : 'Debinha com apoio nos pés e a tela na altura do olhar.',
     )
     const tools =
       t === 'feet'

@@ -115,8 +115,8 @@
       "area": "IA por exemplos",
       "bncc": "EM13CO10",
       "icon": "sparkles",
-      "adult": "O modelo simples usa a classe mais frequente em trajetos de mesmo piso. Investigue o efeito dos exemplos e de informação ausente.",
-      "ask": "Quando vale usar a sugestão automática e quando pedir revisão humana?",
+      "adult": "O modelo simples usa a classe mais frequente em trajetos de mesmo piso. Na última rodada, uma IA de texto usa a mesma ideia com palavras. Investigue o efeito dos exemplos e de informação ausente.",
+      "ask": "O que uma pessoa que passou pela ponte hoje sabe e a IA não sabe?",
       "rounds": [
         [
           "O que conta como exemplo?",
@@ -133,17 +133,17 @@
           "Confira se há uma maioria nova e se todos os exemplos adicionados eram necessários."
         ],
         [
-          "Uma pista que faltou",
-          "O modelo sugere uma bicicleta urbana para a rua asfaltada. Abra a vistoria e decida se é seguro seguir por ali.",
-          "O modelo aprendeu com o piso. A vistoria tem um dado que ele não recebe.",
-          "A IA pode sugerir bicicletas, mas uma interdição exige bloquear o trajeto e rever a rota.",
-          "A confiança na classe prevista não informa se o caminho continua aberto."
+          "A frase que soa certa",
+          "Uma IA de texto escolhe a palavra que mais apareceu nos exemplos. Que palavra ela escreve? Abra o aviso de hoje e decida o que fazer antes de publicar.",
+          "Primeiro conte os exemplos. Depois leia o aviso de hoje.",
+          "A IA escreve “aberta”, que apareceu 6 vezes em 9. Ela repete os exemplos e não sabe da obra de hoje. A frase soa certa e está errada. Quem publica precisa conferir.",
+          "Compare o que veio dos exemplos com o que o aviso diz."
         ]
       ],
       "exemplos": [
         "Exemplo: para dia de chuva, os exemplos são 4 guarda-chuvas e 1 boné. O guarda-chuva vence por 4 a 1. Os dias de sol não votam.",
         "Exemplo: há 1 voto para A e 4 para B. Com mais 3 em A, empata em 4. Com mais 4, A vence por 5 a 4.",
-        "Exemplo: o aplicativo sugere o parque porque faz sol. Um aviso diz que o parque está em obra. O modelo não recebeu esse aviso."
+        "Exemplo: nos exemplos, “bom dia” apareceu 8 vezes e “boa noite”, 2. A IA escreve “bom dia” até às 22h. Ela não olhou o relógio."
       ]
     },
     {
@@ -228,24 +228,24 @@
       "rounds": [
         [
           "Convite para a revisão",
-          "Crie uma sala fechada. Dê a Lua, revisora simulada, apenas o acesso necessário para sugerir correções.",
+          "Crie uma sala fechada. Dê à Debinha, revisora simulada, apenas o acesso necessário para sugerir correções.",
           "Ver não permite sugerir. Editar permite mais do que revisar.",
-          "Lua pode comentar no espaço restrito, sem alterar o original.",
+          "Debinha pode comentar no espaço restrito, sem alterar o original.",
           "Um convite privado não basta se o perfil puder modificar ou divulgar o arquivo."
         ],
         [
           "Acordo de uso",
-          "Leia a sugestão de Lua. A foto tem licença de atribuição, mas ninguém autorizou divulgar contatos. Monte a revisão.",
+          "Leia a sugestão da Debinha. A foto tem licença de atribuição, mas ninguém autorizou divulgar contatos. Monte a revisão.",
           "A licença permite reutilizar a foto se a autoria for mantida. Contatos exigem autorização própria.",
           "A nova versão identifica a autoria e mantém os contatos fora do documento.",
           "O crédito da fotografia e a privacidade dos contatos são decisões independentes."
         ],
         [
           "Fim da revisão",
-          "A revisão terminou. Feche o acesso de Lua sem bloquear a equipe nem perder o histórico do projeto.",
-          "A autoria e o histórico continuam necessários mesmo depois do encerramento.",
-          "O convite expirou, a equipe mantém a edição e a sugestão continua documentada.",
-          "Não é preciso apagar o projeto nem interromper o trabalho de quem continua responsável."
+          "A revisão terminou hoje. A Debinha só tinha acesso para comentar durante a revisão. O que mudar na sala do projeto?",
+          "Pense em quem ainda precisa entrar e no que a equipe vai consultar depois.",
+          "A Debinha já não entra na sala. A equipe continua editando, e os comentários dela seguem no histórico.",
+          "O acesso foi dado só para a revisão. Com essa escolha, a Debinha continuaria entrando na sala."
         ]
       ],
       "exemplos": [
@@ -321,8 +321,8 @@
         ]
       ],
       "exemplos": [
-        "Exemplo: escreveram Rui, Ana, Rui, Rui e Léo. São 5 mensagens e 3 pessoas. Quem mais escreveu foi Rui, com 3.",
-        "Exemplo: nas 3 primeiras posições, uma regra mostra Ana, Ana e Rui: 2 pessoas. A outra mostra Ana, Rui e Léo: 3 pessoas.",
+        "Exemplo: escreveram Dedé, Debinha, Dedé, Dedé e Júlio. São 5 mensagens e 3 pessoas. Quem mais escreveu foi Dedé, com 3.",
+        "Exemplo: nas 3 primeiras posições, uma regra mostra Debinha, Debinha e Dedé: 2 pessoas. A outra mostra Debinha, Dedé e Júlio: 3 pessoas.",
         "Exemplo: quem não tem internet pode responder por telefone. Para saber se funcionou, conte quantos moradores participaram antes e depois."
       ]
     },
@@ -352,8 +352,8 @@
           "Apoio depois do relato",
           "Conclua o relato à moderação e ofereça apoio à pessoa atingida. Preserve a privacidade de todos.",
           "Forneça só a referência necessária. Ofereça ajuda em particular e respeite a escolha de quem recebeu.",
-          "A moderação simulada recebeu a referência 42. Somente a pessoa atingida recebeu a oferta de apoio.",
-          "Revise se o relato expõe dados de outras pessoas ou se o apoio chama atenção pública para o caso."
+          "A moderação simulada achou a mensagem pelo número 42. Só a pessoa atingida recebeu a oferta de ajuda.",
+          "A foto mostra nomes e mensagens de quem não tem nada com o caso. O que basta para achar a mensagem?"
         ]
       ],
       "exemplos": [
@@ -382,7 +382,7 @@
     [
       "Identifica os dados que sustentam a previsão.",
       "Modifica o conjunto de treino e acompanha a decisão.",
-      "Distingue padrões úteis, lacunas e decisão humana."
+      "Explica por que um texto de IA pode soar certo e estar errado, e confere antes de publicar."
     ],
     [
       "Seleciona a fonte pública e a medida adequada.",
@@ -433,7 +433,7 @@
     "O terceiro teste encontrou o serviço de nomes indisponível.",
     "Em terra há dois exemplos de trilha e um urbano. O quarto exemplo é de asfalto.",
     "O programa pede revisão em caso de empate.",
-    "A vistoria traz uma informação que não aparece nos exemplos.",
+    "Nos exemplos, a ponte está aberta seis vezes e fechada três.",
     "O recorte do contador da ponte Fremont vem da prefeitura de Seattle, em dois de outubro de dois mil e doze.",
     "Há dois registros idênticos das dezessete horas na cópia do exercício.",
     "Os totais das quinze às dezoito horas são 152, 278, 563 e 381.",
@@ -441,12 +441,12 @@
     "O alvo começa com vinte e quatro pixels.",
     "O painel registra testes com o teclado simulado e com o botão de reserva.",
     "A sala inclui a responsável pelo mapa e uma pessoa convidada para a revisão.",
-    "A foto pertence a Isa e exige crédito.",
-    "Lua só precisava de acesso temporário. A equipe continua trabalhando.",
+    "A foto pertence à Helena e exige crédito.",
+    "Debinha só precisava de acesso temporário. A equipe continua trabalhando.",
     "Compare uma mensagem encaminhada com o boletim assinado da estação.",
     "O desvio confirmado é pela praça. Dezoito pessoas usam a rota.",
     "O trecho reabriu às dezesseis horas.",
-    "A sequência é Bia, Bia, Bia, Bia, Tom e Mel.",
+    "A sequência é Debinha, Debinha, Debinha, Debinha, Dedé e Helena.",
     "A janela mostra as primeiras quatro mensagens.",
     "O bairro Norte tem conexão instável e nenhuma contribuição registrada.",
     "Uma pessoa pede outro horário para participar do projeto.",
@@ -497,8 +497,8 @@
       "A maioria mudou. Retire um exemplo por vez e veja se ela continua urbana."
     ],
     [
-      "A confiança na classe prevista não informa se o caminho continua aberto.",
-      "O piso ajuda a escolher a bicicleta. As informações de treino incluíam a situação da rua hoje?"
+      "Conte os exemplos. A IA escolhe a palavra que mais apareceu, sem olhar a ponte.",
+      "A IA responde de novo com os mesmos exemplos. Onde está a informação de hoje?"
     ],
     [
       "Uma coluna de sentido representa apenas parte das passagens.",
@@ -525,8 +525,8 @@
       "A foto pode ser usada se a autoria continuar visível. Confira quem fez a imagem."
     ],
     [
-      "Não é preciso apagar o projeto nem interromper o trabalho de quem continua responsável.",
-      "O acesso de Lua já terminou. Remover o registro também apagaria a contribuição dela."
+      "O acesso foi dado só para a revisão. Com essa escolha, a Debinha continuaria entrando na sala.",
+      "O comentário registra o que ela sugeriu. Sem ele, a equipe não sabe por que o projeto mudou."
     ],
     [
       "Observe se a frase repete o alcance exato do boletim de hoje.",
@@ -542,7 +542,7 @@
     ],
     [
       "O número de cartões mede mensagens. Um mesmo nome pode aparecer várias vezes.",
-      "Você também marcou uma publicação de outro autor. Siga apenas os cartões da Bia."
+      "Você também marcou uma publicação de outro autor. Siga apenas os cartões da Debinha."
     ],
     [
       "Use a mesma quantidade de posições nas duas comparações.",
@@ -554,15 +554,15 @@
     ],
     [
       "Uma justificativa pessoal não é condição para participar da conversa.",
-      "A diferença foi acolhida. Pense em uma forma de contribuir sem estar presente no horário marcado."
+      "Com a gravação, a pessoa assiste, mas não contribui. Que opção leva a ideia dela para o projeto?"
     ],
     [
       "Ocultar protege sua tela. A equipe ainda precisa receber o relato pelo canal correto.",
       "A denúncia foi escolhida. Falta limitar a exposição na sua tela."
     ],
     [
-      "Revise se o relato expõe dados de outras pessoas ou se o apoio chama atenção pública para o caso.",
-      "A referência já basta para localizar a mensagem. Qual canal evita expor a pessoa de novo?"
+      "A foto mostra nomes e mensagens de quem não tem nada com o caso. O que basta para achar a mensagem?",
+      "A defesa em público pode ajudar, mas põe a pessoa no centro da conversa sem ela pedir. Como perguntar antes o que ela quer?"
     ]
   ],
   "answers": [
@@ -577,7 +577,7 @@
     [2],
     [1],
     [2],
-    [0, 1],
+    [1, 1],
     [0, 2],
     [],
     [2, 1],

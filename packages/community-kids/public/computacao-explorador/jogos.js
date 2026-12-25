@@ -448,6 +448,7 @@ let phrases = [],
 const data = { stars: [...initial.stars], drafts: {}, last: initial.last, plan: ['R', 'R', 'U'] }
 const goodPlan = (a) => Array.isArray(a) && a.length === 3 && [...a].sort().join('') === 'RRU'
 const stampOK = (n) => Number.isInteger(n) && n >= 0 && n < 3
+const aparelhos = ['desktop', 'tabletd', 'printer']
 function cleanDraft(i, d) {
   if (!d || !Number.isInteger(d.r) || d.r < 0 || d.r > 2 || !Array.isArray(d.arr)) return
   const n = d.r,
@@ -460,7 +461,7 @@ function cleanDraft(i, d) {
         ['write', 'app'],
         ['screen', 'keyboard', 'app'],
       ][n],
-      ['mic', 'pen', 'camera'],
+      i === 4 && n === 2 && d.wrote !== true ? aparelhos : ['mic', 'pen', 'camera'],
       ['years', 'degrees', 'items', ''],
     ][i]
   const limit = [n ? 3 : 1, n < 2 ? 3 : 2, n === 1 ? 3 : 2, 1, n === 2 ? 2 : 1, n === 2 ? 2 : 1][i]
@@ -482,6 +483,7 @@ function cleanDraft(i, d) {
   return {
     helped: d.helped === true,
     r: n,
+    wrote: i === 4 && n === 2 && d.wrote === true,
     arr: d.arr.slice(),
     selected,
     target: [2, 5].includes(d.target) ? d.target : -1,
@@ -777,14 +779,18 @@ function prize() {
   return [mailbox, paperMap, printer(2), stampArt(data.stamp ?? 0), bird, temp][id]
 }
 // "Escreva na tela" pergunta uma coisa por vez: onde se escreve e, depois, onde aparece.
-const ask = () => (state.wrote ? [fala.feita(row()[1]), msg.where] : [row()[1]])
+// O passeio na praça também: primeiro o aparelho e, depois, os registros.
+const ask = () =>
+  state.wrote ? [fala.feita(row()[1]), id === 4 ? msg.registros : msg.where] : [row()[1]]
 const hint = () =>
   id === 3 && r === 1 && state.arr[0] === 'app'
     ? msg.stampHint
     : state.selected >= 0 && (id === 0 || id === 2)
       ? msg.same
       : state.wrote
-        ? msg.whereHint
+        ? id === 4
+          ? msg.registrosHint
+          : msg.whereHint
         : row()[2]
 /** O que falta fazer antes de testar ou conferir. */
 function falta() {
@@ -810,11 +816,13 @@ function falta() {
       : 'Falta tocar em uma das peças.'
   }
   if (id === 4)
-    return r < 2
-      ? 'Falta escolher uma ferramenta do tablet.'
-      : arr.length
-        ? msg.pairFirst
-        : 'Falta escolher os dois registros.'
+    return r === 2 && !state.wrote
+      ? 'Falta escolher o aparelho.'
+      : r < 2
+        ? 'Falta escolher uma ferramenta do tablet.'
+        : arr.length
+          ? msg.pairFirst
+          : 'Falta escolher os dois registros.'
   return r < 2
     ? 'Falta escolher a legenda do cartão.'
     : arr[0]
@@ -874,7 +882,7 @@ function start(d) {
     ...(d ? structuredClone(d) : {}),
   }
   // A segunda pergunta de "Escreva na tela" só existe depois do teclado.
-  if (id !== 3 || r || state.arr[0] !== 'keyboard') state.wrote = false
+  if (!(id === 4 && r === 2) && (id !== 3 || r || state.arr[0] !== 'keyboard')) state.wrote = false
   say =
     d && state.selected >= 0 && (id === 0 || id === 2)
       ? msg.swap
@@ -969,7 +977,7 @@ function answer(game, round, arr, stamp) {
     const choices = ['house', 'bird', 'star']
     return [choices[stamp], ...choices.filter((_, i) => i !== stamp), 'stamp']
   }
-  if (game === 4 && round === 2) return [...arr].sort().join('-')
+  if (game === 4 && round === 2) return ['tablet', ...[...arr].sort()].join('-')
   if (game === 5 && round === 2) return arr.join('-')
   return arr[0]
 }
@@ -1183,7 +1191,7 @@ function ready() {
       ? s.arr[0] != null && s.arr[1] != null
       : !(s.arr[0] && s.arr[1] && s.arr[2] === (r === 0))
   if (id === 5 && r === 2) return s.arr.every(Boolean)
-  return s.arr.length === ((id === 4 && r === 2) || s.wrote ? 2 : 1)
+  return s.arr.length === (s.wrote ? 2 : 1)
 }
 function queue() {
   const s = state,
@@ -1499,6 +1507,13 @@ function landscape(park, still = false) {
     'land',
   )
 }
+const computador =
+  rect(8, 8, 84, 58, 6, ink) +
+  rect(14, 14, 72, 46, 3, '#cbe9fd') +
+  rect(43, 66, 14, 12, 1, '#7a8fb8') +
+  rect(22, 78, 56, 12, 4, ink)
+const tabletArt =
+  rect(20, 2, 60, 96, 9, ink) + rect(26, 10, 48, 76, 4, '#cbe9fd') + ball(50, 92, 3, white)
 function tablet() {
   const item = (k) =>
     btn(
@@ -1508,6 +1523,25 @@ function tablet() {
         ? landscape(r > 0, true)
         : icon(k === 'mic' ? 'volume-2' : 'pencil') + (k === 'pen' ? 'ABC' : icon('audio-lines')),
       'mini ' + k,
+    )
+  if (r === 2 && !state.wrote)
+    return (
+      '<div class="cards">' +
+      aparelhos
+        .map((k) =>
+          btn(
+            'pick:' + k,
+            words[k],
+            '<span class="source">' +
+              words[k] +
+              '</span>' +
+              art(k === 'desktop' ? computador : k === 'printer' ? printer(0) : tabletArt),
+            'card ' + (state.arr[0] === k ? 'chosen' : ''),
+            'aria-pressed="' + (state.arr[0] === k) + '"',
+          ),
+        )
+        .join('') +
+      '</div>'
     )
   return (
     '<div class="tablet"><div class="lens" role="img" aria-label="' +
@@ -1539,7 +1573,7 @@ function labels() {
       const text = a ? { years: 'anos', degrees: '°C', items: 'livros' }[a] : '?'
       const content =
         '<span class="source">' +
-        (hot ? 'Termômetro' : 'Festa da Lia') +
+        (hot ? 'Termômetro' : 'Festa da Debinha') +
         '</span>' +
         art(hot ? measure(r === 2 ? 12 : 8) : partyNumber(r === 2 ? 12 : 8)) +
         '<div class="unit"><b>' +
@@ -1634,7 +1668,7 @@ function move(cmd, a, b) {
     } else if (id === 1) {
       const i = ['bell', 'paint', 'flower'].indexOf(a)
       A[i] = !A[i]
-    } else if (id === 4) {
+    } else if (id === 4 && (r < 2 || s.wrote)) {
       if (A.includes(a)) {
         A.splice(A.indexOf(a), 1)
         voice = ''
@@ -1700,6 +1734,13 @@ async function check() {
         ? ''
         : [msg.type, msg.soft, k === 'keyboard' ? msg.wrongKeyboard : msg.wrongScreen][r],
     )
+  if (id === 4 && r === 2 && !s.wrote) {
+    if (k !== 'tabletd') return result(msg[k])
+    s.wrote = true
+    s.arr = []
+    draft()
+    return feedback(msg.registros, 'yes')
+  }
   if (id === 4)
     return result(
       (r === 0 ? k === 'camera' : r === 1 ? k === 'mic' : A.includes('camera') && A.includes('mic'))

@@ -421,7 +421,7 @@
                       "steps": [
                         {
                           "id": "bia",
-                          "label": "Chegar à Bia"
+                          "label": "Chegar à Debinha"
                         },
                         {
                           "id": "sun",
@@ -436,7 +436,7 @@
                     "solution": {
                       "mode": "precedence",
                       "constraints": [["flower", "bia"], ["sun", "bia"]],
-                      "explanation": "Os dois portões levam até a Bia!"
+                      "explanation": "Os dois portões levam até a Debinha!"
                     }
                   }
                 },
@@ -497,7 +497,7 @@
         "criteria": [
           {
             "key": "rodada-1",
-            "statement": "Chame a Bia.",
+            "statement": "Chame a Debinha.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -529,18 +529,18 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "A Bia está lá dentro. Como vamos entrar?",
+        "startingInstructions": "A Debinha está lá dentro. Como vamos entrar?",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "A criança faz o papel de Bia e segue as figuras. Primeiro toca o sino, espera a porta abrir e entra. Depois pode inverter duas figuras e testar de novo.",
+          "A criança faz o papel de Debinha e segue as figuras. Primeiro toca o sino, espera a porta abrir e entra. Depois pode inverter duas figuras e testar de novo.",
           "A criança reconhece onde a sequência parou e usa as figuras para explicar o plano?"
         ],
         "professionalGuidance": [
           "Criar, executar e reorganizar uma sequência de ações. Depois da experiência, dar o nome de algoritmo ao plano de passos.",
           "A criança reconhece onde a sequência parou e usa as figuras para explicar o plano?",
-          "A criança faz o papel de Bia e segue as figuras. Primeiro toca o sino, espera a porta abrir e entra. Depois pode inverter duas figuras e testar de novo."
+          "A criança faz o papel de Debinha e segue as figuras. Primeiro toca o sino, espera a porta abrir e entra. Depois pode inverter duas figuras e testar de novo."
         ],
         "variants": [
           {
@@ -564,14 +564,14 @@
             "steps": [
               {
                 "key": "rodada-1",
-                "title": "Chame a Bia",
+                "title": "Chame a Debinha",
                 "learnerDocument": null,
                 "workspace": {
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Organize os passos para entrar depois que a Bia abrir a porta.",
-                    "hints": ["Toque o sino. Depois, espere a Bia abrir."],
+                    "prompt": "Organize os passos para entrar depois que a Debinha abrir a porta.",
+                    "hints": ["Toque o sino. Depois, espere a Debinha abrir."],
                     "kind": "ordering",
                     "config": {
                       "steps": [
@@ -592,7 +592,7 @@
                     "solution": {
                       "mode": "exact",
                       "order": ["bell", "wait", "enter"],
-                      "explanation": "Você esperou a Bia abrir e entrou!"
+                      "explanation": "Você esperou a Debinha abrir e entrou!"
                     }
                   }
                 },
@@ -607,8 +607,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Organize os passos para entrar depois que a Bia abrir a porta.",
-                    "hints": ["O sino chama a Bia. O que ela faz antes de você entrar?"],
+                    "prompt": "Organize os passos para entrar depois que a Debinha abrir a porta.",
+                    "hints": ["O sino chama a Debinha. O que ela faz antes de você entrar?"],
                     "kind": "ordering",
                     "config": {
                       "steps": [
@@ -644,7 +644,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Organize os passos para entrar depois que a Bia abrir a porta.",
+                    "prompt": "Organize os passos para entrar depois que a Debinha abrir a porta.",
                     "hints": ["A porta precisa abrir antes de você entrar."],
                     "kind": "ordering",
                     "config": {
@@ -800,14 +800,14 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Ponha primeiro o gesto de sair, depois o outro e mostre o primeiro à Bia.",
+                    "prompt": "Ponha primeiro o gesto de sair, depois o outro e mostre o primeiro à Debinha.",
                     "hints": ["Pode ser um aceno ou uma palma."],
                     "kind": "ordering",
                     "config": {
                       "steps": [
                         {
                           "id": "show",
-                          "label": "Mostrar à Bia"
+                          "label": "Mostrar à Debinha"
                         },
                         {
                           "id": "clap",
@@ -822,7 +822,7 @@
                     "solution": {
                       "mode": "precedence",
                       "constraints": [["hand", "show"], ["clap", "show"]],
-                      "explanation": "Bia entendeu o gesto e foi até a saída!"
+                      "explanation": "Debinha entendeu o gesto e foi até a saída!"
                     }
                   }
                 },

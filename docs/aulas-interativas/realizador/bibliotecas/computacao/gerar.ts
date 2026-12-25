@@ -20,7 +20,7 @@ function interactions(g: (typeof basico.games)[number]) {
     {
       version: 1,
       kind: 'ordering',
-      prompt: g.context + ' Organize as ações em ordem de execução.',
+      prompt: g.context,
       hints: [g.hint],
       config: { steps: g.order.map((label, i) => ({ label, id: 's' + i })) },
       solution: {
@@ -81,7 +81,7 @@ for (const [nivel, lib] of Object.entries(levels)) {
     },
     activities: games.map((game, i) => {
       const slug = game.slug,
-        goal = game.context,
+        goal = game.treina,
         primaryArea = ['01', '02', '03', '04', '05', '16'].includes(game.bncc[0]!.slice(-2))
           ? 'pc-algoritmos-sequencia'
           : ['10', '11', '12', '13', '14'].includes(game.bncc[0]!.slice(-2))
@@ -116,7 +116,7 @@ for (const [nivel, lib] of Object.entries(levels)) {
               'https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf',
             practice: 'playing',
           })),
-          startingInstructions: goal,
+          startingInstructions: game.context,
           playtestProcedure: [],
           homeGuide: null,
           professionalGuide: null,

@@ -95,7 +95,7 @@
     {
       "title": "O que dá para tocar?",
       "bncc": "EF02CO04",
-      "adult": "Observe se a criança diferencia a peça física do programa ao abrir outro aplicativo e substituir uma peça. Convide-a a apontar exemplos ao redor.",
+      "adult": "Observe se a criança diferencia a peça física do programa ao abrir outro aplicativo e substituir uma peça. Pergunte qual parte ela tocaria com a mão e qual só aparece na tela.",
       "rounds": [
         [
           "Escreva na tela",
@@ -107,13 +107,13 @@
           "Agora vamos desenhar",
           "Abra o programa de desenho e escolha um carimbo.",
           "O programa de desenho tem um pincel. Procure o ícone na tela.",
-          "Seu desenho ficou salvo! Você mudou de programa e usou as mesmas peças."
+          "O programa mudou e as peças são as mesmas. Programa também se chama software. Peça se chama hardware."
         ],
         [
           "A tela quebrou!",
           "O desenho está salvo. O que trocar para vê-lo de novo?",
           "O programa ainda funciona. As rachaduras estão em qual peça?",
-          "Você trocou a tela. O programa e seu desenho continuam lá!"
+          "Você trocou a tela, que é hardware. O programa, que é software, continua lá com o seu desenho!"
         ]
       ],
       "exemplos": [
@@ -125,7 +125,7 @@
     {
       "title": "A escola e a praça",
       "bncc": "EF02CO05",
-      "adult": "Veja como o mesmo tablet atende a finalidades diferentes. Compare os registros da escola e da praça e escolha como documentar um caso novo. Nenhum sensor real é acessado.",
+      "adult": "Veja como o mesmo tablet atende a finalidades diferentes. Na última rodada, a criança escolhe qual aparelho serve para um passeio e quais registros fazer com ele. Nenhum sensor real é acessado.",
       "rounds": [
         [
           "As flores da escola",
@@ -140,16 +140,16 @@
           "O microfone gravou o canto. Você usou o mesmo tablet para guardar um som."
         ],
         [
-          "Um recado para a turma",
-          "Guarde as cores e o canto do pássaro. Escolha dois registros.",
-          "Pense na foto das flores e no som da praça. De quais registros você precisa agora?",
-          "A foto mostra as cores e a gravação traz o canto. Um tablet fez as duas coisas."
+          "O passeio na praça",
+          "A turma vai à praça guardar a cor e o canto do pássaro. Qual aparelho vai junto?",
+          "Qual deles é leve, tira foto e grava som?",
+          "A foto mostra a cor e a gravação traz o canto. Um aparelho leve fez as duas coisas."
         ]
       ],
       "exemplos": [
         "Exemplo: para guardar o nome de uma planta, eu anoto. Para cada coisa, existe uma ferramenta boa.",
         "Exemplo: a cor do peixe a gente vê, então uma foto serve. E o canto, a gente percebe como?",
-        "Exemplo: para lembrar o nome e a cor de um peixe, escolha Anotar e Foto. É um registro para cada coisa."
+        "Exemplo: para ouvir música no ônibus, o celular serve. Ele é pequeno e tem bateria. A televisão fica em casa."
       ]
     },
     {
@@ -159,7 +159,7 @@
       "rounds": [
         [
           "Quantos anos?",
-          "A festa é da Lia. O que acompanha o oito para mostrar a idade?",
+          "A festa é da Debinha. O que acompanha o oito para mostrar a idade?",
           "O que a gente conta a cada aniversário?",
           "Oito anos é uma idade. Foi a legenda que explicou o número."
         ],
@@ -220,7 +220,10 @@
     "next": "Continuar",
     "again": "Tentar de novo",
     "end": "Ver conquista",
-    "map": "Voltar ao mapa"
+    "map": "Voltar ao mapa",
+    "desktop": "Computador de mesa",
+    "tabletd": "Tablet",
+    "printer": "Impressora"
   },
   "msg": {
     "alternate": "Você mudou a ordem das setas e chegou ao mesmo sino por outro caminho!",
@@ -266,7 +269,7 @@
     "first": "As cores sumiram, mas este mapa ainda precisa delas.",
     "both": "Olhe os telhados. Marque onde está o sino em cada mapa.",
     "truck": "Andar é um comando do carrinho. A impressora não sabe andar.",
-    "printer": "Esse comando é da impressora. O carrinho só entende Andar e Frear.",
+    "printer": "A impressora põe imagens no papel. Ela não tira foto nem grava som.",
     "empty": "A impressora tentou imprimir, mas não havia papel.",
     "full": "A folha já está na impressora. O que falta para sair a estrela?",
     "early": "Você freou antes da bandeira. Conte quantos espaços ainda faltam.",
@@ -291,6 +294,9 @@
     "ready": "Tudo pronto! Toque em Testar para ver o que acontece.",
     "retry": "Não consegui guardar a estrela. Vamos tentar de novo?",
     "changed": "O jogo mudou. Vamos refazer esta rodada?",
-    "saving": "Guardando sua estrela…"
+    "saving": "Guardando sua estrela…",
+    "registros": "O tablet vai! Escolha um registro para a cor e um para o canto.",
+    "registrosHint": "Qual ferramenta guarda a cor? E qual guarda o canto?",
+    "desktop": "Esse computador é grande e precisa de tomada. Ele fica melhor na sala."
   }
 }

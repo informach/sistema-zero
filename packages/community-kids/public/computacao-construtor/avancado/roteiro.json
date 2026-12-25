@@ -85,7 +85,7 @@
           "Um ingresso vencido",
           "Adapte a regra para a nova fila. Só quem tiver ingresso dentro do prazo pode entrar. Preveja quem entra.",
           "Ter o ingresso já não basta. Verifique também se ele vale hoje.",
-          "Só Bia entrou. Léo tinha ingresso, mas a data já tinha passado."
+          "Só Debinha entrou. Dedé tinha ingresso, mas a data já tinha passado."
         ]
       ],
       "ask": "Como testar a regra se chegar alguém sem ingresso no meio da fila?",
@@ -129,19 +129,19 @@
     {
       "title": "O mapa em trânsito",
       "bncc": "EF15CO05",
-      "adult": "A criança pode desenhar uma rota, anotar as setas e reconstruir o caminho sem olhar o original. O que muda sem a legenda ou o ponto de partida?",
+      "adult": "A criança conta com luzes que valem 8, 4, 2 e 1, envia uma rota em setas e reconstrói outra. São três jeitos de guardar informação no computador. O que muda sem a legenda ou o ponto de partida?",
       "rounds": [
         [
-          "Guarde o caminho",
-          "Toque nos números para marcar o caminho azul com 1. Deixe 0 nas outras casas.",
-          "Comece no alto à esquerda. Inclua a partida e o destino.",
-          "A grade de zeros e uns guardou as casas do caminho."
+          "Luzes que contam",
+          "Este é o mapa número 10. O computador guarda o 10 em quatro luzes, que valem 8, 4, 2 e 1. Acenda as que somam 10.",
+          "Comece pela luz maior que cabe no 10. Quanto falta depois dela?",
+          "8 mais 2 é 10. Luz acesa vale 1 e apagada vale 0: o 10 virou 1010."
         ],
         [
           "Desvio no caminho",
           "A passagem no alto fechou. Use as setas para enviar a nova rota azul, saindo da bandeira.",
           "Comece descendo. Depois acompanhe as curvas azuis até a estrela.",
-          "A rota mudou. Você enviou quatro movimentos em vez de nove números."
+          "A rota mudou. Quatro setas bastaram para contar o caminho inteiro."
         ],
         [
           "Reconstrua a rota",
@@ -152,7 +152,7 @@
       ],
       "ask": "Por que as mesmas setas podem levar a outro lugar se a bandeira mudar de posição?",
       "exemplos": [
-        "Exemplo: o caminho passa pela segunda e pela terceira casa da linha. O código dessa linha é 0 1 1. Casa vazia vale 0.",
+        "Exemplo: para formar 5, acendo a luz do 4. Falta 1, então acendo a luz do 1. As luzes ficam apagada, acesa, apagada, acesa: 0101.",
         "Exemplo: para ir duas casas para baixo e uma para a direita, envie Descer, Descer, Direita.",
         "Exemplo: a seta aponta para baixo. Saia da casa em que você está e toque na casa logo abaixo. A próxima seta parte dali."
       ]
@@ -160,13 +160,13 @@
     {
       "title": "O boato da feira",
       "bncc": "EF05CO08",
-      "adult": "A busca é simulada. Para observar a habilidade na internet, acompanhe a criança na consulta de um evento real em duas fontes independentes. Evitem cadastros e dados pessoais.",
+      "adult": "A busca é simulada. A criança compara quem publicou, quando publicou e como cada fonte ficou sabendo.",
       "rounds": [
         [
           "Quem fez a postagem?",
-          "Dizem que a feira mudou de dia. Abra a postagem e a agenda. Escolha a fonte que permite conferir a data.",
-          "Procure autoria, data e ligação com a organização do evento.",
-          "A agenda é assinada e atual. Curtidas não confirmam a mudança."
+          "Dizem que a feira mudou de dia. Abra as três fontes. Escolha a que permite conferir a data deste ano.",
+          "Procure quem assina, a data da página e se ela fala da feira deste ano.",
+          "A agenda é assinada e atual. Curtidas e páginas antigas não confirmam a mudança."
         ],
         [
           "Uma segunda fonte",
@@ -181,7 +181,7 @@
           "O sábado está confirmado. A promessa de brindes continua sem confirmação."
         ]
       ],
-      "ask": "Que outra fonte você consultaria com um adulto antes de repassar a mensagem?",
+      "ask": "Que outra fonte você abriria antes de repassar a mensagem?",
       "exemplos": [
         "Exemplo: um recado sem nome diz que a aula acaba mais cedo. O site da escola tem nome, data e telefone. É nele que dá para conferir.",
         "Exemplo: dois jornais falam de um buraco na rua. Um foi lá e tirou foto. O outro só repetiu a notícia. Quem foi lá conferiu.",
@@ -191,19 +191,19 @@
     {
       "title": "Um trabalho que mudou",
       "bncc": "EF05CO10",
-      "adult": "Entrevista simulada com Joana, fotógrafa. Após montar os quadrinhos, a criança pode recontar a mudança com as próprias palavras.",
+      "adult": "Entrevista simulada com Helena, fotógrafa. Após montar os quadrinhos, a criança pode recontar a mudança com as próprias palavras.",
       "rounds": [
         [
-          "Entreviste Joana",
+          "Entreviste Helena",
           "Faça as duas perguntas à fotógrafa. Depois escolha a cena que mostra como era o trabalho antes.",
-          "O que Joana precisava esperar antes? Em qual cena isso acontece?",
+          "O que Helena precisava esperar antes? Em qual cena isso acontece?",
           "O filme precisava ser revelado. Isso mudava o tempo de espera das famílias."
         ],
         [
           "O que mudou?",
           "Ouça os dois lados da mudança. Escolha um ganho da câmera digital e um cuidado novo.",
-          "Releia as duas respostas de Joana. O que ficou mais rápido? O que ela já perdeu uma vez?",
-          "Joana vê a foto na hora, mas agora precisa proteger os arquivos."
+          "Releia as duas respostas da Helena. O que ficou mais rápido? O que ela já perdeu uma vez?",
+          "Helena vê a foto na hora, mas agora precisa proteger os arquivos."
         ],
         [
           "Sua história em três cenas",
@@ -290,7 +290,7 @@
           "Confira os direitos",
           "Abra as duas licenças. Escolha uma figura que possa aparecer no guia público com o devido crédito.",
           "Dar crédito não substitui a permissão. Confira se a figura pode circular fora da sala.",
-          "O desenho de Lia permite uso público com crédito. A outra obra é restrita à sala."
+          "O desenho da Debinha permite uso público com crédito. A outra obra é restrita à sala."
         ],
         [
           "Uma foto da turma",
@@ -349,7 +349,7 @@
       "Recombina o plano após uma mudança."
     ],
     [
-      "Codifica as posições.",
+      "Representa um número com zeros e uns.",
       "Edita o trajeto e envia movimentos.",
       "Reconstrói os pontos a partir das setas."
     ],
@@ -385,7 +385,7 @@
     "Como testar a regra se chegar alguém sem ingresso no meio da fila?",
     "Se o cabo falhar no teste, qual parte você refaz e qual pode aproveitar?",
     "Por que as mesmas setas podem levar a outro lugar se a bandeira mudar de posição?",
-    "Que outra fonte você consultaria com um adulto antes de repassar a mensagem?",
+    "Que outra fonte você abriria antes de repassar a mensagem?",
     "Quem ganhou tempo com a câmera digital? Quem teve de aprender uma tarefa nova?",
     "Quando seria melhor usar o mapa em rede do que a cópia salva?",
     "Siga apenas o seu guia. Que informação ajudaria quem está com pressa?",
@@ -425,25 +425,41 @@
     "team": "Qual equipe tem as ferramentas para resolver a tarefa marcada?",
     "before": "O cabo precisa estar ligado antes de testar o som.",
     "after": "Ao terminar a montagem, ainda não sabemos se o som funciona. Em que momento temos certeza?",
-    "bits": "Compare a casa marcada com o mesmo lugar do caminho azul.",
+    "bits": {
+      "0": "Nenhuma luz está acesa. O mapa é o número 10.",
+      "1": "As luzes acesas somam 1. O mapa é o número 10.",
+      "2": "As luzes acesas somam 2. O mapa é o número 10.",
+      "3": "As luzes acesas somam 3. O mapa é o número 10.",
+      "4": "As luzes acesas somam 4. O mapa é o número 10.",
+      "5": "As luzes acesas somam 5. O mapa é o número 10.",
+      "6": "As luzes acesas somam 6. O mapa é o número 10.",
+      "7": "As luzes acesas somam 7. O mapa é o número 10.",
+      "8": "As luzes acesas somam 8. O mapa é o número 10.",
+      "9": "As luzes acesas somam 9. O mapa é o número 10.",
+      "11": "As luzes acesas somam 11. O mapa é o número 10.",
+      "12": "As luzes acesas somam 12. O mapa é o número 10.",
+      "13": "As luzes acesas somam 13. O mapa é o número 10.",
+      "14": "As luzes acesas somam 14. O mapa é o número 10.",
+      "15": "As luzes acesas somam 15. O mapa é o número 10."
+    },
     "route": "Confira a seta marcada. Ela precisa seguir a faixa azul.",
     "lost": "Essa casa não é a próxima da rota. Leia a próxima seta e parta do último ponto marcado.",
-    "date": "Procure quem publicou a agenda e a data do evento.",
+    "date": "Essa fonte não garante o dia da feira deste ano. Olhe quem assina e a data de cada uma.",
     "independent": "Esse resultado só copiou o post. Quem foi ao local?",
     "unclear": "Um detalhe ainda não foi confirmado. Confira o que as duas fontes realmente dizem.",
-    "past": "O que Joana precisava fazer antes de ver uma foto no filme?",
-    "shift": "Confira o que a fotógrafa ganhou e o que ainda exige cuidado.",
+    "past": "O que Helena precisava fazer antes de ver uma foto no filme?",
+    "shift": "Helena não disse isso na entrevista. Releia as duas respostas.",
     "story": "O último quadro precisa mostrar um efeito para alguém. A câmera não fez todo o trabalho sozinha.",
     "net": "A rede ainda está ligada. Teste a queda de conexão.",
     "live": "O mapa em rede recebe avisos recentes. Confira quando a cópia foi salva.",
     "old": "A cópia antiga abre, mas ainda leva ao portão errado. Reconecte e atualize.",
     "offline": "Sem rede, só os dados que já estavam no aparelho podem abrir.",
-    "why": "Qual vantagem você observou quando desligou a rede?",
+    "why": "Você testou a cópia com a rede desligada. O que ela conseguiu fazer?",
     "ramp": "Uma escada impede a passagem da cadeira. Procure uma entrada com rampa.",
     "time": "O aviso do dia quinze substituiu o do dia dez.",
     "guide": "Compare com as fontes. A visitante precisa da rampa e do horário corrigido.",
     "law": "A licença do cartaz só vale para a sala. Procure permissão para o público da feira.",
-    "image": "A turma e o público da feira são grupos diferentes. Revise a autorização.",
+    "image": "O aviso diz que a foto é só para a turma. O guia vai para a feira toda.",
     "public": "Confira o público, o desenho autorizado e o crédito da autora.",
     "read": "Abra os dois cartões para comparar as informações.",
     "source": "Consulte o mapa de acesso antes de escolher a rota.",
@@ -466,6 +482,12 @@
           "calendar-days",
           "Escola · 15 de maio",
           "Feira no sábado, dia 18, das 9h às 16h. Coordenação da escola."
+        ],
+        [
+          "Feira antiga",
+          "history",
+          "Página da feira · maio do ano passado",
+          "A feira da escola será no domingo, dia 19. Coordenação da escola."
         ]
       ],
       [
@@ -502,13 +524,13 @@
         [
           "E antes?",
           "film",
-          "Joana · Fotógrafa",
+          "Helena · Fotógrafa",
           "Eu usava filme. Só via as fotos depois da revelação. As famílias esperavam dias."
         ],
         [
           "E hoje?",
           "camera",
-          "Joana · Fotógrafa",
+          "Helena · Fotógrafa",
           "Agora vejo a foto na tela e posso repetir na hora."
         ]
       ],
@@ -516,13 +538,13 @@
         [
           "O ganho?",
           "clock",
-          "Joana · Fotógrafa",
+          "Helena · Fotógrafa",
           "Se alguém piscar, eu vejo na tela e faço outra foto na mesma hora."
         ],
         [
           "O risco?",
           "save",
-          "Joana · Fotógrafa",
+          "Helena · Fotógrafa",
           "Uma vez perdi o cartão da câmera. Agora guardo uma cópia de cada arquivo."
         ]
       ]
@@ -562,13 +584,13 @@
         [
           "Rampa",
           "pencil",
-          "Desenho de Lia",
+          "Desenho da Debinha",
           "Pode usar em guia público se o nome da autora aparecer junto ao desenho."
         ],
         [
           "Cartaz",
           "image",
-          "Cartaz de Davi",
+          "Cartaz do Dedé",
           "Autorizado apenas para a sala de aula. Não publicar na internet."
         ]
       ]

@@ -472,7 +472,7 @@ function map() {
     total() +
     ' / 30</b>' +
     diaryBtn() +
-    tool('adult', 'Para o adulto', 'users', 'adult', busy) +
+    tool('adult', 'Sobre esta biblioteca', 'users', 'adult', busy) +
     listen() +
     '</div></header><section class="lanes">' +
     games
@@ -577,7 +577,7 @@ function render() {
     ) +
     '<div class="tools">' +
     diaryBtn() +
-    tool('adult', 'Para o adulto', 'users', 'adult', busy) +
+    tool('adult', 'Sobre esta biblioteca', 'users', 'adult', busy) +
     listen() +
     '</div></header><div class="say">' +
     zap(win ? 'celebrating' : tone ? 'thinking' : 'speaking') +
@@ -689,9 +689,9 @@ function answer(i, j, state, art = 1) {
     case 6:
       return a === 0 ? 'maior' : a === 1 && b === 1 ? 'igual' : 'outra'
     case 7:
-      return b === 0 ? 'apagar' : a === 1 ? 'inserir' : 'outra'
+      return a === 1 ? 'inverter' : b === 1 ? 'dois' : 'contagem'
     case 8:
-      return a === 1 ? 'inverter' : b === 1 ? 'preservar' : 'remover'
+      return a === 0 ? 'sequencial' : b === 0 ? 'lado' : c === 0 ? 'metades' : 'pior-caso'
     case 10:
       return a === 0 ? 'falha' : a === 1 && b === 0 ? 'rota' : 'outra'
     case 11:
@@ -707,13 +707,13 @@ function answer(i, j, state, art = 1) {
     case 17:
       return a !== 1 ? 'outra' : b === 0 ? 'extrair' : 'nome'
     case 18:
-      return a === 1 ? 'rede' : b === 1 ? 'disco' : 'trajeto'
+      return a === 2 && b === 1 ? 'vdod' : b === 2 ? 'para-tras' : 'outra'
     case 19:
-      return a === 0 ? 'nome' : b === 0 ? 'tls' : 'pasta'
+      return a !== 2 ? 'chave' : b === 1 ? 'todas' : 'quantas'
     case 20:
       return a === 0 && b === 2 && c === 1 ? 'camadas' : 'outra'
     case 21:
-      return a === 0 ? 'anuncio' : b === 0 ? 'turma' : 'outra'
+      return a !== 1 ? 'anuncio' : b === 0 ? 'turma' : 'outra'
     case 22:
       return a === 1 && b === 0 ? 'papeis' : 'outra'
     case 23:
@@ -740,7 +740,7 @@ function answer(i, j, state, art = 1) {
     case 28:
       return a !== (art === 1 ? 1 : 0) ? 'autor' : b === 0 ? 'credito' : 'canal'
     case 29:
-      return a === 0 ? 'repasse' : b === 0 ? 'agenda' : 'aberto'
+      return a === 0 ? 'repasse' : b === 1 ? 'agenda' : 'aberto'
     default:
       throw Error('Atividade desconhecida')
   }
@@ -809,8 +809,12 @@ function coverage() {
   modal.className = 'matrix'
   modal.setAttribute('aria-label', 'Conferência da BNCC')
   modal.innerHTML =
-    btn('adult', 'Voltar para o adulto', icon('arrow-left') + 'Para o adulto', 'backAdult') +
-    '<p>Abrindo a conferência…</p>'
+    btn(
+      'adult',
+      'Voltar para Sobre esta biblioteca',
+      icon('arrow-left') + 'Sobre esta biblioteca',
+      'backAdult',
+    ) + '<p>Abrindo a conferência…</p>'
   modal.scrollTop = 0
   port.postMessage({ type: 'bncc' })
 }
@@ -1725,20 +1729,21 @@ const tasks = [
     ['Comparações até parar', ['1', '3', '4']],
   ),
   pairs(
-    [1, 1],
-    ['Posição do 23', ['1ª', '2ª', '3ª', '4ª']],
-    ['Tratamento dos maiores', ['Substituir', 'Mover à direita']],
+    [0, 1],
+    ['Para abrir espaço, mover os…', ['maiores', 'menores']],
+    ['Quando o 23 entra, andam…', ['1 cartão', '2 cartões', '3 cartões']],
   ),
   pairs(
-    [0, 1],
-    ['Deslocar à direita os…', ['maiores', 'menores']],
-    ['Se 99 não aparecer…', ['retirar o último', 'informar ausência']],
+    [1, 1, 0],
+    ['Abrir primeiro', ['O primeiro', 'O do meio']],
+    ['O do meio é 42. Seguir para…', ['os de antes', 'os de depois']],
+    ['No pior caso, abrir…', ['3 cartões', '4 cartões', '7 cartões']],
   ),
   sequence([2, 0, 1], 'Provedor', 'Servidor do estúdio', 'Roteador da escola'),
   pairs([1, 0], ['Pedido', ['Link A', 'Link B', 'Impressora']], ['Resposta', ['Link B', 'Link A']]),
   matrix(
     [0, 1, 0],
-    ['Imprimir na escola', 'Emitir ingresso remoto', 'Ler arquivo local'],
+    ['Imprimir na escola', 'Abrir festival.exemplo', 'Abrir agenda.exemplo'],
     ['Funciona', 'Sem acesso'],
   ),
   pairs(
@@ -1768,14 +1773,14 @@ const tasks = [
     ['Recuperar', ['Descompactar', 'Trocar extensão']],
   ),
   pairs(
-    [0, 1],
-    ['Onde ativar?', ['Disco', 'Conexão']],
-    ['O que fica protegido?', ['Só o trajeto', 'Conteúdo gravado']],
+    [2, 1],
+    ['A letra S vira…', ['P', 'T', 'V']],
+    ['A palavra SALA vira…', ['TBMB', 'VDOD', 'PXIX']],
   ),
   pairs(
-    [1, 0],
-    ['Durante o envio', ['Renomear', 'Conexão TLS']],
-    ['Trecho protegido', ['Aplicativo ↔ servidor', 'Só a pasta local']],
+    [2, 1],
+    ['Testar a chave', ['1', '2', '3']],
+    ['Chaves que mudam o texto', ['3', '25', '100']],
   ),
   matrix(
     [0, 2, 1],
@@ -1784,8 +1789,11 @@ const tasks = [
   ),
   pairs(
     [1, 0],
-    ['Termo escolhido', ['A', 'B']],
-    ['O que permite?', ['Só sessão da turma', 'Também anúncios']],
+    ['Pedem demais', ['1, 2 e 3', '2, 3 e 5', '3, 4 e 5']],
+    [
+      'Antes de aceitar',
+      ['Negar os três pedidos', 'Aceitar, todo app pede isso', 'Aceitar com outro e-mail'],
+    ],
   ),
   matrix(
     [1, 0],
@@ -1826,9 +1834,9 @@ const tasks = [
     ['Uso autorizado', ['Sala da turma', 'Qualquer canal']],
   ),
   pairs(
-    [1, 0],
+    [1, 1],
     ['Fonte do horário', ['Repasse', 'Agenda oficial']],
-    ['Mural simulado', ['Turma · 24', 'Aberto · 600+']],
+    ['Pessoas novas no 3º repasse', ['9', '27', '39']],
   ),
 ]
 function task() {
@@ -1941,7 +1949,8 @@ const flow = (icons, labels, focus = -1) =>
   '</div>'
 const desk = (k, head, detail) =>
   '<div class="desk">' + icon(k) + '<div><b>' + head + '</b><span>' + detail + '</span></div></div>'
-const incoming = [31, 17, 23, 42]
+const incoming = [31, 17, 23, 42],
+  emOrdem = [17, 23, 31, 42, 57, 63, 78]
 function scene() {
   const tape = frames(),
     f = tape[s.step - 1]
@@ -2024,16 +2033,10 @@ function frames() {
         if (stop) break
       }
     if (r === 1) {
-      const x = [17, 31, 42]
-      add(nums(x), 'Novo cartão · 23')
-      x.splice(a, b ? 0 : 1, 23)
-      add(nums(x, a), x.length + ' reservas no resultado')
-    }
-    if (r === 2) {
       const x = [42, 17, 31, 23]
       for (let j = 1; j < 4; j++) {
-        let n = j,
-          v = x[j]
+        let n = j
+        const v = x[j]
         while (n > 0 && (a === 0 ? x[n - 1] > v : x[n - 1] < v)) {
           x[n] = x[n - 1]
           n--
@@ -2041,13 +2044,41 @@ function frames() {
         x[n] = v
         add(
           nums(x, n, j + 1),
-          'Inserir ' + v + ' · ' + (j + 1) + ' em ordem ' + (a ? 'decrescente' : 'crescente'),
+          'Entrou o ' +
+            v +
+            ' · ' +
+            (j - n) +
+            (j - n === 1 ? ' cartão andou' : ' cartões andaram') +
+            (a ? ' · ordem decrescente' : ''),
         )
       }
-      add(
-        nums(b ? x : x.slice(0, -1)),
-        b ? '99 ausente · lista preservada' : '99 ausente · último removido',
-      )
+    }
+    if (r === 2) {
+      // Abrindo do começo, um cartão por vez. Abrindo no meio, metade da fila sai a cada vez.
+      let de = 0,
+        ate = emOrdem.length - 1,
+        aberturas = 0
+      while (de <= ate) {
+        const meio = a === 0 ? de : (de + ate) >> 1,
+          v = emOrdem[meio]
+        aberturas++
+        const sobra = emOrdem.slice(de, ate + 1)
+        if (v === 57) de = ate + 1
+        else if (a === 0 || (aberturas === 1 ? b === 1 : v < 57)) de = meio + 1
+        else ate = meio - 1
+        const restam = v === 57 ? 0 : ate - de + 1
+        add(
+          nums(sobra, sobra.indexOf(v)),
+          aberturas +
+            'ª abertura · ' +
+            v +
+            (v === 57
+              ? ' · achou!'
+              : restam
+                ? ' · restam ' + restam
+                : ' · o 57 não está desse lado'),
+        )
+      }
     }
   } else if (id === 3 && !r) {
     const seq = [0, ...s.list.map((x) => [2, 3, 1][x])]
@@ -2230,24 +2261,17 @@ function view() {
       return (
         sub('Buscar o 23', 'Início → fim') + nums(incoming) + note('Compare um código de cada vez.')
       )
-    case 7: {
-      const arr = [17, 31, 42]
-      if (a >= 0) arr.splice(a, b === 0 ? 1 : 0, 23)
-      return (
-        sub(a < 0 ? 'Parte ordenada' : 'Prévia', arr.length + ' reservas') +
-        nums(arr, a) +
-        desk(
-          'ticket',
-          'Nova reserva · 23',
-          arr.length === 3 && a >= 0 ? 'Uma reserva foi apagada.' : 'Encaixe sem apagar ninguém.',
-        )
-      )
-    }
-    case 8:
+    case 7:
       return (
         sub('Fila recebida', '4 reservas') +
         nums([42, 17, 31, 23], 1, 1) +
-        note('O primeiro cartão já está no lugar. Insira os demais em ordem crescente.')
+        note('O 42 já está no lugar. Entram, nesta ordem, 17, 31 e 23.')
+      )
+    case 8:
+      return (
+        sub('Fila em ordem', '7 reservas') +
+        nums(emOrdem) +
+        note('O programa abre um cartão de cada vez para comparar com o 57.')
       )
     case 9:
       return (
@@ -2275,9 +2299,15 @@ function view() {
       )
     case 11:
       return (
-        desk('wifi-off', 'Sem conexão externa', 'O roteador local está ligado.') +
-        flow(['tablet', 'printer', 'hard-drive'], ['Tablet', 'Impressora', 'Arquivo']) +
-        note('Fora da escola · servidor de ingressos')
+        sub('Endereços guardados', 'DNS sem resposta') +
+        table(
+          ['Nome', 'Endereço'],
+          [
+            ['festival.exemplo', 'falta perguntar'],
+            ['agenda.exemplo', '203.0.113.20'],
+          ],
+        ) +
+        flow(['tablet', 'router', 'printer'], ['Tablet', 'Roteador', 'Impressora'])
       )
     case 12:
       return (
@@ -2338,14 +2368,19 @@ function view() {
     case 18:
     case 19:
     case 20:
-      return protectBoard(a, b, c)
+      return r === 2 ? protectBoard() : cipherBoard(a, b)
     case 21:
       return (
-        desk('file-text', 'Termo A', 'A plataforma poderá usar a peça em anúncios, com crédito.') +
-        desk(
-          'file-text',
-          'Termo B',
-          'Exibição limitada à sessão da turma. Novos usos exigem autorização.',
+        sub('Termos do app', 'Só edita fotos') +
+        table(
+          ['', 'Cláusula'],
+          [
+            ['1', 'Guardamos seu e-mail para o login.'],
+            ['2', 'Lemos sua lista de contatos para sugerir amigos.'],
+            ['3', 'Suas fotos podem ser usadas em anúncios.'],
+            ['4', 'Você pode apagar a conta quando quiser.'],
+            ['5', 'A localização fica ligada com o app fechado.'],
+          ],
         )
       )
     case 22:
@@ -2417,8 +2452,8 @@ function view() {
                 : a
                   ? 'Coordenação · sessão às 15h'
                   : 'Anônimo · “mudou para 16h”') +
-                ' · ' +
-                (b < 0 ? 'Escolha o canal' : b ? 'Repasses sem limite' : '24 convidados'),
+                ' · boato: 1 → 3 → ? → ' +
+                (b < 0 ? '?' : ['9', '27', '39'][b]),
             ))
       )
   }
@@ -2458,57 +2493,55 @@ function sizeBoard(a, b) {
     )
   )
 }
-function protectBoard(a, b, c) {
+function protectBoard() {
   const keys = ['Disco', 'Conexão', 'Pasta'],
-    selected =
-      r === 2
-        ? s.picks
-        : [
-            r === 0 ? (a === 0 ? 0 : a === 1 ? 2 : -1) : -1,
-            r === 1 ? (a === 1 ? 2 : a === 0 ? 3 : -1) : -1,
-            -1,
-          ]
-  const names = ['Disco cifrado', 'Só edição', 'Conexão TLS', 'Renomear']
+    names = ['Disco cifrado', 'Só edição', 'Conexão TLS']
   const layers =
     '<div class="layers">' +
     keys
       .map(
         (lab, i) =>
           '<div class="' +
-          ((r === 2 ? s.sel : r) === i ? 'focus' : '') +
+          (s.sel === i ? 'focus' : '') +
           '">' +
           icon(['hard-drive', 'network', 'folder-lock'][i]) +
           '<b>' +
           lab +
           '</b><small>' +
-          (names[selected[i]] || '—') +
+          (names[s.picks[i]] || '—') +
           '</small></div>',
       )
       .join('') +
     '</div>'
-  const legend =
-    r === 0
-      ? [
-          'Computador desligado · arquivo salvo',
-          'Sem a chave, a cópia fica ilegível.',
-          'Proteger o caminho não altera a cópia.',
-        ]
-      : r === 1
-        ? [
-            'Aplicativo → rede → servidor',
-            'O nome mudou, mas os dados viajam iguais.',
-            'TLS protege os dados durante o envio.',
-          ]
-        : [
-            'Uma medida para cada situação.',
-            'O arquivo está salvo no dispositivo.',
-            'O arquivo circula entre sistemas.',
-            'A equipe de edição precisa ler a cópia.',
-          ]
+  const legend = [
+    'O arquivo está salvo no computador desligado.',
+    'TLS é o cadeado do navegador. Ele cifra os dados no caminho.',
+    'A equipe de edição precisa ler a cópia.',
+  ]
+  return sub('Projeto da edição', 'Três riscos') + layers + note(legend[s.sel])
+}
+// A cifra de deslocamento: cada letra anda o mesmo número de casas no alfabeto.
+const alfabeto = [...'ABCDEFGHIJKLMNOPQRSTUVWXYZ']
+const deslocar = (palavra, casas) =>
+  [...palavra].map((l) => alfabeto[(alfabeto.indexOf(l) + casas + 26) % 26])
+function cipherBoard(a, b) {
+  if (!r)
+    return (
+      sub('Alfabeto', '26 letras') +
+      nums(alfabeto.slice(0, 13)) +
+      nums(alfabeto.slice(13), 5) +
+      desk('lock', 'SALA → ' + (task().groups[1][1][b] || '?'), 'Chave · 3 casas para a frente')
+    )
   return (
-    sub('Projeto da edição', ['Em repouso', 'Em trânsito', 'Acesso'][r]) +
-    layers +
-    note(legend[r < 2 ? a + 1 : s.sel + 1])
+    sub('Recado interceptado', 'FDVD') +
+    nums(deslocar('FDVD', -(a + 1))) +
+    desk(
+      'search',
+      a < 0 ? 'Nenhuma chave testada' : 'Chave ' + (a + 1),
+      a < 0
+        ? 'Escolha uma chave para ver o recado.'
+        : 'Cada letra voltou ' + (a + 1) + (a ? ' casas.' : ' casa.'),
+    )
   )
 }
 

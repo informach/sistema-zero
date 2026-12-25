@@ -160,11 +160,12 @@ function restore() {
       data.drafts[i] = { r: j, s: null }
       continue
     }
-    const valid = (xs) => Array.isArray(xs) && xs.length === 3 && xs.every((x) => integer(x, -1, 2))
+    const valid = (xs, max = 2) =>
+      Array.isArray(xs) && xs.length === 3 && xs.every((x) => integer(x, -1, max))
     if (
       !v ||
       !valid(v.picks) ||
-      !valid(v.targets) ||
+      !valid(v.targets, 3) ||
       !integer(v.sel, 0, 2) ||
       !Array.isArray(v.list)
     )
@@ -381,7 +382,7 @@ function map() {
     total() +
     ' / 18</b>' +
     diaryBtn() +
-    tool('adult', 'Para o adulto', 'users', 'adult', busy) +
+    tool('adult', 'Sobre esta biblioteca', 'users', 'adult', busy) +
     listen() +
     '</div></header><section class="lanes">' +
     games
@@ -486,7 +487,7 @@ function render() {
     ) +
     '<div class="tools">' +
     diaryBtn() +
-    tool('adult', 'Para o adulto', 'users', 'adult', busy) +
+    tool('adult', 'Sobre esta biblioteca', 'users', 'adult', busy) +
     listen() +
     '</div></header><div class="say">' +
     zap(win ? 'celebrating' : tone ? 'thinking' : 'speaking') +
@@ -606,7 +607,7 @@ function answer(i, j, state) {
       return a !== 1 ? 'open' : b === 0 ? 'limited' : 'expose'
     case 4:
       if (!j) return list.map((n) => ['open', 'alert', 'invite'][n])
-      if (j === 1) return a === 0 && b === 1 ? 'cases' : 'other'
+      if (j === 1) return targets.join() === '2,0,3' ? 'cases' : 'other'
       return a !== 1 ? 'test' : b === 1 ? 'official' : 'reply'
     case 5:
       if (!j) return ['attack', 'fact', 'expose'][a]
@@ -674,8 +675,12 @@ function coverage() {
   modal.className = 'matrix'
   modal.setAttribute('aria-label', 'Conferência da BNCC')
   modal.innerHTML =
-    btn('adult', 'Voltar para o adulto', icon('arrow-left') + 'Para o adulto', 'backAdult') +
-    '<p>Abrindo a conferência…</p>'
+    btn(
+      'adult',
+      'Voltar para Sobre esta biblioteca',
+      icon('arrow-left') + 'Sobre esta biblioteca',
+      'backAdult',
+    ) + '<p>Abrindo a conferência…</p>'
   modal.scrollTop = 0
   port.postMessage({ type: 'bncc' })
 }
@@ -1367,7 +1372,7 @@ const build = () =>
         .map((v, n) => (s.list.includes(n) ? '' : btn('add:' + n, v, icon('plus') + v)))
         .join('') +
       '</div>')
-const people = ['Bia', 'Rui', 'Bia', 'Caio'],
+const people = ['Debinha', 'Júlio', 'Debinha', 'Dedé'],
   codes = [17, 28, 42, 57],
   lineup = [0, 1, 2, 3]
 const nameOf = (n) => people[n] + ' ' + codes[n]
@@ -1402,7 +1407,7 @@ function scan(xs, code, byName, missing) {
     focus: i,
     status:
       'Comparar ' +
-      (byName ? people[n] + ' e Bia' : codes[n] + ' e ' + code) +
+      (byName ? people[n] + ' e Debinha' : codes[n] + ' e ' + code) +
       ' · ' +
       (i === at ? 'igual' : 'diferente'),
   }))
@@ -1445,7 +1450,7 @@ function queueFrames() {
 }
 const queueSummary = () =>
   '1 · ' +
-  ['Saiu Bia 17', 'Sem resposta', 'Ausente'][s.picks[0]] +
+  ['Saiu Debinha 17', 'Sem resposta', 'Ausente'][s.picks[0]] +
   ' / 2 · ' +
   (s.picks[1] ? 'Sem resposta' : 'Ausente')
 function queue() {
@@ -1457,15 +1462,15 @@ function queue() {
     note(
       outcome ||
         frame?.status ||
-        ['Ordem de chegada', 'Bia 42 pediu cancelamento', '99 não está na fila'][r],
+        ['Ordem de chegada', 'Debinha 42 pediu cancelamento', '99 não está na fila'][r],
       frame ? (tone === 'oops' ? 'needsFix' : 'signal') : '',
     ) +
     (!r && !frame
       ? '<div class="arrivals">' +
         icon('ticket') +
-        '<b>Bia · #42</b>' +
+        '<b>Debinha · #42</b>' +
         icon('arrow-right') +
-        '<b>Caio · #57</b></div>'
+        '<b>Dedé · #57</b></div>'
       : r === 2 && !frame
         ? note('Teste 2 · procurar 99 em uma lista vazia', 'minor')
         : '')
@@ -1720,10 +1725,16 @@ function privacy() {
   )
 }
 const reports = [
-  'Depois de abrir um anexo, o sistema detectou um programa alterando arquivos.',
-  'Um perfil que imita a organização pede o código de acesso de uma pessoa.',
+  'Um programa trancou os arquivos do palco e pede dinheiro para abrir.',
+  'Um jogo grátis trouxe junto um programa que copia tudo o que é digitado.',
+  'Milhares de aparelhos pediram a mesma página ao mesmo tempo. O site parou.',
 ]
-const threats = ['Programa malicioso', 'Engano por mensagem']
+const threats = [
+  'Programa espião (spyware)',
+  'Engano por mensagem (phishing)',
+  'Sequestro de arquivos (ransomware)',
+  'Excesso de pedidos (DDoS)',
+]
 function safety() {
   const [a, b] = s.picks
   if (!r)
@@ -1739,14 +1750,15 @@ function safety() {
         ),
       build(),
     )
-  if (r === 1)
+  if (r === 1) {
+    const fields = ['Relato A', 'Relato B', 'Relato C']
     return block(
-      sub('Relatos fictícios', '2 casos') +
-        reports
-          .map((text, i) => '<div class="report"><b>' + (i ? 'B' : 'A') + '</b>' + text + '</div>')
-          .join(''),
-      group(0, 'Relato A', threats, 'vertical') + group(1, 'Relato B', threats, 'vertical'),
+      reports
+        .map((text, i) => '<div class="report"><b>' + 'ABC'[i] + '</b>' + text + '</div>')
+        .join('') + assign('Nome do ataque', fields, threats),
+      options(fields, threats),
     )
+  }
   return block(
     '<div class="alertcard"><b>' +
       icon('shield-alert') +
@@ -1768,11 +1780,11 @@ const messages = [
   'Vou publicar a conversa privada para mostrar quem errou.',
 ]
 const phrasesA = [
-  ['Vocês estragaram o festival.', 'As oficinas de som e luz coincidem.'],
-  ['Podemos mover luz para as 15h?', 'Vou expor a conversa da equipe.'],
+  ['O horário ficou ruim para muita gente.', 'As oficinas de som e luz coincidem.'],
+  ['Podemos mover luz para as 15h?', 'Podemos mover som para as 14h?'],
 ]
 const phrasesB = [
-  ['O ônibus não é problema meu.', 'Precisamos de tempo para embarcar.'],
+  ['Vamos tentar embarcar mais rápido.', 'Precisamos de tempo para embarcar.'],
   ['Que tal luz das 16h às 17h?', 'Que tal luz das 15h às 16h?', 'Que tal luz das 13h às 14h?'],
 ]
 const chat = (name, t, own = false) =>
@@ -1863,7 +1875,8 @@ const actionIcon = () =>
 function completion() {
   const filled = (xs) => xs.filter((x) => x != null && x >= 0).length
   if ((!id && r === 1) || (id === 4 && !r)) return [filled(s.list), 3]
-  if (((id === 1 || id === 2) && !r) || (id === 3 && r === 1)) return [filled(s.targets), 3]
+  if (((id === 1 || id === 2) && !r) || ((id === 3 || id === 4) && r === 1))
+    return [filled(s.targets), 3]
   if (id === 2 && r === 1) return [filled(s.targets) + Number(s.picks[0] >= 0), 4]
   if (id === 3 && !r) return [Math.min(1, s.list.length), 1]
   return [filled(s.picks.slice(0, 2)), id === 5 && !r ? 1 : 2]
@@ -1876,7 +1889,7 @@ const ready = () => {
 function falta() {
   const vazio = (xs) => [0, 1, 2].find((i) => xs[i] == null || xs[i] < 0)
   if ((!id && r === 1) || (id === 4 && !r)) return fala.lugar(vazio(s.list))
-  if (((id === 1 || id === 2) && !r) || (id === 3 && r === 1))
+  if (((id === 1 || id === 2) && !r) || ((id === 3 || id === 4) && r === 1))
     return [
       'Falta definir:',
       root.querySelectorAll('.assignment button b')[vazio(s.targets)].textContent,
@@ -1930,7 +1943,7 @@ function check() {
     if (i < 0) return win()
     s.sel = i
     persist()
-    fail(m, 'field:' + i)
+    fail(typeof m === 'string' ? m : m[i], 'field:' + i)
   }
   const play = (n, done) => {
     s.step = 0
@@ -2003,16 +2016,14 @@ function check() {
       return i < 0 ? win() : fail(msg.events, 'drop:' + i)
     }
     return r === 1
-      ? a || !b
-        ? miss(a ? 0 : 1, msg.cause)
-        : win()
+      ? fields([2, 0, 3], [msg.trava, msg.espia, msg.derruba])
       : !a || !b
         ? miss(!a ? 0 : 1, msg.help)
         : win()
   }
   if (!r) return a === 1 ? win() : miss(0, msg.attack)
-  if (!a) return miss(0, r === 1 ? msg.respect : msg.last)
-  if (r === 1 && b !== 0) return miss(1, msg.respect)
+  if (!a) return miss(0, r === 1 ? msg.vague : msg.last)
+  if (r === 1 && b !== 0) return miss(1, msg.same)
   if (r === 2 && b !== 2) return miss(1, b === 0 ? msg.late : msg.tight)
   win()
 }

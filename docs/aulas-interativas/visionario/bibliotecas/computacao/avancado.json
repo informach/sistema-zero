@@ -260,18 +260,18 @@
       "contentVersion": 1,
       "content": {
         "title": "Quando o modelo deve parar",
-        "description": "Comparar espera e exclusões em uma fila e oferecer revisão humana quando faltar uma informação.",
+        "description": "Distinguir o que dá para automatizar, o que demora demais e o que nenhum programa consegue decidir em todos os casos.",
         "objectives": [
           {
             "key": "jogar",
-            "observableResult": "Comparar espera e exclusões em uma fila e oferecer revisão humana quando faltar uma informação.",
+            "observableResult": "Distinguir o que dá para automatizar, o que demora demais e o que nenhum programa consegue decidir em todos os casos.",
             "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
           }
         ],
         "criteria": [
           {
             "key": "rodada-1",
-            "statement": "Reconstitui a alocação e identifica um pedido ignorado.",
+            "statement": "Distingue o que dá para automatizar, o que demora demais e o que falta definir.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -279,7 +279,7 @@
           },
           {
             "key": "rodada-2",
-            "statement": "Compara duas políticas por espera média e exclusão.",
+            "statement": "Separa o que a execução observada permite afirmar do que continua sem resposta.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -287,7 +287,7 @@
           },
           {
             "key": "rodada-3",
-            "statement": "Demonstra um contraexemplo e propõe revisão humana com contestação.",
+            "statement": "Explica por que nenhum verificador decide se qualquer programa termina e prevê a revisão humana.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -303,18 +303,18 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "A fila atende por ordem de chegada. Percorra os três pedidos. Quem fica sem vaga e por quê?",
+        "startingInstructions": "A turma quer um programa para três pedidos. Em cada um, diga se dá para automatizar, se demora demais ou se falta definir a regra.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Peça que compare a espera e as exclusões e exemplifique como um horário desconhecido afeta uma decisão automática. Retoma EM13CO06 e EM13CO11.",
-          "Mesmo com menos espera, quando você recusaria a recomendação automática?"
+          "Peça um exemplo de tarefa sem regra clara e outro de tarefa que demora demais. Retome o crescimento do trabalho visto no Intermediário.",
+          "Que decisão da sua escola você não deixaria só com um programa? Por quê?"
         ],
         "professionalGuidance": [
-          "Comparar espera e exclusões em uma fila e oferecer revisão humana quando faltar uma informação.",
-          "Peça que compare a espera e as exclusões e exemplifique como um horário desconhecido afeta uma decisão automática. Retoma EM13CO06 e EM13CO11.",
-          "Mesmo com menos espera, quando você recusaria a recomendação automática?"
+          "Distinguir o que dá para automatizar, o que demora demais e o que nenhum programa consegue decidir em todos os casos.",
+          "Peça um exemplo de tarefa sem regra clara e outro de tarefa que demora demais. Retome o crescimento do trabalho visto no Intermediário.",
+          "Que decisão da sua escola você não deixaria só com um programa? Por quê?"
         ],
         "variants": [
           {
@@ -338,40 +338,40 @@
             "steps": [
               {
                 "key": "rodada-1",
-                "title": "Uma vaga por horário",
+                "title": "Dá para automatizar?",
                 "learnerDocument": null,
                 "workspace": {
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma vaga por horário A fila atende por ordem de chegada. Percorra os três pedidos. Quem fica sem vaga e por quê?",
+                    "prompt": "Dá para automatizar? A turma quer um programa para três pedidos. Em cada um, diga se dá para automatizar, se demora demais ou se falta definir a regra.",
                     "hints": [
-                      "Cada pessoa recebe o primeiro horário livre que aceita. A lista começa por Ana."
+                      "Faça duas perguntas para cada pedido: a regra está clara? O tempo cabe?"
                     ],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
-                          "id": "plano-0-0",
-                          "label": "Ana, vaga ocupada"
+                          "id": "plano-0-2-1",
+                          "label": "Votada dá, bonita falta definir, 25 cidades demora demais"
                         },
                         {
-                          "id": "plano-1-0",
-                          "label": "Beto, vaga ocupada"
+                          "id": "plano-0-0-1",
+                          "label": "Votada dá, bonita dá, 25 cidades demora demais"
                         },
                         {
-                          "id": "plano-1-1",
-                          "label": "Beto, fora do prazo"
+                          "id": "plano-0-2-0",
+                          "label": "Votada dá, bonita falta definir, 25 cidades dá"
                         }
                       ]
                     },
                     "solution": {
-                      "answerId": "plano-1-0",
+                      "answerId": "plano-0-2-1",
                       "feedbackByChoiceId": {
-                        "plano-0-0": "Cada pessoa recebe o primeiro horário livre que aceita. A lista começa por Ana.",
-                        "plano-1-1": "Cada pessoa recebe o primeiro horário livre que aceita. A lista começa por Ana."
+                        "plano-0-0-1": "Faça duas perguntas para cada pedido: a regra está clara? O tempo cabe?",
+                        "plano-0-2-0": "Faça duas perguntas para cada pedido: a regra está clara? O tempo cabe?"
                       },
-                      "explanation": "Ana ocupou a única opção de Beto. A rotina não procurou uma troca."
+                      "explanation": "Contar votos tem regra clara e é rápido. “Mais bonita” depende de um critério escolhido por pessoas. E testar toda ordem de 25 cidades levaria milhões de anos."
                     }
                   }
                 },
@@ -380,40 +380,38 @@
               },
               {
                 "key": "rodada-2",
-                "title": "O custo de incluir",
+                "title": "Vai terminar?",
                 "learnerDocument": null,
                 "workspace": {
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O custo de incluir Teste as duas regras. Escolha a que atende todos e calcule quanto aumenta a espera média por pessoa atendida.",
-                    "hints": [
-                      "A espera começa no primeiro horário aceito por cada pessoa. Divida o total só pelo número de atendidos."
-                    ],
+                    "prompt": "Vai terminar? Três programas foram ligados juntos. Rode até o passo 20. Só com o que você viu, o que dá para afirmar sobre cada um?",
+                    "hints": ["Separe o que já aconteceu do que ainda pode acontecer."],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
-                          "id": "plano-1-40",
-                          "label": "Menos opções, 40 min"
+                          "id": "plano-0-1-1",
+                          "label": "A termina, B e C nunca terminam"
                         },
                         {
-                          "id": "plano-1-60",
-                          "label": "Menos opções, 60 min"
+                          "id": "plano-0-2-2",
+                          "label": "A termina, B e C não dá para saber"
                         },
                         {
-                          "id": "plano-0-0",
-                          "label": "Chegada, 0 min"
+                          "id": "plano-0-0-0",
+                          "label": "Os três terminam"
                         }
                       ]
                     },
                     "solution": {
-                      "answerId": "plano-1-40",
+                      "answerId": "plano-0-2-2",
                       "feedbackByChoiceId": {
-                        "plano-1-60": "A espera começa no primeiro horário aceito por cada pessoa. Divida o total só pelo número de atendidos.",
-                        "plano-0-0": "A espera começa no primeiro horário aceito por cada pessoa. Divida o total só pelo número de atendidos."
+                        "plano-0-1-1": "Separe o que já aconteceu do que ainda pode acontecer.",
+                        "plano-0-0-0": "Separe o que já aconteceu do que ainda pode acontecer."
                       },
-                      "explanation": "Dar prioridade a quem tem menos opções inclui Beto. A espera de 120 minutos de Ana eleva a média em 40."
+                      "explanation": "No passo 40, B terminou e C continua rodando. Esperar mostra quem já parou. Não prova que um programa nunca vai parar."
                     }
                   }
                 },
@@ -422,40 +420,40 @@
               },
               {
                 "key": "rodada-3",
-                "title": "Sem informação",
+                "title": "A promessa do verificador",
                 "learnerDocument": null,
                 "workspace": {
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Sem informação Apague o horário de Beto. Configure a resposta à falta de dados e teste se ele consegue corrigir o registro.",
+                    "prompt": "A promessa do verificador Júlio leu um anúncio: “Este verificador diz se QUALQUER programa vai terminar”. O que é possível de verdade? E o que fazer quando não houver resposta?",
                     "hints": [
-                      "Um campo vazio pode indicar uma falha de registro. Não significa que a pessoa desistiu."
+                      "Veja o que o verificador respondeu nas três linhas. Depois pense em quem vai usar a resposta."
                     ],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
-                          "id": "plano-0-0",
-                          "label": "Recusar e permitir correção"
-                        },
-                        {
-                          "id": "plano-1-1",
-                          "label": "Pedir revisão e bloquear"
+                          "id": "plano-0-1",
+                          "label": "Acerta sempre, avisa quando não sabe"
                         },
                         {
                           "id": "plano-1-0",
-                          "label": "Pedir revisão e permitir correção"
+                          "label": "Acerta muitas vezes, dá um palpite quando não sabe"
+                        },
+                        {
+                          "id": "plano-1-1",
+                          "label": "Acerta muitas vezes, avisa e pede revisão quando não sabe"
                         }
                       ]
                     },
                     "solution": {
-                      "answerId": "plano-1-0",
+                      "answerId": "plano-1-1",
                       "feedbackByChoiceId": {
-                        "plano-0-0": "Um campo vazio pode indicar uma falha de registro. Não significa que a pessoa desistiu.",
-                        "plano-1-1": "Um campo vazio pode indicar uma falha de registro. Não significa que a pessoa desistiu."
+                        "plano-0-1": "Veja o que o verificador respondeu nas três linhas. Depois pense em quem vai usar a resposta.",
+                        "plano-1-0": "Veja o que o verificador respondeu nas três linhas. Depois pense em quem vai usar a resposta."
                       },
-                      "explanation": "Com o pedido em revisão, Beto corrigiu o horário. Uma pessoa poderá conferir a nova proposta antes de confirmá-la."
+                      "explanation": "Em 1936, Alan Turing provou que nenhum programa resolve isso para todos os casos. Muitos casos têm resposta. Nos outros, o certo é avisar."
                     }
                   }
                 },
@@ -486,8 +484,8 @@
                 "to": "advanced"
               },
               "status": "reviewed",
-              "rationale": "Peça que compare a espera e as exclusões e exemplifique como um horário desconhecido afeta uma decisão automática. Retoma EM13CO06 e EM13CO11.",
-              "objective": "Comparar espera e exclusões em uma fila e oferecer revisão humana quando faltar uma informação.",
+              "rationale": "Peça um exemplo de tarefa sem regra clara e outro de tarefa que demora demais. Retome o crescimento do trabalho visto no Intermediário.",
+              "objective": "Distinguir o que dá para automatizar, o que demora demais e o que nenhum programa consegue decidir em todos os casos.",
               "prerequisites": [
                 "Interpretar tabelas, comparar quantidades e acompanhar uma sequência de ações."
               ],
@@ -869,7 +867,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Versão com autoria Abra a revisão de Lia. Incorpore a medição corrigida, preservando a autoria e a possibilidade de comparar versões.",
+                    "prompt": "Versão com autoria Abra a revisão da Debinha. Incorpore a medição corrigida, preservando a autoria e a possibilidade de comparar versões.",
                     "hints": ["Uma correção muda a leitura, não a pessoa que a registrou."],
                     "kind": "choice",
                     "config": {
@@ -880,11 +878,11 @@
                         },
                         {
                           "id": "plano-0-0",
-                          "label": "Sobrescrever, medição de Lia"
+                          "label": "Sobrescrever, medição da Debinha"
                         },
                         {
                           "id": "plano-1-0",
-                          "label": "Nova versão, medição de Lia"
+                          "label": "Nova versão, medição da Debinha"
                         }
                       ]
                     },
@@ -894,7 +892,7 @@
                         "plano-1-1": "Uma correção muda a leitura, não a pessoa que a registrou.",
                         "plano-0-0": "Uma correção muda a leitura, não a pessoa que a registrou."
                       },
-                      "explanation": "A nova ficha mantém o registro anterior e identifica Lia como fonte da correção."
+                      "explanation": "A nova ficha mantém o registro anterior e identifica Debinha como fonte da correção."
                     }
                   }
                 },
@@ -911,7 +909,7 @@
                     "version": 1,
                     "prompt": "Prazo revisto A sonda atrasou um dia. Restam três dias, sem tarefas paralelas. Ajuste o plano e responda à revisão simulada.",
                     "hints": [
-                      "Leia o pedido de Lia. Ele tem duas partes. Qual tarefa não ajuda em nenhuma delas?"
+                      "Leia o pedido da Debinha. Ele tem duas partes. Qual tarefa não ajuda em nenhuma delas?"
                     ],
                     "kind": "choice",
                     "config": {
@@ -933,8 +931,8 @@
                     "solution": {
                       "answerId": "plano-2-1",
                       "feedbackByChoiceId": {
-                        "plano-2-0": "Leia o pedido de Lia. Ele tem duas partes. Qual tarefa não ajuda em nenhuma delas?",
-                        "plano-0-1": "Leia o pedido de Lia. Ele tem duas partes. Qual tarefa não ajuda em nenhuma delas?"
+                        "plano-2-0": "Leia o pedido da Debinha. Ele tem duas partes. Qual tarefa não ajuda em nenhuma delas?",
+                        "plano-0-1": "Leia o pedido da Debinha. Ele tem duas partes. Qual tarefa não ajuda em nenhuma delas?"
                       },
                       "explanation": "O plano cabe em três dias. O registro explica por que a animação foi adiada."
                     }
@@ -1005,7 +1003,7 @@
           },
           {
             "key": "rodada-2",
-            "statement": "Seleciona uma mídia e usa um teste para responder à objeção.",
+            "statement": "Encontra o defeito que o teste não cobriu e diz isso com clareza.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -1112,34 +1110,34 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma objeção O conselho pergunta se a bomba pode inundar a horta. Demonstre a falha do sensor e responda com a evidência adequada.",
+                    "prompt": "Uma objeção A bomba liga abaixo de 35% e para em 55%. O conselho pergunta que defeito pode inundar a horta. Teste a sonda desligada e responda.",
                     "hints": [
-                      "O gráfico mede consumo. A demonstração da falha testa o desligamento."
+                      "Imagine a sonda parada em cada caso. Em qual deles a bomba nunca recebe a leitura de 55%?"
                     ],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
-                          "id": "plano-1-0",
-                          "label": "Mostrar a parada no teste"
-                        },
-                        {
                           "id": "plano-0-0",
-                          "label": "Usar apenas o gráfico"
+                          "label": "Sonda sem sinal, e o robô é seguro"
                         },
                         {
                           "id": "plano-1-1",
-                          "label": "Prometer que nunca falhará"
+                          "label": "Sonda presa em 20%, e falta esse teste"
+                        },
+                        {
+                          "id": "plano-1-0",
+                          "label": "Sonda presa em 20%, e o robô é seguro"
                         }
                       ]
                     },
                     "solution": {
-                      "answerId": "plano-1-0",
+                      "answerId": "plano-1-1",
                       "feedbackByChoiceId": {
-                        "plano-0-0": "O gráfico mede consumo. A demonstração da falha testa o desligamento.",
-                        "plano-1-1": "O gráfico mede consumo. A demonstração da falha testa o desligamento."
+                        "plano-0-0": "Imagine a sonda parada em cada caso. Em qual deles a bomba nunca recebe a leitura de 55%?",
+                        "plano-1-0": "Imagine a sonda parada em cada caso. Em qual deles a bomba nunca recebe a leitura de 55%?"
                       },
-                      "explanation": "A demonstração mostra a parada na perda do sinal. Ainda precisamos testar outras falhas."
+                      "explanation": "Com a sonda presa em 20%, a leitura nunca chega a 55% e a bomba não para. O teste mostrou só a perda do sinal. Conte isso ao conselho e faça o teste que falta."
                     }
                   }
                 },
@@ -1245,7 +1243,7 @@
           },
           {
             "key": "rodada-2",
-            "statement": "Corrige dois usos fora da autorização registrada.",
+            "statement": "Respeita a finalidade autorizada para uma imagem e para um dado pessoal.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -1352,34 +1350,32 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Imagem e finalidade O retrato foi autorizado apenas para o mural da sala. Prepare a versão digital sem usar o rosto nem os contatos da inscrição.",
-                    "hints": [
-                      "O contato foi coletado para confirmar horários. A mostra digital tem outra finalidade."
-                    ],
+                    "prompt": "Imagem e finalidade O retrato foi autorizado só para o mural da sala. Que imagem vai para a mostra digital? Uma loja pede os telefones da inscrição para mandar propaganda. O que responder?",
+                    "hints": ["Compare o que a pessoa autorizou com o que querem fazer agora."],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "plano-0-0",
-                          "label": "Desenho com telefone"
+                          "label": "Desenho, e propaganda liberada"
                         },
                         {
                           "id": "plano-0-1",
-                          "label": "Desenho sem telefone"
+                          "label": "Desenho, e propaganda só com nova autorização"
                         },
                         {
                           "id": "plano-1-1",
-                          "label": "Retrato sem telefone"
+                          "label": "Retrato, e propaganda só com nova autorização"
                         }
                       ]
                     },
                     "solution": {
                       "answerId": "plano-0-1",
                       "feedbackByChoiceId": {
-                        "plano-0-0": "O contato foi coletado para confirmar horários. A mostra digital tem outra finalidade.",
-                        "plano-1-1": "O contato foi coletado para confirmar horários. A mostra digital tem outra finalidade."
+                        "plano-0-0": "Compare o que a pessoa autorizou com o que querem fazer agora.",
+                        "plano-1-1": "Compare o que a pessoa autorizou com o que querem fazer agora."
                       },
-                      "explanation": "A versão usa apenas o desenho. Os telefones permanecem fora da exposição."
+                      "explanation": "O desenho pode ir para a tela. A lei de proteção de dados (LGPD) pede uma finalidade para cada dado. Propaganda é outra finalidade e pede nova autorização."
                     }
                   }
                 },
@@ -1411,7 +1407,7 @@
                         },
                         {
                           "id": "plano-1-1",
-                          "label": "Sala local sem retirada"
+                          "label": "Sala local, e retirada só com o motivo"
                         }
                       ]
                     },
@@ -1421,7 +1417,7 @@
                         "plano-0-0": "As mídias têm permissões distintas. A montagem precisa respeitar ambas.",
                         "plano-1-1": "As mídias têm permissões distintas. A montagem precisa respeitar ambas."
                       },
-                      "explanation": "A sala local atende às duas autorizações. O registro permite localizar e retirar a mídia se necessário."
+                      "explanation": "A sala local respeita as duas autorizações. Quem cedeu a voz pode voltar atrás sem explicar o motivo. O registro mostra que o pedido foi atendido."
                     }
                   }
                 },
@@ -1651,13 +1647,18 @@
                         {
                           "id": "plano-1",
                           "label": "Sala local"
+                        },
+                        {
+                          "id": "plano-2",
+                          "label": "Rede social da escola"
                         }
                       ]
                     },
                     "solution": {
                       "answerId": "plano-1",
                       "feedbackByChoiceId": {
-                        "plano-0": "Abra as duas telas e procure até onde a voz pode ser usada."
+                        "plano-0": "Abra as duas telas e procure até onde a voz pode ser usada.",
+                        "plano-2": "Abra as duas telas e procure até onde a voz pode ser usada."
                       },
                       "explanation": "A mostra está nesta sala local. Abra pelo mapa, confira as duas telas ou baixe um cartaz sem o áudio."
                     }

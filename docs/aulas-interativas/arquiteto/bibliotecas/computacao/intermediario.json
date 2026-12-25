@@ -522,7 +522,7 @@
           },
           {
             "key": "rodada-2",
-            "statement": "Escolhe a posição e desloca a parte maior sem perder elementos.",
+            "statement": "Ordena por inserção e conta os deslocamentos.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -530,7 +530,7 @@
           },
           {
             "key": "rodada-3",
-            "statement": "Executa o algoritmo completo e trata a ausência.",
+            "statement": "Aplica a busca binária em uma lista ordenada e prevê o pior caso.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -551,13 +551,13 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Retome a lista do Básico. Conte as comparações feitas em cada busca e confira se o conjunto de reservas foi preservado depois da ordenação.",
-          "Se o código estiver no fim, quantas comparações a busca faz? E se ele não existir?"
+          "Retome a lista do Básico. Compare quantos cartões cada busca abre. A busca pela metade só funciona com a fila em ordem.",
+          "A busca abriu poucos cartões porque a fila estava em ordem. O que aconteceria com a fila embaralhada?"
         ],
         "professionalGuidance": [
           "Realizar busca sequencial e ordenar por inserção sem perder reservas.",
-          "Retome a lista do Básico. Conte as comparações feitas em cada busca e confira se o conjunto de reservas foi preservado depois da ordenação.",
-          "Se o código estiver no fim, quantas comparações a busca faz? E se ele não existir?"
+          "Retome a lista do Básico. Compare quantos cartões cada busca abre. A busca pela metade só funciona com a fila em ordem.",
+          "A busca abriu poucos cartões porque a fila estava em ordem. O que aconteceria com a fila embaralhada?"
         ],
         "variants": [
           {
@@ -623,40 +623,40 @@
               },
               {
                 "key": "rodada-2",
-                "title": "Abra espaço para o 23",
+                "title": "Ordene a fila",
                 "learnerDocument": null,
                 "workspace": {
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Abra espaço para o 23 Encaixe o código 23 na parte já ordenada. Escolha o que fazer com os números maiores.",
+                    "prompt": "Ordene a fila Complete a ordenação por inserção: cada cartão entra no lugar certo da parte já ordenada. Preveja quantos cartões andam quando o 23 entrar.",
                     "hints": [
-                      "Desloque os maiores para a direita. Preserve todas as reservas anteriores."
+                      "Mova os maiores para abrir espaço. Na vez do 23, a parte ordenada tem 17, 31 e 42."
                     ],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
-                          "id": "apagar",
-                          "label": "Substituir uma reserva"
+                          "id": "inverter",
+                          "label": "Mover os menores"
                         },
                         {
-                          "id": "inserir",
-                          "label": "Inserir na segunda posição e deslocar os maiores à direita"
+                          "id": "dois",
+                          "label": "Mover os maiores e deslocar 2 cartões quando o 23 entra"
                         },
                         {
-                          "id": "outra",
-                          "label": "Deslocar a partir de outra posição"
+                          "id": "contagem",
+                          "label": "Mover os maiores e deslocar outra quantidade"
                         }
                       ]
                     },
                     "solution": {
-                      "answerId": "inserir",
+                      "answerId": "dois",
                       "feedbackByChoiceId": {
-                        "apagar": "Desloque os maiores para a direita. Preserve todas as reservas anteriores.",
-                        "outra": "Desloque os maiores para a direita. Preserve todas as reservas anteriores."
+                        "inverter": "Mova os maiores para abrir espaço. Na vez do 23, a parte ordenada tem 17, 31 e 42.",
+                        "contagem": "Mova os maiores para abrir espaço. Na vez do 23, a parte ordenada tem 17, 31 e 42."
                       },
-                      "explanation": "O 23 entrou entre 17 e 31. Os maiores mudaram de posição sem desaparecer."
+                      "explanation": "O 31 e o 42 andaram uma casa e o 23 entrou depois do 17. A fila ficou em ordem."
                     }
                   }
                 },
@@ -665,40 +665,45 @@
               },
               {
                 "key": "rodada-3",
-                "title": "Ordene a fila inteira",
+                "title": "Ache em poucas aberturas",
                 "learnerDocument": null,
                 "workspace": {
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Ordene a fila inteira Complete a ordenação por inserção. Em seguida, decida o que a busca deve devolver para o código 99.",
+                    "prompt": "Ache em poucas aberturas A fila está em ordem crescente. Ache o 57 abrindo o menor número de cartões. Escolha por onde começar e que lado continuar.",
                     "hints": [
-                      "Mova os valores maiores que o cartão atual. Uma busca sem correspondência deve terminar sem retirar ninguém."
+                      "Um cartão aberto no meio elimina metade da fila de uma vez. De que lado ficam os maiores?"
                     ],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
-                          "id": "inverter",
-                          "label": "Deslocar os menores"
+                          "id": "sequencial",
+                          "label": "Abrir desde o primeiro cartão"
                         },
                         {
-                          "id": "remover",
-                          "label": "Excluir a última reserva"
+                          "id": "lado",
+                          "label": "Abrir o do meio e seguir para os menores que 42"
                         },
                         {
-                          "id": "preservar",
-                          "label": "Deslocar os maiores e informar ausência sem alterar a fila"
+                          "id": "metades",
+                          "label": "Abrir o do meio, seguir para os maiores e usar no máximo 3 aberturas"
+                        },
+                        {
+                          "id": "pior-caso",
+                          "label": "Seguir pelas metades e errar a quantidade no pior caso"
                         }
                       ]
                     },
                     "solution": {
-                      "answerId": "preservar",
+                      "answerId": "metades",
                       "feedbackByChoiceId": {
-                        "inverter": "Mova os valores maiores que o cartão atual. Uma busca sem correspondência deve terminar sem retirar ninguém.",
-                        "remover": "Mova os valores maiores que o cartão atual. Uma busca sem correspondência deve terminar sem retirar ninguém."
+                        "sequencial": "Um cartão aberto no meio elimina metade da fila de uma vez. De que lado ficam os maiores?",
+                        "lado": "Um cartão aberto no meio elimina metade da fila de uma vez. De que lado ficam os maiores?",
+                        "pior-caso": "Um cartão aberto no meio elimina metade da fila de uma vez. De que lado ficam os maiores?"
                       },
-                      "explanation": "A fila ficou em ordem crescente. A busca terminou sem encontrar o 99 e preservou os cartões."
+                      "explanation": "Esta é a busca binária: cada abertura descarta metade. Com 7 cartões, bastam 3. Com 15, bastam 4."
                     }
                   }
                 },
@@ -729,7 +734,7 @@
                 "to": "intermediate"
               },
               "status": "reviewed",
-              "rationale": "Retome a lista do Básico. Conte as comparações feitas em cada busca e confira se o conjunto de reservas foi preservado depois da ordenação.",
+              "rationale": "Retome a lista do Básico. Compare quantos cartões cada busca abre. A busca pela metade só funciona com a fila em ordem.",
               "objective": "Realizar busca sequencial e ordenar por inserção sem perder reservas.",
               "prerequisites": [
                 "Interpretar tabelas, comparar quantidades e acompanhar uma sequência de ações."
@@ -775,7 +780,7 @@
           },
           {
             "key": "rodada-3",
-            "statement": "Explica quais serviços dependem da internet.",
+            "statement": "Explica o que o DNS faz e o que continua funcionando sem ele.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -862,7 +867,7 @@
                     "solution": {
                       "mode": "exact",
                       "order": ["bloco-2", "bloco-0", "bloco-1"],
-                      "explanation": "O pedido atravessou a rede da escola, o provedor e a rede do estúdio."
+                      "explanation": "O tablet pede, por isso é o cliente. O servidor responde. No meio, o pedido passou pela escola e pelo provedor."
                     }
                   }
                 },
@@ -913,35 +918,33 @@
               },
               {
                 "key": "rodada-3",
-                "title": "Sem internet na escola",
+                "title": "O nome sem endereço",
                 "learnerDocument": null,
                 "workspace": {
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Sem internet na escola O provedor ficou indisponível. A rede local continua ligada. Preveja quais serviços funcionam.",
-                    "hints": [
-                      "A impressora e o arquivo da escola estão na mesma rede que o tablet. O servidor do estúdio fica fora dela."
-                    ],
+                    "prompt": "O nome sem endereço O DNS é o serviço que troca o nome de um site pelo endereço dele. O DNS parou, e a internet continua ligada. O que ainda funciona?",
+                    "hints": ["Veja na tabela quais endereços o navegador já guardou."],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "local",
-                          "label": "Manter impressão e leitura local, sem emissão remota"
+                          "label": "Funcionam a impressora e o site com endereço guardado"
                         },
                         {
                           "id": "outra",
-                          "label": "Confundir a disponibilidade dos serviços"
+                          "label": "Confundir quais pedidos dependem do DNS"
                         }
                       ]
                     },
                     "solution": {
                       "answerId": "local",
                       "feedbackByChoiceId": {
-                        "outra": "A impressora e o arquivo da escola estão na mesma rede que o tablet. O servidor do estúdio fica fora dela."
+                        "outra": "Veja na tabela quais endereços o navegador já guardou."
                       },
-                      "explanation": "A impressora e o arquivo local continuam disponíveis. Gerar um novo ingresso remoto depende da internet."
+                      "explanation": "A impressora fica na escola e não usa o DNS. O endereço da agenda já estava guardado. Para o festival falta o endereço, e o pedido nem sai."
                     }
                   }
                 },
@@ -1489,7 +1492,7 @@
         "criteria": [
           {
             "key": "rodada-1",
-            "statement": "Identifica a proteção de dados armazenados.",
+            "statement": "Cifra uma palavra com uma chave de deslocamento.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -1497,7 +1500,7 @@
           },
           {
             "key": "rodada-2",
-            "statement": "Diferencia proteção em trânsito e em repouso.",
+            "statement": "Decifra por tentativa e explica por que poucas chaves tornam a cifra fraca.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -1505,7 +1508,7 @@
           },
           {
             "key": "rodada-3",
-            "statement": "Combina as duas proteções com permissões de leitura.",
+            "statement": "Combina proteção da cópia, do caminho e do acesso.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -1521,17 +1524,17 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "Proteja o conteúdo da cópia salva no computador desligado. Indique onde a proteção deve agir e o que ela cobre.",
+        "startingInstructions": "Cifrar é embaralhar um texto com uma chave. A chave aqui é 3: cada letra anda 3 casas para a frente no alfabeto. Como fica SALA?",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Compare as duas camadas no esquema. A proteção de uma conexão não determina quem pode abrir o arquivo depois do envio.",
+          "O estudante cifra uma palavra, descobre a chave por tentativa e combina proteções reais. A proteção de uma conexão não determina quem pode abrir o arquivo depois do envio.",
           "Que risco continua existindo se a transmissão for protegida, mas a pasta estiver aberta a toda a escola?"
         ],
         "professionalGuidance": [
           "Distinguir criptografia de disco, proteção da transmissão e autorização de leitura.",
-          "Compare as duas camadas no esquema. A proteção de uma conexão não determina quem pode abrir o arquivo depois do envio.",
+          "O estudante cifra uma palavra, descobre a chave por tentativa e combina proteções reais. A proteção de uma conexão não determina quem pode abrir o arquivo depois do envio.",
           "Que risco continua existindo se a transmissão for protegida, mas a pasta estiver aberta a toda a escola?"
         ],
         "variants": [
@@ -1556,40 +1559,40 @@
             "steps": [
               {
                 "key": "rodada-1",
-                "title": "Uma cópia no disco",
+                "title": "Recado cifrado",
                 "learnerDocument": null,
                 "workspace": {
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma cópia no disco Proteja o conteúdo da cópia salva no computador desligado. Indique onde a proteção deve agir e o que ela cobre.",
+                    "prompt": "Recado cifrado Cifrar é embaralhar um texto com uma chave. A chave aqui é 3: cada letra anda 3 casas para a frente no alfabeto. Como fica SALA?",
                     "hints": [
-                      "Pense no arquivo parado no disco. A conexão pode nem existir nesse momento."
+                      "Ache o S no alfabeto e conte três letras depois dele. Faça o mesmo com cada letra."
                     ],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
-                          "id": "rede",
-                          "label": "Ativar na conexão"
+                          "id": "outra",
+                          "label": "TBMB"
                         },
                         {
-                          "id": "disco",
-                          "label": "Proteger o conteúdo gravado no disco"
+                          "id": "vdod",
+                          "label": "VDOD"
                         },
                         {
-                          "id": "trajeto",
-                          "label": "Limitar a proteção ao trajeto"
+                          "id": "para-tras",
+                          "label": "PXIX"
                         }
                       ]
                     },
                     "solution": {
-                      "answerId": "disco",
+                      "answerId": "vdod",
                       "feedbackByChoiceId": {
-                        "rede": "Pense no arquivo parado no disco. A conexão pode nem existir nesse momento.",
-                        "trajeto": "Pense no arquivo parado no disco. A conexão pode nem existir nesse momento."
+                        "outra": "Ache o S no alfabeto e conte três letras depois dele. Faça o mesmo com cada letra.",
+                        "para-tras": "Ache o S no alfabeto e conte três letras depois dele. Faça o mesmo com cada letra."
                       },
-                      "explanation": "A criptografia de armazenamento protege os dados gravados quando a chave não está disponível."
+                      "explanation": "SALA virou VDOD. Quem sabe a chave volta 3 casas e lê o recado."
                     }
                   }
                 },
@@ -1598,40 +1601,40 @@
               },
               {
                 "key": "rodada-2",
-                "title": "No caminho até o servidor",
+                "title": "Sem a chave",
                 "learnerDocument": null,
                 "workspace": {
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "No caminho até o servidor O arquivo vai para o servidor. Escolha a proteção da transmissão e indique o trecho que ela cobre.",
+                    "prompt": "Sem a chave Alguém interceptou o recado FDVD e não sabe a chave. Teste as chaves até ler uma palavra. Depois diga quantas chaves existem.",
                     "hints": [
-                      "Uma conexão protegida atua entre os pontos que se comunicam. A cópia salva precisa de uma decisão própria."
+                      "Cada chave volta as letras um número de casas. Pense em quantas letras tem o alfabeto."
                     ],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
-                          "id": "nome",
-                          "label": "Renomear o arquivo"
+                          "id": "chave",
+                          "label": "Parar em uma chave que não forma palavra"
                         },
                         {
-                          "id": "tls",
-                          "label": "Usar TLS entre aplicativo e servidor"
+                          "id": "todas",
+                          "label": "Chave 3, que dá CASA, entre 25 chaves possíveis"
                         },
                         {
-                          "id": "pasta",
-                          "label": "Proteger apenas a pasta"
+                          "id": "quantas",
+                          "label": "Chave 3, com outra quantidade de chaves"
                         }
                       ]
                     },
                     "solution": {
-                      "answerId": "tls",
+                      "answerId": "todas",
                       "feedbackByChoiceId": {
-                        "nome": "Uma conexão protegida atua entre os pontos que se comunicam. A cópia salva precisa de uma decisão própria.",
-                        "pasta": "Uma conexão protegida atua entre os pontos que se comunicam. A cópia salva precisa de uma decisão própria."
+                        "chave": "Cada chave volta as letras um número de casas. Pense em quantas letras tem o alfabeto.",
+                        "quantas": "Cada chave volta as letras um número de casas. Pense em quantas letras tem o alfabeto."
                       },
-                      "explanation": "Uma conexão com TLS protege a transmissão entre o aplicativo e o servidor."
+                      "explanation": "A chave era 3, e o recado, CASA. Com só 25 chaves, dá para testar todas. Uma cifra forte tem chaves demais para isso."
                     }
                   }
                 },
@@ -1646,9 +1649,9 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Quem ainda pode ler? Apenas a edição precisa abrir o projeto. Proteja a cópia, o caminho e o acesso ao arquivo recebido.",
+                    "prompt": "Quem ainda pode ler? Apenas a edição pode abrir o projeto. Proteja a cópia salva, o caminho até o servidor e o acesso ao arquivo.",
                     "hints": [
-                      "Criptografia e autorização resolvem problemas diferentes. Quem tem permissão pode ver o conteúdo aberto."
+                      "Cifrar e dar permissão resolvem problemas diferentes. Quem tem permissão vê o conteúdo aberto."
                     ],
                     "kind": "choice",
                     "config": {
@@ -1666,9 +1669,9 @@
                     "solution": {
                       "answerId": "camadas",
                       "feedbackByChoiceId": {
-                        "outra": "Criptografia e autorização resolvem problemas diferentes. Quem tem permissão pode ver o conteúdo aberto."
+                        "outra": "Cifrar e dar permissão resolvem problemas diferentes. Quem tem permissão vê o conteúdo aberto."
                       },
-                      "explanation": "Disco e conexão protegidos, acesso limitado à edição. Cada medida cobre um risco distinto."
+                      "explanation": "Cada medida cobre um risco. No TLS, a chave pública funciona como um cadeado aberto: qualquer pessoa fecha, e só o dono abre."
                     }
                   }
                 },
@@ -1699,7 +1702,7 @@
                 "to": "intermediate"
               },
               "status": "reviewed",
-              "rationale": "Compare as duas camadas no esquema. A proteção de uma conexão não determina quem pode abrir o arquivo depois do envio.",
+              "rationale": "O estudante cifra uma palavra, descobre a chave por tentativa e combina proteções reais. A proteção de uma conexão não determina quem pode abrir o arquivo depois do envio.",
               "objective": "Distinguir criptografia de disco, proteção da transmissão e autorização de leitura.",
               "prerequisites": [
                 "Interpretar tabelas, comparar quantidades e acompanhar uma sequência de ações."
@@ -1729,7 +1732,7 @@
         "criteria": [
           {
             "key": "rodada-1",
-            "statement": "Relaciona uma cláusula a uma consequência de uso.",
+            "statement": "Encontra nos termos as cláusulas que pedem mais do que o app precisa.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -1767,7 +1770,7 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "A turma não quer ver a peça em anúncios. Qual termo aceitar? E o que ele permite?",
+        "startingInstructions": "Este app só serve para editar fotos. Quais três cláusulas pedem mais do que ele precisa? E o que fazer antes de aceitar?",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -1808,34 +1811,34 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Leia antes de aceitar A turma não quer ver a peça em anúncios. Qual termo aceitar? E o que ele permite?",
+                    "prompt": "Leia antes de aceitar Este app só serve para editar fotos. Quais três cláusulas pedem mais do que ele precisa? E o que fazer antes de aceitar?",
                     "hints": [
-                      "Destacar uma autoria não limita onde a imagem poderá ser usada. Confira a finalidade escrita."
+                      "Leia uma cláusula por vez. Para editar uma foto, o app precisa disso?"
                     ],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "anuncio",
-                          "label": "Escolher o termo A"
+                          "label": "Marcar uma cláusula que o app precisa ter"
                         },
                         {
                           "id": "turma",
-                          "label": "Escolher B para limitar à sessão da turma"
+                          "label": "Achar as cláusulas 2, 3 e 5 e negar os pedidos"
                         },
                         {
                           "id": "outra",
-                          "label": "Atribuir publicidade ao termo B"
+                          "label": "Achar as cláusulas e aceitar mesmo assim"
                         }
                       ]
                     },
                     "solution": {
                       "answerId": "turma",
                       "feedbackByChoiceId": {
-                        "anuncio": "Destacar uma autoria não limita onde a imagem poderá ser usada. Confira a finalidade escrita.",
-                        "outra": "Destacar uma autoria não limita onde a imagem poderá ser usada. Confira a finalidade escrita."
+                        "anuncio": "Leia uma cláusula por vez. Para editar uma foto, o app precisa disso?",
+                        "outra": "Leia uma cláusula por vez. Para editar uma foto, o app precisa disso?"
                       },
-                      "explanation": "O termo B só deixa usar a peça na sessão da turma. Para outro uso, é preciso pedir autorização."
+                      "explanation": "Editar fotos não depende de contatos, anúncios nem localização. O e-mail serve para o login, e apagar a conta é um direito seu."
                     }
                   }
                 },
@@ -2232,7 +2235,7 @@
           },
           {
             "key": "rodada-3",
-            "statement": "Avalia fonte, contexto e alcance antes de compartilhar na rede fechada.",
+            "statement": "Confere a fonte e calcula como um boato cresce a cada repasse.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -2405,34 +2408,32 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma notícia corre Confira o horário na fonte autorizada e compare o alcance dos dois canais. Escolha onde compartilhar o cartaz.",
-                    "hints": [
-                      "A agenda da coordenação confirma o horário. Um canal aberto permite repasses fora do grupo autorizado."
-                    ],
+                    "prompt": "Uma notícia corre Um boato diz que a sessão mudou. Cada pessoa manda o boato a 3 pessoas novas. Qual fonte vale? Quantas pessoas novas recebem no 3º repasse?",
+                    "hints": ["No 1º repasse são 3 pessoas novas. Cada uma delas manda a mais 3."],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "repasse",
-                          "label": "Usar repasse anônimo"
+                          "label": "Usar o horário do repasse anônimo"
                         },
                         {
                           "id": "agenda",
-                          "label": "Confirmar na agenda e compartilhar no mural restrito"
+                          "label": "Confirmar na agenda e contar 27 pessoas no terceiro repasse"
                         },
                         {
                           "id": "aberto",
-                          "label": "Enviar ao canal aberto"
+                          "label": "Confirmar na agenda e errar a conta do repasse"
                         }
                       ]
                     },
                     "solution": {
                       "answerId": "agenda",
                       "feedbackByChoiceId": {
-                        "repasse": "A agenda da coordenação confirma o horário. Um canal aberto permite repasses fora do grupo autorizado.",
-                        "aberto": "A agenda da coordenação confirma o horário. Um canal aberto permite repasses fora do grupo autorizado."
+                        "repasse": "No 1º repasse são 3 pessoas novas. Cada uma delas manda a mais 3.",
+                        "aberto": "No 1º repasse são 3 pessoas novas. Cada uma delas manda a mais 3."
                       },
-                      "explanation": "Cartaz no mural simulado da turma. Uma publicação real exige autorização e orientação do educador."
+                      "explanation": "A agenda confirma as 15h. No boato, 3 × 3 × 3 = 27 pessoas novas no 3º repasse. Por isso, corrija cedo e avise quem repassou."
                     }
                   }
                 },

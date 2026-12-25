@@ -9,15 +9,15 @@ const readings = {
   campos: (n) => 8 - n,
   errata: (n) => Math.max(0, 4 - 2 * n),
   grafico: (n) => Math.max(0, 10 - n),
-  pausa: (n) => 10 - n,
+  sono: (n) => n / 5,
   busca: (n) => 4 * n - 20,
   fila: (n) => Math.max(0, 23 - n * 3),
-  media: (n) => (20 + n) / 3,
+  padrao: (n) => 10 * n,
   turno: (n) => Math.max(0, 36 - n * 6),
   visita: (n) => 400 - n * 65,
   direitos: (n) => Math.max(0, 3 - n),
   taxa: (n) => 200 - 2 * n,
-  tempo: (n) => 6 + n * 3,
+  pares: (n) => n * (n - 1),
   robo: (n) => n - 3,
   copia: (n) => 4 * n,
   taxas: (n) => 5 * n,
@@ -92,7 +92,7 @@ function map() {
             '</span></div><h2>' +
             g.title +
             '</h2><p>' +
-            g.context +
+            g.treina +
             '</p><strong>' +
             (stars[i] === 3 ? 'Refazer' : stars[i] ? 'Continuar' : 'Começar') +
             ' →</strong>',
@@ -119,6 +119,20 @@ function begin(n, r) {
 function prompt(g) {
   return [g.context, g.prompt, g.transfer][round]
 }
+// Os dados da pergunta, em linhas: o que é, e quanto.
+function quadro(g) {
+  const linhas = g.quadro?.[round]
+  if (!linhas) return ''
+  return (
+    '<div class="result">' +
+    linhas
+      .map(
+        ([nome, valor]) => '<div class="row"><span>' + nome + '</span><b>' + valor + '</b></div>',
+      )
+      .join('') +
+    '</div>'
+  )
+}
 function render() {
   const g = games[game]
   const stages = phases
@@ -132,14 +146,16 @@ function render() {
     '<section class="work"><div class="row"><small>ATIVIDADE ' +
     (game + 1) +
     ' / 6</small><small>' +
-    g.bncc.join(' · ') +
+    g.treina +
     '</small></div><h1 tabindex="-1">' +
     g.title +
     '</h1><div class="steps">' +
     stages +
     '</div><div class="prompt">' +
     prompt(g) +
-    '</div><div id="feedback" role="status" tabindex="-1"></div><div class="board"></div><div class="options">' +
+    '</div>' +
+    quadro(g) +
+    '<div id="feedback" role="status" tabindex="-1"></div><div class="board"></div><div class="options">' +
     ouvir() +
     button('hint', 'Dica', 'sub') +
     button('exemplo', 'Ver exemplo', 'sub') +
@@ -297,7 +313,8 @@ function engano(g) {
 /** A pergunta, as alternativas e o recado. */
 function narration(g) {
   const escolhas = done ? [] : [[ORDENAR, g.order], g.param, g.choices][round]
-  return fala.ler(prompt(g), escolhas, recado)
+  const dados = (g.quadro?.[round] ?? []).map((linha) => linha.join(', '))
+  return fala.ler([prompt(g), ...dados], escolhas, recado)
 }
 function advance() {
   const g = games[game]
@@ -326,6 +343,8 @@ function advance() {
       'primary',
     ) + button('retry', 'Testar de novo', 'sub')
   $('#feedback').focus()
+  // O recado continua à vista, e o botão que segue também.
+  $('#go').scrollIntoView?.({ block: 'nearest' })
 }
 function check() {
   const g = games[game]

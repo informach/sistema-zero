@@ -153,6 +153,34 @@ describe('correção da prova encerrada', () => {
     expect(comFamilia(`${base}:peso-4:missao-99`)).toEqual([4, undefined])
     expect(comFamilia('simulado-construtor:obmep:1:missao-07')).toEqual([undefined, undefined])
   })
+  test('Computação: o porquê de cada alternativa vai na correção, sem tipo de engano', () => {
+    const content = comEscolha('assessment')
+    const variant = first(content.variants)
+    const [step, ...demais] = variant.steps
+    const [review] = toActivityAssessmentReview(
+      {
+        ...content,
+        variants: [
+          {
+            ...variant,
+            steps: [
+              {
+                ...step,
+                learning: {
+                  ...step?.learning,
+                  problemFamilyKey: 'simulado-explorador:computacao:q-1',
+                },
+              },
+              ...demais,
+            ],
+          },
+        ],
+      },
+      variant.id,
+    )
+    expect(review?.feedbackByChoiceId).toEqual(questionChoice.solution.feedbackByChoiceId)
+    expect('errorKindByChoiceId' in (review ?? {})).toBe(false)
+  })
   test('a questão explicada traz o caminho, um jeito de resolver e a rubrica', () => {
     const content = interactiveFixture()
     const variant = first(content.variants)

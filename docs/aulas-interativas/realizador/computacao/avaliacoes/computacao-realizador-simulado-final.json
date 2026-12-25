@@ -28,7 +28,7 @@
         "criteria": [
           {
             "key": "q-1",
-            "statement": "Pensamento Computacional · EM13CO02",
+            "statement": "Definir antes de programar · EM13CO02",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -36,7 +36,7 @@
           },
           {
             "key": "q-2",
-            "statement": "Pensamento Computacional · EM13CO03",
+            "statement": "Trabalho que cresce · EM13CO03",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -44,7 +44,7 @@
           },
           {
             "key": "q-3",
-            "statement": "Pensamento Computacional · EM13CO06",
+            "statement": "Escolher um sistema · EM13CO06",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -52,7 +52,7 @@
           },
           {
             "key": "q-4",
-            "statement": "Mundo Digital · EM13CO07",
+            "statement": "Quando o serviço cai · EM13CO07",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -60,7 +60,7 @@
           },
           {
             "key": "q-5",
-            "statement": "Mundo Digital · EM13CO08",
+            "statement": "Código de verificação · EM13CO08",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -68,7 +68,7 @@
           },
           {
             "key": "q-6",
-            "statement": "Mundo Digital · EM13CO11",
+            "statement": "Previsão e dados reais · EM13CO11",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -76,7 +76,7 @@
           },
           {
             "key": "q-7",
-            "statement": "Cultura Digital · EM13CO14",
+            "statement": "Conferir o texto da IA · EM13CO10",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -84,7 +84,7 @@
           },
           {
             "key": "q-8",
-            "statement": "Cultura Digital · EM13CO25",
+            "statement": "Ofensas na reunião · EM13CO25",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -92,7 +92,7 @@
           },
           {
             "key": "q-9",
-            "statement": "Cultura Digital · EM13CO26",
+            "statement": "Pedir só o necessário · EM13CO26",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -133,7 +133,7 @@
           },
           {
             "framework": "BNCC",
-            "code": "EM13CO14",
+            "code": "EM13CO10",
             "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf"
           },
           {
@@ -144,6 +144,36 @@
           {
             "framework": "BNCC",
             "code": "EM13CO26",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EM13CO15",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EM13CO12",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EM13CO13",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EM13CO14",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EM13CO20",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EM13CO23",
             "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf"
           }
         ],
@@ -183,26 +213,26 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma equipe precisa automatizar a organização de pedidos. Qual primeira especificação ajuda a conferir a solução antes de programar?",
+                    "prompt": "Uma equipe vai fazer um programa para organizar os pedidos. O que fazer antes de programar?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Definir quais dados entram, as regras de organização e exemplos de saída"
+                          "label": "Listar dados, regras e exemplos de resultado"
                         },
                         {
                           "id": "opcao-2",
-                          "label": "Escolher a linguagem antes de entender os pedidos"
+                          "label": "Escolher a linguagem e o servidor mais novos"
                         },
                         {
                           "id": "opcao-3",
-                          "label": "Importar todos os dados da empresa para testar"
+                          "label": "Copiar todos os dados da empresa para testar"
                         },
                         {
                           "id": "opcao-4",
-                          "label": "Começar pela cor dos botões"
+                          "label": "Pedir à equipe os relatórios que já existem"
                         },
                         {
                           "id": "blank",
@@ -213,12 +243,12 @@
                     "solution": {
                       "answerId": "opcao-1",
                       "feedbackByChoiceId": {
-                        "opcao-2": "Um contrato com exemplos permite comparar o resultado com o esperado.",
-                        "opcao-3": "Um contrato com exemplos permite comparar o resultado com o esperado.",
-                        "opcao-4": "Um contrato com exemplos permite comparar o resultado com o esperado.",
+                        "opcao-2": "A ferramenta vem depois. Ainda não se sabe o que o programa precisa fazer.",
+                        "opcao-3": "São dados demais, e ninguém disse ainda qual resultado é o certo.",
+                        "opcao-4": "Eles ajudam a conhecer o trabalho, mas não dizem as regras do programa novo.",
                         "blank": "Ficou em branco."
                       },
-                      "explanation": "Um contrato com exemplos permite comparar o resultado com o esperado."
+                      "explanation": "Com os dados, as regras e alguns exemplos prontos, dá para comparar o que o programa faz com o que era esperado."
                     }
                   }
                 },
@@ -240,26 +270,94 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma rotina compara cada um dos n registros com todos os demais. Outra percorre o arquivo duas vezes. Quando n dobra, como os trabalhos tendem a crescer?",
+                    "prompt": "A rotina A compara cada ficha com todas as outras. A rotina B lê a lista inteira duas vezes. Se o número de fichas dobrar, o que acontece com o trabalho?",
                     "hints": [],
+                    "figure": {
+                      "title": "As duas rotinas",
+                      "description": "Rotina A: para cada ficha, comparar com todas as outras. Rotina B: ler a lista inteira duas vezes.",
+                      "kind": "illustration",
+                      "width": 520,
+                      "height": 300,
+                      "elements": [
+                        {
+                          "shape": "text",
+                          "origin": [30, 48],
+                          "text": "Rotina A",
+                          "size": 24,
+                          "color": "violet"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [30, 62],
+                          "width": 460,
+                          "height": 42,
+                          "color": "violet",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [46, 90],
+                          "text": "para cada ficha",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [66, 112],
+                          "width": 424,
+                          "height": 42,
+                          "color": "violet",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [82, 140],
+                          "text": "comparar com todas as outras",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [30, 206],
+                          "text": "Rotina B",
+                          "size": 24,
+                          "color": "blue"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [30, 220],
+                          "width": 460,
+                          "height": 42,
+                          "color": "blue",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [46, 248],
+                          "text": "ler a lista inteira 2 vezes",
+                          "size": 22,
+                          "color": "ink"
+                        }
+                      ]
+                    },
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "As duas fazem exatamente quatro vezes mais trabalho"
+                          "label": "Os dois dobram, porque as fichas dobraram"
                         },
                         {
                           "id": "opcao-2",
-                          "label": "O trabalho não muda porque o arquivo tem o mesmo formato"
+                          "label": "O de B cresce mais, porque lê a lista duas vezes"
                         },
                         {
                           "id": "opcao-3",
-                          "label": "A primeira faz cerca de quatro vezes mais comparações e a segunda dobra o número de leituras"
+                          "label": "O de A fica cerca de 4 vezes maior e o de B dobra"
                         },
                         {
                           "id": "opcao-4",
-                          "label": "A segunda cresce mais porque tem duas passagens"
+                          "label": "O de A dobra e o de B fica igual"
                         },
                         {
                           "id": "blank",
@@ -270,12 +368,12 @@
                     "solution": {
                       "answerId": "opcao-3",
                       "feedbackByChoiceId": {
-                        "opcao-1": "Comparar todos com todos cresce quadraticamente. Duas passagens crescem linearmente.",
-                        "opcao-2": "Comparar todos com todos cresce quadraticamente. Duas passagens crescem linearmente.",
-                        "opcao-4": "Comparar todos com todos cresce quadraticamente. Duas passagens crescem linearmente.",
+                        "opcao-1": "Em A, há o dobro de fichas, e cada uma tem o dobro de comparações.",
+                        "opcao-2": "São sempre duas leituras. A lista dobra, e o trabalho de B dobra.",
+                        "opcao-4": "A lista de B também dobra. E o trabalho de A cresce mais do que o dobro.",
                         "blank": "Ficou em branco."
                       },
-                      "explanation": "Comparar todos com todos cresce quadraticamente. Duas passagens crescem linearmente."
+                      "explanation": "Teste com números pequenos. Com 4 fichas, A faz 4 × 3 = 12 comparações. Com 8, faz 8 × 7 = 56. B passa de 8 para 16 leituras."
                     }
                   }
                 },
@@ -297,26 +395,26 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma associação escolhe um sistema de inscrições. A ferramenta X é mais rápida e a Y permite retomar após a conexão cair. Qual comparação informa a escolha?",
+                    "prompt": "Uma associação escolhe um sistema de inscrições. O sistema X é mais rápido. O Y deixa continuar de onde parou quando a conexão cai. Muita gente usa celular com sinal fraco. Como comparar?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Usar só a nota da loja de aplicativos"
+                          "label": "Medir o tempo dos dois no computador do escritório"
                         },
                         {
                           "id": "opcao-2",
-                          "label": "Escolher a que tem mais opções de cores"
+                          "label": "Escolher o mais usado por outras associações"
                         },
                         {
                           "id": "opcao-3",
-                          "label": "Medir tempo em uma máquina rápida e ignorar interrupções"
+                          "label": "Escolher o X, porque o tempo é o que mais importa"
                         },
                         {
                           "id": "opcao-4",
-                          "label": "Testar as duas com pessoas e conexões representativas, medindo tempo e retomada"
+                          "label": "Testar os dois com celulares e sinal fraco"
                         },
                         {
                           "id": "blank",
@@ -327,12 +425,12 @@
                     "solution": {
                       "answerId": "opcao-4",
                       "feedbackByChoiceId": {
-                        "opcao-1": "O teste deve refletir tanto os objetivos quanto as condições reais de uso.",
-                        "opcao-2": "O teste deve refletir tanto os objetivos quanto as condições reais de uso.",
-                        "opcao-3": "O teste deve refletir tanto os objetivos quanto as condições reais de uso.",
+                        "opcao-1": "No escritório a conexão é boa. O teste não mostra o que acontece quando ela cai.",
+                        "opcao-2": "Elas podem ter outro público, com outra conexão.",
+                        "opcao-3": "Se a conexão cair no meio, a pessoa recomeça. O tempo total pode ser maior.",
                         "blank": "Ficou em branco."
                       },
-                      "explanation": "O teste deve refletir tanto os objetivos quanto as condições reais de uso."
+                      "explanation": "O teste precisa parecer com o uso de verdade: as mesmas pessoas, os mesmos aparelhos e a mesma conexão."
                     }
                   }
                 },
@@ -354,26 +452,26 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O cadastro de uma clínica falha quando todos os terminais acessam um único serviço. Que mudança reduz a dependência desse ponto único?",
+                    "prompt": "Todos os computadores de uma clínica usam um único serviço de cadastro. Quando ele cai, o atendimento para. Qual mudança resolve isso?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Duplicar o ícone do aplicativo"
+                          "label": "Trocar por um computador mais rápido"
                         },
                         {
                           "id": "opcao-2",
-                          "label": "Preparar uma segunda instância e testar a continuidade com a primeira fora do ar"
+                          "label": "Ter um segundo serviço e testar a troca"
                         },
                         {
                           "id": "opcao-3",
-                          "label": "Trocar por um servidor mais rápido e manter uma única instância"
+                          "label": "Fazer uma cópia dos cadastros toda noite"
                         },
                         {
                           "id": "opcao-4",
-                          "label": "Guardar a senha em todos os monitores"
+                          "label": "Combinar horários diferentes de acesso"
                         },
                         {
                           "id": "blank",
@@ -384,12 +482,12 @@
                     "solution": {
                       "answerId": "opcao-2",
                       "feedbackByChoiceId": {
-                        "opcao-1": "Redundância só é útil quando a troca de serviço funciona na prática.",
-                        "opcao-3": "Redundância só é útil quando a troca de serviço funciona na prática.",
-                        "opcao-4": "Redundância só é útil quando a troca de serviço funciona na prática.",
+                        "opcao-1": "Continua sendo um só. Se ele cair, tudo para de novo.",
+                        "opcao-3": "A cópia protege os dados, mas o atendimento continua parado.",
+                        "opcao-4": "Diminui a fila, mas o serviço único ainda pode cair.",
                         "blank": "Ficou em branco."
                       },
-                      "explanation": "Redundância só é útil quando a troca de serviço funciona na prática."
+                      "explanation": "Se um cair, o outro atende. O teste mostra se a troca funciona antes do dia do problema."
                     }
                   }
                 },
@@ -411,26 +509,26 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um pedido de suporte por mensagem solicita um código de verificação temporário. Qual resposta protege a conta?",
+                    "prompt": "Alguém diz ser do suporte e pede, por mensagem, o código que acabou de chegar no seu celular. O que fazer?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Não enviar o código e verificar o pedido pelo canal oficial"
+                          "label": "Recusar e procurar o canal oficial"
                         },
                         {
                           "id": "opcao-2",
-                          "label": "Enviar se o remetente conhecer seu nome"
+                          "label": "Enviar, se a pessoa souber seu nome completo"
                         },
                         {
                           "id": "opcao-3",
-                          "label": "Publicar o código para confirmar se é real"
+                          "label": "Enviar só os três primeiros números"
                         },
                         {
                           "id": "opcao-4",
-                          "label": "Repetir o código em outro grupo"
+                          "label": "Pedir que a pessoa mande um código primeiro"
                         },
                         {
                           "id": "blank",
@@ -441,12 +539,12 @@
                     "solution": {
                       "answerId": "opcao-1",
                       "feedbackByChoiceId": {
-                        "opcao-2": "O código temporário pode autorizar acesso. Confirme a identidade por outro canal.",
-                        "opcao-3": "O código temporário pode autorizar acesso. Confirme a identidade por outro canal.",
-                        "opcao-4": "O código temporário pode autorizar acesso. Confirme a identidade por outro canal.",
+                        "opcao-2": "Seu nome é fácil de achar. Ele não prova quem está pedindo.",
+                        "opcao-3": "Com metade do código, fica mais fácil descobrir o resto.",
+                        "opcao-4": "Um código dela não prova nada, e o seu continua em risco.",
                         "blank": "Ficou em branco."
                       },
-                      "explanation": "O código temporário pode autorizar acesso. Confirme a identidade por outro canal."
+                      "explanation": "O código abre a sua conta. Nenhum suporte precisa dele. Procure você o canal oficial e pergunte."
                     }
                   }
                 },
@@ -468,26 +566,162 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um modelo projeta a ocupação de uma sala supondo uma chegada constante. Em dias de evento as chegadas se concentram em poucos minutos. Como avaliar a previsão?",
+                    "prompt": "Uma previsão diz que chegam 40 pessoas por hora. Num dia de evento, chegaram 10 às 9h, 85 às 10h e 25 às 11h. O que a previsão não mostrou?",
                     "hints": [],
+                    "figure": {
+                      "title": "As chegadas em um dia de evento",
+                      "description": "Tabela com a hora e quantas pessoas chegaram. Às 9 horas, 10 pessoas. Às 10 horas, 85. Às 11 horas, 25. A previsão era de 40 por hora.",
+                      "kind": "illustration",
+                      "width": 520,
+                      "height": 300,
+                      "elements": [
+                        {
+                          "shape": "text",
+                          "origin": [60, 44],
+                          "text": "Previsão: 40 pessoas por hora",
+                          "size": 24,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [60, 66],
+                          "width": 160,
+                          "height": 52,
+                          "color": "blue",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [116, 100],
+                          "text": "Hora",
+                          "size": 22,
+                          "color": "blue"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [220, 66],
+                          "width": 240,
+                          "height": 52,
+                          "color": "blue",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [292, 100],
+                          "text": "Chegaram",
+                          "size": 22,
+                          "color": "blue"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [60, 118],
+                          "width": 160,
+                          "height": 52,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [128, 152],
+                          "text": "9h",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [220, 118],
+                          "width": 240,
+                          "height": 52,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [328, 152],
+                          "text": "10",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [60, 170],
+                          "width": 160,
+                          "height": 52,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [122, 204],
+                          "text": "10h",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [220, 170],
+                          "width": 240,
+                          "height": 52,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [328, 204],
+                          "text": "85",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [60, 222],
+                          "width": 160,
+                          "height": 52,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [122, 256],
+                          "text": "11h",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [220, 222],
+                          "width": 240,
+                          "height": 52,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [328, 256],
+                          "text": "25",
+                          "size": 22,
+                          "color": "ink"
+                        }
+                      ]
+                    },
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Ignorar eventos porque o modelo já foi escrito"
+                          "label": "Uma média maior do que 40 por hora"
                         },
                         {
                           "id": "opcao-2",
-                          "label": "Aumentar o número de casas decimais"
+                          "label": "Um total maior do que o esperado"
                         },
                         {
                           "id": "opcao-3",
-                          "label": "Usar só a saída mais otimista"
+                          "label": "Nada: a média bateu com a previsão"
                         },
                         {
                           "id": "opcao-4",
-                          "label": "Simular também chegadas concentradas e comparar com dias reais de evento"
+                          "label": "O pico das 10h, com 85 pessoas"
                         },
                         {
                           "id": "blank",
@@ -498,12 +732,12 @@
                     "solution": {
                       "answerId": "opcao-4",
                       "feedbackByChoiceId": {
-                        "opcao-1": "O resultado depende das hipóteses de entrada, que precisam representar os cenários observados.",
-                        "opcao-2": "O resultado depende das hipóteses de entrada, que precisam representar os cenários observados.",
-                        "opcao-3": "O resultado depende das hipóteses de entrada, que precisam representar os cenários observados.",
+                        "opcao-1": "A soma é 120. Dividida por 3 horas, dá 40, igual à previsão.",
+                        "opcao-2": "Três horas de 40 dão 120, e chegaram 120.",
+                        "opcao-3": "A média bateu, mas às 10h chegou mais do que o dobro de 40.",
                         "blank": "Ficou em branco."
                       },
-                      "explanation": "O resultado depende das hipóteses de entrada, que precisam representar os cenários observados."
+                      "explanation": "A média junta a hora vazia com a hora cheia. Para decidir quantas pessoas atendem às 10h, olhe hora por hora."
                     }
                   }
                 },
@@ -525,26 +759,26 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um cadastro online oferece um curso e cita uma certificação oficial sem link. O que ajuda a verificar a promessa?",
+                    "prompt": "A IA escreveu um aviso bem claro, com um horário de reunião que não está na agenda. O que fazer antes de enviar?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Confiar porque a oferta acaba hoje"
+                          "label": "Enviar, porque o texto ficou claro"
                         },
                         {
                           "id": "opcao-2",
-                          "label": "Pedir somente opiniões nos comentários do anúncio"
+                          "label": "Perguntar à IA se o horário está certo"
                         },
                         {
                           "id": "opcao-3",
-                          "label": "Consultar o órgão que emite a certificação e conferir a instituição e o curso"
+                          "label": "Conferir na agenda e corrigir o horário"
                         },
                         {
                           "id": "opcao-4",
-                          "label": "Usar a quantidade de seguidores como comprovação"
+                          "label": "Tirar o horário e enviar assim mesmo"
                         },
                         {
                           "id": "blank",
@@ -555,17 +789,17 @@
                     "solution": {
                       "answerId": "opcao-3",
                       "feedbackByChoiceId": {
-                        "opcao-1": "A fonte que concede a certificação pode confirmar quem está autorizado.",
-                        "opcao-2": "A fonte que concede a certificação pode confirmar quem está autorizado.",
-                        "opcao-4": "A fonte que concede a certificação pode confirmar quem está autorizado.",
+                        "opcao-1": "A IA escreve frases claras mesmo quando inventa um dado.",
+                        "opcao-2": "Ela pode confirmar o próprio erro. Quem sabe o horário é a agenda.",
+                        "opcao-4": "O aviso não teria erro, mas ninguém saberia quando ir.",
                         "blank": "Ficou em branco."
                       },
-                      "explanation": "A fonte que concede a certificação pode confirmar quem está autorizado."
+                      "explanation": "A IA monta textos prováveis e não sabe o que é verdade. Confira cada dado na fonte e só então envie."
                     }
                   }
                 },
                 "learning": {
-                  "skillKey": "EM13CO14",
+                  "skillKey": "EM13CO10",
                   "problemFamilyKey": "simulado-realizador:computacao:q-7",
                   "purpose": "assessment",
                   "domain": "common",
@@ -582,26 +816,26 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Em uma reunião online, mensagens discriminatórias começam a circular. Qual resposta ajuda a proteger o grupo?",
+                    "prompt": "Em uma reunião online, mensagens que ofendem um grupo de pessoas começam a aparecer. O que protege quem foi atingido?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Reenviar as mensagens para todos os canais"
+                          "label": "Mandar as mensagens a outros grupos, como alerta"
                         },
                         {
                           "id": "opcao-2",
-                          "label": "Acionar a moderação, registrar o necessário e evitar repercutir as mensagens"
+                          "label": "Chamar a moderação e guardar o registro"
                         },
                         {
                           "id": "opcao-3",
-                          "label": "Revelar informações pessoais dos envolvidos"
+                          "label": "Responder com ofensas, para a pessoa parar"
                         },
                         {
                           "id": "opcao-4",
-                          "label": "Incentivar uma sequência de ataques em resposta"
+                          "label": "Encerrar a reunião sem falar do assunto"
                         },
                         {
                           "id": "blank",
@@ -612,12 +846,12 @@
                     "solution": {
                       "answerId": "opcao-2",
                       "feedbackByChoiceId": {
-                        "opcao-1": "A moderação e o registro adequado permitem agir sem amplificar o conteúdo abusivo.",
-                        "opcao-3": "A moderação e o registro adequado permitem agir sem amplificar o conteúdo abusivo.",
-                        "opcao-4": "A moderação e o registro adequado permitem agir sem amplificar o conteúdo abusivo.",
+                        "opcao-1": "As ofensas chegam a mais gente.",
+                        "opcao-3": "A briga cresce, e quem foi atingido continua exposto.",
+                        "opcao-4": "As mensagens param hoje. Mas quem foi atingido fica sem apoio, e pode acontecer de novo.",
                         "blank": "Ficou em branco."
                       },
-                      "explanation": "A moderação e o registro adequado permitem agir sem amplificar o conteúdo abusivo."
+                      "explanation": "A moderação para as mensagens. O registro permite denunciar sem espalhar."
                     }
                   }
                 },
@@ -639,26 +873,26 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um formulário para confirmar presença pede documento completo e histórico de saúde sem explicar a finalidade. Como aplicar o princípio da necessidade?",
+                    "prompt": "Para confirmar presença em um curso, um formulário pede documento completo e histórico de saúde, sem dizer por quê. Como corrigir?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Pedir somente os dados necessários para confirmar presença e informar o uso"
+                          "label": "Pedir nome e contato e dizer para que servem"
                         },
                         {
                           "id": "opcao-2",
-                          "label": "Guardar tudo para possíveis usos futuros"
+                          "label": "Pedir tudo e guardar bem, com senha"
                         },
                         {
                           "id": "opcao-3",
-                          "label": "Publicar a lista completa de inscritos"
+                          "label": "Pedir tudo e avisar que é opcional"
                         },
                         {
                           "id": "opcao-4",
-                          "label": "Usar dados de outras atividades sem informar"
+                          "label": "Pedir só o documento, que já diz quem é"
                         },
                         {
                           "id": "blank",
@@ -669,12 +903,12 @@
                     "solution": {
                       "answerId": "opcao-1",
                       "feedbackByChoiceId": {
-                        "opcao-2": "A finalidade define quais dados são necessários. Exceder esse recorte aumenta a exposição.",
-                        "opcao-3": "A finalidade define quais dados são necessários. Exceder esse recorte aumenta a exposição.",
-                        "opcao-4": "A finalidade define quais dados são necessários. Exceder esse recorte aumenta a exposição.",
+                        "opcao-2": "A senha protege, mas o curso não precisa desses dados.",
+                        "opcao-3": "O que não é necessário nem deveria estar no formulário.",
+                        "opcao-4": "Para confirmar presença, o documento completo é mais do que o necessário.",
                         "blank": "Ficou em branco."
                       },
-                      "explanation": "A finalidade define quais dados são necessários. Exceder esse recorte aumenta a exposição."
+                      "explanation": "A finalidade manda: para confirmar presença, bastam nome e contato. A lei de dados pessoais pede isso."
                     }
                   }
                 },
@@ -717,26 +951,26 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma equipe precisa automatizar a organização de pedidos. Qual primeira especificação ajuda a conferir a solução antes de programar?",
+                    "prompt": "Uma equipe vai fazer um programa para organizar os pedidos. O que fazer antes de programar?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Definir quais dados entram, as regras de organização e exemplos de saída"
+                          "label": "Listar dados, regras e exemplos de resultado"
                         },
                         {
                           "id": "opcao-2",
-                          "label": "Escolher a linguagem antes de entender os pedidos"
+                          "label": "Escolher a linguagem e o servidor mais novos"
                         },
                         {
                           "id": "opcao-3",
-                          "label": "Importar todos os dados da empresa para testar"
+                          "label": "Copiar todos os dados da empresa para testar"
                         },
                         {
                           "id": "opcao-4",
-                          "label": "Começar pela cor dos botões"
+                          "label": "Pedir à equipe os relatórios que já existem"
                         },
                         {
                           "id": "blank",
@@ -747,12 +981,12 @@
                     "solution": {
                       "answerId": "opcao-1",
                       "feedbackByChoiceId": {
-                        "opcao-2": "Um contrato com exemplos permite comparar o resultado com o esperado.",
-                        "opcao-3": "Um contrato com exemplos permite comparar o resultado com o esperado.",
-                        "opcao-4": "Um contrato com exemplos permite comparar o resultado com o esperado.",
+                        "opcao-2": "A ferramenta vem depois. Ainda não se sabe o que o programa precisa fazer.",
+                        "opcao-3": "São dados demais, e ninguém disse ainda qual resultado é o certo.",
+                        "opcao-4": "Eles ajudam a conhecer o trabalho, mas não dizem as regras do programa novo.",
                         "blank": "Ficou em branco."
                       },
-                      "explanation": "Um contrato com exemplos permite comparar o resultado com o esperado."
+                      "explanation": "Com os dados, as regras e alguns exemplos prontos, dá para comparar o que o programa faz com o que era esperado."
                     }
                   }
                 },
@@ -774,26 +1008,94 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma rotina compara cada um dos n registros com todos os demais. Outra percorre o arquivo duas vezes. Quando n dobra, como os trabalhos tendem a crescer?",
+                    "prompt": "A rotina A compara cada ficha com todas as outras. A rotina B lê a lista inteira duas vezes. Se o número de fichas dobrar, o que acontece com o trabalho?",
                     "hints": [],
+                    "figure": {
+                      "title": "As duas rotinas",
+                      "description": "Rotina A: para cada ficha, comparar com todas as outras. Rotina B: ler a lista inteira duas vezes.",
+                      "kind": "illustration",
+                      "width": 520,
+                      "height": 300,
+                      "elements": [
+                        {
+                          "shape": "text",
+                          "origin": [30, 48],
+                          "text": "Rotina A",
+                          "size": 24,
+                          "color": "violet"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [30, 62],
+                          "width": 460,
+                          "height": 42,
+                          "color": "violet",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [46, 90],
+                          "text": "para cada ficha",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [66, 112],
+                          "width": 424,
+                          "height": 42,
+                          "color": "violet",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [82, 140],
+                          "text": "comparar com todas as outras",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [30, 206],
+                          "text": "Rotina B",
+                          "size": 24,
+                          "color": "blue"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [30, 220],
+                          "width": 460,
+                          "height": 42,
+                          "color": "blue",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [46, 248],
+                          "text": "ler a lista inteira 2 vezes",
+                          "size": 22,
+                          "color": "ink"
+                        }
+                      ]
+                    },
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "As duas fazem exatamente quatro vezes mais trabalho"
+                          "label": "Os dois dobram, porque as fichas dobraram"
                         },
                         {
                           "id": "opcao-2",
-                          "label": "O trabalho não muda porque o arquivo tem o mesmo formato"
+                          "label": "O de B cresce mais, porque lê a lista duas vezes"
                         },
                         {
                           "id": "opcao-3",
-                          "label": "A primeira faz cerca de quatro vezes mais comparações e a segunda dobra o número de leituras"
+                          "label": "O de A fica cerca de 4 vezes maior e o de B dobra"
                         },
                         {
                           "id": "opcao-4",
-                          "label": "A segunda cresce mais porque tem duas passagens"
+                          "label": "O de A dobra e o de B fica igual"
                         },
                         {
                           "id": "blank",
@@ -804,12 +1106,12 @@
                     "solution": {
                       "answerId": "opcao-3",
                       "feedbackByChoiceId": {
-                        "opcao-1": "Comparar todos com todos cresce quadraticamente. Duas passagens crescem linearmente.",
-                        "opcao-2": "Comparar todos com todos cresce quadraticamente. Duas passagens crescem linearmente.",
-                        "opcao-4": "Comparar todos com todos cresce quadraticamente. Duas passagens crescem linearmente.",
+                        "opcao-1": "Em A, há o dobro de fichas, e cada uma tem o dobro de comparações.",
+                        "opcao-2": "São sempre duas leituras. A lista dobra, e o trabalho de B dobra.",
+                        "opcao-4": "A lista de B também dobra. E o trabalho de A cresce mais do que o dobro.",
                         "blank": "Ficou em branco."
                       },
-                      "explanation": "Comparar todos com todos cresce quadraticamente. Duas passagens crescem linearmente."
+                      "explanation": "Teste com números pequenos. Com 4 fichas, A faz 4 × 3 = 12 comparações. Com 8, faz 8 × 7 = 56. B passa de 8 para 16 leituras."
                     }
                   }
                 },
@@ -831,26 +1133,26 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma associação escolhe um sistema de inscrições. A ferramenta X é mais rápida e a Y permite retomar após a conexão cair. Qual comparação informa a escolha?",
+                    "prompt": "Uma associação escolhe um sistema de inscrições. O sistema X é mais rápido. O Y deixa continuar de onde parou quando a conexão cai. Muita gente usa celular com sinal fraco. Como comparar?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Usar só a nota da loja de aplicativos"
+                          "label": "Medir o tempo dos dois no computador do escritório"
                         },
                         {
                           "id": "opcao-2",
-                          "label": "Escolher a que tem mais opções de cores"
+                          "label": "Escolher o mais usado por outras associações"
                         },
                         {
                           "id": "opcao-3",
-                          "label": "Medir tempo em uma máquina rápida e ignorar interrupções"
+                          "label": "Escolher o X, porque o tempo é o que mais importa"
                         },
                         {
                           "id": "opcao-4",
-                          "label": "Testar as duas com pessoas e conexões representativas, medindo tempo e retomada"
+                          "label": "Testar os dois com celulares e sinal fraco"
                         },
                         {
                           "id": "blank",
@@ -861,12 +1163,12 @@
                     "solution": {
                       "answerId": "opcao-4",
                       "feedbackByChoiceId": {
-                        "opcao-1": "O teste deve refletir tanto os objetivos quanto as condições reais de uso.",
-                        "opcao-2": "O teste deve refletir tanto os objetivos quanto as condições reais de uso.",
-                        "opcao-3": "O teste deve refletir tanto os objetivos quanto as condições reais de uso.",
+                        "opcao-1": "No escritório a conexão é boa. O teste não mostra o que acontece quando ela cai.",
+                        "opcao-2": "Elas podem ter outro público, com outra conexão.",
+                        "opcao-3": "Se a conexão cair no meio, a pessoa recomeça. O tempo total pode ser maior.",
                         "blank": "Ficou em branco."
                       },
-                      "explanation": "O teste deve refletir tanto os objetivos quanto as condições reais de uso."
+                      "explanation": "O teste precisa parecer com o uso de verdade: as mesmas pessoas, os mesmos aparelhos e a mesma conexão."
                     }
                   }
                 },
@@ -888,26 +1190,26 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O cadastro de uma clínica falha quando todos os terminais acessam um único serviço. Que mudança reduz a dependência desse ponto único?",
+                    "prompt": "Todos os computadores de uma clínica usam um único serviço de cadastro. Quando ele cai, o atendimento para. Qual mudança resolve isso?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Duplicar o ícone do aplicativo"
+                          "label": "Trocar por um computador mais rápido"
                         },
                         {
                           "id": "opcao-2",
-                          "label": "Preparar uma segunda instância e testar a continuidade com a primeira fora do ar"
+                          "label": "Ter um segundo serviço e testar a troca"
                         },
                         {
                           "id": "opcao-3",
-                          "label": "Trocar por um servidor mais rápido e manter uma única instância"
+                          "label": "Fazer uma cópia dos cadastros toda noite"
                         },
                         {
                           "id": "opcao-4",
-                          "label": "Guardar a senha em todos os monitores"
+                          "label": "Combinar horários diferentes de acesso"
                         },
                         {
                           "id": "blank",
@@ -918,12 +1220,12 @@
                     "solution": {
                       "answerId": "opcao-2",
                       "feedbackByChoiceId": {
-                        "opcao-1": "Redundância só é útil quando a troca de serviço funciona na prática.",
-                        "opcao-3": "Redundância só é útil quando a troca de serviço funciona na prática.",
-                        "opcao-4": "Redundância só é útil quando a troca de serviço funciona na prática.",
+                        "opcao-1": "Continua sendo um só. Se ele cair, tudo para de novo.",
+                        "opcao-3": "A cópia protege os dados, mas o atendimento continua parado.",
+                        "opcao-4": "Diminui a fila, mas o serviço único ainda pode cair.",
                         "blank": "Ficou em branco."
                       },
-                      "explanation": "Redundância só é útil quando a troca de serviço funciona na prática."
+                      "explanation": "Se um cair, o outro atende. O teste mostra se a troca funciona antes do dia do problema."
                     }
                   }
                 },
@@ -945,26 +1247,26 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um pedido de suporte por mensagem solicita um código de verificação temporário. Qual resposta protege a conta?",
+                    "prompt": "Alguém diz ser do suporte e pede, por mensagem, o código que acabou de chegar no seu celular. O que fazer?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Não enviar o código e verificar o pedido pelo canal oficial"
+                          "label": "Recusar e procurar o canal oficial"
                         },
                         {
                           "id": "opcao-2",
-                          "label": "Enviar se o remetente conhecer seu nome"
+                          "label": "Enviar, se a pessoa souber seu nome completo"
                         },
                         {
                           "id": "opcao-3",
-                          "label": "Publicar o código para confirmar se é real"
+                          "label": "Enviar só os três primeiros números"
                         },
                         {
                           "id": "opcao-4",
-                          "label": "Repetir o código em outro grupo"
+                          "label": "Pedir que a pessoa mande um código primeiro"
                         },
                         {
                           "id": "blank",
@@ -975,12 +1277,12 @@
                     "solution": {
                       "answerId": "opcao-1",
                       "feedbackByChoiceId": {
-                        "opcao-2": "O código temporário pode autorizar acesso. Confirme a identidade por outro canal.",
-                        "opcao-3": "O código temporário pode autorizar acesso. Confirme a identidade por outro canal.",
-                        "opcao-4": "O código temporário pode autorizar acesso. Confirme a identidade por outro canal.",
+                        "opcao-2": "Seu nome é fácil de achar. Ele não prova quem está pedindo.",
+                        "opcao-3": "Com metade do código, fica mais fácil descobrir o resto.",
+                        "opcao-4": "Um código dela não prova nada, e o seu continua em risco.",
                         "blank": "Ficou em branco."
                       },
-                      "explanation": "O código temporário pode autorizar acesso. Confirme a identidade por outro canal."
+                      "explanation": "O código abre a sua conta. Nenhum suporte precisa dele. Procure você o canal oficial e pergunte."
                     }
                   }
                 },
@@ -1002,26 +1304,162 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um modelo projeta a ocupação de uma sala supondo uma chegada constante. Em dias de evento as chegadas se concentram em poucos minutos. Como avaliar a previsão?",
+                    "prompt": "Uma previsão diz que chegam 40 pessoas por hora. Num dia de evento, chegaram 10 às 9h, 85 às 10h e 25 às 11h. O que a previsão não mostrou?",
                     "hints": [],
+                    "figure": {
+                      "title": "As chegadas em um dia de evento",
+                      "description": "Tabela com a hora e quantas pessoas chegaram. Às 9 horas, 10 pessoas. Às 10 horas, 85. Às 11 horas, 25. A previsão era de 40 por hora.",
+                      "kind": "illustration",
+                      "width": 520,
+                      "height": 300,
+                      "elements": [
+                        {
+                          "shape": "text",
+                          "origin": [60, 44],
+                          "text": "Previsão: 40 pessoas por hora",
+                          "size": 24,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [60, 66],
+                          "width": 160,
+                          "height": 52,
+                          "color": "blue",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [116, 100],
+                          "text": "Hora",
+                          "size": 22,
+                          "color": "blue"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [220, 66],
+                          "width": 240,
+                          "height": 52,
+                          "color": "blue",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [292, 100],
+                          "text": "Chegaram",
+                          "size": 22,
+                          "color": "blue"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [60, 118],
+                          "width": 160,
+                          "height": 52,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [128, 152],
+                          "text": "9h",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [220, 118],
+                          "width": 240,
+                          "height": 52,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [328, 152],
+                          "text": "10",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [60, 170],
+                          "width": 160,
+                          "height": 52,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [122, 204],
+                          "text": "10h",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [220, 170],
+                          "width": 240,
+                          "height": 52,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [328, 204],
+                          "text": "85",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [60, 222],
+                          "width": 160,
+                          "height": 52,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [122, 256],
+                          "text": "11h",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [220, 222],
+                          "width": 240,
+                          "height": 52,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [328, 256],
+                          "text": "25",
+                          "size": 22,
+                          "color": "ink"
+                        }
+                      ]
+                    },
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Ignorar eventos porque o modelo já foi escrito"
+                          "label": "Uma média maior do que 40 por hora"
                         },
                         {
                           "id": "opcao-2",
-                          "label": "Aumentar o número de casas decimais"
+                          "label": "Um total maior do que o esperado"
                         },
                         {
                           "id": "opcao-3",
-                          "label": "Usar só a saída mais otimista"
+                          "label": "Nada: a média bateu com a previsão"
                         },
                         {
                           "id": "opcao-4",
-                          "label": "Simular também chegadas concentradas e comparar com dias reais de evento"
+                          "label": "O pico das 10h, com 85 pessoas"
                         },
                         {
                           "id": "blank",
@@ -1032,12 +1470,12 @@
                     "solution": {
                       "answerId": "opcao-4",
                       "feedbackByChoiceId": {
-                        "opcao-1": "O resultado depende das hipóteses de entrada, que precisam representar os cenários observados.",
-                        "opcao-2": "O resultado depende das hipóteses de entrada, que precisam representar os cenários observados.",
-                        "opcao-3": "O resultado depende das hipóteses de entrada, que precisam representar os cenários observados.",
+                        "opcao-1": "A soma é 120. Dividida por 3 horas, dá 40, igual à previsão.",
+                        "opcao-2": "Três horas de 40 dão 120, e chegaram 120.",
+                        "opcao-3": "A média bateu, mas às 10h chegou mais do que o dobro de 40.",
                         "blank": "Ficou em branco."
                       },
-                      "explanation": "O resultado depende das hipóteses de entrada, que precisam representar os cenários observados."
+                      "explanation": "A média junta a hora vazia com a hora cheia. Para decidir quantas pessoas atendem às 10h, olhe hora por hora."
                     }
                   }
                 },
@@ -1059,26 +1497,26 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um cadastro online oferece um curso e cita uma certificação oficial sem link. O que ajuda a verificar a promessa?",
+                    "prompt": "A IA escreveu um aviso bem claro, com um horário de reunião que não está na agenda. O que fazer antes de enviar?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Confiar porque a oferta acaba hoje"
+                          "label": "Enviar, porque o texto ficou claro"
                         },
                         {
                           "id": "opcao-2",
-                          "label": "Pedir somente opiniões nos comentários do anúncio"
+                          "label": "Perguntar à IA se o horário está certo"
                         },
                         {
                           "id": "opcao-3",
-                          "label": "Consultar o órgão que emite a certificação e conferir a instituição e o curso"
+                          "label": "Conferir na agenda e corrigir o horário"
                         },
                         {
                           "id": "opcao-4",
-                          "label": "Usar a quantidade de seguidores como comprovação"
+                          "label": "Tirar o horário e enviar assim mesmo"
                         },
                         {
                           "id": "blank",
@@ -1089,17 +1527,17 @@
                     "solution": {
                       "answerId": "opcao-3",
                       "feedbackByChoiceId": {
-                        "opcao-1": "A fonte que concede a certificação pode confirmar quem está autorizado.",
-                        "opcao-2": "A fonte que concede a certificação pode confirmar quem está autorizado.",
-                        "opcao-4": "A fonte que concede a certificação pode confirmar quem está autorizado.",
+                        "opcao-1": "A IA escreve frases claras mesmo quando inventa um dado.",
+                        "opcao-2": "Ela pode confirmar o próprio erro. Quem sabe o horário é a agenda.",
+                        "opcao-4": "O aviso não teria erro, mas ninguém saberia quando ir.",
                         "blank": "Ficou em branco."
                       },
-                      "explanation": "A fonte que concede a certificação pode confirmar quem está autorizado."
+                      "explanation": "A IA monta textos prováveis e não sabe o que é verdade. Confira cada dado na fonte e só então envie."
                     }
                   }
                 },
                 "learning": {
-                  "skillKey": "EM13CO14",
+                  "skillKey": "EM13CO10",
                   "problemFamilyKey": "simulado-realizador:computacao:q-7",
                   "purpose": "assessment",
                   "domain": "common",
@@ -1116,26 +1554,26 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Em uma reunião online, mensagens discriminatórias começam a circular. Qual resposta ajuda a proteger o grupo?",
+                    "prompt": "Em uma reunião online, mensagens que ofendem um grupo de pessoas começam a aparecer. O que protege quem foi atingido?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Reenviar as mensagens para todos os canais"
+                          "label": "Mandar as mensagens a outros grupos, como alerta"
                         },
                         {
                           "id": "opcao-2",
-                          "label": "Acionar a moderação, registrar o necessário e evitar repercutir as mensagens"
+                          "label": "Chamar a moderação e guardar o registro"
                         },
                         {
                           "id": "opcao-3",
-                          "label": "Revelar informações pessoais dos envolvidos"
+                          "label": "Responder com ofensas, para a pessoa parar"
                         },
                         {
                           "id": "opcao-4",
-                          "label": "Incentivar uma sequência de ataques em resposta"
+                          "label": "Encerrar a reunião sem falar do assunto"
                         },
                         {
                           "id": "blank",
@@ -1146,12 +1584,12 @@
                     "solution": {
                       "answerId": "opcao-2",
                       "feedbackByChoiceId": {
-                        "opcao-1": "A moderação e o registro adequado permitem agir sem amplificar o conteúdo abusivo.",
-                        "opcao-3": "A moderação e o registro adequado permitem agir sem amplificar o conteúdo abusivo.",
-                        "opcao-4": "A moderação e o registro adequado permitem agir sem amplificar o conteúdo abusivo.",
+                        "opcao-1": "As ofensas chegam a mais gente.",
+                        "opcao-3": "A briga cresce, e quem foi atingido continua exposto.",
+                        "opcao-4": "As mensagens param hoje. Mas quem foi atingido fica sem apoio, e pode acontecer de novo.",
                         "blank": "Ficou em branco."
                       },
-                      "explanation": "A moderação e o registro adequado permitem agir sem amplificar o conteúdo abusivo."
+                      "explanation": "A moderação para as mensagens. O registro permite denunciar sem espalhar."
                     }
                   }
                 },
@@ -1173,26 +1611,26 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um formulário para confirmar presença pede documento completo e histórico de saúde sem explicar a finalidade. Como aplicar o princípio da necessidade?",
+                    "prompt": "Para confirmar presença em um curso, um formulário pede documento completo e histórico de saúde, sem dizer por quê. Como corrigir?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Pedir somente os dados necessários para confirmar presença e informar o uso"
+                          "label": "Pedir nome e contato e dizer para que servem"
                         },
                         {
                           "id": "opcao-2",
-                          "label": "Guardar tudo para possíveis usos futuros"
+                          "label": "Pedir tudo e guardar bem, com senha"
                         },
                         {
                           "id": "opcao-3",
-                          "label": "Publicar a lista completa de inscritos"
+                          "label": "Pedir tudo e avisar que é opcional"
                         },
                         {
                           "id": "opcao-4",
-                          "label": "Usar dados de outras atividades sem informar"
+                          "label": "Pedir só o documento, que já diz quem é"
                         },
                         {
                           "id": "blank",
@@ -1203,12 +1641,12 @@
                     "solution": {
                       "answerId": "opcao-1",
                       "feedbackByChoiceId": {
-                        "opcao-2": "A finalidade define quais dados são necessários. Exceder esse recorte aumenta a exposição.",
-                        "opcao-3": "A finalidade define quais dados são necessários. Exceder esse recorte aumenta a exposição.",
-                        "opcao-4": "A finalidade define quais dados são necessários. Exceder esse recorte aumenta a exposição.",
+                        "opcao-2": "A senha protege, mas o curso não precisa desses dados.",
+                        "opcao-3": "O que não é necessário nem deveria estar no formulário.",
+                        "opcao-4": "Para confirmar presença, o documento completo é mais do que o necessário.",
                         "blank": "Ficou em branco."
                       },
-                      "explanation": "A finalidade define quais dados são necessários. Exceder esse recorte aumenta a exposição."
+                      "explanation": "A finalidade manda: para confirmar presença, bastam nome e contato. A lei de dados pessoais pede isso."
                     }
                   }
                 },
@@ -1247,9 +1685,15 @@
             "EM13CO07",
             "EM13CO08",
             "EM13CO11",
-            "EM13CO14",
+            "EM13CO10",
             "EM13CO25",
-            "EM13CO26"
+            "EM13CO26",
+            "EM13CO15",
+            "EM13CO12",
+            "EM13CO13",
+            "EM13CO14",
+            "EM13CO20",
+            "EM13CO23"
           ],
           "prerequisiteKeys": [],
           "trackKeys": [],

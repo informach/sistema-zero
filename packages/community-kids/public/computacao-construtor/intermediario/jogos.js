@@ -292,7 +292,10 @@ function restore(d) {
     return
   if (typeof d.bits !== 'string' || !/^[01]{9}$/.test(d.bits)) return
   if (id === 6 && r < 2 && v.tested && !(r ? [2, 3] : [0, 1]).includes(v.media)) return
-  return { ...v, picks: d.picks, rgb: d.rgb, links: d.links, bits: d.bits }
+  // Os números que a criança já pôs no lugar das letras.
+  const letras = d.letras ?? []
+  if (!Array.isArray(letras) || letras.length > 4 || !letras.every((x) => int(x, 65, 68))) return
+  return { ...v, letras, picks: d.picks, rgb: d.rgb, links: d.links, bits: d.bits }
 }
 for (const i of games.keys()) {
   const draft = initial.drafts[i]
@@ -580,6 +583,7 @@ function answer(i, j, state) {
     copy,
     paper,
     tested,
+    letras,
   } = state
   const selected = () =>
     [...sel]
@@ -605,7 +609,7 @@ function answer(i, j, state) {
     case 3:
       return 'bits-' + bits
     case 4:
-      return !j ? 'bits-' + bits : 'pixel-' + focus + '-' + rgb.join('-')
+      return !j ? 'letras-' + letras.join('-') : 'pixel-' + focus + '-' + rgb.join('-')
     case 5:
       return 'plan-' + rule
     case 6:
@@ -1000,8 +1004,10 @@ const toggle = (a, i) => (lit(a, i) ? a.filter((v) => v !== i) : [...a, i])
 const labels = 'ABCD'
 const digits = '101000101',
   sent = '101010101',
+  palavra = 'CABA',
   pixel = '010111010'
 const fresh = () => ({
+  letras: [],
   sel: [],
   list: [],
   picks: [-1, -1, -1],
@@ -1325,17 +1331,11 @@ function codes() {
       control('openFile', 'Abrir arquivo', 'folder-open'),
     )
   const drawing = id === 3 && r < 2,
-    grid = transmit ? s.bits : drawing ? digits : id === 3 ? sent : pixel
+    grid = transmit ? s.bits : drawing ? digits : sent
   return layout(
     head(
       drawing ? 'image' : 'binary',
-      drawing
-        ? transmit
-          ? 'Prévia do envio'
-          : 'Desenho original'
-        : id === 3
-          ? 'Sinais recebidos'
-          : 'Código do ícone',
+      drawing ? (transmit ? 'Prévia do envio' : 'Desenho original') : 'Sinais recebidos',
     ) +
       matrix(grid, drawing ? 'paint' : 'bit') +
       '<div class="legend"><b>0</b> vazio <b>1</b> pintado</div>',
@@ -1346,6 +1346,41 @@ function codes() {
           [...digits].filter((v, i) => v !== s.bits[i]).length +
           ' de 9 sinais</small>'
         : ''),
+  )
+}
+/** A tabela das letras, a palavra e o número que a criança põe no lugar de cada letra. */
+function letras() {
+  return layout(
+    head('image', 'Tabela das letras').replace(icon('image'), icon('binary')) +
+      '<div class="legend">' +
+      join([...'ABCD'].map((l, i) => l + ' <b>' + (65 + i) + '</b> ')) +
+      '</div><div class="track">' +
+      join(
+        [...palavra].map((l, i) =>
+          btn(
+            'tirar:' + i,
+            'Letra ' +
+              l +
+              (s.letras[i] ? ', número ' + s.letras[i] + '. Tocar para tirar' : ', sem número'),
+            l + '<b>' + (s.letras[i] || '?') + '</b>',
+            'trackItem ' + (error === i ? 'bad' : ''),
+            s.letras[i] == null,
+          ),
+        ),
+      ) +
+      '</div>',
+    palavra + ' em números',
+    join(
+      [
+        [66, 68],
+        [65, 67],
+      ].map(
+        (dois) =>
+          '<div class="duo">' +
+          join(dois.map((n) => btn('letra:' + n, 'Número ' + n, String(n), 'work'))) +
+          '</div>',
+      ),
+    ) + note('Toque em um número já colocado para tirar.', 'mouse-pointer-click'),
   )
 }
 function colors() {
@@ -1481,10 +1516,10 @@ function survey() {
   )
 }
 const works = [
-  ['Flor', 'Bia', 'Recorte e exibição com crédito', flower],
-  ['Maçã', 'Lia', 'Exibir sem recortar', fruit],
-  ['Sinos', 'Davi', 'Somente em casa', bells],
-  ['Batida', 'Caio', 'Tocar na feira com crédito', noteArt],
+  ['Flor', 'Debinha', 'Recorte e exibição com crédito', flower],
+  ['Maçã', 'Helena', 'Exibir sem recortar', fruit],
+  ['Sinos', 'Júlio', 'Somente em casa', bells],
+  ['Batida', 'Dedé', 'Tocar na feira com crédito', noteArt],
 ]
 function mural() {
   const ids = r === 0 ? [1, 0] : r === 1 ? [2, 3] : [0, 3]
@@ -1515,8 +1550,8 @@ function mural() {
     head('badge-check', r === 2 ? 'Fichas das obras' : 'Acervo da feira') + cards,
     r === 2 ? 'Créditos' : r ? 'Teste de som' : 'Recorte do mural',
     r === 2
-      ? pair(0, 'Flor · imagem recortada', ['Lia', 'Bia']) +
-          pair(1, 'Batida · som da feira', ['Caio', 'Davi'])
+      ? pair(0, 'Flor · imagem recortada', ['Helena', 'Debinha']) +
+          pair(1, 'Batida · som da feira', ['Dedé', 'Júlio'])
       : '<div class="samplebox ' +
           (s.tested ? (!r ? 'cropx' : 'soundx') : '') +
           '">' +
@@ -1671,7 +1706,7 @@ function challenge() {
     gates,
     bridges,
     codes,
-    r ? colors : codes,
+    r ? colors : letras,
     survey,
     mural,
     storageView,
@@ -1728,9 +1763,7 @@ function falta() {
         'Falta pintar o desenho recebido.',
       ][r]
     case 4:
-      return r
-        ? 'Falta escolher um quadrado do ícone.'
-        : 'Falta pintar os quadrados que têm o número 1.'
+      return r ? 'Falta escolher um quadrado do ícone.' : msg.faltaLetra
     case 5:
       return vazia(
         [
@@ -1778,7 +1811,7 @@ function ready() {
     case 3:
       return r === 1 ? s.opened : s.bits !== (r ? '000000000' : '100000000')
     case 4:
-      return !r ? s.bits.includes('1') : s.focus >= 0
+      return !r ? s.letras.length === 4 : s.focus >= 0
     case 5:
       return pair
     case 6:
@@ -1847,6 +1880,13 @@ function move(k, a, b) {
       s.focus = a
       if (!(id === 4 && r))
         s.bits = s.bits.slice(0, a) + (s.bits[a] === '1' ? '0' : '1') + s.bits.slice(a + 1)
+      break
+    case 'letra':
+      if (s.letras.length === 4) return tell('Tire um número antes de colocar outro.', 'info')
+      s.letras.push(a)
+      break
+    case 'tirar':
+      s.letras.splice(a, 1)
       break
     case 'rgb':
       s.rgb[a] = b
@@ -1947,8 +1987,11 @@ function check() {
       if (id === 4 && r) {
         if (s.focus !== (r === 1 ? 1 : 4)) return fail(msg.coord, s.focus)
         if (!eq(s.rgb, r === 1 ? [255, 255, 0] : [255, 128, 0])) return fail(msg.rgb)
+      } else if (id === 4) {
+        bad = [...palavra].findIndex((l, i) => l.charCodeAt(0) !== s.letras[i])
+        if (bad >= 0) return fail(msg.letra[String.fromCharCode(s.letras[bad]) + palavra[bad]], bad)
       } else {
-        bad = [...(id === 4 ? pixel : r ? sent : digits)].findIndex((v, i) => s.bits[i] !== v)
+        bad = [...(r ? sent : digits)].findIndex((v, i) => s.bits[i] !== v)
         if (bad >= 0) return fail(r === 1 ? msg.old : msg.bits, bad)
       }
       break

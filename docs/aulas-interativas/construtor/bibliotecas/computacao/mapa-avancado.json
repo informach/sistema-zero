@@ -55,9 +55,9 @@
       "atividade": "computacao-construtor-avancado-mapa",
       "titulo": "O mapa em trânsito",
       "bncc": ["EF15CO05"],
-      "rodadas": ["Guarde o caminho", "Desvio no caminho", "Reconstrua a rota"],
+      "rodadas": ["Luzes que contam", "Desvio no caminho", "Reconstrua a rota"],
       "evidencias": [
-        "Codifica as posições.",
+        "Representa um número com zeros e uns.",
         "Edita o trajeto e envia movimentos.",
         "Reconstrói os pontos a partir das setas."
       ]
@@ -79,7 +79,7 @@
       "atividade": "computacao-construtor-avancado-trabalho",
       "titulo": "Um trabalho que mudou",
       "bncc": ["EF05CO10"],
-      "rodadas": ["Entreviste Joana", "O que mudou?", "Sua história em três cenas"],
+      "rodadas": ["Entreviste Helena", "O que mudou?", "Sua história em três cenas"],
       "evidencias": [
         "Recupera informação de uma entrevista.",
         "Compara ganho e risco.",

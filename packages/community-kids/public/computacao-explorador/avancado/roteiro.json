@@ -38,10 +38,10 @@
       "adult": "A criança controla as duas ações. Peça que explique como testar o caminho antes de programar o toque.",
       "rounds": [
         [
-          "Duas partes, uma missão",
-          "O sino está longe do robô. Em que ordem ele faz as duas tarefas?",
-          "O que precisa acontecer antes de tocar o sino?",
-          "Primeiro chegar, depois tocar. Você separou a missão em duas partes."
+          "Uma missão em quatro partes",
+          "O robô está na bandeira, de costas para o sino. Ele toca o sino e volta para a bandeira. Monte os quatro passos.",
+          "Para que lado o robô está olhando? Resolva isso antes de andar.",
+          "Virar, andar, tocar e voltar. A missão grande virou quatro partes pequenas."
         ],
         [
           "Junte os dois planos",
@@ -57,7 +57,7 @@
         ]
       ],
       "exemplos": [
-        "Exemplo: para regar a planta, primeiro encha o regador, depois molhe a terra. Cada parte tem a sua vez.",
+        "Exemplo: para buscar o livro no outro quarto, eu levanto, ando até lá, pego o livro e volto. São quatro partes, uma de cada vez.",
         "Exemplo: para levar o carrinho até a garagem, escolha a seta que aponta para ela. Depois decida quando a buzina toca.",
         "Exemplo: a garagem mudou de lado. A seta muda junto. A buzina continua tocando uma vez só."
       ]
@@ -129,57 +129,57 @@
       "rounds": [
         [
           "Quem vai ver a foto?",
-          "A Bia quer mostrar a foto para quem estuda com ela. Quem pode ver?",
-          "Veja quem aparece na lista de cada botão. Em qual delas só tem gente da sala da Bia?",
+          "A Debinha quer mostrar a foto para quem estuda com ela. Quem pode ver?",
+          "Veja quem aparece na lista de cada botão. Em qual delas só tem gente da sala da Debinha?",
           "Só a turma entrou na lista. O público muda quem pode ver a foto."
         ],
         [
-          "O Leo pediu para não aparecer",
-          "A foto é para a turma. Proteja o Leo antes de mostrar o desenho.",
-          "Mude o que aparece na foto. Mesmo só na turma, a vontade do Leo importa.",
-          "Você respeitou o Leo e manteve o desenho na foto da turma."
+          "O Dedé pediu para não aparecer",
+          "A foto é para a turma. Proteja o Dedé antes de mostrar o desenho.",
+          "Mude o que aparece na foto. Mesmo só na turma, a vontade do Dedé importa.",
+          "Você respeitou o Dedé e manteve o desenho na foto da turma."
         ],
         [
           "E se alguém repassar?",
-          "A foto é para a avó da Bia. O que você arruma antes? E quem pode ver?",
+          "A foto é para a avó da Debinha. O que você arruma antes? E quem pode ver?",
           "Olhe a foto com calma. O que nela um desconhecido não pode ler?",
           "Mesmo se alguém repassar a foto, o endereço não aparece."
         ]
       ],
       "exemplos": [
         "Exemplo: o convite do aniversário é só para a família. “Todo mundo” mostraria para gente que não foi convidada.",
-        "Exemplo: a Nina não quis sair no vídeo. Mesmo só para a turma, o vídeo precisa ficar sem ela.",
+        "Exemplo: a Helena não quis sair no vídeo. Mesmo só para a turma, o vídeo precisa ficar sem ela.",
         "Exemplo: na foto aparece o número do telefone. Antes de mandar, cubra o número. Assim ninguém consegue ler."
       ]
     },
     {
       "title": "O show das luzes",
       "bncc": "EF03CO02 · EF03CO03",
-      "adult": "Aplique a ideia do sino a uma nova tarefa. A criança escolhe a cor da apresentação e combina o movimento com o acendimento das luzes.",
+      "adult": "A criança divide o show em partes: monta duas paradas, escolhe quais tarefas fazem parte e refaz só a parte que falhou.",
       "rounds": [
         [
-          "Até a estrela",
-          "Escolha a cor do show. Até onde o robô anda para chegar ao palco?",
-          "A bandeira aparece antes da estrela. Qual figura marca o fim do caminho?",
-          "O robô encontrou a estrela e acendeu o palco com a sua cor."
+          "Duas paradas",
+          "O show tem duas paradas. Na bandeira, acende azul. Na estrela, acende rosa. Monte os quatro passos.",
+          "O robô encontra a bandeira ou a estrela primeiro? Depois de chegar a cada parada, acenda a luz dela.",
+          "O robô parou duas vezes e acendeu a cor certa em cada parada!"
         ],
         [
-          "O caminho ficou maior",
-          "Quando o robô chegar à estrela, as luzes piscam uma vez. Monte o plano.",
-          "Primeiro escolha onde parar. Depois escolha quando ligar as luzes.",
-          "A estrela mudou de lugar e seu plano ainda funciona!"
+          "As partes do show",
+          "Um show tem caminho, luz e som. Marque só as tarefas que fazem parte dele e teste.",
+          "Pense no que o robô faz para o show acontecer. O que pode ficar para depois do show?",
+          "Três partes e um show inteiro. O que não ajudava ficou de fora!"
         ],
         [
-          "Grande final",
-          "Agora a estrela está do outro lado. As luzes piscam uma vez só. Monte o plano.",
-          "Compare a posição do robô e da estrela. Escolha a direção, a parada e o momento de acender.",
-          "Você combinou as três decisões. O show está pronto!"
+          "Uma parte falhou",
+          "O plano está pronto, mas o show deu errado. Toque em Testar, olhe com calma e refaça só a parte que falhou.",
+          "Veja o caminho, a luz e o som, um de cada vez. Qual deles aconteceu na hora errada?",
+          "Você achou a parte que falhou e deixou as outras como estavam. O show está pronto!"
         ]
       ],
       "exemplos": [
-        "Exemplo: um trem para na estação certa, e não na primeira que aparece. Qual figura marca o fim?",
-        "Exemplo: um trem vai até a estação e só então abre a porta. Primeiro a parada, depois a hora de abrir.",
-        "Exemplo: a estação mudou de lado. O trem muda a direção, para na estação e só então abre a porta."
+        "Exemplo: o ônibus para na escola e abre a porta. Depois para no parque e abre a porta. Parar vem antes de abrir, nas duas paradas.",
+        "Exemplo: para gravar uma história, as partes são escrever as falas, gravar cada fala e juntar tudo. Ver um filme fica de fora.",
+        "Exemplo: na gravação da história, só a fala do lobo saiu cortada. Grave de novo a fala do lobo. As outras já estão boas."
       ]
     }
   ],
@@ -189,7 +189,7 @@
     ["Uma história, três arquivos!", "Como guardar o jeito de falar do tucano?"],
     ["Você pesquisou!", "Que pistas ajudaram você a achar a resposta nas duas ferramentas?"],
     ["Foto protegida!", "O que pode acontecer se alguém repassar uma foto sem perguntar?"],
-    ["O parque se iluminou!", "Que outra coisa poderia marcar o fim do caminho?"]
+    ["O parque se iluminou!", "Se a música falhasse, que parte você refaria?"]
   ],
   "words": {
     "test": "Testar",
@@ -203,8 +203,8 @@
     "two": "Dois passos",
     "look": "Olhar primeiro",
     "walk": "Andar primeiro",
-    "go": "Chegar",
-    "ring": "Tocar",
+    "go": "Andar até o sino",
+    "ring": "Tocar o sino",
     "left": "Esquerda",
     "right": "Direita",
     "each": "A cada passo",
@@ -235,13 +235,12 @@
     "classroom": "Turma",
     "all": "Todo mundo",
     "family": "Família",
-    "crop": "Tirar o Leo",
-    "restore": "Mostrar o Leo",
+    "crop": "Tirar o Dedé",
+    "restore": "Mostrar o Dedé",
     "cover": "Cobrir a placa",
     "uncover": "Ver a placa",
-    "pinklight": "Rosa",
-    "bluelight": "Azul",
-    "sunlight": "Amarelo",
+    "pinklight": "Acender rosa",
+    "bluelight": "Acender azul",
     "reset": "Recomeçar",
     "read": "Ler",
     "more": "Outra busca",
@@ -250,7 +249,18 @@
     "picked": "Pegou",
     "original": "Ouvir original",
     "road": "Fim do caminho",
-    "before": "Antes de sair"
+    "before": "Antes de sair",
+    "turn": "Virar",
+    "home": "Voltar à bandeira",
+    "toflag": "Andar até a bandeira",
+    "tostar": "Andar até a estrela",
+    "path": "Andar até a estrela",
+    "lights": "Acender as luzes",
+    "song": "Tocar a música",
+    "snack": "Comer um lanche",
+    "reading": "Ler um livro",
+    "songlast": "Na chegada",
+    "songeach": "A cada passo"
   },
   "msg": {
     "forward": "E se alguém da família repassar a foto? O que uma pessoa de fora vai conseguir ver?",
@@ -258,7 +268,7 @@
     "forwardOops": "A placa ficou coberta. Procure o que ainda aparece na foto.",
     "route": "Veja se o robô consegue chegar ao sino sem tocar.",
     "readyPair": "Agora teste o caminho e o som juntos.",
-    "readyShow": "Teste o plano e veja onde as luzes acendem.",
+    "readyShow": "Teste o plano e olhe o que acontece no palco.",
     "readyFiles": "Você guardou as três versões. Agora confira!",
     "change": "Troque “encontrou” por outra palavra e veja como a frase fica.",
     "changed": "Leia a nova frase. Ouça a voz original e compare.",
@@ -279,7 +289,7 @@
     "order": "O som veio antes da chegada.",
     "other": "A trilha acabou desse lado, e o robô não chegou.",
     "too": "O sino tocou a cada passo. Quantos toques a missão pede?",
-    "second": "Agora escolha a outra parte da missão.",
+    "second": "Escolha o próximo passo da missão.",
     "turn": "Caminho certo! Quando o sino deve tocar?",
     "pair": "Teste o caminho. Quando o robô chegar, é a vez de escolher o som.",
     "wrongFile": "Esse arquivo não guarda a voz do tucano.",
@@ -294,13 +304,11 @@
     "wrongFact": "Olhe o trecho da página mais uma vez. O que ele diz?",
     "againSearch": "Você achou uma pista! Procure o ninho da arara no guia.",
     "same": "O galho fica do lado de fora. Procure na segunda pista um lugar dentro da árvore.",
-    "only": "Só a Bia consegue ver. Ela quer mostrar a foto para os colegas.",
+    "only": "Só a Debinha consegue ver. Ela quer mostrar a foto para os colegas.",
     "public": "Com esse botão, pessoas de fora também veem a foto.",
     "who": "Compare quem aparece na lista com quem deve ver a foto.",
-    "leo": "O Leo ainda aparece. Ele não autorizou mostrar a foto.",
-    "address": "O endereço da Bia ainda aparece na foto.",
-    "light": "As luzes acenderam antes de o robô chegar à estrela.",
-    "palette": "Escolha agora onde o robô deve parar.",
+    "leo": "O Dedé ainda aparece. Ele não autorizou mostrar a foto.",
+    "address": "O endereço da Debinha ainda aparece na foto.",
     "until": "Até encontrar",
     "tool1": "Busca por palavras",
     "tool2": "Guia de aves",
@@ -313,8 +321,22 @@
     "saving": "Guardando sua estrela…",
     "textHint": "Qual arquivo guarda letras? São elas que dá para trocar.",
     "past": "O robô não parou na figura. Ele foi até o fim do caminho.",
-    "before": "As luzes piscaram antes de o robô sair.",
-    "beforeRing": "O sino tocou antes de o robô sair."
+    "before": "O robô chegou e a música tocou bem. Mas as luzes acenderam antes de ele sair.",
+    "beforeRing": "O sino tocou antes de o robô sair.",
+    "costas": "O robô estava de costas para o sino e andou para o outro lado.",
+    "cedo": "O robô já está na bandeira. Voltar só faz sentido depois de tocar o sino.",
+    "semtocar": "O robô voltou para a bandeira, e o sino ficou sem tocar.",
+    "pulou": "O robô passou direto pela bandeira e acendeu a luz fora da primeira parada.",
+    "luzantes": "A luz acendeu antes de o robô chegar à parada dela.",
+    "trocou": "Na bandeira a luz pedida é azul. Na estrela, é rosa.",
+    "duas": "O robô andou de uma parada à outra sem acender a luz da bandeira.",
+    "lanche": "O lanche é gostoso, mas o show acontece sem ele.",
+    "livro": "O livro é legal, mas o show acontece sem ele.",
+    "semcaminho": "O robô nem saiu do lugar. Falta a parte do caminho.",
+    "semluz": "O palco ficou escuro. Falta a parte da luz.",
+    "semsom": "O show ficou mudo. Falta a parte do som.",
+    "caminho": "O robô parou na bandeira. O caminho já estava certo antes.",
+    "som": "A música tocou picada, um pedaço a cada passo. O som já estava certo antes."
   },
   "stories": {
     "banana": "O tucano encontrou uma banana!",
@@ -350,7 +372,7 @@
       "Verifica a condição na partida, dá zero passos e toca uma vez."
     ],
     [
-      "Separa deslocamento e toque e ordena as partes.",
+      "Divide a missão em quatro partes e põe as partes em ordem.",
       "Testa a direção separadamente e programa o momento do toque.",
       "Revê a direção e usa as duas partes em outra posição."
     ],
@@ -370,9 +392,9 @@
       "Protege o endereço e indica o que ainda pode ser visto se a foto sair da família."
     ],
     [
-      "Transfere a regra de parada do sino para a estrela.",
-      "Combina a condição de parada com a iluminação final.",
-      "Reorienta o percurso e coordena três decisões sem ajuda obrigatória."
+      "Coloca em ordem duas paradas, cada uma com a sua luz.",
+      "Escolhe as tarefas que fazem parte do show e deixa as outras de fora.",
+      "Testa o plano, encontra a parte que falhou e refaz só essa parte."
     ]
   ],
   "sentences": [

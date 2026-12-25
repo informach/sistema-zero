@@ -698,6 +698,7 @@ function fail(t, k = '') {
   tell(engano(t), 'oops', k)
 }
 // Converte as ações em respostas do manifesto sem transmitir os textos do aluno.
+const passwords = ['rex2015', 'nave-tambor-verde-82', 'A mesma do outro jogo']
 function answer(i, j, state) {
   const {
     list,
@@ -732,7 +733,9 @@ function answer(i, j, state) {
         return !state.sessions[0] || state.sessions[1]
           ? 'session'
           : state.factor
-            ? 'secured'
+            ? a === 1
+              ? 'secured'
+              : 'password'
             : 'password'
       return !state.tested || a !== 1 ? 'approve' : b === 1 ? 'deny' : 'share'
     case 5:
@@ -1727,7 +1730,25 @@ function records() {
       ),
   )
 }
-const people = ['Ana', 'Beto', 'Caio', 'Duda', 'Eva', 'Fábio'],
+// Zappy e o robô também têm lugar na rede.
+const nodeFace = (i) =>
+  i === 4
+    ? '<img class="face" alt="" src="' + images.happy + '">'
+    : i === 5
+      ? svg(
+          '0 0 64 64',
+          dot(32, 32, 32, '#fff0bc') +
+            rect(30, 6, 4, 10, 2, dark) +
+            dot(32, 6, 4, '#ba541a') +
+            rect(12, 16, 40, 32, 9, '#8fb4d9') +
+            rect(18, 23, 28, 14, 6, dark) +
+            dot(25, 30, 3, '#fff0bc') +
+            dot(39, 30, 3, '#fff0bc') +
+            rect(24, 41, 16, 3, 1, dark),
+          'face',
+        )
+      : face([3, 0, 4, 1][i])
+const people = ['Debinha', 'Dedé', 'Helena', 'Júlio', 'Zappy', 'Robô'],
   links = [
     [0, 1],
     [0, 2],
@@ -1810,7 +1831,7 @@ function graph() {
               .filter((e) => e.includes(i))
               .map((e) => people[e.find((v) => v !== i)])
               .join(', '),
-          face(i) +
+          nodeFace(i) +
             '<b>' +
             people[i] +
             '</b>' +
@@ -1835,14 +1856,14 @@ function graph() {
               ? s.edge.map((n) => people[n]).join(' ↔ ')
               : 'Escolha o primeiro nome.',
         ) +
-        group(0, 'Grau de Caio', ['1', '2', '3', '4']) +
+        group(0, 'Grau da Helena', ['1', '2', '3', '4']) +
         pill('clearEdge', 'Refazer ligação', 'undo-2', s.sel < 0 && !s.edge.length),
     )
   if (r === 1)
     return block(
       board,
       cap('route', 'Caminho da mensagem') +
-        note(s.list.map((i) => people[i]).join(' → ') || 'Comece por Ana.') +
+        note(s.list.map((i) => people[i]).join(' → ') || 'Comece pela Debinha.') +
         note(s.list.length === 2 ? '1 ligação' : Math.max(0, s.list.length - 1) + ' ligações') +
         pill('undo', 'Desfazer', 'undo-2', !s.list.length),
     )
@@ -1962,7 +1983,7 @@ function directory() {
           note('missao.zip · ' + pkg.size + ' bytes') +
           note('Pasta local vazia')),
     cap('file-search', 'Conferência da rota') +
-      group(0, 'Quem escreveu?', ['Beto', 'Iara', 'Lia'], '', !s.seen.includes(1)) +
+      group(0, 'Quem escreveu?', ['Dedé', 'Debinha', 'Helena'], '', !s.seen.includes(1)) +
       group(1, 'Qual é a cratera?', ['Verde', 'Azul'], '', !s.seen.includes(1)),
   )
 }
@@ -1998,9 +2019,9 @@ function advert() {
   )
 }
 const events = [
-  'Segunda · Beto sugere aumentar o título do mapa.',
-  'Terça · O grupo espalha uma montagem para ridicularizar Lia.',
-  'Quarta · Mesmo após Lia pedir que parem, a montagem volta com novas piadas.',
+  'Segunda · Dedé sugere aumentar o título do mapa.',
+  'Terça · O grupo espalha uma montagem para ridicularizar a Debinha.',
+  'Quarta · Mesmo após a Debinha pedir que parem, a montagem volta com novas piadas.',
   'Quinta · A professora abre um canal reservado de apoio.',
 ]
 const checkSet = (items) =>
@@ -2058,7 +2079,8 @@ function safety() {
             ),
           )
           .join('') +
-        '</div>',
+        '</div>' +
+        note('Perfil público · “Meu cachorro é o Rex. Nasci em 2015.”'),
       cap('lock-keyhole', 'Próximas entradas') +
         choice(
           'factor',
@@ -2072,7 +2094,8 @@ function safety() {
           s.factor
             ? 'Depois da senha, será preciso confirmar a entrada no tablet.'
             : 'Só a senha protege a próxima entrada.',
-        ),
+        ) +
+        group(0, 'Nova senha', passwords, 'vertical'),
     )
   return block(
     cap('shield-check', 'Teste de entrada') +
@@ -2089,7 +2112,7 @@ function safety() {
       group(
         1,
         'Próximo passo',
-        ['Enviar o código ao remetente', 'Avisar um adulto e usar a ajuda oficial'],
+        ['Não contar a ninguém', 'Avisar um adulto e usar a ajuda oficial'],
         'wide',
         !s.tested,
       ) +
@@ -2103,7 +2126,7 @@ function social() {
   if (!r)
     return block(
       cap('messages-square', 'Grupo da missão') +
-        note('Caso fictício · Lia ficou constrangida e parou de participar do grupo.') +
+        note('Caso fictício · Debinha ficou constrangida e parou de participar do grupo.') +
         note('Se algo assim acontecer, procure um adulto de confiança.', 'minor'),
       sub('Histórico', s.list.length + ' de 2') + checkSet(events),
     )
@@ -2118,7 +2141,7 @@ function social() {
             ? face(3)
             : [3, 0, 4, 5].map(face).join('')) +
         '<b>' +
-        (['Lia · particular', 'Grupo da missão'][a] || 'Prévia do recado') +
+        (['Debinha · particular', 'Grupo da missão'][a] || 'Prévia do recado') +
         '</b></div>' +
         chat(
           1,
@@ -2126,30 +2149,30 @@ function social() {
           [
             'Vi o que houve. Quer que eu vá com você pedir ajuda?',
             'Por que você não saiu do grupo antes?',
-          ][b] || 'Escolha o que dizer a Lia.',
+          ][b] || 'Escolha o que dizer à Debinha.',
         ) +
         note(
           s.tested
             ? a
               ? 'Grupo · Todos veriam o recado.'
-              : 'Privado · Só Lia veria o recado.'
+              : 'Privado · Só a Debinha veria o recado.'
             : 'Simulação · Nenhum envio real.',
           !s.tested ? '' : a || b ? 'risk' : 'signal',
         ),
-      group(0, 'Para quem?', ['Só para Lia', 'Para o grupo']) +
+      group(0, 'Para quem?', ['Só para a Debinha', 'Para o grupo']) +
         group(
           1,
           'O que dizer?',
-          ['Oferecer companhia para pedir ajuda', 'Cobrar que Lia tivesse saído antes'],
+          ['Oferecer companhia para pedir ajuda', 'Dizer para a Debinha deixar isso para lá'],
           'wide',
         ) +
         pill('preview', s.tested ? 'Simulação concluída' : 'Simular envio', 'send', s.tested),
     )
   return block(
     cap('users', 'Conversa mediada') +
-      chat(1, 'Davi', voicesChat[0]) +
-      chat(2, 'Mel', voicesChat[1]),
-    group(0, 'Primeiro eu vou…', ['Acolher Lia', 'Procurar ajuda']) +
+      chat(1, 'Dedé', voicesChat[0]) +
+      chat(2, 'Outra pessoa da turma', voicesChat[1]),
+    group(0, 'Primeiro eu vou…', ['Acolher a Debinha', 'Procurar ajuda']) +
       group(
         1,
         'Meu motivo',
@@ -2162,7 +2185,10 @@ function social() {
       group(
         2,
         'Depois vou…',
-        [a === 1 ? 'Apoiar Lia em particular' : 'Denunciar com um adulto', 'Repassar para a turma'],
+        [
+          a === 1 ? 'Apoiar a Debinha em particular' : 'Denunciar com um adulto',
+          'Repassar para a turma',
+        ],
         '',
         a < 0,
       ),
@@ -2249,7 +2275,7 @@ function ready() {
     [s.sel >= 0, fullProgram(), a >= 0],
     [s.edge.length === 2 && s.sel < 0 && a >= 0, s.list.at(-1) === 4, s.sel >= 0 && a >= 0],
     [s.list.length > 0, s.packed && a >= 0, both && s.tested],
-    [s.list.length === 2 && a >= 0, s.factor || s.sessions.includes(false), s.tested && both],
+    [s.list.length === 2 && a >= 0, s.factor && a >= 0, s.tested && both],
     [s.list.length === 2, s.tested && both, both && c >= 0],
   ][id][r]
 }
@@ -2270,8 +2296,8 @@ function falta() {
     if (!r && s.edge.length < 2) return 'Falta criar a ligação. Toque nos dois nomes.'
     if (r === 1)
       return s.list.length
-        ? 'O caminho ainda não chegou a Eva.'
-        : 'Falta começar o caminho por Ana.'
+        ? 'O caminho ainda não chegou ao Zappy.'
+        : 'Falta começar o caminho pela Debinha.'
     if (r === 2 && s.sel < 0) return 'Falta escolher a ligação que vai sair.'
   }
   if (id === 3) {
@@ -2285,7 +2311,7 @@ function falta() {
       return s.list.length
         ? 'Falta marcar mais um sinal de risco.'
         : 'Falta marcar dois sinais de risco.'
-    if (r === 1) return 'Falta mudar os acessos da conta.'
+    if (r === 1) return s.factor ? 'Falta escolher a nova senha.' : 'Falta ativar as duas etapas.'
     if (r === 2 && !s.tested) return 'Falta simular a nova entrada.'
   }
   if (id === 5 && !r)
@@ -2532,10 +2558,12 @@ function check() {
     if (r === 1)
       return !s.sessions[0] || s.sessions[1]
         ? fail(msg.devices, 'device:' + (s.sessions[0] ? 1 : 0))
-        : s.factor
-          ? win()
-          : fail(msg.factor, 'factor')
-    return a !== 1 ? wrong(0, msg.deny) : b === 1 ? win() : wrong(1, msg.help)
+        : a !== 1
+          ? wrong(0, a ? msg.repetida : msg.senha)
+          : s.factor
+            ? win()
+            : fail(msg.factor, 'factor')
+    return a !== 1 ? wrong(0, msg.deny) : b === 1 ? win() : wrong(1, msg.calado)
   }
   if (!r) return same([...s.list].sort(), [1, 2]) ? win() : fail(msg.pattern)
   if (r === 1) return a === 1 ? wrong(0, msg.private) : b === 1 ? wrong(1, msg.care) : win()
@@ -2579,7 +2607,9 @@ function describe() {
       ' · desconhecido ' +
       (s.sessions[1] ? 'ativo' : 'encerrado') +
       ' · duas etapas ' +
-      (s.factor ? 'sim' : 'não')
+      (s.factor ? 'sim' : 'não') +
+      ' · senha ' +
+      passwords[s.picks[0]]
     )
   return !r
     ? [...s.list.map((i) => (id === 4 ? warning : events)[i]), selected].filter(Boolean).join(' · ')

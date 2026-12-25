@@ -158,10 +158,10 @@ function interaction(i: number, j: number, row: string[]) {
       })
     case 4:
       if (!j)
-        return choice('bits-010111010', {
-          'bits-010111010': 'Cruz de cinco pixels',
-          'bits-101010101': 'Quatro cantos e centro',
-          'bits-010101010': 'Cruz sem o centro',
+        return choice('letras-67-65-66-65', {
+          'letras-67-66-65-65': '67, 66, 65, 65',
+          'letras-67-65-66-65': '67, 65, 66, 65',
+          'letras-65-66-67-68': '65, 66, 67, 68',
         })
       if (j === 1)
         return choice('pixel-1-255-255-0', {
@@ -193,13 +193,13 @@ function interaction(i: number, j: number, row: string[]) {
         'plan-11': 'Lista de votos e descarte após conferir',
       })
     case 6:
-      if (!j) return choice('work-0', { 'work-1': 'Maçã de Lia', 'work-0': 'Flor de Bia' })
+      if (!j) return choice('work-0', { 'work-1': 'Maçã da Helena', 'work-0': 'Flor da Debinha' })
       if (j === 1)
-        return choice('work-3', { 'work-3': 'Batida de Caio', 'work-2': 'Sinos de Davi' })
+        return choice('work-3', { 'work-3': 'Batida do Dedé', 'work-2': 'Sinos do Júlio' })
       return choice('credit-10', {
-        'credit-00': 'Lia e Caio',
-        'credit-11': 'Bia e Davi',
-        'credit-10': 'Bia e Caio',
+        'credit-00': 'Helena e Dedé',
+        'credit-11': 'Debinha e Júlio',
+        'credit-10': 'Debinha e Dedé',
       })
     case 7:
       if (!j)

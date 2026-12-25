@@ -312,12 +312,12 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Os dados são simulados. O limite de 40% pertence a este experimento. O estudante integra a regra de chuva à de umidade e compara as previsões. Em uma extensão opcional, observe como incorpora uma sugestão real e explica o efeito.",
+          "Os dados são simulados. O limite de 40% pertence a este experimento. O estudante testa a sugestão de um ajudante de IA, corrige a regra e compara as previsões.",
           "Por que guardar os dados de cada canteiro? Qual teste mostra o efeito de incluir a previsão de chuva?"
         ],
         "professionalGuidance": [
           "Representar os canteiros por fichas, programar a rega e testar o efeito de combinar a umidade com a chuva.",
-          "Os dados são simulados. O limite de 40% pertence a este experimento. O estudante integra a regra de chuva à de umidade e compara as previsões. Em uma extensão opcional, observe como incorpora uma sugestão real e explica o efeito.",
+          "Os dados são simulados. O limite de 40% pertence a este experimento. O estudante testa a sugestão de um ajudante de IA, corrige a regra e compara as previsões.",
           "Por que guardar os dados de cada canteiro? Qual teste mostra o efeito de incluir a previsão de chuva?"
         ],
         "variants": [
@@ -421,15 +421,15 @@
               },
               {
                 "key": "rodada-3",
-                "title": "Rega sem desperdício",
+                "title": "Teste a sugestão",
                 "learnerDocument": null,
                 "workspace": {
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Rega sem desperdício Regue só abaixo de 40% e pule os canteiros com chuva. Escolha uma regra e preveja onde a válvula vai abrir.",
+                    "prompt": "Teste a sugestão Um ajudante de IA sugeriu: “abra se estiver abaixo de 40% OU sem chuva”. Vamos regar só terra seca e sem chuva. Escolha a regra e preveja onde a válvula abre.",
                     "hints": [
-                      "Leia os dois dados de cada ficha. C está seco, mas já recebe chuva. B não está abaixo do limite."
+                      "Aplique a regra em cada ficha. Quem passa com OU? E quem passa com E?"
                     ],
                     "kind": "choice",
                     "config": {
@@ -451,10 +451,10 @@
                     "solution": {
                       "answerId": "only-a",
                       "feedbackByChoiceId": {
-                        "or": "Leia os dois dados de cada ficha. C está seco, mas já recebe chuva. B não está abaixo do limite.",
-                        "other": "Leia os dois dados de cada ficha. C está seco, mas já recebe chuva. B não está abaixo do limite."
+                        "or": "Aplique a regra em cada ficha. Quem passa com OU? E quem passa com E?",
+                        "other": "Aplique a regra em cada ficha. Quem passa com OU? E quem passa com E?"
                       },
-                      "explanation": "A recebeu água. B já estava no limite e C recebeu chuva. A regra nova evitou uma rega desnecessária."
+                      "explanation": "A recebeu água. B já estava no limite e C recebeu chuva. A sugestão da IA parecia boa, e o teste mostrou a falha."
                     }
                   }
                 },
@@ -485,7 +485,7 @@
                 "to": "advanced"
               },
               "status": "reviewed",
-              "rationale": "Os dados são simulados. O limite de 40% pertence a este experimento. O estudante integra a regra de chuva à de umidade e compara as previsões. Em uma extensão opcional, observe como incorpora uma sugestão real e explica o efeito.",
+              "rationale": "Os dados são simulados. O limite de 40% pertence a este experimento. O estudante testa a sugestão de um ajudante de IA, corrige a regra e compara as previsões.",
               "objective": "Representar os canteiros por fichas, programar a rega e testar o efeito de combinar a umidade com a chuva.",
               "prerequisites": [
                 "Ler instruções curtas, comparar informações e somar números naturais pequenos."
@@ -552,12 +552,12 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "O estudante pode simular a transmissão com cartões. Basta numerar as partes, conferir o identificador e testar a perda da última confirmação.",
+          "O estudante lê o código do envio e a posição de cada parte, pede só o que falta e testa a perda da última confirmação.",
           "Como saber se faltou uma parte ou se a mensagem chegou e só a confirmação se perdeu?"
         ],
         "professionalGuidance": [
           "Aplicar regras de identificação, ordem, reenvio e confirmação para que uma mensagem produza apenas uma rega.",
-          "O estudante pode simular a transmissão com cartões. Basta numerar as partes, conferir o identificador e testar a perda da última confirmação.",
+          "O estudante lê o código do envio e a posição de cada parte, pede só o que falta e testa a perda da última confirmação.",
           "Como saber se faltou uma parte ou se a mensagem chegou e só a confirmação se perdeu?"
         ],
         "variants": [
@@ -625,34 +625,37 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma parte sumiu Chegaram dois pacotes H8. Selecione o que falta e faça um pedido de reenvio ao transmissor.",
-                    "hints": [
-                      "O receptor já tem o primeiro e o terceiro pacotes. Peça a parte ausente do mesmo envio."
-                    ],
+                    "prompt": "Uma parte sumiu O envio H8 tem cinco partes, e cinco pacotes chegaram fora de ordem. Mesmo assim, a mensagem não abre. O que pedir de volta?",
+                    "hints": ["Leia o código antes da posição. Todos os pacotes são do envio H8?"],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "other",
-                          "label": "Pedir H7"
+                          "label": "Pedir H7, parte 3"
                         },
                         {
                           "id": "duplicate",
-                          "label": "Pedir H8, parte 3"
+                          "label": "Pedir H8, parte 5"
                         },
                         {
                           "id": "missing",
-                          "label": "Pedir H8, parte 2"
+                          "label": "Pedir H8, parte 3"
+                        },
+                        {
+                          "id": "none",
+                          "label": "Não pedir nada, porque chegaram cinco pacotes"
                         }
                       ]
                     },
                     "solution": {
                       "answerId": "missing",
                       "feedbackByChoiceId": {
-                        "other": "O receptor já tem o primeiro e o terceiro pacotes. Peça a parte ausente do mesmo envio.",
-                        "duplicate": "O receptor já tem o primeiro e o terceiro pacotes. Peça a parte ausente do mesmo envio."
+                        "other": "Leia o código antes da posição. Todos os pacotes são do envio H8?",
+                        "duplicate": "Leia o código antes da posição. Todos os pacotes são do envio H8?",
+                        "none": "Leia o código antes da posição. Todos os pacotes são do envio H8?"
                       },
-                      "explanation": "O transmissor reenviou só H8, parte dois. O receptor completou a mensagem e pode confirmar."
+                      "explanation": "Um dos cinco era do envio H7. O transmissor reenviou H8, parte três, e a mensagem ficou completa."
                     }
                   }
                 },
@@ -725,7 +728,7 @@
                 "to": "advanced"
               },
               "status": "reviewed",
-              "rationale": "O estudante pode simular a transmissão com cartões. Basta numerar as partes, conferir o identificador e testar a perda da última confirmação.",
+              "rationale": "O estudante lê o código do envio e a posição de cada parte, pede só o que falta e testa a perda da última confirmação.",
               "objective": "Aplicar regras de identificação, ordem, reenvio e confirmação para que uma mensagem produza apenas uma rega.",
               "prerequisites": [
                 "Ler instruções curtas, comparar informações e somar números naturais pequenos."
@@ -1032,13 +1035,13 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Os pontos do exercício são fictícios. Como extensão opcional com um adulto, consultem um localizador de verdade, confirmem o material aceito e anotem o ponto público, a fonte e a data. Não informem o endereço da criança nem manuseiem pilhas danificadas.",
-          "Qual ponto da simulação aceita o material? Como conferir essa informação em uma fonte oficial com um adulto?"
+          "Os pontos do exercício são fictícios. A criança compara quem publicou, quando publicou e que materiais cada ponto aceita. A pesquisa extra é opcional.",
+          "Qual ponto da simulação aceita o material? Como conferir essa informação em uma fonte oficial?"
         ],
         "professionalGuidance": [
           "Distinguir reúso e coleta, comparar pontos simulados e avaliar as fontes e os riscos ambientais.",
-          "Os pontos do exercício são fictícios. Como extensão opcional com um adulto, consultem um localizador de verdade, confirmem o material aceito e anotem o ponto público, a fonte e a data. Não informem o endereço da criança nem manuseiem pilhas danificadas.",
-          "Qual ponto da simulação aceita o material? Como conferir essa informação em uma fonte oficial com um adulto?"
+          "Os pontos do exercício são fictícios. A criança compara quem publicou, quando publicou e que materiais cada ponto aceita. A pesquisa extra é opcional.",
+          "Qual ponto da simulação aceita o material? Como conferir essa informação em uma fonte oficial?"
         ],
         "variants": [
           {
@@ -1151,7 +1154,7 @@
                       "choices": [
                         {
                           "id": "rumor",
-                          "label": "Usar uma mensagem sem autoria"
+                          "label": "Usar uma página antiga de uma loja"
                         },
                         {
                           "id": "verify",
@@ -1159,7 +1162,7 @@
                         },
                         {
                           "id": "failure",
-                          "label": "Associar o descarte a uma falha na internet"
+                          "label": "Achar que o risco é o ponto de coleta ficar cheio"
                         }
                       ]
                     },
@@ -1200,7 +1203,7 @@
                 "to": "advanced"
               },
               "status": "reviewed",
-              "rationale": "Os pontos do exercício são fictícios. Como extensão opcional com um adulto, consultem um localizador de verdade, confirmem o material aceito e anotem o ponto público, a fonte e a data. Não informem o endereço da criança nem manuseiem pilhas danificadas.",
+              "rationale": "Os pontos do exercício são fictícios. A criança compara quem publicou, quando publicou e que materiais cada ponto aceita. A pesquisa extra é opcional.",
               "objective": "Distinguir reúso e coleta, comparar pontos simulados e avaliar as fontes e os riscos ambientais.",
               "prerequisites": [
                 "Ler instruções curtas, comparar informações e somar números naturais pequenos."

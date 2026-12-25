@@ -7,9 +7,9 @@ const nomes: Record<string, string> = {
   'umbrella-sun': 'Guarda-chuva e portão do sol',
   'umbrella-flower': 'Guarda-chuva e portão da flor',
   'hat-flower': 'Boné e portão da flor',
-  bia: 'Chegar à Bia',
+  bia: 'Chegar à Debinha',
   print: 'Carimbar a placa',
-  show: 'Mostrar à Bia',
+  show: 'Mostrar à Debinha',
   'match-exit': 'Usar o sinal combinado e sair',
   'match-stay': 'Usar o sinal combinado e ficar',
   'stamp-kite': 'Desenho da pipa',
@@ -81,7 +81,7 @@ export function atividadeAvancada(row: readonly string[]) {
       return {
         ...common,
         kind: 'ordering',
-        prompt: 'Organize os passos para entrar depois que a Bia abrir a porta.',
+        prompt: 'Organize os passos para entrar depois que a Debinha abrir a porta.',
         config: { steps: ['enter', 'wait', 'bell'].map(option) },
         solution: { mode: 'exact', order: ['bell', 'wait', 'enter'], explanation },
       }
@@ -90,7 +90,7 @@ export function atividadeAvancada(row: readonly string[]) {
         'hand',
         'clap',
         'show',
-        'Ponha primeiro o gesto de sair, depois o outro e mostre o primeiro à Bia.',
+        'Ponha primeiro o gesto de sair, depois o outro e mostre o primeiro à Debinha.',
       )
     case 'draw':
       return dupla(

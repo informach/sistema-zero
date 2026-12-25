@@ -43,35 +43,35 @@
       "area": "Limites da automação",
       "bncc": "EM13CO05",
       "icon": "clock",
-      "adult": "Peça que compare a espera e as exclusões e exemplifique como um horário desconhecido afeta uma decisão automática. Retoma EM13CO06 e EM13CO11.",
-      "ask": "Mesmo com menos espera, quando você recusaria a recomendação automática?",
+      "adult": "Peça um exemplo de tarefa sem regra clara e outro de tarefa que demora demais. Retome o crescimento do trabalho visto no Intermediário.",
+      "ask": "Que decisão da sua escola você não deixaria só com um programa? Por quê?",
       "rounds": [
         [
-          "Uma vaga por horário",
-          "A fila atende por ordem de chegada. Percorra os três pedidos. Quem fica sem vaga e por quê?",
-          "Cada pessoa recebe o primeiro horário livre que aceita. A lista começa por Ana.",
-          "Ana ocupou a única opção de Beto. A rotina não procurou uma troca.",
-          "Confira quem só podia vir às 14 h e quem já estava nessa vaga."
+          "Dá para automatizar?",
+          "A turma quer um programa para três pedidos. Em cada um, diga se dá para automatizar, se demora demais ou se falta definir a regra.",
+          "Faça duas perguntas para cada pedido: a regra está clara? O tempo cabe?",
+          "Contar votos tem regra clara e é rápido. “Mais bonita” depende de um critério escolhido por pessoas. E testar toda ordem de 25 cidades levaria milhões de anos.",
+          "Compare a regra e o tempo de cada pedido."
         ],
         [
-          "O custo de incluir",
-          "Teste as duas regras. Escolha a que atende todos e calcule quanto aumenta a espera média por pessoa atendida.",
-          "A espera começa no primeiro horário aceito por cada pessoa. Divida o total só pelo número de atendidos.",
-          "Dar prioridade a quem tem menos opções inclui Beto. A espera de 120 minutos de Ana eleva a média em 40.",
-          "Na regra que inclui todos, apenas Ana espera. Divida a espera dela entre os três atendidos."
+          "Vai terminar?",
+          "Três programas foram ligados juntos. Rode até o passo 20. Só com o que você viu, o que dá para afirmar sobre cada um?",
+          "Separe o que já aconteceu do que ainda pode acontecer.",
+          "No passo 40, B terminou e C continua rodando. Esperar mostra quem já parou. Não prova que um programa nunca vai parar.",
+          "Um programa que ainda roda pode parar no próximo passo ou seguir para sempre."
         ],
         [
-          "Sem informação",
-          "Apague o horário de Beto. Configure a resposta à falta de dados e teste se ele consegue corrigir o registro.",
-          "Um campo vazio pode indicar uma falha de registro. Não significa que a pessoa desistiu.",
-          "Com o pedido em revisão, Beto corrigiu o horário. Uma pessoa poderá conferir a nova proposta antes de confirmá-la.",
-          "Um dado ausente não prova que Beto não pode vir. Deixe a decisão em aberto."
+          "A promessa do verificador",
+          "Júlio leu um anúncio: “Este verificador diz se QUALQUER programa vai terminar”. O que é possível de verdade? E o que fazer quando não houver resposta?",
+          "Veja o que o verificador respondeu nas três linhas. Depois pense em quem vai usar a resposta.",
+          "Em 1936, Alan Turing provou que nenhum programa resolve isso para todos os casos. Muitos casos têm resposta. Nos outros, o certo é avisar.",
+          "Compare a promessa do anúncio com as três respostas da tabela."
         ]
       ],
       "exemplos": [
-        "Exemplo: há 9h e 10h. Rui aceita as duas e pega 9h. Léo só aceita 9h e fica sem. Siga a ordem da lista.",
-        "Exemplo: três pessoas foram atendidas, e uma delas esperou 6 horas. 6 ÷ 3 = 2 horas a mais por pessoa, em média.",
-        "Exemplo: a ficha veio sem o telefone. O certo é parar e pedir o número. Não dá para concluir que a pessoa não tem telefone."
+        "Exemplo: pôr 1.000 nomes em ordem alfabética tem regra clara e leva um instante. Decidir quem merece desculpas não tem uma regra que todos aceitem.",
+        "Exemplo: um vídeo está em 90% do download. Você sabe quanto já chegou, mas não sabe se vai terminar: a internet pode cair.",
+        "Exemplo: um corretor de texto acha muitos erros, mas não todos. Quando ele avisa que está em dúvida, a pessoa sabe o que precisa reler."
       ]
     },
     {
@@ -127,15 +127,15 @@
         ],
         [
           "Versão com autoria",
-          "Abra a revisão de Lia. Incorpore a medição corrigida, preservando a autoria e a possibilidade de comparar versões.",
+          "Abra a revisão da Debinha. Incorpore a medição corrigida, preservando a autoria e a possibilidade de comparar versões.",
           "Uma correção muda a leitura, não a pessoa que a registrou.",
-          "A nova ficha mantém o registro anterior e identifica Lia como fonte da correção.",
+          "A nova ficha mantém o registro anterior e identifica Debinha como fonte da correção.",
           "Confira se a primeira leitura continua disponível e quem assinou a nova medição."
         ],
         [
           "Prazo revisto",
           "A sonda atrasou um dia. Restam três dias, sem tarefas paralelas. Ajuste o plano e responda à revisão simulada.",
-          "Leia o pedido de Lia. Ele tem duas partes. Qual tarefa não ajuda em nenhuma delas?",
+          "Leia o pedido da Debinha. Ele tem duas partes. Qual tarefa não ajuda em nenhuma delas?",
           "O plano cabe em três dias. O registro explica por que a animação foi adiada.",
           "Somar as durações não basta. A mostra precisa da validação da bomba e da análise."
         ]
@@ -163,10 +163,10 @@
         ],
         [
           "Uma objeção",
-          "O conselho pergunta se a bomba pode inundar a horta. Demonstre a falha do sensor e responda com a evidência adequada.",
-          "O gráfico mede consumo. A demonstração da falha testa o desligamento.",
-          "A demonstração mostra a parada na perda do sinal. Ainda precisamos testar outras falhas.",
-          "O consumo da semana não mostra como o controlador reage ao perder o sinal."
+          "A bomba liga abaixo de 35% e para em 55%. O conselho pergunta que defeito pode inundar a horta. Teste a sonda desligada e responda.",
+          "Imagine a sonda parada em cada caso. Em qual deles a bomba nunca recebe a leitura de 55%?",
+          "Com a sonda presa em 20%, a leitura nunca chega a 55% e a bomba não para. O teste mostrou só a perda do sinal. Conte isso ao conselho e faça o teste que falta.",
+          "Compare o que a bomba faz em cada defeito com a regra de parar em 55%."
         ],
         [
           "Uma contraproposta",
@@ -178,7 +178,7 @@
       ],
       "exemplos": [
         "Exemplo: foram 75 L antes e 48 L depois. A economia foi 75 − 48 = 27 L, nesta casa e nesta semana.",
-        "Exemplo: perguntaram se o freio funciona. Mostrar que o carro gasta pouco não responde. O que responde é o teste do freio.",
+        "Exemplo: o alarme tocou com a porta aberta. Esse teste não prova que ele toca com a janela aberta. Falta testar a janela.",
         "Exemplo: o orçamento é R$ 90. A peça custa 55 e a visita, 25. São 80, e sobram 10. A ampliação espera o que o grupo pediu."
       ]
     },
@@ -199,22 +199,22 @@
         ],
         [
           "Imagem e finalidade",
-          "O retrato foi autorizado apenas para o mural da sala. Prepare a versão digital sem usar o rosto nem os contatos da inscrição.",
-          "O contato foi coletado para confirmar horários. A mostra digital tem outra finalidade.",
-          "A versão usa apenas o desenho. Os telefones permanecem fora da exposição.",
-          "O mural da sala e a mostra digital têm públicos diferentes. O telefone é necessário para entender a horta?"
+          "O retrato foi autorizado só para o mural da sala. Que imagem vai para a mostra digital? Uma loja pede os telefones da inscrição para mandar propaganda. O que responder?",
+          "Compare o que a pessoa autorizou com o que querem fazer agora.",
+          "O desenho pode ir para a tela. A lei de proteção de dados (LGPD) pede uma finalidade para cada dado. Propaganda é outra finalidade e pede nova autorização.",
+          "Veja na tabela para que serve cada item."
         ],
         [
           "Termos de distribuição",
           "Leia as duas permissões. Escolha onde exibir a montagem com áudio e como atender um pedido de retirada.",
           "As mídias têm permissões distintas. A montagem precisa respeitar ambas.",
-          "A sala local atende às duas autorizações. O registro permite localizar e retirar a mídia se necessário.",
+          "A sala local respeita as duas autorizações. Quem cedeu a voz pode voltar atrás sem explicar o motivo. O registro mostra que o pedido foi atendido.",
           "O desenho admite redistribuição, mas onde o áudio pode ser ouvido? Consulte os dois termos."
         ]
       ],
       "exemplos": [
-        "Exemplo: “Foto de Nina Reis, licença CC BY 4.0, recortada por mim.” Tem quem fez, qual é a licença e o que mudou.",
-        "Exemplo: a foto foi liberada só para o mural. No site, use um desenho. O e-mail da lista de presença também fica de fora.",
+        "Exemplo: “Foto de Helena, licença CC BY 4.0, recortada por mim.” Tem quem fez, qual é a licença e o que mudou.",
+        "Exemplo: a família deu o e-mail para receber as notas. Usar esse e-mail para vender um curso é outra finalidade. Precisa perguntar de novo.",
         "Exemplo: a música pode ir para a internet, mas o vídeo só pode ficar na escola. Juntos, eles seguem o limite mais apertado."
       ]
     },
@@ -262,9 +262,9 @@
       "Distingue a alteração de uma entrada da geração de outro programa."
     ],
     [
-      "Reconstitui a alocação e identifica um pedido ignorado.",
-      "Compara duas políticas por espera média e exclusão.",
-      "Demonstra um contraexemplo e propõe revisão humana com contestação."
+      "Distingue o que dá para automatizar, o que demora demais e o que falta definir.",
+      "Separa o que a execução observada permite afirmar do que continua sem resposta.",
+      "Explica por que nenhum verificador decide se qualquer programa termina e prevê a revisão humana."
     ],
     [
       "Distingue entrada, processamento e atuação.",
@@ -278,12 +278,12 @@
     ],
     [
       "Quantifica a diferença e limita a conclusão ao piloto.",
-      "Seleciona uma mídia e usa um teste para responder à objeção.",
+      "Encontra o defeito que o teste não cobriu e diz isso com clareza.",
       "Negocia escopo e critério de revisão dentro do orçamento."
     ],
     [
       "Aplica condições de atribuição e indicação de alterações.",
-      "Corrige dois usos fora da autorização registrada.",
+      "Respeita a finalidade autorizada para uma imagem e para um dado pessoal.",
       "Delimita a distribuição e mantém um canal de revisão dos direitos."
     ],
     [
@@ -302,9 +302,9 @@
     "Os campos são título obrigatório e vagas inteiras entre um e seis.",
     "Cada coluna mostra um grupo. Compare a capacidade antiga e o limite gerado para oito, nove e dez pessoas.",
     "A capacidade original é nove. Mude a quantidade informada.",
-    "Ana aceita das quatorze às dezesseis horas. Beto aceita só quatorze e Cris só quinze.",
-    "Compare o número de pedidos sem vaga e a espera de quem foi atendido.",
-    "Remova o horário, faça as duas escolhas e use Testar correção.",
+    "O computador da tabela testa um bilhão de ordens por segundo. Veja quanto tempo ele leva com cinco, dez e vinte e cinco cidades.",
+    "Use o botão Rodar para ver os três programas no passo oito e no passo vinte.",
+    "O primeiro programa repete dez vezes. O segundo repete enquanto um for menor que dois. O terceiro procura algo que talvez não exista.",
     "O controlador recebe um sinal e envia um comando.",
     "A bomba começa desligada. As leituras são trinta e cinco, trinta e quatro, cinquenta e quatro e cinquenta e cinco por cento.",
     "A sequência começa com solo seco, perde o sinal e termina com sessenta por cento.",
@@ -312,12 +312,12 @@
     "Consulte a ficha de campo e a sugestão de revisão.",
     "O teste leva dois dias, a análise leva um e a animação leva um.",
     "Rega manual, cento e vinte litros. Rega automática, noventa litros.",
-    "Observe o estado da bomba quando o sinal da sonda desaparece.",
+    "Procure o defeito em que a leitura fica baixa e não muda.",
     "O limite é de cento e oitenta reais. Inclua quarenta reais para a vistoria e apresente a proposta ao conselho.",
-    "O desenho Canteiro é de Lia e usa licença Creative Commons Atribuição quatro ponto zero.",
-    "A foto só pode ir ao mural físico da sala. Os contatos servem para confirmar horários.",
+    "O desenho Canteiro é da Debinha e usa licença Creative Commons Atribuição quatro ponto zero.",
+    "O retrato só pode ir ao mural da sala. Os telefones servem para confirmar horários.",
     "Confira a autorização para o áudio antes de escolher o público.",
-    "O desenho é de Lia e o piloto durou uma semana.",
+    "O desenho é da Debinha e o piloto durou uma semana.",
     "Na semana do teste, o robô usou trinta litros a menos no canteiro.",
     "Visite a tela de dados e retorne à abertura."
   ],
@@ -337,16 +337,19 @@
       "O limite representa a oficina inteira. Qual valor pertence apenas ao grupo A?"
     ],
     [
-      "Acompanhe a coluna Reserva. Qual pessoa terminou a fila sem um horário?",
-      "Beto chegou no prazo. Veja qual horário já tinha sido ocupado por Ana."
+      "Contar votos e ver quem tem mais é uma regra completa. O que faltaria para o computador fazer isso?",
+      "Duas pessoas podem discordar sobre a mais bonita. Que regra o programa usaria para comparar?",
+      "A regra é clara: testar todas. Agora leia o tempo na linha das 25 cidades."
     ],
     [
-      "A menor espera esconde uma exclusão. Compare quantos pedidos cada regra atende.",
-      "Sua regra inclui os três. Calcule a média dividindo a espera total pelo número de atendidos."
+      "O programa A já apareceu como terminado. Sobre ele, o que você viu basta.",
+      "B e C ainda rodavam no passo 20. O que pode acontecer no passo 21?"
     ],
     [
-      "Recusar agora transforma a falta de informação em exclusão. Beto poderia confirmar um horário.",
-      "O pedido está em revisão, mas Beto não consegue responder. Que caminho deixa corrigir o cadastro?"
+      "O verificador não respondeu na terceira linha. O anúncio promete acertar sempre.",
+      "As duas primeiras linhas têm resposta certa. O verificador serve para alguma coisa.",
+      "“Não termina” seria um palpite. O terceiro programa ainda pode achar o que procura.",
+      "Quem usa o verificador ficaria esperando, sem saber que falta uma resposta."
     ],
     [
       "O relógio informa a hora. O controlador precisa de um valor de umidade.",
@@ -369,7 +372,7 @@
     ],
     [
       "A correção apagaria a primeira leitura. Como deixar as duas disponíveis para comparar?",
-      "A medição veio de Lia. Incorporar a sugestão não muda a autoria do dado."
+      "A medição veio da Debinha. Incorporar a sugestão não muda a autoria do dado."
     ],
     [
       "O prazo cabe, mas a bomba ficaria sem teste de segurança.",
@@ -381,8 +384,9 @@
       "A diferença está certa. Uma única comparação prova o que vai acontecer em outras estações?"
     ],
     [
-      "O gráfico mede litros, não o que acontece na falha. Use a demonstração da sonda.",
-      "A bomba parou nesta situação. O teste não cobre todos os defeitos possíveis."
+      "Sem sinal, a bomba parou no teste. Que defeito mostra um número baixo o tempo todo?",
+      "Sem energia, a bomba nem gira. Que defeito deixa a bomba ligada?",
+      "Um teste cobre um defeito só. O que ainda não foi testado?"
     ],
     [
       "O custo ultrapassa o orçamento. Reduza a quantidade e mantenha a vistoria.",
@@ -394,12 +398,12 @@
       "Você identificou a obra, mas o visitante ainda não sabe quais mudanças foram feitas."
     ],
     [
-      "A permissão do retrato vale para o mural físico. Verifique qual imagem pode ir para a tela.",
-      "O telefone serve para confirmar horários. O que justifica exibir esse contato na mostra?"
+      "O retrato foi autorizado só para o mural da sala. Dar o crédito não aumenta essa autorização.",
+      "O telefone foi dado para confirmar horários. Quem deu o número concordou com propaganda?"
     ],
     [
       "Um site aberto ultrapassa o público autorizado para a voz.",
-      "O termo da voz prevê retirada. Escolha uma ação que deixe registro do atendimento."
+      "A autorização da voz prevê a retirada. A pessoa não precisa convencer ninguém. O que a equipe faz?"
     ],
     [
       "A legenda promete o mesmo resultado em qualquer semana. Volte ao período observado.",
@@ -409,15 +413,15 @@
       "O áudio fala em trinta litros a menos. Sua transcrição apresenta isso como consumo total.",
       "O texto preserva a fala, mas quem não vê as cores ainda precisa saber os dois volumes."
     ],
-    ["Um site aberto levaria a voz para fora da sala autorizada. Confira o destino."]
+    ["Esse destino leva a voz para fora da sala autorizada. Leia até onde o áudio pode ir."]
   ],
   "answers": [
     [1, 0],
     [9],
     [7, 9],
-    [1, 0],
-    [1, 40],
-    [1, 0],
+    [0, 2, 1],
+    [0, 2, 2],
+    [1, 1],
     [0, 1],
     [35, 55],
     [1, 0],
@@ -425,7 +429,7 @@
     [1, 0],
     [2, 1],
     [30, 0],
-    [1, 0],
+    [1, 1],
     [1, 1, 0],
     [1, 0],
     [0, 1],

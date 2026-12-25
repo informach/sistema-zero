@@ -65,7 +65,7 @@
     {
       "title": "Pontes do bairro",
       "bncc": "EF05CO02",
-      "adult": "Cada lugar vira um ponto e cada ponte liga dois pontos nos dois sentidos. Convide a criança a representar outro bairro com barbante.",
+      "adult": "Cada lugar vira um ponto e cada ponte liga dois pontos nos dois sentidos. Convide a criança a retirar uma ponte e a contar os caminhos que sobram.",
       "rounds": [
         [
           "Construa a rede",
@@ -125,17 +125,17 @@
     {
       "title": "Paleta em números",
       "bncc": "EF04CO05",
-      "adult": "A criança pinta o ícone, testa uma mistura de luz e ajusta um canal para obter outra cor. O painel usa três intensidades por canal entre as 256 possíveis. Peça outra combinação e teste em um editor de imagens.",
+      "adult": "A criança troca letras por números com uma tabela, testa uma mistura de luz e ajusta um canal para obter outra cor. A tabela de verdade se chama ASCII e tem um número para cada letra. O painel usa três intensidades por canal entre as 256 possíveis.",
       "rounds": [
         [
-          "Leia os bits",
-          "Cada bit vale 0 ou 1. Desenhe o ícone pintando os lugares com 1.",
-          "Leia a primeira linha, depois a segunda e a terceira. Zero deixa o quadrado vazio.",
-          "O ícone apareceu. Cada quadrado da imagem é um pixel."
+          "Letras em números",
+          "No computador, cada letra tem um número. Use a tabela e escreva CABA em números.",
+          "Qual é a primeira letra da palavra? Procure essa letra na tabela e leia o número ao lado.",
+          "CABA virou 67, 65, 66, 65. O computador guarda qualquer palavra assim, letra por letra."
         ],
         [
           "Acenda um pixel",
-          "Selecione o pixel na linha 1, coluna 2. Misture as luzes vermelha e verde para criar amarelo.",
+          "Cada quadrado da imagem é um pixel. Escolha o da linha 1, coluna 2, e misture as luzes vermelha e verde para criar amarelo.",
           "Zero é luz apagada e 255 é luz no máximo. O amarelo usa duas luzes bem fortes. Qual fica apagada?",
           "Amarelo é vermelho e verde no máximo, com azul em zero. Só o pixel escolhido mudou."
         ],
@@ -147,7 +147,7 @@
         ]
       ],
       "exemplos": [
-        "Exemplo: a linha 1 0 0 pinta só o primeiro quadrado. A linha 0 0 1 pinta só o último. Faça uma linha por vez.",
+        "Exemplo: a palavra DADO começa com D, que é 68. Depois vem A, que é 65. Eu troco uma letra de cada vez, sem mudar a ordem.",
         "Exemplo: o rosa forte usa vermelho 255, verde 0 e azul 255. São duas luzes no máximo e uma apagada.",
         "Exemplo: no branco, as três luzes estão em 255. Baixe só o azul para 128 e a cor vira amarelo-claro. Muda um número, muda a cor."
       ]
@@ -191,13 +191,13 @@
           "Uma imagem para recortar",
           "O mural vai recortar uma imagem e exibi-la em público. Escolha uma obra permitida e aplique o recorte.",
           "Leia a permissão de cada artista. Procure quem permite recortar e mostrar na feira.",
-          "A flor de Bia permite recorte e exibição com crédito."
+          "A flor da Debinha permite recorte e exibição com crédito."
         ],
         [
           "Trilha sonora",
           "O mural também vai tocar um som em público. Escolha uma faixa autorizada e teste o som.",
           "Uso em casa é diferente de apresentação pública. Confira a condição do autor.",
-          "A batida de Caio pode tocar na feira com crédito."
+          "A batida do Dedé pode tocar na feira com crédito."
         ],
         [
           "Assine o mural",
@@ -209,7 +209,7 @@
       "exemplos": [
         "Exemplo: quero colorir e vender um desenho. A etiqueta diz “pode colorir, não pode vender”. Ele não serve, porque falta uma das permissões.",
         "Exemplo: uma música tem a etiqueta “só na escola”. Na praça ela não pode tocar, porque a praça é outro lugar.",
-        "Exemplo: na ficha “Barco · Rui”, Barco é a obra e Rui é quem fez. O crédito do barco leva o nome Rui."
+        "Exemplo: na ficha “Barco · Júlio”, Barco é a obra e Júlio é quem fez. O crédito do barco leva o nome Júlio."
       ]
     },
     {
@@ -268,7 +268,7 @@
       ],
       "exemplos": [
         "Exemplo: numa lanchonete, a pessoa pede, o garçom organiza os pedidos e a cozinha prepara. O pedido passa por cada um, na ordem.",
-        "Exemplo: Ana pediu às 8 horas e Beto pediu às 9. Ana fica na frente da fila, mesmo que o pedido do Beto seja menor.",
+        "Exemplo: Debinha pediu às 8 horas e Dedé pediu às 9. Debinha fica na frente da fila, mesmo que o pedido do Dedé seja menor.",
         "Exemplo: a fila do suco parou porque acabou o copo. Reponha os copos e continue o pedido que já estava lá. Pedir de novo daria dois sucos."
       ]
     },
@@ -298,7 +298,7 @@
       ],
       "exemplos": [
         "Exemplo: o aplicativo Mapa pede a localização. Toque em Mapa e depois em Localização. Cada aplicativo pede o que ele usa.",
-        "Exemplo: Rui usa o lápis azul e Lia também quer. Lia espera, Rui devolve e só então Lia usa.",
+        "Exemplo: Dedé usa o lápis azul e Debinha também quer. Debinha espera, Dedé devolve e só então Debinha usa.",
         "Exemplo: numa agenda, escrever o recado é trabalho do aplicativo. Decidir qual programa pode usar a bateria é trabalho do sistema."
       ]
     }
@@ -339,7 +339,7 @@
       "Decodifica a versão recebida. No desafio opcional, cria um desenho e o reconstrói pelo código."
     ],
     [
-      "Decodifica uma imagem binária.",
+      "Transforma uma palavra em números com a tabela de letras.",
       "Seleciona um pixel por coordenadas e mistura luzes.",
       "Produz uma cor pelo código RGB."
     ],
@@ -446,6 +446,18 @@
     "edited": "A estrela foi salva no computador. O servidor ainda está sem conexão.",
     "next": "Agora selecione o destino.",
     "send": "A cópia chegou ao outro lado.",
-    "try": "Ajuste o plano e teste novamente."
+    "try": "Ajuste o plano e teste novamente.",
+    "faltaLetra": "Falta colocar um número embaixo de cada letra.",
+    "letra": {
+      "BA": "Olhe o lugar marcado. O número 66 é da letra B, e ali a palavra tem A.",
+      "CA": "Olhe o lugar marcado. O número 67 é da letra C, e ali a palavra tem A.",
+      "DA": "Olhe o lugar marcado. O número 68 é da letra D, e ali a palavra tem A.",
+      "AB": "Olhe o lugar marcado. O número 65 é da letra A, e ali a palavra tem B.",
+      "CB": "Olhe o lugar marcado. O número 67 é da letra C, e ali a palavra tem B.",
+      "DB": "Olhe o lugar marcado. O número 68 é da letra D, e ali a palavra tem B.",
+      "AC": "Olhe o lugar marcado. O número 65 é da letra A, e ali a palavra tem C.",
+      "BC": "Olhe o lugar marcado. O número 66 é da letra B, e ali a palavra tem C.",
+      "DC": "Olhe o lugar marcado. O número 68 é da letra D, e ali a palavra tem C."
+    }
   }
 }

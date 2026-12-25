@@ -76,7 +76,7 @@ function restore() {
     [1],
     [1, 2],
     [1, 1],
-    [1, 1],
+    [2, 1],
     [1, 1],
     [1, 1],
     [1, 1],
@@ -332,7 +332,7 @@ function map() {
     total() +
     ' / 30</b>' +
     diaryBtn() +
-    tool('adult', 'Para o adulto', 'users', 'adult') +
+    tool('adult', 'Sobre esta biblioteca', 'users', 'adult') +
     listen() +
     '</div></header><section class="lanes">' +
     tracks
@@ -446,7 +446,7 @@ function render() {
     ) +
     '<div class="tools">' +
     diaryBtn() +
-    tool('adult', 'Para o adulto', 'users', 'adult', busy) +
+    tool('adult', 'Sobre esta biblioteca', 'users', 'adult', busy) +
     listen() +
     '</div></header><div class="say">' +
     zap(win ? 'celebrating' : tone ? 'thinking' : 'speaking') +
@@ -632,8 +632,12 @@ function coverage() {
   modal.className = 'matrix'
   modal.setAttribute('aria-label', 'Conferência da BNCC')
   modal.innerHTML =
-    btn('adult', 'Voltar para o adulto', icon('arrow-left') + 'Para o adulto', 'backAdult') +
-    '<p>Abrindo a conferência…</p>'
+    btn(
+      'adult',
+      'Voltar para Sobre esta biblioteca',
+      icon('arrow-left') + 'Sobre esta biblioteca',
+      'backAdult',
+    ) + '<p>Abrindo a conferência…</p>'
   modal.scrollTop = 0
   port.postMessage({ type: 'bncc' })
 }
@@ -1259,7 +1263,7 @@ function falta() {
     return 'Falta comparar as duas regras. Abra a que você ainda não viu.'
   if (m === 3 && s.walk[0] < 6) return 'Falta avançar a busca direta até achar o 34.'
   if (m === 3 && s.walk[1] < 2) return 'Falta avançar a busca por metades até achar o 34.'
-  if (m === 11 && !s.view) return 'Falta abrir a vistoria de hoje.'
+  if (m === 11 && !s.view) return 'Falta abrir o aviso de hoje.'
   if (m === 12 && !s.tried)
     return s.picks[0] < 0
       ? 'Falta escolher a fonte para importar.'
@@ -1273,7 +1277,7 @@ function falta() {
     return s.tried & 1
       ? 'Falta fazer uma reserva pelo botão da prévia.'
       : 'Falta fazer uma reserva com o teclado simulado.'
-  if (m === 19 && !s.view) return 'Falta ler a revisão de Lua.'
+  if (m === 19 && !s.view) return 'Falta ler a revisão da Debinha.'
   if (m === 28 && !s.view) return 'Falta abrir as opções da mensagem.'
   return fala.grupo(root.querySelector('.arena'), (n) => s.picks[n] >= 0)
 }
@@ -1284,7 +1288,7 @@ function clue() {
   if ([2, 21, 25].includes(m) && s.seen !== 3)
     return m === 21 ? 'Leia as fontes' : 'Compare as duas'
   if (m === 3 && (s.walk[0] < 6 || s.walk[1] < 2)) return 'Avance as buscas'
-  if (m === 11 && !s.view) return 'Abra a vistoria'
+  if (m === 11 && !s.view) return 'Abra o aviso'
   if (m === 12 && !s.tried) return s.picks[0] === 1 ? 'Troque a fonte' : 'Importe a tabela'
   if (m === 15 && !s.cycled) return 'Avance o foco até voltar a Ajuda'
   if (m === 15 && s.tried !== 3) return 'Agora toque em Ativar'
@@ -1448,8 +1452,8 @@ const readings = [
     [145, 236],
   ],
   counts = readings.map(([north, south]) => north + south),
-  names = ['Bia', 'Bia', 'Bia', 'Bia', 'Tom', 'Mel'],
-  rotation = ['Bia', 'Tom', 'Mel', 'Bia', 'Bia', 'Bia']
+  names = ['Debinha', 'Debinha', 'Debinha', 'Debinha', 'Dedé', 'Helena'],
+  rotation = ['Debinha', 'Dedé', 'Helena', 'Debinha', 'Debinha', 'Debinha']
 function bikes(n = 1) {
   return (
     '<div class="cycle"><svg viewBox="0 0 340 98" aria-hidden="true"><path fill="#dbe4ff" d="M0 86V40H25V20H56V67H90V49H140V70H180V26H208V55H230V12H260V47H290V30H325V66H340V86Z"/><path stroke="#9caedb" stroke-width="3" d="M0 87H340"/>' +
@@ -1669,20 +1673,25 @@ function scene() {
       )
     case 11:
       return block(
-        h('map-pinned', 'Rua da Estação') +
-          card('sparkles', 'IA sugere urbana', 'Piso de asfalto · 9 de 10 exemplos urbanos') +
+        h('sparkles', 'Nos exemplos: “A ponte está…”') +
+          ribbon('aberta', 6, 9, 1) +
+          ribbon('fechada', 3, 9, 0) +
           tool(
             'tab:1',
-            v ? 'Rua interditada por obra' : 'Abrir vistoria de hoje',
+            v ? 'Hoje a ponte está fechada para obra' : 'Abrir o aviso de hoje',
             'triangle-alert',
             'wide',
             !!v,
           ),
-        o(0, 'Decisão sobre o trajeto', ['Rever a rota', 'Seguir a IA']) +
+        o(0, 'A IA escreve', ['fechada', 'aberta', 'nada, ela não sabe']) +
           o(
             1,
-            'Qual o limite?',
-            ['Dez exemplos garantem acesso', 'O treino não inclui obras'],
+            'Antes de publicar',
+            [
+              'Perguntar à IA se ela tem certeza',
+              'Conferir no aviso e corrigir a frase',
+              'Nada, a frase está bem escrita',
+            ],
             'vertical',
           ),
       )
@@ -2101,24 +2110,24 @@ function social(m, a, b, v) {
             : who
               ? 'Sem convite · consegue ler o mapa.'
               : [
-                  'Lua altera o arquivo original.',
-                  'Lua sugere sem alterar o original.',
-                  'Lua lê, mas não pode sugerir.',
+                  'Debinha altera o arquivo original.',
+                  'Debinha sugere sem alterar o original.',
+                  'Debinha lê, mas não pode sugerir.',
                 ][b]
       return block(
         h('network', 'Teste de acesso', 'Sala simulada') +
           strip([
             ['user-round', 'Você'],
             [a === 1 ? 'lock-keyhole' : 'users', 'Sala'],
-            ['messages-square', who ? 'Visitante' : 'Lua'],
+            ['messages-square', who ? 'Visitante' : 'Debinha'],
           ]) +
           group(
             'Testar como',
-            choice('audience:0', 'Lua', !who) + choice('audience:1', 'Visitante', !!who),
+            choice('audience:0', 'Debinha', !who) + choice('audience:1', 'Visitante', !!who),
           ) +
           note(effect),
         o(0, 'Acesso à sala', ['Link aberto', 'Convite']) +
-          o(1, 'Papel de Lua', ['Editar', 'Comentar', 'Ler']),
+          o(1, 'Papel da Debinha', ['Editar', 'Comentar', 'Ler']),
       )
     }
     case 19:
@@ -2126,21 +2135,24 @@ function social(m, a, b, v) {
         h('image', 'Mapa · versão 1') +
           tool(
             'tab:1',
-            v ? 'Sugestão recebida' : 'Abrir revisão de Lua',
+            v ? 'Sugestão recebida' : 'Abrir revisão da Debinha',
             'messages-square',
             'wide',
             !!v,
           ) +
           (v
-            ? post('Lua · revisão simulada', 'A foto é da Isa. Posso incluir a lista de telefones?')
+            ? post(
+                'Debinha · revisão simulada',
+                'A foto é da Helena. Posso incluir a lista de telefones?',
+              )
             : note('Há uma sugestão para revisar.')) +
           note(
             'Prévia · ' +
-              (a === 0 ? 'Foto de Isa' : a === 1 ? 'Foto sem crédito' : 'crédito a definir') +
+              (a === 0 ? 'Foto da Helena' : a === 1 ? 'Foto sem crédito' : 'crédito a definir') +
               ' · ' +
               (b === 1 ? 'sem contatos' : b === 0 ? 'com telefones' : 'contatos a definir'),
           ),
-        o(0, 'Foto com atribuição', ['Creditar Isa', 'Sem crédito']) +
+        o(0, 'Foto com atribuição', ['Creditar Helena', 'Sem crédito']) +
           o(1, 'Lista de telefones', ['Anexar', 'Omitir']),
       )
     case 20:
@@ -2149,12 +2161,13 @@ function social(m, a, b, v) {
           table(
             ['Perfil', 'Permissão atual'],
             [
-              ['Equipe', a === 1 ? 'Bloqueada' : 'Edição'],
-              ['Lua', a === 0 ? 'Revogada' : 'Comentário'],
+              ['Equipe', 'Edição'],
+              ['Debinha', ['Sem acesso', 'Edição'][a] || 'Comentário'],
             ],
           ) +
-          note('Histórico · ' + (b === 0 ? 'excluído' : 'versão 1 e revisão de Lua')),
-        o(0, 'Revogar o acesso de', ['Lua', 'Equipe']) + o(1, 'Histórico', ['Apagar', 'Preservar']),
+          note('Histórico · ' + (b === 0 ? 'excluído' : 'versão 1 e revisão da Debinha')),
+        o(0, 'Acesso da Debinha', ['Retirar', 'Trocar por edição', 'Deixar assim']) +
+          o(1, 'Comentários dela', ['Apagar', 'Preservar']),
       )
     case 21:
       return block(
@@ -2253,7 +2266,7 @@ function social(m, a, b, v) {
       return block(
         h('message-square-text', 'Fórum de trajetos') +
           post(
-            'Iara · perfil simulado',
+            'Júlio · perfil simulado',
             'Nesse horário tenho um compromisso da minha tradição familiar. Posso participar de outro jeito?',
           ) +
           post(
@@ -2263,12 +2276,12 @@ function social(m, a, b, v) {
               b === 0
                 ? 'Pode enviar sua ideia antes?'
                 : b === 1
-                  ? 'Só aceitamos quem estiver ao vivo.'
+                  ? 'Depois mandamos a gravação.'
                   : '',
             ].join(' '),
           ),
         o(0, 'Como começar?', ['Pedir detalhes', 'Agradecer']) +
-          o(1, 'Como continuar?', ['Aceitar ideia antes', 'Exigir presença'], 'vertical'),
+          o(1, 'Como continuar?', ['Aceitar ideia antes', 'Mandar a gravação depois'], 'vertical'),
       )
     case 28:
       return block(
@@ -2295,7 +2308,7 @@ function social(m, a, b, v) {
               a === 0
                 ? 'Relato · mensagem 42'
                 : a === 1
-                  ? 'Relato · lista de contatos'
+                  ? 'Relato · conversa inteira'
                   : 'Escolha a evidência',
             ],
             [
@@ -2310,8 +2323,13 @@ function social(m, a, b, v) {
                 ? 'Revise a prévia. Nada foi enviado.'
                 : 'A equipe localiza a mensagem pelo número.',
           ),
-        o(0, 'Evidência mínima', ['Referência 42', 'Lista de contatos']) +
-          o(1, 'Apoio à pessoa', ['Marcar no grupo', 'Oferecer ajuda privada'], 'vertical'),
+        o(0, 'Evidência mínima', ['Número da mensagem', 'Foto da conversa inteira']) +
+          o(
+            1,
+            'Apoio à pessoa',
+            ['Defender em público', 'Oferecer ajuda em particular'],
+            'vertical',
+          ),
       )
   }
 }
@@ -2405,8 +2423,8 @@ function trace() {
       ],
     ]
   return [
-    ['Chegada', 'Bia, Bia, Bia e Bia. Uma voz.'],
-    ['Rodízio', 'Bia, Tom, Mel e Bia. Três vozes.'],
+    ['Chegada', 'Debinha, Debinha, Debinha e Debinha. Uma voz.'],
+    ['Rodízio', 'Debinha, Dedé, Helena e Debinha. Três vozes.'],
   ]
 }
 function feedback() {
@@ -2428,8 +2446,7 @@ function feedback() {
       if (a === 2) return why[7][1]
       break
     case 11:
-      if (a === 0) return why[11][1]
-      break
+      return why[11][a === 1 ? 1 : 0]
     case 12:
       if (a === 1) return why[12][1]
       break

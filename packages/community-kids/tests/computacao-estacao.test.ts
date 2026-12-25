@@ -97,20 +97,30 @@ function verify(i: number, j: number, state: object, variant = 0) {
 }
 test('o Core valida o que a cena envia, inclusive as seis danças e as duas festas', () => {
   const plays = [
-    [{ pair: ['star', 'moon'] }, { count: 3 }, { count: 4 }],
-    [{ pair: ['clap', 'jump'] }, { pair: ['clap', 'jump'] }, { pair: ['jump', 'wave'], count: 3 }],
-    [{ truth: ['yes'] }, { truth: ['yes'], neg: true }, { truth: ['no', 'yes'] }],
+    [
+      { pair: ['star', 'moon'] },
+      { pair: ['star', 'moon', 'moon'], count: 3 },
+      { count: 3, fim: 'fim-star' },
+    ],
+    [
+      { pair: ['clap', 'jump'] },
+      { pair: ['clap', 'jump'] },
+      { pair: ['jump', 'wave', 'clap'], count: 2 },
+    ],
+    [{ truth: ['yes'] }, { truth: ['yes'], neg: true }, { truth: ['yes', 'no'] }],
     [{ input: 'key' }, { input: 'mic', output: true }, { power: true }],
     [{ choice: 'ride' }, { choice: 'ride', theme: 'sky' }, { choice: 'ride' }],
-    [{ choice: 'exit' }, { choice: 'adult' }, { help: true, choice: 'exit' }],
+    [{ choice: 'exit' }, { choice: 'adult' }, { cuidar: ['cup', 'edge', 'cable'] }],
   ]
   for (const [i, rounds] of plays.entries())
     for (const [j, state] of rounds.entries()) expect(verify(i, j, state)).toBe('passed')
   for (const a of ['clap', 'jump', 'wave'])
-    for (const b of ['clap', 'jump', 'wave']) {
-      if (a === b) expect(() => verify(1, 2, { pair: [a, b], count: 3 })).toThrow()
-      else expect(verify(1, 2, { pair: [a, b], count: 3 })).toBe('passed')
-    }
+    for (const b of ['clap', 'jump', 'wave'])
+      for (const c of ['clap', 'jump', 'wave']) {
+        const pair = [a, b, c]
+        if (new Set(pair).size < 3) expect(() => verify(1, 2, { pair, count: 2 })).toThrow()
+        else expect(verify(1, 2, { pair, count: 2 })).toBe('passed')
+      }
   for (const [n, choice] of ['ride', 'dance'].entries()) {
     for (const theme of ['sky', 'garden', 'space'])
       expect(verify(4, 1, { theme, choice }, n)).toBe('passed')
@@ -120,15 +130,16 @@ test('o Core valida o que a cena envia, inclusive as seis danças e as duas fest
     }
   }
   expect(verify(0, 0, { pair: ['moon', 'star'] })).toBe('not_yet')
-  expect(verify(0, 1, { count: 4 })).toBe('not_yet')
-  expect(verify(0, 2, { count: 3 })).toBe('not_yet')
+  expect(verify(0, 1, { pair: ['star', 'moon', 'moon'], count: 4 })).toBe('not_yet')
+  expect(verify(0, 2, { count: 4, fim: 'fim-star' })).toBe('not_yet')
   expect(verify(2, 1, { neg: false, truth: ['yes'] })).toBe('not_yet')
-  expect(verify(2, 2, { truth: ['yes', 'no'] })).toBe('not_yet')
+  expect(verify(2, 2, { truth: ['no', 'yes'] })).toBe('not_yet')
   expect(verify(3, 1, { input: 'mic', output: false })).toBe('not_yet')
   expect(verify(3, 2, { power: false })).toBe('not_yet')
   expect(verify(5, 0, { choice: 'hide' })).toBe('not_yet')
   expect(verify(5, 1, { choice: 'prize' })).toBe('not_yet')
-  expect(() => verify(5, 2, { choice: 'exit', help: false })).toThrow()
+  expect(verify(5, 1, { choice: 'half' })).toBe('not_yet')
+  expect(verify(5, 2, { cuidar: ['cup'] })).toBe('not_yet')
 })
 test('festa e decoração voltam da tentativa ativa sem depender do navegador', async () => {
   const item = items[4]!,

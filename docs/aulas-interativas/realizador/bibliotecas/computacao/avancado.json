@@ -17,11 +17,11 @@
       "contentVersion": 1,
       "content": {
         "title": "Uma regra que cria regras",
-        "description": "Gere rotinas de desconto para várias lojas a partir de um único modelo de programa.",
+        "description": "Fazer um programa que cria outros programas.",
         "objectives": [
           {
             "key": "jogar",
-            "observableResult": "Gere rotinas de desconto para várias lojas a partir de um único modelo de programa.",
+            "observableResult": "Fazer um programa que cria outros programas.",
             "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
           }
         ],
@@ -36,7 +36,7 @@
           },
           {
             "key": "rodada-2",
-            "statement": "O modelo gera a função que calcula 200 × (1 − taxa ÷ 100). Encontre a taxa inteira que devolve R$ 174.",
+            "statement": "O molde criou um programa que tira uma porcentagem de uma compra de R$ 200. Com qual taxa inteira o preço final é R$ 174?",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -44,7 +44,7 @@
           },
           {
             "key": "rodada-3",
-            "statement": "Justificar uma decisão no novo cenário. Qual saída distingue um gerador de programas de uma calculadora de preços?",
+            "statement": "Justificar uma decisão no novo cenário. O que mostra que o molde cria programas, e não só calcula um preço?",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -66,17 +66,17 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "Gere rotinas de desconto para várias lojas a partir de um único modelo de programa.",
+        "startingInstructions": "Cada loja dá um desconto diferente. Em vez de escrever um programa para cada uma, a equipe faz um molde que cria os programas. Coloque os passos em ordem.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "A função gerada aceita novas entradas. É possível testá-la em outras vendas sem executar de novo o gerador.",
+          "O programa criado calcula quantas vendas quiser, sem usar o molde outra vez.",
           "Que mudança faria você rever sua decisão?"
         ],
         "professionalGuidance": [
-          "Gere rotinas de desconto para várias lojas a partir de um único modelo de programa.",
-          "A função gerada aceita novas entradas. É possível testá-la em outras vendas sem executar de novo o gerador.",
+          "Fazer um programa que cria outros programas.",
+          "O programa criado calcula quantas vendas quiser, sem usar o molde outra vez.",
           "Que mudança faria você rever sua decisão?"
         ],
         "variants": [
@@ -107,31 +107,31 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Gere rotinas de desconto para várias lojas a partir de um único modelo de programa. Organize as ações em ordem de execução.",
+                    "prompt": "Cada loja dá um desconto diferente. Em vez de escrever um programa para cada uma, a equipe faz um molde que cria os programas. Coloque os passos em ordem.",
                     "hints": [
-                      "O gerador recebe parâmetros e devolve programas. A venda só entra depois."
+                      "O molde recebe a taxa e devolve um programa. A venda só entra depois."
                     ],
                     "kind": "ordering",
                     "config": {
                       "steps": [
                         {
                           "id": "s0",
-                          "label": "Executar as funções geradas em uma venda de teste"
+                          "label": "Testar os programas criados em uma venda"
                         },
                         {
                           "id": "s1",
-                          "label": "Definir a função com uma taxa substituível"
+                          "label": "Fazer o molde com a taxa em branco"
                         },
                         {
                           "id": "s2",
-                          "label": "Gerar uma função por taxa selecionada"
+                          "label": "Criar um programa para cada taxa"
                         }
                       ]
                     },
                     "solution": {
                       "mode": "exact",
                       "order": ["s1", "s2", "s0"],
-                      "explanation": "Definir a função com uma taxa substituível → Gerar uma função por taxa selecionada → Executar as funções geradas em uma venda de teste"
+                      "explanation": "Fazer o molde com a taxa em branco → Criar um programa para cada taxa → Testar os programas criados em uma venda"
                     }
                   }
                 },
@@ -146,7 +146,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O modelo gera a função que calcula 200 × (1 − taxa ÷ 100). Encontre a taxa inteira que devolve R$ 174.",
+                    "prompt": "O molde criou um programa que tira uma porcentagem de uma compra de R$ 200. Com qual taxa inteira o preço final é R$ 174?",
                     "hints": [
                       "Cada 1% de desconto tira 2 reais dos R$ 200. Quantos reais faltam tirar para chegar a R$ 174?"
                     ],
@@ -174,7 +174,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual saída distingue um gerador de programas de uma calculadora de preços?",
+                    "prompt": "O que mostra que o molde cria programas, e não só calcula um preço?",
                     "hints": [
                       "O que você recebe no fim: um número pronto ou algo que ainda calcula outras vendas?"
                     ],
@@ -191,7 +191,7 @@
                         },
                         {
                           "id": "c2",
-                          "label": "Uma função reutilizável com a taxa escolhida"
+                          "label": "Um programa com a taxa escolhida, pronto para outras vendas"
                         }
                       ]
                     },
@@ -201,7 +201,7 @@
                         "c0": "A média é um número pronto. Ela não calcula a próxima venda.",
                         "c1": "Esse total vale só para uma venda. Uma calculadora de preços também chega a ele."
                       },
-                      "explanation": "A função gerada aceita novas entradas. É possível testá-la em outras vendas sem executar de novo o gerador."
+                      "explanation": "O programa criado calcula quantas vendas quiser, sem usar o molde outra vez."
                     }
                   }
                 },
@@ -229,8 +229,8 @@
                 "to": "advanced"
               },
               "status": "reviewed",
-              "rationale": "A função gerada aceita novas entradas. É possível testá-la em outras vendas sem executar de novo o gerador.",
-              "objective": "Gere rotinas de desconto para várias lojas a partir de um único modelo de programa.",
+              "rationale": "O programa criado calcula quantas vendas quiser, sem usar o molde outra vez.",
+              "objective": "Fazer um programa que cria outros programas.",
               "prerequisites": [
                 "Interpretar tabelas, comparar quantidades e acompanhar uma sequência de ações."
               ],
@@ -248,11 +248,11 @@
       "contentVersion": 1,
       "content": {
         "title": "Quando interromper?",
-        "description": "Um classificador repete uma busca até encontrar um documento. Delimite o teste sem prometer uma conclusão impossível.",
+        "description": "Decidir quando um programa deve parar.",
         "objectives": [
           {
             "key": "jogar",
-            "observableResult": "Um classificador repete uma busca até encontrar um documento. Delimite o teste sem prometer uma conclusão impossível.",
+            "observableResult": "Decidir quando um programa deve parar.",
             "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
           }
         ],
@@ -267,7 +267,7 @@
           },
           {
             "key": "rodada-2",
-            "statement": "O teste tem 46 ms. Preparar a busca leva 6 ms e cada passo mais 3 ms. Ache o maior número de passos dentro do orçamento.",
+            "statement": "O programa compara cada ficha com todas as outras. Com 4 fichas, são 4 × 3 = 12 comparações. O limite é 60. Qual é o maior número de fichas que cabe?",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -275,7 +275,7 @@
           },
           {
             "key": "rodada-3",
-            "statement": "Justificar uma decisão no novo cenário. A busca não terminou no limite. O que é possível concluir?",
+            "statement": "Justificar uma decisão no novo cenário. O programa chegou ao limite sem achar ficha repetida. O que dá para afirmar?",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -297,17 +297,17 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "Um classificador repete uma busca até encontrar um documento. Delimite o teste sem prometer uma conclusão impossível.",
+        "startingInstructions": "Um programa procura fichas repetidas em um arquivo enorme e pode demorar demais. Coloque em ordem os passos de um teste com limite.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Um teste finito pode ser inconclusivo. Nenhum algoritmo geral decide a parada de todos os programas para todas as entradas.",
+          "O teste viu só uma parte. E nenhum programa consegue dizer, sobre todos os outros, se eles vão terminar.",
           "Que mudança faria você rever sua decisão?"
         ],
         "professionalGuidance": [
-          "Um classificador repete uma busca até encontrar um documento. Delimite o teste sem prometer uma conclusão impossível.",
-          "Um teste finito pode ser inconclusivo. Nenhum algoritmo geral decide a parada de todos os programas para todas as entradas.",
+          "Decidir quando um programa deve parar.",
+          "O teste viu só uma parte. E nenhum programa consegue dizer, sobre todos os outros, se eles vão terminar.",
           "Que mudança faria você rever sua decisão?"
         ],
         "variants": [
@@ -338,29 +338,31 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um classificador repete uma busca até encontrar um documento. Delimite o teste sem prometer uma conclusão impossível. Organize as ações em ordem de execução.",
-                    "hints": ["Atingir o limite do teste não revela o futuro da execução."],
+                    "prompt": "Um programa procura fichas repetidas em um arquivo enorme e pode demorar demais. Coloque em ordem os passos de um teste com limite.",
+                    "hints": [
+                      "Chegar ao limite não diz o que aconteceria depois. E o limite se escolhe antes de rodar."
+                    ],
                     "kind": "ordering",
                     "config": {
                       "steps": [
                         {
                           "id": "s0",
-                          "label": "Executar até encontrar ou atingir o limite"
+                          "label": "Rodar até terminar ou chegar ao limite"
                         },
                         {
                           "id": "s1",
-                          "label": "Separar os inconclusivos para revisão humana"
+                          "label": "Separar o que ficou sem resposta para uma pessoa ver"
                         },
                         {
                           "id": "s2",
-                          "label": "Definir o limite de operações"
+                          "label": "Escolher o limite de comparações"
                         }
                       ]
                     },
                     "solution": {
                       "mode": "exact",
                       "order": ["s2", "s0", "s1"],
-                      "explanation": "Definir o limite de operações → Executar até encontrar ou atingir o limite → Separar os inconclusivos para revisão humana"
+                      "explanation": "Escolher o limite de comparações → Rodar até terminar ou chegar ao limite → Separar o que ficou sem resposta para uma pessoa ver"
                     }
                   }
                 },
@@ -375,20 +377,20 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O teste tem 46 ms. Preparar a busca leva 6 ms e cada passo mais 3 ms. Ache o maior número de passos dentro do orçamento.",
+                    "prompt": "O programa compara cada ficha com todas as outras. Com 4 fichas, são 4 × 3 = 12 comparações. O limite é 60. Qual é o maior número de fichas que cabe?",
                     "hints": [
-                      "Tire dos 46 ms os 6 da preparação. Depois veja quantos passos de 3 ms cabem no que sobrou."
+                      "Com 5 fichas, são 5 × 4. Vá aumentando e pare antes de passar de 60."
                     ],
                     "kind": "numeric",
                     "config": {
-                      "answerLabel": "Passos executados",
+                      "answerLabel": "Fichas",
                       "acceptedForms": ["integer"]
                     },
                     "solution": {
-                      "value": 13,
+                      "value": 8,
                       "tolerance": 0,
                       "misreads": [],
-                      "explanation": "Passos executados = 13. 6 + 13 × 3 = 45 ms. Com mais um passo, seriam 48 ms."
+                      "explanation": "Fichas = 8. 8 × 7 = 56 comparações. Com 9 fichas, seriam 72. De 4 para 8 fichas, o trabalho foi de 12 para 56."
                     }
                   }
                 },
@@ -403,14 +405,14 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A busca não terminou no limite. O que é possível concluir?",
+                    "prompt": "O programa chegou ao limite sem achar ficha repetida. O que dá para afirmar?",
                     "hints": ["Separe o que o teste viu do que ele não chegou a ver."],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "c0",
-                          "label": "Nesta entrada ainda não houve resposta no prazo"
+                          "label": "Até o limite, nenhuma repetida apareceu"
                         },
                         {
                           "id": "c1",
@@ -418,17 +420,17 @@
                         },
                         {
                           "id": "c2",
-                          "label": "O documento certamente não existe"
+                          "label": "Não existe ficha repetida no arquivo"
                         }
                       ]
                     },
                     "solution": {
                       "answerId": "c0",
                       "feedbackByChoiceId": {
-                        "c1": "O teste acompanhou uma busca só. Ele não mostra o que acontece com todos os programas.",
-                        "c2": "A busca parou por causa do limite. O documento pode estar na parte que ela não olhou."
+                        "c1": "O teste acompanhou um programa só. Ele não mostra o que acontece com todos.",
+                        "c2": "O teste parou por causa do limite. A repetida pode estar na parte que ele não comparou."
                       },
-                      "explanation": "Um teste finito pode ser inconclusivo. Nenhum algoritmo geral decide a parada de todos os programas para todas as entradas."
+                      "explanation": "O teste viu só uma parte. E nenhum programa consegue dizer, sobre todos os outros, se eles vão terminar."
                     }
                   }
                 },
@@ -456,8 +458,8 @@
                 "to": "advanced"
               },
               "status": "reviewed",
-              "rationale": "Um teste finito pode ser inconclusivo. Nenhum algoritmo geral decide a parada de todos os programas para todas as entradas.",
-              "objective": "Um classificador repete uma busca até encontrar um documento. Delimite o teste sem prometer uma conclusão impossível.",
+              "rationale": "O teste viu só uma parte. E nenhum programa consegue dizer, sobre todos os outros, se eles vão terminar.",
+              "objective": "Decidir quando um programa deve parar.",
               "prerequisites": [
                 "Interpretar tabelas, comparar quantidades e acompanhar uma sequência de ações."
               ],
@@ -475,11 +477,11 @@
       "contentVersion": 1,
       "content": {
         "title": "O carrinho da oficina",
-        "description": "Programe um carrinho para entregar peças sem atingir a barreira. O sensor lê a distância antes da frenagem.",
+        "description": "Usar a leitura de um sensor para frear na hora certa.",
         "objectives": [
           {
             "key": "jogar",
-            "observableResult": "Programe um carrinho para entregar peças sem atingir a barreira. O sensor lê a distância antes da frenagem.",
+            "observableResult": "Usar a leitura de um sensor para frear na hora certa.",
             "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
           }
         ],
@@ -494,7 +496,7 @@
           },
           {
             "key": "rodada-2",
-            "statement": "A frenagem consome 3 m. O carrinho deve parar a pelo menos 2 m da parede. Ache a menor distância segura para acionar o freio.",
+            "statement": "Depois de frear, o carrinho ainda anda 3 m. Ele precisa parar a pelo menos 2 m da parede. Qual é a menor distância segura para frear?",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -502,7 +504,7 @@
           },
           {
             "key": "rodada-3",
-            "statement": "Justificar uma decisão no novo cenário. Com carga, a frenagem passa a 5 m. Como manter os mesmos 2 m livres?",
+            "statement": "Justificar uma decisão no novo cenário. Com carga, o carrinho anda 5 m depois de frear. Como manter os mesmos 2 m livres?",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -524,17 +526,17 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "Programe um carrinho para entregar peças sem atingir a barreira. O sensor lê a distância antes da frenagem.",
+        "startingInstructions": "Um carrinho entrega peças. O sensor mede a distância até a parede, e o programa decide quando frear. Coloque os passos em ordem.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "O limiar precisa acompanhar a carga. Teste uma leitura abaixo e outra acima da nova margem.",
+          "5 + 2 = 7. O peso muda a distância. Teste uma leitura antes dos 7 m e outra depois.",
           "Que mudança faria você rever sua decisão?"
         ],
         "professionalGuidance": [
-          "Programe um carrinho para entregar peças sem atingir a barreira. O sensor lê a distância antes da frenagem.",
-          "O limiar precisa acompanhar a carga. Teste uma leitura abaixo e outra acima da nova margem.",
+          "Usar a leitura de um sensor para frear na hora certa.",
+          "5 + 2 = 7. O peso muda a distância. Teste uma leitura antes dos 7 m e outra depois.",
           "Que mudança faria você rever sua decisão?"
         ],
         "variants": [
@@ -565,31 +567,31 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Programe um carrinho para entregar peças sem atingir a barreira. O sensor lê a distância antes da frenagem. Organize as ações em ordem de execução.",
+                    "prompt": "Um carrinho entrega peças. O sensor mede a distância até a parede, e o programa decide quando frear. Coloque os passos em ordem.",
                     "hints": [
-                      "O comando do motor depende da comparação feita com a leitura atual."
+                      "O motor obedece à comparação, e a comparação precisa de uma leitura."
                     ],
                     "kind": "ordering",
                     "config": {
                       "steps": [
                         {
                           "id": "s0",
-                          "label": "Enviar ao motor a ordem de parar ou seguir"
+                          "label": "Mandar o motor parar ou seguir"
                         },
                         {
                           "id": "s1",
-                          "label": "Comparar com a margem de frenagem"
+                          "label": "Comparar com a distância combinada"
                         },
                         {
                           "id": "s2",
-                          "label": "Ler a distância do sensor"
+                          "label": "Ler a distância no sensor"
                         }
                       ]
                     },
                     "solution": {
                       "mode": "exact",
                       "order": ["s2", "s1", "s0"],
-                      "explanation": "Ler a distância do sensor → Comparar com a margem de frenagem → Enviar ao motor a ordem de parar ou seguir"
+                      "explanation": "Ler a distância no sensor → Comparar com a distância combinada → Mandar o motor parar ou seguir"
                     }
                   }
                 },
@@ -604,20 +606,20 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A frenagem consome 3 m. O carrinho deve parar a pelo menos 2 m da parede. Ache a menor distância segura para acionar o freio.",
+                    "prompt": "Depois de frear, o carrinho ainda anda 3 m. Ele precisa parar a pelo menos 2 m da parede. Qual é a menor distância segura para frear?",
                     "hints": [
                       "O carrinho ainda anda 3 m depois de frear. Junte a distância que precisa sobrar."
                     ],
                     "kind": "numeric",
                     "config": {
-                      "answerLabel": "Distância de acionamento em m",
+                      "answerLabel": "Distância para frear, em m",
                       "acceptedForms": ["integer"]
                     },
                     "solution": {
                       "value": 5,
                       "tolerance": 0,
                       "misreads": [],
-                      "explanation": "Distância de acionamento em m = 5. 3 + 2 = 5. Freando a 5 m, o carrinho para a 2 m da parede."
+                      "explanation": "Distância para frear, em m = 5. 3 + 2 = 5. Freando a 5 m, o carrinho para a 2 m da parede."
                     }
                   }
                 },
@@ -632,7 +634,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Com carga, a frenagem passa a 5 m. Como manter os mesmos 2 m livres?",
+                    "prompt": "Com carga, o carrinho anda 5 m depois de frear. Como manter os mesmos 2 m livres?",
                     "hints": [
                       "Junte a distância que o carrinho anda freando com a que precisa sobrar."
                     ],
@@ -641,25 +643,25 @@
                       "choices": [
                         {
                           "id": "c0",
-                          "label": "Reduzir a distância de acionamento para 3 m"
+                          "label": "Frear a 3 m da parede"
                         },
                         {
                           "id": "c1",
-                          "label": "Acionar a partir de 7 m e testar com carga"
+                          "label": "Frear a 7 m e testar com carga"
                         },
                         {
                           "id": "c2",
-                          "label": "Acionar a partir de 5 m como antes"
+                          "label": "Frear a 5 m, como antes"
                         }
                       ]
                     },
                     "solution": {
                       "answerId": "c1",
                       "feedbackByChoiceId": {
-                        "c0": "Com carga, o carrinho ainda anda 5 m depois de frear. Acionando a 3 m, ele bate.",
-                        "c2": "A frenagem gasta os 5 m inteiros. Quanto sobra até a parede?"
+                        "c0": "Com carga, o carrinho ainda anda 5 m depois de frear. Freando a 3 m, ele bate.",
+                        "c2": "O carrinho anda os 5 m inteiros. Quanto sobra até a parede?"
                       },
-                      "explanation": "O limiar precisa acompanhar a carga. Teste uma leitura abaixo e outra acima da nova margem."
+                      "explanation": "5 + 2 = 7. O peso muda a distância. Teste uma leitura antes dos 7 m e outra depois."
                     }
                   }
                 },
@@ -687,8 +689,8 @@
                 "to": "advanced"
               },
               "status": "reviewed",
-              "rationale": "O limiar precisa acompanhar a carga. Teste uma leitura abaixo e outra acima da nova margem.",
-              "objective": "Programe um carrinho para entregar peças sem atingir a barreira. O sensor lê a distância antes da frenagem.",
+              "rationale": "5 + 2 = 7. O peso muda a distância. Teste uma leitura antes dos 7 m e outra depois.",
+              "objective": "Usar a leitura de um sensor para frear na hora certa.",
               "prerequisites": [
                 "Interpretar tabelas, comparar quantidades e acompanhar uma sequência de ações."
               ],
@@ -706,11 +708,11 @@
       "contentVersion": 1,
       "content": {
         "title": "Falha na central",
-        "description": "Um posto replica seus registros em outra unidade. Simule uma pane e evite perder alterações recentes.",
+        "description": "Guardar cópias e testar se elas voltam.",
         "objectives": [
           {
             "key": "jogar",
-            "observableResult": "Um posto replica seus registros em outra unidade. Simule uma pane e evite perder alterações recentes.",
+            "observableResult": "Guardar cópias e testar se elas voltam.",
             "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
           }
         ],
@@ -725,7 +727,7 @@
           },
           {
             "key": "rodada-2",
-            "statement": "Entram 4 registros por minuto. Pode haver perda de no máximo 22 registros desde a cópia. Determine o maior intervalo inteiro seguro.",
+            "statement": "Entram 4 registros por minuto. Se a unidade parar, a equipe aceita perder no máximo 22. De quantos em quantos minutos, no máximo, fazer a cópia?",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -733,7 +735,7 @@
           },
           {
             "key": "rodada-3",
-            "statement": "Justificar uma decisão no novo cenário. Se a taxa dobrar, qual intervalo inteiro máximo mantém o limite de 22?",
+            "statement": "Justificar uma decisão no novo cenário. Agora entram 8 registros por minuto, e o limite continua 22. Qual é o maior intervalo, em minutos inteiros?",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -761,17 +763,17 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "Um posto replica seus registros em outra unidade. Simule uma pane e evite perder alterações recentes.",
+        "startingInstructions": "Uma unidade guarda uma cópia dos registros em outro lugar. Se ela parar, a cópia assume. Coloque em ordem os passos para testar isso.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Oito por minuto em três minutos são 24 registros. Dois minutos limitam a exposição a 16.",
+          "Em 2 minutos entram 16 registros. Em 3, seriam 24, acima de 22.",
           "Que mudança faria você rever sua decisão?"
         ],
         "professionalGuidance": [
-          "Um posto replica seus registros em outra unidade. Simule uma pane e evite perder alterações recentes.",
-          "Oito por minuto em três minutos são 24 registros. Dois minutos limitam a exposição a 16.",
+          "Guardar cópias e testar se elas voltam.",
+          "Em 2 minutos entram 16 registros. Em 3, seriam 24, acima de 22.",
           "Que mudança faria você rever sua decisão?"
         ],
         "variants": [
@@ -802,29 +804,29 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um posto replica seus registros em outra unidade. Simule uma pane e evite perder alterações recentes. Organize as ações em ordem de execução.",
-                    "hints": ["Uma cópia que nunca foi restaurada ainda não foi testada."],
+                    "prompt": "Uma unidade guarda uma cópia dos registros em outro lugar. Se ela parar, a cópia assume. Coloque em ordem os passos para testar isso.",
+                    "hints": ["Uma cópia que nunca foi trazida de volta ainda não foi testada."],
                     "kind": "ordering",
                     "config": {
                       "steps": [
                         {
                           "id": "s0",
-                          "label": "Simular a perda da unidade principal"
+                          "label": "Desligar a unidade principal, em um teste"
                         },
                         {
                           "id": "s1",
-                          "label": "Criar uma cópia com acesso restrito"
+                          "label": "Fazer uma cópia que só a equipe acessa"
                         },
                         {
                           "id": "s2",
-                          "label": "Restaurar e conferir a última alteração"
+                          "label": "Trazer a cópia de volta e conferir o último registro"
                         }
                       ]
                     },
                     "solution": {
                       "mode": "exact",
                       "order": ["s1", "s0", "s2"],
-                      "explanation": "Criar uma cópia com acesso restrito → Simular a perda da unidade principal → Restaurar e conferir a última alteração"
+                      "explanation": "Fazer uma cópia que só a equipe acessa → Desligar a unidade principal, em um teste → Trazer a cópia de volta e conferir o último registro"
                     }
                   }
                 },
@@ -839,20 +841,20 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Entram 4 registros por minuto. Pode haver perda de no máximo 22 registros desde a cópia. Determine o maior intervalo inteiro seguro.",
+                    "prompt": "Entram 4 registros por minuto. Se a unidade parar, a equipe aceita perder no máximo 22. De quantos em quantos minutos, no máximo, fazer a cópia?",
                     "hints": [
                       "Cada minuto soma 4 registros. Multiplique até chegar perto de 22 sem passar."
                     ],
                     "kind": "numeric",
                     "config": {
-                      "answerLabel": "Intervalo entre cópias em min",
+                      "answerLabel": "Minutos entre as cópias",
                       "acceptedForms": ["integer"]
                     },
                     "solution": {
                       "value": 5,
                       "tolerance": 0,
                       "misreads": [],
-                      "explanation": "Intervalo entre cópias em min = 5. 4 × 5 = 20 registros em risco. Com 6 minutos seriam 24, acima de 22."
+                      "explanation": "Minutos entre as cópias = 5. 4 × 5 = 20 registros. Com 6 minutos seriam 24, acima de 22."
                     }
                   }
                 },
@@ -867,10 +869,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Se a taxa dobrar, qual intervalo inteiro máximo mantém o limite de 22?",
-                    "hints": [
-                      "Dobre os 4 registros por minuto. Depois veja quantos minutos inteiros cabem em 22 registros."
-                    ],
+                    "prompt": "Agora entram 8 registros por minuto, e o limite continua 22. Qual é o maior intervalo, em minutos inteiros?",
+                    "hints": ["Conte de 8 em 8 e pare antes de passar de 22."],
                     "kind": "choice",
                     "config": {
                       "choices": [
@@ -891,10 +891,10 @@
                     "solution": {
                       "answerId": "c1",
                       "feedbackByChoiceId": {
-                        "c0": "Com a taxa dobrada, três minutos passam do limite de 22 registros.",
+                        "c0": "Em três minutos entram 24 registros, e o limite é 22.",
                         "c2": "Cinco minutos serviam para 4 registros por minuto. Agora entra o dobro."
                       },
-                      "explanation": "Oito por minuto em três minutos são 24 registros. Dois minutos limitam a exposição a 16."
+                      "explanation": "Em 2 minutos entram 16 registros. Em 3, seriam 24, acima de 22."
                     }
                   }
                 },
@@ -922,8 +922,8 @@
                 "to": "advanced"
               },
               "status": "reviewed",
-              "rationale": "Oito por minuto em três minutos são 24 registros. Dois minutos limitam a exposição a 16.",
-              "objective": "Um posto replica seus registros em outra unidade. Simule uma pane e evite perder alterações recentes.",
+              "rationale": "Em 2 minutos entram 16 registros. Em 3, seriam 24, acima de 22.",
+              "objective": "Guardar cópias e testar se elas voltam.",
               "prerequisites": [
                 "Interpretar tabelas, comparar quantidades e acompanhar uma sequência de ações."
               ],
@@ -941,11 +941,11 @@
       "contentVersion": 1,
       "content": {
         "title": "Auditoria de triagem",
-        "description": "Um sistema prioriza pedidos. Compare erros entre grupos de tamanhos diferentes antes de recomendar seu uso.",
+        "description": "Comparar os erros de um sistema em grupos diferentes.",
         "objectives": [
           {
             "key": "jogar",
-            "observableResult": "Um sistema prioriza pedidos. Compare erros entre grupos de tamanhos diferentes antes de recomendar seu uso.",
+            "observableResult": "Comparar os erros de um sistema em grupos diferentes.",
             "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
           }
         ],
@@ -960,7 +960,7 @@
           },
           {
             "key": "rodada-2",
-            "statement": "No grupo A houve 6 erros em 60 casos. No B há 20 casos. Teste quantos erros em B igualam as taxas.",
+            "statement": "Quantos erros no grupo B dão a mesma porcentagem de erros do grupo A?",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -968,7 +968,7 @@
           },
           {
             "key": "rodada-3",
-            "statement": "Justificar uma decisão no novo cenário. As taxas ficaram iguais em uma amostra pequena. O que ainda precisa ser investigado?",
+            "statement": "Justificar uma decisão no novo cenário. As porcentagens ficaram iguais, mas o grupo B tem só 20 pedidos. O que ainda falta olhar?",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -996,17 +996,17 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "Um sistema prioriza pedidos. Compare erros entre grupos de tamanhos diferentes antes de recomendar seu uso.",
+        "startingInstructions": "Um sistema decide quais pedidos são atendidos primeiro. A equipe quer saber se ele erra mais com um grupo do que com outro. Coloque os passos em ordem.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Taxas iguais em uma amostra não garantem justiça. Verifique casos concretos e disponibilize revisão humana.",
+          "Porcentagens iguais podem esconder erros diferentes. Olhe os casos e deixe uma pessoa rever as decisões.",
           "Que mudança faria você rever sua decisão?"
         ],
         "professionalGuidance": [
-          "Um sistema prioriza pedidos. Compare erros entre grupos de tamanhos diferentes antes de recomendar seu uso.",
-          "Taxas iguais em uma amostra não garantem justiça. Verifique casos concretos e disponibilize revisão humana.",
+          "Comparar os erros de um sistema em grupos diferentes.",
+          "Porcentagens iguais podem esconder erros diferentes. Olhe os casos e deixe uma pessoa rever as decisões.",
           "Que mudança faria você rever sua decisão?"
         ],
         "variants": [
@@ -1037,10 +1037,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um sistema prioriza pedidos. Compare erros entre grupos de tamanhos diferentes antes de recomendar seu uso. Organize as ações em ordem de execução.",
-                    "hints": [
-                      "Totais absolutos não permitem comparar grupos de tamanhos diferentes."
-                    ],
+                    "prompt": "Um sistema decide quais pedidos são atendidos primeiro. A equipe quer saber se ele erra mais com um grupo do que com outro. Coloque os passos em ordem.",
+                    "hints": ["Seis erros em 60 pedidos não pesam o mesmo que seis erros em 20."],
                     "kind": "ordering",
                     "config": {
                       "steps": [
@@ -1050,18 +1048,18 @@
                         },
                         {
                           "id": "s1",
-                          "label": "Comparar taxas e investigar a diferença"
+                          "label": "Comparar as porcentagens e investigar a diferença"
                         },
                         {
                           "id": "s2",
-                          "label": "Dividir erros pelo total de cada grupo"
+                          "label": "Dividir os erros pelo total de cada grupo"
                         }
                       ]
                     },
                     "solution": {
                       "mode": "exact",
                       "order": ["s0", "s2", "s1"],
-                      "explanation": "Separar os pedidos por grupo → Dividir erros pelo total de cada grupo → Comparar taxas e investigar a diferença"
+                      "explanation": "Separar os pedidos por grupo → Dividir os erros pelo total de cada grupo → Comparar as porcentagens e investigar a diferença"
                     }
                   }
                 },
@@ -1076,9 +1074,9 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "No grupo A houve 6 erros em 60 casos. No B há 20 casos. Teste quantos erros em B igualam as taxas.",
+                    "prompt": "Quantos erros no grupo B dão a mesma porcentagem de erros do grupo A?",
                     "hints": [
-                      "Ache a taxa de A: 6 erros em 60 casos. Depois procure a mesma taxa em 20 casos."
+                      "Ache a porcentagem de A: 6 erros em 60 pedidos. Depois procure a mesma em 20 pedidos."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1089,7 +1087,7 @@
                       "value": 2,
                       "tolerance": 0,
                       "misreads": [],
-                      "explanation": "Erros no grupo B = 2. 6 erros em 60 casos são 10%. Em 20 casos, 10% são 2 erros."
+                      "explanation": "Erros no grupo B = 2. 6 erros em 60 pedidos são 10%. Em 20 pedidos, 10% são 2 erros."
                     }
                   }
                 },
@@ -1104,34 +1102,34 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "As taxas ficaram iguais em uma amostra pequena. O que ainda precisa ser investigado?",
+                    "prompt": "As porcentagens ficaram iguais, mas o grupo B tem só 20 pedidos. O que ainda falta olhar?",
                     "hints": [
-                      "Duas taxas iguais podem esconder erros diferentes. O que você olharia nos casos de cada grupo?"
+                      "Um erro que atrasa e um erro que nega o pedido contam igual na porcentagem. E para a pessoa?"
                     ],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "c0",
-                          "label": "Apenas a cor do gráfico do grupo A"
+                          "label": "Se o sistema responde mais rápido"
                         },
                         {
                           "id": "c1",
-                          "label": "Nada, as taxas provam que o sistema é justo"
+                          "label": "Nada: a igualdade prova que ele é justo"
                         },
                         {
                           "id": "c2",
-                          "label": "Tipos de erro, tamanho da amostra e impacto nas pessoas"
+                          "label": "Que erros são esses e o que eles causam a cada pessoa"
                         }
                       ]
                     },
                     "solution": {
                       "answerId": "c2",
                       "feedbackByChoiceId": {
-                        "c0": "A cor do gráfico não mostra quem foi prejudicado pelos erros.",
-                        "c1": "O grupo B tem só 20 casos. Um erro a mais já levaria a taxa dele de 10% para 15%."
+                        "c0": "A rapidez não mostra quem foi prejudicado pelos erros.",
+                        "c1": "O grupo B tem só 20 pedidos. Um erro a mais já levaria a porcentagem dele de 10% para 15%."
                       },
-                      "explanation": "Taxas iguais em uma amostra não garantem justiça. Verifique casos concretos e disponibilize revisão humana."
+                      "explanation": "Porcentagens iguais podem esconder erros diferentes. Olhe os casos e deixe uma pessoa rever as decisões."
                     }
                   }
                 },
@@ -1159,8 +1157,8 @@
                 "to": "advanced"
               },
               "status": "reviewed",
-              "rationale": "Taxas iguais em uma amostra não garantem justiça. Verifique casos concretos e disponibilize revisão humana.",
-              "objective": "Um sistema prioriza pedidos. Compare erros entre grupos de tamanhos diferentes antes de recomendar seu uso.",
+              "rationale": "Porcentagens iguais podem esconder erros diferentes. Olhe os casos e deixe uma pessoa rever as decisões.",
+              "objective": "Comparar os erros de um sistema em grupos diferentes.",
               "prerequisites": [
                 "Interpretar tabelas, comparar quantidades e acompanhar uma sequência de ações."
               ],
@@ -1178,11 +1176,11 @@
       "contentVersion": 1,
       "content": {
         "title": "A proposta da cooperativa",
-        "description": "Organize uma mostra digital entre duas equipes. Negocie o cronograma preservando a revisão acessível.",
+        "description": "Montar um cronograma com tarefas ao mesmo tempo.",
         "objectives": [
           {
             "key": "jogar",
-            "observableResult": "Organize uma mostra digital entre duas equipes. Negocie o cronograma preservando a revisão acessível.",
+            "observableResult": "Montar um cronograma com tarefas ao mesmo tempo.",
             "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
           }
         ],
@@ -1239,17 +1237,17 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "Organize uma mostra digital entre duas equipes. Negocie o cronograma preservando a revisão acessível.",
+        "startingInstructions": "Duas equipes fazem juntas uma mostra digital. Coloque em ordem os passos do cronograma, sem deixar a revisão de fora.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Em paralelo, a etapa mais longa governa a entrega. Preserve a revisão de créditos, legendas e transcrição.",
+          "As duas tarefas correm juntas, e a mais longa manda no prazo. A revisão de créditos, legendas e texto do áudio continua.",
           "Que mudança faria você rever sua decisão?"
         ],
         "professionalGuidance": [
-          "Organize uma mostra digital entre duas equipes. Negocie o cronograma preservando a revisão acessível.",
-          "Em paralelo, a etapa mais longa governa a entrega. Preserve a revisão de créditos, legendas e transcrição.",
+          "Montar um cronograma com tarefas ao mesmo tempo.",
+          "As duas tarefas correm juntas, e a mais longa manda no prazo. A revisão de créditos, legendas e texto do áudio continua.",
           "Que mudança faria você rever sua decisão?"
         ],
         "variants": [
@@ -1280,7 +1278,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Organize uma mostra digital entre duas equipes. Negocie o cronograma preservando a revisão acessível. Organize as ações em ordem de execução.",
+                    "prompt": "Duas equipes fazem juntas uma mostra digital. Coloque em ordem os passos do cronograma, sem deixar a revisão de fora.",
                     "hints": [
                       "O que você precisa ter em mãos para marcar quem espera por quem? E para fazer a revisão?"
                     ],
@@ -1356,15 +1354,15 @@
                       "choices": [
                         {
                           "id": "c0",
-                          "label": "Apresentar o cronograma de 13 dias e negociar a data"
+                          "label": "Mostrar o cronograma de 13 dias e negociar a data"
                         },
                         {
                           "id": "c1",
-                          "label": "Somar o áudio e a ilustração como se fossem sequenciais"
+                          "label": "Somar o áudio e a ilustração, como se um viesse depois do outro"
                         },
                         {
                           "id": "c2",
-                          "label": "Apagar a revisão sem avisar a equipe"
+                          "label": "Tirar a revisão sem avisar a equipe"
                         }
                       ]
                     },
@@ -1374,7 +1372,7 @@
                         "c1": "O áudio e a ilustração acontecem ao mesmo tempo. Somar os dois aumenta o prazo sem motivo.",
                         "c2": "Sem a revisão, erros de crédito e de legenda chegam ao público. E a equipe precisa saber da mudança."
                       },
-                      "explanation": "Em paralelo, a etapa mais longa governa a entrega. Preserve a revisão de créditos, legendas e transcrição."
+                      "explanation": "As duas tarefas correm juntas, e a mais longa manda no prazo. A revisão de créditos, legendas e texto do áudio continua."
                     }
                   }
                 },
@@ -1402,8 +1400,8 @@
                 "to": "advanced"
               },
               "status": "reviewed",
-              "rationale": "Em paralelo, a etapa mais longa governa a entrega. Preserve a revisão de créditos, legendas e transcrição.",
-              "objective": "Organize uma mostra digital entre duas equipes. Negocie o cronograma preservando a revisão acessível.",
+              "rationale": "As duas tarefas correm juntas, e a mais longa manda no prazo. A revisão de créditos, legendas e texto do áudio continua.",
+              "objective": "Montar um cronograma com tarefas ao mesmo tempo.",
               "prerequisites": [
                 "Interpretar tabelas, comparar quantidades e acompanhar uma sequência de ações."
               ],

@@ -6,79 +6,85 @@
     {
       "slug": "custo",
       "title": "Tempo de busca",
+      "treina": "Comparar o trabalho de dois jeitos de procurar.",
       "bncc": ["EM13CO03", "EM13CO06"],
-      "context": "Compare consulta direta com um índice que precisa ser construído. Use o mesmo lote nos testes.",
+      "context": "Procurar ficha por ficha não exige preparo. Com um índice, uma lista em ordem que diz onde cada ficha está, a busca é rápida, mas alguém precisa montar o índice antes. Coloque em ordem os passos para comparar os dois jeitos.",
       "order": [
-        "Comparar o custo total",
-        "Fixar os registros e as consultas",
-        "Medir montagem e buscas"
+        "Comparar o trabalho total de cada jeito",
+        "Escolher as mesmas fichas e as mesmas buscas",
+        "Contar o trabalho de montar e de buscar"
       ],
       "sequence": [1, 2, 0],
-      "hint": "Inclua o custo pago uma única vez antes da primeira busca.",
-      "prompt": "A busca direta custa 6 operações por consulta. Com índice, são 20 iniciais e 2 por consulta. Ache a primeira quantidade em que o índice economiza.",
-      "param": "Consultas",
+      "hint": "A comparação só é justa quando os dois jeitos fazem a mesma tarefa.",
+      "prompt": "Ficha por ficha, cada busca gasta 6 passos. Com índice, são 20 passos para montar e mais 2 por busca. Qual é a primeira quantidade de buscas em que o índice gasta menos?",
+      "param": "Buscas",
       "min": 1,
       "max": 12,
       "target": 6,
       "model": "busca",
-      "out": "Operações economizadas",
-      "formula": "Some os 20 da montagem com os 2 de cada consulta. Compare com 6 por consulta. Empate ainda não é economia.",
-      "transfer": "Se os dados mudarem a cada consulta e exigirem reconstruir o índice, qual custo unitário é menor?",
-      "choices": ["Direta com 6 operações", "Índice com 20 operações", "Índice com 2 operações"],
-      "correct": 0,
-      "why": "Reconstruir e consultar custa 22 operações. A vantagem dependia de reutilizar a estrutura.",
-      "replies": [
-        "",
-        "20 é só a montagem do índice. Depois dela ainda vem a busca.",
-        "2 é só a busca. Aqui o índice precisa ser montado de novo a cada consulta."
+      "out": "Passos economizados com o índice",
+      "formula": "Some os 20 da montagem com os 2 de cada busca. Compare com 6 por busca. Empate ainda não é economia.",
+      "transfer": "Para achar fichas repetidas, o programa compara cada ficha com todas as outras. Com 4 fichas, são 4 × 3 = 12 comparações. E com 8 fichas?",
+      "choices": [
+        "24, porque o número de fichas dobrou",
+        "56, porque cada uma das 8 é comparada com 7",
+        "64, porque são 8 fichas vezes 8"
       ],
-      "clue": "Some tudo o que o índice gasta em uma consulta: montar e buscar. Depois compare com a busca direta.",
+      "correct": 1,
+      "why": "8 × 7 = 56. As fichas dobraram, e o trabalho ficou mais de 4 vezes maior. Em listas grandes, esse jeito fica muito lento.",
+      "replies": [
+        "Cada ficha nova também precisa ser comparada com todas as outras.",
+        "",
+        "Nessa conta, cada ficha também é comparada com ela mesma."
+      ],
+      "clue": "Escolha uma das 8 fichas. Com quantas outras ela é comparada?",
       "low": "Nessa quantidade, o índice ainda não economiza.",
       "high": "O índice já economiza antes dessa quantidade.",
-      "done": "Com 6 consultas, a busca direta custa 36 e o índice custa 20 + 12 = 32. Com 5, os dois custam 30.",
+      "done": "Com 6 buscas, ficha por ficha são 36 passos e o índice gasta 20 + 12 = 32. Com 5, os dois gastam 30.",
       "exemplos": [
         "Exemplo: para comparar dois caminhos até a escola, use o mesmo horário e a mesma saída. Depois meça os dois. Só então compare.",
         "Exemplo: a passagem avulsa custa 5 reais. O cartão custa 12 e cada viagem sai por 3. Com 6 viagens, os dois custam 30. A economia começa na viagem 7.",
-        "Exemplo: se um cartão de 12 reais valesse uma viagem só, cada viagem custaria 12 + 3 = 15. A passagem avulsa, de 5, sairia mais barata."
+        "Exemplo: 3 times recebem cada um dos outros em casa. São 3 × 2 = 6 jogos. Com 6 times, são 6 × 5 = 30 jogos."
       ]
     },
     {
       "slug": "rede",
       "title": "Fila de sincronização",
+      "treina": "Não perder nem repetir um pedido quando a internet cai.",
       "bncc": ["EM13CO07"],
-      "context": "A conexão da unidade oscila. Prepare uma fila que retome os envios sem duplicar pedidos.",
+      "context": "A internet da unidade cai e volta. O pedido fica guardado no aparelho e depois vai para a nuvem, que são computadores acessados pela internet. Coloque os passos em ordem para não perder nem repetir o pedido.",
       "order": [
-        "Enviar o pedido pelo canal seguro",
-        "Marcar como entregue só após confirmação",
-        "Gerar um identificador local"
+        "Enviar o pedido",
+        "Marcar como entregue quando a nuvem confirmar",
+        "Dar um número próprio ao pedido, no aparelho"
       ],
       "sequence": [2, 0, 1],
-      "hint": "Sem identificador, uma nova tentativa pode criar uma cópia.",
-      "prompt": "Há 23 pedidos na fila. O roteador envia até 5 por minuto e o servidor confirma até 3. Descubra o primeiro minuto com a fila vazia.",
+      "hint": "Sem um número próprio, um pedido enviado duas vezes parece dois pedidos.",
+      "prompt": "Há 23 pedidos esperando. O aparelho envia até 5 por minuto, mas a nuvem só confirma até 3. Qual é o primeiro minuto com a fila vazia?",
       "param": "Minutos",
       "min": 0,
       "max": 12,
       "target": 8,
       "model": "fila",
-      "out": "Pedidos pendentes",
+      "out": "Pedidos na fila",
       "formula": "Não chegam pedidos novos. A etapa mais lenta manda no ritmo: por minuto, só 3 pedidos são confirmados.",
-      "transfer": "O servidor gravou o pedido, mas a confirmação se perdeu. Como tentar outra vez?",
+      "transfer": "A nuvem gravou o pedido, mas a confirmação se perdeu no caminho. Como tentar outra vez?",
       "choices": [
-        "Apagar a fila antes de verificar o recibo",
+        "Apagar a fila sem esperar a confirmação",
         "Criar um número novo para cada tentativa",
-        "Reenviar o mesmo pedido com o mesmo identificador"
+        "Enviar de novo com o mesmo número"
       ],
       "correct": 2,
-      "why": "O serviço precisa reconhecer o identificador repetido para devolver o recibo sem duplicar a reserva.",
+      "why": "A nuvem reconhece o número repetido, devolve a confirmação e não grava outra vez.",
       "replies": [
         "Sem a fila, você perde o pedido antes de saber se ele chegou.",
-        "Com outro número, o servidor acha que é outro pedido e grava os dois.",
+        "Com outro número, a nuvem acha que é outro pedido e grava os dois.",
         ""
       ],
-      "clue": "O pedido já está gravado. Como o servidor pode perceber que a nova tentativa é do mesmo pedido?",
+      "clue": "O pedido já está gravado. Como a nuvem pode perceber que é o mesmo?",
       "low": "Nesse minuto ainda há pedido na fila.",
       "high": "A fila já estava vazia antes desse minuto.",
-      "done": "O servidor confirma 3 por minuto. Em 7 minutos saem 21 pedidos. No oitavo, a fila esvazia.",
+      "done": "A nuvem confirma 3 por minuto. Em 7 minutos saem 21 pedidos. No oitavo, a fila esvazia.",
       "exemplos": [
         "Exemplo: a encomenda ganha um código, sai para a entrega e só conta como entregue quando alguém assina.",
         "Exemplo: uma pessoa lava 4 pratos por minuto e outra seca 2. Com 9 pratos, 8 ficam prontos em 4 minutos. O último fica pronto no minuto 5.",
@@ -88,66 +94,73 @@
     {
       "slug": "previsao",
       "title": "Previsão sob revisão",
+      "treina": "Ver como uma IA aprende e conferir o que ela escreve.",
       "bncc": ["EM13CO10", "EM13CO11"],
-      "context": "Um modelo estima a procura pela média das últimas semanas. Teste o efeito de um evento excepcional.",
+      "context": "Uma IA aprende com exemplos. A equipe quer que ela separe as mensagens em dúvida ou reclamação. Coloque os passos em ordem.",
       "order": [
-        "Conferir a previsão com o valor observado",
-        "Calcular a média do conjunto escolhido",
-        "Separar semanas comparáveis"
+        "Testar com mensagens que ela nunca viu",
+        "Dar à IA as mensagens já marcadas",
+        "Marcar cada mensagem como dúvida ou reclamação"
       ],
       "sequence": [2, 1, 0],
-      "hint": "A previsão precisa ser feita antes de conhecer o resultado usado para avaliá-la.",
-      "prompt": "Os três valores são 8, 12 e uma semana variável. Qual é o menor valor inteiro da terceira semana que faz a média superar 12?",
-      "param": "Procura na terceira semana",
+      "hint": "A IA só aprende com mensagens que alguém já marcou. E o teste precisa ser novo para ela.",
+      "prompt": "A palavra “atrasou” apareceu em 20 mensagens marcadas. Chegam 10 mensagens novas com essa palavra. Seguindo os exemplos, quantas a IA espera que sejam reclamação?",
+      "param": "Reclamações em 10 mensagens",
       "min": 0,
-      "max": 25,
-      "target": 17,
-      "model": "media",
-      "out": "Média prevista",
-      "formula": "Para a média passar de 12, a soma dos três valores precisa passar de 36.",
-      "transfer": "A semana do feriado duplicou a procura. O sistema recomenda dobrar a equipe para sempre. O que fazer?",
+      "max": 10,
+      "target": 8,
+      "model": "padrao",
+      "out": "Parte das 10 mensagens, em %",
+      "formula": "Os exemplos eram 20 e agora são 10. O que acontece com as 16 reclamações?",
+      "transfer": "Uma IA de texto fez este cartaz. O texto está claro. O que fazer antes de publicar?",
       "choices": [
-        "Comparar semanas equivalentes e revisar com a equipe",
-        "Automatizar a escala sem checar o contexto",
-        "Trocar os números do feriado por zero"
+        "Conferir cada dado no regulamento e corrigir o prazo",
+        "Publicar, porque o texto está bem escrito",
+        "Pedir à IA que confirme se o prazo é sexta"
       ],
       "correct": 0,
-      "why": "Um modelo depende da qualidade e da representatividade das entradas. A equipe decide como tratar a exceção.",
+      "why": "A IA monta frases prováveis e pode escrever um dado errado com toda a certeza. Quem publica confere na fonte.",
       "replies": [
         "",
-        "Uma semana de feriado dobrou a procura. As próximas são iguais a ela?",
-        "O feriado aconteceu. Sem esse registro, como a equipe se prepara para o próximo?"
+        "Um texto bem escrito também pode trazer um dado errado. O que diz o regulamento?",
+        "A IA pode repetir o próprio erro. Ela não leu o regulamento."
       ],
-      "clue": "Quais semanas do registro são parecidas com as próximas? O feriado é uma delas?",
-      "low": "Com esse valor, a média ainda não passa de 12.",
-      "high": "A média passa de 12, mas um valor menor também consegue.",
-      "done": "8 + 12 + 17 = 37, e 37 dividido por 3 passa de 12. Com 16, a média seria exatamente 12.",
+      "clue": "Compare as duas linhas do quadro. Qual delas vale como prova do prazo?",
+      "low": "Nos exemplos, a parte de reclamações era maior do que essa.",
+      "high": "Nos exemplos, a parte de reclamações era menor do que essa.",
+      "done": "16 em 20 é o mesmo que 8 em 10. A IA repete o padrão dos exemplos. Uma gíria que nunca apareceu neles pode confundir a IA.",
       "exemplos": [
-        "Exemplo: para prever a venda de sorvete em um dia de sol, separe os dias de sol, calcule a média deles e depois confira com o dia real.",
-        "Exemplo: os valores são 4, 6 e um terceiro. Para a média passar de 7, a soma precisa passar de 21. O terceiro precisa ser pelo menos 12.",
-        "Exemplo: em um dia de show, a padaria vendeu o dobro. Para planejar um dia comum, ela olha outros dias comuns e conversa com quem atende."
+        "Exemplo: para ensinar a diferença entre manga e mamão, você mostra frutas com o nome, deixa a pessoa estudar e testa com uma fruta que ela ainda não viu.",
+        "Exemplo: em 12 dias nublados, choveu em 9. Em 4 dias nublados, o mesmo padrão prevê chuva em 3.",
+        "Exemplo: a IA disse que o museu abre às segundas. A página do museu diz que ele fecha. Vale a página, e o texto é corrigido."
+      ],
+      "quadro": [
+        null,
+        [["“atrasou” em reclamações", "16 mensagens"], ["“atrasou” em dúvidas", "4 mensagens"]],
+        [["Cartaz da IA", "Inscrições até sexta"], ["Regulamento", "Inscrições até quinta"]]
       ]
     },
     {
       "slug": "automatizar",
       "title": "Trabalho em equipe",
+      "treina": "Dividir o trabalho entre o programa e as pessoas.",
       "bncc": ["EM13CO09", "EM13CO17"],
-      "context": "Uma planilha compartilhada importa fichas. Distribua responsabilidades sem perder a revisão humana.",
+      "context": "Um programa copia fichas para uma planilha que várias pessoas usam. Coloque em ordem os passos para não perder nenhum dado.",
       "order": [
-        "Importar em uma cópia com histórico",
-        "Definir quem pode editar cada coluna",
-        "Revisar divergências antes de liberar"
+        "Copiar as fichas para uma planilha de teste",
+        "Combinar quem pode mudar cada coluna",
+        "Conferir as diferenças antes de liberar"
       ],
       "sequence": [1, 0, 2],
-      "hint": "As permissões vêm antes de qualquer entrada de dados.",
-      "prompt": "São 36 fichas e duas pessoas revisam 3 fichas cada por turno. Ache o primeiro turno em que todas foram revisadas.",
+      "hint": "Quem pode mexer se combina antes de entrar qualquer ficha.",
+      "prompt": "Há 36 fichas para conferir. Duas pessoas conferem 3 fichas cada uma por turno. Qual é o primeiro turno em que todas ficam prontas?",
       "param": "Turnos",
       "min": 0,
       "max": 10,
       "target": 6,
       "model": "turno",
-      "out": "Fichas por revisar",
-      "formula": "Some o que as duas pessoas revisam em um turno: 3 + 3. Depois veja quantos turnos cobrem as 36 fichas.",
+      "out": "Fichas por conferir",
+      "formula": "Some o que as duas pessoas conferem em um turno: 3 + 3. Depois veja quantos turnos cobrem as 36 fichas.",
       "transfer": "Duas pessoas editaram a mesma ficha. Como decidir qual dado manter?",
       "choices": [
         "Dar acesso público para escolher por votação",
@@ -155,16 +168,16 @@
         "Aceitar sempre a versão mais recente"
       ],
       "correct": 1,
-      "why": "O histórico mostra quem alterou cada valor. A validade depende de conferir a fonte.",
+      "why": "O histórico mostra quem mudou cada valor. Para saber qual vale, é preciso conferir a origem.",
       "replies": [
         "A votação mostra a preferência das pessoas, não o dado certo. E o acesso público expõe as fichas.",
         "",
         "Quem editou por último também pode ter errado. A hora da mudança não prova o dado."
       ],
       "clue": "De onde veio o dado da ficha? Pense em como conferir cada versão.",
-      "low": "Nesse turno ainda há ficha sem revisão.",
+      "low": "Nesse turno ainda há ficha sem conferir.",
       "high": "As fichas acabaram antes desse turno.",
-      "done": "As duas pessoas revisam 6 fichas por turno. Em 6 turnos, 6 × 6 = 36.",
+      "done": "As duas pessoas conferem 6 fichas por turno. Em 6 turnos, 6 × 6 = 36.",
       "exemplos": [
         "Exemplo: em um trabalho em grupo, combine quem escreve cada parte, trabalhe em uma cópia e revise antes de entregar.",
         "Exemplo: são 20 caixas, e duas pessoas levam 2 caixas cada por viagem. São 4 por viagem, então bastam 5 viagens.",
@@ -174,37 +187,38 @@
     {
       "slug": "planejar",
       "title": "Uma entrega possível",
+      "treina": "Negociar uma entrega que cabe no dinheiro.",
       "bncc": ["EM13CO18", "EM13CO19"],
-      "context": "A equipe de campo e a equipe de design dividem um orçamento. Simule uma negociação de escopo.",
+      "context": "A equipe que visita e a equipe que desenha dividem o mesmo dinheiro. Coloque em ordem os passos para combinar a entrega.",
       "order": [
-        "Registrar requisitos das duas equipes",
-        "Negociar uma entrega que preserve os requisitos",
-        "Estimar custos e dependências"
+        "Anotar o que cada equipe precisa",
+        "Negociar o que cabe sem perder o essencial",
+        "Calcular os custos"
       ],
       "sequence": [0, 2, 1],
-      "hint": "Definir um corte antes de conhecer o requisito pode eliminar uma função essencial.",
-      "prompt": "O limite é R$ 640. Há R$ 240 de custo fixo e R$ 65 por visita. Encontre o maior número de visitas possível.",
+      "hint": "Cortar antes de saber o que é essencial pode tirar uma parte que faz falta.",
+      "prompt": "O limite é R$ 640. Há R$ 240 que são pagos em qualquer plano e R$ 65 por visita. Qual é o maior número de visitas que cabe?",
       "param": "Visitas",
       "min": 0,
       "max": 10,
       "target": 6,
       "model": "visita",
       "out": "Saldo em reais",
-      "formula": "Tire os R$ 240 fixos dos R$ 640. Depois veja quantas visitas de R$ 65 cabem no que sobrou.",
-      "transfer": "A equipe solicita sete visitas. Qual argumento é verificável?",
+      "formula": "Tire os R$ 240 dos R$ 640. Depois veja quantas visitas de R$ 65 cabem no que sobrou.",
+      "transfer": "A equipe pede sete visitas. Qual argumento dá para conferir com os números?",
       "choices": [
-        "Informar que sobram R$ 55 com sete visitas",
+        "Dizer que sobram R$ 55 com sete visitas",
         "Mostrar que faltam R$ 55 e negociar a sétima visita",
-        "Aceitar a proposta ignorando o custo fixo"
+        "Aceitar o pedido sem contar os R$ 240"
       ],
       "correct": 1,
-      "why": "Sete visitas custam R$ 455. Com os R$ 240 fixos, o total de R$ 695 exige um novo acordo.",
+      "why": "Sete visitas custam R$ 455. Com os R$ 240, o total é R$ 695. Passa R$ 55 do limite e pede um novo acordo.",
       "replies": [
         "A diferença é mesmo de R$ 55. Mas, com sete visitas, o gasto fica abaixo ou acima do limite de R$ 640?",
         "",
-        "Os R$ 240 fixos são pagos em qualquer plano. Sem eles, a conta não mostra o gasto inteiro."
+        "Os R$ 240 são pagos em qualquer plano. Sem eles, a conta não mostra o gasto inteiro."
       ],
-      "clue": "Some o custo fixo e as sete visitas. Depois compare com o limite de R$ 640.",
+      "clue": "Some os R$ 240 e as sete visitas. Depois compare com o limite de R$ 640.",
       "low": "Ainda cabe mais uma visita no orçamento.",
       "high": "Esse plano passa do limite de R$ 640.",
       "done": "640 − 240 = 400 reais para as visitas. Seis visitas custam 390 e sobram 10.",
@@ -217,15 +231,16 @@
     {
       "slug": "publicar",
       "title": "Créditos em dia",
+      "treina": "Usar fotos e músicas com permissão e crédito.",
       "bncc": ["EM13CO22", "EM13CO26"],
-      "context": "Prepare uma apresentação com fotos e áudio de terceiros para um canal autorizado.",
+      "context": "A equipe vai publicar uma apresentação com fotos e áudio feitos por outras pessoas. Coloque em ordem os passos para usar tudo com permissão.",
       "order": [
-        "Revisar permissões e publicar a versão aprovada",
-        "Verificar a licença de cada obra",
-        "Montar a peça com créditos e transcrição"
+        "Revisar e publicar a versão aprovada",
+        "Ver o que a licença de cada obra permite",
+        "Montar a peça com os créditos e o texto do áudio"
       ],
       "sequence": [1, 2, 0],
-      "hint": "Dar crédito não substitui uma licença de uso.",
+      "hint": "Licença é o que o autor permite fazer com a obra. Dar o crédito não substitui a licença.",
       "prompt": "Dos 9 arquivos, 4 estão liberados e 2 receberam autorização hoje. Quantos precisam ser trocados?",
       "param": "Arquivos trocados",
       "min": 0,
@@ -234,14 +249,14 @@
       "model": "direitos",
       "out": "Arquivos sem autorização",
       "formula": "Some os 4 liberados com os 2 autorizados hoje. Quantos dos 9 ficam de fora?",
-      "transfer": "A licença da trilha proíbe adaptação e a montagem exige remix. Que caminho permite publicar?",
+      "transfer": "A licença da música não deixa mudar a gravação, e a montagem precisa de um remix. O que fazer?",
       "choices": [
-        "Usar só dez segundos sem verificar a licença",
-        "Remover o nome do artista e alterar a velocidade",
-        "Escolher faixa que permita remix e cumprir os créditos"
+        "Usar só dez segundos, sem olhar a licença",
+        "Tirar o nome do artista e mudar a velocidade",
+        "Escolher uma música que permita remix e dar os créditos"
       ],
       "correct": 2,
-      "why": "O trecho curto não garante permissão. Consulte os termos e use uma obra compatível.",
+      "why": "Um trecho curto também precisa de permissão. Procure uma obra com licença que sirva para a montagem.",
       "replies": [
         "Um trecho curto continua sendo a mesma música. A licença vale para ele também.",
         "Mudar a velocidade é adaptar, e a licença proíbe isso. Tirar o nome ainda apaga o crédito.",

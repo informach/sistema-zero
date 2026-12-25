@@ -31,7 +31,7 @@
       "atividade": "computacao-inventor-intermediario-rede",
       "titulo": "Conexões da turma",
       "bncc": ["EF07CO04"],
-      "rodadas": ["Quantos vizinhos?", "Uma mensagem para Eva", "Uma ponte na rede"],
+      "rodadas": ["Quantos vizinhos?", "Uma mensagem para o Zappy", "Uma ponte na rede"],
       "evidencias": [
         "Cria uma aresta e calcula o grau de um vértice.",
         "Constrói um caminho válido e compara seu comprimento com uma alternativa.",
@@ -58,7 +58,7 @@
       "rodadas": ["Um prêmio urgente", "Revise os acessos", "Uma entrada inesperada"],
       "evidencias": [
         "Reconhece urgência e pedido de segredo e procura ajuda em canal oficial independente.",
-        "Experimenta a revogação de uma sessão e a ativação de uma segunda etapa.",
+        "Encerra uma sessão, escolhe uma senha difícil de adivinhar e ativa a segunda etapa.",
         "Testa a proteção diante de uma entrada inesperada e identifica a ajuda adequada."
       ]
     },

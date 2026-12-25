@@ -113,23 +113,23 @@ function verify(i: number, j: number, state: object, art = 1) {
 const plays = [
   [{ picks: [1, 2, 0] }, { picks: [0, 1, 2] }, { picks: [1, 0] }],
   [{ list: [1, 2, 0] }, { picks: [1, 0] }, { picks: [0, 1] }],
-  [{ picks: [1, 1] }, { picks: [1, 1] }, { picks: [0, 1] }],
+  [{ picks: [1, 1] }, { picks: [0, 1] }, { picks: [1, 1, 0] }],
   [{ list: [2, 0, 1] }, { picks: [1, 0] }, { picks: [0, 1, 0] }],
   [{ picks: [1, 0] }, { picks: [1, 1] }, { list: [2, 0, 1] }],
   [{ picks: [1, 0] }, { picks: [0, 1] }, { picks: [1, 0] }],
-  [{ picks: [0, 1] }, { picks: [1, 0] }, { picks: [0, 2, 1] }],
+  [{ picks: [2, 1] }, { picks: [2, 1] }, { picks: [0, 2, 1] }],
   [{ picks: [1, 0] }, { picks: [1, 0] }, { picks: [1, 1] }],
   [{ picks: [0, 1] }, { picks: [1, 1] }, { picks: [1, 0] }],
-  [{ picks: [1, 0] }, { picks: [1, 0] }, { picks: [1, 0] }],
+  [{ picks: [1, 0] }, { picks: [1, 0] }, { picks: [1, 1] }],
 ]
 const mistakes = [
   [{ picks: [0, 2, 0] }, { picks: [1, 1, 2] }, { picks: [0, 0] }],
   [{ list: [2, 1, 0] }, { picks: [0, 0] }, { picks: [1, 1] }],
-  [{ picks: [0, 1] }, { picks: [0, 1] }, { picks: [1, 1] }],
+  [{ picks: [0, 1] }, { picks: [1, 1] }, { picks: [0, 1, 0] }],
   [{ list: [0, 2, 1] }, { picks: [0, 0] }, { picks: [1, 1, 0] }],
   [{ picks: [0, 0] }, { picks: [0, 1] }, { list: [0, 2, 1] }],
   [{ picks: [0, 0] }, { picks: [1, 1] }, { picks: [0, 0] }],
-  [{ picks: [1, 1] }, { picks: [0, 0] }, { picks: [1, 2, 1] }],
+  [{ picks: [0, 2] }, { picks: [2, 2] }, { picks: [1, 2, 1] }],
   [{ picks: [0, 0] }, { picks: [0, 0] }, { picks: [0, 1] }],
   [{ picks: [1, 1] }, { picks: [0, 1] }, { picks: [0, 0] }],
   [{ picks: [0, 0] }, { picks: [0, 0] }, { picks: [0, 0] }],
@@ -152,7 +152,8 @@ test('o Core distingue as respostas e as alternativas válidas, sem enviar notas
   expect(verify(9, 1, { picks: [0, 0] }, 2)).toBe('passed')
   expect(verify(9, 1, { picks: [1, 0] }, 2)).toBe('not_yet')
   expect(verify(0, 1, { picks: [0, 2, 1] })).toBe('not_yet')
-  expect(verify(2, 1, { picks: [1, 0] })).toBe('not_yet')
+  expect(verify(2, 1, { picks: [0, 2] })).toBe('not_yet')
+  expect(verify(2, 2, { picks: [1, 1, 2] })).toBe('not_yet')
   expect(verify(6, 2, { picks: [0, 2, 2] })).toBe('not_yet')
 })
 test('as estrelas das dez atividades voltam pela tentativa mesmo sem rascunho local', async () => {
@@ -259,7 +260,7 @@ test('os materiais preservam a autoria, a compactação e as combinações autor
 
 // Garante que toda combinação aceita pelo mapa também é aceita pelo manifesto,
 // inclusive quando várias escolhas representam a mesma solução pedagógica.
-test('o Core e o mapa concordam nas 240 combinações completas', () => {
+test('o Core e o mapa concordam nas 263 combinações completas', () => {
   const tasks = runInNewContext(
     js.slice(js.indexOf('const states ='), js.indexOf('const transition =')) +
       js.slice(js.indexOf('const pairs ='), js.indexOf('function task()')) +
@@ -288,5 +289,5 @@ test('o Core e o mapa concordam nas 240 combinações completas', () => {
       count++
     }
   }
-  expect(count).toBe(240)
+  expect(count).toBe(263)
 })

@@ -103,7 +103,7 @@ for (const faixa of FAIXAS)
             }
           }
           // A estrela pedida fica sem resposta: o mapa abre a próxima atividade do mesmo jeito.
-          const envio = t.enviadas.findLast((m) => m.type === 'submit' && m.game === g)
+          const envio = t.enviadas.filter((m) => m.type === 'submit' && m.game === g).at(-1)
           if (envio) {
             t.responder({ game: g, round: envio.round, saved: true })
             await t.esperar()

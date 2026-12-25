@@ -7,11 +7,15 @@
       "atividade": "computacao-explorador-intermediario-trem",
       "titulo": "O trem dos carimbos",
       "bncc": ["EF02CO02"],
-      "rodadas": ["Um par para o vagão", "Três vagões, o mesmo par", "Chegou mais um vagão!"],
+      "rodadas": [
+        "Um par para o vagão",
+        "Três vagões, três carimbos",
+        "O último vagão é diferente"
+      ],
       "evidencias": [
         "Organiza a estrela e a lua na ordem do modelo.",
-        "Envolve o par em uma repetição de três voltas.",
-        "Modifica de três para quatro voltas sem refazer o par."
+        "Monta um grupo de três carimbos e o repete três vezes.",
+        "Separa o que se repete do que é diferente e planeja as duas partes."
       ]
     },
     {
@@ -23,7 +27,7 @@
       "evidencias": [
         "Faz o robô bater palma e depois pular.",
         "Corrige a ordem invertida e confere as duas voltas.",
-        "Cria um par diferente e o executa três vezes."
+        "Cria uma dança com três movimentos diferentes e a executa duas vezes."
       ]
     },
     {
@@ -31,11 +35,11 @@
       "atividade": "computacao-explorador-intermediario-caixa",
       "titulo": "A caixa e a bola",
       "bncc": ["EF03CO01"],
-      "rodadas": ["Olhe dentro da caixa", "Faça a frase contrária", "A bola muda tudo?"],
+      "rodadas": ["Olhe dentro da caixa", "Faça a frase contrária", "E se entrar mais uma bola?"],
       "evidencias": [
         "Julga a frase diante da caixa vazia.",
         "Inclui a negação e avalia a nova frase diante da bola.",
-        "Compara as duas frases antes e depois de guardar a bola."
+        "Conta as bolas e compara a frase com a sua negação antes e depois de guardar mais uma."
       ]
     },
     {
@@ -67,11 +71,11 @@
       "atividade": "computacao-explorador-intermediario-tablet",
       "titulo": "O tablet da turma",
       "bncc": ["EF02CO06"],
-      "rodadas": ["É a vez de outra pessoa", "Apareceu um aviso estranho", "Um pedido estranho"],
+      "rodadas": ["É a vez de outra pessoa", "Um prêmio quer a senha", "Cuide do tablet"],
       "evidencias": [
         "Distingue fechar uma janela de sair da conta.",
-        "Pede ajuda diante de um prêmio inesperado.",
-        "Protege o endereço de outra pessoa e encerra a sessão com segurança."
+        "Mantém a senha em segredo, inteira ou em parte, e pede ajuda.",
+        "Reconhece o que pode estragar o aparelho ou machucar e deixa o que protege."
       ]
     }
   ]

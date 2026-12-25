@@ -60,7 +60,7 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "Já há duas reservas. Programe a entrada de Bia 42 e depois de Caio 57, sem furar a fila nem perder a outra Bia.",
+        "startingInstructions": "Já há duas reservas. Programe a entrada da Debinha 42 e depois do Dedé 57, sem furar a fila nem perder a outra Debinha.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -101,7 +101,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Quem chegou primeiro? Já há duas reservas. Programe a entrada de Bia 42 e depois de Caio 57, sem furar a fila nem perder a outra Bia.",
+                    "prompt": "Quem chegou primeiro? Já há duas reservas. Programe a entrada da Debinha 42 e depois do Dedé 57, sem furar a fila nem perder a outra Debinha.",
                     "hints": [
                       "Confira as duas pontas da fila. O código distingue pessoas com o mesmo nome."
                     ],
@@ -128,7 +128,7 @@
                         "front": "Confira as duas pontas da fila. O código distingue pessoas com o mesmo nome.",
                         "overwrite": "Confira as duas pontas da fila. O código distingue pessoas com o mesmo nome."
                       },
-                      "explanation": "A lista cresceu na ordem de chegada. Bia 17 e Bia 42 mantiveram posições próprias."
+                      "explanation": "A lista cresceu na ordem de chegada. Debinha 17 e Debinha 42 mantiveram posições próprias."
                     }
                   }
                 },
@@ -143,7 +143,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Cancelar uma reserva Bia 42 cancelou. Monte a rotina em três blocos para retirar só essa reserva. Observe a busca.",
+                    "prompt": "Cancelar uma reserva Debinha 42 cancelou. Monte a rotina em três blocos para retirar só essa reserva. Observe a busca.",
                     "hints": [
                       "Primeiro percorra a fila. Compare algo que não se repete antes de retirar."
                     ],
@@ -170,7 +170,7 @@
                         "name": "Primeiro percorra a fila. Compare algo que não se repete antes de retirar.",
                         "order": "Primeiro percorra a fila. Compare algo que não se repete antes de retirar."
                       },
-                      "explanation": "A busca passou por Bia 17 e por Rui. Só o código 42 saiu. Caio avançou uma posição."
+                      "explanation": "A busca passou por Debinha 17 e por Júlio. Só o código 42 saiu. Dedé avançou uma posição."
                     }
                   }
                 },
@@ -1001,7 +1001,7 @@
           },
           {
             "key": "rodada-2",
-            "statement": "Diferencia o efeito de um programa malicioso de uma tentativa de engano por mensagem.",
+            "statement": "Reconhece ransomware, spyware e excesso de pedidos pelo efeito de cada um.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -1097,35 +1097,35 @@
               },
               {
                 "key": "rodada-2",
-                "title": "Dois caminhos de risco",
+                "title": "Que ataque foi esse?",
                 "learnerDocument": null,
                 "workspace": {
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Dois caminhos de risco Examine os dois relatos. Associe cada um ao mecanismo que melhor explica o risco.",
+                    "prompt": "Que ataque foi esse? Leia os três relatos. Escolha o nome do ataque em cada um.",
                     "hints": [
-                      "Um programa pode alterar arquivos. Uma mensagem pode induzir a própria pessoa a entregar dados."
+                      "Veja o efeito de cada ataque. O que ficou preso, o que vazou e o que parou de funcionar?"
                     ],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "other",
-                          "label": "Confundir os dois mecanismos"
+                          "label": "Trocar o nome de um ou mais ataques"
                         },
                         {
                           "id": "cases",
-                          "label": "Indício de programa malicioso em A e engano por mensagem em B"
+                          "label": "Sequestro de arquivos em A, programa espião em B e excesso de pedidos em C"
                         }
                       ]
                     },
                     "solution": {
                       "answerId": "cases",
                       "feedbackByChoiceId": {
-                        "other": "Um programa pode alterar arquivos. Uma mensagem pode induzir a própria pessoa a entregar dados."
+                        "other": "Veja o efeito de cada ataque. O que ficou preso, o que vazou e o que parou de funcionar?"
                       },
-                      "explanation": "No primeiro relato há indícios de software malicioso. No segundo, o engano tenta obter um código sem instalar nada."
+                      "explanation": "O ransomware tranca e cobra. O spyware copia em segredo. No DDoS ninguém invadiu o site. Ele parou porque recebeu pedidos demais."
                     }
                   }
                 },
@@ -1343,9 +1343,9 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Reescreva a crítica Monte uma resposta com o problema e uma proposta respeitosa. Use a prévia para revisar antes de enviar à comissão simulada.",
+                    "prompt": "Reescreva a crítica Monte uma resposta com o problema e uma proposta que resolva. Use a prévia para revisar antes de enviar à comissão simulada.",
                     "hints": [
-                      "Diga o que coincide e convide a equipe a testar outra opção. Evite rótulos ou conversas privadas."
+                      "Diga o que coincide e proponha um horário em que ninguém precise escolher."
                     ],
                     "kind": "choice",
                     "config": {
@@ -1356,19 +1356,19 @@
                         },
                         {
                           "id": "attack",
-                          "label": "Culpar a equipe"
+                          "label": "Reclamar sem dizer qual é o problema"
                         },
                         {
                           "id": "expose",
-                          "label": "Divulgar a conversa"
+                          "label": "Propor um horário que mantém as oficinas juntas"
                         }
                       ]
                     },
                     "solution": {
                       "answerId": "proposal",
                       "feedbackByChoiceId": {
-                        "attack": "Diga o que coincide e convide a equipe a testar outra opção. Evite rótulos ou conversas privadas.",
-                        "expose": "Diga o que coincide e convide a equipe a testar outra opção. Evite rótulos ou conversas privadas."
+                        "attack": "Diga o que coincide e proponha um horário em que ninguém precise escolher.",
+                        "expose": "Diga o que coincide e proponha um horário em que ninguém precise escolher."
                       },
                       "explanation": "A mensagem saiu no grupo simulado. Ela aponta o conflito e propõe uma ação que a comissão pode discutir."
                     }
@@ -1394,7 +1394,7 @@
                       "choices": [
                         {
                           "id": "dismiss",
-                          "label": "Ignorar o embarque"
+                          "label": "Prometer pressa em vez de reservar o tempo de embarque"
                         },
                         {
                           "id": "late",

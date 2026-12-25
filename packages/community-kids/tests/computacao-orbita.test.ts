@@ -109,7 +109,7 @@ const plays = [
   ],
   [
     { list: [1, 2], picks: [1] },
-    { sessions: [true, false], factor: true },
+    { sessions: [true, false], factor: true, picks: [1] },
     { tested: true, picks: [1, 1] },
   ],
   [{ list: [2, 1] }, { tested: true, picks: [0, 0] }, { picks: [1, 1, 0] }],
@@ -125,7 +125,7 @@ const mistakes = [
   ],
   [
     { list: [0, 2], picks: [1] },
-    { sessions: [true, true], factor: true },
+    { sessions: [true, true], factor: true, picks: [1] },
     { tested: true, picks: [0, 1] },
   ],
   [{ list: [1, 3] }, { tested: true, picks: [1, 0] }, { picks: [0, 0, 1] }],
@@ -144,7 +144,9 @@ test('o Core distingue as respostas e as alternativas válidas, sem enviar notas
   expect(verify(0, 1, { list: [2, 0, 3], picks: [0] })).toBe('not_yet')
   expect(verify(5, 2, { picks: [0, 0, 0] })).toBe('passed')
   expect(verify(3, 0, { list: [2, 1], seen: [2, 1] })).toBe('not_yet')
-  expect(verify(4, 1, { sessions: [true, false], factor: false })).toBe('not_yet')
+  expect(verify(4, 1, { sessions: [true, false], factor: false, picks: [1] })).toBe('not_yet')
+  for (const senha of [0, 2])
+    expect(verify(4, 1, { sessions: [true, false], factor: true, picks: [senha] })).toBe('not_yet')
 })
 test('as estrelas das seis atividades voltam pela tentativa mesmo sem rascunho local', async () => {
   for (const game of plays.keys())
@@ -234,7 +236,7 @@ test('o pacote restaura a rota nova, o mapa e os metadados originais', () => {
   expect(pacote.size).toBe(dados.size)
   expect(dados.size).toBeLessThan(dados.raw)
   expect(dados.docs).toEqual([
-    ['mapa.svg', '11/05', 'Beto', svg],
-    ['rota.txt', '12/05', 'Iara', 'Destino · cratera Azul'],
+    ['mapa.svg', '11/05', 'Dedé', svg],
+    ['rota.txt', '12/05', 'Debinha', 'Destino · cratera Azul'],
   ])
 })

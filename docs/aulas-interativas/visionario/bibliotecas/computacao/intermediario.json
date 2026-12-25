@@ -775,7 +775,7 @@
           },
           {
             "key": "rodada-3",
-            "statement": "Distingue padrões úteis, lacunas e decisão humana.",
+            "statement": "Explica por que um texto de IA pode soar certo e estar errado, e confere antes de publicar.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -796,13 +796,13 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "O modelo simples usa a classe mais frequente em trajetos de mesmo piso. Investigue o efeito dos exemplos e de informação ausente.",
-          "Quando vale usar a sugestão automática e quando pedir revisão humana?"
+          "O modelo simples usa a classe mais frequente em trajetos de mesmo piso. Na última rodada, uma IA de texto usa a mesma ideia com palavras. Investigue o efeito dos exemplos e de informação ausente.",
+          "O que uma pessoa que passou pela ponte hoje sabe e a IA não sabe?"
         ],
         "professionalGuidance": [
           "Testar como os exemplos de treino influenciam uma previsão e reconhecer quando a decisão requer revisão humana.",
-          "O modelo simples usa a classe mais frequente em trajetos de mesmo piso. Investigue o efeito dos exemplos e de informação ausente.",
-          "Quando vale usar a sugestão automática e quando pedir revisão humana?"
+          "O modelo simples usa a classe mais frequente em trajetos de mesmo piso. Na última rodada, uma IA de texto usa a mesma ideia com palavras. Investigue o efeito dos exemplos e de informação ausente.",
+          "O que uma pessoa que passou pela ponte hoje sabe e a IA não sabe?"
         ],
         "variants": [
           {
@@ -910,40 +910,38 @@
               },
               {
                 "key": "rodada-3",
-                "title": "Uma pista que faltou",
+                "title": "A frase que soa certa",
                 "learnerDocument": null,
                 "workspace": {
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma pista que faltou O modelo sugere uma bicicleta urbana para a rua asfaltada. Abra a vistoria e decida se é seguro seguir por ali.",
-                    "hints": [
-                      "O modelo aprendeu com o piso. A vistoria tem um dado que ele não recebe."
-                    ],
+                    "prompt": "A frase que soa certa Uma IA de texto escolhe a palavra que mais apareceu nos exemplos. Que palavra ela escreve? Abra o aviso de hoje e decida o que fazer antes de publicar.",
+                    "hints": ["Primeiro conte os exemplos. Depois leia o aviso de hoje."],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "plano-0-1",
-                          "label": "Rever a rota, obras ausentes do treino"
+                          "label": "Fechada, e conferir no aviso"
                         },
                         {
                           "id": "plano-1-0",
-                          "label": "Seguir a IA, amostra suficiente"
+                          "label": "Aberta, e perguntar à IA se tem certeza"
                         },
                         {
-                          "id": "plano-0-0",
-                          "label": "Rever a rota, amostra suficiente"
+                          "id": "plano-1-1",
+                          "label": "Aberta, e conferir no aviso antes de publicar"
                         }
                       ]
                     },
                     "solution": {
-                      "answerId": "plano-0-1",
+                      "answerId": "plano-1-1",
                       "feedbackByChoiceId": {
-                        "plano-1-0": "O modelo aprendeu com o piso. A vistoria tem um dado que ele não recebe.",
-                        "plano-0-0": "O modelo aprendeu com o piso. A vistoria tem um dado que ele não recebe."
+                        "plano-0-1": "Primeiro conte os exemplos. Depois leia o aviso de hoje.",
+                        "plano-1-0": "Primeiro conte os exemplos. Depois leia o aviso de hoje."
                       },
-                      "explanation": "A IA pode sugerir bicicletas, mas uma interdição exige bloquear o trajeto e rever a rota."
+                      "explanation": "A IA escreve “aberta”, que apareceu 6 vezes em 9. Ela repete os exemplos e não sabe da obra de hoje. A frase soa certa e está errada. Quem publica precisa conferir."
                     }
                   }
                 },
@@ -974,7 +972,7 @@
                 "to": "intermediate"
               },
               "status": "reviewed",
-              "rationale": "O modelo simples usa a classe mais frequente em trajetos de mesmo piso. Investigue o efeito dos exemplos e de informação ausente.",
+              "rationale": "O modelo simples usa a classe mais frequente em trajetos de mesmo piso. Na última rodada, uma IA de texto usa a mesma ideia com palavras. Investigue o efeito dos exemplos e de informação ausente.",
               "objective": "Testar como os exemplos de treino influenciam uma previsão e reconhecer quando a decisão requer revisão humana.",
               "prerequisites": [
                 "Interpretar tabelas, comparar quantidades e acompanhar uma sequência de ações."
@@ -1521,7 +1519,7 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "Crie uma sala fechada. Dê a Lua, revisora simulada, apenas o acesso necessário para sugerir correções.",
+        "startingInstructions": "Crie uma sala fechada. Dê à Debinha, revisora simulada, apenas o acesso necessário para sugerir correções.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -1562,7 +1560,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Convite para a revisão Crie uma sala fechada. Dê a Lua, revisora simulada, apenas o acesso necessário para sugerir correções.",
+                    "prompt": "Convite para a revisão Crie uma sala fechada. Dê à Debinha, revisora simulada, apenas o acesso necessário para sugerir correções.",
                     "hints": ["Ver não permite sugerir. Editar permite mais do que revisar."],
                     "kind": "choice",
                     "config": {
@@ -1587,7 +1585,7 @@
                         "plano-0-1": "Ver não permite sugerir. Editar permite mais do que revisar.",
                         "plano-1-0": "Ver não permite sugerir. Editar permite mais do que revisar."
                       },
-                      "explanation": "Lua pode comentar no espaço restrito, sem alterar o original."
+                      "explanation": "Debinha pode comentar no espaço restrito, sem alterar o original."
                     }
                   }
                 },
@@ -1602,7 +1600,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Acordo de uso Leia a sugestão de Lua. A foto tem licença de atribuição, mas ninguém autorizou divulgar contatos. Monte a revisão.",
+                    "prompt": "Acordo de uso Leia a sugestão da Debinha. A foto tem licença de atribuição, mas ninguém autorizou divulgar contatos. Monte a revisão.",
                     "hints": [
                       "A licença permite reutilizar a foto se a autoria for mantida. Contatos exigem autorização própria."
                     ],
@@ -1644,34 +1642,34 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Fim da revisão A revisão terminou. Feche o acesso de Lua sem bloquear a equipe nem perder o histórico do projeto.",
+                    "prompt": "Fim da revisão A revisão terminou hoje. A Debinha só tinha acesso para comentar durante a revisão. O que mudar na sala do projeto?",
                     "hints": [
-                      "A autoria e o histórico continuam necessários mesmo depois do encerramento."
+                      "Pense em quem ainda precisa entrar e no que a equipe vai consultar depois."
                     ],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "plano-0-1",
-                          "label": "Revogar Lua e preservar histórico"
+                          "label": "Retirar o acesso e preservar os comentários"
                         },
                         {
                           "id": "plano-0-0",
-                          "label": "Revogar Lua e apagar histórico"
+                          "label": "Retirar o acesso e apagar os comentários"
                         },
                         {
                           "id": "plano-1-1",
-                          "label": "Revogar equipe e preservar histórico"
+                          "label": "Trocar por edição e preservar os comentários"
                         }
                       ]
                     },
                     "solution": {
                       "answerId": "plano-0-1",
                       "feedbackByChoiceId": {
-                        "plano-0-0": "A autoria e o histórico continuam necessários mesmo depois do encerramento.",
-                        "plano-1-1": "A autoria e o histórico continuam necessários mesmo depois do encerramento."
+                        "plano-0-0": "Pense em quem ainda precisa entrar e no que a equipe vai consultar depois.",
+                        "plano-1-1": "Pense em quem ainda precisa entrar e no que a equipe vai consultar depois."
                       },
-                      "explanation": "O convite expirou, a equipe mantém a edição e a sugestão continua documentada."
+                      "explanation": "A Debinha já não entra na sala. A equipe continua editando, e os comentários dela seguem no histórico."
                     }
                   }
                 },
@@ -2310,7 +2308,7 @@
                         },
                         {
                           "id": "plano-1-1",
-                          "label": "Agradecer e exigir presença"
+                          "label": "Agradecer e mandar a gravação depois"
                         }
                       ]
                     },
@@ -2390,11 +2388,11 @@
                         },
                         {
                           "id": "plano-1-1",
-                          "label": "Lista de contatos e apoio privado"
+                          "label": "Conversa inteira e apoio privado"
                         },
                         {
                           "id": "plano-0-0",
-                          "label": "Mensagem 42 e marcação pública"
+                          "label": "Mensagem 42 e defesa em público"
                         }
                       ]
                     },
@@ -2404,7 +2402,7 @@
                         "plano-1-1": "Forneça só a referência necessária. Ofereça ajuda em particular e respeite a escolha de quem recebeu.",
                         "plano-0-0": "Forneça só a referência necessária. Ofereça ajuda em particular e respeite a escolha de quem recebeu."
                       },
-                      "explanation": "A moderação simulada recebeu a referência 42. Somente a pessoa atingida recebeu a oferta de apoio."
+                      "explanation": "A moderação simulada achou a mensagem pelo número 42. Só a pessoa atingida recebeu a oferta de ajuda."
                     }
                   }
                 },

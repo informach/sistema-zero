@@ -137,9 +137,9 @@ const planos: Record<number, Record<string, string>> = {
   21: { '0-1': 'Adiar redes e receber urgências', '0-0': 'Adiar tudo', '1-1': 'Receber tudo' },
   22: { '1-3': '20 e 40 min', '0-3': '10 e 40 min', '1-4': '20 e 50 min' },
   23: {
-    '0-1': 'Desligar e comparar horários de uso e descanso',
-    '1-1': 'Manter e comparar horários',
-    '0-0': 'Desligar e medir curtidas',
+    '0-1': 'O vídeo automático prolonga, e as curtidas levam à comparação',
+    '1-1': 'As curtidas prolongam e levam à comparação',
+    '0-0': 'O vídeo automático prolonga e leva à comparação',
   },
 }
 function interaction(i: number, j: number, row: string[]) {

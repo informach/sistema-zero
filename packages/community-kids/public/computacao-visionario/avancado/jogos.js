@@ -60,9 +60,9 @@ function restore() {
     [1, 1],
     [12],
     [12, 12],
-    [2, 1],
-    [1, 80],
-    [1, 1],
+    [2, 2, 2],
+    [2, 2, 2],
+    [2, 2],
     [1, 1],
     [40, 65],
     [1, 1],
@@ -82,7 +82,6 @@ function restore() {
   const ranges = {
     1: [[5]],
     2: [[1], [6]],
-    4: [null, [0, 10]],
     7: [
       [20, 5],
       [45, 5],
@@ -136,7 +135,7 @@ function restore() {
     )
       continue
     if (!distinct(v.list, sequences[m]?.length ?? 0) || v.list.length > answers[m].length) continue
-    const views = [4, 5, 10, 13, 17, 19, 20].includes(m) ? 2 : 1
+    const views = [10, 13, 17, 19, 20].includes(m) ? 2 : 1
     if (!integer(v.view, 0, views - 1) || !integer(v.seen, 1, (1 << views) - 1)) continue
     const clean = {
       ...fresh(),
@@ -146,8 +145,7 @@ function restore() {
       seen: v.seen,
       helped: v.helped === true,
     }
-    if (m === 3 && integer(v.step, 0, 3)) clean.step = v.step
-    if (m === 5) clean.appealed = v.appealed === true
+    if (m === 4 && integer(v.step, 0, 2)) clean.step = v.step
     if (m === 14) clean.proposed = v.proposed === true
     if (m === 18 && integer(v.art, 0, 1)) clean.art = v.art
     if ((m === 7 || m === 8) && integer(v.frame, 0, 3)) clean.frame = v.frame
@@ -341,7 +339,7 @@ function map() {
     total() +
     ' / 21</b>' +
     diaryBtn() +
-    tool('adult', 'Para o adulto', 'users', 'adult') +
+    tool('adult', 'Sobre esta biblioteca', 'users', 'adult') +
     listen() +
     '</div></header><section class="lanes">' +
     tracks
@@ -456,7 +454,7 @@ function render() {
     ) +
     '<div class="tools">' +
     diaryBtn() +
-    tool('adult', 'Para o adulto', 'users', 'adult', busy) +
+    tool('adult', 'Sobre esta biblioteca', 'users', 'adult', busy) +
     listen() +
     '</div></header><div class="say">' +
     zap(win ? 'celebrating' : tone ? 'thinking' : 'speaking') +
@@ -638,8 +636,12 @@ function coverage() {
   modal.className = 'matrix'
   modal.setAttribute('aria-label', 'Conferência da BNCC')
   modal.innerHTML =
-    btn('adult', 'Voltar para o adulto', icon('arrow-left') + 'Para o adulto', 'backAdult') +
-    '<p>Abrindo a conferência…</p>'
+    btn(
+      'adult',
+      'Voltar para Sobre esta biblioteca',
+      icon('arrow-left') + 'Sobre esta biblioteca',
+      'backAdult',
+    ) + '<p>Abrindo a conferência…</p>'
   modal.scrollTop = 0
   port.postMessage({ type: 'bncc' })
 }
@@ -838,7 +840,7 @@ function show(mode) {
             '</p></details>',
         )
         .join('') +
-      '<p>Todo o percurso é individual. Os dados, os perfis e as autorizações são fictícios. A exposição fica neste navegador. A revisão de Lia e o conselho simulam contribuições. Para observar colaboração real, registre essa evidência separadamente se houver oportunidade. A opção de download salva um arquivo no dispositivo.</p><p>' +
+      '<p>Todo o percurso é individual. Os dados, os perfis e as autorizações são fictícios. A exposição fica neste navegador. A revisão da Debinha e o conselho simulam contribuições. Para observar colaboração real, registre essa evidência separadamente se houver oportunidade. A opção de download salva um arquivo no dispositivo.</p><p>' +
       (persistent
         ? 'As estrelas ficam na conta. Rascunhos e diário ficam neste navegador.'
         : 'As estrelas ficam na conta. Baixe o diário antes de sair.') +
@@ -1144,8 +1146,8 @@ const info = (t, txt, ic = 'message-square-text') =>
   '<div class="quote">' + icon(ic) + '<div><b>' + t + '</b><p>' + txt + '</p></div></div>'
 const mode = () => id * 3 + r
 
-const numDefaults = { 1: [6], 2: [5, 9], 4: [-1, 0], 7: [25, 45], 12: [0], 14: [2, -1, -1] }
-const runMode = () => [0, 1, 2, 4, 7, 8, 9, 11, 12, 14].includes(mode())
+const numDefaults = { 1: [6], 2: [5, 9], 7: [25, 45], 12: [0], 14: [2, -1, -1] }
+const runMode = () => [0, 1, 2, 7, 8, 9, 11, 12, 14].includes(mode())
 const val = (n = 0) => (s.picks[n] < 0 ? (numDefaults[mode()]?.[n] ?? -1) : s.picks[n])
 const adjust = (n, q, l, h, u = '', step = 1) => steps('adjust' + n, q, val(n), l, h, u, step)
 // O que falta para o botão principal agir, com o nome que está na tela.
@@ -1153,16 +1155,12 @@ function falta() {
   const m = mode(),
     aberta = (n) => val(n) >= 0
   if (m === 9) return fala.lugar(s.list.length)
-  if (m === 3 && s.step < 3) return 'Falta atender os três pedidos da fila.'
-  if (m === 4 && s.seen !== 3)
-    return 'Falta comparar as duas regras. Abra a que você ainda não viu.'
+  if (m === 4 && s.step < 2) return 'Falta rodar os programas até o passo 20.'
   if (m === 17 && s.seen !== 3)
     return 'Falta ler as duas permissões. Abra a que você ainda não leu.'
-  if (m === 5 && !s.view) return 'Falta apagar o horário de Beto.'
-  if (m === 5 && !s.appealed && aberta(0) && aberta(1)) return 'Falta testar a correção.'
   if (m === 14 && !s.proposed && aberta(1)) return 'Falta apresentar a proposta ao conselho.'
-  if (m === 10 && !s.view) return 'Falta abrir a revisão de Lia.'
-  if (m === 13 && !s.view) return 'Falta testar a falha do sensor.'
+  if (m === 10 && !s.view) return 'Falta abrir a revisão da Debinha.'
+  if (m === 13 && !s.view) return 'Falta desconectar a sonda e ver o que a bomba faz.'
   if (m === 19 && !s.view) return 'Falta conhecer o relato. Ouça ou leia.'
   if (m === 20 && s.seen !== 3) return 'Falta visitar a tela Dados.'
   if (m === 20 && s.view) return 'Falta voltar à capa.'
@@ -1170,11 +1168,8 @@ function falta() {
 }
 function clue() {
   const m = mode()
-  if (m === 3 && s.step < 3) return 'Percorra a fila'
-  if (m === 4 && s.seen !== 3) return 'Compare as regras'
+  if (m === 4 && s.step < 2) return 'Rode os programas'
   if (m === 17 && s.seen !== 3) return 'Veja os termos'
-  if (m === 5 && !s.view) return 'Apague o horário'
-  if (m === 5 && !s.appealed) return 'Teste a correção'
   if (m === 14 && !s.proposed) return 'Apresente o custo'
   if (m === 10 && !s.view) return 'Leia a revisão'
   if (m === 13 && !s.view) return 'Teste a falha'
@@ -1191,23 +1186,17 @@ function correct() {
   if (mode() === 7)
     return cycle([35, 34, 54, 55], 35, 55).every((x, i) => x.on === simulation()[i].on)
   if (mode() === 8) return simulation().every((x, i) => x.on === (i === 0))
-  if (mode() === 4) return assign(val()).missed === 0 && val(1) === assign(1).avg - assign(0).avg
   if (mode() === 1) return [8, 9, 10].every((x) => compile(0, val()).run(x) === x <= 9)
   return answers[mode()].every((v, i) => (mode() === 9 ? s.list[i] : val(i)) === v)
 }
 function move(k, a, b) {
   if (k === 'pick') s.picks[a] = b
   // Os botões do quadro também dizem o que falta antes deles.
-  if (
-    (k === 'appeal' && (!s.view || val(0) < 0 || val(1) < 0)) ||
-    (k === 'propose' && val(1) < 0)
-  ) {
+  if (k === 'propose' && val(1) < 0) {
     tell(falta(), 'info')
     return true
   }
-  if (k === 'appeal') s.appealed = true
   if (k === 'propose') s.proposed = true
-  if (k === 'pick' && mode() === 5) s.appealed = false
   if (mode() === 14 && (k === 'adjust0' || (k === 'pick' && a === 1))) {
     s.proposed = false
     s.picks[2] = -1
@@ -1286,35 +1275,38 @@ function testForm(max, n, other = 10) {
     )
   )
 }
-function assign(priority, flex = 2) {
-  const slots = [[14, 15, 16].slice(0, flex + 1), [14], [15]],
-    used = [],
-    placed = [null, null, null]
-  let delay = 0
-  const order = [0, 1, 2]
-  if (priority) order.sort((a, b) => slots[a].length - slots[b].length || a - b)
-  for (const i of order) {
-    const t = slots[i].find((t) => !used.includes(t))
-    if (t) {
-      used.push(t)
-      placed[i] = t
-      delay += (t - slots[i][0]) * 60
-    }
-  }
-  return { order, placed, slots, delay, avg: delay / used.length, missed: 3 - used.length }
+// Quantas ordens de visita existem e quanto um computador leva para testar todas.
+function ordens(n) {
+  let total = 1n
+  for (let i = 2n; i <= n; i++) total *= i
+  return total
 }
-function schedule(priority, n = 3, flex = 2) {
-  const x = assign(priority, flex)
-  return table(
-    ['Pedido', 'Pode vir às', 'Reserva'],
-    x.order.map((i, j) => [
-      ['Ana', 'Beto', 'Cris'][i],
-      x.slots[i].join(', ') + ' h',
-      j >= n ? '…' : x.placed[i] ? x.placed[i] + ' h' : '<b class="no">Sem vaga</b>',
-    ]),
-    n < 3 ? n - 1 : -1,
+function demora(n) {
+  const segundos = Number(ordens(n)) / 1e9,
+    anos = segundos / 31557600
+  if (segundos < 1) return 'menos de 1 segundo'
+  if (segundos < 60) return Math.round(segundos) + ' segundos'
+  if (segundos < 3600) return Math.round(segundos / 60) + ' minutos'
+  if (segundos < 86400) return Math.round(segundos / 3600) + ' horas'
+  if (anos < 1) return Math.round(segundos / 86400) + ' dias'
+  if (anos < 1e6) return Math.round(anos).toLocaleString('pt-BR') + ' anos'
+  return Math.round(anos / 1e6) + ' milhões de anos'
+}
+const visitas = (cidades, active = -1) =>
+  table(
+    ['Cidades', 'Ordens de visita', 'Tempo para testar'],
+    cidades.map((n) => {
+      const total = ordens(n)
+      return [
+        n,
+        total < 1000000000n
+          ? total.toLocaleString('pt-BR')
+          : 'número de ' + String(total).length + ' algarismos',
+        demora(n),
+      ]
+    }),
+    active,
   )
-}
 const degrees = (x) => (x == null ? 'Sem sinal' : x + '%')
 function cycle(readings, low, high, stop = true, valid = true) {
   let on = false
@@ -1384,90 +1376,30 @@ function programBench(max) {
     )
   )
 }
-function calendarRow(order, n = 3) {
-  const x = assign(order)
+const rodando = '<b class="no">Rodando</b>',
+  terminou = '<b class="ok">Terminou</b>'
+function programas() {
+  const passos = s.won ? 3 : s.step
   return (
-    '<div class="appointments">' +
-    [14, 15, 16]
-      .map((t) => {
-        const u = x.placed.indexOf(t),
-          name = u !== -1 && x.order.indexOf(u) < n ? ['Ana', 'Beto', 'Cris'][u] : 'Livre'
-        return (
-          '<div class="' +
-          (name === 'Livre' ? 'empty' : '') +
-          '">' +
-          icon('clock') +
-          ' ' +
-          t +
-          ' h<b>' +
-          name +
-          '</b></div>'
-        )
-      })
-      .join('') +
-    '</div>'
-  )
-}
-function comparison() {
-  const rule = s.view
-  return block(
-    modes('tab', ['Chegada', 'Menos opções'], rule) +
-      calendarRow(rule) +
-      table(
-        ['Ordem', 'Atendidos', 'Espera total'],
-        [0, 1].map((i) => {
-          const t = assign(i)
-          return [
-            i ? 'Menos opções' : 'Chegada',
-            i && s.seen !== 3 ? '…' : 3 - t.missed,
-            i && s.seen !== 3 ? '…' : t.delay + ' min',
-          ]
-        }),
-        rule,
-      ) +
-      note(
-        rule
-          ? 'Ana queria 14 h e ficou às 16 h. Os outros dois não esperaram.'
-          : 'Ana e Cris não esperaram. Beto ficou sem vaga.',
-      ),
-    option(0, 'Regra recomendada', ['Chegada', 'Menos opções']) +
-      adjust(1, 'Aumento da média', 0, 80, ' min', 10),
-  )
-}
-function challenge(a, b) {
-  const pending = s.view && !s.appealed
-  const status = !s.view
-    ? 'Só às 14 h'
-    : pending
-      ? 'Sem horário informado'
-      : a === 0
-        ? 'Pedido encerrado. A vaga das 14 h vai para Ana.'
-        : b === 1
-          ? 'Em revisão, sem canal para receber a correção.'
-          : 'Beto confirmou 14 h. Aguardando validação humana.'
-  const accepted = s.appealed && a === 1 && b === 0
-  const body =
-    info('Beto · ficha simulada', status, 'ticket') +
-    (accepted ? calendarRow(true) : '') +
-    (!s.view
-      ? tool('tab:1', 'Apagar horário', 'trash-2', 'wide')
-      : !s.appealed
-        ? note('Beto quer corrigir o horário. Qual será o resultado?')
-        : note(
-            accepted ? 'Nova proposta · ainda sem confirmação.' : 'Correção não incorporada.',
-            accepted ? 'result' : 'warning',
-          ))
-  return block(
-    body,
-    option(0, 'Sem horário', ['Recusar', 'Pedir revisão']) +
-      option(1, 'Canal de contestação', ['Corrigir e reenviar', 'Bloquear pedido']) +
-      tool(
-        'appeal',
-        s.appealed ? 'Correção testada' : 'Testar correção',
-        'refresh-cw',
-        'wide',
-        !!s.appealed,
-      ),
+    table(
+      ['Programa', 'Passo 8', 'Passo 20', ...(s.won ? ['Passo 40'] : [])],
+      [
+        ['A', terminou, terminou, terminou],
+        ['B', rodando, rodando, terminou],
+        ['C', rodando, rodando, rodando],
+      ].map(([nome, ...visto]) => [
+        nome,
+        ...visto.slice(0, s.won ? 3 : 2).map((v, i) => (i < passos ? v : '…')),
+      ]),
+    ) +
+    (s.won
+      ? note('C pode parar no passo 41 ou nunca parar.', 'result')
+      : tool(
+          s.step < 2 ? 'advance' : 'rewind',
+          ['Rodar até o passo 8', 'Rodar até o passo 20', 'Rodar de novo'][s.step],
+          s.step < 2 ? 'step-forward' : 'rotate-ccw',
+          'wide',
+        ))
   )
 }
 function readReason(x, low, high, i, valid) {
@@ -1597,21 +1529,40 @@ function scene() {
       )
     case 3:
       return block(
-        calendarRow(false, s.step) +
-          schedule(false, s.step) +
-          tool(
-            s.step < 3 ? 'advance' : 'rewind',
-            s.step < 3 ? 'Atender ' + ['Ana', 'Beto', 'Cris'][s.step] : 'Rever fila',
-            s.step < 3 ? 'step-forward' : 'rotate-ccw',
-            'wide',
-          ),
-        o(0, 'Quem ficou sem horário?', ['Ana', 'Beto', 'Cris']) +
-          o(1, 'Motivo', ['Única vaga ocupada', 'Chegou fora do prazo']),
+        h('clock', 'Volta por várias cidades', '1 bilhão por segundo') + visitas([5, 10, 25]),
+        [
+          'Achar a música mais votada',
+          'Escolher a música mais bonita',
+          'Testar toda ordem de visita a 25 cidades',
+        ]
+          .map((q, i) => o(i, q, ['Dá', 'Demora demais', 'Falta definir']))
+          .join(''),
       )
     case 4:
-      return comparison()
+      return block(
+        h('cpu', 'Programas em execução') + programas(),
+        ['A', 'B', 'C']
+          .map((q, i) => o(i, 'Programa ' + q, ['Termina', 'Nunca termina', 'Não dá para saber']))
+          .join(''),
+      )
     case 5:
-      return challenge(a, b)
+      return block(
+        h('file-check-2', 'Teste do verificador') +
+          table(
+            ['O programa repete…', 'Resposta'],
+            [
+              ['10 vezes', '<b class="ok">Termina</b>'],
+              ['enquanto 1 for menor que 2', '<b class="ok">Nunca termina</b>'],
+              ['até achar algo que talvez não exista', '<b class="no">Sem resposta</b>'],
+            ],
+          ),
+        o(0, 'Um verificador pode acertar…', ['Sempre', 'Muitas vezes', 'Nunca']) +
+          o(1, 'Quando não souber, ele deve…', [
+            'Dizer que não termina',
+            'Avisar e pedir revisão',
+            'Esperar calado',
+          ]),
+      )
     case 6:
       return block(
         h('circuit-board', 'Circuito de irrigação') +
@@ -1720,7 +1671,7 @@ function boardDays(remove, days = 3) {
   )
 }
 const transcript = 'Na semana do teste, o robô usou trinta litros a menos no canteiro.'
-const credit = 'Canteiro · Lia · Acervo local · CC BY 4.0 · cores adaptadas'
+const credit = 'Canteiro · Debinha · Acervo local · CC BY 4.0 · cores adaptadas'
 function exhibit(v, art, caption, final = false) {
   return (
     '<section class="exhibit"><small>' +
@@ -1765,26 +1716,26 @@ function project(m, a, b, v) {
     case 10:
       return block(
         h('history', 'Ficha do canteiro') +
-          info('Versão 1 · Lia', 'Umidade registrada · 53%', 'file-text') +
+          info('Versão 1 · Debinha', 'Umidade registrada · 53%', 'file-text') +
           (v
-            ? info('Lia · revisão simulada', 'Inverti os dígitos. A sonda marcou 35%.')
+            ? info('Debinha · revisão simulada', 'Inverti os dígitos. A sonda marcou 35%.')
             : tool('preview', 'Abrir revisão', 'messages-square', 'wide')) +
           (v && a >= 0
             ? note(
                 (a ? 'Versão 2' : 'Substitui versão 1') +
                   ' · 35% · ' +
-                  (['Lia', 'você'][b] || 'autoria pendente'),
+                  (['Debinha', 'você'][b] || 'autoria pendente'),
               )
             : ''),
         o(0, 'Atualizar ficha', ['Sobrescrever', 'Nova versão']) +
-          o(1, 'Autoria da medição', ['Lia', 'Eu']),
+          o(1, 'Autoria da medição', ['Debinha', 'Eu']),
       )
     case 11:
       return block(
         h('calendar-days', 'Plano revisado') +
           boardDays(a) +
           info(
-            'Lia · revisão simulada',
+            'Debinha · revisão simulada',
             'Preciso mostrar que o robô é seguro e quanto ele economizou. Cabe tudo em três dias?',
           ) +
           (a >= 0 && b >= 0
@@ -1808,7 +1759,7 @@ function project(m, a, b, v) {
       )
     case 13:
       return block(
-        info('Conselho simulado', 'E se a sonda falhar durante a rega?') +
+        info('Conselho', 'Que defeito pode inundar a horta?') +
           garden(!v, 0, v ? null : 31) +
           tool(
             'preview',
@@ -1817,8 +1768,17 @@ function project(m, a, b, v) {
             'wide',
             !!v,
           ),
-        o(0, 'Evidência para a resposta', ['Gráfico semanal', 'Teste de falha']) +
-          o(1, 'O que afirmar?', ['Parou neste teste', 'Nunca vai falhar']),
+        o(0, 'Pode inundar a horta', [
+          'Sonda sem sinal',
+          'Sonda presa em 20%',
+          'Falta de energia',
+        ]) +
+          o(
+            1,
+            'O que dizer ao conselho?',
+            ['O robô passou no teste e é seguro', 'Falta testar a sonda presa'],
+            'vertical',
+          ),
       )
     case 14:
       return budget(a, b)
@@ -1827,12 +1787,12 @@ function project(m, a, b, v) {
         h('image', 'Acervo local') +
           garden(false, 1, 45) +
           note(
-            'Canteiro · Lia · CC BY 4.0. Pode adaptar com crédito, referência à licença e aviso de mudança.',
+            'Canteiro · Debinha · CC BY 4.0. Pode adaptar com crédito, referência à licença e aviso de mudança.',
           ) +
           (a >= 0
             ? info(
                 'Crédito na peça',
-                (a ? 'Canteiro · Lia · Acervo local · CC BY 4.0' : 'Lia') +
+                (a ? 'Canteiro · Debinha · Acervo local · CC BY 4.0' : 'Debinha') +
                   (b === 0 ? ' · cores adaptadas' : ''),
                 'stamp',
               )
@@ -1851,14 +1811,18 @@ function project(m, a, b, v) {
               ['Telefone', 'Confirmar horário'],
             ],
           ) +
-          note(
-            'Prévia · ' +
-              (['Desenho com crédito', 'Retrato'][a] || 'sem imagem') +
-              ' · ' +
-              (['com telefone', 'sem telefone'][b] || 'dados a decidir'),
+          note('Mostra digital · ' + (['desenho', 'retrato', 'retrato'][a] || 'sem imagem')),
+        o(0, 'Imagem da mostra digital', ['Desenho', 'Retrato', 'Retrato com crédito']) +
+          o(
+            1,
+            'Resposta à loja',
+            [
+              'Pode, os números já são nossos',
+              'Só com nova autorização das pessoas',
+              'Pode, se der para sair da lista depois',
+            ],
+            'vertical',
           ),
-        o(0, 'Ilustração digital', ['Desenho', 'Retrato']) +
-          o(1, 'Telefone do participante', ['Exibir', 'Omitir']),
       )
     case 17:
       return block(
@@ -1880,7 +1844,12 @@ function project(m, a, b, v) {
                   : 'Dois termos lidos.',
           ),
         o(0, 'Publicar a montagem', ['Site aberto', 'Sala local']) +
-          o(1, 'Se pedirem a retirada da voz', ['Retirar e registrar', 'Ignorar']),
+          o(
+            1,
+            'Se pedirem a retirada da voz',
+            ['Retirar e registrar', 'Pedir o motivo antes', 'Esperar a mostra acabar'],
+            'vertical',
+          ),
       )
     case 18:
       return block(
@@ -1891,7 +1860,7 @@ function project(m, a, b, v) {
           esc(data.artTitle) +
           '"></label>',
         o(0, 'Legenda', ['30 L a menos no piloto', 'Sempre poupa 30 L']) +
-          o(1, 'Crédito da ilustração', ['Sem crédito', 'Lia e licença']) +
+          o(1, 'Crédito da ilustração', ['Sem crédito', 'Debinha e licença']) +
           note(b === 1 ? credit : 'Use um título sem dados pessoais.'),
       )
     case 19:
@@ -1925,7 +1894,7 @@ function project(m, a, b, v) {
           'Visita · ' +
             (s.seen !== 3 ? 'capa aberta' : v ? 'dados abertos' : 'ida e volta completas'),
         ) +
-          o(0, 'Onde publicar?', ['Site aberto', 'Sala local']) +
+          o(0, 'Onde publicar?', ['Site aberto', 'Sala local', 'Rede social da escola']) +
           note('Áudio autorizado neste aparelho. A exposição fica neste navegador.'),
       )
   }
@@ -1944,9 +1913,9 @@ function feedback() {
     a !== 1 ? 0 : 1,
     a < 8 ? 0 : a === 8 ? 1 : 2,
     a === 7 ? 0 : b === 9 ? 1 : 2,
-    a !== 1 ? 0 : 1,
-    a !== 1 ? 0 : 1,
-    a !== 1 ? 0 : 1,
+    a !== 0 ? 0 : b !== 2 ? 1 : 2,
+    a !== 0 ? 0 : 1,
+    a === 0 ? 0 : a === 2 ? 1 : b === 0 ? 2 : 3,
     a !== 0 ? 0 : 1,
     a > 35 ? 0 : a < 35 ? 1 : b < 55 ? 2 : 3,
     a !== 1 ? 0 : 1,
@@ -1954,7 +1923,7 @@ function feedback() {
     a !== 1 ? 0 : 1,
     a === 0 ? 0 : a === 1 ? 1 : 2,
     a !== 30 ? 0 : 1,
-    a !== 1 ? 0 : 1,
+    a === 0 ? 0 : a === 2 ? 1 : 2,
     a * 120 + (b === 1 ? 40 : 0) > 180 ? 0 : b !== 1 ? 1 : 2,
     a !== 1 ? 0 : 1,
     a !== 0 ? 0 : 1,
@@ -1986,9 +1955,6 @@ function describe() {
         .map((x) => x + ' pessoas · ' + (compile(0, a).run(x) ? 'aceita' : 'recusa'))
         .join(', '),
     )
-  if (m === 4)
-    chosen.push('Sem vaga · ' + assign(a).missed + ' / Espera total · ' + assign(a).delay + ' min')
-  if (m === 5) chosen.push(a === 1 && b === 0 ? 'Correção recebida · 14 h' : 'Correção bloqueada')
   if (m === 7 || m === 8)
     chosen.push(
       simulation()
@@ -2029,12 +1995,6 @@ function trace() {
       fn.label + ' → ' + (fn.run(x) ? 'aceita' : 'recusa'),
     ])
   }
-  if (m === 4)
-    return [0, 1].map((i) => [
-      i ? 'Menos opções' : 'Chegada',
-      schedule(i) +
-        note(assign(i).avg + ' min de espera média · ' + assign(i).missed + ' sem vaga'),
-    ])
   if (m === 7 || m === 8)
     return simulation().map((x, i) => [
       'Leitura ' + (i + 1) + ' · ' + degrees(x.v),
@@ -2154,7 +2114,7 @@ async function poster(png = false) {
 
 const labNames = [
   'Testar o gerador',
-  'Horários de Ana',
+  'Cidades no passeio',
   'Controle da rega',
   'Dias disponíveis',
   'Consumo do robô',
@@ -2164,11 +2124,11 @@ const labNames = [
 const labConfig = [
   ['Capacidade', 5, 12, 7, 'Qual limite aceita grupos de 8 e 9 sem aceitar o de 10?'],
   [
-    'Último horário possível para Ana',
-    14,
-    16,
-    16,
-    'Quando dar prioridade a quem tem menos opções deixa alguém sem vaga?',
+    'Cidades no passeio',
+    3,
+    25,
+    10,
+    'A partir de quantas cidades testar todas as ordens deixa de valer a pena?',
   ],
   [
     'Umidade',
@@ -2219,30 +2179,13 @@ function labBody(x) {
         ' · grupos aceitos · ' +
         ([8, 9, 10].filter((z) => compile(0, n).run(z)).join(', ') || 'nenhum')
       break
-    case 1: {
-      const rows = [0, 1].map((j) => assign(j, n - 14)),
-        missing = rows[1].placed.indexOf(null)
-      v = n + ' h'
+    case 1:
+      v = n + ' cidades'
       body =
-        table(
-          ['Regra', 'Sem vaga', 'Espera média'],
-          rows.map((z, j) => [j ? 'Menos opções' : 'Chegada', z.missed, z.avg + ' min']),
-        ) +
-        note('Menos opções · em caso de empate, vale a ordem de chegada.') +
-        schedule(true, 3, n - 14)
-      x.outcome =
-        'Ana até ' +
-        n +
-        ' h · ' +
-        (missing < 0
-          ? 'Todos têm vaga. Ana fica com o último horário.'
-          : ['Ana', 'Beto', 'Cris'][missing] +
-            ' fica sem vaga. ' +
-            (n === 14
-              ? 'Ana chegou antes de Beto e ambos só podem vir às 14 h.'
-              : 'As duas vagas possíveis para Ana já foram ocupadas.'))
+        visitas(n > 5 ? [5, n] : [n], n > 5 ? 1 : 0) +
+        note('O computador deste teste confere 1 bilhão de ordens por segundo.')
+      x.outcome = n + ' cidades · ' + demora(n) + ' para testar todas as ordens'
       break
-    }
     case 2: {
       const reading = x.signal ? null : n,
         off = cycle([reading], 35, 55)[0].on,

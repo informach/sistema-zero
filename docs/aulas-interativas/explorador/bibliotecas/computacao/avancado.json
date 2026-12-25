@@ -251,18 +251,18 @@
       "contentVersion": 1,
       "content": {
         "title": "Caminho e som",
-        "description": "Decompor o plano em caminho e toque, testar a direção e reunir as duas partes.",
+        "description": "Dividir a missão em partes, testar a direção e reunir o caminho e o toque.",
         "objectives": [
           {
             "key": "jogar",
-            "observableResult": "Decompor o plano em caminho e toque, testar a direção e reunir as duas partes.",
+            "observableResult": "Dividir a missão em partes, testar a direção e reunir o caminho e o toque.",
             "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
           }
         ],
         "criteria": [
           {
             "key": "rodada-1",
-            "statement": "Separa deslocamento e toque e ordena as partes.",
+            "statement": "Divide a missão em quatro partes e põe as partes em ordem.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -300,7 +300,7 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "O sino está longe do robô. Em que ordem ele faz as duas tarefas?",
+        "startingInstructions": "O robô está na bandeira, de costas para o sino. Ele toca o sino e volta para a bandeira. Monte os quatro passos.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -309,7 +309,7 @@
           "Como saber se o erro está no caminho ou no som?"
         ],
         "professionalGuidance": [
-          "Decompor o plano em caminho e toque, testar a direção e reunir as duas partes.",
+          "Dividir a missão em partes, testar a direção e reunir o caminho e o toque.",
           "A criança controla as duas ações. Peça que explique como testar o caminho antes de programar o toque.",
           "Como saber se o erro está no caminho ou no som?"
         ],
@@ -335,31 +335,39 @@
             "steps": [
               {
                 "key": "rodada-1",
-                "title": "Duas partes, uma missão",
+                "title": "Uma missão em quatro partes",
                 "learnerDocument": null,
                 "workspace": {
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Duas partes, uma missão O sino está longe do robô. Em que ordem ele faz as duas tarefas?",
-                    "hints": ["O que precisa acontecer antes de tocar o sino?"],
+                    "prompt": "Uma missão em quatro partes O robô está na bandeira, de costas para o sino. Ele toca o sino e volta para a bandeira. Monte os quatro passos.",
+                    "hints": ["Para que lado o robô está olhando? Resolva isso antes de andar."],
                     "kind": "ordering",
                     "config": {
                       "steps": [
                         {
                           "id": "ring",
-                          "label": "Tocar"
+                          "label": "Tocar o sino"
+                        },
+                        {
+                          "id": "home",
+                          "label": "Voltar à bandeira"
                         },
                         {
                           "id": "go",
-                          "label": "Chegar"
+                          "label": "Andar até o sino"
+                        },
+                        {
+                          "id": "turn",
+                          "label": "Virar"
                         }
                       ]
                     },
                     "solution": {
                       "mode": "exact",
-                      "order": ["go", "ring"],
-                      "explanation": "Primeiro chegar, depois tocar. Você separou a missão em duas partes."
+                      "order": ["turn", "go", "ring", "home"],
+                      "explanation": "Virar, andar, tocar e voltar. A missão grande virou quatro partes pequenas."
                     }
                   }
                 },
@@ -485,7 +493,7 @@
               },
               "status": "reviewed",
               "rationale": "A criança controla as duas ações. Peça que explique como testar o caminho antes de programar o toque.",
-              "objective": "Decompor o plano em caminho e toque, testar a direção e reunir as duas partes.",
+              "objective": "Dividir a missão em partes, testar a direção e reunir o caminho e o toque.",
               "prerequisites": ["Apontar ou selecionar uma imagem com apoio, se necessário."],
               "supports": ["Figuras, instruções faladas e dicas para testar outra vez."],
               "rubricVersion": 1
@@ -1048,7 +1056,7 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "A Bia quer mostrar a foto para quem estuda com ela. Quem pode ver?",
+        "startingInstructions": "A Debinha quer mostrar a foto para quem estuda com ela. Quem pode ver?",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -1089,9 +1097,9 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Quem vai ver a foto? A Bia quer mostrar a foto para quem estuda com ela. Quem pode ver?",
+                    "prompt": "Quem vai ver a foto? A Debinha quer mostrar a foto para quem estuda com ela. Quem pode ver?",
                     "hints": [
-                      "Veja quem aparece na lista de cada botão. Em qual delas só tem gente da sala da Bia?"
+                      "Veja quem aparece na lista de cada botão. Em qual delas só tem gente da sala da Debinha?"
                     ],
                     "kind": "choice",
                     "config": {
@@ -1113,8 +1121,8 @@
                     "solution": {
                       "answerId": "classroom",
                       "feedbackByChoiceId": {
-                        "me": "Veja quem aparece na lista de cada botão. Em qual delas só tem gente da sala da Bia?",
-                        "all": "Veja quem aparece na lista de cada botão. Em qual delas só tem gente da sala da Bia?"
+                        "me": "Veja quem aparece na lista de cada botão. Em qual delas só tem gente da sala da Debinha?",
+                        "all": "Veja quem aparece na lista de cada botão. Em qual delas só tem gente da sala da Debinha?"
                       },
                       "explanation": "Só a turma entrou na lista. O público muda quem pode ver a foto."
                     }
@@ -1125,40 +1133,40 @@
               },
               {
                 "key": "rodada-2",
-                "title": "O Leo pediu para não aparecer",
+                "title": "O Dedé pediu para não aparecer",
                 "learnerDocument": null,
                 "workspace": {
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O Leo pediu para não aparecer A foto é para a turma. Proteja o Leo antes de mostrar o desenho.",
+                    "prompt": "O Dedé pediu para não aparecer A foto é para a turma. Proteja o Dedé antes de mostrar o desenho.",
                     "hints": [
-                      "Mude o que aparece na foto. Mesmo só na turma, a vontade do Leo importa."
+                      "Mude o que aparece na foto. Mesmo só na turma, a vontade do Dedé importa."
                     ],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "restore-classroom",
-                          "label": "Mostrar o Leo à turma"
+                          "label": "Mostrar o Dedé à turma"
                         },
                         {
                           "id": "crop-all",
-                          "label": "Tirar o Leo e mostrar a todos"
+                          "label": "Tirar o Dedé e mostrar a todos"
                         },
                         {
                           "id": "crop-classroom",
-                          "label": "Tirar o Leo e mostrar à turma"
+                          "label": "Tirar o Dedé e mostrar à turma"
                         }
                       ]
                     },
                     "solution": {
                       "answerId": "crop-classroom",
                       "feedbackByChoiceId": {
-                        "restore-classroom": "Mude o que aparece na foto. Mesmo só na turma, a vontade do Leo importa.",
-                        "crop-all": "Mude o que aparece na foto. Mesmo só na turma, a vontade do Leo importa."
+                        "restore-classroom": "Mude o que aparece na foto. Mesmo só na turma, a vontade do Dedé importa.",
+                        "crop-all": "Mude o que aparece na foto. Mesmo só na turma, a vontade do Dedé importa."
                       },
-                      "explanation": "Você respeitou o Leo e manteve o desenho na foto da turma."
+                      "explanation": "Você respeitou o Dedé e manteve o desenho na foto da turma."
                     }
                   }
                 },
@@ -1173,7 +1181,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "E se alguém repassar? A foto é para a avó da Bia. O que você arruma antes? E quem pode ver?",
+                    "prompt": "E se alguém repassar? A foto é para a avó da Debinha. O que você arruma antes? E quem pode ver?",
                     "hints": ["Olhe a foto com calma. O que nela um desconhecido não pode ler?"],
                     "kind": "choice",
                     "config": {
@@ -1246,18 +1254,18 @@
       "contentVersion": 1,
       "content": {
         "title": "O show das luzes",
-        "description": "Programar uma caminhada até a estrela e acender as luzes uma única vez na chegada.",
+        "description": "Dividir um show em partes, escolher o que faz parte dele e refazer só a parte que falhou.",
         "objectives": [
           {
             "key": "jogar",
-            "observableResult": "Programar uma caminhada até a estrela e acender as luzes uma única vez na chegada.",
+            "observableResult": "Dividir um show em partes, escolher o que faz parte dele e refazer só a parte que falhou.",
             "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
           }
         ],
         "criteria": [
           {
             "key": "rodada-1",
-            "statement": "Transfere a regra de parada do sino para a estrela.",
+            "statement": "Coloca em ordem duas paradas, cada uma com a sua luz.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -1265,7 +1273,7 @@
           },
           {
             "key": "rodada-2",
-            "statement": "Combina a condição de parada com a iluminação final.",
+            "statement": "Escolhe as tarefas que fazem parte do show e deixa as outras de fora.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -1273,7 +1281,7 @@
           },
           {
             "key": "rodada-3",
-            "statement": "Reorienta o percurso e coordena três decisões sem ajuda obrigatória.",
+            "statement": "Testa o plano, encontra a parte que falhou e refaz só essa parte.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -1295,18 +1303,18 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "Escolha a cor do show. Até onde o robô anda para chegar ao palco?",
+        "startingInstructions": "O show tem duas paradas. Na bandeira, acende azul. Na estrela, acende rosa. Monte os quatro passos.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Aplique a ideia do sino a uma nova tarefa. A criança escolhe a cor da apresentação e combina o movimento com o acendimento das luzes.",
-          "Que outra coisa poderia marcar o fim do caminho?"
+          "A criança divide o show em partes: monta duas paradas, escolhe quais tarefas fazem parte e refaz só a parte que falhou.",
+          "Se a música falhasse, que parte você refaria?"
         ],
         "professionalGuidance": [
-          "Programar uma caminhada até a estrela e acender as luzes uma única vez na chegada.",
-          "Aplique a ideia do sino a uma nova tarefa. A criança escolhe a cor da apresentação e combina o movimento com o acendimento das luzes.",
-          "Que outra coisa poderia marcar o fim do caminho?"
+          "Dividir um show em partes, escolher o que faz parte dele e refazer só a parte que falhou.",
+          "A criança divide o show em partes: monta duas paradas, escolhe quais tarefas fazem parte e refaz só a parte que falhou.",
+          "Se a música falhasse, que parte você refaria?"
         ],
         "variants": [
           {
@@ -1330,45 +1338,41 @@
             "steps": [
               {
                 "key": "rodada-1",
-                "title": "Até a estrela",
+                "title": "Duas paradas",
                 "learnerDocument": null,
                 "workspace": {
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Ponha sua cor preferida primeiro, depois as outras e termine com a regra que leva o robô à estrela.",
+                    "prompt": "Duas paradas O show tem duas paradas. Na bandeira, acende azul. Na estrela, acende rosa. Monte os quatro passos.",
                     "hints": [
-                      "A bandeira aparece antes da estrela. Qual figura marca o fim do caminho?"
+                      "O robô encontra a bandeira ou a estrela primeiro? Depois de chegar a cada parada, acenda a luz dela."
                     ],
                     "kind": "ordering",
                     "config": {
                       "steps": [
                         {
-                          "id": "pinklight",
-                          "label": "Rosa"
-                        },
-                        {
-                          "id": "star",
+                          "id": "tostar",
                           "label": "Andar até a estrela"
                         },
                         {
-                          "id": "bluelight",
-                          "label": "Azul"
+                          "id": "pinklight",
+                          "label": "Acender rosa"
                         },
                         {
-                          "id": "sunlight",
-                          "label": "Amarelo"
+                          "id": "bluelight",
+                          "label": "Acender azul"
+                        },
+                        {
+                          "id": "toflag",
+                          "label": "Andar até a bandeira"
                         }
                       ]
                     },
                     "solution": {
-                      "mode": "precedence",
-                      "constraints": [
-                        ["pinklight", "star"],
-                        ["bluelight", "star"],
-                        ["sunlight", "star"]
-                      ],
-                      "explanation": "O robô encontrou a estrela e acendeu o palco com a sua cor."
+                      "mode": "exact",
+                      "order": ["toflag", "bluelight", "tostar", "pinklight"],
+                      "explanation": "O robô parou duas vezes e acendeu a cor certa em cada parada!"
                     }
                   }
                 },
@@ -1377,38 +1381,45 @@
               },
               {
                 "key": "rodada-2",
-                "title": "O caminho ficou maior",
+                "title": "As partes do show",
                 "learnerDocument": null,
                 "workspace": {
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O caminho ficou maior Quando o robô chegar à estrela, as luzes piscam uma vez. Monte o plano.",
-                    "hints": ["Primeiro escolha onde parar. Depois escolha quando ligar as luzes."],
+                    "prompt": "As partes do show Um show tem caminho, luz e som. Marque só as tarefas que fazem parte dele e teste.",
+                    "hints": [
+                      "Pense no que o robô faz para o show acontecer. O que pode ficar para depois do show?"
+                    ],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
-                          "id": "right-two-last",
-                          "label": "Andar duas casas e acender"
+                          "id": "path-lights",
+                          "label": "Andar até a estrela e acender as luzes"
                         },
                         {
-                          "id": "right-star-each",
-                          "label": "Acender a cada passo até a estrela"
+                          "id": "path-lights-song",
+                          "label": "Andar até a estrela, acender as luzes e tocar a música"
                         },
                         {
-                          "id": "right-star-last",
-                          "label": "Andar até a estrela e só então acender"
+                          "id": "path-lights-song-snack",
+                          "label": "Andar, acender as luzes, tocar a música e comer um lanche"
+                        },
+                        {
+                          "id": "path-song-reading",
+                          "label": "Andar, tocar a música e ler um livro"
                         }
                       ]
                     },
                     "solution": {
-                      "answerId": "right-star-last",
+                      "answerId": "path-lights-song",
                       "feedbackByChoiceId": {
-                        "right-two-last": "Primeiro escolha onde parar. Depois escolha quando ligar as luzes.",
-                        "right-star-each": "Primeiro escolha onde parar. Depois escolha quando ligar as luzes."
+                        "path-lights": "Pense no que o robô faz para o show acontecer. O que pode ficar para depois do show?",
+                        "path-lights-song-snack": "Pense no que o robô faz para o show acontecer. O que pode ficar para depois do show?",
+                        "path-song-reading": "Pense no que o robô faz para o show acontecer. O que pode ficar para depois do show?"
                       },
-                      "explanation": "A estrela mudou de lugar e seu plano ainda funciona!"
+                      "explanation": "Três partes e um show inteiro. O que não ajudava ficou de fora!"
                     }
                   }
                 },
@@ -1417,45 +1428,45 @@
               },
               {
                 "key": "rodada-3",
-                "title": "Grande final",
+                "title": "Uma parte falhou",
                 "learnerDocument": null,
                 "workspace": {
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Grande final Agora a estrela está do outro lado. As luzes piscam uma vez só. Monte o plano.",
+                    "prompt": "O robô chegou à estrela e a música tocou na chegada. As luzes acenderam antes de ele sair. O que refazer?",
                     "hints": [
-                      "Compare a posição do robô e da estrela. Escolha a direção, a parada e o momento de acender."
+                      "Veja o caminho, a luz e o som, um de cada vez. Qual deles aconteceu na hora errada?"
                     ],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
-                          "id": "right-star-last",
-                          "label": "Ir à direita e acender na estrela"
+                          "id": "flag-last-songlast",
+                          "label": "Parar na bandeira e acender as luzes na chegada"
                         },
                         {
-                          "id": "left-star-each",
-                          "label": "Ir à esquerda e acender a cada passo"
+                          "id": "star-last-songlast",
+                          "label": "Deixar o caminho e o som e acender as luzes na chegada"
                         },
                         {
-                          "id": "left-flag-last",
-                          "label": "Ir à esquerda e acender na bandeira"
+                          "id": "star-last-songeach",
+                          "label": "Acender as luzes na chegada e tocar a música a cada passo"
                         },
                         {
-                          "id": "left-star-last",
-                          "label": "Ir à esquerda e acender só na estrela"
+                          "id": "star-before-songlast",
+                          "label": "Deixar o plano como está"
                         }
                       ]
                     },
                     "solution": {
-                      "answerId": "left-star-last",
+                      "answerId": "star-last-songlast",
                       "feedbackByChoiceId": {
-                        "right-star-last": "Compare a posição do robô e da estrela. Escolha a direção, a parada e o momento de acender.",
-                        "left-star-each": "Compare a posição do robô e da estrela. Escolha a direção, a parada e o momento de acender.",
-                        "left-flag-last": "Compare a posição do robô e da estrela. Escolha a direção, a parada e o momento de acender."
+                        "flag-last-songlast": "Veja o caminho, a luz e o som, um de cada vez. Qual deles aconteceu na hora errada?",
+                        "star-last-songeach": "Veja o caminho, a luz e o som, um de cada vez. Qual deles aconteceu na hora errada?",
+                        "star-before-songlast": "Veja o caminho, a luz e o som, um de cada vez. Qual deles aconteceu na hora errada?"
                       },
-                      "explanation": "Você combinou as três decisões. O show está pronto!"
+                      "explanation": "Você achou a parte que falhou e deixou as outras como estavam. O show está pronto!"
                     }
                   }
                 },
@@ -1486,8 +1497,8 @@
                 "to": "advanced"
               },
               "status": "reviewed",
-              "rationale": "Aplique a ideia do sino a uma nova tarefa. A criança escolhe a cor da apresentação e combina o movimento com o acendimento das luzes.",
-              "objective": "Programar uma caminhada até a estrela e acender as luzes uma única vez na chegada.",
+              "rationale": "A criança divide o show em partes: monta duas paradas, escolhe quais tarefas fazem parte e refaz só a parte que falhou.",
+              "objective": "Dividir um show em partes, escolher o que faz parte dele e refazer só a parte que falhou.",
               "prerequisites": ["Apontar ou selecionar uma imagem com apoio, se necessário."],
               "supports": ["Figuras, instruções faladas e dicas para testar outra vez."],
               "rubricVersion": 1

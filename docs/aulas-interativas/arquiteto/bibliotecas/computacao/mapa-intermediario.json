@@ -35,11 +35,11 @@
       "atividade": "computacao-arquiteto-intermediario-fila",
       "titulo": "A fila do festival",
       "bncc": ["EF08CO03"],
-      "rodadas": ["Busca sequencial", "Abra espaço para o 23", "Ordene a fila inteira"],
+      "rodadas": ["Busca sequencial", "Ordene a fila", "Ache em poucas aberturas"],
       "evidencias": [
         "Implementa a busca sequencial com parada na igualdade.",
-        "Escolhe a posição e desloca a parte maior sem perder elementos.",
-        "Executa o algoritmo completo e trata a ausência."
+        "Ordena por inserção e conta os deslocamentos.",
+        "Aplica a busca binária em uma lista ordenada e prevê o pior caso."
       ]
     },
     {
@@ -47,11 +47,11 @@
       "atividade": "computacao-arquiteto-intermediario-servidor",
       "titulo": "Da sala ao servidor",
       "bncc": ["EF08CO06", "EF69CO10"],
-      "rodadas": ["Caminho do ingresso", "Uma ligação caiu", "Sem internet na escola"],
+      "rodadas": ["Caminho do ingresso", "Uma ligação caiu", "O nome sem endereço"],
       "evidencias": [
         "Traça um pedido entre redes e identifica a função do provedor.",
         "Seleciona uma rota alternativa de ida e volta.",
-        "Explica quais serviços dependem da internet."
+        "Explica o que o DNS faz e o que continua funcionando sem ele."
       ]
     },
     {
@@ -91,11 +91,11 @@
       "atividade": "computacao-arquiteto-intermediario-protecao",
       "titulo": "Dados protegidos",
       "bncc": ["EF09CO05"],
-      "rodadas": ["Uma cópia no disco", "No caminho até o servidor", "Quem ainda pode ler?"],
+      "rodadas": ["Recado cifrado", "Sem a chave", "Quem ainda pode ler?"],
       "evidencias": [
-        "Identifica a proteção de dados armazenados.",
-        "Diferencia proteção em trânsito e em repouso.",
-        "Combina as duas proteções com permissões de leitura."
+        "Cifra uma palavra com uma chave de deslocamento.",
+        "Decifra por tentativa e explica por que poucas chaves tornam a cifra fraca.",
+        "Combina proteção da cópia, do caminho e do acesso."
       ]
     },
     {
@@ -105,7 +105,7 @@
       "bncc": ["EF08CO09", "EF08CO10"],
       "rodadas": ["Leia antes de aceitar", "Proponha uma regra", "Uma objeção legítima"],
       "evidencias": [
-        "Relaciona uma cláusula a uma consequência de uso.",
+        "Encontra nos termos as cláusulas que pedem mais do que o app precisa.",
         "Define permissões mínimas e defende uma regra.",
         "Revê uma permissão diante de uma objeção e explica a mudança."
       ]
@@ -131,7 +131,7 @@
       "evidencias": [
         "Compõe uma peça e substitui uma imagem sem autorização.",
         "Documenta autoria e limites de uso no próprio material.",
-        "Avalia fonte, contexto e alcance antes de compartilhar na rede fechada."
+        "Confere a fonte e calcula como um boato cresce a cada repasse."
       ]
     }
   ]

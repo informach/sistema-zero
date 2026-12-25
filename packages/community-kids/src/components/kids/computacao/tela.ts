@@ -117,6 +117,10 @@ ${extra}</style></head><body><main></main><dialog></dialog><script>
  ${fala}
  ${ilhas}
  ${jogos}
+ // O "Treinar" do simulado: com o mapa pronto, abre o jogo pedido.
+ const pedido=initial.jogo,alvo=Number.isInteger(pedido)&&document.querySelector('[data-go="open:'+pedido+'"],[data-go="review:'+pedido+'"],[data-action="open'+pedido+'"]')
+ // Jogo já vencido abre para jogar de novo, e não no resumo dele.
+ if(alvo){if(alvo.dataset.go)alvo.dataset.go='open:'+pedido;alvo.click()}
  },{once:true})
  </script></body></html>`
   return { html, falas, pacote: missao?.pacote, material: estudo?.material }

@@ -432,7 +432,7 @@ function map() {
     total() +
     ' / 30</b>' +
     diaryBtn() +
-    tool('adult', 'Para o adulto', 'users', 'adult', busy) +
+    tool('adult', 'Sobre esta biblioteca', 'users', 'adult', busy) +
     listen() +
     '</div></header><section class="lanes">' +
     games
@@ -537,7 +537,7 @@ function render() {
     ) +
     '<div class="tools">' +
     diaryBtn() +
-    tool('adult', 'Para o adulto', 'users', 'adult', busy) +
+    tool('adult', 'Sobre esta biblioteca', 'users', 'adult', busy) +
     listen() +
     '</div></header><div class="say">' +
     zap(win ? 'celebrating' : tone ? 'thinking' : 'speaking') +
@@ -707,8 +707,12 @@ function coverage() {
   modal.className = 'matrix'
   modal.setAttribute('aria-label', 'Conferência da BNCC')
   modal.innerHTML =
-    btn('adult', 'Voltar para o adulto', icon('arrow-left') + 'Para o adulto', 'backAdult') +
-    '<p>Abrindo a conferência…</p>'
+    btn(
+      'adult',
+      'Voltar para Sobre esta biblioteca',
+      icon('arrow-left') + 'Sobre esta biblioteca',
+      'backAdult',
+    ) + '<p>Abrindo a conferência…</p>'
   modal.scrollTop = 0
   port.postMessage({ type: 'bncc' })
 }
@@ -1463,12 +1467,18 @@ function count(a, log, accumulate = true) {
   log.push([file ? a : a[0], total])
   return total
 }
-const fileCase = () =>
-  r === 0
-    ? ['Palco', ['foto.jpg', ['Vazia', []]]]
-    : r === 2
-      ? dirs
-      : ['Palco', ['foto.jpg', ['Som', ['trilha.mp3']]]]
+// As chamadas de soma(4) até soma(0). Os resultados aparecem de baixo para cima.
+const escada = (prontos = 0) =>
+  table(
+    ['Chamada', 'Conta', 'Devolve'],
+    [4, 3, 2, 1, 0].map((n) => [
+      'soma(' + n + ')',
+      n ? n + ' + soma(' + (n - 1) + ')' : 'parada',
+      n < prontos ? (n * (n + 1)) / 2 : '?',
+    ]),
+    prontos ? 5 - prontos : -1,
+  )
+const fileCase = () => (r === 2 ? dirs : ['Palco', ['foto.jpg', ['Som', ['trilha.mp3']]]])
 const halls = [
   ['Sol', 2, 1, 3],
   ['Mar', 4, 2, 2],
@@ -1557,18 +1567,19 @@ function context() {
             graph() +
             note('Uma fila segue a ordem de chegada. Repita os dois últimos blocos até esvaziá-la.')
     case 1:
+      if (!r)
+        return (
+          sub('soma(n)', 'Se n for 0, devolve 0') +
+          escada() +
+          note('Cada chamada espera a resposta da seguinte para fazer a sua soma.')
+        )
       return (
-        sub(
-          'Contar arquivos',
-          !r ? 'Casos de parada' : r === 1 ? 'Comece com zero' : 'De dentro para fora',
-        ) +
+        sub('Contar arquivos', r === 1 ? 'Comece com zero' : 'De dentro para fora') +
         folders(fileCase()) +
         note(
-          !r
-            ? 'Um arquivo e uma pasta vazia encerram a busca.'
-            : r === 1
-              ? 'Cada item dentro de Palco é uma parte menor do problema.'
-              : 'Cada pasta soma os arquivos de todas as suas subpastas e os seus.',
+          r === 1
+            ? 'Cada item dentro de Palco é uma parte menor do problema.'
+            : 'Cada pasta soma os arquivos de todas as suas subpastas e os seus.',
         )
       )
     case 2:
@@ -1576,7 +1587,8 @@ function context() {
         ? sub('Inscrição por sala', '') +
             hallTable(r === 1 ? halls.slice(0, 2) : halls) +
             note('Cada pedido é de uma pessoa. A fila é lida uma vez.')
-        : blocks(6) + desk('user-round', 'Pedido de Lia · sala Sol', '2 vagas no total · 1 ocupada')
+        : blocks(6) +
+            desk('user-round', 'Pedido da Debinha · sala Sol', '2 vagas no total · 1 ocupada')
     case 3:
       return r === 2
         ? sub('Reserva já feita no Norte', 'Sem rede no Sul') +
@@ -1894,7 +1906,7 @@ function panelFrames(m, a, b) {
         exam(
           context(),
           b
-            ? 'Curtidas medem a reação à proposta.'
+            ? 'Esse número mede o esforço, não o acesso.'
             : 'Use a mesma contagem antes e depois da intervenção.',
         ),
       ]
@@ -1952,12 +1964,14 @@ function panelFrames(m, a, b) {
         exam(
           context(),
           a
-            ? 'Descartar um aparelho útil aumenta o resíduo eletrônico.'
+            ? 'O aparelho seguiria com os dados de quem o usou antes.'
             : 'Uma pessoa autorizada apaga os dados antes do reuso.',
         ),
         exam(
           context(),
-          'Bateria danificada · afaste-se e avise um adulto. A assistência orienta o descarte adequado.',
+          b
+            ? 'Bateria danificada · afaste-se e avise um adulto. A assistência orienta o descarte adequado.'
+            : 'Guardada na gaveta, a bateria estufada continua com risco de fogo.',
         ),
       ]
   }
@@ -2022,10 +2036,17 @@ function frames() {
     return routes(s.picks, r === 2).map((f) => exam(graph(f, r === 2 ? ['GH'] : []), f.caption))
   }
   if (m === 3)
-    return [
-      exam(folders(fileCase(), 'foto.jpg'), 'Arquivo → ' + a),
-      exam(folders(fileCase(), 'Vazia'), 'Arquivo → ' + a + ' · Pasta vazia → ' + b),
-    ]
+    // Para no degrau do engano, sem mostrar o resultado que a pessoa ainda vai calcular.
+    return [1, 2, 3, 4, 5]
+      .slice(0, a !== 1 ? 1 : b !== 2 ? 4 : 5)
+      .map((k) =>
+        exam(
+          escada(k),
+          k === 1
+            ? 'soma(0) devolve 0 e a descida para.'
+            : 'soma(' + (k - 1) + ') = ' + (k - 1) + ' + ' + ((k - 1) * (k - 2)) / 2,
+        ),
+      )
   if (m === 4 && a === 1)
     return [
       exam(

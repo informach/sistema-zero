@@ -28,7 +28,7 @@
         "criteria": [
           {
             "key": "q-1",
-            "statement": "Pensamento Computacional · EF08CO01",
+            "statement": "Função que chama a si mesma · EF08CO01",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -36,7 +36,7 @@
           },
           {
             "key": "q-2",
-            "statement": "Pensamento Computacional · EF08CO03",
+            "statement": "Busca pela metade · EF08CO03",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -44,7 +44,7 @@
           },
           {
             "key": "q-3",
-            "statement": "Pensamento Computacional · EF09CO03",
+            "statement": "Estados de um portão · EF09CO03",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -52,7 +52,7 @@
           },
           {
             "key": "q-4",
-            "statement": "Mundo Digital · EF08CO05",
+            "statement": "Trabalho em paralelo · EF08CO05",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -60,7 +60,7 @@
           },
           {
             "key": "q-5",
-            "statement": "Mundo Digital · EF08CO06",
+            "statement": "Rota mais rápida na rede · EF09CO01",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -68,7 +68,7 @@
           },
           {
             "key": "q-6",
-            "statement": "Mundo Digital · EF09CO04",
+            "statement": "Programa malicioso · EF09CO04",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -76,7 +76,7 @@
           },
           {
             "key": "q-7",
-            "statement": "Cultura Digital · EF08CO11",
+            "statement": "Pesquisa que representa todos · EF08CO11",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -84,7 +84,7 @@
           },
           {
             "key": "q-8",
-            "statement": "Cultura Digital · EF09CO09",
+            "statement": "Autorização de imagem · EF09CO09",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -92,7 +92,7 @@
           },
           {
             "key": "q-9",
-            "statement": "Cultura Digital · EF09CO10",
+            "statement": "Anúncio que parece notícia · EF09CO10",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -123,7 +123,7 @@
           },
           {
             "framework": "BNCC",
-            "code": "EF08CO06",
+            "code": "EF09CO01",
             "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf"
           },
           {
@@ -144,6 +144,46 @@
           {
             "framework": "BNCC",
             "code": "EF09CO10",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF08CO02",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF69CO02",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF69CO09",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF08CO06",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF69CO10",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF08CO10",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF08CO08",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF08CO07",
             "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf"
           }
         ],
@@ -183,26 +223,65 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma função retorna 0 quando n = 0. Nos outros casos, retorna n mais o resultado da função para n − 1. O que retorna para n = 3?",
+                    "prompt": "A função soma(n) segue duas regras. soma(0) vale 0. Para os outros números, soma(n) vale n mais soma(n − 1). Quanto vale soma(4)?",
                     "hints": [],
+                    "figure": {
+                      "title": "A função soma",
+                      "description": "soma de 0 vale 0. Para os outros números, soma de n vale n mais soma de n menos 1.",
+                      "kind": "illustration",
+                      "width": 520,
+                      "height": 300,
+                      "elements": [
+                        {
+                          "shape": "rect",
+                          "origin": [40, 50],
+                          "width": 440,
+                          "height": 80,
+                          "color": "violet",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [64, 100],
+                          "text": "soma(0) = 0",
+                          "size": 28,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [40, 160],
+                          "width": 440,
+                          "height": 80,
+                          "color": "blue",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [64, 210],
+                          "text": "soma(n) = n + soma(n − 1)",
+                          "size": 28,
+                          "color": "ink"
+                        }
+                      ]
+                    },
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "3"
-                        },
-                        {
-                          "id": "opcao-2",
-                          "label": "6"
-                        },
-                        {
-                          "id": "opcao-3",
                           "label": "7"
                         },
                         {
+                          "id": "opcao-2",
+                          "label": "10"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "4"
+                        },
+                        {
                           "id": "opcao-4",
-                          "label": "0"
+                          "label": "24"
                         },
                         {
                           "id": "blank",
@@ -213,12 +292,12 @@
                     "solution": {
                       "answerId": "opcao-2",
                       "feedbackByChoiceId": {
-                        "opcao-1": "As chamadas somam 3 + 2 + 1 e param no caso base, que vale 0.",
-                        "opcao-3": "As chamadas somam 3 + 2 + 1 e param no caso base, que vale 0.",
-                        "opcao-4": "As chamadas somam 3 + 2 + 1 e param no caso base, que vale 0.",
+                        "opcao-1": "Aqui só entraram 4 e 3. A função continua descendo: faltam 2, 1 e 0.",
+                        "opcao-3": "O 4 é só a primeira parcela. Falta somar o resultado de soma(3).",
+                        "opcao-4": "Aqui os números foram multiplicados. A regra manda somar.",
                         "blank": "Ficou em branco."
                       },
-                      "explanation": "As chamadas somam 3 + 2 + 1 e param no caso base, que vale 0."
+                      "explanation": "Desça até a parada e suba somando: soma(0) = 0, soma(1) = 1, soma(2) = 3, soma(3) = 6 e soma(4) = 10."
                     }
                   }
                 },
@@ -240,26 +319,188 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma lista ordenada contém 4, 9, 13, 21, 40. A busca binária procura 9. Após comparar com 13, qual trecho ainda pode conter 9?",
+                    "prompt": "Os 15 códigos de ingresso estão em ordem. Para achar um código, o programa abre o do meio, descarta a metade onde ele não pode estar e repete. Quantos códigos ele abre, no máximo?",
                     "hints": [],
+                    "figure": {
+                      "title": "Os 15 códigos em ordem",
+                      "description": "Quinze caixas em ordem, do menor código para o maior. A do meio está marcada: é a primeira que o programa abre.",
+                      "kind": "illustration",
+                      "width": 520,
+                      "height": 300,
+                      "elements": [
+                        {
+                          "shape": "rect",
+                          "origin": [20, 110],
+                          "width": 32,
+                          "height": 60,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [52, 110],
+                          "width": 32,
+                          "height": 60,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [84, 110],
+                          "width": 32,
+                          "height": 60,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [116, 110],
+                          "width": 32,
+                          "height": 60,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [148, 110],
+                          "width": 32,
+                          "height": 60,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [180, 110],
+                          "width": 32,
+                          "height": 60,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [212, 110],
+                          "width": 32,
+                          "height": 60,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [244, 110],
+                          "width": 32,
+                          "height": 60,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [276, 110],
+                          "width": 32,
+                          "height": 60,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [308, 110],
+                          "width": 32,
+                          "height": 60,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [340, 110],
+                          "width": 32,
+                          "height": 60,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [372, 110],
+                          "width": 32,
+                          "height": 60,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [404, 110],
+                          "width": 32,
+                          "height": 60,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [436, 110],
+                          "width": 32,
+                          "height": 60,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [468, 110],
+                          "width": 32,
+                          "height": 60,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [20, 86],
+                          "text": "menor",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [434, 86],
+                          "text": "maior",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[260, 230], [260, 178]],
+                          "color": "amber",
+                          "dashed": false
+                        },
+                        {
+                          "shape": "polygon",
+                          "points": [[260, 178], [254, 190], [266, 190]],
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [159, 260],
+                          "text": "primeira que abre",
+                          "size": 22,
+                          "color": "ink"
+                        }
+                      ]
+                    },
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "4 e 9"
+                          "label": "4"
                         },
                         {
                           "id": "opcao-2",
-                          "label": "21 e 40"
+                          "label": "15"
                         },
                         {
                           "id": "opcao-3",
-                          "label": "13 e 21"
+                          "label": "8"
                         },
                         {
                           "id": "opcao-4",
-                          "label": "A lista inteira"
+                          "label": "3"
                         },
                         {
                           "id": "blank",
@@ -270,12 +511,12 @@
                     "solution": {
                       "answerId": "opcao-1",
                       "feedbackByChoiceId": {
-                        "opcao-2": "Como 9 é menor que 13, só a parte anterior ao meio precisa ser examinada.",
-                        "opcao-3": "Como 9 é menor que 13, só a parte anterior ao meio precisa ser examinada.",
-                        "opcao-4": "Como 9 é menor que 13, só a parte anterior ao meio precisa ser examinada.",
+                        "opcao-2": "Isso é abrir um por um. Aqui, cada abertura descarta cerca de metade.",
+                        "opcao-3": "O 8º é o do meio, o primeiro que ele abre. Depois sobram só 7 para procurar.",
+                        "opcao-4": "Com 3 aberturas, dá para procurar em até 7 códigos. Com 15, pode faltar uma.",
                         "blank": "Ficou em branco."
                       },
-                      "explanation": "Como 9 é menor que 13, só a parte anterior ao meio precisa ser examinada."
+                      "explanation": "Depois da 1ª abertura sobram 7. Depois da 2ª, 3. Depois da 3ª, 1. A 4ª abre o último."
                     }
                   }
                 },
@@ -297,26 +538,128 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um portão tem estados fechado e aberto. No estado fechado, o botão muda para aberto. No aberto, o fim do tempo muda para fechado. O portão inicia fechado. Após botão e fim do tempo, em que estado fica?",
+                    "prompt": "O portão começa fechado. O botão abre o portão e começa a contar 10 segundos. Se o botão for apertado com o portão aberto, a contagem recomeça. Alguém aperta no segundo 0 e no segundo 6. Quando o portão fecha?",
                     "hints": [],
+                    "figure": {
+                      "title": "Os estados do portão",
+                      "description": "Dois estados: fechado e aberto. No fechado, o botão leva para aberto e começa a contar 10 segundos. No aberto, o botão recomeça a contagem. No fim dos 10 segundos, o portão volta para fechado.",
+                      "kind": "illustration",
+                      "width": 520,
+                      "height": 300,
+                      "elements": [
+                        {
+                          "shape": "rect",
+                          "origin": [30, 110],
+                          "width": 140,
+                          "height": 70,
+                          "color": "ink",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [51, 154],
+                          "text": "fechado",
+                          "size": 26,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [350, 110],
+                          "width": 140,
+                          "height": 70,
+                          "color": "green",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [378, 154],
+                          "text": "aberto",
+                          "size": 26,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[176, 128], [344, 128]],
+                          "color": "blue",
+                          "dashed": false
+                        },
+                        {
+                          "shape": "polygon",
+                          "points": [[344, 128], [332, 122], [332, 134]],
+                          "color": "blue",
+                          "outline": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [230, 116],
+                          "text": "botão",
+                          "size": 22,
+                          "color": "blue"
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[344, 164], [176, 164]],
+                          "color": "red",
+                          "dashed": false
+                        },
+                        {
+                          "shape": "polygon",
+                          "points": [[176, 164], [188, 170], [188, 158]],
+                          "color": "red",
+                          "outline": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [189, 200],
+                          "text": "fim dos 10 s",
+                          "size": 22,
+                          "color": "red"
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[390, 110], [390, 66], [450, 66]],
+                          "color": "blue",
+                          "dashed": false
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[450, 66], [450, 106]],
+                          "color": "blue",
+                          "dashed": false
+                        },
+                        {
+                          "shape": "polygon",
+                          "points": [[450, 106], [456, 94], [444, 94]],
+                          "color": "blue",
+                          "outline": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [236, 46],
+                          "text": "botão: recomeça a contagem",
+                          "size": 18,
+                          "color": "blue"
+                        }
+                      ]
+                    },
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Aberto"
+                          "label": "No segundo 10"
                         },
                         {
                           "id": "opcao-2",
-                          "label": "Nos dois estados"
+                          "label": "No segundo 6"
                         },
                         {
                           "id": "opcao-3",
-                          "label": "Fechado"
+                          "label": "No segundo 16"
                         },
                         {
                           "id": "opcao-4",
-                          "label": "Sem estado"
+                          "label": "No segundo 20"
                         },
                         {
                           "id": "blank",
@@ -327,12 +670,12 @@
                     "solution": {
                       "answerId": "opcao-3",
                       "feedbackByChoiceId": {
-                        "opcao-1": "Cada evento aplica a transição que corresponde ao estado atual.",
-                        "opcao-2": "Cada evento aplica a transição que corresponde ao estado atual.",
-                        "opcao-4": "Cada evento aplica a transição que corresponde ao estado atual.",
+                        "opcao-1": "Seria assim com um toque só. O toque do segundo 6 fez a contagem recomeçar.",
+                        "opcao-2": "No segundo 6, o portão está aberto. O botão recomeça a contagem e não fecha.",
+                        "opcao-4": "A segunda contagem não espera a primeira terminar. Ela começa no segundo 6.",
                         "blank": "Ficou em branco."
                       },
-                      "explanation": "Cada evento aplica a transição que corresponde ao estado atual."
+                      "explanation": "No segundo 0, ele abre. No 6, a contagem volta ao começo. Faltam 10 segundos: 6 + 10 = 16."
                     }
                   }
                 },
@@ -354,26 +697,26 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma planilha é dividida em duas metades. Dois computadores calculam as somas ao mesmo tempo e um terceiro soma os resultados. Que característica aparece?",
+                    "prompt": "Somar uma planilha leva 8 minutos em um computador. Ela foi dividida em duas metades iguais, e dois computadores somam ao mesmo tempo. Juntar os dois resultados leva 1 minuto. Quanto tempo leva ao todo?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Uma única máquina fazendo as duas partes em sequência"
+                          "label": "4 minutos"
                         },
                         {
                           "id": "opcao-2",
-                          "label": "Armazenamento apenas local sem comunicação"
+                          "label": "9 minutos"
                         },
                         {
                           "id": "opcao-3",
-                          "label": "Uma conta que dispensa combinar os resultados"
+                          "label": "8 minutos"
                         },
                         {
                           "id": "opcao-4",
-                          "label": "Processamento em paralelo em equipamentos diferentes"
+                          "label": "5 minutos"
                         },
                         {
                           "id": "blank",
@@ -384,12 +727,12 @@
                     "solution": {
                       "answerId": "opcao-4",
                       "feedbackByChoiceId": {
-                        "opcao-1": "As parcelas são processadas simultaneamente e reunidas para dar o total.",
-                        "opcao-2": "As parcelas são processadas simultaneamente e reunidas para dar o total.",
-                        "opcao-3": "As parcelas são processadas simultaneamente e reunidas para dar o total.",
+                        "opcao-1": "As metades levam 4 minutos. Falta o minuto de juntar os resultados.",
+                        "opcao-2": "Aqui as duas metades foram feitas uma depois da outra. Elas rodam ao mesmo tempo.",
+                        "opcao-3": "É o tempo de um computador só. Com dois, cada um faz metade.",
                         "blank": "Ficou em branco."
                       },
-                      "explanation": "As parcelas são processadas simultaneamente e reunidas para dar o total."
+                      "explanation": "Cada metade leva 4 minutos, e as duas rodam juntas. Depois vem 1 minuto para juntar: 4 + 1 = 5."
                     }
                   }
                 },
@@ -411,26 +754,171 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma escola consegue abrir um site mesmo depois que um enlace falha. Que característica da internet pode explicar isso?",
+                    "prompt": "Os dados vão de A até D. Os trechos levam: A a B, 4 milissegundos; B a D, 5; A a C, 2; C a D, 9. Qual é a rota mais rápida e o que acontece se o trecho de B a D cair?",
                     "hints": [],
+                    "figure": {
+                      "title": "A rede e os tempos",
+                      "description": "O tempo de cada trecho, em milissegundos: de A até B, 4; de B até D, 5; de A até C, 2; de C até D, 9.",
+                      "kind": "illustration",
+                      "width": 520,
+                      "height": 300,
+                      "elements": [
+                        {
+                          "shape": "line",
+                          "points": [[70, 150], [260, 60]],
+                          "color": "ink",
+                          "dashed": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [165, 105],
+                          "radius": 20,
+                          "color": "paper",
+                          "outline": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [159, 113],
+                          "text": "4",
+                          "size": 24,
+                          "color": "red"
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[260, 60], [450, 150]],
+                          "color": "ink",
+                          "dashed": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [355, 105],
+                          "radius": 20,
+                          "color": "paper",
+                          "outline": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [349, 113],
+                          "text": "5",
+                          "size": 24,
+                          "color": "red"
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[70, 150], [260, 240]],
+                          "color": "ink",
+                          "dashed": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [165, 195],
+                          "radius": 20,
+                          "color": "paper",
+                          "outline": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [159, 203],
+                          "text": "2",
+                          "size": 24,
+                          "color": "red"
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[260, 240], [450, 150]],
+                          "color": "ink",
+                          "dashed": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [355, 195],
+                          "radius": 20,
+                          "color": "paper",
+                          "outline": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [349, 203],
+                          "text": "9",
+                          "size": 24,
+                          "color": "red"
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [70, 150],
+                          "radius": 28,
+                          "color": "blue",
+                          "outline": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [62, 160],
+                          "text": "A",
+                          "size": 28,
+                          "color": "paper"
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [260, 60],
+                          "radius": 28,
+                          "color": "blue",
+                          "outline": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [252, 70],
+                          "text": "B",
+                          "size": 28,
+                          "color": "paper"
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [260, 240],
+                          "radius": 28,
+                          "color": "blue",
+                          "outline": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [252, 250],
+                          "text": "C",
+                          "size": 28,
+                          "color": "paper"
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [450, 150],
+                          "radius": 28,
+                          "color": "blue",
+                          "outline": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [442, 160],
+                          "text": "D",
+                          "size": 28,
+                          "color": "paper"
+                        }
+                      ]
+                    },
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Cada site só admite um cabo fixo"
+                          "label": "A, C, D. Se cair, nada muda"
                         },
                         {
                           "id": "opcao-2",
-                          "label": "O navegador sempre guarda cópia completa de todos os sites"
+                          "label": "A, B, D. Se cair, os dados não chegam"
                         },
                         {
                           "id": "opcao-3",
-                          "label": "Os roteadores podem encaminhar os dados por outro caminho disponível"
+                          "label": "A, B, D. Se cair, os dados vão por A, C, D"
                         },
                         {
                           "id": "opcao-4",
-                          "label": "Os pacotes só podem viajar em linha reta"
+                          "label": "A, C, D. Se cair, os dados vão por A, B, D"
                         },
                         {
                           "id": "blank",
@@ -441,17 +929,17 @@
                     "solution": {
                       "answerId": "opcao-3",
                       "feedbackByChoiceId": {
-                        "opcao-1": "Redes interligadas podem oferecer rotas alternativas.",
-                        "opcao-2": "Redes interligadas podem oferecer rotas alternativas.",
-                        "opcao-4": "Redes interligadas podem oferecer rotas alternativas.",
+                        "opcao-1": "O trecho de A a C é curto, mas a rota toda leva 2 + 9 = 11. Por B, leva 9.",
+                        "opcao-2": "A rota está certa. Mas há outro caminho: por C, os dados chegam em 11.",
+                        "opcao-4": "A rota por B é a que cai. E por C leva 11, mais do que 9.",
                         "blank": "Ficou em branco."
                       },
-                      "explanation": "Redes interligadas podem oferecer rotas alternativas."
+                      "explanation": "Some a rota inteira: por B, 4 + 5 = 9; por C, 2 + 9 = 11. Com mais de um caminho, a rede desvia da falha."
                     }
                   }
                 },
                 "learning": {
-                  "skillKey": "EF08CO06",
+                  "skillKey": "EF09CO01",
                   "problemFamilyKey": "simulado-arquiteto:computacao:q-5",
                   "purpose": "assessment",
                   "domain": "common",
@@ -468,26 +956,26 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Depois de abrir um arquivo de origem desconhecida, um computador começa a executar tarefas não solicitadas. Qual é a leitura mais cuidadosa do ocorrido?",
+                    "prompt": "Debinha abriu um arquivo que chegou por mensagem. Logo depois, o computador começou a mandar o mesmo arquivo aos contatos dela, sozinho. O que fazer primeiro?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Pode haver um programa malicioso em execução e o caso deve ser verificado por quem cuida do equipamento"
+                          "label": "Tirar o computador da rede e pedir ajuda"
                         },
                         {
                           "id": "opcao-2",
-                          "label": "O computador precisa apenas de um papel de parede novo"
+                          "label": "Apagar as mensagens que saíram e continuar"
                         },
                         {
                           "id": "opcao-3",
-                          "label": "Toda atividade inesperada prova que o teclado está quebrado"
+                          "label": "Confiar no antivírus, que está atualizado"
                         },
                         {
                           "id": "opcao-4",
-                          "label": "O nome do arquivo garante que suas ações são seguras"
+                          "label": "Abrir o arquivo de novo para ver o que ele faz"
                         },
                         {
                           "id": "blank",
@@ -498,12 +986,12 @@
                     "solution": {
                       "answerId": "opcao-1",
                       "feedbackByChoiceId": {
-                        "opcao-2": "Programas maliciosos podem iniciar ações não solicitadas. O comportamento é um indício que precisa ser investigado.",
-                        "opcao-3": "Programas maliciosos podem iniciar ações não solicitadas. O comportamento é um indício que precisa ser investigado.",
-                        "opcao-4": "Programas maliciosos podem iniciar ações não solicitadas. O comportamento é um indício que precisa ser investigado.",
+                        "opcao-2": "O programa segue em ação e manda outras.",
+                        "opcao-3": "O antivírus pode não conhecer esse programa. O computador já mostrou que algo está errado.",
+                        "opcao-4": "Abrir de novo dá outra chance ao programa malicioso.",
                         "blank": "Ficou em branco."
                       },
-                      "explanation": "Programas maliciosos podem iniciar ações não solicitadas. O comportamento é um indício que precisa ser investigado."
+                      "explanation": "Fora da rede, o programa não alcança outras pessoas. Depois, quem cuida do computador faz a limpeza."
                     }
                   }
                 },
@@ -525,26 +1013,26 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma postagem afirma que toda a cidade apoia uma proposta, mas entrevistou apenas pessoas de um clube favorável. Qual problema existe?",
+                    "prompt": "A pesquisa A ouviu 500 sócios de um clube. A pesquisa B ouviu 100 pessoas sorteadas em todos os bairros. Qual representa melhor a cidade?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "O tema perde validade por estar em texto"
+                          "label": "A, porque ouviu cinco vezes mais pessoas"
                         },
                         {
                           "id": "opcao-2",
-                          "label": "A amostra pode não representar a cidade"
+                          "label": "B, porque o sorteio alcançou todos os bairros"
                         },
                         {
                           "id": "opcao-3",
-                          "label": "Toda pesquisa deve ter respostas idênticas"
+                          "label": "As duas juntas, porque somam 600 pessoas"
                         },
                         {
                           "id": "opcao-4",
-                          "label": "O clube representa a cidade se houver muitas respostas dentro dele"
+                          "label": "Nenhuma: seria preciso ouvir a cidade toda"
                         },
                         {
                           "id": "blank",
@@ -555,12 +1043,12 @@
                     "solution": {
                       "answerId": "opcao-2",
                       "feedbackByChoiceId": {
-                        "opcao-1": "A seleção de um único grupo impede generalizar para toda a população.",
-                        "opcao-3": "A seleção de um único grupo impede generalizar para toda a população.",
-                        "opcao-4": "A seleção de um único grupo impede generalizar para toda a população.",
+                        "opcao-1": "São muitas pessoas de um lugar só. Elas mostram a opinião do clube.",
+                        "opcao-3": "Os 500 do clube ainda pesariam mais do que os 100 sorteados.",
+                        "opcao-4": "Com sorteio em todos os bairros, uma parte já mostra bem o todo.",
                         "blank": "Ficou em branco."
                       },
-                      "explanation": "A seleção de um único grupo impede generalizar para toda a população."
+                      "explanation": "Antes de olhar quantas pessoas, olhe quem são elas. Um grupo só não fala pela cidade."
                     }
                   }
                 },
@@ -582,22 +1070,22 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A escola quer publicar um vídeo na internet. Nele aparece Debinha. A autorização dela vale só para mostrar o vídeo dentro da escola. O que fazer antes de publicar?",
+                    "prompt": "Debinha aparece em um vídeo da escola. A autorização dela vale só para mostrar o vídeo dentro da escola. Agora a escola quer publicar na internet. O que fazer antes?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Publicar, porque o vídeo foi gravado na escola"
+                          "label": "Publicar, porque ela já autorizou o vídeo"
                         },
                         {
                           "id": "opcao-2",
-                          "label": "Escrever só o primeiro nome dela e manter o rosto"
+                          "label": "Publicar e tirar o nome dela da legenda"
                         },
                         {
                           "id": "opcao-3",
-                          "label": "Cortar a parte em que Debinha aparece ou pedir uma autorização para a internet"
+                          "label": "Cortar a parte dela ou pedir nova autorização"
                         },
                         {
                           "id": "opcao-4",
@@ -612,12 +1100,12 @@
                     "solution": {
                       "answerId": "opcao-3",
                       "feedbackByChoiceId": {
-                        "opcao-1": "A autorização dada vale só para dentro da escola. Na internet, muito mais gente vê o vídeo, e isso pede outra autorização.",
-                        "opcao-2": "A autorização dada vale só para dentro da escola. Na internet, muito mais gente vê o vídeo, e isso pede outra autorização.",
-                        "opcao-4": "A autorização dada vale só para dentro da escola. Na internet, muito mais gente vê o vídeo, e isso pede outra autorização.",
+                        "opcao-1": "Ela autorizou dentro da escola. Na internet, muito mais gente vê.",
+                        "opcao-2": "O rosto também mostra quem é a pessoa.",
+                        "opcao-4": "Depois de publicado, o vídeo pode ser copiado. O pedido vem antes.",
                         "blank": "Ficou em branco."
                       },
-                      "explanation": "A autorização dada vale só para dentro da escola. Na internet, muito mais gente vê o vídeo, e isso pede outra autorização."
+                      "explanation": "A autorização vale para o uso combinado. Mudou o uso, precisa de outra autorização."
                     }
                   }
                 },
@@ -639,26 +1127,26 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um anúncio imita uma reportagem sobre um produto. O que ajuda a identificar sua finalidade?",
+                    "prompt": "Uma página parece reportagem e elogia um produto. O que ajuda a descobrir se é um anúncio?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Contar quantas fotos aparecem"
+                          "label": "Ver se tem data e nome de jornal"
                         },
                         {
                           "id": "opcao-2",
-                          "label": "Confiar no texto por ter título formal"
+                          "label": "Ver se muita gente compartilhou"
                         },
                         {
                           "id": "opcao-3",
-                          "label": "Compartilhar para medir as reações"
+                          "label": "Ver se o texto está bem escrito"
                         },
                         {
                           "id": "opcao-4",
-                          "label": "Verificar quem publicou, se há patrocínio e se as afirmações têm fontes independentes"
+                          "label": "Ver quem pagou e procurar outra fonte"
                         },
                         {
                           "id": "blank",
@@ -669,12 +1157,12 @@
                     "solution": {
                       "answerId": "opcao-4",
                       "feedbackByChoiceId": {
-                        "opcao-1": "Autoria, financiamento e evidências ajudam a distinguir informação de promoção.",
-                        "opcao-2": "Autoria, financiamento e evidências ajudam a distinguir informação de promoção.",
-                        "opcao-3": "Autoria, financiamento e evidências ajudam a distinguir informação de promoção.",
+                        "opcao-1": "Um anúncio também pode pôr data e nome de jornal.",
+                        "opcao-2": "O número mostra o alcance, e não quem pagou pelo texto.",
+                        "opcao-3": "Um anúncio bem escrito continua sendo um anúncio.",
                         "blank": "Ficou em branco."
                       },
-                      "explanation": "Autoria, financiamento e evidências ajudam a distinguir informação de promoção."
+                      "explanation": "Quem pagou mostra para que o texto existe. Outra fonte, que não vende o produto, mostra se o elogio é verdade."
                     }
                   }
                 },
@@ -717,26 +1205,65 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma função retorna 0 quando n = 0. Nos outros casos, retorna n mais o resultado da função para n − 1. O que retorna para n = 3?",
+                    "prompt": "A função soma(n) segue duas regras. soma(0) vale 0. Para os outros números, soma(n) vale n mais soma(n − 1). Quanto vale soma(4)?",
                     "hints": [],
+                    "figure": {
+                      "title": "A função soma",
+                      "description": "soma de 0 vale 0. Para os outros números, soma de n vale n mais soma de n menos 1.",
+                      "kind": "illustration",
+                      "width": 520,
+                      "height": 300,
+                      "elements": [
+                        {
+                          "shape": "rect",
+                          "origin": [40, 50],
+                          "width": 440,
+                          "height": 80,
+                          "color": "violet",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [64, 100],
+                          "text": "soma(0) = 0",
+                          "size": 28,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [40, 160],
+                          "width": 440,
+                          "height": 80,
+                          "color": "blue",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [64, 210],
+                          "text": "soma(n) = n + soma(n − 1)",
+                          "size": 28,
+                          "color": "ink"
+                        }
+                      ]
+                    },
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "3"
-                        },
-                        {
-                          "id": "opcao-2",
-                          "label": "6"
-                        },
-                        {
-                          "id": "opcao-3",
                           "label": "7"
                         },
                         {
+                          "id": "opcao-2",
+                          "label": "10"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "4"
+                        },
+                        {
                           "id": "opcao-4",
-                          "label": "0"
+                          "label": "24"
                         },
                         {
                           "id": "blank",
@@ -747,12 +1274,12 @@
                     "solution": {
                       "answerId": "opcao-2",
                       "feedbackByChoiceId": {
-                        "opcao-1": "As chamadas somam 3 + 2 + 1 e param no caso base, que vale 0.",
-                        "opcao-3": "As chamadas somam 3 + 2 + 1 e param no caso base, que vale 0.",
-                        "opcao-4": "As chamadas somam 3 + 2 + 1 e param no caso base, que vale 0.",
+                        "opcao-1": "Aqui só entraram 4 e 3. A função continua descendo: faltam 2, 1 e 0.",
+                        "opcao-3": "O 4 é só a primeira parcela. Falta somar o resultado de soma(3).",
+                        "opcao-4": "Aqui os números foram multiplicados. A regra manda somar.",
                         "blank": "Ficou em branco."
                       },
-                      "explanation": "As chamadas somam 3 + 2 + 1 e param no caso base, que vale 0."
+                      "explanation": "Desça até a parada e suba somando: soma(0) = 0, soma(1) = 1, soma(2) = 3, soma(3) = 6 e soma(4) = 10."
                     }
                   }
                 },
@@ -774,26 +1301,188 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma lista ordenada contém 4, 9, 13, 21, 40. A busca binária procura 9. Após comparar com 13, qual trecho ainda pode conter 9?",
+                    "prompt": "Os 15 códigos de ingresso estão em ordem. Para achar um código, o programa abre o do meio, descarta a metade onde ele não pode estar e repete. Quantos códigos ele abre, no máximo?",
                     "hints": [],
+                    "figure": {
+                      "title": "Os 15 códigos em ordem",
+                      "description": "Quinze caixas em ordem, do menor código para o maior. A do meio está marcada: é a primeira que o programa abre.",
+                      "kind": "illustration",
+                      "width": 520,
+                      "height": 300,
+                      "elements": [
+                        {
+                          "shape": "rect",
+                          "origin": [20, 110],
+                          "width": 32,
+                          "height": 60,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [52, 110],
+                          "width": 32,
+                          "height": 60,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [84, 110],
+                          "width": 32,
+                          "height": 60,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [116, 110],
+                          "width": 32,
+                          "height": 60,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [148, 110],
+                          "width": 32,
+                          "height": 60,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [180, 110],
+                          "width": 32,
+                          "height": 60,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [212, 110],
+                          "width": 32,
+                          "height": 60,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [244, 110],
+                          "width": 32,
+                          "height": 60,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [276, 110],
+                          "width": 32,
+                          "height": 60,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [308, 110],
+                          "width": 32,
+                          "height": 60,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [340, 110],
+                          "width": 32,
+                          "height": 60,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [372, 110],
+                          "width": 32,
+                          "height": 60,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [404, 110],
+                          "width": 32,
+                          "height": 60,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [436, 110],
+                          "width": 32,
+                          "height": 60,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [468, 110],
+                          "width": 32,
+                          "height": 60,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [20, 86],
+                          "text": "menor",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [434, 86],
+                          "text": "maior",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[260, 230], [260, 178]],
+                          "color": "amber",
+                          "dashed": false
+                        },
+                        {
+                          "shape": "polygon",
+                          "points": [[260, 178], [254, 190], [266, 190]],
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [159, 260],
+                          "text": "primeira que abre",
+                          "size": 22,
+                          "color": "ink"
+                        }
+                      ]
+                    },
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "4 e 9"
+                          "label": "4"
                         },
                         {
                           "id": "opcao-2",
-                          "label": "21 e 40"
+                          "label": "15"
                         },
                         {
                           "id": "opcao-3",
-                          "label": "13 e 21"
+                          "label": "8"
                         },
                         {
                           "id": "opcao-4",
-                          "label": "A lista inteira"
+                          "label": "3"
                         },
                         {
                           "id": "blank",
@@ -804,12 +1493,12 @@
                     "solution": {
                       "answerId": "opcao-1",
                       "feedbackByChoiceId": {
-                        "opcao-2": "Como 9 é menor que 13, só a parte anterior ao meio precisa ser examinada.",
-                        "opcao-3": "Como 9 é menor que 13, só a parte anterior ao meio precisa ser examinada.",
-                        "opcao-4": "Como 9 é menor que 13, só a parte anterior ao meio precisa ser examinada.",
+                        "opcao-2": "Isso é abrir um por um. Aqui, cada abertura descarta cerca de metade.",
+                        "opcao-3": "O 8º é o do meio, o primeiro que ele abre. Depois sobram só 7 para procurar.",
+                        "opcao-4": "Com 3 aberturas, dá para procurar em até 7 códigos. Com 15, pode faltar uma.",
                         "blank": "Ficou em branco."
                       },
-                      "explanation": "Como 9 é menor que 13, só a parte anterior ao meio precisa ser examinada."
+                      "explanation": "Depois da 1ª abertura sobram 7. Depois da 2ª, 3. Depois da 3ª, 1. A 4ª abre o último."
                     }
                   }
                 },
@@ -831,26 +1520,128 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um portão tem estados fechado e aberto. No estado fechado, o botão muda para aberto. No aberto, o fim do tempo muda para fechado. O portão inicia fechado. Após botão e fim do tempo, em que estado fica?",
+                    "prompt": "O portão começa fechado. O botão abre o portão e começa a contar 10 segundos. Se o botão for apertado com o portão aberto, a contagem recomeça. Alguém aperta no segundo 0 e no segundo 6. Quando o portão fecha?",
                     "hints": [],
+                    "figure": {
+                      "title": "Os estados do portão",
+                      "description": "Dois estados: fechado e aberto. No fechado, o botão leva para aberto e começa a contar 10 segundos. No aberto, o botão recomeça a contagem. No fim dos 10 segundos, o portão volta para fechado.",
+                      "kind": "illustration",
+                      "width": 520,
+                      "height": 300,
+                      "elements": [
+                        {
+                          "shape": "rect",
+                          "origin": [30, 110],
+                          "width": 140,
+                          "height": 70,
+                          "color": "ink",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [51, 154],
+                          "text": "fechado",
+                          "size": 26,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [350, 110],
+                          "width": 140,
+                          "height": 70,
+                          "color": "green",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [378, 154],
+                          "text": "aberto",
+                          "size": 26,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[176, 128], [344, 128]],
+                          "color": "blue",
+                          "dashed": false
+                        },
+                        {
+                          "shape": "polygon",
+                          "points": [[344, 128], [332, 122], [332, 134]],
+                          "color": "blue",
+                          "outline": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [230, 116],
+                          "text": "botão",
+                          "size": 22,
+                          "color": "blue"
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[344, 164], [176, 164]],
+                          "color": "red",
+                          "dashed": false
+                        },
+                        {
+                          "shape": "polygon",
+                          "points": [[176, 164], [188, 170], [188, 158]],
+                          "color": "red",
+                          "outline": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [189, 200],
+                          "text": "fim dos 10 s",
+                          "size": 22,
+                          "color": "red"
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[390, 110], [390, 66], [450, 66]],
+                          "color": "blue",
+                          "dashed": false
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[450, 66], [450, 106]],
+                          "color": "blue",
+                          "dashed": false
+                        },
+                        {
+                          "shape": "polygon",
+                          "points": [[450, 106], [456, 94], [444, 94]],
+                          "color": "blue",
+                          "outline": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [236, 46],
+                          "text": "botão: recomeça a contagem",
+                          "size": 18,
+                          "color": "blue"
+                        }
+                      ]
+                    },
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Aberto"
+                          "label": "No segundo 10"
                         },
                         {
                           "id": "opcao-2",
-                          "label": "Nos dois estados"
+                          "label": "No segundo 6"
                         },
                         {
                           "id": "opcao-3",
-                          "label": "Fechado"
+                          "label": "No segundo 16"
                         },
                         {
                           "id": "opcao-4",
-                          "label": "Sem estado"
+                          "label": "No segundo 20"
                         },
                         {
                           "id": "blank",
@@ -861,12 +1652,12 @@
                     "solution": {
                       "answerId": "opcao-3",
                       "feedbackByChoiceId": {
-                        "opcao-1": "Cada evento aplica a transição que corresponde ao estado atual.",
-                        "opcao-2": "Cada evento aplica a transição que corresponde ao estado atual.",
-                        "opcao-4": "Cada evento aplica a transição que corresponde ao estado atual.",
+                        "opcao-1": "Seria assim com um toque só. O toque do segundo 6 fez a contagem recomeçar.",
+                        "opcao-2": "No segundo 6, o portão está aberto. O botão recomeça a contagem e não fecha.",
+                        "opcao-4": "A segunda contagem não espera a primeira terminar. Ela começa no segundo 6.",
                         "blank": "Ficou em branco."
                       },
-                      "explanation": "Cada evento aplica a transição que corresponde ao estado atual."
+                      "explanation": "No segundo 0, ele abre. No 6, a contagem volta ao começo. Faltam 10 segundos: 6 + 10 = 16."
                     }
                   }
                 },
@@ -888,26 +1679,26 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma planilha é dividida em duas metades. Dois computadores calculam as somas ao mesmo tempo e um terceiro soma os resultados. Que característica aparece?",
+                    "prompt": "Somar uma planilha leva 8 minutos em um computador. Ela foi dividida em duas metades iguais, e dois computadores somam ao mesmo tempo. Juntar os dois resultados leva 1 minuto. Quanto tempo leva ao todo?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Uma única máquina fazendo as duas partes em sequência"
+                          "label": "4 minutos"
                         },
                         {
                           "id": "opcao-2",
-                          "label": "Armazenamento apenas local sem comunicação"
+                          "label": "9 minutos"
                         },
                         {
                           "id": "opcao-3",
-                          "label": "Uma conta que dispensa combinar os resultados"
+                          "label": "8 minutos"
                         },
                         {
                           "id": "opcao-4",
-                          "label": "Processamento em paralelo em equipamentos diferentes"
+                          "label": "5 minutos"
                         },
                         {
                           "id": "blank",
@@ -918,12 +1709,12 @@
                     "solution": {
                       "answerId": "opcao-4",
                       "feedbackByChoiceId": {
-                        "opcao-1": "As parcelas são processadas simultaneamente e reunidas para dar o total.",
-                        "opcao-2": "As parcelas são processadas simultaneamente e reunidas para dar o total.",
-                        "opcao-3": "As parcelas são processadas simultaneamente e reunidas para dar o total.",
+                        "opcao-1": "As metades levam 4 minutos. Falta o minuto de juntar os resultados.",
+                        "opcao-2": "Aqui as duas metades foram feitas uma depois da outra. Elas rodam ao mesmo tempo.",
+                        "opcao-3": "É o tempo de um computador só. Com dois, cada um faz metade.",
                         "blank": "Ficou em branco."
                       },
-                      "explanation": "As parcelas são processadas simultaneamente e reunidas para dar o total."
+                      "explanation": "Cada metade leva 4 minutos, e as duas rodam juntas. Depois vem 1 minuto para juntar: 4 + 1 = 5."
                     }
                   }
                 },
@@ -945,26 +1736,171 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma escola consegue abrir um site mesmo depois que um enlace falha. Que característica da internet pode explicar isso?",
+                    "prompt": "Os dados vão de A até D. Os trechos levam: A a B, 4 milissegundos; B a D, 5; A a C, 2; C a D, 9. Qual é a rota mais rápida e o que acontece se o trecho de B a D cair?",
                     "hints": [],
+                    "figure": {
+                      "title": "A rede e os tempos",
+                      "description": "O tempo de cada trecho, em milissegundos: de A até B, 4; de B até D, 5; de A até C, 2; de C até D, 9.",
+                      "kind": "illustration",
+                      "width": 520,
+                      "height": 300,
+                      "elements": [
+                        {
+                          "shape": "line",
+                          "points": [[70, 150], [260, 60]],
+                          "color": "ink",
+                          "dashed": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [165, 105],
+                          "radius": 20,
+                          "color": "paper",
+                          "outline": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [159, 113],
+                          "text": "4",
+                          "size": 24,
+                          "color": "red"
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[260, 60], [450, 150]],
+                          "color": "ink",
+                          "dashed": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [355, 105],
+                          "radius": 20,
+                          "color": "paper",
+                          "outline": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [349, 113],
+                          "text": "5",
+                          "size": 24,
+                          "color": "red"
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[70, 150], [260, 240]],
+                          "color": "ink",
+                          "dashed": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [165, 195],
+                          "radius": 20,
+                          "color": "paper",
+                          "outline": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [159, 203],
+                          "text": "2",
+                          "size": 24,
+                          "color": "red"
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[260, 240], [450, 150]],
+                          "color": "ink",
+                          "dashed": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [355, 195],
+                          "radius": 20,
+                          "color": "paper",
+                          "outline": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [349, 203],
+                          "text": "9",
+                          "size": 24,
+                          "color": "red"
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [70, 150],
+                          "radius": 28,
+                          "color": "blue",
+                          "outline": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [62, 160],
+                          "text": "A",
+                          "size": 28,
+                          "color": "paper"
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [260, 60],
+                          "radius": 28,
+                          "color": "blue",
+                          "outline": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [252, 70],
+                          "text": "B",
+                          "size": 28,
+                          "color": "paper"
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [260, 240],
+                          "radius": 28,
+                          "color": "blue",
+                          "outline": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [252, 250],
+                          "text": "C",
+                          "size": 28,
+                          "color": "paper"
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [450, 150],
+                          "radius": 28,
+                          "color": "blue",
+                          "outline": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [442, 160],
+                          "text": "D",
+                          "size": 28,
+                          "color": "paper"
+                        }
+                      ]
+                    },
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Cada site só admite um cabo fixo"
+                          "label": "A, C, D. Se cair, nada muda"
                         },
                         {
                           "id": "opcao-2",
-                          "label": "O navegador sempre guarda cópia completa de todos os sites"
+                          "label": "A, B, D. Se cair, os dados não chegam"
                         },
                         {
                           "id": "opcao-3",
-                          "label": "Os roteadores podem encaminhar os dados por outro caminho disponível"
+                          "label": "A, B, D. Se cair, os dados vão por A, C, D"
                         },
                         {
                           "id": "opcao-4",
-                          "label": "Os pacotes só podem viajar em linha reta"
+                          "label": "A, C, D. Se cair, os dados vão por A, B, D"
                         },
                         {
                           "id": "blank",
@@ -975,17 +1911,17 @@
                     "solution": {
                       "answerId": "opcao-3",
                       "feedbackByChoiceId": {
-                        "opcao-1": "Redes interligadas podem oferecer rotas alternativas.",
-                        "opcao-2": "Redes interligadas podem oferecer rotas alternativas.",
-                        "opcao-4": "Redes interligadas podem oferecer rotas alternativas.",
+                        "opcao-1": "O trecho de A a C é curto, mas a rota toda leva 2 + 9 = 11. Por B, leva 9.",
+                        "opcao-2": "A rota está certa. Mas há outro caminho: por C, os dados chegam em 11.",
+                        "opcao-4": "A rota por B é a que cai. E por C leva 11, mais do que 9.",
                         "blank": "Ficou em branco."
                       },
-                      "explanation": "Redes interligadas podem oferecer rotas alternativas."
+                      "explanation": "Some a rota inteira: por B, 4 + 5 = 9; por C, 2 + 9 = 11. Com mais de um caminho, a rede desvia da falha."
                     }
                   }
                 },
                 "learning": {
-                  "skillKey": "EF08CO06",
+                  "skillKey": "EF09CO01",
                   "problemFamilyKey": "simulado-arquiteto:computacao:q-5",
                   "purpose": "assessment",
                   "domain": "common",
@@ -1002,26 +1938,26 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Depois de abrir um arquivo de origem desconhecida, um computador começa a executar tarefas não solicitadas. Qual é a leitura mais cuidadosa do ocorrido?",
+                    "prompt": "Debinha abriu um arquivo que chegou por mensagem. Logo depois, o computador começou a mandar o mesmo arquivo aos contatos dela, sozinho. O que fazer primeiro?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Pode haver um programa malicioso em execução e o caso deve ser verificado por quem cuida do equipamento"
+                          "label": "Tirar o computador da rede e pedir ajuda"
                         },
                         {
                           "id": "opcao-2",
-                          "label": "O computador precisa apenas de um papel de parede novo"
+                          "label": "Apagar as mensagens que saíram e continuar"
                         },
                         {
                           "id": "opcao-3",
-                          "label": "Toda atividade inesperada prova que o teclado está quebrado"
+                          "label": "Confiar no antivírus, que está atualizado"
                         },
                         {
                           "id": "opcao-4",
-                          "label": "O nome do arquivo garante que suas ações são seguras"
+                          "label": "Abrir o arquivo de novo para ver o que ele faz"
                         },
                         {
                           "id": "blank",
@@ -1032,12 +1968,12 @@
                     "solution": {
                       "answerId": "opcao-1",
                       "feedbackByChoiceId": {
-                        "opcao-2": "Programas maliciosos podem iniciar ações não solicitadas. O comportamento é um indício que precisa ser investigado.",
-                        "opcao-3": "Programas maliciosos podem iniciar ações não solicitadas. O comportamento é um indício que precisa ser investigado.",
-                        "opcao-4": "Programas maliciosos podem iniciar ações não solicitadas. O comportamento é um indício que precisa ser investigado.",
+                        "opcao-2": "O programa segue em ação e manda outras.",
+                        "opcao-3": "O antivírus pode não conhecer esse programa. O computador já mostrou que algo está errado.",
+                        "opcao-4": "Abrir de novo dá outra chance ao programa malicioso.",
                         "blank": "Ficou em branco."
                       },
-                      "explanation": "Programas maliciosos podem iniciar ações não solicitadas. O comportamento é um indício que precisa ser investigado."
+                      "explanation": "Fora da rede, o programa não alcança outras pessoas. Depois, quem cuida do computador faz a limpeza."
                     }
                   }
                 },
@@ -1059,26 +1995,26 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma postagem afirma que toda a cidade apoia uma proposta, mas entrevistou apenas pessoas de um clube favorável. Qual problema existe?",
+                    "prompt": "A pesquisa A ouviu 500 sócios de um clube. A pesquisa B ouviu 100 pessoas sorteadas em todos os bairros. Qual representa melhor a cidade?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "O tema perde validade por estar em texto"
+                          "label": "A, porque ouviu cinco vezes mais pessoas"
                         },
                         {
                           "id": "opcao-2",
-                          "label": "A amostra pode não representar a cidade"
+                          "label": "B, porque o sorteio alcançou todos os bairros"
                         },
                         {
                           "id": "opcao-3",
-                          "label": "Toda pesquisa deve ter respostas idênticas"
+                          "label": "As duas juntas, porque somam 600 pessoas"
                         },
                         {
                           "id": "opcao-4",
-                          "label": "O clube representa a cidade se houver muitas respostas dentro dele"
+                          "label": "Nenhuma: seria preciso ouvir a cidade toda"
                         },
                         {
                           "id": "blank",
@@ -1089,12 +2025,12 @@
                     "solution": {
                       "answerId": "opcao-2",
                       "feedbackByChoiceId": {
-                        "opcao-1": "A seleção de um único grupo impede generalizar para toda a população.",
-                        "opcao-3": "A seleção de um único grupo impede generalizar para toda a população.",
-                        "opcao-4": "A seleção de um único grupo impede generalizar para toda a população.",
+                        "opcao-1": "São muitas pessoas de um lugar só. Elas mostram a opinião do clube.",
+                        "opcao-3": "Os 500 do clube ainda pesariam mais do que os 100 sorteados.",
+                        "opcao-4": "Com sorteio em todos os bairros, uma parte já mostra bem o todo.",
                         "blank": "Ficou em branco."
                       },
-                      "explanation": "A seleção de um único grupo impede generalizar para toda a população."
+                      "explanation": "Antes de olhar quantas pessoas, olhe quem são elas. Um grupo só não fala pela cidade."
                     }
                   }
                 },
@@ -1116,22 +2052,22 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A escola quer publicar um vídeo na internet. Nele aparece Debinha. A autorização dela vale só para mostrar o vídeo dentro da escola. O que fazer antes de publicar?",
+                    "prompt": "Debinha aparece em um vídeo da escola. A autorização dela vale só para mostrar o vídeo dentro da escola. Agora a escola quer publicar na internet. O que fazer antes?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Publicar, porque o vídeo foi gravado na escola"
+                          "label": "Publicar, porque ela já autorizou o vídeo"
                         },
                         {
                           "id": "opcao-2",
-                          "label": "Escrever só o primeiro nome dela e manter o rosto"
+                          "label": "Publicar e tirar o nome dela da legenda"
                         },
                         {
                           "id": "opcao-3",
-                          "label": "Cortar a parte em que Debinha aparece ou pedir uma autorização para a internet"
+                          "label": "Cortar a parte dela ou pedir nova autorização"
                         },
                         {
                           "id": "opcao-4",
@@ -1146,12 +2082,12 @@
                     "solution": {
                       "answerId": "opcao-3",
                       "feedbackByChoiceId": {
-                        "opcao-1": "A autorização dada vale só para dentro da escola. Na internet, muito mais gente vê o vídeo, e isso pede outra autorização.",
-                        "opcao-2": "A autorização dada vale só para dentro da escola. Na internet, muito mais gente vê o vídeo, e isso pede outra autorização.",
-                        "opcao-4": "A autorização dada vale só para dentro da escola. Na internet, muito mais gente vê o vídeo, e isso pede outra autorização.",
+                        "opcao-1": "Ela autorizou dentro da escola. Na internet, muito mais gente vê.",
+                        "opcao-2": "O rosto também mostra quem é a pessoa.",
+                        "opcao-4": "Depois de publicado, o vídeo pode ser copiado. O pedido vem antes.",
                         "blank": "Ficou em branco."
                       },
-                      "explanation": "A autorização dada vale só para dentro da escola. Na internet, muito mais gente vê o vídeo, e isso pede outra autorização."
+                      "explanation": "A autorização vale para o uso combinado. Mudou o uso, precisa de outra autorização."
                     }
                   }
                 },
@@ -1173,26 +2109,26 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um anúncio imita uma reportagem sobre um produto. O que ajuda a identificar sua finalidade?",
+                    "prompt": "Uma página parece reportagem e elogia um produto. O que ajuda a descobrir se é um anúncio?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Contar quantas fotos aparecem"
+                          "label": "Ver se tem data e nome de jornal"
                         },
                         {
                           "id": "opcao-2",
-                          "label": "Confiar no texto por ter título formal"
+                          "label": "Ver se muita gente compartilhou"
                         },
                         {
                           "id": "opcao-3",
-                          "label": "Compartilhar para medir as reações"
+                          "label": "Ver se o texto está bem escrito"
                         },
                         {
                           "id": "opcao-4",
-                          "label": "Verificar quem publicou, se há patrocínio e se as afirmações têm fontes independentes"
+                          "label": "Ver quem pagou e procurar outra fonte"
                         },
                         {
                           "id": "blank",
@@ -1203,12 +2139,12 @@
                     "solution": {
                       "answerId": "opcao-4",
                       "feedbackByChoiceId": {
-                        "opcao-1": "Autoria, financiamento e evidências ajudam a distinguir informação de promoção.",
-                        "opcao-2": "Autoria, financiamento e evidências ajudam a distinguir informação de promoção.",
-                        "opcao-3": "Autoria, financiamento e evidências ajudam a distinguir informação de promoção.",
+                        "opcao-1": "Um anúncio também pode pôr data e nome de jornal.",
+                        "opcao-2": "O número mostra o alcance, e não quem pagou pelo texto.",
+                        "opcao-3": "Um anúncio bem escrito continua sendo um anúncio.",
                         "blank": "Ficou em branco."
                       },
-                      "explanation": "Autoria, financiamento e evidências ajudam a distinguir informação de promoção."
+                      "explanation": "Quem pagou mostra para que o texto existe. Outra fonte, que não vende o produto, mostra se o elogio é verdade."
                     }
                   }
                 },
@@ -1248,11 +2184,19 @@
             "EF08CO03",
             "EF09CO03",
             "EF08CO05",
-            "EF08CO06",
+            "EF09CO01",
             "EF09CO04",
             "EF08CO11",
             "EF09CO09",
-            "EF09CO10"
+            "EF09CO10",
+            "EF08CO02",
+            "EF69CO02",
+            "EF69CO09",
+            "EF08CO06",
+            "EF69CO10",
+            "EF08CO10",
+            "EF08CO08",
+            "EF08CO07"
           ],
           "prerequisiteKeys": [],
           "trackKeys": [],

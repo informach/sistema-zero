@@ -42,7 +42,7 @@
       "bncc": "EF07CO03",
       "stops": ["Organizar", "Programar", "Integrar"],
       "icons": ["list-ordered", "code-xml", "users"],
-      "adult": "Os dados são simulados. O limite de 40% pertence a este experimento. O estudante integra a regra de chuva à de umidade e compara as previsões. Em uma extensão opcional, observe como incorpora uma sugestão real e explica o efeito.",
+      "adult": "Os dados são simulados. O limite de 40% pertence a este experimento. O estudante testa a sugestão de um ajudante de IA, corrige a regra e compara as previsões.",
       "ask": "Por que guardar os dados de cada canteiro? Qual teste mostra o efeito de incluir a previsão de chuva?",
       "rounds": [
         [
@@ -58,10 +58,10 @@
           "Só A e C estavam abaixo do limite. B ficou exatamente em quarenta e não recebeu água."
         ],
         [
-          "Rega sem desperdício",
-          "Regue só abaixo de 40% e pule os canteiros com chuva. Escolha uma regra e preveja onde a válvula vai abrir.",
-          "Leia os dois dados de cada ficha. C está seco, mas já recebe chuva. B não está abaixo do limite.",
-          "A recebeu água. B já estava no limite e C recebeu chuva. A regra nova evitou uma rega desnecessária."
+          "Teste a sugestão",
+          "Um ajudante de IA sugeriu: “abra se estiver abaixo de 40% OU sem chuva”. Vamos regar só terra seca e sem chuva. Escolha a regra e preveja onde a válvula abre.",
+          "Aplique a regra em cada ficha. Quem passa com OU? E quem passa com E?",
+          "A recebeu água. B já estava no limite e C recebeu chuva. A sugestão da IA parecia boa, e o teste mostrou a falha."
         ]
       ],
       "exemplos": [
@@ -76,7 +76,7 @@
       "bncc": "EF07CO06",
       "stops": ["Montar", "Recuperar", "Confirmar"],
       "icons": ["package", "rotate-ccw", "radio"],
-      "adult": "O estudante pode simular a transmissão com cartões. Basta numerar as partes, conferir o identificador e testar a perda da última confirmação.",
+      "adult": "O estudante lê o código do envio e a posição de cada parte, pede só o que falta e testa a perda da última confirmação.",
       "ask": "Como saber se faltou uma parte ou se a mensagem chegou e só a confirmação se perdeu?",
       "rounds": [
         [
@@ -87,9 +87,9 @@
         ],
         [
           "Uma parte sumiu",
-          "Chegaram dois pacotes H8. Selecione o que falta e faça um pedido de reenvio ao transmissor.",
-          "O receptor já tem o primeiro e o terceiro pacotes. Peça a parte ausente do mesmo envio.",
-          "O transmissor reenviou só H8, parte dois. O receptor completou a mensagem e pode confirmar."
+          "O envio H8 tem cinco partes, e cinco pacotes chegaram fora de ordem. Mesmo assim, a mensagem não abre. O que pedir de volta?",
+          "Leia o código antes da posição. Todos os pacotes são do envio H8?",
+          "Um dos cinco era do envio H7. O transmissor reenviou H8, parte três, e a mensagem ficou completa."
         ],
         [
           "Recebido duas vezes",
@@ -100,7 +100,7 @@
       ],
       "exemplos": [
         "Exemplo: chegaram K2 1/2, M5 1/3 e K2 2/2. A mensagem K2 usa só os pacotes K2, do 1/2 para o 2/2. O M5 é de outro envio.",
-        "Exemplo: do envio M5, com 4 partes, chegaram 1/4, 2/4 e 4/4. Falta M5 3/4. O pedido leva o código do envio e a posição.",
+        "Exemplo: do envio M5, com 4 partes, chegaram M5 4/4, K2 3/4, M5 1/4 e M5 2/4. O K2 é de outro envio. Falta M5 3/4.",
         "Exemplo: a encomenda 31 já foi entregue, mas o recibo sumiu e ela voltou. O registro mostra 31. Não entregue outra vez e mande um novo recibo."
       ]
     },
@@ -144,8 +144,8 @@
       "bncc": "EF07CO10",
       "stops": ["Separar", "Investigar", "Verificar"],
       "icons": ["recycle", "search", "map-pin"],
-      "adult": "Os pontos do exercício são fictícios. Como extensão opcional com um adulto, consultem um localizador de verdade, confirmem o material aceito e anotem o ponto público, a fonte e a data. Não informem o endereço da criança nem manuseiem pilhas danificadas.",
-      "ask": "Qual ponto da simulação aceita o material? Como conferir essa informação em uma fonte oficial com um adulto?",
+      "adult": "Os pontos do exercício são fictícios. A criança compara quem publicou, quando publicou e que materiais cada ponto aceita. A pesquisa extra é opcional.",
+      "ask": "Qual ponto da simulação aceita o material? Como conferir essa informação em uma fonte oficial?",
       "rounds": [
         [
           "Cada peça no seu lugar",
@@ -259,7 +259,7 @@
     "offline": "Revise a conexão e o destino das peças. Manter um aparelho inseguro na rede pode trazer riscos.",
     "waste": "Comece pelo item marcado. Se ainda funciona, pode ter outro uso. Pilhas e eletrônicos precisam de coleta adequada.",
     "visit": "Confira os dois materiais e o dia de atendimento na ficha escolhida.",
-    "source": "Uma postagem sem autoria não confirma a coleta. Procure o responsável pela informação e pense no risco para a água e o solo.",
+    "source": "Essa página é antiga, e os pontos podem ter mudado. Qual fonte é mantida por quem faz a coleta?",
     "cover": "A cena de chuva mostra as gotas. A cena de rega mostra os canteiros. Qual delas ilustra sua pauta?",
     "credit": "Confira de onde vieram as medidas e se a descrição explica a figura para quem não consegue vê-la.",
     "audience": "Esta edição só tem autorização para a turma. Uma página pública pode alcançar pessoas de fora.",
@@ -282,7 +282,8 @@
     "moreB": "B passou da meta de 3 gotas.",
     "moreC": "C passou da meta de 4 gotas.",
     "stopAll": "Apagar tudo também afetaria outras gotas. Procure um bloco que só retire a gota ao chegar ao chão.",
-    "pair": "Teste cada parte e depois confira o resultado do programa inteiro."
+    "pair": "Teste cada parte e depois confira o resultado do programa inteiro.",
+    "none": "São cinco pacotes, mas um deles é de outro envio. Compare os códigos."
   },
   "articles": [
     "Em doze pulsos, a rotina criou seis gotas em A e três em B. A mesma rotina usou intervalos diferentes.",

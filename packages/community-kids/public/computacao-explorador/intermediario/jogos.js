@@ -190,7 +190,12 @@ const toyBall = shape(
     path('M41 11Q85 7 90 49Q75 36 41 11', cyan) +
     ball(43, 34, 8, white),
 )
-function box(full) {
+function box(bolas) {
+  const lugares = [
+    [21, -12],
+    [-3, -8],
+    [44, -8],
+  ]
   return (
     shape(
       path('M9 36L23 14H77L91 36L76 71H24Z', '#9d503a') +
@@ -198,7 +203,7 @@ function box(full) {
         rect(3, 34, 94, 11, 3, '#ffda83') +
         rect(37, 56, 26, 10, 4, '#fff5d2'),
       3.5,
-    ) + (full ? g(21, -12, 0.58, toyBall) : '')
+    ) + loop(bolas, (i) => g(...lugares[i], bolas > 1 ? 0.5 : 0.58, toyBall))
   )
 }
 function robot(pose) {
@@ -267,6 +272,30 @@ function speaker(on = true) {
       : line('M21 13L79 88', '#ef4651', 8))
   )
 }
+const tablet = (capa) =>
+  shape(
+    (capa ? rect(8, 14, 84, 72, 12, '#8054d8') : '') +
+      rect(14, 20, 72, 60, 8, '#293858') +
+      rect(21, 27, 58, 46, 4, '#8fdcf5') +
+      path('M21 62L42 45L56 58L66 50L79 62V73H21Z', '#58ce83'),
+  )
+const copo = () =>
+  shape(path('M26 14H74L66 90H34Z', '#e9f8ff') + path('M29 40H71L66 90H34Z', '#5cc0ef'))
+const fio = (rasgado) =>
+  shape(
+    rect(6, 30, 30, 42, 7, '#ffffff') +
+      rect(0, 38, 7, 7, 2, '#a0bdcc') +
+      rect(0, 57, 7, 7, 2, '#a0bdcc') +
+      (rasgado
+        ? line('M36 51Q50 74 60 52', navy, 7) +
+          line('M74 46Q84 30 98 46', navy, 7) +
+          line('M60 52L67 44M60 52L70 56M74 46L66 60M74 46L68 38', '#e9a119', 3)
+        : line('M36 51Q52 78 66 50T98 46', navy, 7)),
+  )
+const livro = shape(
+  path('M10 22Q30 12 50 24Q70 12 90 22V82Q70 72 50 84Q30 72 10 82Z', '#f45858') +
+    line('M50 24V84', navy, 3),
+)
 const microphone = shape(
   rect(30, 5, 40, 61, 19, '#ff8eae') +
     line('M19 43Q19 77 50 77Q81 77 81 43M50 77V93M30 94H70', navy, 6) +
@@ -440,12 +469,19 @@ const data = {
   event: initial.estacao.event,
   theme: initial.estacao.theme || 'sky',
 }
+// Quantas figuras cabem no grupo que se repete.
+const tamanho = (i, j) => ((i === 0 && j) || (i === 1 && j === 2) ? 3 : 2)
+const modelo = () => (id ? ['clap', 'jump'] : r ? ['star', 'moon', 'moon'] : ['star', 'moon'])
+const cuidados = ['cup', 'edge', 'cable', 'cover', 'book']
 function newState(i, j) {
-  const pair = i === 0 && j ? ['star', 'moon'] : i === 1 && j === 1 ? ['jump', 'clap'] : []
+  const pair =
+    i === 0 && j === 2 ? ['star', 'moon', 'moon'] : i === 1 && j === 1 ? ['jump', 'clap'] : []
   return {
     pair,
-    repeat: i !== 0 || j === 2,
-    count: i === 0 && j === 2 ? 3 : i === 1 && j ? 2 : 1,
+    repeat: i !== 0 || j > 0,
+    count: i === 0 && j === 2 ? 4 : i === 1 && j === 1 ? 2 : 1,
+    fim: '',
+    cuidar: [],
     selected: -1,
     neg: false,
     inside: i === 2 && j === 1,
@@ -457,7 +493,6 @@ function newState(i, j) {
     mark: '',
     heard: [],
     theme: '',
-    help: false,
     trace: [],
     tick: -1,
     phase: 0,
@@ -466,11 +501,11 @@ function newState(i, j) {
 function restore(i, d) {
   if (!d || d.r !== data.stars[i] || d.r === 3) return
   const out = newState(i, d.r)
-  for (const k of ['repeat', 'neg', 'inside', 'output', 'power', 'help'])
+  for (const k of ['repeat', 'neg', 'inside', 'output', 'power'])
     if (typeof d[k] === 'boolean') out[k] = d[k]
   if (
     Array.isArray(d.pair) &&
-    d.pair.length <= 2 &&
+    d.pair.length <= tamanho(i, d.r) &&
     d.pair.every((x) => (i === 0 ? ['star', 'moon'] : ['jump', 'clap', 'wave']).includes(x))
   )
     out.pair = d.pair
@@ -485,8 +520,10 @@ function restore(i, d) {
   if (['sky', 'garden', 'space'].includes(d.theme)) out.theme = d.theme
   if ([1, 2, 3, 4, 5].includes(d.count)) out.count = d.count
   if (['key', 'mic'].includes(d.input)) out.input = d.input
-  if (['ride', 'dance', 'hide', 'exit', 'adult', 'prize', 'pass', 'respond'].includes(d.choice))
+  if (['ride', 'dance', 'hide', 'exit', 'adult', 'prize', 'half', 'pass'].includes(d.choice))
     out.choice = d.choice
+  if (['fim-star', 'fim-moon'].includes(d.fim)) out.fim = d.fim
+  if (Array.isArray(d.cuidar)) out.cuidar = cuidados.filter((k) => d.cuidar.includes(k))
   if (['drawTrain', 'drawBot'].includes(d.mark)) out.mark = d.mark
   out.helped = d.helped === true
   out.r = d.r
@@ -850,15 +887,13 @@ function enter(i) {
 /** As perguntas da rodada: a segunda aparece junto da primeira. */
 function ask() {
   if (id === 2 && r === 2 && state.inside) return [fala.feita(row()[1]), msg.changed]
-  if (id === 5 && r === 2 && state.help) return [row()[1], msg.finish]
   return [row()[1]]
 }
 function hint() {
   if (id === 3 && state.phase === 1) return msg.soundRetry
   if (id === 2 && r === 2 && state.inside) return msg.afterHint
-  if (id === 5 && r === 2 && state.help) return msg.safeHint
-  if (id === 1 && r === 2 && state.count > 3) return msg.turnDot
-  if (id === 0 && r === 1 && state.repeat) return msg.clock
+  if (id === 1 && r === 2 && state.count > 2) return msg.turnDot
+  if (id === 0 && r === 1 && state.pair.join() === modelo().join()) return msg.clock
   return row()[2]
 }
 /** O que falta fazer antes de testar ou conferir. */
@@ -866,6 +901,7 @@ function falta() {
   const s = state
   if (id < 2) {
     if (s.selected >= 0) return msg.choose
+    if (s.pair.length === tamanho(id, r)) return 'Falta escolher o último vagão.'
     if (s.pair.length) return id ? msg.step : msg.waiting
     return id ? 'Falta escolher o primeiro movimento.' : 'Falta escolher a primeira figura.'
   }
@@ -884,23 +920,22 @@ function falta() {
       return s.choice ? 'Falta escolher o enfeite.' : 'Falta escolher a palavra do convite.'
     return s.heard.length < 2 ? msg.listenBoth : 'Falta marcar um dos recados.'
   }
-  return 'Falta escolher uma ação.'
+  return r === 2 ? 'Falta marcar o que precisa mudar na mesa.' : 'Falta escolher uma ação.'
 }
 function guide() {
   const s = state
   if (id === 2 && r === 2) {
     if (!s.inside && s.truth.every(Boolean))
-      return s.truth.join() === 'yes,no' ? msg.put : msg.before
+      return s.truth.join() === 'no,yes' ? msg.put : msg.before
     if (s.truth.filter(Boolean).length === 1) return msg.oneMore
     if (s.inside) return msg.changed
   }
-  if (id === 5 && r === 2 && s.help) return msg.finish
-  if (id < 2 && s.pair.length === 1) return id ? msg.step : msg.waiting
+  if (id < 2 && s.pair.length && s.pair.length < tamanho(id, r)) return id ? msg.step : msg.waiting
   if (id === 4 && r === 1 && s.choice && !s.theme) return msg.theme
   if (id === 4 && r === 1 && s.theme && !s.choice) return msg.text
   if (id === 4 && r === 2 && s.heard.length === 2) return msg.chooseAudio
   if (id === 4 && r === 0 && s.choice && !s.mark) return msg.pick
-  if (id === 0 && r === 1 && s.repeat) return msg.clock
+  if (id === 0 && r === 1 && ready()) return msg.clock
   return row()[1]
 }
 function start(d) {
@@ -990,14 +1025,6 @@ function render() {
     root.querySelector('.tf')?.focus({ preventScroll: true })
     return
   }
-  if (keyboard && focus === 'pick:adult' && state.help) {
-    root.querySelector('.stage .opt')?.focus({ preventScroll: true })
-    return
-  }
-  if (keyboard && focus === 'pick:repeat' && state.repeat) {
-    root.querySelector('[data-go="plus"]')?.focus({ preventScroll: true })
-    return
-  }
   if (keyboard && won && !busy) {
     root.querySelector('.big')?.focus({ preventScroll: true })
     return
@@ -1021,7 +1048,11 @@ const exemplo = () => game().exemplos[r]
 function answer(game, round, s) {
   switch (game) {
     case 0:
-      return round === 0 ? s.pair : 'voltas-' + s.count
+      return round === 0
+        ? s.pair
+        : round === 1
+          ? s.pair.join('-') + '-' + s.count
+          : 'voltas-' + s.count + '-' + s.fim
     case 1:
       return round === 2
         ? [
@@ -1049,7 +1080,7 @@ function answer(game, round, s) {
         ? [s.theme, ...['sky', 'garden', 'space'].filter((x) => x !== s.theme), s.choice]
         : s.choice
     case 5:
-      return round === 2 && s.help ? ['adult', s.choice] : s.choice
+      return round === 2 ? s.cuidar.join('-') : s.choice
     default:
       throw Error('Missão desconhecida')
   }
@@ -1106,7 +1137,7 @@ port.onmessage = ({ data: reply }) => {
 function result(err = '') {
   busy = false
   if (err) {
-    const etapa = id + '.' + r + '.' + (state.inside || state.help)
+    const etapa = id + '.' + r + '.' + state.inside
     feedback(fala.engano(etapa, err, hint(), exemplo()), 'oops')
     if (keyboard)
       (root.querySelector('.bad') || root.querySelector('.stage button:not(:disabled)'))?.focus({
@@ -1250,12 +1281,12 @@ const acts = {
   sky: 'cloud-sun',
   garden: 'flower-2',
   space: 'star',
-  respond: 'message-circle',
+  half: 'message-circle',
   clap: 'hand',
   jump: 'footprints',
   wave: 'hand-heart',
   swap: 'arrow-right-left',
-  repeat: 'repeat-2',
+  book: 'book-open',
   yes: 'circle-check',
   no: 'circle-x',
   put: 'arrow-down',
@@ -1263,7 +1294,7 @@ const acts = {
   off: 'power',
   exit: 'log-out',
   hide: 'monitor-off',
-  prize: 'sparkles',
+  prize: 'lock-keyhole',
   pass: 'user-round',
   adult: 'users',
 }
@@ -1273,6 +1304,12 @@ const drawings = {
   wave: robot('wave'),
   star: starArt,
   moon,
+  'fim-star': starArt,
+  'fim-moon': moon,
+  cup: copo(),
+  edge: tablet(),
+  cable: fio(true),
+  cover: tablet(true),
   key: piano,
   mic: microphone,
   out: speaker(),
@@ -1296,7 +1333,7 @@ function pairRow(pair, readOnly = false) {
   const s = state
   return (
     '<div class="program">' +
-    loop(2, (i) => {
+    loop(tamanho(id, r), (i) => {
       const k = pair[i],
         inner = k ? fig(k) + '<span>' + words[k] + '</span>' : '<b>' + (i + 1) + '</b>'
       if (readOnly)
@@ -1330,7 +1367,7 @@ function counter() {
 function program() {
   const s = state,
     train = id === 0,
-    locked = (train && r > 0) || (!train && r === 1)
+    locked = (train && r === 2) || (!train && r === 1)
   const inside = pairRow(s.pair, locked)
   const moves = train ? ['star', 'moon'] : ['clap', 'jump', 'wave']
   return (
@@ -1345,8 +1382,10 @@ function program() {
       : '') +
     inside +
     '</div>' +
-    (train && r === 1 && !s.repeat
-      ? control('repeat', false, 'horizontal')
+    (train && r === 2
+      ? '<div class="caption"><strong>Depois, no último vagão</strong></div><div class="options">' +
+        ['fim-star', 'fim-moon'].map((k) => control(k, s.fim === k)).join('') +
+        '</div>'
       : !train && r === 1
         ? control('swap', false, 'horizontal')
         : !locked
@@ -1359,8 +1398,10 @@ function trainView() {
   const s = state,
     n = [1, 3, 4][r],
     l = s.trace.length,
-    extra = Math.max(0, Math.floor(l / 2) - n),
-    ok = s.pair.join() === 'star,moon'
+    t = modelo().length,
+    extra = Math.max(0, Math.floor(l / t) - n),
+    pedido = (i) => (r === 2 && i === 3 ? ['star', 'star', 'star'] : modelo()).join(),
+    certo = (i) => s.trace.slice(i * t, i * t + t).join() === pedido(i)
   const bg = svg(
     '0 0 600 220',
     rect(0, 0, 600, 220, 0, '#abe3fe') +
@@ -1378,6 +1419,8 @@ function trainView() {
     art(starArt) +
     icon('arrow-right') +
     art(moon) +
+    (r ? icon('arrow-right') + art(moon) : '') +
+    (r === 2 ? ' · Último 3 ' + art(starArt) : '') +
     '</div><div class="railYard">' +
     bg +
     '<div class="train">' +
@@ -1386,15 +1429,15 @@ function trainView() {
       n,
       (i) =>
         '<div class="wagon ' +
-        (s.tick >= 0 && i === Math.floor((l - 1) / 2)
+        (s.tick >= 0 && i === Math.floor((l - 1) / t)
           ? 'rolling'
-          : l >= 2 * i + 2 && !ok
+          : l >= t * i + t && !certo(i)
             ? 'miss'
             : '') +
         '"><b>' +
         (i + 1) +
         '</b>' +
-        loop(2, (j) => '<i>' + ((s.trace[i * 2 + j] && fig(s.trace[i * 2 + j])) || '') + '</i>') +
+        loop(t, (j) => '<i>' + ((s.trace[i * t + j] && fig(s.trace[i * t + j])) || '') + '</i>') +
         '</div>',
     ) +
     '</div></div><div class="trace ' +
@@ -1404,13 +1447,13 @@ function trainView() {
       n,
       (i) =>
         '<span class="' +
-        (l >= 2 * i + 2 ? (ok ? 'marked' : 'miss') : '') +
+        (l >= t * i + t ? (certo(i) ? 'marked' : 'miss') : '') +
         '">' +
-        (l >= 2 * i + 2 ? icon(ok ? 'check' : 'x') : '') +
+        (l >= t * i + t ? icon(certo(i) ? 'check' : 'x') : '') +
         '</span>',
     ) +
     '<strong>' +
-    (ok ? Math.min(n, Math.floor(l / 2)) : 0) +
+    Array.from({ length: n }, (_, i) => certo(i)).filter(Boolean).length +
     ' / ' +
     n +
     ' ' +
@@ -1422,7 +1465,8 @@ function trainView() {
 }
 function danceView() {
   const s = state,
-    n = r + 1,
+    n = r ? 2 : 1,
+    t = tamanho(1, r),
     l = s.trace.length
   return (
     '<section class="view ballroom"><div class="modelPair">' +
@@ -1437,24 +1481,24 @@ function danceView() {
     icon('music') +
     '</div><div class="trace">' +
     loop(
-      Math.max(n, Math.ceil(l / 2)),
+      Math.max(n, Math.ceil(l / t)),
       (i) =>
         '<div class="beats ' +
         (i >= n ? 'excess' : '') +
         '">' +
         loop(
-          2,
+          t,
           (j) =>
             '<i class="' +
-            (s.trace[i * 2 + j]
+            (s.trace[i * t + j]
               ? i >= n ||
-                (r < 2 && s.trace[i * 2 + j] !== ['clap', 'jump'][j]) ||
-                (r === 2 && j === 1 && s.pair[0] === s.pair[1])
+                (r < 2 && s.trace[i * t + j] !== ['clap', 'jump'][j]) ||
+                (r === 2 && s.pair.indexOf(s.pair[j]) !== j)
                 ? 'miss'
                 : 'marked'
               : '') +
             '">' +
-            (s.trace[i * 2 + j] ? icon(acts[s.trace[i * 2 + j]]) : '') +
+            (s.trace[i * t + j] ? icon(acts[s.trace[i * t + j]]) : '') +
             '</i>',
         ) +
         '</div>',
@@ -1465,7 +1509,8 @@ function danceView() {
 }
 function boxView() {
   const s = state,
-    phrases = r === 2 ? [0, 1] : [s.neg ? 1 : 0]
+    phrases = r === 2 ? [2, 3] : [s.neg ? 1 : 0],
+    bolas = r === 2 ? (s.inside ? 3 : 2) : s.inside ? 1 : 0
   const label = (k, i, j) =>
     btn(
       'truth:' + i + ':' + k,
@@ -1476,9 +1521,13 @@ function boxView() {
     )
   return (
     '<div class="view chest"><div class="boxDraw" role="img" aria-label="' +
-    (s.inside ? 'Bola dentro da caixa' : r === 2 ? 'Bola fora da caixa' : 'Caixa vazia') +
+    (bolas > 1
+      ? (bolas === 3 ? 'Três' : 'Duas') + ' bolas dentro da caixa'
+      : bolas
+        ? 'Bola dentro da caixa'
+        : 'Caixa vazia') +
     '">' +
-    art(box(s.inside)) +
+    art(box(bolas)) +
     (r === 2 && !s.inside ? art(toyBall, 'smallBall') : '') +
     '</div>' +
     (r === 2
@@ -1486,7 +1535,7 @@ function boxView() {
         (s.inside ? '' : 'before') +
         '">' +
         icon(s.inside ? 'check' : 'arrow-right') +
-        (s.inside ? 'Bola dentro' : 'Bola fora') +
+        (s.inside ? 'Mais uma bola dentro' : 'Uma bola fora') +
         '</span>'
       : '') +
     '</div><div class="phraseList">' +
@@ -1497,7 +1546,8 @@ function boxView() {
           statements[j] +
           '"><strong class="statement" data-voice="' +
           statements[j] +
-          '">A caixa ' +
+          '">' +
+          (r === 2 ? statements[j].replace(/^Não/, '<em>Não</em>') : 'A caixa ') +
           (r === 1
             ? btn(
                 'neg',
@@ -1506,10 +1556,11 @@ function boxView() {
                 'negation ' + (s.neg ? 'active' : ''),
                 'aria-pressed="' + s.neg + '"',
               )
-            : j
+            : r < 2 && j
               ? '<em>não</em> '
               : '') +
-          ' está vazia.</strong><div class="options">' +
+          (r === 2 ? '' : ' está vazia.') +
+          '</strong><div class="options">' +
           label('yes', i, j) +
           label('no', i, j) +
           '</div></div>',
@@ -1671,28 +1722,49 @@ function inviteView() {
       .join('')
   return card + '<div class="invTools">' + tools + '</div>'
 }
+// A mesa da turma. Depois do acerto, o que era perigoso já saiu do lugar.
+function mesa(pronta) {
+  const chao = 104,
+    na = (x, base, corpo) => g(x, chao - base, 0.9, corpo)
+  return svg(
+    '0 0 460 160',
+    rect(0, 142, 460, 18, 0, '#c9dcec') +
+      rect(20, chao, 400, 14, 7, '#c98a52') +
+      rect(44, chao + 14, 14, 34, 4, '#a96d3c') +
+      rect(382, chao + 14, 14, 34, 4, '#a96d3c') +
+      na(130, 66, fio(!pronta)) +
+      na(236, 76, livro) +
+      na(pronta ? 330 : 372, 78, tablet(true)) +
+      na(pronta ? 24 : 310, 81, copo()),
+    'panorama',
+  )
+}
 function shared() {
   const s = state,
-    out = s.choice === 'exit' && (r === 0 || s.help),
-    warn = r && !s.help && !(r === 1 && s.choice === 'adult')
-  const keys =
-    r === 0
-      ? ['hide', 'exit', 'pass']
-      : r === 1
-        ? ['prize', 'adult']
-        : s.help
-          ? ['pass', 'hide', 'exit']
-          : ['respond', 'adult', 'exit']
-  const alert =
-    r === 2
-      ? '<strong>Onde a Bia mora?</strong><span>Envie o endereço para jogar.</span>'
-      : '<strong>Você ganhou!</strong><span>Abra seu prêmio</span>'
+    out = r === 0 && s.choice === 'exit',
+    warn = r === 1 && s.choice !== 'adult'
+  if (r === 2)
+    return (
+      '<div class="device"><div class="deviceTop">' +
+      (s.won ? 'Mesa arrumada' : 'Mesa da turma') +
+      '</div><div class="window" role="img" aria-label="' +
+      (s.won
+        ? 'Mesa com o tablet no meio, o copo longe e o fio novo'
+        : 'Mesa com um copo de água perto do tablet, o tablet na beirada, um fio rasgado e um livro') +
+      '">' +
+      mesa(s.won) +
+      '</div></div><div class="options">' +
+      cuidados.map((k) => control(k, s.cuidar.includes(k))).join('') +
+      '</div>'
+    )
+  const keys = r === 0 ? ['hide', 'exit', 'pass'] : ['prize', 'half', 'adult']
+  const alert = '<strong>Você ganhou!</strong><span>Escreva sua senha para receber</span>'
   return (
     '<div class="device"><div class="deviceTop ' +
     (out ? 'safe' : '') +
     '">' +
     icon(out ? 'lock-keyhole' : 'user-round') +
-    (out ? 'Conta encerrada' : 'Conta da Bia · aberta') +
+    (out ? 'Conta encerrada' : 'Conta da Debinha · aberta') +
     '</div><div class="window">' +
     (out
       ? art(badge) + '<strong>Tablet livre</strong>'
@@ -1700,7 +1772,7 @@ function shared() {
         ? '<div class="warning">' + icon('triangle-alert') + alert + '</div>'
         : s.choice === 'hide'
           ? icon('monitor-off') + '<strong>Janela fechada</strong>'
-          : s.help || s.choice === 'adult'
+          : s.choice === 'adult'
             ? icon('shield-check') + '<strong>Um adulto ajudou</strong>'
             : art(invite) + '<strong>Meus convites</strong>') +
     '</div></div><div class="options">' +
@@ -1713,12 +1785,13 @@ function challenge() {
 }
 function ready() {
   const s = state
-  if (id < 2) return s.pair.length === 2 && s.selected < 0
+  if (id < 2)
+    return s.pair.length === tamanho(id, r) && s.selected < 0 && (id > 0 || r < 2 || !!s.fim)
   if (id === 2) return !!s.truth[0] && (r !== 2 || (!!s.truth[1] && s.inside))
   if (id === 3) return !!s.input
   if (id === 4)
     return !!s.choice && (r === 0 ? !!s.mark : r === 1 ? !!s.theme : s.heard.length === 2)
-  return !!s.choice
+  return r === 2 ? s.cuidar.length > 0 : !!s.choice
 }
 async function move(cmd, a, b) {
   const s = state
@@ -1756,14 +1829,14 @@ async function move(cmd, a, b) {
     }
     if (cmd === 'pick') {
       if (a === 'swap') s.pair.reverse()
-      else if (a === 'repeat') s.repeat = true
+      else if (a === 'fim-star' || a === 'fim-moon') s.fim = a
       else if (s.selected >= 0) {
         s.pair[s.selected] = a
         s.selected = -1
-      } else if (s.pair.length < 2) s.pair.push(a)
+      } else if (s.pair.length < tamanho(id, r)) s.pair.push(a)
       else return feedback(msg.empty)
-      if (s.pair.length === 1) sayNext = id ? msg.step : msg.waiting
-      if (ready() && (!r || (id === 1 && r === 2))) sayNext = msg.full
+      if (s.pair.length < tamanho(id, r)) sayNext = id ? msg.step : msg.waiting
+      else if (ready() && !(id === 1 && r === 1)) sayNext = r === 1 ? msg.clock : msg.full
     }
   } else if (id === 2) {
     if (cmd === 'neg') {
@@ -1778,14 +1851,14 @@ async function move(cmd, a, b) {
       voice = words[b]
       if (r === 2 && !s.inside)
         sayNext = s.truth.every(Boolean)
-          ? s.truth.join() === 'yes,no'
+          ? s.truth.join() === 'no,yes'
             ? msg.put
             : msg.before
           : msg.oneMore
     }
     if (a === 'put') {
       if (!s.truth.every(Boolean)) return feedback(falta(), '')
-      if (s.truth.join() !== 'yes,no') return result(msg.before)
+      if (s.truth.join() !== 'no,yes') return result(msg.before)
       s.inside = true
       s.truth = ['', '']
       sayNext = msg.changed
@@ -1807,11 +1880,9 @@ async function move(cmd, a, b) {
       if (r === 1) voice = invites[a]
     }
   } else {
-    if (r === 2 && a === 'adult') {
-      s.help = true
-      s.choice = ''
-      sayNext = msg.finish
-    } else s.choice = a
+    if (r === 2)
+      s.cuidar = cuidados.filter((k) => (k === a ? !s.cuidar.includes(k) : s.cuidar.includes(k)))
+    else s.choice = a
   }
   draft()
   tone = ''
@@ -1851,8 +1922,8 @@ async function check(replay = false) {
   if (id === 2) {
     if (!r) return result(s.truth[0] === 'yes' ? '' : msg.true)
     if (r === 1) return result(!s.neg ? msg.opposite : s.truth[0] === 'yes' ? '' : msg.negative)
-    if (!s.inside) return feedback(s.truth.join() === 'yes,no' ? msg.put : msg.before)
-    return result(s.truth.join() === 'no,yes' ? '' : msg.after)
+    if (!s.inside) return feedback(s.truth.join() === 'no,yes' ? msg.put : msg.before)
+    return result(s.truth.join() === 'yes,no' ? '' : msg.after)
   }
   if (id === 4)
     return result(
@@ -1866,21 +1937,25 @@ async function check(replay = false) {
             ? msg.event
             : msg.audio,
     )
+  if (id === 5 && r === 2) {
+    const engano = cuidados.find(
+      (x) => s.cuidar.includes(x) !== ['cup', 'edge', 'cable'].includes(x),
+    )
+    return result(engano ? msg[engano] : '')
+  }
   if (id === 5)
     return result(
       r === 1
         ? k === 'adult'
           ? ''
-          : msg.alert
-        : r === 2 && !s.help
-          ? k === 'respond'
-            ? msg.protect
-            : msg.warning
-          : k === 'exit'
-            ? ''
-            : k === 'hide'
-              ? msg.hidden
-              : msg.safe,
+          : k === 'half'
+            ? msg.half
+            : msg.alert
+        : k === 'exit'
+          ? ''
+          : k === 'hide'
+            ? msg.hidden
+            : msg.safe,
     )
   busy = true
   tone = ''
@@ -1906,13 +1981,16 @@ async function check(replay = false) {
     return finish()
   }
   const turns = s.repeat ? s.count : 1,
-    n = id === 0 ? [1, 3, 4][r] : r + 1
-  for (let i = 0; i < turns * 2; i++) {
+    n = id === 0 ? [1, 3, 3][r] : r ? 2 : 1,
+    t = s.pair.length,
+    fim = s.fim === 'fim-moon' ? 'moon' : 'star',
+    total = turns * t + (id === 0 && r === 2 ? 3 : 0)
+  for (let i = 0; i < total; i++) {
     if (seq !== token) return
-    s.tick = i % 2
-    s.trace.push(s.pair[s.tick])
+    s.tick = i < turns * t ? i % t : t
+    s.trace.push(s.pair[s.tick] ?? fim)
     render()
-    note({ star: 657, moon: 494, clap: 380, jump: 700, wave: 530 }[s.pair[s.tick]])
+    note({ star: 657, moon: 494, clap: 380, jump: 700, wave: 530 }[s.trace.at(-1)])
     await pause(545)
   }
   if (seq !== token) return
@@ -1920,20 +1998,26 @@ async function check(replay = false) {
   if (replay) return finish()
   if (!id)
     return result(
-      s.pair.join() !== 'star,moon'
-        ? s.pair[0] === 'star'
-          ? msg.second
-          : msg.pair
+      s.pair.join() !== modelo().join()
+        ? r
+          ? msg.trio
+          : s.pair[0] === 'star'
+            ? msg.second
+            : msg.pair
         : turns < n
-          ? !s.repeat
-            ? msg.need
+          ? r === 2
+            ? msg.faltaVolta
             : msg.few
           : turns > n
-            ? msg.many
-            : '',
+            ? r === 2
+              ? msg.sobraVolta
+              : msg.many
+            : r === 2 && s.fim === 'fim-moon'
+              ? msg.fim
+              : '',
     )
   if (r < 2 && s.pair.join() !== 'clap,jump') return result(r === 1 ? msg.invert : msg.dance)
-  if (s.pair[0] === s.pair[1]) return result(msg.same)
+  if (new Set(s.pair).size < s.pair.length) return result(msg.same)
   return result(turns === n ? '' : turns > n ? msg.tooMany : msg.turns)
 }
 map()

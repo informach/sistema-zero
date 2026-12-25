@@ -104,9 +104,9 @@ test('o avaliador aceita as 21 soluções sem receber anotações pessoais', () 
     { picks: [1, 0] },
     { picks: [9] },
     { picks: [7, -1] },
-    { picks: [1, 0] },
-    { picks: [1, 40] },
-    { picks: [1, 0] },
+    { picks: [0, 2, 1] },
+    { picks: [0, 2, 2] },
+    { picks: [1, 1] },
     { picks: [0, 1] },
     { picks: [35, 55] },
     { picks: [1, 0] },
@@ -114,7 +114,7 @@ test('o avaliador aceita as 21 soluções sem receber anotações pessoais', () 
     { picks: [1, 0] },
     { picks: [2, 1] },
     { picks: [30, 0] },
-    { picks: [1, 0] },
+    { picks: [1, 1] },
     { picks: [1, 1, 0] },
     { picks: [1, 0] },
     { picks: [0, 1] },
@@ -134,9 +134,9 @@ test('o avaliador aceita as 21 soluções sem receber anotações pessoais', () 
     ).toEqual(encode(i, j, play))
   }
 })
-test('rejeita limites errados, fila incompleta, inversão de tarefas e publicação aberta', () => {
+test('rejeita limites errados, certeza sem prova, inversão de tarefas e publicação aberta', () => {
   expect(verify(0, 1, { picks: [8] })).toBe('not_yet')
-  expect(verify(1, 1, { picks: [0, 0] })).toBe('not_yet')
+  expect(verify(1, 1, { picks: [0, 1, 1] })).toBe('not_yet')
   expect(verify(2, 1, { picks: [35, 50] })).toBe('not_yet')
   expect(verify(3, 0, { list: [0, 2, 1] })).toBe('not_yet')
   expect(verify(4, 2, { picks: [1, 1, 1] })).toBe('not_yet')

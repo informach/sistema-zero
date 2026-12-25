@@ -80,6 +80,7 @@ function seaArt(phone) {
   return svg('0 0 1200 600', s, 'art')
 }
 const frame = (body, cl = '') => svg('0 0 100 100', body, cl)
+// A Debinha (n = 1) tem dois coques, como nas outras telas. Com n = 2, a pessoa adulta.
 function friend(x, y, s, n = 0) {
   const hair = n ? '#512f31' : '#363057',
     skin = n ? '#9b5836' : '#ffba7f'
@@ -87,13 +88,15 @@ function friend(x, y, s, n = 0) {
     x,
     y,
     s,
-    ball(-38, -36, 23, hair) +
+    (n === 1 ? ball(-45, -70, 22, hair) + ball(46, -70, 22, hair) : '') +
+      ball(-38, -36, 23, hair) +
       ball(39, -36, 23, hair) +
       ball(0, -18, 59, hair) +
       path('M-56 77Q-55 25 0 24Q55 25 56 77Z', n ? '#ffc132' : '#8466ec') +
       ball(0, -8, 50, skin) +
       el(-23, -48, 32, 19, hair) +
       el(19, -51, 34, 24, hair) +
+      (n === 1 ? ball(-34, -58, 6, '#f57868') + ball(35, -58, 6, '#f57868') : '') +
       ball(-19, -10, 5, ink) +
       ball(19, -10, 5, ink) +
       line('M-9 7Q0 16 9 7', ink, 4) +
@@ -349,7 +352,7 @@ function symbol(k) {
       )
     case 'adult':
       return (
-        friend(40, 47, 0.57, 1) +
+        friend(40, 47, 0.57, 2) +
         friend(72, 65, 0.4) +
         ball(73, 24, 16, leaf) +
         ring('M65 24L71 30L81 18', white, 5)
@@ -932,7 +935,7 @@ const demos = [
       () => canvas(signals({}, 'gesture')),
       () => canvas(signals({ gesture: 'clap' }, 'gesture')),
     ],
-    passos: [[0, 'Toque em um sinal. Ele aparece para a Bia!', 1]],
+    passos: [[0, 'Toque em um sinal. Ele aparece para a Debinha!', 1]],
   },
   {
     pecas: ['star'],
@@ -1151,10 +1154,10 @@ function stageContent() {
     t === 'rain' ? 'Chuva. Poça no caminho do sol.' : 'Sol e caminhos secos.',
     s.phase >= 2 ? 'Porta aberta.' : 'Porta fechada.',
     s.correct
-      ? 'Bia na saída.'
+      ? 'Debinha na saída.'
       : s.read
         ? label[s.drawing]
-        : label[s.gesture] || 'Bia perto da saída.',
+        : label[s.gesture] || 'Debinha perto da saída.',
     t === 'choose' ? 'Som desligado.' : 'Tela para o recado.',
     t === 'ask' ? 'Mensagem de uma pessoa desconhecida.' : 'Cuidado com seus dados.',
   ][id]

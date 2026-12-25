@@ -19,7 +19,7 @@ O Básico trabalha seis das 33 habilidades previstas para a faixa. A busca por c
 
 1. Importar [basico.json](basico.json) no Admin com a chave `computacao-arquiteto-basico`. Conferir o [mapa das rodadas e evidências](mapa-basico.json), a faixa e a variante **Explorar o Festival em Código**. Publicar as seis atividades e a biblioteca e vinculá-la à trilha de Computação do Arquiteto.
 2. Abrir pelo catálogo e pela trilha. Conferir a retomada das estrelas pela conta após recarregar e em outro navegador. O diário, os testes dos laboratórios e as respostas livres ficam no navegador por aluno, biblioteca e revisões. Baixar o diário antes de trocar de dispositivo.
-3. Em **Para o adulto**, abrir a conferência da BNCC. As observações são temporárias e podem ser baixadas. Os registros de observação e os textos livres não compõem a resposta enviada ao avaliador.
+3. Em **Sobre esta biblioteca**, abrir a conferência da BNCC. As observações são temporárias e podem ser baixadas. Os registros de observação e os textos livres não compõem a resposta enviada ao avaliador.
 
 ## Intermediário
 
@@ -46,7 +46,7 @@ Em **Simular**, peça uma previsão e mude uma condição por vez. Confira no di
 
 1. Importar [intermediario.json](intermediario.json) no Admin com a chave `computacao-arquiteto-intermediario`. Conferir o [mapa](mapa-intermediario.json), as dez atividades e a variante **Explorar o Estúdio em Rede**. Publicar as atividades e a biblioteca e vinculá-la à trilha de Computação do Arquiteto.
 2. Abrir pelo catálogo e pela trilha. Interromper uma rodada e verificar a retomada no navegador. Depois de criar o cartaz, acessar a conta em outro navegador. Conferir estrelas, ilustração, chamada e cores. O diário, as respostas livres e os rascunhos ficam no dispositivo.
-3. Baixar o contrato, o pacote GZIP, o original recuperado e o cartaz com créditos. Em **Para o adulto**, conferir as 14 habilidades e baixar o registro de observação antes de fechar o painel.
+3. Baixar o contrato, o pacote GZIP, o original recuperado e o cartaz com créditos. Em **Sobre esta biblioteca**, conferir as 14 habilidades e baixar o registro de observação antes de fechar o painel.
 
 ## Avançado
 
@@ -74,7 +74,7 @@ A [tabela 9587 do IBGE](https://sidra.ibge.gov.br/tabela/9587) fornece as propor
 1. Importar [avancado.json](avancado.json) no Admin com a chave `computacao-arquiteto-avancado`. Conferir as dez atividades no [mapa de evidências](mapa-avancado.json) e a variante **Explorar a Mostra em Movimento**. Publicar as atividades e a biblioteca e vinculá-la à trilha de Computação do Arquiteto.
 2. Abrir a biblioteca pela trilha. Testar duas soluções para a passagem compartilhada e conferir o conflito ao escolher o mesmo trajeto no mesmo turno. Fechar a ponte, testar uma espera e isolar uma sala no simulador.
 3. Interromper uma tentativa e conferir o rascunho no navegador. Verificar a retomada das estrelas em outro navegador com a mesma conta. O diário, os testes livres e os textos da proposta ficam no dispositivo.
-4. Baixar a proposta de intervenção e o diário. Em **Para o adulto**, conferir as 13 habilidades do Avançado e baixar o registro de observação antes de fechar o painel.
+4. Baixar a proposta de intervenção e o diário. Em **Sobre esta biblioteca**, conferir as 13 habilidades do Avançado e baixar o registro de observação antes de fechar o painel.
 
 ## Manutenção
 

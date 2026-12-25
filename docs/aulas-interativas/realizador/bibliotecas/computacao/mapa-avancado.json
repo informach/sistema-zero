@@ -8,8 +8,8 @@
       "bncc": ["EM13CO01", "EM13CO04"],
       "evidencias": [
         "Ordenar as ações de Uma regra que cria regras e justificar a dependência.",
-        "O modelo gera a função que calcula 200 × (1 − taxa ÷ 100). Encontre a taxa inteira que devolve R$ 174.",
-        "Justificar uma decisão no novo cenário. Qual saída distingue um gerador de programas de uma calculadora de preços?"
+        "O molde criou um programa que tira uma porcentagem de uma compra de R$ 200. Com qual taxa inteira o preço final é R$ 174?",
+        "Justificar uma decisão no novo cenário. O que mostra que o molde cria programas, e não só calcula um preço?"
       ]
     },
     {
@@ -18,8 +18,8 @@
       "bncc": ["EM13CO05", "EM13CO10"],
       "evidencias": [
         "Ordenar as ações de Quando interromper? e justificar a dependência.",
-        "O teste tem 46 ms. Preparar a busca leva 6 ms e cada passo mais 3 ms. Ache o maior número de passos dentro do orçamento.",
-        "Justificar uma decisão no novo cenário. A busca não terminou no limite. O que é possível concluir?"
+        "O programa compara cada ficha com todas as outras. Com 4 fichas, são 4 × 3 = 12 comparações. O limite é 60. Qual é o maior número de fichas que cabe?",
+        "Justificar uma decisão no novo cenário. O programa chegou ao limite sem achar ficha repetida. O que dá para afirmar?"
       ]
     },
     {
@@ -28,8 +28,8 @@
       "bncc": ["EM13CO16", "EM13CO02"],
       "evidencias": [
         "Ordenar as ações de O carrinho da oficina e justificar a dependência.",
-        "A frenagem consome 3 m. O carrinho deve parar a pelo menos 2 m da parede. Ache a menor distância segura para acionar o freio.",
-        "Justificar uma decisão no novo cenário. Com carga, a frenagem passa a 5 m. Como manter os mesmos 2 m livres?"
+        "Depois de frear, o carrinho ainda anda 3 m. Ele precisa parar a pelo menos 2 m da parede. Qual é a menor distância segura para frear?",
+        "Justificar uma decisão no novo cenário. Com carga, o carrinho anda 5 m depois de frear. Como manter os mesmos 2 m livres?"
       ]
     },
     {
@@ -38,8 +38,8 @@
       "bncc": ["EM13CO07", "EM13CO08", "EM13CO11"],
       "evidencias": [
         "Ordenar as ações de Falha na central e justificar a dependência.",
-        "Entram 4 registros por minuto. Pode haver perda de no máximo 22 registros desde a cópia. Determine o maior intervalo inteiro seguro.",
-        "Justificar uma decisão no novo cenário. Se a taxa dobrar, qual intervalo inteiro máximo mantém o limite de 22?"
+        "Entram 4 registros por minuto. Se a unidade parar, a equipe aceita perder no máximo 22. De quantos em quantos minutos, no máximo, fazer a cópia?",
+        "Justificar uma decisão no novo cenário. Agora entram 8 registros por minuto, e o limite continua 22. Qual é o maior intervalo, em minutos inteiros?"
       ]
     },
     {
@@ -48,8 +48,8 @@
       "bncc": ["EM13CO06", "EM13CO12", "EM13CO13"],
       "evidencias": [
         "Ordenar as ações de Auditoria de triagem e justificar a dependência.",
-        "No grupo A houve 6 erros em 60 casos. No B há 20 casos. Teste quantos erros em B igualam as taxas.",
-        "Justificar uma decisão no novo cenário. As taxas ficaram iguais em uma amostra pequena. O que ainda precisa ser investigado?"
+        "Quantos erros no grupo B dão a mesma porcentagem de erros do grupo A?",
+        "Justificar uma decisão no novo cenário. As porcentagens ficaram iguais, mas o grupo B tem só 20 pedidos. O que ainda falta olhar?"
       ]
     },
     {

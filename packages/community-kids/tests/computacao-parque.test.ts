@@ -97,7 +97,7 @@ function verify(i: number, j: number, state: object, variant = 0) {
 const plays = [
   [{ target: 'bell' }, { target: 'bell' }, { step: 'look' }],
   [
-    { order: ['go', 'ring'] },
+    { order: ['turn', 'go', 'ring', 'home'] },
     { direction: 'right', when: 'last' },
     { direction: 'left', when: 'last' },
   ],
@@ -117,9 +117,9 @@ const plays = [
     { covered: true, aud: 'family', choice: 'drawing' },
   ],
   [
-    { light: 'bluelight', target: 'star' },
-    { target: 'star', when: 'last' },
-    { direction: 'left', target: 'star', when: 'last' },
+    { order: ['toflag', 'bluelight', 'tostar', 'pinklight'] },
+    { partes: ['path', 'lights', 'song'] },
+    { target: 'star', when: 'last', som: 'songlast' },
   ],
 ]
 test('o Core confere as 18 jogadas do Parque, inclusive as escolhas livres e os casos de erro', () => {
@@ -136,20 +136,21 @@ test('o Core confere as 18 jogadas do Parque, inclusive as escolhas livres e os 
     }
   }
   for (const verb of ['picked', 'saw']) expect(verify(2, 2, { file: 'text', verb })).toBe('passed')
-  for (const light of ['pinklight', 'sunlight', 'bluelight'])
-    expect(verify(5, 0, { light, target: 'star' })).toBe('passed')
+  expect(verify(5, 0, { order: ['toflag', 'pinklight', 'tostar', 'bluelight'] })).toBe('not_yet')
+  expect(verify(5, 1, { partes: ['path', 'lights'] })).toBe('not_yet')
+  expect(verify(5, 2, { target: 'star', when: 'before', som: 'songlast' })).toBe('not_yet')
   expect(verify(0, 1, { target: 'two' })).toBe('not_yet')
   expect(verify(0, 2, { step: 'walk' })).toBe('not_yet')
-  expect(verify(1, 0, { order: ['ring', 'go'] })).toBe('not_yet')
+  expect(verify(1, 0, { order: ['go', 'turn', 'ring', 'home'] })).toBe('not_yet')
   expect(verify(1, 2, { direction: 'left', when: 'each' })).toBe('not_yet')
   expect(() => verify(2, 1, { fruit: 'apple', files: ['picture', 'sound'] })).toThrow()
   expect(verify(3, 2, { animal: 'macaw', topic: 'nest', choice: 'branch' })).toBe('not_yet')
   expect(verify(4, 1, { aud: 'classroom', covered: false })).toBe('not_yet')
   expect(verify(4, 2, { aud: 'family', covered: true, choice: 'address' })).toBe('not_yet')
-  expect(verify(5, 2, { direction: 'left', target: 'flag', when: 'last' })).toBe('not_yet')
+  expect(verify(5, 2, { target: 'flag', when: 'last', som: 'songlast' })).toBe('not_yet')
 })
 
-test('a retomada recupera a fruta, o texto e a cor na etapa correta, sem depender do navegador', async () => {
+test('a retomada recupera a fruta e o texto na etapa correta, sem depender do navegador', async () => {
   for (const [game, count] of [
     [2, 2],
     [2, 3],
@@ -213,7 +214,7 @@ test('a retomada recupera a fruta, o texto e a cor na etapa correta, sem depende
     expect(session.parque).toEqual({
       fruit: game === 2 ? 'banana' : 'apple',
       verb: count === 3 ? 'saw' : '',
-      light: game === 5 ? 'bluelight' : 'pinklight',
+      light: 'pinklight',
     })
   }
 })

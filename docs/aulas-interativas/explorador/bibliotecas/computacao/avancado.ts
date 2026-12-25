@@ -22,7 +22,7 @@ const temas = [
     // A chave já identifica as tentativas da atividade. O título visível vem do roteiro.
     'dupla',
     'pc-repeticao',
-    'Decompor o plano em caminho e toque, testar a direção e reunir as duas partes.',
+    'Dividir a missão em partes, testar a direção e reunir o caminho e o toque.',
   ],
   [
     'tucano',
@@ -42,7 +42,7 @@ const temas = [
   [
     'show',
     'pc-repeticao',
-    'Programar uma caminhada até a estrela e acender as luzes uma única vez na chegada.',
+    'Dividir um show em partes, escolher o que faz parte dele e refazer só a parte que falhou.',
   ],
 ] as const
 function interaction(i: number, j: number, row: string[]) {
@@ -79,7 +79,13 @@ function interaction(i: number, j: number, row: string[]) {
       if (j === 1) return choice('bell', { two: words.two, bell: words.bell })
       return choice('look', { walk: words.walk, look: words.look })
     case 1: {
-      if (!j) return exact({ ring: words.ring, go: words.go }, ['go', 'ring'])
+      if (!j)
+        return exact({ ring: words.ring, home: words.home, go: words.go, turn: words.turn }, [
+          'turn',
+          'go',
+          'ring',
+          'home',
+        ])
       return choice(
         j === 1 ? 'right-last' : 'left-last',
         {
@@ -149,9 +155,9 @@ function interaction(i: number, j: number, row: string[]) {
         return choice('classroom', { me: words.me, classroom: words.classroom, all: words.all })
       if (j === 1)
         return choice('crop-classroom', {
-          'restore-classroom': 'Mostrar o Leo à turma',
-          'crop-all': 'Tirar o Leo e mostrar a todos',
-          'crop-classroom': 'Tirar o Leo e mostrar à turma',
+          'restore-classroom': 'Mostrar o Dedé à turma',
+          'crop-all': 'Tirar o Dedé e mostrar a todos',
+          'crop-classroom': 'Tirar o Dedé e mostrar à turma',
         })
       return choice('cover-family-drawing', {
         'cover-family-drawing': 'Placa coberta, só família. No repasse ainda se vê o desenho.',
@@ -160,35 +166,32 @@ function interaction(i: number, j: number, row: string[]) {
       })
     case 5:
       if (!j)
-        return order(
+        return exact(
           {
+            tostar: words.tostar,
             pinklight: words.pinklight,
-            star: 'Andar até a estrela',
             bluelight: words.bluelight,
-            sunlight: words.sunlight,
+            toflag: words.toflag,
           },
-          {
-            mode: 'precedence',
-            constraints: [
-              ['pinklight', 'star'],
-              ['bluelight', 'star'],
-              ['sunlight', 'star'],
-            ],
-          },
-          'Ponha sua cor preferida primeiro, depois as outras e termine com a regra que leva o robô à estrela.',
+          ['toflag', 'bluelight', 'tostar', 'pinklight'],
         )
       if (j === 1)
-        return choice('right-star-last', {
-          'right-two-last': 'Andar duas casas e acender',
-          'right-star-each': 'Acender a cada passo até a estrela',
-          'right-star-last': 'Andar até a estrela e só então acender',
+        return choice('path-lights-song', {
+          'path-lights': 'Andar até a estrela e acender as luzes',
+          'path-lights-song': 'Andar até a estrela, acender as luzes e tocar a música',
+          'path-lights-song-snack': 'Andar, acender as luzes, tocar a música e comer um lanche',
+          'path-song-reading': 'Andar, tocar a música e ler um livro',
         })
-      return choice('left-star-last', {
-        'right-star-last': 'Ir à direita e acender na estrela',
-        'left-star-each': 'Ir à esquerda e acender a cada passo',
-        'left-flag-last': 'Ir à esquerda e acender na bandeira',
-        'left-star-last': 'Ir à esquerda e acender só na estrela',
-      })
+      return choice(
+        'star-last-songlast',
+        {
+          'flag-last-songlast': 'Parar na bandeira e acender as luzes na chegada',
+          'star-last-songlast': 'Deixar o caminho e o som e acender as luzes na chegada',
+          'star-last-songeach': 'Acender as luzes na chegada e tocar a música a cada passo',
+          'star-before-songlast': 'Deixar o plano como está',
+        },
+        'O robô chegou à estrela e a música tocou na chegada. As luzes acenderam antes de ele sair. O que refazer?',
+      )
     default:
       throw Error('Missão desconhecida')
   }

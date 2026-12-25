@@ -28,7 +28,7 @@
         "criteria": [
           {
             "key": "q-1",
-            "statement": "Pensamento Computacional · EM13CO01",
+            "statement": "Reaproveitar uma função · EM13CO01",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -36,7 +36,7 @@
           },
           {
             "key": "q-2",
-            "statement": "Pensamento Computacional · EM13CO03",
+            "statement": "Quanto a busca cresce · EM13CO03",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -44,7 +44,7 @@
           },
           {
             "key": "q-3",
-            "statement": "Pensamento Computacional · EM13CO06",
+            "statement": "Comparar aplicativos · EM13CO06",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -52,7 +52,7 @@
           },
           {
             "key": "q-4",
-            "statement": "Mundo Digital · EM13CO07",
+            "statement": "Testar uma causa na rede · EM13CO07",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -60,7 +60,7 @@
           },
           {
             "key": "q-5",
-            "statement": "Mundo Digital · EM13CO08",
+            "statement": "Guardar menos dados · EM13CO08",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -68,7 +68,7 @@
           },
           {
             "key": "q-6",
-            "statement": "Mundo Digital · EM13CO10",
+            "statement": "Exemplos que treinam a IA · EM13CO10",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -76,7 +76,7 @@
           },
           {
             "key": "q-7",
-            "statement": "Cultura Digital · EM13CO14",
+            "statement": "Conferir antes de publicar · EM13CO14",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -84,7 +84,7 @@
           },
           {
             "key": "q-8",
-            "statement": "Cultura Digital · EM13CO20",
+            "statement": "Simular uma fila · EM13CO11",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -92,7 +92,7 @@
           },
           {
             "key": "q-9",
-            "statement": "Cultura Digital · EM13CO26",
+            "statement": "Cumprir a licença · EM13CO26",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -138,12 +138,32 @@
           },
           {
             "framework": "BNCC",
-            "code": "EM13CO20",
+            "code": "EM13CO11",
             "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf"
           },
           {
             "framework": "BNCC",
             "code": "EM13CO26",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EM13CO15",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EM13CO20",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EM13CO13",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EM13CO22",
             "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf"
           }
         ],
@@ -183,26 +203,26 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Três telas usam a mesma regra para conferir datas. Qual forma de reorganizar o programa reduz divergências quando a regra mudar?",
+                    "prompt": "Três telas de um aplicativo usam a mesma regra para conferir datas. A regra vai mudar. Como evitar que as telas fiquem diferentes?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Copiar a regra uma quarta vez"
+                          "label": "Copiar a regra nova em cada uma das três telas"
                         },
                         {
                           "id": "opcao-2",
-                          "label": "Criar três fórmulas diferentes"
+                          "label": "Anotar em um documento onde está cada cópia"
                         },
                         {
                           "id": "opcao-3",
-                          "label": "Usar uma função comum chamada pelas três telas"
+                          "label": "Pôr a regra em uma função que as três chamam"
                         },
                         {
                           "id": "opcao-4",
-                          "label": "Guardar a regra dentro de uma imagem"
+                          "label": "Mudar primeiro a tela que as pessoas mais usam"
                         },
                         {
                           "id": "blank",
@@ -213,12 +233,12 @@
                     "solution": {
                       "answerId": "opcao-3",
                       "feedbackByChoiceId": {
-                        "opcao-1": "A regra fica em um único lugar e é chamada por todas as telas.",
-                        "opcao-2": "A regra fica em um único lugar e é chamada por todas as telas.",
-                        "opcao-4": "A regra fica em um único lugar e é chamada por todas as telas.",
+                        "opcao-1": "São três cópias. Esquecer uma já cria a diferença.",
+                        "opcao-2": "O documento ajuda a achar, mas cada cópia ainda precisa ser mudada.",
+                        "opcao-4": "Até alguém mudar as outras duas, elas seguem a regra antiga.",
                         "blank": "Ficou em branco."
                       },
-                      "explanation": "A regra fica em um único lugar e é chamada por todas as telas."
+                      "explanation": "Com a regra em um lugar só, uma mudança vale para as três telas."
                     }
                   }
                 },
@@ -240,26 +260,26 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A busca A lê a lista item por item. A busca B usa uma lista em ordem e, a cada rodada, descarta metade dos itens que restam. Se a lista passar de 1.000 para 2.000 itens, quantas rodadas a mais B pode precisar?",
+                    "prompt": "Uma busca usa uma lista em ordem. A cada rodada, ela descarta metade dos itens que restam. Se a lista passar de 1.000 para 2.000 itens, quantas rodadas a mais ela pode precisar?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "O dobro de rodadas"
+                          "label": "O dobro das rodadas de antes"
                         },
                         {
                           "id": "opcao-2",
-                          "label": "1.000 rodadas a mais"
+                          "label": "Mais 1.000, uma por item novo"
                         },
                         {
                           "id": "opcao-3",
-                          "label": "Nenhuma, em caso nenhum"
+                          "label": "Nenhuma, porque a lista está em ordem"
                         },
                         {
                           "id": "opcao-4",
-                          "label": "No máximo uma"
+                          "label": "No máximo 1"
                         },
                         {
                           "id": "blank",
@@ -270,12 +290,12 @@
                     "solution": {
                       "answerId": "opcao-4",
                       "feedbackByChoiceId": {
-                        "opcao-1": "A primeira rodada já descarta metade dos 2.000 itens. Sobram 1.000, como antes.",
-                        "opcao-2": "A primeira rodada já descarta metade dos 2.000 itens. Sobram 1.000, como antes.",
-                        "opcao-3": "A primeira rodada já descarta metade dos 2.000 itens. Sobram 1.000, como antes.",
+                        "opcao-1": "O dobro valeria para ler item por item. Aqui, uma rodada já descarta 1.000.",
+                        "opcao-2": "A busca não abre todos os itens. Cada rodada elimina metade de uma vez.",
+                        "opcao-3": "A ordem permite descartar metade, mas há o dobro de itens para reduzir.",
                         "blank": "Ficou em branco."
                       },
-                      "explanation": "A primeira rodada já descarta metade dos 2.000 itens. Sobram 1.000, como antes."
+                      "explanation": "A primeira rodada descarta metade dos 2.000. Sobram 1.000, e daí em diante é como antes."
                     }
                   }
                 },
@@ -297,26 +317,26 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Dois aplicativos fazem a mesma tarefa. Um carrega mais rápido, mas dificulta a navegação por teclado. Qual avaliação permite comparar os dois para uso na escola?",
+                    "prompt": "Dois aplicativos fazem a mesma tarefa. Um carrega mais rápido, mas é difícil de usar só com o teclado. Que teste ajuda a escolher para a escola?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Medir apenas o tempo de conclusão de quem usa mouse"
+                          "label": "Medir o tempo de quem usa mouse nos dois"
                         },
                         {
                           "id": "opcao-2",
-                          "label": "Medir tempo e observar se estudantes conseguem concluir a tarefa com e sem mouse"
+                          "label": "Medir o tempo e observar a tarefa com e sem mouse"
                         },
                         {
                           "id": "opcao-3",
-                          "label": "Escolher aquele com ícone mais conhecido"
+                          "label": "Perguntar à turma qual dos dois parece mais moderno"
                         },
                         {
                           "id": "opcao-4",
-                          "label": "Contar quantas linhas há no código sem testar"
+                          "label": "Comparar quantas linhas de código cada um tem"
                         },
                         {
                           "id": "blank",
@@ -327,12 +347,12 @@
                     "solution": {
                       "answerId": "opcao-2",
                       "feedbackByChoiceId": {
-                        "opcao-1": "Desempenho e acessibilidade são dimensões diferentes e ambas afetam a tarefa real.",
-                        "opcao-3": "Desempenho e acessibilidade são dimensões diferentes e ambas afetam a tarefa real.",
-                        "opcao-4": "Desempenho e acessibilidade são dimensões diferentes e ambas afetam a tarefa real.",
+                        "opcao-1": "Quem usa só o teclado fica fora do teste, e é aí que há dificuldade.",
+                        "opcao-3": "Parecer moderno não mostra se a pessoa termina a tarefa.",
+                        "opcao-4": "O tamanho do código não mostra o tempo nem a facilidade de uso.",
                         "blank": "Ficou em branco."
                       },
-                      "explanation": "Desempenho e acessibilidade são dimensões diferentes e ambas afetam a tarefa real."
+                      "explanation": "São duas qualidades diferentes: rapidez e acesso. O teste precisa medir as duas, na tarefa de verdade."
                     }
                   }
                 },
@@ -354,26 +374,26 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Duas salas usam a mesma rede. Aulas de vídeo ficam instáveis quando todos enviam arquivos grandes no mesmo horário. Qual teste verifica a hipótese de saturação?",
+                    "prompt": "A aula por vídeo trava quando muita gente envia arquivos grandes. A suspeita é que os envios lotam a rede. Qual teste confere essa suspeita?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Medir a perda e o atraso com e sem os envios, mantendo a mesma chamada"
+                          "label": "Repetir a mesma chamada com e sem os envios"
                         },
                         {
                           "id": "opcao-2",
-                          "label": "Trocar o tema visual da chamada"
+                          "label": "Reiniciar o roteador e ver se a chamada melhora"
                         },
                         {
                           "id": "opcao-3",
-                          "label": "Medir apenas o tamanho das telas"
+                          "label": "Comparar as chamadas de duas salas diferentes"
                         },
                         {
                           "id": "opcao-4",
-                          "label": "Comparar chamadas de salas diferentes sem medir os envios"
+                          "label": "Medir o tamanho dos arquivos enviados"
                         },
                         {
                           "id": "blank",
@@ -384,12 +404,12 @@
                     "solution": {
                       "answerId": "opcao-1",
                       "feedbackByChoiceId": {
-                        "opcao-2": "Variar a carga mantendo a chamada permite relacionar o problema à concorrência pela rede.",
-                        "opcao-3": "Variar a carga mantendo a chamada permite relacionar o problema à concorrência pela rede.",
-                        "opcao-4": "Variar a carga mantendo a chamada permite relacionar o problema à concorrência pela rede.",
+                        "opcao-2": "Muda outra coisa. Se melhorar, não dá para saber se a causa eram os envios.",
+                        "opcao-3": "As salas têm outras diferenças. O teste não isola os envios.",
+                        "opcao-4": "O tamanho não mostra o que aconteceu com a chamada.",
                         "blank": "Ficou em branco."
                       },
-                      "explanation": "Variar a carga mantendo a chamada permite relacionar o problema à concorrência pela rede."
+                      "explanation": "Mude só o que você quer testar e deixe o resto igual. Assim, a diferença vem dos envios."
                     }
                   }
                 },
@@ -411,26 +431,26 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um projeto de pesquisa precisa saber quantas pessoas acessam uma página por semana. Qual coleta reduz a exposição?",
+                    "prompt": "Um projeto precisa saber quantas pessoas abrem uma página por semana. O que guardar para responder e expor menos as pessoas?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Guardar nomes e endereços de cada pessoa"
+                          "label": "O nome e o horário de cada pessoa"
                         },
                         {
                           "id": "opcao-2",
-                          "label": "Pedir acesso aos contatos de todos"
+                          "label": "O endereço do aparelho de cada pessoa"
                         },
                         {
                           "id": "opcao-3",
-                          "label": "Publicar os registros individuais completos"
+                          "label": "Tudo, com uma senha para abrir o arquivo"
                         },
                         {
                           "id": "opcao-4",
-                          "label": "Registrar somente contagens semanais agregadas"
+                          "label": "Só o total de acessos de cada semana"
                         },
                         {
                           "id": "blank",
@@ -441,12 +461,12 @@
                     "solution": {
                       "answerId": "opcao-4",
                       "feedbackByChoiceId": {
-                        "opcao-1": "A contagem agregada atende ao objetivo sem manter um histórico individual.",
-                        "opcao-2": "A contagem agregada atende ao objetivo sem manter um histórico individual.",
-                        "opcao-3": "A contagem agregada atende ao objetivo sem manter um histórico individual.",
+                        "opcao-1": "Mostra quem entrou e quando. A pergunta pede só quantas.",
+                        "opcao-2": "Esse endereço também pode levar até a pessoa.",
+                        "opcao-3": "A senha ajuda, mas o que nem foi guardado não pode vazar.",
                         "blank": "Ficou em branco."
                       },
-                      "explanation": "A contagem agregada atende ao objetivo sem manter um histórico individual."
+                      "explanation": "O total responde à pergunta e não diz quem é quem."
                     }
                   }
                 },
@@ -468,26 +488,26 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um classificador foi treinado só com fotos de folhas saudáveis em luz forte. Por que ele pode falhar ao receber folhas doentes à sombra?",
+                    "prompt": "Um programa aprendeu a reconhecer folhas só com fotos de folhas saudáveis, em luz forte. Por que ele pode errar com folhas doentes, na sombra?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "O sistema aprende automaticamente todos os casos ausentes"
+                          "label": "Ele precisa de mais fotos iguais às que já viu"
                         },
                         {
                           "id": "opcao-2",
-                          "label": "As novas imagens têm condições diferentes das amostras de treino"
+                          "label": "As fotos novas são diferentes das que ele viu"
                         },
                         {
                           "id": "opcao-3",
-                          "label": "Mais fotos saudáveis garantem desempenho na sombra"
+                          "label": "Ele aprende sozinho quando encontra uma foto nova"
                         },
                         {
                           "id": "opcao-4",
-                          "label": "Qualquer imagem nova prova que a ferramenta funciona"
+                          "label": "Ele só erra quando a foto está sem foco"
                         },
                         {
                           "id": "blank",
@@ -498,12 +518,12 @@
                     "solution": {
                       "answerId": "opcao-2",
                       "feedbackByChoiceId": {
-                        "opcao-1": "É preciso avaliar o modelo com exemplos representativos das situações em que ele será usado.",
-                        "opcao-3": "É preciso avaliar o modelo com exemplos representativos das situações em que ele será usado.",
-                        "opcao-4": "É preciso avaliar o modelo com exemplos representativos das situações em que ele será usado.",
+                        "opcao-1": "Mais do mesmo não ensina o que faltou: folha doente e sombra.",
+                        "opcao-3": "Sem exemplos com a resposta certa, ele não descobre que errou.",
+                        "opcao-4": "Uma foto nítida também engana, se for de um caso que ele nunca viu.",
                         "blank": "Ficou em branco."
                       },
-                      "explanation": "É preciso avaliar o modelo com exemplos representativos das situações em que ele será usado."
+                      "explanation": "O programa procura o que se parece com os exemplos. Ele precisa ver folhas doentes e fotos na sombra, e ser testado com elas."
                     }
                   }
                 },
@@ -525,26 +545,130 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um gráfico viral mostra crescimento extraordinário, mas o eixo começa em 97 e a fonte não é identificada. Qual é a melhor checagem?",
+                    "prompt": "O gráfico mostra a segunda barra com o dobro da altura da primeira. A escala começa em 97, e a fonte não foi informada. O que a escola deve fazer antes de compartilhar?",
                     "hints": [],
+                    "figure": {
+                      "title": "O gráfico da postagem",
+                      "description": "Um gráfico com duas barras. A escala da esquerda vai de 97 até 100. A primeira barra marca 98 e a segunda, 99. A segunda barra parece ter o dobro da altura da primeira. Embaixo está escrito: fonte não informada.",
+                      "kind": "illustration",
+                      "width": 520,
+                      "height": 300,
+                      "elements": [
+                        {
+                          "shape": "line",
+                          "points": [[90, 30], [90, 230], [470, 230]],
+                          "color": "ink",
+                          "dashed": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [52, 238],
+                          "text": "97",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[90, 230], [470, 230]],
+                          "color": "teal",
+                          "dashed": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [52, 178],
+                          "text": "98",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[90, 170], [470, 170]],
+                          "color": "teal",
+                          "dashed": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [52, 118],
+                          "text": "99",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[90, 110], [470, 110]],
+                          "color": "teal",
+                          "dashed": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [40, 58],
+                          "text": "100",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[90, 50], [470, 50]],
+                          "color": "teal",
+                          "dashed": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [150, 170],
+                          "width": 90,
+                          "height": 60,
+                          "color": "blue",
+                          "outline": false
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [310, 110],
+                          "width": 90,
+                          "height": 120,
+                          "color": "red",
+                          "outline": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [165, 262],
+                          "text": "mês 1",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [325, 262],
+                          "text": "mês 2",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [150, 288],
+                          "text": "Fonte: não informada",
+                          "size": 20,
+                          "color": "red"
+                        }
+                      ]
+                    },
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Buscar os dados originais, conferir a escala e investigar a autoria"
+                          "label": "Achar os dados originais e citar a fonte"
                         },
                         {
                           "id": "opcao-2",
-                          "label": "Confiar porque o gráfico tem várias cores"
+                          "label": "Procurar outra postagem com o mesmo gráfico"
                         },
                         {
                           "id": "opcao-3",
-                          "label": "Assumir que todo eixo deve começar no mesmo número em qualquer contexto"
+                          "label": "Compartilhar e avisar que pode ter erro"
                         },
                         {
                           "id": "opcao-4",
-                          "label": "Compartilhar para medir a reação do público"
+                          "label": "Trocar a escala para começar em 0 e compartilhar"
                         },
                         {
                           "id": "blank",
@@ -555,12 +679,12 @@
                     "solution": {
                       "answerId": "opcao-1",
                       "feedbackByChoiceId": {
-                        "opcao-2": "Escala, fonte e propósito são necessários para interpretar a mensagem.",
-                        "opcao-3": "Escala, fonte e propósito são necessários para interpretar a mensagem.",
-                        "opcao-4": "Escala, fonte e propósito são necessários para interpretar a mensagem.",
+                        "opcao-2": "Outra cópia repete a mesma imagem. Ela não traz a fonte.",
+                        "opcao-3": "O aviso não conserta. A escola espalharia um dado que não conferiu.",
+                        "opcao-4": "A escala ajuda a ver melhor: de 98 para 99, quase nada mudou. Mas a fonte ainda falta.",
                         "blank": "Ficou em branco."
                       },
-                      "explanation": "Escala, fonte e propósito são necessários para interpretar a mensagem."
+                      "explanation": "De 98 para 99 a mudança é pequena: o corte da escala faz parecer o dobro. Só a fonte original diz se os números são verdadeiros."
                     }
                   }
                 },
@@ -582,26 +706,139 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma postagem sobre saúde será compartilhada pela escola. Um número vem de um estudo antigo já corrigido. Como publicar com responsabilidade?",
+                    "prompt": "Uma fila começa com 3 pessoas. A equipe atende até 4 por turno. No turno 1 chegam 5 pessoas e no turno 2 chegam 2. Quantas ainda esperam no fim do turno 2?",
                     "hints": [],
+                    "figure": {
+                      "title": "A fila por turno",
+                      "description": "Tabela com o turno e quantas pessoas chegam. Turno 1: chegam 5. Turno 2: chegam 2. No começo há 3 pessoas na fila, e a equipe atende até 4 por turno.",
+                      "kind": "illustration",
+                      "width": 520,
+                      "height": 300,
+                      "elements": [
+                        {
+                          "shape": "text",
+                          "origin": [40, 50],
+                          "text": "Fila no começo: 3 pessoas",
+                          "size": 24,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [40, 84],
+                          "text": "Atende até 4 por turno",
+                          "size": 24,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [40, 112],
+                          "width": 180,
+                          "height": 52,
+                          "color": "blue",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [100, 146],
+                          "text": "Turno",
+                          "size": 22,
+                          "color": "blue"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [220, 112],
+                          "width": 220,
+                          "height": 52,
+                          "color": "blue",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [294, 146],
+                          "text": "Chegam",
+                          "size": 22,
+                          "color": "blue"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [40, 164],
+                          "width": 180,
+                          "height": 52,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [124, 198],
+                          "text": "1",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [220, 164],
+                          "width": 220,
+                          "height": 52,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [324, 198],
+                          "text": "5",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [40, 216],
+                          "width": 180,
+                          "height": 52,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [124, 250],
+                          "text": "2",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [220, 216],
+                          "width": 220,
+                          "height": 52,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [324, 250],
+                          "text": "2",
+                          "size": 22,
+                          "color": "ink"
+                        }
+                      ]
+                    },
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Manter a versão antiga porque tem mais compartilhamentos"
+                          "label": "0"
                         },
                         {
                           "id": "opcao-2",
-                          "label": "Apagar a fonte e manter o número"
+                          "label": "4"
                         },
                         {
                           "id": "opcao-3",
-                          "label": "Publicar em imagem para impedir correções"
+                          "label": "6"
                         },
                         {
                           "id": "opcao-4",
-                          "label": "Usar a versão atualizada, registrar a fonte e retirar a afirmação incorreta"
+                          "label": "2"
                         },
                         {
                           "id": "blank",
@@ -612,17 +849,17 @@
                     "solution": {
                       "answerId": "opcao-4",
                       "feedbackByChoiceId": {
-                        "opcao-1": "A publicação precisa registrar a evidência atual e evitar repetir o dado já corrigido.",
-                        "opcao-2": "A publicação precisa registrar a evidência atual e evitar repetir o dado já corrigido.",
-                        "opcao-3": "A publicação precisa registrar a evidência atual e evitar repetir o dado já corrigido.",
+                        "opcao-1": "O turno 1 terminou com 4 pessoas esperando. Elas entram na conta do turno 2.",
+                        "opcao-2": "São as que sobram no fim do turno 1. Falta fazer o turno 2.",
+                        "opcao-3": "No turno 2 há 4 + 2 = 6 na fila. Falta tirar as 4 atendidas.",
                         "blank": "Ficou em branco."
                       },
-                      "explanation": "A publicação precisa registrar a evidência atual e evitar repetir o dado já corrigido."
+                      "explanation": "Turno 1: 3 + 5 − 4 = 4. Turno 2: 4 + 2 − 4 = 2."
                     }
                   }
                 },
                 "learning": {
-                  "skillKey": "EM13CO20",
+                  "skillKey": "EM13CO11",
                   "problemFamilyKey": "simulado-visionario:computacao:q-8",
                   "purpose": "assessment",
                   "domain": "common",
@@ -639,26 +876,26 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um grupo quer usar áudio com licença que permite remixar desde que a autoria seja creditada. Qual escolha respeita essa condição?",
+                    "prompt": "Um grupo achou um áudio com licença que deixa remixar, desde que o autor receba o crédito. O grupo usou só 5 segundos. O que a licença pede na publicação?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Trocar o nome do autor pelo nome do grupo"
+                          "label": "Nada, porque o trecho é muito curto"
                         },
                         {
                           "id": "opcao-2",
-                          "label": "Omitir o crédito por o trecho ser curto"
+                          "label": "Nada, se a publicação for só para amigos"
                         },
                         {
                           "id": "opcao-3",
-                          "label": "Dar o crédito exigido na publicação do remix"
+                          "label": "Dizer quem é o autor do áudio original"
                         },
                         {
                           "id": "opcao-4",
-                          "label": "Marcar a publicação como privada e ignorar a licença"
+                          "label": "Pôr só o nome do grupo, que fez o remix"
                         },
                         {
                           "id": "blank",
@@ -669,12 +906,12 @@
                     "solution": {
                       "answerId": "opcao-3",
                       "feedbackByChoiceId": {
-                        "opcao-1": "A permissão para remixar pode depender do cumprimento de condições explícitas.",
-                        "opcao-2": "A permissão para remixar pode depender do cumprimento de condições explícitas.",
-                        "opcao-4": "A permissão para remixar pode depender do cumprimento de condições explícitas.",
+                        "opcao-1": "A licença não fala em tamanho. O crédito vale para qualquer trecho.",
+                        "opcao-2": "Publicar para poucos também é usar a obra.",
+                        "opcao-4": "O grupo fez o remix, mas o áudio original tem outro autor.",
                         "blank": "Ficou em branco."
                       },
-                      "explanation": "A permissão para remixar pode depender do cumprimento de condições explícitas."
+                      "explanation": "A licença deixa remixar com uma condição. Sem o crédito, a condição não foi cumprida."
                     }
                   }
                 },
@@ -717,26 +954,26 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Três telas usam a mesma regra para conferir datas. Qual forma de reorganizar o programa reduz divergências quando a regra mudar?",
+                    "prompt": "Três telas de um aplicativo usam a mesma regra para conferir datas. A regra vai mudar. Como evitar que as telas fiquem diferentes?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Copiar a regra uma quarta vez"
+                          "label": "Copiar a regra nova em cada uma das três telas"
                         },
                         {
                           "id": "opcao-2",
-                          "label": "Criar três fórmulas diferentes"
+                          "label": "Anotar em um documento onde está cada cópia"
                         },
                         {
                           "id": "opcao-3",
-                          "label": "Usar uma função comum chamada pelas três telas"
+                          "label": "Pôr a regra em uma função que as três chamam"
                         },
                         {
                           "id": "opcao-4",
-                          "label": "Guardar a regra dentro de uma imagem"
+                          "label": "Mudar primeiro a tela que as pessoas mais usam"
                         },
                         {
                           "id": "blank",
@@ -747,12 +984,12 @@
                     "solution": {
                       "answerId": "opcao-3",
                       "feedbackByChoiceId": {
-                        "opcao-1": "A regra fica em um único lugar e é chamada por todas as telas.",
-                        "opcao-2": "A regra fica em um único lugar e é chamada por todas as telas.",
-                        "opcao-4": "A regra fica em um único lugar e é chamada por todas as telas.",
+                        "opcao-1": "São três cópias. Esquecer uma já cria a diferença.",
+                        "opcao-2": "O documento ajuda a achar, mas cada cópia ainda precisa ser mudada.",
+                        "opcao-4": "Até alguém mudar as outras duas, elas seguem a regra antiga.",
                         "blank": "Ficou em branco."
                       },
-                      "explanation": "A regra fica em um único lugar e é chamada por todas as telas."
+                      "explanation": "Com a regra em um lugar só, uma mudança vale para as três telas."
                     }
                   }
                 },
@@ -774,26 +1011,26 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A busca A lê a lista item por item. A busca B usa uma lista em ordem e, a cada rodada, descarta metade dos itens que restam. Se a lista passar de 1.000 para 2.000 itens, quantas rodadas a mais B pode precisar?",
+                    "prompt": "Uma busca usa uma lista em ordem. A cada rodada, ela descarta metade dos itens que restam. Se a lista passar de 1.000 para 2.000 itens, quantas rodadas a mais ela pode precisar?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "O dobro de rodadas"
+                          "label": "O dobro das rodadas de antes"
                         },
                         {
                           "id": "opcao-2",
-                          "label": "1.000 rodadas a mais"
+                          "label": "Mais 1.000, uma por item novo"
                         },
                         {
                           "id": "opcao-3",
-                          "label": "Nenhuma, em caso nenhum"
+                          "label": "Nenhuma, porque a lista está em ordem"
                         },
                         {
                           "id": "opcao-4",
-                          "label": "No máximo uma"
+                          "label": "No máximo 1"
                         },
                         {
                           "id": "blank",
@@ -804,12 +1041,12 @@
                     "solution": {
                       "answerId": "opcao-4",
                       "feedbackByChoiceId": {
-                        "opcao-1": "A primeira rodada já descarta metade dos 2.000 itens. Sobram 1.000, como antes.",
-                        "opcao-2": "A primeira rodada já descarta metade dos 2.000 itens. Sobram 1.000, como antes.",
-                        "opcao-3": "A primeira rodada já descarta metade dos 2.000 itens. Sobram 1.000, como antes.",
+                        "opcao-1": "O dobro valeria para ler item por item. Aqui, uma rodada já descarta 1.000.",
+                        "opcao-2": "A busca não abre todos os itens. Cada rodada elimina metade de uma vez.",
+                        "opcao-3": "A ordem permite descartar metade, mas há o dobro de itens para reduzir.",
                         "blank": "Ficou em branco."
                       },
-                      "explanation": "A primeira rodada já descarta metade dos 2.000 itens. Sobram 1.000, como antes."
+                      "explanation": "A primeira rodada descarta metade dos 2.000. Sobram 1.000, e daí em diante é como antes."
                     }
                   }
                 },
@@ -831,26 +1068,26 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Dois aplicativos fazem a mesma tarefa. Um carrega mais rápido, mas dificulta a navegação por teclado. Qual avaliação permite comparar os dois para uso na escola?",
+                    "prompt": "Dois aplicativos fazem a mesma tarefa. Um carrega mais rápido, mas é difícil de usar só com o teclado. Que teste ajuda a escolher para a escola?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Medir apenas o tempo de conclusão de quem usa mouse"
+                          "label": "Medir o tempo de quem usa mouse nos dois"
                         },
                         {
                           "id": "opcao-2",
-                          "label": "Medir tempo e observar se estudantes conseguem concluir a tarefa com e sem mouse"
+                          "label": "Medir o tempo e observar a tarefa com e sem mouse"
                         },
                         {
                           "id": "opcao-3",
-                          "label": "Escolher aquele com ícone mais conhecido"
+                          "label": "Perguntar à turma qual dos dois parece mais moderno"
                         },
                         {
                           "id": "opcao-4",
-                          "label": "Contar quantas linhas há no código sem testar"
+                          "label": "Comparar quantas linhas de código cada um tem"
                         },
                         {
                           "id": "blank",
@@ -861,12 +1098,12 @@
                     "solution": {
                       "answerId": "opcao-2",
                       "feedbackByChoiceId": {
-                        "opcao-1": "Desempenho e acessibilidade são dimensões diferentes e ambas afetam a tarefa real.",
-                        "opcao-3": "Desempenho e acessibilidade são dimensões diferentes e ambas afetam a tarefa real.",
-                        "opcao-4": "Desempenho e acessibilidade são dimensões diferentes e ambas afetam a tarefa real.",
+                        "opcao-1": "Quem usa só o teclado fica fora do teste, e é aí que há dificuldade.",
+                        "opcao-3": "Parecer moderno não mostra se a pessoa termina a tarefa.",
+                        "opcao-4": "O tamanho do código não mostra o tempo nem a facilidade de uso.",
                         "blank": "Ficou em branco."
                       },
-                      "explanation": "Desempenho e acessibilidade são dimensões diferentes e ambas afetam a tarefa real."
+                      "explanation": "São duas qualidades diferentes: rapidez e acesso. O teste precisa medir as duas, na tarefa de verdade."
                     }
                   }
                 },
@@ -888,26 +1125,26 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Duas salas usam a mesma rede. Aulas de vídeo ficam instáveis quando todos enviam arquivos grandes no mesmo horário. Qual teste verifica a hipótese de saturação?",
+                    "prompt": "A aula por vídeo trava quando muita gente envia arquivos grandes. A suspeita é que os envios lotam a rede. Qual teste confere essa suspeita?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Medir a perda e o atraso com e sem os envios, mantendo a mesma chamada"
+                          "label": "Repetir a mesma chamada com e sem os envios"
                         },
                         {
                           "id": "opcao-2",
-                          "label": "Trocar o tema visual da chamada"
+                          "label": "Reiniciar o roteador e ver se a chamada melhora"
                         },
                         {
                           "id": "opcao-3",
-                          "label": "Medir apenas o tamanho das telas"
+                          "label": "Comparar as chamadas de duas salas diferentes"
                         },
                         {
                           "id": "opcao-4",
-                          "label": "Comparar chamadas de salas diferentes sem medir os envios"
+                          "label": "Medir o tamanho dos arquivos enviados"
                         },
                         {
                           "id": "blank",
@@ -918,12 +1155,12 @@
                     "solution": {
                       "answerId": "opcao-1",
                       "feedbackByChoiceId": {
-                        "opcao-2": "Variar a carga mantendo a chamada permite relacionar o problema à concorrência pela rede.",
-                        "opcao-3": "Variar a carga mantendo a chamada permite relacionar o problema à concorrência pela rede.",
-                        "opcao-4": "Variar a carga mantendo a chamada permite relacionar o problema à concorrência pela rede.",
+                        "opcao-2": "Muda outra coisa. Se melhorar, não dá para saber se a causa eram os envios.",
+                        "opcao-3": "As salas têm outras diferenças. O teste não isola os envios.",
+                        "opcao-4": "O tamanho não mostra o que aconteceu com a chamada.",
                         "blank": "Ficou em branco."
                       },
-                      "explanation": "Variar a carga mantendo a chamada permite relacionar o problema à concorrência pela rede."
+                      "explanation": "Mude só o que você quer testar e deixe o resto igual. Assim, a diferença vem dos envios."
                     }
                   }
                 },
@@ -945,26 +1182,26 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um projeto de pesquisa precisa saber quantas pessoas acessam uma página por semana. Qual coleta reduz a exposição?",
+                    "prompt": "Um projeto precisa saber quantas pessoas abrem uma página por semana. O que guardar para responder e expor menos as pessoas?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Guardar nomes e endereços de cada pessoa"
+                          "label": "O nome e o horário de cada pessoa"
                         },
                         {
                           "id": "opcao-2",
-                          "label": "Pedir acesso aos contatos de todos"
+                          "label": "O endereço do aparelho de cada pessoa"
                         },
                         {
                           "id": "opcao-3",
-                          "label": "Publicar os registros individuais completos"
+                          "label": "Tudo, com uma senha para abrir o arquivo"
                         },
                         {
                           "id": "opcao-4",
-                          "label": "Registrar somente contagens semanais agregadas"
+                          "label": "Só o total de acessos de cada semana"
                         },
                         {
                           "id": "blank",
@@ -975,12 +1212,12 @@
                     "solution": {
                       "answerId": "opcao-4",
                       "feedbackByChoiceId": {
-                        "opcao-1": "A contagem agregada atende ao objetivo sem manter um histórico individual.",
-                        "opcao-2": "A contagem agregada atende ao objetivo sem manter um histórico individual.",
-                        "opcao-3": "A contagem agregada atende ao objetivo sem manter um histórico individual.",
+                        "opcao-1": "Mostra quem entrou e quando. A pergunta pede só quantas.",
+                        "opcao-2": "Esse endereço também pode levar até a pessoa.",
+                        "opcao-3": "A senha ajuda, mas o que nem foi guardado não pode vazar.",
                         "blank": "Ficou em branco."
                       },
-                      "explanation": "A contagem agregada atende ao objetivo sem manter um histórico individual."
+                      "explanation": "O total responde à pergunta e não diz quem é quem."
                     }
                   }
                 },
@@ -1002,26 +1239,26 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um classificador foi treinado só com fotos de folhas saudáveis em luz forte. Por que ele pode falhar ao receber folhas doentes à sombra?",
+                    "prompt": "Um programa aprendeu a reconhecer folhas só com fotos de folhas saudáveis, em luz forte. Por que ele pode errar com folhas doentes, na sombra?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "O sistema aprende automaticamente todos os casos ausentes"
+                          "label": "Ele precisa de mais fotos iguais às que já viu"
                         },
                         {
                           "id": "opcao-2",
-                          "label": "As novas imagens têm condições diferentes das amostras de treino"
+                          "label": "As fotos novas são diferentes das que ele viu"
                         },
                         {
                           "id": "opcao-3",
-                          "label": "Mais fotos saudáveis garantem desempenho na sombra"
+                          "label": "Ele aprende sozinho quando encontra uma foto nova"
                         },
                         {
                           "id": "opcao-4",
-                          "label": "Qualquer imagem nova prova que a ferramenta funciona"
+                          "label": "Ele só erra quando a foto está sem foco"
                         },
                         {
                           "id": "blank",
@@ -1032,12 +1269,12 @@
                     "solution": {
                       "answerId": "opcao-2",
                       "feedbackByChoiceId": {
-                        "opcao-1": "É preciso avaliar o modelo com exemplos representativos das situações em que ele será usado.",
-                        "opcao-3": "É preciso avaliar o modelo com exemplos representativos das situações em que ele será usado.",
-                        "opcao-4": "É preciso avaliar o modelo com exemplos representativos das situações em que ele será usado.",
+                        "opcao-1": "Mais do mesmo não ensina o que faltou: folha doente e sombra.",
+                        "opcao-3": "Sem exemplos com a resposta certa, ele não descobre que errou.",
+                        "opcao-4": "Uma foto nítida também engana, se for de um caso que ele nunca viu.",
                         "blank": "Ficou em branco."
                       },
-                      "explanation": "É preciso avaliar o modelo com exemplos representativos das situações em que ele será usado."
+                      "explanation": "O programa procura o que se parece com os exemplos. Ele precisa ver folhas doentes e fotos na sombra, e ser testado com elas."
                     }
                   }
                 },
@@ -1059,26 +1296,130 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um gráfico viral mostra crescimento extraordinário, mas o eixo começa em 97 e a fonte não é identificada. Qual é a melhor checagem?",
+                    "prompt": "O gráfico mostra a segunda barra com o dobro da altura da primeira. A escala começa em 97, e a fonte não foi informada. O que a escola deve fazer antes de compartilhar?",
                     "hints": [],
+                    "figure": {
+                      "title": "O gráfico da postagem",
+                      "description": "Um gráfico com duas barras. A escala da esquerda vai de 97 até 100. A primeira barra marca 98 e a segunda, 99. A segunda barra parece ter o dobro da altura da primeira. Embaixo está escrito: fonte não informada.",
+                      "kind": "illustration",
+                      "width": 520,
+                      "height": 300,
+                      "elements": [
+                        {
+                          "shape": "line",
+                          "points": [[90, 30], [90, 230], [470, 230]],
+                          "color": "ink",
+                          "dashed": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [52, 238],
+                          "text": "97",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[90, 230], [470, 230]],
+                          "color": "teal",
+                          "dashed": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [52, 178],
+                          "text": "98",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[90, 170], [470, 170]],
+                          "color": "teal",
+                          "dashed": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [52, 118],
+                          "text": "99",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[90, 110], [470, 110]],
+                          "color": "teal",
+                          "dashed": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [40, 58],
+                          "text": "100",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[90, 50], [470, 50]],
+                          "color": "teal",
+                          "dashed": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [150, 170],
+                          "width": 90,
+                          "height": 60,
+                          "color": "blue",
+                          "outline": false
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [310, 110],
+                          "width": 90,
+                          "height": 120,
+                          "color": "red",
+                          "outline": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [165, 262],
+                          "text": "mês 1",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [325, 262],
+                          "text": "mês 2",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [150, 288],
+                          "text": "Fonte: não informada",
+                          "size": 20,
+                          "color": "red"
+                        }
+                      ]
+                    },
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Buscar os dados originais, conferir a escala e investigar a autoria"
+                          "label": "Achar os dados originais e citar a fonte"
                         },
                         {
                           "id": "opcao-2",
-                          "label": "Confiar porque o gráfico tem várias cores"
+                          "label": "Procurar outra postagem com o mesmo gráfico"
                         },
                         {
                           "id": "opcao-3",
-                          "label": "Assumir que todo eixo deve começar no mesmo número em qualquer contexto"
+                          "label": "Compartilhar e avisar que pode ter erro"
                         },
                         {
                           "id": "opcao-4",
-                          "label": "Compartilhar para medir a reação do público"
+                          "label": "Trocar a escala para começar em 0 e compartilhar"
                         },
                         {
                           "id": "blank",
@@ -1089,12 +1430,12 @@
                     "solution": {
                       "answerId": "opcao-1",
                       "feedbackByChoiceId": {
-                        "opcao-2": "Escala, fonte e propósito são necessários para interpretar a mensagem.",
-                        "opcao-3": "Escala, fonte e propósito são necessários para interpretar a mensagem.",
-                        "opcao-4": "Escala, fonte e propósito são necessários para interpretar a mensagem.",
+                        "opcao-2": "Outra cópia repete a mesma imagem. Ela não traz a fonte.",
+                        "opcao-3": "O aviso não conserta. A escola espalharia um dado que não conferiu.",
+                        "opcao-4": "A escala ajuda a ver melhor: de 98 para 99, quase nada mudou. Mas a fonte ainda falta.",
                         "blank": "Ficou em branco."
                       },
-                      "explanation": "Escala, fonte e propósito são necessários para interpretar a mensagem."
+                      "explanation": "De 98 para 99 a mudança é pequena: o corte da escala faz parecer o dobro. Só a fonte original diz se os números são verdadeiros."
                     }
                   }
                 },
@@ -1116,26 +1457,139 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma postagem sobre saúde será compartilhada pela escola. Um número vem de um estudo antigo já corrigido. Como publicar com responsabilidade?",
+                    "prompt": "Uma fila começa com 3 pessoas. A equipe atende até 4 por turno. No turno 1 chegam 5 pessoas e no turno 2 chegam 2. Quantas ainda esperam no fim do turno 2?",
                     "hints": [],
+                    "figure": {
+                      "title": "A fila por turno",
+                      "description": "Tabela com o turno e quantas pessoas chegam. Turno 1: chegam 5. Turno 2: chegam 2. No começo há 3 pessoas na fila, e a equipe atende até 4 por turno.",
+                      "kind": "illustration",
+                      "width": 520,
+                      "height": 300,
+                      "elements": [
+                        {
+                          "shape": "text",
+                          "origin": [40, 50],
+                          "text": "Fila no começo: 3 pessoas",
+                          "size": 24,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [40, 84],
+                          "text": "Atende até 4 por turno",
+                          "size": 24,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [40, 112],
+                          "width": 180,
+                          "height": 52,
+                          "color": "blue",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [100, 146],
+                          "text": "Turno",
+                          "size": 22,
+                          "color": "blue"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [220, 112],
+                          "width": 220,
+                          "height": 52,
+                          "color": "blue",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [294, 146],
+                          "text": "Chegam",
+                          "size": 22,
+                          "color": "blue"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [40, 164],
+                          "width": 180,
+                          "height": 52,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [124, 198],
+                          "text": "1",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [220, 164],
+                          "width": 220,
+                          "height": 52,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [324, 198],
+                          "text": "5",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [40, 216],
+                          "width": 180,
+                          "height": 52,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [124, 250],
+                          "text": "2",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [220, 216],
+                          "width": 220,
+                          "height": 52,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [324, 250],
+                          "text": "2",
+                          "size": 22,
+                          "color": "ink"
+                        }
+                      ]
+                    },
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Manter a versão antiga porque tem mais compartilhamentos"
+                          "label": "0"
                         },
                         {
                           "id": "opcao-2",
-                          "label": "Apagar a fonte e manter o número"
+                          "label": "4"
                         },
                         {
                           "id": "opcao-3",
-                          "label": "Publicar em imagem para impedir correções"
+                          "label": "6"
                         },
                         {
                           "id": "opcao-4",
-                          "label": "Usar a versão atualizada, registrar a fonte e retirar a afirmação incorreta"
+                          "label": "2"
                         },
                         {
                           "id": "blank",
@@ -1146,17 +1600,17 @@
                     "solution": {
                       "answerId": "opcao-4",
                       "feedbackByChoiceId": {
-                        "opcao-1": "A publicação precisa registrar a evidência atual e evitar repetir o dado já corrigido.",
-                        "opcao-2": "A publicação precisa registrar a evidência atual e evitar repetir o dado já corrigido.",
-                        "opcao-3": "A publicação precisa registrar a evidência atual e evitar repetir o dado já corrigido.",
+                        "opcao-1": "O turno 1 terminou com 4 pessoas esperando. Elas entram na conta do turno 2.",
+                        "opcao-2": "São as que sobram no fim do turno 1. Falta fazer o turno 2.",
+                        "opcao-3": "No turno 2 há 4 + 2 = 6 na fila. Falta tirar as 4 atendidas.",
                         "blank": "Ficou em branco."
                       },
-                      "explanation": "A publicação precisa registrar a evidência atual e evitar repetir o dado já corrigido."
+                      "explanation": "Turno 1: 3 + 5 − 4 = 4. Turno 2: 4 + 2 − 4 = 2."
                     }
                   }
                 },
                 "learning": {
-                  "skillKey": "EM13CO20",
+                  "skillKey": "EM13CO11",
                   "problemFamilyKey": "simulado-visionario:computacao:q-8",
                   "purpose": "assessment",
                   "domain": "common",
@@ -1173,26 +1627,26 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um grupo quer usar áudio com licença que permite remixar desde que a autoria seja creditada. Qual escolha respeita essa condição?",
+                    "prompt": "Um grupo achou um áudio com licença que deixa remixar, desde que o autor receba o crédito. O grupo usou só 5 segundos. O que a licença pede na publicação?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Trocar o nome do autor pelo nome do grupo"
+                          "label": "Nada, porque o trecho é muito curto"
                         },
                         {
                           "id": "opcao-2",
-                          "label": "Omitir o crédito por o trecho ser curto"
+                          "label": "Nada, se a publicação for só para amigos"
                         },
                         {
                           "id": "opcao-3",
-                          "label": "Dar o crédito exigido na publicação do remix"
+                          "label": "Dizer quem é o autor do áudio original"
                         },
                         {
                           "id": "opcao-4",
-                          "label": "Marcar a publicação como privada e ignorar a licença"
+                          "label": "Pôr só o nome do grupo, que fez o remix"
                         },
                         {
                           "id": "blank",
@@ -1203,12 +1657,12 @@
                     "solution": {
                       "answerId": "opcao-3",
                       "feedbackByChoiceId": {
-                        "opcao-1": "A permissão para remixar pode depender do cumprimento de condições explícitas.",
-                        "opcao-2": "A permissão para remixar pode depender do cumprimento de condições explícitas.",
-                        "opcao-4": "A permissão para remixar pode depender do cumprimento de condições explícitas.",
+                        "opcao-1": "A licença não fala em tamanho. O crédito vale para qualquer trecho.",
+                        "opcao-2": "Publicar para poucos também é usar a obra.",
+                        "opcao-4": "O grupo fez o remix, mas o áudio original tem outro autor.",
                         "blank": "Ficou em branco."
                       },
-                      "explanation": "A permissão para remixar pode depender do cumprimento de condições explícitas."
+                      "explanation": "A licença deixa remixar com uma condição. Sem o crédito, a condição não foi cumprida."
                     }
                   }
                 },
@@ -1251,8 +1705,12 @@
             "EM13CO08",
             "EM13CO10",
             "EM13CO14",
+            "EM13CO11",
+            "EM13CO26",
+            "EM13CO15",
             "EM13CO20",
-            "EM13CO26"
+            "EM13CO13",
+            "EM13CO22"
           ],
           "prerequisiteKeys": [],
           "trackKeys": [],

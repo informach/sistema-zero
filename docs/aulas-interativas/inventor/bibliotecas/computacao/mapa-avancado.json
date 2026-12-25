@@ -19,7 +19,7 @@
       "atividade": "computacao-inventor-avancado-sensor",
       "titulo": "O sensor da horta",
       "bncc": ["EF07CO03"],
-      "rodadas": ["Fichas do solo", "A regra da rega", "Rega sem desperdício"],
+      "rodadas": ["Fichas do solo", "A regra da rega", "Teste a sugestão"],
       "evidencias": [
         "Escolhe uma estrutura que associa cada canteiro à sua leitura.",
         "Programa um laço e uma decisão, testando o valor no limite.",

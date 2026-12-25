@@ -8,8 +8,8 @@
       "bncc": ["EM13CO03", "EM13CO06"],
       "evidencias": [
         "Ordenar as ações de Tempo de busca e justificar a dependência.",
-        "A busca direta custa 6 operações por consulta. Com índice, são 20 iniciais e 2 por consulta. Ache a primeira quantidade em que o índice economiza.",
-        "Justificar uma decisão no novo cenário. Se os dados mudarem a cada consulta e exigirem reconstruir o índice, qual custo unitário é menor?"
+        "Ficha por ficha, cada busca gasta 6 passos. Com índice, são 20 passos para montar e mais 2 por busca. Qual é a primeira quantidade de buscas em que o índice gasta menos?",
+        "Justificar uma decisão no novo cenário. Para achar fichas repetidas, o programa compara cada ficha com todas as outras. Com 4 fichas, são 4 × 3 = 12 comparações. E com 8 fichas?"
       ]
     },
     {
@@ -18,8 +18,8 @@
       "bncc": ["EM13CO07"],
       "evidencias": [
         "Ordenar as ações de Fila de sincronização e justificar a dependência.",
-        "Há 23 pedidos na fila. O roteador envia até 5 por minuto e o servidor confirma até 3. Descubra o primeiro minuto com a fila vazia.",
-        "Justificar uma decisão no novo cenário. O servidor gravou o pedido, mas a confirmação se perdeu. Como tentar outra vez?"
+        "Há 23 pedidos esperando. O aparelho envia até 5 por minuto, mas a nuvem só confirma até 3. Qual é o primeiro minuto com a fila vazia?",
+        "Justificar uma decisão no novo cenário. A nuvem gravou o pedido, mas a confirmação se perdeu no caminho. Como tentar outra vez?"
       ]
     },
     {
@@ -28,8 +28,8 @@
       "bncc": ["EM13CO10", "EM13CO11"],
       "evidencias": [
         "Ordenar as ações de Previsão sob revisão e justificar a dependência.",
-        "Os três valores são 8, 12 e uma semana variável. Qual é o menor valor inteiro da terceira semana que faz a média superar 12?",
-        "Justificar uma decisão no novo cenário. A semana do feriado duplicou a procura. O sistema recomenda dobrar a equipe para sempre. O que fazer?"
+        "A palavra “atrasou” apareceu em 20 mensagens marcadas. Chegam 10 mensagens novas com essa palavra. Seguindo os exemplos, quantas a IA espera que sejam reclamação?",
+        "Justificar uma decisão no novo cenário. Uma IA de texto fez este cartaz. O texto está claro. O que fazer antes de publicar?"
       ]
     },
     {
@@ -38,7 +38,7 @@
       "bncc": ["EM13CO09", "EM13CO17"],
       "evidencias": [
         "Ordenar as ações de Trabalho em equipe e justificar a dependência.",
-        "São 36 fichas e duas pessoas revisam 3 fichas cada por turno. Ache o primeiro turno em que todas foram revisadas.",
+        "Há 36 fichas para conferir. Duas pessoas conferem 3 fichas cada uma por turno. Qual é o primeiro turno em que todas ficam prontas?",
         "Justificar uma decisão no novo cenário. Duas pessoas editaram a mesma ficha. Como decidir qual dado manter?"
       ]
     },
@@ -48,8 +48,8 @@
       "bncc": ["EM13CO18", "EM13CO19"],
       "evidencias": [
         "Ordenar as ações de Uma entrega possível e justificar a dependência.",
-        "O limite é R$ 640. Há R$ 240 de custo fixo e R$ 65 por visita. Encontre o maior número de visitas possível.",
-        "Justificar uma decisão no novo cenário. A equipe solicita sete visitas. Qual argumento é verificável?"
+        "O limite é R$ 640. Há R$ 240 que são pagos em qualquer plano e R$ 65 por visita. Qual é o maior número de visitas que cabe?",
+        "Justificar uma decisão no novo cenário. A equipe pede sete visitas. Qual argumento dá para conferir com os números?"
       ]
     },
     {
@@ -59,7 +59,7 @@
       "evidencias": [
         "Ordenar as ações de Créditos em dia e justificar a dependência.",
         "Dos 9 arquivos, 4 estão liberados e 2 receberam autorização hoje. Quantos precisam ser trocados?",
-        "Justificar uma decisão no novo cenário. A licença da trilha proíbe adaptação e a montagem exige remix. Que caminho permite publicar?"
+        "Justificar uma decisão no novo cenário. A licença da música não deixa mudar a gravação, e a montagem precisa de um remix. O que fazer?"
       ]
     }
   ]

@@ -13,15 +13,15 @@
       "rounds": [
         [
           "Quem chegou primeiro?",
-          "Já há duas reservas. Programe a entrada de Bia 42 e depois de Caio 57, sem furar a fila nem perder a outra Bia.",
+          "Já há duas reservas. Programe a entrada da Debinha 42 e depois do Dedé 57, sem furar a fila nem perder a outra Debinha.",
           "Confira as duas pontas da fila. O código distingue pessoas com o mesmo nome.",
-          "A lista cresceu na ordem de chegada. Bia 17 e Bia 42 mantiveram posições próprias."
+          "A lista cresceu na ordem de chegada. Debinha 17 e Debinha 42 mantiveram posições próprias."
         ],
         [
           "Cancelar uma reserva",
-          "Bia 42 cancelou. Monte a rotina em três blocos para retirar só essa reserva. Observe a busca.",
+          "Debinha 42 cancelou. Monte a rotina em três blocos para retirar só essa reserva. Observe a busca.",
           "Primeiro percorra a fila. Compare algo que não se repete antes de retirar.",
-          "A busca passou por Bia 17 e por Rui. Só o código 42 saiu. Caio avançou uma posição."
+          "A busca passou por Debinha 17 e por Júlio. Só o código 42 saiu. Dedé avançou uma posição."
         ],
         [
           "E se ninguém aparecer?",
@@ -31,7 +31,7 @@
         ]
       ],
       "exemplos": [
-        "Exemplo: a fila tem Rui 10 e Ana 22. Quem chega entra no fim. Depois de Léo 35, ela fica Rui 10, Ana 22, Léo 35.",
+        "Exemplo: a fila tem Júlio 10 e Helena 22. Quem chega entra no fim. Depois do Dedé 35, ela fica Júlio 10, Helena 22, Dedé 35.",
         "Exemplo: para tirar o livro 88 da lista, olhe um por um, compare o código e só retire quando for 88. O título pode se repetir. O código, não.",
         "Exemplo: procurar o ingresso 90 numa lista vazia: a rotina chega ao fim e responde “não encontrado”. Ela não tira ninguém."
       ]
@@ -154,10 +154,10 @@
           "A equipe recebeu um falso convite, abriu um anexo e viu o aviso. A sequência ajuda o suporte a investigar."
         ],
         [
-          "Dois caminhos de risco",
-          "Examine os dois relatos. Associe cada um ao mecanismo que melhor explica o risco.",
-          "Um programa pode alterar arquivos. Uma mensagem pode induzir a própria pessoa a entregar dados.",
-          "No primeiro relato há indícios de software malicioso. No segundo, o engano tenta obter um código sem instalar nada."
+          "Que ataque foi esse?",
+          "Leia os três relatos. Escolha o nome do ataque em cada um.",
+          "Veja o efeito de cada ataque. O que ficou preso, o que vazou e o que parou de funcionar?",
+          "O ransomware tranca e cobra. O spyware copia em segredo. No DDoS ninguém invadiu o site. Ele parou porque recebeu pedidos demais."
         ],
         [
           "Hora de interromper",
@@ -168,7 +168,7 @@
       ],
       "exemplos": [
         "Exemplo: “A porta foi aberta” vem antes de “O vento entrou”, e o alarme toca por último. Um fato depende do outro.",
-        "Exemplo: um site falso copia a página do banco e pede a senha: quem entrega é a própria pessoa. Já um vírus age sozinho dentro do aparelho.",
+        "Exemplo: uma mensagem finge ser do banco e pede a senha. Nenhum programa agiu. A própria pessoa entregou. Isso é phishing.",
         "Exemplo: chegou um link estranho em nome do banco. Não toque nele. Ligue para o número do cartão, e não para o que veio na mensagem."
       ]
     },
@@ -189,8 +189,8 @@
         ],
         [
           "Reescreva a crítica",
-          "Monte uma resposta com o problema e uma proposta respeitosa. Use a prévia para revisar antes de enviar à comissão simulada.",
-          "Diga o que coincide e convide a equipe a testar outra opção. Evite rótulos ou conversas privadas.",
+          "Monte uma resposta com o problema e uma proposta que resolva. Use a prévia para revisar antes de enviar à comissão simulada.",
+          "Diga o que coincide e proponha um horário em que ninguém precise escolher.",
           "A mensagem saiu no grupo simulado. Ela aponta o conflito e propõe uma ação que a comissão pode discutir."
         ],
         [
@@ -230,7 +230,7 @@
     ],
     [
       "Ordena o relato e identifica uma possível execução de software malicioso.",
-      "Diferencia o efeito de um programa malicioso de uma tentativa de engano por mensagem.",
+      "Reconhece ransomware, spyware e excesso de pedidos pelo efeito de cada um.",
       "Interrompe a exposição e procura apoio em um canal verificado."
     ],
     [
@@ -252,9 +252,9 @@
     "run": "Acompanhe a execução.",
     "restart": "Rodada reiniciada. Você pode desfazer agora.",
     "front": "A última pessoa a chegar passou à frente das outras. Mude o ponto de inserção.",
-    "overwrite": "Uma das reservas da Bia desapareceu. O nome não identifica uma reserva de forma única.",
+    "overwrite": "Uma das reservas da Debinha desapareceu. O nome não identifica uma reserva de forma única.",
     "order": "Observe a posição marcada. Percorra a lista e compare antes de retirar.",
-    "name": "A busca encontrou a primeira Bia. Confira o código da reserva que deveria sair.",
+    "name": "A busca encontrou a primeira Debinha. Confira o código da reserva que deveria sair.",
     "missing": "O código não apareceu. Mesmo assim, a primeira reserva saiu. A regra precisa conservar a fila.",
     "empty": "A busca precisa terminar com uma resposta explícita, inclusive quando não há reservas.",
     "fields": "Reveja o campo marcado. O tipo precisa preservar a informação e permitir a operação certa.",
@@ -272,16 +272,19 @@
     "audience": "A restrição de acesso precisa acompanhar a função da equipe. Quem realmente cuida da saúde?",
     "gate": "A portaria precisa validar a entrada sem receber a ficha de saúde.",
     "events": "Confira o primeiro relato fora de ordem. O que aconteceu antes do alerta?",
-    "cause": "Reveja o relato marcado. O risco vem de um programa ou de uma tentativa de convencer a pessoa?",
     "help": "Não teste o convite. Interrompa a ação e peça ajuda sem usar os contatos da mensagem.",
     "attack": "A mensagem julga uma pessoa ou expõe uma conversa. Qual delas trata do horário?",
-    "respect": "Leia a parte marcada como se fosse uma resposta à sua proposta. Ela discute o problema com respeito?",
-    "last": "A equipe precisa de tempo para embarcar. Reconheça essa preocupação na sua resposta."
+    "last": "Embarcar mais rápido não responde ao pedido. Quantos minutos a equipe precisa para o embarque?",
+    "vague": "Educado, mas a comissão ainda não sabe o que mudar. Que horário coincide?",
+    "same": "O som já começa às 14h. Com essa mudança, as duas oficinas continuam juntas.",
+    "trava": "Leia o relato A de novo. O que pedem em troca dos arquivos?",
+    "espia": "No relato B nada parou. O que acontece com o que a pessoa digita?",
+    "derruba": "No relato C ninguém abriu arquivo nem deu a senha. O que chegou demais ao site?"
   },
   "voiceCase": {
-    "0": ["A fila começa com Bia dezessete e Rui vinte e oito."],
+    "0": ["A fila começa com Debinha dezessete e Júlio vinte e oito."],
     "1": [
-      "A fila tem Bia dezessete, Rui vinte e oito, Bia quarenta e dois e Caio cinquenta e sete."
+      "A fila tem Debinha dezessete, Júlio vinte e oito, Debinha quarenta e dois e Dedé cinquenta e sete."
     ],
     "2": ["Procure a reserva noventa e nove, que não está na lista."],
     "3": ["O primeiro cadastro tem código zero zero sete, dois lugares, e está confirmado."],
@@ -290,7 +293,7 @@
     "7": ["Há três vagas para cada teste. Os grupos têm duas, três e quatro pessoas."],
     "8": ["A regra aceita pedidos menores ou iguais a três. Teste zero, dois ou quatro lugares."],
     "13": [
-      "No caso A, após abrir um anexo, um programa alterou arquivos. No caso B, um perfil falso pediu o código de acesso de alguém."
+      "No relato A, um programa trancou os arquivos do palco e pede dinheiro para abrir. No B, um jogo grátis trouxe um programa que copia tudo o que é digitado. No C, milhares de aparelhos pediram a mesma página ao mesmo tempo e o site parou."
     ],
     "14": ["A mensagem fictícia diz que o passe vence hoje e pede para abrir um anexo agora."],
     "15": ["Som e luz acontecem das catorze às quinze. A turma quer participar das duas oficinas."],

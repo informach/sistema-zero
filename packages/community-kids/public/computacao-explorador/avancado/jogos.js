@@ -471,7 +471,10 @@ let phrases = [],
   osc
 const data = { stars: [...initial.stars], drafts: {}, last: initial.last, ...initial.parque }
 const fruitKeys = ['apple', 'grape', 'banana'],
-  lightKeys = ['pinklight', 'bluelight', 'sunlight'],
+  // As missões que a criança divide em passos, na ordem certa.
+  missao = ['turn', 'go', 'ring', 'home'],
+  paradas = ['toflag', 'bluelight', 'tostar', 'pinklight'],
+  tarefas = ['path', 'lights', 'song', 'snack', 'reading'],
   fileKeys = ['sound', 'picture', 'text']
 function newState(i, j) {
   return {
@@ -479,14 +482,16 @@ function newState(i, j) {
     ticks: 0,
     bells: 0,
     step: '',
-    direction: '',
-    target: '',
-    when: '',
+    direction: (i === 5 && j === 2) || (i === 1 && !j) ? 'left' : '',
+    target: i === 5 && j ? 'star' : '',
+    when: i === 5 && j === 2 ? 'before' : '',
     order: [],
     verb: '',
     passed: false,
     fruit: j === 2 ? data.fruit : '',
     light: j ? data.light : '',
+    partes: [],
+    som: 'songlast',
     files: [],
     file: '',
     stage: 0,
@@ -510,19 +515,20 @@ function restore(i, d) {
     'target',
     'when',
     'fruit',
-    'light',
     'file',
     'animal',
     'topic',
     'choice',
     'aud',
+    'som',
   ])
     if (typeof d[k] === 'string' && Object.hasOwn(words, d[k])) s[k] = d[k]
   for (const k of ['passed', 'found', 'opened', 'covered'])
     if (typeof d[k] === 'boolean') s[k] = d[k]
   for (const [k, keys] of [
     ['files', fileKeys],
-    ['order', ['go', 'ring']],
+    ['order', i === 5 ? paradas : missao],
+    ['partes', tarefas],
   ])
     if (Array.isArray(d[k])) s[k] = [...new Set(d[k].filter((x) => keys.includes(x)))]
   s.stage = d.stage === 1 ? 1 : 0
@@ -883,7 +889,7 @@ function falta() {
   if (id === 0)
     return r === 2 ? 'Falta escolher a primeira ação.' : 'Falta escolher onde o robô para.'
   if (id === 1) {
-    if (!r) return s.order.length ? msg.second : 'Falta escolher a primeira tarefa.'
+    if (!r) return s.order.length ? msg.second : 'Falta escolher o primeiro passo.'
     return s.direction ? 'Falta escolher quando o sino toca.' : 'Falta escolher uma seta.'
   }
   if (id === 2) {
@@ -900,9 +906,8 @@ function falta() {
   }
   if (id === 4)
     return s.stage ? 'Falta escolher o que ainda aparece.' : 'Falta escolher quem pode ver a foto.'
-  if (!s.light) return 'Falta escolher a cor das luzes.'
-  if (r === 2 && !s.direction) return 'Falta escolher a direção.'
-  return s.target ? 'Falta escolher quando acender.' : 'Falta escolher onde o robô para.'
+  if (r) return 'Falta marcar uma parte do show.'
+  return s.order.length ? msg.second : 'Falta escolher o primeiro passo.'
 }
 function program() {
   return id === 0 || id === 1 || id === 5
@@ -921,14 +926,13 @@ function guide() {
     if (s.covered) return s.aud === 'family' ? msg.verifyChoice : msg.hidden
     if (s.aud) return msg.coverFirst
   }
-  if (id === 5 && ready()) return msg.readyShow
+  if (id === 5 && r < 2 && ready()) return msg.readyShow
   if (id === 2 && r === 2 && s.stage) return msg.edit
   if (id === 2 && r === 1 && s.fruit && s.files.length < 3)
     return s.files.length === 2 ? msg.one : msg.save
   if (id === 3 && s.opened) return targetPage() ? msg.choose : msg.badSearch
   if (id === 3 && s.found) return msg.read
   if (id === 3 && r === 2 && s.stage) return msg.againSearch
-  if (id === 5 && !r && s.light) return msg.palette
   return row()[1]
 }
 function start(d) {
@@ -1050,8 +1054,12 @@ function answer(game, round, s) {
       if (round === 1) return [s.covered ? 'crop' : 'restore', s.aud].join('-')
       return [s.covered ? 'cover' : 'uncover', s.aud, s.choice].join('-')
     case 5:
-      if (!round) return [...prefer(s.light, ['pinklight', 'bluelight', 'sunlight']), s.target]
-      return [round === 2 ? s.direction : 'right', s.target, s.when].join('-')
+      if (!round) return s.order
+      if (round === 1)
+        return ['path', 'lights', 'song', 'snack', 'reading']
+          .filter((k) => s.partes.includes(k))
+          .join('-')
+      return [s.target, s.when, s.som].join('-')
     default:
       throw Error('Missão desconhecida')
   }
@@ -1134,7 +1142,6 @@ function award(saved) {
     data.verb = ''
   }
   if (id === 2 && r === 2) data.verb = saved?.verb || state.verb
-  if (id === 5 && r === 0) data.light = saved?.light || state.light
   data.stars[id] = Math.max(data.stars[id], r + 1)
   delete data.drafts[id]
   save()
@@ -1289,6 +1296,11 @@ const glyphs = {
   macaw: bird(true),
   ...fruits,
   go: robot('wave'),
+  home: flagArt,
+  toflag: flagArt,
+  tostar: starArt,
+  path: starArt,
+  snack: fruits.apple,
   ring: bellArt,
   fruit: fruits.apple,
   tree: g(47, 96, 1.2, roundTree(0, 0, 1)),
@@ -1297,6 +1309,12 @@ const glyphs = {
 const marks = {
   two: 'footprints',
   look: 'eye',
+  turn: 'arrow-right-left',
+  lights: 'lightbulb',
+  song: 'audio-lines',
+  reading: 'book-open',
+  songlast: 'flag',
+  songeach: 'repeat-2',
   walk: 'footprints',
   left: 'arrow-left',
   right: 'arrow-right',
@@ -1324,7 +1342,7 @@ const marks = {
   fish: 'fish',
   more: 'rotate-ccw',
 }
-const colors = { pinklight: '#ef4b8a', bluelight: '#258ce8', sunlight: '#ffc12d' }
+const colors = { pinklight: '#ef4b8a', bluelight: '#258ce8' }
 const fig = (k) =>
   glyphs[k]
     ? art(glyphs[k])
@@ -1348,8 +1366,8 @@ const title = (t, reset = false) =>
   (reset ? btn('reset', words.reset, icon('rotate-ccw'), 'btn reset') : '') +
   '</div>'
 const block = (t, body) => '<div class="block">' + (t ? '<b>' + t + '</b>' : '') + body + '</div>'
-const startPos = () => (id === 0 && r === 2 ? 2 : r === 2 ? 4 : 0)
-const dest = () => (id === 0 ? [2, 4, 2][r] : id === 1 ? [3, 4, 1][r] : [3, 4, 0][r])
+const startPos = () => (id === 0 && r === 2 ? 2 : r === 2 ? 4 : id === 1 && !r ? 1 : 0)
+const dest = () => (id === 0 ? [2, 4, 2][r] : id === 1 ? [4, 4, 1][r] : [3, 4, 0][r])
 const flagPos = () => (r === 2 ? 3 : 1)
 function meadow(night = false) {
   const sky = night ? '#384786' : '#ace5ff',
@@ -1436,6 +1454,32 @@ function field() {
     '</div></section>'
   )
 }
+/** O plano em quatro passos: os lugares em cima e os cartões embaixo. */
+function passos(nome, chaves) {
+  const s = state
+  return (
+    title(nome, true) +
+    '<div class="slots">' +
+    loop(
+      4,
+      (i) =>
+        '<div class="slotNew"' +
+        (s.order[i] ? ' role="img" aria-label="' + (i + 1) + ', ' + words[s.order[i]] + '"' : '') +
+        '>' +
+        (s.order[i] ? fig(s.order[i]) : '<b>' + (i + 1) + '</b>') +
+        '</div>',
+    ) +
+    '</div>' +
+    [chaves.slice(0, 2), chaves.slice(2)]
+      .map(
+        (fila) =>
+          '<div class="opts inline">' +
+          fila.map((k) => pick(k, s.order.includes(k))).join('') +
+          '</div>',
+      )
+      .join('')
+  )
+}
 function plans() {
   let s = state,
     out = ''
@@ -1453,19 +1497,7 @@ function plans() {
       fig('ring') +
       'Tocar uma vez</div>'
   if (id === 1) {
-    if (!r)
-      out =
-        title('Meu plano', true) +
-        '<div class="slots">' +
-        loop(
-          2,
-          (i) =>
-            '<div class="slotNew">' +
-            (s.order[i] ? fig(s.order[i]) + words[s.order[i]] : '<b>' + (i + 1) + '</b>') +
-            '</div>',
-        ).replace('</div><div', '</div>' + icon('arrow-right') + '<div') +
-        '</div>' +
-        options(['ring', 'go'])
+    if (!r) out = passos('Meu plano', ['ring', 'home', 'go', 'turn'])
     else
       out =
         title(s.passed ? '2 · Programe o som' : '1 · Escolha o caminho', true) +
@@ -1486,23 +1518,27 @@ function plans() {
             icon('users') +
             ' Depois, escolha o som</div>')
   }
-  if (id === 5)
+  if (id === 5 && !r) out = passos('Meu show', ['tostar', 'pinklight', 'bluelight', 'toflag'])
+  if (id === 5 && r === 1)
+    out =
+      title('Partes do show', true) +
+      [
+        ['snack', 'lights'],
+        ['path', 'reading', 'song'],
+      ]
+        .map(
+          (fila) =>
+            '<div class="opts">' +
+            fila.map((k) => pick(k, s.partes.includes(k))).join('') +
+            '</div>',
+        )
+        .join('')
+  if (id === 5 && r === 2)
     out =
       title('Meu show', true) +
-      (!r
-        ? block('Cor das luzes', options(lightKeys, s.light, 'paints'))
-        : r === 2
-          ? block('Direção', options(['left', 'right'], s.direction, 'inline'))
-          : '') +
-      block(
-        'Andar até…',
-        options(
-          r === 0 ? ['star', 'flag', 'road'] : r === 1 ? ['two', 'star'] : ['star', 'flag'],
-          s.target,
-          r === 2 ? 'inline' : '',
-        ),
-      ) +
-      (r ? block('Acender', options(['last', 'each', 'before'], s.when, 'inline')) : '')
+      block('Caminho: andar até…', options(['star', 'flag'], s.target, 'inline')) +
+      block('Luz: acender…', options(['before', 'last'], s.when, 'inline')) +
+      block('Som: tocar a música…', options(['songeach', 'songlast'], s.som, 'inline'))
   return field() + '<section class="work">' + out + '</section>'
 }
 const extension = { sound: 'MP3', picture: 'PNG', text: 'TXT' }
@@ -1799,13 +1835,13 @@ function album() {
         family: [bia, parentPic],
       }[s.aud] || []
   const pic =
-    '<div class="snap" role="img" aria-label="Foto da Bia com um desenho de tucano' +
+    '<div class="snap" role="img" aria-label="Foto da Debinha com um desenho de tucano' +
     (r === 1 && !s.covered
-      ? ' e o Leo'
+      ? ' e o Dedé'
       : r === 2
         ? s.covered
           ? ', placa coberta'
-          : ', placa com o endereço da Bia'
+          : ', placa com o endereço da Debinha'
         : '') +
     '">' +
     meadow() +
@@ -1843,8 +1879,8 @@ function album() {
       ? who.map((pic) => (pic === 'unknown' ? '<i>+?</i>' : art(pic))).join('')
       : '<span>Escolha o público</span>') +
     '</div></section><section class="work">' +
-    title('Álbum da Bia', true) +
-    (r === 1 ? '<div class="quote">Leo pediu “Não mostre minha foto.”</div>' : '') +
+    title('Álbum da Debinha', true) +
+    (r === 1 ? '<div class="quote">Dedé pediu “Não mostre minha foto.”</div>' : '') +
     (r
       ? pick(
           r === 1 ? (s.covered ? 'restore' : 'crop') : s.covered ? 'uncover' : 'cover',
@@ -1865,14 +1901,16 @@ function challenge() {
 function ready() {
   const s = state
   if (id === 0) return !!(r === 2 ? s.step : s.target)
-  if (id === 1) return r ? !!(s.direction && (!s.passed || s.when)) : s.order.length === 2
+  if (id === 1) return r ? !!(s.direction && (!s.passed || s.when)) : s.order.length === 4
   if (id === 2)
     return r === 1 ? s.files.length === 3 : s.stage && s.file === 'text' ? !!s.verb : !!s.file
   if (id === 3) return s.opened && targetPage() && !!s.choice
   if (id === 4) return s.stage ? !!s.choice : !!s.aud
-  return !!(s.light && s.target && (!r || s.when) && (r !== 2 || s.direction))
+  return r === 2 || (r ? s.partes.length > 0 : s.order.length === 4)
 }
 function clearRun() {
+  // Na missão das quatro partes o robô começa de costas para o sino.
+  if (id === 1 && !r) state.direction = 'left'
   Object.assign(state, { pos: null, ticks: 0, bells: 0 })
 }
 function clearLookup() {
@@ -1888,7 +1926,8 @@ function move(cmd, k) {
     extra = ''
   clearRun()
   if (program()) {
-    if (lightKeys.includes(k)) s.light = k
+    if (k === 'songlast' || k === 'songeach') s.som = k
+    if (id === 5 && r === 1) s.partes = tarefas.filter((t) => s.partes.includes(t) !== (t === k))
     if (['left', 'right'].includes(k)) {
       s.direction = k
       if (id === 1) extra = msg.pair
@@ -1896,10 +1935,10 @@ function move(cmd, k) {
     if (['last', 'each', 'before'].includes(k)) s.when = k
     if (['bell', 'star', 'flag', 'two', 'road'].includes(k)) s.target = k
     if (['look', 'walk'].includes(k)) s.step = k
-    if (['go', 'ring'].includes(k)) {
+    if (!r && (id === 1 || id === 5)) {
       s.order = s.order.filter((v) => v !== k)
       s.order.push(k)
-      if (s.order.length === 1) extra = msg.second
+      if (s.order.length < 4) extra = msg.second
     }
 
     if (k === 'back') {
@@ -1965,6 +2004,128 @@ function move(cmd, k) {
           : ''),
     )
 }
+/** Mostra no palco o plano que a criança montou, passo a passo, até o primeiro engano. */
+async function ensaio(replay) {
+  const s = state,
+    token = seq,
+    wait = (n) => new Promise((ok) => setTimeout(ok, n * (slow ? 1.7 : 1)))
+  let erro = ''
+  busy = true
+  tone = ''
+  say = msg.now
+  clearRun()
+  s.pos = startPos()
+  render()
+  await wait(420)
+  if (token !== seq) return
+  const tocar = async (som) => {
+    s.bells++
+    note(som)
+    render()
+    await wait(560)
+    return token === seq
+  }
+  const andar = async (fim, aCadaPasso) => {
+    while (s.pos !== fim) {
+      s.pos += Math.sign(fim - s.pos)
+      s.ticks++
+      note(aCadaPasso ? 620 : 304 + s.pos * 38)
+      render()
+      await wait(400)
+      if (token !== seq) return false
+    }
+    return true
+  }
+  if (id === 1) {
+    // Primeiro engano: o passo que veio antes da hora.
+    const fora = s.order.findIndex((k, i) => k !== missao[i])
+    const certos = fora < 0 ? 4 : fora
+    const k = s.order[certos]
+    if (certos > 0) {
+      s.direction = 'right'
+      render()
+      await wait(480)
+      if (token !== seq) return
+    }
+    if (certos > 1 && !(await andar(dest()))) return
+    if (certos > 2 && !(await tocar(880))) return
+    if (certos > 3 && !(await andar(startPos()))) return
+    if (k === 'go' && !(await andar(0))) return
+    if (k === 'ring' && !(await tocar(880))) return
+    if (k === 'home' && certos === 2 && !(await andar(startPos()))) return
+    erro = !k
+      ? ''
+      : k === 'go'
+        ? msg.costas
+        : k === 'ring'
+          ? msg.order
+          : certos === 2
+            ? msg.semtocar
+            : msg.cedo
+  } else if (!r) {
+    let onde = '',
+      acesas = 0
+    for (const k of s.order) {
+      if (k === 'toflag' || k === 'tostar') {
+        if (onde && !acesas) erro = msg.duas
+        if (!(await andar(k === 'toflag' ? flagPos() : dest()))) return
+        if (!onde && k === 'tostar') erro = msg.pulou
+        onde = k
+      } else {
+        s.light = k
+        if (!(await tocar(k === 'bluelight' ? 620 : 880))) return
+        acesas++
+        erro ||= !onde
+          ? msg.luzantes
+          : acesas === 2 && onde === 'toflag'
+            ? msg.luzantes
+            : (k === 'bluelight') !== (onde === 'toflag')
+              ? msg.trocou
+              : ''
+      }
+      if (erro) break
+    }
+  } else {
+    const tem = (k) => r === 2 || s.partes.includes(k)
+    s.light = 'pinklight'
+    if (r === 2 && s.when === 'before' && !(await tocar(520))) return
+    if (
+      tem('path') &&
+      !(await andar(s.target === 'flag' ? flagPos() : dest(), s.som === 'songeach'))
+    )
+      return
+    if (tem('lights') && s.when !== 'before' && !(await tocar(520))) return
+    if (tem('song') && s.som === 'songlast')
+      for (const som of [523, 659, 784]) {
+        note(som)
+        await wait(240)
+        if (token !== seq) return
+      }
+    erro =
+      r === 1
+        ? !tem('path')
+          ? msg.semcaminho
+          : !tem('lights')
+            ? msg.semluz
+            : !tem('song')
+              ? msg.semsom
+              : tem('snack')
+                ? msg.lanche
+                : tem('reading')
+                  ? msg.livro
+                  : ''
+        : s.target === 'flag'
+          ? msg.caminho
+          : s.som === 'songeach'
+            ? msg.som
+            : s.when === 'before'
+              ? msg.before
+              : ''
+  }
+  busy = false
+  if (replay) return feedback(row()[3], 'yes', false)
+  result(erro)
+}
 async function check(replay = false) {
   const s = state,
     token = seq,
@@ -2011,6 +2172,7 @@ async function check(replay = false) {
             : msg.who,
     )
   }
+  if (id === 5 || (id === 1 && !r)) return ensaio(replay)
   const route = routing()
   busy = true
   tone = ''
@@ -2020,13 +2182,12 @@ async function check(replay = false) {
   render()
   await wait(420)
   if (token !== seq) return
-  const first = id === 1 && !r && s.order[0] === 'ring'
   const direction = s.direction === 'left' ? -1 : 1
   let goal = s.target === 'flag' ? flagPos() : s.target === 'two' ? 2 : dest()
   if (s.step === 'walk' || s.target === 'road') goal = 4
   const wrongSide = direction * (goal - s.pos) < 0
   const before = !route && s.when === 'before'
-  if (first || before) {
+  if (before) {
     s.bells++
     note(875)
     render()
@@ -2052,7 +2213,7 @@ async function check(replay = false) {
     if (keyboard) root.querySelector('.opts .opt')?.focus({ preventScroll: true })
     return
   }
-  if (!wrongSide && !first && !before && s.when !== 'each' && s.step !== 'walk') {
+  if (!wrongSide && !before && s.when !== 'each' && s.step !== 'walk') {
     s.bells = 1
     note(880)
     render()
@@ -2064,7 +2225,6 @@ async function check(replay = false) {
     feedback(row()[3], 'yes', false)
     return
   }
-  if (first) return result(msg.order)
   if (wrongSide) return result(msg.other)
   if (!stop)
     return result(
@@ -2076,8 +2236,8 @@ async function check(replay = false) {
             ? msg.past
             : msg.wrong,
     )
-  if (before) return result(id === 5 ? msg.before : msg.beforeRing)
-  if (s.bells !== 1) return result(id === 5 ? msg.light : msg.too)
+  if (before) return result(msg.beforeRing)
+  if (s.bells !== 1) return result(msg.too)
   result()
 }
 map()

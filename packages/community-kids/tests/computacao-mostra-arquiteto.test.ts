@@ -107,7 +107,7 @@ function verify(i: number, j: number, state: object) {
   ).result
 }
 
-test('as 293 respostas possíveis são avaliadas da mesma forma no mapa e no Core', () => {
+test('as 295 respostas possíveis são avaliadas da mesma forma no mapa e no Core', () => {
   const tasks = roteiro.tasks as Array<{
     goal: number[]
     cards?: string[]
@@ -142,7 +142,7 @@ test('as 293 respostas possíveis são avaliadas da mesma forma no mapa e no Cor
       count++
     }
   }
-  expect(count).toBe(293)
+  expect(count).toBe(295)
   expect(validRoutes).toEqual([12, 2])
 })
 test('o painel associa as evidências das 13 habilidades ao avançado', () => {

@@ -17,11 +17,11 @@
       "contentVersion": 1,
       "content": {
         "title": "Tempo de busca",
-        "description": "Compare consulta direta com um índice que precisa ser construído. Use o mesmo lote nos testes.",
+        "description": "Comparar o trabalho de dois jeitos de procurar.",
         "objectives": [
           {
             "key": "jogar",
-            "observableResult": "Compare consulta direta com um índice que precisa ser construído. Use o mesmo lote nos testes.",
+            "observableResult": "Comparar o trabalho de dois jeitos de procurar.",
             "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
           }
         ],
@@ -36,7 +36,7 @@
           },
           {
             "key": "rodada-2",
-            "statement": "A busca direta custa 6 operações por consulta. Com índice, são 20 iniciais e 2 por consulta. Ache a primeira quantidade em que o índice economiza.",
+            "statement": "Ficha por ficha, cada busca gasta 6 passos. Com índice, são 20 passos para montar e mais 2 por busca. Qual é a primeira quantidade de buscas em que o índice gasta menos?",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -44,7 +44,7 @@
           },
           {
             "key": "rodada-3",
-            "statement": "Justificar uma decisão no novo cenário. Se os dados mudarem a cada consulta e exigirem reconstruir o índice, qual custo unitário é menor?",
+            "statement": "Justificar uma decisão no novo cenário. Para achar fichas repetidas, o programa compara cada ficha com todas as outras. Com 4 fichas, são 4 × 3 = 12 comparações. E com 8 fichas?",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -66,17 +66,17 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "Compare consulta direta com um índice que precisa ser construído. Use o mesmo lote nos testes.",
+        "startingInstructions": "Procurar ficha por ficha não exige preparo. Com um índice, uma lista em ordem que diz onde cada ficha está, a busca é rápida, mas alguém precisa montar o índice antes. Coloque em ordem os passos para comparar os dois jeitos.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Reconstruir e consultar custa 22 operações. A vantagem dependia de reutilizar a estrutura.",
+          "8 × 7 = 56. As fichas dobraram, e o trabalho ficou mais de 4 vezes maior. Em listas grandes, esse jeito fica muito lento.",
           "Que mudança faria você rever sua decisão?"
         ],
         "professionalGuidance": [
-          "Compare consulta direta com um índice que precisa ser construído. Use o mesmo lote nos testes.",
-          "Reconstruir e consultar custa 22 operações. A vantagem dependia de reutilizar a estrutura.",
+          "Comparar o trabalho de dois jeitos de procurar.",
+          "8 × 7 = 56. As fichas dobraram, e o trabalho ficou mais de 4 vezes maior. Em listas grandes, esse jeito fica muito lento.",
           "Que mudança faria você rever sua decisão?"
         ],
         "variants": [
@@ -107,29 +107,31 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Compare consulta direta com um índice que precisa ser construído. Use o mesmo lote nos testes. Organize as ações em ordem de execução.",
-                    "hints": ["Inclua o custo pago uma única vez antes da primeira busca."],
+                    "prompt": "Procurar ficha por ficha não exige preparo. Com um índice, uma lista em ordem que diz onde cada ficha está, a busca é rápida, mas alguém precisa montar o índice antes. Coloque em ordem os passos para comparar os dois jeitos.",
+                    "hints": [
+                      "A comparação só é justa quando os dois jeitos fazem a mesma tarefa."
+                    ],
                     "kind": "ordering",
                     "config": {
                       "steps": [
                         {
                           "id": "s0",
-                          "label": "Comparar o custo total"
+                          "label": "Comparar o trabalho total de cada jeito"
                         },
                         {
                           "id": "s1",
-                          "label": "Fixar os registros e as consultas"
+                          "label": "Escolher as mesmas fichas e as mesmas buscas"
                         },
                         {
                           "id": "s2",
-                          "label": "Medir montagem e buscas"
+                          "label": "Contar o trabalho de montar e de buscar"
                         }
                       ]
                     },
                     "solution": {
                       "mode": "exact",
                       "order": ["s1", "s2", "s0"],
-                      "explanation": "Fixar os registros e as consultas → Medir montagem e buscas → Comparar o custo total"
+                      "explanation": "Escolher as mesmas fichas e as mesmas buscas → Contar o trabalho de montar e de buscar → Comparar o trabalho total de cada jeito"
                     }
                   }
                 },
@@ -144,20 +146,20 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A busca direta custa 6 operações por consulta. Com índice, são 20 iniciais e 2 por consulta. Ache a primeira quantidade em que o índice economiza.",
+                    "prompt": "Ficha por ficha, cada busca gasta 6 passos. Com índice, são 20 passos para montar e mais 2 por busca. Qual é a primeira quantidade de buscas em que o índice gasta menos?",
                     "hints": [
-                      "Some os 20 da montagem com os 2 de cada consulta. Compare com 6 por consulta. Empate ainda não é economia."
+                      "Some os 20 da montagem com os 2 de cada busca. Compare com 6 por busca. Empate ainda não é economia."
                     ],
                     "kind": "numeric",
                     "config": {
-                      "answerLabel": "Consultas",
+                      "answerLabel": "Buscas",
                       "acceptedForms": ["integer"]
                     },
                     "solution": {
                       "value": 6,
                       "tolerance": 0,
                       "misreads": [],
-                      "explanation": "Consultas = 6. Com 6 consultas, a busca direta custa 36 e o índice custa 20 + 12 = 32. Com 5, os dois custam 30."
+                      "explanation": "Buscas = 6. Com 6 buscas, ficha por ficha são 36 passos e o índice gasta 20 + 12 = 32. Com 5, os dois gastam 30."
                     }
                   }
                 },
@@ -172,34 +174,32 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Se os dados mudarem a cada consulta e exigirem reconstruir o índice, qual custo unitário é menor?",
-                    "hints": [
-                      "Some tudo o que o índice gasta em uma consulta: montar e buscar. Depois compare com a busca direta."
-                    ],
+                    "prompt": "Para achar fichas repetidas, o programa compara cada ficha com todas as outras. Com 4 fichas, são 4 × 3 = 12 comparações. E com 8 fichas?",
+                    "hints": ["Escolha uma das 8 fichas. Com quantas outras ela é comparada?"],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "c0",
-                          "label": "Direta com 6 operações"
+                          "label": "24, porque o número de fichas dobrou"
                         },
                         {
                           "id": "c1",
-                          "label": "Índice com 20 operações"
+                          "label": "56, porque cada uma das 8 é comparada com 7"
                         },
                         {
                           "id": "c2",
-                          "label": "Índice com 2 operações"
+                          "label": "64, porque são 8 fichas vezes 8"
                         }
                       ]
                     },
                     "solution": {
-                      "answerId": "c0",
+                      "answerId": "c1",
                       "feedbackByChoiceId": {
-                        "c1": "20 é só a montagem do índice. Depois dela ainda vem a busca.",
-                        "c2": "2 é só a busca. Aqui o índice precisa ser montado de novo a cada consulta."
+                        "c0": "Cada ficha nova também precisa ser comparada com todas as outras.",
+                        "c2": "Nessa conta, cada ficha também é comparada com ela mesma."
                       },
-                      "explanation": "Reconstruir e consultar custa 22 operações. A vantagem dependia de reutilizar a estrutura."
+                      "explanation": "8 × 7 = 56. As fichas dobraram, e o trabalho ficou mais de 4 vezes maior. Em listas grandes, esse jeito fica muito lento."
                     }
                   }
                 },
@@ -227,8 +227,8 @@
                 "to": "intermediate"
               },
               "status": "reviewed",
-              "rationale": "Reconstruir e consultar custa 22 operações. A vantagem dependia de reutilizar a estrutura.",
-              "objective": "Compare consulta direta com um índice que precisa ser construído. Use o mesmo lote nos testes.",
+              "rationale": "8 × 7 = 56. As fichas dobraram, e o trabalho ficou mais de 4 vezes maior. Em listas grandes, esse jeito fica muito lento.",
+              "objective": "Comparar o trabalho de dois jeitos de procurar.",
               "prerequisites": [
                 "Interpretar tabelas, comparar quantidades e acompanhar uma sequência de ações."
               ],
@@ -246,11 +246,11 @@
       "contentVersion": 1,
       "content": {
         "title": "Fila de sincronização",
-        "description": "A conexão da unidade oscila. Prepare uma fila que retome os envios sem duplicar pedidos.",
+        "description": "Não perder nem repetir um pedido quando a internet cai.",
         "objectives": [
           {
             "key": "jogar",
-            "observableResult": "A conexão da unidade oscila. Prepare uma fila que retome os envios sem duplicar pedidos.",
+            "observableResult": "Não perder nem repetir um pedido quando a internet cai.",
             "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
           }
         ],
@@ -265,7 +265,7 @@
           },
           {
             "key": "rodada-2",
-            "statement": "Há 23 pedidos na fila. O roteador envia até 5 por minuto e o servidor confirma até 3. Descubra o primeiro minuto com a fila vazia.",
+            "statement": "Há 23 pedidos esperando. O aparelho envia até 5 por minuto, mas a nuvem só confirma até 3. Qual é o primeiro minuto com a fila vazia?",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -273,7 +273,7 @@
           },
           {
             "key": "rodada-3",
-            "statement": "Justificar uma decisão no novo cenário. O servidor gravou o pedido, mas a confirmação se perdeu. Como tentar outra vez?",
+            "statement": "Justificar uma decisão no novo cenário. A nuvem gravou o pedido, mas a confirmação se perdeu no caminho. Como tentar outra vez?",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -289,17 +289,17 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "A conexão da unidade oscila. Prepare uma fila que retome os envios sem duplicar pedidos.",
+        "startingInstructions": "A internet da unidade cai e volta. O pedido fica guardado no aparelho e depois vai para a nuvem, que são computadores acessados pela internet. Coloque os passos em ordem para não perder nem repetir o pedido.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "O serviço precisa reconhecer o identificador repetido para devolver o recibo sem duplicar a reserva.",
+          "A nuvem reconhece o número repetido, devolve a confirmação e não grava outra vez.",
           "Que mudança faria você rever sua decisão?"
         ],
         "professionalGuidance": [
-          "A conexão da unidade oscila. Prepare uma fila que retome os envios sem duplicar pedidos.",
-          "O serviço precisa reconhecer o identificador repetido para devolver o recibo sem duplicar a reserva.",
+          "Não perder nem repetir um pedido quando a internet cai.",
+          "A nuvem reconhece o número repetido, devolve a confirmação e não grava outra vez.",
           "Que mudança faria você rever sua decisão?"
         ],
         "variants": [
@@ -330,29 +330,31 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A conexão da unidade oscila. Prepare uma fila que retome os envios sem duplicar pedidos. Organize as ações em ordem de execução.",
-                    "hints": ["Sem identificador, uma nova tentativa pode criar uma cópia."],
+                    "prompt": "A internet da unidade cai e volta. O pedido fica guardado no aparelho e depois vai para a nuvem, que são computadores acessados pela internet. Coloque os passos em ordem para não perder nem repetir o pedido.",
+                    "hints": [
+                      "Sem um número próprio, um pedido enviado duas vezes parece dois pedidos."
+                    ],
                     "kind": "ordering",
                     "config": {
                       "steps": [
                         {
                           "id": "s0",
-                          "label": "Enviar o pedido pelo canal seguro"
+                          "label": "Enviar o pedido"
                         },
                         {
                           "id": "s1",
-                          "label": "Marcar como entregue só após confirmação"
+                          "label": "Marcar como entregue quando a nuvem confirmar"
                         },
                         {
                           "id": "s2",
-                          "label": "Gerar um identificador local"
+                          "label": "Dar um número próprio ao pedido, no aparelho"
                         }
                       ]
                     },
                     "solution": {
                       "mode": "exact",
                       "order": ["s2", "s0", "s1"],
-                      "explanation": "Gerar um identificador local → Enviar o pedido pelo canal seguro → Marcar como entregue só após confirmação"
+                      "explanation": "Dar um número próprio ao pedido, no aparelho → Enviar o pedido → Marcar como entregue quando a nuvem confirmar"
                     }
                   }
                 },
@@ -367,7 +369,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Há 23 pedidos na fila. O roteador envia até 5 por minuto e o servidor confirma até 3. Descubra o primeiro minuto com a fila vazia.",
+                    "prompt": "Há 23 pedidos esperando. O aparelho envia até 5 por minuto, mas a nuvem só confirma até 3. Qual é o primeiro minuto com a fila vazia?",
                     "hints": [
                       "Não chegam pedidos novos. A etapa mais lenta manda no ritmo: por minuto, só 3 pedidos são confirmados."
                     ],
@@ -380,7 +382,7 @@
                       "value": 8,
                       "tolerance": 0,
                       "misreads": [],
-                      "explanation": "Minutos = 8. O servidor confirma 3 por minuto. Em 7 minutos saem 21 pedidos. No oitavo, a fila esvazia."
+                      "explanation": "Minutos = 8. A nuvem confirma 3 por minuto. Em 7 minutos saem 21 pedidos. No oitavo, a fila esvazia."
                     }
                   }
                 },
@@ -395,16 +397,16 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O servidor gravou o pedido, mas a confirmação se perdeu. Como tentar outra vez?",
+                    "prompt": "A nuvem gravou o pedido, mas a confirmação se perdeu no caminho. Como tentar outra vez?",
                     "hints": [
-                      "O pedido já está gravado. Como o servidor pode perceber que a nova tentativa é do mesmo pedido?"
+                      "O pedido já está gravado. Como a nuvem pode perceber que é o mesmo?"
                     ],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "c0",
-                          "label": "Apagar a fila antes de verificar o recibo"
+                          "label": "Apagar a fila sem esperar a confirmação"
                         },
                         {
                           "id": "c1",
@@ -412,7 +414,7 @@
                         },
                         {
                           "id": "c2",
-                          "label": "Reenviar o mesmo pedido com o mesmo identificador"
+                          "label": "Enviar de novo com o mesmo número"
                         }
                       ]
                     },
@@ -420,9 +422,9 @@
                       "answerId": "c2",
                       "feedbackByChoiceId": {
                         "c0": "Sem a fila, você perde o pedido antes de saber se ele chegou.",
-                        "c1": "Com outro número, o servidor acha que é outro pedido e grava os dois."
+                        "c1": "Com outro número, a nuvem acha que é outro pedido e grava os dois."
                       },
-                      "explanation": "O serviço precisa reconhecer o identificador repetido para devolver o recibo sem duplicar a reserva."
+                      "explanation": "A nuvem reconhece o número repetido, devolve a confirmação e não grava outra vez."
                     }
                   }
                 },
@@ -450,8 +452,8 @@
                 "to": "intermediate"
               },
               "status": "reviewed",
-              "rationale": "O serviço precisa reconhecer o identificador repetido para devolver o recibo sem duplicar a reserva.",
-              "objective": "A conexão da unidade oscila. Prepare uma fila que retome os envios sem duplicar pedidos.",
+              "rationale": "A nuvem reconhece o número repetido, devolve a confirmação e não grava outra vez.",
+              "objective": "Não perder nem repetir um pedido quando a internet cai.",
               "prerequisites": [
                 "Interpretar tabelas, comparar quantidades e acompanhar uma sequência de ações."
               ],
@@ -469,11 +471,11 @@
       "contentVersion": 1,
       "content": {
         "title": "Previsão sob revisão",
-        "description": "Um modelo estima a procura pela média das últimas semanas. Teste o efeito de um evento excepcional.",
+        "description": "Ver como uma IA aprende e conferir o que ela escreve.",
         "objectives": [
           {
             "key": "jogar",
-            "observableResult": "Um modelo estima a procura pela média das últimas semanas. Teste o efeito de um evento excepcional.",
+            "observableResult": "Ver como uma IA aprende e conferir o que ela escreve.",
             "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
           }
         ],
@@ -488,7 +490,7 @@
           },
           {
             "key": "rodada-2",
-            "statement": "Os três valores são 8, 12 e uma semana variável. Qual é o menor valor inteiro da terceira semana que faz a média superar 12?",
+            "statement": "A palavra “atrasou” apareceu em 20 mensagens marcadas. Chegam 10 mensagens novas com essa palavra. Seguindo os exemplos, quantas a IA espera que sejam reclamação?",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -496,7 +498,7 @@
           },
           {
             "key": "rodada-3",
-            "statement": "Justificar uma decisão no novo cenário. A semana do feriado duplicou a procura. O sistema recomenda dobrar a equipe para sempre. O que fazer?",
+            "statement": "Justificar uma decisão no novo cenário. Uma IA de texto fez este cartaz. O texto está claro. O que fazer antes de publicar?",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -518,17 +520,17 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "Um modelo estima a procura pela média das últimas semanas. Teste o efeito de um evento excepcional.",
+        "startingInstructions": "Uma IA aprende com exemplos. A equipe quer que ela separe as mensagens em dúvida ou reclamação. Coloque os passos em ordem.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Um modelo depende da qualidade e da representatividade das entradas. A equipe decide como tratar a exceção.",
+          "A IA monta frases prováveis e pode escrever um dado errado com toda a certeza. Quem publica confere na fonte.",
           "Que mudança faria você rever sua decisão?"
         ],
         "professionalGuidance": [
-          "Um modelo estima a procura pela média das últimas semanas. Teste o efeito de um evento excepcional.",
-          "Um modelo depende da qualidade e da representatividade das entradas. A equipe decide como tratar a exceção.",
+          "Ver como uma IA aprende e conferir o que ela escreve.",
+          "A IA monta frases prováveis e pode escrever um dado errado com toda a certeza. Quem publica confere na fonte.",
           "Que mudança faria você rever sua decisão?"
         ],
         "variants": [
@@ -559,31 +561,31 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um modelo estima a procura pela média das últimas semanas. Teste o efeito de um evento excepcional. Organize as ações em ordem de execução.",
+                    "prompt": "Uma IA aprende com exemplos. A equipe quer que ela separe as mensagens em dúvida ou reclamação. Coloque os passos em ordem.",
                     "hints": [
-                      "A previsão precisa ser feita antes de conhecer o resultado usado para avaliá-la."
+                      "A IA só aprende com mensagens que alguém já marcou. E o teste precisa ser novo para ela."
                     ],
                     "kind": "ordering",
                     "config": {
                       "steps": [
                         {
                           "id": "s0",
-                          "label": "Conferir a previsão com o valor observado"
+                          "label": "Testar com mensagens que ela nunca viu"
                         },
                         {
                           "id": "s1",
-                          "label": "Calcular a média do conjunto escolhido"
+                          "label": "Dar à IA as mensagens já marcadas"
                         },
                         {
                           "id": "s2",
-                          "label": "Separar semanas comparáveis"
+                          "label": "Marcar cada mensagem como dúvida ou reclamação"
                         }
                       ]
                     },
                     "solution": {
                       "mode": "exact",
                       "order": ["s2", "s1", "s0"],
-                      "explanation": "Separar semanas comparáveis → Calcular a média do conjunto escolhido → Conferir a previsão com o valor observado"
+                      "explanation": "Marcar cada mensagem como dúvida ou reclamação → Dar à IA as mensagens já marcadas → Testar com mensagens que ela nunca viu"
                     }
                   }
                 },
@@ -598,20 +600,20 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Os três valores são 8, 12 e uma semana variável. Qual é o menor valor inteiro da terceira semana que faz a média superar 12?",
+                    "prompt": "A palavra “atrasou” apareceu em 20 mensagens marcadas. Chegam 10 mensagens novas com essa palavra. Seguindo os exemplos, quantas a IA espera que sejam reclamação?",
                     "hints": [
-                      "Para a média passar de 12, a soma dos três valores precisa passar de 36."
+                      "Os exemplos eram 20 e agora são 10. O que acontece com as 16 reclamações?"
                     ],
                     "kind": "numeric",
                     "config": {
-                      "answerLabel": "Procura na terceira semana",
+                      "answerLabel": "Reclamações em 10 mensagens",
                       "acceptedForms": ["integer"]
                     },
                     "solution": {
-                      "value": 17,
+                      "value": 8,
                       "tolerance": 0,
                       "misreads": [],
-                      "explanation": "Procura na terceira semana = 17. 8 + 12 + 17 = 37, e 37 dividido por 3 passa de 12. Com 16, a média seria exatamente 12."
+                      "explanation": "Reclamações em 10 mensagens = 8. 16 em 20 é o mesmo que 8 em 10. A IA repete o padrão dos exemplos. Uma gíria que nunca apareceu neles pode confundir a IA."
                     }
                   }
                 },
@@ -626,34 +628,34 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A semana do feriado duplicou a procura. O sistema recomenda dobrar a equipe para sempre. O que fazer?",
+                    "prompt": "Uma IA de texto fez este cartaz. O texto está claro. O que fazer antes de publicar?",
                     "hints": [
-                      "Quais semanas do registro são parecidas com as próximas? O feriado é uma delas?"
+                      "Compare as duas linhas do quadro. Qual delas vale como prova do prazo?"
                     ],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "c0",
-                          "label": "Comparar semanas equivalentes e revisar com a equipe"
+                          "label": "Conferir cada dado no regulamento e corrigir o prazo"
                         },
                         {
                           "id": "c1",
-                          "label": "Automatizar a escala sem checar o contexto"
+                          "label": "Publicar, porque o texto está bem escrito"
                         },
                         {
                           "id": "c2",
-                          "label": "Trocar os números do feriado por zero"
+                          "label": "Pedir à IA que confirme se o prazo é sexta"
                         }
                       ]
                     },
                     "solution": {
                       "answerId": "c0",
                       "feedbackByChoiceId": {
-                        "c1": "Uma semana de feriado dobrou a procura. As próximas são iguais a ela?",
-                        "c2": "O feriado aconteceu. Sem esse registro, como a equipe se prepara para o próximo?"
+                        "c1": "Um texto bem escrito também pode trazer um dado errado. O que diz o regulamento?",
+                        "c2": "A IA pode repetir o próprio erro. Ela não leu o regulamento."
                       },
-                      "explanation": "Um modelo depende da qualidade e da representatividade das entradas. A equipe decide como tratar a exceção."
+                      "explanation": "A IA monta frases prováveis e pode escrever um dado errado com toda a certeza. Quem publica confere na fonte."
                     }
                   }
                 },
@@ -681,8 +683,8 @@
                 "to": "intermediate"
               },
               "status": "reviewed",
-              "rationale": "Um modelo depende da qualidade e da representatividade das entradas. A equipe decide como tratar a exceção.",
-              "objective": "Um modelo estima a procura pela média das últimas semanas. Teste o efeito de um evento excepcional.",
+              "rationale": "A IA monta frases prováveis e pode escrever um dado errado com toda a certeza. Quem publica confere na fonte.",
+              "objective": "Ver como uma IA aprende e conferir o que ela escreve.",
               "prerequisites": [
                 "Interpretar tabelas, comparar quantidades e acompanhar uma sequência de ações."
               ],
@@ -700,11 +702,11 @@
       "contentVersion": 1,
       "content": {
         "title": "Trabalho em equipe",
-        "description": "Uma planilha compartilhada importa fichas. Distribua responsabilidades sem perder a revisão humana.",
+        "description": "Dividir o trabalho entre o programa e as pessoas.",
         "objectives": [
           {
             "key": "jogar",
-            "observableResult": "Uma planilha compartilhada importa fichas. Distribua responsabilidades sem perder a revisão humana.",
+            "observableResult": "Dividir o trabalho entre o programa e as pessoas.",
             "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
           }
         ],
@@ -719,7 +721,7 @@
           },
           {
             "key": "rodada-2",
-            "statement": "São 36 fichas e duas pessoas revisam 3 fichas cada por turno. Ache o primeiro turno em que todas foram revisadas.",
+            "statement": "Há 36 fichas para conferir. Duas pessoas conferem 3 fichas cada uma por turno. Qual é o primeiro turno em que todas ficam prontas?",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -749,17 +751,17 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "Uma planilha compartilhada importa fichas. Distribua responsabilidades sem perder a revisão humana.",
+        "startingInstructions": "Um programa copia fichas para uma planilha que várias pessoas usam. Coloque em ordem os passos para não perder nenhum dado.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "O histórico mostra quem alterou cada valor. A validade depende de conferir a fonte.",
+          "O histórico mostra quem mudou cada valor. Para saber qual vale, é preciso conferir a origem.",
           "Que mudança faria você rever sua decisão?"
         ],
         "professionalGuidance": [
-          "Uma planilha compartilhada importa fichas. Distribua responsabilidades sem perder a revisão humana.",
-          "O histórico mostra quem alterou cada valor. A validade depende de conferir a fonte.",
+          "Dividir o trabalho entre o programa e as pessoas.",
+          "O histórico mostra quem mudou cada valor. Para saber qual vale, é preciso conferir a origem.",
           "Que mudança faria você rever sua decisão?"
         ],
         "variants": [
@@ -790,29 +792,29 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma planilha compartilhada importa fichas. Distribua responsabilidades sem perder a revisão humana. Organize as ações em ordem de execução.",
-                    "hints": ["As permissões vêm antes de qualquer entrada de dados."],
+                    "prompt": "Um programa copia fichas para uma planilha que várias pessoas usam. Coloque em ordem os passos para não perder nenhum dado.",
+                    "hints": ["Quem pode mexer se combina antes de entrar qualquer ficha."],
                     "kind": "ordering",
                     "config": {
                       "steps": [
                         {
                           "id": "s0",
-                          "label": "Importar em uma cópia com histórico"
+                          "label": "Copiar as fichas para uma planilha de teste"
                         },
                         {
                           "id": "s1",
-                          "label": "Definir quem pode editar cada coluna"
+                          "label": "Combinar quem pode mudar cada coluna"
                         },
                         {
                           "id": "s2",
-                          "label": "Revisar divergências antes de liberar"
+                          "label": "Conferir as diferenças antes de liberar"
                         }
                       ]
                     },
                     "solution": {
                       "mode": "exact",
                       "order": ["s1", "s0", "s2"],
-                      "explanation": "Definir quem pode editar cada coluna → Importar em uma cópia com histórico → Revisar divergências antes de liberar"
+                      "explanation": "Combinar quem pode mudar cada coluna → Copiar as fichas para uma planilha de teste → Conferir as diferenças antes de liberar"
                     }
                   }
                 },
@@ -827,9 +829,9 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "São 36 fichas e duas pessoas revisam 3 fichas cada por turno. Ache o primeiro turno em que todas foram revisadas.",
+                    "prompt": "Há 36 fichas para conferir. Duas pessoas conferem 3 fichas cada uma por turno. Qual é o primeiro turno em que todas ficam prontas?",
                     "hints": [
-                      "Some o que as duas pessoas revisam em um turno: 3 + 3. Depois veja quantos turnos cobrem as 36 fichas."
+                      "Some o que as duas pessoas conferem em um turno: 3 + 3. Depois veja quantos turnos cobrem as 36 fichas."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -840,7 +842,7 @@
                       "value": 6,
                       "tolerance": 0,
                       "misreads": [],
-                      "explanation": "Turnos = 6. As duas pessoas revisam 6 fichas por turno. Em 6 turnos, 6 × 6 = 36."
+                      "explanation": "Turnos = 6. As duas pessoas conferem 6 fichas por turno. Em 6 turnos, 6 × 6 = 36."
                     }
                   }
                 },
@@ -880,7 +882,7 @@
                         "c0": "A votação mostra a preferência das pessoas, não o dado certo. E o acesso público expõe as fichas.",
                         "c2": "Quem editou por último também pode ter errado. A hora da mudança não prova o dado."
                       },
-                      "explanation": "O histórico mostra quem alterou cada valor. A validade depende de conferir a fonte."
+                      "explanation": "O histórico mostra quem mudou cada valor. Para saber qual vale, é preciso conferir a origem."
                     }
                   }
                 },
@@ -908,8 +910,8 @@
                 "to": "intermediate"
               },
               "status": "reviewed",
-              "rationale": "O histórico mostra quem alterou cada valor. A validade depende de conferir a fonte.",
-              "objective": "Uma planilha compartilhada importa fichas. Distribua responsabilidades sem perder a revisão humana.",
+              "rationale": "O histórico mostra quem mudou cada valor. Para saber qual vale, é preciso conferir a origem.",
+              "objective": "Dividir o trabalho entre o programa e as pessoas.",
               "prerequisites": [
                 "Interpretar tabelas, comparar quantidades e acompanhar uma sequência de ações."
               ],
@@ -927,11 +929,11 @@
       "contentVersion": 1,
       "content": {
         "title": "Uma entrega possível",
-        "description": "A equipe de campo e a equipe de design dividem um orçamento. Simule uma negociação de escopo.",
+        "description": "Negociar uma entrega que cabe no dinheiro.",
         "objectives": [
           {
             "key": "jogar",
-            "observableResult": "A equipe de campo e a equipe de design dividem um orçamento. Simule uma negociação de escopo.",
+            "observableResult": "Negociar uma entrega que cabe no dinheiro.",
             "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
           }
         ],
@@ -946,7 +948,7 @@
           },
           {
             "key": "rodada-2",
-            "statement": "O limite é R$ 640. Há R$ 240 de custo fixo e R$ 65 por visita. Encontre o maior número de visitas possível.",
+            "statement": "O limite é R$ 640. Há R$ 240 que são pagos em qualquer plano e R$ 65 por visita. Qual é o maior número de visitas que cabe?",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -954,7 +956,7 @@
           },
           {
             "key": "rodada-3",
-            "statement": "Justificar uma decisão no novo cenário. A equipe solicita sete visitas. Qual argumento é verificável?",
+            "statement": "Justificar uma decisão no novo cenário. A equipe pede sete visitas. Qual argumento dá para conferir com os números?",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -976,17 +978,17 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "A equipe de campo e a equipe de design dividem um orçamento. Simule uma negociação de escopo.",
+        "startingInstructions": "A equipe que visita e a equipe que desenha dividem o mesmo dinheiro. Coloque em ordem os passos para combinar a entrega.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Sete visitas custam R$ 455. Com os R$ 240 fixos, o total de R$ 695 exige um novo acordo.",
+          "Sete visitas custam R$ 455. Com os R$ 240, o total é R$ 695. Passa R$ 55 do limite e pede um novo acordo.",
           "Que mudança faria você rever sua decisão?"
         ],
         "professionalGuidance": [
-          "A equipe de campo e a equipe de design dividem um orçamento. Simule uma negociação de escopo.",
-          "Sete visitas custam R$ 455. Com os R$ 240 fixos, o total de R$ 695 exige um novo acordo.",
+          "Negociar uma entrega que cabe no dinheiro.",
+          "Sete visitas custam R$ 455. Com os R$ 240, o total é R$ 695. Passa R$ 55 do limite e pede um novo acordo.",
           "Que mudança faria você rever sua decisão?"
         ],
         "variants": [
@@ -1017,31 +1019,31 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A equipe de campo e a equipe de design dividem um orçamento. Simule uma negociação de escopo. Organize as ações em ordem de execução.",
+                    "prompt": "A equipe que visita e a equipe que desenha dividem o mesmo dinheiro. Coloque em ordem os passos para combinar a entrega.",
                     "hints": [
-                      "Definir um corte antes de conhecer o requisito pode eliminar uma função essencial."
+                      "Cortar antes de saber o que é essencial pode tirar uma parte que faz falta."
                     ],
                     "kind": "ordering",
                     "config": {
                       "steps": [
                         {
                           "id": "s0",
-                          "label": "Registrar requisitos das duas equipes"
+                          "label": "Anotar o que cada equipe precisa"
                         },
                         {
                           "id": "s1",
-                          "label": "Negociar uma entrega que preserve os requisitos"
+                          "label": "Negociar o que cabe sem perder o essencial"
                         },
                         {
                           "id": "s2",
-                          "label": "Estimar custos e dependências"
+                          "label": "Calcular os custos"
                         }
                       ]
                     },
                     "solution": {
                       "mode": "exact",
                       "order": ["s0", "s2", "s1"],
-                      "explanation": "Registrar requisitos das duas equipes → Estimar custos e dependências → Negociar uma entrega que preserve os requisitos"
+                      "explanation": "Anotar o que cada equipe precisa → Calcular os custos → Negociar o que cabe sem perder o essencial"
                     }
                   }
                 },
@@ -1056,9 +1058,9 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O limite é R$ 640. Há R$ 240 de custo fixo e R$ 65 por visita. Encontre o maior número de visitas possível.",
+                    "prompt": "O limite é R$ 640. Há R$ 240 que são pagos em qualquer plano e R$ 65 por visita. Qual é o maior número de visitas que cabe?",
                     "hints": [
-                      "Tire os R$ 240 fixos dos R$ 640. Depois veja quantas visitas de R$ 65 cabem no que sobrou."
+                      "Tire os R$ 240 dos R$ 640. Depois veja quantas visitas de R$ 65 cabem no que sobrou."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1084,16 +1086,16 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A equipe solicita sete visitas. Qual argumento é verificável?",
+                    "prompt": "A equipe pede sete visitas. Qual argumento dá para conferir com os números?",
                     "hints": [
-                      "Some o custo fixo e as sete visitas. Depois compare com o limite de R$ 640."
+                      "Some os R$ 240 e as sete visitas. Depois compare com o limite de R$ 640."
                     ],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "c0",
-                          "label": "Informar que sobram R$ 55 com sete visitas"
+                          "label": "Dizer que sobram R$ 55 com sete visitas"
                         },
                         {
                           "id": "c1",
@@ -1101,7 +1103,7 @@
                         },
                         {
                           "id": "c2",
-                          "label": "Aceitar a proposta ignorando o custo fixo"
+                          "label": "Aceitar o pedido sem contar os R$ 240"
                         }
                       ]
                     },
@@ -1109,9 +1111,9 @@
                       "answerId": "c1",
                       "feedbackByChoiceId": {
                         "c0": "A diferença é mesmo de R$ 55. Mas, com sete visitas, o gasto fica abaixo ou acima do limite de R$ 640?",
-                        "c2": "Os R$ 240 fixos são pagos em qualquer plano. Sem eles, a conta não mostra o gasto inteiro."
+                        "c2": "Os R$ 240 são pagos em qualquer plano. Sem eles, a conta não mostra o gasto inteiro."
                       },
-                      "explanation": "Sete visitas custam R$ 455. Com os R$ 240 fixos, o total de R$ 695 exige um novo acordo."
+                      "explanation": "Sete visitas custam R$ 455. Com os R$ 240, o total é R$ 695. Passa R$ 55 do limite e pede um novo acordo."
                     }
                   }
                 },
@@ -1139,8 +1141,8 @@
                 "to": "intermediate"
               },
               "status": "reviewed",
-              "rationale": "Sete visitas custam R$ 455. Com os R$ 240 fixos, o total de R$ 695 exige um novo acordo.",
-              "objective": "A equipe de campo e a equipe de design dividem um orçamento. Simule uma negociação de escopo.",
+              "rationale": "Sete visitas custam R$ 455. Com os R$ 240, o total é R$ 695. Passa R$ 55 do limite e pede um novo acordo.",
+              "objective": "Negociar uma entrega que cabe no dinheiro.",
               "prerequisites": [
                 "Interpretar tabelas, comparar quantidades e acompanhar uma sequência de ações."
               ],
@@ -1158,11 +1160,11 @@
       "contentVersion": 1,
       "content": {
         "title": "Créditos em dia",
-        "description": "Prepare uma apresentação com fotos e áudio de terceiros para um canal autorizado.",
+        "description": "Usar fotos e músicas com permissão e crédito.",
         "objectives": [
           {
             "key": "jogar",
-            "observableResult": "Prepare uma apresentação com fotos e áudio de terceiros para um canal autorizado.",
+            "observableResult": "Usar fotos e músicas com permissão e crédito.",
             "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
           }
         ],
@@ -1185,7 +1187,7 @@
           },
           {
             "key": "rodada-3",
-            "statement": "Justificar uma decisão no novo cenário. A licença da trilha proíbe adaptação e a montagem exige remix. Que caminho permite publicar?",
+            "statement": "Justificar uma decisão no novo cenário. A licença da música não deixa mudar a gravação, e a montagem precisa de um remix. O que fazer?",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -1207,17 +1209,17 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "Prepare uma apresentação com fotos e áudio de terceiros para um canal autorizado.",
+        "startingInstructions": "A equipe vai publicar uma apresentação com fotos e áudio feitos por outras pessoas. Coloque em ordem os passos para usar tudo com permissão.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "O trecho curto não garante permissão. Consulte os termos e use uma obra compatível.",
+          "Um trecho curto também precisa de permissão. Procure uma obra com licença que sirva para a montagem.",
           "Que mudança faria você rever sua decisão?"
         ],
         "professionalGuidance": [
-          "Prepare uma apresentação com fotos e áudio de terceiros para um canal autorizado.",
-          "O trecho curto não garante permissão. Consulte os termos e use uma obra compatível.",
+          "Usar fotos e músicas com permissão e crédito.",
+          "Um trecho curto também precisa de permissão. Procure uma obra com licença que sirva para a montagem.",
           "Que mudança faria você rever sua decisão?"
         ],
         "variants": [
@@ -1248,29 +1250,31 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Prepare uma apresentação com fotos e áudio de terceiros para um canal autorizado. Organize as ações em ordem de execução.",
-                    "hints": ["Dar crédito não substitui uma licença de uso."],
+                    "prompt": "A equipe vai publicar uma apresentação com fotos e áudio feitos por outras pessoas. Coloque em ordem os passos para usar tudo com permissão.",
+                    "hints": [
+                      "Licença é o que o autor permite fazer com a obra. Dar o crédito não substitui a licença."
+                    ],
                     "kind": "ordering",
                     "config": {
                       "steps": [
                         {
                           "id": "s0",
-                          "label": "Revisar permissões e publicar a versão aprovada"
+                          "label": "Revisar e publicar a versão aprovada"
                         },
                         {
                           "id": "s1",
-                          "label": "Verificar a licença de cada obra"
+                          "label": "Ver o que a licença de cada obra permite"
                         },
                         {
                           "id": "s2",
-                          "label": "Montar a peça com créditos e transcrição"
+                          "label": "Montar a peça com os créditos e o texto do áudio"
                         }
                       ]
                     },
                     "solution": {
                       "mode": "exact",
                       "order": ["s1", "s2", "s0"],
-                      "explanation": "Verificar a licença de cada obra → Montar a peça com créditos e transcrição → Revisar permissões e publicar a versão aprovada"
+                      "explanation": "Ver o que a licença de cada obra permite → Montar a peça com os créditos e o texto do áudio → Revisar e publicar a versão aprovada"
                     }
                   }
                 },
@@ -1313,7 +1317,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A licença da trilha proíbe adaptação e a montagem exige remix. Que caminho permite publicar?",
+                    "prompt": "A licença da música não deixa mudar a gravação, e a montagem precisa de um remix. O que fazer?",
                     "hints": [
                       "A montagem precisa mudar a música. Qual caminho tem permissão para isso?"
                     ],
@@ -1322,15 +1326,15 @@
                       "choices": [
                         {
                           "id": "c0",
-                          "label": "Usar só dez segundos sem verificar a licença"
+                          "label": "Usar só dez segundos, sem olhar a licença"
                         },
                         {
                           "id": "c1",
-                          "label": "Remover o nome do artista e alterar a velocidade"
+                          "label": "Tirar o nome do artista e mudar a velocidade"
                         },
                         {
                           "id": "c2",
-                          "label": "Escolher faixa que permita remix e cumprir os créditos"
+                          "label": "Escolher uma música que permita remix e dar os créditos"
                         }
                       ]
                     },
@@ -1340,7 +1344,7 @@
                         "c0": "Um trecho curto continua sendo a mesma música. A licença vale para ele também.",
                         "c1": "Mudar a velocidade é adaptar, e a licença proíbe isso. Tirar o nome ainda apaga o crédito."
                       },
-                      "explanation": "O trecho curto não garante permissão. Consulte os termos e use uma obra compatível."
+                      "explanation": "Um trecho curto também precisa de permissão. Procure uma obra com licença que sirva para a montagem."
                     }
                   }
                 },
@@ -1368,8 +1372,8 @@
                 "to": "intermediate"
               },
               "status": "reviewed",
-              "rationale": "O trecho curto não garante permissão. Consulte os termos e use uma obra compatível.",
-              "objective": "Prepare uma apresentação com fotos e áudio de terceiros para um canal autorizado.",
+              "rationale": "Um trecho curto também precisa de permissão. Procure uma obra com licença que sirva para a montagem.",
+              "objective": "Usar fotos e músicas com permissão e crédito.",
               "prerequisites": [
                 "Interpretar tabelas, comparar quantidades e acompanhar uma sequência de ações."
               ],

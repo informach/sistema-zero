@@ -28,7 +28,7 @@
         "criteria": [
           {
             "key": "rodada-1",
-            "statement": "Classifica texto, número e valor lógico nos dados de entrada e identifica a saída.",
+            "statement": "Classifica texto, número e valor lógico nas entradas e reconhece a saída do programa.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -72,7 +72,7 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "Toque em cada dado e no grupo certo. Depois escolha o tipo de dado que o placar devolve.",
+        "startingInstructions": "Toque em cada dado e no grupo certo. Depois escolha a saída, o que o programa calcula e mostra no fim.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -107,26 +107,26 @@
             "steps": [
               {
                 "key": "rodada-1",
-                "title": "Separe os dados",
+                "title": "O que entra, o que sai",
                 "learnerDocument": null,
                 "workspace": {
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Separe os dados Toque em cada dado e no grupo certo. Depois escolha o tipo de dado que o placar devolve.",
+                    "prompt": "O que entra, o que sai Toque em cada dado e no grupo certo. Depois escolha a saída, o que o programa calcula e mostra no fim.",
                     "hints": [
-                      "Aspas indicam texto. Um apelido pode parecer um número. Os pontos servem para calcular. O bônus responde a uma pergunta."
+                      "Aspas indicam texto. Um apelido pode parecer um número. Os pontos entram na conta. O bônus responde sim ou não."
                     ],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "types-012021-1",
-                          "label": "Apelidos como texto, pontos como números, bônus lógico e total numérico"
+                          "label": "Apelidos como texto, pontos como números, bônus lógico e o total como saída"
                         },
                         {
                           "id": "types-012021-0",
-                          "label": "Total como texto"
+                          "label": "O apelido como saída"
                         },
                         {
                           "id": "mixed",
@@ -134,18 +134,18 @@
                         },
                         {
                           "id": "types-012021-2",
-                          "label": "Total lógico"
+                          "label": "O bônus como saída"
                         }
                       ]
                     },
                     "solution": {
                       "answerId": "types-012021-1",
                       "feedbackByChoiceId": {
-                        "types-012021-0": "Aspas indicam texto. Um apelido pode parecer um número. Os pontos servem para calcular. O bônus responde a uma pergunta.",
-                        "mixed": "Aspas indicam texto. Um apelido pode parecer um número. Os pontos servem para calcular. O bônus responde a uma pergunta.",
-                        "types-012021-2": "Aspas indicam texto. Um apelido pode parecer um número. Os pontos servem para calcular. O bônus responde a uma pergunta."
+                        "types-012021-0": "Aspas indicam texto. Um apelido pode parecer um número. Os pontos entram na conta. O bônus responde sim ou não.",
+                        "mixed": "Aspas indicam texto. Um apelido pode parecer um número. Os pontos entram na conta. O bônus responde sim ou não.",
+                        "types-012021-2": "Aspas indicam texto. Um apelido pode parecer um número. Os pontos entram na conta. O bônus responde sim ou não."
                       },
-                      "explanation": "Você separou apelidos, pontos e bônus. O programa lê os três e devolve um total numérico."
+                      "explanation": "Os seis dados são as entradas: texto, número e sim ou não. A saída é o total, que o programa calcula com elas."
                     }
                   }
                 },
@@ -347,12 +347,12 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Use cartões numerados em dois trajetos. Troque a ordem de entrega e peça à criança que reconstrua a foto, explicando como percebeu a ausência de um pacote.",
+          "A criança envia a foto por dois caminhos, põe os pacotes em ordem pelo número e descobre qual deles falta. Pergunte como ela percebeu a ausência.",
           "Se os pacotes viessem sem número, como você saberia onde encaixar um pedaço de céu?"
         ],
         "professionalGuidance": [
           "Distribuir os pacotes entre roteadores, recompor uma imagem pela numeração e pedir apenas a parte ausente.",
-          "Use cartões numerados em dois trajetos. Troque a ordem de entrega e peça à criança que reconstrua a foto, explicando como percebeu a ausência de um pacote.",
+          "A criança envia a foto por dois caminhos, põe os pacotes em ordem pelo número e descobre qual deles falta. Pergunte como ela percebeu a ausência.",
           "Se os pacotes viessem sem número, como você saberia onde encaixar um pedaço de céu?"
         ],
         "variants": [
@@ -538,7 +538,7 @@
                 "to": "basic"
               },
               "status": "reviewed",
-              "rationale": "Use cartões numerados em dois trajetos. Troque a ordem de entrega e peça à criança que reconstrua a foto, explicando como percebeu a ausência de um pacote.",
+              "rationale": "A criança envia a foto por dois caminhos, põe os pacotes em ordem pelo número e descobre qual deles falta. Pergunte como ela percebeu a ausência.",
               "objective": "Distribuir os pacotes entre roteadores, recompor uma imagem pela numeração e pedir apenas a parte ausente.",
               "prerequisites": [
                 "Ler instruções curtas, comparar informações e somar números naturais pequenos."
@@ -600,7 +600,7 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "Investigue o relato de Iara. Teste a mesma pista nas duas telas. Deixe selecionada a combinação que esconde os pontos.",
+        "startingInstructions": "Investigue o relato da Debinha. Teste a mesma pista nas duas telas. Deixe selecionada a combinação que esconde os pontos.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -641,7 +641,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O que aconteceu? Investigue o relato de Iara. Teste a mesma pista nas duas telas. Deixe selecionada a combinação que esconde os pontos.",
+                    "prompt": "O que aconteceu? Investigue o relato da Debinha. Teste a mesma pista nas duas telas. Deixe selecionada a combinação que esconde os pontos.",
                     "hints": [
                       "Teste a mesma pista em telas de tamanhos diferentes. Em qual combinação o relógio cobre os pontos?"
                     ],
@@ -710,7 +710,7 @@
                         "sequence": "Comece pelo teste. Depois descreva o que aparece na tela. Termine com um pedido que a equipe possa experimentar.",
                         "attack": "Comece pelo teste. Depois descreva o que aparece na tela. Termine com um pedido que a equipe possa experimentar."
                       },
-                      "explanation": "Seu recado informa o contexto, descreve o problema e propõe uma ação. Iara tem como verificar a sugestão."
+                      "explanation": "Seu recado informa o contexto, descreve o problema e propõe uma ação. Debinha tem como verificar a sugestão."
                     }
                   }
                 },
@@ -725,7 +725,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Responda à colega Iara fez uma mudança. Teste a nova tela e monte uma resposta que reconheça a ajuda e combine a próxima verificação.",
+                    "prompt": "Responda à colega Debinha fez uma mudança. Teste a nova tela e monte uma resposta que reconheça a ajuda e combine a próxima verificação.",
                     "hints": [
                       "Verifique se os dois números estão visíveis. Conte o resultado sem supor que a mudança funcionou em todos os aparelhos."
                     ],
@@ -762,7 +762,7 @@
                         "reply-10": "Verifique se os dois números estão visíveis. Conte o resultado sem supor que a mudança funcionou em todos os aparelhos.",
                         "untested": "Verifique se os dois números estão visíveis. Conte o resultado sem supor que a mudança funcionou em todos os aparelhos."
                       },
-                      "explanation": "Você reconheceu a contribuição de Iara, informou o resultado e combinou outro teste."
+                      "explanation": "Você reconheceu a contribuição da Debinha, informou o resultado e combinou outro teste."
                     }
                   }
                 },
@@ -905,7 +905,7 @@
                       "choices": [
                         {
                           "id": "reasons-01",
-                          "label": "Davi quer perceber o fim e Mel quer ler os pontos"
+                          "label": "Dedé quer perceber o fim e Júlio quer ler os pontos"
                         },
                         {
                           "id": "reasons-10",

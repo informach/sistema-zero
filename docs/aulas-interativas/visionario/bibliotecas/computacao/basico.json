@@ -1754,7 +1754,7 @@
           },
           {
             "key": "rodada-3",
-            "statement": "Relaciona uso noturno e descanso sem deduzir um diagnóstico.",
+            "statement": "Relaciona recursos do aplicativo ao tempo de tela e à comparação com os outros.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -1889,40 +1889,40 @@
               },
               {
                 "key": "rodada-3",
-                "title": "Depois do evento",
+                "title": "O que a tela quer?",
                 "learnerDocument": null,
                 "workspace": {
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Depois do evento A reprodução automática prolongou a sessão até tarde. Ajuste o aplicativo e escolha o que observar para avaliar a mudança.",
+                    "prompt": "O que a tela quer? Três recursos do aplicativo seguram a pessoa na tela. Qual deles levou a sessão até 23h15? Qual deles faz a pessoa se comparar com os outros?",
                     "hints": [
-                      "Retire o início automático do próximo vídeo. Procure um sinal ligado ao horário de uso e ao descanso."
+                      "Pense no que cada recurso faz sozinho: começa algo, mostra um número ou chama a atenção."
                     ],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "plano-0-1",
-                          "label": "Desligar e comparar horários de uso e descanso"
+                          "label": "O vídeo automático prolonga, e as curtidas levam à comparação"
                         },
                         {
                           "id": "plano-1-1",
-                          "label": "Manter e comparar horários"
+                          "label": "As curtidas prolongam e levam à comparação"
                         },
                         {
                           "id": "plano-0-0",
-                          "label": "Desligar e medir curtidas"
+                          "label": "O vídeo automático prolonga e leva à comparação"
                         }
                       ]
                     },
                     "solution": {
                       "answerId": "plano-0-1",
                       "feedbackByChoiceId": {
-                        "plano-1-1": "Retire o início automático do próximo vídeo. Procure um sinal ligado ao horário de uso e ao descanso.",
-                        "plano-0-0": "Retire o início automático do próximo vídeo. Procure um sinal ligado ao horário de uso e ao descanso."
+                        "plano-1-1": "Pense no que cada recurso faz sozinho: começa algo, mostra um número ou chama a atenção.",
+                        "plano-0-0": "Pense no que cada recurso faz sozinho: começa algo, mostra um número ou chama a atenção."
                       },
-                      "explanation": "Desligar a reprodução automática pode facilitar a decisão de parar. Um registro de horários ajuda a avaliar o efeito, sem dar diagnóstico."
+                      "explanation": "O vídeo que começa sozinho tira a hora de parar. A contagem de curtidas convida a se comparar. Mudou um ajuste? Anote por uma semana a hora em que parou e a hora em que dormiu."
                     }
                   }
                 },

@@ -54,11 +54,14 @@ export function MapaComputacao({
   items,
   library,
   subject,
+  jogo = null,
   voltar,
 }: {
   items: Item[]
   library: string
   subject: string
+  /** O mapa abre direto neste jogo (1, 2, 3…): o "Treinar" do simulado. */
+  jogo?: number | null
   voltar: string
 }) {
   const nivel = mapaDeComputacao(items)
@@ -278,7 +281,7 @@ export function MapaComputacao({
                     ? data.game === 0
                       ? 'Meu-piso.png'
                       : data.game === 6
-                        ? 'Tirinha-de-Joana.png'
+                        ? 'Tirinha-da-Helena.png'
                         : 'Guia-do-visitante.png'
                     : nivel === 'construtor-intermediario'
                       ? 'Creditos-do-mural.png'
@@ -389,6 +392,7 @@ export function MapaComputacao({
             drafts,
             storage,
             narracao,
+            jogo: jogo && items[jogo - 1] ? jogo - 1 : null,
           },
           '*',
           [channel.port2],
@@ -409,7 +413,7 @@ export function MapaComputacao({
       channel.port1.close()
       channel.port2.close()
     }
-  }, [items, library, subject, failure, router, voltar, narracao, fallback, nivel])
+  }, [items, library, subject, failure, router, voltar, narracao, fallback, nivel, jogo])
   if (failure)
     return (
       <KidsAccessUnavailable

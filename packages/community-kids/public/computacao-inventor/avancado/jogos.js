@@ -632,7 +632,7 @@ function answer(i, j, state) {
       return a !== 0 ? 'or' : b === 1 ? 'only-a' : 'other'
     case 2:
       if (!j) return list.join() === '3,0,2' ? 'h7' : 'other'
-      if (j === 1) return ['other', 'duplicate', 'missing'][a]
+      if (j === 1) return ['other', 'duplicate', 'missing', 'none'][a]
       return a !== 1 ? 'again' : b === 1 ? 'ack' : 'silent'
     case 3:
       if (!j) return list.join() === '1,3,0,2' ? 'production' : 'other'
@@ -905,13 +905,13 @@ function show(mode) {
     html = inspectBody()
   }
   if (mode === 'sources') {
-    name = 'Pesquisa extra com adulto'
+    name = 'Pesquisa extra'
     html =
       '<h2>' +
       name +
-      '</h2><p>Pesquisa opcional. Os pontos do jogo são fictícios. Com um adulto, abra um localizador em nova aba e confirme o tipo de material, o ponto e o horário. É preciso ter internet.</p>' +
+      '</h2><p>Pesquisa opcional. Os pontos do jogo são fictícios. Abra um localizador em nova aba e confira o tipo de material, o ponto e o horário. É preciso ter internet.</p>' +
       refs +
-      '<p>Se fizer a pesquisa, anote o ponto público, a fonte e a data. Não escreva o endereço de casa. Peça ajuda para manusear os itens.</p><label>Minha pesquisa com um adulto<textarea maxlength="440" rows="4" placeholder="Ponto público, materiais, fonte e data">' +
+      '<p>Se fizer a pesquisa, anote o ponto público, a fonte e a data. Não escreva o endereço de casa nem mexa em pilha estufada ou vazando.</p><label>Minha pesquisa<textarea maxlength="440" rows="4" placeholder="Ponto público, materiais, fonte e data">' +
       esc(data.fieldwork || '') +
       '</textarea></label><small>O registro fica no diário da atividade 5.</small>' +
       tool('close', 'Voltar', 'arrow-left')
@@ -992,7 +992,7 @@ function show(mode) {
           : id === 5
             ? tool('wall', 'Abrir mural local', 'newspaper', 'extra')
             : id === 4
-              ? tool('sources', 'Pesquisa extra com adulto', 'book-open', 'extra')
+              ? tool('sources', 'Pesquisa extra', 'book-open', 'extra')
               : '') +
       '<div class="actions">' +
       tool('home', 'Mapa', 'layout-grid') +
@@ -1138,9 +1138,7 @@ function pageOf(i) {
   const items = data.log.filter((v) => v.id === i).reverse()
   modal.querySelector('#pages').innerHTML =
     (i === 4 && data.fieldwork
-      ? '<details><summary>Pesquisa extra com adulto</summary><p>' +
-        esc(data.fieldwork) +
-        '</p></details>'
+      ? '<details><summary>Pesquisa extra</summary><p>' + esc(data.fieldwork) + '</p></details>'
       : '') +
     (i === 1 && data.tests.length
       ? '<details><summary>Laboratório da rega · ' +
@@ -1208,7 +1206,7 @@ function saveJournal() {
     lines.push('', v.title, data.notes[i] || '')
     if (data.answers[i]) lines.push(v.ask, data.answers[i])
     if (i === 1 && data.tests.length) lines.push('Laboratório da rega', ...data.tests)
-    if (i === 4 && data.fieldwork) lines.push('Pesquisa extra com adulto', data.fieldwork)
+    if (i === 4 && data.fieldwork) lines.push('Pesquisa extra', data.fieldwork)
     if (i === 0 && data.experiments.length) lines.push('Laboratório da chuva', ...data.experiments)
     for (const t of data.log.filter((t) => t.id === i))
       lines.push('Rodada ' + (t.r + 1) + ' · ' + (t.ok ? 'Concluída' : 'Rever'), t.move, t.t)
@@ -1561,6 +1559,15 @@ const fresh = () => ({
   tick: 0,
   probe: -1,
 })
+// O que chegou do envio H8, na ordem de chegada. O terceiro é de outro envio.
+const chegada = [
+    ['H8 · 5/5', 'e feche'],
+    ['H8 · 1/5', 'Ligue'],
+    ['H7 · 3/5', 'horta'],
+    ['H8 · 2/5', 'a água'],
+    ['H8 · 4/5', '2 min'],
+  ],
+  recado = ['Ligue', 'a água', 'por', '2 min', 'e feche']
 const packNames = ['H7 · 2/3 · a', 'H4 · 1/3 · Parar', 'H7 · 3/3 · horta', 'H7 · 1/3 · Regar']
 const sets = [
   ['Descer uma linha', 'Retirar no chão', 'Criar no alto', 'Apagar tudo'],
@@ -1833,10 +1840,12 @@ function network() {
   const nodes = !r
     ? s.list.map((i) => (i == null ? '—' : packNames[i].split(' · ').at(-1)))
     : r === 1
-      ? ['Ligar', s.tested && s.picks[0] === 2 ? 'por' : '…', '2 min']
+      ? s.tested && s.picks[0] === 2
+        ? recado
+        : chegada.map((x) => x[1])
       : ['Abrir', 'uma', 'vez']
   const title = ['H7', 'H8', 'H9'][r],
-    label = !r ? 'Receptor · ' + title : r === 1 ? 'H8 · partes recebidas' : 'H9 · já executada'
+    label = !r ? 'Receptor · ' + title : r === 1 ? 'H8 · pacotes que chegaram' : 'H9 · já executada'
   const status = !r
     ? s.list.includes(null)
       ? 'Preencha a posição ' + (s.list.indexOf(null) + 1) + ' para continuar.'
@@ -1846,13 +1855,15 @@ function network() {
         ? s.picks[0] === 2
           ? 'H8 completa · pronta para confirmar'
           : s.picks[0] === 1
-            ? '3/3 repetido · a lacuna continua'
-            : 'H7 é outro envio · continua faltando 2/3'
+            ? '5/5 repetido · a lacuna continua'
+            : s.picks[0] === 3
+              ? 'A mensagem continua sem abrir'
+              : 'H7 é outro envio · a lacuna continua'
         : busy
           ? s.step === 0
             ? 'Pedido enviado ao transmissor'
             : 'Resposta a caminho'
-          : 'A parte do meio não chegou.'
+          : '5 pacotes · a mensagem não abre'
       : s.tested
         ? (s.picks[0] ? '1 rega' : '2 regas') +
           ' · ' +
@@ -1871,16 +1882,22 @@ function network() {
     icon(r === 2 ? 'mail' : 'package') +
     '<i></i><b>Receptor</b></div>'
   return block(
-    sub(label, '3 partes') +
+    sub(label, r === 1 ? '5 partes' : '3 partes') +
       strip +
       '<div class="wire">' +
       icon('radio') +
-      rep(3, (i) => {
+      rep(nodes.length, (i) => {
         const v = nodes[i],
           filled = v && v !== '…' && v !== '—',
           foreign = !r && s.list[i] === 1
         const tag =
-          !r && filled ? packNames[s.list[i]].split(' · ').slice(0, 2).join(' · ') : i + 1 + '/3'
+          !r && filled
+            ? packNames[s.list[i]].split(' · ').slice(0, 2).join(' · ')
+            : r === 1
+              ? nodes === recado
+                ? 'H8 · ' + (i + 1) + '/5'
+                : chegada[i][0]
+              : i + 1 + '/3'
         return (
           '<span class="' +
           (filled ? 'arrived' : '') +
@@ -1909,7 +1926,12 @@ function network() {
       ? build()
       : r === 1
         ? cap('rotate-ccw', 'Pedir novamente') +
-          group(0, 'Qual pacote deve voltar?', ['H7 · 2/3', 'H8 · 3/3', 'H8 · 2/3'], 'vertical')
+          group(
+            0,
+            'Qual pacote deve voltar?',
+            ['H7 · 3/5', 'H8 · 5/5', 'H8 · 3/5', 'Nada, já são 5 pacotes'],
+            'vertical',
+          )
         : group(0, 'Ao receber H9 outra vez', ['Abrir de novo', 'Manter fechada']) +
           group(1, 'Resposta ao transmissor', ['Ficar em silêncio', 'Confirmar H9']),
   )
@@ -2120,14 +2142,14 @@ function disposal() {
   }
   return block(
     sub('Pesquisa', 'Duas fontes') +
-      note('A · Mensagem sem autor nem data. “Pode deixar tudo na praça.”') +
+      note('A · Página de uma loja, de dois anos atrás, com três endereços.') +
       note('B · Localizador de uma entidade de coleta, com busca por ponto e tipo de material.') +
-      tool('sources', 'Extra com adulto', 'book-open', 'links'),
+      tool('sources', 'Pesquisa extra', 'book-open', 'links'),
     group(0, 'Onde conferir?', ['Fonte A', 'Fonte B']) +
       group(
         1,
         'Que risco pode diminuir?',
-        ['Contaminação do solo e da água', 'Falha na internet'],
+        ['Contaminação do solo e da água', 'O ponto de coleta ficar cheio'],
         'vertical',
       ),
   )
@@ -2395,7 +2417,7 @@ function check() {
         r === 1
           ? a === 2
             ? win()
-            : miss(0, a === 1 ? msg.duplicate : msg.packet)
+            : miss(0, a === 3 ? msg.none : a === 1 ? msg.duplicate : msg.packet)
           : a !== 1 || b !== 1
             ? miss(a !== 1 ? 0 : 1, a ? msg.confirm : b ? msg.repeat : msg.ack)
             : win(),

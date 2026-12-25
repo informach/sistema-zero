@@ -105,9 +105,10 @@ function interaction(i: number, j: number, row: string[]) {
         return choice('h7', { other: 'Misturar envios ou posições', h7: 'H7 na ordem 1, 2, 3' })
       if (j === 1)
         return choice('missing', {
-          other: 'Pedir H7',
-          duplicate: 'Pedir H8, parte 3',
-          missing: 'Pedir H8, parte 2',
+          other: 'Pedir H7, parte 3',
+          duplicate: 'Pedir H8, parte 5',
+          missing: 'Pedir H8, parte 3',
+          none: 'Não pedir nada, porque chegaram cinco pacotes',
         })
       return choice('ack', {
         ack: 'Manter a válvula fechada e confirmar H9',
@@ -143,9 +144,9 @@ function interaction(i: number, j: number, row: string[]) {
           shop: 'Comparar os três locais e escolher a oficina',
         })
       return choice('verify', {
-        rumor: 'Usar uma mensagem sem autoria',
+        rumor: 'Usar uma página antiga de uma loja',
         verify: 'Consultar o localizador e reconhecer o risco de contaminação',
-        failure: 'Associar o descarte a uma falha na internet',
+        failure: 'Achar que o risco é o ponto de coleta ficar cheio',
       })
     case 5:
       if (!j)
