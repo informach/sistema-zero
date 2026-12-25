@@ -14,7 +14,7 @@ import { SchoolMuralView } from '../../src/components/escola/school-mural-view'
 import { SchoolSessionProvider } from '../../src/components/escola/school-session'
 import { SchoolTabletFrame } from '../../src/components/escola/school-tablet-frame'
 import { SchoolTabletWatch } from '../../src/components/escola/school-tablet-watch'
-import { ParaFazerPagina } from '../../src/components/kids/para-fazer/para-fazer'
+import { ParaFazer } from '../../src/components/kids/para-fazer/tela'
 import { trackSchoolWork, writeSchoolDraft } from '../../src/lib/school-tablet-work'
 import type { CourseDetailView, LessonDetailView } from '../../src/lib/types'
 import { AULA_PYTHON, schoolPythonLesson } from './school-tablet-python-lesson'
@@ -202,7 +202,8 @@ function Screen({ path }: { path: string }) {
     return (
       <main className="mx-auto flex w-full max-w-6xl flex-col gap-6 px-4 py-6 sm:px-8 sm:py-10">
         <h1 className="sz-display text-[2.375rem] leading-tight">Para fazer</h1>
-        <ParaFazerPagina
+        <ParaFazer
+          faixa="construtor"
           view={{
             school: [],
             family: [],
@@ -222,9 +223,7 @@ function Screen({ path }: { path: string }) {
             ],
             partial: false,
           }}
-          look={{ kind: 'kids' }}
-          adulto={false}
-          courseSlugs={new Map()}
+          cursos={new Map()}
         />
       </main>
     )

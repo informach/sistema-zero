@@ -109,7 +109,7 @@ describe('trilhas no Kids', () => {
   test('cada item diz o que é, quanto falta e o que o botão faz', () => {
     expect(itemStatus(curso('a', true, { done: 3, total: 3 }))).toEqual({
       line: 'Curso · 3 aulas · você completou',
-      action: 'Revisar',
+      action: 'Rever',
     })
     expect(itemStatus(curso('b', false, { done: 2, total: 4 }))).toEqual({
       line: 'Curso · 2 de 4 aulas',
@@ -245,7 +245,7 @@ describe('a etapa biblioteca inteira (Marco B)', () => {
       line: 'Biblioteca · 3 atividades · 1 feita',
       action: 'Continuar',
     })
-    expect(itemStatus(biblioteca(3)).action).toBe('Revisar')
+    expect(itemStatus(biblioteca(3)).action).toBe('Rever')
   })
 
   test('cada atividade: feita, a de agora e as que faltam; abre voltando para a trilha', () => {

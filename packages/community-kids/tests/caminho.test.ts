@@ -7,7 +7,7 @@ const {
   distanciaAteOMeioDoArco,
   ladoDaEtapa,
   trechosDoCaminho,
-} = await import('../src/components/kids/faisca/faisca-trilha')
+} = await import('../src/lib/caminho')
 
 type Ponto = { x: number; y: number }
 

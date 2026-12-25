@@ -30,10 +30,9 @@ describe('a imagem de cada ferramenta', () => {
     }
   })
 
-  test('o Início e o Criar das outras faixas usam a imagem; o menu do lado não', () => {
+  test('o Início e o Criar usam a imagem; o menu do lado não', () => {
     for (const arquivo of [
-      'components/kids/home/faisca-home.tsx',
-      'components/kids/explorador/explorador-home.tsx',
+      'components/kids/inicio/criacoes.tsx',
       'components/kids/criar/escolhas.tsx',
       'components/kids/criar/cartao-da-criacao.tsx',
       'components/kids/criar/por-ferramenta.tsx',

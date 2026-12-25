@@ -1,0 +1,199 @@
+import assert from 'node:assert/strict'
+import { join } from 'node:path'
+import { runKidsComponentBrowser } from './fixtures/kids-component-browser.mjs'
+
+/**
+ * O Início, o Aprender, a trilha, o curso e a aula das sete faixas no Chromium: cada tela aparece, as
+ * imagens existem, nada passa da largura, os botões têm 44 px e há no máximo um botão amarelo.
+ * `--fotos` guarda tudo em `.cache/fase1-familias/jornada/`; `--so=inicio` roda só uma tela e
+ * `--faixa=faisca` só uma faixa.
+ */
+const fotos = process.argv.includes('--fotos')
+const valor = (nome) => process.argv.find((a) => a.startsWith(`--${nome}=`))?.split('=')[1]
+const so = valor('so')
+const soFaixa = valor('faixa')
+const LARGURAS = (valor('larguras') ?? '1440,768,390').split(',').map(Number)
+const FAIXAS = [
+  'faisca',
+  'explorador',
+  'construtor',
+  'inventor',
+  'arquiteto',
+  'visionario',
+  'realizador',
+]
+
+const COM_DESAFIO = FAIXAS.slice(0, -1)
+const JOVENS = FAIXAS.slice(4)
+/**
+ * [tela, cena, nome da foto, faixas (todas, sem dizer), o que mais]. `vista`: a trilha em lista ou em
+ * caminho; `abrir`: o começo do nome do que se toca antes de conferir.
+ */
+const ROTEIROS = [
+  ['inicio', 'cheia', 'Inicio'],
+  ['inicio', 'primeira', 'InicioPrimeira'],
+  ['inicio', 'pronto', 'InicioPronto', ['explorador', 'construtor']],
+  ['inicio', 'faltou', 'InicioFaltou'],
+  ['inicio', 'sem-curso', 'InicioSemCurso'],
+  ['inicio', 'ao-vivo', 'InicioAoVivo'],
+  ['aprender', 'cheia', 'Aprender'],
+  ['aprender', 'pedidos', 'AprenderPedidos'],
+  ['aprender', 'sem', 'AprenderSem'],
+  ['aprender', 'pronto', 'AprenderPronto'],
+  ['para-fazer', 'cheia', 'ParaFazer'],
+  ['para-fazer', 'vazio', 'ParaFazerVazio'],
+  ['para-fazer', 'faltou', 'ParaFazerNao'],
+  ['trilha', 'cheia', 'Trilha', null, { vista: 'path' }],
+  ['trilha', 'cheia', 'TrilhaLista', null, { vista: 'list' }],
+  ['trilha', 'comeco', 'TrilhaComeco', null, { vista: 'path' }],
+  ['trilha', 'bibliotecas', 'TrilhaBib', null, { vista: 'path' }],
+  ['trilha', 'bibliotecas', 'TrilhaBibLista', null, { vista: 'list' }],
+  ['trilha', 'fim', 'TrilhaFim', null, { vista: 'path' }],
+  ['trilha', 'vazia', 'TrilhaVazia'],
+  ['trilha', 'cheia', 'Etapa', null, { vista: 'path', abrir: 'Continuar: Guarda-estrelas' }],
+  ['trilha', 'cheia', 'EtapaFeita', null, { vista: 'path', abrir: 'Rever: Cadê' }],
+  ['trilha', 'bibliotecas', 'EtapaBiblioteca', null, { vista: 'path', abrir: 'Continuar: Formas' }],
+  ['trilha', 'fechada', 'EtapaFechada', null, { vista: 'path', abrir: 'Ainda fechada' }],
+  ['desafio', 'cheia', 'Desafio', COM_DESAFIO],
+  ['desafio', 'cheia', 'EtapaDesafio', ['explorador'], { abrir: 'Tentar: O robô e a luz' }],
+  ['curso', 'cheia', 'Curso'],
+  ['curso', 'comeco', 'CursoComecar'],
+  ['curso', 'modulos', 'CursoModulos'],
+  ['curso', 'cheia', 'CursoCaminho', JOVENS, { vista: 'path' }],
+  ['curso', 'fim', 'CursoTerminado'],
+  ['curso', 'mural', 'CursoPublicar'],
+  ['curso', 'espera', 'CursoMural'],
+  ['curso', 'preparando', 'CursoPreparando'],
+  ['curso-nao-abre', 'cheia', 'CursoNaoAbre'],
+  ['aula-trancada', 'cheia', 'AulaTrancada'],
+  ['aula', 'cheia', 'Aula'],
+  ['aula', 'certa', 'ProjetoIsso'],
+  ['aula', 'falta', 'ProjetoFalta'],
+  ['aula', 'fim', 'AulaFim'],
+  ['aula', 'mural', 'AulaFimMural'],
+]
+
+await runKidsComponentBrowser(
+  {
+    entry: 'tests/fixtures/jornada-browser.tsx',
+    artifacts: 'jornada',
+    sessionId: '11111111-1111-4111-8111-111111111111',
+    api: (_req, _url, send) => send({ error: { code: 'NOT_USED' } }, 404),
+  },
+  async ({ page, origin, artifacts }) => {
+    const falhas = []
+    page.setDefaultTimeout(8000)
+    for (const faixa of FAIXAS)
+      for (const [tela, cena, nome, quais, { vista, abrir } = {}] of ROTEIROS) {
+        if ((so && tela !== so) || (soFaixa && faixa !== soFaixa)) continue
+        if (quais && !quais.includes(faixa)) continue
+        for (const largura of LARGURAS) {
+          try {
+            await page.setViewportSize({ width: largura, height: largura < 500 ? 844 : 900 })
+            await page.goto(
+              `${origin}/?faixa=${faixa}&tela=${tela}&cena=${cena}${vista ? `&vista=${vista}` : ''}`,
+            )
+            // A aula não tem título de página: o nome dela está no alto, ao lado do X.
+            await page
+              .locator(tela === 'aula' ? '.kz-aula-alto' : '[data-tela] h1')
+              .first()
+              .waitFor()
+            await page.waitForTimeout(250)
+            if (abrir) {
+              await page.locator(`[data-tela] [aria-label^="${abrir}"]`).first().click()
+              await page.locator('[role="dialog"], dialog[open]').first().waitFor()
+              await page.waitForTimeout(250)
+            }
+            // A faixa do caminho passa pelo meio de cada selo e de cada baú.
+            const fora = await page.evaluate(() =>
+              [...document.querySelectorAll('.kz-caminho')].flatMap((caminho) => {
+                const curva = caminho.querySelector('.kz-caminho__faixa > path')
+                const alto = caminho.getBoundingClientRect()
+                return [...caminho.querySelectorAll('.kz-parada-da-trilha')]
+                  .filter((parada) => {
+                    const r = parada.getBoundingClientRect()
+                    const ponto = new DOMPoint(
+                      r.left + r.width / 2 - alto.left,
+                      r.top + r.height / 2 - alto.top,
+                    )
+                    return !curva?.isPointInStroke(ponto)
+                  })
+                  .map((parada) => parada.textContent)
+              }),
+            )
+            assert.deepEqual(fora, [], 'parada fora do caminho')
+            const medida = await page.evaluate(() => {
+              const janelas = [...document.querySelectorAll('[role="dialog"], dialog[open]')]
+              const caixa = janelas.at(-1) ?? document.querySelector('[data-tela]')
+              const visivel = (el) => {
+                const r = el.getBoundingClientRect()
+                return r.width > 0 && r.height > 0 && !el.closest('.sr-only, [aria-hidden="true"]')
+              }
+              const nomeDe = (el) =>
+                `${el.tagName} ${(el.getAttribute('aria-label') ?? el.textContent).slice(0, 40)}`
+              const passa = [...caixa.querySelectorAll('*')]
+                .filter(visivel)
+                .find(
+                  (el) => !el.closest('svg') && el.getBoundingClientRect().right > innerWidth + 1,
+                )
+              return {
+                sobra: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+                passa: passa ? nomeDe(passa) : null,
+                quebradas: [...document.images]
+                  .filter((i) => i.complete && i.naturalWidth === 0)
+                  .map((i) => i.src),
+                pequenos: [...caixa.querySelectorAll('button, a, summary')]
+                  .filter(visivel)
+                  // O nome do cartaz é o alvo do cartão inteiro (o `::after` cobre o cartão).
+                  .filter((el) => !el.closest('h2, h3'))
+                  .filter((el) => el.getBoundingClientRect().height < 43.5)
+                  .map(nomeDe),
+                // Um botão que um cartão de cantos cortados esconde pela metade.
+                cortados: [...caixa.querySelectorAll('button, a, summary')]
+                  .filter(visivel)
+                  .filter((el) => {
+                    const r = el.getBoundingClientRect()
+                    for (let pai = el.parentElement; pai; pai = pai.parentElement) {
+                      if (!['hidden', 'clip'].includes(getComputedStyle(pai).overflowX)) continue
+                      const p = pai.getBoundingClientRect()
+                      if (r.left < p.left - 1 || r.right > p.right + 1) return true
+                    }
+                    return false
+                  })
+                  .map(nomeDe),
+                amarelos: [...caixa.querySelectorAll('.kz-botao--seguir')].filter(visivel).length,
+                // O título da página continua embaixo da janela aberta.
+                titulos: [...document.querySelectorAll('h1')].filter(visivel).length,
+              }
+            })
+            assert.ok(medida.sobra <= 0, `passa ${medida.sobra}px da largura`)
+            assert.equal(medida.passa, null, 'um elemento passa da largura')
+            assert.deepEqual(medida.quebradas, [], 'imagem quebrada')
+            assert.deepEqual(medida.pequenos, [], 'botão com menos de 44 px')
+            assert.deepEqual(medida.cortados, [], 'botão cortado pelo cartão')
+            assert.ok(medida.amarelos <= 1, `${medida.amarelos} botões amarelos`)
+            assert.equal(
+              medida.titulos,
+              tela === 'aula' ? 0 : 1,
+              `${medida.titulos} títulos de página`,
+            )
+          } catch (error) {
+            falhas.push(
+              `${faixa}/${nome}/${largura}: ${String(error?.message ?? error)
+                .split('\n')
+                .slice(0, 6)
+                .join(' ')}`,
+            )
+          }
+          if (fotos)
+            await page.screenshot({
+              path: join(artifacts, `${faixa}-${nome}-${largura}.png`),
+              // Na aula o pé e a resposta ficam presos à janela, como a criança vê.
+              fullPage: tela !== 'aula',
+            })
+        }
+      }
+    assert.deepEqual(falhas, [])
+  },
+)
+console.log('Do Início à aula das sete faixas, tudo conferidos no navegador.')

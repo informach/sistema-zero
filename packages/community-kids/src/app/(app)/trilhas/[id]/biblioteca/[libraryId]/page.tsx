@@ -17,8 +17,7 @@ const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
  * A etapa biblioteca inteira de uma trilha (Marco B, 12/12/2026): as atividades da biblioteca em
  * ordem, cada uma com o estado. Só existe dentro da trilha que a criança vê (a mesma leitura da
  * página da trilha); a biblioteca que não é etapa dela é 404. A volta é para a trilha.
- * No Explorador (24/12/2026), Matemática e Educação financeira abrem o mapa e a biblioteca de uma
- * atividade só abre a ficha, sem a página do meio.
+ * A biblioteca de uma atividade só abre direto nela, em todas as faixas (25/12/2026).
  */
 export default async function EtapaBibliotecaPage({
   params,
@@ -45,16 +44,14 @@ export default async function EtapaBibliotecaPage({
       />
     )
   }
-  if (platform.presentationBand === 'explorador') {
-    const { activities } = item.library
-    const [unica] = activities
-    // A biblioteca de uma atividade só (o simulado final) abre direto na ficha dela.
-    if (unica && activities.length === 1)
-      redirect(libraryActivityHref(track.id, item.library.libraryId, unica))
-    // Matemática e Educação financeira abrem o mesmo mapa da página Bibliotecas.
-    if (temMapaDoExplorador(activities))
-      return <LibraryActivities subjectKey={session.id} libraryId={libraryId} trilhaId={track.id} />
-  }
+  const { activities } = item.library
+  const [unica] = activities
+  // A biblioteca de uma atividade só (o desafio final) abre direto nela, sem lista no meio.
+  if (unica && activities.length === 1)
+    redirect(libraryActivityHref(track.id, item.library.libraryId, unica))
+  // No Explorador, Matemática e Educação financeira abrem o mesmo mapa da página Bibliotecas.
+  if (platform.presentationBand === 'explorador' && temMapaDoExplorador(activities))
+    return <LibraryActivities subjectKey={session.id} libraryId={libraryId} trilhaId={track.id} />
   const look =
     bandTheme(platform.presentationBand) === 'arquiteto'
       ? 'arquiteto'

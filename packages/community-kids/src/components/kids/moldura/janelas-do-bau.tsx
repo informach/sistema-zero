@@ -4,16 +4,16 @@ import { Andamento, Botao, Ganhos, Janela } from '@sistemazero/member-shell/comp
 import { Gift } from 'lucide-react'
 import Link from 'next/link'
 import { type FaltaParaOBau, frasesDoQueFalta, tituloDoQueFalta } from '@/lib/track-chest'
-import { TrailSeal } from '../band-tracks/trail-step'
 import { ChestIcon } from '../chest-icon'
+import { SeloDaEtapa } from '../trilha/selo-da-etapa'
 import { ChamarAdulto } from './chamar-adulto'
 import { useFaixa } from './faixa'
 import { ganhosDoPremio } from './ganhos-do-premio'
 
 /**
  * As janelas do baú: o que falta, abrindo, o prêmio e quando não abriu. O baú é o mesmo nas sete
- * faixas; o Realizador chama de recompensa. Quem fala com o servidor é o baú do caminho
- * (`track-chest.tsx`) e o do módulo, no curso (`trail-chest.tsx`).
+ * faixas; o Realizador chama de recompensa. Quem fala com o servidor é o baú da unidade
+ * (`trilha/bau.tsx`).
  */
 
 type Momento = 'fechado' | 'pronto' | 'abrindo' | 'aberto' | 'nao-abriu'
@@ -55,7 +55,7 @@ export function BauFechado({ falta, onFechar }: { falta: FaltaParaOBau; onFechar
           </Botao>
         ) : (
           <Botao papel="seguir" onClick={fechar}>
-            Voltar à trilha
+            Voltar para a trilha
           </Botao>
         )
       }
@@ -66,7 +66,7 @@ export function BauFechado({ falta, onFechar }: { falta: FaltaParaOBau; onFechar
       >
         {falta.etapas.map((etapa) => (
           <li key={`${etapa.kind}:${etapa.id}`}>
-            <TrailSeal item={etapa} current={etapa === agora} size="janela" />
+            <SeloDaEtapa item={etapa} agora={etapa === agora} lugar="bau" />
             <span className="sr-only">
               {etapa.title}
               {etapa.done ? ', feito' : etapa === agora ? ', agora' : ''}
@@ -111,12 +111,11 @@ export function BauAbrindo() {
 }
 
 /** O que a pessoa terminou para ganhar o baú. O da última unidade fecha a trilha. */
-export type DonoDoBau = 'unidade' | 'trilha' | 'modulo'
+type DonoDoBau = 'unidade' | 'trilha'
 
 const CONCLUIDA: Readonly<Record<DonoDoBau, string>> = {
   unidade: 'Unidade concluída',
   trilha: 'Trilha concluída',
-  modulo: 'Módulo concluído',
 }
 
 /** O que tinha no baú: só o que entrou de verdade agora. */
@@ -142,7 +141,7 @@ export function BauAberto({
   const frase = faisca
     ? undefined
     : recompensa
-      ? `${nome}. Você recebeu a recompensa ${de === 'modulo' ? 'deste módulo' : 'desta unidade'}.`
+      ? `${nome}. Você recebeu a recompensa desta unidade.`
       : `${terminou} Olha o que estava lá dentro:`
   const itens = ganhosDoPremio(premio)
   return (
@@ -155,12 +154,12 @@ export function BauAberto({
       onFechar={onFechar}
       acoes={(fechar) => (
         <Botao papel="seguir" onClick={fechar}>
-          {recompensa && de !== 'modulo' ? 'Continuar a trilha' : 'Continuar'}
+          {recompensa ? 'Continuar a trilha' : 'Continuar'}
         </Botao>
       )}
     >
       <Ganhos itens={itens} emQuadros />
-      {recompensa && de !== 'modulo' ? (
+      {recompensa ? (
         <p className="kz-apoio">Inclui as recompensas dos módulos dos cursos desta unidade.</p>
       ) : null}
     </Janela>

@@ -1,5 +1,4 @@
 import { ZappyOuvirButton } from '@sistemazero/member-shell/components/zappy-ouvir-button'
-import { Pointer, Star } from 'lucide-react'
 import Link from 'next/link'
 import type { CSSProperties, ReactNode } from 'react'
 import { cn } from '@/lib/cn'
@@ -7,8 +6,8 @@ import { KidsMascot, type MascotExpression } from '../mascot'
 
 /**
  * As peças da apresentação da Faísca (5–6 anos), da proposta visual aprovada em 11/12/2026.
- * Cada parte da plataforma tem a sua cor (a mesma do ladrilho do menu), e as telas são feitas de
- * heróis coloridos, blocos de cor com desenho e a fala do Zappy com o botão de ouvir.
+ * Cada parte da plataforma tem a sua cor (a mesma do ladrilho do menu). As telas já usam as peças do
+ * design system; estas ficam para as que ainda faltam passar (oficinas, entrada e bibliotecas).
  *
  * As cores são as da paleta e das identidades que já existem; o degrau é o tom escuro de cada uma.
  */
@@ -53,106 +52,6 @@ export function ZappyFala({
         <ZappyOuvirButton textos={[texto]} rotulo="Ouvir o Zappy" />
       </div>
     </div>
-  )
-}
-
-/** As estrelas: acesas em amarelo, apagadas em cinza, com o número dito pelo leitor de tela. */
-export function FaiscaEstrelas({
-  acesas,
-  total = 3,
-  className = 'size-8',
-  paraGanhar = false,
-}: {
-  acesas: number
-  total?: number
-  className?: string
-  /**
-   * As apagadas viram estrelas "para ganhar" (contorno dourado tracejado), e não o cinza que lê
-   * como "falhou". O Início da Faísca usa (15/12/2026); as outras telas seguem como eram.
-   */
-  paraGanhar?: boolean
-}) {
-  return (
-    <span
-      role="img"
-      aria-label={`${acesas} de ${total} estrelas acesas`}
-      data-para-ganhar={paraGanhar || undefined}
-      className="inline-flex items-center gap-1.5"
-    >
-      {Array.from({ length: total }, (_, index) => (
-        <Star
-          // biome-ignore lint/suspicious/noArrayIndexKey: posição fixa da estrela
-          key={index}
-          aria-hidden
-          data-acesa={index < acesas}
-          className={cn('fx-estrela', className)}
-          fill="currentColor"
-          strokeWidth={1.5}
-        />
-      ))}
-    </span>
-  )
-}
-
-/** Bloco de cor clicável: o desenho em cima, o nome em branco e a mãozinha de entrar embaixo. */
-export function FaiscaBloco({
-  href,
-  parte,
-  titulo,
-  frase,
-  desenho,
-  acao,
-  className,
-}: {
-  href: string
-  parte: FaiscaParte
-  titulo: string
-  frase?: string
-  desenho: ReactNode
-  /** Substitui a mãozinha (o Ouvir dos temas da ajuda). */
-  acao?: ReactNode
-  className?: string
-}) {
-  const { cor } = FAISCA_COR[parte]
-  return (
-    <Link
-      href={href}
-      prefetch={false}
-      className={cn('fx-bloco min-h-56 lg:min-h-72', className)}
-      style={corDa(parte)}
-    >
-      {/* No tablet em pé os três blocos ficam lado a lado: o desenho encolhe junto. */}
-      <span className="grid flex-1 place-items-center px-4 pt-5 [zoom:0.72] lg:px-5 lg:pt-6 lg:[zoom:1]">
-        {desenho}
-      </span>
-      <span className="flex items-center gap-3 px-5 pt-3 pb-5 lg:px-6 lg:pt-4 lg:pb-6">
-        <span className="min-w-0 flex-1">
-          <span className="sz-display block text-2xl lg:text-3xl">{titulo}</span>
-          {frase ? (
-            <span className="mt-1 block font-extrabold text-lg opacity-95">{frase}</span>
-          ) : null}
-        </span>
-        {acao ?? (
-          <span
-            aria-hidden
-            className="fx-peca hidden size-14 shrink-0 rounded-[1.1rem] lg:grid"
-            style={{ color: cor }}
-          >
-            {/* Marco C (C2b): a mãozinha de entrar no lugar da seta. */}
-            <Pointer className="size-7" strokeWidth={2.5} />
-          </span>
-        )}
-      </span>
-    </Link>
-  )
-}
-
-/** O ícone grande branco sobre a cor (desenho dos blocos). */
-export function PecaIcone({ children, cor }: { children: ReactNode; cor: string }) {
-  return (
-    <span className="fx-peca size-28 rounded-[1.9rem]" style={{ color: cor }}>
-      {children}
-    </span>
   )
 }
 

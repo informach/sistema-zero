@@ -167,6 +167,8 @@ export function homeModel(
     primary,
     alternatives,
     hasReadFailure: evidence.includes('unavailable'),
+    /** Sem os cursos não dá para dizer de onde continuar; o resto da página segue. */
+    cursosFalharam: sources.courses === null,
     completedTrack: main && main.total > 0 && main.done === main.total ? main : null,
   }
 }

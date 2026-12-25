@@ -1,7 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, spyOn } from 'bun:test'
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { CelebrationWatcher } from '../src/components/kids/celebration-watcher'
-import { ChildGuide } from '../src/components/kids/child-guide'
 import { PlatformRenovationNotice } from '../src/components/kids/platform-renovation-notice'
 import {
   endRenovationVisits,
@@ -126,7 +125,7 @@ describe('aviso temporário por visita da criança', () => {
     expect(isRenovationDismissed('child-a')).toBe(true)
   })
 
-  it('mostra aviso, guia e conquista em sequência, sem sobrepor nem perder a conquista', async () => {
+  it('mostra o aviso e depois a conquista, sem sobrepor nem perder a conquista', async () => {
     localStorage.clear()
     const fetchSpy = spyOn(globalThis, 'fetch').mockResolvedValue(
       new Response(null, { status: 204 }),
@@ -134,13 +133,6 @@ describe('aviso temporário por visita da criança', () => {
     try {
       render(
         <PlatformRenovationNotice enabled profileId="overlay-child">
-          <ChildGuide
-            profileKey="overlay-child"
-            childName="Ana"
-            hasAvatar={false}
-            hasCourseActivity={false}
-            startAvailable
-          />
           <CelebrationWatcher
             toolsRevision={null}
             ownsStudio={false}
@@ -158,9 +150,6 @@ describe('aviso temporário por visita da criança', () => {
       expect(screen.getAllByRole('dialog')).toHaveLength(1)
       expect(screen.getByRole('dialog', { name: 'Tem novidade por aqui!' })).toBeTruthy()
       fireEvent.click(screen.getByRole('button', { name: 'Continuar' }))
-      await screen.findByRole('button', { name: /Vamos lá/ })
-      expect(screen.getAllByRole('dialog')).toHaveLength(1)
-      fireEvent.click(screen.getByRole('button', { name: /Vamos lá/ }))
       expect(await screen.findByRole('dialog', { name: 'Feliz aniversário, Ana!' })).toBeTruthy()
       expect(screen.getByText(/Você chegou na faixa Inventor/)).toBeTruthy()
       expect(screen.getAllByRole('dialog')).toHaveLength(1)

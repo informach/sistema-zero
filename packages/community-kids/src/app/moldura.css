@@ -641,35 +641,6 @@
       gap: 14px;
     }
   }
-  /* O "Abrir" ao lado do baú, no caminho: parece o botão, e quem recebe o toque é o baú inteiro. */
-  .kz-bau-abrir {
-    align-self: inherit;
-    width: max-content;
-    margin-top: 6px;
-  }
-  /* O baú numa linha, na lista das unidades. */
-  .kz-bau-linha {
-    display: flex;
-    flex-wrap: wrap;
-    flex: 1;
-    align-items: center;
-    gap: calc(var(--fx-vao) * 0.6);
-    outline: none;
-  }
-  .kz-bau-linha__arte {
-    flex: none;
-    width: calc(var(--fx-toque) * 1.2);
-    height: calc(var(--fx-toque) * 1.2);
-  }
-  .kz-bau-linha[data-chest-state="fechado"] > .kz-bau-linha__arte {
-    opacity: 0.6;
-  }
-  .kz-bau-linha__texto {
-    display: flex;
-    flex: 1;
-    flex-direction: column;
-    min-width: 0;
-  }
 
   /* As cenas da janela têm o canto do cartão. */
   .kz-janela .kz-familia {
