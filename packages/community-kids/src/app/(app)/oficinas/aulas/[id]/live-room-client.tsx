@@ -1,9 +1,12 @@
 'use client'
 
+import type { AgeBand } from '@sistemazero/core/age-bands'
 import { lessonCompletionRequirements } from '@sistemazero/core/learning'
 import type { LiveRoomView } from '@sistemazero/core/live'
 import { DialogueBlockView } from '@sistemazero/member-shell/components/dialogue-block'
+import { AvisoDeFalha, Botao, Selo } from '@sistemazero/member-shell/components/kids'
 import {
+  type LessonHelpFormView,
   type LessonPlayerContextValue,
   LessonPlayerProvider,
 } from '@sistemazero/member-shell/components/lesson-player-context'
@@ -11,6 +14,7 @@ import {
   LessonSections,
   useLessonLearning,
 } from '@sistemazero/member-shell/components/lesson-sections'
+import { TELAS_DO_KIDS } from '@sistemazero/member-shell/components/live/kids/index'
 import { LiveClassroom } from '@sistemazero/member-shell/components/live/live-classroom'
 import { LiveRoomOptionsProvider } from '@sistemazero/member-shell/components/live/live-room-options'
 import {
@@ -26,13 +30,16 @@ import type { LiveLessonSlotProps } from '@sistemazero/member-shell/lib/live/les
 import { schoolOriginLessonDraftCloudFor } from '@sistemazero/member-shell/lib/school-lesson-draft-transport'
 import { useLessonRefresh } from '@sistemazero/member-shell/lib/use-lesson-refresh'
 import videoGateVoice from '@sistemazero/member-shell/lib/zappy-video-gate-voice.json'
-import { Spinner } from '@sistemazero/ui/spinner'
-import { CheckCircle2 } from 'lucide-react'
-import { useCallback, useMemo, useRef, useState } from 'react'
+import { Check } from 'lucide-react'
+import { type ComponentProps, useCallback, useMemo, useRef, useState } from 'react'
 import { toast } from 'sonner'
 import { KidsLessonBlocks } from '@/components/kids/kids-lesson-blocks'
 import { LessonActionEvidence } from '@/components/kids/lesson-action-evidence'
 import { KidsMascotAnimated } from '@/components/kids/mascot-animated'
+import { AjudaDaAula } from '@/components/kids/moldura/ajuda-da-aula'
+import { AltoDaPagina } from '@/components/kids/moldura/alto-da-pagina'
+import { useFaixa } from '@/components/kids/moldura/faixa'
+import { RostoDaEquipe } from '@/components/kids/recados/equipe'
 import { apiSend } from '@/lib/api'
 import { conclusaoRecusada } from '@/lib/lesson-copy'
 import { schoolOriginLessonPlayer } from '@/lib/school-origin-lesson'
@@ -53,6 +60,16 @@ interface Viewer {
   initialLesson?: LessonDetailView | null
 }
 
+/** Navegação COMPLETA de propósito: a câmera só é liberada pela política da rota da sala. */
+function AltoDaSala(props: Pick<ComponentProps<typeof AltoDaPagina>, 'titulo' | 'frase' | 'fala'>) {
+  return (
+    <AltoDaPagina
+      {...props}
+      voltar={{ label: 'Voltar para Oficinas', onClick: () => window.location.assign('/oficinas') }}
+    />
+  )
+}
+
 /** A sala da criança: a sala ao vivo do member-shell com a aula do encontro no slot da aula. */
 export function LiveRoomClient({
   sessionId,
@@ -63,16 +80,14 @@ export function LiveRoomClient({
   voiceInput,
   helpRequests,
   initialLesson,
-  perguntaParaQuemConduz = false,
-  explorador = false,
+  faixa: daSessao,
   avatarPhotoUrl = null,
 }: {
   sessionId: string
   initialRoom?: LiveRoomView | null
-  /** O Inventor manda a pergunta só para quem conduz (prancha P12). */
-  perguntaParaQuemConduz?: boolean
-  /** O Explorador prepara o computador antes de entrar (prancha OficinaPreparar). */
-  explorador?: boolean
+  /** Sem ela, a da moldura. */
+  faixa?: AgeBand
+  /** O personagem que a turma vê com a câmera desligada. */
   avatarPhotoUrl?: string | null
 } & Viewer) {
   // Estável: a sala memoriza a aula pelo slot, e um `renderLesson` novo a refaria inteira.
@@ -92,9 +107,16 @@ export function LiveRoomClient({
     ),
     [viewerId, viewerWatermark, lessonDraftsEnabled, voiceInput, helpRequests, initialLesson],
   )
+  const daMoldura = useFaixa()
+  const faixa = daSessao ?? daMoldura
   const options = useMemo(
-    () => ({ perguntaParaQuemConduz, ...(explorador ? { explorador: { avatarPhotoUrl } } : {}) }),
-    [perguntaParaQuemConduz, explorador, avatarPhotoUrl],
+    () => ({
+      // Só o Inventor manda a pergunta para quem conduz sem a turma ver.
+      perguntaParaQuemConduz: faixa === 'inventor',
+      telas: TELAS_DO_KIDS,
+      kids: { faixa, avatarPhotoUrl, Alto: AltoDaSala, Rosto: RostoDaEquipe },
+    }),
+    [faixa, avatarPhotoUrl],
   )
   return (
     <LiveRoomOptionsProvider value={options}>
@@ -114,12 +136,7 @@ function KidsLiveLesson({ slot, viewer }: { slot: LiveLessonSlotProps; viewer: V
   )
   // A vaga ainda não abriu esta aula: espera gentil (abre sozinha), nunca um erro cru.
   if (closed) return <LiveLessonClosed stage={slot.stage} />
-  if (error && !lesson)
-    return (
-      <p role="alert" className="kids-carta p-6 font-semibold">
-        {error}
-      </p>
-    )
+  if (error && !lesson) return <AvisoDeFalha>{error}</AvisoDeFalha>
   if (!lesson) return <LiveLessonSkeleton stage={slot.stage} label="Abrindo a aula…" />
   return (
     <KidsLiveLessonPlayer
@@ -235,6 +252,12 @@ function KidsLiveLessonPlayer({
             helpOrigin: { kind: 'workshop_occurrence' as const, occurrenceId: slot.occurrenceId },
           }
         : {}),
+      renderHelpForm: (form: LessonHelpFormView) => (
+        <AjudaDaAula
+          form={form}
+          temBlocos={lesson.blocks.some((bloco) => bloco.kind === 'studio')}
+        />
+      ),
       renderActionEvidence: (result) => <LessonActionEvidence result={result} />,
       videoGateMascot: <KidsMascotAnimated expression="happy" className="size-20 sm:size-24" />,
       videoGateAudioUrl: videoGateVoice.url,
@@ -248,6 +271,7 @@ function KidsLiveLessonPlayer({
     }),
     [
       lesson.id,
+      lesson.blocks,
       lesson.creatorBand,
       lesson.positionSeconds,
       learning.progress,
@@ -267,20 +291,18 @@ function KidsLiveLessonPlayer({
     ],
   )
   const completionAction = lesson.completed ? (
-    <span className="inline-flex items-center gap-2 font-extrabold text-[0.9375rem]">
-      <CheckCircle2 className="size-5 text-(--success-foreground)" aria-hidden />
+    <Selo tipo="feito" icone={Check}>
       Aula concluída
-    </span>
+    </Selo>
   ) : (
-    <button
-      type="button"
-      onClick={() => complete()}
-      disabled={completing || completeBlocked}
-      className="sz-btn-gradient h-12 gap-2 px-7 text-base disabled:cursor-not-allowed disabled:opacity-55"
+    <Botao
+      papel="terminar"
+      disabled={completeBlocked}
+      ocupado={completing && 'Guardando'}
+      onClick={() => void complete()}
     >
-      {completing ? <Spinner /> : <CheckCircle2 className="size-5" aria-hidden />}
       Concluir aula
-    </button>
+    </Botao>
   )
   return (
     <LessonPlayerProvider value={playerContext}>

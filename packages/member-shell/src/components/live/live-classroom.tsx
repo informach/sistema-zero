@@ -33,6 +33,7 @@ import { LivePreflight } from './live-preflight'
 import { LiveRecordingReview } from './live-recording-review'
 import { LiveRecordingStatus } from './live-recording-status'
 import { LiveReplacement } from './live-replacement'
+import { useLiveRoomOptions } from './live-room-options'
 import { LiveTeacherControls, LiveTeacherRoadmap } from './live-teacher-controls'
 
 export type { LiveLessonSlotProps } from '../../lib/live/lesson-slot'
@@ -385,9 +386,18 @@ export function LiveClassroom({
     }),
     [room, deviceId, stale, joined, admitted],
   )
+  const { telas } = useLiveRoomOptions()
   const back = teacher ? '/admin/professor/ao-vivo' : '/oficinas'
   const backLabel = teacher ? 'Voltar aos encontros' : 'Voltar às oficinas'
   const displayedError = error ?? connectionError
+  if (deviceInitializationFailed && telas && !teacher)
+    return (
+      <telas.NaoAbriu
+        erro="Não conseguimos preparar este computador para a sala. Recarregue a página para tentar de novo."
+        acao="Recarregar a página"
+        onAcao={() => window.location.reload()}
+      />
+    )
   if (deviceInitializationFailed)
     return (
       <div className="mx-auto max-w-3xl space-y-4 p-4 md:p-8">

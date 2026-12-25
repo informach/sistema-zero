@@ -56,6 +56,7 @@ export {
   Grade,
   Guardado,
   type Icone,
+  IconeParar,
   Interruptor,
   ItemDoMenu,
   Ladrilho,

@@ -1,5 +1,5 @@
 import { runKidsComponentBrowser } from './fixtures/kids-component-browser.mjs'
-import { esperar, percorrerTelas } from './fixtures/percorrer-telas.mjs'
+import { depois, esperar, percorrerTelas, tocar } from './fixtures/percorrer-telas.mjs'
 
 /**
  * As oficinas ao vivo nas sete faixas no Chromium. Confere o de sempre
@@ -14,11 +14,34 @@ const FAIXAS = [
   'visionario',
   'realizador',
 ]
+const entrar = depois(tocar('Entrar na oficina'), esperar('Pedir ajuda'))
 const ROTEIRO = [
   ['agenda', 'cheia', 'Oficinas', esperar('Vamos fazer um robô')],
   ['agenda', 'marcada', 'OficinasMarcada', esperar('O robô ganha uma missão')],
   ['agenda', 'vazia', 'OficinasVazio', esperar(/oficina (aparece|por|vai aparecer)/)],
   ['agenda', 'falha', 'OficinasNao', esperar('As oficinas não vieram agora')],
+  ['sala', 'marcada', 'OficinaMarcada', esperar('Para o dia chegar tranquilo')],
+  ['sala', 'presencial', 'OficinaPresencial', esperar('Encontro presencial')],
+  ['sala', 'recepcao', 'OficinaRecepcao', esperar('Entrar na oficina')],
+  ['sala', 'aberta', 'OficinaPreparar', esperar('Tudo pronto para entrar?')],
+  ['sala', 'aberta', 'OficinaAoVivo', entrar],
+  [
+    'sala',
+    'aberta',
+    'OficinaConversa',
+    depois(entrar, tocar(/^Conversa da turma/), esperar('O meu robô já anda!')),
+  ],
+  ['sala', 'aberta', 'OficinaMateriais', depois(entrar, tocar('Materiais'), esperar('Baixar'))],
+  [
+    'sala',
+    'caiu',
+    'OficinaReconectando',
+    depois(entrar, (p) => p.getByText('A internet oscilou').waitFor({ timeout: 20_000 })),
+  ],
+  ['sala', 'terminou', 'OficinaFim', esperar('O encontro terminou. Que criação!')],
+  ['sala', 'gravacao', 'OficinaGravacao', esperar('As partes')],
+  ['sala', 'cancelada', 'OficinaCancelada', esperar('Este encontro foi cancelado')],
+  ['sala', 'venceu', 'OficinaVenceu', esperar('O prazo deste encontro terminou')],
 ]
 
 await runKidsComponentBrowser(
