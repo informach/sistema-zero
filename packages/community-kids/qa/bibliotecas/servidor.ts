@@ -21,7 +21,7 @@ import { type Atividade, type Biblioteca, carregarAcervo, uuid } from './acervo'
  */
 const kids = resolve(import.meta.dir, '../..')
 const porta = Number(process.argv[2] ?? 5311)
-const { bibliotecas, avisos } = carregarAcervo()
+let { bibliotecas, avisos } = carregarAcervo()
 for (const aviso of avisos) console.warn(aviso)
 const PERFIL = uuid('perfil')
 const FAMILIA = uuid('familia')
@@ -414,6 +414,12 @@ Bun.serve({
     }
     try {
       if (url.pathname.startsWith('/api/bibliotecas')) return await api(request, url, sessao)
+      if (url.pathname === '/qa/recarregar') {
+        // Relê os manifestos do disco, depois de arrumar um texto. As tentativas abertas seguem na versão
+        // antiga; mudança no Core ou nas telas pede outro servidor.
+        ;({ bibliotecas, avisos } = carregarAcervo())
+        return json({ bibliotecas: bibliotecas.length, avisos })
+      }
       if (url.pathname === '/qa/bibliotecas')
         return json(
           bibliotecas.map((b) => ({

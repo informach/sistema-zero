@@ -530,7 +530,7 @@ function volume(w, h, c) {
     plan +
       readout(
         ['Em cada camada', 'Vista superior', 'Vista lateral'][m],
-        cols + ' × ' + (m === 2 ? z : h),
+        m === 0 ? w + ' × ' + h + ' = ' + w * h + ' cubos' : cols + ' × ' + (m === 2 ? z : h),
       ),
     toggleRow('view', ['Bloco', 'Topo', 'Lateral'], m) + step('v', 'Camadas visíveis', z, 1, c),
   )
@@ -618,47 +618,51 @@ function feedbackForTrial() {
     n = number(ans)
   if (D.o.length && !D.lab) return clue()
   if (D.lab) {
+    // Cada frase usa medidas do seu laboratório: só a do laboratório aberto é montada.
     return {
-      5: 'Separe os primeiros 100% e a parte que falta ou sobra. A base atual é ' + S.base + '.',
-      6:
+      5: () =>
+        'Separe os primeiros 100% e a parte que falta ou sobra. A base atual é ' + S.base + '.',
+      6: () =>
         'Nesta montagem, 1% vale ' +
         fmt(S.base / 100) +
         '. Use essa referência para chegar a ' +
         S.percent +
         '%.',
-      7:
+      7: () =>
         'Uma hora corresponde a uma de ' +
         S.partA +
         ' partes iguais do trajeto. Divida os quilômetros pelo tempo.',
-      8: 'Use a distância de ' + S.base + ' km como total e ' + S.partA + ' litros como divisor.',
-      9: 'Conte as peças de cada linha uma única vez. Mudar a posição deixa o total igual.',
-      10:
+      8: () =>
+        'Use a distância de ' + S.base + ' km como total e ' + S.partA + ' litros como divisor.',
+      9: () => 'Conte as peças de cada linha uma única vez. Mudar a posição deixa o total igual.',
+      10: () =>
         'O lado horizontal mede ' +
         S.sideA +
         '. Aplique o fator ' +
         fmt(S.scale) +
         ' só a esse lado.',
-      11:
+      11: () =>
         'O fator ' +
         fmt(S.scale) +
         (S.scale < 1 ? ' reduz' : S.scale > 1 ? ' amplia' : ' mantém') +
         ' o comprimento de ' +
         S.sideA +
         ' unidades.',
-      12:
+      12: () =>
         S.start?.x === 0 || S.start?.y === 0
           ? 'Quando uma coordenada é zero, o ponto ainda está dentro de um quadrante?'
           : 'Confira os sinais de x e y. Comece no quadrante I e siga no sentido anti-horário.',
-      13:
+      13: () =>
         'A posição inicial é 1. Até a posição ' +
         S.position +
         ' há ' +
         (S.position - 1) +
         ' saltos.',
-      14: 'Retire os pares completos. Observe se alguma peça fica sozinha.',
-      15: 'Cada uma das ' + S.first + ' linhas pode usar todas as ' + S.second + ' colunas.',
-      16: 'Some os quadrados e depois extraia a raiz. Arredonde apenas o resultado final para três casas.',
-    }[i]
+      14: () => 'Retire os pares completos. Observe se alguma peça fica sozinha.',
+      15: () => 'Cada uma das ' + S.first + ' linhas pode usar todas as ' + S.second + ' colunas.',
+      16: () =>
+        'Some os quadrados e depois extraia a raiz. Arredonde apenas o resultado final para três casas.',
+    }[i]?.()
   }
   if (!Number.isFinite(n) || Math.abs(n) > 1e6) return clue()
   if ((i >= 17 && i <= 20) || (i >= 25 && i <= 28)) {
