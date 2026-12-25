@@ -3,7 +3,7 @@ import { join } from 'node:path'
 import { runKidsComponentBrowser } from './fixtures/kids-component-browser.mjs'
 
 /**
- * O alto das páginas nas sete faixas: a ordem (Voltar, título, Ouvir, números, ação e Apoios), a
+ * O alto das páginas nas sete faixas: a ordem (Voltar, título, Ouvir, ação, números e Apoios), a
  * frase só do Construtor em diante, nada fora da tela e nenhuma palavra comum partida ao meio.
  * Só algumas: `FAIXA=inventor,faisca`.
  */
@@ -90,8 +90,8 @@ await runKidsComponentBrowser(
           const linha = [
             voltar,
             largura >= 384 || !voltar ? titulo : null,
-            numeros,
             largo ? acao : null,
+            numeros,
             apoios,
           ].filter(Boolean)
           if (acao && !largo)

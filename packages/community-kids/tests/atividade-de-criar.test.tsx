@@ -1,7 +1,11 @@
 import { afterEach, describe, expect, mock, test } from 'bun:test'
 import type { AgeBand } from '@sistemazero/core/age-bands'
 import { AcoesDaAtividade } from '@sistemazero/member-shell/components/atividade/acoes'
-import { EstadoDoEnvio, JanelaDeEnviado, JanelaDeEnvio } from '@sistemazero/member-shell/components/atividade/enviar'
+import {
+  EstadoDoEnvio,
+  JanelaDeEnviado,
+  JanelaDeEnvio,
+} from '@sistemazero/member-shell/components/atividade/enviar'
 import { OutraVersao } from '@sistemazero/member-shell/components/atividade/outra-versao'
 import {
   type LessonPlayerContextValue,
