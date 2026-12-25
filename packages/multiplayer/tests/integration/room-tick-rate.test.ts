@@ -1,8 +1,13 @@
 import { afterEach, expect } from 'bun:test'
+import { mkdtemp, rm } from 'node:fs/promises'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
 import { MULTIPLAYER_LIMITS_V1 as limits } from '@sistemazero/core/multiplayer'
 import { ROOM_CLIENT_MESSAGES } from '@sistemazero/multiplayer-client/room-protocol'
 import race2d from '../../../multiplayer-sim/tests/fixtures/2d-race.json'
 import type { RoomRuntimeStore } from '../../src/application/rooms/room-runtime.store'
+import type { CheckpointBlobStore } from '../../src/domain/ports/checkpoint-blob-store.port'
+import { FileCheckpointStore } from '../../src/infrastructure/storage/file-checkpoint-store'
 import { dbTest } from '../helpers/db-test'
 import { key, publicationRequest } from '../helpers/room-service'
 import {
@@ -69,6 +74,36 @@ function slowJournal(ms: number) {
         }
       },
     })
+}
+
+/**
+ * O armazenamento privado (o R2) lento: cada gravação espera `ms`. Antes da MP-58 o lote do diário
+ * ia ao armazenamento; depois, só o checkpoint (fora do caminho do tick).
+ */
+class SlowBlobs implements CheckpointBlobStore {
+  constructor(
+    private readonly inner: CheckpointBlobStore,
+    private readonly ms: number,
+  ) {}
+  async put(key: string, bytes: Uint8Array): Promise<void> {
+    await Bun.sleep(this.ms)
+    await this.inner.put(key, bytes)
+  }
+  get(key: string) {
+    return this.inner.get(key)
+  }
+  delete(key: string) {
+    return this.inner.delete(key)
+  }
+}
+
+async function slowStorage(ms: number) {
+  const dir = await mkdtemp(join(tmpdir(), 'mp-ritmo-'))
+  stops.push(() => void rm(dir, { recursive: true, force: true }))
+  return {
+    checkpoints: new SlowBlobs(new FileCheckpointStore(dir), ms),
+    wrapRuntimeStore: slowJournal(ms),
+  }
 }
 
 async function playingRoom(options: Parameters<typeof startRooms>[0] = {}) {
@@ -202,13 +237,13 @@ dbTest(
 )
 
 dbTest(
-  'diário lento (100 ms por gravação) e laço ocupado: a sala continua a 30 Hz',
+  'diário e armazenamento lentos (100 ms por gravação) e laço ocupado: a sala continua a 30 Hz',
   async () => {
     const journalMs = 100
     busyEventLoop(8, 8)
-    const players = await playingRoom({ wrapRuntimeStore: slowJournal(journalMs) })
+    const players = await playingRoom(await slowStorage(journalMs))
     const result = await measure(players)
-    report('diário de 100 ms', result)
+    report('diário e armazenamento de 100 ms', result)
     expect(result.unanswered).toBe(0)
     // A gravação em grupo (MP-58): o tick não espera o banco; antes, a sala andava no ritmo dele.
     for (const rate of result.rates) {
