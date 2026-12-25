@@ -5,7 +5,7 @@ import { useEffect, useState } from 'react'
 import { cn, IconFolder } from '#ui'
 import { type BottomTab, useUIStore } from '../../state/uiStore'
 import { useT } from '../../studio/i18n'
-import { useTelaDoKids } from '../../studio/useTelaDoKids'
+import { useBarraDoKids } from '../../studio/useTelaDoKids'
 import { renderBottomPanel, useVisibleBottomTabs } from './bottomTabs'
 import { type TabItem, Tabs } from './TabStrip'
 
@@ -78,7 +78,7 @@ export function NarrowPanels({
   filesDrawer,
 }: NarrowPanelsProps): JSX.Element {
   const t = useT()
-  const telaDoKids = useTelaDoKids()
+  const doKids = useBarraDoKids()
   const setBottomTab = useUIStore((s) => s.setBottomTab)
   const visibleBottomTabs = useVisibleBottomTabs()
   const [drawerOpen, setDrawerOpen] = useState(false)
@@ -92,7 +92,7 @@ export function NarrowPanels({
         {
           id: 'messages',
           label: t('tab.messages'),
-          icon: telaDoKids ? <Desenho icone={MessageCircle} /> : undefined,
+          icon: doKids ? <Desenho icone={MessageCircle} /> : undefined,
         },
       ]
     : visibleBottomTabs
@@ -101,14 +101,14 @@ export function NarrowPanels({
     ...editorPanes.map((p) => ({
       id: p.id,
       label: p.label,
-      icon: telaDoKids ? <Desenho icone={p.id === 'blocks' ? Puzzle : Code} /> : undefined,
+      icon: doKids ? <Desenho icone={p.id === 'blocks' ? Puzzle : Code} /> : undefined,
     })),
     ...(preview
       ? [
           {
             id: 'preview',
             label: t('tab.preview'),
-            icon: telaDoKids ? <Desenho icone={Gamepad2} /> : undefined,
+            icon: doKids ? <Desenho icone={Gamepad2} /> : undefined,
           },
         ]
       : []),
@@ -186,7 +186,7 @@ export function NarrowPanels({
         renderPanel={renderPanel}
         keepLiveIds={preview ? KEEP_LIVE_PANEL_IDS : undefined}
         ariaLabel="Painéis do editor"
-        grandes={telaDoKids}
+        grandes={doKids}
         size="md"
         className="bg-sz-bg"
         rightSlot={
