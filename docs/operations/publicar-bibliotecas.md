@@ -24,6 +24,10 @@ Passos do agente:
 
 1. Abrir `/admin/bibliotecas` da staging e criar na página um `<input type="file" multiple>`.
 2. Colocar nele os arquivos de `importacao/` de uma faixa por vez.
+   Só os que mudaram desde a última publicação (`git diff --name-only <sha publicado> -- '*importacao*'`).
+   Na Matemática da Faísca e do Explorador, as primeiras partes (`-01` a `-03`) são a versão 1, que já
+   saiu da biblioteca: ficam no repositório como histórico e **não** se importam de novo. Valem só as
+   partes dos jogos (Faísca `-02`; Explorador básico e intermediário `-04`, avançado `-03`).
 3. Injetar o roteiro e chamar
    `publicarTudo({ manifestos, resumo: { geral, criterio }, conta: window.conta = {} })`.
 4. Acompanhar `window.conta`: `fase`, `partes`, `itens`, `publicada`, `igual` e `falhas`.

@@ -371,6 +371,365 @@
         "Exemplo: “Arte: Equipe Sol. Uso: só no 9º ano.” O crédito repete o nome da ficha, e o uso não passa do que ela permite.",
         "Exemplo: cada pessoa conta a 2. São 2 pessoas novas no 1º repasse, 4 no 2º e 8 no 3º. O horário certo vem de quem marca o evento."
       ]
+    },
+    {
+      "title": "Como o post chega ao feed",
+      "area": "Redes sociais",
+      "bncc": "EF08CO07",
+      "stops": ["Somar", "Ajustar", "Corrigir"],
+      "icons": ["calculator", "sliders-horizontal", "megaphone"],
+      "adult": "O estudante calcula os pontos que uma rede inventada dá a cada post, vê um boato antigo ficar no topo e muda a conta do feed. No fim, compara o alcance de duas formas de corrigir a informação. A rede, os posts e os números são inventados.",
+      "ask": "Pense no feed que você vê. O que faz um post aparecer primeiro? O que faria um boato perder força?",
+      "rounds": [
+        [
+          "Quem aparece primeiro?",
+          "Nesta rede, cada curtida vale 1 ponto e cada comentário vale 2. O feed mostra primeiro o post com mais pontos. Ponha os três posts na ordem do feed.",
+          "Faça a conta de cada post: as curtidas mais o dobro dos comentários.",
+          "Boato 50, foto 32 e aviso 14. O feed mostrou primeiro o que teve mais reações, mesmo não sendo verdade."
+        ],
+        [
+          "Mude a conta do feed",
+          "O boato tem 8 dias e continua no topo. Que ajuste na conta tira o boato do primeiro lugar? E que post fica em primeiro?",
+          "Refaça a conta dos três posts com um ajuste de cada vez.",
+          "A foto fica com 22 pontos, o aviso com 14 e o boato com 10. Mudar a conta muda o que as pessoas veem primeiro."
+        ],
+        [
+          "A correção precisa chegar",
+          "Três pessoas repassaram o boato, cada uma para 8 pessoas diferentes. No perfil de Dedé, só 5 delas veriam a correção. E se as três repassarem a correção? O que ela precisa dizer?",
+          "São três pessoas, e cada uma mandou para 8. Pense também no que faria alguém acreditar na correção.",
+          "Pelas mesmas três pessoas, a correção chega às 24. Com a verdade e a fonte, cada uma pode conferir."
+        ]
+      ],
+      "exemplos": [
+        "Exemplo: um post com 6 curtidas e 5 comentários soma 16 pontos. Outro, com 12 curtidas e nenhum comentário, soma 12. O primeiro aparece antes.",
+        "Exemplo: um vídeo de 40 pontos tem 3 dias. Se cada dia tira 10 pontos, ele fica com 10. Um post de hoje com 15 pontos passa na frente.",
+        "Exemplo: duas pessoas mandaram um aviso errado para 6 pessoas cada. Se as duas mandarem a correção, ela chega às mesmas 12."
+      ],
+      "telas": [
+        {
+          "desenho": "feed",
+          "passos": 3,
+          "ordem": {
+            "titulo": "Ordem no feed",
+            "vaga": "Escolha um post",
+            "fichas": ["Aviso do ensaio", "Boato da festa", "Foto do palco"],
+            "certa": [1, 2, 0],
+            "enganos": [],
+            "intrusos": [
+              "O aviso do ensaio soma 14 pontos: 10 curtidas e 2 comentários. Há post com mais pontos.",
+              "",
+              "A foto tem mais curtidas, mas cada comentário vale 2. Ela soma 32 pontos, e há post com mais."
+            ]
+          }
+        },
+        {
+          "desenho": "ajuste",
+          "passos": 1,
+          "grupos": [
+            {
+              "nome": "Que ajuste tira o boato do topo?",
+              "forma": "vertical",
+              "opcoes": [
+                "Comentário passa a valer 4",
+                "Curtida passa a valer 2",
+                "Cada dia de idade tira 5 pontos"
+              ],
+              "certa": 2,
+              "enganos": [
+                "O boato tem 15 comentários. Com esse ajuste, ele sobe para 80 pontos.",
+                "Com esse ajuste, o boato fica com 70 pontos e a foto com 62.",
+                null
+              ]
+            },
+            {
+              "nome": "Quem fica em primeiro?",
+              "opcoes": ["Aviso", "Boato", "Foto"],
+              "certa": 2,
+              "enganos": [
+                "O aviso é de hoje e fica com 14 pontos. Há um post com mais.",
+                "O boato tem 8 dias. Ele perde 40 pontos e fica com 10.",
+                null
+              ]
+            }
+          ]
+        },
+        {
+          "desenho": "correcao",
+          "passos": 1,
+          "grupos": [
+            {
+              "nome": "Quantas recebem pelas três pessoas?",
+              "opcoes": ["11", "24", "27"],
+              "certa": 1,
+              "enganos": [
+                "11 é 3 mais 8. Cada uma das três mandou para 8 pessoas.",
+                null,
+                "27 conta também as três que repassaram. A pergunta é quantas receberam delas."
+              ]
+            },
+            {
+              "nome": "O que a correção precisa dizer?",
+              "forma": "vertical",
+              "opcoes": [
+                "Só a palavra “mentira!”",
+                "O que é verdade e onde conferir",
+                "O nome de quem espalhou"
+              ],
+              "certa": 1,
+              "enganos": [
+                "Só essa palavra não conta o que é verdade nem onde conferir.",
+                null,
+                "Expor uma pessoa não corrige a informação e pode machucar."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Conta tomada",
+      "area": "Segurança da conta",
+      "bncc": "EF08CO10",
+      "stops": ["Barrar", "Calcular", "Limpar"],
+      "icons": ["key-round", "timer", "trash-2"],
+      "adult": "O estudante vê o que a verificação em duas etapas barra, calcula como cada algarismo a mais muda o tempo de descobrir uma senha e apaga os rastros deixados num computador compartilhado. As contas são inventadas. Não use senha de verdade.",
+      "ask": "Em que aparelhos a sua conta está aberta agora? O que cada um deles guarda?",
+      "rounds": [
+        [
+          "Descobriram a senha",
+          "Alguém descobriu a senha de Debinha e tenta entrar por outro celular. A conta dela pede duas coisas: a senha e um código que chega no celular dela. O que ainda barra a entrada?",
+          "A senha essa pessoa já tem. O que mais a conta pede, e com quem isso está?",
+          "Sem o código, a senha certa não bastou. Agora Debinha troca a senha e encerra as entradas que não reconhece."
+        ],
+        [
+          "Quanto a senha aguenta?",
+          "Um programa testa 1.000 senhas por segundo. Teste três tamanhos de senha. O que muda com um algarismo a mais? E que senha aguenta mais?",
+          "Compare o tempo de 4 com o de 5 algarismos. Depois compare o de 5 com o de 6.",
+          "Cada algarismo a mais deixa o tempo 10 vezes maior. Com 8 sorteados, passa de 27 horas."
+        ],
+        [
+          "O que ficou no computador?",
+          "Debinha usou um computador da biblioteca da cidade e já vai embora. Escolha o que fazer com cada rastro antes de sair.",
+          "Imagine a próxima pessoa sentando nesse computador. O que ela conseguiria abrir ou ver?",
+          "Conta encerrada, foto e senha apagadas. Fechar a janela não bastava: o computador continuaria guardando tudo."
+        ]
+      ],
+      "exemplos": [
+        "Exemplo: um cofre pede a chave e um número. Quem rouba só a chave ainda não abre o cofre.",
+        "Exemplo: com 2 algarismos há 100 senhas, de 00 a 99. Com 3 algarismos são 1.000, dez vezes mais.",
+        "Exemplo: no tablet emprestado, Júlio saiu do jogo e apagou a gravação que fez. O jogo já era do tablet, e ele deixou lá."
+      ],
+      "telas": [
+        {
+          "desenho": "cofre",
+          "passos": 1,
+          "grupos": [
+            {
+              "nome": "O que ainda barra a entrada?",
+              "forma": "vertical",
+              "opcoes": [
+                "O nome de usuário de Debinha",
+                "O código no celular dela",
+                "A foto do perfil"
+              ],
+              "certa": 1,
+              "enganos": [
+                "O nome de usuário aparece para todo mundo. Ele não é segredo.",
+                null,
+                "A foto não é pedida na entrada, e qualquer pessoa pode copiar."
+              ]
+            },
+            {
+              "nome": "Um “suporte” pede o código. E agora?",
+              "forma": "vertical",
+              "opcoes": [
+                "Mandar, porque é o suporte",
+                "Mandar só a metade",
+                "Não passar a ninguém"
+              ],
+              "certa": 2,
+              "enganos": [
+                "Qualquer pessoa pode escrever que é do suporte. Com a senha e o código, ela entra.",
+                "Com a metade, fica bem mais fácil acertar o resto.",
+                null
+              ]
+            }
+          ]
+        },
+        {
+          "desenho": "tentativas",
+          "testes": {
+            "titulo": "Testar senhas com…",
+            "itens": ["4 algarismos", "5 algarismos", "6 algarismos"],
+            "falta": "Falta testar os três tamanhos de senha."
+          },
+          "grupos": [
+            {
+              "nome": "Com um algarismo a mais, o tempo fica…",
+              "opcoes": ["2 vezes maior", "10 vezes maior", "10 segundos maior"],
+              "certa": 1,
+              "enganos": [
+                "O dobro de 10 segundos é 20. O teste mostrou 100.",
+                null,
+                "De 10 para 100 segundos, são 90 a mais. De 100 para 1.000, são 900."
+              ]
+            },
+            {
+              "nome": "Que senha aguenta mais?",
+              "forma": "vertical",
+              "opcoes": [
+                "A data de nascimento, com 8 algarismos",
+                "7 algarismos sorteados",
+                "8 algarismos sorteados"
+              ],
+              "certa": 2,
+              "enganos": [
+                "Existem bem menos datas do que senhas de 8 algarismos, e elas são testadas primeiro.",
+                "Com 7 algarismos, são 10 milhões de senhas. Há opção com mais.",
+                null
+              ]
+            }
+          ]
+        },
+        {
+          "desenho": "rastros",
+          "titulo": "Rastros no computador",
+          "itens": [
+            "E-mail de Debinha aberto",
+            "Foto do documento dela",
+            "Senha salva no navegador",
+            "Papel de parede da biblioteca"
+          ],
+          "nome": "Antes de ir embora…",
+          "destinos": ["Sair da conta", "Apagar", "Pode ficar"],
+          "certa": [0, 1, 1, 2],
+          "enganos": [
+            "A próxima pessoa que abrir o navegador já entra no e-mail dela.",
+            "Mesmo depois de sair da conta, a foto continua na pasta do computador.",
+            "A senha salva abre a conta de novo, mesmo depois de sair dela.",
+            "O papel de parede é da biblioteca. Ele não mostra nada de Debinha."
+          ]
+        }
+      ]
+    },
+    {
+      "title": "O programa da portaria",
+      "area": "Algoritmos",
+      "bncc": "EF69CO02 · EF69CO03",
+      "stops": ["Montar", "Prever", "Depurar"],
+      "icons": ["blocks", "search", "bug"],
+      "adult": "O estudante monta um programa de cinco blocos com uma decisão dentro de uma repetição, prevê o resultado com outras filas, inclusive a vazia, e acha um bloco que foi parar dentro da repetição.",
+      "ask": "Escolha uma fila do seu dia. Que pergunta o programa faria sobre cada pessoa, e o que ele contaria?",
+      "rounds": [
+        [
+          "Conte quem entrou",
+          "O programa passa pelas fichas 17, 42 e 57 e mostra quantas pessoas entraram. Só entra quem tem ficha no prazo. Ponha os cinco blocos na ordem.",
+          "Uma contagem precisa começar em algum número. A decisão acontece para cada ficha, e o resultado só aparece quando a fila acaba.",
+          "Entraram as fichas 17 e 57, e ENTRARAM terminou em 2. A 42 foi recusada, e a repetição continuou."
+        ],
+        [
+          "Preveja outras filas",
+          "O programa está pronto. Siga os blocos e preveja o que ele mostra com a fila de cinco fichas e com a fila vazia.",
+          "Vá ficha por ficha e só some quando ela estiver no prazo. Com a fila vazia, veja quantas vezes a repetição acontece.",
+          "Com três fichas no prazo, o programa mostra 3. Com a fila vazia, a repetição não acontece nenhuma vez, e ele mostra 0."
+        ],
+        [
+          "Três números no painel",
+          "Alguém mexeu no programa. Com as fichas 17, 42 e 57, o painel mostrou 1, 1 e 2. Devia mostrar só o 2. Que bloco está no lugar errado, e para onde ele vai?",
+          "O painel mostrou um número para cada ficha. Que bloco aconteceu três vezes?",
+          "Depois da repetição, “Mostre” acontece uma vez só. O painel mostra 2."
+        ]
+      ],
+      "exemplos": [
+        "Exemplo: para contar os livros azuis, AZUIS começa em 0. Para cada livro, se for azul, some 1. Quando os livros acabarem, mostre AZUIS.",
+        "Exemplo: com as fichas 5 e 9, as duas vencidas, o programa passa pelas duas e não soma nada. Ele mostra 0.",
+        "Exemplo: um programa dizia “Boa noite!” depois de cada pessoa. Fora da repetição, a frase aparece uma vez, no fim."
+      ],
+      "telas": [
+        {
+          "desenho": "portaria",
+          "acao": "Executar",
+          "passos": 5,
+          "ordem": {
+            "titulo": "Programa da portaria",
+            "vaga": "Escolha um bloco",
+            "ladoALado": true,
+            "fichas": [
+              "Senão, recuse a ficha",
+              "Repita para cada ficha:",
+              "Quando a fila acabar, mostre ENTRARAM",
+              "ENTRARAM começa em 0",
+              "Se está no prazo, some 1 em ENTRARAM"
+            ],
+            "certa": [3, 1, 4, 0, 2],
+            "enganos": [],
+            "intrusos": [
+              "“Senão” responde a um “Se”, e o programa ainda não perguntou nada.",
+              "A repetição começou, e ENTRARAM ainda não tem um número.",
+              "O total apareceu antes de o programa terminar as decisões.",
+              "",
+              "O programa decidiu sobre uma ficha só: a repetição ainda não começou."
+            ]
+          }
+        },
+        {
+          "desenho": "filas",
+          "acao": "Executar",
+          "passos": 1,
+          "grupos": [
+            {
+              "nome": "Com a fila de cinco fichas, mostra…",
+              "opcoes": ["2", "3", "5"],
+              "certa": 1,
+              "enganos": [
+                "2 é a quantidade de fichas recusadas.",
+                null,
+                "5 conta também as fichas vencidas."
+              ]
+            },
+            {
+              "nome": "Com a fila vazia…",
+              "forma": "vertical",
+              "opcoes": ["Mostra 0", "Mostra 1", "Não mostra nada"],
+              "certa": 0,
+              "enganos": [
+                null,
+                "Sem ficha, o programa nunca chega ao bloco que soma.",
+                "O bloco “Mostre” fica depois da repetição. Ele acontece mesmo sem ficha nenhuma."
+              ]
+            }
+          ]
+        },
+        {
+          "desenho": "painel",
+          "acao": "Executar",
+          "passos": 3,
+          "grupos": [
+            {
+              "nome": "Que bloco está no lugar errado?",
+              "forma": "vertical",
+              "opcoes": ["ENTRARAM começa em 0", "Senão, recuse a ficha", "Mostre ENTRARAM"],
+              "certa": 2,
+              "enganos": [
+                "A contagem começou em 0 uma vez só. Por isso ela chegou a 2.",
+                "A ficha 42 foi recusada na hora certa: o número não subiu com ela.",
+                null
+              ]
+            },
+            {
+              "nome": "Para onde ele vai?",
+              "forma": "vertical",
+              "opcoes": ["Antes da repetição", "Dentro do “Se”", "Depois da repetição"],
+              "certa": 2,
+              "enganos": [
+                "Antes da repetição, o painel mostraria 0.",
+                "Dentro do “Se”, o painel mostraria 1 e 2.",
+                null
+              ]
+            }
+          ]
+        }
+      ]
     }
   ],
   "evidence": [
@@ -423,13 +782,31 @@
       "Compõe uma peça e substitui uma imagem sem autorização.",
       "Documenta autoria e limites de uso no próprio material.",
       "Confere a fonte e calcula como um boato cresce a cada repasse."
+    ],
+    [
+      "Calcula os pontos de três posts e prevê a ordem do feed: boato, foto e aviso.",
+      "Descobre que descontar pontos pela idade tira o boato do topo e prevê a foto em primeiro.",
+      "Calcula que a correção chega às mesmas 24 pessoas e escreve o que é verdade e onde conferir."
+    ],
+    [
+      "Reconhece que o código no celular barra quem só tem a senha e não passa o código a ninguém.",
+      "Testa senhas de 4, 5 e 6 algarismos, percebe que o tempo fica 10 vezes maior e escolhe a senha sorteada.",
+      "Fecha a conta, apaga a foto e a senha salva e deixa o que é do computador."
+    ],
+    [
+      "Ordena cinco blocos com uma decisão dentro da repetição e obtém 2 com as fichas 17, 42 e 57.",
+      "Prevê 3 para a fila com três fichas válidas e 0 para a fila vazia.",
+      "Descobre que o bloco “Mostre” estava dentro da repetição e o leva para depois dela."
     ]
   ],
   "msg": {
-    "intro": "Abra uma das dez atividades. Cada uma tem três rodadas.",
-    "finish": "Você concluiu as trinta rodadas do estúdio.",
+    "intro": "Escolha uma atividade. Cada uma tem três rodadas.",
+    "finish": "Você concluiu todas as atividades do estúdio.",
     "run": "Acompanhe a execução.",
-    "veja": { "9": "Veja por onde o pedido passa.", "13": "Veja o caminho do pacote reenviado." },
+    "veja": {
+      "9": "Veja por onde o pedido passa.",
+      "13": "Veja o caminho do pacote reenviado."
+    },
     "restart": "Rodada reiniciada. Você pode desfazer agora."
   },
   "voiceCase": {},

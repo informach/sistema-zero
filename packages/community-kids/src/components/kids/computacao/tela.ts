@@ -11,6 +11,8 @@ export async function carregarTela(signal: AbortSignal, nivel: Nivel = 'basico')
   }
   const path = '/computacao-faisca/'
   const ilhasDoFaisca = !nivel.includes('-')
+  // Os níveis com atividades descritas no roteiro (`telas`).
+  const comRodadas = /^(inventor-|arquiteto-(?!basico))/.test(nivel)
   const pastas: Record<Nivel, string> = {
     'realizador-basico': '/computacao-realizador/basico/',
     'realizador-intermediario': '/computacao-realizador/intermediario/',
@@ -97,9 +99,7 @@ export async function carregarTela(signal: AbortSignal, nivel: Nivel = 'basico')
     text('roteiro.json'),
     text('icons.json'),
     resource('/computacao-comum/fala.js').then((r) => r.text()),
-    !nivel.startsWith('inventor-')
-      ? ''
-      : resource('/computacao-comum/rodadas.js').then((r) => r.text()),
+    !comRodadas ? '' : resource('/computacao-comum/rodadas.js').then((r) => r.text()),
     !ilhasDoFaisca ? '' : resource(path + 'ilhas.js').then((r) => r.text()),
     text(!ilhasDoFaisca ? 'jogos.js?v=fala' : 'jogos.js?v=ilhas-fala'),
     nivel === 'arquiteto-intermediario'

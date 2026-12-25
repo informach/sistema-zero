@@ -1,5 +1,5 @@
 // As rodadas descritas no roteiro (`telas`): ordenar, separar, testar e escolher. A `tela.ts` coloca
-// este arquivo antes do jogo de cada nível do Inventor. O que muda de um nível para outro, os
+// este arquivo antes do jogo de cada nível do Inventor e do Arquiteto. O que muda de um nível para outro, os
 // desenhos (`desenhos`), as classes das listas (`listas`) e as peças da tela (`btn`, `block`…), vem
 // do `jogos.js` do nível.
 const novas = (() => {
@@ -59,7 +59,7 @@ const novas = (() => {
     '<div role="group" aria-label="' +
     esc(nome) +
     '" class="group ' +
-    // Os três níveis têm a lista de uma coluna, com dois nomes de classe.
+    // Os níveis têm a lista de uma coluna, com dois nomes de classe.
     (forma ? 'wide vertical' : '') +
     '"><b>' +
     nome +
@@ -75,7 +75,7 @@ const novas = (() => {
   const cheia = () => !!tela().ordem?.certa.every((_, i) => s.list[i] != null)
   const testado = (t) => !t.testes || s.seen.length === t.testes.itens.length
 
-  function montar({ titulo, vaga, fichas, certa }) {
+  function programa({ titulo, vaga, fichas, certa }) {
     return (
       topo(titulo, s.list.filter((x) => x != null).length + ' de ' + certa.length) +
       '<div class="' +
@@ -98,18 +98,19 @@ const novas = (() => {
           )
         })
         .join('') +
-      '</div>' +
-      (cheia()
-        ? note('Toque no item que quiser trocar.', 'minor')
-        : '<div class="' +
-          listas[1] +
-          '">' +
-          fichas
-            .map((v, n) => (s.list.includes(n) ? '' : btn('add:' + n, v, icon('plus') + v)))
-            .join('') +
-          '</div>')
+      '</div>'
     )
   }
+  const escolher = ({ fichas }) =>
+    cheia()
+      ? note('Toque no item que quiser trocar.', 'minor')
+      : '<div class="' +
+        listas[1] +
+        '">' +
+        fichas
+          .map((v, n) => (s.list.includes(n) ? '' : btn('add:' + n, v, icon('plus') + v)))
+          .join('') +
+        '</div>'
   const separar = (t) =>
     caixa(
       t.titulo,
@@ -127,6 +128,9 @@ const novas = (() => {
     )
   function cena() {
     const t = tela()
+    // Um programa comprido ocupa um lado inteiro. O desenho e os blocos ficam no outro.
+    if (t.ordem?.ladoALado)
+      return block(programa(t.ordem), desenhos[t.desenho](s) + escolher(t.ordem))
     return block(
       desenhos[t.desenho](s) +
         (t.testes
@@ -145,7 +149,7 @@ const novas = (() => {
               ),
             )
           : ''),
-      (t.ordem ? montar(t.ordem) : '') +
+      (t.ordem ? programa(t.ordem) + escolher(t.ordem) : '') +
         (t.itens
           ? separar(t) +
             escolhas(
@@ -171,6 +175,18 @@ const novas = (() => {
       testado(t) &&
       (t.grupos ?? []).every((_, k) => s.picks[k] >= 0)
     )
+  }
+  /** Quantas escolhas já foram feitas, e quantas a rodada pede. */
+  function contar() {
+    const t = tela(),
+      grupos = (t.grupos ?? []).map((_, k) => s.picks[k])
+    const feitas = [...s.list.filter((n) => n !== null), ...s.itens, ...grupos].filter(
+      (n) => n >= 0,
+    )
+    return [
+      feitas.length + s.seen.length,
+      (t.ordem?.certa.length ?? 0) + s.itens.length + grupos.length + (t.testes?.itens.length ?? 0),
+    ]
   }
   /** O que falta para o botão da ação, com o nome que está na tela. */
   function falta() {
@@ -269,6 +285,7 @@ const novas = (() => {
     cena,
     cheia,
     pronta,
+    contar,
     falta,
     mover,
     conferir,

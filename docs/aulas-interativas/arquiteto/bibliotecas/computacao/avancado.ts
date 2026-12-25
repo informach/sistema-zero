@@ -12,6 +12,7 @@ import {
   ActivityManifestSchema,
   materializeActivityManifestContent,
 } from '../../../../../packages/core/src/activity-manifests'
+import { respostasDaRodada } from '../../../inventor/bibliotecas/computacao/rodadas'
 
 const key = 'computacao-arquiteto-avancado'
 const sourceNamespace = 'informach.computacao'
@@ -67,6 +68,21 @@ const temas = [
     'pc-codigos-maquinas',
     'Relacionar produção, suporte, vida útil, gasto anual, reparo e destinação responsável.',
   ],
+  [
+    'tempo',
+    'pc-algoritmos-sequencia',
+    'Somar os tempos dos corredores, achar o caminho mais rápido, ordenar as salas pela distância e refazer a conta quando um corredor fecha.',
+  ],
+  [
+    'conversa',
+    'pc-logica-decisoes',
+    'Montar uma conversa em forma de árvore, testar todos os caminhos, achar a ligação que falta e calcular quantos finais cabem.',
+  ],
+  [
+    'vagas',
+    'pc-algoritmos-sequencia',
+    'Montar um programa de sete blocos com repetição e decisão, prever a saída com outros pedidos e acrescentar uma contagem no lugar certo.',
+  ],
 ] as const
 function interaction(i: number, j: number, row: string[]) {
   const [title, prompt, hint, explanation] = row
@@ -96,6 +112,8 @@ function interaction(i: number, j: number, row: string[]) {
       solution: { mode: 'exact', order: indices.map((n) => steps[n]!.id), explanation },
     }
   }
+  const nova = respostasDaRodada(games[i]!, j)
+  if (nova) return choice(nova.certa, nova.opcoes)
   const task = tasks[i * 3 + j]!
   if ('cards' in task && task.cards) return order(task.cards, task.goal)
   // O critério é a chegada das duas equipes. Há várias combinações de trajeto e espera.

@@ -2664,6 +2664,702 @@
           "learningArea": "computacao"
         }
       }
+    },
+    {
+      "sourceNamespace": "informach.computacao",
+      "key": "computacao-arquiteto-avancado-tempo",
+      "contentVersion": 1,
+      "content": {
+        "title": "O caminho mais rápido",
+        "description": "Somar os tempos dos corredores, achar o caminho mais rápido, ordenar as salas pela distância e refazer a conta quando um corredor fecha.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Somar os tempos dos corredores, achar o caminho mais rápido, ordenar as salas pela distância e refazer a conta quando um corredor fecha.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Compara três caminhos de A até X e escolhe o de 8 minutos, que tem mais corredores.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Ordena as salas pelo tempo desde A: G, P, B, H e X.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Com o corredor P–H fechado, escolhe o caminho de 9 minutos e calcula 1 minuto a mais.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF09CO01",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Cada linha é um corredor, com os minutos para atravessar. Some os tempos dos três caminhos. Qual é o mais rápido de A até X?",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "No mapa, cada corredor tem um tempo. O estudante descobre que o caminho com menos corredores pode não ser o mais rápido, ordena as salas pela distância até A e refaz a conta quando um corredor fecha.",
+          "Pense no caminho até um lugar que você conhece. O mais curto é sempre o mais rápido? O que muda isso?"
+        ],
+        "professionalGuidance": [
+          "Somar os tempos dos corredores, achar o caminho mais rápido, ordenar as salas pela distância e refazer a conta quando um corredor fecha.",
+          "No mapa, cada corredor tem um tempo. O estudante descobre que o caminho com menos corredores pode não ser o mais rápido, ordena as salas pela distância até A e refaz a conta quando um corredor fecha.",
+          "Pense no caminho até um lugar que você conhece. O mais curto é sempre o mais rápido? O que muda isso?"
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Explorar a Mostra em Movimento",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Experimentar uma escolha, observar o efeito e revisar a solução.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 6,
+            "prerequisites": [],
+            "supports": ["Figuras e voz do Zappy."],
+            "alternatives": ["Usar o teclado e explicar a solução em voz alta."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "O atalho que demora",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "O atalho que demora Cada linha é um corredor, com os minutos para atravessar. Some os tempos dos três caminhos. Qual é o mais rápido de A até X?",
+                    "hints": [
+                      "Siga cada caminho e some os números das linhas. Menos corredores não quer dizer menos tempo."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "outra",
+                          "label": "Outra combinação de respostas"
+                        },
+                        {
+                          "id": "certa",
+                          "label": "A, G, P, H, X · 8"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "certa",
+                      "feedbackByChoiceId": {
+                        "outra": "Siga cada caminho e some os números das linhas. Menos corredores não quer dizer menos tempo."
+                      },
+                      "explanation": "Por G, P e H são 8 minutos. O caminho com menos corredores leva 9."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Da mais perto à mais longe",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Da mais perto à mais longe O programa procura a sala mais perto de A em minutos, depois a segunda mais perto, até achar X. Ponha as salas na ordem em que ele acha cada uma.",
+                    "hints": [
+                      "Conte sempre desde A. Para chegar a P, some o corredor até G com o corredor até P."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "outra",
+                          "label": "Deixar um passo fora do lugar"
+                        },
+                        {
+                          "id": "certa",
+                          "label": "Pôr os passos na ordem que funciona no teste"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "certa",
+                      "feedbackByChoiceId": {
+                        "outra": "Conte sempre desde A. Para chegar a P, some o corredor até G com o corredor até P."
+                      },
+                      "explanation": "G a 2 minutos, P a 4, B a 5, H a 7 e X a 8. Um aplicativo de mapas usa uma ideia parecida para achar o caminho mais rápido."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Corredor fechado",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Corredor fechado O corredor entre P e H fechou. Qual é o caminho mais rápido de A até X agora? Quantos minutos a mais ele leva?",
+                    "hints": [
+                      "Sem o corredor entre P e H, sobram dois caminhos. Some os dois e compare o menor com os 8 minutos de antes."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "outra",
+                          "label": "Outra combinação de respostas"
+                        },
+                        {
+                          "id": "certa",
+                          "label": "A, B, X · 1"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "certa",
+                      "feedbackByChoiceId": {
+                        "outra": "Sem o corredor entre P e H, sobram dois caminhos. Some os dois e compare o menor com os 8 minutos de antes."
+                      },
+                      "explanation": "Agora o caminho por B é o mais rápido: 9 minutos, 1 a mais do que antes."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 8,
+            "to": 9
+          },
+          "suggestedAges": {
+            "from": 13,
+            "to": 14
+          },
+          "primaryArea": "pc-algoritmos-sequencia",
+          "secondaryAreas": [],
+          "ageBand": "arquiteto",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "arquiteto",
+              "topic": "Computação",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "No mapa, cada corredor tem um tempo. O estudante descobre que o caminho com menos corredores pode não ser o mais rápido, ordena as salas pela distância até A e refaz a conta quando um corredor fecha.",
+              "objective": "Somar os tempos dos corredores, achar o caminho mais rápido, ordenar as salas pela distância e refazer a conta quando um corredor fecha.",
+              "prerequisites": [
+                "Interpretar tabelas, comparar quantidades e acompanhar uma sequência de ações."
+              ],
+              "supports": ["Figuras, instruções faladas e dicas para testar outra vez."],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "computacao"
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.computacao",
+      "key": "computacao-arquiteto-avancado-conversa",
+      "contentVersion": 1,
+      "content": {
+        "title": "Conversa com o guarda",
+        "description": "Montar uma conversa em forma de árvore, testar todos os caminhos, achar a ligação que falta e calcular quantos finais cabem.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Montar uma conversa em forma de árvore, testar todos os caminhos, achar a ligação que falta e calcular quantos finais cabem.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Liga três respostas à fala que faz sentido e monta uma árvore com três perguntas e quatro finais.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Testa os quatro caminhos, acha a resposta que não leva a nada e a fala que ninguém alcança.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Calcula 8 finais para três respostas de sim ou não e 7 perguntas na árvore inteira.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF09CO01",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Num jogo, o guarda da mostra conversa com quem chega. Cada resposta leva a outra pergunta ou a um final. Escolha a fala que vem depois de cada resposta.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "O estudante monta a conversa de um personagem de jogo como uma árvore: cada resposta leva a outra pergunta ou a um final. Depois testa todos os caminhos, acha uma ligação que faltou e calcula quantos finais cabem.",
+          "Pense num jogo em que você conversa com um personagem. Que pergunta ele faz primeiro, e para onde vai cada resposta?"
+        ],
+        "professionalGuidance": [
+          "Montar uma conversa em forma de árvore, testar todos os caminhos, achar a ligação que falta e calcular quantos finais cabem.",
+          "O estudante monta a conversa de um personagem de jogo como uma árvore: cada resposta leva a outra pergunta ou a um final. Depois testa todos os caminhos, acha uma ligação que faltou e calcula quantos finais cabem.",
+          "Pense num jogo em que você conversa com um personagem. Que pergunta ele faz primeiro, e para onde vai cada resposta?"
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Explorar a Mostra em Movimento",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Experimentar uma escolha, observar o efeito e revisar a solução.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 6,
+            "prerequisites": [],
+            "supports": ["Figuras e voz do Zappy."],
+            "alternatives": ["Usar o teclado e explicar a solução em voz alta."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Monte a conversa",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Monte a conversa Num jogo, o guarda da mostra conversa com quem chega. Cada resposta leva a outra pergunta ou a um final. Escolha a fala que vem depois de cada resposta.",
+                    "hints": [
+                      "Leia a resposta e pense no que o guarda já sabe. O que falta descobrir?"
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "outra",
+                          "label": "Outra combinação de respostas"
+                        },
+                        {
+                          "id": "certa",
+                          "label": "Ele está no prazo? · Quer comprar um? · Troque ali no balcão"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "certa",
+                      "feedbackByChoiceId": {
+                        "outra": "Leia a resposta e pense no que o guarda já sabe. O que falta descobrir?"
+                      },
+                      "explanation": "A conversa virou uma árvore: três perguntas, e cada resposta abre um ramo. Todo ramo chega a um final."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Uma fala ficou solta",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma fala ficou solta Mudaram a conversa, e o jogo travou. Teste os quatro caminhos. Em qual deles o guarda fica sem fala? E que fala ninguém alcança?",
+                    "hints": [
+                      "Cada teste acende um caminho. Procure o que para no meio e a fala que nunca acende."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "outra",
+                          "label": "Outra combinação de respostas"
+                        },
+                        {
+                          "id": "certa",
+                          "label": "Não, não · Até a próxima!"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "certa",
+                      "feedbackByChoiceId": {
+                        "outra": "Cada teste acende um caminho. Procure o que para no meio e a fala que nunca acende."
+                      },
+                      "explanation": "Com “Não, não” ligado a “Até a próxima!”, todo caminho chega a um final e nenhuma fala sobra."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Quantos finais cabem?",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Quantos finais cabem? Em outro jogo, cada pessoa responde a três perguntas de sim ou não, uma depois da outra. A próxima pergunta depende da resposta. Quantos finais cabem? E quantas perguntas é preciso escrever?",
+                    "hints": [
+                      "Cada resposta abre dois ramos. Conte os ramos depois da primeira, da segunda e da terceira pergunta."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "outra",
+                          "label": "Outra combinação de respostas"
+                        },
+                        {
+                          "id": "certa",
+                          "label": "8 · 7"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "certa",
+                      "feedbackByChoiceId": {
+                        "outra": "Cada resposta abre dois ramos. Conte os ramos depois da primeira, da segunda e da terceira pergunta."
+                      },
+                      "explanation": "Os ramos dobram: 2, 4 e 8 finais. As perguntas são 1, 2 e 4, que somam 7."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 8,
+            "to": 9
+          },
+          "suggestedAges": {
+            "from": 13,
+            "to": 14
+          },
+          "primaryArea": "pc-logica-decisoes",
+          "secondaryAreas": [],
+          "ageBand": "arquiteto",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "arquiteto",
+              "topic": "Computação",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "O estudante monta a conversa de um personagem de jogo como uma árvore: cada resposta leva a outra pergunta ou a um final. Depois testa todos os caminhos, acha uma ligação que faltou e calcula quantos finais cabem.",
+              "objective": "Montar uma conversa em forma de árvore, testar todos os caminhos, achar a ligação que falta e calcular quantos finais cabem.",
+              "prerequisites": [
+                "Interpretar tabelas, comparar quantidades e acompanhar uma sequência de ações."
+              ],
+              "supports": ["Figuras, instruções faladas e dicas para testar outra vez."],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "computacao"
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.computacao",
+      "key": "computacao-arquiteto-avancado-vagas",
+      "contentVersion": 1,
+      "content": {
+        "title": "O programa das vagas",
+        "description": "Montar um programa de sete blocos com repetição e decisão, prever a saída com outros pedidos e acrescentar uma contagem no lugar certo.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Montar um programa de sete blocos com repetição e decisão, prever a saída com outros pedidos e acrescentar uma contagem no lugar certo.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Monta sete blocos, deixa de fora o que não serve e obtém 3 vagas com os pedidos 4, 7 e 3.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Prevê 0 vagas para os pedidos 5, 5 e 1 e 1 vaga para os pedidos 8, 3 e 1.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Põe a nova contagem antes da repetição e a soma dentro do “Senão”.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF69CO02",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF69CO03",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "A oficina tem 10 vagas. Chegam três pedidos: 4, 7 e 3 lugares. Cada grupo só entra inteiro. Monte o programa que mostra quantas vagas sobram. Um dos blocos não serve.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "O estudante monta um programa de sete blocos com repetição e decisão, deixando de fora um bloco que não serve. Depois prevê o resultado com outras filas de pedidos e acrescenta uma segunda contagem no lugar certo.",
+          "Que outra coisa esse programa poderia contar? Em que lugar entraria o bloco que soma?"
+        ],
+        "professionalGuidance": [
+          "Montar um programa de sete blocos com repetição e decisão, prever a saída com outros pedidos e acrescentar uma contagem no lugar certo.",
+          "O estudante monta um programa de sete blocos com repetição e decisão, deixando de fora um bloco que não serve. Depois prevê o resultado com outras filas de pedidos e acrescenta uma segunda contagem no lugar certo.",
+          "Que outra coisa esse programa poderia contar? Em que lugar entraria o bloco que soma?"
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Explorar a Mostra em Movimento",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Experimentar uma escolha, observar o efeito e revisar a solução.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 6,
+            "prerequisites": [],
+            "supports": ["Figuras e voz do Zappy."],
+            "alternatives": ["Usar o teclado e explicar a solução em voz alta."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Sete blocos e um a mais",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Sete blocos e um a mais A oficina tem 10 vagas. Chegam três pedidos: 4, 7 e 3 lugares. Cada grupo só entra inteiro. Monte o programa que mostra quantas vagas sobram. Um dos blocos não serve.",
+                    "hints": [
+                      "Primeiro dê um número a VAGAS. Depois pense em um pedido só: ler, perguntar se cabe e resolver os dois casos."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "outra",
+                          "label": "Deixar um passo fora do lugar"
+                        },
+                        {
+                          "id": "certa",
+                          "label": "Pôr os passos na ordem que funciona no teste"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "certa",
+                      "feedbackByChoiceId": {
+                        "outra": "Primeiro dê um número a VAGAS. Depois pense em um pedido só: ler, perguntar se cabe e resolver os dois casos."
+                      },
+                      "explanation": "Entraram os grupos de 4 e de 3. O de 7 não cabia nas 6 vagas que restavam. VAGAS terminou em 3."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Preveja com outros pedidos",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Preveja com outros pedidos VAGAS começa em 10 a cada teste. Siga o programa com cada fila de pedidos. Que número ele mostra no fim?",
+                    "hints": [
+                      "Escreva o valor de VAGAS depois de cada pedido. Quem não cabe não muda o número."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "outra",
+                          "label": "Outra combinação de respostas"
+                        },
+                        {
+                          "id": "certa",
+                          "label": "0 · 1"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "certa",
+                      "feedbackByChoiceId": {
+                        "outra": "Escreva o valor de VAGAS depois de cada pedido. Quem não cabe não muda o número."
+                      },
+                      "explanation": "Com 5, 5 e 1, o programa mostra 0. Com 8, 3 e 1, o grupo de 3 não entra, e ele mostra 1."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Conte quem ficou de fora",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Conte quem ficou de fora A equipe também quer saber quantos pedidos não couberam. Faltam dois blocos no programa. Onde entra cada um?",
+                    "hints": [
+                      "Uma contagem começa uma vez só. E ela deve subir apenas no caso em que o grupo não cabe."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "outra",
+                          "label": "Outra combinação de respostas"
+                        },
+                        {
+                          "id": "certa",
+                          "label": "Antes da repetição · Dentro do “Senão”"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "certa",
+                      "feedbackByChoiceId": {
+                        "outra": "Uma contagem começa uma vez só. E ela deve subir apenas no caso em que o grupo não cabe."
+                      },
+                      "explanation": "RECUSADOS começou em 0 e subiu só com o grupo de 7. O programa mostrou 3 vagas e 1 pedido recusado."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 8,
+            "to": 9
+          },
+          "suggestedAges": {
+            "from": 13,
+            "to": 14
+          },
+          "primaryArea": "pc-algoritmos-sequencia",
+          "secondaryAreas": [],
+          "ageBand": "arquiteto",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "arquiteto",
+              "topic": "Computação",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "O estudante monta um programa de sete blocos com repetição e decisão, deixando de fora um bloco que não serve. Depois prevê o resultado com outras filas de pedidos e acrescenta uma segunda contagem no lugar certo.",
+              "objective": "Montar um programa de sete blocos com repetição e decisão, prever a saída com outros pedidos e acrescentar uma contagem no lugar certo.",
+              "prerequisites": [
+                "Interpretar tabelas, comparar quantidades e acompanhar uma sequência de ações."
+              ],
+              "supports": ["Figuras, instruções faladas e dicas para testar outra vez."],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "computacao"
+        }
+      }
     }
   ]
 }

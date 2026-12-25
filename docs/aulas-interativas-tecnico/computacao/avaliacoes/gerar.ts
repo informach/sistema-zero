@@ -26,7 +26,7 @@ const posicoes = {
   explorador: [2, 0, 1, 3, 0, 2, 3, 1, 0, 2, 1, 3, 0, 2, 1],
   construtor: [0, 3, 1, 0, 2, 1, 3, 0, 2, 3, 1, 2, 0, 3, 2, 1, 0, 2, 3, 1],
   inventor: [3, 1, 0, 2, 1, 2, 3, 0, 1, 2, 0, 3, 1, 0, 3, 2, 0, 1, 2, 3],
-  arquiteto: [1, 0, 2, 3, 2, 0, 1, 2, 3],
+  arquiteto: [1, 0, 2, 3, 2, 0, 1, 2, 3, 0, 3, 1, 0, 2, 1, 3, 0, 1, 3, 2],
   visionario: [2, 3, 1, 0, 3, 1, 0, 3, 2],
   realizador: [0, 2, 3, 1, 0, 3, 2, 1, 0],
 } as const
@@ -35,16 +35,25 @@ const posicoes = {
 const posicoesDaSegunda: Readonly<Record<keyof typeof segundaProva, readonly number[]>> = {
   construtor: [2, 0, 3, 1, 0, 3, 1, 2, 1, 2, 3, 0, 2, 1, 3, 0, 1, 3, 2, 0],
   inventor: [1, 3, 2, 0, 3, 0, 1, 2, 0, 3, 2, 1, 3, 2, 1, 0, 3, 2, 0, 1],
+  arquiteto: [3, 1, 0, 2, 0, 3, 2, 1, 0, 1, 2, 3, 0, 3, 1, 2, 0, 2, 3, 1],
 }
 const temSegundaProva = (band: string): band is keyof typeof segundaProva => band in segundaProva
 
 /** Quantas questões cada encerramento tem. Vinte questões são quatro trechos de cinco. */
-const quantidades = { faisca: 6, explorador: 15, construtor: 20, inventor: 20 } as Readonly<
-  Record<string, number>
->
-const minutos = { faisca: 15, explorador: 45, construtor: 50, inventor: 50 } as Readonly<
-  Record<string, number>
->
+const quantidades = {
+  faisca: 6,
+  explorador: 15,
+  construtor: 20,
+  inventor: 20,
+  arquiteto: 20,
+} as Readonly<Record<string, number>>
+const minutos = {
+  faisca: 15,
+  explorador: 45,
+  construtor: 50,
+  inventor: 50,
+  arquiteto: 50,
+} as Readonly<Record<string, number>>
 
 /** As faixas com conteúdo revisto depois da primeira importação, que sobem de versão. */
 const revistas = new Set<string>(['explorador', 'construtor', 'arquiteto', 'visionario'])

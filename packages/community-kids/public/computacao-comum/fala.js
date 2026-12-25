@@ -11,6 +11,7 @@ const fala = (() => {
     'Falta escolher o que vai na posição 4.',
     'Falta escolher o que vai na posição 5.',
     'Falta escolher o que vai na posição 6.',
+    'Falta escolher o que vai na posição 7.',
   ]
   // O recado pode vir em partes ("Falta escolher:" + o nome da coisa), que a voz lê uma a uma.
   function escrito(partes) {

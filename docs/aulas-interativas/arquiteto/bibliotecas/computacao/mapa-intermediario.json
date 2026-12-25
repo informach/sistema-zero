@@ -133,6 +133,42 @@
         "Documenta autoria e limites de uso no próprio material.",
         "Confere a fonte e calcula como um boato cresce a cada repasse."
       ]
+    },
+    {
+      "numero": 11,
+      "atividade": "computacao-arquiteto-intermediario-feed",
+      "titulo": "Como o post chega ao feed",
+      "bncc": ["EF08CO07"],
+      "rodadas": ["Quem aparece primeiro?", "Mude a conta do feed", "A correção precisa chegar"],
+      "evidencias": [
+        "Calcula os pontos de três posts e prevê a ordem do feed: boato, foto e aviso.",
+        "Descobre que descontar pontos pela idade tira o boato do topo e prevê a foto em primeiro.",
+        "Calcula que a correção chega às mesmas 24 pessoas e escreve o que é verdade e onde conferir."
+      ]
+    },
+    {
+      "numero": 12,
+      "atividade": "computacao-arquiteto-intermediario-conta",
+      "titulo": "Conta tomada",
+      "bncc": ["EF08CO10"],
+      "rodadas": ["Descobriram a senha", "Quanto a senha aguenta?", "O que ficou no computador?"],
+      "evidencias": [
+        "Reconhece que o código no celular barra quem só tem a senha e não passa o código a ninguém.",
+        "Testa senhas de 4, 5 e 6 algarismos, percebe que o tempo fica 10 vezes maior e escolhe a senha sorteada.",
+        "Fecha a conta, apaga a foto e a senha salva e deixa o que é do computador."
+      ]
+    },
+    {
+      "numero": 13,
+      "atividade": "computacao-arquiteto-intermediario-portaria",
+      "titulo": "O programa da portaria",
+      "bncc": ["EF69CO02", "EF69CO03"],
+      "rodadas": ["Conte quem entrou", "Preveja outras filas", "Três números no painel"],
+      "evidencias": [
+        "Ordena cinco blocos com uma decisão dentro da repetição e obtém 2 com as fichas 17, 42 e 57.",
+        "Prevê 3 para a fila com três fichas válidas e 0 para a fila vazia.",
+        "Descobre que o bloco “Mostre” estava dentro da repetição e o leva para depois dela."
+      ]
     }
   ]
 }

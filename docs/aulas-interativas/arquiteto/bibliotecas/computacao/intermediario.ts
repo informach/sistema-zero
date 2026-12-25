@@ -11,6 +11,7 @@ import {
   ActivityManifestSchema,
   materializeActivityManifestContent,
 } from '../../../../../packages/core/src/activity-manifests'
+import { respostasDaRodada } from '../../../inventor/bibliotecas/computacao/rodadas'
 
 const key = 'computacao-arquiteto-intermediario'
 const sourceNamespace = 'informach.computacao'
@@ -66,6 +67,21 @@ const temas = [
     'pc-dados-organizados',
     'Criar um cartaz, documentar autoria e escolher fonte e público de acordo com as condições de uso.',
   ],
+  [
+    'feed',
+    'pc-dados-organizados',
+    'Calcular os pontos de cada post, mudar a conta que ordena o feed e comparar o alcance de duas formas de corrigir um boato.',
+  ],
+  [
+    'conta',
+    'pc-logica-decisoes',
+    'Explicar o que a verificação em duas etapas barra, calcular o tempo para descobrir uma senha e apagar os rastros deixados num computador compartilhado.',
+  ],
+  [
+    'portaria',
+    'pc-algoritmos-sequencia',
+    'Montar um programa com uma decisão dentro de uma repetição, prever a saída com outras filas e corrigir um bloco fora do lugar.',
+  ],
 ] as const
 function interaction(i: number, j: number, row: string[]) {
   const [title, prompt, hint, explanation] = row
@@ -95,6 +111,8 @@ function interaction(i: number, j: number, row: string[]) {
       solution: { mode: 'exact', order: indices.map((n) => steps[n]!.id), explanation },
     }
   }
+  const nova = respostasDaRodada(games[i]!, j)
+  if (nova) return choice(nova.certa, nova.opcoes)
   switch (i * 3 + j) {
     case 0:
       return choice('libera', {

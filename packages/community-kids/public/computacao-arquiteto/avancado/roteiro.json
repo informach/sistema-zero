@@ -371,6 +371,366 @@
         "Exemplo: a mochila de R$ 90 dura 3 anos: 30 por ano. A de R$ 60 dura 1 ano: 60 por ano. A de R$ 90 custa menos por ano.",
         "Exemplo: um celular bom pode ser doado depois de apagar as fotos. Um que esquenta sozinho não se liga nem se abre: vai para a assistência."
       ]
+    },
+    {
+      "title": "O caminho mais rápido",
+      "area": "Grafos com tempo",
+      "bncc": "EF09CO01",
+      "stops": ["Comparar", "Ordenar", "Desviar"],
+      "icons": ["clock", "list-ordered", "route-off"],
+      "adult": "No mapa, cada corredor tem um tempo. O estudante descobre que o caminho com menos corredores pode não ser o mais rápido, ordena as salas pela distância até A e refaz a conta quando um corredor fecha.",
+      "ask": "Pense no caminho até um lugar que você conhece. O mais curto é sempre o mais rápido? O que muda isso?",
+      "rounds": [
+        [
+          "O atalho que demora",
+          "Cada linha é um corredor, com os minutos para atravessar. Some os tempos dos três caminhos. Qual é o mais rápido de A até X?",
+          "Siga cada caminho e some os números das linhas. Menos corredores não quer dizer menos tempo.",
+          "Por G, P e H são 8 minutos. O caminho com menos corredores leva 9."
+        ],
+        [
+          "Da mais perto à mais longe",
+          "O programa procura a sala mais perto de A em minutos, depois a segunda mais perto, até achar X. Ponha as salas na ordem em que ele acha cada uma.",
+          "Conte sempre desde A. Para chegar a P, some o corredor até G com o corredor até P.",
+          "G a 2 minutos, P a 4, B a 5, H a 7 e X a 8. Um aplicativo de mapas usa uma ideia parecida para achar o caminho mais rápido."
+        ],
+        [
+          "Corredor fechado",
+          "O corredor entre P e H fechou. Qual é o caminho mais rápido de A até X agora? Quantos minutos a mais ele leva?",
+          "Sem o corredor entre P e H, sobram dois caminhos. Some os dois e compare o menor com os 8 minutos de antes.",
+          "Agora o caminho por B é o mais rápido: 9 minutos, 1 a mais do que antes."
+        ]
+      ],
+      "exemplos": [
+        "Exemplo: de casa à praça, a rua direta leva 12 minutos por causa do sinal. Por duas ruas menores, são 4 mais 5, 9 minutos.",
+        "Exemplo: de C saem um corredor de 3 minutos até D e outro de 6 até E. De D até F são 2. A ordem é D com 3, F com 5 e E com 6.",
+        "Exemplo: o caminho de 6 minutos fechou, e o melhor dos outros leva 8. A diferença é de 2 minutos."
+      ],
+      "telas": [
+        {
+          "desenho": "tempos",
+          "passos": 1,
+          "grupos": [
+            {
+              "nome": "Qual é o mais rápido?",
+              "forma": "vertical",
+              "opcoes": ["A, B, X", "A, G, H, X", "A, G, P, H, X"],
+              "certa": 2,
+              "enganos": [
+                "Esse tem menos corredores, mas leva 9 minutos: 5 mais 4.",
+                "Esse leva 10 minutos: 2 mais 7 mais 1.",
+                null
+              ]
+            },
+            {
+              "nome": "Quantos minutos ele leva?",
+              "opcoes": ["4", "8", "10"],
+              "certa": 1,
+              "enganos": [
+                "4 é a quantidade de corredores. A pergunta é o tempo.",
+                null,
+                "10 minutos é o tempo do caminho que vai de G direto a H."
+              ]
+            }
+          ]
+        },
+        {
+          "desenho": "tempos",
+          "acao": "Executar",
+          "passos": 5,
+          "ordem": {
+            "titulo": "Salas achadas",
+            "vaga": "Escolha uma sala",
+            "ladoALado": true,
+            "fichas": ["Sala B", "Sala G", "Sala H", "Sala P", "Sala X"],
+            "certa": [1, 3, 0, 2, 4],
+            "enganos": [
+              "Essa sala fica a 4 minutos ou mais de A. Há outra mais perto.",
+              "Essa sala fica a 5 minutos ou mais de A. Ainda há outra mais perto.",
+              "Essa sala fica a 7 minutos ou mais de A. Ainda há outra mais perto.",
+              "Para chegar a X, o caminho mais rápido passa antes por outra sala."
+            ]
+          }
+        },
+        {
+          "desenho": "tempos",
+          "passos": 1,
+          "grupos": [
+            {
+              "nome": "Qual é o mais rápido agora?",
+              "forma": "vertical",
+              "opcoes": ["A, G, H, X", "A, B, X", "A, G, P, H, X"],
+              "certa": 1,
+              "enganos": [
+                "Esse leva 10 minutos. O outro caminho aberto leva menos.",
+                null,
+                "Esse caminho passa pelo corredor que fechou."
+              ]
+            },
+            {
+              "nome": "Quantos minutos a mais?",
+              "opcoes": ["1", "2", "9"],
+              "certa": 0,
+              "enganos": [
+                null,
+                "Seriam 2 a mais pelo caminho de 10 minutos.",
+                "9 é o tempo do caminho todo. A pergunta é quanto aumentou."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Conversa com o guarda",
+      "area": "Árvore de decisão",
+      "bncc": "EF09CO01",
+      "stops": ["Montar", "Revisar", "Contar"],
+      "icons": ["messages-square", "unlink", "git-fork"],
+      "adult": "O estudante monta a conversa de um personagem de jogo como uma árvore: cada resposta leva a outra pergunta ou a um final. Depois testa todos os caminhos, acha uma ligação que faltou e calcula quantos finais cabem.",
+      "ask": "Pense num jogo em que você conversa com um personagem. Que pergunta ele faz primeiro, e para onde vai cada resposta?",
+      "rounds": [
+        [
+          "Monte a conversa",
+          "Num jogo, o guarda da mostra conversa com quem chega. Cada resposta leva a outra pergunta ou a um final. Escolha a fala que vem depois de cada resposta.",
+          "Leia a resposta e pense no que o guarda já sabe. O que falta descobrir?",
+          "A conversa virou uma árvore: três perguntas, e cada resposta abre um ramo. Todo ramo chega a um final."
+        ],
+        [
+          "Uma fala ficou solta",
+          "Mudaram a conversa, e o jogo travou. Teste os quatro caminhos. Em qual deles o guarda fica sem fala? E que fala ninguém alcança?",
+          "Cada teste acende um caminho. Procure o que para no meio e a fala que nunca acende.",
+          "Com “Não, não” ligado a “Até a próxima!”, todo caminho chega a um final e nenhuma fala sobra."
+        ],
+        [
+          "Quantos finais cabem?",
+          "Em outro jogo, cada pessoa responde a três perguntas de sim ou não, uma depois da outra. A próxima pergunta depende da resposta. Quantos finais cabem? E quantas perguntas é preciso escrever?",
+          "Cada resposta abre dois ramos. Conte os ramos depois da primeira, da segunda e da terceira pergunta.",
+          "Os ramos dobram: 2, 4 e 8 finais. As perguntas são 1, 2 e 4, que somam 7."
+        ]
+      ],
+      "exemplos": [
+        "Exemplo: o vendedor pergunta “Quer suco?”. Se sim, ele pergunta o sabor. Se não, ele se despede. A pergunta do sabor só aparece no ramo do sim.",
+        "Exemplo: num jogo, a porta azul levava à sala 2, e a porta verde não levava a lugar nenhum. A sala 3 existia, mas nenhuma porta chegava nela.",
+        "Exemplo: com duas perguntas de sim ou não, cabem 4 finais: sim e sim, sim e não, não e sim, não e não. São 3 perguntas escritas."
+      ],
+      "telas": [
+        {
+          "desenho": "conversa",
+          "passos": 1,
+          "grupos": [
+            {
+              "nome": "“Sim, tenho ingresso”",
+              "opcoes": ["Ele está no prazo?", "Quer comprar um?", "Boa mostra!"],
+              "certa": 0,
+              "enganos": [
+                null,
+                "Quem já tem ingresso não precisa comprar outro.",
+                "O guarda deixou entrar sem saber se o ingresso está no prazo."
+              ]
+            },
+            {
+              "nome": "“Não, não tenho”",
+              "opcoes": ["Ele está no prazo?", "Quer comprar um?", "Boa mostra!"],
+              "certa": 1,
+              "enganos": [
+                "Sem ingresso, não há prazo para conferir.",
+                null,
+                "O guarda deixou entrar uma pessoa sem ingresso."
+              ]
+            },
+            {
+              "nome": "“Não, o prazo acabou”",
+              "opcoes": ["Boa mostra!", "Troque ali no balcão", "Quer comprar um?"],
+              "certa": 1,
+              "enganos": [
+                "Com o prazo vencido, a entrada não vale.",
+                null,
+                "Essa pergunta já está no outro ramo, para quem não tem ingresso."
+              ]
+            }
+          ]
+        },
+        {
+          "desenho": "conversa",
+          "testes": {
+            "titulo": "Testar as respostas",
+            "itens": ["Sim, sim", "Sim, não", "Não, sim", "Não, não"],
+            "falta": "Falta testar os quatro caminhos."
+          },
+          "grupos": [
+            {
+              "nome": "Em qual o guarda fica sem fala?",
+              "opcoes": ["Sim, não", "Não, sim", "Não, não"],
+              "certa": 2,
+              "enganos": [
+                "Esse caminho chega a “Troque ali no balcão”.",
+                "Esse caminho chega a “Compre ali”.",
+                null
+              ]
+            },
+            {
+              "nome": "Que fala ninguém alcança?",
+              "opcoes": ["Boa mostra!", "Compre ali", "Até a próxima!"],
+              "certa": 2,
+              "enganos": [
+                "“Boa mostra!” acende no caminho “Sim, sim”.",
+                "“Compre ali” acende no caminho “Não, sim”.",
+                null
+              ]
+            }
+          ]
+        },
+        {
+          "desenho": "finais",
+          "passos": 3,
+          "grupos": [
+            {
+              "nome": "Quantos finais cabem?",
+              "opcoes": ["6", "8", "9"],
+              "certa": 1,
+              "enganos": [
+                "6 é 3 vezes 2. Mas cada ramo se abre em dois de novo, e os ramos dobram a cada pergunta.",
+                null,
+                "Para dar 9, cada pergunta teria três respostas. Aqui são só sim e não."
+              ]
+            },
+            {
+              "nome": "Quantas perguntas escrever?",
+              "opcoes": ["3", "7", "8"],
+              "certa": 1,
+              "enganos": [
+                "3 é quantas cada pessoa responde. As outras aparecem nos outros ramos.",
+                null,
+                "8 é a quantidade de finais. Falta contar as perguntas."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "O programa das vagas",
+      "area": "Algoritmos",
+      "bncc": "EF69CO02 · EF69CO03",
+      "stops": ["Montar", "Prever", "Ampliar"],
+      "icons": ["blocks", "scan-search", "list-plus"],
+      "adult": "O estudante monta um programa de sete blocos com repetição e decisão, deixando de fora um bloco que não serve. Depois prevê o resultado com outras filas de pedidos e acrescenta uma segunda contagem no lugar certo.",
+      "ask": "Que outra coisa esse programa poderia contar? Em que lugar entraria o bloco que soma?",
+      "rounds": [
+        [
+          "Sete blocos e um a mais",
+          "A oficina tem 10 vagas. Chegam três pedidos: 4, 7 e 3 lugares. Cada grupo só entra inteiro. Monte o programa que mostra quantas vagas sobram. Um dos blocos não serve.",
+          "Primeiro dê um número a VAGAS. Depois pense em um pedido só: ler, perguntar se cabe e resolver os dois casos.",
+          "Entraram os grupos de 4 e de 3. O de 7 não cabia nas 6 vagas que restavam. VAGAS terminou em 3."
+        ],
+        [
+          "Preveja com outros pedidos",
+          "VAGAS começa em 10 a cada teste. Siga o programa com cada fila de pedidos. Que número ele mostra no fim?",
+          "Escreva o valor de VAGAS depois de cada pedido. Quem não cabe não muda o número.",
+          "Com 5, 5 e 1, o programa mostra 0. Com 8, 3 e 1, o grupo de 3 não entra, e ele mostra 1."
+        ],
+        [
+          "Conte quem ficou de fora",
+          "A equipe também quer saber quantos pedidos não couberam. Faltam dois blocos no programa. Onde entra cada um?",
+          "Uma contagem começa uma vez só. E ela deve subir apenas no caso em que o grupo não cabe.",
+          "RECUSADOS começou em 0 e subiu só com o grupo de 7. O programa mostrou 3 vagas e 1 pedido recusado."
+        ]
+      ],
+      "exemplos": [
+        "Exemplo: um elevador leva até 6 pessoas. LUGARES começa em 6. Para cada grupo, leia quantos são. Se couber, tire de LUGARES. Senão, avise que está cheio.",
+        "Exemplo: com pedidos 9 e 2, VAGAS vai a 1. O grupo de 2 não cabe, e o programa mostra 1.",
+        "Exemplo: para contar os livros atrasados, ATRASADOS começa em 0 antes da repetição e soma 1 só dentro do “Se atrasou”."
+      ],
+      "telas": [
+        {
+          "desenho": "vagas",
+          "acao": "Executar",
+          "passos": 7,
+          "ordem": {
+            "titulo": "Programa das vagas",
+            "vaga": "Escolha um bloco",
+            "ladoALado": true,
+            "fichas": [
+              "Se cabe em VAGAS:",
+              "Some o pedido a VAGAS",
+              "Repita para cada pedido:",
+              "No fim da fila, mostre VAGAS",
+              "Tire o pedido de VAGAS",
+              "VAGAS começa em 10",
+              "Senão, avise que não cabe",
+              "Leia o tamanho do grupo"
+            ],
+            "certa": [5, 2, 7, 0, 4, 6, 3],
+            "enganos": [],
+            "intrusos": [
+              "O programa perguntou se cabe sem ter lido o tamanho do grupo.",
+              "Quem entra ocupa lugar. Somando, a oficina ficaria com vagas que não existem.",
+              "A repetição começou, e VAGAS ainda não tem um número.",
+              "O número apareceu antes de o programa resolver todos os pedidos.",
+              "O programa tirou lugares sem perguntar se o grupo cabe.",
+              "",
+              "O “Senão” veio antes de o programa dizer o que fazer quando cabe.",
+              "O programa leu um pedido só: a repetição ainda não começou."
+            ]
+          }
+        },
+        {
+          "desenho": "previsao",
+          "acao": "Executar",
+          "passos": 1,
+          "grupos": [
+            {
+              "nome": "Pedidos 5, 5 e 1",
+              "opcoes": ["−1", "0", "4"],
+              "certa": 1,
+              "enganos": [
+                "O pedido de 1 não cabe: as vagas já tinham acabado.",
+                null,
+                "O segundo grupo de 5 cabe nas 5 vagas que restavam."
+              ]
+            },
+            {
+              "nome": "Pedidos 8, 3 e 1",
+              "opcoes": ["−2", "1", "2"],
+              "certa": 1,
+              "enganos": [
+                "O grupo de 3 não cabe em 2 vagas. Ele não entra.",
+                null,
+                "Sobraram 2 depois do grupo de 8. Ainda faltava um pedido."
+              ]
+            }
+          ]
+        },
+        {
+          "desenho": "recusados",
+          "acao": "Executar",
+          "passos": 1,
+          "grupos": [
+            {
+              "nome": "“RECUSADOS começa em 0” entra…",
+              "forma": "vertical",
+              "opcoes": ["Antes da repetição", "No começo da repetição", "Depois da repetição"],
+              "certa": 0,
+              "enganos": [
+                null,
+                "A cada pedido, a contagem voltaria a 0.",
+                "A contagem só começaria quando os pedidos já tivessem acabado."
+              ]
+            },
+            {
+              "nome": "“Some 1 em RECUSADOS” entra…",
+              "forma": "vertical",
+              "opcoes": ["Logo depois de ler o grupo", "Dentro do “Se cabe”", "Dentro do “Senão”"],
+              "certa": 2,
+              "enganos": [
+                "Assim, a contagem chegaria a 3, com todos os pedidos.",
+                "Assim, a contagem chegaria a 2, com quem entrou.",
+                null
+              ]
+            }
+          ]
+        }
+      ]
     }
   ],
   "evidence": [
@@ -423,11 +783,26 @@
       "Rastreia produção, transporte e consumo de recursos.",
       "Relaciona gasto, duração, suporte e reuso.",
       "Distingue reuso seguro e destinação especializada."
+    ],
+    [
+      "Compara três caminhos de A até X e escolhe o de 8 minutos, que tem mais corredores.",
+      "Ordena as salas pelo tempo desde A: G, P, B, H e X.",
+      "Com o corredor P–H fechado, escolhe o caminho de 9 minutos e calcula 1 minuto a mais."
+    ],
+    [
+      "Liga três respostas à fala que faz sentido e monta uma árvore com três perguntas e quatro finais.",
+      "Testa os quatro caminhos, acha a resposta que não leva a nada e a fala que ninguém alcança.",
+      "Calcula 8 finais para três respostas de sim ou não e 7 perguntas na árvore inteira."
+    ],
+    [
+      "Monta sete blocos, deixa de fora o que não serve e obtém 3 vagas com os pedidos 4, 7 e 3.",
+      "Prevê 0 vagas para os pedidos 5, 5 e 1 e 1 vaga para os pedidos 8, 3 e 1.",
+      "Põe a nova contagem antes da repetição e a soma dentro do “Senão”."
     ]
   ],
   "msg": {
-    "intro": "Abra uma das dez atividades. Cada uma tem três rodadas.",
-    "finish": "Você concluiu as trinta rodadas da mostra.",
+    "intro": "Escolha uma atividade. Cada uma tem três rodadas.",
+    "finish": "Você concluiu todas as atividades da mostra.",
     "run": "Acompanhe a execução.",
     "veja": {
       "1": "Veja por onde cada equipe passa.",

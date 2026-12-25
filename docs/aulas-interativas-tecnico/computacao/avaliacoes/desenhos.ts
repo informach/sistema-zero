@@ -937,6 +937,259 @@ export const redeComTempos = desenho(
     ['C', 'D', '9'],
   ]),
 )
+/** O que entrou e o que saiu em cada teste de um programa. */
+const testes = (
+  title: string,
+  description: string,
+  linhas: readonly (readonly [string, string])[],
+) => desenho(title, description, tabela(90, 26, [170, 170], 48, [['entrou', 'saiu'], ...linhas]))
+/** Um recado cifrado, com o número de cada pacote em cima das letras, na ordem de chegada. */
+const recadoCifrado = (chave: number, pacotes: readonly (readonly [string, string])[]) =>
+  desenho(
+    'O recado que chegou',
+    'Chave ' +
+      chave +
+      '. Chegaram, nesta ordem: ' +
+      pacotes.map(([n, letras]) => 'pacote ' + n + ', com ' + [...letras].join(' ')).join('; ') +
+      '.',
+    noMeio(260, 34, 'Chave ' + chave, 26, 'violet'),
+    pacotes.flatMap(([n, letras], i) => [
+      caixa(40 + i * 154, 64, 132, 134, 'blue'),
+      noMeio(106 + i * 154, 94, 'pacote ' + n, 22, 'blue'),
+      noMeio(106 + i * 154, 150, letras, 46),
+    ]),
+    seta([50, 232], [460, 232], 'teal'),
+    texto(50, 268, 'primeiro', 20, 'teal'),
+    texto(395, 268, 'último', 20, 'teal'),
+  )
+export const doisComputadores = maquinasJuntas(
+  'Os dois computadores',
+  'Cada computador soma metade da planilha, ao mesmo tempo. Depois, juntar os resultados leva 1 minuto.',
+  ['PC 1', 'PC 2'],
+  [1, 'soma metade'],
+  ['juntar', '1 min'],
+)
+export const contaCalor = desenho(
+  'O programa',
+  'CONTA começa em 0. Repita para cada medida. Dentro da repetição: se passou de 30, some 1 em CONTA; mostre CONTA.',
+  programa(50, [
+    [0, 'CONTA começa em 0', 'violet'],
+    [0, 'Repita para cada medida:', 'blue'],
+    [1, 'Se passou de 30, some 1 em CONTA', 'amber'],
+    [1, 'Mostre CONTA', 'violet'],
+  ]),
+)
+export const testesDaIdade = testes(
+  'Os testes do programa',
+  'Entrou 12, saiu sim. Entrou 15, saiu sim. Entrou 16, saiu não. Entrou 40, saiu não.',
+  [
+    ['12', 'sim'],
+    ['15', 'sim'],
+    ['16', 'não'],
+    ['40', 'não'],
+  ],
+)
+export const lugaresDasSalas = desenho(
+  'As salas da mostra',
+  'Sala azul, 30 lugares. Sala verde, 20 lugares.',
+  tabela(90, 60, [170, 170], 56, [
+    ['sala', 'lugares'],
+    ['azul', '30'],
+    ['verde', '20'],
+  ]),
+)
+export const recadoComChaveDois = recadoCifrado(2, [
+  ['2', 'EQ'],
+  ['1', 'GU'],
+  ['3', 'NC'],
+])
+export const arquivosDaEquipe = desenho(
+  'Os arquivos da equipe',
+  'Arquivo A: Helena, dia 8, 14 MB, ou 9 MB compactado sem perda. Arquivo B: Júlio, dia 9, 8 MB, ou 6 MB compactado. Arquivo C: Helena, dia 3, 6 MB, ou 4 MB compactado.',
+  tabela(2, 50, [98, 98, 58, 114, 148], 52, [
+    ['arquivo', 'quem', 'dia', 'tamanho', 'compactado'],
+    ['A', 'Helena', '8', '14 MB', '9 MB'],
+    ['B', 'Júlio', '9', '8 MB', '6 MB'],
+    ['C', 'Helena', '3', '6 MB', '4 MB'],
+  ]),
+)
+export const modelosDeTablet = desenho(
+  'Os modelos de tablet',
+  'Modelo A: dura 2 anos e gasta 40 kg de material. Modelo B: dura 3 anos e gasta 55 kg. Modelo C: dura 6 anos e gasta 90 kg.',
+  tabela(50, 36, [130, 130, 160], 50, [
+    ['modelo', 'dura', 'material'],
+    ['A', '2 anos', '40 kg'],
+    ['B', '3 anos', '55 kg'],
+    ['C', '6 anos', '90 kg'],
+  ]),
+)
+export const alagamentos = desenho(
+  'Chuva e avisos de alagamento',
+  'Janeiro: 200 milímetros de chuva e 12 avisos. Fevereiro: 210 milímetros e 11 avisos. Março, com os bueiros limpos: 205 milímetros e 3 avisos.',
+  tabela(50, 40, [150, 140, 130], 52, [
+    ['mês', 'chuva', 'avisos'],
+    ['janeiro', '200 mm', '12'],
+    ['fevereiro', '210 mm', '11'],
+    ['março', '205 mm', '3'],
+  ]),
+)
+export const termoDoJogo = desenho(
+  'O termo de uso do jogo',
+  'Parte 1: guardamos seu apelido e seus pontos enquanto a conta existir. Parte 2: guardamos sua localização, mesmo com o jogo fechado, e passamos a outras empresas. Parte 3: usamos seu e-mail só para recuperar a conta.',
+  (
+    [
+      ['Guardamos seu apelido e seus pontos', 'enquanto a conta existir.'],
+      ['Guardamos sua localização com o jogo', 'fechado e passamos a outras empresas.'],
+      ['Usamos seu e-mail só para recuperar', 'a conta.'],
+    ] as const
+  ).flatMap(([um, dois], i) => [
+    caixa(14, 14 + i * 92, 492, 82, 'blue'),
+    bola(46, 55 + i * 92, 19, 'violet', false),
+    noMeio(46, 55 + i * 92, String(i + 1), 24, 'paper'),
+    texto(78, 48 + i * 92, um, 21),
+    texto(78, 78 + i * 92, dois, 21),
+  ]),
+)
+
+// A segunda prova do Arquiteto.
+export const escadaDeDobras = desenho(
+  'A função dobra',
+  'dobra de 0 vale 1. Para os outros números, dobra de n vale 2 vezes dobra de n menos 1.',
+  caixa(40, 50, 440, 80, 'violet'),
+  texto(64, 100, 'dobra(0) = 1', 28),
+  caixa(40, 160, 440, 80, 'blue'),
+  texto(64, 210, 'dobra(n) = 2 × dobra(n − 1)', 28),
+)
+export const reservasDaOficina = desenho(
+  'A lista de reservas',
+  'Primeira ficha: código K12, Debinha. Segunda: código K15, Dedé. Terceira: código K31, Debinha.',
+  tabela(90, 40, [150, 190], 54, [
+    ['código', 'nome'],
+    ['K12', 'Debinha'],
+    ['K15', 'Dedé'],
+    ['K31', 'Debinha'],
+  ]),
+)
+export const catraca = desenho(
+  'Os estados da catraca',
+  'Dois estados: travada e livre. Na travada, o cartão leva para livre, e empurrar não muda nada. Na livre, empurrar deixa passar uma pessoa e leva para travada, e o cartão não muda nada.',
+  caixa(30, 110, 140, 70, 'ink'),
+  noMeio(100, 145, 'travada', 26),
+  caixa(350, 110, 140, 70, 'green'),
+  noMeio(420, 145, 'livre', 26),
+  seta([176, 128], [344, 128], 'blue'),
+  noMeio(260, 108, 'cartão', 22, 'blue'),
+  seta([344, 164], [176, 164], 'red'),
+  noMeio(260, 192, 'empurrar:', 22, 'red'),
+  noMeio(260, 218, 'passa uma', 22, 'red'),
+  noMeio(100, 78, 'empurrar:', 20, 'red'),
+  noMeio(100, 212, 'nada muda', 20, 'red'),
+  noMeio(420, 78, 'cartão:', 20, 'blue'),
+  noMeio(420, 212, 'nada muda', 20, 'blue'),
+)
+export const tresConversores = maquinasJuntas(
+  'Os três computadores',
+  'Três computadores convertem 3 vídeos cada um, ao mesmo tempo. Cada vídeo leva 2 minutos. Depois, os três gravam no mesmo disco, um de cada vez, 1 minuto cada um.',
+  ['PC 1', 'PC 2', 'PC 3'],
+  [3, '2 min'],
+  ['gravar', '1 min cada'],
+)
+export const redeComDesvio = desenho(
+  'A rede e os tempos',
+  'O tempo de cada trecho, em milissegundos: de A até B, 3; de B até D, 6; de A até C, 4; de C até D, 4; de B até C, 2.',
+  ligacoes({ A: [70, 150], B: [260, 50], C: [260, 250], D: [450, 150] }, [
+    ['A', 'B', '3'],
+    ['B', 'D', '6'],
+    ['A', 'C', '4'],
+    ['C', 'D', '4'],
+    ['B', 'C', '2'],
+  ]),
+)
+export const licencaDaMusica = desenho(
+  'A licença da música',
+  'A licença diz três coisas: pode usar em trabalhos da escola; escreva o nome da autora; não pode vender.',
+  caixa(40, 40, 440, 220, 'violet'),
+  noMeio(260, 78, 'Licença da música', 26, 'violet'),
+  texto(66, 130, 'Pode usar em trabalhos da escola.', 24),
+  texto(66, 178, 'Escreva o nome da autora.', 24),
+  texto(66, 226, 'Não pode vender.', 24),
+)
+export const contaMalas = desenho(
+  'O programa',
+  'PESADAS começa em 0. Repita para cada mala. Dentro da repetição: se passa de 23, avise; some 1 em PESADAS. No fim, mostre PESADAS.',
+  programa(28, [
+    [0, 'PESADAS começa em 0', 'violet'],
+    [0, 'Repita para cada mala:', 'blue'],
+    [1, 'Se passa de 23, avise', 'amber'],
+    [1, 'Some 1 em PESADAS', 'teal'],
+    [0, 'Mostre PESADAS', 'violet'],
+  ]),
+)
+export const testesDaPalavra = testes(
+  'Os testes do outro programa',
+  'Entrou mar, saiu 3. Entrou praia, saiu 5. Entrou sol, saiu 3. Entrou ilha, saiu 4.',
+  [
+    ['mar', '3'],
+    ['praia', '5'],
+    ['sol', '3'],
+    ['ilha', '4'],
+  ],
+)
+export const precosComDesconto = desenho(
+  'As três telas',
+  'Livro: 40 reais, com 10% de desconto. Jogo: 50 reais, com 20%. Lanche: 20 reais, com 5%.',
+  tabela(50, 40, [130, 140, 150], 52, [
+    ['tela', 'preço', 'desconto'],
+    ['livro', 'R$ 40', '10%'],
+    ['jogo', 'R$ 50', '20%'],
+    ['lanche', 'R$ 20', '5%'],
+  ]),
+)
+export const trechosAteAEscola = desenho(
+  'Os trechos até a escola',
+  'Trecho 1: 120 centímetros de largura e nenhum degrau. Trecho 2: 150 centímetros e 3 degraus. Trecho 3: 80 centímetros e nenhum degrau.',
+  tabela(50, 40, [130, 140, 150], 52, [
+    ['trecho', 'largura', 'degraus'],
+    ['1', '120 cm', '0'],
+    ['2', '150 cm', '3'],
+    ['3', '80 cm', '0'],
+  ]),
+)
+export const recadoComChaveTres = recadoCifrado(3, [
+  ['3', 'PD'],
+  ['1', 'FL'],
+  ['2', 'QH'],
+])
+export const versoesDoCenario = desenho(
+  'As versões do cenário',
+  'Versão 1, de Helena: fez o céu. Versão 2, de Júlio: fez a casa. Versão 3, de Dedé: apagou o céu sem querer.',
+  tabela(20, 40, [110, 120, 250], 52, [
+    ['versão', 'quem', 'o que mudou'],
+    ['1', 'Helena', 'fez o céu'],
+    ['2', 'Júlio', 'fez a casa'],
+    ['3', 'Dedé', 'apagou o céu'],
+  ]),
+)
+export const horasDosCasos = desenho(
+  'Atropelamentos perto da escola',
+  'Às 7 horas, 6 casos. Às 12 horas, 5 casos. Às 18 horas, 1 caso.',
+  tabela(90, 40, [170, 170], 54, [
+    ['hora', 'casos'],
+    ['7h', '6'],
+    ['12h', '5'],
+    ['18h', '1'],
+  ]),
+)
+export const corridasDaSemana = desenho(
+  'Três corridas da mesma pessoa',
+  'Segunda, às 6 horas, saindo da Rua das Flores. Quarta, às 6 horas, da Rua das Flores. Sexta, às 6 horas, da Rua das Flores.',
+  tabela(20, 40, [120, 110, 250], 54, [
+    ['dia', 'hora', 'saiu de'],
+    ['segunda', '6h', 'Rua das Flores'],
+    ['quarta', '6h', 'Rua das Flores'],
+    ['sexta', '6h', 'Rua das Flores'],
+  ]),
+)
 
 // ── Visionário ──
 export const filaPorTurno = desenho(

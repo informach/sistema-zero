@@ -38,7 +38,10 @@ export function abrirTela(faixa: Faixa, nivel: Nivel, inicio: { stars?: number; 
   const icons =
     faixa === 'realizador' ? {} : JSON.parse(ler(local + 'icons.json').replace(/^\uFEFF/, ''))
   const fala = ler('computacao-comum/fala.js')
-  const rodadas = faixa === 'inventor' ? ler('computacao-comum/rodadas.js') : ''
+  const rodadas =
+    faixa === 'inventor' || (faixa === 'arquiteto' && nivel !== 'basico')
+      ? ler('computacao-comum/rodadas.js')
+      : ''
   const ilhas = faixa === 'faisca' ? ler(base + 'ilhas.js') : ''
   const jogos = ler((faixa === 'realizador' ? base : local) + 'jogos.js')
   const page = document.implementation.createHTMLDocument()

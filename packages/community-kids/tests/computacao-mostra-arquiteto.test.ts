@@ -40,7 +40,7 @@ const items = games.map((g) => ({
   learningArea: 'computacao',
   publishedAt: new Date().toISOString(),
 }))
-test('a Mostra em Movimento exige as dez atividades, a área, a faixa e as variantes do avançado', () => {
+test('a Mostra em Movimento exige as treze atividades, a área, a faixa e as variantes do avançado', () => {
   expect(mapaDeComputacao(items)).toBe('arquiteto-avancado')
   expect(ordemDosJogos([...items].reverse())).toEqual(items)
   expect(ordemDosJogos(items.slice(1))).toBeNull()
@@ -48,10 +48,10 @@ test('a Mostra em Movimento exige as dez atividades, a área, a faixa e as varia
   expect(ordemDosJogos(items.map((a) => ({ ...a, variants: [] })))).toBeNull()
   expect(ordemDosJogos(items.map((a) => ({ ...a, learningArea: 'matematica' })))).toBeNull()
 })
-test('as 30 rodadas e suas evidências correspondem ao roteiro e às 13 habilidades do nível', () => {
+test('as 39 rodadas e suas evidências correspondem ao roteiro e às 15 habilidades do nível', () => {
   const map = JSON.parse(readFileSync(resolve(dir, 'mapa-avancado.json'), 'utf8'))
   expect(map.biblioteca).toBe('computacao-arquiteto-avancado')
-  expect(map.paradas).toHaveLength(10)
+  expect(map.paradas).toHaveLength(13)
   expect(games.map((g) => g.title)).toEqual([...mostraEmMovimento])
   for (const [i, g] of games.entries()) {
     const game = roteiro.games[i]!
@@ -79,6 +79,8 @@ test('as 30 rodadas e suas evidências correspondem ao roteiro e às 13 habilida
     'EF09CO06',
     'EF09CO07',
     'EF09CO08',
+    'EF69CO02',
+    'EF69CO03',
     'EF69CO04',
     'EF69CO06',
     'EF69CO09',
@@ -89,11 +91,16 @@ const js = readFileSync(
   resolve(import.meta.dirname, '../public/computacao-arquiteto/avancado/jogos.js'),
   'utf8',
 )
+const rodadas = readFileSync(
+  resolve(import.meta.dirname, '../public/computacao-comum/rodadas.js'),
+  'utf8',
+)
 const encode = runInNewContext(
-  js.slice(js.indexOf('function pathOf('), js.indexOf('function graph(')) +
+  rodadas +
+    js.slice(js.indexOf('function pathOf('), js.indexOf('function graph(')) +
     js.slice(js.indexOf('function answer('), js.indexOf('let pending')) +
     ';answer',
-  { tasks: roteiro.tasks },
+  { tasks: roteiro.tasks, games: roteiro.games },
 ) as (i: number, j: number, state: object) => string | string[]
 function verify(i: number, j: number, state: object) {
   const g = games[i]!,
@@ -107,7 +114,7 @@ function verify(i: number, j: number, state: object) {
   ).result
 }
 
-test('as 295 respostas possíveis são avaliadas da mesma forma no mapa e no Core', () => {
+test('as 295 respostas possíveis das dez primeiras atividades são avaliadas da mesma forma no mapa e no Core', () => {
   const tasks = roteiro.tasks as Array<{
     goal: number[]
     cards?: string[]
@@ -145,7 +152,24 @@ test('as 295 respostas possíveis são avaliadas da mesma forma no mapa e no Cor
   expect(count).toBe(295)
   expect(validRoutes).toEqual([12, 2])
 })
-test('o painel associa as evidências das 13 habilidades ao avançado', () => {
+test('as nove rodadas novas separam a resposta certa do engano', () => {
+  const certas = [
+    [{ picks: [2, 1] }, { list: [1, 3, 0, 2, 4] }, { picks: [1, 0] }],
+    [{ picks: [0, 1, 1] }, { picks: [2, 2] }, { picks: [1, 1] }],
+    [{ list: [5, 2, 7, 0, 4, 6, 3] }, { picks: [1, 1] }, { picks: [0, 2] }],
+  ]
+  const erradas = [
+    [{ picks: [0, 1] }, { list: [1, 0, 3, 2, 4] }, { picks: [1, 1] }],
+    [{ picks: [1, 0, 1] }, { picks: [2, 0] }, { picks: [0, 1] }],
+    [{ list: [5, 2, 7, 4, 0, 6, 3] }, { picks: [0, 1] }, { picks: [1, 2] }],
+  ]
+  for (const [i, rounds] of certas.entries())
+    for (const [j, state] of rounds.entries()) {
+      expect(verify(i + 10, j, state)).toBe('passed')
+      expect(verify(i + 10, j, erradas[i]![j]!)).toBe('not_yet')
+    }
+})
+test('o painel associa as evidências das 15 habilidades ao avançado', () => {
   const panel = readFileSync(
     resolve(import.meta.dirname, '../public/computacao-explorador/bncc.html'),
     'utf8',

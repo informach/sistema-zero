@@ -2476,6 +2476,700 @@
           "learningArea": "computacao"
         }
       }
+    },
+    {
+      "sourceNamespace": "informach.computacao",
+      "key": "computacao-arquiteto-intermediario-feed",
+      "contentVersion": 1,
+      "content": {
+        "title": "Como o post chega ao feed",
+        "description": "Calcular os pontos de cada post, mudar a conta que ordena o feed e comparar o alcance de duas formas de corrigir um boato.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Calcular os pontos de cada post, mudar a conta que ordena o feed e comparar o alcance de duas formas de corrigir um boato.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Calcula os pontos de três posts e prevê a ordem do feed: boato, foto e aviso.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Descobre que descontar pontos pela idade tira o boato do topo e prevê a foto em primeiro.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Calcula que a correção chega às mesmas 24 pessoas e escreve o que é verdade e onde conferir.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF08CO07",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Nesta rede, cada curtida vale 1 ponto e cada comentário vale 2. O feed mostra primeiro o post com mais pontos. Ponha os três posts na ordem do feed.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "O estudante calcula os pontos que uma rede inventada dá a cada post, vê um boato antigo ficar no topo e muda a conta do feed. No fim, compara o alcance de duas formas de corrigir a informação. A rede, os posts e os números são inventados.",
+          "Pense no feed que você vê. O que faz um post aparecer primeiro? O que faria um boato perder força?"
+        ],
+        "professionalGuidance": [
+          "Calcular os pontos de cada post, mudar a conta que ordena o feed e comparar o alcance de duas formas de corrigir um boato.",
+          "O estudante calcula os pontos que uma rede inventada dá a cada post, vê um boato antigo ficar no topo e muda a conta do feed. No fim, compara o alcance de duas formas de corrigir a informação. A rede, os posts e os números são inventados.",
+          "Pense no feed que você vê. O que faz um post aparecer primeiro? O que faria um boato perder força?"
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Explorar o Estúdio em Rede",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Experimentar uma escolha, observar o efeito e revisar a solução.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 6,
+            "prerequisites": [],
+            "supports": ["Figuras e voz do Zappy."],
+            "alternatives": ["Usar o teclado e explicar a solução em voz alta."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Quem aparece primeiro?",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Quem aparece primeiro? Nesta rede, cada curtida vale 1 ponto e cada comentário vale 2. O feed mostra primeiro o post com mais pontos. Ponha os três posts na ordem do feed.",
+                    "hints": [
+                      "Faça a conta de cada post: as curtidas mais o dobro dos comentários."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "outra",
+                          "label": "Deixar um passo fora do lugar"
+                        },
+                        {
+                          "id": "certa",
+                          "label": "Pôr os passos na ordem que funciona no teste"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "certa",
+                      "feedbackByChoiceId": {
+                        "outra": "Faça a conta de cada post: as curtidas mais o dobro dos comentários."
+                      },
+                      "explanation": "Boato 50, foto 32 e aviso 14. O feed mostrou primeiro o que teve mais reações, mesmo não sendo verdade."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Mude a conta do feed",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Mude a conta do feed O boato tem 8 dias e continua no topo. Que ajuste na conta tira o boato do primeiro lugar? E que post fica em primeiro?",
+                    "hints": ["Refaça a conta dos três posts com um ajuste de cada vez."],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "outra",
+                          "label": "Outra combinação de respostas"
+                        },
+                        {
+                          "id": "certa",
+                          "label": "Cada dia de idade tira 5 pontos · Foto"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "certa",
+                      "feedbackByChoiceId": {
+                        "outra": "Refaça a conta dos três posts com um ajuste de cada vez."
+                      },
+                      "explanation": "A foto fica com 22 pontos, o aviso com 14 e o boato com 10. Mudar a conta muda o que as pessoas veem primeiro."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "A correção precisa chegar",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "A correção precisa chegar Três pessoas repassaram o boato, cada uma para 8 pessoas diferentes. No perfil de Dedé, só 5 delas veriam a correção. E se as três repassarem a correção? O que ela precisa dizer?",
+                    "hints": [
+                      "São três pessoas, e cada uma mandou para 8. Pense também no que faria alguém acreditar na correção."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "outra",
+                          "label": "Outra combinação de respostas"
+                        },
+                        {
+                          "id": "certa",
+                          "label": "24 · O que é verdade e onde conferir"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "certa",
+                      "feedbackByChoiceId": {
+                        "outra": "São três pessoas, e cada uma mandou para 8. Pense também no que faria alguém acreditar na correção."
+                      },
+                      "explanation": "Pelas mesmas três pessoas, a correção chega às 24. Com a verdade e a fonte, cada uma pode conferir."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 8,
+            "to": 9
+          },
+          "suggestedAges": {
+            "from": 13,
+            "to": 14
+          },
+          "primaryArea": "pc-dados-organizados",
+          "secondaryAreas": [],
+          "ageBand": "arquiteto",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "arquiteto",
+              "topic": "Computação",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "O estudante calcula os pontos que uma rede inventada dá a cada post, vê um boato antigo ficar no topo e muda a conta do feed. No fim, compara o alcance de duas formas de corrigir a informação. A rede, os posts e os números são inventados.",
+              "objective": "Calcular os pontos de cada post, mudar a conta que ordena o feed e comparar o alcance de duas formas de corrigir um boato.",
+              "prerequisites": [
+                "Interpretar tabelas, comparar quantidades e acompanhar uma sequência de ações."
+              ],
+              "supports": ["Figuras, instruções faladas e dicas para testar outra vez."],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "computacao"
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.computacao",
+      "key": "computacao-arquiteto-intermediario-conta",
+      "contentVersion": 1,
+      "content": {
+        "title": "Conta tomada",
+        "description": "Explicar o que a verificação em duas etapas barra, calcular o tempo para descobrir uma senha e apagar os rastros deixados num computador compartilhado.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Explicar o que a verificação em duas etapas barra, calcular o tempo para descobrir uma senha e apagar os rastros deixados num computador compartilhado.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Reconhece que o código no celular barra quem só tem a senha e não passa o código a ninguém.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Testa senhas de 4, 5 e 6 algarismos, percebe que o tempo fica 10 vezes maior e escolhe a senha sorteada.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Fecha a conta, apaga a foto e a senha salva e deixa o que é do computador.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF08CO10",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Alguém descobriu a senha de Debinha e tenta entrar por outro celular. A conta dela pede duas coisas: a senha e um código que chega no celular dela. O que ainda barra a entrada?",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "O estudante vê o que a verificação em duas etapas barra, calcula como cada algarismo a mais muda o tempo de descobrir uma senha e apaga os rastros deixados num computador compartilhado. As contas são inventadas. Não use senha de verdade.",
+          "Em que aparelhos a sua conta está aberta agora? O que cada um deles guarda?"
+        ],
+        "professionalGuidance": [
+          "Explicar o que a verificação em duas etapas barra, calcular o tempo para descobrir uma senha e apagar os rastros deixados num computador compartilhado.",
+          "O estudante vê o que a verificação em duas etapas barra, calcula como cada algarismo a mais muda o tempo de descobrir uma senha e apaga os rastros deixados num computador compartilhado. As contas são inventadas. Não use senha de verdade.",
+          "Em que aparelhos a sua conta está aberta agora? O que cada um deles guarda?"
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Explorar o Estúdio em Rede",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Experimentar uma escolha, observar o efeito e revisar a solução.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 6,
+            "prerequisites": [],
+            "supports": ["Figuras e voz do Zappy."],
+            "alternatives": ["Usar o teclado e explicar a solução em voz alta."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Descobriram a senha",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Descobriram a senha Alguém descobriu a senha de Debinha e tenta entrar por outro celular. A conta dela pede duas coisas: a senha e um código que chega no celular dela. O que ainda barra a entrada?",
+                    "hints": [
+                      "A senha essa pessoa já tem. O que mais a conta pede, e com quem isso está?"
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "outra",
+                          "label": "Outra combinação de respostas"
+                        },
+                        {
+                          "id": "certa",
+                          "label": "O código no celular dela · Não passar a ninguém"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "certa",
+                      "feedbackByChoiceId": {
+                        "outra": "A senha essa pessoa já tem. O que mais a conta pede, e com quem isso está?"
+                      },
+                      "explanation": "Sem o código, a senha certa não bastou. Agora Debinha troca a senha e encerra as entradas que não reconhece."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Quanto a senha aguenta?",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Quanto a senha aguenta? Um programa testa 1.000 senhas por segundo. Teste três tamanhos de senha. O que muda com um algarismo a mais? E que senha aguenta mais?",
+                    "hints": [
+                      "Compare o tempo de 4 com o de 5 algarismos. Depois compare o de 5 com o de 6."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "outra",
+                          "label": "Outra combinação de respostas"
+                        },
+                        {
+                          "id": "certa",
+                          "label": "10 vezes maior · 8 algarismos sorteados"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "certa",
+                      "feedbackByChoiceId": {
+                        "outra": "Compare o tempo de 4 com o de 5 algarismos. Depois compare o de 5 com o de 6."
+                      },
+                      "explanation": "Cada algarismo a mais deixa o tempo 10 vezes maior. Com 8 sorteados, passa de 27 horas."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "O que ficou no computador?",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "O que ficou no computador? Debinha usou um computador da biblioteca da cidade e já vai embora. Escolha o que fazer com cada rastro antes de sair.",
+                    "hints": [
+                      "Imagine a próxima pessoa sentando nesse computador. O que ela conseguiria abrir ou ver?"
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "outra",
+                          "label": "Trocar o lugar de uma ficha"
+                        },
+                        {
+                          "id": "certa",
+                          "label": "E-mail de Debinha aberto: Sair da conta. Foto do documento dela: Apagar. Senha salva no navegador: Apagar. Papel de parede da biblioteca: Pode ficar"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "certa",
+                      "feedbackByChoiceId": {
+                        "outra": "Imagine a próxima pessoa sentando nesse computador. O que ela conseguiria abrir ou ver?"
+                      },
+                      "explanation": "Conta encerrada, foto e senha apagadas. Fechar a janela não bastava: o computador continuaria guardando tudo."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 8,
+            "to": 9
+          },
+          "suggestedAges": {
+            "from": 13,
+            "to": 14
+          },
+          "primaryArea": "pc-logica-decisoes",
+          "secondaryAreas": [],
+          "ageBand": "arquiteto",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "arquiteto",
+              "topic": "Computação",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "O estudante vê o que a verificação em duas etapas barra, calcula como cada algarismo a mais muda o tempo de descobrir uma senha e apaga os rastros deixados num computador compartilhado. As contas são inventadas. Não use senha de verdade.",
+              "objective": "Explicar o que a verificação em duas etapas barra, calcular o tempo para descobrir uma senha e apagar os rastros deixados num computador compartilhado.",
+              "prerequisites": [
+                "Interpretar tabelas, comparar quantidades e acompanhar uma sequência de ações."
+              ],
+              "supports": ["Figuras, instruções faladas e dicas para testar outra vez."],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "computacao"
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.computacao",
+      "key": "computacao-arquiteto-intermediario-portaria",
+      "contentVersion": 1,
+      "content": {
+        "title": "O programa da portaria",
+        "description": "Montar um programa com uma decisão dentro de uma repetição, prever a saída com outras filas e corrigir um bloco fora do lugar.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Montar um programa com uma decisão dentro de uma repetição, prever a saída com outras filas e corrigir um bloco fora do lugar.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Ordena cinco blocos com uma decisão dentro da repetição e obtém 2 com as fichas 17, 42 e 57.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Prevê 3 para a fila com três fichas válidas e 0 para a fila vazia.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Descobre que o bloco “Mostre” estava dentro da repetição e o leva para depois dela.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF69CO02",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF69CO03",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "O programa passa pelas fichas 17, 42 e 57 e mostra quantas pessoas entraram. Só entra quem tem ficha no prazo. Ponha os cinco blocos na ordem.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "O estudante monta um programa de cinco blocos com uma decisão dentro de uma repetição, prevê o resultado com outras filas, inclusive a vazia, e acha um bloco que foi parar dentro da repetição.",
+          "Escolha uma fila do seu dia. Que pergunta o programa faria sobre cada pessoa, e o que ele contaria?"
+        ],
+        "professionalGuidance": [
+          "Montar um programa com uma decisão dentro de uma repetição, prever a saída com outras filas e corrigir um bloco fora do lugar.",
+          "O estudante monta um programa de cinco blocos com uma decisão dentro de uma repetição, prevê o resultado com outras filas, inclusive a vazia, e acha um bloco que foi parar dentro da repetição.",
+          "Escolha uma fila do seu dia. Que pergunta o programa faria sobre cada pessoa, e o que ele contaria?"
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Explorar o Estúdio em Rede",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Experimentar uma escolha, observar o efeito e revisar a solução.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 6,
+            "prerequisites": [],
+            "supports": ["Figuras e voz do Zappy."],
+            "alternatives": ["Usar o teclado e explicar a solução em voz alta."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Conte quem entrou",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Conte quem entrou O programa passa pelas fichas 17, 42 e 57 e mostra quantas pessoas entraram. Só entra quem tem ficha no prazo. Ponha os cinco blocos na ordem.",
+                    "hints": [
+                      "Uma contagem precisa começar em algum número. A decisão acontece para cada ficha, e o resultado só aparece quando a fila acaba."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "outra",
+                          "label": "Deixar um passo fora do lugar"
+                        },
+                        {
+                          "id": "certa",
+                          "label": "Pôr os passos na ordem que funciona no teste"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "certa",
+                      "feedbackByChoiceId": {
+                        "outra": "Uma contagem precisa começar em algum número. A decisão acontece para cada ficha, e o resultado só aparece quando a fila acaba."
+                      },
+                      "explanation": "Entraram as fichas 17 e 57, e ENTRARAM terminou em 2. A 42 foi recusada, e a repetição continuou."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Preveja outras filas",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Preveja outras filas O programa está pronto. Siga os blocos e preveja o que ele mostra com a fila de cinco fichas e com a fila vazia.",
+                    "hints": [
+                      "Vá ficha por ficha e só some quando ela estiver no prazo. Com a fila vazia, veja quantas vezes a repetição acontece."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "outra",
+                          "label": "Outra combinação de respostas"
+                        },
+                        {
+                          "id": "certa",
+                          "label": "3 · Mostra 0"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "certa",
+                      "feedbackByChoiceId": {
+                        "outra": "Vá ficha por ficha e só some quando ela estiver no prazo. Com a fila vazia, veja quantas vezes a repetição acontece."
+                      },
+                      "explanation": "Com três fichas no prazo, o programa mostra 3. Com a fila vazia, a repetição não acontece nenhuma vez, e ele mostra 0."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Três números no painel",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Três números no painel Alguém mexeu no programa. Com as fichas 17, 42 e 57, o painel mostrou 1, 1 e 2. Devia mostrar só o 2. Que bloco está no lugar errado, e para onde ele vai?",
+                    "hints": [
+                      "O painel mostrou um número para cada ficha. Que bloco aconteceu três vezes?"
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "outra",
+                          "label": "Outra combinação de respostas"
+                        },
+                        {
+                          "id": "certa",
+                          "label": "Mostre ENTRARAM · Depois da repetição"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "certa",
+                      "feedbackByChoiceId": {
+                        "outra": "O painel mostrou um número para cada ficha. Que bloco aconteceu três vezes?"
+                      },
+                      "explanation": "Depois da repetição, “Mostre” acontece uma vez só. O painel mostra 2."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 8,
+            "to": 9
+          },
+          "suggestedAges": {
+            "from": 13,
+            "to": 14
+          },
+          "primaryArea": "pc-algoritmos-sequencia",
+          "secondaryAreas": [],
+          "ageBand": "arquiteto",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "arquiteto",
+              "topic": "Computação",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "O estudante monta um programa de cinco blocos com uma decisão dentro de uma repetição, prevê o resultado com outras filas, inclusive a vazia, e acha um bloco que foi parar dentro da repetição.",
+              "objective": "Montar um programa com uma decisão dentro de uma repetição, prever a saída com outras filas e corrigir um bloco fora do lugar.",
+              "prerequisites": [
+                "Interpretar tabelas, comparar quantidades e acompanhar uma sequência de ações."
+              ],
+              "supports": ["Figuras, instruções faladas e dicas para testar outra vez."],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "computacao"
+        }
+      }
     }
   ]
 }

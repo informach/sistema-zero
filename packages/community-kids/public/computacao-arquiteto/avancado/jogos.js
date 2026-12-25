@@ -135,6 +135,31 @@ const arts = [
   g(25, 13, 0.94, chart) + g(131, 56, 1.45, pin, 9),
   g(19, 9, 1, talk(gold), -5) + g(77, 32, 1, talk('#ff729e'), 5),
   g(28, 15, 1, laptop, 4) + g(113, 48, 0.55, pack),
+  g(22, 15, 1, network) +
+    g(143, 26, 1, dot(0, 0, 24, dark) + dot(0, 0, 19, white) + line('M0 -11V1L9 7', dark, 5)),
+  g(14, 4, 0.8, talk(gold), -5) +
+    g(
+      104,
+      42,
+      1,
+      line('M22 14L4 46M22 14L44 46', dark, 6) +
+        dot(22, 12, 14, dark) +
+        dot(22, 12, 10, teal) +
+        dot(4, 46, 12, dark) +
+        dot(4, 46, 8, icy) +
+        dot(44, 46, 12, dark) +
+        dot(44, 46, 8, orange),
+    ),
+  g(
+    34,
+    3,
+    1,
+    tile(0, 0, 116, 25, purple) +
+      tile(18, 28, 98, 25, teal) +
+      tile(36, 56, 80, 25, gold) +
+      tile(0, 84, 116, 25, icy) +
+      rep(4, (i) => rect([14, 30, 48, 14][i], 9 + i * 28, 42, 6, 3, white)),
+  ),
 ]
 // O tablet e o que entra nele: a peça, a caixa e o minério, sem ordem (a ordem é a pergunta).
 const ore =
@@ -200,6 +225,11 @@ function restore() {
       (data.stars[i] < 3 && draft.r !== data.stars[i])
     )
       continue
+    if (novas.tem(i)) {
+      const guardado = novas.retomar(i, draft)
+      if (guardado) data.drafts[i] = guardado
+      continue
+    }
     const v = draft.s,
       j = draft.r,
       task = tasks[i * 3 + j]
@@ -261,6 +291,7 @@ let id = -1,
   keyboard = false,
   studio = null,
   voice = 0
+const teto = games.length * 3
 const total = () => data.stars.reduce((a, b) => a + b, 0),
   row = () => games[id].rounds[r]
 const after = (i) =>
@@ -369,7 +400,7 @@ function narration(completa = true) {
   if (id < 0)
     return [
       title,
-      total() === 30 ? msg.finish : msg.intro,
+      total() === teto ? msg.finish : msg.intro,
       games[pendingGame() < 0 ? 0 : pendingGame()].title,
     ]
   if (s.won) return fala.ler(row()[1], say)
@@ -416,7 +447,7 @@ function map() {
         (data.drafts[a] || data.stars[a] % 3
           ? 'Rodada ' + (nextRound + 1) + ' de 3'
           : all
-            ? '30 de 30'
+            ? teto + ' de ' + teto
             : total()
               ? games[a].stops[0]
               : 'Mostra em Movimento') +
@@ -430,7 +461,9 @@ function map() {
     '<div class="tools"><b class="total">' +
     star(true) +
     total() +
-    ' / 30</b>' +
+    ' / ' +
+    teto +
+    '</b>' +
     diaryBtn() +
     tool('adult', 'Sobre esta biblioteca', 'users', 'adult', busy) +
     listen() +
@@ -474,7 +507,7 @@ function map() {
             '</div>' +
             stars(n) +
             icon(done ? 'badge-check' : 'chevron-right', 'nextIcon'),
-          'lane lane' + i + (a === i && !all ? ' active' : ''),
+          'lane lane' + i + (i > 9 ? ' lane' + (i % 10) : '') + (a === i && !all ? ' active' : ''),
         )
       })
       .join('') +
@@ -502,7 +535,7 @@ function start(state, silent = false) {
   resetUndo = null
   bad = tone = ''
   say = row()[1]
-  s = { ...fresh(), ...state }
+  s = { ...(novas.tem(id) ? novas.estado() : fresh()), ...state }
   restoreFeedback()
   persist()
   render()
@@ -518,7 +551,7 @@ function render() {
   const prev = document.activeElement?.dataset.go,
     win = s.won,
     g = games[id]
-  const canInspect = !busy && !pending && s.tested && frames().length > 0
+  const canInspect = !novas.tem(id) && !busy && !pending && s.tested && frames().length > 0
 
   root.className = 'play mission h' + id + ' r' + r + (win ? ' won' : '')
   root.innerHTML =
@@ -615,7 +648,7 @@ function tell(t, kind = 'tip', mark = '') {
 const exemplo = () => games[id].exemplos[r]
 const engano = (t) => fala.engano(id + '.' + r, t, row()[2], exemplo())
 function log(ok, t) {
-  const steps = frames().map((f) => f.caption)
+  const steps = novas.tem(id) ? [] : frames().map((f) => f.caption)
   data.log.push({
     id,
     r,
@@ -635,6 +668,7 @@ function fail(t, k = '') {
 }
 // Registra os blocos na ordem escolhida. Planos diferentes podem produzir o mesmo resultado.
 function answer(i, j, state) {
+  if (novas.tem(i)) return novas.responder(i, j, state)
   const { cards, fields, goal } = tasks[i * 3 + j]
   if (cards) return state.list.map((n) => 'bloco-' + n)
   const picks = state.picks.slice(0, goal.length)
@@ -871,7 +905,11 @@ function show(mode) {
       label +
       '</small><h2>' +
       title +
-      '</h2><p>13 e 14 anos · 10 atividades · 30 rodadas</p>' +
+      '</h2><p>13 e 14 anos · ' +
+      games.length +
+      ' atividades · ' +
+      teto +
+      ' rodadas</p>' +
       (initial.narracao
         ? '<label><input type="checkbox" ' +
           (data.auto ? 'checked' : '') +
@@ -919,8 +957,12 @@ function show(mode) {
     html = labBody(studio)
   }
   if (mode === 'prize') {
-    const n = review && total() < 30 ? pendingGame() : after(id)
-    name = review ? 'Sua conquista' : total() === 30 ? 'Mostra concluída!' : 'Atividade concluída!'
+    const n = review && total() < teto ? pendingGame() : after(id)
+    name = review
+      ? 'Sua conquista'
+      : total() === teto
+        ? 'Mostra concluída!'
+        : 'Atividade concluída!'
     html =
       zap('celebrating') +
       '<h2>' +
@@ -931,7 +973,9 @@ function show(mode) {
       games[id].title +
       ' · ' +
       total() +
-      ' de 30 estrelas</p><div class="ask"><b>' +
+      ' de ' +
+      teto +
+      ' estrelas</p><div class="ask"><b>' +
       (id === 7 ? 'Minha proposta de intervenção' : 'Desafio para explicar') +
       '</b>' +
       (id === 7
@@ -973,7 +1017,9 @@ function show(mode) {
       title +
       ' · ' +
       total() +
-      ' de 30 estrelas</small><h2>' +
+      ' de ' +
+      teto +
+      ' estrelas</small><h2>' +
       name +
       '</h2><p>Compare seus testes e anote o que mudou. Evite dados pessoais.</p><label>Atividade<select>' +
       games
@@ -1088,7 +1134,7 @@ function pageOf(i) {
   }
 }
 function saveJournal() {
-  const lines = [label, title, total() + ' de 30 estrelas']
+  const lines = [label, title, total() + ' de ' + teto + ' estrelas']
   games.forEach((v, i) => {
     lines.push('', v.title)
     if (data.notes[i]) lines.push('Anotações', data.notes[i])
@@ -1196,7 +1242,7 @@ const table = (headers, rows, hi = -1) =>
 const mode = () => id * 3 + r
 const { tasks } = roteiro
 const task = () => tasks[mode()]
-const fullProgram = () => s.list.length === 3
+const fullProgram = () => (novas.tem(id) ? novas.cheia() : s.list.length === 3)
 const slotField = (v, j) =>
   choice(
     'field:' + j,
@@ -1588,7 +1634,7 @@ function context() {
             hallTable(r === 1 ? halls.slice(0, 2) : halls) +
             note('Cada pedido é de uma pessoa. A fila é lida uma vez.')
         : blocks(6) +
-            desk('user-round', 'Pedido da Debinha · sala Sol', '2 vagas no total · 1 ocupada')
+            desk('user-round', 'Pedido de Debinha · sala Sol', '2 vagas no total · 1 ocupada')
     case 3:
       return r === 2
         ? sub('Reserva já feita no Norte', 'Sem rede no Sul') +
@@ -1978,18 +2024,20 @@ function panelFrames(m, a, b) {
   return []
 }
 
-const action = () => (id < 6 ? 'Executar' : 'Conferir'),
-  actionIcon = () => (id < 6 ? 'play' : 'check')
-const completion = () => [
-  task().cards ? s.list.length : s.picks.filter((x) => x >= 0).length,
-  task().goal.length,
-]
+const action = () => (novas.tem(id) ? novas.acao() : id < 6 ? 'Executar' : 'Conferir'),
+  actionIcon = () => (novas.tem(id) ? novas.icone() : id < 6 ? 'play' : 'check')
+const completion = () =>
+  novas.tem(id)
+    ? novas.contar()
+    : [task().cards ? s.list.length : s.picks.filter((x) => x >= 0).length, task().goal.length]
 const ready = () => {
+  if (novas.tem(id)) return novas.pronta()
   const [a, b] = completion()
   return a === b
 }
 // O que falta para o botão principal agir, com o nome que está na tela.
 function falta() {
+  if (novas.tem(id)) return novas.falta()
   const t = task()
   if (t.cards) return fala.lugar(s.list.length)
   if (t.fields) return ['Falta definir:', t.fields[s.picks.findIndex((v) => v < 0)]]
@@ -1998,6 +2046,7 @@ function falta() {
 const testValue = (v, i) =>
   Array.isArray(task().goal[i]) ? task().goal[i].includes(v) : v === task().goal[i]
 function move(k, a, b) {
+  if (novas.tem(id)) return novas.mover(k, a, b)
   if (k === 'pick') s.picks[a] = b
   if (k === 'field') s.sel = a
   if (k === 'set') {
@@ -2015,6 +2064,7 @@ function move(k, a, b) {
   s.tested = false
 }
 function describe() {
+  if (novas.tem(id)) return novas.descrever()
   const t = task()
   if (t.cards) return s.list.map((v) => t.cards[v]).join(' → ')
   return t.goal
@@ -2183,7 +2233,282 @@ function frames() {
     ]
   return panelFrames(m, a, b)
 }
+// Os desenhos das rodadas descritas no roteiro (`telas`, em `computacao-comum/rodadas.js`).
+const listas = ['stack', 'library']
+const { meio, cartao } = traco
+const quadro = (alt, corpo, altura = 220) => traco.imagem(alt, corpo, altura, white, 'race')
+const lilas = '#f7f5ff',
+  verde = '#dcfbef',
+  laranja = '#ffe3d2'
+const folha = (x, y, w, h, c = lilas) => cartao(x, y, w, h, c, '#ad93ee')
+/** Um programa desenhado: cada linha é [texto, recuo, cor]. O recuo mostra o que fica dentro do quê. */
+const escrito = (linhas, alto, y = 4) =>
+  linhas
+    .map(([t, recuo, c = recuo ? white : '#ede5ff'], i) => {
+      const x = 6 + recuo * 32
+      return (
+        folha(x, y + i * alto, 468 - recuo * 32, alto - 4, c) +
+        text(x + 14, y + i * alto + alto / 2 + 4, t, 18, dark)
+      )
+    })
+    .join('')
+/** Quantos blocos do começo já estão no lugar certo, até onde o teste andou. */
+const certos = (s) => {
+  const { certa } = games[id].telas[r].ordem
+  const erro = certa.findIndex((v, i) => s.list[i] !== v)
+  return s.won ? certa.length : Math.min(s.step, erro < 0 ? certa.length : erro)
+}
+const salas = {
+  A: [34, 146],
+  G: [138, 96],
+  P: [244, 48],
+  H: [350, 96],
+  X: [444, 146],
+  B: [240, 214],
+}
+const minutos = { AG: 2, GH: 7, GP: 2, PH: 3, HX: 1, AB: 5, BX: 4 }
+const tempoAte = { A: 0, G: 2, P: 4, B: 5, H: 7, X: 8 }
+const blocosDasVagas = [
+  ['VAGAS começa em 10', 0],
+  ['Repita para cada pedido:', 0],
+  ['Leia o tamanho do grupo', 1],
+  ['Se cabe em VAGAS:', 1],
+  ['Tire o pedido de VAGAS', 2],
+  ['Senão, avise que não cabe', 1],
+  ['Mostre VAGAS', 0],
+]
+/** VAGAS depois de cada pedido. Quem não cabe inteiro não muda o número. */
+const sobras = (pedidos) => {
+  let vagas = 10
+  return pedidos.map((n) => (vagas -= n <= vagas ? n : 0))
+}
+/** O programa com os dois blocos novos no lugar escolhido. */
+function comRecusados([comeco, soma]) {
+  const linhas = blocosDasVagas.map(([t, recuo], i) => [
+    [i === 6 ? 'Mostre VAGAS e RECUSADOS' : t, recuo],
+  ])
+  if (soma >= 0) linhas[[2, 4, 5][soma]].push(['Some 1 em RECUSADOS', [1, 2, 2][soma], gold])
+  if (comeco >= 0)
+    linhas[[0, 1, 6][comeco]].push(['RECUSADOS começa em 0', [0, 1, 0][comeco], gold])
+  return linhas.flat()
+}
+const galho = (x, y, u, v, t, c = '#ad93ee', w = 5) =>
+  line('M' + x + ' ' + y + 'L' + u + ' ' + v, c, w) +
+  dot((x + u) / 2, (y + v) / 2, 15, white) +
+  meio((x + u) / 2, (y + v) / 2 + 5, t, 16, '#4c3871')
+const dizer = (cx, y, w, linhas, c = lilas) =>
+  folha(cx - w / 2, y, w, linhas.length > 1 ? 58 : 44, c) +
+  linhas.map((t, i) => meio(cx, y + (linhas.length > 1 ? 25 : 28) + i * 20, t, 17, dark)).join('')
+const partida = (t) => {
+  const p = t.split(' '),
+    m = Math.ceil(p.length / 2)
+  return p.length < 2 ? [t] : [p.slice(0, m).join(' '), p.slice(m).join(' ')]
+}
+const desenhos = {
+  tempos(s) {
+    const { grupos } = games[id].telas[r],
+      fechado = r === 2 ? 'PH' : '',
+      testou = s.won || s.step > 0
+    const caminho = grupos && testou ? (grupos[0].opcoes[s.picks[0]] ?? '').split(', ') : []
+    const achadas = grupos
+      ? []
+      : ['A', ...s.list.slice(0, certos(s)).map((n) => games[id].telas[r].ordem.fichas[n].at(-1))]
+    const usa = (k) =>
+      caminho.some((v, i) => i && (caminho[i - 1] + v === k || v + caminho[i - 1] === k))
+    return quadro(
+      'Corredores, em minutos: ' +
+        Object.entries(minutos)
+          .map(([k, n]) => k[0] + ' até ' + k[1] + ', ' + (k === fechado ? 'fechado' : n))
+          .join('. ') +
+        (achadas.length > 1 ? '. Salas achadas: ' + achadas.slice(1).join(', ') : ''),
+      Object.entries(minutos)
+        .map(([k, n]) => {
+          const [x, y] = salas[k[0]],
+            [u, v] = salas[k[1]],
+            mx = (x + u) / 2,
+            my = (y + v) / 2,
+            preso = k === fechado
+          return (
+            line(
+              'M' + x + ' ' + y + 'L' + u + ' ' + v,
+              preso ? '#ef536c' : usa(k) ? purple : '#bcbada',
+              usa(k) ? 10 : 6,
+            ) +
+            dot(mx, my, 17, preso ? '#c52a48' : usa(k) ? purple : '#ad93ee') +
+            dot(mx, my, 14, preso ? '#c52a48' : white) +
+            meio(mx, my + 7, preso ? '×' : n, 20, preso ? white : dark)
+          )
+        })
+        .join('') +
+        Object.entries(salas)
+          .map(([k, [x, y]]) => {
+            const achada = achadas.includes(k) || caminho.includes(k)
+            return (
+              dot(x, y, 23, dark) +
+              dot(x, y, 19, achada ? gold : 'AX'.includes(k) ? '#dad1ff' : white) +
+              meio(x, y + 8, k, 22, dark) +
+              (!grupos && achada && k !== 'A'
+                ? meio(x, y + ('PB'.includes(k) ? -31 : 43), tempoAte[k] + ' min', 17, '#5232a7')
+                : '')
+            )
+          })
+          .join(''),
+      242,
+    )
+  },
+  conversa(s) {
+    const { grupos } = games[id].telas[r],
+      escolhida = (n) => grupos[n].opcoes[s.picks[n]] ?? '?'
+    const [um, dois] = r ? ['Ele está no prazo?', 'Quer comprar um?'] : [escolhida(0), escolhida(1)]
+    const finais = [
+      'Boa mostra!',
+      r ? 'Troque ali no balcão' : escolhida(2),
+      'Compre ali',
+      'Até a próxima!',
+    ]
+    const falta = r === 1 && !s.won
+    // O caminho testado: 0 e 1 passam pela primeira pergunta, 2 e 3 pela segunda.
+    const teste = r === 1 && !s.won ? s.sel : -1,
+      aceso = purple
+    return quadro(
+      'Tem ingresso? Sim: ' +
+        um +
+        ' Não: ' +
+        dois +
+        ' Finais: ' +
+        finais.join(', ') +
+        (falta ? '. A última fala não tem ligação.' : '') +
+        (teste === 3 ? ' O guarda ficou sem fala.' : ''),
+      galho(240, 46, 124, 84, 'sim', ...(teste >= 0 && teste < 2 ? [aceso, 9] : [])) +
+        galho(240, 46, 358, 84, 'não', ...(teste > 1 ? [aceso, 9] : [])) +
+        finais
+          .map((_, i) => {
+            const x = 62 + i * 119,
+              liga = teste === i ? [aceso, 9] : []
+            // Sem a ligação, o ramo para no meio do caminho.
+            return i === 3 && falta
+              ? line('M358 126L386 147', liga[0] ?? '#ad93ee', liga[1] ?? 5) +
+                  meio(412, 154, 'não', 16, '#4c3871')
+              : galho(i < 2 ? 124 : 358, 126, x, 172, i % 2 ? 'não' : 'sim', ...liga)
+          })
+          .join('') +
+        dizer(240, 4, 190, ['Tem ingresso?'], teste >= 0 ? gold : '#ede5ff') +
+        dizer(124, 84, 216, [um], teste >= 0 && teste < 2 ? gold : '#ede5ff') +
+        dizer(358, 84, 216, [dois], teste > 1 ? gold : '#ede5ff') +
+        finais
+          .map((t, i) =>
+            dizer(62 + i * 119, 172, 112, partida(t), teste === i && i < 3 ? gold : lilas),
+          )
+          .join(''),
+      236,
+    )
+  },
+  finais(s) {
+    const niveis = s.won ? 3 : s.step || s.tested ? 2 : 1
+    const ponto = (n, i) => [40 + ((i + 0.5) * 400) / 2 ** n, 26 + n * 56]
+    let galhos = '',
+      bolas = ''
+    for (let n = 0; n <= niveis; n++)
+      for (let i = 0; i < 2 ** n; i++) {
+        const [x, y] = ponto(n, i),
+          fim = n === 3
+        if (n) {
+          const [u, v] = ponto(n - 1, i >> 1)
+          galhos += line('M' + u + ' ' + v + 'L' + x + ' ' + y, i % 2 ? '#ad93ee' : purple, 5)
+        }
+        bolas += fim
+          ? rect(x - 17, y - 15, 34, 30, 8, dark) + rect(x - 14, y - 12, 28, 24, 6, gold)
+          : dot(x, y, 19, dark) + dot(x, y, 15, white) + meio(x, y + 7, '?', 20, dark)
+      }
+    return (
+      quadro(
+        [
+          '',
+          'Depois da primeira pergunta há 2 ramos.',
+          'Depois da segunda pergunta há 4 ramos.',
+          'Depois da terceira pergunta há 8 finais.',
+        ][niveis],
+        galhos + bolas,
+        216,
+      ) + note('Roxo escuro: sim · Roxo claro: não')
+    )
+  },
+  vagas(s) {
+    const ok = certos(s),
+      pedidos = [4, 7, 3],
+      depois = sobras(pedidos),
+      vistos = Math.max(0, ok - 4)
+    const agora = !ok ? null : vistos ? depois[vistos - 1] : 10
+    return quadro(
+      'Pedidos de 4, 7 e 3 lugares. VAGAS: ' + (agora ?? 'sem número'),
+      pedidos
+        .map((n, i) => {
+          const c = i >= vistos ? lilas : i === 1 ? laranja : verde
+          return (
+            folha(6 + i * 92, 6, 86, 76, c) +
+            meio(49 + i * 92, 40, n, 28, dark) +
+            meio(
+              49 + i * 92,
+              66,
+              i >= vistos ? 'lugares' : i === 1 ? 'não cabe' : 'entrou',
+              16,
+              dark,
+            )
+          )
+        })
+        .join('') +
+        folha(290, 6, 184, 76, '#ede5ff') +
+        meio(382, 34, 'VAGAS', 19, dark) +
+        meio(382, 66, agora ?? 'sem número', agora == null ? 19 : 28, '#5232a7'),
+      88,
+    )
+  },
+  previsao(s) {
+    return quadro(
+      'Programa: ' + blocosDasVagas.map(([t]) => t).join('. '),
+      escrito(blocosDasVagas, 32) +
+        (s.won
+          ? [
+              [5, 5, 1],
+              [8, 3, 1],
+            ]
+              .map((fila, i) =>
+                text(
+                  12 + i * 236,
+                  254,
+                  'VAGAS: ' + [10, ...sobras(fila)].join(', '),
+                  18,
+                  '#5232a7',
+                ),
+              )
+              .join('')
+          : text(12, 254, 'VAGAS começa em 10 a cada teste.', 18, '#5232a7')),
+      266,
+    )
+  },
+  recusados(s) {
+    const linhas = comRecusados(s.picks),
+      testou = s.won || s.step > 0
+    // Com os blocos no lugar escolhido, o que a contagem mostra depois de 4, 7 e 3.
+    const conta = s.picks[0] !== 0 ? null : [3, 2, 1][s.picks[1]]
+    return quadro(
+      'Programa: ' + linhas.map(([t]) => t).join('. ') + (testou ? '. Resultado: ' + conta : ''),
+      escrito(linhas, 28) +
+        text(
+          12,
+          276,
+          testou && conta != null
+            ? 'Com 4, 7 e 3: VAGAS 3 · RECUSADOS ' + conta
+            : 'Pedidos: 4, 7 e 3',
+          18,
+          '#5232a7',
+        ),
+      286,
+    )
+  },
+}
 function scene() {
+  if (novas.tem(id)) return novas.cena()
   const f = s.step && frames()[s.step - 1]
   const extra =
     id === 7 && r < 2
@@ -2198,6 +2523,7 @@ function scene() {
   )
 }
 function check() {
+  if (novas.tem(id)) return novas.conferir()
   let t = task(),
     p = t.cards ? s.list : s.picks,
     i = t.goal.findIndex((_, j) => !testValue(p[j], j))
@@ -2262,7 +2588,9 @@ function downloadWork() {
 const extraAction = () =>
   id === 7 && r === 2
     ? tool('download', 'Proposta', 'download')
-    : tool('lab', 'Simular', 'flask-conical')
+    : labNames[id]
+      ? tool('lab', 'Simular', 'flask-conical')
+      : ''
 const labNames = [
   'Laboratório de rotas',
   'Pastas e arquivos',

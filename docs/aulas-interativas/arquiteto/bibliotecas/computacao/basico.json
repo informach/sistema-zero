@@ -60,7 +60,7 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "Já há duas reservas. Programe a entrada da Debinha 42 e depois do Dedé 57, sem furar a fila nem perder a outra Debinha.",
+        "startingInstructions": "Já há duas reservas. Programe a entrada de Debinha 42 e depois de Dedé 57, sem furar a fila nem perder a outra Debinha.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -101,7 +101,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Quem chegou primeiro? Já há duas reservas. Programe a entrada da Debinha 42 e depois do Dedé 57, sem furar a fila nem perder a outra Debinha.",
+                    "prompt": "Quem chegou primeiro? Já há duas reservas. Programe a entrada de Debinha 42 e depois de Dedé 57, sem furar a fila nem perder a outra Debinha.",
                     "hints": [
                       "Confira as duas pontas da fila. O código distingue pessoas com o mesmo nome."
                     ],

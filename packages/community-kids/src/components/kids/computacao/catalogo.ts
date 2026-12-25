@@ -167,6 +167,9 @@ export const mostraEmMovimento = [
   'O problema do bairro',
   'Tecnologia e trabalho',
   'Destino da estrutura',
+  'O caminho mais rápido',
+  'Conversa com o guarda',
+  'O programa das vagas',
 ] as const
 export const estudio = [
   'A porta do estúdio',
@@ -179,6 +182,9 @@ export const estudio = [
   'Uma sala mais segura',
   'Uma manchete em três meios',
   'A imagem da campanha',
+  'Como o post chega ao feed',
+  'Conta tomada',
+  'O programa da portaria',
 ] as const
 const niveis = {
   'realizador-basico': [

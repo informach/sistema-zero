@@ -1,11 +1,15 @@
 import {
+  alagamentos,
+  arquivosDaEquipe,
   caixasDoRobo,
   chegadasNoEvento,
   chuvaDeQuatroSemanas,
+  contaCalor,
   contaPontos,
   type Desenho,
   desenhoComEndereco,
   doisCombinados,
+  doisComputadores,
   doisPisos,
   duasCopias,
   duasMaquinas,
@@ -16,15 +20,18 @@ import {
   filaPorTurno,
   graficoCortado,
   jeitosDeGuardar,
+  lugaresDasSalas,
   mapaDaFeira,
   mapaDeLigacoes,
   mesaDaTurma,
+  modelosDeTablet,
   mostraAteCinco,
   pacotesDaFoto,
   plantaDaEscola,
   pontesDoBairro,
   portaoComTempo,
   quinzeCodigos,
+  recadoComChaveDois,
   redeComTempos,
   redeDaCasa,
   roboEPorta,
@@ -33,6 +40,8 @@ import {
   tabletAberto,
   tarefasDoTeatro,
   telaDeNoveQuadrados,
+  termoDoJogo,
+  testesDaIdade,
   voltasComSino,
   vozNoComputador,
 } from './desenhos'
@@ -1281,7 +1290,7 @@ export const questoes = {
     {
       codigo: 'EF08CO03',
       outras: ['EF08CO02'],
-      tema: 'Busca pela metade',
+      tema: 'Procurar numa lista',
       enunciado:
         'Os 15 códigos de ingresso estão em ordem. Para achar um código, o programa abre o do meio, descarta a metade onde ele não pode estar e repete. Quantos códigos ele abre, no máximo?',
       certa: '4',
@@ -1296,8 +1305,7 @@ export const questoes = {
     },
     {
       codigo: 'EF09CO03',
-      outras: ['EF69CO02'],
-      tema: 'Estados de um portão',
+      tema: 'Estados e eventos',
       enunciado:
         'O portão começa fechado. O botão abre o portão e começa a contar 10 segundos. Se o botão for apertado com o portão aberto, a contagem recomeça. Alguém aperta no segundo 0 e no segundo 6. Quando o portão fecha?',
       certa: 'No segundo 16',
@@ -1336,6 +1344,7 @@ export const questoes = {
       ],
       comoPensar:
         'Cada metade leva 4 minutos, e as duas rodam juntas. Depois vem 1 minuto para juntar: 4 + 1 = 5.',
+      desenho: doisComputadores,
     },
     {
       codigo: 'EF09CO01',
@@ -1408,8 +1417,7 @@ export const questoes = {
     },
     {
       codigo: 'EF09CO09',
-      outras: ['EF08CO08'],
-      tema: 'Autorização de imagem',
+      tema: 'Autorização de uso',
       enunciado:
         'Debinha aparece em um vídeo da escola. A autorização dela vale só para mostrar o vídeo dentro da escola. Agora a escola quer publicar na internet. O que fazer antes?',
       certa: 'Cortar a parte dela ou pedir nova autorização',
@@ -1429,8 +1437,7 @@ export const questoes = {
     },
     {
       codigo: 'EF09CO10',
-      outras: ['EF08CO07'],
-      tema: 'Anúncio que parece notícia',
+      tema: 'Para que o texto foi feito',
       enunciado:
         'Uma página parece reportagem e elogia um produto. O que ajuda a descobrir se é um anúncio?',
       certa: 'Ver quem pagou e procurar outra fonte',
@@ -1444,6 +1451,269 @@ export const questoes = {
       ],
       comoPensar:
         'Quem pagou mostra para que o texto existe. Outra fonte, que não vende o produto, mostra se o elogio é verdade.',
+    },
+    {
+      codigo: 'EF08CO07',
+      outras: ['EF69CO11'],
+      tema: 'Corrigir um boato',
+      enunciado:
+        'Um colega repassou no grupo que a festa da escola foi cancelada. No site da escola, a festa está confirmada. Qual mensagem de Debinha corrige o boato com respeito?',
+      certa: '“A festa está confirmada. Está no site da escola: veja aqui.”',
+      erradas: [
+        [
+          '“Que mentira! Quem repassa uma coisa dessas nem pensa antes.”',
+          'A frase ataca o colega e não diz qual é a informação certa.',
+        ],
+        [
+          '“Gente, acho que essa festa ainda vai acontecer, sim. Calma!”',
+          'É gentil, mas “acho” não ajuda ninguém a conferir. Falta dizer onde está a informação.',
+        ],
+        [
+          '“Repassem para todos: a festa está confirmada, podem confiar!”',
+          'Pede repasse sem mostrar de onde veio. Foi assim que o boato correu.',
+        ],
+      ],
+      comoPensar:
+        'Uma boa correção diz o que é verdade, mostra onde conferir e não ataca quem errou.',
+    },
+    {
+      codigo: 'EF69CO03',
+      outras: ['EF69CO02'],
+      tema: 'Da descrição ao programa',
+      enunciado:
+        'A descrição pede: “No fim do dia, mostre uma vez quantas medidas passaram de 30 graus.” Com as medidas 28, 31 e 33, o programa do desenho mostrou 0, 1 e 2. O que mudar?',
+      certa: 'Tirar “Mostre CONTA” da repetição e pôr depois dela',
+      erradas: [
+        [
+          'Pôr “CONTA começa em 0” dentro da repetição',
+          'A conta voltaria a 0 em cada medida. O programa mostraria 0, 1 e 1.',
+        ],
+        [
+          'Trocar “Se passou de 30” por “Se passou de 32”',
+          'A conta pularia o 31, que também passou de 30. E ainda apareceriam três números.',
+        ],
+        [
+          'Tirar “Mostre CONTA” da repetição e pôr antes dela',
+          'Antes da repetição, nenhuma medida foi lida. O programa mostraria só o 0.',
+        ],
+      ],
+      comoPensar:
+        'O programa conta certo, mas mostra a conta em cada volta. A descrição pede um número só, no fim: 2.',
+      desenho: contaCalor,
+    },
+    {
+      codigo: 'EF69CO05',
+      outras: ['EF69CO01'],
+      tema: 'O que entra, o que sai e o tipo',
+      enunciado:
+        'A tabela mostra o que entrou e o que saiu em quatro testes de um programa. Qual descrição combina com todos eles?',
+      certa: 'Entra um número e sai “sim” só quando ele é até 15',
+      erradas: [
+        [
+          'Entra um número e sai “sim” só quando ele é par',
+          'Com 16, que é par, saiu “não”. E com 15, que é ímpar, saiu “sim”.',
+        ],
+        [
+          'Entra “sim” ou “não” e sai a idade de uma pessoa',
+          'Está trocado. O número está na coluna do que entrou.',
+        ],
+        [
+          'Entra um número e sai outro número, sempre menor',
+          'A saída não é um número. Ela é um valor lógico: “sim” ou “não”.',
+        ],
+      ],
+      comoPensar:
+        'Primeiro, veja o tipo de cada coluna: entra número e sai valor lógico. Depois, ache a regra que vale nas quatro linhas.',
+      desenho: testesDaIdade,
+    },
+    {
+      codigo: 'EF69CO04',
+      outras: ['EF69CO06'],
+      tema: 'Dividir e reaproveitar',
+      enunciado:
+        'Para cada sala, o programa da mostra lê os inscritos, calcula as vagas e avisa quem ficou de fora. A tabela mostra os lugares de duas salas. Como fazer um programa que sirva para qualquer sala?',
+      certa: 'Três partes, e a que calcula recebe o número de lugares',
+      erradas: [
+        [
+          'Três partes, e a que calcula usa sempre 30 lugares',
+          'Na sala verde cabem 20. O programa aceitaria 10 pessoas a mais.',
+        ],
+        [
+          'Um programa para cada sala, com os lugares escritos nele',
+          'Cada sala nova pediria outra cópia, e um conserto teria de ser feito em todas.',
+        ],
+        [
+          'Três partes, e cada uma delas lê os inscritos de novo',
+          'Ler de novo não resolve o que muda de uma sala para outra: os lugares.',
+        ],
+      ],
+      comoPensar:
+        'Cada parte cuida de uma coisa. O que muda de sala para sala, o número de lugares, entra como valor da função.',
+      desenho: lugaresDasSalas,
+    },
+    {
+      codigo: 'EF08CO04',
+      outras: ['EF09CO02'],
+      tema: 'Dados para resolver um problema',
+      enunciado:
+        'Uma equipe quer descobrir em que hora o ar fica pior perto da escola. Dois sensores, em lugares diferentes, medem de hora em hora. O que guardar em cada medida?',
+      certa: 'O lugar, a hora e o valor medido',
+      erradas: [
+        [
+          'Só o valor medido, na ordem em que chegar',
+          'Sem a hora, não dá para dizer quando o ar piorou.',
+        ],
+        [
+          'Só a média do dia de cada um dos sensores',
+          'A média junta o dia todo e esconde a pior hora.',
+        ],
+        [
+          'O lugar, o valor e o nome de quem mediu',
+          'Falta a hora, que é o que a equipe quer descobrir. O nome não ajuda.',
+        ],
+      ],
+      comoPensar:
+        'Comece pela pergunta: em que hora? Cada medida precisa do valor, da hora e do lugar de onde veio.',
+    },
+    {
+      codigo: 'EF69CO07',
+      outras: ['EF09CO05'],
+      tema: 'Recado em pacotes e cifrado',
+      enunciado:
+        'Um recado foi cifrado com a chave 2: cada letra andou duas casas para a frente no alfabeto. Depois, ele viajou em três pacotes numerados, que chegaram na ordem do desenho. Qual era a palavra?',
+      certa: 'ESCOLA',
+      erradas: [
+        [
+          'COESLA',
+          'As letras estão certas, mas você seguiu a ordem de chegada. Quem manda é o número do pacote.',
+        ],
+        [
+          'IWGSPE',
+          'Aqui as letras andaram mais duas casas para a frente. Para abrir o recado, é preciso voltar.',
+        ],
+        ['FTDPMB', 'Aqui cada letra voltou só uma casa. A chave é 2.'],
+      ],
+      comoPensar:
+        'Monte pelos números: GU, EQ, NC. Depois, volte duas casas em cada letra: G vira E, U vira S.',
+      desenho: recadoComChaveDois,
+    },
+    {
+      codigo: 'EF69CO08',
+      tema: 'Guardar e recuperar arquivos',
+      enunciado:
+        'O e-mail aceita arquivos de até 10 MB. A equipe precisa enviar a última versão feita por Helena, e ela tem de abrir igual do outro lado. O que fazer?',
+      certa: 'Compactar o A sem perda e enviar',
+      erradas: [
+        ['Enviar o B, que é o mais novo e já cabe', 'O B é do dia 9, mas quem fez foi Júlio.'],
+        [
+          'Enviar o C, que é de Helena e já cabe',
+          'O C é de Helena, mas é do dia 3. O A, do dia 8, é mais novo.',
+        ],
+        [
+          'Baixar a qualidade do A até ele caber',
+          'Assim ele cabe, mas parte do arquivo se perde e não volta igual.',
+        ],
+      ],
+      comoPensar:
+        'Quem fez e o dia mostram a versão certa: o A. Compactado sem perda, ele fica com 9 MB, cabe no e-mail e volta igual.',
+      desenho: arquivosDaEquipe,
+    },
+    {
+      codigo: 'EF09CO07',
+      outras: ['EF09CO08'],
+      tema: 'Tecnologia para todos',
+      enunciado:
+        'Agora só dá para marcar consulta no posto pelo aplicativo. Duas pessoas que atendiam ficaram sem função, e parte do bairro não tem internet. Qual proposta cuida dos dois problemas?',
+      certa: 'Treinar as duas para marcar consultas de quem não tem internet',
+      erradas: [
+        [
+          'Trocar o aplicativo por outro mais bonito e muito mais rápido',
+          'Quem não tem internet continua de fora, e as duas pessoas, sem função.',
+        ],
+        [
+          'Pôr internet grátis na praça e seguir só com o aplicativo',
+          'O sinal ajuda parte do bairro. Mas as duas pessoas continuam sem função.',
+        ],
+        [
+          'Pagar um curso para as duas e seguir só com o aplicativo',
+          'O curso ajuda as duas. Mas quem não tem internet continua sem marcar consulta.',
+        ],
+      ],
+      comoPensar:
+        'Separe os dois problemas: quem ficou sem acesso e quem ficou sem função. A boa proposta responde aos dois.',
+    },
+    {
+      codigo: 'EF69CO12',
+      tema: 'Vida útil dos aparelhos',
+      enunciado:
+        'A escola quer usar tablets por 6 anos. A tabela mostra quanto dura cada modelo e quanto material se gasta para fabricar um. Uma bateria nova, de 10 kg de material, faz o B durar mais 3 anos. O que gasta menos material nos 6 anos?',
+      certa: 'O B, com uma bateria nova depois de 3 anos',
+      erradas: [
+        [
+          'O A, que gasta menos material em cada aparelho',
+          'Em 6 anos seriam três aparelhos: 3 vezes 40 dá 120 kg.',
+        ],
+        [
+          'O C, que dura os 6 anos sem nenhum conserto',
+          'São 90 kg. O B com bateria nova gasta menos: 55 mais 10 dá 65 kg.',
+        ],
+        [
+          'O B, com outro aparelho igual depois de 3 anos',
+          'Dois aparelhos B gastam 110 kg. A bateria nova gasta só 10 kg.',
+        ],
+      ],
+      comoPensar:
+        'Compare os 6 anos inteiros, e não um aparelho: A, 120 kg; C, 90 kg; B com bateria nova, 65 kg.',
+      desenho: modelosDeTablet,
+    },
+    {
+      codigo: 'EF09CO06',
+      tema: 'Um problema da cidade em dados',
+      enunciado:
+        'Um ponto de ônibus alaga quando chove. O site da cidade mostra a chuva e os avisos de alagamento de cada mês. Em março, a equipe limpou os bueiros. Que proposta os dados apoiam?',
+      certa: 'Limpar os bueiros todo mês e continuar medindo',
+      erradas: [
+        [
+          'Esperar a época do ano em que chove bem menos',
+          'Em março choveu quase igual, e os avisos caíram. Não foi a chuva que mudou.',
+        ],
+        [
+          'Parar de anotar os avisos, porque o problema acabou',
+          'Ainda houve 3 avisos. Sem anotar, ninguém saberia se o problema voltou.',
+        ],
+        [
+          'Mudar o ponto de lugar sem mexer nos bueiros',
+          'A água continuaria na rua. Os avisos caíram quando os bueiros foram limpos.',
+        ],
+      ],
+      comoPensar:
+        'A chuva quase não mudou nos três meses. O que mudou em março foi a limpeza, e os avisos caíram de 11 para 3.',
+      desenho: alagamentos,
+    },
+    {
+      codigo: 'EF08CO09',
+      outras: ['EF08CO08'],
+      tema: 'O que o aplicativo pede',
+      enunciado:
+        'O desenho mostra três partes do termo de uso de um jogo. Qual mudança protege mais quem joga e deixa o jogo funcionar igual?',
+      certa: 'Na parte 2, não guardar a localização',
+      erradas: [
+        [
+          'Na parte 1, não guardar mais os pontos',
+          'Os pontos não mostram quem você é nem onde está. E o jogo perderia o seu avanço.',
+        ],
+        [
+          'Na parte 2, só avisar que ela é guardada',
+          'O aviso já está escrito. A localização continuaria indo para outras empresas.',
+        ],
+        [
+          'Na parte 3, não pedir mais o e-mail',
+          'O e-mail tem um uso explicado. Sem ele, não daria para recuperar a conta.',
+        ],
+      ],
+      comoPensar:
+        'Para cada dado, faça duas perguntas: o jogo precisa dele? O que ele revela? A localização revela sua rotina, e o jogo funciona sem ela.',
+      desenho: termoDoJogo,
     },
   ],
   visionario: [

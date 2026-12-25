@@ -138,6 +138,30 @@ const arts = [
   g(19, 9, 1, talk('#ffc44d'), -5) + g(77, 32, 1, talk('#ff729e'), 5),
   g(22, 17, 1.04, camera, -4),
   g(22, 21, 1.07, rect(-5, -5, 130, 94, 8, dark) + mountains, -6) + spark(138, 75, 1.8, gold),
+  g(
+    52,
+    2,
+    1,
+    tile(0, 0, 78, 108, icy) +
+      rep(3, (i) => tile(9, 10 + i * 31, 60, 27, [gold, white, white][i])) +
+      rep(3, (i) => rect(18, 21 + i * 31, 40 - i * 11, 6, 3, dark)),
+  ),
+  g(22, 12, 0.98, lock, -7) +
+    g(
+      112,
+      14,
+      1,
+      tile(0, 0, 52, 88, '#8adeff') + tile(8, 24, 36, 24, white) + dot(26, 73, 6, dark),
+    ),
+  g(
+    34,
+    8,
+    1,
+    tile(0, 0, 116, 29, purple) +
+      tile(20, 33, 96, 29, teal) +
+      tile(20, 66, 96, 29, gold) +
+      rep(3, (i) => rect(i ? 34 : 14, 11 + i * 33, 46, 7, 3, white)),
+  ),
 ]
 const badge = (i) =>
   svg(
@@ -222,6 +246,11 @@ function restore() {
       (data.stars[i] < 3 && draft.r !== data.stars[i])
     )
       continue
+    if (novas.tem(i)) {
+      const guardado = novas.retomar(i, draft)
+      if (guardado) data.drafts[i] = guardado
+      continue
+    }
     const v = draft.s,
       j = draft.r,
       task = tasks[i * 3 + j]
@@ -289,6 +318,7 @@ let id = -1,
   keyboard = false,
   studio = null,
   voice = 0
+const teto = games.length * 3
 const total = () => data.stars.reduce((a, b) => a + b, 0),
   row = () => games[id].rounds[r]
 const after = (i) =>
@@ -409,7 +439,7 @@ function narration(completa = true) {
   if (id < 0)
     return [
       title,
-      total() === 30 ? msg.finish : msg.intro,
+      total() === teto ? msg.finish : msg.intro,
       games[pendingGame() < 0 ? 0 : pendingGame()].title,
     ]
   if (s.won) return fala.ler(row()[1], say)
@@ -456,7 +486,7 @@ function map() {
         (data.drafts[a] || data.stars[a] % 3
           ? 'Rodada ' + (nextRound + 1) + ' de 3'
           : all
-            ? '30 de 30'
+            ? teto + ' de ' + teto
             : total()
               ? games[a].stops[0]
               : 'Estúdio em Rede') +
@@ -470,7 +500,9 @@ function map() {
     '<div class="tools"><b class="total">' +
     star(true) +
     total() +
-    ' / 30</b>' +
+    ' / ' +
+    teto +
+    '</b>' +
     diaryBtn() +
     tool('adult', 'Sobre esta biblioteca', 'users', 'adult', busy) +
     listen() +
@@ -514,7 +546,7 @@ function map() {
             '</div>' +
             stars(n) +
             icon(done ? 'badge-check' : 'chevron-right', 'nextIcon'),
-          'lane lane' + i + (a === i && !all ? ' active' : ''),
+          'lane lane' + i + (i > 9 ? ' lane' + (i % 10) : '') + (a === i && !all ? ' active' : ''),
         )
       })
       .join('') +
@@ -542,7 +574,7 @@ function start(state, silent = false) {
   resetUndo = null
   bad = tone = ''
   say = row()[1]
-  s = { ...fresh(), ...state }
+  s = { ...(novas.tem(id) ? novas.estado() : fresh()), ...state }
   restoreFeedback()
   persist()
   render()
@@ -558,7 +590,7 @@ function render() {
   const prev = document.activeElement?.dataset.go,
     win = s.won,
     g = games[id]
-  const canInspect = !busy && !pending && s.tested && frames().length > 0
+  const canInspect = !novas.tem(id) && !busy && !pending && s.tested && frames().length > 0
 
   root.className = 'play mission h' + id + ' r' + r + (win ? ' won' : '')
   root.innerHTML =
@@ -667,6 +699,7 @@ function fail(t, k = '') {
 }
 // A API recebe a ordem dos blocos ou a alternativa correspondente à combinação montada.
 function answer(i, j, state, art = 1) {
+  if (novas.tem(i)) return novas.responder(i, j, state)
   const {
     list,
     picks: [a, b, c],
@@ -978,7 +1011,11 @@ function show(mode) {
       label +
       '</small><h2>' +
       title +
-      '</h2><p>13 e 14 anos · 10 atividades · 30 rodadas</p>' +
+      '</h2><p>13 e 14 anos · ' +
+      games.length +
+      ' atividades · ' +
+      teto +
+      ' rodadas</p>' +
       (initial.narracao
         ? '<label><input type="checkbox" ' +
           (data.auto ? 'checked' : '') +
@@ -1026,8 +1063,12 @@ function show(mode) {
     html = labBody(studio)
   }
   if (mode === 'prize') {
-    const n = review && total() < 30 ? pendingGame() : after(id)
-    name = review ? 'Sua conquista' : total() === 30 ? 'Estúdio concluído!' : 'Atividade concluída!'
+    const n = review && total() < teto ? pendingGame() : after(id)
+    name = review
+      ? 'Sua conquista'
+      : total() === teto
+        ? 'Estúdio concluído!'
+        : 'Atividade concluída!'
     html =
       zap('celebrating') +
       '<h2>' +
@@ -1038,7 +1079,9 @@ function show(mode) {
       games[id].title +
       ' · ' +
       total() +
-      ' de 30 estrelas</p><div class="ask"><b>Desafio para explicar</b><p>' +
+      ' de ' +
+      teto +
+      ' estrelas</p><div class="ask"><b>Desafio para explicar</b><p>' +
       games[id].ask +
       '</p>' +
       listen() +
@@ -1071,7 +1114,9 @@ function show(mode) {
       title +
       ' · ' +
       total() +
-      ' de 30 estrelas</small><h2>' +
+      ' de ' +
+      teto +
+      ' estrelas</small><h2>' +
       name +
       '</h2><p>Compare seus testes e anote o que mudou. Evite dados pessoais.</p><label>Atividade<select>' +
       games
@@ -1171,7 +1216,7 @@ function pageOf(i) {
   }
 }
 function saveJournal() {
-  const lines = [label, title, total() + ' de 30 estrelas']
+  const lines = [label, title, total() + ' de ' + teto + ' estrelas']
   games.forEach((v, i) => {
     lines.push('', v.title)
     if (data.notes[i]) lines.push('Anotações', data.notes[i])
@@ -1843,7 +1888,7 @@ function task() {
   const t = tasks[mode()]
   return mode() === 28 ? { ...t, goal: [artwork().art === 1 ? 1 : 0, 0] } : t
 }
-const fullProgram = () => s.list.length === 3
+const fullProgram = () => (novas.tem(id) ? novas.cheia() : s.list.length === 3)
 const slotField = (v, j) =>
   choice(
     'field:' + j,
@@ -1951,7 +1996,269 @@ const desk = (k, head, detail) =>
   '<div class="desk">' + icon(k) + '<div><b>' + head + '</b><span>' + detail + '</span></div></div>'
 const incoming = [31, 17, 23, 42],
   emOrdem = [17, 23, 31, 42, 57, 63, 78]
+// Os desenhos das rodadas descritas no roteiro (`telas`, em `computacao-comum/rodadas.js`).
+const listas = ['stack', 'library']
+const { meio, seta, cartao, simbolo } = traco
+const quadro = (alt, corpo, altura = 220) => traco.imagem(alt, corpo, altura, white, 'race')
+const lilas = '#f7f5ff',
+  verde = '#dcfbef',
+  laranja = '#ffe3d2'
+const folha = (x, y, w, h, c = lilas) => cartao(x, y, w, h, c, '#ad93ee')
+/** Um programa desenhado: cada linha é [texto, recuo, cor]. O recuo mostra o que fica dentro do quê. */
+const escrito = (linhas, alto, y = 4) =>
+  linhas
+    .map(([t, recuo, c = recuo ? white : '#ede5ff'], i) => {
+      const x = 6 + recuo * 32
+      return (
+        folha(x, y + i * alto, 468 - recuo * 32, alto - 4, c) +
+        text(x + 14, y + i * alto + alto / 2 + 4, t, 18, dark)
+      )
+    })
+    .join('')
+/** Quantos blocos do começo já estão no lugar certo, até onde o teste andou. */
+const certos = (s) => {
+  const { certa } = games[id].telas[r].ordem
+  const erro = certa.findIndex((v, i) => s.list[i] !== v)
+  return s.won ? certa.length : Math.min(s.step, erro < 0 ? certa.length : erro)
+}
+const posts = [
+  ['Aviso do ensaio', 0, 10, 2],
+  ['Boato da festa', 8, 20, 15],
+  ['Foto do palco', 2, 30, 1],
+]
+/** Os pontos de um post na conta do feed: curtida 1 e comentário 2, com ou sem o ajuste escolhido. */
+const pontosDo = ([, dias, curtidas, comentarios], ajuste = -1) =>
+  curtidas * (ajuste === 1 ? 2 : 1) +
+  comentarios * (ajuste === 0 ? 4 : 2) -
+  (ajuste === 2 ? 5 * dias : 0)
+const plural = (n, t) => n + ' ' + t + (n === 1 ? '' : 's')
+const mural = (pontos, lider = -1) =>
+  posts
+    .map((p, i) => {
+      const [nome, dias, curtidas, comentarios] = p,
+        y = 4 + i * 72
+      return (
+        folha(6, y, 468, 66, i === lider ? verde : lilas) +
+        text(22, y + 28, nome, 21, dark) +
+        text(
+          22,
+          y + 53,
+          (dias ? 'Há ' + plural(dias, 'dia') : 'Hoje') +
+            ' · ' +
+            plural(curtidas, 'curtida') +
+            ' · ' +
+            plural(comentarios, 'comentário'),
+          17,
+          '#4c3871',
+        ) +
+        text(362, y + 28, pontos[i] == null ? '? pontos' : pontos[i] + ' pontos', 20, '#5232a7')
+      )
+    })
+    .join('')
+const lidoNoMural = (pontos) =>
+  posts.map(([nome], i) => nome + ': ' + (pontos[i] ?? '?') + ' pontos').join('. ')
+const prazos = [
+  [17, true],
+  [42, false],
+  [57, true],
+]
+const filaDeCinco = [
+  [8, false],
+  [23, true],
+  [31, true],
+  [40, false],
+  [77, true],
+]
+const ficha = (x, y, w, [n, vale], c = lilas) =>
+  folha(x, y, w, 62, c) +
+  meio(x + w / 2, y + 28, n, 24, dark) +
+  meio(x + w / 2, y + 51, vale ? 'no prazo' : 'vencida', 16, vale ? '#005f46' : '#a03a2a')
+const blocosDaPortaria = [
+  ['ENTRARAM começa em 0', 0],
+  ['Repita para cada ficha:', 0],
+  ['Se está no prazo, some 1 em ENTRARAM', 1],
+  ['Senão, recuse a ficha', 1],
+  ['Mostre ENTRARAM', 0],
+]
+const rastros = [
+  ['E-mail aberto', 'send'],
+  ['Foto do documento', 'file-text'],
+  ['Senha salva', 'key-round'],
+  ['Papel de parede', 'image'],
+]
+const desenhos = {
+  feed(s) {
+    const vistos = s.won ? s.list : s.list.slice(0, s.step)
+    const pontos = posts.map((p, i) => (vistos.includes(i) ? pontosDo(p) : null))
+    return (
+      quadro(lidoNoMural(pontos), mural(pontos)) +
+      note('Pontos = curtidas + 2 vezes os comentários')
+    )
+  },
+  ajuste(s) {
+    const ajuste = s.won || s.step ? s.picks[0] : -1
+    const pontos = posts.map((p) => pontosDo(p, ajuste))
+    return (
+      quadro(lidoNoMural(pontos), mural(pontos, pontos.indexOf(Math.max(...pontos)))) +
+      note(
+        ajuste < 0
+          ? 'Hoje: curtida vale 1 e comentário vale 2'
+          : games[id].telas[r].grupos[0].opcoes[ajuste],
+      )
+    )
+  },
+  correcao(s) {
+    const chegou = !!s.won
+    return (
+      quadro(
+        'Três pessoas repassaram o boato. Cada uma mandou para 8 pessoas. ' +
+          (chegou ? 'Agora as 24 receberam a correção.' : 'Cinco delas seguem Dedé.'),
+        rep(
+          3,
+          (i) =>
+            dot(34, 34 + i * 62, 25, dark) +
+            dot(34, 34 + i * 62, 21, purple) +
+            simbolo(34, 34 + i * 62, 'users', white, 1.2) +
+            seta(74, 34 + i * 62, '#ad93ee') +
+            rep(8, (k) => {
+              const x = 132 + k * 45,
+                y = 34 + i * 62,
+                segue = [0, 5, 10, 12, 21].includes(i * 8 + k)
+              return (
+                dot(x, y, 18, segue ? '#5232a7' : '#ad93ee') +
+                dot(x, y, segue ? 13 : 15, chegou ? '#17b890' : '#ffb27a')
+              )
+            }),
+        ),
+        192,
+      ) +
+      note(
+        chegou
+          ? 'Verde: recebeu a correção'
+          : 'Laranja: recebeu o boato · Contorno roxo: segue Dedé',
+      )
+    )
+  },
+  cofre(s) {
+    const testou = s.won || s.step,
+      entregou = testou && s.picks[1] === 0
+    return quadro(
+      'Outro celular digitou a senha certa. Falta o código que chega no celular de Debinha. ' +
+        (s.won ? 'A conta continuou fechada.' : entregou ? 'Com o código, a conta abriu.' : ''),
+      folha(6, 50, 130, 118) +
+        simbolo(71, 94, 'smartphone', '#5232a7', 2.3) +
+        meio(71, 150, 'Outro celular', 17, dark) +
+        seta(144, 109, '#ad93ee') +
+        folha(180, 14, 176, 92, laranja) +
+        simbolo(210, 60, 'key-round', '#a03a2a', 1.6) +
+        text(238, 54, '1 · Senha', 20, dark) +
+        text(238, 80, 'descoberta', 17, '#a03a2a') +
+        folha(180, 114, 176, 92, s.won ? verde : lilas) +
+        simbolo(210, 160, 'smartphone', '#5232a7', 1.6) +
+        text(238, 154, '2 · Código', 20, dark) +
+        text(238, 180, entregou ? 'entregue' : 'não tem', 17, '#4c3871') +
+        seta(364, 109, '#ad93ee') +
+        folha(400, 62, 74, 94, s.won ? verde : entregou ? laranja : lilas) +
+        simbolo(437, 98, entregou ? 'lock-keyhole-open' : 'lock', '#5232a7', 1.7) +
+        meio(437, 145, 'Conta', 17, dark),
+    )
+  },
+  tentativas(s) {
+    const linhas = [
+      ['4 algarismos', '10.000 senhas', '10 segundos'],
+      ['5 algarismos', '100.000 senhas', '100 segundos'],
+      ['6 algarismos', '1.000.000 de senhas', '1.000 segundos'],
+    ]
+    const visto = (i) => s.won || s.seen.includes(i)
+    return (
+      quadro(
+        linhas.map((l, i) => l[0] + ': ' + (visto(i) ? l[1] + ', ' + l[2] : '?')).join('. '),
+        linhas
+          .map(
+            ([a, b, c], i) =>
+              folha(6, 4 + i * 58, 468, 52, visto(i) ? verde : lilas) +
+              text(20, 37 + i * 58, a, 18, dark) +
+              text(150, 37 + i * 58, visto(i) ? b : '?', 16, '#4c3871') +
+              text(330, 37 + i * 58, visto(i) ? c : '?', 17, '#5232a7'),
+          )
+          .join(''),
+        178,
+      ) + note('O programa testa 1.000 senhas por segundo')
+    )
+  },
+  rastros(s) {
+    const { destinos } = games[id].telas[r]
+    return quadro(
+      rastros.map(([t], i) => t + ': ' + (destinos[s.itens[i]] ?? '?')).join('. '),
+      rastros
+        .map(([t, k], i) => {
+          const x = 6 + (i % 2) * 238,
+            y = 6 + Math.floor(i / 2) * 106
+          return (
+            folha(x, y, 230, 98, s.won ? verde : i === s.sel ? '#ede5ff' : lilas) +
+            simbolo(x + 34, y + 49, k, '#5232a7', 1.8) +
+            text(x + 62, y + 43, t, 16, dark) +
+            text(x + 62, y + 71, destinos[s.itens[i]] ?? '…', 17, '#5232a7')
+          )
+        })
+        .join(''),
+      212,
+    )
+  },
+  portaria(s) {
+    const ok = certos(s)
+    const total = ok ? prazos.filter(([, vale], i) => vale && ok > i + 2).length : null
+    return quadro(
+      'Fichas 17, no prazo, 42, vencida, e 57, no prazo. ENTRARAM: ' + (total ?? 'sem número'),
+      prazos
+        .map((f, i) => ficha(6 + i * 158, 8, 152, f, ok > i + 2 ? (f[1] ? verde : laranja) : lilas))
+        .join('') +
+        folha(6, 88, 468, 60, '#ede5ff') +
+        text(24, 126, 'ENTRARAM', 22, dark) +
+        text(
+          300,
+          126,
+          total == null ? 'sem número' : ok > 4 ? 'mostrou ' + total : String(total),
+          22,
+          '#5232a7',
+        ),
+      156,
+    )
+  },
+  filas(s) {
+    return quadro(
+      'Programa: ' +
+        blocosDaPortaria.map(([t]) => t).join('. ') +
+        '. Fila de cinco fichas: 8 vencida, 23 no prazo, 31 no prazo, 40 vencida, 77 no prazo.',
+      escrito(blocosDaPortaria, 38) +
+        filaDeCinco
+          .map((f, i) => ficha(6 + i * 95, 200, 89, f, s.won ? (f[1] ? verde : laranja) : lilas))
+          .join(''),
+      268,
+    )
+  },
+  painel(s) {
+    const testou = s.step > 2 || s.tested,
+      [bloco, lugar] = s.picks
+    const saiu = s.won ? [2] : testou && bloco === 2 ? [[0], [1, 2], [2]][lugar] : [1, 1, 2]
+    const blocos = blocosDaPortaria.map((l, i) =>
+      i === 4 && !s.won ? [l[0], 1] : i === 4 ? [l[0], 0, verde] : l,
+    )
+    return quadro(
+      'Programa: ' +
+        blocos.map(([t, recuo]) => t + (recuo ? ', dentro da repetição' : '')).join('. ') +
+        '. O painel mostrou ' +
+        saiu.join(', '),
+      escrito(blocos, 38) +
+        folha(6, 200, 468, 60, dark) +
+        text(24, 238, 'Painel', 20, icy) +
+        saiu.map((n, i) => text(230 + i * 66, 241, n, 32, gold)).join(''),
+      268,
+    )
+  },
+}
 function scene() {
+  if (novas.tem(id)) return novas.cena()
   const tape = frames(),
     f = tape[s.step - 1]
   if (id === 8 && r === 1) s.seen |= 1
@@ -2546,9 +2853,9 @@ function cipherBoard(a, b) {
 }
 
 const action = () =>
-  ({ 16: 'Transferir', 17: 'Restaurar', 13: 'Reenviar', 27: 'Criar', 29: 'Compartilhar' })[
-    mode()
-  ] || (id < 3 || mode() === 9 ? 'Executar' : 'Conferir')
+  (novas.tem(id) && novas.acao()) ||
+  { 16: 'Transferir', 17: 'Restaurar', 13: 'Reenviar', 27: 'Criar', 29: 'Compartilhar' }[mode()] ||
+  (id < 3 || mode() === 9 ? 'Executar' : 'Conferir')
 const actionIcon = () =>
   ({
     Transferir: 'send',
@@ -2560,6 +2867,7 @@ const actionIcon = () =>
     Conferir: 'check',
   })[action()]
 function completion() {
+  if (novas.tem(id)) return novas.contar()
   const t = task(),
     n = t.goal.length,
     x = t.cards ? s.list : s.picks.slice(0, n).filter((i) => i >= 0)
@@ -2570,11 +2878,13 @@ function completion() {
   ]
 }
 const ready = () => {
+  if (novas.tem(id)) return novas.pronta()
   const [a, b] = completion()
   return a === b
 }
 // O que falta para o botão principal agir, com o nome que está na tela.
 function falta() {
+  if (novas.tem(id)) return novas.falta()
   const t = task()
   if (t.cards) return fala.lugar(s.list.length)
   if (t.fields) return ['Falta definir:', t.fields[s.picks.findIndex((v) => v < 0)]]
@@ -2583,6 +2893,7 @@ function falta() {
 const testValue = (v, i) =>
   Array.isArray(task().goal[i]) ? task().goal[i].includes(v) : v === task().goal[i]
 function move(k, a, b) {
+  if (novas.tem(id)) return novas.mover(k, a, b)
   if (k === 'play') {
     movieStart()
     return true
@@ -2633,6 +2944,7 @@ document.addEventListener(
   true,
 )
 function describe() {
+  if (novas.tem(id)) return novas.descrever()
   const t = task()
   if (mode() === 27)
     return (
@@ -2648,6 +2960,7 @@ function describe() {
     .join(' / ')
 }
 function check() {
+  if (novas.tem(id)) return novas.conferir()
   const t = task(),
     p = t.cards ? s.list : s.picks,
     i = t.goal.findIndex((_, j) => !testValue(p[j], j))

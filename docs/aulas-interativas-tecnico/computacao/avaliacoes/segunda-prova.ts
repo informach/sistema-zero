@@ -1,21 +1,35 @@
 import {
   alturasDaPlanta,
+  catraca,
   contagemDoFoguete,
+  contaMalas,
   contaTemperaturas,
+  corridasDaSemana,
   duasEscadas,
   duasTabelas,
+  escadaDeDobras,
   fichasDoCampeonato,
   fichasDoRobo,
   fotoNoComputador,
+  horasDosCasos,
   jeitosDeGuardar,
+  licencaDaMusica,
   mapaDeCinco,
   mapaDoZoologico,
   pacotesDoAudio,
+  precosComDesconto,
+  recadoComChaveTres,
+  redeComDesvio,
+  reservasDaOficina,
   tarefasDoJornal,
   telaDoX,
+  testesDaPalavra,
+  trechosAteAEscola,
+  tresConversores,
   tresMaquinas,
   trilhasDoParque,
   versoesDaMusica,
+  versoesDoCenario,
   voltasComPalmas,
 } from './desenhos'
 import type { Questao } from './questoes'
@@ -903,6 +917,470 @@ export const segundaProva = {
       ],
       comoPensar:
         'O programa de leitura lê o texto que explica o gráfico. E o nome mostra de quem é a foto.',
+    },
+  ],
+  arquiteto: [
+    {
+      codigo: 'EF08CO01',
+      tema: 'Função que chama a si mesma',
+      enunciado:
+        'A função dobra(n) segue duas regras. dobra(0) vale 1. Para os outros números, dobra(n) vale 2 vezes dobra(n − 1). Quanto vale dobra(4)?',
+      certa: '16',
+      erradas: [
+        ['8', 'O 8 é o valor de dobra(3). Falta dobrar mais uma vez.'],
+        ['32', 'O 32 é o valor de dobra(5). Você dobrou uma vez a mais.'],
+        ['0', 'Seria assim se dobra(0) valesse 0. A primeira regra diz que vale 1.'],
+      ],
+      comoPensar:
+        'Desça até a parada e suba dobrando: dobra(0) = 1, dobra(1) = 2, dobra(2) = 4, dobra(3) = 8 e dobra(4) = 16.',
+      desenho: escadaDeDobras,
+    },
+    {
+      codigo: 'EF08CO03',
+      outras: ['EF08CO02'],
+      tema: 'Procurar numa lista',
+      enunciado:
+        'Duas pessoas chamadas Debinha fizeram reserva. A do código K31 cancelou. O programa percorre a lista do começo, procura o nome Debinha e apaga a primeira ficha que achar. O que sai errado?',
+      certa: 'Ele apaga a K12, que é de outra pessoa',
+      erradas: [
+        [
+          'Ele apaga a K12 e também a K31',
+          'O programa para na primeira ficha que acha. Só uma sai da lista.',
+        ],
+        [
+          'Ele não acha ninguém com esse nome',
+          'Ele acha logo na primeira ficha: a K12 tem esse nome.',
+        ],
+        [
+          'Ele apaga a K15, que fica no meio',
+          'A K15 é de Dedé. O programa só olha para o nome Debinha.',
+        ],
+      ],
+      comoPensar:
+        'Quem procura do começo para no primeiro nome igual. O código é diferente em cada ficha: com ele, o programa chega à K31.',
+      desenho: reservasDaOficina,
+    },
+    {
+      codigo: 'EF09CO03',
+      tema: 'Estados e eventos',
+      enunciado:
+        'O desenho mostra como a catraca muda de estado. Ela começa travada. Aconteceu isto, nesta ordem: cartão, cartão, empurrar, empurrar. O que resultou?',
+      certa: 'Entrou uma pessoa, e a catraca ficou travada',
+      erradas: [
+        [
+          'Entraram duas pessoas, uma para cada cartão',
+          'O segundo cartão achou a catraca já livre. Ele não guardou outra entrada.',
+        ],
+        [
+          'Entrou uma pessoa, e a catraca ficou livre',
+          'Quando a pessoa empurrou, a catraca travou. O segundo empurrão não mudou nada.',
+        ],
+        [
+          'Não entrou ninguém, e a catraca ficou travada',
+          'O primeiro cartão deixou a catraca livre, e alguém empurrou logo depois.',
+        ],
+      ],
+      comoPensar:
+        'Siga um evento por vez: o cartão libera, o outro não muda nada, o empurrão deixa passar um e trava, o último não abre.',
+      desenho: catraca,
+    },
+    {
+      codigo: 'EF08CO05',
+      outras: ['EF69CO09'],
+      tema: 'Trabalho em paralelo',
+      enunciado:
+        'Três computadores dividem 9 vídeos por igual e convertem ao mesmo tempo. Cada vídeo leva 2 minutos. No fim, os três gravam no mesmo disco, um de cada vez, e cada gravação leva 1 minuto. Quanto tempo leva ao todo?',
+      certa: '9 minutos',
+      erradas: [
+        [
+          '7 minutos',
+          'Aqui os três gravaram juntos. O disco recebe um de cada vez, e isso leva 3 minutos.',
+        ],
+        ['6 minutos', 'É só o tempo de converter. Falta gravar no disco.'],
+        [
+          '21 minutos',
+          'Aqui um computador converteu tudo sozinho, em 18 minutos. Os três trabalham ao mesmo tempo.',
+        ],
+      ],
+      comoPensar:
+        'Cada computador converte 3 vídeos em 6 minutos. Depois vem a fila do disco, com 3 gravações: 6 + 3 = 9.',
+      desenho: tresConversores,
+    },
+    {
+      codigo: 'EF09CO01',
+      outras: ['EF08CO06', 'EF69CO10'],
+      tema: 'Rota mais rápida na rede',
+      enunciado:
+        'Os dados vão de A até D. O desenho mostra quantos milissegundos cada trecho leva. Qual é a rota mais rápida, e o que acontece se o trecho de C a D cair?',
+      certa: 'A, C, D. Se cair, os dados vão por A, B, D',
+      erradas: [
+        [
+          'A, B, D. Se cair, os dados seguem do mesmo jeito',
+          'Por B são 3 + 6 = 9. Por C são 4 + 4 = 8, e é essa a rota que cai.',
+        ],
+        [
+          'A, C, D. Se cair, os dados não chegam mais a D',
+          'A rota está certa. Mas ainda há caminho por B, em 9 milissegundos.',
+        ],
+        [
+          'A, B, C, D. Se cair, os dados vão por A, B, D',
+          'Esse caminho soma 3 + 2 + 4 = 9. Ir direto de A a C e depois a D dá 8.',
+        ],
+      ],
+      comoPensar:
+        'Some cada rota inteira: por B, 9; por C, 8; por B e C, 9. Com mais de um caminho, a rede desvia da falha.',
+      desenho: redeComDesvio,
+    },
+    {
+      codigo: 'EF09CO04',
+      outras: ['EF08CO10'],
+      tema: 'Programa malicioso',
+      enunciado:
+        'Os arquivos de um computador da escola não abrem mais, e uma mensagem pede dinheiro para devolver tudo. Há uma cópia de ontem em um disco que estava desligado. O que fazer?',
+      certa: 'Pedir a limpeza do computador e só depois usar a cópia',
+      erradas: [
+        [
+          'Ligar logo o disco no computador e copiar tudo de volta',
+          'O programa malicioso ainda está ali. Ele pode trancar a cópia também.',
+        ],
+        [
+          'Pagar depressa, antes que os arquivos sejam apagados',
+          'Pagar não garante a devolução, e quem atacou pode cobrar de novo.',
+        ],
+        [
+          'Trocar a senha do computador e tentar abrir os arquivos',
+          'A senha nova não destranca os arquivos nem tira o programa dali.',
+        ],
+      ],
+      comoPensar:
+        'É um ransomware: ele tranca e cobra. A cópia só está a salvo longe do computador com problema. Primeiro a limpeza, depois os arquivos.',
+    },
+    {
+      codigo: 'EF08CO11',
+      tema: 'Pesquisa que representa todos',
+      enunciado:
+        'O site de um jogo perguntou quantas horas cada visitante joga. Dois mil responderam, e a média foi de 4 horas por dia. O site publicou: “Os jovens da cidade jogam 4 horas por dia”. Qual é o problema?',
+      certa: 'Só respondeu quem já visita o site do jogo',
+      erradas: [
+        [
+          'Duas mil respostas são poucas para uma média',
+          'Se fossem sorteadas na cidade, 2 mil bastariam. O problema é quem são elas.',
+        ],
+        [
+          'Horas de jogo não podem virar uma média',
+          'Podem: some as horas e divida pelas respostas. A conta está certa.',
+        ],
+        [
+          'Faltou mostrar as respostas em um gráfico',
+          'O gráfico mostraria as mesmas pessoas. Ele não corrige quem ficou de fora.',
+        ],
+      ],
+      comoPensar:
+        'Quem visita o site de um jogo costuma jogar mais. Para falar da cidade, é preciso ouvir também quem não joga.',
+    },
+    {
+      codigo: 'EF09CO09',
+      tema: 'Autorização de uso',
+      enunciado:
+        'Júlio achou uma música para o vídeo da mostra. O desenho mostra a licença dela. O vídeo vai passar na escola e, depois, será vendido em um site. O que ele deve fazer?',
+      certa: 'Trocar a música na versão que será vendida',
+      erradas: [
+        [
+          'Pôr o nome da autora e usar nas duas versões',
+          'O nome cumpre uma parte do combinado. A licença não deixa vender.',
+        ],
+        [
+          'Usar só um trecho curto na versão vendida',
+          'Um trecho curto continua sendo a música dela, e a venda continua proibida.',
+        ],
+        [
+          'Tirar a música das duas versões do vídeo',
+          'Na escola ela pode tocar, com o nome da autora. Só a venda não está combinada.',
+        ],
+      ],
+      comoPensar:
+        'Leia a licença uma parte por vez. Para a escola, pode, com o nome da autora. Para vender, é preciso outra música ou outra autorização.',
+      desenho: licencaDaMusica,
+    },
+    {
+      codigo: 'EF09CO10',
+      tema: 'Para que o texto foi feito',
+      enunciado:
+        'Uma página de humor publicou: “Cidade troca os ônibus por patins”. Dias depois, a frase corre sem o nome da página, e muita gente acredita. O que aconteceu?',
+      certa: 'A piada perdeu a origem e passou por notícia',
+      erradas: [
+        [
+          'A página de humor começou a publicar notícias',
+          'A página não mudou. Foi a frase que saiu dela sem o nome.',
+        ],
+        [
+          'A frase virou verdade, porque muitos repetiram',
+          'Repetir faz a frase chegar mais longe. Não faz dela um fato.',
+        ],
+        [
+          'Nada mudou, porque as palavras são as mesmas',
+          'As palavras são as mesmas. Mas, sem a origem, ninguém sabe que era piada.',
+        ],
+      ],
+      comoPensar:
+        'Quem publicou mostra para que o texto existe: fazer rir, vender ou informar. Por isso, procure a origem antes de acreditar.',
+    },
+    {
+      codigo: 'EF08CO07',
+      outras: ['EF69CO11'],
+      tema: 'Corrigir um boato',
+      enunciado:
+        'Dedé repassou a foto de um incêndio no parque da cidade. Depois, descobriu que a foto é antiga e de outro lugar. Quarenta pessoas já repassaram. O que ajuda mais?',
+      certa: 'Contar que errou e mostrar de onde é a foto',
+      erradas: [
+        [
+          'Apagar a foto e não falar mais desse assunto',
+          'As quarenta cópias continuam correndo, e quem viu ainda acredita.',
+        ],
+        [
+          'Escrever “desculpa” e deixar a foto como está',
+          'A foto continua correndo, e a desculpa não diz o que está errado nela.',
+        ],
+        [
+          'Publicar o nome de cada pessoa que repassou',
+          'Expor as pessoas vira outra briga. E elas acreditaram no que Dedé mandou.',
+        ],
+      ],
+      comoPensar:
+        'Quem repassou precisa saber o que está errado e onde conferir. Assumir o erro, sem atacar ninguém, ajuda a correção a chegar mais longe.',
+    },
+    {
+      codigo: 'EF69CO03',
+      outras: ['EF69CO02'],
+      tema: 'Da descrição ao programa',
+      enunciado:
+        'A descrição pede: “Avise cada mala com mais de 23 quilos. No fim, mostre quantas foram avisadas.” Com malas de 20, 25 e 30 quilos, o programa do desenho avisou duas, mas mostrou 3. O que mudar?',
+      certa: 'Pôr “Some 1 em PESADAS” dentro do “Se”',
+      erradas: [
+        [
+          'Pôr “Mostre PESADAS” dentro da repetição',
+          'Apareceriam três números: 1, 2 e 3. E a conta continuaria errada.',
+        ],
+        [
+          'Trocar “passa de 23” por “passa de 25”',
+          'A mala de 25 deixaria de ser avisada, e o programa ainda mostraria 3.',
+        ],
+        [
+          'Trocar “começa em 0” por “começa em −1”',
+          'Daria certo só com estas malas. Com duas malas pesadas, ele mostraria 1.',
+        ],
+      ],
+      comoPensar:
+        'A soma está fora da pergunta e conta todas as malas. Dentro do “Se”, ela conta só as que passam de 23 quilos.',
+      desenho: contaMalas,
+    },
+    {
+      codigo: 'EF69CO05',
+      outras: ['EF69CO01'],
+      tema: 'O que entra, o que sai e o tipo',
+      enunciado:
+        'A tabela mostra o que entrou e o que saiu em quatro testes de outro programa. Qual descrição combina com todos eles?',
+      certa: 'Entra um texto e sai o número de letras dele',
+      erradas: [
+        [
+          'Entra um texto e sai a posição dele na tabela',
+          '“mar” está na primeira linha, e saiu 3.',
+        ],
+        [
+          'Entra um número e sai o nome de um lugar',
+          'Está trocado. As palavras estão na coluna do que entrou.',
+        ],
+        [
+          'Entra um texto e sai “sim” se ele for curto',
+          'A saída não é “sim” nem “não”. Ela é um número.',
+        ],
+      ],
+      comoPensar:
+        'Primeiro, veja o tipo de cada coluna: entra texto e sai número. Depois, ache a regra que vale nas quatro linhas.',
+      desenho: testesDaPalavra,
+    },
+    {
+      codigo: 'EF69CO04',
+      outras: ['EF69CO06'],
+      tema: 'Dividir e reaproveitar',
+      enunciado:
+        'Três telas de um aplicativo calculam o preço com desconto, e em cada uma a conta foi escrita de novo. A tabela mostra os valores. Como organizar melhor?',
+      certa: 'Uma função que recebe o preço e o desconto',
+      erradas: [
+        [
+          'Uma função que recebe o preço e tira 10%',
+          'Ela serve para o livro. No jogo e no lanche, o desconto é outro.',
+        ],
+        [
+          'Uma função para cada desconto da tabela',
+          'Um desconto novo pediria outra função. O que muda pode entrar como valor.',
+        ],
+        [
+          'As três contas juntas na primeira tela',
+          'As contas continuam repetidas, só mudaram de lugar.',
+        ],
+      ],
+      comoPensar:
+        'Separe a conta das telas e veja o que muda de um caso para outro: o preço e o desconto. É isso que a função recebe.',
+      desenho: precosComDesconto,
+    },
+    {
+      codigo: 'EF08CO04',
+      outras: ['EF09CO02'],
+      tema: 'Dados para resolver um problema',
+      enunciado:
+        'Uma cadeira de rodas precisa de 90 cm de passagem e de nenhum degrau. A tabela mostra três trechos até a escola. Qual filtro o programa usa para achar os trechos que servem?',
+      certa: 'Largura de 90 cm ou mais E nenhum degrau',
+      erradas: [
+        [
+          'Largura de 90 cm ou mais OU nenhum degrau',
+          'Com OU, basta uma das condições. O trecho 2 é largo, mas tem degraus, e passaria.',
+        ],
+        [
+          'Largura menor que 90 cm E nenhum degrau',
+          'Assim o filtro escolhe só o trecho 3, que é estreito demais.',
+        ],
+        ['Só o trecho que tem a maior largura', 'O mais largo é o trecho 2, que tem 3 degraus.'],
+      ],
+      comoPensar:
+        'As duas condições precisam valer juntas, e o E faz isso. Só o trecho 1 tem largura e não tem degrau.',
+      desenho: trechosAteAEscola,
+    },
+    {
+      codigo: 'EF69CO07',
+      outras: ['EF09CO05'],
+      tema: 'Recado em pacotes e cifrado',
+      enunciado:
+        'Um recado foi cifrado com a chave 3: cada letra andou três casas para a frente no alfabeto. Depois, ele viajou em três pacotes numerados, que chegaram na ordem do desenho. Qual era a palavra?',
+      certa: 'CINEMA',
+      erradas: [
+        [
+          'MACINE',
+          'As letras estão certas, mas você seguiu a ordem de chegada. Quem manda é o número do pacote.',
+        ],
+        [
+          'FLQHPD',
+          'Os pacotes estão na ordem, mas o recado continua cifrado. Falta voltar as letras.',
+        ],
+        ['DJOFNB', 'Aqui cada letra voltou só duas casas. A chave é 3.'],
+      ],
+      comoPensar:
+        'Monte pelos números: FL, QH, PD. Depois, volte três casas em cada letra: F vira C, L vira I.',
+      desenho: recadoComChaveTres,
+    },
+    {
+      codigo: 'EF69CO08',
+      tema: 'Guardar e recuperar arquivos',
+      enunciado:
+        'A pasta guarda três versões do cenário do jogo. A equipe quer o céu de volta, sem perder a casa. Qual versão abrir?',
+      certa: 'A 2, que tem o céu e a casa',
+      erradas: [
+        ['A 1, que é de quem fez o céu', 'A 1 tem o céu, mas a casa só apareceu na 2.'],
+        ['A 3, que é a mais nova', 'A 3 é a mais nova, e foi nela que o céu sumiu.'],
+        [
+          'Nenhuma: é preciso refazer o céu',
+          'As versões antigas continuam na pasta. A 2 ainda tem o céu.',
+        ],
+      ],
+      comoPensar:
+        'Leia o que mudou em cada versão. A última antes do erro é a 2: ela tem o céu da 1 e a casa nova.',
+      desenho: versoesDoCenario,
+    },
+    {
+      codigo: 'EF09CO07',
+      outras: ['EF09CO08'],
+      tema: 'Tecnologia para todos',
+      enunciado:
+        'Um aplicativo traz as aulas em quatro línguas. A língua de uma aldeia da região ficou de fora, e lá a internet falha quase todo dia. Que mudança resolve os dois problemas?',
+      certa: 'Incluir essa língua e deixar baixar as aulas',
+      erradas: [
+        [
+          'Incluir essa língua e manter tudo na internet',
+          'A língua entra. Mas a aula não abre quando a internet falha.',
+        ],
+        [
+          'Deixar baixar as aulas nas línguas de hoje',
+          'A aula abre sem internet. Mas continua sem a língua da aldeia.',
+        ],
+        [
+          'Pedir que a aldeia use uma das quatro línguas',
+          'A aldeia é que teria de se adaptar, e a internet continuaria falhando.',
+        ],
+      ],
+      comoPensar:
+        'São dois problemas: quem o aplicativo representa e quem consegue usar. A boa mudança responde aos dois.',
+    },
+    {
+      codigo: 'EF69CO12',
+      tema: 'Vida útil dos aparelhos',
+      enunciado:
+        'Um celular não recebe mais atualizações, mas a tela, a bateria e a câmera funcionam bem. O anúncio diz: “Está velho! Leve um novo”. Como aproveitar o aparelho sem correr risco?',
+      certa: 'Usar como câmera, sem banco nem senhas nele',
+      erradas: [
+        [
+          'Usar para tudo, com o banco e as senhas também',
+          'Sem atualização, as falhas novas ficam abertas. Banco e senhas correm risco.',
+        ],
+        [
+          'Comprar o novo e jogar este no lixo comum',
+          'O aparelho ainda funciona. E eletrônico não vai para o lixo comum.',
+        ],
+        [
+          'Comprar o novo e guardar este na gaveta',
+          'O material do novo já foi gasto, e o deste fica parado.',
+        ],
+      ],
+      comoPensar:
+        'As peças ainda servem: o que acabou foi a atualização. Dá para usar no que não precisa de senha. No fim, ele vai para a coleta de eletrônicos.',
+    },
+    {
+      codigo: 'EF09CO06',
+      tema: 'Um problema da cidade em dados',
+      enunciado:
+        'O site da cidade mostra a hora dos atropelamentos perto da escola. As aulas começam às 7h e acabam às 12h. Que proposta os dados apoiam mais?',
+      certa: 'Reforçar a travessia na entrada e na saída das aulas',
+      erradas: [
+        [
+          'Pôr mais luz na rua para o começo da noite',
+          'Às 18h houve 1 caso só. A maior parte aconteceu de dia.',
+        ],
+        [
+          'Fechar a rua para os carros durante o dia inteiro',
+          'Quase todos os casos se juntam em duas horas. Dá para agir só nelas.',
+        ],
+        [
+          'Esperar mais um ano para juntar outros dados',
+          'Os dados já mostram as horas de mais risco, e as pessoas atravessam ali todo dia.',
+        ],
+      ],
+      comoPensar:
+        'Some as duas horas das aulas: 6 + 5 = 11 dos 12 casos. A proposta deve cuidar da hora em que o problema acontece.',
+      desenho: horasDosCasos,
+    },
+    {
+      codigo: 'EF08CO09',
+      outras: ['EF08CO08'],
+      tema: 'O que o aplicativo pede',
+      enunciado:
+        'O termo de um aplicativo de corrida mudou: agora todos podem ver os trajetos e as horas. A tabela mostra três corridas de uma pessoa. O que um estranho descobre, e o que ela deve fazer?',
+      certa: 'A rotina dela. Deixar os trajetos só para ela',
+      erradas: [
+        [
+          'A rotina dela. Trocar só a foto do perfil',
+          'O risco está nos trajetos, e eles continuariam abertos para todos.',
+        ],
+        [
+          'Só a distância que ela corre. Aceitar o termo',
+          'A tabela mostra também a rua de onde ela sai e a hora.',
+        ],
+        [
+          'Nada, porque falta o nome dela. Aceitar o termo',
+          'Mesmo sem nome, sair sempre da mesma rua, na mesma hora, mostra onde achar a pessoa.',
+        ],
+      ],
+      comoPensar:
+        'Trajeto com hora mostra onde a pessoa mora e quando ela sai. Ela pode recusar a mudança ou fechar esse dado.',
+      desenho: corridasDaSemana,
     },
   ],
 } as const satisfies Readonly<Record<string, readonly Questao[]>>

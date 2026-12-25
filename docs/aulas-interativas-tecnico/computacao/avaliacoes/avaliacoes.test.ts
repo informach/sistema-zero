@@ -173,27 +173,37 @@ for (const [band, segunda, daFaixa] of provas) {
 const semPlural = (text: string) => text.replace(/[^\p{L}\s]/gu, '').replace(/s\b/g, '')
 
 /** As provas com uma questão para cada habilidade da faixa. */
-const COMPLETAS: readonly AgeBand[] = ['explorador', 'construtor', 'inventor']
+const COMPLETAS: readonly AgeBand[] = ['explorador', 'construtor', 'inventor', 'arquiteto']
 for (const [band, segunda, daFaixa] of provas) {
   if (!COMPLETAS.includes(band)) continue
   test('a prova cobre todas as habilidades · ' + nomeDa(band, segunda), () => {
     // O Explorador cobra as do 2º e do 3º ano; as do 1º ao 5º (EF15) entram no Construtor.
-    const daBncc = bnccSkillsForBand(band)
-      .filter(({ document }) => document === 'computacao')
-      // A BNCC repete no EF69 o texto de quase todas as do 6º ano: a repetida não pede outra questão.
-      .filter(
-        ({ code, text }, _, todas) =>
-          !code.startsWith('EF69') ||
-          !todas.some(
-            (outra) => outra.code.startsWith('EF06') && semPlural(outra.text) === semPlural(text),
-          ),
-      )
+    const todas = bnccSkillsForBand(band).filter(({ document }) => document === 'computacao')
+    // A BNCC repete no EF69 o texto de várias do 6º e do 8º ano: a repetida não pede outra questão.
+    const repetidas = new Set(
+      todas
+        .filter(
+          ({ code, text }) =>
+            code.startsWith('EF69') &&
+            todas.some(
+              (outra) =>
+                !outra.code.startsWith('EF69') && semPlural(outra.text) === semPlural(text),
+            ),
+        )
+        .map(({ code }) => code),
+    )
+    const daBncc = todas
       .map(({ code }) => code)
+      .filter((code) => !repetidas.has(code))
       .filter((code) => band !== 'explorador' || !code.startsWith('EF15'))
     const cobradas = daFaixa.flatMap(({ codigo, outras }) => [codigo, ...(outras ?? [])])
     expect(daBncc.filter((code) => !cobradas.includes(code))).toEqual([])
     // Uma questão só conta para duas habilidades quando exige mesmo as duas.
-    expect(daFaixa.every(({ outras }) => (outras?.length ?? 0) <= 1)).toBe(true)
+    for (const { codigo, outras = [] } of daFaixa)
+      expect([codigo, outras.filter((code) => !repetidas.has(code)).length <= 1]).toEqual([
+        codigo,
+        true,
+      ])
     expect(new Set(cobradas).size).toBe(cobradas.length)
   })
 }

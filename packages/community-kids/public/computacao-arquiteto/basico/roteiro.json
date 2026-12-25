@@ -13,7 +13,7 @@
       "rounds": [
         [
           "Quem chegou primeiro?",
-          "Já há duas reservas. Programe a entrada da Debinha 42 e depois do Dedé 57, sem furar a fila nem perder a outra Debinha.",
+          "Já há duas reservas. Programe a entrada de Debinha 42 e depois de Dedé 57, sem furar a fila nem perder a outra Debinha.",
           "Confira as duas pontas da fila. O código distingue pessoas com o mesmo nome.",
           "A lista cresceu na ordem de chegada. Debinha 17 e Debinha 42 mantiveram posições próprias."
         ],
@@ -31,7 +31,7 @@
         ]
       ],
       "exemplos": [
-        "Exemplo: a fila tem Júlio 10 e Helena 22. Quem chega entra no fim. Depois do Dedé 35, ela fica Júlio 10, Helena 22, Dedé 35.",
+        "Exemplo: a fila tem Júlio 10 e Helena 22. Quem chega entra no fim. Depois de Dedé 35, ela fica Júlio 10, Helena 22, Dedé 35.",
         "Exemplo: para tirar o livro 88 da lista, olhe um por um, compare o código e só retire quando for 88. O título pode se repetir. O código, não.",
         "Exemplo: procurar o ingresso 90 numa lista vazia: a rotina chega ao fim e responde “não encontrado”. Ela não tira ninguém."
       ]
@@ -252,7 +252,7 @@
     "run": "Acompanhe a execução.",
     "restart": "Rodada reiniciada. Você pode desfazer agora.",
     "front": "A última pessoa a chegar passou à frente das outras. Mude o ponto de inserção.",
-    "overwrite": "Uma das reservas da Debinha desapareceu. O nome não identifica uma reserva de forma única.",
+    "overwrite": "Uma das reservas de Debinha desapareceu. O nome não identifica uma reserva de forma única.",
     "order": "Observe a posição marcada. Percorra a lista e compare antes de retirar.",
     "name": "A busca encontrou a primeira Debinha. Confira o código da reserva que deveria sair.",
     "missing": "O código não apareceu. Mesmo assim, a primeira reserva saiu. A regra precisa conservar a fila.",
