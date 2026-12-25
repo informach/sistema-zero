@@ -18,6 +18,7 @@
  * diferenças estão em `CAMPAIGN_KERNEL_DIFFERENCES` e as peças que as usam são recusadas.
  */
 import type { MultiplayerMode, PlayerSlot } from '@sistemazero/core/multiplayer'
+import { createSimulation } from '../../../multiplayer-sim/src/session'
 import { playCampaign } from '../../src/official-extensions/game-2d-advanced/__tests__/campaignHarness'
 import type { GameKitCampaignStage } from '../../src/official-extensions/game-2d-advanced/runtimeContract'
 import {
@@ -29,7 +30,6 @@ import {
   CAMPAIGN_SIZES_PX,
   GAME_2D_ADVANCED_PIXELS_PER_UNIT,
 } from '../../src/official-extensions/multiplayer/adapters/game2dAdvancedPhysics'
-import { createLocalRoom } from '../../src/official-extensions/multiplayer/simulator/controller'
 
 const PX = GAME_2D_ADVANCED_PIXELS_PER_UNIT
 /** Um pixel da fase: abaixo disso a tela não mostra diferença. */
@@ -337,31 +337,47 @@ async function kernelTrajectory(
   })
   if (!compiled.ok) throw new Error(JSON.stringify(compiled.issues))
   const layout = compiled.layout.stages[0]!
-  // A sala local da MP-32 com a rede ideal (sem atraso nem perda): a vez, a admissão e o começo
-  // da rodada são os de uma partida de verdade; a entrada de cada tick vale no próprio tick.
-  const room = await createLocalRoom({
+  // O kernel sozinho, sem rede, com os frames como a sala local da MP-32 os monta (o tick de
+  // abertura vazio e depois a entrada de cada tick): a vez e a rodada são as de uma partida de
+  // verdade, e cada trecho usa uma instância só do WASM.
+  const simulation = await createSimulation({
     rules: compiled.rules,
-    kernel,
+    kernelHash: kernel.hash,
+    kernelBytes: kernel.bytes,
     seed: { public: [1, 2, 3, 4], private: [5, 6, 7, 8, 9, 10, 11, 12] },
     simulationId: '00000000-0000-4000-8000-0000000000c5',
-    networkSeed: 1,
+    players: [1, 2, 3, 4],
+    hostSlot: 1,
   })
   try {
     const slot: PlayerSlot = 1
-    for (const seat of [1, 2, 3, 4] as const) await room.join(seat)
-    await room.start()
+    const frame = (inputs: unknown[]) => ({
+      version: 1,
+      tick: simulation.state.tick + 1,
+      hostSlot: 1,
+      inputs,
+      commands: [],
+      events: [],
+    })
+    simulation.stepFrame(frame([]))
     const out: [number, number][] = []
-    for (const step of script) {
-      room
-        .view(slot)
-        .sendInput({ action: CAMPAIGN_MOVE_ACTION, values: [step.x, step.press ? 1 : 0] })
-      await room.step()
-      const hero = room
-        .view(2)
-        .current()
-        .confirmed?.publicState.entities.find(
-          (entity) => entity.definitionId === CAMPAIGN_HERO_DEFINITION && entity.ownerSlot === slot,
-        )
+    for (const [index, step] of script.entries()) {
+      const epoch = simulation.state.seatEpochs.find((item) => item.playerSlot === slot)?.epoch ?? 1
+      simulation.stepFrame(
+        frame([
+          {
+            playerSlot: slot,
+            seq: index + 1,
+            tick: simulation.state.tick + 1,
+            action: CAMPAIGN_MOVE_ACTION,
+            values: [step.x, step.press ? 1 : 0],
+            seatEpoch: epoch,
+          },
+        ]),
+      )
+      const hero = simulation.state.entities.find(
+        (entity) => entity.definitionId === CAMPAIGN_HERO_DEFINITION && entity.ownerSlot === slot,
+      )
       if (!hero) throw new Error('o kernel não tem o herói da vaga 1')
       out.push([
         (hero.position[0] - layout.offsetX) * PX - CAMPAIGN_SIZES_PX.hero.w / 2,
@@ -370,7 +386,7 @@ async function kernelTrajectory(
     }
     return out
   } finally {
-    await room.dispose()
+    simulation.dispose()
   }
 }
 

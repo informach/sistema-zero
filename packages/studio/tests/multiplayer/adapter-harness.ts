@@ -140,6 +140,7 @@ export function bunEnvironment(
       GlobalRegistrator.register({ settings: { disableIframePageLoading: true } })
     }
     const kernel = await qualifiedKernel()
+    const parity = new Map<MultiplayerMode, ReturnType<typeof measureControllerParity>>()
     let rules = {} as Record<RulesVariant, unknown>
     const hashes: Record<string, string> = {
       kernel: kernel.hash,
@@ -188,7 +189,13 @@ export function bunEnvironment(
         ? {
             // MP-35: a aventura compilada para o kernel anda como a campanha individual.
             async engineChecks(mode: MultiplayerMode) {
-              const report = await measureControllerParity(kernel, mode)
+              // Uma medida por modo e processo: os cenários e o teste do plano leem a mesma.
+              let measured = parity.get(mode)
+              if (!measured) {
+                measured = measureControllerParity(kernel, mode)
+                parity.set(mode, measured)
+              }
+              const report = await measured
               const segments = report.segments
                 .map(
                   (segment) =>

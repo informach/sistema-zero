@@ -133,6 +133,7 @@ describe('Guarda dos template literals do gk (Jogo 2D Avançado)', () => {
           'mpFramePrepare',
           'mpFramePaint',
           'mpFramePaintHud',
+          'mpCampaignDraw',
           'nativeHost',
         ]),
       ),
