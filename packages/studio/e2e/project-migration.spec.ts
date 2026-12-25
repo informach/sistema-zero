@@ -82,7 +82,7 @@ test('importação desconhecida preserva a lista sem criar uma cópia incompleta
   const broken = historicalProject()
   broken.blocksState.blocks.blocks[0]!.inputs.CHILDREN.block.type = 'sz_inexistente'
   await importProject(page, broken)
-  await expect(page.getByRole('dialog')).toContainText('Importação')
+  await expect(page.getByRole('dialog')).toContainText('Falta uma parte deste arquivo')
   await expect(page).toHaveURL('/')
   expect(
     Object.keys(await records(page)).filter((key) => key.startsWith(PROJECT_META_KEY_PREFIX)),
@@ -177,7 +177,7 @@ test('original local incompleto aparece preservado sem bloquear os demais projet
     db.close()
   }, historicalProject())
   await page.reload()
-  await expect(page.getByText('Preservado — peça ajuda para abrir')).toBeVisible()
+  await expect(page.getByText(/Jogo antigo, guardado inteiro/)).toBeVisible()
   await expect(
     page.getByRole('button', { name: 'Abrir Som da aventura', exact: true }),
   ).toBeVisible()

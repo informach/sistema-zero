@@ -53,14 +53,15 @@ for (const [band, start] of [
   })
 }
 
-test('a escolha do palco e da mesa tem fundo azul mesmo fora da galeria', async ({ page }) => {
+test('a escolha do palco e da mesa mostra o que está escolhido', async ({ page }) => {
   await page.goto('/?faixa=faisca')
-  await page.getByRole('button', { name: 'Criar um jogo', exact: true }).click()
-  const dialog = page.locator('[data-sz-faisca-start]')
-  for (const name of ['No palco', 'Na mesa 3D']) {
-    const choice = dialog.getByRole('button', { name, exact: true })
-    await expect(choice).toHaveCSS('background-color', 'rgb(27, 92, 243)')
-    await expect(choice).toHaveCSS('color', 'rgb(255, 255, 255)')
+  await page.getByRole('button', { name: /^Criar um jogo/ }).click()
+  const dialog = page.getByRole('dialog', { name: 'Onde vai ser o seu jogo?' })
+  for (const name of [/^No palco/, /^Na mesa 3D/]) {
+    const choice = dialog.getByRole('button', { name })
+    await choice.click()
+    await expect(choice).toHaveAttribute('aria-pressed', 'true')
+    await expect(choice).toHaveCSS('background-color', 'rgb(238, 243, 255)')
   }
 })
 

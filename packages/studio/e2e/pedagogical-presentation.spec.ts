@@ -69,7 +69,9 @@ for (const band of AGE_BANDS) {
       await page.getByRole('button', { name: 'Parar', exact: true }).click()
       await page.getByRole('button', { name: 'Rodar', exact: true }).click()
     }
-    await expect(page.getByText('Salvo', { exact: true })).toBeVisible()
+    await expect(
+      page.getByText(band === 'explorador' ? 'Guardado' : 'Salvo', { exact: true }),
+    ).toBeVisible()
     await page.screenshot({ path: info.outputPath('desktop.png') })
     await page.setViewportSize({ width: 768, height: 1024 })
     await page.screenshot({ path: info.outputPath('tablet.png') })

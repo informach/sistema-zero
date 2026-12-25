@@ -396,7 +396,10 @@ test.describe('Sistema Zero Studio — smoke', () => {
     await expect.poll(savedScript).toBe(source + marker)
     await page.getByRole('button', { name: 'Sistema Zero Studio', exact: true }).click()
     await expect(page).toHaveURL('/')
-    await page.getByRole('button', { name: 'Abrir', exact: true }).first().click()
+    await page
+      .getByRole('button', { name: /^Abrir / })
+      .first()
+      .click()
     await expect(page).toHaveURL(/\/editor\//)
     // Reabrir é uma montagem intencional; a identidade acima só vale para a sessão aberta.
     await page.getByRole('button', { name: 'Ponte', exact: true }).click()
