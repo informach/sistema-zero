@@ -15,7 +15,7 @@ Mudar o rosto, o cabelo e a roupa, e ver o resultado na hora.
 | Faixa | O que muda |
 | --- | --- |
 | Faísca | Quatro partes por vez e cores grandes. O resto fica em "Mais partes". |
-| Explorador | Cinco partes. Entram as moedas, o preço, os tipos de roupa e o botão "Quais roupas". |
+| Explorador | Cinco partes. Entram o preço em cada peça, os tipos de roupa e o botão "Quais roupas". |
 | Construtor | O nome da peça fica à vista, o filtro "Peças de" fica aberto e aparecem oito peças por vez. |
 | Inventor | Igual ao Construtor. |
 | Arquiteto | Painel mais estreito. As janelas do Zappy ficam sem figura. |

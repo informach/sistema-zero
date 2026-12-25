@@ -1,4 +1,4 @@
-import { createRequire } from 'node:module'; import { writeFileSync, readFileSync, readdirSync, existsSync, mkdirSync } from 'node:fs'; import http from 'node:http'
+import { createRequire } from 'node:module'; import { writeFileSync, readFileSync, readdirSync, existsSync, mkdirSync, rmSync } from 'node:fs'; import http from 'node:http'
 import { P, doc, RAIZ, ARQ, BLOB } from './lib.mjs'
 for (const f of readdirSync(new URL('.',import.meta.url)).filter(f=>/^p\d/.test(f)).sort((a,b)=>parseInt(a.slice(1))-parseInt(b.slice(1)))) await import('./'+f)
 const so=process.argv.slice(2)
@@ -10,6 +10,10 @@ const require=createRequire((new URL('../../../../',import.meta.url).pathname.re
 if(!existsSync(RAIZ+'shots'))mkdirSync(RAIZ+'shots')
 const hf=RAIZ+'alturas.json', H=existsSync(hf)?JSON.parse(readFileSync(hf,'utf8')):{}
 const parte=(so.find(x=>/^\d\/\d$/.test(x))||'').split('/').map(Number); if(parte[1])so.splice(so.findIndex(x=>/^\d\/\d$/.test(x)),1)
+/* No máximo dois navegadores no computador inteiro: as vagas são as mesmas do montador das outras faixas. */
+const VG=new URL('../../faixas-no-padrao-2026-12-24/out/',import.meta.url).pathname.replace(/^\/(\w:)/,'$1'); mkdirSync(VG,{recursive:true})
+const livre=(v)=>{try{mkdirSync(v);writeFileSync(v+'/pid',String(process.pid));return true}catch{try{process.kill(Number(readFileSync(v+'/pid','utf8')),0)}catch(e){if(e.code!=='EPERM')rmSync(v,{recursive:true,force:true})}return false}}
+let vaga; while(!(vaga=[0,1].map(i=>VG+'.vaga'+i).find(livre))) await new Promise(r=>setTimeout(r,400)); process.on('exit',()=>rmSync(vaga,{recursive:true,force:true}))
 const b=await chromium.launch(); const fila=P.filter((p,i)=>!parte[1]||i%parte[1]===parte[0]).filter(p=>!so.length||so.some(x=>p.arq.startsWith(x)||p.pag===x))
 const feitas=new Set(fila.map(p=>p.arq))
 const ctx=await b.newContext()

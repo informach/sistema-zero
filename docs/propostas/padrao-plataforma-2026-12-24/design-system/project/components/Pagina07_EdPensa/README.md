@@ -16,10 +16,10 @@ Juntar ideias, ligar uma à outra e retomar depois.
 | Faixa | O que muda |
 | --- | --- |
 | Faísca | Uma história em três figuras, com voz. |
-| Explorador | Começo, Acontece e Final já ligados. A ideia aberta tem texto e quatro ações. |
-| Construtor | Entram Grupo, Ver lista, Encontrar e Versões à vista, e o tipo de cada registro. |
+| Explorador | Começo, Acontece e Final já ligados. A ideia aberta tem texto, quatro ações e as setas de levar. Sem Zappy de ideias. |
+| Construtor | Entram Grupo, Ver lista, Encontrar e Versões à vista, o tipo de cada registro e o Zappy de ideias. |
 | Inventor | Partes que dependem de outras, dúvida e hipótese. |
-| Arquiteto | Começa vazio. Critérios, fontes e “Dúvida resolvida”. |
+| Arquiteto | Começa vazio. A legenda dos tipos, critérios, fontes e “Dúvida resolvida”. |
 | Visionário | Começa vazio. Proposta, referências e marcos. |
 | Realizador | O mesmo quadro, com a dica “Comece com uma ideia”. |
 

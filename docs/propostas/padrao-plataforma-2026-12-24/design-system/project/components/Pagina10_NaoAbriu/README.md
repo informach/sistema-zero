@@ -40,7 +40,7 @@ Dizer o que não abriu, que está tudo guardado e o que fazer agora.
 - Outra pessoa entrou
 - É preciso entrar de novo
 - O baú não abriu
-- Clube em pausa
+- Clube desligado pela família
 - Mural fechado
 - Erro no tablet
 - Erro no celular

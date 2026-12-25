@@ -27,7 +27,7 @@ A Faísca (5 e 6 anos) já está pronta e é o modelo. Você desenha a sua área
 - **Visionário e Realizador usam o visual do Arquiteto**: mesmo fundo, cores, relevo, letra, ícones em quadrado colorido, balão e **Zappy, também no
   Realizador**. É a identidade; o conteúdo e as funções são os de cada uma. Decisão dela em 24/12.
 - No **Realizador**, Estúdio, Pinta, Molda e Pensa são as originais, sem personalização de faixa. A aparência delas pode melhorar.
-- No Kids aparecem Helena, Júlio, Dedé, Debinha e Zappy. **Nunca a Vivi.** A professora é sempre a Helena.
+- No Kids aparecem Helena, Júlio, Dedé, Debinha e Zappy. **Nunca a Vivi.** A professora é sempre a Helena. Dedé e Debinha crescem com a faixa: crianças até o Construtor, 11 anos no Inventor, 13 no Arquiteto, 16 no Visionário e adultos (André e Débora) no Realizador.
 - O Mural existe nas sete faixas. Do Construtor em diante ele fica dentro de Comunidade.
 
 ## O que ler, nesta ordem

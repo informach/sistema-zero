@@ -56,6 +56,15 @@ Os caminhos `app/`, `kids/` e `shell/` querem dizer `packages/community-kids/src
 | Nome do quarto | Realizador | Igual ao Visionário | "Meu quarto" nos dois | Não exigir "uso de linguagem técnica" | Um lugar, um nome só | Entende sem precisar saber o que é 3D |
 | Recados sobre a família | Realizador | "ficam com o seu responsável, na área dos pais" e "por escolha da sua família" (`app/perfil/learner-profile-form.tsx:248`, `app/ranking/ranking-hub.tsx:402-403`) | O nome completo fica "com quem cuida da conta", e o recado do ranking não fala da família | "Ofereça iniciação sem linguagem infantilizada" | Tom de adulto, sem supor quem cuida da conta | A pessoa adulta não é tratada como criança |
 
+### Na Faísca
+As pranchas ficam em `../faisca-uniformizacao-2026-12-24/gen/p3-espaco.mjs` (tablet e celular em `p11-entrada.mjs`).
+
+| Página | Faixa | Como é hoje | O que muda | O que o Guia diz | Razão de design | O que melhora |
+|---|---|---|---|---|---|---|
+| Baixar o certificado | Faísca | A criança baixa o PDF (`shell/components/own-certificates.tsx:216-246`) | "Mostrar" abre na tela, e "Chamar um adulto" cuida do papel. A família já baixa na área dela (o mesmo componente, com `skin="parents"`) | "Abrir arquivos" está entre as "aprendizagens, não garantias da idade" | Um botão grande que mostra na hora, sem arquivo | A criança vê o que ganhou sem se perder na pasta de downloads |
+| Telefone na janela do nome | Faísca | Campo opcional (`app/perfil/learner-profile-form.tsx`) | Sai, como já saiu no Explorador do app (`kids/explorador/espaco/mudar-nome.tsx`) | Não exigir "recuperar acesso à conta sem adulto" | Um campo só na janela | A criança responde só o que sabe responder |
+| Porta do ranking | Faísca | A porta aparece mesmo com o ranking desligado (`app/perfil/page.tsx`, "Partes do meu espaço") | A porta só entra quando a família liga o ranking. Aí a página é a do Explorador | "sem ranking obrigatório" | Não oferecer porta que leva a um recado de desligado | Não entra num lugar que não funciona para ela |
+
 ### O que pede trabalho no servidor ou na aula
 - **Quanto falta em cada conquista:** hoje o app só sabe o que já foi ganho. Dias, moedas e trilhas dá para contar; as outras pedem um número novo do servidor.
 - **Diário do Arquiteto em diante:** hoje só a aula do Inventor guarda o teste (`kids/inventor/inventor-aula.tsx:166`, `192`). As outras precisam guardar também.
@@ -75,6 +84,11 @@ Os caminhos `app/`, `kids/` e `shell/` querem dizer `packages/community-kids/src
 - Busca e filtros do quarto e "Quais roupas", no Explorador.
 - Refazer, paredes, grade, chegar perto, tecido, copiar cores e "Colocar em cima de", no quarto do Construtor em diante.
 - Seta de quem sobe e de quem desce na liga, e o ranking desligado também no Realizador.
+- Uma frase em cada porta de Meu espaço também no Explorador (`kids/explorador/espaco/meu-espaco.tsx:156-222`).
+- Nomes, figuras, frases e total das conquistas do app: 35, e 32 no Realizador (`packages/community-kids/src/lib/conquistas-explorador.ts`).
+- Quantos sobem e quantos descem na liga: sempre a mesma quantia, a quinta parte do grupo (`packages/members/src/domain/gamification/league.ts:30-36`).
+- As frases de "Como prefiro receber ajuda" (`kids/inventor/inventor-espaco.tsx`).
+- Na Faísca: o selo da faixa, "Minhas conquistas" com as do app, "Minhas faixas", "Quando eu abro o Início", o protetor de dias, "Vou viajar", o saldo de moedas, "Mudar a cor" e as famílias de peças do quarto.
 - Recados que faltavam: primeira vez no quarto, certificado em conferência, ranking fora do espaço e ranking em conferência.
 
 ## 2. O que ficou como está

@@ -14,7 +14,7 @@ Mostrar a liga da semana e o ranking do mês da faixa.
 
 | Faixa | O que muda |
 | --- | --- |
-| Faísca | Nasce desligado e não tem porta. Quem chega pelo endereço vê um recado do Zappy. |
+| Faísca | Nasce desligado e não tem porta. Quem chega pelo endereço vê um recado do Zappy. Se a família ligar, é igual ao Explorador. |
 | Explorador | Entram a liga, as divisões, quem sobe e o pódio do mês. |
 | Construtor | Entram a seta de quem sobe e de quem desce, a linha de quem desce e quanto vale cada coisa. |
 | Inventor | Igual ao Construtor. |

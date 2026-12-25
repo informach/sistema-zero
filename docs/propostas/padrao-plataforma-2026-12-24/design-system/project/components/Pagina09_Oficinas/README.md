@@ -6,16 +6,17 @@ Entrar no encontro ao vivo e achar os próximos e os que já passaram.
 
 1. Alto: título e frase
 2. O encontro de agora, com a Helena e o botão amarelo
-3. Próximos encontros, um por linha, com o estado
-4. Já aconteceram, com Ver de novo
+3. Suas oficinas, com quantos encontros a turma tem
+4. Próximos encontros, um por linha, com o estado
+5. Já aconteceram, com Ver de novo
 
 ## O que muda por faixa
 
 | Faixa | O que muda |
 | --- | --- |
 | Faísca | Sem lugar no menu. Mostra um encontro só, e um adulto entra junto. |
-| Explorador | Sem lugar no menu. O convite aparece no Início em dia de oficina. O Zappy lembra de chamar um adulto para o vídeo. |
-| Construtor | Sem lugar no menu. Entra a data até quando dá para rever. |
+| Explorador | Sem lugar no menu. O convite aparece no Início em dia de oficina. Os encontros são cartões, um ao lado do outro. O Zappy lembra de chamar um adulto para o vídeo. |
+| Construtor | Sem lugar no menu. Os encontros viram linhas. Entram “Suas oficinas” e a data até quando dá para rever. |
 | Inventor | Entra no menu. A pessoa escolhe como participar: com câmera, sem câmera ou só pela conversa. |
 | Arquiteto | A escolha de como participar é só do Inventor. As linhas ficam mais juntas. |
 | Visionário | Igual à anterior. |
