@@ -283,8 +283,6 @@ Só a Faísca muda; as outras faixas seguem com o de sempre.
   pílula; "Guardando" só depois de 1 s; "Não guardou agora" (com o que fica na tela, por ferramenta,
   e "Tentar de novo") e "Esta tela precisa atualizar" (com "Nada se perde.") no `Lembrete`. Só os
   dois problemas são anunciados.
-- **Baú da trilha** (`TrackChest faisca`): a falha deixa o recado parado ao lado do baú ("O baú não
-  abriu / O prêmio continua lá dentro.", Ouvir e "Tentar de novo"), no lugar do toast.
 - **Recados** (`faisca/faisca-recados.tsx`): na Faísca, o retorno do pedido de ajuda é o cartão
   `FaiscaRetornoDoPedido` (enviado com "Abrir o recado", guardado, cancelado, o relato, "Não foi
   agora" com "Tentar de novo" que repete a MESMA operação), os pedidos guardados ganham o
@@ -292,8 +290,7 @@ Só a Faísca muda; as outras faixas seguem com o de sempre.
 - **Passagem entre editores:** Pensa → Estúdio e "Meus desenhos" (CLAUDE.md do pensa), a faixa
   "Minha ideia" que não vem e a importação do Pinta e do Molda no Estúdio (CLAUDE.md do studio).
 - ⚠️ O Ouvir dessas peças lê só frases fixas; nunca o texto do pedido nem nome de criação.
-- Testes: `tests/selo-de-guardar.test.tsx`, os casos da Faísca de `support-routing.test.tsx` e de
-  `track-chest.test.tsx`.
+- Testes: `tests/selo-de-guardar.test.tsx`, os casos da Faísca de `support-routing.test.tsx`.
 
 ## Esperas e falhas: uma peça só nas sete faixas (25/12/2026)
 
@@ -349,32 +346,57 @@ design system. Entre as faixas muda só o tamanho, a frase (do Construtor em dia
 - Testes: `tests/alto-da-pagina.test.tsx`. No navegador: `node tests/alto-browser.mjs`, sete faixas em
   1440, 834, 390 e 320 (`FAIXA=faisca` para uma só).
 
+## Início, Aprender, trilha, curso e aula: as mesmas telas nas sete faixas (25/12/2026)
+
+Uma implementação por tela, com as peças de `@sistemazero/member-shell/components/kids` e o tamanho
+da régua. A página do servidor lê e monta os dados; a tela recebe tudo pronto (`DadosDoInicio`,
+`DadosDoAprender`, `DadosDaTrilha`, `DadosDoCurso`) e só decide a apresentação. O que muda por faixa
+fica dentro da peça, por `desde(faixa, …)` ou `medidaDaFaixa`. As contas são funções puras em `lib/`.
+
+- **Início** (`components/kids/inicio/`, dados em `server/inicio.ts`): a retomada, o dia (dias, missões
+  e liga), as criações, os cursos novos, a trilha de agora e o que a pessoa prefere na primeira vez
+  (`lib/onde-comecar.ts`: a resposta fica nas preferências da conta). UM botão amarelo: o da retomada.
+- **Aprender** (`components/kids/aprender/`) e **Para fazer** (`components/kids/para-fazer/`): a trilha
+  de agora, os pedidos (`lib/pedidos.ts`: o que é só da escola não abre em casa), as outras trilhas, o
+  desafio e "Para relembrar". Curso só aparece dentro de trilha.
+- **Trilha** (`components/kids/trilha/`): `Percurso` desenha o caminho em S e os selos; a faixa cinza sai
+  das medidas reais das paradas (`lib/caminho.ts`), então passa pelo meio de cada selo em qualquer
+  largura. Toda etapa abre a mesma janela (`EtapaQueAbre`), que diz o que é antes de entrar; Ctrl e o
+  botão do meio seguem o endereço. Nenhuma etapa fica trancada por ordem. Caminho ou Lista é preferência
+  da conta (`trackView`).
+- **Baú** (`trilha/bau.tsx`, `use-bau.ts`): um por unidade. O servidor confirma primeiro, a tampa abre
+  com a animação do ediSVG (`ChestAnimation`) e só então aparece o prêmio. Se a animação não carregou, o
+  desenho dá uma sacudida e o fim dela avisa: nenhuma espera é contada no relógio.
+- **Desafio** (`trilha/desafio.tsx`): os cartões e a mesma janela da etapa. O Explorador passa pela
+  janela; as outras faixas entram direto.
+- **Curso** (`components/kids/curso/`): `lib/curso.ts` monta módulos e aulas. Módulo sem aula publicada
+  não aparece nem conta na numeração; curso sem nenhuma conta que as aulas estão chegando. Do Arquiteto
+  em diante há Caminho ou Lista. Com mais de um módulo, só o de agora fica aberto. O prazo só aparece
+  quando o acesso tem data (`lib/prazo-de-acesso.ts`).
+- **Voltar do curso** (`lib/course-return.ts`): a origem viaja em `?de=`, com lista fechada; sem ela, a
+  volta é a trilha dona do curso. O rótulo sai do `voltarPara`.
+- **Aula** (`components/kids/aula/`): o alto (`AltoDaAula`, um pedaço por parte, e a barra inteira na
+  Faísca), a resposta do projeto (`RespostaDoProjeto`), a pergunta do fim (`Conte`), o fim
+  (`FimDaAula`) e a aula trancada. O pé é do member-shell (`lesson-section-nav.tsx`) e o miolo dos
+  blocos também: aqui só entram os rótulos e os tamanhos (`app/aula.css`).
+- ⚠️ O player põe `data-band` no próprio contêiner, porque a faixa das ferramentas (`creatorBand`) pode
+  ser diferente da faixa da plataforma. O CSS da aula lê dali.
+- ⚠️ `app/aula.css` fica FORA de camada: ele ajusta o pé da aula, que vem do tema sem camada.
+- `LessonCelebration` e `KidsLessonProgress` ficam para o tablet da escola e o palco de gravação.
+- Testes: `tests/{inicio,aprender,trilha,curso,aula}.test.tsx`. No navegador:
+  `node tests/jornada-browser.mjs` (`--so=trilha`, `--faixa=faisca`, `--larguras=1440,390`; `--fotos`
+  guarda em `.cache/fase1-familias/jornada/`).
+
 ## Explorador: plataforma no desenho de 24/12/2026
 
 Canvas D4LynS8T4XhUbqWrAtQAgj; a cópia (geradores e uma foto por prancha) fica em
-`docs/propostas/explorador-plataforma-2026-12-24/`. Só o Explorador muda; as peças de Construtor e
-Inventor que dividiam arquivo com ele (`explorador-home.tsx`, `explorador-curso.tsx`) ficaram só
-deles, com `faixa` obrigatória.
+`docs/propostas/explorador-plataforma-2026-12-24/`.
 
-- **Peças** em `components/kids/explorador/pagina.tsx` (`ExploradorHeroi`, `ExploradorSecao`,
-  `ExploradorRecado`, `Ladrilho`, `OuvirRedondo`, `VoltarPara`), até a tela passar
-  para as peças do design system. Janela e escolha já são as de lá (`Janela`, `Escolhas`). UM botão
-  amarelo por tela, e o Ouvir só lê frase da plataforma. Os `Dialog` comuns ganham o desenho pelo CSS
-  (`app/explorador-aula.css`, `[data-band="explorador"] .sz-modal`).
-- **Início** (`explorador-inicio.tsx`): herói com as partes da aula de agora
-  (`server/partes-da-aula.ts`), "Seu dia" em três cartões, criações e uma novidade. Com as missões do
-  dia feitas, o herói vira "Você fez tudo de hoje!" e não empurra tarefa.
-- **Aprender** (`explorador-aprender.tsx`), **Pedidos** (`explorador-pedidos.tsx`), **curso**
-  (`curso-do-explorador.tsx`), **desafios** (`explorador-desafios.tsx`). O caminho da trilha é o de
-  sempre: mudaram só a janela da etapa (`janelaDaEtapaNoExplorador`) e o baú fechado, que diz o que
-  falta (`faltaNaUnidade`, `frasesDoQueFalta`).
-- **Aula**: a barra tem um pedaço por parte; o "Me ajuda" abre `ajuda-da-aula.tsx` (o app desenha o
-  pedido pelo `renderHelpForm` do `LessonSections`); "Para seguir" diz só o que falta, com Ouvir; o
-  "Conte o que você mudou" junta frases, texto, fala e desenho num cartão.
-- **Menu do perfil**, **Apoios** e o aviso de novidades têm o ramo da faixa no próprio arquivo.
-- Provas no navegador: `node tests/explorador-inicio-browser.mjs` (`--fotos` guarda em
-  `.cache/fase1-familias/explorador-inicio/`). Testes: `explorador-janelas`, `-home`, `-aula`,
-  `-desenho` e `aprender-lista`.
+- **Peças** em `components/kids/explorador/pagina.tsx`, até as telas que ainda as usam (oficinas e
+  bibliotecas) passarem para as peças do design system. O Ouvir só lê frase da plataforma. Os `Dialog`
+  comuns ganham o desenho pelo CSS (`app/explorador-aula.css`, `[data-band="explorador"] .sz-modal`).
+- **Aula**: o "Me ajuda" abre `ajuda-da-aula.tsx` (o app desenha o pedido pelo `renderHelpForm` do
+  `LessonSections`) e "Para seguir" diz só o que falta, com Ouvir.
 
 ### Bibliotecas do Explorador
 
@@ -433,44 +455,6 @@ recusa segue igual (o recado ou `RECADO_PADRAO_DA_RECUSA`). Teste: `tests/mural-
 - **Voz para recados nas telas do Explorador:** a ajuda, a resposta à equipe, o "olhar de novo" dos avisos e a
   ajuda da aula usam `messageVoiceFor` com `teamMessage`. "Algo me incomodou" não tem o Falar.
 
-## Aprender da Faísca redesenhado (canvas de 15/12/2026)
-
-- Canvas "Aprender da Faísca: problemas e proposta" (artifact RkLbK4q6AJWVDoWNxfpcpB). Na Faísca,
-  `AprenderLista` devolve `AprenderFaisca` (`components/kids/faisca/faisca-aprender.tsx`); as
-  outras faixas não mudam. Ordem: a trilha do herói (`trilhaDoHeroi`: em andamento → a principal
-  → a primeira não feita) → "Pedidos para você" → "Mais trilhas" (não feitas primeiro, as feitas
-  no fim com o selo "Terminou!") → o desafio. Um só botão amarelo na página (o do herói).
-- Sem XP, "faixa", "Para relembrar" nem barra de progresso: o caminho são bolinhas
-  (`bolinhasVisiveis`, janela de 7 acima de 8 itens). A cor de cada área é `corDaAreaFaisca`
-  (nunca o verde do Aprender, AA sobre branco).
-- Pedidos (`PedidosFaisca` em `para-fazer.tsx`): o cartão inteiro é o link, o prazo vira selo
-  (`diaDoPrazo`), o recado vira envelope (`SeloRecados`) e o estado vira selo curto (`ESTADO_CURTO`);
-  sem botão dentro de link.
-- Testes: `tests/faisca-aprender.test.tsx` e o caso Faísca de `tests/para-fazer-pagina.test.tsx`.
-
-## Início da Faísca redesenhado (canvas de 15/12/2026, opção A "Novidade")
-
-- Canvas "Início da Faísca: estudo e proposta" (artifact 1Jamwjf1BodnZNW3cEGErw). Ordem:
-  cabeçalho (Ouvir de 56 px) → herói → as três portas → **Novidade** (um curso novo por vez, só
-  fora da primeira visita) → Minhas criações → a faixa menta da família. A Faísca NÃO mostra mais
-  `UltimosLancamentos` nem a banda separada do aviso: `app/(app)/page.tsx` passa `novidade` e
-  `avisoFamilia` ao `FaiscaHome` e usa `KidsBand larga` (85rem).
-- **Herói** (`Retomar`): no computador, o Zappy com o balão e o Ouvir redondo dentro da coluna de
-  texto (46fr/54fr), o título, o botão amarelo grande (`FaiscaBotao amarelo grande`) e as
-  estrelas "para ganhar" embaixo; no tablet e no celular, uma pílula do Zappy sobre a arte e o
-  botão da largura toda no celular. Curso com as 3 estrelas: o botão diz "Rever".
-- **Portas** (`faisca-porta.tsx`): segurar 550 ms diz o nome pela voz do aparelho (e o toque que
-  vem depois não navega); o alto-falante ao lado do título só no `xl`.
-- **Minhas criações** (era "Suas criações"; o mesmo nome do Criar desde 16/12/2026): miniatura 4:3 com a pílula colorida da ferramenta e o nome numa linha com o
-  Ouvir redondo (`textoLivre`: o nome é da criança). Sem criações, um cartão "Faça sua primeira
-  criação" leva ao Criar.
-- **Novidade**: o cartão inteiro é o link (`after:inset-0`), o Ouvir fica por cima (`z-10`) e o
-  "Ver" é desenho (`aria-hidden`).
-- **Família**: `FamilyWatchNotice variante="faisca"` é a faixa menta com o coração e o Ouvir; a
-  frase mantém "quanto tempo você usa" (ECA).
-- Testes: `tests/faisca-home.test.tsx` (ordem, primeira vez sem novidade, prateleira vazia,
-  Rever); fotos: `node tests/faisca-visual-browser.mjs inicio-retomar inicio-primeira-vez inicio-rever`.
-
 ## Pensa Faísca: "Fazer no Estúdio" (15/12/2026)
 
 - `/pensa` passa `studioIdeas` ao `PensaClient` só quando a criança tem a ferramenta `studio`, o
@@ -489,7 +473,7 @@ recusa segue igual (o recado ou `RECADO_PADRAO_DA_RECUSA`). Teste: `tests/mural-
 
 - No lugar do `<details>` "Outros cursos disponíveis", todas as faixas mostram "Últimos
   lançamentos": os 3 cursos publicados mais recentes da faixa do aluno, com "Ver todos" para
-  `/trilhas` (`components/kids/home/ultimos-lancamentos.tsx`, regra pura em
+  `/trilhas` (`components/kids/inicio/cursos-novos.tsx`, regra pura em
   `lib/ultimos-lancamentos.ts`). Filtro: `allAges` ou a `ageBand` do curso igual à faixa; sem
   acesso fica de fora; ordem pelo `publishedAt` (sem data, no fim); o curso do destaque
   "Continuar" não se repete. Botão "Começar agora", "Continuar" ou "Revisar curso".
@@ -638,13 +622,10 @@ comemoração de posto) são histórico: essas telas saíram. Hoje:
 - **Trilhas:** `app/(app)/trilhas` (as da faixa, as "para relembrar" e as livres), `trilhas/[id]`
   (uma trilha, com os itens em ordem e a marca de desafio) e `trilhas/desafio` (a trilha desafio,
   calculada no members). Regras de tela em `lib/band-tracks.ts` (`mainTrack`, `nextItem`,
-  `itemStatus`, `challengeGroups`, `alsoIn`) e as peças em `components/kids/band-tracks/`.
+  `itemStatus`, `challengeGroups`, `alsoIn`) e as peças em `components/kids/trilha/`.
 - **Menu:** "Trilhas" no lugar de "Cursos" (`components/kids/nav.ts`), com a faixa no cartão do
   menu. Os endereços antigos (`/cursos/trilha/[level]`, `/maestrias`, `/maestrias/[areaId]`) são
   páginas que só redirecionam (308) para as trilhas.
-- **Início:** `components/kids/home/track-home-cards.tsx` (Sua trilha, o desafio, Minha semana) e
-  `home/faisca-home.tsx` (o Início da Faísca: três cartões grandes, moedas, missão de hoje e
-  conquistas, com o botão Ouvir).
 - **Perfil:** Minhas faixas e os selos das trilhas (`components/kids/my-bands.tsx`).
 - **Ranking:** ranking do mês e liga da semana dentro da faixa (`app/(app)/ranking`). Com a chave
   dos pais desligada (padrão na Faísca), a página explica e não lista ninguém. A aura do avatar
@@ -1962,32 +1943,9 @@ no globals.css). **`/estudio` gated pelo RANK:** `studio-full-client` passa
 `level`/`allowedModes` derivados da jornada via `resolveStudioTier` (member-shell) ao
 `StudioEditor` — o nível decide o MODO do editor; os BLOCOS vêm do currículo (ver a seção
 abaixo).
-Home com mascote + card-herói "Continuar" (`continue-hero.tsx`), **trilha serpenteante** no detalhe do curso
-(`course-trail.tsx` + `trail-layout.ts` puro/testado: módulo = unidade temática
-cyan→lime→rosa→verde→gradiente via `unit-theme.ts` (nomes históricos; hoje azul→laranja→rosa→
-verde→laranja-gradiente), aula = nó circular; com a **trava sequencial** do curso
-(`sequential_lock`, estilo Duolingo) as aulas posteriores vêm `locked` do members → nó com
-CADEADO, NÃO clicável (estado `'locked'` em `trail-layout`); a mini-trilha lateral e a página da
-aula seguem a mesma regra, e abrir uma aula travada por URL cai no **423** → `KidsLockedLesson`
-(recado com mascote); equipe interna ignora a trava. Sem ícone por tipo: a outline não expõe
-blocos).
-
-⭐ **Módulo sem aula PUBLICADA não vira unidade (22/08/2026).** O `getMyCourse` do members filtra
-as AULAS por `isPublished`, mas o módulo em si continua vindo no outline — então um módulo que a
-autora ainda está montando desenhava um banner sozinho, com "0/0 aulas", um baú impossível e nada
-embaixo. A régua é **`visibleModules(course)`** (`trail-layout.ts`), usada pela trilha do curso E
-pela mini-trilha lateral da página da aula. Numeração ("Unidade N"), tema e o serpenteado saem do
-índice do que APARECE, senão um módulo vazio no meio pularia um número na cara da criança. ⚠️ O
-filtro é DAQUI, não do members: o backend segue contando e travando pelo outline inteiro, e o
-percentual do curso não muda (módulo vazio não tem aula para somar). ⚠️ A comunidade ADULTA
-continua como estava — o pedido foi para o kids.
-
-⚠️ **Curso com NENHUMA aula publicada precisa de recado, não de vazio** (achado do full review):
-antes os banners dos módulos preenchiam a página; escondendo-os, sobrava capa + barra de progresso
-+ um vão mudo, que lê como página quebrada. O `CourseTrail` devolve um recado com o Zappy dormindo
-quando `buildTrail` vem vazio.
-
-E **celebração** ao
+Com a **trava sequencial** do curso (`sequential_lock`), as aulas posteriores vêm `locked` do members: o
+selo leva cadeado e não abre, e a aula travada aberta pelo endereço cai no **423** (`aula/trancada.tsx`);
+a equipe interna ignora a trava. E **celebração** ao
 concluir aula (`lesson-celebration.tsx`: mascote + confete CSS puro + barra antes→depois; o
 `complete()` não-silent abre o overlay em vez de navegar; auto-complete a ~90% segue só com
 toast). **Mascote Zappy** = o vagalume oficial da marca (`mascot.tsx`, um sprite WebP transparente
@@ -2155,8 +2113,8 @@ escuro e logo) e `52de024f` (3D).
   sombra de antes. O degrau cheio de 5px que se mexe continua só nos nós que abrem aula; com ele
   a aula travada pareceria um botão. Os baús FECHADO e JÁ ABERTO seguem a mesma régua desde
   04/10/2026 (pedido dela): o mesmo volume baixo e cinza e o `cursor-not-allowed`, porque
-  nenhum dos dois faz nada ao toque; o degrau alto e dourado, que afunda, é só do baú liberado
-  (`tests/trail-chest.test.tsx`). Nas ferramentas o relevo vale só nas galerias (ver o
+  nenhum dos dois faz nada ao toque; o degrau alto e dourado, que afunda, é só do baú liberado.
+  Nas ferramentas o relevo vale só nas galerias (ver o
   CLAUDE.md do ui).
 - **Conferência visual** (o app exige banco e login): `tmp/pen/` (fora do git) tem uma cópia da
   conferência das telas-modelo (`?tema=pink` liga o Pink), o servidor `:4803`, uma amostra das
@@ -2269,10 +2227,8 @@ Pedagógicas, seção 6 ("Mesmos nomes nas duas comunidades"), e o desenho da un
 
 - **"Aventura" e "fase" não nomeiam curso nem aula.** Aventura pode descrever a história ou o tema
   de um curso; fase, só um nível de verdade dentro de um jogo. **"Mundo" e "unidade" não nomeiam o
-  módulo.** Desde 23/10/2026 a trilha do curso mostra **Módulo N** na faixa de cada grupo
-  (`course-trail.tsx`), o baú diz "Você terminou o Módulo N" (`trail-chest.tsx`) e o "Baú do
-  Módulo" está em `trail-chest.tsx`, `lesson-celebration.tsx`, `missions-panel.tsx` e
-  `xp-sources.ts` (era "Mundo"). Na fala de aula e no Como fazer, também é módulo. "Explorador(a) de Mundos" e "Arquiteto(a) de Mundos" são nomes de posto, não de módulo,
+  módulo.** Desde 23/10/2026 o curso mostra **Módulo N** em cada grupo (`curso/aulas.tsx`); o "Baú do
+  Módulo" está em `missions-panel.tsx` e `xp-sources.ts` (era "Mundo"). Na fala de aula e no Como fazer, também é módulo. "Explorador(a) de Mundos" e "Arquiteto(a) de Mundos" são nomes de posto, não de módulo,
   e ficam.
 - **O que continua só do Kids:** os postos (Faísca até Lenda) e a "Trilha <posto>", a Jornada do
   Criador, as moedas Zappy, a sequência de dias, as regras do Zappy, do Pensa, dos créditos e das
@@ -2411,36 +2367,9 @@ status não-200 ao listar os próprios perfis também renderiza `ProfilesUnavail
 Junto no lote: o **opt-in de perfil público entrou na CRIAÇÃO** (antes só na edição — o auth/shell
 aceitam `publicProfileEnabled` no create desde 08/2026) e o nome valida **≥3 letras no client**
 (o auth já exigia; "Bê" caía em toast genérico).
-**Fase 2 — guia da CRIANÇA (08/2026):** na HOME, `components/kids/child-guide.tsx` (client) entre a
-saudação e o ContinueHero — boas-vindas do Zappy 1×/perfil **neste navegador/dispositivo** (flags
-versionadas `sz:kids:onboarding:v2:child:*`,
-copy criança, SEM "pular") + passo `avatar` (sem foto do avatar 3D → convite com CTA "Criar meu
-avatar" direto a `/meu-avatar?returnTo=%2F` + "Agora não", que grava apenas em `sessionStorage` e
-volta numa nova sessão) + passo `start` (nenhuma aula aberta/concluída E
-`pickContinueCourse` ≠ null → balão arrow-down apontando o "Começar" do herói + "Entendi").
-Resolver puro `resolveChildGuideStep` em `lib/guide.ts` (avatar PRIMEIRO — ordem da usuária; os
-passos somem SOZINHOS quando a coisa acontece: montou avatar/abriu aula). O modal usa
-`childWelcomeSteps`: as AÇÕES que ainda faltam (não promete "primeira aula" para quem já estudou
-nem aponta "Começar" sem curso liberado) **seguidas da explicação FIXA do app** (aulas, XP/foguinho,
-Estúdio, Mural, jornada).
-⚠️ **A explicação fixa é o conserto de 14/08:** antes só existiam os passos condicionais, então quem
-já tinha avatar e já tinha estudado abria "Como funciona?", lia UMA linha sobre XP e o "Vamos lá"
-fechava sem nada acontecer — o botão prometia o que o app não tinha. Duas regras nasceram daí:
-(a) `hasActionableWelcomeStep(steps)` decide o **auto-abrir** (a explicação sozinha NUNCA abre a
-modal na cara de quem já sabe tudo) e (b) decide o **rótulo do CTA** (`GuideWelcomeDialog` ganhou
-`continueLabel`): "Vamos lá! 🚀" só quando há balão a revelar, senão "Entendi!". A numeração
-1️⃣2️⃣3️⃣ SAIU (com 5 a 7 itens ela acabava e virava ⭐ no meio da lista); cada passo tem emoji
-temático. Sinais 100% derivados
-do que a home JÁ busca (`avatarPhotoUrl`, `courses[].progress`) — zero fetch novo; falha ao buscar
-avatar vira estado `null` (desconhecido) e não dispara convite falso. O
-`GuideWelcomeDialog` virou GENÉRICO (`title`/`description`/`steps`/`onSkip?`; os pais injetam
-passos dinâmicos) e o `GuideBalloon` ganhou `actions?`. Crianças e pais reabrem o guia por "Como
-funciona?"; `/api/onboarding/events` registra eventos agregáveis sem ids/PII. ⚠️ Deliberado: SEM balão no mapa
-`/cursos` (o medalhão "Você está aqui" já se autoguia) e SEM guiar a produtos vendidos à parte.
-Regressões puras e de componentes reais (modal, copy/clique do Concluir, largura dos targets e os
-estados sem matrícula/indisponível) ficam em `tests/guide.test.ts`,
-`tests/profile-allowance.test.ts`, `tests/guide-components.test.tsx`,
-`tests/profile-entry-states.test.tsx` e `tests/onboarding-integration.test.tsx`.
+**O guia da criança saiu** (25/12/2026): nenhuma página o abria mais. A primeira vez agora é a do Início
+(`inicio/primeira-vez.tsx`). `lib/guide.ts` e `lib/onboarding-telemetry.ts` ficaram só com a rota
+`/api/onboarding/events`.
 
 O RESPONSÁVEL faz login (sessão da CONTA) e a borda manda escolher um **perfil de criança**
 antes de entrar na área de aprender. `src/proxy.ts` seta `requireProfileSelectPath: '/perfis'`
@@ -3518,7 +3447,7 @@ Essas telas não têm imagem-modelo, então seguem a régua das que têm. Todas 
 do motivo (`chip`), o h1, as frases, os botões em pílula chapada e a letrinha miúda (`footnote`);
 `closing` abre a faixa lilás com um `KidsClosingCard` (a Comunidade dos Criadores no produto
 bloqueado). Usam o molde: `KidsLockedProduct`, `KidsJourneyLockedProduct`, `KidsJourneyLockedStudio`,
-`KidsLockedCourse`, `KidsLockedLesson` e `KidsLockedSpace`. Antes cada uma escrevia a coluna à mão, e quatro já tinham drifado
+`KidsLockedCourse` e `KidsLockedSpace`. Antes cada uma escrevia a coluna à mão, e quatro já tinham drifado
 (duas sem faixa, três tamanhos de título, dois botões).
 
 ⚠️ **Nas rotas de ferramenta (Estúdio, Pinta, Pensa, Molda) o recado vai dentro do
@@ -3828,8 +3757,7 @@ do `FocusModeToggle`), `size-11` (alvo de toque de mão pequena), `aria-label`/`
 - **Regra do `showLabel`** (para não voltar ao "cada um de um jeito"): LIGADO quando o botão está
   sozinho numa linha de cabeçalho (a criança lê para onde vai — trilha, curso, espaço, compras);
   DESLIGADO quando divide a linha com outros controles (aula, avatar). O botão é idêntico nos dois.
-- Deliberadamente FORA: os CTAs redondos de tela vazia/celebração (`kids-locked-lesson`, trilha
-  bloqueada, `lesson-celebration`, `not-found`, `esqueci-senha`) — são ação centralizada, não setinha
+- Deliberadamente FORA: os CTAs redondos de tela vazia/celebração (trilha bloqueada, `lesson-celebration`, `not-found`, `esqueci-senha`) — são ação centralizada, não setinha
   de cabeçalho; padronizar junto deixaria dois botões concorrendo na tela. Também fora o "Voltar ao
   modo normal" do `kids-lesson-blocks` (criação guiada): fecha um overlay, não navega.
 - ⚠️ `variant='overlay'` NÃO aceita `showLabel` (o tipo proíbe): o véu translúcido que dá
@@ -3843,22 +3771,7 @@ do `FocusModeToggle`), `size-11` (alvo de toque de mão pequena), `aria-label`/`
   compilava e rendia um botão sem handler, um controle morto com cara de clicável.
 Teste de contrato: `tests/back-button.test.tsx`.
 
-⚠️ **"Trilha" tem dois donos agora.** A trilha do CURSO é a serpentina de aulas (`course-trail`); a
-trilha do NÍVEL é `/cursos/trilha/[level]`. Como a página do curso ganhou uma setinha para a
-segunda, tudo que volta para a página do curso passou a dizer **"curso"** (o `aria-label` da aula, a
-`lesson-celebration` e o `kids-locked-lesson`) — senão a mesma palavra levaria a dois lugares em
-telas seguidas.
-
-**A setinha da página do curso lembra de onde você veio.** A página é alcançável por 6 caminhos e
-não tinha saída nenhuma. A origem viaja em **`?de=`** (allowlist, mesma régua do
-`resolveAvatarReturnPath` — `?de=` vem da URL, então valor desconhecido cai no default em silêncio),
-emitida SÓ pelas duas saídas da home (`course-card.tsx` e o `courseHref` do `continue-hero.tsx`).
-Sem ela — link direto, favorito, volta da aula, card da trilha — o destino é a **trilha DONA do
-curso**, resolvida por `lib/course-return.ts` (`trilhaHrefForCourse`/`resolveCourseBack`, puros).
-Desde 14/08 cada degrau tem um único dono: Primeiros Passos → Faísca, Iniciante 2D → Construtor(a)
-e assim por diante. `lenda` → trilha da Lenda; curso sem `level` válido → mapa (`/cursos`), nunca uma
-tela sem saída. A página não precisa mais buscar gamificação para desempatar a volta. Testes:
-`tests/course-return.test.ts`.
+**A volta do curso** lembra de onde a pessoa veio: ver "Início, Aprender, trilha, curso e aula".
 
 ## "Primeiro, assista ao vídeo" + o vídeo flutuante na aula (03/10/2026)
 
@@ -3929,7 +3842,7 @@ sob o botão travado avisa isso quando é o caso (`nextLessonLocked`), senão a 
 como "eu fiz algo errado"; o aviso do editor no admin diz o mesmo à autora. Pelo mesmo motivo a copy
 dos cadeados virou **DESCRITIVA** ("abre quando a anterior for concluída") em vez de imperativa
 ("conclua a aula anterior"): quando a anterior é a "em breve", a ordem é impossível de cumprir —
-`kids-locked-lesson`, o `nodeAria` do `course-trail` e o item travado da mini-trilha.
+o nome falado de cada aula do curso (`curso/caminho.tsx`) e o item travado da mini-trilha.
 **Follow-up conhecido:** a trilha ainda não distingue "travada porque falta concluir" de "travada
 porque a anterior está em produção". Distinguir exige um `comingSoon` no `LessonOutlineView` (o
 `findOutline` do members não olha blocos hoje).
@@ -4215,20 +4128,10 @@ comportamento antigo) + `GET /members/gamification/me` p/ widgets. Server Compon
   `celebration = {progress, gamification}`); auto-complete a ~90% vira toast `+N XP`.
 - `kids-quiz.tsx` — tela de aprovado mostra chip +XP e badges destravadas (vêm na resposta do
   submit).
-- `course-trail.tsx` + `trail-layout.ts` + **`trail-chest.tsx`** — nó de BAÚ no fim de cada
-  unidade. O índice global do serpenteado avança TAMBÉM no baú (offsets consecutivos seguem
-  diferindo de 1, travado em teste), e o `trail-layout` só devolve a POSIÇÃO dele.
-  ⭐⭐ **CLICÁVEL desde 09/2026:** a criança clica, o baú abre com animação, confete e som, e AÍ
-  ganha o XP + moedas. Antes o `unit_complete` caía sozinho no `complete` da última aula do
-  módulo e o baú era só desenho. O estado (`liberado`/`resgatado`/prêmio) vem do SERVIDOR em
-  `ModuleOutlineView.chest` — derivar no cliente não sobrevivia a um F5. O claim é
-  `POST /members/courses/:slug/units/:moduleId/chest/claim`, revalidado no servidor e idempotente
-  pelo índice único de `xp_events`; contas antigas nascem com os baús ABERTOS, porque a linha
-  `unit_complete` que elas já têm no ledger É o carimbo (sem backfill).
-  ⚠️ **Só o KIDS** trocou de modelo: a vitrine ADULTA não tem trilha nem baú, então lá o XP de
-  unidade continua caindo no complete. ⚠️ Fechado, o baú **não é `<button>`** (seria parada de
-  foco que não faz nada) — o estado vive no `aria-label`, como sempre foi. Fechado = tracejado
-  neutro; liberado/aberto = OURO (`kids-unit-tesouro`, o `--sz-kids-amarelo` da marca).
+- **Baús.** Desde 09/2026 a criança abre com um toque, e só então ganha XP e moedas. O estado vem do
+  servidor; derivar no navegador não sobreviveria a um F5. O baú do módulo do curso não tem mais tela:
+  abrir o da unidade da trilha junta os dos cursos dela (`trilha/bau.tsx`). ⚠️ **Só o KIDS** trocou de
+  modelo: na vitrine ADULTA o XP de unidade continua caindo no `complete`.
   **Baú ediSVG (31/10/2026):** a animação e a reserva estática vêm da mesma exportação,
   com recursos endereçados pelo conteúdo. O claim continua antes da abertura e o prêmio
   aparece depois da transição. Economia de dados, movimento reduzido ou falha do player
@@ -4938,15 +4841,14 @@ Não importar o editor nem manter um segundo renderer. Exportações são dados 
 - Movimento reduzido e economia de dados mostram apenas a reserva. Fora da tela/aba oculta o
   runtime pausa. Trocar arte ou desmontar cancela a carga e descarta a sessão e seus recursos.
   Áudio de celebração continua em KidsConfetti, fora da arte vetorial.
-- `CourseTrail` aceita a referência canônica `ModuleAnimation` do Members. `TrailUnitBody` mede os
-  obstáculos e reposiciona a arte após mudanças de coluna/aulas. O player fica absoluto na caixa
-  9/8, sem impor a proporção intrínseca da reserva. A reserva continua visível se o JSON falha.
-  Aula atual, cadeados, balões e baú preservam sua autoridade e navegação.
-- `TrailChest` chama o servidor antes de abrir. `ChestAnimation` usa a máquina Baú, a entrada
-  aberto e o estado terminal Aberto da camada Tampa. Um evento gráfico nunca concede XP/moedas.
-  Clique duplo usa um pedido; resposta sem prêmio abre sem festa; falha permite tentar novamente.
-  Os estados estáticos fechado/aberto são exportados do mesmo projeto. A reserva aberta vem do
-  estado Aberto, não de uma ilustração antiga. Movimento reduzido termina sem esperar animação.
+- `TrailUnitBody` recebe só a referência canônica `ModuleAnimation` do Members, mede os obstáculos
+  (`data-trail-obstacle`) e reposiciona a arte após mudanças de coluna ou de aulas. O player fica
+  absoluto na caixa 9/8, sem impor a proporção intrínseca da reserva, que continua visível se o JSON
+  falha.
+- O baú chama o servidor antes de abrir. `ChestAnimation` usa a máquina Baú, a entrada aberto e o
+  estado terminal Aberto da camada Tampa. Um evento gráfico nunca concede XP nem moedas. Clique duplo
+  usa um pedido; resposta sem prêmio abre sem festa; falha permite tentar de novo. Os desenhos parados
+  saem do mesmo projeto. Movimento reduzido termina sem esperar animação.
 - Dev/build executam `../edisvg/scripts/sync-assets.ts public`: manifest/hashes, 14 arquivos
   necessários, URLs imutáveis. Projetos editáveis e exportações completas ficam em art/edisvg,
   no Git e fora do Docker. A antiga variável NEXT_PUBLIC_KIDS_CHEST_RIVE_URL deixou de ser lida.
@@ -5176,7 +5078,7 @@ diante. Texto que muda de faixa fica dentro da peça, nunca numa cópia dela.
 - `festas-depois-da-aula.tsx`: o "Continuar" do fim da aula passa pelas conquistas novas e, quando o
   curso chega a 100% agora e sem publicação pendente, pela festa do curso; só então navega.
 - `janelas-do-bau.tsx`: fechado (com o que falta), pronto (Faísca), abrindo, aberto e não abriu. O
-  pedido ao servidor é do `useAbrirBau` (`band-tracks/`), o mesmo na trilha e no curso. O servidor paga
+  pedido ao servidor é do `useAbrirBau` (`trilha/`). O servidor paga
   cada baú uma vez: tentar de novo é seguro.
 - `ajuda-da-aula.tsx`: figuras na Faísca, quatro respostas no Explorador, a pergunta escrita do
   Construtor em diante. O envio é o do `LessonHelpFormView` do member-shell (`renderHelpForm`).
