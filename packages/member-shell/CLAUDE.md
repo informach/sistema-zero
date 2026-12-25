@@ -4200,10 +4200,9 @@ pressão de disco — o rascunho da criança sumia sem culpado.
 ## Ajuda e objetivos de seção — 11/09/2026
 
 `section-help` aceita `requestId` UUID: o player mantém a chave ao repetir o mesmo pedido após falha
-de rede e usa o `threadId` retornado em Ver conversa. `TeacherLessonLink` permite retornar ao hash
-`#section=<id>`; o player só abre seção acessível. `helpContext` da mensagem guarda revisão e pendências.
-O rótulo do link é `copy.secoes.voltarParaSecao` do `LessonCopy` ("Voltar à seção" no adulto, "Voltar à parte"
-no Kids). `useTeacherUnread(scope, enabled = true)` revalida por navegação (com `enabled` falso não busca), foco/visibilidade, eventos de leitura/resposta e a cada 30s
+de rede e usa o `threadId` retornado em Ver conversa. Cada app monta o link de volta ao hash
+`#section=<id>` na tela da conversa; o player só abre seção acessível. `helpContext` da mensagem guarda revisão
+e pendências. `useTeacherUnread(scope, enabled = true)` revalida por navegação (com `enabled` falso não busca), foco/visibilidade, eventos de leitura/resposta e a cada 30s
 em primeiro plano. Compartilhado pelo sino do Kids e pela moldura do adulto (`CommunityFrame`, uma leitura só).
 `SectionProjectCheck` mostra cada objetivo e só atualiza progresso após resposta persistida.
 Não confundir estrutura verificada no servidor com execução comprovada do jogo.
@@ -4283,8 +4282,7 @@ Aventura) e o adulto dizia seção e professor; a unificação juntou os dois.
   (`pinta.confirmarEnviar`/`confirmarReenviar`); o botão dela segue "Enviar". ⚠️ O rótulo do recado do
   Estúdio é só "Recado": o componente completa com "(opcional)". O da galeria já vem completo ("Recado
   (opcional)").
-- **`secoes.voltarParaSecao`** ("Voltar à parte"): o rótulo do `TeacherLessonLink`. **`secoes.indice` e
-  `secoes.lista` têm nomes DIFERENTES** (o `summary` e o `nav` do índice; dois marcos com o mesmo nome o
+- **`secoes.indice` e `secoes.lista` têm nomes DIFERENTES** (o `summary` e o `nav` do índice; dois marcos com o mesmo nome o
   leitor não separa): "Partes da aula" e "Escolha uma parte da aula".
 - Testes: `community-kids/tests/copy-vocabulario.test.ts` (o contrato e o guarda), a prévia e o ensaio em
   `admin/tests/lesson-structure-preview.test.tsx` e `lesson-rehearsal.test.tsx`, e a pergunta mudada em
