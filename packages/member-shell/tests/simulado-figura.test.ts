@@ -15,9 +15,9 @@ import { lerSimulado } from '../src/components/activity-library/explorador-simul
 const docs = resolve(import.meta.dirname, '../../../docs/aulas-interativas/arquiteto')
 function provaDe(arquivo: string) {
   const manifesto = parseActivityManifestJson(readFileSync(resolve(docs, arquivo), 'utf8'))
-  const atividade = manifesto.kind === 'library' ? manifesto.activities[0]! : manifesto.activity
+  const atividade = manifesto.kind === 'library' ? manifesto.activities[0]! : manifesto
   const conteudo = ActivityPublicationContentSchema.parse(
-    materializeActivityManifestContent(atividade.content, randomUUID),
+    materializeActivityManifestContent(atividade.content, () => randomUUID()),
   )
   const aluno = toLearnerActivityContent(conteudo, conteudo.variants[0]!.id)!
   return { aluno, simulado: lerSimulado(aluno)! }
