@@ -27,5 +27,5 @@
 
 ## No código
 
-- **Peça:** `BarraDoEditor`, com o `BotaoDePainel` e o `AvisoDaBarra`, em `packages/ui/src/kids/editor.tsx`. No Pinta, no Molda e no Pensa, `BarraDaFerramenta`; no Estúdio, `BarraDaFaixa`
+- **Peça:** `BarraDoEditor`, com o `BotaoDePainel` e o `AvisoDaBarra`, em `packages/ui/src/kids/editor.tsx`. No Pinta, no Molda e no Pensa, `BarraDaFerramenta`, com `comandos`, `paineis`, `acoes` (Versões, Baixar), `mais` (o que vai para "Mais opções") e `onMudarNome` (o lápis); no Estúdio, `BarraDaFaixa`
 - **Substitui:** EditorTopbar do Pinta e do Molda, as barras do Pensa e do Cenários

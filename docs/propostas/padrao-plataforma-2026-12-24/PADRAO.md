@@ -361,6 +361,7 @@ computador grande.
 | Alto da aula | Entra "Aulas", que abre a lista de aulas | Igual, com a palavra embaixo do desenho |
 | Pé da aula | O caminho do que falta sobe para uma linha só dele quando não cabe ao lado | O caminho em cima; embaixo, a ajuda, com a palavra embaixo do desenho, e o botão de seguir |
 | Objetivos do projeto | O título e Verificar projeto numa linha, a barra inteira embaixo | As figuras em cima e a frase embaixo, em cada objetivo |
+| Partes em tela menor | Desenho ao lado da palavra | Sem largura, o desenho sobe e a palavra fica embaixo: as partes aparecem todas |
 | Barra das ferramentas | O nome do projeto é o último a encurtar: antes dele, Guardado fica só com o desenho e a miniatura sai (na Faísca ela fica). Versões, Apoios e ajuda entram em "Mais opções" (abaixo de 896) | Voltar, nome, "Mais opções" e o último botão |
 | Painel do editor | Abre por cima do trabalho, do lado direito | Sobe de baixo e deixa o trabalho à vista na metade de cima |
 | Espera, aviso e festa | Desenho em cima, texto embaixo | Igual, com o desenho menor |
@@ -376,8 +377,24 @@ computador grande.
 
 ### Outras ferramentas
 
+- **Pinta:** nada vira parte. No tablet em pé a coluna do lado desce; no celular a página rola, com os instrumentos presos embaixo, e o que sobra entra em "Mais opções".
 - **Pensa, no celular:** Plano, Conversa e Carta do jogo.
 - **Molda, em tela estreita:** o painel da criação vira Peças, Pintura ou Movimentos, e Ajustar ou Pose.
+
+### Páginas
+
+| Página | Estreita | Celular |
+| --- | --- | --- |
+| Início | Duas colunas | Uma coluna; na Faísca as portas viram linhas com figura |
+| Aprender | Duas colunas | Uma coluna |
+| Para fazer | Igual | O Ouvir fica na linha do botão |
+| Trilha | O mesmo caminho em S, menor | Igual; Caminho e Lista ocupam a largura, com o desenho maior na Faísca |
+| Curso | Uma coluna, a capa em cima | Igual, com o Ouvir em cada aula até o Explorador |
+| Resposta do projeto | Igual | O Ouvir fica ao lado da frase, sem descer |
+| Meu personagem e Meu quarto | Lado a lado a partir de 900; com o tablet em pé, o palco em cima e o painel embaixo | O palco em cima e o painel embaixo |
+| Mural | Duas colunas | Uma coluna |
+| Recados e Clube | Igual | O Ouvir e o escudo descem para a linha de baixo |
+| Sala ao vivo | O painel fica ao lado | O painel sobe do pé |
 
 ## As palavras da tela
 
@@ -2351,7 +2368,7 @@ O que no computador fica lado a lado vira partes da largura toda, uma de cada ve
 
 ##### Como é
 
-- **Partes:** Uma linha embaixo da barra, com as partes dividindo a largura. A aberta fica azul. Na Faísca e no Explorador, o Ouvir no fim da linha.
+- **Partes:** Uma linha embaixo da barra, com as partes dividindo a largura. A aberta fica azul. No celular, sem largura para o desenho ao lado da palavra, o desenho sobe e a palavra fica embaixo. Na Faísca e no Explorador, o Ouvir no fim da linha.
 - **Texto:** Uma palavra por parte. O Ouvir liga o desenho ao lugar: "No quebra-cabeça, você monta os blocos. No controle, você vê o jogo."
 - **Para todos usarem:** A aberta é anunciada, e cada parte aponta para o painel dela. As setas do teclado andam entre elas. A palavra nunca some.
 
@@ -4039,7 +4056,7 @@ A festa diminui aos poucos. Do Visionário em diante aparece o resumo do que foi
 
 ##### No código
 
-- **Peça:** `BarraDoEditor`, com o `BotaoDePainel` e o `AvisoDaBarra`, em `packages/ui/src/kids/editor.tsx`. No Pinta, no Molda e no Pensa, `BarraDaFerramenta`; no Estúdio, `BarraDaFaixa`
+- **Peça:** `BarraDoEditor`, com o `BotaoDePainel` e o `AvisoDaBarra`, em `packages/ui/src/kids/editor.tsx`. No Pinta, no Molda e no Pensa, `BarraDaFerramenta`, com `comandos`, `paineis`, `acoes` (Versões, Baixar), `mais` (o que vai para "Mais opções") e `onMudarNome` (o lápis); no Estúdio, `BarraDaFaixa`
 - **Substitui:** EditorTopbar do Pinta e do Molda, as barras do Pensa e do Cenários
 
 #### Ajuda ao lado do trabalho
@@ -4095,8 +4112,112 @@ O tamanho e as opções que a faixa tem. No celular o painel ocupa a tela embaix
 
 ##### No código
 
-- **Peça:** `PainelDoEditor`, `Opcoes`, `Opcao`, `PainelComResumo` e o lugar deles (`LugaresDoPainel`, `LugarDoPainel`), em `packages/ui/src/kids`
+- **Peça:** `PainelDoEditor`, `Opcoes`, `Opcao`, `PainelComResumo` e o lugar deles (`LugaresDoPainel`, `LugarDoPainel`), em `packages/ui/src/kids`. No Pinta, no Molda e no Pensa, `PainelDaFerramenta` (com `ouvir`, `quieto` e o `pe` do botão de guardar), os nomes de `PAINEIS_DA_FERRAMENTA` e os `ApoiosDaFerramenta`; `usePainelAberto()` diz se há um aberto
 - **Substitui:** Os menus de três pontos das ferramentas e o painel da missão
+
+#### Tela das ferramentas
+
+É a mesma tela no Pinta, no Molda e no Pensa: a barra no alto, os instrumentos à esquerda, o trabalho no meio e a coluna à direita.
+
+##### Quando usar
+
+- **Usar:** Com uma criação aberta. A tela toda é do trabalho.
+- **Não usar:** Opção por cima do desenho, medida própria de uma faixa ou outra coluna só para um caso.
+
+##### Como é
+
+- **Partes:** A barra; os avisos embaixo dela; os instrumentos; o trabalho, com as opções do instrumento ao lado; a coluna com as cores, o que está escolhido e as partes; o rodapé com o Zappy. O painel aberto pela barra fica no lugar da coluna. No tablet em pé a coluna desce para baixo do trabalho. No celular tudo rola junto, os instrumentos ficam presos embaixo com desenho e palavra, e "Carinhas" e "Pronto!" ficam perto do trabalho.
+- **Texto:** O Zappy diz uma coisa por vez, no rodapé ou no alto do trabalho.
+- **Para todos usarem:** A tela tem nome e título. Com uma janela aberta, o que fica atrás para.
+
+##### O que muda por faixa
+
+| Faixa | O que muda |
+| --- | --- |
+| Faísca | O Zappy fica no alto do trabalho, com o Ouvir. |
+| Explorador | O Zappy fica na coluna, com o Ouvir. |
+| Construtor | O Zappy desce para o rodapé. |
+| Inventor | Entram as tarefas em cima do trabalho: Desenhar, Animar, Conferir. |
+| Arquiteto | A coluna ganha pedaços que abrem e fecham. |
+| Visionário | Igual ao Arquiteto. O Zappy só aparece quando a pessoa pede. |
+| Realizador | As ferramentas originais, com a mesma barra e as mesmas janelas. |
+
+##### No código
+
+- **Peça:** `TelaDaFerramenta` (o `nome` é obrigatório) e `LadoDaFerramenta`, em `packages/ui/src/kids/tela-da-ferramenta.tsx`; `LugarDaFerramenta` e `LugarDoFim`, em `lugar-do-painel.tsx`; `ZappyDaFerramenta`, `RodapeDaFerramenta` e `VozDaFerramenta`, em `galeria/voz.tsx`; `useLargura` e `LARGURA_DO_CELULAR`, em `largura.ts`
+- **Substitui:** As telas próprias do Pinta, do Molda e do Pensa em cada faixa
+
+#### Instrumentos e cores
+
+O que a mão faz agora, sempre no mesmo lugar, com o desenho, a cor e o nome.
+
+##### Quando usar
+
+- **Usar:** Na esquerda da tela da ferramenta. As cores, na coluna da direita.
+- **Não usar:** Instrumento só com palavra ou só com desenho. A mesma cor para dois instrumentos seguidos.
+
+##### Como é
+
+- **Partes:** O quadrado colorido com o desenho, o nome embaixo e, do Inventor em diante, a tecla. O escolhido ganha o fundo e o contorno azuis. As cores são bolas; a escolhida ganha o anel.
+- **Texto:** Uma palavra: "Balde", "Borracha", "Ideia".
+- **Para todos usarem:** O leitor de tela diz o nome e se está escolhido. Alvo de 44 ou mais.
+
+##### O que muda por faixa
+
+O tamanho, uma ou duas colunas e quantos instrumentos a faixa tem. No celular viram uma fila presa embaixo.
+
+##### No código
+
+- **Peça:** `Instrumentos`, `Instrumento` e `CoresDaFerramenta`, em `packages/ui/src/kids/tela-da-ferramenta.tsx`
+- **Substitui:** Os trilhos e as paletas próprios de cada faixa no Pinta, no Molda e no Pensa
+
+#### Ajustes da ferramenta
+
+Os botões pequenos que mudam o que está escolhido: grossura, girar, copiar, contorno.
+
+##### Quando usar
+
+- **Usar:** Ao lado do trabalho, na coluna e nos painéis. Para o que se faz de vez em quando num pedaço da tela.
+- **Não usar:** Para o próximo passo da tela (é o botão amarelo) nem para guardar um painel (é o azul).
+
+##### Como é
+
+- **Partes:** Desenho e palavra lado a lado, a palavra embaixo ou só o desenho, com o nome para o leitor de tela. Um embaixo do outro, em duas, três ou quatro colunas, numa linha, ou juntos num fundo só, que é o jeito das tarefas (Desenhar, Animar, Conferir). O `Pedaco` dá nome a um trecho da coluna e, com `abre`, abre e fecha com um selo do que tem dentro.
+- **Texto:** Um verbo ou o nome da escolha: "Copiar", "Só o contorno". O vermelho é só para tirar.
+- **Para todos usarem:** O escolhido é dito pelo leitor de tela. O grupo tem nome. Alvo de 44 ou mais.
+
+##### O que muda por faixa
+
+O tamanho. Do Arquiteto em diante os pedaços da coluna abrem e fecham.
+
+##### No código
+
+- **Peça:** `Ajuste`, `Ajustes` (com `colunas` ou `juntos`), `Pedaco` e `NomeDoPedaco`, em `packages/ui/src/kids/tela-da-ferramenta.tsx`; `CampoDeLista`, em `campo.tsx`
+- **Substitui:** Os botões pequenos, os segmentos e as abas próprios de cada faixa no Pinta e no Molda
+
+#### Duas versões da mesma criação
+
+A mesma criação mudou em duas janelas: mostra as duas, para ninguém achar que perdeu.
+
+##### Quando usar
+
+- **Usar:** Dentro da `Janela`, no Pinta e no Pensa.
+- **Não usar:** Para comparar duas ideias de um desenho: isso é a tarefa Comparar.
+
+##### Como é
+
+- **Partes:** Duas fotos lado a lado, cada uma com o nome e qual ela é. No Pensa cada uma tem o botão "Ficar com este"; no Pinta as duas já ficaram guardadas e a janela tem "Continuar aqui" e "Meus desenhos".
+- **Texto:** "Guardei os dois desenhos". "este, aberto aqui". Nunca "conflito".
+- **Para todos usarem:** Cada versão é uma região com nome.
+
+##### O que muda por faixa
+
+O tamanho. No celular uma fica embaixo da outra.
+
+##### No código
+
+- **Peça:** `DuasVersoes`, em `packages/ui/src/kids/duas-versoes.tsx`
+- **Substitui:** O recado curto do Pinta e a janela própria do Pensa
 
 #### Botões da mesa de blocos
 

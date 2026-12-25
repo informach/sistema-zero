@@ -50,6 +50,7 @@ computador grande.
 | Alto da aula | Entra "Aulas", que abre a lista de aulas | Igual, com a palavra embaixo do desenho |
 | Pé da aula | O caminho do que falta sobe para uma linha só dele quando não cabe ao lado | O caminho em cima; embaixo, a ajuda, com a palavra embaixo do desenho, e o botão de seguir |
 | Objetivos do projeto | O título e Verificar projeto numa linha, a barra inteira embaixo | As figuras em cima e a frase embaixo, em cada objetivo |
+| Partes em tela menor | Desenho ao lado da palavra | Sem largura, o desenho sobe e a palavra fica embaixo: as partes aparecem todas |
 | Barra das ferramentas | O nome do projeto é o último a encurtar: antes dele, Guardado fica só com o desenho e a miniatura sai (na Faísca ela fica). Versões, Apoios e ajuda entram em "Mais opções" (abaixo de 896) | Voltar, nome, "Mais opções" e o último botão |
 | Painel do editor | Abre por cima do trabalho, do lado direito | Sobe de baixo e deixa o trabalho à vista na metade de cima |
 | Espera, aviso e festa | Desenho em cima, texto embaixo | Igual, com o desenho menor |
@@ -65,5 +66,21 @@ computador grande.
 
 ## Outras ferramentas
 
+- **Pinta:** nada vira parte. No tablet em pé a coluna do lado desce; no celular a página rola, com os instrumentos presos embaixo, e o que sobra entra em "Mais opções".
 - **Pensa, no celular:** Plano, Conversa e Carta do jogo.
 - **Molda, em tela estreita:** o painel da criação vira Peças, Pintura ou Movimentos, e Ajustar ou Pose.
+
+## Páginas
+
+| Página | Estreita | Celular |
+| --- | --- | --- |
+| Início | Duas colunas | Uma coluna; na Faísca as portas viram linhas com figura |
+| Aprender | Duas colunas | Uma coluna |
+| Para fazer | Igual | O Ouvir fica na linha do botão |
+| Trilha | O mesmo caminho em S, menor | Igual; Caminho e Lista ocupam a largura, com o desenho maior na Faísca |
+| Curso | Uma coluna, a capa em cima | Igual, com o Ouvir em cada aula até o Explorador |
+| Resposta do projeto | Igual | O Ouvir fica ao lado da frase, sem descer |
+| Meu personagem e Meu quarto | Lado a lado a partir de 900; com o tablet em pé, o palco em cima e o painel embaixo | O palco em cima e o painel embaixo |
+| Mural | Duas colunas | Uma coluna |
+| Recados e Clube | Igual | O Ouvir e o escudo descem para a linha de baixo |
+| Sala ao vivo | O painel fica ao lado | O painel sobe do pé |
