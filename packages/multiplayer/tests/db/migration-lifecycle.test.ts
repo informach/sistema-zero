@@ -34,7 +34,7 @@ dbTest(
       // A busy migrator fails closed within its lock budget. Reapplication is a new explicit call.
       for (const client of clients) await migrateMultiplayer(client)
       const sql = clients[0]!
-      await sql`insert into multiplayer.author_room_slots(profile_id,slot) values (${marker},1)`
+      await sql`insert into multiplayer.author_room_slots(author_audience,profile_id,slot) values ('kids',${marker},1)`
       const before = await sql<
         { hash: string; created_at: string }[]
       >`select hash,created_at from drizzle.multiplayer_migrations order by created_at`

@@ -22,12 +22,70 @@ afterEach(async () => {
   await Promise.all(rigs.splice(0).map((r) => r.dispose()))
 })
 
-async function occupiedSlots(r: MultiplayerRig, author: string) {
+async function occupiedSlots(r: MultiplayerRig, author: string, audience?: 'kids' | 'adult') {
   const rows = await r.db.sql<
     { count: number }[]
-  >`select count(*)::integer as count from multiplayer.author_room_slots where profile_id=${author} and room_id is not null`
+  >`select count(*)::integer as count from multiplayer.author_room_slots where profile_id=${author} and room_id is not null and (${audience ?? null}::text is null or author_audience=${audience ?? null})`
   return rows[0]!.count
 }
+
+dbTest(
+  'MP-09: o mesmo UUID como conta adulta e como perfil infantil são dois autores, cada um com três salas',
+  async () => {
+    const r = await rig()
+    const publications = new RegisteredPublications()
+    const subject = crypto.randomUUID()
+    // O adulto: o perfil é a própria conta. A criança: o mesmo UUID, de outra conta.
+    const adult = publications.register(
+      publicationBinding({ accountId: subject, profileId: subject, audience: 'adult' }),
+    )
+    const child = publications.register(publicationBinding({ profileId: subject }))
+    const rooms = roomService(r, { publications })
+    for (const binding of [adult, child, adult, child, adult, child])
+      await rooms.create(teamActor(), {
+        origin: publicationRequest(binding),
+        idempotencyKey: key(),
+      })
+    for (const binding of [adult, child])
+      expect(
+        await refusalCode(
+          rooms.create(teamActor(), {
+            origin: publicationRequest(binding),
+            idempotencyKey: key(),
+          }),
+        ),
+      ).toBe('AUTHOR_ROOM_LIMIT')
+    expect(await occupiedSlots(r, subject, 'adult')).toBe(3)
+    expect(await occupiedSlots(r, subject, 'kids')).toBe(3)
+  },
+  30_000,
+)
+
+dbTest(
+  'MP-10: a criança que muda de família conserva as três salas de autora (a cota é do perfil, não da conta)',
+  async () => {
+    const r = await rig()
+    const publications = new RegisteredPublications()
+    const profileId = crypto.randomUUID()
+    const before = publications.register(
+      publicationBinding({ profileId, accountId: crypto.randomUUID() }),
+    )
+    const rooms = roomService(r, { publications })
+    for (let n = 0; n < 3; n++)
+      await rooms.create(teamActor(), { origin: publicationRequest(before), idempotencyKey: key() })
+    // A mesma criança, agora na conta de outra família: a cota continua a mesma.
+    const after = publications.register(
+      publicationBinding({ profileId, accountId: crypto.randomUUID() }),
+    )
+    expect(
+      await refusalCode(
+        rooms.create(teamActor(), { origin: publicationRequest(after), idempotencyKey: key() }),
+      ),
+    ).toBe('AUTHOR_ROOM_LIMIT')
+    expect(await occupiedSlots(r, profileId, 'kids')).toBe(3)
+  },
+  30_000,
+)
 
 dbTest(
   'vinte criações concorrentes de anfitriões distintos, por duas conexões, ocupam só três salas do autor',
