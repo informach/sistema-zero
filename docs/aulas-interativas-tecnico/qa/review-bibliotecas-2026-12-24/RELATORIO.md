@@ -300,14 +300,14 @@ Falta ensinar:
 
 ## Consertos já feitos
 
-660 de 739 pontos fechados, 37 em parte. O que mudou em cada um, com a prova, está em `consertos/`, um arquivo por frente.
+665 de 739 pontos fechados, 32 em parte. O que mudou em cada um, com a prova, está em `consertos/`, um arquivo por frente.
 
 | Grupo de pontos | Total | Fechados | Em parte |
 | --- | ---: | ---: | ---: |
 | arquiteto-financeira | 42 | 42 | 0 |
 | arquiteto-matematica-1 | 40 | 40 | 0 |
 | arquiteto-matematica-2 | 38 | 37 | 1 |
-| computacao-1 | 47 | 40 | 7 |
+| computacao-1 | 47 | 45 | 2 |
 | computacao-2 | 55 | 42 | 13 |
 | construtor-financeira | 32 | 32 | 0 |
 | construtor-matematica-1 | 40 | 38 | 2 |
