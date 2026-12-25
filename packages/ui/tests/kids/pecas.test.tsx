@@ -32,6 +32,7 @@ import {
   Linha,
   LugarDoPainel,
   LugaresDoPainel,
+  MaisEMenos,
   Nota,
   Numero,
   Ouvir,
@@ -220,6 +221,20 @@ describe('Escolhas e abas', () => {
     )
     expect(escolhas.match(/aria-pressed="true"/g)).toHaveLength(1)
     expect(escolhas).toContain('data-resposta="certa"')
+  })
+
+  test('mais e menos: no limite, o lado que não anda fica desligado', () => {
+    const lado = (valor: number) =>
+      [
+        ...html(
+          <MaisEMenos rotulo="Largura" valor={valor} min={8} max={64} passo={8} onMudar={nada} />,
+        ).matchAll(/<button[^>]*>/g),
+      ].map(([botao]) => botao.includes('disabled'))
+    expect([lado(8), lado(20), lado(64)]).toEqual([
+      [true, false],
+      [false, false],
+      [false, true],
+    ])
   })
 
   test('a criação escolhida mostra também o desenho de certo', () => {

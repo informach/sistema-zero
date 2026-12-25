@@ -918,8 +918,13 @@
     .kz-escolhas--foto[data-colunas="2"] {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
-    .kz-escolhas--foto[data-colunas="4"] {
+    .kz-escolhas--foto:is([data-colunas="4"], [data-colunas="5"]) {
       grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+  @media (width >= 60rem) {
+    .kz-escolhas--foto[data-colunas="5"] {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
     }
   }
 
@@ -974,6 +979,20 @@
   .kz-pergunta .kz-abas button:disabled {
     opacity: 0.55;
     cursor: not-allowed;
+  }
+  /* Um número que anda de pouco em pouco: o nome de um lado, a conta do outro. */
+  .kz-mais-e-menos {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: calc(var(--fx-vao) * 0.6);
+    width: 100%;
+  }
+  .kz-mais-e-menos output {
+    min-width: 2.6em;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
   }
   .kz-perguntas {
     display: flex;

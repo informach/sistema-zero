@@ -15,13 +15,16 @@ export function useEscolherArquivo({
   nome,
   rotulo,
   aceita,
+  varios = false,
   onArquivo,
 }: {
   nome: string
   rotulo: string
   /** Os tipos que servem: ".json,application/json". */
   aceita: string
-  onArquivo: (arquivo: File) => void
+  /** Um mapa vem com as imagens dele: dá para escolher tudo de uma vez. */
+  varios?: boolean
+  onArquivo: (arquivo: File, todos: readonly File[]) => void
 }) {
   const ref = useRef<HTMLInputElement>(null)
   return {
@@ -34,10 +37,11 @@ export function useEscolherArquivo({
         name={nome}
         aria-label={rotulo}
         accept={aceita}
+        multiple={varios}
         onChange={({ target }) => {
-          const arquivo = target.files?.[0]
+          const todos = [...(target.files ?? [])]
           target.value = ''
-          if (arquivo) onArquivo(arquivo)
+          if (todos[0]) onArquivo(todos[0], todos)
         }}
       />
     ),

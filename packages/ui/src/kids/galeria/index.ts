@@ -32,3 +32,4 @@ export type {
 } from './tipos'
 export { JanelaDeTrazer, useEscolherArquivo } from './trazer'
 export { DESFAZER_MS } from './use-galeria'
+export { VersaoNova } from './versao-nova'

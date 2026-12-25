@@ -78,7 +78,7 @@ export const FICHAS = [
     base: '`zappy-ouvir-button.tsx` com `.fx-ouvir`', troca: 'As quatro cópias das galerias, `#audio`, `.listen` e o botão cru das três últimas faixas',
     ex: (f) => N(f) < 4 ? L(ouvirDa(f) + (N(f) < 2 ? ouvir(1) : '')) : L(ouvir(1) + `<span class="mu">com "Botão para ouvir" ligado</span>`) },
   { id: 'Campo', nome: 'Campo de escrever', grupo: 'Botões', resumo: 'Recebe um nome, uma busca ou um recado.',
-    usar: 'Dar nome, buscar, responder e pedir ajuda.', nao: 'Quando dá para escolher tocando. Na Faísca, falar vem antes de escrever.', partes: 'Pergunta em cima, caixa branca, ajuda ou erro embaixo.',
+    usar: 'Dar nome, buscar, responder e pedir ajuda.', nao: 'Quando dá para escolher tocando. Na Faísca, falar vem antes de escrever.', partes: 'Pergunta em cima, caixa branca, ajuda ou erro embaixo. O número que anda de pouco em pouco, como a largura de um desenho, usa `MaisEMenos`: o nome de um lado, e o menos, a conta e o mais do outro.',
     texto: 'O erro diz o que fazer: "Escreva um nome com até 40 letras."', acess: 'Letra de 16 no mínimo. O erro tem texto, e não só a cor.', muda: 'Só o tamanho. O botão Falar fica ao lado na Faísca e no Explorador.',
     base: '`help/help-search.tsx`', troca: 'Os 15 campos de hoje', col: 2, ex: (f) => Co(campo('Nome da criação', 'Meu sapinho') + campo('Nome da criação', '', { erro: 1, aj: 'Escreva um nome.' })) },
   { id: 'VerMais', nome: 'Ver mais', grupo: 'Botões', resumo: 'Leva para a lista inteira do que a parte mostra só um pouco.',

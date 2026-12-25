@@ -55,7 +55,7 @@ export function Escolhas<T extends string>({
   /** Perguntas de preferência: as opções na mesma linha, com a marca do escolhido. */
   ladoALado?: boolean
   /** Com `foto`, quantas por linha quando cabe. */
-  colunas?: 1 | 2 | 3 | 4
+  colunas?: 1 | 2 | 3 | 4 | 5
   className?: string
 }) {
   const comFigura = opcoes.some((o) => o.figura)
