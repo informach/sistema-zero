@@ -320,7 +320,7 @@ export function SchoolMuralView({ institutionName }: { institutionName: string |
 
   return (
     <>
-      <Cabecalho titulo={title} frase={SCHOOL_WALL_TEXTS.subtitle} ouvir={null}>
+      <Cabecalho titulo={title} frase={SCHOOL_WALL_TEXTS.subtitle} ladoDesce ouvir={null}>
         {list?.canPublish ? (
           <Botao
             papel="seguir"
