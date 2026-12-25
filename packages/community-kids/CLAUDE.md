@@ -57,6 +57,17 @@ Pedido dela: "Mostre para um adulto o que você fez" não dizia como. A frase sa
   passos. A autorização da família não mudou.
 - Testes: `tests/ver-meu-jogo.test.tsx`, `lesson-sections.test.tsx` ("trocar de parte é na hora").
 
+## A entrada e o tablet da escola nas peças do design system (25/12/2026)
+
+- **Entrada:** `kids/entrada/*`, `student-entry.tsx` e `escola/school-entry.tsx`, com `app/entrada.css` (só o fundo
+  marinho e onde o cartão fica). Quem entra ainda não tem faixa: valem as medidas da Faísca (`:root` do `regua.css`).
+  Prova: `node tests/entrada-browser.mjs [--fotos] [--so=porta,quem,codigo]`.
+- **Tablet da escola** (`components/escola/*`): as mesmas peças e a mesma régua, com o menu reduzido (Início,
+  Atividades, Ranking, Recados e Mural da escola). Peça que a página do servidor passa a uma tela `'use client'` não
+  leva função nem ícone solto. Prova: `node tests/escola-<tela>-browser.mjs` (fotos em `.cache`), quatro larguras.
+- **Sair** (`school-exit.tsx`) confere primeiro o que ainda está gravando ou não foi mandado, mostra cada trabalho com o
+  estado em texto e só então encerra o crachá. Tudo salvo é o recado "Tudo salvo", com "Pronto, pode passar o tablet".
+
 ## A sala da turma no tablet (Multiplayer na escola, 23/12/2026)
 
 - **Início do tablet:** o cartão "Salas da turma" só com o combinado da turma ligado
