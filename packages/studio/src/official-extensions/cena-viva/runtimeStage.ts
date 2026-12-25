@@ -244,6 +244,7 @@ export const cenaStageShellSource = `
       P.actors[a.quem] = { quem: a.quem, col: a.col, row: a.row, startCol: a.col, startRow: a.row, fromCol: a.col, fromRow: a.row, level: 0, fromLevel: 0, t0: 0, dur: 0, jump0: 0, jumpDur: 0, visible: true, size: 1, face: '', frame: 1, flip: false };
       P.order.push(a.quem);
     });
+    P.frente = P.order.slice();
     P.escolhido = isName(info.escolhido) && P.actors[info.escolhido] ? info.escolhido : (P.order[0] || '');
     P.parado = info.parado === true;
     // Na aula, à espera da bandeira: ela pulsa e ninguém fica escolhido.
@@ -266,7 +267,7 @@ export const cenaStageShellSource = `
   }
 
   function build() {
-    P = { actors: {}, order: [], drag: null, parado: false, celebrate: 0, pausedAt: null, drawReset: null };
+    P = { actors: {}, order: [], frente: [], drag: null, parado: false, celebrate: 0, pausedAt: null, drawReset: null };
     var jeito = window.__szCenaVivaJeito, ex = P.explorador = jeito === 'explorador';
     // O Estúdio guia também a Faísca (F6): Começo, Parar que deixa tudo onde está, rastro e bloco
     // aceso; sem os textos do Explorador (nomes, número das estrelas, "vez N de M").
@@ -353,6 +354,7 @@ export const cenaStageShellSource = `
       a.row = a.fromRow = a.startRow; a.level = a.fromLevel = 0;
       a.dur = 0; a.jumpDur = 0; a.visible = true; a.size = 1; a.face = ''; a.frame = 1; a.flip = false; a.trail = [];
     });
+    P.frente = P.order.slice();
     P.agindo = null;
     P.light = P.info ? P.info.light !== false : true;
     if (P.info) P.scene = P.info.scene;
@@ -509,6 +511,7 @@ export const cenaStageShellSource = `
     if (busy) {
       P.order.splice(P.order.indexOf(a.quem), 1);
       P.order.push(a.quem);
+      P.frente = P.order.slice();
     }
     // A7: um som curto de "encaixou" (o som do Jogo 2D obedece ao mudo do projeto).
     G.playSound(880, 70);
@@ -563,6 +566,12 @@ export const cenaStageShellSource = `
       a.fromRow = at.row; a.fromLevel = at.level; a.level = level || 0;
       // O rastro (F6, só com o Estúdio guiando): as últimas casas por onde passou.
       if (P.guia && (col !== a.col || row !== a.row)) (a.trail = (a.trail || []).slice(-5)).push({ col: a.col, row: a.row });
+      // Quem começa a andar passa na frente dos outros e fica lá. A ordem da criança (\`P.order\`) não muda:
+      // no recomeço, cada um volta à camada em que foi posto.
+      if (col !== a.col || row !== a.row || a.level !== a.fromLevel) {
+        P.frente.splice(P.frente.indexOf(name), 1);
+        P.frente.push(name);
+      }
       a.col = col; a.row = row; a.t0 = t; a.dur = ms;
       return 0;
     },

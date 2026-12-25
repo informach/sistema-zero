@@ -198,7 +198,7 @@ export const cenaView2DSource = `
     ctx.setLineDash([]);
     drawScene(ctx);
     drawGrid(ctx);
-    P.order.forEach(function (name) {
+    P.frente.forEach(function (name) {
       if (!P.drag || P.drag.quem !== name) drawActor(ctx, P.actors[name], t);
     });
     if (P.drag) drawActor(ctx, P.actors[P.drag.quem], t);
@@ -207,7 +207,7 @@ export const cenaView2DSource = `
       ctx.fillStyle = 'rgba(5,10,30,0.55)';
       ctx.fillRect(0, 0, W, H);
     }
-    P.order.forEach(function (name) {
+    P.frente.forEach(function (name) {
       var a = P.actors[name], p = actorPos(a, t);
       if (a.visible) drawActing(ctx, a, p.x, p.y, 62 * a.size);
     });
@@ -216,8 +216,8 @@ export const cenaView2DSource = `
 
   function viewActorAt(e) {
     var pt = logical(e), t = now();
-    for (var i = P.order.length - 1; i >= 0; i--) {
-      var a = P.actors[P.order[i]];
+    for (var i = P.frente.length - 1; i >= 0; i--) {
+      var a = P.actors[P.frente[i]];
       if (!a.visible && !P.parado) continue;
       var p = actorPos(a, t);
       if (Math.abs(pt.x - p.x) <= CELL_W / 2 && Math.abs(pt.y - p.y) <= CELL_H / 2) {
