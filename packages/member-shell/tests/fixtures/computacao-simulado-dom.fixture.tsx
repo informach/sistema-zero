@@ -153,7 +153,11 @@ for (const faixa of FAIXAS)
         if (i + 1 < total && p.texto().includes(`Questão ${i + 2} de ${total}`)) break
         const seguir = p
           .botoes()
-          .find((b) => /^(Guardar e|Próxima|Continuar|Ir para|Ver as questões|Ver o plano|Revisar e entregar)/.test(p.nome(b)))
+          .find((b) =>
+            /^(Guardar e|Próxima|Continuar|Ir para|Ver as questões|Ver o plano|Revisar e entregar)/.test(
+              p.nome(b),
+            ),
+          )
         if (!seguir) break
         await p.tocar(p.nome(seguir))
       }

@@ -315,18 +315,47 @@ export const desenhoComEndereco = desenho(
 )
 
 // ── Construtor ──
-export const mapaDaFeira = desenho(
+/** Um mapa de 4 por 4, com a linha 1 no alto, e a ficha do que está nele. */
+const mapaComFicha = (
+  title: string,
+  coisa: string,
+  ficha: readonly [nome: string, lugar: string, resto: string],
+  [coluna, linhaDoMapa]: Ponto,
+) =>
+  desenho(
+    title,
+    'O mapa tem as colunas A, B, C e D e as linhas 1, 2, 3 e 4, com a linha 1 no alto. ' +
+      coisa +
+      ' está em ' +
+      ficha[1] +
+      '. A ficha diz: nome, ' +
+      ficha[0] +
+      '; lugar, ' +
+      ficha[1] +
+      '; ' +
+      ficha[2].replace(':', ',') +
+      '.',
+    ['A', 'B', 'C', 'D'].map((letra, i) => noMeio(75 + i * 55, 28, letra, 24, 'blue')),
+    ['1', '2', '3', '4'].map((numero, i) => noMeio(24, 75 + i * 55, numero, 24, 'blue')),
+    [0, 1, 2, 3].flatMap((l) => [0, 1, 2, 3].map((c) => caixa(48 + c * 55, 48 + l * 55, 55, 55))),
+    bola(75 + coluna * 55, 75 + linhaDoMapa * 55, 18, 'red', false),
+    caixa(300, 70, 205, 160, 'violet'),
+    texto(314, 104, 'Ficha', 22, 'violet'),
+    texto(314, 142, 'nome: ' + ficha[0], 22),
+    texto(314, 176, 'lugar: ' + ficha[1], 22),
+    texto(314, 210, ficha[2], 22),
+  )
+export const mapaDaFeira = mapaComFicha(
   'O mapa e a ficha da banca',
-  'O mapa tem as colunas A, B, C e D e as linhas 1, 2, 3 e 4, com a linha 1 no alto. A banca de frutas está em B3. A ficha diz: nome, Frutas; lugar, B3; aberta, sim.',
-  ['A', 'B', 'C', 'D'].map((letra, i) => noMeio(75 + i * 55, 28, letra, 24, 'blue')),
-  ['1', '2', '3', '4'].map((numero, i) => noMeio(24, 75 + i * 55, numero, 24, 'blue')),
-  [0, 1, 2, 3].flatMap((l) => [0, 1, 2, 3].map((c) => caixa(48 + c * 55, 48 + l * 55, 55, 55))),
-  bola(130, 185, 18, 'red', false),
-  caixa(300, 70, 205, 160, 'violet'),
-  texto(314, 104, 'Ficha da banca', 22, 'violet'),
-  texto(314, 142, 'nome: Frutas', 22),
-  texto(314, 176, 'lugar: B3', 22),
-  texto(314, 210, 'aberta: sim', 22),
+  'A banca de frutas',
+  ['Frutas', 'B3', 'aberta: sim'],
+  [1, 2],
+)
+export const mapaDoZoologico = mapaComFicha(
+  'O mapa e a ficha do macaco',
+  'O macaco',
+  ['Macaco', 'C2', 'filhotes: 2'],
+  [2, 1],
 )
 export const voltasComSino = desenho(
   'O programa do robô',
@@ -363,19 +392,227 @@ export const pontesDoBairro = desenho(
   ),
   texto(384, 84, 'fechada', 22, 'red'),
 )
-export const telaDeNoveQuadrados = desenho(
-  'A tela de 9 quadrados',
-  'Uma tela vazia com 3 linhas de 3 quadrados, numerados de 1 a 9 da esquerda para a direita, de cima para baixo. Ao lado: 1 pinta e 0 deixa branco. Os sinais são 010, 111, 010.',
-  [0, 1, 2].flatMap((l) =>
-    [0, 1, 2].flatMap((c) => [
-      caixa(40 + c * 75, 38 + l * 75, 75, 75),
-      noMeio(77 + c * 75, 75 + l * 75, String(l * 3 + c + 1), 22, 'teal'),
+const telaComSinais = (sinais: string) =>
+  desenho(
+    'A tela de 9 quadrados',
+    'Uma tela vazia com 3 linhas de 3 quadrados, numerados de 1 a 9 da esquerda para a direita, de cima para baixo. Ao lado: 1 pinta e 0 deixa branco. Os sinais são ' +
+      sinais.replaceAll(' ', ', ') +
+      '.',
+    [0, 1, 2].flatMap((l) =>
+      [0, 1, 2].flatMap((c) => [
+        caixa(40 + c * 75, 38 + l * 75, 75, 75),
+        noMeio(77 + c * 75, 75 + l * 75, String(l * 3 + c + 1), 22, 'teal'),
+      ]),
+    ),
+    texto(300, 80, '1 pinta', 24),
+    texto(300, 114, '0 deixa branco', 24),
+    texto(300, 176, 'Sinais:', 24, 'blue'),
+    texto(300, 212, sinais, 28, 'blue'),
+  )
+export const telaDeNoveQuadrados = telaComSinais('010 111 010')
+export const telaDoX = telaComSinais('101 010 101')
+export const caixasDoRobo = desenho(
+  'O programa do robô',
+  'Para cada caixa da fila: se pesa mais de 5 quilos, vai para o carrinho; senão, vai para a prateleira.',
+  programa(28, [
+    [0, 'para cada caixa da fila', 'violet'],
+    [1, 'se pesa mais de 5 kg', 'amber'],
+    [2, 'vai para o carrinho', 'teal'],
+    [1, 'senão', 'amber'],
+    [2, 'vai para a prateleira', 'teal'],
+  ]),
+)
+/** Quatro jeitos de guardar informação, cada um com o nome embaixo. */
+export const jeitosDeGuardar = desenho(
+  'Quatro jeitos de guardar',
+  'Ficha: um campo para cada dado. Lista: um item depois do outro. Grade: linhas e colunas. Rede: pontos ligados por linhas.',
+  caixa(20, 30, 110, 180, 'violet'),
+  [0, 1, 2].flatMap((i) => [
+    caixa(32, 48 + i * 52, 86, 40, 'violet'),
+    linha(
+      [
+        [42, 68 + i * 52],
+        [106, 68 + i * 52],
+      ],
+      'violet',
+    ),
+  ]),
+  noMeio(75, 248, 'Ficha', 24),
+  [0, 1, 2].flatMap((i) => [
+    caixa(155, 30 + i * 66, 90, 44, 'teal'),
+    noMeio(200, 52 + i * 66, String(i + 1), 24, 'teal'),
+  ]),
+  seta([200, 76], [200, 94]),
+  seta([200, 142], [200, 160]),
+  noMeio(200, 248, 'Lista', 24),
+  [0, 1, 2, 3].flatMap((l) =>
+    [0, 1, 2].map((c) => caixa(270 + c * 36, 40 + l * 40, 36, 40, 'blue')),
+  ),
+  noMeio(324, 248, 'Grade', 24),
+  [
+    [430, 60, 490, 90],
+    [430, 60, 420, 150],
+    [490, 90, 480, 190],
+    [420, 150, 480, 190],
+  ].map(([a, b, c, d]) =>
+    linha([
+      [a as number, b as number],
+      [c as number, d as number],
     ]),
   ),
-  texto(300, 80, '1 pinta', 24),
-  texto(300, 114, '0 deixa branco', 24),
-  texto(300, 176, 'Sinais:', 24, 'blue'),
-  texto(300, 212, '010 111 010', 28, 'blue'),
+  (
+    [
+      [430, 60],
+      [490, 90],
+      [420, 150],
+      [480, 190],
+    ] as const
+  ).map(([x, y]) => bola(x, y, 15, 'amber', false)),
+  noMeio(455, 248, 'Rede', 24),
+)
+/** O que acontece, em ordem, e um lugar vazio para a peça que faz cada parte. */
+const partesDaMaquina = (title: string, partes: readonly [string, string, string]) =>
+  desenho(
+    title,
+    'São três partes, nesta ordem: ' +
+      partes.join('; ') +
+      '. Embaixo de cada uma há um ponto de interrogação: falta dizer que peça faz aquela parte.',
+    partes.flatMap((parte, i) => {
+      const [antes, depois] = parte.split(' / ') as [string, string]
+      return [
+        caixa(14 + i * 172, 50, 148, 90, 'blue'),
+        noMeio(88 + i * 172, 80, antes, 22),
+        noMeio(88 + i * 172, 110, depois, 22),
+        caixa(38 + i * 172, 170, 100, 80, 'amber'),
+        noMeio(88 + i * 172, 210, '?', 44, 'amber'),
+      ]
+    }),
+    seta([164, 95], [184, 95]),
+    seta([336, 95], [356, 95]),
+  )
+export const vozNoComputador = partesDaMaquina('A voz no computador', [
+  'a voz / entra',
+  'a voz / muda',
+  'a voz / sai',
+])
+export const fotoNoComputador = partesDaMaquina('A foto no computador', [
+  'a imagem / entra',
+  'a foto / fica cinza',
+  'a foto / aparece',
+])
+export const semSistema = desenho(
+  'O computador sem o sistema',
+  'Três andares. Em cima, o jogo. No meio, o sistema operacional, com a palavra estragado. Embaixo, as peças: tela, teclado e disco, com a palavra boas.',
+  caixa(90, 24, 340, 64, 'violet'),
+  noMeio(260, 56, 'Jogo', 26, 'violet'),
+  caixa(90, 116, 340, 64, 'red'),
+  noMeio(260, 138, 'Sistema operacional', 24, 'red'),
+  noMeio(260, 164, 'estragado', 20, 'red'),
+  caixa(90, 208, 340, 64, 'teal'),
+  noMeio(260, 230, 'Tela, teclado e disco', 24, 'teal'),
+  noMeio(260, 256, 'boas', 20, 'teal'),
+)
+export const tarefasDoTeatro = desenho(
+  'As tarefas do teatro',
+  'Uma tabela com as tarefas e o tempo. Pintar o cenário: 2 dias. Fazer os bonecos: 3 dias. Ensaiar com tudo pronto: 1 dia.',
+  tabela(40, 40, [320, 120], 54, [
+    ['Tarefa', 'Tempo'],
+    ['Pintar o cenário', '2 dias'],
+    ['Fazer os bonecos', '3 dias'],
+    ['Ensaiar', '1 dia'],
+  ]),
+)
+export const tarefasDoJornal = desenho(
+  'As tarefas do jornal',
+  'Uma tabela com as tarefas e o tempo. Escrever os textos: 3 dias. Fazer os desenhos: 4 dias. Montar o jornal com tudo pronto: 1 dia.',
+  tabela(40, 40, [320, 120], 54, [
+    ['Tarefa', 'Tempo'],
+    ['Escrever os textos', '3 dias'],
+    ['Fazer os desenhos', '4 dias'],
+    ['Montar o jornal', '1 dia'],
+  ]),
+)
+export const doisCombinados = desenho(
+  'Dois combinados',
+  'Dedé envia os sinais 1, 0, 1. No celular dele, 1 acende e 0 apaga. No celular de Debinha é o contrário: 1 apaga e 0 acende. Na tela dela há três luzes ainda sem cor.',
+  caixa(20, 40, 180, 200, 'blue'),
+  noMeio(110, 70, 'Dedé', 26, 'blue'),
+  noMeio(110, 120, '1 acende', 24),
+  noMeio(110, 154, '0 apaga', 24),
+  caixa(320, 40, 180, 200, 'violet'),
+  noMeio(410, 70, 'Debinha', 26, 'violet'),
+  noMeio(410, 120, '1 apaga', 24),
+  noMeio(410, 154, '0 acende', 24),
+  [0, 1, 2].map((i) => bola(365 + i * 45, 205, 16, 'ink')),
+  noMeio(260, 96, '1 0 1', 28, 'amber'),
+  seta([210, 130], [310, 130]),
+)
+export const voltasComPalmas = desenho(
+  'O programa da dança',
+  'Repetir 3 vezes. Dentro: repetir 5 vezes a palma e, depois das palmas, girar 1 vez.',
+  programa(50, [
+    [0, 'Repetir 3 vezes', 'violet'],
+    [1, 'Repetir 5 vezes', 'blue'],
+    [2, 'bater palma', 'teal'],
+    [1, 'girar', 'amber'],
+  ]),
+)
+export const trilhasDoParque = desenho(
+  'As trilhas do parque',
+  'Os lugares são A, B, C, D e E. Há trilhas entre A e B, B e C, C e E, A e D, D e E. A trilha entre C e E está fechada.',
+  ligacoes({ A: [60, 150], B: [180, 60], C: [330, 60], D: [255, 245], E: [460, 150] }, [
+    ['A', 'B'],
+    ['B', 'C'],
+    ['C', 'E'],
+    ['A', 'D'],
+    ['D', 'E'],
+  ]),
+  linha(
+    [
+      [380, 90],
+      [410, 120],
+    ],
+    'red',
+  ),
+  linha(
+    [
+      [410, 90],
+      [380, 120],
+    ],
+    'red',
+  ),
+  texto(420, 90, 'fechada', 22, 'red'),
+)
+export const fichasDoRobo = desenho(
+  'O programa das luzes',
+  'Para cada ficha da lista: se o número é menor que 10, acende a luz verde; senão, acende a luz azul.',
+  programa(28, [
+    [0, 'para cada ficha da lista', 'violet'],
+    [1, 'se o número é menor que 10', 'amber'],
+    [2, 'acende a luz verde', 'teal'],
+    [1, 'senão', 'amber'],
+    [2, 'acende a luz azul', 'teal'],
+  ]),
+)
+export const duasTabelas = desenho(
+  'Duas tabelas de letras',
+  'Na tabela de Dedé, A é 1, B é 2 e C é 3. Na tabela de Debinha, A é 3, B é 2 e C é 1. Dedé enviou os números 3, 1, 2, 1.',
+  noMeio(120, 34, 'Dedé', 24, 'blue'),
+  tabela(40, 54, [80, 80], 46, [
+    ['letra', 'nº'],
+    ['A', '1'],
+    ['B', '2'],
+    ['C', '3'],
+  ]),
+  noMeio(400, 34, 'Debinha', 24, 'violet'),
+  tabela(320, 54, [80, 80], 46, [
+    ['letra', 'nº'],
+    ['A', '3'],
+    ['B', '2'],
+    ['C', '1'],
+  ]),
+  seta([210, 146], [310, 146]),
+  noMeio(260, 272, 'Enviado: 3 1 2 1', 26, 'amber'),
 )
 
 // ── Inventor ──

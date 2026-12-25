@@ -13,18 +13,32 @@ import {
   materializeActivityManifestContent,
   parseActivityManifestJson,
 } from '../../../../packages/core/src/activity-manifests'
-import { bnccSkillAppliesToBand, findBnccSkill } from '../../../../packages/core/src/bncc'
+import type { AgeBand } from '../../../../packages/core/src/age-bands'
+import {
+  bnccSkillAppliesToBand,
+  bnccSkillsForBand,
+  findBnccSkill,
+} from '../../../../packages/core/src/bncc'
 import {
   JOGOS_DE_COMPUTACAO,
   jogoDaHabilidade,
 } from '../../../../packages/member-shell/src/components/activity-library/explorador-simulado/treino-computacao'
 import { type Questao, questoes } from './questoes'
+import { segundaProva } from './segunda-prova'
 
-for (const band of Object.keys(questoes) as (keyof typeof questoes)[]) {
-  test('encerramento de Computação · ' + band, () => {
+const provas = [
+  ...Object.entries(questoes).map(([band, daFaixa]) => [band, false, daFaixa] as const),
+  ...Object.entries(segundaProva).map(([band, daFaixa]) => [band, true, daFaixa] as const),
+] as readonly (readonly [band: AgeBand, segunda: boolean, daFaixa: readonly Questao[]])[]
+const nomeDa = (band: string, segunda: boolean) => band + (segunda ? ' · segunda prova' : '')
+
+for (const [band, segunda, daFaixa] of provas) {
+  test('encerramento de Computação · ' + nomeDa(band, segunda), () => {
     const faisca = band === 'faisca'
-    const daFaixa: readonly Questao[] = questoes[band]
-    const slug = 'computacao-' + band + (faisca ? '-desafio-final' : '-simulado-final')
+    const slug =
+      'computacao-' +
+      band +
+      (faisca ? '-desafio-final' : segunda ? '-simulado-segunda-prova' : '-simulado-final')
     const file = resolve(
       import.meta.dir,
       '../../../aulas-interativas',
@@ -122,11 +136,12 @@ for (const band of Object.keys(questoes) as (keyof typeof questoes)[]) {
 
 /** Quem não é da família dos cursos não aparece nas provas. */
 const DE_FORA = /\b(Ana|Bia|Caio|Leo|Lia|Rui|Vivi|Nina|Tom|Maria|João|Pedro)\b/
-for (const band of Object.keys(questoes) as (keyof typeof questoes)[]) {
+for (const [band, segunda, daFaixa] of provas) {
   test(
-    'as questões de ' + band + ': tema curto, porquês diferentes e alternativas parecidas',
+    'as questões de ' +
+      nomeDa(band, segunda) +
+      ': tema curto, porquês diferentes e alternativas parecidas',
     () => {
-      const daFaixa: readonly Questao[] = questoes[band]
       expect(new Set(daFaixa.map(({ tema }) => tema)).size).toBe(daFaixa.length)
       for (const { codigo, tema, enunciado, certa, erradas, comoPensar, desenho } of daFaixa) {
         const textos = [tema, enunciado, certa, comoPensar, ...erradas.flat()]
@@ -145,6 +160,40 @@ for (const band of Object.keys(questoes) as (keyof typeof questoes)[]) {
     },
   )
 }
+
+/** As provas com uma questão para cada habilidade da faixa. */
+const COMPLETAS: readonly AgeBand[] = ['explorador', 'construtor']
+for (const [band, segunda, daFaixa] of provas) {
+  if (!COMPLETAS.includes(band)) continue
+  test('a prova cobre todas as habilidades · ' + nomeDa(band, segunda), () => {
+    // O Explorador cobra as do 2º e do 3º ano; as do 1º ao 5º (EF15) entram no Construtor.
+    const daBncc = bnccSkillsForBand(band)
+      .filter(({ document, code }) => document === 'computacao')
+      .map(({ code }) => code)
+      .filter((code) => band !== 'explorador' || !code.startsWith('EF15'))
+    const cobradas = daFaixa.flatMap(({ codigo, outras }) => [codigo, ...(outras ?? [])])
+    expect(daBncc.filter((code) => !cobradas.includes(code))).toEqual([])
+    // Uma questão só conta para duas habilidades quando exige mesmo as duas.
+    expect(daFaixa.every(({ outras }) => (outras?.length ?? 0) <= 1)).toBe(true)
+    expect(new Set(cobradas).size).toBe(cobradas.length)
+  })
+}
+
+test('a segunda prova cobra o mesmo, na mesma ordem, sem repetir pergunta nem resposta', () => {
+  for (const band of Object.keys(segundaProva) as (keyof typeof segundaProva)[]) {
+    const [primeira, segunda] = [
+      questoes[band],
+      segundaProva[band],
+    ] as readonly (readonly Questao[])[]
+    const codigos = (prova: readonly Questao[] = []) =>
+      prova.map(({ codigo, outras }) => [codigo, ...(outras ?? [])])
+    expect(codigos(segunda)).toEqual(codigos(primeira))
+    for (const [i, questao] of (segunda ?? []).entries()) {
+      expect(questao.enunciado).not.toBe(primeira?.[i]?.enunciado)
+      expect(questao.certa).not.toBe(primeira?.[i]?.certa)
+    }
+  }
+})
 
 test('todo jogo do "Treinar" existe no mapa do nível, com o mesmo número e o mesmo título', () => {
   for (const [band, jogos] of Object.entries(JOGOS_DE_COMPUTACAO)) {

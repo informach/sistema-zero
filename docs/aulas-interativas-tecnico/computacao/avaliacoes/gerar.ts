@@ -6,6 +6,7 @@ import { bnccSkillAppliesToBand, findBnccSkill } from '../../../../packages/core
 import { formatarJson } from '../../qa/formatar-json'
 import { rodadaDoDesafio } from './desafio-faisca'
 import { type Questao, questoes } from './questoes'
+import { segundaProva } from './segunda-prova'
 
 const namespace = 'sistemazero.computacao.avaliacoes'
 const documento =
@@ -23,33 +24,59 @@ const niveis = {
 const posicoes = {
   faisca: [1, 2, 0, 2, 1, 0],
   explorador: [2, 0, 1, 3, 0, 2, 3, 1, 0, 2, 1, 3, 0, 2, 1],
-  construtor: [0, 3, 1, 0, 2, 1, 3, 0, 2],
+  construtor: [0, 3, 1, 0, 2, 1, 3, 0, 2, 3, 1, 2, 0, 3, 2, 1, 0, 2, 3, 1],
   inventor: [3, 1, 0, 2, 1, 2, 3, 0, 1],
   arquiteto: [1, 0, 2, 3, 2, 0, 1, 2, 3],
   visionario: [2, 3, 1, 0, 3, 1, 0, 3, 2],
   realizador: [0, 2, 3, 1, 0, 3, 2, 1, 0],
 } as const
 
-/** Quantas questões cada encerramento tem. */
-const quantidades = { faisca: 6, explorador: 15 } as Readonly<Record<string, number>>
+/** A segunda prova tem as certas em outros lugares. */
+const posicoesDaSegunda = {
+  construtor: [2, 0, 3, 1, 0, 3, 1, 2, 1, 2, 3, 0, 2, 1, 3, 0, 1, 3, 2, 0],
+} as const
+
+/** Quantas questões cada encerramento tem. Vinte questões são quatro trechos de cinco. */
+const quantidades = { faisca: 6, explorador: 15, construtor: 20 } as Readonly<
+  Record<string, number>
+>
+const minutos = { faisca: 15, explorador: 45, construtor: 50 } as Readonly<Record<string, number>>
 
 /** As faixas com conteúdo revisto depois da primeira importação, que sobem de versão. */
 const revistas = new Set<string>(['explorador', 'construtor', 'arquiteto', 'visionario'])
 const check = process.argv.includes('--check')
 
-for (const band of Object.keys(niveis) as (keyof typeof niveis)[]) {
+const provas = [
+  ...(Object.keys(niveis) as (keyof typeof niveis)[]).map((band) => ({
+    band,
+    segunda: false,
+    daFaixa: questoes[band] as readonly Questao[],
+    lugares: posicoes[band] as readonly number[],
+  })),
+  // A segunda prova é uma biblioteca à parte: na mesma biblioteca, ela viraria obrigatória na trilha.
+  ...(Object.keys(segundaProva) as (keyof typeof segundaProva)[]).map((band) => ({
+    band,
+    segunda: true,
+    daFaixa: segundaProva[band] as readonly Questao[],
+    lugares: posicoesDaSegunda[band] as readonly number[],
+  })),
+]
+for (const { band, segunda, daFaixa, lugares } of provas) {
   const faisca = band === 'faisca'
-  const contentVersion = revistas.has(band) ? 2 : 1
+  const contentVersion = !segunda && revistas.has(band) ? 2 : 1
   const nome = AGE_BAND_DEFINITIONS[band].defaultName
-  const slug = 'computacao-' + band + (faisca ? '-desafio-final' : '-simulado-final')
-  const title = faisca ? 'Desafio final de Computação' : 'Simulado final de Computação'
+  const slug =
+    'computacao-' +
+    band +
+    (faisca ? '-desafio-final' : segunda ? '-simulado-segunda-prova' : '-simulado-final')
+  const nomeDaProva = faisca ? 'Desafio final' : segunda ? 'Segunda prova' : 'Simulado final'
+  const title = nomeDaProva + ' de Computação'
   const objective = faisca
     ? 'Resolver situações de passos, aparelhos, segredos e cuidado no uso de telas.'
     : 'Aplicar conceitos de Computação a situações dos três eixos da BNCC.'
   const supports = faisca
     ? ['O Zappy lê a pergunta, cada carta e a dica. A criança toca na carta e já sabe se acertou.']
     : ['Leia ou ouça cada enunciado. Você pode pausar e retomar.']
-  const daFaixa: readonly Questao[] = questoes[band]
   if (daFaixa.length !== (quantidades[band] ?? 9)) throw Error('Quantidade incorreta em ' + band)
   const { minAge, maxAge } = AGE_BAND_DEFINITIONS[band]
   const [from, to] = niveis[band]
@@ -76,7 +103,7 @@ for (const band of Object.keys(niveis) as (keyof typeof niveis)[]) {
     if (new Set([certa, ...erradas.map(([texto]) => texto)]).size !== (faisca ? 3 : 4))
       throw Error('Alternativas repetidas ou ausentes: ' + codigo)
     const options = erradas.map(([texto]) => texto)
-    const position = posicoes[band][i]!
+    const position = lugares[i]!
     options.splice(position, 0, certa)
     const answerId = 'opcao-' + (position + 1)
     const choices = options.map((label, index) => ({ id: 'opcao-' + (index + 1), label }))
@@ -111,7 +138,10 @@ for (const band of Object.keys(niveis) as (keyof typeof niveis)[]) {
       assets: [],
       learning: {
         skillKey: codigo,
-        problemFamilyKey: (faisca ? slug : 'simulado-' + band + ':computacao') + ':q-' + (i + 1),
+        problemFamilyKey:
+          (faisca ? slug : 'simulado-' + band + ':computacao' + (segunda ? '-2' : '')) +
+          ':q-' +
+          (i + 1),
         purpose: faisca ? 'guided-practice' : 'assessment',
         domain: 'common',
         sourceItemId: slug + ':q-' + (i + 1),
@@ -132,7 +162,7 @@ for (const band of Object.keys(niveis) as (keyof typeof niveis)[]) {
     contentVersion,
     library: {
       slug,
-      title: 'Computação · ' + nome + ' · ' + (faisca ? 'Desafio final' : 'Simulado final'),
+      title: 'Computação · ' + nome + ' · ' + nomeDaProva,
       description: objective,
       curriculumFramework: 'BNCC',
     },
@@ -199,7 +229,7 @@ for (const band of Object.keys(niveis) as (keyof typeof niveis)[]) {
             requiredChanges: [],
             baseline: null,
             solution: null,
-            estimatedMinutes: faisca ? 15 : band === 'explorador' ? 45 : 35,
+            estimatedMinutes: minutos[band] ?? 35,
             prerequisites: [],
             supports,
             alternatives: ['Fazer uma pausa e voltar depois.'],

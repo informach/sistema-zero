@@ -301,10 +301,40 @@
         "Exemplo: Dedé usa o lápis azul e Debinha também quer. Debinha espera, Dedé devolve e só então Debinha usa.",
         "Exemplo: numa agenda, escrever o recado é trabalho do aplicativo. Decidir qual programa pode usar a bateria é trabalho do sistema."
       ]
+    },
+    {
+      "title": "Bordado do robô",
+      "bncc": "EF04CO03",
+      "adult": "Peça à criança que siga o programa com o dedo no pano, uma ordem de cada vez. Qual repetição termina primeiro?",
+      "rounds": [
+        [
+          "Quantos pontos?",
+          "O robô vai bordar uma fita com este programa. Quantos pontos ele faz ao todo?",
+          "Conte os pontos de uma volta da repetição de fora. Depois veja quantas voltas ela dá.",
+          "A fita saiu com 8 pontos. São 4 em cada volta, e a repetição de fora dá 2 voltas."
+        ],
+        [
+          "Monte a fileira",
+          "O pano pede 3 fileiras iguais. Que ordens ficam dentro da repetição de 2 e que ordens ficam fora?",
+          "Olhe uma fileira do pedido. O que aparece duas vezes seguidas? E o que vem uma vez só?",
+          "As 3 fileiras saíram com 9 pontos. Só a bolinha ficou na repetição de 2."
+        ],
+        [
+          "Conserte a escada",
+          "Era para sair 3 fileiras de 4 pontos, mas virou uma escada. Mude uma ordem de lugar e teste.",
+          "Siga o programa com o dedo. Depois do primeiro ponto, o robô já desce. Em que momento da fileira ele deveria descer?",
+          "Os 12 pontos ficaram em 3 fileiras. O robô só desce quando a fileira acaba."
+        ]
+      ],
+      "exemplos": [
+        "Exemplo: repetir 5 vezes: 2 palmas e 1 pulo. Cada volta tem 3 movimentos. Em 5 voltas são 15.",
+        "Exemplo: em 2 pratos vão 3 morangos e 1 folha. O morango fica dentro da repetição de 3. A folha fica fora dela, porque vai uma em cada prato.",
+        "Exemplo: para escrever 2 linhas de 5 letras, você escreve as 5 letras e só então pula a linha. Quem pula depois de cada letra faz a palavra cair."
+      ]
     }
   ],
   "groups": ["Regras e caminhos", "Crie o mural", "Máquinas em equipe"],
-  "lanes": [[0, 1, 2], [3, 4, 5, 6], [7, 8, 9]],
+  "lanes": [[0, 1, 2], [3, 4, 5, 6], [7, 8, 9, 10]],
   "marks": [
     "package-check",
     "ticket",
@@ -315,7 +345,8 @@
     "badge-check",
     "cloud",
     "printer",
-    "cpu"
+    "cpu",
+    "repeat-2"
   ],
   "evidence": [
     [
@@ -367,6 +398,11 @@
       "Relaciona aplicativo e dispositivo.",
       "Organiza a transferência de uso.",
       "Diferencia criação e gestão do equipamento."
+    ],
+    [
+      "Prevê o total de pontos de uma repetição dentro de outra.",
+      "Separa o que se repete na fileira do que acontece uma vez em cada fileira.",
+      "Encontra a ordem que ficou na repetição errada e corrige o programa."
     ]
   ],
   "asks": [
@@ -379,7 +415,8 @@
     "Dar o crédito seria suficiente para recortar uma obra que proíbe mudanças?",
     "Se o computador quebrar, onde procurar o cartaz? E se faltar internet?",
     "Por que dois aplicativos precisam de ajuda para usar a mesma impressora?",
-    "Num celular, quem pede a câmera e quem controla a permissão para usá-la?"
+    "Num celular, quem pede a câmera e quem controla a permissão para usá-la?",
+    "Se cada fileira tivesse 5 pontos, que número do programa mudaria?"
   ],
   "msg": {
     "guess": "Compare sua previsão com o que passou. A caixa escolhida precisa ser leve e estar fechada.",
@@ -399,7 +436,7 @@
     "pairAgain": "Confira os quadrados marcados. Compare cada um deles com o sinal na mesma posição.",
     "pairWin": "As duas imagens ficaram iguais. Você usou a mesma regra para enviar e receber o desenho.",
     "intro": "Escolha uma atividade para preparar a feira.",
-    "end": "Você ganhou as trinta estrelas da oficina!",
+    "end": "Você ganhou todas as estrelas da oficina!",
     "resume": "Continue a oficina de onde parou.",
     "one": "O programa parou na primeira caixa. Faça o teste para cada caixa da fila.",
     "or": "Com OU, a caixa C passou porque está fechada. Como exigir que ela também seja leve?",
@@ -458,6 +495,30 @@
       "AC": "Olhe o lugar marcado. O número 65 é da letra A, e ali a palavra tem C.",
       "BC": "Olhe o lugar marcado. O número 66 é da letra B, e ali a palavra tem C.",
       "DC": "Olhe o lugar marcado. O número 68 é da letra D, e ali a palavra tem C."
-    }
+    },
+    "bordado": [
+      [
+        "Seis são só as cruzes. A flor também é um ponto.",
+        "Com sete, a flor saiu uma vez só. Veja em qual repetição ela está.",
+        "",
+        "Com doze, cada cruz ganhou uma flor. Veja se a flor está dentro da repetição de 3."
+      ],
+      [
+        "A bolinha saiu uma vez só em cada fileira. Compare com o pedido.",
+        "O triângulo saiu junto com cada bolinha. Compare com o fim da fileira no pedido.",
+        "O robô mudou de fileira cedo demais. Conte quantos pontos cabem em cada uma."
+      ],
+      [
+        "Sobrou um ponto só em cada volta de fora. Cada fileira do pedido tem quatro.",
+        "O robô desceu depois de cada ponto. Compare com o pedido.",
+        "O robô voltou ao começo depois de cada ponto e bordou um por cima do outro."
+      ]
+    ],
+    "bordadoFalta": [
+      "Falta escolher quantos pontos saem.",
+      "Falta dar um lugar para a bolinha.",
+      "Falta dar um lugar para o triângulo.",
+      "Falta dar um lugar para a nova fileira."
+    ]
   }
 }

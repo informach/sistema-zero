@@ -63,6 +63,11 @@ const temas = [
     'pc-codigos-maquinas',
     'Explicar como o sistema operacional coordena o uso dos recursos pelos aplicativos.',
   ],
+  [
+    'bordado',
+    'pc-algoritmos-sequencia',
+    'Prever, montar e consertar um programa com uma repetição dentro de outra.',
+  ],
 ] as const
 function interaction(i: number, j: number, row: string[]) {
   const [title, prompt, hint, explanation] = row
@@ -249,6 +254,25 @@ function interaction(i: number, j: number, row: string[]) {
         'match-001': 'Aplicativo permite a câmera',
         'match-011': 'Aplicativo cria a moldura, sistema permite o acesso e organiza a fila',
         'match-111': 'Sistema faz tudo',
+      })
+    case 10:
+      if (!j)
+        return choice('pontos-8', {
+          'pontos-6': '6 pontos',
+          'pontos-7': '7 pontos',
+          'pontos-8': '8 pontos',
+          'pontos-12': '12 pontos',
+        })
+      if (j === 1)
+        return choice('bordado-011', {
+          'bordado-001': 'A bolinha e o triângulo dentro',
+          'bordado-011': 'Só a bolinha dentro',
+          'bordado-010': 'A bolinha e a nova fileira dentro',
+        })
+      return choice('bordado-011', {
+        'bordado-001': 'O ponto e a descida dentro',
+        'bordado-010': 'O ponto e a volta ao começo dentro',
+        'bordado-011': 'Só o ponto dentro',
       })
     default:
       throw Error('Atividade sem interação')

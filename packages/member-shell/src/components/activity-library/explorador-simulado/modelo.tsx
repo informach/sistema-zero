@@ -121,7 +121,7 @@ export function trechosDaProva(total: number): readonly Trecho[] {
 
 const TEMA = /^Questão\s+\d+\s*:\s*/i
 /** O código da BNCC no fim do critério ("Mundo Digital · EF02CO04", "… · EM13CO14") é do adulto. */
-const CODIGO_DA_BNCC = /\s*·\s*(?:EF|EM)\d{2}[A-Z]{2}\d{2}\s*$/
+const CODIGO_DA_BNCC = /\s*·\s*(?:EF|EM)\d{2}[A-Z]{2}\d{2,3}\s*$/
 function temaDo(statement: string | undefined): string | null {
   if (!statement) return null
   const tema = statement
@@ -134,13 +134,14 @@ function temaDo(statement: string | undefined): string | null {
 
 /**
  * Os anos da BNCC Computação de cada faixa do Ensino Fundamental, no código do critério. O EF15 (do
- * 1º ao 5º ano) e o EF69 (do 6º ao 9º) acompanham, mas sozinhos não dizem a faixa.
+ * 1º ao 5º ano) e o EF69 (do 6º ao 9º) acompanham, mas sozinhos não dizem a faixa. O EF05CO011 tem
+ * três dígitos na fonte.
  */
 const ANOS_DA_FAIXA: readonly (readonly [faixa: AgeBand, anos: RegExp, junto: RegExp])[] = [
-  ['explorador', /·\s*EF0[23]CO\d{2}\s*$/, /·\s*EF15CO\d{2}\s*$/],
-  ['construtor', /·\s*EF0[45]CO\d{2}\s*$/, /·\s*EF15CO\d{2}\s*$/],
-  ['inventor', /·\s*EF0[67]CO\d{2}\s*$/, /·\s*EF69CO\d{2}\s*$/],
-  ['arquiteto', /·\s*EF0[89]CO\d{2}\s*$/, /·\s*EF69CO\d{2}\s*$/],
+  ['explorador', /·\s*EF0[23]CO\d{2,3}\s*$/, /·\s*EF15CO\d{2,3}\s*$/],
+  ['construtor', /·\s*EF0[45]CO\d{2,3}\s*$/, /·\s*EF15CO\d{2,3}\s*$/],
+  ['inventor', /·\s*EF0[67]CO\d{2,3}\s*$/, /·\s*EF69CO\d{2,3}\s*$/],
+  ['arquiteto', /·\s*EF0[89]CO\d{2,3}\s*$/, /·\s*EF69CO\d{2,3}\s*$/],
 ]
 const DO_ENSINO_MEDIO = /·\s*EM13CO\d{2}\s*$/
 

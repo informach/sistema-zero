@@ -6,8 +6,15 @@
       "numero": 1,
       "atividade": "computacao-construtor-intermediario-esteira",
       "titulo": "A esteira da oficina",
-      "bncc": ["EF05CO03", "EF05CO04"],
-      "rodadas": ["Quem pode seguir?", "Programe a esteira", "Uma fila surpresa"],
+      "bncc": [
+        "EF05CO03",
+        "EF05CO04"
+      ],
+      "rodadas": [
+        "Quem pode seguir?",
+        "Programe a esteira",
+        "Uma fila surpresa"
+      ],
       "evidencias": [
         "Distingue peso e fechamento.",
         "Combina as condições e repete a seleção.",
@@ -18,8 +25,14 @@
       "numero": 2,
       "atividade": "computacao-construtor-intermediario-portas",
       "titulo": "Portas da feira",
-      "bncc": ["EF15CO03"],
-      "rodadas": ["Entrada da oficina", "Uma porta mais aberta", "Confira a validade"],
+      "bncc": [
+        "EF15CO03"
+      ],
+      "rodadas": [
+        "Entrada da oficina",
+        "Uma porta mais aberta",
+        "Confira a validade"
+      ],
       "evidencias": [
         "Aplica a conjunção às fichas.",
         "Localiza os casos que passam com OU.",
@@ -30,8 +43,14 @@
       "numero": 3,
       "atividade": "computacao-construtor-intermediario-pontes",
       "titulo": "Pontes do bairro",
-      "bncc": ["EF05CO02"],
-      "rodadas": ["Construa a rede", "Um caminho alternativo", "Quem ficou isolado?"],
+      "bncc": [
+        "EF05CO02"
+      ],
+      "rodadas": [
+        "Construa a rede",
+        "Um caminho alternativo",
+        "Quem ficou isolado?"
+      ],
       "evidencias": [
         "Liga pares de pontos.",
         "Remove uma ligação e traça outra rota.",
@@ -42,8 +61,14 @@
       "numero": 4,
       "atividade": "computacao-construtor-intermediario-sinais",
       "titulo": "Desenho por sinais",
-      "bncc": ["EF04CO04"],
-      "rodadas": ["Guarde um desenho", "Mude antes de enviar", "Do outro lado"],
+      "bncc": [
+        "EF04CO04"
+      ],
+      "rodadas": [
+        "Guarde um desenho",
+        "Mude antes de enviar",
+        "Do outro lado"
+      ],
       "evidencias": [
         "Codifica e guarda o desenho.",
         "Edita um bit e envia uma cópia.",
@@ -54,8 +79,14 @@
       "numero": 5,
       "atividade": "computacao-construtor-intermediario-paleta",
       "titulo": "Paleta em números",
-      "bncc": ["EF04CO05"],
-      "rodadas": ["Letras em números", "Acenda um pixel", "Misture uma nova cor"],
+      "bncc": [
+        "EF04CO05"
+      ],
+      "rodadas": [
+        "Letras em números",
+        "Acenda um pixel",
+        "Misture uma nova cor"
+      ],
       "evidencias": [
         "Transforma uma palavra em números com a tabela de letras.",
         "Seleciona um pixel por coordenadas e mistura luzes.",
@@ -66,8 +97,14 @@
       "numero": 6,
       "atividade": "computacao-construtor-intermediario-pesquisa",
       "titulo": "Pesquisa com respeito",
-      "bncc": ["EF04CO07"],
-      "rodadas": ["Pergunte só o necessário", "Com quem compartilhar?", "Depois da contagem"],
+      "bncc": [
+        "EF04CO07"
+      ],
+      "rodadas": [
+        "Pergunte só o necessário",
+        "Com quem compartilhar?",
+        "Depois da contagem"
+      ],
       "evidencias": [
         "Limita a coleta e oferece escolha.",
         "Transfere as respostas para uma pasta protegida e restringe o acesso à equipe.",
@@ -78,8 +115,14 @@
       "numero": 7,
       "atividade": "computacao-construtor-intermediario-creditos",
       "titulo": "Créditos do mural",
-      "bncc": ["EF05CO09"],
-      "rodadas": ["Uma imagem para recortar", "Trilha sonora", "Assine o mural"],
+      "bncc": [
+        "EF05CO09"
+      ],
+      "rodadas": [
+        "Uma imagem para recortar",
+        "Trilha sonora",
+        "Assine o mural"
+      ],
       "evidencias": [
         "Confere a permissão de adaptação.",
         "Verifica o direito de execução pública.",
@@ -90,8 +133,14 @@
       "numero": 8,
       "atividade": "computacao-construtor-intermediario-copias",
       "titulo": "Duas cópias do cartaz",
-      "bncc": ["EF05CO06"],
-      "rodadas": ["Duas casas para o arquivo", "Sem internet", "Confira as versões"],
+      "bncc": [
+        "EF05CO06"
+      ],
+      "rodadas": [
+        "Duas casas para o arquivo",
+        "Sem internet",
+        "Confira as versões"
+      ],
       "evidencias": [
         "Distingue dois locais de gravação.",
         "Edita sem rede e preserva o arquivo remoto.",
@@ -102,8 +151,14 @@
       "numero": 9,
       "atividade": "computacao-construtor-intermediario-impressao",
       "titulo": "A vez de imprimir",
-      "bncc": ["EF05CO07"],
-      "rodadas": ["Por onde vai o pedido?", "Dois pedidos, uma máquina", "O papel acabou"],
+      "bncc": [
+        "EF05CO07"
+      ],
+      "rodadas": [
+        "Por onde vai o pedido?",
+        "Dois pedidos, uma máquina",
+        "O papel acabou"
+      ],
       "evidencias": [
         "Identifica a mediação do sistema.",
         "Monta a fila e observa a impressão em sequência.",
@@ -114,12 +169,36 @@
       "numero": 10,
       "atividade": "computacao-construtor-intermediario-cabine",
       "titulo": "Quem organiza a cabine?",
-      "bncc": ["EF15CO07"],
-      "rodadas": ["Pedidos da cabine", "A câmera está ocupada", "Cada um com sua tarefa"],
+      "bncc": [
+        "EF15CO07"
+      ],
+      "rodadas": [
+        "Pedidos da cabine",
+        "A câmera está ocupada",
+        "Cada um com sua tarefa"
+      ],
       "evidencias": [
         "Relaciona aplicativo e dispositivo.",
         "Organiza a transferência de uso.",
         "Diferencia criação e gestão do equipamento."
+      ]
+    },
+    {
+      "numero": 11,
+      "atividade": "computacao-construtor-intermediario-bordado",
+      "titulo": "Bordado do robô",
+      "bncc": [
+        "EF04CO03"
+      ],
+      "rodadas": [
+        "Quantos pontos?",
+        "Monte a fileira",
+        "Conserte a escada"
+      ],
+      "evidencias": [
+        "Prevê o total de pontos de uma repetição dentro de outra.",
+        "Separa o que se repete na fileira do que acontece uma vez em cada fileira.",
+        "Encontra a ordem que ficou na repetição errada e corrige o programa."
       ]
     }
   ]

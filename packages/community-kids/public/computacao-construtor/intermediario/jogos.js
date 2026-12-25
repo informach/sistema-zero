@@ -360,7 +360,11 @@ function listen() {
   if (speaking) return silence()
   if (modal.open) return speak(asks[id])
   if (id < 0)
-    return speak(title, total() === 30 ? msg.end : total() ? msg.resume : msg.intro, ...groups)
+    return speak(
+      title,
+      total() === games.length * 3 ? msg.end : total() ? msg.resume : msg.intro,
+      ...groups,
+    )
   if (s.won) return speak(...fala.ler(row()[1], say))
   speak(...fala.ler(row()[0], row()[1], fala.opcoes(root.querySelector('.arena')), say))
 }
@@ -399,7 +403,9 @@ function map() {
     '<div class="tools"><div class="meter">' +
     star(true) +
     total() +
-    ' / 30</div>' +
+    ' / ' +
+    games.length * 3 +
+    '</div>' +
     tool('adult', 'Para o adulto', 'users', 'adult') +
     listenBtn() +
     '</div></header><div class="lanes" aria-label="Mapa da Oficina da Feira">' +
@@ -623,6 +629,8 @@ function answer(i, j, state) {
       return j === 1
         ? list.map((n) => ['wait', 'release', 'record'][n])
         : 'match-' + (j ? picks.join('') : rule)
+    case 10:
+      return j ? 'bordado-' + picks.join('') : 'pontos-' + [6, 7, 8, 12][guess]
     default:
       throw Error('Atividade desconhecida')
   }
@@ -708,7 +716,11 @@ function info(adult) {
     (adult
       ? '<small>' +
         label +
-        '</small><h2>Oficina da Feira</h2><p>9 e 10 anos · 10 atividades · 30 rodadas</p>' +
+        '</small><h2>Oficina da Feira</h2><p>9 e 10 anos · ' +
+        games.length +
+        ' atividades · ' +
+        games.length * 3 +
+        ' rodadas</p>' +
         (initial.narracao
           ? '<label><input type="checkbox" id="voicePref" ' +
             (data.auto ? 'checked' : '') +
@@ -753,7 +765,9 @@ function info(adult) {
         games[id].title +
         ' · ' +
         total() +
-        ' de 30 estrelas</p><div class="ask"><strong>Desafio para explicar</strong><p>' +
+        ' de ' +
+        games.length * 3 +
+        ' estrelas</p><div class="ask"><strong>Desafio para explicar</strong><p>' +
         asks[id] +
         '</p>' +
         listenBtn() +
@@ -1029,6 +1043,7 @@ const fresh = () => ({
   copy: false,
   paper: false,
   order: r === 2 ? [1, 3, 0, 2] : [0, 2],
+  ...(id === 10 && r === 2 ? { picks: [0, 0, 1], feito: [0, 0, 1] } : { feito: null }),
 })
 function take(i) {
   s.sel = toggle(s.sel, i)
@@ -1700,6 +1715,129 @@ function connect() {
     ) + note('Escolha uma linha e depois o destino.', 'link'),
   )
 }
+// Bordado do robô: uma repetição dentro da outra. Cada ordem fica dentro (0) ou fora (1) da pequena.
+const pontosDaFita = ['6 pontos', '7 pontos', '8 pontos', '12 pontos']
+const voltas = [
+  ['Repetir 2 vezes', 'Repetir 3 vezes'],
+  ['Repetir 3 vezes', 'Repetir 2 vezes'],
+  ['Repetir 3 vezes', 'Repetir 4 vezes'],
+]
+const ordens = [
+  [],
+  [
+    ['Bolinha', 'circle-dot'],
+    ['Triângulo', 'triangle'],
+    ['Nova fileira', 'corner-down-left'],
+  ],
+  [
+    ['Ponto', 'circle-dot'],
+    ['Descer', 'arrow-down'],
+    ['Voltar ao começo', 'arrow-left'],
+  ],
+]
+/** Os pontos do bordado, na ordem em que a agulha passa: [coluna, fileira, desenho]. */
+function bordar(rodada, lugar) {
+  if (!rodada) return Array.from({ length: 8 }, (_, i) => [i, 0, i % 4 === 3 ? 'flor' : 'cruz'])
+  const pontos = []
+  let x = 0,
+    y = 0
+  const faz = (parte) =>
+    lugar.forEach((onde, i) => {
+      if (onde !== parte) return
+      if (!i || (rodada === 1 && i === 1)) pontos.push([x++, y, i ? 'ponta' : 'bola'])
+      else {
+        if (rodada === 1 || i === 1) y++
+        if (rodada === 1 || i === 2) x = 0
+      }
+    })
+  repeat(3, () => {
+    repeat(rodada === 1 ? 2 : 4, () => faz(0))
+    faz(1)
+  })
+  return pontos
+}
+const agulha = {
+  cruz: line('M7 7L17 17M17 7L7 17', red, 4),
+  bola: ball(12, 12, 6.5, blue),
+  ponta: path('M12 5L20 19H4Z', yellow, '#ec862f', 1.5),
+  flor: ball(12, 7, 4, '#9566ef') + ball(7, 14, 4, '#9566ef') + ball(17, 14, 4, '#9566ef'),
+}
+function pano(pontos, colunas, fileiras) {
+  const c = Math.max(colunas, ...pontos.map(([x]) => x + 1)),
+    f = Math.max(fileiras, ...pontos.map(([, y]) => y + 1))
+  return svg(
+    '-3 -3 ' + (c * 24 + 6) + ' ' + (f * 24 + 6),
+    rect(-2, -2, c * 24 + 4, f * 24 + 4, 5, '#c9b28a') +
+      repeat(c * f, (i) =>
+        rect((i % c) * 24 + 1, Math.floor(i / c) * 24 + 1, 22, 22, 3, '#fff7e4'),
+      ) +
+      join(pontos.map(([x, y, t]) => g(x * 24, y * 24, 1, agulha[t]))),
+    'pic',
+  )
+}
+function embroidery() {
+  const [fora, dentro] = voltas[r]
+  const feitos = !r ? (s.won || busy ? bordar(0) : []) : s.feito ? bordar(r, s.feito) : []
+  const mostra = busy ? feitos.slice(0, s.phase) : feitos
+  const tecido = (pontos, c, f) => '<div class="illustr">' + pano(pontos, c, f) + '</div>'
+  const chip = (nome, k) => '<div class="legend">' + icon(k) + nome + '</div>'
+  const bloco = (nome, conteudo) =>
+    '<div class="question"><b>' + nome + '</b>' + conteudo + '</div>'
+  // Um toque leva a ordem solta para dentro. Os outros trocam entre dentro e fora.
+  const parte = (n) =>
+    '<div class="duo">' +
+    (join(
+      ordens[r].map(([nome, k], i) =>
+        s.picks[i] !== n
+          ? ''
+          : btn(
+              'pick:' + i + ':' + (n ? 0 : 1),
+              nome + ', ' + ['dentro', 'fora'][n],
+              icon(k) + nome,
+              error === i ? 'bad' : '',
+            ),
+      ),
+    ) || chip('…', 'repeat-2')) +
+    '</div>'
+  if (!r)
+    return layout(
+      head('scissors', 'Fita do robô') +
+        tecido(mostra, 14, 1) +
+        bloco(fora, bloco(dentro, chip('1 cruz', 'x')) + chip('1 flor', 'flower-2')),
+      'Sua previsão',
+      '<div class="duo">' +
+        join(
+          pontosDaFita.map((n, i) =>
+            choice('guess:' + i, n, n, s.guess === i, 'stepBtn ' + (error === i ? 'bad' : '')),
+          ),
+        ) +
+        '</div>' +
+        note('Cada cruz é um ponto. Cada flor também.', 'info'),
+    )
+  const quadro = (k, t, pontos, c, total) =>
+    '<div class="copybox">' +
+    head(k, t) +
+    tecido(pontos, c, 3) +
+    '<b class="version">' +
+    total +
+    '</b></div>'
+  return layout(
+    '<div class="copies">' +
+      quadro('image', 'Pedido', bordar(r, [0, 1, 1]), 3, bordar(r, [0, 1, 1]).length + ' pontos') +
+      quadro(
+        'cpu',
+        'O robô fez',
+        mostra,
+        r + 2,
+        !mostra.length ? 'Pano vazio' : mostra.length + (mostra.length > 1 ? ' pontos' : ' ponto'),
+      ) +
+      '</div>',
+    'Programa',
+    (s.picks.includes(-1) ? bloco('Toque para pôr no programa', parte(-1)) : '') +
+      bloco(fora, bloco(dentro, parte(0)) + parte(1)) +
+      (s.picks.includes(-1) ? '' : note('Toque em uma ordem para mudar de lugar.', 'info')),
+  )
+}
 function challenge() {
   return [
     tiles,
@@ -1712,13 +1850,14 @@ function challenge() {
     storageView,
     idlePrint,
     r === 1 ? sequence : connect,
+    embroidery,
   ][id]()
 }
 function idlePrint() {
   return r === 2 ? jam() : sequence()
 }
 function animated() {
-  return id === 0 || (id === 8 && r < 2) || (id === 9 && r === 1)
+  return id === 0 || (id === 8 && r < 2) || (id === 9 && r === 1) || id === 10
 }
 function actionText() {
   return animated()
@@ -1795,6 +1934,8 @@ function falta() {
             ['Criar a moldura', 'Permitir a câmera', 'Organizar a fila'][s.picks.indexOf(-1)],
           ]
         : ['Falta ligar o aplicativo:', ['Foto', 'Gravador'][s.picks.indexOf(-1)]]
+    case 10:
+      return msg.bordadoFalta[r ? s.picks.indexOf(-1) + 1 : 0]
   }
 }
 function ready() {
@@ -1822,6 +1963,8 @@ function ready() {
       return r === 2 ? s.tested && s.paper && !s.copy : s.list.length === (!r ? 3 : 2)
     case 9:
       return r === 1 ? s.list.length === 3 : pair && (!r || c >= 0)
+    case 10:
+      return r ? pair && c >= 0 : s.guess >= 0
   }
 }
 function move(k, a, b) {
@@ -1832,6 +1975,9 @@ function move(k, a, b) {
     case 'box':
       if (r === 2) s.guess = s.guess === a ? -1 : a
       else take(a)
+      break
+    case 'guess':
+      s.guess = a
       break
     case 'ticket':
       take(a)
@@ -2024,7 +2170,30 @@ function check() {
   }
   win()
 }
+async function bordadora(replay) {
+  // A previsão errada não borda: o recado compara o número com o programa, sem mostrar o total.
+  if (!r && s.guess !== 2) return fail(msg.bordado[0][s.guess], s.guess)
+  const token = ++gen
+  busy = true
+  error = -1
+  s.phase = 0
+  s.feito = s.picks.slice()
+  feedback(msg.test, '', false)
+  const total = bordar(r, s.feito).length
+  for (let i = 0; i < total; i++) {
+    await new Promise((resolve) => setTimeout(resolve, 260))
+    if (token !== gen) return
+    s.phase = i + 1
+    render()
+  }
+  busy = false
+  const erro = r ? [0, 1, 1].findIndex((v, i) => v !== s.feito[i]) : -1
+  if (erro >= 0) return fail(msg.bordado[r][erro], erro)
+  if (replay) return feedback(row()[3], 'yes', false)
+  win()
+}
 async function simulate(replay = false) {
+  if (id === 10) return bordadora(replay)
   const token = ++gen
   busy = true
   s.phase = 0

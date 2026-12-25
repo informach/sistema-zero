@@ -1,12 +1,15 @@
 import {
+  caixasDoRobo,
   chegadasNoEvento,
   contaPontos,
   type Desenho,
   desenhoComEndereco,
+  doisCombinados,
   duasRotinas,
   escadaDeSomas,
   filaPorTurno,
   graficoCortado,
+  jeitosDeGuardar,
   mapaDaFeira,
   mapaDeLigacoes,
   mesaDaTurma,
@@ -19,9 +22,12 @@ import {
   redeComTempos,
   roboEPorta,
   roboRepete,
+  semSistema,
   tabletAberto,
+  tarefasDoTeatro,
   telaDeNoveQuadrados,
   voltasComSino,
+  vozNoComputador,
 } from './desenhos'
 
 /**
@@ -413,7 +419,7 @@ export const questoes = {
     },
     {
       codigo: 'EF05CO03',
-      outras: ['EF05CO04', 'EF15CO03'],
+      outras: ['EF15CO03'],
       tema: 'E, OU e NÃO',
       enunciado:
         'A porta da oficina tem esta regra: se a pessoa tem ingresso OU pulseira, E a ficha NÃO está vencida, a porta abre. Senão, fica fechada. Para quem a porta abre?',
@@ -437,7 +443,6 @@ export const questoes = {
     },
     {
       codigo: 'EF05CO02',
-      outras: ['EF05CO01', 'EF15CO01'],
       tema: 'Caminho pelas pontes',
       enunciado:
         'As pontes ligam A e B, B e D, A e C, C e D. O carro da feira seguia a lista de paradas A, B, D. A ponte entre B e D fechou. Qual lista ainda leva de A até D?',
@@ -453,7 +458,7 @@ export const questoes = {
     },
     {
       codigo: 'EF04CO05',
-      outras: ['EF04CO04', 'EF15CO05'],
+      outras: ['EF15CO05'],
       tema: 'Desenho em números',
       enunciado:
         'Debinha enviou os sinais 010 111 010 para uma tela de 3 linhas com 3 quadrados. O combinado é: 1 pinta e 0 deixa branco, linha por linha, de cima para baixo. Que desenho aparece?',
@@ -472,7 +477,6 @@ export const questoes = {
     },
     {
       codigo: 'EF05CO06',
-      outras: ['EF05CO05', 'EF15CO06'],
       tema: 'Onde o arquivo ficou',
       enunciado:
         'Júlio salvou o cartaz só no disco do computador da feira. Depois, ligou outro computador e não achou o cartaz. Por quê?',
@@ -519,7 +523,7 @@ export const questoes = {
     },
     {
       codigo: 'EF05CO08',
-      outras: ['EF04CO08', 'EF15CO08'],
+      outras: ['EF04CO08'],
       tema: 'Informação confiável',
       enunciado:
         'Uma mensagem sem autor diz que amanhã não tem feira. O site da feira, com a data de hoje, diz que tem. O que fazer?',
@@ -554,7 +558,7 @@ export const questoes = {
           'Outras pessoas terem usado não dá licença a você.',
         ],
         [
-          'Se dá para pôr o nome da turma no lugar do autor',
+          'Se dá para pôr o nome da turma no lugar do nome do autor',
           'O desenho continua sendo de quem fez. Trocar o nome esconde o autor.',
         ],
         [
@@ -564,6 +568,254 @@ export const questoes = {
       ],
       comoPensar:
         'Achar uma imagem na internet não dá licença para publicar. A licença diz o que pode e se é preciso dar o crédito.',
+    },
+    {
+      codigo: 'EF05CO04',
+      tema: 'Programa que decide',
+      enunciado:
+        'As caixas chegam nesta ordem: 3 kg, 8 kg, 5 kg e 6 kg. O robô segue o programa do desenho. Quais caixas vão para o carrinho?',
+      certa: 'As de 8 kg e 6 kg',
+      erradas: [
+        [
+          'As de 8 kg, 5 kg e 6 kg',
+          'A de 5 kg não passa: ela pesa 5 kg, e o programa pede mais de 5 kg.',
+        ],
+        [
+          'Só a de 8 kg',
+          'O programa repete o teste para cada caixa da fila. Ainda faltam duas depois dela.',
+        ],
+        [
+          'As de 3 kg e 5 kg',
+          'Essas não pesam mais de 5 kg. Pelo “senão”, elas vão para a prateleira.',
+        ],
+      ],
+      comoPensar:
+        'Faça o teste caixa por caixa. 3: não. 8: sim. 5: não, porque 5 não é mais que 5. 6: sim.',
+      desenho: caixasDoRobo,
+    },
+    {
+      codigo: 'EF05CO01',
+      tema: 'A fila que muda',
+      enunciado:
+        'A fila da oficina está guardada nesta lista: Dedé, Zappy, Júlio. Primeiro, Debinha entrou no fim da fila. Depois, o primeiro da fila foi atendido e saiu. Como ficou a lista?',
+      certa: 'Zappy, Júlio, Debinha',
+      erradas: [
+        [
+          'Dedé, Zappy, Júlio, Debinha',
+          'Debinha entrou no fim, certo. Mas falta tirar quem já foi atendido.',
+        ],
+        ['Debinha, Zappy, Júlio', 'Debinha entrou no fim da fila, e não no começo.'],
+        ['Dedé, Zappy, Debinha', 'Aqui quem saiu foi Júlio. Quem é atendido é o primeiro da fila.'],
+      ],
+      comoPensar:
+        'Faça uma mudança por vez. Com Debinha no fim: Dedé, Zappy, Júlio, Debinha. Sem o primeiro: Zappy, Júlio, Debinha.',
+    },
+    {
+      codigo: 'EF15CO01',
+      tema: 'O jeito de guardar',
+      enunciado:
+        'O desenho mostra quatro jeitos de guardar informação. A turma quer guardar quais barracas têm caminho direto entre si. Que jeito serve melhor?',
+      certa: 'Rede: barracas ligadas por linhas',
+      erradas: [
+        [
+          'Ficha: um campo para cada dado',
+          'A ficha guarda os dados de uma barraca só, como o nome e o preço. O caminho é entre duas.',
+        ],
+        [
+          'Lista: uma barraca depois da outra',
+          'A lista guarda uma ordem. Duas barracas seguidas na lista podem não ter caminho entre elas.',
+        ],
+        [
+          'Grade: uma barraca em cada casa',
+          'A grade guarda o lugar de cada barraca. Estar ao lado não quer dizer que há caminho.',
+        ],
+      ],
+      comoPensar:
+        'O que precisa ficar guardado é a ligação entre duas barracas. Na rede, cada barraca é um ponto e cada caminho é uma linha.',
+      desenho: jeitosDeGuardar,
+    },
+    {
+      codigo: 'EF05CO05',
+      outras: ['EF15CO06'],
+      tema: 'As peças do computador',
+      enunciado:
+        'No karaokê da feira, a voz entra no computador, fica mais grossa e sai bem alta. Nada é salvo. Que peças fazem cada parte, nesta ordem?',
+      certa: 'Microfone, processador, alto-falante',
+      erradas: [
+        [
+          'Microfone, disco, alto-falante',
+          'O disco guarda arquivos, e aqui nada é salvo. Quem muda a voz é o processador.',
+        ],
+        [
+          'Alto-falante, processador, microfone',
+          'Está ao contrário: o som entra pelo microfone e sai pelo alto-falante.',
+        ],
+        [
+          'Teclado, processador, tela',
+          'Pelo teclado entram letras, e na tela aparecem imagens. A voz usa outras peças.',
+        ],
+      ],
+      comoPensar:
+        'Uma peça recebe, outra trabalha e outra mostra. A voz entra pelo microfone, o processador muda, e o alto-falante toca.',
+      desenho: vozNoComputador,
+    },
+    {
+      codigo: 'EF05CO07',
+      outras: ['EF15CO07'],
+      tema: 'Quem organiza o aparelho',
+      enunciado:
+        'O computador da feira liga, mas o sistema operacional estragou. A tela, o teclado e o disco estão bons. O que acontece quando Júlio tenta abrir o jogo?',
+      certa: 'O jogo não abre, porque falta o sistema',
+      erradas: [
+        [
+          'O jogo abre, porque todas as peças estão boas',
+          'Peça boa não basta. Quem entrega a tela e o teclado ao jogo é o sistema.',
+        ],
+        [
+          'O jogo abre, porque ele mesmo comanda as peças',
+          'O jogo pede a tela e o som ao sistema. Sozinho, ele não comanda as peças.',
+        ],
+        [
+          'O jogo não abre, porque o disco apagou tudo',
+          'O disco está bom, e o jogo continua guardado nele. O que falta é o sistema.',
+        ],
+      ],
+      comoPensar:
+        'O sistema operacional abre os programas e organiza as peças para eles. Sem ele, o jogo não consegue usar a tela nem o teclado.',
+      desenho: semSistema,
+    },
+    {
+      codigo: 'EF15CO04',
+      tema: 'Dividir e juntar',
+      enunciado:
+        'Duas equipes vão preparar um teatro de bonecos. O ensaio junta as partes e só começa com tudo pronto. Que plano termina mais cedo?',
+      certa: 'Cenário e bonecos ao mesmo tempo, depois o ensaio',
+      erradas: [
+        [
+          'Cenário, depois os bonecos, depois o ensaio',
+          'Dá certo, mas uma equipe fica parada esperando a outra: 2 + 3 + 1 são 6 dias.',
+        ],
+        [
+          'Cenário, bonecos e ensaio ao mesmo tempo',
+          'O ensaio precisa do cenário e dos bonecos prontos. Ele não pode começar junto.',
+        ],
+        [
+          'Ensaio primeiro, depois cenário e bonecos',
+          'No primeiro dia ainda não há bonecos nem cenário para ensaiar.',
+        ],
+      ],
+      comoPensar:
+        'Cada equipe cuida de uma parte. Em 3 dias as duas partes ficam prontas. Mais 1 dia de ensaio: 4 dias.',
+      desenho: tarefasDoTeatro,
+    },
+    {
+      codigo: 'EF04CO06',
+      tema: 'Mostrar uma mudança',
+      enunciado:
+        'Debinha tirou uma foto da mesma planta por dia, durante 20 dias. Ela quer fazer um vídeo que mostre a planta crescendo. Como montar?',
+      certa: 'As fotos em ordem, com o dia escrito',
+      erradas: [
+        [
+          'Só a foto do último dia, com uma música',
+          'Assim aparece a planta grande, mas ninguém vê como ela cresceu.',
+        ],
+        [
+          'As fotos misturadas, com uma música alegre',
+          'Fora de ordem, a planta cresce e encolhe. Quem assiste não entende.',
+        ],
+        [
+          'Um texto comprido que conta o que aconteceu',
+          'Quem assiste lê sobre a planta, mas não vê a mudança. As fotos mostram melhor.',
+        ],
+      ],
+      comoPensar:
+        'Pense no que a pessoa precisa ver. As fotos em ordem mostram a mudança, e o dia escrito mostra o tempo que passou.',
+    },
+    {
+      codigo: 'EF05CO011',
+      tema: 'A ferramenta que combina',
+      enunciado:
+        'A equipe do suco anotou quantos copos vendeu em cada hora. Ela quer saber o total e a hora em que vendeu mais. Que ferramenta ajuda mais?',
+      certa: 'Planilha, que soma e compara números',
+      erradas: [
+        [
+          'Editor de texto, que corrige as palavras',
+          'Dá para escrever os números nele, mas a soma e a comparação ficam por sua conta.',
+        ],
+        [
+          'Editor de imagem, que muda as cores',
+          'Ele serve para desenhos e fotos. Não soma nem compara números.',
+        ],
+        [
+          'Gravador de voz, que guarda a fala',
+          'Para achar a maior venda, seria preciso ouvir tudo de novo e anotar.',
+        ],
+      ],
+      comoPensar: 'Olhe para a tarefa: somar e comparar números. É isso que a planilha faz.',
+    },
+    {
+      codigo: 'EF05CO10',
+      tema: 'O trabalho mudou',
+      enunciado:
+        'Antes, as pessoas do correio liam o endereço de cada carta para separar todas. Hoje uma máquina lê e separa quase todas. Quando a letra está borrada, uma pessoa lê. O que mudou?',
+      certa: 'A máquina repete a leitura, e a pessoa resolve o que ela não lê',
+      erradas: [
+        [
+          'A máquina lê tudo, e ninguém mais trabalha com as cartas',
+          'As cartas borradas ainda são lidas por pessoas. O trabalho mudou, mas não acabou.',
+        ],
+        [
+          'Nada, porque as cartas continuam chegando nas casas',
+          'As cartas chegam, mas o jeito de separar é outro.',
+        ],
+        [
+          'As pessoas passaram a conferir de novo todas as cartas',
+          'Elas leem só as borradas. As outras, a máquina já separou.',
+        ],
+      ],
+      comoPensar:
+        'Compare o antes e o depois. A parte que se repete ficou com a máquina. O caso difícil continua com uma pessoa.',
+    },
+    {
+      codigo: 'EF04CO04',
+      tema: 'O mesmo combinado',
+      enunciado:
+        'Dedé envia 1 0 1 para acender as duas luzes das pontas. Mas o celular de Debinha usa o combinado contrário. O que aparece na tela dela?',
+      certa: 'Só a luz do meio acesa',
+      erradas: [
+        [
+          'As duas luzes das pontas acesas',
+          'Era isso que Dedé queria. Mas, no celular de Debinha, 1 apaga.',
+        ],
+        ['As três luzes acesas', 'Na tela dela, só o 0 acende. E só há um 0 nos sinais.'],
+        ['Nenhuma luz acesa', 'O 0 do meio acende na tela dela.'],
+      ],
+      comoPensar:
+        'Leia com o combinado de Debinha: 1 apaga, 0 acende, 1 apaga. Para a mensagem chegar certa, os dois aparelhos precisam do mesmo combinado.',
+      desenho: doisCombinados,
+    },
+    {
+      codigo: 'EF15CO08',
+      tema: 'A busca que acha',
+      enunciado:
+        'Debinha quer saber a que horas a biblioteca do bairro abre no sábado. Que busca ajuda mais?',
+      certa: 'horário biblioteca do bairro sábado',
+      erradas: [
+        [
+          'biblioteca',
+          'Aparecem bibliotecas do mundo todo. Faltam o bairro e o que ela quer saber.',
+        ],
+        [
+          'quero ler muitos livros legais',
+          'Essa frase não diz de que lugar ela fala nem que procura um horário.',
+        ],
+        [
+          'horário de sábado',
+          'Aparece o horário de qualquer lugar: do ônibus, do cinema, da loja.',
+        ],
+      ],
+      comoPensar:
+        'Uma boa busca junta o que você quer saber (horário), de que lugar (biblioteca do bairro) e quando (sábado).',
     },
   ],
   inventor: [

@@ -22,7 +22,28 @@
           {
             "key": "resolver",
             "observableResult": "Aplicar conceitos de Computação a situações dos três eixos da BNCC.",
-            "criterionKeys": ["q-1", "q-2", "q-3", "q-4", "q-5", "q-6", "q-7", "q-8", "q-9"]
+            "criterionKeys": [
+              "q-1",
+              "q-2",
+              "q-3",
+              "q-4",
+              "q-5",
+              "q-6",
+              "q-7",
+              "q-8",
+              "q-9",
+              "q-10",
+              "q-11",
+              "q-12",
+              "q-13",
+              "q-14",
+              "q-15",
+              "q-16",
+              "q-17",
+              "q-18",
+              "q-19",
+              "q-20"
+            ]
           }
         ],
         "criteria": [
@@ -97,6 +118,94 @@
             "scope": "creator_action",
             "requiresAuthorialChange": false,
             "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "q-10",
+            "statement": "Programa que decide · EF05CO04",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "q-11",
+            "statement": "A fila que muda · EF05CO01",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "q-12",
+            "statement": "O jeito de guardar · EF15CO01",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "q-13",
+            "statement": "As peças do computador · EF05CO05",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "q-14",
+            "statement": "Quem organiza o aparelho · EF05CO07",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "q-15",
+            "statement": "Dividir e juntar · EF15CO04",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "q-16",
+            "statement": "Mostrar uma mudança · EF04CO06",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "q-17",
+            "statement": "A ferramenta que combina · EF05CO011",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "q-18",
+            "statement": "O trabalho mudou · EF05CO10",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "q-19",
+            "statement": "O mesmo combinado · EF04CO04",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "q-20",
+            "statement": "A busca que acha · EF15CO08",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
@@ -148,22 +257,7 @@
           },
           {
             "framework": "BNCC",
-            "code": "EF04CO02",
-            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf"
-          },
-          {
-            "framework": "BNCC",
-            "code": "EF15CO02",
-            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf"
-          },
-          {
-            "framework": "BNCC",
             "code": "EF05CO04",
-            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf"
-          },
-          {
-            "framework": "BNCC",
-            "code": "EF15CO03",
             "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf"
           },
           {
@@ -178,27 +272,37 @@
           },
           {
             "framework": "BNCC",
-            "code": "EF04CO04",
-            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf"
-          },
-          {
-            "framework": "BNCC",
-            "code": "EF15CO05",
-            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf"
-          },
-          {
-            "framework": "BNCC",
             "code": "EF05CO05",
             "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf"
           },
           {
             "framework": "BNCC",
-            "code": "EF15CO06",
+            "code": "EF05CO07",
             "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf"
           },
           {
             "framework": "BNCC",
-            "code": "EF04CO08",
+            "code": "EF15CO04",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF04CO06",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF05CO011",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF05CO10",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF04CO04",
             "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf"
           },
           {
@@ -208,7 +312,42 @@
           },
           {
             "framework": "BNCC",
+            "code": "EF04CO02",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF15CO02",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF15CO03",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF15CO05",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF04CO08",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf"
+          },
+          {
+            "framework": "BNCC",
             "code": "EF15CO09",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF15CO06",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF15CO07",
             "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf"
           }
         ],
@@ -235,7 +374,7 @@
             "requiredChanges": [],
             "baseline": null,
             "solution": null,
-            "estimatedMinutes": 35,
+            "estimatedMinutes": 50,
             "prerequisites": [],
             "supports": ["Leia ou ouça cada enunciado. Você pode pausar e retomar."],
             "alternatives": ["Fazer uma pausa e voltar depois."],
@@ -459,7 +598,7 @@
                         {
                           "shape": "text",
                           "origin": [314, 104],
-                          "text": "Ficha da banca",
+                          "text": "Ficha",
                           "size": 22,
                           "color": "violet"
                         },
@@ -1300,7 +1439,7 @@
                         },
                         {
                           "id": "opcao-2",
-                          "label": "Se dá para pôr o nome da turma no lugar do autor"
+                          "label": "Se dá para pôr o nome da turma no lugar do nome do autor"
                         },
                         {
                           "id": "opcao-3",
@@ -1336,6 +1475,1469 @@
                   "sourceItemId": "computacao-construtor-simulado-final:q-9"
                 },
                 "criterionKeys": ["q-9"],
+                "assets": []
+              },
+              {
+                "key": "q-10",
+                "title": "Questão 10",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "As caixas chegam nesta ordem: 3 kg, 8 kg, 5 kg e 6 kg. O robô segue o programa do desenho. Quais caixas vão para o carrinho?",
+                    "hints": [],
+                    "figure": {
+                      "title": "O programa do robô",
+                      "description": "Para cada caixa da fila: se pesa mais de 5 quilos, vai para o carrinho; senão, vai para a prateleira.",
+                      "kind": "illustration",
+                      "width": 520,
+                      "height": 300,
+                      "elements": [
+                        {
+                          "shape": "rect",
+                          "origin": [30, 28],
+                          "width": 460,
+                          "height": 42,
+                          "color": "violet",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [46, 56],
+                          "text": "para cada caixa da fila",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [66, 78],
+                          "width": 424,
+                          "height": 42,
+                          "color": "amber",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [82, 106],
+                          "text": "se pesa mais de 5 kg",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [102, 128],
+                          "width": 388,
+                          "height": 42,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [118, 156],
+                          "text": "vai para o carrinho",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [66, 178],
+                          "width": 424,
+                          "height": 42,
+                          "color": "amber",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [82, 206],
+                          "text": "senão",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [102, 228],
+                          "width": 388,
+                          "height": 42,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [118, 256],
+                          "text": "vai para a prateleira",
+                          "size": 22,
+                          "color": "ink"
+                        }
+                      ]
+                    },
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "As de 8 kg, 5 kg e 6 kg"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Só a de 8 kg"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "As de 3 kg e 5 kg"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "As de 8 kg e 6 kg"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-4",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "A de 5 kg não passa: ela pesa 5 kg, e o programa pede mais de 5 kg.",
+                        "opcao-2": "O programa repete o teste para cada caixa da fila. Ainda faltam duas depois dela.",
+                        "opcao-3": "Essas não pesam mais de 5 kg. Pelo “senão”, elas vão para a prateleira.",
+                        "blank": "Ficou em branco."
+                      },
+                      "explanation": "Faça o teste caixa por caixa. 3: não. 8: sim. 5: não, porque 5 não é mais que 5. 6: sim."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "EF05CO04",
+                  "problemFamilyKey": "simulado-construtor:computacao:q-10",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "computacao-construtor-simulado-final:q-10"
+                },
+                "criterionKeys": ["q-10"],
+                "assets": []
+              },
+              {
+                "key": "q-11",
+                "title": "Questão 11",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "A fila da oficina está guardada nesta lista: Dedé, Zappy, Júlio. Primeiro, Debinha entrou no fim da fila. Depois, o primeiro da fila foi atendido e saiu. Como ficou a lista?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Dedé, Zappy, Júlio, Debinha"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Zappy, Júlio, Debinha"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Debinha, Zappy, Júlio"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "Dedé, Zappy, Debinha"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-2",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Debinha entrou no fim, certo. Mas falta tirar quem já foi atendido.",
+                        "opcao-3": "Debinha entrou no fim da fila, e não no começo.",
+                        "opcao-4": "Aqui quem saiu foi Júlio. Quem é atendido é o primeiro da fila.",
+                        "blank": "Ficou em branco."
+                      },
+                      "explanation": "Faça uma mudança por vez. Com Debinha no fim: Dedé, Zappy, Júlio, Debinha. Sem o primeiro: Zappy, Júlio, Debinha."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "EF05CO01",
+                  "problemFamilyKey": "simulado-construtor:computacao:q-11",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "computacao-construtor-simulado-final:q-11"
+                },
+                "criterionKeys": ["q-11"],
+                "assets": []
+              },
+              {
+                "key": "q-12",
+                "title": "Questão 12",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "O desenho mostra quatro jeitos de guardar informação. A turma quer guardar quais barracas têm caminho direto entre si. Que jeito serve melhor?",
+                    "hints": [],
+                    "figure": {
+                      "title": "Quatro jeitos de guardar",
+                      "description": "Ficha: um campo para cada dado. Lista: um item depois do outro. Grade: linhas e colunas. Rede: pontos ligados por linhas.",
+                      "kind": "illustration",
+                      "width": 520,
+                      "height": 300,
+                      "elements": [
+                        {
+                          "shape": "rect",
+                          "origin": [20, 30],
+                          "width": 110,
+                          "height": 180,
+                          "color": "violet",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [32, 48],
+                          "width": 86,
+                          "height": 40,
+                          "color": "violet",
+                          "outline": true
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[42, 68], [106, 68]],
+                          "color": "violet",
+                          "dashed": false
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [32, 100],
+                          "width": 86,
+                          "height": 40,
+                          "color": "violet",
+                          "outline": true
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[42, 120], [106, 120]],
+                          "color": "violet",
+                          "dashed": false
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [32, 152],
+                          "width": 86,
+                          "height": 40,
+                          "color": "violet",
+                          "outline": true
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[42, 172], [106, 172]],
+                          "color": "violet",
+                          "dashed": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [43, 256],
+                          "text": "Ficha",
+                          "size": 24,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [155, 30],
+                          "width": 90,
+                          "height": 44,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [194, 60],
+                          "text": "1",
+                          "size": 24,
+                          "color": "teal"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [155, 96],
+                          "width": 90,
+                          "height": 44,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [194, 126],
+                          "text": "2",
+                          "size": 24,
+                          "color": "teal"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [155, 162],
+                          "width": 90,
+                          "height": 44,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [194, 192],
+                          "text": "3",
+                          "size": 24,
+                          "color": "teal"
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[200, 76], [200, 94]],
+                          "color": "ink",
+                          "dashed": false
+                        },
+                        {
+                          "shape": "polygon",
+                          "points": [[200, 94], [206, 82], [194, 82]],
+                          "color": "ink",
+                          "outline": false
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[200, 142], [200, 160]],
+                          "color": "ink",
+                          "dashed": false
+                        },
+                        {
+                          "shape": "polygon",
+                          "points": [[200, 160], [206, 148], [194, 148]],
+                          "color": "ink",
+                          "outline": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [168, 256],
+                          "text": "Lista",
+                          "size": 24,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [270, 40],
+                          "width": 36,
+                          "height": 40,
+                          "color": "blue",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [306, 40],
+                          "width": 36,
+                          "height": 40,
+                          "color": "blue",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [342, 40],
+                          "width": 36,
+                          "height": 40,
+                          "color": "blue",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [270, 80],
+                          "width": 36,
+                          "height": 40,
+                          "color": "blue",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [306, 80],
+                          "width": 36,
+                          "height": 40,
+                          "color": "blue",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [342, 80],
+                          "width": 36,
+                          "height": 40,
+                          "color": "blue",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [270, 120],
+                          "width": 36,
+                          "height": 40,
+                          "color": "blue",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [306, 120],
+                          "width": 36,
+                          "height": 40,
+                          "color": "blue",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [342, 120],
+                          "width": 36,
+                          "height": 40,
+                          "color": "blue",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [270, 160],
+                          "width": 36,
+                          "height": 40,
+                          "color": "blue",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [306, 160],
+                          "width": 36,
+                          "height": 40,
+                          "color": "blue",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [342, 160],
+                          "width": 36,
+                          "height": 40,
+                          "color": "blue",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [292, 256],
+                          "text": "Grade",
+                          "size": 24,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[430, 60], [490, 90]],
+                          "color": "ink",
+                          "dashed": false
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[430, 60], [420, 150]],
+                          "color": "ink",
+                          "dashed": false
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[490, 90], [480, 190]],
+                          "color": "ink",
+                          "dashed": false
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[420, 150], [480, 190]],
+                          "color": "ink",
+                          "dashed": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [430, 60],
+                          "radius": 15,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [490, 90],
+                          "radius": 15,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [420, 150],
+                          "radius": 15,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [480, 190],
+                          "radius": 15,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [429, 256],
+                          "text": "Rede",
+                          "size": 24,
+                          "color": "ink"
+                        }
+                      ]
+                    },
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Ficha: um campo para cada dado"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Lista: uma barraca depois da outra"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Rede: barracas ligadas por linhas"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "Grade: uma barraca em cada casa"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-3",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "A ficha guarda os dados de uma barraca só, como o nome e o preço. O caminho é entre duas.",
+                        "opcao-2": "A lista guarda uma ordem. Duas barracas seguidas na lista podem não ter caminho entre elas.",
+                        "opcao-4": "A grade guarda o lugar de cada barraca. Estar ao lado não quer dizer que há caminho.",
+                        "blank": "Ficou em branco."
+                      },
+                      "explanation": "O que precisa ficar guardado é a ligação entre duas barracas. Na rede, cada barraca é um ponto e cada caminho é uma linha."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "EF15CO01",
+                  "problemFamilyKey": "simulado-construtor:computacao:q-12",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "computacao-construtor-simulado-final:q-12"
+                },
+                "criterionKeys": ["q-12"],
+                "assets": []
+              },
+              {
+                "key": "q-13",
+                "title": "Questão 13",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "No karaokê da feira, a voz entra no computador, fica mais grossa e sai bem alta. Nada é salvo. Que peças fazem cada parte, nesta ordem?",
+                    "hints": [],
+                    "figure": {
+                      "title": "A voz no computador",
+                      "description": "São três partes, nesta ordem: a voz / entra; a voz / muda; a voz / sai. Embaixo de cada uma há um ponto de interrogação: falta dizer que peça faz aquela parte.",
+                      "kind": "illustration",
+                      "width": 520,
+                      "height": 300,
+                      "elements": [
+                        {
+                          "shape": "rect",
+                          "origin": [14, 50],
+                          "width": 148,
+                          "height": 90,
+                          "color": "blue",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [58, 88],
+                          "text": "a voz",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [58, 118],
+                          "text": "entra",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [38, 170],
+                          "width": 100,
+                          "height": 80,
+                          "color": "amber",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [76, 225],
+                          "text": "?",
+                          "size": 44,
+                          "color": "amber"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [186, 50],
+                          "width": 148,
+                          "height": 90,
+                          "color": "blue",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [230, 88],
+                          "text": "a voz",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [236, 118],
+                          "text": "muda",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [210, 170],
+                          "width": 100,
+                          "height": 80,
+                          "color": "amber",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [248, 225],
+                          "text": "?",
+                          "size": 44,
+                          "color": "amber"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [358, 50],
+                          "width": 148,
+                          "height": 90,
+                          "color": "blue",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [402, 88],
+                          "text": "a voz",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [414, 118],
+                          "text": "sai",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [382, 170],
+                          "width": 100,
+                          "height": 80,
+                          "color": "amber",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [420, 225],
+                          "text": "?",
+                          "size": 44,
+                          "color": "amber"
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[164, 95], [184, 95]],
+                          "color": "ink",
+                          "dashed": false
+                        },
+                        {
+                          "shape": "polygon",
+                          "points": [[184, 95], [172, 89], [172, 101]],
+                          "color": "ink",
+                          "outline": false
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[336, 95], [356, 95]],
+                          "color": "ink",
+                          "dashed": false
+                        },
+                        {
+                          "shape": "polygon",
+                          "points": [[356, 95], [344, 89], [344, 101]],
+                          "color": "ink",
+                          "outline": false
+                        }
+                      ]
+                    },
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Microfone, processador, alto-falante"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Microfone, disco, alto-falante"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Alto-falante, processador, microfone"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "Teclado, processador, tela"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-1",
+                      "feedbackByChoiceId": {
+                        "opcao-2": "O disco guarda arquivos, e aqui nada é salvo. Quem muda a voz é o processador.",
+                        "opcao-3": "Está ao contrário: o som entra pelo microfone e sai pelo alto-falante.",
+                        "opcao-4": "Pelo teclado entram letras, e na tela aparecem imagens. A voz usa outras peças.",
+                        "blank": "Ficou em branco."
+                      },
+                      "explanation": "Uma peça recebe, outra trabalha e outra mostra. A voz entra pelo microfone, o processador muda, e o alto-falante toca."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "EF05CO05",
+                  "problemFamilyKey": "simulado-construtor:computacao:q-13",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "computacao-construtor-simulado-final:q-13"
+                },
+                "criterionKeys": ["q-13"],
+                "assets": []
+              },
+              {
+                "key": "q-14",
+                "title": "Questão 14",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "O computador da feira liga, mas o sistema operacional estragou. A tela, o teclado e o disco estão bons. O que acontece quando Júlio tenta abrir o jogo?",
+                    "hints": [],
+                    "figure": {
+                      "title": "O computador sem o sistema",
+                      "description": "Três andares. Em cima, o jogo. No meio, o sistema operacional, com a palavra estragado. Embaixo, as peças: tela, teclado e disco, com a palavra boas.",
+                      "kind": "illustration",
+                      "width": 520,
+                      "height": 300,
+                      "elements": [
+                        {
+                          "shape": "rect",
+                          "origin": [90, 24],
+                          "width": 340,
+                          "height": 64,
+                          "color": "violet",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [232, 65],
+                          "text": "Jogo",
+                          "size": 26,
+                          "color": "violet"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [90, 116],
+                          "width": 340,
+                          "height": 64,
+                          "color": "red",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [137, 146],
+                          "text": "Sistema operacional",
+                          "size": 24,
+                          "color": "red"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [211, 171],
+                          "text": "estragado",
+                          "size": 20,
+                          "color": "red"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [90, 208],
+                          "width": 340,
+                          "height": 64,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [124, 238],
+                          "text": "Tela, teclado e disco",
+                          "size": 24,
+                          "color": "teal"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [238, 263],
+                          "text": "boas",
+                          "size": 20,
+                          "color": "teal"
+                        }
+                      ]
+                    },
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "O jogo abre, porque todas as peças estão boas"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "O jogo abre, porque ele mesmo comanda as peças"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "O jogo não abre, porque o disco apagou tudo"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "O jogo não abre, porque falta o sistema"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-4",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Peça boa não basta. Quem entrega a tela e o teclado ao jogo é o sistema.",
+                        "opcao-2": "O jogo pede a tela e o som ao sistema. Sozinho, ele não comanda as peças.",
+                        "opcao-3": "O disco está bom, e o jogo continua guardado nele. O que falta é o sistema.",
+                        "blank": "Ficou em branco."
+                      },
+                      "explanation": "O sistema operacional abre os programas e organiza as peças para eles. Sem ele, o jogo não consegue usar a tela nem o teclado."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "EF05CO07",
+                  "problemFamilyKey": "simulado-construtor:computacao:q-14",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "computacao-construtor-simulado-final:q-14"
+                },
+                "criterionKeys": ["q-14"],
+                "assets": []
+              },
+              {
+                "key": "q-15",
+                "title": "Questão 15",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Duas equipes vão preparar um teatro de bonecos. O ensaio junta as partes e só começa com tudo pronto. Que plano termina mais cedo?",
+                    "hints": [],
+                    "figure": {
+                      "title": "As tarefas do teatro",
+                      "description": "Uma tabela com as tarefas e o tempo. Pintar o cenário: 2 dias. Fazer os bonecos: 3 dias. Ensaiar com tudo pronto: 1 dia.",
+                      "kind": "illustration",
+                      "width": 520,
+                      "height": 300,
+                      "elements": [
+                        {
+                          "shape": "rect",
+                          "origin": [40, 40],
+                          "width": 320,
+                          "height": 54,
+                          "color": "blue",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [164, 75],
+                          "text": "Tarefa",
+                          "size": 22,
+                          "color": "blue"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [360, 40],
+                          "width": 120,
+                          "height": 54,
+                          "color": "blue",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [390, 75],
+                          "text": "Tempo",
+                          "size": 22,
+                          "color": "blue"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [40, 94],
+                          "width": 320,
+                          "height": 54,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [105, 129],
+                          "text": "Pintar o cenário",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [360, 94],
+                          "width": 120,
+                          "height": 54,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [384, 129],
+                          "text": "2 dias",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [40, 148],
+                          "width": 320,
+                          "height": 54,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [105, 183],
+                          "text": "Fazer os bonecos",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [360, 148],
+                          "width": 120,
+                          "height": 54,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [384, 183],
+                          "text": "3 dias",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [40, 202],
+                          "width": 320,
+                          "height": 54,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [158, 237],
+                          "text": "Ensaiar",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [360, 202],
+                          "width": 120,
+                          "height": 54,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [390, 237],
+                          "text": "1 dia",
+                          "size": 22,
+                          "color": "ink"
+                        }
+                      ]
+                    },
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Cenário, depois os bonecos, depois o ensaio"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Cenário, bonecos e ensaio ao mesmo tempo"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Cenário e bonecos ao mesmo tempo, depois o ensaio"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "Ensaio primeiro, depois cenário e bonecos"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-3",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Dá certo, mas uma equipe fica parada esperando a outra: 2 + 3 + 1 são 6 dias.",
+                        "opcao-2": "O ensaio precisa do cenário e dos bonecos prontos. Ele não pode começar junto.",
+                        "opcao-4": "No primeiro dia ainda não há bonecos nem cenário para ensaiar.",
+                        "blank": "Ficou em branco."
+                      },
+                      "explanation": "Cada equipe cuida de uma parte. Em 3 dias as duas partes ficam prontas. Mais 1 dia de ensaio: 4 dias."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "EF15CO04",
+                  "problemFamilyKey": "simulado-construtor:computacao:q-15",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "computacao-construtor-simulado-final:q-15"
+                },
+                "criterionKeys": ["q-15"],
+                "assets": []
+              },
+              {
+                "key": "q-16",
+                "title": "Questão 16",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Debinha tirou uma foto da mesma planta por dia, durante 20 dias. Ela quer fazer um vídeo que mostre a planta crescendo. Como montar?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Só a foto do último dia, com uma música"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "As fotos em ordem, com o dia escrito"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "As fotos misturadas, com uma música alegre"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "Um texto comprido que conta o que aconteceu"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-2",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Assim aparece a planta grande, mas ninguém vê como ela cresceu.",
+                        "opcao-3": "Fora de ordem, a planta cresce e encolhe. Quem assiste não entende.",
+                        "opcao-4": "Quem assiste lê sobre a planta, mas não vê a mudança. As fotos mostram melhor.",
+                        "blank": "Ficou em branco."
+                      },
+                      "explanation": "Pense no que a pessoa precisa ver. As fotos em ordem mostram a mudança, e o dia escrito mostra o tempo que passou."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "EF04CO06",
+                  "problemFamilyKey": "simulado-construtor:computacao:q-16",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "computacao-construtor-simulado-final:q-16"
+                },
+                "criterionKeys": ["q-16"],
+                "assets": []
+              },
+              {
+                "key": "q-17",
+                "title": "Questão 17",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "A equipe do suco anotou quantos copos vendeu em cada hora. Ela quer saber o total e a hora em que vendeu mais. Que ferramenta ajuda mais?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Planilha, que soma e compara números"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Editor de texto, que corrige as palavras"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Editor de imagem, que muda as cores"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "Gravador de voz, que guarda a fala"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-1",
+                      "feedbackByChoiceId": {
+                        "opcao-2": "Dá para escrever os números nele, mas a soma e a comparação ficam por sua conta.",
+                        "opcao-3": "Ele serve para desenhos e fotos. Não soma nem compara números.",
+                        "opcao-4": "Para achar a maior venda, seria preciso ouvir tudo de novo e anotar.",
+                        "blank": "Ficou em branco."
+                      },
+                      "explanation": "Olhe para a tarefa: somar e comparar números. É isso que a planilha faz."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "EF05CO011",
+                  "problemFamilyKey": "simulado-construtor:computacao:q-17",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "computacao-construtor-simulado-final:q-17"
+                },
+                "criterionKeys": ["q-17"],
+                "assets": []
+              },
+              {
+                "key": "q-18",
+                "title": "Questão 18",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Antes, as pessoas do correio liam o endereço de cada carta para separar todas. Hoje uma máquina lê e separa quase todas. Quando a letra está borrada, uma pessoa lê. O que mudou?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "A máquina lê tudo, e ninguém mais trabalha com as cartas"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Nada, porque as cartas continuam chegando nas casas"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "A máquina repete a leitura, e a pessoa resolve o que ela não lê"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "As pessoas passaram a conferir de novo todas as cartas"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-3",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "As cartas borradas ainda são lidas por pessoas. O trabalho mudou, mas não acabou.",
+                        "opcao-2": "As cartas chegam, mas o jeito de separar é outro.",
+                        "opcao-4": "Elas leem só as borradas. As outras, a máquina já separou.",
+                        "blank": "Ficou em branco."
+                      },
+                      "explanation": "Compare o antes e o depois. A parte que se repete ficou com a máquina. O caso difícil continua com uma pessoa."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "EF05CO10",
+                  "problemFamilyKey": "simulado-construtor:computacao:q-18",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "computacao-construtor-simulado-final:q-18"
+                },
+                "criterionKeys": ["q-18"],
+                "assets": []
+              },
+              {
+                "key": "q-19",
+                "title": "Questão 19",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Dedé envia 1 0 1 para acender as duas luzes das pontas. Mas o celular de Debinha usa o combinado contrário. O que aparece na tela dela?",
+                    "hints": [],
+                    "figure": {
+                      "title": "Dois combinados",
+                      "description": "Dedé envia os sinais 1, 0, 1. No celular dele, 1 acende e 0 apaga. No celular de Debinha é o contrário: 1 apaga e 0 acende. Na tela dela há três luzes ainda sem cor.",
+                      "kind": "illustration",
+                      "width": 520,
+                      "height": 300,
+                      "elements": [
+                        {
+                          "shape": "rect",
+                          "origin": [20, 40],
+                          "width": 180,
+                          "height": 200,
+                          "color": "blue",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [82, 79],
+                          "text": "Dedé",
+                          "size": 26,
+                          "color": "blue"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [58, 128],
+                          "text": "1 acende",
+                          "size": 24,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [65, 162],
+                          "text": "0 apaga",
+                          "size": 24,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [320, 40],
+                          "width": 180,
+                          "height": 200,
+                          "color": "violet",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [361, 79],
+                          "text": "Debinha",
+                          "size": 26,
+                          "color": "violet"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [365, 128],
+                          "text": "1 apaga",
+                          "size": 24,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [358, 162],
+                          "text": "0 acende",
+                          "size": 24,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [365, 205],
+                          "radius": 16,
+                          "color": "ink",
+                          "outline": true
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [410, 205],
+                          "radius": 16,
+                          "color": "ink",
+                          "outline": true
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [455, 205],
+                          "radius": 16,
+                          "color": "ink",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [222, 106],
+                          "text": "1 0 1",
+                          "size": 28,
+                          "color": "amber"
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[210, 130], [310, 130]],
+                          "color": "ink",
+                          "dashed": false
+                        },
+                        {
+                          "shape": "polygon",
+                          "points": [[310, 130], [298, 124], [298, 136]],
+                          "color": "ink",
+                          "outline": false
+                        }
+                      ]
+                    },
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "As duas luzes das pontas acesas"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "As três luzes acesas"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Nenhuma luz acesa"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "Só a luz do meio acesa"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-4",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Era isso que Dedé queria. Mas, no celular de Debinha, 1 apaga.",
+                        "opcao-2": "Na tela dela, só o 0 acende. E só há um 0 nos sinais.",
+                        "opcao-3": "O 0 do meio acende na tela dela.",
+                        "blank": "Ficou em branco."
+                      },
+                      "explanation": "Leia com o combinado de Debinha: 1 apaga, 0 acende, 1 apaga. Para a mensagem chegar certa, os dois aparelhos precisam do mesmo combinado."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "EF04CO04",
+                  "problemFamilyKey": "simulado-construtor:computacao:q-19",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "computacao-construtor-simulado-final:q-19"
+                },
+                "criterionKeys": ["q-19"],
+                "assets": []
+              },
+              {
+                "key": "q-20",
+                "title": "Questão 20",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Debinha quer saber a que horas a biblioteca do bairro abre no sábado. Que busca ajuda mais?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "biblioteca"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "horário biblioteca do bairro sábado"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "quero ler muitos livros legais"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "horário de sábado"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-2",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Aparecem bibliotecas do mundo todo. Faltam o bairro e o que ela quer saber.",
+                        "opcao-3": "Essa frase não diz de que lugar ela fala nem que procura um horário.",
+                        "opcao-4": "Aparece o horário de qualquer lugar: do ônibus, do cinema, da loja.",
+                        "blank": "Ficou em branco."
+                      },
+                      "explanation": "Uma boa busca junta o que você quer saber (horário), de que lugar (biblioteca do bairro) e quando (sábado)."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "EF15CO08",
+                  "problemFamilyKey": "simulado-construtor:computacao:q-20",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "computacao-construtor-simulado-final:q-20"
+                },
+                "criterionKeys": ["q-20"],
                 "assets": []
               }
             ]
@@ -1354,7 +2956,7 @@
             "requiredChanges": [],
             "baseline": null,
             "solution": null,
-            "estimatedMinutes": 35,
+            "estimatedMinutes": 50,
             "prerequisites": [],
             "supports": ["Leia ou ouça cada enunciado. Você pode pausar e retomar."],
             "alternatives": ["Fazer uma pausa e voltar depois."],
@@ -1578,7 +3180,7 @@
                         {
                           "shape": "text",
                           "origin": [314, 104],
-                          "text": "Ficha da banca",
+                          "text": "Ficha",
                           "size": 22,
                           "color": "violet"
                         },
@@ -2419,7 +4021,7 @@
                         },
                         {
                           "id": "opcao-2",
-                          "label": "Se dá para pôr o nome da turma no lugar do autor"
+                          "label": "Se dá para pôr o nome da turma no lugar do nome do autor"
                         },
                         {
                           "id": "opcao-3",
@@ -2455,6 +4057,1469 @@
                   "sourceItemId": "computacao-construtor-simulado-final:q-9"
                 },
                 "criterionKeys": ["q-9"],
+                "assets": []
+              },
+              {
+                "key": "q-10",
+                "title": "Questão 10",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "As caixas chegam nesta ordem: 3 kg, 8 kg, 5 kg e 6 kg. O robô segue o programa do desenho. Quais caixas vão para o carrinho?",
+                    "hints": [],
+                    "figure": {
+                      "title": "O programa do robô",
+                      "description": "Para cada caixa da fila: se pesa mais de 5 quilos, vai para o carrinho; senão, vai para a prateleira.",
+                      "kind": "illustration",
+                      "width": 520,
+                      "height": 300,
+                      "elements": [
+                        {
+                          "shape": "rect",
+                          "origin": [30, 28],
+                          "width": 460,
+                          "height": 42,
+                          "color": "violet",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [46, 56],
+                          "text": "para cada caixa da fila",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [66, 78],
+                          "width": 424,
+                          "height": 42,
+                          "color": "amber",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [82, 106],
+                          "text": "se pesa mais de 5 kg",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [102, 128],
+                          "width": 388,
+                          "height": 42,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [118, 156],
+                          "text": "vai para o carrinho",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [66, 178],
+                          "width": 424,
+                          "height": 42,
+                          "color": "amber",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [82, 206],
+                          "text": "senão",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [102, 228],
+                          "width": 388,
+                          "height": 42,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [118, 256],
+                          "text": "vai para a prateleira",
+                          "size": 22,
+                          "color": "ink"
+                        }
+                      ]
+                    },
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "As de 8 kg, 5 kg e 6 kg"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Só a de 8 kg"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "As de 3 kg e 5 kg"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "As de 8 kg e 6 kg"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-4",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "A de 5 kg não passa: ela pesa 5 kg, e o programa pede mais de 5 kg.",
+                        "opcao-2": "O programa repete o teste para cada caixa da fila. Ainda faltam duas depois dela.",
+                        "opcao-3": "Essas não pesam mais de 5 kg. Pelo “senão”, elas vão para a prateleira.",
+                        "blank": "Ficou em branco."
+                      },
+                      "explanation": "Faça o teste caixa por caixa. 3: não. 8: sim. 5: não, porque 5 não é mais que 5. 6: sim."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "EF05CO04",
+                  "problemFamilyKey": "simulado-construtor:computacao:q-10",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "computacao-construtor-simulado-final:q-10"
+                },
+                "criterionKeys": ["q-10"],
+                "assets": []
+              },
+              {
+                "key": "q-11",
+                "title": "Questão 11",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "A fila da oficina está guardada nesta lista: Dedé, Zappy, Júlio. Primeiro, Debinha entrou no fim da fila. Depois, o primeiro da fila foi atendido e saiu. Como ficou a lista?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Dedé, Zappy, Júlio, Debinha"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Zappy, Júlio, Debinha"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Debinha, Zappy, Júlio"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "Dedé, Zappy, Debinha"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-2",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Debinha entrou no fim, certo. Mas falta tirar quem já foi atendido.",
+                        "opcao-3": "Debinha entrou no fim da fila, e não no começo.",
+                        "opcao-4": "Aqui quem saiu foi Júlio. Quem é atendido é o primeiro da fila.",
+                        "blank": "Ficou em branco."
+                      },
+                      "explanation": "Faça uma mudança por vez. Com Debinha no fim: Dedé, Zappy, Júlio, Debinha. Sem o primeiro: Zappy, Júlio, Debinha."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "EF05CO01",
+                  "problemFamilyKey": "simulado-construtor:computacao:q-11",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "computacao-construtor-simulado-final:q-11"
+                },
+                "criterionKeys": ["q-11"],
+                "assets": []
+              },
+              {
+                "key": "q-12",
+                "title": "Questão 12",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "O desenho mostra quatro jeitos de guardar informação. A turma quer guardar quais barracas têm caminho direto entre si. Que jeito serve melhor?",
+                    "hints": [],
+                    "figure": {
+                      "title": "Quatro jeitos de guardar",
+                      "description": "Ficha: um campo para cada dado. Lista: um item depois do outro. Grade: linhas e colunas. Rede: pontos ligados por linhas.",
+                      "kind": "illustration",
+                      "width": 520,
+                      "height": 300,
+                      "elements": [
+                        {
+                          "shape": "rect",
+                          "origin": [20, 30],
+                          "width": 110,
+                          "height": 180,
+                          "color": "violet",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [32, 48],
+                          "width": 86,
+                          "height": 40,
+                          "color": "violet",
+                          "outline": true
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[42, 68], [106, 68]],
+                          "color": "violet",
+                          "dashed": false
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [32, 100],
+                          "width": 86,
+                          "height": 40,
+                          "color": "violet",
+                          "outline": true
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[42, 120], [106, 120]],
+                          "color": "violet",
+                          "dashed": false
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [32, 152],
+                          "width": 86,
+                          "height": 40,
+                          "color": "violet",
+                          "outline": true
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[42, 172], [106, 172]],
+                          "color": "violet",
+                          "dashed": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [43, 256],
+                          "text": "Ficha",
+                          "size": 24,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [155, 30],
+                          "width": 90,
+                          "height": 44,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [194, 60],
+                          "text": "1",
+                          "size": 24,
+                          "color": "teal"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [155, 96],
+                          "width": 90,
+                          "height": 44,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [194, 126],
+                          "text": "2",
+                          "size": 24,
+                          "color": "teal"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [155, 162],
+                          "width": 90,
+                          "height": 44,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [194, 192],
+                          "text": "3",
+                          "size": 24,
+                          "color": "teal"
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[200, 76], [200, 94]],
+                          "color": "ink",
+                          "dashed": false
+                        },
+                        {
+                          "shape": "polygon",
+                          "points": [[200, 94], [206, 82], [194, 82]],
+                          "color": "ink",
+                          "outline": false
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[200, 142], [200, 160]],
+                          "color": "ink",
+                          "dashed": false
+                        },
+                        {
+                          "shape": "polygon",
+                          "points": [[200, 160], [206, 148], [194, 148]],
+                          "color": "ink",
+                          "outline": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [168, 256],
+                          "text": "Lista",
+                          "size": 24,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [270, 40],
+                          "width": 36,
+                          "height": 40,
+                          "color": "blue",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [306, 40],
+                          "width": 36,
+                          "height": 40,
+                          "color": "blue",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [342, 40],
+                          "width": 36,
+                          "height": 40,
+                          "color": "blue",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [270, 80],
+                          "width": 36,
+                          "height": 40,
+                          "color": "blue",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [306, 80],
+                          "width": 36,
+                          "height": 40,
+                          "color": "blue",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [342, 80],
+                          "width": 36,
+                          "height": 40,
+                          "color": "blue",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [270, 120],
+                          "width": 36,
+                          "height": 40,
+                          "color": "blue",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [306, 120],
+                          "width": 36,
+                          "height": 40,
+                          "color": "blue",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [342, 120],
+                          "width": 36,
+                          "height": 40,
+                          "color": "blue",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [270, 160],
+                          "width": 36,
+                          "height": 40,
+                          "color": "blue",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [306, 160],
+                          "width": 36,
+                          "height": 40,
+                          "color": "blue",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [342, 160],
+                          "width": 36,
+                          "height": 40,
+                          "color": "blue",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [292, 256],
+                          "text": "Grade",
+                          "size": 24,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[430, 60], [490, 90]],
+                          "color": "ink",
+                          "dashed": false
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[430, 60], [420, 150]],
+                          "color": "ink",
+                          "dashed": false
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[490, 90], [480, 190]],
+                          "color": "ink",
+                          "dashed": false
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[420, 150], [480, 190]],
+                          "color": "ink",
+                          "dashed": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [430, 60],
+                          "radius": 15,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [490, 90],
+                          "radius": 15,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [420, 150],
+                          "radius": 15,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [480, 190],
+                          "radius": 15,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [429, 256],
+                          "text": "Rede",
+                          "size": 24,
+                          "color": "ink"
+                        }
+                      ]
+                    },
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Ficha: um campo para cada dado"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Lista: uma barraca depois da outra"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Rede: barracas ligadas por linhas"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "Grade: uma barraca em cada casa"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-3",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "A ficha guarda os dados de uma barraca só, como o nome e o preço. O caminho é entre duas.",
+                        "opcao-2": "A lista guarda uma ordem. Duas barracas seguidas na lista podem não ter caminho entre elas.",
+                        "opcao-4": "A grade guarda o lugar de cada barraca. Estar ao lado não quer dizer que há caminho.",
+                        "blank": "Ficou em branco."
+                      },
+                      "explanation": "O que precisa ficar guardado é a ligação entre duas barracas. Na rede, cada barraca é um ponto e cada caminho é uma linha."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "EF15CO01",
+                  "problemFamilyKey": "simulado-construtor:computacao:q-12",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "computacao-construtor-simulado-final:q-12"
+                },
+                "criterionKeys": ["q-12"],
+                "assets": []
+              },
+              {
+                "key": "q-13",
+                "title": "Questão 13",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "No karaokê da feira, a voz entra no computador, fica mais grossa e sai bem alta. Nada é salvo. Que peças fazem cada parte, nesta ordem?",
+                    "hints": [],
+                    "figure": {
+                      "title": "A voz no computador",
+                      "description": "São três partes, nesta ordem: a voz / entra; a voz / muda; a voz / sai. Embaixo de cada uma há um ponto de interrogação: falta dizer que peça faz aquela parte.",
+                      "kind": "illustration",
+                      "width": 520,
+                      "height": 300,
+                      "elements": [
+                        {
+                          "shape": "rect",
+                          "origin": [14, 50],
+                          "width": 148,
+                          "height": 90,
+                          "color": "blue",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [58, 88],
+                          "text": "a voz",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [58, 118],
+                          "text": "entra",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [38, 170],
+                          "width": 100,
+                          "height": 80,
+                          "color": "amber",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [76, 225],
+                          "text": "?",
+                          "size": 44,
+                          "color": "amber"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [186, 50],
+                          "width": 148,
+                          "height": 90,
+                          "color": "blue",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [230, 88],
+                          "text": "a voz",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [236, 118],
+                          "text": "muda",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [210, 170],
+                          "width": 100,
+                          "height": 80,
+                          "color": "amber",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [248, 225],
+                          "text": "?",
+                          "size": 44,
+                          "color": "amber"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [358, 50],
+                          "width": 148,
+                          "height": 90,
+                          "color": "blue",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [402, 88],
+                          "text": "a voz",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [414, 118],
+                          "text": "sai",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [382, 170],
+                          "width": 100,
+                          "height": 80,
+                          "color": "amber",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [420, 225],
+                          "text": "?",
+                          "size": 44,
+                          "color": "amber"
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[164, 95], [184, 95]],
+                          "color": "ink",
+                          "dashed": false
+                        },
+                        {
+                          "shape": "polygon",
+                          "points": [[184, 95], [172, 89], [172, 101]],
+                          "color": "ink",
+                          "outline": false
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[336, 95], [356, 95]],
+                          "color": "ink",
+                          "dashed": false
+                        },
+                        {
+                          "shape": "polygon",
+                          "points": [[356, 95], [344, 89], [344, 101]],
+                          "color": "ink",
+                          "outline": false
+                        }
+                      ]
+                    },
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Microfone, processador, alto-falante"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Microfone, disco, alto-falante"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Alto-falante, processador, microfone"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "Teclado, processador, tela"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-1",
+                      "feedbackByChoiceId": {
+                        "opcao-2": "O disco guarda arquivos, e aqui nada é salvo. Quem muda a voz é o processador.",
+                        "opcao-3": "Está ao contrário: o som entra pelo microfone e sai pelo alto-falante.",
+                        "opcao-4": "Pelo teclado entram letras, e na tela aparecem imagens. A voz usa outras peças.",
+                        "blank": "Ficou em branco."
+                      },
+                      "explanation": "Uma peça recebe, outra trabalha e outra mostra. A voz entra pelo microfone, o processador muda, e o alto-falante toca."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "EF05CO05",
+                  "problemFamilyKey": "simulado-construtor:computacao:q-13",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "computacao-construtor-simulado-final:q-13"
+                },
+                "criterionKeys": ["q-13"],
+                "assets": []
+              },
+              {
+                "key": "q-14",
+                "title": "Questão 14",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "O computador da feira liga, mas o sistema operacional estragou. A tela, o teclado e o disco estão bons. O que acontece quando Júlio tenta abrir o jogo?",
+                    "hints": [],
+                    "figure": {
+                      "title": "O computador sem o sistema",
+                      "description": "Três andares. Em cima, o jogo. No meio, o sistema operacional, com a palavra estragado. Embaixo, as peças: tela, teclado e disco, com a palavra boas.",
+                      "kind": "illustration",
+                      "width": 520,
+                      "height": 300,
+                      "elements": [
+                        {
+                          "shape": "rect",
+                          "origin": [90, 24],
+                          "width": 340,
+                          "height": 64,
+                          "color": "violet",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [232, 65],
+                          "text": "Jogo",
+                          "size": 26,
+                          "color": "violet"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [90, 116],
+                          "width": 340,
+                          "height": 64,
+                          "color": "red",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [137, 146],
+                          "text": "Sistema operacional",
+                          "size": 24,
+                          "color": "red"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [211, 171],
+                          "text": "estragado",
+                          "size": 20,
+                          "color": "red"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [90, 208],
+                          "width": 340,
+                          "height": 64,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [124, 238],
+                          "text": "Tela, teclado e disco",
+                          "size": 24,
+                          "color": "teal"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [238, 263],
+                          "text": "boas",
+                          "size": 20,
+                          "color": "teal"
+                        }
+                      ]
+                    },
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "O jogo abre, porque todas as peças estão boas"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "O jogo abre, porque ele mesmo comanda as peças"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "O jogo não abre, porque o disco apagou tudo"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "O jogo não abre, porque falta o sistema"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-4",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Peça boa não basta. Quem entrega a tela e o teclado ao jogo é o sistema.",
+                        "opcao-2": "O jogo pede a tela e o som ao sistema. Sozinho, ele não comanda as peças.",
+                        "opcao-3": "O disco está bom, e o jogo continua guardado nele. O que falta é o sistema.",
+                        "blank": "Ficou em branco."
+                      },
+                      "explanation": "O sistema operacional abre os programas e organiza as peças para eles. Sem ele, o jogo não consegue usar a tela nem o teclado."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "EF05CO07",
+                  "problemFamilyKey": "simulado-construtor:computacao:q-14",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "computacao-construtor-simulado-final:q-14"
+                },
+                "criterionKeys": ["q-14"],
+                "assets": []
+              },
+              {
+                "key": "q-15",
+                "title": "Questão 15",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Duas equipes vão preparar um teatro de bonecos. O ensaio junta as partes e só começa com tudo pronto. Que plano termina mais cedo?",
+                    "hints": [],
+                    "figure": {
+                      "title": "As tarefas do teatro",
+                      "description": "Uma tabela com as tarefas e o tempo. Pintar o cenário: 2 dias. Fazer os bonecos: 3 dias. Ensaiar com tudo pronto: 1 dia.",
+                      "kind": "illustration",
+                      "width": 520,
+                      "height": 300,
+                      "elements": [
+                        {
+                          "shape": "rect",
+                          "origin": [40, 40],
+                          "width": 320,
+                          "height": 54,
+                          "color": "blue",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [164, 75],
+                          "text": "Tarefa",
+                          "size": 22,
+                          "color": "blue"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [360, 40],
+                          "width": 120,
+                          "height": 54,
+                          "color": "blue",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [390, 75],
+                          "text": "Tempo",
+                          "size": 22,
+                          "color": "blue"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [40, 94],
+                          "width": 320,
+                          "height": 54,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [105, 129],
+                          "text": "Pintar o cenário",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [360, 94],
+                          "width": 120,
+                          "height": 54,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [384, 129],
+                          "text": "2 dias",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [40, 148],
+                          "width": 320,
+                          "height": 54,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [105, 183],
+                          "text": "Fazer os bonecos",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [360, 148],
+                          "width": 120,
+                          "height": 54,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [384, 183],
+                          "text": "3 dias",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [40, 202],
+                          "width": 320,
+                          "height": 54,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [158, 237],
+                          "text": "Ensaiar",
+                          "size": 22,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [360, 202],
+                          "width": 120,
+                          "height": 54,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [390, 237],
+                          "text": "1 dia",
+                          "size": 22,
+                          "color": "ink"
+                        }
+                      ]
+                    },
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Cenário, depois os bonecos, depois o ensaio"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Cenário, bonecos e ensaio ao mesmo tempo"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Cenário e bonecos ao mesmo tempo, depois o ensaio"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "Ensaio primeiro, depois cenário e bonecos"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-3",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Dá certo, mas uma equipe fica parada esperando a outra: 2 + 3 + 1 são 6 dias.",
+                        "opcao-2": "O ensaio precisa do cenário e dos bonecos prontos. Ele não pode começar junto.",
+                        "opcao-4": "No primeiro dia ainda não há bonecos nem cenário para ensaiar.",
+                        "blank": "Ficou em branco."
+                      },
+                      "explanation": "Cada equipe cuida de uma parte. Em 3 dias as duas partes ficam prontas. Mais 1 dia de ensaio: 4 dias."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "EF15CO04",
+                  "problemFamilyKey": "simulado-construtor:computacao:q-15",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "computacao-construtor-simulado-final:q-15"
+                },
+                "criterionKeys": ["q-15"],
+                "assets": []
+              },
+              {
+                "key": "q-16",
+                "title": "Questão 16",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Debinha tirou uma foto da mesma planta por dia, durante 20 dias. Ela quer fazer um vídeo que mostre a planta crescendo. Como montar?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Só a foto do último dia, com uma música"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "As fotos em ordem, com o dia escrito"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "As fotos misturadas, com uma música alegre"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "Um texto comprido que conta o que aconteceu"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-2",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Assim aparece a planta grande, mas ninguém vê como ela cresceu.",
+                        "opcao-3": "Fora de ordem, a planta cresce e encolhe. Quem assiste não entende.",
+                        "opcao-4": "Quem assiste lê sobre a planta, mas não vê a mudança. As fotos mostram melhor.",
+                        "blank": "Ficou em branco."
+                      },
+                      "explanation": "Pense no que a pessoa precisa ver. As fotos em ordem mostram a mudança, e o dia escrito mostra o tempo que passou."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "EF04CO06",
+                  "problemFamilyKey": "simulado-construtor:computacao:q-16",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "computacao-construtor-simulado-final:q-16"
+                },
+                "criterionKeys": ["q-16"],
+                "assets": []
+              },
+              {
+                "key": "q-17",
+                "title": "Questão 17",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "A equipe do suco anotou quantos copos vendeu em cada hora. Ela quer saber o total e a hora em que vendeu mais. Que ferramenta ajuda mais?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Planilha, que soma e compara números"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Editor de texto, que corrige as palavras"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Editor de imagem, que muda as cores"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "Gravador de voz, que guarda a fala"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-1",
+                      "feedbackByChoiceId": {
+                        "opcao-2": "Dá para escrever os números nele, mas a soma e a comparação ficam por sua conta.",
+                        "opcao-3": "Ele serve para desenhos e fotos. Não soma nem compara números.",
+                        "opcao-4": "Para achar a maior venda, seria preciso ouvir tudo de novo e anotar.",
+                        "blank": "Ficou em branco."
+                      },
+                      "explanation": "Olhe para a tarefa: somar e comparar números. É isso que a planilha faz."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "EF05CO011",
+                  "problemFamilyKey": "simulado-construtor:computacao:q-17",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "computacao-construtor-simulado-final:q-17"
+                },
+                "criterionKeys": ["q-17"],
+                "assets": []
+              },
+              {
+                "key": "q-18",
+                "title": "Questão 18",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Antes, as pessoas do correio liam o endereço de cada carta para separar todas. Hoje uma máquina lê e separa quase todas. Quando a letra está borrada, uma pessoa lê. O que mudou?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "A máquina lê tudo, e ninguém mais trabalha com as cartas"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Nada, porque as cartas continuam chegando nas casas"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "A máquina repete a leitura, e a pessoa resolve o que ela não lê"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "As pessoas passaram a conferir de novo todas as cartas"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-3",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "As cartas borradas ainda são lidas por pessoas. O trabalho mudou, mas não acabou.",
+                        "opcao-2": "As cartas chegam, mas o jeito de separar é outro.",
+                        "opcao-4": "Elas leem só as borradas. As outras, a máquina já separou.",
+                        "blank": "Ficou em branco."
+                      },
+                      "explanation": "Compare o antes e o depois. A parte que se repete ficou com a máquina. O caso difícil continua com uma pessoa."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "EF05CO10",
+                  "problemFamilyKey": "simulado-construtor:computacao:q-18",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "computacao-construtor-simulado-final:q-18"
+                },
+                "criterionKeys": ["q-18"],
+                "assets": []
+              },
+              {
+                "key": "q-19",
+                "title": "Questão 19",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Dedé envia 1 0 1 para acender as duas luzes das pontas. Mas o celular de Debinha usa o combinado contrário. O que aparece na tela dela?",
+                    "hints": [],
+                    "figure": {
+                      "title": "Dois combinados",
+                      "description": "Dedé envia os sinais 1, 0, 1. No celular dele, 1 acende e 0 apaga. No celular de Debinha é o contrário: 1 apaga e 0 acende. Na tela dela há três luzes ainda sem cor.",
+                      "kind": "illustration",
+                      "width": 520,
+                      "height": 300,
+                      "elements": [
+                        {
+                          "shape": "rect",
+                          "origin": [20, 40],
+                          "width": 180,
+                          "height": 200,
+                          "color": "blue",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [82, 79],
+                          "text": "Dedé",
+                          "size": 26,
+                          "color": "blue"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [58, 128],
+                          "text": "1 acende",
+                          "size": 24,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [65, 162],
+                          "text": "0 apaga",
+                          "size": 24,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [320, 40],
+                          "width": 180,
+                          "height": 200,
+                          "color": "violet",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [361, 79],
+                          "text": "Debinha",
+                          "size": 26,
+                          "color": "violet"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [365, 128],
+                          "text": "1 apaga",
+                          "size": 24,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [358, 162],
+                          "text": "0 acende",
+                          "size": 24,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [365, 205],
+                          "radius": 16,
+                          "color": "ink",
+                          "outline": true
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [410, 205],
+                          "radius": 16,
+                          "color": "ink",
+                          "outline": true
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [455, 205],
+                          "radius": 16,
+                          "color": "ink",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [222, 106],
+                          "text": "1 0 1",
+                          "size": 28,
+                          "color": "amber"
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[210, 130], [310, 130]],
+                          "color": "ink",
+                          "dashed": false
+                        },
+                        {
+                          "shape": "polygon",
+                          "points": [[310, 130], [298, 124], [298, 136]],
+                          "color": "ink",
+                          "outline": false
+                        }
+                      ]
+                    },
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "As duas luzes das pontas acesas"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "As três luzes acesas"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Nenhuma luz acesa"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "Só a luz do meio acesa"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-4",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Era isso que Dedé queria. Mas, no celular de Debinha, 1 apaga.",
+                        "opcao-2": "Na tela dela, só o 0 acende. E só há um 0 nos sinais.",
+                        "opcao-3": "O 0 do meio acende na tela dela.",
+                        "blank": "Ficou em branco."
+                      },
+                      "explanation": "Leia com o combinado de Debinha: 1 apaga, 0 acende, 1 apaga. Para a mensagem chegar certa, os dois aparelhos precisam do mesmo combinado."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "EF04CO04",
+                  "problemFamilyKey": "simulado-construtor:computacao:q-19",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "computacao-construtor-simulado-final:q-19"
+                },
+                "criterionKeys": ["q-19"],
+                "assets": []
+              },
+              {
+                "key": "q-20",
+                "title": "Questão 20",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Debinha quer saber a que horas a biblioteca do bairro abre no sábado. Que busca ajuda mais?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "biblioteca"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "horário biblioteca do bairro sábado"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "quero ler muitos livros legais"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "horário de sábado"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-2",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Aparecem bibliotecas do mundo todo. Faltam o bairro e o que ela quer saber.",
+                        "opcao-3": "Essa frase não diz de que lugar ela fala nem que procura um horário.",
+                        "opcao-4": "Aparece o horário de qualquer lugar: do ônibus, do cinema, da loja.",
+                        "blank": "Ficou em branco."
+                      },
+                      "explanation": "Uma boa busca junta o que você quer saber (horário), de que lugar (biblioteca do bairro) e quando (sábado)."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "EF15CO08",
+                  "problemFamilyKey": "simulado-construtor:computacao:q-20",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "computacao-construtor-simulado-final:q-20"
+                },
+                "criterionKeys": ["q-20"],
                 "assets": []
               }
             ]
@@ -2488,19 +5553,25 @@
             "EF04CO07",
             "EF05CO08",
             "EF05CO09",
-            "EF04CO02",
-            "EF15CO02",
             "EF05CO04",
-            "EF15CO03",
             "EF05CO01",
             "EF15CO01",
-            "EF04CO04",
-            "EF15CO05",
             "EF05CO05",
-            "EF15CO06",
-            "EF04CO08",
+            "EF05CO07",
+            "EF15CO04",
+            "EF04CO06",
+            "EF05CO011",
+            "EF05CO10",
+            "EF04CO04",
             "EF15CO08",
-            "EF15CO09"
+            "EF04CO02",
+            "EF15CO02",
+            "EF15CO03",
+            "EF15CO05",
+            "EF04CO08",
+            "EF15CO09",
+            "EF15CO06",
+            "EF15CO07"
           ],
           "prerequisiteKeys": [],
           "trackKeys": [],

@@ -22,7 +22,11 @@
           {
             "key": "jogar",
             "observableResult": "Prever a saída, criar uma regra de seleção e repeti-la em cada caixa de uma nova fila.",
-            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+            "criterionKeys": [
+              "rodada-1",
+              "rodada-2",
+              "rodada-3"
+            ]
           }
         ],
         "criteria": [
@@ -51,7 +55,10 @@
             "ruleRef": "interactive-response-v1"
           }
         ],
-        "skillsPracticed": ["planejar", "testar"],
+        "skillsPracticed": [
+          "planejar",
+          "testar"
+        ],
         "curricularReferences": [
           {
             "framework": "BNCC",
@@ -88,7 +95,11 @@
               "mode": "mastery"
             },
             "audience": "home",
-            "devices": ["desktop", "tablet", "phone"],
+            "devices": [
+              "desktop",
+              "tablet",
+              "phone"
+            ],
             "format": "solve",
             "authorialContribution": "Experimentar uma escolha, observar o efeito e revisar a solução.",
             "requiredChanges": [],
@@ -96,8 +107,12 @@
             "solution": null,
             "estimatedMinutes": 6,
             "prerequisites": [],
-            "supports": ["Figuras e voz do Zappy."],
-            "alternatives": ["Apontar e pedir que um adulto toque."],
+            "supports": [
+              "Figuras e voz do Zappy."
+            ],
+            "alternatives": [
+              "Apontar e pedir que um adulto toque."
+            ],
             "steps": [
               {
                 "key": "rodada-1",
@@ -138,7 +153,9 @@
                     }
                   }
                 },
-                "criterionKeys": ["rodada-1"],
+                "criterionKeys": [
+                  "rodada-1"
+                ],
                 "assets": []
               },
               {
@@ -185,7 +202,9 @@
                     }
                   }
                 },
-                "criterionKeys": ["rodada-2"],
+                "criterionKeys": [
+                  "rodada-2"
+                ],
                 "assets": []
               },
               {
@@ -227,7 +246,9 @@
                     }
                   }
                 },
-                "criterionKeys": ["rodada-3"],
+                "criterionKeys": [
+                  "rodada-3"
+                ],
                 "assets": []
               }
             ]
@@ -259,7 +280,9 @@
               "prerequisites": [
                 "Ler instruções curtas com apoio da narração e localizar uma célula pela linha e pela coluna."
               ],
-              "supports": ["Figuras, instruções faladas e dicas para testar outra vez."],
+              "supports": [
+                "Figuras, instruções faladas e dicas para testar outra vez."
+              ],
               "rubricVersion": 1
             }
           ],
@@ -278,7 +301,11 @@
           {
             "key": "jogar",
             "observableResult": "Combinar E, OU e NÃO para aplicar três políticas de entrada.",
-            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+            "criterionKeys": [
+              "rodada-1",
+              "rodada-2",
+              "rodada-3"
+            ]
           }
         ],
         "criteria": [
@@ -307,7 +334,10 @@
             "ruleRef": "interactive-response-v1"
           }
         ],
-        "skillsPracticed": ["planejar", "testar"],
+        "skillsPracticed": [
+          "planejar",
+          "testar"
+        ],
         "curricularReferences": [
           {
             "framework": "BNCC",
@@ -338,7 +368,11 @@
               "mode": "mastery"
             },
             "audience": "home",
-            "devices": ["desktop", "tablet", "phone"],
+            "devices": [
+              "desktop",
+              "tablet",
+              "phone"
+            ],
             "format": "solve",
             "authorialContribution": "Experimentar uma escolha, observar o efeito e revisar a solução.",
             "requiredChanges": [],
@@ -346,8 +380,12 @@
             "solution": null,
             "estimatedMinutes": 6,
             "prerequisites": [],
-            "supports": ["Figuras e voz do Zappy."],
-            "alternatives": ["Apontar e pedir que um adulto toque."],
+            "supports": [
+              "Figuras e voz do Zappy."
+            ],
+            "alternatives": [
+              "Apontar e pedir que um adulto toque."
+            ],
             "steps": [
               {
                 "key": "rodada-1",
@@ -388,7 +426,9 @@
                     }
                   }
                 },
-                "criterionKeys": ["rodada-1"],
+                "criterionKeys": [
+                  "rodada-1"
+                ],
                 "assets": []
               },
               {
@@ -400,7 +440,9 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Uma porta mais aberta No pátio basta ingresso ou pulseira. Escolha a regra e marque todas as fichas que entram.",
-                    "hints": ["OU aceita um dos símbolos e também aceita os dois juntos."],
+                    "hints": [
+                      "OU aceita um dos símbolos e também aceita os dois juntos."
+                    ],
                     "kind": "choice",
                     "config": {
                       "choices": [
@@ -428,7 +470,9 @@
                     }
                   }
                 },
-                "criterionKeys": ["rodada-2"],
+                "criterionKeys": [
+                  "rodada-2"
+                ],
                 "assets": []
               },
               {
@@ -470,7 +514,9 @@
                     }
                   }
                 },
-                "criterionKeys": ["rodada-3"],
+                "criterionKeys": [
+                  "rodada-3"
+                ],
                 "assets": []
               }
             ]
@@ -502,7 +548,9 @@
               "prerequisites": [
                 "Ler instruções curtas com apoio da narração e localizar uma célula pela linha e pela coluna."
               ],
-              "supports": ["Figuras, instruções faladas e dicas para testar outra vez."],
+              "supports": [
+                "Figuras, instruções faladas e dicas para testar outra vez."
+              ],
               "rubricVersion": 1
             }
           ],
@@ -521,7 +569,11 @@
           {
             "key": "jogar",
             "observableResult": "Construir um grafo, remover duas ligações e verificar caminhos e destinos acessíveis.",
-            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+            "criterionKeys": [
+              "rodada-1",
+              "rodada-2",
+              "rodada-3"
+            ]
           }
         ],
         "criteria": [
@@ -550,7 +602,10 @@
             "ruleRef": "interactive-response-v1"
           }
         ],
-        "skillsPracticed": ["planejar", "testar"],
+        "skillsPracticed": [
+          "planejar",
+          "testar"
+        ],
         "curricularReferences": [
           {
             "framework": "BNCC",
@@ -581,7 +636,11 @@
               "mode": "mastery"
             },
             "audience": "home",
-            "devices": ["desktop", "tablet", "phone"],
+            "devices": [
+              "desktop",
+              "tablet",
+              "phone"
+            ],
             "format": "solve",
             "authorialContribution": "Experimentar uma escolha, observar o efeito e revisar a solução.",
             "requiredChanges": [],
@@ -589,8 +648,12 @@
             "solution": null,
             "estimatedMinutes": 6,
             "prerequisites": [],
-            "supports": ["Figuras e voz do Zappy."],
-            "alternatives": ["Apontar e pedir que um adulto toque."],
+            "supports": [
+              "Figuras e voz do Zappy."
+            ],
+            "alternatives": [
+              "Apontar e pedir que um adulto toque."
+            ],
             "steps": [
               {
                 "key": "rodada-1",
@@ -631,7 +694,9 @@
                     }
                   }
                 },
-                "criterionKeys": ["rodada-1"],
+                "criterionKeys": [
+                  "rodada-1"
+                ],
                 "assets": []
               },
               {
@@ -643,7 +708,9 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Um caminho alternativo Retire a ponte em obras. Depois trace um caminho da escola até a feira tocando nos lugares.",
-                    "hints": ["Parta de A. Procure a ligação que ainda leva até D passando por C."],
+                    "hints": [
+                      "Parta de A. Procure a ligação que ainda leva até D passando por C."
+                    ],
                     "kind": "ordering",
                     "config": {
                       "steps": [
@@ -663,12 +730,18 @@
                     },
                     "solution": {
                       "mode": "exact",
-                      "order": ["a", "c", "d"],
+                      "order": [
+                        "a",
+                        "c",
+                        "d"
+                      ],
                       "explanation": "Sem a ponte B D, ainda dá para ir à feira pelo parque."
                     }
                   }
                 },
-                "criterionKeys": ["rodada-2"],
+                "criterionKeys": [
+                  "rodada-2"
+                ],
                 "assets": []
               },
               {
@@ -710,7 +783,9 @@
                     }
                   }
                 },
-                "criterionKeys": ["rodada-3"],
+                "criterionKeys": [
+                  "rodada-3"
+                ],
                 "assets": []
               }
             ]
@@ -742,7 +817,9 @@
               "prerequisites": [
                 "Ler instruções curtas com apoio da narração e localizar uma célula pela linha e pela coluna."
               ],
-              "supports": ["Figuras, instruções faladas e dicas para testar outra vez."],
+              "supports": [
+                "Figuras, instruções faladas e dicas para testar outra vez."
+              ],
               "rubricVersion": 1
             }
           ],
@@ -761,7 +838,11 @@
           {
             "key": "jogar",
             "observableResult": "Codificar um desenho, editar um sinal e reconstruir a mensagem recebida.",
-            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+            "criterionKeys": [
+              "rodada-1",
+              "rodada-2",
+              "rodada-3"
+            ]
           }
         ],
         "criteria": [
@@ -790,7 +871,10 @@
             "ruleRef": "interactive-response-v1"
           }
         ],
-        "skillsPracticed": ["planejar", "testar"],
+        "skillsPracticed": [
+          "planejar",
+          "testar"
+        ],
         "curricularReferences": [
           {
             "framework": "BNCC",
@@ -821,7 +905,11 @@
               "mode": "mastery"
             },
             "audience": "home",
-            "devices": ["desktop", "tablet", "phone"],
+            "devices": [
+              "desktop",
+              "tablet",
+              "phone"
+            ],
             "format": "solve",
             "authorialContribution": "Experimentar uma escolha, observar o efeito e revisar a solução.",
             "requiredChanges": [],
@@ -829,8 +917,12 @@
             "solution": null,
             "estimatedMinutes": 6,
             "prerequisites": [],
-            "supports": ["Figuras e voz do Zappy."],
-            "alternatives": ["Apontar e pedir que um adulto toque."],
+            "supports": [
+              "Figuras e voz do Zappy."
+            ],
+            "alternatives": [
+              "Apontar e pedir que um adulto toque."
+            ],
             "steps": [
               {
                 "key": "rodada-1",
@@ -871,7 +963,9 @@
                     }
                   }
                 },
-                "criterionKeys": ["rodada-1"],
+                "criterionKeys": [
+                  "rodada-1"
+                ],
                 "assets": []
               },
               {
@@ -913,7 +1007,9 @@
                     }
                   }
                 },
-                "criterionKeys": ["rodada-2"],
+                "criterionKeys": [
+                  "rodada-2"
+                ],
                 "assets": []
               },
               {
@@ -955,7 +1051,9 @@
                     }
                   }
                 },
-                "criterionKeys": ["rodada-3"],
+                "criterionKeys": [
+                  "rodada-3"
+                ],
                 "assets": []
               }
             ]
@@ -987,7 +1085,9 @@
               "prerequisites": [
                 "Ler instruções curtas com apoio da narração e localizar uma célula pela linha e pela coluna."
               ],
-              "supports": ["Figuras, instruções faladas e dicas para testar outra vez."],
+              "supports": [
+                "Figuras, instruções faladas e dicas para testar outra vez."
+              ],
               "rubricVersion": 1
             }
           ],
@@ -1006,7 +1106,11 @@
           {
             "key": "jogar",
             "observableResult": "Representar pixels com bits e misturar três canais de cor por coordenadas.",
-            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+            "criterionKeys": [
+              "rodada-1",
+              "rodada-2",
+              "rodada-3"
+            ]
           }
         ],
         "criteria": [
@@ -1035,7 +1139,10 @@
             "ruleRef": "interactive-response-v1"
           }
         ],
-        "skillsPracticed": ["planejar", "testar"],
+        "skillsPracticed": [
+          "planejar",
+          "testar"
+        ],
         "curricularReferences": [
           {
             "framework": "BNCC",
@@ -1066,7 +1173,11 @@
               "mode": "mastery"
             },
             "audience": "home",
-            "devices": ["desktop", "tablet", "phone"],
+            "devices": [
+              "desktop",
+              "tablet",
+              "phone"
+            ],
             "format": "solve",
             "authorialContribution": "Experimentar uma escolha, observar o efeito e revisar a solução.",
             "requiredChanges": [],
@@ -1074,8 +1185,12 @@
             "solution": null,
             "estimatedMinutes": 6,
             "prerequisites": [],
-            "supports": ["Figuras e voz do Zappy."],
-            "alternatives": ["Apontar e pedir que um adulto toque."],
+            "supports": [
+              "Figuras e voz do Zappy."
+            ],
+            "alternatives": [
+              "Apontar e pedir que um adulto toque."
+            ],
             "steps": [
               {
                 "key": "rodada-1",
@@ -1116,7 +1231,9 @@
                     }
                   }
                 },
-                "criterionKeys": ["rodada-1"],
+                "criterionKeys": [
+                  "rodada-1"
+                ],
                 "assets": []
               },
               {
@@ -1158,7 +1275,9 @@
                     }
                   }
                 },
-                "criterionKeys": ["rodada-2"],
+                "criterionKeys": [
+                  "rodada-2"
+                ],
                 "assets": []
               },
               {
@@ -1200,7 +1319,9 @@
                     }
                   }
                 },
-                "criterionKeys": ["rodada-3"],
+                "criterionKeys": [
+                  "rodada-3"
+                ],
                 "assets": []
               }
             ]
@@ -1232,7 +1353,9 @@
               "prerequisites": [
                 "Ler instruções curtas com apoio da narração e localizar uma célula pela linha e pela coluna."
               ],
-              "supports": ["Figuras, instruções faladas e dicas para testar outra vez."],
+              "supports": [
+                "Figuras, instruções faladas e dicas para testar outra vez."
+              ],
               "rubricVersion": 1
             }
           ],
@@ -1251,7 +1374,11 @@
           {
             "key": "jogar",
             "observableResult": "Limitar a coleta de votos, a transferência, o acesso e o tempo de guarda dos dados.",
-            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+            "criterionKeys": [
+              "rodada-1",
+              "rodada-2",
+              "rodada-3"
+            ]
           }
         ],
         "criteria": [
@@ -1280,7 +1407,10 @@
             "ruleRef": "interactive-response-v1"
           }
         ],
-        "skillsPracticed": ["planejar", "testar"],
+        "skillsPracticed": [
+          "planejar",
+          "testar"
+        ],
         "curricularReferences": [
           {
             "framework": "BNCC",
@@ -1311,7 +1441,11 @@
               "mode": "mastery"
             },
             "audience": "home",
-            "devices": ["desktop", "tablet", "phone"],
+            "devices": [
+              "desktop",
+              "tablet",
+              "phone"
+            ],
             "format": "solve",
             "authorialContribution": "Experimentar uma escolha, observar o efeito e revisar a solução.",
             "requiredChanges": [],
@@ -1319,8 +1453,12 @@
             "solution": null,
             "estimatedMinutes": 6,
             "prerequisites": [],
-            "supports": ["Figuras e voz do Zappy."],
-            "alternatives": ["Apontar e pedir que um adulto toque."],
+            "supports": [
+              "Figuras e voz do Zappy."
+            ],
+            "alternatives": [
+              "Apontar e pedir que um adulto toque."
+            ],
             "steps": [
               {
                 "key": "rodada-1",
@@ -1361,7 +1499,9 @@
                     }
                   }
                 },
-                "criterionKeys": ["rodada-1"],
+                "criterionKeys": [
+                  "rodada-1"
+                ],
                 "assets": []
               },
               {
@@ -1403,7 +1543,9 @@
                     }
                   }
                 },
-                "criterionKeys": ["rodada-2"],
+                "criterionKeys": [
+                  "rodada-2"
+                ],
                 "assets": []
               },
               {
@@ -1445,7 +1587,9 @@
                     }
                   }
                 },
-                "criterionKeys": ["rodada-3"],
+                "criterionKeys": [
+                  "rodada-3"
+                ],
                 "assets": []
               }
             ]
@@ -1477,7 +1621,9 @@
               "prerequisites": [
                 "Ler instruções curtas com apoio da narração e localizar uma célula pela linha e pela coluna."
               ],
-              "supports": ["Figuras, instruções faladas e dicas para testar outra vez."],
+              "supports": [
+                "Figuras, instruções faladas e dicas para testar outra vez."
+              ],
               "rubricVersion": 1
             }
           ],
@@ -1496,7 +1642,11 @@
           {
             "key": "jogar",
             "observableResult": "Respeitar as permissões de imagem e som e publicar os créditos de uma adaptação.",
-            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+            "criterionKeys": [
+              "rodada-1",
+              "rodada-2",
+              "rodada-3"
+            ]
           }
         ],
         "criteria": [
@@ -1525,7 +1675,10 @@
             "ruleRef": "interactive-response-v1"
           }
         ],
-        "skillsPracticed": ["planejar", "testar"],
+        "skillsPracticed": [
+          "planejar",
+          "testar"
+        ],
         "curricularReferences": [
           {
             "framework": "BNCC",
@@ -1556,7 +1709,11 @@
               "mode": "mastery"
             },
             "audience": "home",
-            "devices": ["desktop", "tablet", "phone"],
+            "devices": [
+              "desktop",
+              "tablet",
+              "phone"
+            ],
             "format": "solve",
             "authorialContribution": "Experimentar uma escolha, observar o efeito e revisar a solução.",
             "requiredChanges": [],
@@ -1564,8 +1721,12 @@
             "solution": null,
             "estimatedMinutes": 6,
             "prerequisites": [],
-            "supports": ["Figuras e voz do Zappy."],
-            "alternatives": ["Apontar e pedir que um adulto toque."],
+            "supports": [
+              "Figuras e voz do Zappy."
+            ],
+            "alternatives": [
+              "Apontar e pedir que um adulto toque."
+            ],
             "steps": [
               {
                 "key": "rodada-1",
@@ -1601,7 +1762,9 @@
                     }
                   }
                 },
-                "criterionKeys": ["rodada-1"],
+                "criterionKeys": [
+                  "rodada-1"
+                ],
                 "assets": []
               },
               {
@@ -1638,7 +1801,9 @@
                     }
                   }
                 },
-                "criterionKeys": ["rodada-2"],
+                "criterionKeys": [
+                  "rodada-2"
+                ],
                 "assets": []
               },
               {
@@ -1680,7 +1845,9 @@
                     }
                   }
                 },
-                "criterionKeys": ["rodada-3"],
+                "criterionKeys": [
+                  "rodada-3"
+                ],
                 "assets": []
               }
             ]
@@ -1712,7 +1879,9 @@
               "prerequisites": [
                 "Ler instruções curtas com apoio da narração e localizar uma célula pela linha e pela coluna."
               ],
-              "supports": ["Figuras, instruções faladas e dicas para testar outra vez."],
+              "supports": [
+                "Figuras, instruções faladas e dicas para testar outra vez."
+              ],
               "rubricVersion": 1
             }
           ],
@@ -1731,7 +1900,11 @@
           {
             "key": "jogar",
             "observableResult": "Distinguir o armazenamento local do remoto e atualizar a cópia correta ao reconectar.",
-            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+            "criterionKeys": [
+              "rodada-1",
+              "rodada-2",
+              "rodada-3"
+            ]
           }
         ],
         "criteria": [
@@ -1760,7 +1933,10 @@
             "ruleRef": "interactive-response-v1"
           }
         ],
-        "skillsPracticed": ["planejar", "testar"],
+        "skillsPracticed": [
+          "planejar",
+          "testar"
+        ],
         "curricularReferences": [
           {
             "framework": "BNCC",
@@ -1791,7 +1967,11 @@
               "mode": "mastery"
             },
             "audience": "home",
-            "devices": ["desktop", "tablet", "phone"],
+            "devices": [
+              "desktop",
+              "tablet",
+              "phone"
+            ],
             "format": "solve",
             "authorialContribution": "Experimentar uma escolha, observar o efeito e revisar a solução.",
             "requiredChanges": [],
@@ -1799,8 +1979,12 @@
             "solution": null,
             "estimatedMinutes": 6,
             "prerequisites": [],
-            "supports": ["Figuras e voz do Zappy."],
-            "alternatives": ["Apontar e pedir que um adulto toque."],
+            "supports": [
+              "Figuras e voz do Zappy."
+            ],
+            "alternatives": [
+              "Apontar e pedir que um adulto toque."
+            ],
             "steps": [
               {
                 "key": "rodada-1",
@@ -1836,7 +2020,9 @@
                     }
                   }
                 },
-                "criterionKeys": ["rodada-1"],
+                "criterionKeys": [
+                  "rodada-1"
+                ],
                 "assets": []
               },
               {
@@ -1878,7 +2064,9 @@
                     }
                   }
                 },
-                "criterionKeys": ["rodada-2"],
+                "criterionKeys": [
+                  "rodada-2"
+                ],
                 "assets": []
               },
               {
@@ -1920,7 +2108,9 @@
                     }
                   }
                 },
-                "criterionKeys": ["rodada-3"],
+                "criterionKeys": [
+                  "rodada-3"
+                ],
                 "assets": []
               }
             ]
@@ -1952,7 +2142,9 @@
               "prerequisites": [
                 "Ler instruções curtas com apoio da narração e localizar uma célula pela linha e pela coluna."
               ],
-              "supports": ["Figuras, instruções faladas e dicas para testar outra vez."],
+              "supports": [
+                "Figuras, instruções faladas e dicas para testar outra vez."
+              ],
               "rubricVersion": 1
             }
           ],
@@ -1971,7 +2163,11 @@
           {
             "key": "jogar",
             "observableResult": "Organizar os pedidos de dois aplicativos e retomar a impressão sem duplicar a fila.",
-            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+            "criterionKeys": [
+              "rodada-1",
+              "rodada-2",
+              "rodada-3"
+            ]
           }
         ],
         "criteria": [
@@ -2000,7 +2196,10 @@
             "ruleRef": "interactive-response-v1"
           }
         ],
-        "skillsPracticed": ["planejar", "testar"],
+        "skillsPracticed": [
+          "planejar",
+          "testar"
+        ],
         "curricularReferences": [
           {
             "framework": "BNCC",
@@ -2031,7 +2230,11 @@
               "mode": "mastery"
             },
             "audience": "home",
-            "devices": ["desktop", "tablet", "phone"],
+            "devices": [
+              "desktop",
+              "tablet",
+              "phone"
+            ],
             "format": "solve",
             "authorialContribution": "Experimentar uma escolha, observar o efeito e revisar a solução.",
             "requiredChanges": [],
@@ -2039,8 +2242,12 @@
             "solution": null,
             "estimatedMinutes": 6,
             "prerequisites": [],
-            "supports": ["Figuras e voz do Zappy."],
-            "alternatives": ["Apontar e pedir que um adulto toque."],
+            "supports": [
+              "Figuras e voz do Zappy."
+            ],
+            "alternatives": [
+              "Apontar e pedir que um adulto toque."
+            ],
             "steps": [
               {
                 "key": "rodada-1",
@@ -2073,12 +2280,18 @@
                     },
                     "solution": {
                       "mode": "exact",
-                      "order": ["app", "os", "printer"],
+                      "order": [
+                        "app",
+                        "os",
+                        "printer"
+                      ],
                       "explanation": "O pedido passou pelo sistema operacional antes de chegar à impressora."
                     }
                   }
                 },
-                "criterionKeys": ["rodada-1"],
+                "criterionKeys": [
+                  "rodada-1"
+                ],
                 "assets": []
               },
               {
@@ -2090,7 +2303,9 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Dois pedidos, uma máquina O app de desenho pediu o cartaz primeiro. Depois o de texto pediu o convite. Organize a fila.",
-                    "hints": ["Quem pediu primeiro? Releia o recado do Zappy."],
+                    "hints": [
+                      "Quem pediu primeiro? Releia o recado do Zappy."
+                    ],
                     "kind": "ordering",
                     "config": {
                       "steps": [
@@ -2106,12 +2321,17 @@
                     },
                     "solution": {
                       "mode": "exact",
-                      "order": ["poster", "invite"],
+                      "order": [
+                        "poster",
+                        "invite"
+                      ],
                       "explanation": "O sistema operacional guardou o segundo pedido enquanto o primeiro era impresso."
                     }
                   }
                 },
-                "criterionKeys": ["rodada-2"],
+                "criterionKeys": [
+                  "rodada-2"
+                ],
                 "assets": []
               },
               {
@@ -2158,7 +2378,9 @@
                     }
                   }
                 },
-                "criterionKeys": ["rodada-3"],
+                "criterionKeys": [
+                  "rodada-3"
+                ],
                 "assets": []
               }
             ]
@@ -2190,7 +2412,9 @@
               "prerequisites": [
                 "Ler instruções curtas com apoio da narração e localizar uma célula pela linha e pela coluna."
               ],
-              "supports": ["Figuras, instruções faladas e dicas para testar outra vez."],
+              "supports": [
+                "Figuras, instruções faladas e dicas para testar outra vez."
+              ],
               "rubricVersion": 1
             }
           ],
@@ -2209,7 +2433,11 @@
           {
             "key": "jogar",
             "observableResult": "Explicar como o sistema operacional coordena o uso dos recursos pelos aplicativos.",
-            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+            "criterionKeys": [
+              "rodada-1",
+              "rodada-2",
+              "rodada-3"
+            ]
           }
         ],
         "criteria": [
@@ -2238,7 +2466,10 @@
             "ruleRef": "interactive-response-v1"
           }
         ],
-        "skillsPracticed": ["planejar", "testar"],
+        "skillsPracticed": [
+          "planejar",
+          "testar"
+        ],
         "curricularReferences": [
           {
             "framework": "BNCC",
@@ -2269,7 +2500,11 @@
               "mode": "mastery"
             },
             "audience": "home",
-            "devices": ["desktop", "tablet", "phone"],
+            "devices": [
+              "desktop",
+              "tablet",
+              "phone"
+            ],
             "format": "solve",
             "authorialContribution": "Experimentar uma escolha, observar o efeito e revisar a solução.",
             "requiredChanges": [],
@@ -2277,8 +2512,12 @@
             "solution": null,
             "estimatedMinutes": 6,
             "prerequisites": [],
-            "supports": ["Figuras e voz do Zappy."],
-            "alternatives": ["Apontar e pedir que um adulto toque."],
+            "supports": [
+              "Figuras e voz do Zappy."
+            ],
+            "alternatives": [
+              "Apontar e pedir que um adulto toque."
+            ],
             "steps": [
               {
                 "key": "rodada-1",
@@ -2289,7 +2528,9 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Pedidos da cabine Ligue cada aplicativo ao recurso que ele pede ao sistema. Toque no aplicativo e depois no recurso.",
-                    "hints": ["O Gravador guarda imagem ou voz? Procure a peça que capta isso."],
+                    "hints": [
+                      "O Gravador guarda imagem ou voz? Procure a peça que capta isso."
+                    ],
                     "kind": "choice",
                     "config": {
                       "choices": [
@@ -2317,7 +2558,9 @@
                     }
                   }
                 },
-                "criterionKeys": ["rodada-1"],
+                "criterionKeys": [
+                  "rodada-1"
+                ],
                 "assets": []
               },
               {
@@ -2329,7 +2572,9 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "A câmera está ocupada O app Foto está usando a câmera. O app Vídeo também pediu. Faça o sistema organizar a troca.",
-                    "hints": ["A câmera atende um aplicativo por vez. O que falta o Foto fazer?"],
+                    "hints": [
+                      "A câmera atende um aplicativo por vez. O que falta o Foto fazer?"
+                    ],
                     "kind": "ordering",
                     "config": {
                       "steps": [
@@ -2349,12 +2594,18 @@
                     },
                     "solution": {
                       "mode": "exact",
-                      "order": ["wait", "release", "record"],
+                      "order": [
+                        "wait",
+                        "release",
+                        "record"
+                      ],
                       "explanation": "O sistema controlou o uso da câmera. O segundo aplicativo esperou o primeiro terminar."
                     }
                   }
                 },
-                "criterionKeys": ["rodada-2"],
+                "criterionKeys": [
+                  "rodada-2"
+                ],
                 "assets": []
               },
               {
@@ -2396,7 +2647,9 @@
                     }
                   }
                 },
-                "criterionKeys": ["rodada-3"],
+                "criterionKeys": [
+                  "rodada-3"
+                ],
                 "assets": []
               }
             ]
@@ -2428,7 +2681,282 @@
               "prerequisites": [
                 "Ler instruções curtas com apoio da narração e localizar uma célula pela linha e pela coluna."
               ],
-              "supports": ["Figuras, instruções faladas e dicas para testar outra vez."],
+              "supports": [
+                "Figuras, instruções faladas e dicas para testar outra vez."
+              ],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "computacao"
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.computacao",
+      "key": "computacao-construtor-intermediario-bordado",
+      "contentVersion": 1,
+      "content": {
+        "title": "Bordado do robô",
+        "description": "Prever, montar e consertar um programa com uma repetição dentro de outra.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Prever, montar e consertar um programa com uma repetição dentro de outra.",
+            "criterionKeys": [
+              "rodada-1",
+              "rodada-2",
+              "rodada-3"
+            ]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Prevê o total de pontos de uma repetição dentro de outra.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Separa o que se repete na fileira do que acontece uma vez em cada fileira.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Encontra a ordem que ficou na repetição errada e corrige o programa.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": [
+          "planejar",
+          "testar"
+        ],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF04CO03",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "O robô vai bordar uma fita com este programa. Quantos pontos ele faz ao todo?",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Peça à criança que siga o programa com o dedo no pano, uma ordem de cada vez. Qual repetição termina primeiro?",
+          "Se cada fileira tivesse 5 pontos, que número do programa mudaria?"
+        ],
+        "professionalGuidance": [
+          "Prever, montar e consertar um programa com uma repetição dentro de outra.",
+          "Peça à criança que siga o programa com o dedo no pano, uma ordem de cada vez. Qual repetição termina primeiro?",
+          "Se cada fileira tivesse 5 pontos, que número do programa mudaria?"
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Explorar a oficina",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": [
+              "desktop",
+              "tablet",
+              "phone"
+            ],
+            "format": "solve",
+            "authorialContribution": "Experimentar uma escolha, observar o efeito e revisar a solução.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 6,
+            "prerequisites": [],
+            "supports": [
+              "Figuras e voz do Zappy."
+            ],
+            "alternatives": [
+              "Apontar e pedir que um adulto toque."
+            ],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Quantos pontos?",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Quantos pontos? O robô vai bordar uma fita com este programa. Quantos pontos ele faz ao todo?",
+                    "hints": [
+                      "Conte os pontos de uma volta da repetição de fora. Depois veja quantas voltas ela dá."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "pontos-6",
+                          "label": "6 pontos"
+                        },
+                        {
+                          "id": "pontos-7",
+                          "label": "7 pontos"
+                        },
+                        {
+                          "id": "pontos-8",
+                          "label": "8 pontos"
+                        },
+                        {
+                          "id": "pontos-12",
+                          "label": "12 pontos"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "pontos-8",
+                      "feedbackByChoiceId": {
+                        "pontos-6": "Conte os pontos de uma volta da repetição de fora. Depois veja quantas voltas ela dá.",
+                        "pontos-7": "Conte os pontos de uma volta da repetição de fora. Depois veja quantas voltas ela dá.",
+                        "pontos-12": "Conte os pontos de uma volta da repetição de fora. Depois veja quantas voltas ela dá."
+                      },
+                      "explanation": "A fita saiu com 8 pontos. São 4 em cada volta, e a repetição de fora dá 2 voltas."
+                    }
+                  }
+                },
+                "criterionKeys": [
+                  "rodada-1"
+                ],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Monte a fileira",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Monte a fileira O pano pede 3 fileiras iguais. Que ordens ficam dentro da repetição de 2 e que ordens ficam fora?",
+                    "hints": [
+                      "Olhe uma fileira do pedido. O que aparece duas vezes seguidas? E o que vem uma vez só?"
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "bordado-001",
+                          "label": "A bolinha e o triângulo dentro"
+                        },
+                        {
+                          "id": "bordado-011",
+                          "label": "Só a bolinha dentro"
+                        },
+                        {
+                          "id": "bordado-010",
+                          "label": "A bolinha e a nova fileira dentro"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "bordado-011",
+                      "feedbackByChoiceId": {
+                        "bordado-001": "Olhe uma fileira do pedido. O que aparece duas vezes seguidas? E o que vem uma vez só?",
+                        "bordado-010": "Olhe uma fileira do pedido. O que aparece duas vezes seguidas? E o que vem uma vez só?"
+                      },
+                      "explanation": "As 3 fileiras saíram com 9 pontos. Só a bolinha ficou na repetição de 2."
+                    }
+                  }
+                },
+                "criterionKeys": [
+                  "rodada-2"
+                ],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Conserte a escada",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Conserte a escada Era para sair 3 fileiras de 4 pontos, mas virou uma escada. Mude uma ordem de lugar e teste.",
+                    "hints": [
+                      "Siga o programa com o dedo. Depois do primeiro ponto, o robô já desce. Em que momento da fileira ele deveria descer?"
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "bordado-001",
+                          "label": "O ponto e a descida dentro"
+                        },
+                        {
+                          "id": "bordado-010",
+                          "label": "O ponto e a volta ao começo dentro"
+                        },
+                        {
+                          "id": "bordado-011",
+                          "label": "Só o ponto dentro"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "bordado-011",
+                      "feedbackByChoiceId": {
+                        "bordado-001": "Siga o programa com o dedo. Depois do primeiro ponto, o robô já desce. Em que momento da fileira ele deveria descer?",
+                        "bordado-010": "Siga o programa com o dedo. Depois do primeiro ponto, o robô já desce. Em que momento da fileira ele deveria descer?"
+                      },
+                      "explanation": "Os 12 pontos ficaram em 3 fileiras. O robô só desce quando a fileira acaba."
+                    }
+                  }
+                },
+                "criterionKeys": [
+                  "rodada-3"
+                ],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 3,
+            "to": 5
+          },
+          "suggestedAges": {
+            "from": 9,
+            "to": 10
+          },
+          "primaryArea": "pc-algoritmos-sequencia",
+          "secondaryAreas": [],
+          "ageBand": "construtor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "construtor",
+              "topic": "Computação",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Peça à criança que siga o programa com o dedo no pano, uma ordem de cada vez. Qual repetição termina primeiro?",
+              "objective": "Prever, montar e consertar um programa com uma repetição dentro de outra.",
+              "prerequisites": [
+                "Ler instruções curtas com apoio da narração e localizar uma célula pela linha e pela coluna."
+              ],
+              "supports": [
+                "Figuras, instruções faladas e dicas para testar outra vez."
+              ],
               "rubricVersion": 1
             }
           ],
