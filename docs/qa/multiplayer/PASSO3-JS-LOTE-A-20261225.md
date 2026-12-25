@@ -103,8 +103,11 @@ joystick do Mundo 3D mexia no jogador local, que a partida suspende. Agora, no d
 Regerados aqui com o Bun 1.3.11 (a mesma versão do CI): `gen:multiplayer-bootstrap` (os três
 bootstraps 3D; os dois 2D não mudaram), `gen:pro-engine-copies` (`core/src/studio/pro-3d-copies.generated.json`
 e `modes/pro/multiplayerCopies.generated.json`) e, depois do merge da origin/staging,
-`studio-runtime gen:validation-profile`. O `adapter-support.json` (CPython 3.14.2) fica com o CI
-(`adapter-support.test.ts`).
+`studio-runtime gen:validation-profile`. O `adapter-support.json` mudou nas nove entradas dos motores
+3D (o hash das pontes entra na evidência): o CI (`adapter-support.test.ts`, run `51798546043`) apontou a
+evidência nova e as nove entradas foram geradas aqui pelo mesmo harness (`verifyAdapter`, alvo
+`browser`), conferindo byte a byte com o CI nas que ele mostrou; as entradas Python ficam como vieram
+(nada do Python mudou).
 
 ## Decisões tomadas pela recomendação
 
@@ -136,4 +139,12 @@ e `modes/pro/multiplayerCopies.generated.json`) e, depois do merge da origin/sta
 
 ## CI
 
-<!-- CI -->
+- `qa/multiplayer-passo3js-20261225-a` (`0bdf53fa48`, run `51795937803`): o typecheck achou o caminho
+  errado do auxiliar de toque e um tipo no teste do Jogo 3D; run cancelado, ref apagada.
+- `qa/multiplayer-passo3js-20261225-b` (`7b6dc25590`, run `51798546043`): `ci-estudio` pediu o
+  `adapter-support.json` novo (acima). Duas falhas que não são deste lote:
+  `multiplayer-pacote-local-windows-latest` ("Um dos quatro computadores saiu antes do teste de
+  lotação."), a mesma falha do job na origin/staging `4a49213d86` (run `51793347617`, job
+  `160119586309`); e `community-kids-e2e`, um `fetch failed` / `ETIMEDOUT` de rede ao baixar recurso
+  externo (o job passou na mesma staging).
+- Ref final: ver o relatório do lote (a última ref `-c` ou seguinte).
