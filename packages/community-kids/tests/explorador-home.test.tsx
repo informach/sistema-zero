@@ -5,6 +5,7 @@ import { partesDaAula } from '../src/components/kids/explorador/explorador-parts
 import { creationThumb } from '../src/lib/home-data-read'
 import { homeModel } from '../src/lib/home-model'
 import { emptyHome, homeCourse, homeCreation } from './fixtures/home-data'
+import { naFaixa } from './support/plataforma'
 
 const navigation = await import('next/navigation')
 const refresh = mock(() => {})
@@ -138,6 +139,7 @@ test('retomar: Continuar, partes da aula, números, missões, liga e a semana', 
           { titulo: 'Mude', estado: 'agora' },
         ]}
         numeros={numeros}
+        numerosDoAlto={<span>os números</span>}
         missoes={[
           missao,
           { ...missao, slug: 'm2', goalType: 'quiz_passed', progress: 0, completed: false },
@@ -156,8 +158,7 @@ test('retomar: Continuar, partes da aula, números, missões, liga e a semana', 
   )
   expect(view.getByText('Curso · aula 2 de 3')).toBeTruthy()
   expect(view.getByRole('list', { name: 'Partes da aula' }).querySelectorAll('li')).toHaveLength(2)
-  expect(view.getByRole('link', { name: '4 dias seguidos' })).toBeTruthy()
-  expect(view.getByRole('link', { name: '120 moedas Zappy' })).toBeTruthy()
+  expect(view.getByText('os números')).toBeTruthy()
   expect(view.getByText('Conclua 1 aula')).toBeTruthy()
   expect(view.getByText('Você está em 5º lugar.')).toBeTruthy()
   expect(view.getByText('Termina no domingo')).toBeTruthy()
@@ -213,7 +214,6 @@ test('sem ranking (família ou faixa), a liga some; sem dias (família), o fogo 
     </PlatformSupports>,
   )
   expect(view.queryByText('Liga Bronze') === null).toBe(true)
-  expect(view.queryByRole('link', { name: '4 dias seguidos' }) === null).toBe(true)
 })
 
 test('primeira vez: as duas escolhas e a pergunta dos blocos guardam a resposta', async () => {
@@ -280,6 +280,7 @@ test('Construtor: Olá, o plano da aula em Feito/Fazendo/A fazer e a liga com qu
       viewerId="v"
       priorBlocks={undefined}
     />,
+    { wrapper: naFaixa('construtor') },
   )
   expect(view.getByRole('heading', { level: 1, name: 'Olá, Davi!' })).toBeTruthy()
   expect(view.getByText('Continue seu projeto.')).toBeTruthy()
@@ -309,6 +310,7 @@ test('Construtor: no Bronze ninguém desce, mesmo com a semana marcando os últi
       viewerId="v"
       priorBlocks={undefined}
     />,
+    { wrapper: naFaixa('construtor') },
   )
   expect(view.queryByText(/descem/) === null).toBe(true)
 })
@@ -330,6 +332,7 @@ test('Construtor, primeira vez: três propostas com o Pensa e a pergunta dos jog
       viewerId="v"
       priorBlocks={undefined}
     />,
+    { wrapper: naFaixa('construtor') },
   )
   expect(view.getByRole('heading', { level: 1, name: 'Olá!' })).toBeTruthy()
   const escolhas = view.getByRole('navigation', { name: 'Escolha como começar' })

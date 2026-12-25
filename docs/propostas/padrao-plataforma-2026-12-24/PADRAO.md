@@ -2123,7 +2123,7 @@ Só o tamanho, o canto e o degrau.
 
 ##### No código
 
-- **Parte de:** `explorador/pagina.tsx` (VoltarPara) com a receita de `.sz-apoios__fechar`
+- **Peça:** `Voltar`, em `packages/ui/src/kids/quadrado.tsx`. No Kids, o nome do lugar vem de `voltarPara`, em `nav.ts`
 - **Substitui:** Os 49 desenhos de voltar da plataforma, das bibliotecas e das ferramentas
 
 #### Fechar
@@ -2161,7 +2161,7 @@ Diz onde a pessoa está, no mesmo lugar em todas as páginas.
 
 ##### Como é
 
-- **Partes:** Voltar (se houver), título, Ouvir; à direita, os números ou uma ação, e Apoios.
+- **Partes:** Voltar (se houver), título, Ouvir; à direita, os números ou uma ação, e Apoios. No tablet, a ação toma o lugar dos números. No celular, Ouvir e Apoios só com o desenho, a frase e a ação embaixo, e os números na barra de cima.
 - **Texto:** O título é o mesmo nome que está no menu ou na porta que levou até ali.
 - **Para todos usarem:** Um título principal por página.
 
@@ -2170,7 +2170,7 @@ Diz onde a pessoa está, no mesmo lugar em todas as páginas.
 | Faixa | O que muda |
 | --- | --- |
 | Faísca | Ouvir com a palavra. Sem frase embaixo. |
-| Explorador | Entram os números à direita (dias e moedas). |
+| Explorador | Entram os números à direita (dias, moedas e XP). |
 | Construtor | Ouvir vira só o desenho. Entra uma frase curta embaixo do título. |
 | Inventor | Igual ao Construtor. |
 | Arquiteto | O Ouvir sai da tela e volta com "Botão para ouvir" em Apoios. |
@@ -2179,7 +2179,7 @@ Diz onde a pessoa está, no mesmo lugar em todas as páginas.
 
 ##### No código
 
-- **Parte de:** `explorador/pagina.tsx` (LinhaDoTopo)
+- **Peça:** `Cabecalho`, em `packages/ui/src/kids/cabecalho.tsx`. Nas páginas do Kids, use o `AltoDaPagina` (`moldura/alto-da-pagina.tsx`), com o título e o Voltar do `lugares.ts`
 - **Substitui:** FaiscaCabecalho, ConstrutorTopo, KidsPageHeader, TopoConvivio, EspacoTopo, QuartoHeader e os títulos soltos
 
 #### Menu lateral
@@ -2691,7 +2691,7 @@ Ocupa o lugar do que não apareceu e diz o próximo passo.
 
 ##### No código
 
-- **Parte de:** ExploradorRecado (`explorador/pagina.tsx`) e EstadoDaLista
+- **Peça:** `Recado`, em `packages/ui/src/kids/avisos.tsx`. Falha no Kids: `PaginaNaoVeio` e `NaoAbriu` (`moldura/nao-abriu.tsx`), com "Tentar de novo" e uma outra saída
 - **Substitui:** KidsRecado, KidsEmptyState, os `kids-locked-*`, FaiscaVazio, FaiscaNaoAbriu, HomeRetry e os textos soltos
 
 #### Espera
@@ -2715,7 +2715,7 @@ Cena com o Zappy até o Inventor. Do Arquiteto em diante, cartão com o Zappy me
 
 ##### No código
 
-- **Parte de:** `faixa/esperas.tsx`
+- **Peça:** `Espera` e `EsperaCurta`, em `packages/ui/src/kids/avisos.tsx`. No Kids, `moldura/esperas.tsx`; para a página inteira, `moldura/pagina-chegando.tsx`
 - **Substitui:** Todas as telas que só têm um texto e o esqueleto cinza
 
 #### Aviso curto

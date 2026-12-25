@@ -8,7 +8,7 @@ import {
 import { newDrawingSizeFromGamification } from '@sistemazero/member-shell/lib/pinta-paper-size'
 import { KidsBandLockedTool } from '@/components/kids/kids-band-locked-tool'
 import { KidsLockedPinta } from '@/components/kids/kids-locked-pinta'
-import { KidsPintaUnavailable } from '@/components/kids/kids-pinta-unavailable'
+import { FerramentaNaoAbriu } from '@/components/kids/moldura/nao-abriu'
 import { PintaClient } from '@/components/kids/pinta-client'
 import { ToolRouteRecado } from '@/components/kids/tool-route-recado'
 import { canOpenPensaStudioTask } from '@/lib/pensa-capabilities'
@@ -23,6 +23,9 @@ import { getSession } from '@/server/session'
 import { vozDoNome } from '@/server/voz-do-nome'
 
 export const dynamic = 'force-dynamic'
+
+/** Não deu para conferir o acesso agora: é diferente de estar fechada para esta pessoa. */
+const NAO_ABRIU = <ToolRouteRecado screen={<FerramentaNaoAbriu ferramenta="pinta" />} />
 
 /**
  * Pinta — produto vendável (igual ao Estúdio Completo/Pensa): a criança desenha os
@@ -47,7 +50,7 @@ export default async function PintaPage() {
     getStudioUnlocksReadonly().catch(() => null),
   ])
   // Os recados rolam na própria caixa: a rota trava a altura na janela (ver `ToolRouteRecado`).
-  if (res.status !== 200) return <ToolRouteRecado screen={KidsPintaUnavailable} />
+  if (res.status !== 200) return NAO_ABRIU
   const hasAccess = res.body?.access?.pinta === true
   if (!hasAccess) {
     const lockedTools = gam?.status === 200 ? learnerTools(gam.body) : null
@@ -55,10 +58,10 @@ export default async function PintaPage() {
     const earned = toolInBand('pinta', lockedTools)
     return <ToolRouteRecado screen={<KidsLockedPinta opensAt={opensAt} earned={earned} />} />
   }
-  if (gam?.status !== 200) return <ToolRouteRecado screen={KidsPintaUnavailable} />
+  if (gam?.status !== 200) return NAO_ABRIU
   // As ferramentas da faixa (Trilhas por faixa, T8); sem a leitura, indisponível.
   const tools = learnerTools(gam.body)
-  if (!tools) return <ToolRouteRecado screen={KidsPintaUnavailable} />
+  if (!tools) return NAO_ABRIU
   if (!hasTool(tools, 'pinta')) {
     return (
       <ToolRouteRecado

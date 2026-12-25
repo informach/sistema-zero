@@ -22,14 +22,16 @@ import {
 } from 'lucide-react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
+import type { ReactNode } from 'react'
 import { useState, useSyncExternalStore } from 'react'
+import { AltoDaPagina } from '@/components/kids/moldura/alto-da-pagina'
 import { cn } from '@/lib/cn'
 import type { HomeCreation } from '@/lib/home-model'
 import { corDa, type FaiscaParte } from '../faisca/faisca-parts'
 import { KidsMascot } from '../mascot'
 import { ChamarAdulto } from '../moldura/chamar-adulto'
 import { ToolArt } from '../tool-art'
-import { ExploradorSecao, ExploradorTopo, Ladrilho, OuvirRedondo } from './pagina'
+import { ExploradorSecao, Ladrilho, OuvirRedondo } from './pagina'
 
 /**
  * O Criar do Explorador (7–8 anos, proposta de 24/12/2026): a última criação para continuar, as
@@ -366,11 +368,14 @@ export function CriarDoExplorador({
   escolhas,
   criacoes,
   completo,
+  numerosDoAlto,
 }: {
   escolhas: readonly EscolhaDoCriar[]
   /** Da mais nova para a mais antiga. `null`: a leitura falhou inteira. */
   criacoes: readonly HomeCreation[] | null
   completo: boolean
+  /** Dias, moedas e XP, no alto da página. */
+  numerosDoAlto?: ReactNode
 }) {
   const [opcoes, setOpcoes] = useState<HomeCreation | null>(null)
   const lista = criacoes ?? []
@@ -379,7 +384,7 @@ export function CriarDoExplorador({
   const primeiraVez = !lista.length && !falhou
   return (
     <>
-      <ExploradorTopo
+      <AltoDaPagina
         titulo="Criar"
         fala={[
           'Criar',
@@ -389,6 +394,7 @@ export function CriarDoExplorador({
             return `${titulo}. ${motivoDaEscolha(id, estado) ?? `${frase}.`}`
           }),
         ]}
+        numeros={numerosDoAlto}
       />
       {ultima ? <Continuar criacao={ultima} /> : null}
       <section aria-labelledby="criar-escolhas" className="flex flex-col gap-4">

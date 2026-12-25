@@ -5,6 +5,8 @@ import type { PublicPortfolioPage } from '@sistemazero/core/hub-access'
 import { BotaoDoExplorador } from '@sistemazero/member-shell/components/cosmetics/explorador/pecas'
 import { ChevronDown, Compass, Gamepad2, Play } from 'lucide-react'
 import Link from 'next/link'
+import { AltoDaPagina } from '@/components/kids/moldura/alto-da-pagina'
+import { CREATORS_WALL_HREF, voltarPara } from '@/components/kids/nav'
 import { cn } from '@/lib/cn'
 import type { PublicProfileDTO } from '@/lib/types'
 import { corDa } from '../../faisca/faisca-parts'
@@ -13,7 +15,7 @@ import { KidsBand } from '../../kids-band'
 import { LazyRoomCanvas } from '../../room/lazy-room-canvas'
 import { usePublicPortfolio } from '../../use-public-portfolio'
 import { ExploradorSecao } from '../pagina'
-import { EspacoTopo, Pilula } from './pecas'
+import { Pilula } from './pecas'
 
 const contarJogos = (total: number, temMais: boolean) =>
   temMais
@@ -45,10 +47,10 @@ export function PerfilPublico({
   const faixa = itens.find((item) => item.ageBand)?.ageBand ?? null
   return (
     <KidsBand tone="creme" innerClassName="flex flex-col gap-7">
-      <EspacoTopo
+      <AltoDaPagina
         titulo={profile.name}
         fala={['O espaço de quem cria aqui', 'Veja o quarto e os jogos do Mural.']}
-        voltar={{ href: '/comunidade', rotulo: 'Voltar para o Mural' }}
+        voltar={voltarPara(CREATORS_WALL_HREF)}
       />
       <section
         aria-label={`O espaço de ${profile.name}`}

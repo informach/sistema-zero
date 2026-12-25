@@ -1,6 +1,6 @@
 'use client'
 
-import { Botao, Ganhos, Janela } from '@sistemazero/member-shell/components/kids'
+import { Andamento, Botao, Ganhos, Janela } from '@sistemazero/member-shell/components/kids'
 import { Gift } from 'lucide-react'
 import Link from 'next/link'
 import { type FaltaParaOBau, frasesDoQueFalta, tituloDoQueFalta } from '@/lib/track-chest'
@@ -105,11 +105,7 @@ export function BauAbrindo() {
       ouvir={null}
       onFechar={() => {}}
     >
-      <span role="status" aria-label="Abrindo" className="kz-espera__anda">
-        <i />
-        <i />
-        <i />
-      </span>
+      <Andamento rotulo="Abrindo" />
     </Janela>
   )
 }

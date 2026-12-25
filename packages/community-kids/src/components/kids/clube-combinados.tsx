@@ -1,10 +1,10 @@
 'use client'
 
+import { Botao } from '@sistemazero/member-shell/components/kids'
 import { Button } from '@sistemazero/ui/button'
 import { Dialog } from '@sistemazero/ui/dialog'
 import { BookOpen, Flag, Heart, type LucideIcon, PartyPopper, ShieldCheck } from 'lucide-react'
 import { useEffect, useState } from 'react'
-import { cn } from '@/lib/cn'
 import { KidsMascot } from './mascot'
 
 /**
@@ -38,17 +38,8 @@ export function combinadosDoClubeKey(viewerId: string): string {
  * cabeçalho. É o onboarding + as regras de convivência — o que faz o espaço parecer
  * seguro e acolhedor. Best-effort: `localStorage` indisponível (modo privado) só faz o
  * modal não auto-abrir; o botão segue funcionando.
- *
- * `variant="heroi"`: o botão é a pílula BRANCA do herói azul do Clube (tela-modelo),
- * com o livro e o rótulo na cor da marca.
  */
-export function ClubeCombinados({
-  viewerId,
-  variant = 'padrao',
-}: {
-  viewerId: string
-  variant?: 'padrao' | 'heroi'
-}) {
+export function ClubeCombinados({ viewerId }: { viewerId: string }) {
   const [open, setOpen] = useState(false)
 
   // 1ª visita → abre sozinho. Roda só no cliente (efeito), fora do render.
@@ -72,22 +63,9 @@ export function ClubeCombinados({
 
   return (
     <>
-      <button
-        type="button"
-        onClick={() => setOpen(true)}
-        className={cn(
-          variant === 'heroi'
-            ? 'sz-btn-gradient sz-btn-inverso h-[2.875rem] gap-2 px-6'
-            : 'inline-flex shrink-0 items-center gap-1 rounded-full border-2 border-border bg-card px-3 py-1.5 font-bold text-foreground text-xs transition-colors hover:border-primary',
-        )}
-      >
-        {variant === 'heroi' ? (
-          <BookOpen className="size-[1.125rem]" aria-hidden />
-        ) : (
-          <span aria-hidden="true">📋</span>
-        )}
+      <Botao papel="outro" icone={BookOpen} onClick={() => setOpen(true)}>
         Combinados
-      </button>
+      </Botao>
       <Dialog
         open={open}
         onClose={close}

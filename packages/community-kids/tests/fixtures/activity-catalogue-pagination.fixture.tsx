@@ -8,6 +8,7 @@ import { PLAYER_IDS, playerView } from './activity-player-view'
 // HTTP doubles exercise the production navigation and state; no Auth/rights claims.
 const pushes: string[] = []
 mock.module('next/navigation', () => ({
+  usePathname: () => '/bibliotecas',
   useRouter: () => ({ push: (url: string) => pushes.push(url), refresh() {} }),
 }))
 mock.module('next/link', () => ({

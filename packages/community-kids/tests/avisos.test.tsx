@@ -5,10 +5,11 @@ import * as navigation from 'next/navigation'
 
 let caminho = '/mural-dos-criadores'
 mock.module('next/navigation', () => ({ ...navigation, usePathname: () => caminho }))
-const { ehPaginaAntiga, PaginaNaoAbriu, PaginaNaoExiste, parteDoCaminho, SemInternet, VersaoNova } =
-  await import('../src/components/kids/moldura/estados-do-app')
+const { ehPaginaAntiga, PaginaNaoAbriu, PaginaNaoExiste, SemInternet, VersaoNova } = await import(
+  '../src/components/kids/moldura/estados-do-app'
+)
 const { FaixaDaAula } = await import('../src/components/kids/moldura/faixa')
-const { ExploradorEsqueleto } = await import('../src/components/kids/explorador/esqueleto')
+const { lugarDoCaminho } = await import('../src/components/kids/moldura/lugares')
 const { UsageGuard } = await import('../src/components/kids/usage-guard')
 
 /** Os avisos nas sete faixas (canvas de cada faixa, página "Menu, festas e avisos", 24/12/2026). */
@@ -92,9 +93,10 @@ describe('o tempo de uso', () => {
 
 describe('a página que não abriu', () => {
   test('o Explorador ouve o nome da parte; as outras faixas, a frase de todas', () => {
-    expect(parteDoCaminho('/').nome).toBe('O Início')
-    expect(parteDoCaminho('/estudio/abc').nome).toBe('O Estúdio')
-    expect(parteDoCaminho('/estudioso').nome).toBe('Esta página')
+    const nome = (caminho: string) => lugarDoCaminho(caminho, 'explorador').nome
+    expect(nome('/')).toBe('O Início')
+    expect(nome('/estudio/abc')).toBe('O Estúdio')
+    expect(nome('/estudioso')).toBe('Esta página')
     const titulos: Record<string, string | null | undefined> = {}
     for (const faixa of AGE_BANDS) {
       const tentar = mock(() => {})
@@ -172,22 +174,4 @@ describe('sem internet', () => {
     expect(screen.getByText('o que já estava aberto').hidden).toBe(false)
     expect(screen.getByRole('status').textContent).toContain('Sem internet agora')
   })
-})
-
-test('a página chegando: a volta de verdade na aula e "Está demorando" depois de 8 segundos', () => {
-  caminho = '/cursos/robo/aulas/1'
-  const { unmount } = render(<ExploradorEsqueleto />)
-  expect(screen.getByRole('link', { name: 'Voltar ao curso' }).getAttribute('href')).toBe(
-    '/cursos/robo',
-  )
-  unmount()
-  const relogio = spyOn(window, 'setTimeout')
-  try {
-    render(<ExploradorEsqueleto />)
-    const demora = relogio.mock.calls.find(([, prazo]) => prazo === 8000)?.[0]
-    act(() => (demora as () => void)())
-    expect(screen.getByRole('heading', { name: 'Está demorando um pouco.' })).toBeTruthy()
-  } finally {
-    relogio.mockRestore()
-  }
 })

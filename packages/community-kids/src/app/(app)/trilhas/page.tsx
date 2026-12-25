@@ -1,18 +1,14 @@
 import { kidsLearningGuidance } from '@sistemazero/core/kids-platform'
-import { parentShowsStreak } from '@sistemazero/core/parent-controls'
 import type { NativeCourseCollectionView } from '@sistemazero/member-shell/lib/types'
 import { redirect } from 'next/navigation'
-import { ArqFaixa, ArqStats } from '@/components/kids/arquiteto/arquiteto-parts'
-import { ConstrutorTopo, ExploradorNumeros } from '@/components/kids/explorador/explorador-parts'
-import { ExploradorTopo } from '@/components/kids/explorador/pagina'
-import { FaiscaCabecalho } from '@/components/kids/faisca/faisca-parts'
 import { AprenderLista, ComoAprender } from '@/components/kids/faixa/aprender-faixa'
 import { KidsBand } from '@/components/kids/kids-band'
-import { ApoiosDaPagina } from '@/components/kids/moldura/apoios-da-pagina'
+import { AltoDaPagina } from '@/components/kids/moldura/alto-da-pagina'
+import { NumerosDaPagina } from '@/components/kids/moldura/numeros-da-pagina'
 import { ParaFazerDestaque, type ParaFazerLook } from '@/components/kids/para-fazer/para-fazer'
 import { bandName } from '@/lib/band-tracks'
 import { bandTheme, bandVisual, jeitoDeProjeto } from '@/lib/band-visual'
-import { ageBandsReadonly, bandTracksReadonly, getGamificationReadonly } from '@/server/members'
+import { ageBandsReadonly, bandTracksReadonly } from '@/server/members'
 import { readKidsParaFazer } from '@/server/para-fazer'
 import { getKidsPlatformContext } from '@/server/platform-context'
 import { getSession } from '@/server/session'
@@ -35,10 +31,7 @@ export default async function TrilhasPage() {
   const adulto = band === 'realizador'
   const visual = bandVisual(band)
   const tema = bandTheme(band)
-  // Os números no alto: o Construtor, o Inventor (`ExploradorNumeros`) e o Arquiteto. No Explorador
-  // eles aparecem uma vez só, no Início (24/12/2026).
-  const comNumeros = jeitoDeProjeto(visual) || tema === 'arquiteto'
-  const [view, catalog, collection, paraFazer, gamification] = await Promise.all([
+  const [view, catalog, collection, paraFazer] = await Promise.all([
     bandTracksReadonly(),
     ageBandsReadonly(),
     shell.gateway
@@ -48,10 +41,8 @@ export default async function TrilhasPage() {
       })
       .catch(() => null),
     readKidsParaFazer({ withFamily: !adulto }).catch(() => null),
-    comNumeros ? getGamificationReadonly({ withRanking: true }).catch(() => null) : null,
   ])
   if (!view) throw new Error('Não foi possível abrir as trilhas agora. Tente de novo.')
-  const g = gamification?.status === 200 ? gamification.body : null
   const faixa = view.band.band
   const look: ParaFazerLook =
     tema === 'arquiteto'
@@ -66,49 +57,22 @@ export default async function TrilhasPage() {
   const cursosPorId = new Map(
     (study?.courses ?? []).map((course) => [course.courseId, course.courseSlug]),
   )
-  const numeros = g ? (
-    <ExploradorNumeros
-      dias={g.streak.current}
-      moedas={g.coins?.unlimited ? null : (g.coins?.balance ?? null)}
-      xp={g.xp}
-      mostrarDias={parentShowsStreak(g)}
-    />
-  ) : null
   const guia = kidsLearningGuidance(band)
-  const frase = faixa
-    ? `Trilhas da faixa ${bandName(faixa, catalog)}. Escolha e vá no seu ritmo.`
-    : 'Trilhas com cursos e atividades. Escolha e vá no seu ritmo.'
+  const frase = jeitoPequeno(visual)
+    ? 'Escolha uma trilha ou o que a escola e a família pediram.'
+    : jeitoDeProjeto(visual)
+      ? guia.title
+      : faixa
+        ? `Trilhas da faixa ${bandName(faixa, catalog)}. Escolha e vá no seu ritmo.`
+        : 'Trilhas com cursos e atividades. Escolha e vá no seu ritmo.'
   return (
     <KidsBand tone="creme" innerClassName="flex flex-col gap-8">
-      {visual === 'explorador' ? (
-        <ExploradorTopo
-          titulo="Aprender"
-          fala={['Aprender', 'Escolha uma trilha ou o que a escola e a família pediram.']}
-        />
-      ) : visual === 'faisca' ? (
-        <FaiscaCabecalho
-          titulo="Aprender"
-          fala={['Aprender', 'Escolha uma trilha ou o que a escola e a família pediram.']}
-          compactoNoCelular
-          // No celular, só o ícone (o nome "Apoios" fica para o leitor de tela).
-          extra={<ApoiosDaPagina />}
-        />
-      ) : jeitoDeProjeto(visual) ? (
-        <ConstrutorTopo titulo="Aprender" frase={guia.title} extra={numeros} />
-      ) : (
-        <header className="flex flex-wrap items-start gap-4">
-          <div className="flex min-w-0 flex-1 flex-col gap-1.5">
-            <h1 className="sz-display text-[2.375rem] leading-tight">Aprender</h1>
-            <p className="m-0 font-bold text-(--sz-ink-muted) text-[1.0625rem]">{frase}</p>
-          </div>
-          {tema === 'arquiteto' ? (
-            <div className="flex flex-col items-end gap-2">
-              <ArqFaixa band="arquiteto" nome={bandName('arquiteto', catalog)} />
-              <ArqStats gamification={g} />
-            </div>
-          ) : null}
-        </header>
-      )}
+      <AltoDaPagina
+        titulo="Aprender"
+        frase={frase}
+        fala={['Aprender', frase]}
+        numeros={visual === 'explorador' ? null : <NumerosDaPagina />}
+      />
 
       {!faixa ? (
         <p

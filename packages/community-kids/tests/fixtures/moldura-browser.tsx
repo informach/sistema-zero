@@ -1,5 +1,6 @@
 import { AGE_BAND_DEFINITIONS, AgeBandSchema } from '@sistemazero/core/age-bands'
 import { Botao, PecasDoKids } from '@sistemazero/ui/kids'
+import { Plus } from 'lucide-react'
 import { AppRouterContext } from 'next/dist/shared/lib/app-router-context.shared-runtime'
 import { PathnameContext } from 'next/dist/shared/lib/hooks-client-context.shared-runtime'
 import { createRoot } from 'react-dom/client'
@@ -7,9 +8,12 @@ import { FocusModeProvider, useFocusMode } from '../../src/components/kids/focus
 import { FocusModeToggle } from '../../src/components/kids/focus-mode-toggle'
 import { KidsBand } from '../../src/components/kids/kids-band'
 import { MainContainer } from '../../src/components/kids/main-container'
+import { AltoDaPagina } from '../../src/components/kids/moldura/alto-da-pagina'
 import type { ContaDoMenu } from '../../src/components/kids/moldura/menu-da-conta'
 import { BarraDoCelular, TopoDoCelular } from '../../src/components/kids/moldura/menu-do-celular'
 import { MenuLateral } from '../../src/components/kids/moldura/menu-lateral'
+import { Numeros } from '../../src/components/kids/moldura/numeros'
+import { voltarPara } from '../../src/components/kids/nav'
 import { PlatformSupports } from '../../src/components/kids/platform-supports'
 import { KidsTeacherUnreadProvider } from '../../src/components/kids/teacher-unread-provider'
 
@@ -58,6 +62,46 @@ function Criacao() {
   )
 }
 
+/** O alto das páginas: a principal, a que tem ação, a de dentro, a trilha e um nome sem espaço. */
+function Alto({ tela }: { tela: string }) {
+  const numeros = ['explorador', 'construtor', 'inventor'].includes(faixa) ? (
+    <Numeros dados={conta.gamification} no="pagina" />
+  ) : null
+  if (tela === 'inicio')
+    return (
+      <AltoDaPagina
+        titulo="Olá, Debinha!"
+        frase="Continue seu projeto."
+        fala={['Olá!']}
+        numeros={numeros}
+      />
+    )
+  if (tela === 'criar')
+    return (
+      <AltoDaPagina
+        titulo="Criar"
+        frase="Combine as partes de uma ideia pequena. Teste uma regra e revise sua criação."
+        fala={['Criar']}
+        numeros={numeros}
+      >
+        <Botao papel="seguir" icone={Plus}>
+          Novo projeto
+        </Botao>
+      </AltoDaPagina>
+    )
+  const voltar = voltarPara(tela === 'trilha' ? '/trilhas' : '/perfil')
+  if (tela === 'trilha') return <AltoDaPagina titulo={null} fala={null} voltar={voltar} />
+  const titulo = { dentro: 'Meus certificados', nome: 'NaveContraAsteroidesSuperMegaDoLipe' }[tela]
+  return (
+    <AltoDaPagina
+      titulo={titulo ?? 'Página de exemplo'}
+      frase={titulo ? 'Um para cada curso que você terminou.' : null}
+      fala={titulo ? ['Meus certificados'] : null}
+      voltar={titulo ? voltar : null}
+    />
+  )
+}
+
 const raiz = document.getElementById('root')
 if (!raiz) throw Error('Sem a raiz da prova')
 createRoot(raiz).render(
@@ -74,7 +118,7 @@ createRoot(raiz).render(
                 <MainContainer>
                   <PlatformSupports viewerId={conta.user.id} band={faixa} readOnly={false}>
                     <KidsBand tone="creme">
-                      <h1 className="sz-display text-3xl">Página de exemplo</h1>
+                      <Alto tela={busca.get('alto') ?? ''} />
                       <Criacao />
                     </KidsBand>
                   </PlatformSupports>

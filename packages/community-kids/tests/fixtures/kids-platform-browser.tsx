@@ -26,23 +26,20 @@ import {
 import { FaiscaCriar, type FaiscaEscolha } from '../../src/components/kids/faisca/faisca-criar'
 import { FaiscaCursoHeroi } from '../../src/components/kids/faisca/faisca-curso-heroi'
 import { FaiscaEspacoTopo } from '../../src/components/kids/faisca/faisca-espaco'
-import {
-  FaiscaNaoAbriu,
-  FaiscaPedacoNaoVeio,
-  FaiscaVazio,
-} from '../../src/components/kids/faisca/faisca-estados'
+import { FaiscaPedacoNaoVeio, FaiscaVazio } from '../../src/components/kids/faisca/faisca-estados'
 import { FaiscaTrilha } from '../../src/components/kids/faisca/faisca-trilha'
 import { AprenderLista } from '../../src/components/kids/faixa/aprender-faixa'
-import { EsperaDaPlataforma } from '../../src/components/kids/faixa/esperas'
 import { FamilyWatchNotice } from '../../src/components/kids/family-watch-notice'
 import { FocusModeProvider } from '../../src/components/kids/focus-mode'
 import { FaiscaHome } from '../../src/components/kids/home/faisca-home'
 import { HomeEntry } from '../../src/components/kids/home/home-entry'
 import { ApoiosDaPagina } from '../../src/components/kids/moldura/apoios-da-pagina'
 import { ChamarAdulto } from '../../src/components/kids/moldura/chamar-adulto'
+import { EsperaKids } from '../../src/components/kids/moldura/esperas'
 import type { ContaDoMenu } from '../../src/components/kids/moldura/menu-da-conta'
 import { BarraDoCelular, TopoDoCelular } from '../../src/components/kids/moldura/menu-do-celular'
 import { MenuLateral } from '../../src/components/kids/moldura/menu-lateral'
+import { NaoAbriuKids } from '../../src/components/kids/moldura/nao-abriu'
 import { PlatformPreferences } from '../../src/components/kids/platform-preferences'
 import { PlatformSupports } from '../../src/components/kids/platform-supports'
 import { KidsTeacherUnreadProvider } from '../../src/components/kids/teacher-unread-provider'
@@ -621,11 +618,7 @@ function EstadosFixture({ state }: { state: string | null }) {
   if (state === 'nao-abriu')
     return (
       <div className="flex min-h-[34rem] flex-col">
-        <FaiscaNaoAbriu
-          titulo="O Pinta não abriu"
-          detalhe="Seus desenhos continuam guardados."
-          tentarDeNovo={() => {}}
-        />
+        <NaoAbriuKids ferramenta="pinta" tentarDeNovo={() => {}} />
       </div>
     )
   if (state === 'pedaco') return <FaiscaPedacoNaoVeio titulo="Uma parte não veio agora." />
@@ -639,9 +632,8 @@ function EstadosFixture({ state }: { state: string | null }) {
     )
   return (
     <div className="flex min-h-[34rem] flex-col">
-      <EsperaDaPlataforma
-        faixa={band}
-        momento={state === 'demorando' ? 'estudio' : 'pinta'}
+      <EsperaKids
+        ferramenta={state === 'demorando' ? 'estudio' : 'pinta'}
         lugar={state === 'aula' ? 'parte' : 'tela'}
         tentarDeNovo={() => {}}
       />

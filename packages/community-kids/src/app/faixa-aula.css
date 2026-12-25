@@ -272,20 +272,6 @@ html[data-sz-faixa-plataforma="faisca"] [data-sz-pagina] .sz-btn-gradient {
   font-size: 1.25rem;
 }
 
-/* O topo comum das páginas (`KidsPageHeader`) nas faixas: o título no tamanho das telas da faixa e
-   a frase em negrito, como nos topos `FaiscaCabecalho`/`ConstrutorTopo`. */
-html[data-sz-faixa-plataforma] [data-sz-pagina] .kids-page-header h1 {
-  font-size: clamp(2.25rem, 4vw, 3rem);
-}
-html[data-sz-faixa-plataforma="faisca"] [data-sz-pagina] .kids-page-header h1 {
-  font-size: clamp(2.5rem, 5vw, 3.5rem);
-}
-html[data-sz-faixa-plataforma] [data-sz-pagina] .kids-page-header h1 + p {
-  color: var(--sz-ink-muted);
-  font-size: 1.125rem;
-  font-weight: 700;
-}
-
 /* No celular estreito, o texto do Ouvir espremia a pergunta até sobrar uma
    palavra por linha. O ícone conserva o nome acessível e o alvo de toque. */
 @media (max-width: 389px) {

@@ -1,12 +1,6 @@
 'use client'
 
-import {
-  Botao,
-  type CorDeFuncao,
-  Janela,
-  Ladrilho,
-  Recado,
-} from '@sistemazero/member-shell/components/kids'
+import { Botao, Janela, Ladrilho, Recado } from '@sistemazero/member-shell/components/kids'
 import { ZappyOuvirButton } from '@sistemazero/member-shell/components/zappy-ouvir-button'
 import { House, Layers, RefreshCw, WifiOff } from 'lucide-react'
 import Link from 'next/link'
@@ -16,31 +10,7 @@ import { isFocusRoutePath } from '@/lib/focus-route'
 import { KidsBand } from '../kids-band'
 import { ChamarAdulto } from './chamar-adulto'
 import { useFaixa, useJovem } from './faixa'
-
-/** O começo de cada parte, com o nome que a criança conhece e a cor do lugar. */
-const PARTES: readonly [caminho: string, nome: string, cor: CorDeFuncao][] = [
-  ['/trilhas', 'O Aprender', 'verde'],
-  ['/cursos', 'Esta aula', 'verde'],
-  ['/bibliotecas', 'O mapa', 'verde'],
-  ['/criar', 'O Criar', 'roxo'],
-  ['/estudio', 'O Estúdio', 'azul'],
-  ['/pinta', 'O Pinta', 'roxo'],
-  ['/molda', 'O Molda', 'teal'],
-  ['/pensa', 'O Pensa', 'laranja'],
-  ['/mural-dos-criadores', 'O Mural', 'rosa'],
-  ['/clube-dos-criadores', 'O Clube', 'rosa'],
-  ['/perfil', 'O Meu espaço', 'laranja'],
-  ['/quarto', 'O seu quarto', 'laranja'],
-  ['/ranking', 'A Liga', 'amarelo'],
-  ['/recados', 'A parte dos recados', 'azul'],
-  ['/como-fazer', 'O Me ajuda', 'amarelo'],
-]
-
-export function parteDoCaminho(caminho: string): { nome: string; cor: CorDeFuncao } {
-  if (caminho === '/' || caminho === '') return { nome: 'O Início', cor: 'azul' }
-  const parte = PARTES.find(([inicio]) => caminho === inicio || caminho.startsWith(`${inicio}/`))
-  return { nome: parte?.[1] ?? 'Esta página', cor: parte?.[2] ?? 'azul' }
-}
+import { lugarDoCaminho } from './lugares'
 
 function Pagina({ children }: { children: ReactNode }) {
   return (
@@ -60,7 +30,7 @@ const IrParaOInicio = ({ papel }: { papel: 'seguir' | 'outro' }) => (
 export function PaginaNaoAbriu({ tentarDeNovo }: { tentarDeNovo: () => void }) {
   const faixa = useFaixa()
   const caminho = usePathname() ?? '/'
-  const { nome, cor } = parteDoCaminho(caminho)
+  const { nome, cor } = lugarDoCaminho(caminho, faixa)
   const [titulo, frase] =
     faixa === 'faisca'
       ? ['Esta tela não abriu', 'O que você fez está guardado.']

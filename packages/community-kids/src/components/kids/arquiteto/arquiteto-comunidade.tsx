@@ -1,5 +1,7 @@
+import { kidsPageCopy } from '@sistemazero/core/kids-platform'
 import { Bell, Check, ChevronRight, Newspaper, Star, Users } from 'lucide-react'
 import Link from 'next/link'
+import { AltoDaPagina } from '../moldura/alto-da-pagina'
 
 const PORTAS = [
   {
@@ -46,14 +48,11 @@ const DICAS = [
 export function ArquitetoComunidade({ recados }: { recados: string | null }) {
   return (
     <div className="flex flex-col gap-6">
-      <header className="flex flex-col gap-1.5">
-        <span className="aq-rotulo text-(--sz-action)">Criar fica melhor em companhia</span>
-        <h1 className="sz-display text-[2.375rem] leading-tight">Comunidade</h1>
-        <p className="max-w-3xl font-bold text-(--sz-ink-muted) text-[1.0625rem]">
-          Apresente decisões e critérios do projeto. Compare soluções com respeito e dê crédito às
-          referências.
-        </p>
-      </header>
+      <AltoDaPagina
+        titulo="Comunidade"
+        frase={kidsPageCopy('arquiteto').community}
+        fala={['Comunidade', kidsPageCopy('arquiteto').community]}
+      />
       <ul className="m-0 grid list-none gap-4 p-0 md:grid-cols-2">
         {PORTAS.map(({ href, titulo, texto, Icone, cor }) => (
           <li key={href}>

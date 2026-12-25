@@ -2,15 +2,16 @@
 
 import type { AgeBand } from '@sistemazero/core/age-bands'
 import { defaultBandName } from '@sistemazero/member-shell/lib/learner-tools'
-import { BookOpen, Box, RotateCw, Sparkles } from 'lucide-react'
+import { BookOpen, Box, Sparkles } from 'lucide-react'
 import Link from 'next/link'
-import { useRouter } from 'next/navigation'
 import type { ReactNode } from 'react'
+import { AltoDaPagina } from '@/components/kids/moldura/alto-da-pagina'
+import { voltarPara } from '@/components/kids/nav'
 import { cn } from '@/lib/cn'
 import { KidsBand } from '../kids-band'
 import { ChamarAdulto } from '../moldura/chamar-adulto'
 import { useFaixa } from '../moldura/faixa'
-import { ExploradorRecado, ExploradorTopo, tom } from './pagina'
+import { ExploradorRecado } from './pagina'
 
 /**
  * As portas das ferramentas do Explorador (proposta de 24/12/2026): fora do acesso da conta, de
@@ -58,11 +59,7 @@ export function PortaDoExplorador({ porta, children }: { porta: ReactNode; child
 function Pagina({ nome, frase, children }: { nome: string; frase: string; children: ReactNode }) {
   return (
     <KidsBand tone="creme" innerClassName="flex flex-col gap-8">
-      <ExploradorTopo
-        titulo={nome}
-        fala={[nome, frase]}
-        voltar={{ href: '/criar', rotulo: 'Voltar para Criar' }}
-      />
+      <AltoDaPagina titulo={nome} fala={[nome, frase]} voltar={voltarPara('/criar')} />
       {children}
     </KidsBand>
   )
@@ -147,34 +144,6 @@ export function FerramentaDeOutraFaixa({
           </Link>
         ) : null}
         <VoltarParaCriar amarelo={!molda} />
-      </ExploradorRecado>
-    </Pagina>
-  )
-}
-
-/** Não deu para conferir agora. */
-export function FerramentaNaoAbriu({ ferramenta }: { ferramenta: FerramentaDaPorta }) {
-  const router = useRouter()
-  const { nome, guardado } = PORTA[ferramenta]
-  const titulo = `O ${nome} não abriu agora.`
-  return (
-    <Pagina nome={nome} frase={titulo}>
-      <ExploradorRecado
-        id="ferramenta-nao-abriu"
-        pose="thinking"
-        titulo={titulo}
-        texto={`Pode ser a internet. ${guardado}`}
-      >
-        <button
-          type="button"
-          onClick={() => router.refresh()}
-          className="fx-botao fx-botao--ex"
-          style={tom('inicio')}
-        >
-          <RotateCw className="size-6" strokeWidth={2.6} aria-hidden />
-          Tentar de novo
-        </button>
-        <ChamarAdulto />
       </ExploradorRecado>
     </Pagina>
   )

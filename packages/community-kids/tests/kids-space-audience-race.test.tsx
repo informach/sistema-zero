@@ -1,6 +1,7 @@
 import { afterEach, expect, mock, test } from 'bun:test'
-import { act, cleanup, render, screen } from '@testing-library/react'
+import { act, cleanup, render, screen, waitFor } from '@testing-library/react'
 import type { HubThreadView } from '../src/lib/types'
+import { naFaixa } from './support/plataforma'
 
 const navigation = await import('next/navigation')
 mock.module('next/navigation', () => ({
@@ -109,10 +110,9 @@ for (const initialBand of ['realizador', 'visionario'] as const) {
           mode="wall"
           challenge={{ key: 'm:2026-12', title: 'Tema', emoji: '⭐' }}
         />,
+        { wrapper: naFaixa('construtor') },
       )
-      await screen.findByText(
-        `Mural · ${initialBand === 'realizador' ? 'Realizador' : 'Visionário'}`,
-      )
+      await waitFor(() => expect([feedCalls, shelfCalls]).toEqual([1, 1]))
       await act(async () => {
         if (first === 'feed')
           feed.resolve(page([thread('new', 'Projeto da faixa atual')], 'realizador'))

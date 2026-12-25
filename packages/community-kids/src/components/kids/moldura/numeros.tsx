@@ -1,5 +1,6 @@
 import { parentShowsStreak } from '@sistemazero/core/parent-controls'
 import { Coins, Flame, type LucideIcon, Zap } from 'lucide-react'
+import Link from 'next/link'
 import type { GamificationMeView } from '@/lib/types'
 
 function Numero({
@@ -22,10 +23,16 @@ function Numero({
 }
 
 /**
- * Dias seguidos, XP e moedas no fundo marinho do menu. No alto do celular cabe um só: os dias ou,
- * quando a família escondeu os dias, o XP.
+ * Dias seguidos, XP e moedas: no fundo marinho do menu ou no alto da página, onde levam ao Meu
+ * espaço. No alto do celular cabe um só: os dias ou, quando a família escondeu os dias, o XP.
  */
-export function Numeros({ dados, no }: { dados: GamificationMeView | null; no: 'menu' | 'topo' }) {
+export function Numeros({
+  dados,
+  no,
+}: {
+  dados: GamificationMeView | null
+  no: 'menu' | 'topo' | 'pagina'
+}) {
   if (!dados) return null
   const { streak, xp, coins } = dados
   const comDias = parentShowsStreak(dados)
@@ -45,19 +52,29 @@ export function Numeros({ dados, no }: { dados: GamificationMeView | null; no: '
   )
   if (no === 'topo') return dias ?? pontos
   const saldo = coins?.unlimited ? '∞' : coins?.balance?.toLocaleString('pt-BR')
+  const moedas =
+    saldo === undefined ? null : (
+      <Numero
+        de="moedas"
+        icone={Coins}
+        fala={coins?.unlimited ? 'Moedas sem limite' : `${saldo} moedas`}
+      >
+        {saldo}
+      </Numero>
+    )
+  if (no === 'pagina')
+    return (
+      <Link href="/perfil" prefetch={false} className="kz-numeros kz-numeros--pagina">
+        {dias}
+        {moedas}
+        {pontos}
+      </Link>
+    )
   return (
     <div className="kz-numeros">
       {dias}
       {pontos}
-      {saldo === undefined ? null : (
-        <Numero
-          de="moedas"
-          icone={Coins}
-          fala={coins?.unlimited ? 'Moedas sem limite' : `${saldo} moedas`}
-        >
-          {saldo}
-        </Numero>
-      )}
+      {moedas}
     </div>
   )
 }

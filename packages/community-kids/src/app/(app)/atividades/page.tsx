@@ -1,9 +1,8 @@
 import { redirect } from 'next/navigation'
-import { KidsBackButton } from '@/components/kids/back-button'
 import { ParaFazerDoExplorador } from '@/components/kids/explorador/explorador-pedidos'
-import { ExploradorTopo } from '@/components/kids/explorador/pagina'
 import { KidsBand } from '@/components/kids/kids-band'
-import { backToSection } from '@/components/kids/nav'
+import { AltoDaPagina } from '@/components/kids/moldura/alto-da-pagina'
+import { voltarPara } from '@/components/kids/nav'
 import { type ParaFazerLook, ParaFazerPagina } from '@/components/kids/para-fazer/para-fazer'
 import { bandTheme, bandVisual } from '@/lib/band-visual'
 import { readKidsParaFazer, readMyCourseSlugs } from '@/server/para-fazer'
@@ -21,8 +20,6 @@ export const dynamic = 'force-dynamic'
 export default async function ParaFazerPage() {
   const session = await getSession()
   if (!session) redirect('/login')
-  const back = backToSection('/atividades')
-  const voltar = back && <KidsBackButton {...back} showLabel />
   const platform = await getKidsPlatformContext()
   const adulto = platform.presentationBand === 'realizador'
   const [view, courseSlugs] = await Promise.all([
@@ -36,32 +33,22 @@ export default async function ParaFazerPage() {
       : visual
         ? { kind: 'faixa', visual }
         : { kind: 'kids' }
-  if (visual === 'explorador')
-    return (
-      <KidsBand tone="creme" innerClassName="flex flex-col gap-8">
-        <ExploradorTopo
-          titulo="Pedidos para você"
-          fala={[
-            'Pedidos para você.',
-            'O que a escola e a sua família pediram, e o que você começou.',
-          ]}
-          voltar={{ href: '/trilhas', rotulo: 'Voltar para Aprender' }}
-        />
-        <ParaFazerDoExplorador view={view} courseSlugs={courseSlugs} />
-      </KidsBand>
-    )
+  const frase = adulto
+    ? 'As atividades da turma e o que você começou.'
+    : 'As atividades da escola, as sugestões da família e o que você começou.'
   return (
-    <KidsBand tone="creme" innerClassName="flex flex-col gap-6">
-      <header className="flex flex-col gap-2">
-        {voltar}
-        <h1 className="sz-display text-[2.375rem] leading-tight">Para fazer</h1>
-        <p className="m-0 font-bold text-(--sz-ink-muted) text-[1.0625rem]">
-          {adulto
-            ? 'As atividades da turma e o que você começou.'
-            : 'As atividades da escola, as sugestões da família e o que você começou.'}
-        </p>
-      </header>
-      <ParaFazerPagina view={view} look={look} adulto={adulto} courseSlugs={courseSlugs} />
+    <KidsBand tone="creme" innerClassName="flex flex-col gap-7">
+      <AltoDaPagina
+        titulo="Para fazer"
+        frase={frase}
+        fala={['Para fazer', frase]}
+        voltar={voltarPara('/trilhas')}
+      />
+      {visual === 'explorador' ? (
+        <ParaFazerDoExplorador view={view} courseSlugs={courseSlugs} />
+      ) : (
+        <ParaFazerPagina view={view} look={look} adulto={adulto} courseSlugs={courseSlugs} />
+      )}
     </KidsBand>
   )
 }

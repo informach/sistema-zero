@@ -1,14 +1,11 @@
 import { rankingMonthName } from '@sistemazero/core/age-bands'
 import { learnerTools } from '@sistemazero/member-shell/lib/learner-tools'
 import { readScoreboard } from '@sistemazero/member-shell/lib/scoreboard'
-import { Trophy } from 'lucide-react'
 import { redirect } from 'next/navigation'
 import { LigaDoExplorador } from '@/components/kids/explorador/espaco/liga'
-import { ConstrutorTopo } from '@/components/kids/explorador/explorador-parts'
-import { FaiscaCabecalho } from '@/components/kids/faisca/faisca-parts'
 import { FocusRefresh } from '@/components/kids/focus-refresh'
-import { KidsPageHeader } from '@/components/kids/kids-page-header'
-import { backToSection } from '@/components/kids/nav'
+import { AltoDaPagina } from '@/components/kids/moldura/alto-da-pagina'
+import { voltarPara } from '@/components/kids/nav'
 import { bandName } from '@/lib/band-tracks'
 import { bandTheme, bandVisual, jeitoDeProjeto } from '@/lib/band-visual'
 import { canOpenFreeStudio } from '@/lib/studio-cta'
@@ -100,19 +97,12 @@ export default async function RankingPage() {
       <RankingHub
         key={frame.key}
         header={
-          jeitoDeProjeto(visual) ? (
-            <ConstrutorTopo titulo="Ranking e liga" frase={frase} />
-          ) : visual ? (
-            <FaiscaCabecalho titulo="Ranking" fala={['Ranking dos Criadores', frase]} />
-          ) : (
-            <KidsPageHeader
-              back={backToSection('/ranking')}
-              eyebrow={bandLabel ? `Placar da faixa ${bandLabel}` : 'Placar da sua faixa'}
-              eyebrowIcon={Trophy}
-              title="Ranking dos Criadores"
-              subtitle={frase}
-            />
-          )
+          <AltoDaPagina
+            titulo="Ranking e liga"
+            frase={frase}
+            fala={['Ranking e liga', frase]}
+            voltar={voltarPara('/perfil')}
+          />
         }
         initialRanking={ranking}
         league={league}

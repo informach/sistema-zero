@@ -51,7 +51,7 @@ ${typeof f.muda === 'string' ? f.muda : T.tabela(['Faixa', 'O que muda'], FAIXAS
 
 ${h} No código
 
-- **Parte de:** ${f.base}
+${f.peca ? `- **Peça:** ${f.peca}` : `- **Parte de:** ${f.base}`}
 - **Substitui:** ${f.troca}
 `
 const tokens = () => ({

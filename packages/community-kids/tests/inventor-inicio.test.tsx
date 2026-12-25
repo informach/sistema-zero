@@ -4,6 +4,7 @@ import { chaveDoDiario } from '../src/lib/diario-de-testes'
 import { homeModel } from '../src/lib/home-model'
 import { metaDoDia } from '../src/lib/meta-do-dia'
 import { emptyHome, homeCourse, homeCreation } from './fixtures/home-data'
+import { naFaixa } from './support/plataforma'
 
 const navigation = await import('next/navigation')
 const refresh = mock(() => {})
@@ -62,6 +63,7 @@ test('Inventor: a pergunta da faixa, as partes em grade, a hipótese em aberto e
       viewerId="v"
       priorBlocks={undefined}
     />,
+    { wrapper: naFaixa('inventor') },
   )
   expect(view.getByRole('heading', { level: 1, name: 'Olá, Rafa!' })).toBeTruthy()
   expect(view.getByText('Qual parte você vai testar agora?')).toBeTruthy()
@@ -106,6 +108,7 @@ test('Inventor, primeira vez: a frase da faixa e "O que você já fez?" com trê
         viewerId="v"
         priorBlocks={undefined}
       />,
+      { wrapper: naFaixa('inventor') },
     )
     expect(view.getByText('Construa sua primeira versão')).toBeTruthy()
     expect(

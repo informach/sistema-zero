@@ -8,7 +8,6 @@ import type { LearnerActivityContent } from '@sistemazero/core/activity-library'
 import { EsperaDaFaixa } from '@sistemazero/member-shell/components/estados/estados-da-faixa'
 import { sessionFetch as fetch } from '@sistemazero/member-shell/lib/session-fetch'
 import { Button } from '@sistemazero/ui/button'
-import { Puzzle } from 'lucide-react'
 import { useRouter } from 'next/navigation'
 import { type ReactNode, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { ehSimuladoDoArquiteto } from '@/components/kids/arquiteto/simulado'
@@ -33,10 +32,10 @@ import {
 } from '@/components/kids/faisca/faisca-jogos'
 import { ehSimuladoDoInventor } from '@/components/kids/inventor/simulado'
 import { SimuladoDoInventorNaFicha } from '@/components/kids/inventor/simulado-tela'
-import { KidsAccessUnavailable } from '@/components/kids/kids-access-unavailable'
 import { KidsBand } from '@/components/kids/kids-band'
-import { KidsPageHeader } from '@/components/kids/kids-page-header'
+import { AltoDaPagina } from '@/components/kids/moldura/alto-da-pagina'
 import { useFaixaVisual } from '@/components/kids/moldura/faixa'
+import { AtividadeNaoAbriu } from '@/components/kids/moldura/nao-abriu'
 import { PedagogicalDifficultyBadges } from '@/components/kids/pedagogical-difficulty-badges'
 import { ehSimuladoDoRealizador } from '@/components/kids/realizador/simulado'
 import { SimuladoDoRealizadorNaFicha } from '@/components/kids/realizador/simulado-tela'
@@ -65,7 +64,6 @@ const DEVICE: Record<string, string> = { desktop: 'computador', tablet: 'tablet'
 
 /** A página comum da atividade: o cabeçalho "Bibliotecas · Atividade" e a ficha. */
 /** As frases da Faísca na ficha (parte 2 dos estados, 16/12/2026): o que ela não resolve sozinha vai a um adulto. */
-const FAISCA_ATIVIDADE_NAO_ABRIU = 'A atividade não abriu'
 const FAISCA_ATIVIDADE_MUDOU = 'Esta atividade mudou.'
 const FAISCA_ATIVIDADE_FECHADA = 'Esta atividade não abre agora.'
 
@@ -79,7 +77,7 @@ function PaginaComum({
   return (
     <>
       <KidsBand tone="creme">
-        <KidsPageHeader back={back} eyebrow="Bibliotecas" eyebrowIcon={Puzzle} title="Atividade" />
+        <AltoDaPagina titulo="Atividade" fala={['Atividade']} voltar={back} />
       </KidsBand>
       <KidsBand tone="ceu">{children}</KidsBand>
     </>
@@ -114,7 +112,7 @@ export function ActivitySheet(props: {
     scope: string
     sheet: Sheet | null
     home: HomeData | null
-    failure: string | null
+    failure: { motivo: string | null } | null
   }>({ scope, sheet: null, home: null, failure: null })
   const [variant, setVariant] = useState<{ scope: string; id: string | null }>({
     scope,
@@ -154,6 +152,10 @@ export function ActivitySheet(props: {
         ? { ...old, failure: null }
         : { scope, sheet: null, home: null, failure: null },
     )
+    const falhou = (motivo: string | null) => {
+      if (current.current.mounted && ticket === sequence.current && current.current.scope === scope)
+        setRead({ scope, sheet: null, home: null, failure: { motivo } })
+    }
     try {
       const query = variantId ? `?variantId=${variantId}` : ''
       const [sheetResponse, attemptsResponse] = await Promise.all([
@@ -165,9 +167,8 @@ export function ActivitySheet(props: {
       const sheetBody = (await sheetResponse.json().catch(() => null)) as
         | (Sheet & { error?: { message?: string } })
         | null
-      if (!sheetResponse.ok || !sheetBody?.content)
-        throw new Error(sheetBody?.error?.message ?? 'Não deu para abrir a atividade agora.')
-      if (!attemptsResponse.ok) throw new Error('Não deu para conferir a atividade iniciada agora.')
+      if (!sheetResponse.ok || !sheetBody?.content) return falhou(sheetBody?.error?.message ?? null)
+      if (!attemptsResponse.ok) return falhou(null)
       const attempts = ActivityAttemptCardSchema.array().parse(await attemptsResponse.json())
       if (
         !current.current.mounted ||
@@ -176,19 +177,8 @@ export function ActivitySheet(props: {
       )
         return
       setRead({ scope, sheet: sheetBody, home: { attempts }, failure: null })
-    } catch (error) {
-      if (
-        !current.current.mounted ||
-        ticket !== sequence.current ||
-        current.current.scope !== scope
-      )
-        return
-      setRead({
-        scope,
-        sheet: null,
-        home: null,
-        failure: error instanceof Error ? error.message : 'Não deu para abrir a atividade agora.',
-      })
+    } catch {
+      falhou(null)
     }
   }, [scope, props.activityId, props.revisionId, variantId])
   useEffect(() => {
@@ -202,11 +192,7 @@ export function ActivitySheet(props: {
   if (failure)
     return (
       <PaginaComum back={back}>
-        <KidsAccessUnavailable
-          title={failure}
-          onRetry={load}
-          faiscaTitulo={FAISCA_ATIVIDADE_NAO_ABRIU}
-        />
+        <AtividadeNaoAbriu motivo={failure.motivo} volta={back} tentarDeNovo={() => void load()} />
       </PaginaComum>
     )
   if (!sheet || !home)

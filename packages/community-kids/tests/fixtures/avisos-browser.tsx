@@ -12,7 +12,6 @@ import { AppRouterContext } from 'next/dist/shared/lib/app-router-context.shared
 import { PathnameContext } from 'next/dist/shared/lib/hooks-client-context.shared-runtime'
 import { type ReactNode, useSyncExternalStore } from 'react'
 import { createRoot } from 'react-dom/client'
-import { ExploradorEsqueleto } from '../../src/components/kids/explorador/esqueleto'
 import { AjudaDaAula } from '../../src/components/kids/moldura/ajuda-da-aula'
 import {
   PaginaNaoAbriu,
@@ -141,10 +140,6 @@ const ajuda = (extra: Partial<LessonHelpFormView> = {}): LessonHelpFormView => (
 /** O endereço que a tela finge ter. */
 const CAMINHOS: Record<string, string> = {
   'nao-abriu': '/mural-dos-criadores',
-  'chegando-criar': '/criar',
-  'chegando-mural': '/mural-dos-criadores',
-  'chegando-aula': '/cursos/robo/aulas/1',
-  'chegando-outra': '/recados',
 }
 const TELAS: Record<string, () => ReactNode> = {
   vazia: () => null,
@@ -234,10 +229,6 @@ const TELAS: Record<string, () => ReactNode> = {
       <h1 className="sz-display p-8 text-3xl">Página de exemplo</h1>
     </SemInternet>
   ),
-  'chegando-criar': () => <ExploradorEsqueleto />,
-  'chegando-mural': () => <ExploradorEsqueleto />,
-  'chegando-aula': () => <ExploradorEsqueleto />,
-  'chegando-outra': () => <ExploradorEsqueleto />,
 }
 
 const assinar = (avisar: () => void) => {

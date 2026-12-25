@@ -240,8 +240,6 @@ const ROTEIROS = [
   ],
   ['porta', 'guardada', 'FerramentaGuardada'],
   ['porta', 'faixa', 'FerramentaFaixa', null, LARGURAS],
-  ['porta', 'naoabriu', 'FerramentaNaoAbriu', null, LARGURAS],
-  ['porta', 'pensa', 'PensaNaoAbriu'],
   ['porta', 'semblocos', 'EstudioSemBlocos'],
   ['pensa', 'cheia', 'Pensa', async (p) => p.locator('.xg-cena').first().waitFor(), LARGURAS],
   ['pensa', 'vazia', 'PensaVazio', null, LARGURAS],

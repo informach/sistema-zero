@@ -89,7 +89,7 @@ describe('a ajuda e a volta', () => {
     expect(backToSection('/como-fazer')).toBeNull()
     expect(backToSection('/como-fazer/pinta-camada')).toEqual({
       href: '/como-fazer',
-      label: 'Voltar ao Como fazer',
+      label: 'Voltar para Como fazer',
     })
     expect(backToSection('/como-fazer/colecao/pinta')?.href).toBe('/como-fazer')
     expect(backToSection('/como-fazerx')).toBeNull()

@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, describe, expect, mock, test } from 'bun:test'
 import { fireEvent, render, screen } from '@testing-library/react'
 import { Profiler } from 'react'
+import { naFaixa } from './support/plataforma'
 
 // Mantém o módulo completo: outros testes do mesmo processo usam exports adicionais.
 /**
@@ -192,6 +193,7 @@ describe('nomes acessíveis dos compositores da comunidade', () => {
         >
           <KidsSpaceViewClient slug="clube" viewerId="profile-1" />
         </Profiler>,
+        { wrapper: naFaixa('construtor') },
       )
       const title = await screen.findByRole('textbox', { name: 'Título da conversa' }, ESPERA)
       expect(clicked).toBe(true)
@@ -203,7 +205,7 @@ describe('nomes acessíveis dos compositores da comunidade', () => {
   test(
     'o campo de resposta dos recados tem label persistente',
     async () => {
-      render(<RecadoThreadClient threadId="thread-1" />)
+      render(<RecadoThreadClient threadId="thread-1" />, { wrapper: naFaixa('construtor') })
 
       const reply = await screen.findByRole('textbox', { name: 'Resposta para a equipe' })
       expect(reply.getAttribute('name')).toBe('reply')
@@ -214,7 +216,9 @@ describe('nomes acessíveis dos compositores da comunidade', () => {
   test(
     'o título da nova conversa tem label persistente',
     async () => {
-      render(<KidsSpaceViewClient slug="clube" viewerId="profile-1" />)
+      render(<KidsSpaceViewClient slug="clube" viewerId="profile-1" />, {
+        wrapper: naFaixa('construtor'),
+      })
 
       fireEvent.click(await screen.findByRole('button', { name: 'Começar conversa' }, ESPERA))
       // ⚠️ indBy (assíncrono), como o irmão logo abaixo: o conteúdo do diálogo não
@@ -237,7 +241,9 @@ describe('nomes acessíveis dos compositores da comunidade', () => {
       // O formulário abre no TOPO do cartão e a pílula fica no PÉ da lista de conversas:
       // sem levar o foco (e a tela) até o campo, a criança clicava e, na vista dela, não
       // acontecia nada (full review de 11/09/2026).
-      render(<KidsSpaceViewClient slug="clube" viewerId="profile-1" />)
+      render(<KidsSpaceViewClient slug="clube" viewerId="profile-1" />, {
+        wrapper: naFaixa('construtor'),
+      })
 
       const pilula = await screen.findByRole(
         'button',
@@ -261,7 +267,9 @@ describe('nomes acessíveis dos compositores da comunidade', () => {
   test(
     'o corpo da nova conversa expõe o editor rico como campo nomeado',
     async () => {
-      render(<KidsSpaceViewClient slug="clube" viewerId="profile-1" />)
+      render(<KidsSpaceViewClient slug="clube" viewerId="profile-1" />, {
+        wrapper: naFaixa('construtor'),
+      })
 
       fireEvent.click(await screen.findByRole('button', { name: 'Começar conversa' }, ESPERA))
       expect(

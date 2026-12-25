@@ -61,20 +61,19 @@ export interface NavItem {
    * acender "Comunidade" junto deixaria duas coisas azuis ao mesmo tempo.
    */
   inner?: string[]
-  /** O texto da setinha que volta para esta parte, em 2ª pessoa. */
-  backLabel: string
+  /** O texto do Voltar, quando ele não é o de `voltarPara` (o menu do tablet da escola). */
+  backLabel?: string
 }
 
 /** Stable destinations across desktop and mobile, regardless of earned tools. */
 export const NAV_ITEMS: NavItem[] = [
-  { href: '/', label: 'Início', icon: Home, cor: 'azul', backLabel: 'Voltar ao início' },
+  { href: '/', label: 'Início', icon: Home, cor: 'azul' },
   // Aprender reúne as trilhas, seus cursos e as atividades. O endereço das trilhas é preservado.
   {
     href: '/trilhas',
     label: 'Aprender',
     icon: Route,
     cor: 'verde',
-    backLabel: 'Voltar para Aprender',
   },
   // As Oficinas ao vivo vêm logo depois de Cursos (a regra da frente das Oficinas).
   {
@@ -82,7 +81,6 @@ export const NAV_ITEMS: NavItem[] = [
     label: 'Oficinas',
     icon: CalendarDays,
     cor: 'teal',
-    backLabel: 'Voltar às oficinas',
   },
   {
     href: '/arquipelago',
@@ -90,7 +88,6 @@ export const NAV_ITEMS: NavItem[] = [
     mobileLabel: 'Jogo',
     icon: TreePalm,
     cor: 'teal',
-    backLabel: 'Voltar ao Arquipélago',
   },
   {
     href: '/criar',
@@ -104,7 +101,6 @@ export const NAV_ITEMS: NavItem[] = [
       { href: '/pensa', label: 'Pensa', icon: Lightbulb, tool: 'pensa' },
       { href: '/molda', label: 'Molda', icon: Box, tool: 'molda' },
     ],
-    backLabel: 'Voltar para Criar',
   },
   {
     href: '/comunidade',
@@ -119,7 +115,6 @@ export const NAV_ITEMS: NavItem[] = [
     // O perfil de OUTRA criança (`/crianca/<id>`) chega do Mural, do Clube e do Ranking.
     // Os Recados ficam fora dos filhos de propósito: já têm o sino no rodapé do menu.
     inner: ['/recados', '/crianca'],
-    backLabel: 'Voltar à Comunidade',
   },
   // Fora do menu: chega-se por Meu espaço. Está aqui pela setinha de voltar.
   {
@@ -127,7 +122,6 @@ export const NAV_ITEMS: NavItem[] = [
     label: 'Ranking',
     icon: ChartColumn,
     cor: 'amarelo',
-    backLabel: 'Voltar ao ranking',
   },
   {
     href: '/perfil',
@@ -139,7 +133,6 @@ export const NAV_ITEMS: NavItem[] = [
       { href: '/meu-avatar', label: 'Meu personagem', icon: Sparkles },
       { href: '/quarto', label: 'Meu quarto', icon: Home },
     ],
-    backLabel: 'Voltar ao Meu espaço',
   },
 ]
 
@@ -155,7 +148,6 @@ export const HELP_NAV: NavItem = {
   label: 'Como fazer',
   icon: CircleHelp,
   cor: 'amarelo',
-  backLabel: 'Voltar ao Como fazer',
 }
 
 /**
@@ -241,6 +233,27 @@ export function openGroupFor(pathname: string, escolhido?: string | null): strin
   return escolhido === undefined ? (navSectionOf(pathname)?.href ?? null) : escolhido
 }
 
+/** Os lugares para onde um Voltar leva, com o nome que vem depois de "Voltar para". */
+const NA_VOLTA: Readonly<Record<string, string>> = {
+  '/': 'o Início',
+  '/trilhas': 'Aprender',
+  '/oficinas': 'Oficinas',
+  '/arquipelago': 'o Arquipélago',
+  '/criar': 'Criar',
+  '/comunidade': 'Comunidade',
+  [CREATORS_WALL_HREF]: 'o Mural',
+  '/clube-dos-criadores': 'o Clube',
+  '/ranking': 'Ranking e liga',
+  '/perfil': 'Meu espaço',
+  '/recados': 'Recados',
+  '/como-fazer': 'Como fazer',
+}
+
+/** O Voltar de uma página: o endereço e a frase, igual em toda a plataforma. */
+export function voltarPara(href: string, nome = NA_VOLTA[href]): { href: string; label: string } {
+  return { href, label: nome ? `Voltar para ${nome}` : 'Voltar' }
+}
+
 /**
  * Para onde a setinha de uma página INTERNA volta: a página principal da parte a que
  * ela pertence (a do menu que fica acesa, ou a dona dela pelo `inner`). A régua é o
@@ -256,7 +269,7 @@ export function backToSection(pathname: string): { href: string; label: string }
     const inside =
       isNavActive(pathname, item.href, navMatch(item)) ||
       (item.inner ?? []).some((prefix) => underPrefix(pathname, prefix))
-    if (inside) return { href: item.href, label: item.backLabel }
+    if (inside) return voltarPara(item.href)
   }
   return null
 }

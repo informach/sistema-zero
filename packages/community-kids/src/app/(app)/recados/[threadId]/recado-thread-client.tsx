@@ -12,8 +12,9 @@ import { Mail, Send } from 'lucide-react'
 import Link from 'next/link'
 import { useEffect, useRef, useState } from 'react'
 import { KidsBand } from '@/components/kids/kids-band'
-import { KidsPageHeader } from '@/components/kids/kids-page-header'
 import { KidsRecado } from '@/components/kids/kids-recado'
+import { AltoDaPagina } from '@/components/kids/moldura/alto-da-pagina'
+import { voltarPara } from '@/components/kids/nav'
 import { type ApiError, apiGet, apiSend } from '@/lib/api'
 import type { BandVisual } from '@/lib/band-visual'
 import { cn } from '@/lib/cn'
@@ -142,8 +143,6 @@ export function RecadoThreadClient({
     }
   }
 
-  const voltar = { href: '/recados', label: 'Voltar aos recados' }
-
   if (state === 'notfound') {
     // O molde das telas de recado (`KidsRecado`): o título É o recado, e a volta é UMA só.
     // Antes o cabeçalho trazia a seta e o vazio repetia o MESMO link logo abaixo, com uma
@@ -166,176 +165,136 @@ export function RecadoThreadClient({
     )
   }
 
-  const topo = visual ? (
-    <div className="flex flex-col gap-4">
-      <Link
-        href="/recados"
-        prefetch={false}
-        className="fx-botao fx-botao--branco w-fit min-h-12 px-5 text-lg"
-      >
-        ‹ Recados
-      </Link>
-      <div className="flex flex-wrap items-center gap-4">
-        <span
-          aria-hidden
-          className={cn(
-            'fx-ladrilho shrink-0',
-            visual === 'explorador' && 'fx-ladrilho--ex',
-            visual === 'construtor' && 'fx-ladrilho--co',
-            visual === 'inventor' && 'fx-ladrilho--in',
-          )}
-          style={{ ['--fx-cor' as string]: '#2a3656' }}
-        >
-          <Mail className="size-6" />
-        </span>
-        <div className="min-w-0 flex-1">
-          <p className="font-black text-(--sz-ink-muted) text-sm uppercase tracking-[0.06em]">
-            {thread ? CONTEXT_LABEL[thread.contextType] : 'Recado'}
-          </p>
-          <h1 className={cn('sz-display', visual === 'faisca' ? 'text-4xl' : 'text-3xl')}>
-            {thread?.title ?? 'Conversa com a equipe'}
-          </h1>
-        </div>
-      </div>
-    </div>
-  ) : null
+  const topo = (
+    <AltoDaPagina
+      titulo={thread?.title ?? 'Recado'}
+      frase={thread ? CONTEXT_LABEL[thread.contextType] : null}
+      fala={['Um recado da equipe.']}
+      voltar={voltarPara('/recados')}
+    />
+  )
   return (
-    <>
-      {visual ? null : (
-        <KidsBand tone="creme">
-          <KidsPageHeader
-            back={voltar}
-            eyebrow={thread ? CONTEXT_LABEL[thread.contextType] : 'Recado'}
-            eyebrowIcon={Mail}
-            title={thread?.title ?? 'Conversa com a equipe'}
-          />
-        </KidsBand>
-      )}
-      <KidsBand
-        tone={visual ? 'creme' : 'ceu'}
-        innerClassName={visual ? 'flex flex-col gap-6' : undefined}
-      >
-        {topo}
-        <TeacherLessonLink thread={thread} />
-        <div className={visual ? 'fx-carta p-4 md:p-6' : 'kids-carta rounded-[1.75rem] p-4 md:p-6'}>
-          <div className="max-h-[60vh] overflow-y-auto pr-1">
-            {error ? (
-              <p role="alert" className="mb-3 font-semibold text-destructive text-sm">
-                {error}
-              </p>
-            ) : null}
-            {state === 'loading' ? (
-              <EsqueletoDeLinhas frase="Abrindo a conversa" quantas={2} />
-            ) : thread && thread.messages.length > 0 ? (
-              <ul className="flex flex-col gap-3">
-                {thread.nextCursor ? (
-                  <li className="self-center">
-                    <button
-                      type="button"
-                      onClick={loadOlder}
-                      disabled={loadingOlder}
-                      className="sz-btn-gradient sz-btn-contorno h-10 text-sm disabled:opacity-50"
-                    >
-                      {loadingOlder ? 'Carregando…' : 'Ver mensagens anteriores'}
-                    </button>
-                  </li>
-                ) : null}
-                {thread.messages.map((m) => {
-                  const mine = m.authorRole === 'student'
-                  return (
-                    <li key={m.id} className={`max-w-[85%] ${mine ? 'self-end' : 'self-start'}`}>
-                      <div
-                        className={cn(
-                          'rounded-[1.25rem] px-4 py-3',
-                          pequeno ? 'text-lg' : 'text-[0.9375rem]',
-                          mine ? 'kids-marca rounded-br-md' : 'rounded-bl-md bg-background',
-                        )}
-                      >
-                        <p className="mb-1 font-bold text-xs">
-                          {mine ? 'Você' : m.authorName || 'Equipe'}
-                        </p>
-                        {mine ? (
-                          <p className="whitespace-pre-wrap break-words">{m.body}</p>
-                        ) : (
-                          // Recado do professor formatado (negrito/listas/print/código).
-                          // Corpo e entrelinha por estilo INLINE: a `.lesson-prose` fica fora
-                          // de camada (17px/1.8, a escala da aula) e venceria a utilitária;
-                          // na bolha o recado tem o mesmo corpo da resposta da criança.
-                          <div
-                            className="lesson-prose break-words [&>*:first-child]:mt-0 [&>*:last-child]:mb-0 [&_img]:max-h-72 [&_img]:rounded-lg"
-                            style={{
-                              fontSize: pequeno ? '1.125rem' : '0.9375rem',
-                              lineHeight: 1.6,
-                            }}
-                          >
-                            {renderMarkdown(m.body)}
-                          </div>
-                        )}
-                        {pequeno && !mine ? (
-                          <ZappyOuvirButton
-                            textos={[m.body.replace(/[*_#>`[\]()!]/g, ' ')]}
-                            rotulo="Ouvir o recado"
-                            // O recado é texto de uma pessoa: nunca vai ao ElevenLabs.
-                            textoLivre
-                            className="mt-2"
-                          />
-                        ) : null}
-                      </div>
-                    </li>
-                  )
-                })}
-              </ul>
-            ) : (
-              <p className="py-8 text-center text-muted-foreground text-sm">Sem mensagens.</p>
-            )}
-            <div ref={endRef} />
-          </div>
-
-          {/* A caixa de resposta é a pílula creme com o botão redondo azul: o campo do
-              Clube na tela-modelo. O anel de foco fica na PÍLULA inteira. */}
-          <div className="mt-4 flex items-end gap-2 rounded-[1.5rem] bg-(--band-creme) p-2 pl-4 focus-within:ring-2 focus-within:ring-ring">
-            <label htmlFor="teacher-reply" className="sr-only">
-              Resposta para a equipe
-            </label>
-            <textarea
-              id="teacher-reply"
-              name="reply"
-              value={reply}
-              onChange={(e) => {
-                setReply(e.target.value)
-                if (!e.target.value.trim()) setReplySpoken(false)
-              }}
-              placeholder={podeGravar ? 'Escreva ou fale uma resposta…' : 'Escreva uma resposta…'}
-              maxLength={1000}
-              rows={2}
-              className="flex-1 resize-none bg-transparent py-2 text-[0.9375rem] outline-none placeholder:text-muted-foreground"
-            />
-            <button
-              type="button"
-              onClick={send}
-              disabled={!reply.trim() || sending || voiceBusy}
-              aria-label="Enviar resposta"
-              className="kids-marca inline-flex size-11 shrink-0 items-center justify-center rounded-full transition-transform hover:scale-105 disabled:opacity-40"
-            >
-              <Send className="size-5" />
-            </button>
-          </div>
-          {voiceEnabled ? (
-            <VoiceInputButton
-              teamMessage
-              className="mt-2"
-              viewerId={viewerId}
-              value={reply}
-              maxLength={1000}
-              onChange={setReply}
-              onSpoken={() => setReplySpoken(true)}
-              onBusyChange={setVoiceBusy}
-              textareaId="teacher-reply"
-              disabled={sending}
-            />
+    <KidsBand tone={visual ? 'creme' : 'ceu'} innerClassName="flex flex-col gap-6">
+      {topo}
+      <TeacherLessonLink thread={thread} />
+      <div className={visual ? 'fx-carta p-4 md:p-6' : 'kids-carta rounded-[1.75rem] p-4 md:p-6'}>
+        <div className="max-h-[60vh] overflow-y-auto pr-1">
+          {error ? (
+            <p role="alert" className="mb-3 font-semibold text-destructive text-sm">
+              {error}
+            </p>
           ) : null}
+          {state === 'loading' ? (
+            <EsqueletoDeLinhas frase="Abrindo a conversa" quantas={2} />
+          ) : thread && thread.messages.length > 0 ? (
+            <ul className="flex flex-col gap-3">
+              {thread.nextCursor ? (
+                <li className="self-center">
+                  <button
+                    type="button"
+                    onClick={loadOlder}
+                    disabled={loadingOlder}
+                    className="sz-btn-gradient sz-btn-contorno h-10 text-sm disabled:opacity-50"
+                  >
+                    {loadingOlder ? 'Carregando…' : 'Ver mensagens anteriores'}
+                  </button>
+                </li>
+              ) : null}
+              {thread.messages.map((m) => {
+                const mine = m.authorRole === 'student'
+                return (
+                  <li key={m.id} className={`max-w-[85%] ${mine ? 'self-end' : 'self-start'}`}>
+                    <div
+                      className={cn(
+                        'rounded-[1.25rem] px-4 py-3',
+                        pequeno ? 'text-lg' : 'text-[0.9375rem]',
+                        mine ? 'kids-marca rounded-br-md' : 'rounded-bl-md bg-background',
+                      )}
+                    >
+                      <p className="mb-1 font-bold text-xs">
+                        {mine ? 'Você' : m.authorName || 'Equipe'}
+                      </p>
+                      {mine ? (
+                        <p className="whitespace-pre-wrap break-words">{m.body}</p>
+                      ) : (
+                        // Recado do professor formatado (negrito/listas/print/código).
+                        // Corpo e entrelinha por estilo INLINE: a `.lesson-prose` fica fora
+                        // de camada (17px/1.8, a escala da aula) e venceria a utilitária;
+                        // na bolha o recado tem o mesmo corpo da resposta da criança.
+                        <div
+                          className="lesson-prose break-words [&>*:first-child]:mt-0 [&>*:last-child]:mb-0 [&_img]:max-h-72 [&_img]:rounded-lg"
+                          style={{
+                            fontSize: pequeno ? '1.125rem' : '0.9375rem',
+                            lineHeight: 1.6,
+                          }}
+                        >
+                          {renderMarkdown(m.body)}
+                        </div>
+                      )}
+                      {pequeno && !mine ? (
+                        <ZappyOuvirButton
+                          textos={[m.body.replace(/[*_#>`[\]()!]/g, ' ')]}
+                          rotulo="Ouvir o recado"
+                          // O recado é texto de uma pessoa: nunca vai ao ElevenLabs.
+                          textoLivre
+                          className="mt-2"
+                        />
+                      ) : null}
+                    </div>
+                  </li>
+                )
+              })}
+            </ul>
+          ) : (
+            <p className="py-8 text-center text-muted-foreground text-sm">Sem mensagens.</p>
+          )}
+          <div ref={endRef} />
         </div>
-      </KidsBand>
-    </>
+
+        {/* A caixa de resposta é a pílula creme com o botão redondo azul: o campo do
+              Clube na tela-modelo. O anel de foco fica na PÍLULA inteira. */}
+        <div className="mt-4 flex items-end gap-2 rounded-[1.5rem] bg-(--band-creme) p-2 pl-4 focus-within:ring-2 focus-within:ring-ring">
+          <label htmlFor="teacher-reply" className="sr-only">
+            Resposta para a equipe
+          </label>
+          <textarea
+            id="teacher-reply"
+            name="reply"
+            value={reply}
+            onChange={(e) => {
+              setReply(e.target.value)
+              if (!e.target.value.trim()) setReplySpoken(false)
+            }}
+            placeholder={podeGravar ? 'Escreva ou fale uma resposta…' : 'Escreva uma resposta…'}
+            maxLength={1000}
+            rows={2}
+            className="flex-1 resize-none bg-transparent py-2 text-[0.9375rem] outline-none placeholder:text-muted-foreground"
+          />
+          <button
+            type="button"
+            onClick={send}
+            disabled={!reply.trim() || sending || voiceBusy}
+            aria-label="Enviar resposta"
+            className="kids-marca inline-flex size-11 shrink-0 items-center justify-center rounded-full transition-transform hover:scale-105 disabled:opacity-40"
+          >
+            <Send className="size-5" />
+          </button>
+        </div>
+        {voiceEnabled ? (
+          <VoiceInputButton
+            teamMessage
+            className="mt-2"
+            viewerId={viewerId}
+            value={reply}
+            maxLength={1000}
+            onChange={setReply}
+            onSpoken={() => setReplySpoken(true)}
+            onBusyChange={setVoiceBusy}
+            textareaId="teacher-reply"
+            disabled={sending}
+          />
+        ) : null}
+      </div>
+    </KidsBand>
   )
 }

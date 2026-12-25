@@ -13,6 +13,7 @@ import { listAllProjects } from '../../studio/src/state/persistence'
 import { getProjectStorageScope } from '../../studio/src/state/projectStorageRuntime'
 import { loadSanitizedProjectById } from '../../studio/src/state/projectStore'
 import type { HubThreadView } from '../src/lib/types'
+import { naFaixa } from './support/plataforma'
 
 const navigation = { ...(await import('next/navigation')) }
 const push = mock(() => {})
@@ -208,6 +209,7 @@ for (const kind of ['classic', 'pro'] as const)
       <StrictMode>
         <KidsSpaceViewClient {...f.props} />
       </StrictMode>,
+      { wrapper: naFaixa('construtor') },
     )
     fireEvent.click(await screen.findByRole('button', { name: 'Fazer a minha versão' }))
     await waitFor(() => expect(push).toHaveBeenCalledWith('/estudio'))
@@ -236,7 +238,7 @@ test('an access denial after loading the Mural creates no project and does not n
   const f = await setup()
   f.authorize(async () => Response.json({ error: { code: 'ACCESS_DENIED' } }, { status: 403 }))
   const error = spyOn(toast, 'error')
-  render(<KidsSpaceViewClient {...f.props} />)
+  render(<KidsSpaceViewClient {...f.props} />, { wrapper: naFaixa('construtor') })
   fireEvent.click(await screen.findByRole('button', { name: 'Fazer a minha versão' }))
   await waitFor(() => expect(error).toHaveBeenCalledTimes(1))
   expect(await listAllProjects(getProjectStorageScope(f.viewerId))).toEqual([])
@@ -248,7 +250,7 @@ test('legacy JavaScript remix keeps its source and does not request a Python per
   const source = createEmptyProject('legacy-game', 'Jogo antigo')
   source.files['script.js'] = 'console.log("meu jogo")'
   f.play(async () => Response.json(source))
-  render(<KidsSpaceViewClient {...f.props} />)
+  render(<KidsSpaceViewClient {...f.props} />, { wrapper: naFaixa('construtor') })
   fireEvent.click(await screen.findByRole('button', { name: 'Fazer a minha versão' }))
   await waitFor(() => expect(push).toHaveBeenCalledWith('/estudio'))
   const copies = await listAllProjects(getProjectStorageScope(f.viewerId))
@@ -264,7 +266,7 @@ test('JavaScript remix rechecks a revoked language achievement before importing'
   f.play(async () => Response.json(createEmptyProject('javascript-game', 'Jogo')))
   f.discovery(async () => Response.json({ ...f.options, canCreateJavaScript: false }))
   const error = spyOn(toast, 'error')
-  render(<KidsSpaceViewClient {...f.props} />)
+  render(<KidsSpaceViewClient {...f.props} />, { wrapper: naFaixa('construtor') })
   fireEvent.click(await screen.findByRole('button', { name: 'Fazer a minha versão' }))
   await waitFor(() => expect(error).toHaveBeenCalledTimes(1))
   expect(f.requests).toContain('/api/studio/free-options')
@@ -283,7 +285,7 @@ test('profile A→B→A during download cancels the old copy even if the transpo
       }),
   )
   const error = spyOn(toast, 'error')
-  const view = render(<KidsSpaceViewClient {...f.props} />)
+  const view = render(<KidsSpaceViewClient {...f.props} />, { wrapper: naFaixa('construtor') })
   fireEvent.click(await screen.findByRole('button', { name: 'Fazer a minha versão' }))
   await waitFor(() => expect(finish).toBeDefined())
   const second = crypto.randomUUID()
@@ -310,7 +312,7 @@ test('a session change while authorization is pending prevents import and late n
       }),
   )
   const error = spyOn(toast, 'error')
-  render(<KidsSpaceViewClient {...f.props} />)
+  render(<KidsSpaceViewClient {...f.props} />, { wrapper: naFaixa('construtor') })
   fireEvent.click(await screen.findByRole('button', { name: 'Fazer a minha versão' }))
   await waitFor(() => expect(finish).toBeDefined())
   await act(async () => {
@@ -335,7 +337,7 @@ for (const loss of ['all', 'pro', 'runtime'] as const)
     )
     const error = spyOn(toast, 'error')
     const success = spyOn(toast, 'success')
-    const view = render(<KidsSpaceViewClient {...f.props} />)
+    const view = render(<KidsSpaceViewClient {...f.props} />, { wrapper: naFaixa('construtor') })
     fireEvent.click(await screen.findByRole('button', { name: 'Fazer a minha versão' }))
     await waitFor(() => expect(finish).toBeDefined())
     const remixTier =
@@ -364,7 +366,7 @@ test('equivalent refreshed remix rights preserve a pending operation', async () 
         finish = resolve
       }),
   )
-  const view = render(<KidsSpaceViewClient {...f.props} />)
+  const view = render(<KidsSpaceViewClient {...f.props} />, { wrapper: naFaixa('construtor') })
   fireEvent.click(await screen.findByRole('button', { name: 'Fazer a minha versão' }))
   await waitFor(() => expect(finish).toBeDefined())
   view.rerender(<KidsSpaceViewClient {...f.props} remixTier={structuredClone(f.props.remixTier)} />)
@@ -386,7 +388,7 @@ for (const locked of [false, true])
         }),
     )
     const success = spyOn(toast, 'success')
-    const view = render(<KidsSpaceViewClient {...f.props} />)
+    const view = render(<KidsSpaceViewClient {...f.props} />, { wrapper: naFaixa('construtor') })
     fireEvent.click(await screen.findByRole('button', { name: 'Fazer a minha versão' }))
     await waitFor(() => expect(finish).toBeDefined())
     f.denyHub(locked)

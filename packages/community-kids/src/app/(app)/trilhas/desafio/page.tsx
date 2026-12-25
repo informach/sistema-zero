@@ -2,14 +2,13 @@ import { Check, Sparkles, Zap } from 'lucide-react'
 import Link from 'next/link'
 import { redirect } from 'next/navigation'
 import { ArquitetoDesafio } from '@/components/kids/arquiteto/arquiteto-desafio'
-import { KidsBackButton } from '@/components/kids/back-button'
 import { Thumb } from '@/components/kids/band-tracks/track-parts'
 import { DesafiosDoExplorador } from '@/components/kids/explorador/explorador-desafios'
-import { ConstrutorTopo } from '@/components/kids/explorador/explorador-parts'
-import { corDa, FaiscaCabecalho } from '@/components/kids/faisca/faisca-parts'
+import { corDa } from '@/components/kids/faisca/faisca-parts'
 import { FaixaCartao, FaixaSecao } from '@/components/kids/faixa/aprender-faixa'
 import { KidsBand } from '@/components/kids/kids-band'
-import { backToSection } from '@/components/kids/nav'
+import { AltoDaPagina } from '@/components/kids/moldura/alto-da-pagina'
+import { voltarPara } from '@/components/kids/nav'
 import { PedagogicalDifficultyBadges } from '@/components/kids/pedagogical-difficulty-badges'
 import {
   areaName,
@@ -19,7 +18,7 @@ import {
   itemStatus,
   nomeCurtoDaTrilha,
 } from '@/lib/band-tracks'
-import { bandTheme, bandVisual, jeitoDeProjeto } from '@/lib/band-visual'
+import { bandTheme, bandVisual } from '@/lib/band-visual'
 import { FROM_CHALLENGES } from '@/lib/course-return'
 import { ageBandsReadonly, bandTracksReadonly, getMyCourseReadonly } from '@/server/members'
 import { getKidsPlatformContext } from '@/server/platform-context'
@@ -46,13 +45,20 @@ export default async function DesafioPage({
     getKidsPlatformContext(),
   ])
   if (!view) throw new Error('Não foi possível abrir os desafios agora. Tente de novo.')
-  const back = backToSection('/trilhas/desafio')
-  const voltar = back && <KidsBackButton {...back} showLabel />
   const groups = challengeGroups(view)
   const current = groups.find((group) => group.trackId === trilha) ?? groups[0]
   if (!current) redirect('/trilhas')
   const others = groups.filter((group) => group.trackId !== current.trackId)
   const area = areaName(current.areaSlug, catalog) ?? current.trackName
+  const frase = `Desafio de ${area}. Escolhidos da faixa seguinte, valem XP em dobro.`
+  const alto = (
+    <AltoDaPagina
+      titulo="Quer ir além?"
+      frase={frase}
+      fala={['Quer ir além?', frase]}
+      voltar={voltarPara('/trilhas')}
+    />
+  )
   if (bandTheme(platform.presentationBand) === 'arquiteto') {
     const destaque = current.items.find((item) => !item.done) ?? current.items[0]
     if (destaque) {
@@ -102,15 +108,7 @@ export default async function DesafioPage({
     ]
     return (
       <KidsBand tone="creme" innerClassName="flex flex-col gap-8">
-        {voltar}
-        {jeitoDeProjeto(visual) ? (
-          <ConstrutorTopo titulo="Para quem quer ir além" frase={`Desafio · ${area}`} />
-        ) : (
-          <FaiscaCabecalho
-            titulo="Para ir além"
-            fala={['Para ir além', `Desafio de ${area}.`, ...comoFunciona]}
-          />
-        )}
+        {alto}
         <section
           aria-label={`Desafio · ${area}`}
           className="fx-bloco flex-row! flex-wrap items-center gap-5 p-6 text-(--sz-ink)!"
@@ -201,17 +199,7 @@ export default async function DesafioPage({
   }
   return (
     <KidsBand tone="creme" innerClassName="flex flex-col gap-6">
-      <header className="flex min-w-0 flex-col gap-2">
-        {voltar}
-        <span className="w-fit rounded-full bg-(--sz-kids-amarelo) px-3 py-0.5 font-extrabold text-sm">
-          Desafio · {area}
-        </span>
-        <h1 className="sz-display text-[2.5rem] leading-none">Para quem quer ir além</h1>
-        <p className="m-0 text-[1.1875rem] text-muted-foreground">
-          Estes desafios foram selecionados de outra faixa. Você pode experimentar com os apoios de
-          que precisar, parar e voltar outro dia.
-        </p>
-      </header>
+      {alto}
       <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_20rem]">
         <div className="flex min-w-0 flex-col gap-6">
           <ul className="m-0 flex list-none flex-col rounded-3xl border-2 border-[#c98c00] border-dashed bg-[#fffaf0] px-6 py-4">

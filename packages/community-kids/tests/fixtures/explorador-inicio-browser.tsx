@@ -26,11 +26,11 @@ import {
   type ExploradorInicioProps,
 } from '../../src/components/kids/explorador/explorador-inicio'
 import { ParaFazerDoExplorador } from '../../src/components/kids/explorador/explorador-pedidos'
-import { ExploradorTopo } from '../../src/components/kids/explorador/pagina'
 import { FaiscaTrilha } from '../../src/components/kids/faisca/faisca-trilha'
 import { AprenderLista } from '../../src/components/kids/faixa/aprender-faixa'
 import { KidsBand } from '../../src/components/kids/kids-band'
 import { AulaTrancadaDoExplorador } from '../../src/components/kids/kids-locked-lesson'
+import { AltoDaPagina } from '../../src/components/kids/moldura/alto-da-pagina'
 import { ParaFazerDestaque } from '../../src/components/kids/para-fazer/para-fazer'
 import { PlatformRenovationNotice } from '../../src/components/kids/platform-renovation-notice'
 import { PlatformSupports } from '../../src/components/kids/platform-supports'
@@ -416,7 +416,7 @@ const TELAS: Record<string, () => ReactNode> = {
   'ao-vivo': () => <ExploradorInicio {...inicio} live={aoVivo} creations={[]} criacoesFalharam />,
   aprender: () => (
     <>
-      <ExploradorTopo titulo="Aprender" fala={['Aprender']} />
+      <AltoDaPagina titulo="Aprender" fala={['Aprender']} />
       <AprenderLista
         look={LOOK}
         band="explorador"
@@ -443,10 +443,10 @@ const TELAS: Record<string, () => ReactNode> = {
   ),
   pedidos: () => (
     <>
-      <ExploradorTopo
+      <AltoDaPagina
         titulo="Pedidos para você"
         fala={['Pedidos para você.']}
-        voltar={{ href: '/trilhas', rotulo: 'Voltar para Aprender' }}
+        voltar={{ href: '/trilhas', label: 'Voltar para Aprender' }}
       />
       <ParaFazerDoExplorador view={pedidos} courseSlugs={semCursos} />
     </>

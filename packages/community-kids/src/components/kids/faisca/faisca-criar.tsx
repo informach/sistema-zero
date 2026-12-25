@@ -2,12 +2,13 @@ import type { CreativeToolId } from '@sistemazero/core/journey'
 import { Lock, Play, Sparkles } from 'lucide-react'
 import Link from 'next/link'
 import type { CSSProperties, ReactNode } from 'react'
+import { AltoDaPagina } from '@/components/kids/moldura/alto-da-pagina'
 import type { HomeCreation } from '@/lib/home-model'
 import { CriacaoLadrilho, FAISCA_FERRAMENTA } from '../home/faisca-home'
 import { BlocoDoAdulto } from '../moldura/bloco-do-adulto'
 import { ToolArt } from '../tool-art'
 import { FaiscaPedacoNaoVeio } from './faisca-estados'
-import { FAISCA_COR, FaiscaBloco, FaiscaBotao, FaiscaCabecalho, ZappyFala } from './faisca-parts'
+import { FAISCA_COR, FaiscaBloco, FaiscaBotao, ZappyFala } from './faisca-parts'
 import { MaisCriacoes } from './mais-criacoes'
 
 /**
@@ -255,13 +256,11 @@ export function FaiscaCriar({
   escolhas,
   criacoes,
   completo,
-  apoios,
 }: {
   fala: string
   escolhas: readonly FaiscaEscolha[]
   criacoes: readonly HomeCreation[] | null
   completo: boolean
-  apoios: ReactNode
 }) {
   const recente = criacoes?.[0] ?? null
   const recado =
@@ -274,7 +273,7 @@ export function FaiscaCriar({
           : ALGUMAS_NAO_VIERAM
   return (
     <div className="flex flex-col gap-7 md:gap-8">
-      <FaiscaCabecalho titulo="Criar" fala={falaDoCriar(fala, escolhas, recado)} extra={apoios} />
+      <AltoDaPagina titulo="Criar" fala={falaDoCriar(fala, escolhas, recado)} />
       <ZappyFala texto={fala} tamanho="size-20 md:size-28" className="max-w-3xl" />
       {recente ? <FaiscaContinuar criacao={recente} /> : null}
       <FaiscaEscolhas escolhas={escolhas} />

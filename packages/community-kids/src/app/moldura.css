@@ -90,6 +90,32 @@
   .kz-numero[data-de="moedas"] > svg {
     color: var(--kz-amarelo);
   }
+  /* No alto da página o fundo é claro: a cor vai no número inteiro. */
+  .kz-numeros--pagina {
+    align-items: center;
+    justify-content: flex-start;
+    gap: 14px;
+    min-height: 44px;
+    padding: 0;
+    border-radius: var(--fx-raio);
+  }
+  .kz-numeros--pagina .kz-numero {
+    gap: 0.3em;
+    color: #a34700;
+    font-weight: 900;
+    font-size: var(--fx-texto);
+  }
+  .kz-numeros--pagina .kz-numero[data-de="moedas"] {
+    color: #8a6000;
+  }
+  .kz-numeros--pagina .kz-numero[data-de="xp"] {
+    color: var(--sz-action);
+  }
+  .kz-numeros--pagina .kz-numero > svg {
+    width: 1.35em;
+    height: 1.35em;
+    color: inherit;
+  }
 
   /* ── No celular e no tablet em pé ── */
   .kz-topo {

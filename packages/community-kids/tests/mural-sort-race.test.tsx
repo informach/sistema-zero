@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, mock, spyOn, test } from 'bun:test'
 import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import type { HubThreadView } from '../src/lib/types'
+import { naFaixa } from './support/plataforma'
 
 /**
  * Os filtros do Mural e o "Carregar mais" (full review de 11/09/2026). O cursor do hub
@@ -119,7 +120,9 @@ describe('os filtros do Mural e o "Carregar mais"', () => {
       '/api/hub/channels/ch-parede/threads?cursor=cur-atividade': () => paginaDoisAntiga.promessa,
       '/api/hub/channels/ch-parede/threads?sort=plays': () => jogadas.promessa,
     })
-    render(<KidsSpaceViewClient slug="mural" viewerId="perfil-1" mode="wall" />)
+    render(<KidsSpaceViewClient slug="mural" viewerId="perfil-1" mode="wall" />, {
+      wrapper: naFaixa('construtor'),
+    })
     await screen.findByText('Nave da Bia')
 
     fireEvent.click(screen.getByRole('button', { name: 'Carregar mais projetos' }))
@@ -165,7 +168,9 @@ describe('os filtros do Mural e o "Carregar mais"', () => {
           hasMore: false,
         }),
     })
-    render(<KidsSpaceViewClient slug="mural" viewerId="perfil-1" mode="wall" />)
+    render(<KidsSpaceViewClient slug="mural" viewerId="perfil-1" mode="wall" />, {
+      wrapper: naFaixa('construtor'),
+    })
     await screen.findByText('Nave da Bia')
     fireEvent.click(screen.getByRole('button', { name: 'Carregar mais projetos' }))
     await screen.findByText('Labirinto da Duda')
@@ -184,7 +189,9 @@ describe('os filtros do Mural e o "Carregar mais"', () => {
             { status: 400 },
           ),
       })
-      render(<KidsSpaceViewClient slug="mural" viewerId="perfil-1" mode="wall" />)
+      render(<KidsSpaceViewClient slug="mural" viewerId="perfil-1" mode="wall" />, {
+        wrapper: naFaixa('construtor'),
+      })
       await screen.findByText('Nave da Bia')
       fireEvent.click(screen.getByRole('button', { name: 'Carregar mais projetos' }))
       await waitFor(() => {

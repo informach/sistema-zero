@@ -8,9 +8,8 @@ import { cn } from '../../lib/cn'
 import { useMenosMovimento } from '../../lib/use-menos-movimento'
 
 /**
- * As peças sóbrias das esperas (proposta do Explorador, 24/12/2026): o cartão baixo com a linha das
- * partes que acende (do Arquiteto em diante no Kids, o Família e a Escola) e os três pontinhos. As
- * cenas com o Zappy das faixas menores moram no Kids (`components/kids/faixa/cenas-de-espera.tsx`).
+ * As esperas do Família e da Escola: o cartão baixo com a linha das partes que acende e os três
+ * pontinhos. As do Kids são a peça `Espera` (`components/kids/moldura/esperas.tsx`, lá).
  *
  * ⚠️ A animação é SMIL dentro do SVG: um relógio só para tudo o que se mexe na mesma cena e nenhuma
  * regra de CSS para cada app importar. Com "menos movimento", o SVG sai sem animação nenhuma.
@@ -205,7 +204,7 @@ export function EsperaSimples({ frase, className }: { frase: string; className?:
 }
 
 /** A tela da retomada: "Sair da aula" e o nome da aula em cima, e a peça no meio. */
-export function PaginaDaRetomada({
+function PaginaDaRetomada({
   aula,
   voltar,
   children,
@@ -238,8 +237,11 @@ export function PaginaDaRetomada({
 export type RetomarAulaProps = Readonly<{
   estado: 'lendo' | 'falhou'
   aula: string
-  /** Quantas partes a aula tem. O desenho não diz em qual a pessoa parou. */
-  partes: number
+  /**
+   * O que cada parte da aula tem de principal (o tipo do bloco), na ordem. O desenho não diz em qual
+   * a pessoa parou. Sem ele, ainda não se sabe.
+   */
+  conteudos?: readonly string[]
   voltar?: string
   /** A capa da aula ou do curso, quando a tela de quem usa a tem. */
   capa?: string | null
@@ -251,11 +253,11 @@ const RETOMAR = {
   detalhe: 'Seu progresso está guardado na sua conta.',
 } as const
 
-/** A retomada sóbria: o Família, a Escola e, no Kids, do Arquiteto em diante. */
+/** A retomada do Família e da Escola. */
 export function RetomarAulaSobria({
   estado,
   aula,
-  partes,
+  conteudos = [],
   voltar,
   capa,
   tentarDeNovo,
@@ -312,7 +314,7 @@ export function RetomarAulaSobria({
             figura
           )
         }
-        partes={Math.min(8, Math.max(4, partes))}
+        partes={Math.min(8, Math.max(4, conteudos.length))}
         semLinha={falhou}
         falhou={falhou}
         acoes={acoes}

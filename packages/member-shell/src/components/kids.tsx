@@ -11,6 +11,7 @@
  */
 export {
   Abas,
+  Andamento,
   AvisoCurto,
   Barra,
   Botao,
@@ -53,6 +54,7 @@ export {
   Balao,
   Cabecalho,
   Espera,
+  EsperaCurta,
   Festa,
   Janela,
   Recado,

@@ -91,8 +91,8 @@ export function BarraDoCelular({
           const nome = item.mobileLabel ?? item.label
           return visibleChildren(item, tools, walls).length ? (
             <ItemDoMenu
-              {...parte}
               key={item.href}
+              {...parte}
               como="button"
               aria-haspopup="dialog"
               aria-expanded={gaveta === item.href}
@@ -101,7 +101,14 @@ export function BarraDoCelular({
               {nome}
             </ItemDoMenu>
           ) : (
-            <ItemDoMenu {...parte} key={item.href} como={ArquipelagoNavLink} href={item.href}>
+            <ItemDoMenu
+              key={item.href}
+              {...parte}
+              como={ArquipelagoNavLink}
+              href={item.href}
+              // Na barra cabe "Jogo"; quem ouve a tela sabe o nome do lugar.
+              aria-label={item.mobileLabel ? item.label : undefined}
+            >
               {nome}
             </ItemDoMenu>
           )

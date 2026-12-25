@@ -3,20 +3,17 @@ import { ZappyOuvirButton } from '@sistemazero/member-shell/components/zappy-ouv
 import { ChevronRight, CircleHelp, Mail, MessageCircle } from 'lucide-react'
 import Link from 'next/link'
 import { Ajuda } from '@/components/kids/explorador/espaco/ajuda'
-import { ParteNaoVeio } from '@/components/kids/explorador/espaco/parte-nao-veio'
-import { ConstrutorTopo } from '@/components/kids/explorador/explorador-parts'
-import { corDa, FaiscaCabecalho } from '@/components/kids/faisca/faisca-parts'
+import { corDa } from '@/components/kids/faisca/faisca-parts'
 import { HelpCollectionCard } from '@/components/kids/help/help-collection-card'
 import { HelpSearch } from '@/components/kids/help/help-search'
-import { HelpUnavailable } from '@/components/kids/help/help-unavailable'
 import { KidsBand } from '@/components/kids/kids-band'
 import { KidsClosingCard } from '@/components/kids/kids-closing-card'
 import { KidsEmptyState } from '@/components/kids/kids-empty-state'
-import { KidsPageHeader } from '@/components/kids/kids-page-header'
 import { KidsSectionHeader } from '@/components/kids/kids-section-header'
 import { KidsMascot } from '@/components/kids/mascot'
-import { ApoiosDaPagina } from '@/components/kids/moldura/apoios-da-pagina'
+import { AltoDaPagina } from '@/components/kids/moldura/alto-da-pagina'
 import { ChamarAdulto } from '@/components/kids/moldura/chamar-adulto'
+import { AjudaNaoVeio } from '@/components/kids/moldura/nao-abriu'
 import { bandVisual, jeitoDeProjeto } from '@/lib/band-visual'
 import { listHelpCollectionsReadonly, listHelpTutorialsReadonly } from '@/server/members'
 import { getKidsPlatformContext } from '@/server/platform-context'
@@ -45,34 +42,16 @@ export default async function ComoFazerPage() {
   const tutorials = tutoriaisRes.status === 200 ? (tutoriaisRes.body?.tutorials ?? []) : []
   const comTutorial = collections.filter((c) => c.publishedCount > 0)
 
-  if (indisponivel && band === 'explorador')
-    return (
-      <KidsBand tone="creme" innerClassName="flex flex-col gap-7">
-        <ParteNaoVeio titulo={title} frase="A ajuda não veio agora.">
-          <Link
-            href="/recados"
-            prefetch={false}
-            className="fx-botao fx-botao--ex fx-botao--branco text-(--sz-ink)"
-          >
-            Falar com a equipe
-          </Link>
-        </ParteNaoVeio>
-      </KidsBand>
-    )
-  if (indisponivel) {
-    return (
-      <KidsBand tone="creme">
-        <HelpUnavailable visual={bandVisual(band)} />
-      </KidsBand>
-    )
-  }
+  if (indisponivel) return <AjudaNaoVeio />
+
+  const alto = <AltoDaPagina titulo={title} frase={copy.help} fala={[title, copy.help]} />
 
   if (band === 'faisca')
     return (
       <>
         {/* A ajuda da Faísca (proposta visual de 11/12/2026, prancha P9): chamar um adulto primeiro. */}
         <KidsBand tone="creme" innerClassName="flex flex-col gap-8">
-          <FaiscaCabecalho titulo={title} fala={[title, copy.help]} extra={<ApoiosDaPagina />} />
+          {alto}
           <section
             aria-label="Precisa de alguém?"
             className="fx-hero flex flex-wrap items-center gap-6 px-7 py-7 text-(--sz-ink) md:px-9"
@@ -136,7 +115,7 @@ export default async function ComoFazerPage() {
       // O Como fazer do Construtor (proposta visual de 11/12/2026, prancha P13): a busca aberta no
       // alto, os assuntos em cartões e o "Não achou?" que leva aos Recados.
       <KidsBand tone="creme" innerClassName="flex flex-col gap-7">
-        <ConstrutorTopo titulo={title} frase={copy.help} />
+        {alto}
         <section aria-label="Procurar uma explicação" className="fx-carta-plana p-5">
           <HelpSearch tutorials={tutorials} collections={collections} />
         </section>
@@ -179,13 +158,7 @@ export default async function ComoFazerPage() {
   return (
     <>
       <KidsBand tone="creme">
-        <KidsPageHeader
-          eyebrow="Biblioteca de ajuda"
-          eyebrowIcon={CircleHelp}
-          title={title}
-          subtitle={copy.help}
-          actions={<ZappyOuvirButton textos={[title, copy.help]} />}
-        />
+        {alto}
         {band === 'realizador' ? (
           <>
             <DicaDeUso

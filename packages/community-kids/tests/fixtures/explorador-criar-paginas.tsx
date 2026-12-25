@@ -3,8 +3,6 @@ import { CriarDoExplorador, type EscolhaDoCriar } from '../../src/components/kid
 import { KidsBand } from '../../src/components/kids/kids-band'
 import { KidsBandLockedTool } from '../../src/components/kids/kids-band-locked-tool'
 import { KidsLockedMolda } from '../../src/components/kids/kids-locked-molda'
-import { KidsPensaUnavailable } from '../../src/components/kids/kids-pensa-unavailable'
-import { KidsStudioUnavailable } from '../../src/components/kids/kids-studio-unavailable'
 import { KidsStudioWithoutTools } from '../../src/components/kids/kids-studio-without-tools'
 import type { HomeCreation } from '../../src/lib/home-model'
 
@@ -57,8 +55,6 @@ const PORTAS: Record<string, ReactNode> = {
   fechada: <KidsLockedMolda opensAt="explorador" />,
   guardada: <KidsLockedMolda opensAt="explorador" earned />,
   faixa: <KidsBandLockedTool tool="estudio" opensAt="construtor" moldaAberto />,
-  naoabriu: <KidsStudioUnavailable />,
-  pensa: <KidsPensaUnavailable />,
   semblocos: <KidsStudioWithoutTools />,
 }
 

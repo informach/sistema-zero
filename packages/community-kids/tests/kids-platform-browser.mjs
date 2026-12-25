@@ -536,7 +536,7 @@ await runKidsComponentBrowser(
     }
     await page.setViewportSize({ width: 320, height: 1000 })
     await page.goto(`${origin}/?band=faisca&state=start&prova=recados`)
-    await page.getByRole('link', { name: '3 recados novos da equipe', exact: true }).waitFor()
+    await page.getByRole('link', { name: 'Recados, 3 novos', exact: true }).waitFor()
     assert.equal(await page.locator('a[href="/recados"]').filter({ hasText: '3 novos' }).count(), 1)
     assert.equal(sharedUnreadReads, 1)
     const refreshedUnread = page.waitForResponse(
@@ -545,7 +545,7 @@ await runKidsComponentBrowser(
     )
     await page.evaluate(() => window.dispatchEvent(new Event('sz:teacher-unread')))
     await refreshedUnread
-    await page.getByRole('link', { name: '4 recados novos da equipe', exact: true }).waitFor()
+    await page.getByRole('link', { name: 'Recados, 4 novos', exact: true }).waitFor()
     assert.equal(await page.locator('a[href="/recados"]').filter({ hasText: '4 novos' }).count(), 1)
     assert.equal(sharedUnreadReads, 2)
     await page.getByRole('button', { name: 'Apoios', exact: true }).click()

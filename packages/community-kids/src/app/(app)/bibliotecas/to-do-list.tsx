@@ -10,17 +10,16 @@ import {
   cataloguePageQuery,
   useCataloguePage,
 } from '@sistemazero/member-shell/components/activity-library/catalogue-page'
+import { EsqueletoDeLinhas } from '@sistemazero/member-shell/components/estados/esqueletos-de-lista'
 import { sessionFetch as fetch } from '@sistemazero/member-shell/lib/session-fetch'
 import { Button } from '@sistemazero/ui/button'
 import { ListTodo } from 'lucide-react'
 import Link from 'next/link'
 import { useCallback, useEffect, useState } from 'react'
 import {
-  FAISCA_ATIVIDADES_ABRINDO,
   FAISCA_ATIVIDADES_NAO_VIERAM,
   FAISCA_PARA_FAZER_VAZIO,
   FAISCA_PARA_FAZER_VAZIO_DETALHE,
-  FaiscaCarregandoPedaco,
   FaiscaPedacoNaoVeio,
   FaiscaVazio,
   FaiscaVerMais,
@@ -99,8 +98,8 @@ function SubjectToDoList({ subjectKey }: { subjectKey: string }) {
       </h2>
       {sessionChanged ? (
         <p role="status">Abra esta página novamente para conferir as sugestões da sessão atual.</p>
-      ) : faisca && !catalog.page && !catalog.error ? (
-        <FaiscaCarregandoPedaco frase={FAISCA_ATIVIDADES_ABRINDO} />
+      ) : !catalog.page && !catalog.error ? (
+        <EsqueletoDeLinhas frase="Buscando o que é para fazer" quantas={2} />
       ) : faisca && !catalog.page ? (
         <FaiscaPedacoNaoVeio
           titulo={FAISCA_ATIVIDADES_NAO_VIERAM}
@@ -109,11 +108,7 @@ function SubjectToDoList({ subjectKey }: { subjectKey: string }) {
         />
       ) : faisca && catalog.page?.items.length === 0 && !catalog.page.hasMore ? (
         <FaiscaVazio frase={FAISCA_PARA_FAZER_VAZIO} detalhe={FAISCA_PARA_FAZER_VAZIO_DETALHE} />
-      ) : faisca && catalog.page?.items.length === 0 ? null : !catalog.page && !catalog.error ? (
-        <p role="status" aria-busy="true" className="text-sm">
-          Conferindo o que sugeriram para você...
-        </p>
-      ) : !catalog.page && catalog.error ? (
+      ) : faisca && catalog.page?.items.length === 0 ? null : !catalog.page && catalog.error ? (
         <p role="status" className="text-sm">
           Não deu para ver as sugestões agora. Tente de novo mais tarde.
         </p>

@@ -6,6 +6,7 @@ import { CREATOR_GALLERY_BAND_COPY } from '@sistemazero/ui/creator-gallery-band'
 import { cleanup, fireEvent, render } from '@testing-library/react'
 import type { FaiscaEscolha } from '../src/components/kids/faisca/faisca-criar'
 import type { HomeCreation } from '../src/lib/home-model'
+import { naFaixa } from './support/plataforma'
 
 const navigation = await import('next/navigation')
 mock.module('next/navigation', () => ({ ...navigation, useRouter: () => ({ refresh() {} }) }))
@@ -37,9 +38,9 @@ const abertas: FaiscaEscolha[] = TODAS.map((id) => ({
 }))
 
 function renderCriar(props: Partial<Parameters<typeof FaiscaCriar>[0]> = {}) {
-  return render(
-    <FaiscaCriar fala={FALA} escolhas={abertas} criacoes={[]} completo apoios={null} {...props} />,
-  )
+  return render(<FaiscaCriar fala={FALA} escolhas={abertas} criacoes={[]} completo {...props} />, {
+    wrapper: naFaixa('faisca'),
+  })
 }
 
 describe('as palavras do Criar da Faísca', () => {

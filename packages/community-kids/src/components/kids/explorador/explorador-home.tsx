@@ -1,5 +1,4 @@
 import { kidsPlatformPresentation } from '@sistemazero/core/kids-platform'
-import { ZappyOuvirButton } from '@sistemazero/member-shell/components/zappy-ouvir-button'
 import { saudacaoDoInicio } from '@sistemazero/member-shell/lib/zappy-greeting'
 import { Blocks, Play, Pointer } from 'lucide-react'
 import Link from 'next/link'
@@ -18,8 +17,9 @@ import { HipoteseEmAberto } from '../inventor/hipotese-em-aberto'
 import { PartesEmGrade } from '../inventor/inventor-inicio'
 import { OQueJaFez } from '../inventor/o-que-ja-fez'
 import { KidsMascot } from '../mascot'
+import { AltoDaPagina } from '../moldura/alto-da-pagina'
 import { ToolArt } from '../tool-art'
-import { ExploradorNumeros, type ParteDaAula, PlanoDasPartes } from './explorador-parts'
+import { type ParteDaAula, PlanoDasPartes } from './explorador-parts'
 import { JaMontouBlocos } from './ja-montou-blocos'
 
 export interface ExploradorHomeNumeros {
@@ -53,6 +53,7 @@ export function ExploradorHome({
   pintaAvailable,
   partes,
   numeros,
+  numerosDoAlto,
   missoes,
   liga,
   rankingShown,
@@ -71,6 +72,8 @@ export function ExploradorHome({
   /** As partes da aula de retomada (vazias quando não é um curso ou a leitura falhou). */
   partes: readonly ParteDaAula[]
   numeros: ExploradorHomeNumeros | null
+  /** Os números no alto da página (`NumerosDaPagina`). */
+  numerosDoAlto?: ReactNode
   missoes: readonly MissionView[]
   liga: LeagueMeView | null
   rankingShown: boolean
@@ -90,36 +93,21 @@ export function ExploradorHome({
   const saudacao = saudacaoDoInicio('Olá', greetName)
   return (
     <div className="flex flex-col gap-7">
-      <header className="flex flex-wrap items-center gap-4">
-        <div className="min-w-0 flex-[1_1_16rem]">
-          <div className="flex flex-wrap items-center gap-3">
-            <h1 className="sz-display text-4xl md:text-5xl">{saudacao.titulo}</h1>
-            <ZappyOuvirButton
-              textos={[saudacao.texto]}
-              saudacao={saudacao.catalogo}
-              compacto
-              rotulo="Ouvir a saudação"
-            />
-          </div>
-          <p className="mt-1 font-bold text-(--sz-ink-muted) text-lg">
-            {inventor
-              ? primeiraVez
-                ? kidsPlatformPresentation('inventor').startTitle
-                : kidsPlatformPresentation('inventor').resumeTitle
-              : primeiraVez
-                ? 'Comece um projeto do seu jeito.'
-                : 'Continue seu projeto.'}
-          </p>
-        </div>
-        {numeros ? (
-          <ExploradorNumeros
-            dias={numeros.dias}
-            moedas={numeros.moedas}
-            xp={numeros.xp}
-            mostrarDias={numeros.mostrarDias}
-          />
-        ) : null}
-      </header>
+      <AltoDaPagina
+        titulo={saudacao.titulo}
+        frase={
+          inventor
+            ? primeiraVez
+              ? kidsPlatformPresentation('inventor').startTitle
+              : kidsPlatformPresentation('inventor').resumeTitle
+            : primeiraVez
+              ? 'Comece um projeto do seu jeito.'
+              : 'Continue seu projeto.'
+        }
+        fala={[saudacao.texto]}
+        saudacao={saudacao.catalogo}
+        numeros={numerosDoAlto}
+      />
       {liveSlot}
       {model.hasReadFailure ? (
         <div role="status" className="fx-carta flex flex-col gap-3 p-5">

@@ -16,6 +16,7 @@ import {
 } from 'lucide-react'
 import Link from 'next/link'
 import { type ReactNode, Suspense } from 'react'
+import { AltoDaPagina } from '@/components/kids/moldura/alto-da-pagina'
 import { estrelasDoCurso } from '@/lib/faisca-stars'
 import type { HomeAction, HomeCreation, homeModel } from '@/lib/home-model'
 import type { MyCourseView } from '@/lib/types'
@@ -25,14 +26,12 @@ import {
   corDa,
   FAISCA_COR,
   FaiscaBotao,
-  FaiscaCabecalho,
   FaiscaEstrelas,
   type FaiscaParte,
   ZappyFala,
 } from '../faisca/faisca-parts'
 import { KidsAvatar } from '../kids-avatar'
 import { KidsMascot } from '../mascot'
-import { ApoiosDaPagina } from '../moldura/apoios-da-pagina'
 import { ToolArt } from '../tool-art'
 import { FaiscaPorta } from './faisca-porta'
 
@@ -81,16 +80,15 @@ export function FaiscaHome({
   const avatarPadrao = <KidsAvatar className="size-full" />
   return (
     <div className="flex flex-col gap-8 md:gap-10">
-      <FaiscaCabecalho
+      <AltoDaPagina
         titulo={saudacao.titulo}
-        saudacao={saudacao.catalogo}
         fala={[
           saudacao.texto,
           fala,
           'Aprender. Criar. Meu espaço.',
           ...(model.hasReadFailure ? [UMA_PARTE_NAO_VEIO] : []),
         ]}
-        extra={<ApoiosDaPagina />}
+        saudacao={saudacao.catalogo}
       />
       {liveSlot}
       {model.hasReadFailure ? <FaiscaPedacoNaoVeio titulo={UMA_PARTE_NAO_VEIO} /> : null}

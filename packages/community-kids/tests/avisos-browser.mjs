@@ -44,18 +44,10 @@ const TELAS = lista('TELA', [
   'versao-nova',
   'entrar-de-novo',
   'perfil-mudou',
-  'chegando-criar',
-  'chegando-mural',
-  'chegando-aula',
-  'chegando-outra',
 ])
 /** O que só uma faixa tem. */
 const SO_NA = {
   'bau-pronto': ['faisca'],
-  'chegando-criar': ['explorador'],
-  'chegando-mural': ['explorador'],
-  'chegando-aula': ['explorador'],
-  'chegando-outra': ['explorador'],
 }
 const TAMANHOS = [
   [1440, 900],

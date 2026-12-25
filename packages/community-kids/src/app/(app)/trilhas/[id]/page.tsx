@@ -3,18 +3,16 @@ import { isReadonlyImpersonation } from '@sistemazero/member-shell/lib/act'
 import { Check } from 'lucide-react'
 import Link from 'next/link'
 import { notFound, redirect } from 'next/navigation'
-import { ArqFaixa } from '@/components/kids/arquiteto/arquiteto-parts'
 import { ArquitetoTrilha } from '@/components/kids/arquiteto/arquiteto-trilha'
-import { KidsBackButton } from '@/components/kids/back-button'
 import { TrackExplorer } from '@/components/kids/band-tracks/track-explorer'
-import { BandChip, TrackProgressBar } from '@/components/kids/band-tracks/track-parts'
-import { ExploradorRecado, ExploradorTopo } from '@/components/kids/explorador/pagina'
+import { TrackProgressBar } from '@/components/kids/band-tracks/track-parts'
+import { ExploradorRecado } from '@/components/kids/explorador/pagina'
 import { corDa, FaiscaBotao } from '@/components/kids/faisca/faisca-parts'
 import { FaiscaTrilha } from '@/components/kids/faisca/faisca-trilha'
 import { KidsBand } from '@/components/kids/kids-band'
 import { LearningOrientation } from '@/components/kids/learning-orientation'
-import { ApoiosDaPagina } from '@/components/kids/moldura/apoios-da-pagina'
-import { backToSection } from '@/components/kids/nav'
+import { AltoDaPagina } from '@/components/kids/moldura/alto-da-pagina'
+import { voltarPara } from '@/components/kids/nav'
 import { areaName, bandName, challengeGroups, nomeCurtoDaTrilha } from '@/lib/band-tracks'
 import { bandTheme, bandVisual, jeitoDeProjeto, jeitoPequeno } from '@/lib/band-visual'
 import { XP_SOURCE_VALUES } from '@/lib/xp-sources'
@@ -45,8 +43,6 @@ export default async function TrilhaPage({ params }: { params: Promise<{ id: str
   ])
   if (track === 'not-found') notFound()
   if (!track) throw new Error('Não foi possível abrir a trilha agora. Tente de novo.')
-  const back = backToSection(`/trilhas/${id}`)
-  const voltar = back && <KidsBackButton {...back} showLabel />
   const percent = track.total > 0 ? Math.round((track.done / track.total) * 100) : 0
   const isOfficial = view?.official.some((item) => item.id === track.id) ?? false
   const challenges =
@@ -58,6 +54,14 @@ export default async function TrilhaPage({ params }: { params: Promise<{ id: str
   const challengeCount = challenges.reduce((sum, group) => sum + group.items.length, 0)
   const area = areaName(track.areaSlug, catalog)
   const visual = bandVisual(platform.presentationBand)
+  const alto = (
+    <AltoDaPagina
+      titulo={jeitoPequeno(visual) ? nomeCurtoDaTrilha(track.name) : track.name}
+      frase={track.objective}
+      fala={[track.name, ...(track.objective ? [track.objective] : [])]}
+      voltar={voltarPara('/trilhas')}
+    />
+  )
   // O Explorador e o Construtor usam a trilha compacta (nós menores, nome ao lado).
   const compacta = visual === 'explorador' || jeitoDeProjeto(visual)
   if (bandTheme(platform.presentationBand) === 'arquiteto')
@@ -69,22 +73,7 @@ export default async function TrilhaPage({ params }: { params: Promise<{ id: str
           viewerId={session.id}
           initialView={preferences?.trackView}
           readOnly={isReadonlyImpersonation(session)}
-          cabecalho={
-            <div className="flex flex-col gap-2">
-              {voltar}
-              <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-                <h1 className="sz-display text-[2.375rem] leading-tight">{track.name}</h1>
-                {track.ageBand ? (
-                  <ArqFaixa band={track.ageBand} nome={bandName(track.ageBand, catalog)} />
-                ) : null}
-              </div>
-              {track.objective ? (
-                <p className="font-bold text-(--sz-ink-muted) text-[1.0625rem]">
-                  {track.objective}
-                </p>
-              ) : null}
-            </div>
-          }
+          cabecalho={alto}
           progresso={
             <div className="aq-carta flex flex-wrap items-center gap-5 px-5 py-4">
               <div className="aq-kpi">
@@ -171,11 +160,7 @@ export default async function TrilhaPage({ params }: { params: Promise<{ id: str
   if (visual === 'explorador' && !track.items.length)
     return (
       <KidsBand tone="creme" innerClassName="flex flex-col gap-8">
-        <ExploradorTopo
-          titulo={nomeCurtoDaTrilha(track.name)}
-          fala={[track.name]}
-          voltar={{ href: '/trilhas', rotulo: 'Voltar para Aprender' }}
-        />
+        {alto}
         <ExploradorRecado
           id="trilha-vazia"
           pose="sleeping"
@@ -194,11 +179,8 @@ export default async function TrilhaPage({ params }: { params: Promise<{ id: str
   if (visual)
     return (
       <KidsBand tone="creme" innerClassName="flex flex-col gap-8">
-        {/* O nome da trilha mora só no cartão de baixo (o título da página); aqui, voltar e Apoios. */}
-        <div className="flex flex-wrap items-center justify-between gap-1.5 sm:gap-4">
-          {voltar}
-          {jeitoPequeno(visual) ? <ApoiosDaPagina /> : null}
-        </div>
+        {/* O nome da trilha mora no cartão de baixo, que é o título da página. */}
+        <AltoDaPagina titulo={null} fala={null} voltar={voltarPara('/trilhas')} />
         <FaiscaTrilha
           key={`${session.id}:${track.id}`}
           track={track}
@@ -262,30 +244,7 @@ export default async function TrilhaPage({ params }: { params: Promise<{ id: str
   const tema = bandTheme(platform.presentationBand)
   return (
     <KidsBand tone="creme" innerClassName="flex flex-col gap-6">
-      {tema ? (
-        <header className="flex flex-col gap-2">
-          {voltar}
-          <h1 className="sz-display text-[2.375rem] leading-tight">{track.name}</h1>
-          {track.objective ? (
-            <p className="m-0 font-bold text-(--sz-ink-muted) text-[1.0625rem]">
-              {track.objective}
-            </p>
-          ) : null}
-        </header>
-      ) : (
-        <header className="flex flex-wrap items-start justify-between gap-4">
-          <div className="flex min-w-0 flex-col gap-2">
-            {voltar}
-            <h1 className="sz-display text-[2.5rem] leading-none">{track.name}</h1>
-            <p className="m-0 text-[1.1875rem] text-muted-foreground">
-              {track.ageBand ? `Faixa ${bandName(track.ageBand, catalog)} · ` : ''}
-              {track.total} {track.total === 1 ? 'aventura' : 'aventuras'}. Siga a ordem ou comece
-              pela que quiser.
-            </p>
-          </div>
-          {track.ageBand ? <BandChip band={track.ageBand} catalog={catalog} large /> : null}
-        </header>
-      )}
+      {alto}
       <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_20rem]">
         <div className="flex min-w-0 flex-col gap-6">
           {tema ? (

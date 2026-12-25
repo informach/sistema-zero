@@ -18,6 +18,7 @@ import {
   Lock,
   Map as Mapa,
   Play,
+  Plus,
   Route,
   Smartphone,
   Sparkles,
@@ -41,6 +42,7 @@ import {
   desde,
   Escolhas,
   Espera,
+  EsperaCurta,
   Estrelas,
   FAIXAS,
   FaixaDeResposta,
@@ -211,10 +213,14 @@ export const FICHAS: Record<string, (faixa: Faixa) => ReactNode> = {
       apoios={
         <button type="button" className="kz-ouvir kz-ouvir--apoios">
           <Desenho icone={Accessibility} />
-          Apoios
+          <span>Apoios</span>
         </button>
       }
-    />
+    >
+      <Botao papel="outro" icone={Plus}>
+        Novo projeto
+      </Botao>
+    </Cabecalho>
   ),
   Cartao: () => (
     <Cartao>
@@ -275,7 +281,12 @@ export const FICHAS: Record<string, (faixa: Faixa) => ReactNode> = {
       As suas criações continuam guardadas.
     </Recado>
   ),
-  Espera: () => <Espera titulo="Abrindo o jogo" zappy={zappy} icone={Gamepad2} cor="azul" />,
+  Espera: () => (
+    <>
+      <Espera titulo="Abrindo o jogo" zappy={zappy} icone={Gamepad2} cor="azul" />
+      <EsperaCurta>Buscando mais jogos</EsperaCurta>
+    </>
+  ),
   AvisoCurto: () => (
     <AvisoCurto acao={{ nome: 'Trazer de volta', onClick: nada }}>
       Tirei o desenho daqui.

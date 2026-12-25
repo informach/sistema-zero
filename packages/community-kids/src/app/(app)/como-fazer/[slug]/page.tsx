@@ -8,21 +8,16 @@ import { ArrowLeft } from 'lucide-react'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { PassosDaAjuda } from '@/components/kids/explorador/espaco/ajuda'
-import { ParteNaoVeio } from '@/components/kids/explorador/espaco/parte-nao-veio'
 import { HelpToolNotice } from '@/components/kids/help/help-tool-notice'
-import { HelpUnavailable } from '@/components/kids/help/help-unavailable'
 import { KidsBand } from '@/components/kids/kids-band'
-import { KidsPageHeader } from '@/components/kids/kids-page-header'
-import { backToSection, HELP_NAV } from '@/components/kids/nav'
+import { AltoDaPagina } from '@/components/kids/moldura/alto-da-pagina'
+import { altoDoCaminho } from '@/components/kids/moldura/lugares'
+import { AjudaNaoVeio } from '@/components/kids/moldura/nao-abriu'
+import { HELP_NAV } from '@/components/kids/nav'
 import { bandVisual } from '@/lib/band-visual'
-import { HELP_COLLECTION_ICON } from '@/lib/help-collections'
 import { resolveHelpReturn } from '@/lib/help-return'
 import { getCreativeTools } from '@/server/creative-tools'
-import {
-  getHelpTutorialReadonly,
-  listHelpCollectionsReadonly,
-  listHelpTutorialsReadonly,
-} from '@/server/members'
+import { getHelpTutorialReadonly, listHelpTutorialsReadonly } from '@/server/members'
 import { getKidsPlatformContext } from '@/server/platform-context'
 import { getSession } from '@/server/session'
 
@@ -49,34 +44,19 @@ export default async function TutorialPage({
   ])
   const explorador = bandVisual(presentationBand) === 'explorador'
   const volta = resolveHelpReturn(voltar)
-  const back = volta ?? backToSection(`${HELP_NAV.href}/${slug}`)
+  const { voltar: paraAjuda } = altoDoCaminho(`${HELP_NAV.href}/${slug}`, presentationBand)
+  const back = volta ?? paraAjuda
 
   if (tutorialRes.status === 404) notFound()
-  if (explorador && (tutorialRes.status !== 200 || !tutorialRes.body))
-    return (
-      <KidsBand tone="creme" innerClassName="flex flex-col gap-7">
-        <ParteNaoVeio
-          titulo="Me ajuda"
-          frase="Este exemplo não veio agora."
-          voltar={{ href: '/como-fazer', rotulo: 'Voltar para Me ajuda' }}
-        />
-      </KidsBand>
-    )
-  if (tutorialRes.status !== 200 || !tutorialRes.body) {
-    return (
-      <KidsBand tone="creme">
-        <HelpUnavailable />
-      </KidsBand>
-    )
-  }
+  if (tutorialRes.status !== 200 || !tutorialRes.body)
+    return <AjudaNaoVeio titulo="Este exemplo não veio agora" />
   const tutorial = tutorialRes.body
 
   // A ferramenta do tutorial: a MESMA régua do menu, resolvida no servidor. Best-effort: sem
-  // resposta, o aviso simplesmente não aparece. As coleções dão o ícone do cabeçalho; a lista
+  // resposta, o aviso simplesmente não aparece. A lista
   // publicada dá o "Veja também" (título de verdade, e só o que a criança consegue abrir).
-  const [tools, colecoesRes, publicadosRes] = await Promise.all([
+  const [tools, publicadosRes] = await Promise.all([
     tutorial.toolRef ? getCreativeTools().catch(() => null) : Promise.resolve(null),
-    listHelpCollectionsReadonly().catch(() => null),
     listHelpTutorialsReadonly().catch(() => null),
   ])
   // "Veja também" só com tutorial PUBLICADO: o admin escreve `related` à mão e pode apontar
@@ -92,8 +72,6 @@ export default async function TutorialPage({
       href: `/como-fazer/${encodeURIComponent(relatedSlug)}`,
     }))
   const tool = tutorial.toolRef ? tools?.tools.find((t) => t.id === tutorial.toolRef) : null
-  const colecao = (colecoesRes?.body?.collections ?? []).find((c) => c.id === tutorial.collectionId)
-  const Icon = HELP_COLLECTION_ICON[colecao?.icon ?? 'book'] ?? HELP_COLLECTION_ICON.book
   const watermark = session?.id ? `Perfil ${session.id.slice(0, 8)}` : null
 
   const avisoDaFerramenta = tutorial.toolRef ? (
@@ -110,11 +88,7 @@ export default async function TutorialPage({
         <PassosDaAjuda
           titulo={tutorial.title}
           resumo={tutorial.summary}
-          voltar={
-            volta
-              ? { href: volta.href, rotulo: volta.label }
-              : { href: '/como-fazer', rotulo: 'Voltar para Me ajuda' }
-          }
+          voltar={back}
           tool={tutorial.toolRef ?? null}
           aviso={avisoDaFerramenta}
           video={
@@ -139,12 +113,7 @@ export default async function TutorialPage({
   return (
     <>
       <KidsBand tone="creme">
-        <KidsPageHeader
-          back={back}
-          eyebrow={tutorial.collectionTitle}
-          eyebrowIcon={Icon}
-          title={tutorial.title}
-        />
+        <AltoDaPagina titulo={tutorial.title} fala={[tutorial.title]} voltar={back} />
         {avisoDaFerramenta ? <div className="mt-5">{avisoDaFerramenta}</div> : null}
       </KidsBand>
       <KidsBand tone="branco">

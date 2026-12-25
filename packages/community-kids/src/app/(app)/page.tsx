@@ -2,7 +2,6 @@ import { kidsPlatformPresentation } from '@sistemazero/core/kids-platform'
 import { parentShowsStreak } from '@sistemazero/core/parent-controls'
 import { isLessonStudioProjectId } from '@sistemazero/core/studio/lesson-project-id'
 import { CourseCollectionPreview } from '@sistemazero/member-shell/components/course-collection-preview'
-import { ZappyOuvirButton } from '@sistemazero/member-shell/components/zappy-ouvir-button'
 import { saudacaoDoInicio } from '@sistemazero/member-shell/lib/zappy-greeting'
 import { loadLiveTodayReadonly } from '@sistemazero/member-shell/server/live-today'
 import { Suspense } from 'react'
@@ -14,7 +13,6 @@ import {
   ParaRetomarItem,
 } from '@/components/kids/arquiteto/arquiteto-home'
 import { jaProgramouDe } from '@/components/kids/arquiteto/ja-programou-resposta'
-import { BandChip } from '@/components/kids/band-tracks/track-parts'
 import { ChallengeCard } from '@/components/kids/challenge-card'
 import { ExploradorHome } from '@/components/kids/explorador/explorador-home'
 import {
@@ -35,10 +33,11 @@ import { UltimosLancamentos } from '@/components/kids/home/ultimos-lancamentos'
 import { KidsAvatar } from '@/components/kids/kids-avatar'
 import { KidsBand } from '@/components/kids/kids-band'
 import { LiveTodayCard } from '@/components/kids/live-today-card'
-import { KidsMascot } from '@/components/kids/mascot'
+import { AltoDaPagina } from '@/components/kids/moldura/alto-da-pagina'
+import { NumerosDaPagina } from '@/components/kids/moldura/numeros-da-pagina'
 import type { ParaFazerLook } from '@/components/kids/para-fazer/para-fazer'
 import { OwnContinuationNotice } from '@/components/kids/platform-frame'
-import { bandName, challengeGroups, mainTrack } from '@/lib/band-tracks'
+import { challengeGroups, mainTrack } from '@/lib/band-tracks'
 import { bandTheme, bandVisual, jeitoDeProjeto } from '@/lib/band-visual'
 import { rankingShownFor } from '@/lib/gamification-label'
 import { homeModel } from '@/lib/home-model'
@@ -48,7 +47,6 @@ import { cursoDoDestaque, ultimosLancamentos } from '@/lib/ultimos-lancamentos'
 import { getHomeCourseCollection, getHomeLearningData } from '@/server/home-data'
 import { getMyWallsReadonly } from '@/server/hub'
 import {
-  ageBandsReadonly,
   checkChallengeAccessReadonly,
   getAvatarReadonly,
   getChallengeReadonly,
@@ -125,15 +123,6 @@ async function retomadaDaAula(href: string | undefined): Promise<ArqRetomada> {
   }
 }
 
-async function PersonalBandChip({
-  band,
-}: {
-  band: NonNullable<Awaited<ReturnType<typeof getKidsPlatformContext>>['presentationBand']>
-}) {
-  const catalog = await ageBandsReadonly().catch(() => null)
-  return <BandChip band={band} catalog={catalog} large />
-}
-
 async function FaiscaAvatarDoPerfil() {
   const avatar = await getAvatarReadonly().catch(() => null)
   return (
@@ -178,11 +167,6 @@ export default async function HomePage() {
   const tracks = learning.sources.tracks
   const tools = learning.creative?.tools ?? []
   const pintaAvailable = tools.some((tool) => tool.id === 'pinta' && tool.state === 'available')
-  const bandBadge = band ? (
-    <Suspense fallback={<BandChip band={band} catalog={null} large />}>
-      <PersonalBandChip band={band} />
-    </Suspense>
-  ) : null
   const primary = (
     <>
       {liveToday ? <LiveTodayCard live={liveToday} /> : null}
@@ -233,6 +217,7 @@ export default async function HomePage() {
           />
         ) : visual === 'explorador' ? (
           <InicioDoExplorador
+            numerosDoAlto={<NumerosDaPagina />}
             greetName={greetName}
             model={model}
             creations={learning.sources.creations
@@ -248,6 +233,7 @@ export default async function HomePage() {
           />
         ) : jeitoDeProjeto(visual) ? (
           <ProjetoInicio
+            numerosDoAlto={<NumerosDaPagina />}
             faixa={visual}
             pensaAvailable={tools.some((tool) => tool.id === 'pensa' && tool.state === 'available')}
             greetName={greetName}
@@ -277,34 +263,12 @@ export default async function HomePage() {
           />
         ) : (
           <>
-            <header className="mb-6 flex flex-wrap items-center gap-4">
-              {/* Marco C (C5): o Realizador não tem mascote nas páginas. */}
-              {band === 'realizador' ? null : (
-                <span
-                  aria-hidden
-                  className="grid size-16 place-items-center rounded-2xl bg-(--sz-kids-amarelo)"
-                >
-                  <KidsMascot expression="happy" className="size-12" />
-                </span>
-              )}
-              <div className="min-w-0 flex-1">
-                <div className="flex flex-wrap items-center gap-3">
-                  <h1 className="sz-display text-3xl md:text-4xl">{saudacao.titulo}</h1>
-                  <ZappyOuvirButton
-                    textos={[saudacao.texto]}
-                    saudacao={saudacao.catalogo}
-                    compacto
-                    rotulo="Ouvir a saudação"
-                  />
-                </div>
-                <p className="mt-2 text-lg text-muted-foreground">
-                  {model.state === 'resume'
-                    ? presentation.resumeTitle
-                    : presentation.startDescription}
-                </p>
-              </div>
-              {bandBadge}
-            </header>
+            <AltoDaPagina
+              titulo={saudacao.titulo}
+              frase={model.state === 'resume' ? presentation.resumeTitle : presentation.startTitle}
+              fala={[saudacao.texto]}
+              saudacao={saudacao.catalogo}
+            />
             {primary}
           </>
         )}
@@ -392,21 +356,13 @@ async function ProjetoInicio(props: Omit<Parameters<typeof ExploradorHome>[0], D
 async function ArquitetoInicio(
   props: Omit<
     Parameters<typeof ArquitetoHome>[0],
-    | 'bandName'
-    | 'gamification'
-    | 'semana'
-    | 'liga'
-    | 'rankingShown'
-    | 'missoes'
-    | 'retomada'
-    | 'paraRetomar'
+    'semana' | 'liga' | 'rankingShown' | 'missoes' | 'retomada' | 'paraRetomar'
   >,
 ) {
-  const [gamification, league, missions, catalog, retomada, duvidas, testes] = await Promise.all([
+  const [gamification, league, missions, retomada, duvidas, testes] = await Promise.all([
     getGamificationReadonly({ withRanking: true }).catch(() => null),
     getLeagueReadonly().catch(() => null),
     getMissionsReadonly().catch(() => null),
-    ageBandsReadonly().catch(() => null),
     props.model.primary?.kind === 'course'
       ? retomadaDaAula(props.model.primary.href)
       : Promise.resolve<ArqRetomada>({ aula: null, partes: [], proxima: null }),
@@ -455,8 +411,6 @@ async function ArquitetoInicio(
   return (
     <ArquitetoHome
       {...props}
-      bandName={bandName('arquiteto', catalog)}
-      gamification={g}
       semana={semana}
       liga={liga}
       rankingShown={rankingShownFor(g)}

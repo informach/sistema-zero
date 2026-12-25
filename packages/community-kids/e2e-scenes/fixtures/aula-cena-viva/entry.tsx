@@ -6,9 +6,9 @@ import { createRoot } from 'react-dom/client'
 import { LessonParityPreview } from '../../../../member-shell/tests/browser/lesson-parity-context'
 import { course } from '../../../../member-shell/tests/browser/lesson-parity-data'
 import { LessonPlayer } from '../../../src/app/(app)/cursos/[slug]/aulas/[lessonId]/lesson-player-client'
-import { EstadosDaFaixaKids } from '../../../src/components/kids/faixa/estados-da-faixa-kids'
 import { KidsLessonCopy } from '../../../src/components/kids/kids-lesson-copy'
 import { LessonCompletionRefreshProvider } from '../../../src/components/kids/lesson-completion-refresh'
+import { EstadosDaFaixaKids } from '../../../src/components/kids/moldura/estados-da-faixa-kids'
 
 const PERFIL = '11111111-1111-4111-8111-111111111111'
 const aula = await (await fetch(`/aula.json${location.search}`)).json()

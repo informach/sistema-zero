@@ -46,6 +46,12 @@ export function useJovem(): boolean {
   return faixa !== null && desde(faixa, 'arquiteto')
 }
 
+/** Faísca e Explorador: quando algo não dá certo, o caminho é chamar um adulto. */
+export function useCrianca(): boolean {
+  const faixa = useFaixa()
+  return faixa === 'faisca' || faixa === 'explorador'
+}
+
 /** As faixas que ainda têm telas `fx-*` próprias; sai com a última delas. */
 export function useFaixaVisual(): BandVisual | null {
   return bandVisual(useFaixa())

@@ -1,5 +1,4 @@
 import { ZappyOuvirButton } from '@sistemazero/member-shell/components/zappy-ouvir-button'
-import type { ZappyGreeting } from '@sistemazero/member-shell/lib/zappy-greeting'
 import { Pointer, Star } from 'lucide-react'
 import Link from 'next/link'
 import type { CSSProperties, ReactNode } from 'react'
@@ -30,53 +29,6 @@ export type FaiscaParte = keyof typeof FAISCA_COR
 export function corDa(parte: FaiscaParte): CSSProperties {
   const { cor, degrau } = FAISCA_COR[parte]
   return { '--fx-cor': cor, '--fx-degrau': degrau } as CSSProperties
-}
-
-/** O título da página com o Ouvir ao lado (um Ouvir por tela, lendo a tela inteira). */
-export function FaiscaCabecalho({
-  titulo,
-  fala,
-  saudacao,
-  extra,
-  compactoNoCelular = false,
-}: {
-  titulo: string
-  /** O que o Ouvir lê: o título e as escolhas da tela. */
-  fala: readonly string[]
-  saudacao?: ZappyGreeting | null | undefined
-  extra?: ReactNode
-  /**
-   * No celular, tudo numa linha: o título um passo menor e o Ouvir redondo (o Aprender, canvas
-   * de 15/12/2026). A partir do `sm`, o cabeçalho de sempre.
-   */
-  compactoNoCelular?: boolean
-}) {
-  return (
-    <header
-      className={cn(
-        'flex items-center gap-4',
-        compactoNoCelular ? 'max-sm:gap-2.5 sm:flex-wrap' : 'flex-wrap',
-      )}
-    >
-      <h1
-        className={cn(
-          'sz-display text-5xl md:text-6xl',
-          compactoNoCelular && 'max-sm:text-[2.625rem] max-sm:leading-none',
-        )}
-      >
-        {titulo}
-      </h1>
-      {compactoNoCelular ? (
-        <>
-          <ZappyOuvirButton textos={fala} saudacao={saudacao} compacto className="sm:hidden" />
-          <ZappyOuvirButton textos={fala} saudacao={saudacao} className="max-sm:hidden" />
-        </>
-      ) : (
-        <ZappyOuvirButton textos={fala} saudacao={saudacao} />
-      )}
-      {extra ? <div className="ml-auto flex items-center gap-3">{extra}</div> : null}
-    </header>
-  )
 }
 
 /** O Zappy falando: a figura, o balão e o Ouvir dentro do balão. */

@@ -1,7 +1,7 @@
 import { learnerToolsForSession } from '@sistemazero/member-shell/lib/learner-tools'
 import { redirect } from 'next/navigation'
 import { KidsLockedStudio } from '@/components/kids/kids-locked-studio'
-import { KidsStudioUnavailable } from '@/components/kids/kids-studio-unavailable'
+import { FerramentaNaoAbriu } from '@/components/kids/moldura/nao-abriu'
 import { StudioProClient } from '@/components/kids/studio-pro-client'
 import { ToolRouteRecado } from '@/components/kids/tool-route-recado'
 import { toolInBand, toolOpensAtBand } from '@/lib/tool-opens-at'
@@ -15,6 +15,9 @@ import { resolveStudioProAccess } from '@/server/studio-pro-access'
 import { prepareStudioServices } from '@/server/studio-services'
 
 export const dynamic = 'force-dynamic'
+
+/** Não deu para conferir o acesso agora: é diferente de estar fechada para esta pessoa. */
+const NAO_ABRIU = <ToolRouteRecado screen={<FerramentaNaoAbriu ferramenta="estudio" />} />
 
 // Id de projeto = ULID/charset seguro do Studio (`/^[A-Za-z0-9_-]+$/`). Id fora disso
 // nunca é um projeto real → volta pra lista sem tocar o storage.
@@ -51,10 +54,10 @@ export default async function EstudioProPage({
   ])
   // Os recados rolam na própria caixa: a rota trava a altura na janela (ver `ToolRouteRecado`).
   if (res.status !== 200 || gam?.status !== 200) {
-    return <ToolRouteRecado screen={KidsStudioUnavailable} />
+    return NAO_ABRIU
   }
   const tools = learnerToolsForSession(gam.body, session)
-  if (!tools) return <ToolRouteRecado screen={KidsStudioUnavailable} />
+  if (!tools) return NAO_ABRIU
   const access = resolveStudioProAccess({
     language: 'any',
     session,
@@ -66,7 +69,7 @@ export default async function EstudioProPage({
     !access.allowed &&
     (access.code === 'JOURNEY_UNAVAILABLE' || access.code === 'CURRICULUM_UNAVAILABLE')
   )
-    return <ToolRouteRecado screen={KidsStudioUnavailable} />
+    return NAO_ABRIU
   if (!access.allowed && access.code === 'STUDIO_ACCESS_REQUIRED') {
     const opensAt = toolOpensAtBand('estudio-completo', tools)
     const earned = toolInBand('estudio-completo', tools)

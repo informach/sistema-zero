@@ -1,8 +1,9 @@
 import { paletteValueOf } from '@sistemazero/member-shell/lib/palette-cookie'
 import { cookies } from 'next/headers'
 import { DoMeuJeito } from '@/components/kids/explorador/espaco/do-meu-jeito'
-import { EspacoTopo } from '@/components/kids/explorador/espaco/pecas'
 import { KidsBand } from '@/components/kids/kids-band'
+import { AltoDaPagina } from '@/components/kids/moldura/alto-da-pagina'
+import { voltarPara } from '@/components/kids/nav'
 import { PALETTE_COOKIE } from '@/lib/cookies'
 import { exigirExplorador } from '@/server/explorador-espaco'
 
@@ -15,10 +16,10 @@ export default async function DoMeuJeitoPage() {
   const paleta = paletteValueOf((await cookies()).get(PALETTE_COOKIE)?.value)
   return (
     <KidsBand tone="creme" innerClassName="flex flex-col gap-7">
-      <EspacoTopo
+      <AltoDaPagina
         titulo="Do meu jeito"
         fala={['Do meu jeito', 'Escolha os botões, as cores e o que abre primeiro.']}
-        voltar={{ href: '/perfil', rotulo: 'Voltar para Meu espaço' }}
+        voltar={voltarPara('/perfil')}
         semApoios
       />
       <DoMeuJeito viewerId={session.id} paleta={paleta} />

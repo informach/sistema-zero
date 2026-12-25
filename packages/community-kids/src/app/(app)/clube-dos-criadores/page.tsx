@@ -61,7 +61,6 @@ export default async function ClubePage({
       isStaff={Boolean(session && !session.kids && STAFF_ROLES.has(session.role ?? ''))}
       lockedView={explorador ? <ClubeFechado /> : <KidsLockedClube />}
       parentOffView={desligado}
-      unavailableTitle="Clube dos Criadores"
       construtor={jeitoDeProjeto(faixa)}
       faixa={faixa}
       convivio={convivio}

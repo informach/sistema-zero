@@ -18,10 +18,12 @@ import {
   RefreshCw,
   X,
 } from 'lucide-react'
+import { AltoDaPagina } from '@/components/kids/moldura/alto-da-pagina'
+import { voltarPara } from '@/components/kids/nav'
 import { cn } from '@/lib/cn'
 import { corDa, FaiscaBotao, ZappyFala } from '../../faisca/faisca-parts'
 import { ExploradorRecado, ExploradorSecao, Ladrilho, OuvirRedondo } from '../pagina'
-import { EspacoTopo, Pilula } from './pecas'
+import { Pilula } from './pecas'
 
 /** Os que ainda vão acontecer (ou estão acontecendo). */
 const ADIANTE = new Set<LearnerMeeting['state']>(['live', 'soon', 'today', 'upcoming'])
@@ -30,10 +32,10 @@ const ADIANTE = new Set<LearnerMeeting['state']>(['live', 'soon', 'today', 'upco
 export function OficinasDoExplorador() {
   return (
     <>
-      <EspacoTopo
+      <AltoDaPagina
         titulo="Oficinas ao vivo"
         fala={['Oficinas ao vivo', 'Crie junto com a turma.']}
-        voltar={{ href: '/', rotulo: 'Voltar para o Início' }}
+        voltar={voltarPara('/')}
       />
       <LiveCatalog renderLearner={(agenda) => <Agenda agenda={agenda} />} />
     </>

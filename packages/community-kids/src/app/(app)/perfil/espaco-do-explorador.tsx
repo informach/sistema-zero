@@ -7,6 +7,7 @@ import { z } from 'zod'
 import { MeuEspaco } from '@/components/kids/explorador/espaco/meu-espaco'
 import { FocusRefresh } from '@/components/kids/focus-refresh'
 import { KidsBand } from '@/components/kids/kids-band'
+import { NumerosDaPagina } from '@/components/kids/moldura/numeros-da-pagina'
 import { OwnContinuationNotice } from '@/components/kids/platform-frame'
 import { fraseDoAcervo } from '@/lib/acervo-explorador'
 import { bandName } from '@/lib/band-tracks'
@@ -56,6 +57,7 @@ export async function EspacoDoExplorador({ session }: { session: Sessao }) {
       <FocusRefresh />
       <KidsBand tone="creme" innerClassName="flex flex-col gap-7">
         <MeuEspaco
+          numerosDoAlto={<NumerosDaPagina />}
           profileId={profile.id}
           nome={profile.name}
           fotoDoAvatar={avatarRes.status === 200 ? (avatarRes.body?.photoUrl ?? null) : null}

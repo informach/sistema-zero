@@ -1,12 +1,14 @@
 import type { LearnerChallengeItemView } from '@sistemazero/core/band-tracks'
 import { Check, LifeBuoy, type LucideIcon, RotateCcw, Swords, Zap } from 'lucide-react'
+import { AltoDaPagina } from '@/components/kids/moldura/alto-da-pagina'
+import { voltarPara } from '@/components/kids/nav'
 import { itemHref, itemStatus } from '@/lib/band-tracks'
 import { FROM_CHALLENGES } from '@/lib/course-return'
 import { TrailItemLink } from '../band-tracks/trail-step'
 import { cenaComposta } from '../faisca/cena-art'
 import type { FaiscaParte } from '../faisca/faisca-parts'
 import { ZappyFala } from '../faisca/faisca-parts'
-import { ExploradorSecao, ExploradorTopo, Ladrilho, OuvirRedondo } from './pagina'
+import { ExploradorSecao, Ladrilho, OuvirRedondo } from './pagina'
 
 const COMO_FUNCIONA: readonly { icone: LucideIcon; cor: FaiscaParte; texto: string }[] = [
   { icone: Zap, cor: 'inicio', texto: 'Vale XP em dobro.' },
@@ -33,11 +35,7 @@ export function DesafiosDoExplorador({
   const fala = `Estes são da faixa ${faixa ?? 'seguinte'}. Pode parar quando quiser e voltar depois!`
   return (
     <>
-      <ExploradorTopo
-        titulo="Desafios"
-        fala={['Desafios.', fala]}
-        voltar={{ href: '/trilhas', rotulo: 'Voltar para Aprender' }}
-      />
+      <AltoDaPagina titulo="Desafios" fala={['Desafios.', fala]} voltar={voltarPara('/trilhas')} />
       <ZappyFala texto={fala} pose="celebrating" className="max-w-[52rem]" />
       {grupos.map((grupo) => (
         <ExploradorSecao key={grupo.id} id={`desafios-${grupo.id}`} titulo={grupo.titulo}>

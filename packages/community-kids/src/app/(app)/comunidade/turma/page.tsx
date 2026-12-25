@@ -1,7 +1,9 @@
 import type { LiveCatalogView } from '@sistemazero/core/live'
-import { ArrowLeft, CalendarDays } from 'lucide-react'
+import { CalendarDays } from 'lucide-react'
 import Link from 'next/link'
 import { KidsBand } from '@/components/kids/kids-band'
+import { AltoDaPagina } from '@/components/kids/moldura/alto-da-pagina'
+import { voltarPara } from '@/components/kids/nav'
 import { shell } from '@/server/shell-context'
 
 export const dynamic = 'force-dynamic'
@@ -16,6 +18,9 @@ function quando(iso: string): string {
     minute: '2-digit',
   }).format(new Date(iso))
 }
+
+const SEM_TURMA =
+  'Sua turma é a da oficina ao vivo. Entre numa oficina para criar junto com colegas.'
 
 /**
  * Nossa turma (proposta visual do Arquiteto, 11/12/2026, prancha C5): a turma da oficina ao vivo
@@ -40,22 +45,12 @@ export default async function NossaTurmaPage() {
     : undefined
   return (
     <KidsBand tone="creme" innerClassName="flex flex-col gap-6">
-      <Link
-        href="/comunidade"
-        prefetch={false}
-        className="inline-flex min-h-11 w-fit items-center gap-2 font-extrabold text-(--sz-action)"
-      >
-        <ArrowLeft className="size-5" aria-hidden />
-        Comunidade
-      </Link>
-      <header>
-        <h1 className="sz-display text-[2.375rem] leading-tight">Nossa turma</h1>
-        <p className="mt-1 font-bold text-(--sz-ink-muted) text-[1.0625rem]">
-          {classroom
-            ? `${classroom.title}.`
-            : 'Sua turma é a da oficina ao vivo. Entre numa oficina para criar junto com colegas.'}
-        </p>
-      </header>
+      <AltoDaPagina
+        titulo="Nossa turma"
+        frase={classroom ? `${classroom.title}.` : SEM_TURMA}
+        fala={classroom ? ['Nossa turma'] : ['Nossa turma', SEM_TURMA]}
+        voltar={voltarPara('/comunidade')}
+      />
       {classroom ? (
         <>
           <section className="aq-carta flex flex-wrap items-center gap-4 p-5">

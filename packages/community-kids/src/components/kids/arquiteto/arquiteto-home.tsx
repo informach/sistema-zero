@@ -22,12 +22,12 @@ import { itemHref } from '@/lib/band-tracks'
 import { cn } from '@/lib/cn'
 import { fromTrack } from '@/lib/course-return'
 import type { HomeAction, HomeCreation, homeModel } from '@/lib/home-model'
-import type { GamificationMeView, LeagueMeView, MissionView } from '@/lib/types'
+import type { LeagueMeView, MissionView } from '@/lib/types'
 import type { ParteDaAula } from '../explorador/explorador-parts'
 import { cenaComposta } from '../faisca/cena-art'
 import { HomeRetry } from '../home/home-retry'
 import { SeuDia } from '../home/seu-dia'
-import { ArqFaixa, ArqStats } from './arquiteto-parts'
+import { AltoDaPagina } from '../moldura/alto-da-pagina'
 import { JaProgramou } from './ja-programou'
 import type { JaProgramouResposta } from './ja-programou-resposta'
 
@@ -60,11 +60,9 @@ const _DIAS_NOME = ['segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado',
  */
 export function ArquitetoHome({
   greetName,
-  bandName,
   model,
   creations,
   liveSlot,
-  gamification,
   semana,
   liga,
   rankingShown,
@@ -77,11 +75,9 @@ export function ArquitetoHome({
   jaProgramou,
 }: {
   greetName: string | null
-  bandName: string
   model: ReturnType<typeof homeModel>
   creations: readonly HomeCreation[]
   liveSlot?: ReactNode
-  gamification: GamificationMeView | null
   semana: ArqSemana | null
   liga: LeagueMeView | null
   rankingShown: boolean
@@ -100,29 +96,16 @@ export function ArquitetoHome({
   const primeiraVez = state === 'start' || !primary
   return (
     <div className="flex flex-col gap-6">
-      <header className="flex flex-wrap items-end gap-4">
-        <div className="flex min-w-0 flex-col gap-1.5">
-          {primeiraVez ? (
-            <span className="aq-rotulo text-(--sz-action)">Primeira vez por aqui</span>
-          ) : null}
-          <div className="flex flex-wrap items-center gap-3">
-            <h1 className="sz-display text-[2.375rem] leading-tight">{saudacao.titulo}</h1>
-            <ZappyOuvirButton
-              textos={[saudacao.texto]}
-              saudacao={saudacao.catalogo}
-              compacto
-              rotulo="Ouvir a saudação"
-            />
-          </div>
-          <p className="font-bold text-(--sz-ink-muted) text-[1.0625rem]">
-            {primeiraVez
-              ? 'Veja o que pode construir e comece por uma primeira versão possível.'
-              : 'Retome suas decisões e seus testes.'}
-          </p>
-          <ArqFaixa band="arquiteto" nome={bandName} />
-        </div>
-        <ArqStats gamification={gamification} className="ml-auto" />
-      </header>
+      <AltoDaPagina
+        titulo={saudacao.titulo}
+        frase={
+          primeiraVez
+            ? 'Veja o que pode construir e comece por uma primeira versão possível.'
+            : 'Retome suas decisões e seus testes.'
+        }
+        fala={[saudacao.texto]}
+        saudacao={saudacao.catalogo}
+      />
       {model.hasReadFailure ? (
         <div role="status" className="aq-carta flex flex-col gap-3 p-5">
           <p className="font-bold text-lg">Algumas coisas não carregaram agora.</p>

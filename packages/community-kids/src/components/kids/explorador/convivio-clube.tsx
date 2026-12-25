@@ -32,6 +32,8 @@ import { ClubeActivityBell } from '@/components/kids/clube-activity-bell'
 import { combinadosDoClubeKey } from '@/components/kids/clube-combinados'
 import type { KidsSpaceContentProps } from '@/components/kids/kids-space-content'
 import { KidsMascot } from '@/components/kids/mascot'
+import { AltoDaPagina } from '@/components/kids/moldura/alto-da-pagina'
+import { voltarPara } from '@/components/kids/nav'
 import { type AuthorItem, authorText } from '@/components/kids/space-author'
 import { cn } from '@/lib/cn'
 import type {
@@ -54,9 +56,8 @@ import {
   OuvirTexto,
   QuemFez,
   SeloDeEstado,
-  TopoConvivio,
 } from './convivio-pecas'
-import { ExploradorTopo, Ladrilho, OuvirRedondo, tom } from './pagina'
+import { Ladrilho, OuvirRedondo, tom } from './pagina'
 
 /**
  * O Clube do Explorador (7 e 8 anos, proposta de 24/12/2026): os assuntos com figura, a conversa em
@@ -161,18 +162,17 @@ export function ExploradorClube({
 
   return (
     <>
-      <ExploradorTopo
+      <AltoDaPagina
         titulo="Clube dos Criadores"
         fala={['Clube dos Criadores.', EQUIPE_LE, 'Escolha um assunto para ver as conversas.']}
-        voltar={{ href: '/mural-dos-criadores', rotulo: 'Voltar para o Mural' }}
-        direita={
-          <ClubeActivityBell
-            viewerId={viewerId}
-            channelIds={context.spaceChannelIds}
-            onOpenThread={context.onOpenThreadById}
-          />
-        }
-      />
+        voltar={voltarPara('/mural-dos-criadores')}
+      >
+        <ClubeActivityBell
+          viewerId={viewerId}
+          channelIds={context.spaceChannelIds}
+          onOpenThread={context.onOpenThreadById}
+        />
+      </AltoDaPagina>
       <div className="flex flex-wrap items-center gap-x-6 gap-y-4">
         <div className="flex min-w-0 max-w-[47.5rem] flex-[1_1_22rem] items-center gap-3">
           <KidsMascot expression="speaking" className="size-20 shrink-0 md:size-24" />
@@ -661,11 +661,11 @@ function ConversaDoClube({
   const corpoIgualAoTitulo = semMarcas(thread.body) === semMarcas(thread.title)
   return (
     <>
-      <TopoConvivio
+      <AltoDaPagina
         titulo={thread.title}
         fala={['Uma conversa do Clube.', 'Toque no Ouvir de cada mensagem para escutar.']}
-        voltar="Voltar para o Clube"
-        onVoltar={discussion.onBackFromThread}
+        voltar={{ label: 'Voltar para o Clube', onClick: discussion.onBackFromThread }}
+        levaOFoco
       />
       <ul className="m-0 flex list-none flex-col gap-4 p-0">
         {thread.body.trim() || thread.jogo ? (

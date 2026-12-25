@@ -3,9 +3,9 @@
 import {
   Apoios as ApoiosBase,
   Balao as BalaoBase,
-  Botao,
   Cabecalho as CabecalhoBase,
   Espera as EsperaBase,
+  EsperaCurta as EsperaCurtaBase,
   Festa as FestaBase,
   falaDosApoios,
   Janela as JanelaBase,
@@ -14,7 +14,8 @@ import {
   TelaDoAdulto as TelaDoAdultoBase,
   TituloDaParte as TituloDaParteBase,
 } from '@sistemazero/ui/kids'
-import { type ComponentProps, type ReactNode, useEffect, useState } from 'react'
+import type { ComponentProps, ReactNode } from 'react'
+import type { ZappyGreeting } from '../lib/zappy-greeting'
 import type { ZappyExpression } from './lesson-ui/mascot'
 import { ZappyAnimated } from './lesson-ui/mascot-animated'
 import { ZappyOuvirButton } from './zappy-ouvir-button'
@@ -23,8 +24,8 @@ import { ZappyOuvirButton } from './zappy-ouvir-button'
 
 type Frases = readonly string[] | null | undefined
 
-function Voz({ frases, redondo = true }: { frases: Frases; redondo?: boolean }) {
-  return frases?.length ? <ZappyOuvirButton textos={frases} compacto={redondo} /> : null
+function Voz({ frases }: { frases: Frases }) {
+  return frases?.length ? <ZappyOuvirButton textos={frases} compacto /> : null
 }
 
 /** O Zappy animado, do tamanho do lugar onde ele está. Com "Menos movimento", fica parado. */
@@ -104,9 +105,18 @@ export function Festa({
 
 export function Cabecalho({
   ouvir,
+  saudacao,
   ...resto
-}: SemVoz<ComponentProps<typeof CabecalhoBase>, never>) {
-  return <CabecalhoBase {...resto} ouvir={<Voz frases={ouvir} redondo={false} />} />
+}: SemVoz<ComponentProps<typeof CabecalhoBase>, never> & {
+  /** O "Oi" do Início: o nome da pessoa tem voz própria. */
+  saudacao?: ZappyGreeting | null
+}) {
+  return (
+    <CabecalhoBase
+      {...resto}
+      ouvir={ouvir?.length ? <ZappyOuvirButton textos={ouvir} saudacao={saudacao} /> : null}
+    />
+  )
 }
 
 /** O Ouvir de cada parte só existe até o Explorador: passe `null` do Construtor em diante. */
@@ -130,37 +140,15 @@ export function Apoios(props: Omit<ComponentProps<typeof ApoiosBase>, 'ouvir'>) 
   return <ApoiosBase {...props} ouvir={<Voz frases={falaDosApoios(props.faixa)} />} />
 }
 
-const DEMORA_MS = 8_000
+/** A espera de uma tela ou de um bloco. Quem usa decide a demora (`moldura/esperas.tsx` do Kids). */
+export function Espera({ ouvir, ...resto }: SemVoz<ComponentProps<typeof EsperaBase>, 'zappy'>) {
+  return <EsperaBase {...resto} zappy={<Zappy pose="thinking" />} ouvir={<Voz frases={ouvir} />} />
+}
 
-/**
- * A espera, na cor do lugar que abre. Depois de 8 segundos conta que está demorando e, com
- * `onTentar`, oferece "Tentar de novo".
- */
-export function Espera({
-  onTentar,
-  children,
-  acoes,
+/** Um pedaço pequeno que espera, com o Zappy quando é ele quem está fazendo. */
+export function EsperaCurta({
+  comZappy = false,
   ...resto
-}: Omit<ComponentProps<typeof EsperaBase>, 'zappy'> & { onTentar?: () => void }) {
-  const [demorou, setDemorou] = useState(false)
-  useEffect(() => {
-    const relogio = setTimeout(() => setDemorou(true), DEMORA_MS)
-    return () => clearTimeout(relogio)
-  }, [])
-  return (
-    <EsperaBase
-      {...resto}
-      zappy={<Zappy pose="thinking" />}
-      acoes={
-        acoes ??
-        (demorou && onTentar ? (
-          <Botao papel="denovo" onClick={onTentar}>
-            Tentar de novo
-          </Botao>
-        ) : undefined)
-      }
-    >
-      {demorou ? 'Está demorando um pouco. O que você fez continua guardado.' : children}
-    </EsperaBase>
-  )
+}: Omit<ComponentProps<typeof EsperaCurtaBase>, 'zappy'> & { comZappy?: boolean }) {
+  return <EsperaCurtaBase {...resto} zappy={comZappy ? <Zappy pose="thinking" /> : undefined} />
 }

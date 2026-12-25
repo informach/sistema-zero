@@ -1,5 +1,5 @@
 import { clsx } from 'clsx'
-import type { ReactNode } from 'react'
+import type { ReactNode, Ref } from 'react'
 
 /**
  * Diz onde a pessoa está, no mesmo lugar em todas as páginas: Voltar (se houver), título e Ouvir; à
@@ -11,17 +11,24 @@ export function Cabecalho({
   voltar,
   ouvir,
   apoios,
+  numeros,
   children,
+  tituloRef,
   className,
 }: {
-  titulo: ReactNode
+  /** Sem ele, quem leva o `h1` é o destaque da página. */
+  titulo?: ReactNode
   frase?: ReactNode
   voltar?: ReactNode
   ouvir?: ReactNode
   /** O botão dos Apoios de uso, sempre o último do alto. */
   apoios?: ReactNode
-  /** Os números ou a ação da página, à direita do título. */
+  /** Dias, moedas e XP. No celular não aparecem: os dias já ficam no alto do app. */
+  numeros?: ReactNode
+  /** A ação da página, à direita do título. */
   children?: ReactNode
+  /** Para levar o foco ao título quando a tela troca sem trocar de página. */
+  tituloRef?: Ref<HTMLHeadingElement>
   className?: string
 }) {
   return (
@@ -29,14 +36,19 @@ export function Cabecalho({
       <div className="kz-linha">
         {voltar}
         <div className="kz-cabecalho__centro">
-          <div className="kz-cabecalho__titulo">
-            <h1 className="kz-titulo">{titulo}</h1>
-            {ouvir}
-          </div>
+          {titulo ? (
+            <div className="kz-cabecalho__titulo">
+              <h1 ref={tituloRef} tabIndex={tituloRef ? -1 : undefined} className="kz-titulo">
+                {titulo}
+              </h1>
+              {ouvir}
+            </div>
+          ) : null}
           {frase ? <p className="kz-apoio kz-cabecalho__frase">{frase}</p> : null}
         </div>
+        {numeros ? <div className="kz-cabecalho__numeros">{numeros}</div> : null}
         {children ? <div className="kz-cabecalho__lado">{children}</div> : null}
-        {apoios ? <span className={children ? undefined : 'kz-solto'}>{apoios}</span> : null}
+        {apoios ? <span className="kz-cabecalho__apoios">{apoios}</span> : null}
       </div>
     </header>
   )

@@ -251,12 +251,15 @@
   .kz-ouvir--apoios {
     color: var(--sz-ink);
   }
+  /* No celular, os dois botões do alto da página ficam só com o desenho. */
   @media (width < 40rem) {
-    .kz-ouvir--apoios {
+    .kz-ouvir--apoios,
+    .kz-cabecalho__titulo > .kz-ouvir {
       width: var(--fx-ouvir);
       padding: 0;
     }
-    .kz-ouvir--apoios > span {
+    .kz-ouvir--apoios > span,
+    .kz-cabecalho__titulo > .kz-ouvir > .kz-ouvir__palavra {
       position: absolute;
       width: 1px;
       height: 1px;
@@ -742,6 +745,7 @@
     color: var(--sz-ink);
   }
   .kz-cabecalho__centro {
+    flex: 1;
     min-width: 0;
   }
   .kz-cabecalho__titulo {
@@ -750,29 +754,65 @@
     gap: calc(var(--fx-vao) * 0.5);
     min-width: 0;
   }
+  /* Um nome comprido sem espaço quebra em vez de empurrar a página para o lado. */
+  .kz-cabecalho__titulo > .kz-titulo {
+    min-width: 0;
+  }
   .kz-cabecalho__lado {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: flex-end;
     gap: 1.125rem;
-    margin-inline-start: auto;
+  }
+  .kz-cabecalho__apoios {
+    flex: none;
   }
   .kz-cabecalho__frase {
     margin-top: 0.25rem;
   }
-  /* No celular, a ação da página desce para baixo do título; Apoios continua no alto. */
+  /* No celular: Voltar, título e Apoios no alto; embaixo, na linha inteira, a frase e a ação. O Ouvir
+     fica ao lado do título enquanto a palavra mais comprida couber. Os números ficam no alto do app. */
   @media (width < 40rem) {
     .kz-cabecalho > .kz-linha {
       flex-wrap: wrap;
+      row-gap: 0.5rem;
     }
     .kz-cabecalho__centro {
-      flex: 1;
+      display: contents;
     }
+    .kz-cabecalho__titulo {
+      flex: 1;
+      flex-wrap: wrap;
+    }
+    .kz-cabecalho__titulo > .kz-titulo {
+      flex: 1 1 min-content;
+      max-width: max-content;
+    }
+    .kz-cabecalho__numeros {
+      display: none;
+    }
+    .kz-cabecalho__apoios {
+      margin-inline-start: auto;
+    }
+    .kz-cabecalho__frase,
     .kz-cabecalho__lado {
       order: 1;
       flex-basis: 100%;
       justify-content: flex-start;
+    }
+  }
+  /* No tablet, a ação da página ocupa o lugar dos números. */
+  @media (width < 64rem) {
+    .kz-cabecalho:has(.kz-cabecalho__lado) .kz-cabecalho__numeros {
+      display: none;
+    }
+  }
+  /* No celular estreito o título não divide a linha com o Voltar. */
+  @media (width < 24rem) {
+    .kz-cabecalho__centro:not(:first-child) > .kz-cabecalho__titulo {
+      order: 1;
+      flex-basis: 100%;
     }
   }
   :is([data-band="faisca"], [data-band="explorador"]) .kz-cabecalho__frase {
@@ -926,12 +966,12 @@
   .kz-recado--pagina {
     min-height: min(60dvh, 25rem);
   }
-  .kz-recado--pagina .kz-figura {
+  .kz-recado--com-cor .kz-figura {
     --kz-vezes: 3;
     border-radius: 50%;
     background: color-mix(in oklab, var(--kz-cor) 15%, #fff);
   }
-  .kz-recado--pagina .kz-figura > * {
+  .kz-recado--com-cor .kz-figura > * {
     width: 70%;
     height: 70%;
   }
@@ -958,6 +998,33 @@
     }
   }
 
+  /* ── No lugar do que ainda não abriu: uma espera ou um recado, no meio dele ── */
+  .kz-no-lugar {
+    display: grid;
+    flex: 1;
+    place-items: center;
+    width: 100%;
+    min-height: min(100%, 24rem);
+    padding: var(--fx-vao);
+    overflow-y: auto;
+  }
+  .kz-no-lugar > .kz-carta {
+    width: 100%;
+    max-width: 62rem;
+  }
+  /* A aula retomando: sair e o nome dela em cima, e a espera na área toda. */
+  .kz-retomada {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: var(--fx-vao);
+    width: 100%;
+    max-width: 69rem;
+    min-height: calc(100dvh - 9rem);
+    margin-inline: auto;
+    padding: var(--fx-vao);
+  }
+
   /* ── Espera: só aparece depois de 0,4 s, para a espera curta não piscar ── */
   .kz-espera {
     display: flex;
@@ -971,22 +1038,87 @@
     text-align: center;
     animation: kz-aparece 0.2s ease-out 0.4s both;
   }
+  .kz-espera[data-ja-vista] {
+    animation: none;
+  }
+  .kz-espera--dentro {
+    --fx-espera: 11.25rem;
+    padding: calc(var(--fx-vao) * 0.5);
+  }
   .kz-espera__cena {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: calc(var(--fx-vao) * 1.3);
+    gap: calc(var(--fx-vao) * 1.4);
     width: 100%;
     max-width: 45rem;
     height: var(--fx-espera);
+    padding-inline: calc(var(--fx-vao) * 0.6);
     border-radius: calc(var(--fx-raio-carta) * 0.8);
     background: color-mix(in oklab, var(--kz-cor, var(--sz-action)) 14%, #fff);
   }
   .kz-espera__cena .kz-figura {
-    --kz-vezes: 2.2;
+    --fx-zappy: calc(var(--fx-espera) * 0.62);
   }
   .kz-espera__cena .kz-ladrilho {
     --kz-lado: calc(var(--fx-espera) * 0.37);
+  }
+  /* O desenho do que abre: a capa do jogo, os blocos, o pincel, os cubos. */
+  .kz-espera__figura {
+    flex: 0 1 auto;
+    min-width: 0;
+    height: calc(var(--fx-espera) * 0.58);
+  }
+  .kz-espera__figura > * {
+    display: block;
+    width: auto;
+    max-width: 100%;
+    height: 100%;
+  }
+  .kz-espera__figura > img {
+    border: 0.375rem solid #fff;
+    border-radius: var(--fx-raio);
+    object-fit: cover;
+  }
+  /* A aula: o Zappy em cima e as partes dela, que acendem uma por uma. */
+  .kz-espera__cena--aula {
+    flex-direction: column;
+    gap: calc(var(--fx-espera) * 0.09);
+  }
+  .kz-espera__cena--aula .kz-figura {
+    --fx-zappy: calc(var(--fx-espera) * 0.4);
+  }
+  .kz-espera__partes {
+    --kz-lado: calc(var(--fx-espera) * 0.19);
+    display: flex;
+    justify-content: center;
+    gap: calc(var(--kz-lado) * 0.3);
+    width: 100%;
+  }
+  .kz-espera__partes > span {
+    display: grid;
+    flex: 0 1 var(--kz-lado);
+    place-items: center;
+    min-width: 0;
+    aspect-ratio: 1;
+    border-radius: 30%;
+    background: var(--kz-cor);
+    color: var(--kz-tinta);
+    animation: kz-acende 4.8s ease-in-out calc(var(--kz-vez) * 0.4s) infinite both;
+  }
+  .kz-espera__partes > span > svg {
+    width: 56%;
+    height: 56%;
+  }
+  .kz-espera__titulo {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: calc(var(--fx-vao) * 0.5);
+  }
+  .kz-espera__titulo > h2 {
+    text-wrap: balance;
   }
   .kz-espera > p {
     max-width: 46ch;
@@ -994,42 +1126,28 @@
     color: var(--sz-ink-muted);
     font-weight: 800;
     font-size: var(--fx-texto);
+    text-wrap: balance;
   }
-  .kz-espera__anda {
+  .kz-pontos {
     display: inline-flex;
+    flex: none;
     gap: 0.5625rem;
   }
-  .kz-espera__anda > i {
+  .kz-pontos > i {
     width: 0.875rem;
     height: 0.875rem;
     border-radius: 999px;
     background: var(--sz-action);
     animation: kz-pula 1.2s ease-in-out infinite;
   }
-  .kz-espera__anda > i:nth-child(2) {
+  .kz-pontos > i:nth-child(2) {
     animation-delay: 0.15s;
   }
-  .kz-espera__anda > i:nth-child(3) {
+  .kz-pontos > i:nth-child(3) {
     animation-delay: 0.3s;
   }
-  /* Do Arquiteto em diante: a mesma cena num cartão menor, e uma linha que anda. */
-  :is([data-band="arquiteto"], [data-band="visionario"], [data-band="realizador"]) .kz-espera {
-    flex: none;
-    width: min(28.75rem, 100%);
-    margin: auto;
-  }
-  :is([data-band="arquiteto"], [data-band="visionario"], [data-band="realizador"])
-    .kz-espera__cena
-    .kz-figura {
-    --kz-vezes: 1.6;
-  }
-  :is([data-band="arquiteto"], [data-band="visionario"], [data-band="realizador"])
-    .kz-espera__cena
-    .kz-ladrilho {
-    --kz-lado: calc(var(--fx-espera) * 0.45);
-  }
-  :is([data-band="arquiteto"], [data-band="visionario"], [data-band="realizador"])
-    .kz-espera__anda {
+  .kz-espera__linha {
+    display: none;
     position: relative;
     overflow: hidden;
     width: 100%;
@@ -1037,21 +1155,88 @@
     border-radius: 999px;
     background: var(--sz-ground-alt);
   }
-  :is([data-band="arquiteto"], [data-band="visionario"], [data-band="realizador"])
-    .kz-espera__anda
-    > i {
+  .kz-espera__linha::after {
+    content: "";
     position: absolute;
     inset-block: 0;
+    left: 0;
     width: 45%;
-    height: auto;
     border-radius: 999px;
+    background: var(--sz-action);
     animation: kz-corre 1.4s ease-in-out infinite;
   }
+  @media (width < 40rem) {
+    .kz-espera__cena {
+      gap: calc(var(--fx-vao) * 0.8);
+    }
+    .kz-espera__titulo > .kz-pontos {
+      flex-basis: 100%;
+      justify-content: center;
+      order: 1;
+    }
+    .kz-espera > .kz-acoes {
+      flex-direction: column;
+      width: 100%;
+    }
+    .kz-espera > .kz-acoes > .kz-botao {
+      width: 100%;
+    }
+  }
+  /* Do Arquiteto em diante: a mesma cena num cartão menor, e uma linha que anda. */
+  :is([data-band="arquiteto"], [data-band="visionario"], [data-band="realizador"]) .kz-espera {
+    flex: none;
+    gap: calc(var(--fx-vao) * 0.7);
+    width: min(28.75rem, 100%);
+    margin: auto;
+    padding: calc(var(--fx-vao) * 0.8) calc(var(--fx-vao) * 0.8) calc(var(--fx-vao) * 1.1);
+  }
   :is([data-band="arquiteto"], [data-band="visionario"], [data-band="realizador"])
-    .kz-espera__anda
-    > i
-    + i {
+    .kz-espera[data-espera="demorando"] {
+    width: min(33.75rem, 100%);
+  }
+  :is([data-band="arquiteto"], [data-band="visionario"], [data-band="realizador"])
+    .kz-espera__cena
+    .kz-ladrilho {
+    --kz-lado: calc(var(--fx-espera) * 0.45);
+  }
+  :is([data-band="arquiteto"], [data-band="visionario"], [data-band="realizador"])
+    .kz-espera__figura {
+    height: calc(var(--fx-espera) * 0.66);
+  }
+  :is([data-band="arquiteto"], [data-band="visionario"], [data-band="realizador"])
+    .kz-espera__partes {
+    --kz-lado: calc(var(--fx-espera) * 0.235);
+  }
+  :is([data-band="arquiteto"], [data-band="visionario"], [data-band="realizador"])
+    :is(.kz-espera, .kz-andamento)
+    .kz-pontos {
     display: none;
+  }
+  :is([data-band="arquiteto"], [data-band="visionario"], [data-band="realizador"])
+    .kz-espera__linha {
+    display: block;
+  }
+  .kz-andamento {
+    display: grid;
+    place-items: center;
+    width: min(18rem, 100%);
+    min-height: 1.75rem;
+  }
+  .kz-espera-curta {
+    display: inline-flex;
+    align-items: center;
+    gap: calc(var(--fx-vao) * 0.5);
+    padding-block: 0.4em;
+    color: var(--sz-ink);
+    font-size: var(--fx-texto);
+    line-height: 1.3;
+    text-align: start;
+    animation: kz-aparece 0.2s ease-out 0.4s both;
+  }
+  .kz-espera-curta > .kz-pontos > i {
+    width: 0.625rem;
+    height: 0.625rem;
+    background: var(--kz-cor);
   }
 
   /* ── Aviso curto ── */
@@ -1970,14 +2155,31 @@ html[data-sz-ouvir="false"] .kz-ouvir:not(.kz-ouvir--apoios) {
     left: 100%;
   }
 }
+/* Sem movimento, a parte fica acesa. */
+@keyframes kz-acende {
+  0%,
+  92%,
+  100% {
+    background: #fff;
+    color: var(--sz-ink-muted);
+  }
+  10%,
+  82% {
+    background: var(--kz-cor);
+    color: var(--kz-tinta);
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   :is(.kz-botao, .kz-quadrado, .kz-ouvir) {
     transition: none;
   }
-  .kz-espera__anda > i {
+  :is(.kz-pontos > i, .kz-espera__linha::after, .kz-espera__partes > span) {
     animation: none;
   }
 }
-[data-sz-reduced-motion="true"] .kz-espera__anda > i {
+[data-sz-reduced-motion="true"] :is(.kz-pontos > i, .kz-espera__linha, .kz-espera__partes > span) {
+  animation: none;
+}
+[data-sz-reduced-motion="true"] .kz-espera__linha::after {
   animation: none;
 }

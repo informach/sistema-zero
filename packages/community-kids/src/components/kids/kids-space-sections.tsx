@@ -1,39 +1,21 @@
 'use client'
 
-import { AGE_BAND_DEFINITIONS } from '@sistemazero/core/age-bands'
 import { kidsPageCopy } from '@sistemazero/core/kids-platform'
 import { ModerationNotices } from '@sistemazero/member-shell/components/hub/moderation-notices'
-import { ZappyOuvirButton } from '@sistemazero/member-shell/components/zappy-ouvir-button'
-import {
-  ArrowRight,
-  Bot,
-  Handshake,
-  Hash,
-  Images,
-  Lock,
-  Megaphone,
-  MessagesSquare,
-  Rocket,
-  ShieldCheck,
-} from 'lucide-react'
+import { ArrowRight, Handshake, Hash, Lock, Megaphone, Rocket, ShieldCheck } from 'lucide-react'
 import Link from 'next/link'
 import type { ReactNode } from 'react'
-import { type BandVisual, jeitoDeProjeto, tamanhoFx } from '@/lib/band-visual'
+import { AltoDaPagina } from '@/components/kids/moldura/alto-da-pagina'
+import { type BandVisual, tamanhoFx } from '@/lib/band-visual'
 import { cn } from '@/lib/cn'
 import type { HubChannelView, HubSpaceView } from '@/lib/types'
 import { useEnvioDireto } from '@/lib/use-envio-direto'
-import { KidsBackButton } from './back-button'
 import { ClubeActivityBell } from './clube-activity-bell'
 import { ClubeCombinados, COMBINADOS } from './clube-combinados'
-import { ConstrutorTopo } from './explorador/explorador-parts'
-import { corDa, FaiscaCabecalho } from './faisca/faisca-parts'
+import { corDa } from './faisca/faisca-parts'
 import { KidsChip } from './kids-chip'
 import { KidsClosingCard } from './kids-closing-card'
-import { KidsEyebrow } from './kids-eyebrow'
-import { KidsHero } from './kids-hero'
-import { KidsPageHeader } from './kids-page-header'
 import { MURAL_SORTS, type MuralSort, muralSortsFor } from './mural-sort'
-import { backToSection } from './nav'
 
 /**
  * As peças de MOLDURA do Mural e do Clube no desenho das telas-modelo (11/09/2026):
@@ -47,7 +29,7 @@ import { backToSection } from './nav'
  * conteúdo (full review de 11/09/2026). Quem escreve a descrição de verdade é o admin.
  */
 
-/** Cabeçalho do Mural: seta para a Comunidade, título do espaço e os filtros. */
+/** O alto do Mural: o nome do espaço e os filtros. */
 export function MuralHeader({
   space,
   sort,
@@ -60,19 +42,10 @@ export function MuralHeader({
   /** O Arquiteto com turma da oficina: "Minha turma / Toda a faixa". */
   turma?: boolean
 }) {
+  const frase = space.description || kidsPageCopy(space.audienceBand ?? null).community
   return (
     <>
-      <KidsPageHeader
-        back={backToSection('/mural-dos-criadores')}
-        eyebrow="Comunidade · vitrine da turma"
-        eyebrowIcon={Images}
-        title={
-          space.audienceBand
-            ? `${space.name} · ${AGE_BAND_DEFINITIONS[space.audienceBand].defaultName}`
-            : space.name
-        }
-        subtitle={space.description || kidsPageCopy(space.audienceBand ?? null).community}
-      />
+      <AltoDaPagina titulo={space.name} frase={frase} fala={[space.name, frase]} />
       <div className="mt-6 flex flex-wrap items-center justify-between gap-2.5">
         {space.audienceBand !== 'faisca' ? (
           <div role="group" aria-label="Ordem dos jogos" className="flex flex-wrap gap-2.5">
@@ -88,9 +61,6 @@ export function MuralHeader({
             ))}
           </div>
         ) : null}
-        <ZappyOuvirButton
-          textos={[space.name, kidsPageCopy(space.audienceBand ?? null).community]}
-        />
         {/* O retorno da equipe sobre avisos e publicações (Famílias e Escolas, lote 7). */}
         <ModerationNotices />
       </div>
@@ -98,11 +68,7 @@ export function MuralHeader({
   )
 }
 
-/**
- * Cabeçalho do Clube: a pílula de contexto e o HERÓI azul com o nome do espaço (na
- * tela-modelo o título mora dentro do azul, por isso o herói leva o `h1`), o sino das
- * respostas e os Combinados em pílula branca.
- */
+/** O alto do Clube: o nome do espaço, o sino das respostas, os Combinados e os avisos. */
 export function ClubeHeader({
   space,
   viewerId,
@@ -114,41 +80,17 @@ export function ClubeHeader({
   channelIds: string[]
   onOpenThreadById: (id: string) => void
 }) {
-  const back = backToSection('/clube-dos-criadores')
+  const frase = space.description || kidsPageCopy(space.audienceBand ?? null).community
   return (
-    <>
-      <div className="flex flex-col items-start">
-        {back ? (
-          <KidsBackButton href={back.href} label={back.label} showLabel className="mb-5" />
-        ) : null}
-        <KidsEyebrow icon={MessagesSquare}>Comunidade · conversa</KidsEyebrow>
-      </div>
-      <KidsHero
-        className="mt-6"
-        icon={Bot}
-        titleAs="h1"
-        title={
-          space.audienceBand
-            ? `${space.name} · ${AGE_BAND_DEFINITIONS[space.audienceBand].defaultName}`
-            : space.name
-        }
-        description={space.description || kidsPageCopy(space.audienceBand ?? null).community}
-        actions={
-          <>
-            <ZappyOuvirButton
-              textos={[space.name, kidsPageCopy(space.audienceBand ?? null).community]}
-            />
-            <ClubeActivityBell
-              viewerId={viewerId}
-              channelIds={channelIds}
-              onOpenThread={onOpenThreadById}
-            />
-            <ClubeCombinados viewerId={viewerId} variant="heroi" />
-            <ModerationNotices buttonClassName="sz-btn-gradient sz-btn-inverso relative h-[2.875rem] gap-2 px-6" />
-          </>
-        }
+    <AltoDaPagina titulo={space.name} frase={frase} fala={[space.name, frase]}>
+      <ClubeActivityBell
+        viewerId={viewerId}
+        channelIds={channelIds}
+        onOpenThread={onOpenThreadById}
       />
-    </>
+      <ClubeCombinados viewerId={viewerId} />
+      <ModerationNotices />
+    </AltoDaPagina>
   )
 }
 
@@ -340,11 +282,7 @@ export function EspacoTopoDaFaixa({
   const tam = tamanhoFx(faixa ?? null) ? `fx-botao--${tamanhoFx(faixa ?? null)}` : ''
   return (
     <div className="flex flex-col gap-5">
-      {jeitoDeProjeto(faixa ?? null) ? (
-        <ConstrutorTopo titulo={space.name} frase={frase} />
-      ) : (
-        <FaiscaCabecalho titulo={space.name} fala={[space.name, frase]} />
-      )}
+      <AltoDaPagina titulo={space.name} frase={frase} fala={[space.name, frase]} />
       <div className="flex flex-wrap items-center gap-3">
         {wall ? (
           space.audienceBand !== 'faisca' ? (
@@ -374,7 +312,7 @@ export function EspacoTopoDaFaixa({
               channelIds={channelIds}
               onOpenThread={onOpenThreadById}
             />
-            <ClubeCombinados viewerId={viewerId} variant="heroi" />
+            <ClubeCombinados viewerId={viewerId} />
           </>
         )}
         <ModerationNotices />

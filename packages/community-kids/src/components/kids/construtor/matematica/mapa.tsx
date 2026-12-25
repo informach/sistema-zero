@@ -4,7 +4,7 @@ import { EsperaDaFaixa } from '@sistemazero/member-shell/components/estados/esta
 import { useNarracaoZappy } from '@sistemazero/member-shell/components/use-narracao-zappy'
 import { useRouter } from 'next/navigation'
 import { type ReactNode, useEffect, useRef, useState } from 'react'
-import { KidsAccessUnavailable } from '@/components/kids/kids-access-unavailable'
+import { MapaNaoAbriu } from '@/components/kids/moldura/nao-abriu'
 import { activityAttemptHref } from '@/lib/activity-return'
 import { gameDocument, levelNames, mathBand } from './tela'
 import { connect, constructorLevel } from './tentativas'
@@ -13,12 +13,14 @@ export function ConstructorMap({
   library,
   subject,
   items,
+  voltar,
   extra,
   jogo = null,
 }: {
   library: string
   subject: string
   items: ActivityCataloguePage['items']
+  voltar: string
   extra?: ReactNode
   /** Abrir direto neste jogo do Básico do Construtor, do Inventor, do Arquiteto, do Visionário ou do Realizador (1–25), vindo do "Treinar" do simulado. */
   jogo?: number | null
@@ -175,9 +177,9 @@ export function ConstructorMap({
   }, [items, library, subject, retry, router, level, band, falar, parar, narracao, jogo])
   if (failure)
     return (
-      <KidsAccessUnavailable
-        title="Não deu para abrir o mapa agora."
-        onRetry={() => {
+      <MapaNaoAbriu
+        voltar={voltar}
+        tentarDeNovo={() => {
           fail(false)
           reload((n) => n + 1)
         }}

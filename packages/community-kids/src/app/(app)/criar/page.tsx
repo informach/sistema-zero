@@ -3,6 +3,7 @@ import type { CreativeToolId } from '@sistemazero/core/journey'
 import { kidsPageCopy } from '@sistemazero/core/kids-platform'
 import { StudioWarmup } from '@sistemazero/member-shell/components/creator/studio-warmup'
 import { EsqueletoDeCriacoes } from '@sistemazero/member-shell/components/estados/esqueletos-de-lista'
+import { Botao } from '@sistemazero/member-shell/components/kids'
 import { LiveCreationList } from '@sistemazero/member-shell/components/live/live-creation-list'
 import { Code2, Plus, Sparkles } from 'lucide-react'
 import Link from 'next/link'
@@ -13,14 +14,13 @@ import { ARQ_FERRAMENTA } from '@/components/kids/arquiteto/ferramentas'
 import { ConstrutorAcervo } from '@/components/kids/construtor/construtor-acervo'
 import { CreatorWorks } from '@/components/kids/creator-works'
 import { CriarDoExplorador, type EscolhaDoCriar } from '@/components/kids/explorador/criar'
-import { ConstrutorTopo } from '@/components/kids/explorador/explorador-parts'
 import { FaiscaCriar, type FaiscaEscolha } from '@/components/kids/faisca/faisca-criar'
-import { corDa, FAISCA_COR } from '@/components/kids/faisca/faisca-parts'
+import { FAISCA_COR } from '@/components/kids/faisca/faisca-parts'
 import { FAISCA_FERRAMENTA } from '@/components/kids/home/faisca-home'
 import { KidsBand } from '@/components/kids/kids-band'
-import { KidsPageHeader } from '@/components/kids/kids-page-header'
 import { LearningOrientation } from '@/components/kids/learning-orientation'
-import { ApoiosDaPagina } from '@/components/kids/moldura/apoios-da-pagina'
+import { AltoDaPagina } from '@/components/kids/moldura/alto-da-pagina'
+import { NumerosDaPagina } from '@/components/kids/moldura/numeros-da-pagina'
 import { ToolArt } from '@/components/kids/tool-art'
 import { bandName } from '@/lib/band-tracks'
 import { bandTheme, bandVisual, jeitoDeProjeto, jeitoPequeno } from '@/lib/band-visual'
@@ -94,6 +94,27 @@ export default async function CriarPage() {
     (product) => tools.find((tool) => tool.id === product)?.owned !== false,
   )
   const visual = bandVisual(band)
+  const frase = kidsPageCopy(band).create
+  const alto = (
+    <AltoDaPagina
+      titulo="Criar"
+      frase={frase}
+      fala={['Criar', frase]}
+      numeros={<NumerosDaPagina />}
+    >
+      {primeira ? (
+        <Botao
+          como={Link}
+          href={TOOL_SIGNATURE[primeira.id].href}
+          prefetch={false}
+          papel="seguir"
+          icone={Plus}
+        >
+          {jeitoDeProjeto(visual) ? 'Novo projeto' : 'Nova criação'}
+        </Botao>
+      ) : null}
+    </AltoDaPagina>
+  )
   if (bandTheme(band) === 'arquiteto') {
     const abre = new Set(ordered.filter(opens).map((tool) => tool.id))
     const [grade, duvidas] = await Promise.all([
@@ -119,24 +140,7 @@ export default async function CriarPage() {
     return (
       <KidsBand tone="creme" innerClassName="flex flex-col gap-6">
         {warmup}
-        <div className="flex flex-wrap items-start gap-4">
-          <div className="min-w-0 flex-1">
-            <h1 className="sz-display text-[2.375rem] leading-tight">Criar</h1>
-            <p className="mt-1 font-bold text-(--sz-ink-muted) text-[1.0625rem]">
-              Integre componentes, compare soluções e revise o conjunto com critérios.
-            </p>
-          </div>
-          {primeira ? (
-            <Link
-              href={TOOL_SIGNATURE[primeira.id].href}
-              prefetch={false}
-              className="aq-botao shrink-0"
-            >
-              <Plus className="size-5" aria-hidden />
-              Nova criação
-            </Link>
-          ) : null}
-        </div>
+        {alto}
         <Orientacao />
         <ul className="m-0 grid list-none gap-4 p-0 sm:grid-cols-2 xl:grid-cols-4">
           {ordered.map((tool) => {
@@ -238,7 +242,6 @@ export default async function CriarPage() {
           escolhas={escolhas}
           criacoes={grade?.items ?? null}
           completo={grade?.complete ?? false}
-          apoios={<ApoiosDaPagina />}
         />
       </KidsBand>
     )
@@ -264,6 +267,7 @@ export default async function CriarPage() {
       <KidsBand tone="creme" innerClassName="flex flex-col gap-8">
         {warmup}
         <CriarDoExplorador
+          numerosDoAlto={<NumerosDaPagina />}
           escolhas={escolhas}
           criacoes={grade?.items ?? null}
           completo={grade?.complete ?? false}
@@ -314,23 +318,7 @@ export default async function CriarPage() {
     return (
       <KidsBand tone="creme" innerClassName="flex flex-col gap-7">
         {warmup}
-        <ConstrutorTopo
-          titulo="Criar"
-          frase={kidsPageCopy(band).create}
-          extra={
-            primeira ? (
-              <Link
-                href={TOOL_SIGNATURE[primeira.id].href}
-                prefetch={false}
-                className={inventor ? 'fx-botao fx-botao--in' : 'fx-botao fx-botao--co'}
-                style={corDa('inicio')}
-              >
-                <Plus className="size-5" aria-hidden />
-                Novo projeto
-              </Link>
-            ) : null
-          }
-        />
+        {alto}
         <ul className="m-0 grid list-none gap-4 p-0 md:grid-cols-2">
           {visiveis.map((tool) => {
             const { parte } = FAISCA_FERRAMENTA[tool.id]
@@ -423,18 +411,7 @@ export default async function CriarPage() {
   return (
     <KidsBand tone="creme" innerClassName="flex flex-col gap-6">
       {warmup}
-      <div className="flex flex-wrap items-start justify-between gap-4">
-        <KidsPageHeader title="Criar" subtitle={kidsPageCopy(band).create} />
-        {primeira ? (
-          <Link
-            href={TOOL_SIGNATURE[primeira.id].href}
-            prefetch={false}
-            className="sz-btn-gradient h-12 shrink-0 px-6"
-          >
-            Nova criação
-          </Link>
-        ) : null}
-      </div>
+      {alto}
 
       <LearningOrientation band={band} />
       <ul className="m-0 grid list-none gap-4 p-0 [grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr))]">

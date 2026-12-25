@@ -11,6 +11,8 @@ import { ZappyOuvirButton } from '@sistemazero/member-shell/components/zappy-ouv
 import { ChevronDown, HandHeart, Layers, Mail, Play, Search, X } from 'lucide-react'
 import Link from 'next/link'
 import { type ReactNode, useId, useMemo, useState } from 'react'
+import { AltoDaPagina, type Volta } from '@/components/kids/moldura/alto-da-pagina'
+import { voltarPara } from '@/components/kids/nav'
 import { assuntosDaAjuda, tomDoTutorial, tutoriaisDoInicio } from '@/lib/ajuda-explorador'
 import { cn } from '@/lib/cn'
 import { HELP_COLLECTION_ICON } from '@/lib/help-collections'
@@ -18,7 +20,6 @@ import { corDa, type FaiscaParte } from '../../faisca/faisca-parts'
 import { ChamarAdulto } from '../../moldura/chamar-adulto'
 import { ToolArt } from '../../tool-art'
 import { ExploradorRecado, ExploradorSecao, Ladrilho, OuvirRedondo } from '../pagina'
-import { EspacoTopo } from './pecas'
 
 const COR: Record<HelpCollectionTone, FaiscaParte> = {
   marca: 'inicio',
@@ -85,7 +86,7 @@ export function Ajuda({
 
   return (
     <>
-      <EspacoTopo
+      <AltoDaPagina
         titulo={titulo}
         fala={[titulo, 'Escolha quem pode ajudar ou toque em um assunto.']}
       />
@@ -226,10 +227,10 @@ export function AssuntoDaAjuda({
 }) {
   return (
     <>
-      <EspacoTopo
+      <AltoDaPagina
         titulo={titulo}
         fala={[titulo, 'Toque no que você quer fazer.']}
-        voltar={{ href: '/como-fazer', rotulo: 'Voltar para Me ajuda' }}
+        voltar={voltarPara('/como-fazer', 'Me ajuda')}
       />
       {tutorials.length ? (
         <Tutoriais rotulo={titulo} itens={tutorials} />
@@ -344,7 +345,7 @@ export function PassosDaAjuda({
 }: {
   titulo: string
   resumo: string
-  voltar: { href: string; rotulo: string }
+  voltar: Volta | null
   tool: HelpTutorialEntry['toolRef']
   passos: readonly PassoDaAjuda[]
   video?: ReactNode
@@ -354,7 +355,7 @@ export function PassosDaAjuda({
   const cor = COR[tomDoTutorial(tool)]
   return (
     <>
-      <EspacoTopo titulo={titulo} fala={[titulo, resumo]} voltar={voltar} />
+      <AltoDaPagina titulo={titulo} fala={[titulo, resumo]} voltar={voltar} />
       {resumo ? <p className="m-0 font-extrabold text-xl leading-snug">{resumo}</p> : null}
       {aviso}
       {video}

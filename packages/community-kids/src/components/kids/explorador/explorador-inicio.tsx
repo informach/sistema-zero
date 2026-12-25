@@ -15,10 +15,10 @@ import {
   Sparkles,
   Target,
   Trophy,
-  Zap,
 } from 'lucide-react'
 import Link from 'next/link'
 import type { ReactNode } from 'react'
+import { AltoDaPagina } from '@/components/kids/moldura/alto-da-pagina'
 import { cn } from '@/lib/cn'
 import type { HomeAction, HomeCreation, homeModel } from '@/lib/home-model'
 import { knownTier, tierInfo } from '@/lib/league-info'
@@ -34,14 +34,7 @@ import { ToolArt } from '../tool-art'
 import type { ExploradorHomeNumeros } from './explorador-home'
 import type { ParteDaAula } from './explorador-parts'
 import { JaMontouBlocos } from './ja-montou-blocos'
-import {
-  ExploradorHeroi,
-  ExploradorSecao,
-  ExploradorTopo,
-  Ladrilho,
-  LinkComSeta,
-  OuvirRedondo,
-} from './pagina'
+import { ExploradorHeroi, ExploradorSecao, Ladrilho, LinkComSeta, OuvirRedondo } from './pagina'
 
 /**
  * O Início do Explorador (proposta de 24/12/2026, pranchas Main, InicioPrimeira, InicioPronto e
@@ -60,6 +53,8 @@ export interface ExploradorInicioProps {
   pintaAvailable: boolean
   partes: readonly ParteDaAula[]
   numeros: ExploradorHomeNumeros | null
+  /** Os números no alto da página (`NumerosDaPagina`). */
+  numerosDoAlto?: ReactNode
   missoes: readonly MissionView[]
   liga: LeagueMeView | null
   rankingShown: boolean
@@ -80,6 +75,7 @@ export function ExploradorInicio({
   pintaAvailable,
   partes,
   numeros,
+  numerosDoAlto,
   missoes,
   liga,
   rankingShown,
@@ -97,9 +93,8 @@ export function ExploradorInicio({
   const faltouOQueFazer = model.hasReadFailure && !criacoesFalharam
   return (
     <div className="flex flex-col gap-8">
-      <ExploradorTopo
+      <AltoDaPagina
         titulo={saudacao.titulo}
-        saudacao={saudacao.catalogo}
         fala={[
           saudacao.texto,
           primeiraVez
@@ -108,8 +103,8 @@ export function ExploradorInicio({
               ? 'Você fez tudo de hoje!'
               : 'Vamos continuar de onde você parou?',
         ]}
-        direita={!primeiraVez && numeros ? <NumerosDoAlto numeros={numeros} /> : null}
-        direitaSoNoLargo
+        saudacao={saudacao.catalogo}
+        numeros={primeiraVez ? null : numerosDoAlto}
       />
       {live ? <EncontroDeHoje live={live} /> : null}
       {faltouOQueFazer ? (
@@ -148,54 +143,6 @@ export function ExploradorInicio({
       {novidade && !primeiraVez && !tudoFeito ? <Novidade course={novidade} /> : null}
       {avisoFamilia ? <AvisoDaFamilia /> : null}
     </div>
-  )
-}
-
-/** Os três números, uma vez na página: dias seguidos, moedas e XP. Levam ao Meu espaço. */
-function NumerosDoAlto({ numeros }: { numeros: ExploradorHomeNumeros }) {
-  const { dias, moedas, xp, mostrarDias } = numeros
-  const pilula =
-    'flex min-h-13 items-center gap-2 rounded-full bg-white px-4 font-black text-xl shadow-[0_0_0_2px_var(--sz-line)]'
-  return (
-    <ul className="m-0 flex list-none flex-wrap gap-2.5 p-0" aria-label="Seus números">
-      {mostrarDias ? (
-        <li>
-          <Link
-            href="/perfil"
-            prefetch={false}
-            aria-label={`${dias} ${dias === 1 ? 'dia seguido' : 'dias seguidos'}`}
-            className={cn(pilula, 'text-[#a33408]')}
-          >
-            <Flame className="size-6" fill="currentColor" strokeWidth={1.5} aria-hidden />
-            {dias}
-          </Link>
-        </li>
-      ) : null}
-      {moedas !== null ? (
-        <li>
-          <Link
-            href="/perfil"
-            prefetch={false}
-            aria-label={`${moedas} moedas Zappy`}
-            className={pilula}
-          >
-            <img src="/zappy/coin.webp" alt="" className="size-7" width={28} height={28} />
-            {moedas}
-          </Link>
-        </li>
-      ) : null}
-      <li>
-        <Link
-          href="/perfil"
-          prefetch={false}
-          aria-label={`${xp} pontos de XP`}
-          className={cn(pilula, 'text-(--sz-action-step)')}
-        >
-          <Zap className="size-6" strokeWidth={2.6} aria-hidden />
-          {xp}
-        </Link>
-      </li>
-    </ul>
   )
 }
 

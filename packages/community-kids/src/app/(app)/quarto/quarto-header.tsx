@@ -6,7 +6,7 @@ import { backToSection } from '@/components/kids/nav'
  * MESMA linha das moedas e do Salvar (o `RoomBuilder` desenha a barra), como no avatar. Mora aqui
  * para a página e o esqueleto usarem o MESMO (a troca de um para o outro não pula).
  *
- * Até 27/10/2026 era um `KidsPageHeader` numa faixa própria (seta, selo "Meu espaço", título
+ * Até 27/10/2026 era o cabeçalho comum numa faixa própria (seta, selo "Meu espaço", título
  * grande e subtítulo): 291px que o quarto perdia, e a página rolava. O título segue o do avatar:
  * escondido para os olhos no celular, onde a linha é estreita, e lido pelo leitor de tela.
  *

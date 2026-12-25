@@ -12,12 +12,13 @@ import {
 } from 'lucide-react'
 import Link from 'next/link'
 import type { ReactNode } from 'react'
+import { AltoDaPagina } from '@/components/kids/moldura/alto-da-pagina'
 import { cn } from '@/lib/cn'
 import type { ConquistaDoExplorador } from '@/lib/conquistas-explorador'
 import { corDa, FaiscaBotao } from '../../faisca/faisca-parts'
 import { KidsAvatar } from '../../kids-avatar'
 import { ZappyCoin } from '../../zappy-coin'
-import { ExploradorSecao, ExploradorTopo, Ladrilho } from '../pagina'
+import { ExploradorSecao, Ladrilho } from '../pagina'
 import { MudarNomeBotao } from './mudar-nome'
 import { AvisoDaFamilia, Pilula, Porta } from './pecas'
 
@@ -44,6 +45,7 @@ export function MeuEspaco({
   recentes,
   voz,
   avisos,
+  numerosDoAlto,
 }: {
   profileId: string
   nome: string
@@ -65,12 +67,15 @@ export function MeuEspaco({
   /** A fala ligada pela família (o microfone do apelido). */
   voz: boolean
   avisos?: ReactNode
+  /** Dias, moedas e XP, no alto da página. */
+  numerosDoAlto?: ReactNode
 }) {
   return (
     <>
-      <ExploradorTopo
+      <AltoDaPagina
         titulo="Meu espaço"
         fala={['Meu espaço', 'Aqui ficam o seu personagem, o seu quarto e tudo o que você já fez.']}
+        numeros={numerosDoAlto}
       />
       {avisos}
       <section
@@ -100,7 +105,7 @@ export function MeuEspaco({
             ) : null}
           </div>
           {numeros ? (
-            <ul className="m-0 flex list-none flex-wrap gap-x-5.5 gap-y-2 p-0 font-black text-xl">
+            <ul className="m-0 flex list-none flex-wrap gap-x-5.5 gap-y-2 p-0 font-black text-xl sm:hidden">
               {numeros.dias === null ? null : (
                 <li className="flex items-center gap-2">
                   <Flame className="size-6.5" strokeWidth={2.4} aria-hidden />

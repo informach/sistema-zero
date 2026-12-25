@@ -87,7 +87,6 @@ export default async function MuralPage({
       )}
       mode="wall"
       lockedView={faixa === 'explorador' ? <MuralFechado /> : <KidsLockedMural />}
-      unavailableTitle="Mural dos Criadores"
       remixTier={remixTier}
       challenge={challenge}
       turma={turma}

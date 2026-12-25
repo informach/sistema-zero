@@ -18,6 +18,7 @@ import {
 import Link from 'next/link'
 import { useEffect, useRef, useState } from 'react'
 import type { KidsSpaceContentProps } from '@/components/kids/kids-space-content'
+import { AltoDaPagina } from '@/components/kids/moldura/alto-da-pagina'
 import type { MuralSort } from '@/components/kids/mural-sort'
 import { authorText } from '@/components/kids/space-author'
 import { cn } from '@/lib/cn'
@@ -26,7 +27,7 @@ import { useEnvioDireto } from '@/lib/use-envio-direto'
 import { AvisosDaEquipe } from './convivio-avisos'
 import { MensagemDaConversa } from './convivio-clube'
 import { JanelaDaVersao, JanelaDaVersaoFechada, JanelaIncomodou } from './convivio-incomodo'
-import { CapaDoJogo, EstadoDaLista, QuemFez, TopoConvivio } from './convivio-pecas'
+import { CapaDoJogo, EstadoDaLista, QuemFez } from './convivio-pecas'
 import type { ConvivioExplorador } from './convivio-tipos'
 import {
   CartaoDoJogo,
@@ -37,7 +38,7 @@ import {
   pedidoPublicado,
   usePorNoMural,
 } from './mural-mostrar'
-import { ExploradorHeroi, ExploradorTopo, Ladrilho, OuvirRedondo, tom } from './pagina'
+import { ExploradorHeroi, Ladrilho, OuvirRedondo, tom } from './pagina'
 
 /**
  * O Mural do Explorador (7 e 8 anos, proposta de 24/12/2026): mostrar um jogo com o sim de um
@@ -172,14 +173,15 @@ export function ExploradorMural({
   )
   return (
     <>
-      <ExploradorTopo
+      <AltoDaPagina
         titulo="Mural"
         fala={[
           'Mural.',
           'Aqui você joga os jogos de outras crianças.',
           ...(podeMostrar ? ['Você também pode mostrar um jogo seu.'] : []),
         ]}
-        direita={
+      >
+        {
           <>
             <AvisosDaEquipe />
             {convivio.clube ? (
@@ -194,7 +196,7 @@ export function ExploradorMural({
             ) : null}
           </>
         }
-      />
+      </AltoDaPagina>
       {vazio ? (
         <VazioDoMural podeMostrar={podeMostrar} mostrar={mostrar} />
       ) : podeMostrar && feed.state === 'unavailable' ? (
@@ -479,21 +481,20 @@ function JogoDoMural({
   }
   return (
     <>
-      <TopoConvivio
+      <AltoDaPagina
         titulo={thread.title}
         fala={['Toque em Jogar. Depois, diga o que achou.']}
-        voltar="Voltar para o Mural"
-        onVoltar={discussion.onBackFromThread}
-        direita={
-          thread.isTeamGame ? (
-            <TeamGameBadge className="inline-flex items-center gap-1.5 font-extrabold text-lg" />
-          ) : (
-            <span className="text-xl">
-              <QuemFez item={thread} viewerId={viewerId} tamanho="md" />
-            </span>
-          )
-        }
-      />
+        voltar={{ label: 'Voltar para o Mural', onClick: discussion.onBackFromThread }}
+        levaOFoco
+      >
+        {thread.isTeamGame ? (
+          <TeamGameBadge className="inline-flex items-center gap-1.5 font-extrabold text-lg" />
+        ) : (
+          <span className="text-xl">
+            <QuemFez item={thread} viewerId={viewerId} tamanho="md" />
+          </span>
+        )}
+      </AltoDaPagina>
       <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_20rem]">
         <div className="fx-carta relative overflow-hidden">
           <CapaDoJogo

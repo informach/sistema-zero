@@ -1,17 +1,13 @@
-import { ZappyOuvirButton } from '@sistemazero/member-shell/components/zappy-ouvir-button'
-import { Mail } from 'lucide-react'
 import { redirect } from 'next/navigation'
 import { ExploradorRecados } from '@/components/kids/explorador/convivio-recados'
-import { ConstrutorTopo } from '@/components/kids/explorador/explorador-parts'
 import { FaiscaPedacoNaoVeio } from '@/components/kids/faisca/faisca-estados'
-import { FaiscaCabecalho } from '@/components/kids/faisca/faisca-parts'
 import { HomeRetry } from '@/components/kids/home/home-retry'
 import { KidsBand } from '@/components/kids/kids-band'
-import { KidsPageHeader } from '@/components/kids/kids-page-header'
 import { KidsSectionHeader } from '@/components/kids/kids-section-header'
 import { KidsStepCard } from '@/components/kids/kids-step-card'
-import { backToSection } from '@/components/kids/nav'
-import { bandVisual, jeitoDeProjeto } from '@/lib/band-visual'
+import { AltoDaPagina } from '@/components/kids/moldura/alto-da-pagina'
+import { NumerosDaPagina } from '@/components/kids/moldura/numeros-da-pagina'
+import { bandVisual } from '@/lib/band-visual'
 import { figurasDosRecados } from '@/server/convivio'
 import { listTeacherThreadsReadonly } from '@/server/members'
 import { messageVoiceFor } from '@/server/message-voice'
@@ -59,28 +55,29 @@ export default async function RecadosPage() {
     // página, e cada recado mostra a figura do que ele fala.
     return (
       <ExploradorRecados
+        numerosDoAlto={<NumerosDaPagina />}
         recados={res.status === 200 ? threads : null}
         proxima={res.status === 200 ? (res.body?.nextCursor ?? null) : null}
         figuras={await figurasDosRecados(threads)}
       />
     )
+  const frase = young
+    ? 'A equipe fala com você aqui. Abra uma conversa para ver a resposta.'
+    : 'Suas dúvidas e conversas com a equipe ficam guardadas aqui.'
+  const alto = (
+    <AltoDaPagina
+      titulo="Recados"
+      frase={frase}
+      fala={['Recados', frase]}
+      numeros={<NumerosDaPagina />}
+    />
+  )
   if (visual) {
     // Os Recados no jeito da faixa (redesenho por faixa, 11/12/2026): o topo da faixa, o pedido de
     // ajuda em botões grandes, as conversas em cartões e o "como funciona" em três passos.
-    const frase =
-      visual === 'faisca'
-        ? 'A equipe fala com você aqui.'
-        : 'Suas dúvidas, devolutivas e conversas com a equipe ficam guardadas aqui.'
     return (
       <KidsBand tone="creme" innerClassName="flex flex-col gap-8">
-        {jeitoDeProjeto(visual) ? (
-          <ConstrutorTopo titulo="Recados" frase={frase} />
-        ) : (
-          <FaiscaCabecalho
-            titulo="Recados"
-            fala={['Recados da equipe', frase, 'Abra uma conversa para ver a resposta.']}
-          />
-        )}
+        {alto}
         <HelpCenter voiceViewerId={voice ? session.id : null} visual={visual} />
         {res.status === 200 ? (
           <RecadosClient
@@ -128,27 +125,7 @@ export default async function RecadosPage() {
   }
   return (
     <>
-      <KidsBand tone="creme">
-        <KidsPageHeader
-          back={backToSection('/recados')}
-          eyebrow="Comunidade"
-          eyebrowIcon={Mail}
-          title="Recados da equipe"
-          subtitle={
-            young
-              ? 'Veja a resposta da equipe. Você pode ouvir, responder e pedir ajuda de novo.'
-              : 'Suas dúvidas, devolutivas e conversas com a equipe ficam guardadas aqui.'
-          }
-          actions={
-            <ZappyOuvirButton
-              textos={[
-                'Recados da equipe',
-                'Abra uma conversa para ver a resposta. Você pode pedir ajuda de novo.',
-              ]}
-            />
-          }
-        />
-      </KidsBand>
+      <KidsBand tone="creme">{alto}</KidsBand>
       <KidsBand tone="ceu">
         <HelpCenter voiceViewerId={voice ? session.id : null} />
         {res.status === 200 ? (

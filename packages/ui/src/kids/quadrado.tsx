@@ -38,10 +38,19 @@ export function BotaoDeDesenho<C extends ElementType = 'button'>({
 
 type PropsDoVoltar<C extends ElementType> = {
   como?: C
-  /** O nome do lugar: "Voltar para {para}". */
-  para: string
   className?: string
-}
+} & (
+  | {
+      /** O nome do lugar: "Voltar para {para}". */
+      para: string
+      rotulo?: never
+    }
+  | {
+      /** A frase inteira, quando ela vem pronta ("Voltar ao mapa"). */
+      rotulo: string
+      para?: never
+    }
+)
 
 /**
  * Leva para a tela de cima, sempre no alto à esquerda, antes do título. Um só desenho na
@@ -50,6 +59,7 @@ type PropsDoVoltar<C extends ElementType> = {
 export function Voltar<C extends ElementType = 'a'>({
   como,
   para,
+  rotulo = `Voltar para ${para}`,
   className,
   ...resto
 }: PropsDoVoltar<C> & Omit<ComponentPropsWithoutRef<C>, keyof PropsDoVoltar<C>>) {
@@ -58,7 +68,7 @@ export function Voltar<C extends ElementType = 'a'>({
     <Etiqueta
       {...(como === 'button' ? { type: 'button' } : {})}
       {...resto}
-      aria-label={`Voltar para ${para}`}
+      aria-label={rotulo}
       className={clsx('kz-quadrado', className)}
     >
       <Desenho icone={ArrowLeft} traco={3} />

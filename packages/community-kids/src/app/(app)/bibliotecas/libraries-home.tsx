@@ -28,14 +28,13 @@ import { z } from 'zod'
 import {
   FAISCA_ATIVIDADES_ABRINDO,
   FAISCA_ATIVIDADES_NAO_VIERAM,
-  FaiscaNaoAbriu,
   FaiscaPedacoNaoVeio,
   FaiscaVazio,
   FaiscaVerMais,
 } from '@/components/kids/faisca/faisca-estados'
-import { KidsAccessUnavailable } from '@/components/kids/kids-access-unavailable'
 import { KidsEmptyState } from '@/components/kids/kids-empty-state'
 import { useFaixaVisual } from '@/components/kids/moldura/faixa'
+import { NaoAbriu } from '@/components/kids/moldura/nao-abriu'
 import { ToDoList } from './to-do-list'
 
 type Home = {
@@ -162,10 +161,13 @@ export function LibrariesHome({ subjectKey }: { subjectKey: string }) {
   }
 
   if (catalog.error && !catalog.page)
-    return faisca ? (
-      <FaiscaNaoAbriu titulo={FAISCA_ATIVIDADES_NAO_VIERAM} tentarDeNovo={() => void load()} />
-    ) : (
-      <KidsAccessUnavailable title="Não deu para abrir as bibliotecas" onRetry={load} />
+    return (
+      <NaoAbriu
+        titulo="As bibliotecas não vieram agora"
+        frase="Suas estrelas estão guardadas."
+        saida="aprender"
+        tentarDeNovo={() => void load()}
+      />
     )
   if (!home || !catalog.page)
     return (

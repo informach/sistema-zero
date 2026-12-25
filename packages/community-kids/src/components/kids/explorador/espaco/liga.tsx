@@ -4,6 +4,8 @@ import { BotaoDoExplorador } from '@sistemazero/member-shell/components/cosmetic
 import { ArrowRight, ChevronDown, Medal, RefreshCw, Trophy, Zap } from 'lucide-react'
 import Link from 'next/link'
 import { Fragment, useEffect, useState } from 'react'
+import { AltoDaPagina } from '@/components/kids/moldura/alto-da-pagina'
+import { voltarPara } from '@/components/kids/nav'
 import { cn } from '@/lib/cn'
 import { LEAGUE_TIERS, nextTier, tierInfo } from '@/lib/league-info'
 import type { LeagueMeView, RankingEntryView, RankingLeaderboardView } from '@/lib/types'
@@ -12,10 +14,9 @@ import { FaiscaBotao, ZappyFala } from '../../faisca/faisca-parts'
 import { KidsBand } from '../../kids-band'
 import { useRankingDoMes } from '../../use-ranking-do-mes'
 import { ExploradorRecado, Ladrilho, OuvirRedondo, tom } from '../pagina'
-import { EspacoTopo } from './pecas'
 
 type Aba = 'liga' | 'mes'
-const VOLTAR = { href: '/perfil', rotulo: 'Voltar para Meu espaço' }
+const VOLTAR = voltarPara('/perfil')
 /** Quantas linhas aparecem antes do "Ver todos". */
 const LINHAS_DA_LIGA = 9
 
@@ -52,7 +53,7 @@ export function LigaDoExplorador({
     aba === 'mes' ? 'Ranking do mês' : liga ? `Liga ${tierInfo(liga.tier).labelPt}` : 'Minha liga'
   return (
     <KidsBand tone="creme" innerClassName="flex flex-col gap-7">
-      <EspacoTopo
+      <AltoDaPagina
         titulo={titulo}
         fala={[
           titulo,
@@ -61,31 +62,30 @@ export function LigaDoExplorador({
             : 'Veja quem está na sua liga nesta semana.',
         ]}
         voltar={VOLTAR}
-        direita={
-          <div
-            role="group"
-            aria-label="Mostrar"
-            className="flex gap-1.5 rounded-[1.25rem] bg-(--sz-ground-alt) p-1.5"
-          >
-            {(
-              [
-                ['liga', 'Minha liga'],
-                ['mes', 'Ranking do mês'],
-              ] as const
-            ).map(([id, nome]) => (
-              <button
-                key={id}
-                type="button"
-                aria-pressed={aba === id}
-                onClick={() => setAba(id)}
-                className="min-h-12 rounded-[0.9375rem] px-3.5 font-black text-(--sz-ink) aria-pressed:bg-white md:px-5 md:text-lg"
-              >
-                {nome}
-              </button>
-            ))}
-          </div>
-        }
-      />
+      >
+        <div
+          role="group"
+          aria-label="Mostrar"
+          className="flex gap-1.5 rounded-[1.25rem] bg-(--sz-ground-alt) p-1.5"
+        >
+          {(
+            [
+              ['liga', 'Minha liga'],
+              ['mes', 'Ranking do mês'],
+            ] as const
+          ).map(([id, nome]) => (
+            <button
+              key={id}
+              type="button"
+              aria-pressed={aba === id}
+              onClick={() => setAba(id)}
+              className="min-h-12 rounded-[0.9375rem] px-3.5 font-black text-(--sz-ink) aria-pressed:bg-white md:px-5 md:text-lg"
+            >
+              {nome}
+            </button>
+          ))}
+        </div>
+      </AltoDaPagina>
       {aba === 'liga' ? (
         liga ? (
           <Liga liga={liga} podePublicar={podePublicar} />
@@ -443,7 +443,7 @@ function SemLiga({ estado }: { estado: keyof typeof RECADO }) {
   const { titulo, texto } = RECADO[estado]
   return (
     <KidsBand tone="creme" innerClassName="flex flex-col gap-7">
-      <EspacoTopo titulo="Minha liga" fala={['Minha liga']} voltar={VOLTAR} />
+      <AltoDaPagina titulo="Minha liga" fala={['Minha liga']} voltar={VOLTAR} />
       <ExploradorRecado id="sem-liga" pose="happy" titulo={titulo} texto={texto}>
         <FaiscaBotao
           href="/perfil/conquistas"

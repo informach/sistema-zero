@@ -25,9 +25,9 @@ import { DoMeuJeito } from '../../src/components/kids/explorador/espaco/do-meu-j
 import { LigaDoExplorador } from '../../src/components/kids/explorador/espaco/liga'
 import { MeuEspaco } from '../../src/components/kids/explorador/espaco/meu-espaco'
 import { Agenda } from '../../src/components/kids/explorador/espaco/oficinas'
-import { EspacoTopo } from '../../src/components/kids/explorador/espaco/pecas'
 import { PerfilPublico } from '../../src/components/kids/explorador/espaco/perfil-publico'
 import { KidsBand } from '../../src/components/kids/kids-band'
+import { AltoDaPagina } from '../../src/components/kids/moldura/alto-da-pagina'
 import { PlatformSupports } from '../../src/components/kids/platform-supports'
 import { RoomBuilder } from '../../src/components/kids/room/room-builder'
 import type { CriacaoDoAcervo } from '../../src/lib/acervo-explorador'
@@ -292,11 +292,11 @@ const Pagina = ({ children }: { children: ReactNode }) => (
     {children}
   </KidsBand>
 )
-const volta = { href: '/perfil', rotulo: 'Voltar para Meu espaço' }
+const volta = { href: '/perfil', label: 'Voltar para Meu espaço' }
 
 const dias = (deFerias: boolean) => (
   <Pagina>
-    <EspacoTopo titulo="Dias seguidos" fala={['Dias seguidos']} voltar={volta} />
+    <AltoDaPagina titulo="Dias seguidos" fala={['Dias seguidos']} voltar={volta} />
     <DiasSeguidos
       atual={5}
       recorde={9}
@@ -328,7 +328,7 @@ const conquistas = (ganhas: number) => {
 }
 const certificados = (
   <Pagina>
-    <EspacoTopo titulo="Meus certificados" fala={['Meus certificados']} voltar={volta} />
+    <AltoDaPagina titulo="Meus certificados" fala={['Meus certificados']} voltar={volta} />
     <Certificados
       capas={{ 'Cadê, Chave?': '/ilustra/explorador/c-estrelas.svg' }}
       proximo={{ titulo: 'O sapo na lagoa', faltam: 2, href: '/cursos/sapo' }}
@@ -360,7 +360,7 @@ const TELAS: Record<string, () => ReactNode> = {
   'conquistas-vazio': () => conquistas(0),
   jeito: () => (
     <Pagina>
-      <EspacoTopo titulo="Do meu jeito" fala={['Do meu jeito']} voltar={volta} semApoios />
+      <AltoDaPagina titulo="Do meu jeito" fala={['Do meu jeito']} voltar={volta} semApoios />
       <DoMeuJeito viewerId={EU} paleta={null} />
     </Pagina>
   ),
@@ -370,7 +370,7 @@ const TELAS: Record<string, () => ReactNode> = {
   'certificados-vazio': () => certificados,
   acervo: () => (
     <Pagina>
-      <EspacoTopo titulo="Minhas criações" fala={['Minhas criações']} voltar={volta} />
+      <AltoDaPagina titulo="Minhas criações" fala={['Minhas criações']} voltar={volta} />
       <Acervo
         viewerId={EU}
         criar="/criar"
@@ -380,7 +380,7 @@ const TELAS: Record<string, () => ReactNode> = {
   ),
   'acervo-vazio': () => (
     <Pagina>
-      <EspacoTopo titulo="Minhas criações" fala={['Minhas criações']} voltar={volta} />
+      <AltoDaPagina titulo="Minhas criações" fala={['Minhas criações']} voltar={volta} />
       <Acervo viewerId={EU} criar="/criar" inicial={{ itens: [], cursores: {}, falhou: false }} />
     </Pagina>
   ),
@@ -431,7 +431,7 @@ const TELAS: Record<string, () => ReactNode> = {
       <PassosDaAjuda
         titulo="Fazer o gato pular"
         resumo="Com três blocos ele sai do chão."
-        voltar={{ href: '/como-fazer', rotulo: 'Voltar para Me ajuda' }}
+        voltar={{ href: '/como-fazer', label: 'Voltar para Me ajuda' }}
         tool={'estudio-completo'}
         passos={['Pegue o bloco do espaço', 'Encaixe o pulo embaixo', 'Aperte Jogar'].map(
           (titulo, i) => ({
@@ -450,13 +450,13 @@ const TELAS: Record<string, () => ReactNode> = {
   ),
   oficinas: () => (
     <Pagina>
-      <EspacoTopo titulo="Oficinas ao vivo" fala={['Oficinas ao vivo']} voltar={volta} />
+      <AltoDaPagina titulo="Oficinas ao vivo" fala={['Oficinas ao vivo']} voltar={volta} />
       <Agenda agenda={agenda(ENCONTROS)} />
     </Pagina>
   ),
   'oficinas-vazio': () => (
     <Pagina>
-      <EspacoTopo titulo="Oficinas ao vivo" fala={['Oficinas ao vivo']} voltar={volta} />
+      <AltoDaPagina titulo="Oficinas ao vivo" fala={['Oficinas ao vivo']} voltar={volta} />
       <Agenda agenda={agenda([])} />
     </Pagina>
   ),

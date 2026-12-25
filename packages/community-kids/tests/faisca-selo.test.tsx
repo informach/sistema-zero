@@ -1,30 +1,16 @@
-import { afterEach, describe, expect, mock, test } from 'bun:test'
+import { afterEach, describe, expect, test } from 'bun:test'
 import { SeloDeSalvarDaFaixa } from '@sistemazero/member-shell/components/estados/estados-da-faixa'
 import { act, cleanup, fireEvent, render } from '@testing-library/react'
 
-/**
- * Estados da Faísca, parte 2 (canvas de 16/12/2026): o selo de salvar da aula e os esqueletos das
- * páginas. As outras peças da parte 2 têm testes nos arquivos de cada tela (Recados em
- * `support-routing`, baú em `track-chest`, bibliotecas, ajuda e telas indisponíveis).
- */
-let caminho = '/'
-const navigation = await import('next/navigation')
-mock.module('next/navigation', () => ({
-  ...navigation,
-  usePathname: () => caminho,
-  useRouter: () => ({ refresh() {}, push() {}, replace() {}, prefetch() {} }),
-}))
+/** O selo de salvar da aula na Faísca (canvas de 16/12/2026). */
 const { FaiscaSelo, SELO_GUARDANDO_DEPOIS_MS, fraseNaTela } = await import(
   '../src/components/kids/faisca/faisca-selo'
 )
-const { EsqueletoDaFaixa } = await import('../src/components/kids/faisca/faisca-esqueleto')
-const { paginaDoEndereco } = await import('../src/lib/pagina-do-esqueleto')
-const { EstadosDaFaixaKids } = await import('../src/components/kids/faixa/estados-da-faixa-kids')
+const { EstadosDaFaixaKids } = await import('../src/components/kids/moldura/estados-da-faixa-kids')
 
 afterEach(() => {
   cleanup()
   delete document.documentElement.dataset.szFaixaPlataforma
-  caminho = '/'
 })
 
 const PILULA = <span data-padrao>Salvando na sua conta…</span>
@@ -129,57 +115,5 @@ describe('o selo de salvar da aula na Faísca', () => {
     )
     expect(dentro.container.querySelector('[data-padrao]') === null).toBe(true)
     expect(dentro.container.querySelector('[data-faisca-selo="guardado"]') !== null).toBe(true)
-  })
-})
-
-describe('os esqueletos da Faísca', () => {
-  test('a página pelo endereço', () => {
-    expect(paginaDoEndereco('/')).toBe('inicio')
-    expect(paginaDoEndereco('/criar')).toBe('criar')
-    expect(paginaDoEndereco('/trilhas/abc')).toBe('aprender')
-    expect(paginaDoEndereco('/cursos/sapo')).toBe('curso')
-    expect(paginaDoEndereco('/cursos/sapo/aulas/1')).toBe('aula')
-    expect(paginaDoEndereco('/perfil')).toBe('meu-espaco')
-    expect(paginaDoEndereco('/mural-dos-criadores')).toBe('mural')
-    expect(paginaDoEndereco('/recados')).toBe('outra')
-  })
-
-  const PADRAO = <p data-padrao>esqueleto de sempre</p>
-
-  test('sem faixa (servidor e primeira pintura) e nas outras faixas, o de sempre', () => {
-    const sem = render(<EsqueletoDaFaixa padrao={PADRAO} />)
-    expect(sem.container.querySelector('[data-padrao]') !== null).toBe(true)
-    cleanup()
-    document.documentElement.dataset.szFaixaPlataforma = 'construtor'
-    const outra = render(<EsqueletoDaFaixa padrao={PADRAO} />)
-    expect(outra.container.querySelector('[data-padrao]') !== null).toBe(true)
-    cleanup()
-    // O Explorador tem o dele (24/12/2026).
-    document.documentElement.dataset.szFaixaPlataforma = 'explorador'
-    const explorador = render(<EsqueletoDaFaixa padrao={PADRAO} />)
-    expect(explorador.container.querySelector('[data-padrao]') === null).toBe(true)
-    expect(explorador.container.querySelector('[data-explorador-esqueleto]') !== null).toBe(true)
-  })
-
-  test('na Faísca, o desenho da página com o título de verdade', () => {
-    document.documentElement.dataset.szFaixaPlataforma = 'faisca'
-    caminho = '/criar'
-    const view = render(<EsqueletoDaFaixa padrao={PADRAO} />)
-    expect(view.container.querySelector('[data-padrao]') === null).toBe(true)
-    const esqueleto = view.container.querySelector('[data-faisca-esqueleto]')
-    expect(esqueleto?.getAttribute('data-faisca-esqueleto')).toBe('criar')
-    expect(esqueleto?.getAttribute('aria-busy')).toBe('true')
-    expect(view.getByText('Criar')).toBeTruthy()
-  })
-
-  test('a página dada vence o endereço', () => {
-    document.documentElement.dataset.szFaixaPlataforma = 'faisca'
-    caminho = '/'
-    const view = render(<EsqueletoDaFaixa pagina="mural" padrao={PADRAO} />)
-    expect(
-      view.container
-        .querySelector('[data-faisca-esqueleto]')
-        ?.getAttribute('data-faisca-esqueleto'),
-    ).toBe('mural')
   })
 })

@@ -10,11 +10,13 @@ import {
   Sparkles,
 } from 'lucide-react'
 import type { ReactNode } from 'react'
+import { AltoDaPagina } from '@/components/kids/moldura/alto-da-pagina'
+import { voltarPara } from '@/components/kids/nav'
 import { cn } from '@/lib/cn'
 import type { ConquistaDoExplorador } from '@/lib/conquistas-explorador'
 import { FaiscaBotao, ZappyFala } from '../../faisca/faisca-parts'
 import { ExploradorRecado, ExploradorSecao, Ladrilho } from '../pagina'
-import { EspacoTopo, FiguraDoRecado, Pilula } from './pecas'
+import { FiguraDoRecado, Pilula } from './pecas'
 
 const FIGURA_DA_FAIXA: Partial<Record<AgeBand, typeof Compass>> = {
   faisca: Sparkles,
@@ -51,16 +53,15 @@ export function Conquistas({
 }) {
   return (
     <>
-      <EspacoTopo
+      <AltoDaPagina
         titulo="Minhas conquistas"
         fala={['Minhas conquistas', 'Veja o que você já ganhou e o que ainda dá para descobrir.']}
-        voltar={{ href: '/perfil', rotulo: 'Voltar para Meu espaço' }}
-        direita={
-          <Pilula icone={Medal} className="min-h-13 bg-[#fff3c4] text-[#5b3a00] text-xl">
-            {ganhas.length} de {total}
-          </Pilula>
-        }
-      />
+        voltar={voltarPara('/perfil')}
+      >
+        <Pilula icone={Medal} className="min-h-13 bg-[#fff3c4] text-[#5b3a00] text-xl">
+          {ganhas.length} de {total}
+        </Pilula>
+      </AltoDaPagina>
       {faltaPouco ? <ZappyFala texto={faltaPouco} tamanho="size-24" className="max-w-3xl" /> : null}
       {ganhas.length ? (
         <ExploradorSecao id="ja-ganhou" titulo="Você já ganhou">

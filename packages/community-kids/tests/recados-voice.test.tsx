@@ -3,6 +3,7 @@ import type { TeacherThreadView } from '@sistemazero/member-shell/lib/types'
 import { fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { RecadoThreadClient } from '../src/app/(app)/recados/[threadId]/recado-thread-client'
 import { desinstalarMicrofone, falar, instalarMicrofone, parar } from './helpers/fake-microphone'
+import { naFaixa } from './support/plataforma'
 
 /**
  * Responder nos Recados falando (14/10/2026): o botão só aparece com a fala ligada pelos pais, e
@@ -60,7 +61,9 @@ function servidor(enviadas: Array<Record<string, unknown>>) {
 describe('Recados: responder falando', () => {
   test('sem a fala ligada, só a caixa de escrever', async () => {
     instalarMicrofone(servidor([]))
-    render(<RecadoThreadClient threadId={THREAD} viewerId={VIEWER} />)
+    render(<RecadoThreadClient threadId={THREAD} viewerId={VIEWER} />, {
+      wrapper: naFaixa('construtor'),
+    })
     const caixa = await screen.findByLabelText('Resposta para a equipe')
     expect(caixa.getAttribute('placeholder')).toBe('Escreva uma resposta…')
     expect(screen.queryByRole('button', { name: 'Falar em vez de escrever' })).toBeNull()
@@ -69,7 +72,9 @@ describe('Recados: responder falando', () => {
   test('com a fala ligada, a resposta falada chega marcada como falada', async () => {
     const enviadas: Array<Record<string, unknown>> = []
     instalarMicrofone(servidor(enviadas))
-    render(<RecadoThreadClient threadId={THREAD} viewerId={VIEWER} voiceEnabled />)
+    render(<RecadoThreadClient threadId={THREAD} viewerId={VIEWER} voiceEnabled />, {
+      wrapper: naFaixa('construtor'),
+    })
     const caixa = (await screen.findByLabelText('Resposta para a equipe')) as HTMLTextAreaElement
     expect(caixa.getAttribute('placeholder')).toBe('Escreva ou fale uma resposta…')
     await falar(2)

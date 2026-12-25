@@ -16,6 +16,8 @@ import {
 } from 'lucide-react'
 import Link from 'next/link'
 import { useCallback, useEffect, useState } from 'react'
+import { AltoDaPagina } from '@/components/kids/moldura/alto-da-pagina'
+import { voltarPara } from '@/components/kids/nav'
 import { type ApiError, apiGet, apiSend } from '@/lib/api'
 import type { HubMyModerationView } from '@/lib/types'
 import {
@@ -30,7 +32,7 @@ import {
   SeloDeEstado,
 } from './convivio-pecas'
 import { estudioDoProjeto, jogoNoMural } from './mural-mostrar'
-import { ExploradorTopo, Ladrilho, OuvirRedondo, tom } from './pagina'
+import { Ladrilho, OuvirRedondo, tom } from './pagina'
 
 /**
  * "Avisos da equipe" do Explorador (24/12/2026): o que saiu do Mural ou do Clube, o motivo, o que
@@ -136,10 +138,10 @@ export function ExploradorAvisos({
 
   return (
     <>
-      <ExploradorTopo
+      <AltoDaPagina
         titulo="Avisos da equipe"
         fala={['Avisos da equipe.', 'Aqui a equipe conta o que mudou nos seus jogos e conversas.']}
-        voltar={{ href: '/mural-dos-criadores', rotulo: 'Voltar para o Mural' }}
+        voltar={voltarPara('/mural-dos-criadores')}
       />
       {estado === 'lendo' ? (
         <p role="status" className="sr-only">

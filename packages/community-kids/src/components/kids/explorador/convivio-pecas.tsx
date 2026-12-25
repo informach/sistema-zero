@@ -3,15 +3,15 @@
 import { VoiceInputButton } from '@sistemazero/member-shell/components/voice-input/voice-input-button'
 import { ZappyOuvirButton } from '@sistemazero/member-shell/components/zappy-ouvir-button'
 import { useModalA11y } from '@sistemazero/ui/use-modal-a11y'
-import { ArrowLeft, Gamepad2, type LucideIcon, UserRound, X } from 'lucide-react'
+import { Gamepad2, type LucideIcon, UserRound, X } from 'lucide-react'
 import Link from 'next/link'
-import { type ReactNode, useEffect, useId, useRef, useState } from 'react'
+import { type ReactNode, useEffect, useId, useState } from 'react'
 import { AvatarWithAura } from '@/components/kids/avatar-with-aura'
 import type { FaiscaParte } from '@/components/kids/faisca/faisca-parts'
 import { KidsMascot, type MascotExpression } from '@/components/kids/mascot'
 import { type AuthorItem, authorText } from '@/components/kids/space-author'
 import { cn } from '@/lib/cn'
-import { Ladrilho, LinhaDoTopo, OuvirRedondo } from './pagina'
+import { Ladrilho, OuvirRedondo } from './pagina'
 
 /**
  * As peças do Mural, do Clube e dos Recados do Explorador (7 e 8 anos, proposta de 24/12/2026): a
@@ -20,51 +20,6 @@ import { Ladrilho, LinhaDoTopo, OuvirRedondo } from './pagina'
  */
 
 export type CorDaPeca = FaiscaParte | `#${string}`
-
-/**
- * O alto de uma tela aberta dentro da mesma página (um jogo, uma conversa, o "mostrar"): a seta
- * de volta, o título, o Ouvir e o que vem à direita. O foco vai para o título, para quem usa
- * teclado ou leitor de tela saber que a tela mudou.
- */
-export function TopoConvivio({
-  titulo,
-  fala,
-  voltar,
-  onVoltar,
-  direita,
-}: {
-  titulo: string
-  fala: readonly string[]
-  voltar: string
-  onVoltar: () => void
-  direita?: ReactNode
-}) {
-  const ref = useRef<HTMLHeadingElement>(null)
-  useEffect(() => {
-    ref.current?.focus({ preventScroll: true })
-    window.scrollTo?.({ top: 0 })
-  }, [])
-  return (
-    <LinhaDoTopo
-      menor
-      tituloRef={ref}
-      titulo={titulo}
-      fala={fala}
-      direita={direita}
-      volta={
-        <button
-          type="button"
-          onClick={onVoltar}
-          aria-label={voltar}
-          title={voltar}
-          className="grid size-13 shrink-0 place-items-center rounded-2xl bg-white text-(--sz-ink) shadow-[0_0_0_2px_var(--sz-line),0_4px_0_2px_var(--sz-card-step)] focus-visible:outline-4 focus-visible:outline-(--sz-ink) focus-visible:outline-offset-4"
-        >
-          <ArrowLeft className="size-6" strokeWidth={3} aria-hidden />
-        </button>
-      }
-    />
-  )
-}
 
 /** O Ouvir de um texto que uma pessoa escreveu: fica na voz do aparelho, nunca no serviço de voz. */
 export function OuvirTexto({ texto, rotulo = 'Ouvir' }: { texto: string; rotulo?: string }) {

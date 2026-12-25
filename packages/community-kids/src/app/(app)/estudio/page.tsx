@@ -9,8 +9,8 @@ import { studioExampleFilesBase } from '@sistemazero/member-shell/server/studio-
 import { canShowPythonCreation } from '@sistemazero/member-shell/server/studio-unlocks'
 import { KidsBandLockedTool } from '@/components/kids/kids-band-locked-tool'
 import { KidsLockedStudio } from '@/components/kids/kids-locked-studio'
-import { KidsStudioUnavailable } from '@/components/kids/kids-studio-unavailable'
 import { KidsStudioWithoutTools } from '@/components/kids/kids-studio-without-tools'
+import { FerramentaNaoAbriu } from '@/components/kids/moldura/nao-abriu'
 import { StudioFullClient } from '@/components/kids/studio-full-client'
 import { ToolRouteRecado } from '@/components/kids/tool-route-recado'
 import { toolInBand, toolOpensAtBand } from '@/lib/tool-opens-at'
@@ -27,6 +27,9 @@ import { vozDoNome } from '@/server/voz-do-nome'
 
 export const dynamic = 'force-dynamic'
 
+/** Não deu para conferir o acesso agora: é diferente de estar fechada para esta pessoa. */
+const NAO_ABRIU = <ToolRouteRecado screen={<FerramentaNaoAbriu ferramenta="estudio" />} />
+
 /**
  * Estúdio Completo — produto vendável (igual ao Mural/Clube): quem comprou acessa o
  * editor; quem não, vê o recado gentil. O gate é resolvido no SERVIDOR (sem acesso →
@@ -35,7 +38,7 @@ export const dynamic = 'force-dynamic'
  *
  * São 3 estados, NÃO 2: o members RESPONDEU (200) e não tem o produto → bloqueio real
  * (`KidsLockedStudio`, "peça a um responsável"); o gateway/token soluçou (status ≠ 200,
- * ex.: 502/401) → "tente de novo" (`KidsStudioUnavailable`), pois mostrar "ainda não
+ * ex.: 502/401) → "tente de novo" (`FerramentaNaoAbriu`), pois mostrar "ainda não
  * liberado" a quem JÁ comprou, num erro transitório, mentiria que ela não tem acesso.
  */
 export default async function EstudioPage({
@@ -60,7 +63,7 @@ export default async function EstudioPage({
     getStudioUnlocksReadonly().catch(() => null),
   ])
   // Os recados rolam na própria caixa: a rota trava a altura na janela (ver `ToolRouteRecado`).
-  if (res.status !== 200) return <ToolRouteRecado screen={KidsStudioUnavailable} />
+  if (res.status !== 200) return NAO_ABRIU
   const hasAccess = res.body?.access?.['estudio-completo'] === true
   if (!hasAccess) {
     const lockedTools = gam?.status === 200 ? learnerTools(gam.body) : null
@@ -72,14 +75,14 @@ export default async function EstudioPage({
   const moldaOwned = res.body?.access?.molda === true
   // Falha ao ler as ferramentas não pode virar Faísca: isso esconderia ferramentas de uma
   // criança que já as tem. Mantemos o mesmo estado honesto de indisponibilidade.
-  if (gam?.status !== 200) return <ToolRouteRecado screen={KidsStudioUnavailable} />
+  if (gam?.status !== 200) return NAO_ABRIU
   const tools = learnerToolsForSession(gam.body, session)
-  if (!tools) return <ToolRouteRecado screen={KidsStudioUnavailable} />
+  if (!tools) return NAO_ABRIU
   // As ferramentas da faixa decidem livre/Ponte/Pro; a paleta vem do CURRÍCULO e os cursos
   // conquistados decidem os BLOCOS. O produto pode estar comprado pela conta, mas a criação
   // livre só começa com algum bloco conquistado. Dentro das aulas o Estúdio segue disponível.
   const gate = studioGate(tools, unlocksRes)
-  if (gate.kind === 'unavailable') return <ToolRouteRecado screen={KidsStudioUnavailable} />
+  if (gate.kind === 'unavailable') return NAO_ABRIU
   if (gate.kind === 'locked') {
     return (
       <ToolRouteRecado

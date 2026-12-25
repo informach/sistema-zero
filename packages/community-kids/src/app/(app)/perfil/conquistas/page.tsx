@@ -1,7 +1,7 @@
 import { parentShowsStreak } from '@sistemazero/core/parent-controls'
 import { Conquistas } from '@/components/kids/explorador/espaco/conquistas'
-import { ParteNaoVeio } from '@/components/kids/explorador/espaco/parte-nao-veio'
 import { KidsBand } from '@/components/kids/kids-band'
+import { PaginaNaoVeio } from '@/components/kids/moldura/nao-abriu'
 import { bandSteps } from '@/components/kids/my-bands'
 import { bandName } from '@/lib/band-tracks'
 import { conquistasDoExplorador, faltaPoucoPara } from '@/lib/conquistas-explorador'
@@ -21,13 +21,11 @@ export default async function ConquistasPage() {
   const gamification = gam?.status === 200 ? (gam.body ?? null) : null
   if (!gamification)
     return (
-      <KidsBand tone="creme" innerClassName="flex flex-col gap-7">
-        <ParteNaoVeio
-          titulo="Minhas conquistas"
-          frase="Suas conquistas não vieram agora."
-          voltar={{ href: '/perfil', rotulo: 'Voltar para Meu espaço' }}
-        />
-      </KidsBand>
+      <PaginaNaoVeio
+        pagina="Minhas conquistas"
+        titulo="Suas conquistas não vieram agora"
+        frase="Está tudo guardado."
+      />
     )
   const comDias = parentShowsStreak(gamification)
   const { ganhas, faltam, total } = conquistasDoExplorador(gamification.badges, { comDias })

@@ -1,6 +1,6 @@
 import { clsx } from 'clsx'
 import { Check, RotateCcw } from 'lucide-react'
-import type { ReactNode } from 'react'
+import type { CSSProperties, ReactNode } from 'react'
 import { Figura } from './fala'
 import { Desenho } from './icone'
 import { Ladrilho } from './ladrilho'
@@ -19,7 +19,7 @@ export function Recado({
   acoes,
   falha = false,
   daPagina,
-  nivel: Titulo = daPagina ? 'h1' : 'h2',
+  nivel: Titulo = typeof daPagina === 'string' ? 'h1' : 'h2',
   className,
 }: {
   titulo: ReactNode
@@ -31,16 +31,22 @@ export function Recado({
   acoes?: ReactNode
   /** Anuncia na hora. O vazio não interrompe. */
   falha?: boolean
-  /** Ocupa a página inteira: a figura ganha um círculo na cor do lugar. */
-  daPagina?: CorDeFuncao
+  /** Ocupa a página inteira. Com a cor do lugar, a figura fica grande, num círculo dessa cor. */
+  daPagina?: boolean | CorDeFuncao
   nivel?: 'h1' | 'h2' | 'h3'
   className?: string
 }) {
+  const cor = typeof daPagina === 'string' ? daPagina : null
   return (
     <section
       role={falha ? 'alert' : undefined}
-      className={clsx('kz-carta kz-recado', daPagina && 'kz-recado--pagina', className)}
-      style={daPagina && tinta(daPagina)}
+      className={clsx(
+        'kz-carta kz-recado',
+        daPagina && 'kz-recado--pagina',
+        cor && 'kz-recado--com-cor',
+        className,
+      )}
+      style={cor ? tinta(cor) : undefined}
     >
       {figura ? <Figura>{figura}</Figura> : null}
       <div className="kz-recado__texto">
@@ -55,9 +61,32 @@ export function Recado({
   )
 }
 
+/** Os três pontinhos que pulam, na cor do lugar. */
+function Pontinhos() {
+  return (
+    <span className="kz-pontos" aria-hidden>
+      <i />
+      <i />
+      <i />
+    </span>
+  )
+}
+
+/** Só o movimento da espera: os pontinhos ou, do Arquiteto em diante, a linha que anda. */
+export function Andamento({ rotulo }: { rotulo: string }) {
+  return (
+    <span role="status" aria-label={rotulo} className="kz-andamento">
+      <Pontinhos />
+      <span className="kz-espera__linha" aria-hidden />
+    </span>
+  )
+}
+
 /**
  * Mostra que algo está abrindo e o que é: a cena na cor do lugar, com o Zappy pensando e a figura
- * do que abre. Vai dentro da moldura da tela que está abrindo, já com o Voltar funcionando.
+ * do que abre. Vai dentro da moldura da tela que está abrindo, já com o Voltar funcionando. Da
+ * Faísca ao Inventor, a cena é grande e tem pontinhos; do Arquiteto em diante é a mesma cena num
+ * cartão menor, com uma linha que anda.
  */
 export function Espera({
   titulo,
@@ -65,8 +94,12 @@ export function Espera({
   zappy,
   icone,
   figura,
+  partes,
   cor = 'azul',
+  ouvir,
   acoes,
+  dentro = false,
+  jaVista = false,
   className,
 }: {
   /** "Abrindo o jogo" */
@@ -74,28 +107,90 @@ export function Espera({
   children?: ReactNode
   zappy: ReactNode
   icone?: Icone
-  /** No lugar do ícone: a capa ou o símbolo da ferramenta. */
+  /** No lugar do ícone: a capa, ou o desenho do que abre. */
   figura?: ReactNode
+  /** A aula: as partes dela, que acendem uma por uma embaixo do Zappy. */
+  partes?: readonly Icone[]
   cor?: CorDeFuncao
-  /** Depois de 8 segundos: "Está demorando um pouco", com um botão. */
+  ouvir?: ReactNode
+  /** Depois de 8 segundos: a cena fica e entram os botões, no lugar dos pontinhos. */
   acoes?: ReactNode
+  /** Dentro de um cartão que já existe: a cena mais baixa e sem outro cartão em volta. */
+  dentro?: boolean
+  /** Outra espera estava aqui agora mesmo: esta entra sem sumir por 0,4 segundo. */
+  jaVista?: boolean
   className?: string
 }) {
   return (
-    <section role="status" className={clsx('kz-carta kz-espera', className)} style={tinta(cor)}>
-      <div className="kz-espera__cena">
+    <section
+      role="status"
+      aria-busy
+      className={clsx('kz-espera', dentro ? 'kz-espera--dentro' : 'kz-carta', className)}
+      style={tinta(cor)}
+      data-espera={acoes ? 'demorando' : 'esperando'}
+      data-ja-vista={jaVista || undefined}
+    >
+      <div className={clsx('kz-espera__cena', partes && 'kz-espera__cena--aula')}>
         <Figura>{zappy}</Figura>
-        {figura ?? (icone ? <Ladrilho icone={icone} cor={cor} /> : null)}
+        {partes ? (
+          <span className="kz-espera__partes" aria-hidden>
+            {partes.map((parte, vez) => (
+              <span
+                // biome-ignore lint/suspicious/noArrayIndexKey: as partes não mudam de ordem.
+                key={vez}
+                style={{ '--kz-vez': vez } as CSSProperties}
+              >
+                <Desenho icone={parte} />
+              </span>
+            ))}
+          </span>
+        ) : figura ? (
+          <span className="kz-espera__figura" aria-hidden>
+            {figura}
+          </span>
+        ) : icone ? (
+          <Ladrilho icone={icone} cor={cor} />
+        ) : null}
       </div>
-      <h2 className="kz-secao">{titulo}</h2>
+      <div className="kz-espera__titulo">
+        <h2 className="kz-secao">{titulo}</h2>
+        {acoes ? null : <Pontinhos />}
+        {ouvir}
+      </div>
       {children ? <p>{children}</p> : null}
-      <span className="kz-espera__anda" aria-hidden>
-        <i />
-        <i />
-        <i />
-      </span>
-      {acoes ? <div className="kz-acoes">{acoes}</div> : null}
+      {acoes ? (
+        <div className="kz-acoes">{acoes}</div>
+      ) : (
+        <span className="kz-espera__linha" aria-hidden />
+      )}
     </section>
+  )
+}
+
+/** Um pedaço pequeno que espera ao lado do que já está na tela: a frase e os pontinhos. */
+export function EsperaCurta({
+  children,
+  zappy,
+  cor = 'azul',
+  className,
+}: {
+  children: ReactNode
+  zappy?: ReactNode
+  cor?: CorDeFuncao
+  className?: string
+}) {
+  return (
+    <span
+      role="status"
+      aria-busy
+      data-espera="curta"
+      className={clsx('kz-espera-curta', className)}
+      style={tinta(cor)}
+    >
+      {zappy ? <Figura>{zappy}</Figura> : null}
+      <b>{children}</b>
+      <Pontinhos />
+    </span>
   )
 }
 

@@ -1,56 +1,16 @@
-import { ArrowLeft, ChevronRight, Flame, Heart, type LucideIcon } from 'lucide-react'
+import { ChevronRight, Flame, Heart, type LucideIcon } from 'lucide-react'
 import Link from 'next/link'
 import type { ReactNode } from 'react'
 import { cn } from '@/lib/cn'
 import type { FaiscaParte } from '../../faisca/faisca-parts'
 import { FAISCA_FAMILY_WATCH_TEXT } from '../../family-watch-notice'
-import { Ladrilho, LinhaDoTopo, OuvirRedondo } from '../pagina'
+import { Ladrilho, OuvirRedondo } from '../pagina'
 
 /**
  * As peças do Meu espaço, da liga, da ajuda e das oficinas do Explorador (proposta de 24/12/2026,
  * páginas 13 e 14). Partem de `explorador/pagina.tsx`; aqui fica só o que estas telas repetem: a
  * volta em quadrado ao lado do título, a porta, a pílula e a semana de fogos.
  */
-
-/** O quadrado branco com a seta, ao lado do título. O nome acessível diz para onde volta. */
-export function VoltarQuadrado({ href, rotulo }: { href: string; rotulo: string }) {
-  return (
-    <Link
-      href={href}
-      prefetch={false}
-      aria-label={rotulo}
-      className="grid size-13.5 shrink-0 place-items-center rounded-[1.0625rem] bg-card text-(--sz-ink) shadow-[0_0_0_2px_var(--sz-line),0_4px_0_2px_var(--sz-card-step)]"
-    >
-      <ArrowLeft className="size-7" strokeWidth={3} aria-hidden />
-    </Link>
-  )
-}
-
-/** O alto das telas de dentro: a volta, o título, o Ouvir e, à direita, o que a tela puser. */
-export function EspacoTopo({
-  titulo,
-  fala,
-  voltar,
-  direita,
-  semApoios = false,
-}: {
-  titulo: string
-  /** Só frases da plataforma: um nome escrito pela criança não entra no Ouvir. */
-  fala: readonly string[]
-  voltar?: { href: string; rotulo: string }
-  direita?: ReactNode
-  semApoios?: boolean
-}) {
-  return (
-    <LinhaDoTopo
-      volta={voltar ? <VoltarQuadrado {...voltar} /> : null}
-      titulo={titulo}
-      fala={fala}
-      direita={direita}
-      semApoios={semApoios}
-    />
-  )
-}
 
 /** Uma porta do Meu espaço: o ladrilho, o nome, o número que interessa e a seta. */
 export function Porta({

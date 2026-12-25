@@ -4,8 +4,8 @@ import type { AgeBand } from '@sistemazero/core/age-bands'
 import type { UploadedAttachment } from '@sistemazero/member-shell/components/attachment-uploader'
 import { type ReactNode, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { toast } from 'sonner'
-import { KidsAccessUnavailable } from '@/components/kids/kids-access-unavailable'
-import { KidsSpaceSkeleton } from '@/components/kids/kids-space-skeleton'
+import { PaginaNaoVeio } from '@/components/kids/moldura/nao-abriu'
+import { PaginaChegando } from '@/components/kids/moldura/pagina-chegando'
 import { type ApiError, apiGet, apiSend } from '@/lib/api'
 import type { BandVisual } from '@/lib/band-visual'
 import { type RemixLock, type RemixTier, remixLockOf } from '@/lib/remix-lock'
@@ -18,12 +18,10 @@ import type {
   HubThreadView,
 } from '@/lib/types'
 import { EspacoDoExplorador } from './explorador/convivio-espaco'
-import { EspacoNaoVeio } from './explorador/convivio-fechado'
 import type { ConvivioComum, ConvivioExplorador } from './explorador/convivio-tipos'
 import { KidsLockedSpace } from './kids-locked-space'
 import { KidsSpaceContent, type KidsSpaceContentProps } from './kids-space-content'
 import { ComunidadeDaFaixa } from './kids-space-detail'
-import { KidsSpaceReadError } from './kids-space-read-error'
 import { AuthorBadge, type AuthorItem, displayAuthor } from './space-author'
 import { pickInitialChannel } from './space-channel'
 import { postingError } from './space-posting-error'
@@ -52,7 +50,6 @@ export function KidsSpaceViewClient({
   mode = 'forum',
   isStaff = false,
   lockedView,
-  unavailableTitle,
   remixTier = null,
   challenge = null,
   turma = false,
@@ -90,13 +87,6 @@ export function KidsSpaceViewClient({
    * isto é só a apresentação do bloqueio.
    */
   lockedView?: ReactNode
-  /**
-   * Título da tela "não consegui verificar o acesso agora" (falha transitória do
-   * hub/members). A tela é montada AQUI (client) com um retry REAL — re-roda o
-   * fetch — porque a decisão "indisponível" é estado deste componente e um
-   * `router.refresh()` não re-dispararia a carga. Ausente → recado genérico.
-   */
-  unavailableTitle?: string
   /**
    * A tela quando os pais desligaram o espaço (o Clube, lote 17: `lockReason: 'parent'`). Vence
    * o `lockedView` (que tem compra): o fechamento é uma escolha da família.
@@ -496,15 +486,16 @@ export function KidsSpaceViewClient({
     setComments,
   })
 
-  if (loading) return <KidsSpaceSkeleton isWall={isWall} />
-  if (unavailable) {
-    if (proprio) return <EspacoNaoVeio lugar={isWall ? 'mural' : 'clube'} onTentar={retryLoad} />
-    return unavailableTitle ? (
-      <KidsAccessUnavailable title={unavailableTitle} onRetry={retryLoad} />
-    ) : (
-      <KidsSpaceReadError visual={faixa} onRetry={retryLoad} />
-    )
-  }
+  if (loading) return <PaginaChegando />
+  const naoVeio = (
+    <PaginaNaoVeio
+      titulo={`O ${isWall ? 'Mural' : 'Clube'} não veio agora`}
+      frase="Seus jogos continuam guardados."
+      saida="jogos"
+      tentarDeNovo={retryLoad}
+    />
+  )
+  if (unavailable) return naoVeio
   // Sem acesso (403 sem teaser) OU teaser do hub (`locked`): a MESMA tela gentil "ainda
   // não liberado". `lockedView` é a tela específica do servidor (Clube/Mural); o
   // `KidsLockedSpace` (genérico) só serve quando há `space` (caso teaser). Vem ANTES do
@@ -523,9 +514,7 @@ export function KidsSpaceViewClient({
       </>
     )
   }
-  if (!space && proprio)
-    return <EspacoNaoVeio lugar={isWall ? 'mural' : 'clube'} onTentar={retryLoad} />
-  if (!space) return <p className="px-4 py-8 text-muted-foreground">Espaço não encontrado.</p>
+  if (!space) return naoVeio
 
   const contentProps: KidsSpaceContentProps = {
     context: {

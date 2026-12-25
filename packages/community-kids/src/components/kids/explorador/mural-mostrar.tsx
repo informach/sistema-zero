@@ -32,6 +32,8 @@ import { useRouter } from 'next/navigation'
 import { toDataURL } from 'qrcode'
 import { useCallback, useEffect, useId, useRef, useState } from 'react'
 import { KidsMascot } from '@/components/kids/mascot'
+import { AltoDaPagina } from '@/components/kids/moldura/alto-da-pagina'
+import { voltarPara } from '@/components/kids/nav'
 import { type ApiError, apiSend } from '@/lib/api'
 import { cn } from '@/lib/cn'
 import type { CriacaoParaMostrar } from '@/lib/mural-criacoes'
@@ -45,9 +47,8 @@ import {
   OuvirTexto,
   type Selo,
   SeloDeEstado,
-  TopoConvivio,
 } from './convivio-pecas'
-import { ExploradorTopo, Ladrilho, OuvirRedondo, tom } from './pagina'
+import { Ladrilho, OuvirRedondo, tom } from './pagina'
 
 /**
  * "Mostrar uma criação" no Mural do Explorador (proposta de 24/12/2026): escolher um jogo do
@@ -186,12 +187,12 @@ export function MostrarNoMural({
   if (combinando && escolhida)
     return (
       <div className="flex flex-col gap-6" data-mural-mostrar="combinar">
-        <TopoConvivio
+        <AltoDaPagina
           key="combinar"
           titulo="Três combinados do Mural"
           fala={['Três combinados do Mural.', ...COMBINADOS_DO_MURAL.map((item) => item.titulo)]}
-          voltar="Voltar"
-          onVoltar={() => setCombinando(false)}
+          voltar={{ label: 'Voltar', onClick: () => setCombinando(false) }}
+          levaOFoco
         />
         <Etapas atual={1} />
         <div className="grid items-start gap-6 lg:grid-cols-[20rem_minmax(0,1fr)]">
@@ -253,12 +254,12 @@ export function MostrarNoMural({
 
   return (
     <div className="flex flex-col gap-6" data-mural-mostrar="escolher">
-      <TopoConvivio
+      <AltoDaPagina
         key="escolher"
         titulo="Qual jogo você quer mostrar?"
         fala={['Qual jogo você quer mostrar?', 'Toque em um jogo. Depois, toque em Continuar.']}
-        voltar="Voltar para o Mural"
-        onVoltar={onVoltar}
+        voltar={{ label: 'Voltar para o Mural', onClick: onVoltar }}
+        levaOFoco
       />
       {criacoes.length === 0 ? (
         <EstadoDaLista
@@ -620,10 +621,10 @@ export function ExploradorPedidosDoMural({
   })
   return (
     <>
-      <ExploradorTopo
+      <AltoDaPagina
         titulo="Meus pedidos"
         fala={['Meus pedidos.', 'Aqui você vê o que um adulto respondeu sobre cada jogo.']}
-        voltar={{ href: MURAL, rotulo: 'Voltar para o Mural' }}
+        voltar={voltarPara(MURAL)}
       />
       {pedidos === null ? (
         <PedidosNaoVieram />

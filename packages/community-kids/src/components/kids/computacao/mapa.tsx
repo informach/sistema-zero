@@ -5,7 +5,7 @@ import { useNarracaoZappy } from '@sistemazero/member-shell/components/use-narra
 import { useFallbackNavegador } from '@sistemazero/member-shell/components/voz-zappy-plataforma'
 import { useRouter } from 'next/navigation'
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { KidsAccessUnavailable } from '@/components/kids/kids-access-unavailable'
+import { MapaNaoAbriu } from '@/components/kids/moldura/nao-abriu'
 import { faixaDeComputacao, type Item, mapaDeComputacao, type Nivel } from './catalogo'
 import { carregarTela } from './tela'
 import { conectar } from './tentativas'
@@ -412,45 +412,7 @@ export function MapaComputacao({
       channel.port2.close()
     }
   }, [items, library, subject, failure, router, voltar, narracao, fallback, nivel])
-  if (failure)
-    return (
-      <KidsAccessUnavailable
-        title={
-          nivel?.startsWith('realizador-')
-            ? 'Não foi possível abrir a oficina. Tente de novo.'
-            : nivel === 'visionario-avancado'
-              ? 'Não deu para abrir a Mostra Sustentável agora.'
-              : nivel === 'visionario-intermediario'
-                ? 'Não deu para abrir a Cidade em Movimento agora.'
-                : nivel === 'visionario-basico'
-                  ? 'Não deu para abrir o Festival em Dados agora.'
-                  : nivel === 'arquiteto-avancado'
-                    ? 'Não deu para abrir a Mostra em Movimento agora.'
-                    : nivel === 'arquiteto-intermediario'
-                      ? 'Não deu para abrir o Estúdio em Rede agora.'
-                      : nivel === 'arquiteto-basico'
-                        ? 'Não deu para abrir o Festival em Código agora.'
-                        : nivel === 'inventor-avancado'
-                          ? 'Não deu para abrir a Horta em Rede agora.'
-                          : nivel === 'inventor-intermediario'
-                            ? 'Não deu para abrir a Missão Órbita agora.'
-                            : nivel === 'inventor-basico'
-                              ? 'Não deu para abrir o Rali Lunar agora.'
-                              : nivel?.startsWith('construtor-')
-                                ? 'Não deu para abrir a feira agora.'
-                                : nivel === 'explorador-avancado'
-                                  ? 'Não deu para abrir o parque agora.'
-                                  : nivel === 'explorador-intermediario'
-                                    ? 'Não deu para abrir a estação agora.'
-                                    : nivel === 'explorador-basico'
-                                      ? 'Não deu para abrir a vila agora.'
-                                      : 'Não deu para abrir as ilhas agora.'
-        }
-        onRetry={() => {
-          fail(false)
-        }}
-      />
-    )
+  if (failure) return <MapaNaoAbriu voltar={voltar} tentarDeNovo={() => fail(false)} />
   return (
     <div className="relative overflow-hidden">
       {pronto ? null : <EsperaDaFaixa ferramenta="mapa" />}

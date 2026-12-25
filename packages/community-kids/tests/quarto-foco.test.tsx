@@ -109,16 +109,15 @@ describe('o configurador de avatar dentro do layout', () => {
 })
 
 describe('o quarto ocupa a área toda, como o avatar', () => {
-  it('a página e o esqueleto usam a MESMA faixa, sem o teto de largura das outras páginas', () => {
+  it('a página e a espera usam a MESMA faixa, sem o teto de largura das outras páginas', () => {
     // 27/10/2026, pedido dela: o quarto cresce até onde a tela deixa e só encolhe quando o menu
     // abre. A régua de largura das páginas (73,25rem) e a regra da faixa de foco saíram.
     expect(QUARTO_FAIXA).toContain('max-w-none')
-    for (const arquivo of ['src/app/(app)/quarto/page.tsx', 'src/app/(app)/quarto/loading.tsx']) {
-      const texto = source(arquivo)
-      // ⚠️ O esqueleto com outra faixa faria a página saltar quando os dados chegam.
-      expect(texto).toContain('innerClassName={QUARTO_FAIXA}')
-      expect(texto).not.toContain('className="kids-band-foco"')
-    }
+    const pagina = source('src/app/(app)/quarto/page.tsx')
+    expect(pagina).toContain('innerClassName={QUARTO_FAIXA}')
+    expect(pagina).not.toContain('className="kids-band-foco"')
+    // ⚠️ A espera com outra faixa faria a página saltar quando os dados chegam.
+    expect(source('src/app/(app)/quarto/loading.tsx')).toContain('area={QUARTO_FAIXA}')
     // Ninguém mais usa a regra; se ela voltasse, prenderia o quarto em 73,25rem + o menu.
     expect(source('src/app/globals.css')).not.toContain('.kids-band-foco')
   })

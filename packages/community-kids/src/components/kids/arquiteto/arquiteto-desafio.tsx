@@ -22,12 +22,12 @@ function temas(item: LearnerChallengeItemView): string[] {
  * "Como funciona" em quatro passos e os outros desafios em lista.
  */
 export function ArquitetoDesafio({
-  voltar,
+  alto,
   destaque,
   situacoes,
   outros,
 }: {
-  voltar: ReactNode
+  alto: ReactNode
   destaque: LearnerChallengeItemView
   /** As linhas do curso (`situations`); vazio esconde o quadro. */
   situacoes: readonly string[]
@@ -37,11 +37,10 @@ export function ArquitetoDesafio({
   const status = itemStatus(destaque)
   return (
     <div className="flex flex-col gap-6">
-      {voltar}
+      {alto}
       <section className="aq-carta flex flex-col overflow-hidden lg:flex-row">
         <div className="flex min-w-0 flex-1 flex-col gap-3 p-6">
-          <span className="aq-rotulo text-[#c8246f]">Para quem quer ir além</span>
-          <h1 className="sz-display text-[2.125rem] leading-tight">{destaque.title}</h1>
+          <h2 className="sz-display text-[2.125rem] leading-tight">{destaque.title}</h2>
           {destaque.subtitle ? (
             <p className="font-bold text-(--sz-ink-muted)">{destaque.subtitle}</p>
           ) : null}

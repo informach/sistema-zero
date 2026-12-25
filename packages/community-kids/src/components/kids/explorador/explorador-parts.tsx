@@ -1,7 +1,5 @@
 import type { SectionProgressView } from '@sistemazero/core/learning'
 import { Check, Coins, Flame, Pencil, Route, Zap } from 'lucide-react'
-import Link from 'next/link'
-import type { ReactNode } from 'react'
 import { cn } from '@/lib/cn'
 
 /**
@@ -10,86 +8,6 @@ import { cn } from '@/lib/cn'
  * e missões, como na coluna da direita do Duolingo. Todo número vem com uma marca ao lado (o fogo,
  * a moeda, a barra), como o guia pede: marcas concretas antes de contadores.
  */
-
-/** Os três números do topo: dias seguidos, moedas e XP. Cada um leva à página onde ele mora. */
-export function ExploradorNumeros({
-  dias,
-  moedas,
-  xp,
-  mostrarDias,
-}: {
-  dias: number
-  moedas: number | null
-  xp: number
-  /** Os pais podem esconder a sequência de dias (`parentShowsStreak`). */
-  mostrarDias: boolean
-}) {
-  return (
-    <ul className="m-0 flex list-none flex-wrap items-center gap-1 p-0">
-      {mostrarDias ? (
-        <li>
-          <Link
-            href="/perfil"
-            prefetch={false}
-            aria-label={`${dias} ${dias === 1 ? 'dia seguido' : 'dias seguidos'}`}
-            className="flex min-h-11 items-center gap-2 rounded-2xl px-3 font-black text-[#e8590c] text-xl hover:bg-(--sz-surface-2)"
-          >
-            <Flame className="size-7" fill="currentColor" strokeWidth={1.5} aria-hidden />
-            {dias}
-          </Link>
-        </li>
-      ) : null}
-      {moedas !== null ? (
-        <li>
-          <Link
-            href="/perfil"
-            prefetch={false}
-            aria-label={`${moedas} moedas Zappy`}
-            className="flex min-h-11 items-center gap-2 rounded-2xl px-3 font-black text-[#8a6100] text-xl hover:bg-(--sz-surface-2)"
-          >
-            <Coins className="size-7" strokeWidth={2} aria-hidden />
-            {moedas}
-          </Link>
-        </li>
-      ) : null}
-      <li>
-        <Link
-          href="/perfil"
-          prefetch={false}
-          aria-label={`${xp} pontos de experiência`}
-          className="flex min-h-11 items-center gap-2 rounded-2xl px-3 font-black text-(--sz-action) text-xl hover:bg-(--sz-surface-2)"
-        >
-          <Zap className="size-7" fill="currentColor" strokeWidth={1.5} aria-hidden />
-          {xp} XP
-        </Link>
-      </li>
-    </ul>
-  )
-}
-
-/**
- * O topo das páginas do Construtor (proposta visual de 11/12/2026): o título, a frase da página e,
- * à direita, os números. Sem o Ouvir: nesta faixa a criança já lê sozinha.
- */
-export function ConstrutorTopo({
-  titulo,
-  frase,
-  extra,
-}: {
-  titulo: string
-  frase?: string
-  extra?: ReactNode
-}) {
-  return (
-    <header className="flex flex-wrap items-center gap-4">
-      <div className="min-w-0 flex-[1_1_16rem]">
-        <h1 className="sz-display text-4xl md:text-5xl">{titulo}</h1>
-        {frase ? <p className="mt-1 font-bold text-(--sz-ink-muted) text-lg">{frase}</p> : null}
-      </div>
-      {extra}
-    </header>
-  )
-}
 
 /** Uma parte da aula como a criança vê: feita, a de agora ou depois. */
 export interface ParteDaAula {

@@ -4,6 +4,7 @@ import { PLAYER_IDS, playerView } from './activity-player-view'
 
 const pushes: string[] = []
 mock.module('next/navigation', () => ({
+  usePathname: () => '/bibliotecas',
   useRouter: () => ({ push: (url: string) => pushes.push(url), refresh() {} }),
 }))
 mock.module('@/components/kids/mascot', () => ({ KidsMascot: () => null }))

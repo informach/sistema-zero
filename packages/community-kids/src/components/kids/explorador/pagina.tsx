@@ -1,12 +1,10 @@
 import { ZappyOuvirButton } from '@sistemazero/member-shell/components/zappy-ouvir-button'
-import type { ZappyGreeting } from '@sistemazero/member-shell/lib/zappy-greeting'
 import { ArrowLeft, ChevronRight, type LucideIcon } from 'lucide-react'
 import Link from 'next/link'
-import type { CSSProperties, ReactNode, Ref } from 'react'
+import type { CSSProperties, ReactNode } from 'react'
 import { cn } from '@/lib/cn'
 import { corDa, type FaiscaParte } from '../faisca/faisca-parts'
 import { KidsMascot, type MascotExpression } from '../mascot'
-import { ApoiosDaPagina } from '../moldura/apoios-da-pagina'
 
 /**
  * As peças das páginas do Explorador (7–8 anos, proposta de 24/12/2026): o topo com o Ouvir e os
@@ -50,127 +48,18 @@ export function Ladrilho({
   )
 }
 
-/** O alto da página: voltar, o título com o Ouvir e, à direita, o que a página pôs e os Apoios. */
-export function ExploradorTopo({
-  titulo,
-  fala,
-  saudacao,
-  voltar,
-  direita,
-  direitaSoNoLargo = false,
-}: {
-  titulo: string
-  fala: readonly string[]
-  saudacao?: ZappyGreeting | null | undefined
-  voltar?: { href: string; rotulo: string } | undefined
-  direita?: ReactNode
-  /** O que fica à direita some no celular e no tablet (os números do Início, que voltam nos cartões). */
-  direitaSoNoLargo?: boolean
-}) {
-  return (
-    <LinhaDoTopo
-      volta={voltar ? <VoltarPara {...voltar} soSeta /> : null}
-      titulo={titulo}
-      fala={fala}
-      saudacao={saudacao}
-      direita={direita}
-      direitaSoNoLargo={direitaSoNoLargo}
-    />
-  )
-}
-
-/**
- * A linha do alto, a mesma em toda página do Explorador: a volta, o título, o Ouvir, o que a tela
- * puser à direita e os Apoios. No celular o título divide a linha com a volta, o Ouvir e os Apoios,
- * os três só com o desenho, e o resto do lado direito desce para a linha de baixo. O título nunca
- * parte uma palavra comum ao meio; a palavra enorme de um nome inventado pode.
- */
-export function LinhaDoTopo({
-  volta,
-  titulo,
-  fala,
-  saudacao,
-  direita,
-  direitaSoNoLargo = false,
-  semApoios = false,
-  menor = false,
-  tituloRef,
-}: {
-  volta?: ReactNode
-  titulo: string
-  /** Só frases da plataforma: um nome escrito pela criança não entra no Ouvir. */
-  fala: readonly string[]
-  saudacao?: ZappyGreeting | null | undefined
-  direita?: ReactNode
-  direitaSoNoLargo?: boolean
-  semApoios?: boolean
-  /** O título de uma tela aberta dentro da mesma página (um jogo, uma conversa). */
-  menor?: boolean
-  /** Quem troca de tela sem trocar de página leva o foco para o título. */
-  tituloRef?: Ref<HTMLHeadingElement>
-}) {
-  const maior = Math.max(...titulo.split(/\s+/).map((palavra) => palavra.length))
-  const palavraEnorme = maior > 14
-  return (
-    <header>
-      <div className="flex flex-wrap items-center gap-x-2.5 gap-y-3 sm:gap-x-4">
-        {volta}
-        <h1
-          ref={tituloRef}
-          tabIndex={tituloRef ? -1 : undefined}
-          className={cn(
-            'sz-display m-0 max-w-full leading-tight outline-none break-words max-sm:flex-1',
-            maior > 11 ? 'text-[1.5rem]' : 'text-[1.875rem]',
-            menor ? 'sm:text-3xl md:text-4xl' : 'sm:text-4xl md:text-5xl',
-            palavraEnorme ? 'min-w-0 max-sm:basis-full' : 'max-sm:min-w-min sm:min-w-0',
-          )}
-          data-explorador-titulo
-        >
-          {titulo}
-        </h1>
-        <ZappyOuvirButton textos={fala} saudacao={saudacao} />
-        <div className="contents sm:ml-auto sm:flex sm:min-w-0 sm:flex-wrap sm:items-center sm:justify-end sm:gap-2.5">
-          {direita ? (
-            <div
-              className={cn(
-                'order-last w-full flex-wrap items-center gap-2 sm:order-none sm:w-auto sm:gap-2.5',
-                direitaSoNoLargo ? 'hidden lg:flex' : 'flex',
-              )}
-            >
-              {direita}
-            </div>
-          ) : null}
-          {semApoios ? null : <ApoiosDaPagina />}
-        </div>
-      </div>
-    </header>
-  )
-}
-
-/**
- * O caminho de volta, sempre no alto: a seta no quadrado branco e o nome do lugar. Ao lado do título
- * da página (`soSeta`), o nome fica para o leitor de tela e para a dica do ponteiro.
- */
-export function VoltarPara({
-  href,
-  rotulo,
-  soSeta = false,
-}: {
-  href: string
-  rotulo: string
-  soSeta?: boolean
-}) {
+/** A volta com o nome do lugar escrito, nas telas que ainda não usam o `AltoDaPagina`. */
+export function VoltarPara({ href, rotulo }: { href: string; rotulo: string }) {
   return (
     <Link
       href={href}
       prefetch={false}
-      title={soSeta ? rotulo : undefined}
       className="inline-flex min-h-13 w-fit items-center gap-3.5 font-black text-(--sz-ink) text-lg"
     >
       <span className="grid size-13 shrink-0 place-items-center rounded-2xl bg-white shadow-[0_0_0_2px_var(--sz-line),0_4px_0_2px_var(--sz-card-step)]">
         <ArrowLeft className="size-6" strokeWidth={3} aria-hidden />
       </span>
-      <span className={soSeta ? 'sr-only' : undefined}>{rotulo}</span>
+      {rotulo}
     </Link>
   )
 }

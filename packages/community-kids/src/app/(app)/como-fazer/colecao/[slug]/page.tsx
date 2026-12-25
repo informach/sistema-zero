@@ -2,12 +2,12 @@ import { ArrowRight } from 'lucide-react'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { AssuntoDaAjuda } from '@/components/kids/explorador/espaco/ajuda'
-import { ParteNaoVeio } from '@/components/kids/explorador/espaco/parte-nao-veio'
-import { HelpUnavailable } from '@/components/kids/help/help-unavailable'
 import { KidsBand } from '@/components/kids/kids-band'
 import { KidsEmptyState } from '@/components/kids/kids-empty-state'
-import { KidsPageHeader } from '@/components/kids/kids-page-header'
-import { backToSection, HELP_NAV } from '@/components/kids/nav'
+import { AltoDaPagina } from '@/components/kids/moldura/alto-da-pagina'
+import { altoDoCaminho } from '@/components/kids/moldura/lugares'
+import { AjudaNaoVeio } from '@/components/kids/moldura/nao-abriu'
+import { HELP_NAV } from '@/components/kids/nav'
 import { bandVisual } from '@/lib/band-visual'
 import { HELP_COLLECTION_ICON } from '@/lib/help-collections'
 import { listHelpCollectionsReadonly, listHelpTutorialsReadonly } from '@/server/members'
@@ -24,23 +24,7 @@ export default async function ColecaoPage({ params }: { params: Promise<{ slug: 
     getKidsPlatformContext(),
   ])
   const explorador = bandVisual(presentationBand) === 'explorador'
-  if (explorador && (colecoesRes.status !== 200 || tutoriaisRes.status !== 200))
-    return (
-      <KidsBand tone="creme" innerClassName="flex flex-col gap-7">
-        <ParteNaoVeio
-          titulo="Me ajuda"
-          frase="A ajuda não veio agora."
-          voltar={{ href: '/como-fazer', rotulo: 'Voltar para Me ajuda' }}
-        />
-      </KidsBand>
-    )
-  if (colecoesRes.status !== 200 || tutoriaisRes.status !== 200) {
-    return (
-      <KidsBand tone="creme">
-        <HelpUnavailable />
-      </KidsBand>
-    )
-  }
+  if (colecoesRes.status !== 200 || tutoriaisRes.status !== 200) return <AjudaNaoVeio />
   const collection = (colecoesRes.body?.collections ?? []).find((c) => c.slug === slug)
   if (!collection) notFound()
   const tutorials = (tutoriaisRes.body?.tutorials ?? []).filter(
@@ -52,17 +36,17 @@ export default async function ColecaoPage({ params }: { params: Promise<{ slug: 
         <AssuntoDaAjuda titulo={collection.title} tutorials={tutorials} />
       </KidsBand>
     )
+  const frase = collection.description || 'Escolha o que você quer fazer.'
   const Icon = HELP_COLLECTION_ICON[collection.icon] ?? HELP_COLLECTION_ICON.book
 
   return (
     <>
       <KidsBand tone="creme">
-        <KidsPageHeader
-          back={backToSection(`${HELP_NAV.href}/colecao/${slug}`)}
-          eyebrow="Como fazer"
-          eyebrowIcon={Icon}
-          title={collection.title}
-          subtitle={collection.description || 'Escolha o que você quer fazer.'}
+        <AltoDaPagina
+          titulo={collection.title}
+          frase={frase}
+          fala={[collection.title, frase]}
+          voltar={altoDoCaminho(`${HELP_NAV.href}/colecao/${slug}`, presentationBand).voltar}
         />
       </KidsBand>
       <KidsBand tone="ceu">

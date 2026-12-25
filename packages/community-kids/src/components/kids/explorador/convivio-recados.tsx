@@ -37,6 +37,8 @@ import { type ReactNode, useCallback, useEffect, useRef, useState } from 'react'
 import { AvatarWithAura } from '@/components/kids/avatar-with-aura'
 import { KidsBand } from '@/components/kids/kids-band'
 import { KidsMascot } from '@/components/kids/mascot'
+import { AltoDaPagina } from '@/components/kids/moldura/alto-da-pagina'
+import { voltarPara } from '@/components/kids/nav'
 import { type ApiError, apiGet, apiSend } from '@/lib/api'
 import { cn } from '@/lib/cn'
 import type { TeacherThreadContext, TeacherThreadSummaryView, TeacherThreadView } from '@/lib/types'
@@ -54,7 +56,7 @@ import {
   RostoDaEquipe,
 } from './convivio-pecas'
 import type { FiguraDoRecado } from './convivio-tipos'
-import { ExploradorSecao, ExploradorTopo, Ladrilho, OuvirRedondo, tom } from './pagina'
+import { ExploradorSecao, Ladrilho, OuvirRedondo, tom } from './pagina'
 
 /**
  * Os Recados do Explorador (7 e 8 anos, proposta de 24/12/2026): o que a equipe respondeu, o pedido
@@ -65,7 +67,7 @@ import { ExploradorSecao, ExploradorTopo, Ladrilho, OuvirRedondo, tom } from './
 const RECADOS = '/recados'
 const PEDIR_AJUDA = '/recados/pedir-ajuda'
 const ME_INCOMODOU = '/recados/me-incomodou'
-const VOLTAR = { href: RECADOS, rotulo: 'Voltar para os Recados' }
+const VOLTAR = voltarPara(RECADOS)
 
 const SOBRE: Record<TeacherThreadContext, { rotulo: string; icone: LucideIcon; cor: CorDaPeca }> = {
   lesson_section: { rotulo: 'Sua dúvida', icone: BookOpen, cor: 'aprender' },
@@ -139,11 +141,14 @@ export function ExploradorRecados({
   recados,
   proxima,
   figuras,
+  numerosDoAlto,
 }: {
   /** `null` = os recados não vieram agora (o resto da página funciona). */
   recados: readonly TeacherThreadSummaryView[] | null
   proxima: string | null
   figuras: Readonly<Record<string, FiguraDoRecado>>
+  /** Dias, moedas e XP, no alto da página. */
+  numerosDoAlto?: ReactNode
 }) {
   const router = useRouter()
   const [lista, setLista] = useState(recados)
@@ -178,9 +183,10 @@ export function ExploradorRecados({
 
   return (
     <KidsBand tone="creme" innerClassName="flex flex-col gap-8">
-      <ExploradorTopo
+      <AltoDaPagina
         titulo="Recados"
         fala={['Recados.', 'Aqui a equipe fala com você.', 'Você também pode pedir ajuda.']}
+        numeros={numerosDoAlto}
       />
       <div className="grid gap-5 md:grid-cols-2">
         <Atalho href={PEDIR_AJUDA} titulo="Preciso de ajuda" icone={LifeBuoy} amarelo />
@@ -464,34 +470,33 @@ export function ExploradorRecadoAberto({
   const sobre = conversa ? SOBRE[conversa.contextType] : null
   return (
     <KidsBand tone="creme" innerClassName="flex flex-col gap-8">
-      <ExploradorTopo
+      <AltoDaPagina
         titulo={conversa ? (conversa.title ?? SEM_TITULO) : 'Recado'}
         fala={['Um recado da equipe.', 'Toque no Ouvir de cada mensagem para escutar.']}
         voltar={VOLTAR}
-        direita={
-          figura?.jogar ? (
-            <a
-              href={figura.jogar}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="fx-botao fx-botao--ex"
-              style={tom('estudio')}
-            >
-              <Play className="size-6" strokeWidth={2.6} aria-hidden />
-              Abrir o jogo
-            </a>
-          ) : aula ? (
-            <a
-              href={`/cursos/${encodeURIComponent(aula.courseSlug)}/aulas/${encodeURIComponent(aula.lessonId)}#section=${encodeURIComponent(aula.sectionId)}`}
-              className="fx-botao fx-botao--ex"
-              style={tom('aprender')}
-            >
-              <BookOpen className="size-6" strokeWidth={2.4} aria-hidden />
-              Abrir a aula
-            </a>
-          ) : null
-        }
-      />
+      >
+        {figura?.jogar ? (
+          <a
+            href={figura.jogar}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="fx-botao fx-botao--ex"
+            style={tom('estudio')}
+          >
+            <Play className="size-6" strokeWidth={2.6} aria-hidden />
+            Abrir o jogo
+          </a>
+        ) : aula ? (
+          <a
+            href={`/cursos/${encodeURIComponent(aula.courseSlug)}/aulas/${encodeURIComponent(aula.lessonId)}#section=${encodeURIComponent(aula.sectionId)}`}
+            className="fx-botao fx-botao--ex"
+            style={tom('aprender')}
+          >
+            <BookOpen className="size-6" strokeWidth={2.4} aria-hidden />
+            Abrir a aula
+          </a>
+        ) : null}
+      </AltoDaPagina>
       {estado === 'lendo' ? (
         <EsqueletoDeLinhas frase="Abrindo o recado" quantas={2} />
       ) : estado === 'sumiu' ? (
@@ -796,7 +801,7 @@ export function ExploradorPedirAjuda({ viewerId, voz }: { viewerId: string; voz:
 
   return (
     <KidsBand tone="creme" innerClassName="flex flex-col gap-8">
-      <ExploradorTopo
+      <AltoDaPagina
         titulo={PERGUNTA}
         fala={[PERGUNTA, ...ASSUNTOS.map((item) => item.rotulo), EQUIPE_RESPONDE]}
         voltar={VOLTAR}
@@ -970,7 +975,7 @@ export function ExploradorMeIncomodou({ viewerId }: { viewerId: string }) {
 
   return (
     <KidsBand tone="creme" innerClassName="flex flex-col gap-8">
-      <ExploradorTopo
+      <AltoDaPagina
         titulo="Algo me incomodou"
         fala={['Algo me incomodou.', FEZ_BEM, QUEM_PERGUNTA, ...QUEM.map((item) => item.rotulo)]}
         voltar={VOLTAR}

@@ -16,8 +16,6 @@ const { CriarDoExplorador, EXPLORADOR_ESCOLHA, nomeDaCriacao } = await import(
 const { PlatformSupports } = await import('../src/components/kids/platform-supports')
 const { KidsLockedMolda } = await import('../src/components/kids/kids-locked-molda')
 const { KidsBandLockedTool } = await import('../src/components/kids/kids-band-locked-tool')
-const { KidsStudioUnavailable } = await import('../src/components/kids/kids-studio-unavailable')
-const { KidsPensaUnavailable } = await import('../src/components/kids/kids-pensa-unavailable')
 
 afterEach(() => {
   cleanup()
@@ -147,15 +145,5 @@ describe('as portas das ferramentas', () => {
     cleanup()
     naFaixa('explorador', <KidsBandLockedTool tool="estudio" opensAt={null} />)
     expect(screen.queryByRole('link', { name: 'Abrir o Molda' })).toBeNull()
-  })
-
-  test('não abriu agora: o que continua guardado e tentar de novo', () => {
-    naFaixa('explorador', <KidsStudioUnavailable />)
-    expect(screen.getByText('Pode ser a internet. Seus jogos continuam guardados.')).toBeTruthy()
-    fireEvent.click(screen.getByRole('button', { name: 'Tentar de novo' }))
-    expect(refresh).toHaveBeenCalledTimes(1)
-    cleanup()
-    naFaixa('explorador', <KidsPensaUnavailable />)
-    expect(screen.getByRole('heading', { name: 'O Pensa não abriu agora.' })).toBeTruthy()
   })
 })
