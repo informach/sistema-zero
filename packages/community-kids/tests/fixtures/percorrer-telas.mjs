@@ -44,7 +44,8 @@ function medir() {
     sobra: document.documentElement.scrollWidth - document.documentElement.clientWidth,
     passa: passa ? nomeDe(passa) : null,
     quebradas: [...document.images]
-      .filter((i) => i.complete && i.naturalWidth === 0)
+      // Sem endereço ainda: a miniatura que só carrega quando a pessoa rola até ela.
+      .filter((i) => i.src && i.complete && i.naturalWidth === 0)
       .map((i) => i.src),
     pequenos: [...caixa.querySelectorAll('button, a')]
       .filter(visivel)

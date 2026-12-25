@@ -413,8 +413,12 @@ createRoot(raiz).render(
   <PecasDoKids>
     <AppRouterContext.Provider value={router}>
       <PlatformSupports band={faixa} viewerId={EU} readOnly={false}>
-        {/* O lugar do menu lateral no computador, para a página ter a largura do app. */}
-        <main data-sz-pagina data-tela={tela} className="min-h-dvh bg-background lg:pl-[17.5rem]">
+        {/* O lugar do menu lateral no computador; no personagem e no quarto ele nasce recolhido. */}
+        <main
+          data-sz-pagina
+          data-tela={tela}
+          className={`min-h-dvh bg-background ${tela === 'quarto' || tela === 'personagem' ? '' : 'lg:pl-[17.5rem]'}`}
+        >
           <EstadosDaFaixaKids>{montar()}</EstadosDaFaixaKids>
         </main>
       </PlatformSupports>

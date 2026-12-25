@@ -102,7 +102,7 @@ export function EmBaixoDoQuarto({
       ) : null}
       {c.naMao ? (
         <>
-          <Botao papel="outro" icone={RotateCw} onClick={c.virar}>
+          <Botao papel="outro" icone={RotateCw} aria-label="Girar a peça" onClick={c.virar}>
             Girar
           </Botao>
           <Botao papel="outro" icone={X} onClick={c.largar}>
@@ -111,7 +111,7 @@ export function EmBaixoDoQuarto({
         </>
       ) : comTudo ? (
         <span className="kz-montar__ferramentas">
-          <Botao papel="outro" icone={RotateCcw} onClick={c.girarVista}>
+          <Botao papel="outro" icone={RotateCcw} aria-label="Girar o quarto" onClick={c.girarVista}>
             Girar
           </Botao>
           <Botao papel="outro" icone={Plus} disabled={!c.aproximar} onClick={() => c.aproximar?.()}>

@@ -82,7 +82,7 @@ function MexerDaFaisca({ c, peca }: Omit<PropsDaPeca, 'faixa'>) {
       <Botao papel="outro" cheio icone={Move} onClick={c.pegarNaMao}>
         Mudar de lugar
       </Botao>
-      <Botao papel="outro" cheio icone={RotateCw} onClick={c.virar}>
+      <Botao papel="outro" cheio icone={RotateCw} aria-label="Girar a peça" onClick={c.virar}>
         Girar
       </Botao>
       {peca.trocaCor ? (
@@ -306,7 +306,7 @@ export function PeDaPeca({ c, peca }: Omit<PropsDaPeca, 'faixa'>) {
   return (
     <>
       <div className="kz-dois">
-        <Botao papel="outro" icone={RotateCw} onClick={c.virar}>
+        <Botao papel="outro" icone={RotateCw} aria-label="Girar a peça" onClick={c.virar}>
           Girar
         </Botao>
         {peca.copia ? (

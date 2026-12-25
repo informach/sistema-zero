@@ -101,7 +101,7 @@ const comprar = depois(
       .click(),
   janela,
 )
-const mudar = depois(mexer, tocar('Girar'))
+const mudar = depois(mexer, tocar('Girar a peça'))
 const QUARTO = [
   ['quarto', 'cheia', 'Quarto', noQuarto],
   ['quarto', 'primeira', 'QuartoPrimeiraVez', (p) => p.waitForTimeout(1500)],

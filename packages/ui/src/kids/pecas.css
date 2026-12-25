@@ -4465,6 +4465,11 @@
     flex: none;
     min-width: 0;
   }
+  /* O alto da peça escolhida: a linha não estica até encher o painel. */
+  .kz-montar__painel > .kz-item {
+    height: auto;
+    padding: 0;
+  }
   .kz-montar__pe {
     position: sticky;
     bottom: -0.875rem;
