@@ -1,0 +1,24 @@
+# Para fazer uma vez só, depois da rodada 5 (antes de subir)
+- producao/conferir-editorial.py: aceitar `kind == 'choice'` (confere a `answer` nas `choices`) e ler os enunciados novos de calendário e quadrado mágico.
+- producao/complementos.py linhas 104 (calendário) e 117 (quadrado mágico): perguntas novas; refazer materiais/{atividades,resolucoes}.* das faixas.
+- producao/finalizar.py: refazer vozes/zappy (catálogo e textos) de todas as faixas.
+- activity-labs/{client,engine}/reasoning/probability.ts: "R" de vermelha vira "V" (mat-inventor).
+- Missão Saber (prática, snapshot/teaching): 432 alternativas genéricas, só se as missões estiverem publicadas.
+- contentVersion: subir todos os manifestos mudados de uma vez.
+- Provas do Arquiteto: pedidos 1#7, 1#11, 1#31, 1#32, 1#39, 1#40 (mat-arquiteto) → rodada 4.
+- Ordem ao publicar: deploy do Kids primeiro, importar e publicar logo depois (o `tipo` de várias etapas mudou; a tela recusa tipo diferente do publicado). Vale na staging e depois na produção.
+- Não rodar `producao/gerar_conteudo.py`: traria o texto antigo.
+- FEITO em 24/12: activity-labs (urna em "vermelha/azul", tabela-verdade, passos), `parte-certa` no members, "Treinar" de finanças.
+- FEITO: meta da prova de finanças (arquiteto-financeira#7, visionario-financeira#8), migração 0351.
+- Títulos que precisam mudar (visionario#31, realizador#25): manifesto e lista de títulos do mapa juntos.
+
+## Para a sessão do desenho (junto com o aviso de "telas prontas")
+- Em 1000×650, quadros que rolam por dentro não mostram que há mais embaixo (visionario-matematica-1#15 e -2#31).
+- Marcas "Tem isto / Falta isto" coladas umas nas outras (Visionário avançado 22.3, Básico 10.2).
+- Matemática ganhou o botão "Ver exemplo" ao lado da Dica (Inventor pronto; Visionário, Arquiteto e Construtor em seguida). Computação também ("Ver exemplo" nas seis faixas; na Faísca, "Veja como joga").
+- Avisar a usuária: a frente fin-maiores sugeriu atualizar packages/core/CLAUDE.md (linhas 144 e 191: orientarArquiteto devolve engano e passo; recados da segunda pergunta em *-enganos.json). Só com o ok dela.
+- ORDEM DE PUBLICAÇÃO dos simulados: primeiro no ar members, Kids, Família e Admin com o campo `trainingGame`; só depois importar e publicar os simulados novos (o esquema da correção é estrito: um app antigo recusaria a correção inteira).
+- `packages/community-kids/CLAUDE.md` cita `catalogo-*.ts` e `jogosDoRealizadorBasico()` nas linhas 107, 167, 186 e 207: esses arquivos saíram (agora é `jogosDeMatematica` em `simulado-treino.ts`). Juntar com o ok da usuária.
+- Título de jogo de Matemática que mudar: mapa, manifesto e `JOGOS_DE_MATEMATICA` (core) juntos; o teste `jogos-de-matematica.test.ts` confere.
+- SEGUNDA PROVA de Computação (1#34): a do Construtor está escrita (…-segunda-prova.json), mas a criança ainda não chega nela. Decisão: virar segunda variante da MESMA atividade (biblioteca à parte viraria obrigatória na trilha). Falta a tela: `activity-sheet.tsx` (as cascas só abrem com 1 variante; depois da entrega só há "Ver o resultado"), rota/api de trocar variante e a variante no cartão da tentativa (`ActivityAttemptCardSchema`). O servidor já tem `variantSuccessor`.
+- PRÓXIMO PASSO da Computação: liberar o agente `computacao` para Inventor → Arquiteto → Visionário → Realizador (20 questões, 4 trechos de 5, segunda prova) e pedir a tela da segunda prova primeiro.

@@ -300,14 +300,14 @@ Falta ensinar:
 
 ## Consertos já feitos
 
-567 de 739 pontos fechados, 53 em parte. O que mudou em cada um, com a prova, está em `consertos/`, um arquivo por frente.
+577 de 739 pontos fechados, 43 em parte. O que mudou em cada um, com a prova, está em `consertos/`, um arquivo por frente.
 
 | Grupo de pontos | Total | Fechados | Em parte |
 | --- | ---: | ---: | ---: |
 | arquiteto-financeira | 42 | 30 | 0 |
 | arquiteto-matematica-1 | 40 | 26 | 1 |
 | arquiteto-matematica-2 | 38 | 26 | 0 |
-| computacao-1 | 47 | 35 | 12 |
+| computacao-1 | 47 | 40 | 7 |
 | computacao-2 | 55 | 42 | 13 |
 | construtor-financeira | 32 | 32 | 0 |
 | construtor-matematica-1 | 40 | 32 | 1 |
@@ -317,8 +317,8 @@ Falta ensinar:
 | explorador-matematica | 31 | 10 | 1 |
 | faisca | 39 | 27 | 1 |
 | inventor-financeira | 33 | 33 | 0 |
-| inventor-matematica-1 | 33 | 30 | 3 |
-| inventor-matematica-2 | 33 | 31 | 2 |
+| inventor-matematica-1 | 33 | 33 | 0 |
+| inventor-matematica-2 | 33 | 33 | 0 |
 | missao-saber | 4 | 4 | 0 |
 | realizador-financeira | 34 | 23 | 1 |
 | realizador-matematica | 24 | 13 | 0 |
