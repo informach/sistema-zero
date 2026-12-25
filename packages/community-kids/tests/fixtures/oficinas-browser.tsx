@@ -3,6 +3,7 @@ import { isAgeBand } from '@sistemazero/core/age-bands'
 import { FocusModeProvider } from '@sistemazero/member-shell/components/creator/focus-mode'
 import { PecasDoKids } from '@sistemazero/ui/kids'
 import { AppRouterContext } from 'next/dist/shared/lib/app-router-context.shared-runtime'
+import { PathnameContext } from 'next/dist/shared/lib/hooks-client-context.shared-runtime'
 import type { ReactNode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { LiveRoomClient } from '../../src/app/(app)/oficinas/aulas/[id]/live-room-client'
@@ -113,16 +114,18 @@ document.documentElement.dataset.szFaixaPlataforma = faixa
 createRoot(raiz).render(
   <PecasDoKids>
     <AppRouterContext.Provider value={router}>
-      <PlatformSupports band={faixa} viewerId={CRIANCA} readOnly={false}>
-        {/* Na agenda, o lugar do menu lateral no computador; a sala é uma tela sem menu. */}
-        <main
-          data-sz-pagina
-          data-tela={tela}
-          className={`min-h-dvh bg-background ${tela === 'agenda' ? 'lg:pl-[17.5rem]' : ''}`}
-        >
-          <EstadosDaFaixaKids>{montar()}</EstadosDaFaixaKids>
-        </main>
-      </PlatformSupports>
+      <PathnameContext.Provider value={tela === 'sala' ? '/oficinas/aulas/missao' : '/oficinas'}>
+        <PlatformSupports band={faixa} viewerId={CRIANCA} readOnly={false}>
+          {/* Na agenda, o lugar do menu lateral no computador; a sala é uma tela sem menu. */}
+          <main
+            data-sz-pagina
+            data-tela={tela}
+            className={`min-h-dvh bg-background ${tela === 'agenda' ? 'lg:pl-[17.5rem]' : ''}`}
+          >
+            <EstadosDaFaixaKids>{montar()}</EstadosDaFaixaKids>
+          </main>
+        </PlatformSupports>
+      </PathnameContext.Provider>
     </AppRouterContext.Provider>
   </PecasDoKids>,
 )
