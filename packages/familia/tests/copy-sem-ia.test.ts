@@ -87,7 +87,8 @@ describe('copy adulta: o recurso tem nome, sem "IA" solta', () => {
     expect(resultado[0]?.fontes).toBeGreaterThan(100)
     expect(resultado.reduce((n, r) => n + r.fontes, 0)).toBeGreaterThan(300)
     expect(resultado.flatMap((r) => r.achados)).toEqual([])
-  })
+    // Lê todas as telas do disco: passa dos 5 s padrão numa máquina ocupada.
+  }, 30_000)
 
   test('cada trecho permitido ainda existe (entrada que não esconde nada reprova)', () => {
     for (const { arquivo, trecho } of PERMITIDOS) {
