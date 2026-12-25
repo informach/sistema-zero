@@ -19,12 +19,9 @@ export default async function AssessmentsPage({
     <>
       <KidsBand tone="creme">
         <AltoDaPagina
-          titulo="Diagnósticos e simulados"
-          frase="Responda no seu ritmo. Você vê a devolutiva depois de encerrar."
-          fala={[
-            'Diagnósticos e simulados',
-            'Responda no seu ritmo. Você vê a devolutiva depois de encerrar.',
-          ]}
+          titulo="Simulados"
+          frase="Responda no seu ritmo. O resultado aparece quando você entregar."
+          fala={['Simulados', 'Responda no seu ritmo. O resultado aparece quando você entregar.']}
           voltar={{ href: `/bibliotecas/${libraryId}`, label: 'Voltar para a biblioteca' }}
         />
       </KidsBand>
