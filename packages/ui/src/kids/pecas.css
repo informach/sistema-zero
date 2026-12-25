@@ -2587,6 +2587,37 @@
     }
   }
 
+  /* Tela menor: as partes da ferramenta dividem a largura toda, com o Ouvir no fim. */
+  .kz-abas-da-tela {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px 10px;
+    border-bottom: 2px solid var(--sz-line);
+    background: var(--sz-card);
+  }
+  .kz-abas-da-tela > .kz-abas {
+    display: grid;
+    flex: 1;
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
+    min-width: 0;
+    padding: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+  }
+  .kz-abas-da-tela > .kz-abas button {
+    min-height: var(--fx-ouvir);
+    box-shadow: none;
+  }
+  /* Quem ainda não lê acha a parte pelo desenho. */
+  [data-band="faisca"] .kz-abas-da-tela button > svg {
+    width: 1.7em;
+    height: 1.7em;
+  }
+
   /* ── Filtro e procurar, no alto de uma lista ── */
   .kz-filtro {
     display: flex;
