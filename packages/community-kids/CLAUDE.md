@@ -3612,23 +3612,12 @@ bandejas sem nenhum caminho de rolagem — o mesmo defeito que obrigou a existir
   mostrar. ⚠️ A saída segue `window.location.assign(returnTo)` e o comentário de lá ficou MAIS
   importante: no desktop o avatar do menu agora está na tela durante a edição, e só um reload
   duro o atualiza.
-- **O quarto mantém o cabeçalho** (`quarto-header.tsx`) sem um segundo botão de menu. O shell
-  desenha a alça, inclusive durante o `loading.tsx`, então o controle não pula.
-- ⭐ **"Adequar o layout" virou uma regra de CSS.** A `KidsBand` mede 73.25rem (a coluna à direita
-  do menu a 1440px), então esconder o menu só CENTRALIZAVA o quarto. As faixas do quarto levam
-  `kids-band-foco` e o `globals.css` solta a régua para `73.25rem + --kids-menu-width` quando a
-  barra está com `aria-hidden="true"`. ⚠️ O estado vem do contexto pelo ARIA via `:has()`, sem
-  prop nova nem client component a mais — a mesma receita do rodapé imersivo da aula, e a
-  transição de 300ms casa com a da barra.
-  ⚠️⚠️ **A regra tem de ficar FORA de camada**, como está: a régua que ela precisa derrotar é a
-  utilitária `max-w-[73.25rem]` do `KidsBand`, e dentro de `@layer components` ela seria emitida,
-  legível e MUDA. `tests/quarto-foco.test.tsx` conta as camadas abertas antes da regra.
-  ⚠️ **As DUAS faixas levam a classe, e o `loading.tsx` também.** Só o palco crescendo deixaria o
-  cabeçalho 134px indentado em relação à borda do quarto; e o esqueleto sem a classe faria a
-  página saltar 268px de largura no primeiro quadro em que os dados chegam.
-  ⚠️ Consequência medida e aceita: a 1440px com o menu escondido, o palco `aspect-[3/2]` vai de
-  1044×696 para 1312×875, ou seja, ganha 268px de largura e empurra as bandejas 179px para baixo.
-  Se isso incomodar, o teto vai no palco (`room-canvas.tsx`), não na faixa.
+- ⭐ **A margem e a largura da página moram só na `KidsBand`** (25/12/2026): a margem é a medida
+  `--fx-margem` da régua da faixa (52px na Faísca a 36px no Realizador, 28px no tablet, 16px no
+  celular), a mesma das galerias, e a largura para em `--kids-content-width` (`globals.css`), a
+  coluna ao lado do menu a 1440px. Página nova não escreve margem própria. A sala da oficina usa a
+  mesma medida por dentro (`LiveRoomClient`); a aula tem a sua (`--kids-lesson-gutter`), por causa
+  dos puxadores.
 - ⚠️ As duas telas nascem com o menu recolhido a CADA entrada: o estado do foco é por visita e
   por rota (não há preferência guardada). Abaixo de 768px o botão não existe, porque a barra da
   esquerda também não.

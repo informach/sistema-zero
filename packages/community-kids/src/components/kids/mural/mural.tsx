@@ -165,6 +165,7 @@ function TodosOsJogos({
           'Aqui você joga os jogos de outras crianças.',
           ...(mostrar ? ['Você também pode mostrar um jogo seu.'] : []),
         ]}
+        ladoDesce
       >
         {faixa === 'explorador' && clube ? (
           <Botao

@@ -3047,6 +3047,14 @@
     justify-content: flex-end;
     gap: 1.125rem;
   }
+  /* As abas cabem inteiras na linha: quem divide é o título. */
+  .kz-cabecalho__lado:has(> .kz-abas) {
+    flex-shrink: 0;
+  }
+  /* A ação que só às vezes existe (os avisos da equipe) não deixa uma linha vazia no lugar. */
+  .kz-cabecalho__lado:empty {
+    display: none;
+  }
   .kz-cabecalho__numeros,
   .kz-cabecalho__apoios {
     flex: none;
@@ -3083,12 +3091,13 @@
       justify-content: flex-start;
     }
   }
-  /* No tablet, a ação da página ocupa o lugar dos números; com mais de uma, elas descem juntas. */
+  /* No tablet, a ação da página ocupa o lugar dos números; com mais de uma, ou com o nome comprido,
+     desce. */
   @media (width < 64rem) {
     .kz-cabecalho:has(.kz-cabecalho__lado) .kz-cabecalho__numeros {
       display: none;
     }
-    .kz-cabecalho:has(.kz-cabecalho__lado > :nth-child(2)) {
+    .kz-cabecalho:is([data-desce], :has(.kz-cabecalho__lado > :nth-child(2))) {
       & > .kz-linha {
         flex-wrap: wrap;
       }

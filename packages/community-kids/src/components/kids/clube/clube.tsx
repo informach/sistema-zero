@@ -103,6 +103,7 @@ export function Clube({
         }
         fala={['Clube dos Criadores.', equipe, 'Escolha um assunto para ver as conversas.']}
         voltar={crianca ? voltarPara(MURAL) : null}
+        ladoDesce={!crianca}
       >
         {crianca ? sino : <AvisosDaEquipe />}
       </AltoDaPagina>
