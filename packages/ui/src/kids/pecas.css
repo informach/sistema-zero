@@ -4344,7 +4344,7 @@
       display: none;
     }
     :where([data-band]:not([data-band="faisca"])) .kz-editor__fim > .kz-botao--figura,
-    .kz-editor__fim[data-curto] > .kz-botao {
+    :where([data-band]:not([data-band="faisca"])) .kz-editor__fim[data-curto] > .kz-botao {
       width: var(--fx-toque);
       padding: 0;
       gap: 0;
@@ -4401,6 +4401,13 @@
     }
     :where([data-band]:not([data-band="faisca"])) .kz-editor__miniatura {
       display: none;
+    }
+    /* Na Faísca o último botão fica com a palavra enquanto ela couber. */
+    .kz-editor__fim[data-curto] > .kz-botao:not(.kz-botao--figura) {
+      width: var(--fx-toque);
+      padding: 0;
+      gap: 0;
+      font-size: 0;
     }
   }
   /* Tablet em pé: a miniatura dá o lugar ao nome. */

@@ -301,7 +301,13 @@ export function BarraDaFaixa({
             onClick={() => desfazer.adapter?.undo()}
           />
         ) : null}
-        {desfazer && !celular ? (
+        {desfazer && porExtenso && !estreita ? (
+          <BotaoComFigura
+            acao="refazer"
+            disabled={!desfazer.canRedo}
+            onClick={() => desfazer.adapter?.redo()}
+          />
+        ) : desfazer && !celular ? (
           <BotaoDeDesenho
             rotulo="Refazer"
             icone={Redo2}
