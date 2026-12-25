@@ -43,6 +43,13 @@
     display: none;
   }
 }
+/* No tablet quem encolhe é o nome, que quebra em duas linhas: a barra continua dizendo quanto falta. */
+@media (width >= 40rem) {
+  .kz-aula-alto > :is(.kz-barra-partes, .kz-progresso) {
+    flex: 1 1 10rem;
+    min-width: 9rem;
+  }
+}
 
 /* ── O texto com markdown dentro das peças: a letra é a da peça ── */
 :is(.kz-balao__texto, .kz-quiz-porque) > .lesson-prose {
