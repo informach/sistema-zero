@@ -82,7 +82,7 @@
       "R$"
     ],
     [
-      "Um saldo de R$ 500 cresce 10% por mês, com juros compostos. Quanto rende apenas no segundo mês?",
+      "Um saldo de R$ 500 cresce 10% por mês, com juros compostos. Taxa inventada para facilitar a conta. Quanto rende apenas no segundo mês?",
       55,
       null,
       null,
@@ -307,11 +307,11 @@
       ""
     ],
     [
-      "Uma LCI libera o dinheiro em 150 dias e uma LCA, em 210 dias. O compromisso vence em 180 dias. Considerando apenas esses prazos, qual atende?",
+      "Uma LCI libera o dinheiro em 190 dias e uma LCA, em 270 dias. O compromisso vence em 220 dias. Considerando apenas esses prazos, qual atende?",
       "A LCI.",
       "A LCA.",
       "As duas.",
-      "A LCI libera 30 dias antes. A LCA só libera 30 dias depois.",
+      "A LCI libera 30 dias antes. A LCA só libera 50 dias depois.",
       "Compare cada prazo de liberação com a data da obrigação.",
       ""
     ],
@@ -388,7 +388,7 @@
       "R$"
     ],
     [
-      "R$ 3.000 rendem 10% ao mês durante dois meses. Qual a diferença em reais entre os montantes com juros compostos e simples?",
+      "R$ 3.000 rendem 10% ao mês durante dois meses. Taxa inventada para facilitar a conta. Qual a diferença em reais entre os montantes com juros compostos e simples?",
       30,
       null,
       null,
@@ -1175,17 +1175,17 @@
         "q": "Um saldo aumentou depois de um depósito. Só isso demonstra que o produto rendeu essa diferença?",
         "a": 1,
         "opts": [
-          "Liquidez garante todo rendimento de um ciclo incompleto.",
+          "Sim, se ninguém sacou.",
           "Não. É preciso separar aporte novo e rendimento.",
-          "O hábito de poupar obriga usar uma caderneta."
+          "Sim. Todo aumento de saldo é rendimento."
         ],
-        "why": "Poder retirar não significa receber integralmente um ciclo ainda não encerrado.",
+        "why": "Tire o depósito da diferença. Só o que restar é rendimento.",
         "unit": "",
         "rubric": []
       },
       {
         "q": "Um saldo aumentou depois de um depósito. Só isso demonstra que o produto rendeu essa diferença?\n\nMude uma condição pertinente da situação e explique o que continuaria válido e o que precisaria ser analisado de novo.",
-        "a": "Poder retirar não significa receber integralmente um ciclo ainda não encerrado.",
+        "a": "Tire o depósito da diferença. Só o que restar é rendimento.",
         "opts": [],
         "why": "Um saldo aumentou depois de um depósito. Só isso demonstra que o produto rendeu essa diferença? Não. É preciso separar aporte novo e rendimento.",
         "unit": "",
@@ -1250,22 +1250,22 @@
     ],
     [
       {
-        "q": "Uma oferta cita cem por cento da Selic e acesso amplo. Essas duas informações bastam para concluir que não há condição alguma a ler?",
+        "q": "Uma oferta cita 100% da Selic e resgate todos os dias. Essas duas informações bastam para concluir que não há condição alguma a ler?",
         "a": 1,
         "opts": [
-          "Produtos com nomes parecidos têm todas as regras idênticas.",
+          "Sim. Produtos com nomes parecidos têm todas as regras idênticas.",
           "Não. Ainda é preciso conferir regras, disponibilidade e demais condições.",
-          "Reserva é um índice da bolsa."
+          "Sim. Render 100% da Selic libera o dinheiro a qualquer hora."
         ],
         "why": "Tesouro Reserva e Tesouro Selic não devem receber automaticamente as mesmas condições de acesso.",
         "unit": "",
         "rubric": []
       },
       {
-        "q": "Uma oferta cita cem por cento da Selic e acesso amplo. Essas duas informações bastam para concluir que não há condição alguma a ler?\n\nMude uma condição pertinente da situação e explique o que continuaria válido e o que precisaria ser analisado de novo.",
+        "q": "Uma oferta cita 100% da Selic e resgate todos os dias. Essas duas informações bastam para concluir que não há condição alguma a ler?\n\nMude uma condição pertinente da situação e explique o que continuaria válido e o que precisaria ser analisado de novo.",
         "a": "Tesouro Reserva e Tesouro Selic não devem receber automaticamente as mesmas condições de acesso.",
         "opts": [],
-        "why": "Uma oferta cita cem por cento da Selic e acesso amplo. Essas duas informações bastam para concluir que não há condição alguma a ler? Não. Ainda é preciso conferir regras, disponibilidade e demais condições.",
+        "why": "Uma oferta cita 100% da Selic e resgate todos os dias. Essas duas informações bastam para concluir que não há condição alguma a ler? Não. Ainda é preciso conferir regras, disponibilidade e demais condições.",
         "unit": "",
         "rubric": [
           "Conservar a diferença de função ou condição ensinada.",

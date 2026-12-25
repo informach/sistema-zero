@@ -178,13 +178,16 @@ test('básico do Realizador · as dicas, as falas e o caderno não voltam a entr
 })
 
 test('básico do Realizador · os gabaritos seguem a regra da lição, da previsão e do caderno', () => {
+  // A lição do acerto fecha o raciocínio com a conta inteira (24/12/2026). Onde a rodada ainda não foi
+  // reescrita, ela repete a dica; nas outras, nunca termina em pergunta.
   for (const [g, game] of realizadorGames.entries())
     for (const [r, m] of game.rounds.entries()) {
       const s = gabarito[g]?.rounds[r]
       if (!s) throw Error('sem gabarito')
-      if (m.kind === 'pair') expect(s.lesson).toBe(m.cue as string)
+      if (m.kind === 'pair' && s.lesson !== m.cue) expect(s.lesson).not.toContain('?')
       if (m.kind === 'review') {
-        expect(s.lesson).toBe(`${m.proof?.[s.reason]} ${m.h}`)
+        expect(s.lesson).toStartWith(`${m.proof?.[s.reason]} `)
+        if (s.lesson !== `${m.proof?.[s.reason]} ${m.h}`) expect(s.lesson).not.toContain('?')
         // A lâmpada da justificativa do relatório é o caderno words[3].
         expect(game.words[3]).toBe(m.h)
       }

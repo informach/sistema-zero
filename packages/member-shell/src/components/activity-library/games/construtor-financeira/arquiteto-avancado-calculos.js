@@ -1,4 +1,7 @@
-const feeNet = (p, i, t) => p + 0.85 * p * ((1 + i / 100) ** t - 1) - 5
+// De 181 a 360 dias, o imposto sobre o ganho da renda fixa é de 20%. Seis meses de calendário já têm de 181
+// a 184 dias, então vale para os dois prazos do jogo 46 (6 e 9 meses).
+const TAX_46 = 0.2
+const feeNet = (p, i, t) => p + (1 - TAX_46) * p * ((1 + i / 100) ** t - 1) - 5
 
 import { M, mil, num, pct } from './arquiteto-intermediario-calculos'
 
@@ -200,6 +203,7 @@ export function calculateAdvanced(n, r, x, y, vision = false, opening = undefine
         'Dentro',
         z,
         mil,
+        [['Teto por grupo', mil(250)]],
       )
     }
     case 23: {
@@ -270,9 +274,9 @@ export function calculateAdvanced(n, r, x, y, vision = false, opening = undefine
         M,
         [
           ['Renda', M(max + cost)],
-          ['Fixos', M(600)],
-          ['4 semanas', M(two(400, 480))],
-          ['Provisão anual ÷ 12', M(100)],
+          ['Contas fixas', M(600)],
+          ['Mercado, 4 semanas', M(two(400, 480))],
+          ['Gastos do ano ÷ 12', M(100)],
           ['Imprevisto', M(two(0, 50))],
           ['Disponível', M(max)],
           ['Já poupado', M(200)],
@@ -313,7 +317,7 @@ export function calculateAdvanced(n, r, x, y, vision = false, opening = undefine
         num,
         [
           ['Bruto no fim', M(gross)],
-          ['Imposto didático', M(0.15 * (gross - capital))],
+          ['Imposto · 20% do ganho', M(TAX_46 * (gross - capital))],
           ['Tarifa', M(5)],
           ['Líquido previsto', M(net)],
           ['Meta', M(need)],

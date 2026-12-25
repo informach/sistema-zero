@@ -294,13 +294,13 @@ export const EXPERIMENTOS_RI = {
 export const OUTROS_TESTES_RI = {
   // Grupo A
   1: [
-    'O que Sueli aceita',
+    'O que Helena aceita',
     ['Só dinheiro', 'A bicicleta'],
     0,
     String,
     'Como conseguir a furadeira',
     (a) => (a === 'A bicicleta' ? 'Troca direta, sem o vizinho' : 'Vender ao vizinho e pagar'),
-    'Compare os dois caminhos antes de vender. Se Joel entregar a bicicleta a Sueli, não poderá vendê-la ao vizinho.',
+    'Compare os dois caminhos antes de vender. Se Júlio entregar a bicicleta a Helena, não poderá vendê-la ao vizinho.',
   ],
   5: [
     'Desconto no Pix em B',
@@ -348,42 +348,6 @@ export const OUTROS_TESTES_RI = {
     (a) => (a === 'Antes' ? M(800) : M(1200)),
     'O saque é de R$ 400. Mude o dia da retirada em relação ao crédito do rendimento e confira a base.',
   ],
-  // Grupo C
-}
-
-export const GRAFICOS = {
-  25: (v) => ({
-    rows: [
-      ['Líquido', 3240 - v],
-      ['Compras', 3180],
-    ],
-  }),
-  26: (v) => ({
-    rows: [
-      ['Hoje', 4840 / 1.1 ** v],
-      ['Na data', 4840],
-    ],
-  }),
-  27: (v) => ({
-    rows: [
-      ['Plano A', 49 + 39 * v],
-      ['Plano B', 270],
-    ],
-  }),
-  28: (v) => ({
-    rows: [
-      ['Capital', 2500],
-      ['Saldo', v],
-    ],
-  }),
-  33: (v) => ({
-    rows: [
-      ['Educa+', Math.max(0, 60 - v)],
-      ['RendA+', 240 - v],
-    ],
-    tip: 'Parcelas restantes',
-    fmt: num,
-  }),
   // Grupo D
   42: [
     'Organização dos emissores',
@@ -538,10 +502,7 @@ export const GRAFICOS_RI = {
   42: (v) => ({
     rows: [
       ['Total', 285],
-      [
-        'Coberto',
-        typeof v === 'number' ? Math.min(v, 285) : v === 'Mesmo conglomerado' ? 250 : 285,
-      ],
+      ['Coberto', Math.min(v, 285)],
     ],
     fmt: mil,
   }),
@@ -593,7 +554,7 @@ export const GRAFICOS_RI = {
 /** @type {Record<number, [number, number]>} */
 export const ALVOS_RI = {
   // Grupo A
-  1: [4, 1], // 260 (Sueli pede R$ 260) · 'A bicicleta' (troca direta)
+  1: [4, 1], // 260 (Helena pede R$ 260) · 'A bicicleta' (troca direta)
   4: [1, 0], // −45 (tarifa, restituição adiada) · −120 (os R$ 120 viram cobrança)
   5: [3, 3], // entrega 150 (empate) · desconto de 60 no Pix em B
   6: [2, 1], // depósito de 200 · caução de 2.800 pede só 100

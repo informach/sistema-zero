@@ -1,6 +1,6 @@
 [
   {
-    "ask": "E se Bia aceitar o patinete diretamente pelo fone?",
+    "ask": "E se Debinha aceitar o patinete diretamente pelo fone?",
     "opts": [
       "A troca direta passa a ser possível.",
       "O dinheiro continua obrigatório.",
@@ -27,7 +27,7 @@
       "A loja trocou a foto."
     ],
     "explain": "O fretado parou e não há outra rota viável até o estágio.",
-    "h": "Compare a finalidade com as alternativas que Duda tem.",
+    "h": "Compare a finalidade com as alternativas que Debinha tem.",
     "sources": [
       "Transporte",
       "Fretado gratuito",
@@ -41,7 +41,7 @@
     ]
   },
   {
-    "ask": "E se os R$ 35 fossem uma devolução que Bia precisa pagar amanhã?",
+    "ask": "E se os R$ 35 fossem uma devolução que Debinha precisa pagar amanhã?",
     "opts": [
       "O saldo cairá para R$ 425.",
       "O saldo subirá para R$ 495.",
@@ -269,9 +269,9 @@
     "opts": [
       "A parte fixa desaparece.",
       "Z vira Tesouro Selic.",
-      "O fator nominal acumulado aumenta."
+      "O valor final em reais aumenta."
     ],
-    "explain": "O fator nominal acumulado aumenta.",
+    "explain": "O valor final em reais aumenta.",
     "h": "A parte ligada ao IPCA reage à inflação do período."
   },
   {
@@ -281,14 +281,14 @@
     "h": "Depois de mais 24 pagamentos, quantos ficam em cada série? Uma delas pode acabar."
   },
   {
-    "ask": "Uma tela nova informa que a pausa termina às 23h10. O que ainda falta confirmar?",
+    "ask": "Debinha vai fazer o pedido logo depois da 1h para pagar à 1h20. O que ainda falta confirmar?",
     "opts": [
-      "Se o dinheiro cai na conta até as 23h30.",
+      "Se o dinheiro cai na conta até 1h20.",
       "Se o nome do título mudou.",
       "Se a taxa dobrou."
     ],
-    "explain": "Se o dinheiro cai na conta até as 23h30.",
-    "h": "O fim da manutenção não mostra a hora do crédito. Horários de treino."
+    "explain": "Se o dinheiro cai na conta até 1h20.",
+    "h": "O fim da pausa libera o pedido. Ele diz a hora em que o dinheiro cai?"
   },
   {
     "ask": "Se Pedro quer depender menos desse banco, trocar só uma letra pela outra resolve?",

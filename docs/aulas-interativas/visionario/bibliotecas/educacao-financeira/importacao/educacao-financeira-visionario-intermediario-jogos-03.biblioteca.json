@@ -53,7 +53,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Na feira de trocas do grêmio, Bia vende um livro de vestibular por R$ 150 e não quer trocas. Você tem R$ 0. Cada jogo usado vale R$ 90 e cada gibi vale R$ 30.",
+        "startingInstructions": "Na feira de trocas do grêmio, Debinha vende um livro de vestibular por R$ 150 e não quer trocas. Você tem R$ 0. Cada jogo usado vale R$ 90 e cada gibi vale R$ 30.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -99,7 +99,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na feira de trocas do grêmio, Bia vende um livro de vestibular por R$ 150 e não quer trocas. Você tem R$ 0. Cada jogo usado vale R$ 90 e cada gibi vale R$ 30.",
+                    "prompt": "Na feira de trocas do grêmio, Debinha vende um livro de vestibular por R$ 150 e não quer trocas. Você tem R$ 0. Cada jogo usado vale R$ 90 e cada gibi vale R$ 30.",
                     "hints": [
                       "Compare o valor de um jogo com o de três gibis. O que muda na quantidade vendida?"
                     ],
@@ -137,7 +137,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Bia vende o livro de vestibular por R$ 180 e não quer trocas. Você tem R$ 30. Na feira do grêmio, cada jogo usado vale R$ 90 e cada gibi vale R$ 30.",
+                    "prompt": "Debinha vende o livro de vestibular por R$ 180 e não quer trocas. Você tem R$ 30. Na feira do grêmio, cada jogo usado vale R$ 90 e cada gibi vale R$ 30.",
                     "hints": ["Três gibis valem um jogo. Compare quanto cada venda acrescenta."],
                     "kind": "faisca_game",
                     "config": {
@@ -148,7 +148,7 @@
                     },
                     "solution": {
                       "mechanic": "fin_visionario",
-                      "detail": "A venda e a compra podem acontecer com pessoas diferentes.",
+                      "detail": "Dois jogos dão R$ 180. Com os R$ 30 do começo, dá para pagar o livro e guardar R$ 30.",
                       "prediction": "Sim",
                       "accepted": [[2, 0], [2, 1]],
                       "reason": 0,
@@ -175,9 +175,9 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Rafa quer o fone usado de Bia, que prefere dinheiro. Um vizinho paga R$ 140 pelo patinete de Rafa, e Bia pede R$ 125 pelo fone.",
+                    "prompt": "Dedé quer o fone usado de Debinha, que prefere dinheiro. Um vizinho paga R$ 140 pelo patinete de Dedé, e Debinha pede R$ 125 pelo fone.",
                     "hints": [
-                      "Quem paga a Rafa? Quem vende o fone? Acompanhe as duas operações em ordem."
+                      "Quem paga a Dedé? Quem vende o fone? Acompanhe as duas operações em ordem."
                     ],
                     "kind": "faisca_game",
                     "config": {
@@ -191,7 +191,7 @@
                       "accepted": [[1, 1, 0]],
                       "reason": 1,
                       "explanation": "Você usou evidências para justificar sua decisão.",
-                      "lesson": "Juntar mais R$ 10 ou negociar o preço. Compare o dinheiro recebido na venda com o novo preço. O patinete já não é de Rafa."
+                      "lesson": "Juntar mais R$ 10 ou negociar o preço. Compare o dinheiro recebido na venda com o novo preço. O patinete já não é de Dedé."
                     }
                   }
                 },
@@ -643,9 +643,9 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Duda precisa chegar ao estágio. Há fretado gratuito da empresa no horário e um patinete elétrico em promoção. A loja anuncia “última chance”.",
+                    "prompt": "Debinha precisa chegar ao estágio. Há fretado gratuito da empresa no horário e um patinete elétrico em promoção. A loja anuncia “última chance”.",
                     "hints": [
-                      "Quais caminhos levam Duda ao estágio? Separe a informação sobre o trajeto da pressão da loja."
+                      "Quais caminhos levam Debinha ao estágio? Separe a informação sobre o trajeto da pressão da loja."
                     ],
                     "kind": "faisca_game",
                     "config": {
@@ -659,7 +659,7 @@
                       "accepted": [[1, 0, 1]],
                       "reason": 2,
                       "explanation": "Você usou evidências para justificar sua decisão.",
-                      "lesson": "Comparar a carona com os custos de ter o patinete. O que Duda precisa é chegar ao estágio. Existe outro jeito viável de chegar?"
+                      "lesson": "Comparar a carona com os custos de ter o patinete. O que Debinha precisa é chegar ao estágio. Existe outro jeito viável de chegar?"
                     }
                   }
                 },
@@ -848,12 +848,12 @@
                     },
                     "solution": {
                       "mechanic": "fin_visionario",
-                      "detail": "Conte cada entrada uma única vez.",
+                      "detail": "R$ 2.080 menos R$ 1.040, mais R$ 20, dão R$ 1.060.",
                       "prediction": "Sim",
                       "accepted": [[4, 2]],
                       "reason": 0,
                       "explanation": "Montagem conferida.",
-                      "lesson": "Conte cada entrada uma única vez."
+                      "lesson": "R$ 2.080 menos R$ 1.040 dão R$ 1.040. Os R$ 20 já estavam dentro dos R$ 2.080, então não entram de novo."
                     }
                   }
                 },
@@ -875,7 +875,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A conta do estágio de Bia começou o mês zerada. Entraram R$ 1.100 e saíram R$ 640. Um reembolso de R$ 35 só cai amanhã.",
+                    "prompt": "A conta do estágio de Debinha começou o mês zerada. Entraram R$ 1.100 e saíram R$ 640. Um reembolso de R$ 35 só cai amanhã.",
                     "hints": [
                       "Trace uma linha no fim de hoje. Em que lado da linha entra o reembolso?"
                     ],
@@ -1084,12 +1084,12 @@
                     },
                     "solution": {
                       "mechanic": "fin_visionario",
-                      "detail": "Compare os totais depois de cada alteração de frete.",
+                      "detail": "A custa R$ 500 e B, R$ 520. Um desconto de R$ 20 já empata.",
                       "prediction": "Não",
                       "accepted": [[4, 2]],
                       "reason": 2,
                       "explanation": "Montagem conferida.",
-                      "lesson": "Compare os totais depois de cada alteração de frete."
+                      "lesson": "A passa a custar R$ 530. B custa R$ 520 e fica R$ 10 mais barata."
                     }
                   }
                 },
@@ -1314,12 +1314,12 @@
                     },
                     "solution": {
                       "mechanic": "fin_visionario",
-                      "detail": "Contribuições inteiras podem ultrapassar a meta.",
+                      "detail": "Três rodadas levam o saldo a R$ 950. Ainda faltam R$ 150.",
                       "prediction": "Ainda falta",
                       "accepted": [[5, 4]],
                       "reason": 1,
                       "explanation": "Montagem conferida.",
-                      "lesson": "Contribuições inteiras podem ultrapassar a meta."
+                      "lesson": "Quatro rodadas param em R$ 1.200. A quinta leva a R$ 1.450 e passa dos R$ 1.250."
                     }
                   }
                 },
@@ -1341,7 +1341,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Caio quer juntar R$ 560 para o curso de inglês. Já tem R$ 80 e guarda R$ 130 por mês do trabalho de fim de semana, sem juros.",
+                    "prompt": "Dedé quer juntar R$ 560 para o curso de inglês. Já tem R$ 80 e guarda R$ 130 por mês do trabalho de fim de semana, sem juros.",
                     "hints": [
                       "Faça uma linha por mês. Comece com os R$ 80 já guardados e pare na primeira vez que alcançar a meta."
                     ],
@@ -1513,7 +1513,7 @@
                       "accepted": [[2, 4]],
                       "reason": -1,
                       "explanation": "Montagem conferida.",
-                      "lesson": "Metade de 80 equivale a 40 figurinhas."
+                      "lesson": "Metade de 80 equivale a 40 adesivos."
                     }
                   }
                 },
@@ -1546,12 +1546,12 @@
                     },
                     "solution": {
                       "mechanic": "fin_visionario",
-                      "detail": "Identifique o conjunto antes de comparar as porcentagens.",
+                      "detail": "Metade de 120 são 60. E 75% de 80 também são 60.",
                       "prediction": "São iguais",
                       "accepted": [[4, 4]],
                       "reason": 0,
                       "explanation": "Montagem conferida.",
-                      "lesson": "Identifique o conjunto antes de comparar as porcentagens."
+                      "lesson": "60 é metade de 120 e é 75% de 80. A mesma quantidade pesa mais no grupo menor."
                     }
                   }
                 },
@@ -1778,12 +1778,12 @@
                     },
                     "solution": {
                       "mechanic": "fin_visionario",
-                      "detail": "Os fatores 1,10 e 0,90 podem trocar de ordem. O produto é 0,99.",
+                      "detail": "A alta soma R$ 200. O desconto incide sobre R$ 2.200 e tira R$ 220.",
                       "prediction": "Ficará abaixo",
                       "accepted": [[2, 2]],
                       "reason": 2,
                       "explanation": "Montagem conferida.",
-                      "lesson": "Os fatores 1,10 e 0,90 podem trocar de ordem. O produto é 0,99."
+                      "lesson": "R$ 2.000 menos 10% dão R$ 1.800. R$ 1.800 mais 10% dão R$ 1.980, o mesmo final."
                     }
                   }
                 },
@@ -1917,7 +1917,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Simule R$ 1.000 da bolsa de iniciação científica a 10% ao mês por 2 meses, com juros simples. Sem novos depósitos.",
+        "startingInstructions": "Simule R$ 1.000 da bolsa de iniciação científica a 10% ao mês por 2 meses, com juros simples. Sem novos depósitos. Taxa inventada para facilitar a conta.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -1963,7 +1963,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Simule R$ 1.000 da bolsa de iniciação científica a 10% ao mês por 2 meses, com juros simples. Sem novos depósitos.",
+                    "prompt": "Simule R$ 1.000 da bolsa de iniciação científica a 10% ao mês por 2 meses, com juros simples. Sem novos depósitos. Taxa inventada para facilitar a conta.",
                     "hints": [
                       "Cada mês usa o capital inicial. Confira a taxa mensal e quantas vezes ela atua."
                     ],
@@ -2001,7 +2001,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Simule R$ 2.000 guardados do estágio a 10% ao mês por 2 meses, com juros simples. Sem novos depósitos.",
+                    "prompt": "Simule R$ 2.000 guardados do estágio a 10% ao mês por 2 meses, com juros simples. Sem novos depósitos. Taxa inventada para facilitar a conta.",
                     "hints": [
                       "Cada mês usa o capital inicial. Confira a taxa mensal e quantas vezes ela atua."
                     ],
@@ -2014,12 +2014,12 @@
                     },
                     "solution": {
                       "mechanic": "fin_visionario",
-                      "detail": "O ganho é a diferença entre o montante e o capital.",
+                      "detail": "No regime simples, a conta é sempre 10% de R$ 2.000. Dá R$ 200 em cada mês.",
                       "prediction": "Serão iguais",
                       "accepted": [[2, 2]],
                       "reason": 1,
                       "explanation": "Montagem conferida.",
-                      "lesson": "O ganho é a diferença entre o montante e o capital."
+                      "lesson": "R$ 2.400 menos R$ 2.000 dão R$ 400 de juros."
                     }
                   }
                 },
@@ -2153,7 +2153,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Simule R$ 1.000 da bolsa de iniciação científica a 10% ao mês por 2 meses, com juros compostos. Sem novos depósitos.",
+        "startingInstructions": "Simule R$ 1.000 da bolsa de iniciação científica a 10% ao mês por 2 meses, com juros compostos. Sem novos depósitos. Taxa inventada para facilitar a conta.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -2199,7 +2199,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Simule R$ 1.000 da bolsa de iniciação científica a 10% ao mês por 2 meses, com juros compostos. Sem novos depósitos.",
+                    "prompt": "Simule R$ 1.000 da bolsa de iniciação científica a 10% ao mês por 2 meses, com juros compostos. Sem novos depósitos. Taxa inventada para facilitar a conta.",
                     "hints": [
                       "Avance um mês por vez. A cada virada, o saldo anterior passa a ser a base."
                     ],
@@ -2237,7 +2237,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Simule R$ 2.000 guardados do estágio a 10% ao mês por 2 meses, com juros compostos. Sem novos depósitos.",
+                    "prompt": "Simule R$ 2.000 guardados do estágio a 10% ao mês por 2 meses, com juros compostos. Sem novos depósitos. Taxa inventada para facilitar a conta.",
                     "hints": [
                       "Avance um mês por vez. A cada virada, o saldo anterior passa a ser a base."
                     ],
@@ -2250,12 +2250,12 @@
                     },
                     "solution": {
                       "mechanic": "fin_visionario",
-                      "detail": "Os juros acumulados passam a fazer parte do saldo.",
+                      "detail": "O segundo mês parte de R$ 2.200 e soma R$ 220.",
                       "prediction": "Sim",
                       "accepted": [[2, 2]],
                       "reason": 0,
                       "explanation": "Montagem conferida.",
-                      "lesson": "Os juros acumulados passam a fazer parte do saldo."
+                      "lesson": "No segundo mês, os 10% incidem sobre R$ 2.200. Os R$ 200 de juros do primeiro mês geram mais R$ 20."
                     }
                   }
                 },
@@ -2486,12 +2486,12 @@
                     },
                     "solution": {
                       "mechanic": "fin_visionario",
-                      "detail": "O acréscimo nominal de R$ 200 não revela o cronograma da dívida.",
+                      "detail": "As parcelas somam R$ 1.200. São R$ 200 a mais que à vista.",
                       "prediction": "Sim",
                       "accepted": [[4, 6]],
                       "reason": 2,
                       "explanation": "Montagem conferida.",
-                      "lesson": "O acréscimo nominal de R$ 200 não revela o cronograma da dívida."
+                      "lesson": "O total subiu R$ 200. Para saber o juro de cada parcela, é preciso ver quanto de cada uma diminui a dívida."
                     }
                   }
                 },
@@ -2672,7 +2672,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "A reserva do estágio e a cesta do mês começam em R$ 1.000 cada. O saldo cresce 10% e a cesta, 5%. Sem custos.",
-                    "hints": ["Divida o saldo depois dos custos pelo preço atualizado da cesta."],
+                    "hints": ["Divida o saldo final pelo preço atualizado da cesta."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_visionario",
@@ -2708,7 +2708,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "A reserva do estágio e a cesta do mês começam em R$ 1.000 cada. O saldo cresce 12% e a cesta, 6%. Sem custos.",
-                    "hints": ["Divida o saldo depois dos custos pelo preço atualizado da cesta."],
+                    "hints": ["Divida o saldo final pelo preço atualizado da cesta."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_visionario",
@@ -2718,7 +2718,7 @@
                     },
                     "solution": {
                       "mechanic": "fin_visionario",
-                      "detail": "A variação da cesta não determina a de cada produto.",
+                      "detail": "R$ 1.120 pagam uma cesta de R$ 1.060 e sobram R$ 60.",
                       "prediction": "Sim",
                       "accepted": [[5, 3]],
                       "reason": 1,
@@ -2745,7 +2745,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Em um ano, a poupança de Lara cresceu 9% e o preço da cesta de compras subiu 4%. Os dois começaram em R$ 300.",
+                    "prompt": "Em um ano, a poupança de Debinha cresceu 9% e o preço da cesta de compras subiu 4%. Os dois começaram em R$ 300.",
                     "hints": [
                       "Compare as duas altas. A média da cesta diz o que aconteceu com cada produto?"
                     ],
@@ -2919,7 +2919,7 @@
                       "accepted": [[0, 1, 2]],
                       "reason": -1,
                       "explanation": "As três pistas têm explicação.",
-                      "lesson": "Meta Selic · Referência de juros. IPCA · Preços ao consumidor. Taxa DI · Depósitos entre bancos."
+                      "lesson": "Meta Selic · Referência de juros. IPCA · Preços ao consumidor. CDI · Depósitos entre bancos."
                     }
                   }
                 },
@@ -4124,12 +4124,12 @@
                     },
                     "solution": {
                       "mechanic": "fin_visionario",
-                      "detail": "A multiplicação é um modelo simplificado de um único período.",
+                      "detail": "110% de 10% são 11%. É mais que 10%.",
                       "prediction": "Sim",
                       "accepted": [[4, 4]],
                       "reason": 1,
                       "explanation": "Montagem conferida.",
-                      "lesson": "A multiplicação é um modelo simplificado de um único período."
+                      "lesson": "Os 110% estão no contrato. O CDI muda, então o resultado também pode mudar."
                     }
                   }
                 },
@@ -5245,7 +5245,7 @@
                     "version": 1,
                     "prompt": "Na primeira ação que você comprou: compra por R$ 250, venda por R$ 230 e distribuição de R$ 30. Sem custos.",
                     "hints": [
-                      "Registre a venda e a distribuição separadamente. Subtraia o custo só uma vez."
+                      "Some a venda e a distribuição. Depois desconte o que foi pago na compra."
                     ],
                     "kind": "faisca_game",
                     "config": {
@@ -5283,7 +5283,7 @@
                     "version": 1,
                     "prompt": "Na segunda ação: compra por R$ 300, venda por R$ 280 e distribuição de R$ 40. Sem custos.",
                     "hints": [
-                      "Registre a venda e a distribuição separadamente. Subtraia o custo só uma vez."
+                      "Some a venda e a distribuição. Depois desconte o que foi pago na compra."
                     ],
                     "kind": "faisca_game",
                     "config": {
@@ -5294,12 +5294,12 @@
                     },
                     "solution": {
                       "mechanic": "fin_visionario",
-                      "detail": "Desconte a tarifa do resultado bruto uma vez.",
+                      "detail": "A distribuição de R$ 40 é maior que a queda de R$ 20.",
                       "prediction": "Sim",
                       "accepted": [[3, 8]],
                       "reason": 2,
                       "explanation": "Montagem conferida.",
-                      "lesson": "Desconte a tarifa do resultado bruto uma vez."
+                      "lesson": "R$ 320 menos R$ 300 dão R$ 20. Tirando a tarifa de R$ 20, sobra zero."
                     }
                   }
                 },
@@ -5760,12 +5760,12 @@
                     },
                     "solution": {
                       "mechanic": "fin_visionario",
-                      "detail": "Compare o ganho líquido com a alta dos preços.",
+                      "detail": "Depois da tarifa restam R$ 1.060, o preço de uma cesta.",
                       "prediction": "Exatamente uma",
                       "accepted": [[5, 3]],
                       "reason": 0,
                       "explanation": "Montagem conferida.",
-                      "lesson": "Compare o ganho líquido com a alta dos preços."
+                      "lesson": "Sem a tarifa, sobrariam R$ 60 depois da cesta. A tarifa de R$ 60 levou tudo."
                     }
                   }
                 },
@@ -5787,7 +5787,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O dinheiro do estágio de Bia passou de R$ 500 para R$ 560 antes de uma taxa de R$ 15. A cesta de R$ 500 passou a R$ 545.",
+                    "prompt": "O dinheiro do estágio de Debinha passou de R$ 500 para R$ 560 antes de uma taxa de R$ 15. A cesta de R$ 500 passou a R$ 545.",
                     "hints": [
                       "Comece pelo saldo depois da taxa. Quantas cestas esse dinheiro compra?"
                     ],
@@ -5899,7 +5899,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Você precisa de R$ 1.210 em dois meses para a matrícula do cursinho. Use 10% ao mês, com juros compostos e sem custos.",
+        "startingInstructions": "Você precisa de R$ 1.210 em dois meses para a matrícula do cursinho. Use 10% ao mês, com juros compostos e sem custos. Taxa inventada para facilitar a conta.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -5945,7 +5945,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Você precisa de R$ 1.210 em dois meses para a matrícula do cursinho. Use 10% ao mês, com juros compostos e sem custos.",
+                    "prompt": "Você precisa de R$ 1.210 em dois meses para a matrícula do cursinho. Use 10% ao mês, com juros compostos e sem custos. Taxa inventada para facilitar a conta.",
                     "hints": [
                       "Na ida, multiplique por 1,10 em cada mês. Na volta, divida pelo mesmo fator."
                     ],
@@ -5983,7 +5983,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Você precisa de R$ 2.420 em dois meses para a viagem de formatura. Use 10% ao mês, com juros compostos e sem custos.",
+                    "prompt": "Você precisa de R$ 2.420 em dois meses para a viagem de formatura. Use 10% ao mês, com juros compostos e sem custos. Taxa inventada para facilitar a conta.",
                     "hints": [
                       "Na ida, multiplique por 1,10 em cada mês. Na volta, divida pelo mesmo fator."
                     ],
@@ -5996,12 +5996,12 @@
                     },
                     "solution": {
                       "mechanic": "fin_visionario",
-                      "detail": "Para recuar só uma data, divida R$ 2.420 por 1,10.",
+                      "detail": "R$ 2.000 crescem para R$ 2.200 em um mês e R$ 2.420 em dois. É o valor exato.",
                       "prediction": "Não",
                       "accepted": [[8, 2]],
                       "reason": 2,
                       "explanation": "Montagem conferida.",
-                      "lesson": "Para recuar só uma data, divida R$ 2.420 por 1,10."
+                      "lesson": "R$ 2.420 divididos por 1,10 dão R$ 2.200."
                     }
                   }
                 },
@@ -6466,12 +6466,12 @@
                     },
                     "solution": {
                       "mechanic": "fin_visionario",
-                      "detail": "Confira a grandeza e a unidade solicitadas.",
+                      "detail": "R$ 3.360 menos R$ 3.000 dão R$ 360 de juros.",
                       "prediction": "Sim",
                       "accepted": [[5, 6]],
                       "reason": 0,
                       "explanation": "Montagem conferida.",
-                      "lesson": "Confira a grandeza e a unidade solicitadas."
+                      "lesson": "R$ 3.360 é o montante: os R$ 3.000 do começo mais R$ 360 de juros."
                     }
                   }
                 },
@@ -6493,7 +6493,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A questão pede os juros em reais. No rascunho de Caio, o capital é R$ 1.200 e o saldo final é R$ 1.296, sem aportes nem saques.",
+                    "prompt": "A questão pede os juros em reais. No rascunho de Dedé, o capital é R$ 1.200 e o saldo final é R$ 1.296, sem aportes nem saques.",
                     "hints": ["A questão pede o que foi ganho ou tudo o que ficou no fim?"],
                     "kind": "faisca_game",
                     "config": {
@@ -7205,7 +7205,7 @@
                       "accepted": [[0, 1, 1]],
                       "reason": 1,
                       "explanation": "Você usou evidências para justificar sua decisão.",
-                      "lesson": "Não. É preciso ver sobre qual saldo o crédito foi calculado. A data do lançamento e o saldo usado na conta são informações diferentes."
+                      "lesson": "Não. O rendimento veio do dinheiro que ficou, não da parte sacada no dia 27. Ela saiu antes de fechar o ciclo."
                     }
                   }
                 },
@@ -7531,7 +7531,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Júlia organizou a renda futura da família. Relacione os documentos às fases e aos produtos.",
+        "startingInstructions": "Debinha organizou a renda futura da família. Relacione os documentos às fases e aos produtos.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -7577,7 +7577,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Júlia organizou a renda futura da família. Relacione os documentos às fases e aos produtos.",
+                    "prompt": "Debinha organizou a renda futura da família. Relacione os documentos às fases e aos produtos.",
                     "hints": [
                       "Leia um bilhete de cada vez e pergunte do que ele fala. Depois procure a ficha com essa descrição."
                     ],
@@ -7615,7 +7615,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "As duas séries de Júlia começam juntas. Relacione a duração ao título.",
+                    "prompt": "As duas séries de Debinha começam juntas. Relacione a duração ao título.",
                     "hints": ["Leia a pergunta de cada linha e confira qual ficha responde a ela."],
                     "kind": "faisca_game",
                     "config": {
@@ -7631,7 +7631,7 @@
                       "accepted": [[0, 1]],
                       "reason": 1,
                       "explanation": "Você diferenciou os dois casos.",
-                      "lesson": "Quantas parcelas a série longa tem ao todo? Quantas já saíram?"
+                      "lesson": "240 menos 36 dão 204 pagamentos. São mais 17 anos de renda."
                     }
                   }
                 },
@@ -7667,7 +7667,7 @@
                       "accepted": [[1, 1, 0]],
                       "reason": 2,
                       "explanation": "Você usou evidências para justificar sua decisão.",
-                      "lesson": "156. Um dos fluxos já pode ter acabado. Confira cada série antes de somar."
+                      "lesson": "156. O Educa+ acabou na parcela 60. No RendA+, 240 menos 84 dão 156."
                     }
                   }
                 },
@@ -7761,7 +7761,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "A ficha de treino do Tesouro Reserva informa manutenção das 23h às 23h40. Classifique os pedidos de Bia.",
+        "startingInstructions": "Pela regra de dezembro de 2026, o Tesouro Reserva faz uma pausa todo dia, da 0h à 1h. Em que ficha entra cada pedido de Debinha?",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -7807,7 +7807,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A ficha de treino do Tesouro Reserva informa manutenção das 23h às 23h40. Classifique os pedidos de Bia.",
+                    "prompt": "Pela regra de dezembro de 2026, o Tesouro Reserva faz uma pausa todo dia, da 0h à 1h. Em que ficha entra cada pedido de Debinha?",
                     "hints": [
                       "Leia um bilhete de cada vez e pergunte do que ele fala. Depois procure a ficha com essa descrição."
                     ],
@@ -7845,7 +7845,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na ficha de treino, a pausa do Reserva vai das 23h até antes das 23h40. Onde cai cada horário?",
+                    "prompt": "Todo dia, da 0h à 1h, o Tesouro Reserva não aceita pedidos. Que ficha combina com cada horário?",
                     "hints": ["Leia a pergunta de cada linha e confira qual ficha responde a ela."],
                     "kind": "faisca_game",
                     "config": {
@@ -7856,12 +7856,12 @@
                     },
                     "solution": {
                       "mechanic": "fin_visionario",
-                      "detail": "Pedido às 23h20. → Em manutenção.",
+                      "detail": "Pedido às 0h40. → Em manutenção.",
                       "prediction": "Em manutenção",
                       "accepted": [[1, 0]],
                       "reason": 0,
                       "explanation": "Você diferenciou os dois casos.",
-                      "lesson": "Os horários são de treino. Cada produto tem a sua ficha de condições?"
+                      "lesson": "A pausa da 0h à 1h é do Tesouro Reserva. O Tesouro Selic tem os horários dele, na própria ficha."
                     }
                   }
                 },
@@ -7883,8 +7883,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A tela de treino mostra manutenção do Tesouro Reserva das 23h às 23h40. Bia precisa do dinheiro às 23h30.",
-                    "hints": ["Compare 23h30 com o começo e o fim da pausa informada."],
+                    "prompt": "O Tesouro Reserva faz uma pausa todo dia, da 0h à 1h. Debinha precisa pagar uma passagem às 0h30.",
+                    "hints": ["Compare 0h30 com o começo e o fim da pausa."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "fin_visionario",
@@ -7897,7 +7897,7 @@
                       "accepted": [[1, 0, 1]],
                       "reason": 1,
                       "explanation": "Você usou evidências para justificar sua decisão.",
-                      "lesson": "Não, chega 5 minutos tarde. Some o tempo de crédito ao horário do pedido antes de comparar com o prazo."
+                      "lesson": "Não, chega 5 minutos tarde. 1h05 mais 20 minutos dão 1h25, e o pagamento é à 1h20."
                     }
                   }
                 },
@@ -9197,7 +9197,7 @@
                     "version": 1,
                     "prompt": "Uma cota do seu primeiro fundo imobiliário: compra por R$ 200, venda por R$ 170 e distribuição de R$ 20. Sem custos.",
                     "hints": [
-                      "Registre a venda e a distribuição separadamente. Subtraia o custo só uma vez."
+                      "Some a venda e a distribuição. Depois desconte o que foi pago na compra."
                     ],
                     "kind": "faisca_game",
                     "config": {
@@ -9235,7 +9235,7 @@
                     "version": 1,
                     "prompt": "Outra cota do fundo: compra por R$ 400, venda por R$ 370 e distribuição de R$ 45. Sem custos.",
                     "hints": [
-                      "Registre a venda e a distribuição separadamente. Subtraia o custo só uma vez."
+                      "Some a venda e a distribuição. Depois desconte o que foi pago na compra."
                     ],
                     "kind": "faisca_game",
                     "config": {
@@ -9246,12 +9246,12 @@
                     },
                     "solution": {
                       "mechanic": "fin_visionario",
-                      "detail": "Desconte a tarifa do resultado bruto uma vez.",
+                      "detail": "A distribuição de R$ 45 é maior que a queda de R$ 30.",
                       "prediction": "Sim",
                       "accepted": [[2, 9]],
                       "reason": 0,
                       "explanation": "Montagem conferida.",
-                      "lesson": "Desconte a tarifa do resultado bruto uma vez."
+                      "lesson": "R$ 415 menos R$ 400 dão R$ 15. Tirando a tarifa de R$ 20, fica uma perda de R$ 5."
                     }
                   }
                 },
@@ -9273,7 +9273,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Theo comprou uma cota de fundo por R$ 120 e vendeu por R$ 110. Ela pagou R$ 14 de rendimentos, sem custos.",
+                    "prompt": "Dedé comprou uma cota de fundo por R$ 120 e vendeu por R$ 110. Ela pagou R$ 14 de rendimentos, sem custos.",
                     "hints": [
                       "Calcule a queda da cota em reais e compare com o rendimento recebido."
                     ],
@@ -9480,12 +9480,12 @@
                     },
                     "solution": {
                       "mechanic": "fin_visionario",
-                      "detail": "Verifique a data do depósito e o lado do limite de 8,5% em que a taxa está.",
+                      "detail": "A regra de 70% vale até 8,5%, e o próprio 8,5% ainda entra.",
                       "prediction": "Sim",
                       "accepted": [[4, 3]],
                       "reason": 2,
                       "explanation": "Montagem conferida.",
-                      "lesson": "Verifique a data do depósito e o lado do limite de 8,5% em que a taxa está."
+                      "lesson": "8,6% passa de 8,5%. Aí o adicional vira 0,5% ao mês, mais a TR."
                     }
                   }
                 },
@@ -9716,12 +9716,12 @@
                     },
                     "solution": {
                       "mechanic": "fin_visionario",
-                      "detail": "O teto por conglomerado e a janela global são aplicados em conjunto.",
+                      "detail": "Restam R$ 200 mil na janela global. É menos que o teto de R$ 250 mil do grupo.",
                       "prediction": "Sim",
                       "accepted": [[3, 2]],
                       "reason": 1,
                       "explanation": "Montagem conferida.",
-                      "lesson": "O teto por conglomerado e a janela global são aplicados em conjunto."
+                      "lesson": "O menor limite é R$ 200 mil. R$ 270 mil menos R$ 200 mil deixam R$ 70 mil fora."
                     }
                   }
                 },
@@ -9743,7 +9743,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O tio de Nina tem CDB de R$ 160 mil e RDB de R$ 130 mil, elegíveis, no mesmo conglomerado. Teto de R$ 250 mil e janela global livre.",
+                    "prompt": "O tio de Debinha tem CDB de R$ 160 mil e RDB de R$ 130 mil, elegíveis, no mesmo conglomerado. Teto de R$ 250 mil e janela global livre.",
                     "hints": [
                       "Há dois produtos. Conte quantos conglomerados aparecem antes de aplicar o teto."
                     ],
@@ -9952,12 +9952,12 @@
                     },
                     "solution": {
                       "mechanic": "fin_visionario",
-                      "detail": "Cada R$ 200 a mais no início diminui em R$ 20 o aporte de cada um dos dez meses.",
+                      "detail": "Dez meses de R$ 250 dão R$ 2.500. Com os R$ 400 guardados, chega só a R$ 2.900.",
                       "prediction": "Não",
                       "accepted": [[10, 10]],
                       "reason": 0,
                       "explanation": "Montagem conferida.",
-                      "lesson": "Cada R$ 200 a mais no início diminui em R$ 20 o aporte de cada um dos dez meses."
+                      "lesson": "Faltariam R$ 3.000. Divididos por dez meses, são R$ 300 por mês."
                     }
                   }
                 },
@@ -9979,9 +9979,9 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Caio tem R$ 500 para uma meta de R$ 2.300, em doze meses, para o intercâmbio. Não há juros.",
+                    "prompt": "Dedé tem R$ 500 para uma meta de R$ 2.300, em doze meses, para o intercâmbio. Não há juros.",
                     "hints": [
-                      "A meta inclui os R$ 500 que Caio já tem. Quanto ainda falta formar?"
+                      "A meta inclui os R$ 500 que Dedé já tem. Quanto ainda falta formar?"
                     ],
                     "kind": "faisca_game",
                     "config": {
@@ -10188,12 +10188,12 @@
                     },
                     "solution": {
                       "mechanic": "fin_visionario",
-                      "detail": "A taxa mensal segue em 1,5%. Os juros anteriores passam a render.",
+                      "detail": "O saldo aumenta todo mês. Então 1,5% dele também aumenta.",
                       "prediction": "Cresce",
                       "accepted": [[3, 9]],
                       "reason": 2,
                       "explanation": "Montagem conferida.",
-                      "lesson": "A taxa mensal segue em 1,5%. Os juros anteriores passam a render."
+                      "lesson": "No segundo mês, 1,5% incide sobre R$ 3.045. Por isso o ganho passa dos R$ 45 do primeiro mês."
                     }
                   }
                 },
@@ -10422,12 +10422,12 @@
                     },
                     "solution": {
                       "mechanic": "fin_visionario",
-                      "detail": "A razão mostra quantas cestas cabem no novo saldo em relação ao início.",
+                      "detail": "Com altas iguais, o saldo compra a mesma cesta do começo.",
                       "prediction": "Zero",
                       "accepted": [[9, 3]],
                       "reason": 1,
                       "explanation": "Montagem conferida.",
-                      "lesson": "A razão mostra quantas cestas cabem no novo saldo em relação ao início."
+                      "lesson": "Cada fator junta os nove meses. Dividir um pelo outro mostra quantas cestas o saldo compra no fim. O que passa de 1 é o ganho."
                     }
                   }
                 },
@@ -10449,7 +10449,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A aplicação de Bia sobe 8% e os preços sobem 3% no mesmo período, sem taxas nem impostos.",
+                    "prompt": "A aplicação de Debinha sobe 8% e os preços sobem 3% no mesmo período, sem taxas nem impostos.",
                     "hints": [
                       "Quanto da cesta de hoje o novo saldo compra? A diferença entre as taxas é exata ou aproximada?"
                     ],
@@ -10656,12 +10656,12 @@
                     },
                     "solution": {
                       "mechanic": "fin_visionario",
-                      "detail": "Uma conclusão sobre o prazo não resolve a análise de risco.",
+                      "detail": "O dinheiro chega um mês antes do pagamento.",
                       "prediction": "Sim",
                       "accepted": [[7, 8]],
                       "reason": 0,
                       "explanation": "Montagem conferida.",
-                      "lesson": "Uma conclusão sobre o prazo não resolve a análise de risco."
+                      "lesson": "A data resolve só o prazo. Ainda falta ver quem emitiu, se existe garantia e quais são os custos."
                     }
                   }
                 },
@@ -10683,7 +10683,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O resgate do CDB de Caio só fica disponível no fim do mês 5. A mensalidade vence no fim do mês 6.",
+                    "prompt": "O resgate do CDB de Dedé só fica disponível no fim do mês 5. A mensalidade vence no fim do mês 6.",
                     "hints": [
                       "A data de liberação diz quando o dinheiro chega. O que ela diz sobre o valor recebido?"
                     ],
@@ -10890,12 +10890,12 @@
                     },
                     "solution": {
                       "mechanic": "fin_visionario",
-                      "detail": "Apenas 10 g além da capacidade de três pacotes exigem mais um pacote.",
+                      "detail": "Três pacotes têm 2.250 g. Dá para os 2.200 g.",
                       "prediction": "Não",
                       "accepted": [[3, 1]],
                       "reason": 2,
                       "explanation": "Montagem conferida.",
-                      "lesson": "Apenas 10 g além da capacidade de três pacotes exigem mais um pacote."
+                      "lesson": "Com três pacotes faltam 10 g. O quarto leva a R$ 300, mais R$ 20 de frete: R$ 320."
                     }
                   }
                 },
@@ -10917,7 +10917,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um saco de 900 g de ração custa R$ 22. A ONG em que Lara é voluntária precisa de 2.600 g, e o frete único é R$ 6. Sem perdas.",
+                    "prompt": "Um saco de 900 g de ração custa R$ 22. A ONG em que Debinha é voluntária precisa de 2.600 g, e o frete único é R$ 6. Sem perdas.",
                     "hints": [
                       "Multiplique os gramas pelo número de sacos. Quantos pedidos foram feitos?"
                     ],
@@ -11126,12 +11126,12 @@
                     },
                     "solution": {
                       "mechanic": "fin_visionario",
-                      "detail": "O mesmo ganho em reais representa uma fração maior de uma base menor.",
+                      "detail": "15% de R$ 3.000 são R$ 450. Para ganhar R$ 600, a alta é de 20%.",
                       "prediction": "Sim",
                       "accepted": [[4, 6]],
                       "reason": 1,
                       "explanation": "Montagem conferida.",
-                      "lesson": "O mesmo ganho em reais representa uma fração maior de uma base menor."
+                      "lesson": "R$ 600 sobre R$ 2.000 são 30%. O mesmo ganho pesa mais numa base menor."
                     }
                   }
                 },
@@ -11153,7 +11153,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A ação que Theo comprou caiu de R$ 50 para R$ 40. Ignore dividendos e custos.",
+                    "prompt": "A ação que Dedé comprou caiu de R$ 50 para R$ 40. Ignore dividendos e custos.",
                     "hints": [
                       "Compare o preço de partida da queda com o preço de partida da recuperação."
                     ],

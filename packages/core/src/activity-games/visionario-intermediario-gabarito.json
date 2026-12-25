@@ -17,14 +17,14 @@
         "explanation": "Montagem conferida.",
         "lesson": "A venda e a compra podem acontecer com pessoas diferentes.",
         "prediction": "Sim",
-        "detail": "A venda e a compra podem acontecer com pessoas diferentes."
+        "detail": "Dois jogos dão R$ 180. Com os R$ 30 do começo, dá para pagar o livro e guardar R$ 30."
       },
       {
         "mechanic": "fin_visionario",
         "accepted": [[1, 1, 0]],
         "reason": 1,
         "explanation": "Você usou evidências para justificar sua decisão.",
-        "lesson": "Juntar mais R$ 10 ou negociar o preço. Compare o dinheiro recebido na venda com o novo preço. O patinete já não é de Rafa."
+        "lesson": "Juntar mais R$ 10 ou negociar o preço. Compare o dinheiro recebido na venda com o novo preço. O patinete já não é de Dedé."
       }
     ]
   },
@@ -82,7 +82,7 @@
         "accepted": [[1, 0, 1]],
         "reason": 2,
         "explanation": "Você usou evidências para justificar sua decisão.",
-        "lesson": "Comparar a carona com os custos de ter o patinete. O que Duda precisa é chegar ao estágio. Existe outro jeito viável de chegar?"
+        "lesson": "Comparar a carona com os custos de ter o patinete. O que Debinha precisa é chegar ao estágio. Existe outro jeito viável de chegar?"
       }
     ]
   },
@@ -102,9 +102,9 @@
         "accepted": [[4, 2]],
         "reason": 0,
         "explanation": "Montagem conferida.",
-        "lesson": "Conte cada entrada uma única vez.",
+        "lesson": "R$ 2.080 menos R$ 1.040 dão R$ 1.040. Os R$ 20 já estavam dentro dos R$ 2.080, então não entram de novo.",
         "prediction": "Sim",
-        "detail": "Conte cada entrada uma única vez."
+        "detail": "R$ 2.080 menos R$ 1.040, mais R$ 20, dão R$ 1.060."
       },
       {
         "mechanic": "fin_visionario",
@@ -131,9 +131,9 @@
         "accepted": [[4, 2]],
         "reason": 2,
         "explanation": "Montagem conferida.",
-        "lesson": "Compare os totais depois de cada alteração de frete.",
+        "lesson": "A passa a custar R$ 530. B custa R$ 520 e fica R$ 10 mais barata.",
         "prediction": "Não",
-        "detail": "Compare os totais depois de cada alteração de frete."
+        "detail": "A custa R$ 500 e B, R$ 520. Um desconto de R$ 20 já empata."
       },
       {
         "mechanic": "fin_visionario",
@@ -160,9 +160,9 @@
         "accepted": [[5, 4]],
         "reason": 1,
         "explanation": "Montagem conferida.",
-        "lesson": "Contribuições inteiras podem ultrapassar a meta.",
+        "lesson": "Quatro rodadas param em R$ 1.200. A quinta leva a R$ 1.450 e passa dos R$ 1.250.",
         "prediction": "Ainda falta",
-        "detail": "Contribuições inteiras podem ultrapassar a meta."
+        "detail": "Três rodadas levam o saldo a R$ 950. Ainda faltam R$ 150."
       },
       {
         "mechanic": "fin_visionario",
@@ -182,16 +182,16 @@
         "accepted": [[2, 4]],
         "reason": -1,
         "explanation": "Montagem conferida.",
-        "lesson": "Metade de 80 equivale a 40 figurinhas."
+        "lesson": "Metade de 80 equivale a 40 adesivos."
       },
       {
         "mechanic": "fin_visionario",
         "accepted": [[4, 4]],
         "reason": 0,
         "explanation": "Montagem conferida.",
-        "lesson": "Identifique o conjunto antes de comparar as porcentagens.",
+        "lesson": "60 é metade de 120 e é 75% de 80. A mesma quantidade pesa mais no grupo menor.",
         "prediction": "São iguais",
-        "detail": "Identifique o conjunto antes de comparar as porcentagens."
+        "detail": "Metade de 120 são 60. E 75% de 80 também são 60."
       },
       {
         "mechanic": "fin_visionario",
@@ -218,9 +218,9 @@
         "accepted": [[2, 2]],
         "reason": 2,
         "explanation": "Montagem conferida.",
-        "lesson": "Os fatores 1,10 e 0,90 podem trocar de ordem. O produto é 0,99.",
+        "lesson": "R$ 2.000 menos 10% dão R$ 1.800. R$ 1.800 mais 10% dão R$ 1.980, o mesmo final.",
         "prediction": "Ficará abaixo",
-        "detail": "Os fatores 1,10 e 0,90 podem trocar de ordem. O produto é 0,99."
+        "detail": "A alta soma R$ 200. O desconto incide sobre R$ 2.200 e tira R$ 220."
       },
       {
         "mechanic": "fin_visionario",
@@ -247,9 +247,9 @@
         "accepted": [[2, 2]],
         "reason": 1,
         "explanation": "Montagem conferida.",
-        "lesson": "O ganho é a diferença entre o montante e o capital.",
+        "lesson": "R$ 2.400 menos R$ 2.000 dão R$ 400 de juros.",
         "prediction": "Serão iguais",
-        "detail": "O ganho é a diferença entre o montante e o capital."
+        "detail": "No regime simples, a conta é sempre 10% de R$ 2.000. Dá R$ 200 em cada mês."
       },
       {
         "mechanic": "fin_visionario",
@@ -276,9 +276,9 @@
         "accepted": [[2, 2]],
         "reason": 0,
         "explanation": "Montagem conferida.",
-        "lesson": "Os juros acumulados passam a fazer parte do saldo.",
+        "lesson": "No segundo mês, os 10% incidem sobre R$ 2.200. Os R$ 200 de juros do primeiro mês geram mais R$ 20.",
         "prediction": "Sim",
-        "detail": "Os juros acumulados passam a fazer parte do saldo."
+        "detail": "O segundo mês parte de R$ 2.200 e soma R$ 220."
       },
       {
         "mechanic": "fin_visionario",
@@ -305,9 +305,9 @@
         "accepted": [[4, 6]],
         "reason": 2,
         "explanation": "Montagem conferida.",
-        "lesson": "O acréscimo nominal de R$ 200 não revela o cronograma da dívida.",
+        "lesson": "O total subiu R$ 200. Para saber o juro de cada parcela, é preciso ver quanto de cada uma diminui a dívida.",
         "prediction": "Sim",
-        "detail": "O acréscimo nominal de R$ 200 não revela o cronograma da dívida."
+        "detail": "As parcelas somam R$ 1.200. São R$ 200 a mais que à vista."
       },
       {
         "mechanic": "fin_visionario",
@@ -336,7 +336,7 @@
         "explanation": "Montagem conferida.",
         "lesson": "A variação da cesta não determina a de cada produto.",
         "prediction": "Sim",
-        "detail": "A variação da cesta não determina a de cada produto."
+        "detail": "R$ 1.120 pagam uma cesta de R$ 1.060 e sobram R$ 60."
       },
       {
         "mechanic": "fin_visionario",
@@ -356,7 +356,7 @@
         "accepted": [[0, 1, 2]],
         "reason": -1,
         "explanation": "As três pistas têm explicação.",
-        "lesson": "Meta Selic · Referência de juros. IPCA · Preços ao consumidor. Taxa DI · Depósitos entre bancos."
+        "lesson": "Meta Selic · Referência de juros. IPCA · Preços ao consumidor. CDI · Depósitos entre bancos."
       },
       {
         "mechanic": "fin_visionario",
@@ -508,9 +508,9 @@
         "accepted": [[4, 4]],
         "reason": 1,
         "explanation": "Montagem conferida.",
-        "lesson": "A multiplicação é um modelo simplificado de um único período.",
+        "lesson": "Os 110% estão no contrato. O CDI muda, então o resultado também pode mudar.",
         "prediction": "Sim",
-        "detail": "A multiplicação é um modelo simplificado de um único período."
+        "detail": "110% de 10% são 11%. É mais que 10%."
       },
       {
         "mechanic": "fin_visionario",
@@ -653,9 +653,9 @@
         "accepted": [[3, 8]],
         "reason": 2,
         "explanation": "Montagem conferida.",
-        "lesson": "Desconte a tarifa do resultado bruto uma vez.",
+        "lesson": "R$ 320 menos R$ 300 dão R$ 20. Tirando a tarifa de R$ 20, sobra zero.",
         "prediction": "Sim",
-        "detail": "Desconte a tarifa do resultado bruto uma vez."
+        "detail": "A distribuição de R$ 40 é maior que a queda de R$ 20."
       },
       {
         "mechanic": "fin_visionario",
@@ -711,9 +711,9 @@
         "accepted": [[5, 3]],
         "reason": 0,
         "explanation": "Montagem conferida.",
-        "lesson": "Compare o ganho líquido com a alta dos preços.",
+        "lesson": "Sem a tarifa, sobrariam R$ 60 depois da cesta. A tarifa de R$ 60 levou tudo.",
         "prediction": "Exatamente uma",
-        "detail": "Compare o ganho líquido com a alta dos preços."
+        "detail": "Depois da tarifa restam R$ 1.060, o preço de uma cesta."
       },
       {
         "mechanic": "fin_visionario",
@@ -740,9 +740,9 @@
         "accepted": [[8, 2]],
         "reason": 2,
         "explanation": "Montagem conferida.",
-        "lesson": "Para recuar só uma data, divida R$ 2.420 por 1,10.",
+        "lesson": "R$ 2.420 divididos por 1,10 dão R$ 2.200.",
         "prediction": "Não",
-        "detail": "Para recuar só uma data, divida R$ 2.420 por 1,10."
+        "detail": "R$ 2.000 crescem para R$ 2.200 em um mês e R$ 2.420 em dois. É o valor exato."
       },
       {
         "mechanic": "fin_visionario",
@@ -798,9 +798,9 @@
         "accepted": [[5, 6]],
         "reason": 0,
         "explanation": "Montagem conferida.",
-        "lesson": "Confira a grandeza e a unidade solicitadas.",
+        "lesson": "R$ 3.360 é o montante: os R$ 3.000 do começo mais R$ 360 de juros.",
         "prediction": "Sim",
-        "detail": "Confira a grandeza e a unidade solicitadas."
+        "detail": "R$ 3.360 menos R$ 3.000 dão R$ 360 de juros."
       },
       {
         "mechanic": "fin_visionario",
@@ -894,7 +894,7 @@
         "accepted": [[0, 1, 1]],
         "reason": 1,
         "explanation": "Você usou evidências para justificar sua decisão.",
-        "lesson": "Não. É preciso ver sobre qual saldo o crédito foi calculado. A data do lançamento e o saldo usado na conta são informações diferentes."
+        "lesson": "Não. O rendimento veio do dinheiro que ficou, não da parte sacada no dia 27. Ela saiu antes de fechar o ciclo."
       }
     ]
   },
@@ -943,7 +943,7 @@
         "accepted": [[0, 1]],
         "reason": 1,
         "explanation": "Você diferenciou os dois casos.",
-        "lesson": "Quantas parcelas a série longa tem ao todo? Quantas já saíram?",
+        "lesson": "240 menos 36 dão 204 pagamentos. São mais 17 anos de renda.",
         "prediction": "Educa+",
         "detail": "A série acaba no mês 60. → Educa+."
       },
@@ -952,7 +952,7 @@
         "accepted": [[1, 1, 0]],
         "reason": 2,
         "explanation": "Você usou evidências para justificar sua decisão.",
-        "lesson": "156. Um dos fluxos já pode ter acabado. Confira cada série antes de somar."
+        "lesson": "156. O Educa+ acabou na parcela 60. No RendA+, 240 menos 84 dão 156."
       }
     ]
   },
@@ -972,16 +972,16 @@
         "accepted": [[1, 0]],
         "reason": 0,
         "explanation": "Você diferenciou os dois casos.",
-        "lesson": "Os horários são de treino. Cada produto tem a sua ficha de condições?",
+        "lesson": "A pausa da 0h à 1h é do Tesouro Reserva. O Tesouro Selic tem os horários dele, na própria ficha.",
         "prediction": "Em manutenção",
-        "detail": "Pedido às 23h20. → Em manutenção."
+        "detail": "Pedido às 0h40. → Em manutenção."
       },
       {
         "mechanic": "fin_visionario",
         "accepted": [[1, 0, 1]],
         "reason": 1,
         "explanation": "Você usou evidências para justificar sua decisão.",
-        "lesson": "Não, chega 5 minutos tarde. Some o tempo de crédito ao horário do pedido antes de comparar com o prazo."
+        "lesson": "Não, chega 5 minutos tarde. 1h05 mais 20 minutos dão 1h25, e o pagamento é à 1h20."
       }
     ]
   },
@@ -1146,9 +1146,9 @@
         "accepted": [[2, 9]],
         "reason": 0,
         "explanation": "Montagem conferida.",
-        "lesson": "Desconte a tarifa do resultado bruto uma vez.",
+        "lesson": "R$ 415 menos R$ 400 dão R$ 15. Tirando a tarifa de R$ 20, fica uma perda de R$ 5.",
         "prediction": "Sim",
-        "detail": "Desconte a tarifa do resultado bruto uma vez."
+        "detail": "A distribuição de R$ 45 é maior que a queda de R$ 30."
       },
       {
         "mechanic": "fin_visionario",
@@ -1175,9 +1175,9 @@
         "accepted": [[4, 3]],
         "reason": 2,
         "explanation": "Montagem conferida.",
-        "lesson": "Verifique a data do depósito e o lado do limite de 8,5% em que a taxa está.",
+        "lesson": "8,6% passa de 8,5%. Aí o adicional vira 0,5% ao mês, mais a TR.",
         "prediction": "Sim",
-        "detail": "Verifique a data do depósito e o lado do limite de 8,5% em que a taxa está."
+        "detail": "A regra de 70% vale até 8,5%, e o próprio 8,5% ainda entra."
       },
       {
         "mechanic": "fin_visionario",
@@ -1204,9 +1204,9 @@
         "accepted": [[3, 2]],
         "reason": 1,
         "explanation": "Montagem conferida.",
-        "lesson": "O teto por conglomerado e a janela global são aplicados em conjunto.",
+        "lesson": "O menor limite é R$ 200 mil. R$ 270 mil menos R$ 200 mil deixam R$ 70 mil fora.",
         "prediction": "Sim",
-        "detail": "O teto por conglomerado e a janela global são aplicados em conjunto."
+        "detail": "Restam R$ 200 mil na janela global. É menos que o teto de R$ 250 mil do grupo."
       },
       {
         "mechanic": "fin_visionario",
@@ -1233,9 +1233,9 @@
         "accepted": [[10, 10]],
         "reason": 0,
         "explanation": "Montagem conferida.",
-        "lesson": "Cada R$ 200 a mais no início diminui em R$ 20 o aporte de cada um dos dez meses.",
+        "lesson": "Faltariam R$ 3.000. Divididos por dez meses, são R$ 300 por mês.",
         "prediction": "Não",
-        "detail": "Cada R$ 200 a mais no início diminui em R$ 20 o aporte de cada um dos dez meses."
+        "detail": "Dez meses de R$ 250 dão R$ 2.500. Com os R$ 400 guardados, chega só a R$ 2.900."
       },
       {
         "mechanic": "fin_visionario",
@@ -1262,9 +1262,9 @@
         "accepted": [[3, 9]],
         "reason": 2,
         "explanation": "Montagem conferida.",
-        "lesson": "A taxa mensal segue em 1,5%. Os juros anteriores passam a render.",
+        "lesson": "No segundo mês, 1,5% incide sobre R$ 3.045. Por isso o ganho passa dos R$ 45 do primeiro mês.",
         "prediction": "Cresce",
-        "detail": "A taxa mensal segue em 1,5%. Os juros anteriores passam a render."
+        "detail": "O saldo aumenta todo mês. Então 1,5% dele também aumenta."
       },
       {
         "mechanic": "fin_visionario",
@@ -1291,9 +1291,9 @@
         "accepted": [[9, 3]],
         "reason": 1,
         "explanation": "Montagem conferida.",
-        "lesson": "A razão mostra quantas cestas cabem no novo saldo em relação ao início.",
+        "lesson": "Cada fator junta os nove meses. Dividir um pelo outro mostra quantas cestas o saldo compra no fim. O que passa de 1 é o ganho.",
         "prediction": "Zero",
-        "detail": "A razão mostra quantas cestas cabem no novo saldo em relação ao início."
+        "detail": "Com altas iguais, o saldo compra a mesma cesta do começo."
       },
       {
         "mechanic": "fin_visionario",
@@ -1320,9 +1320,9 @@
         "accepted": [[7, 8]],
         "reason": 0,
         "explanation": "Montagem conferida.",
-        "lesson": "Uma conclusão sobre o prazo não resolve a análise de risco.",
+        "lesson": "A data resolve só o prazo. Ainda falta ver quem emitiu, se existe garantia e quais são os custos.",
         "prediction": "Sim",
-        "detail": "Uma conclusão sobre o prazo não resolve a análise de risco."
+        "detail": "O dinheiro chega um mês antes do pagamento."
       },
       {
         "mechanic": "fin_visionario",
@@ -1349,9 +1349,9 @@
         "accepted": [[3, 1]],
         "reason": 2,
         "explanation": "Montagem conferida.",
-        "lesson": "Apenas 10 g além da capacidade de três pacotes exigem mais um pacote.",
+        "lesson": "Com três pacotes faltam 10 g. O quarto leva a R$ 300, mais R$ 20 de frete: R$ 320.",
         "prediction": "Não",
-        "detail": "Apenas 10 g além da capacidade de três pacotes exigem mais um pacote."
+        "detail": "Três pacotes têm 2.250 g. Dá para os 2.200 g."
       },
       {
         "mechanic": "fin_visionario",
@@ -1378,9 +1378,9 @@
         "accepted": [[4, 6]],
         "reason": 1,
         "explanation": "Montagem conferida.",
-        "lesson": "O mesmo ganho em reais representa uma fração maior de uma base menor.",
+        "lesson": "R$ 600 sobre R$ 2.000 são 30%. O mesmo ganho pesa mais numa base menor.",
         "prediction": "Sim",
-        "detail": "O mesmo ganho em reais representa uma fração maior de uma base menor."
+        "detail": "15% de R$ 3.000 são R$ 450. Para ganhar R$ 600, a alta é de 20%."
       },
       {
         "mechanic": "fin_visionario",

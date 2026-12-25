@@ -73,7 +73,7 @@
         "accepted": [[1, 0]],
         "reason": 1,
         "explanation": "Você diferenciou os dois casos.",
-        "lesson": "A prioridade depende do objetivo e do que já existe.",
+        "lesson": "R$ 60 cabem em R$ 65 e sobram R$ 5. Como a turma já tem o cabo, a capa virou a prioridade.",
         "prediction": "R$ 2",
         "detail": "O cabo também faz parte da compra. Os dois somam R$ 63."
       },
@@ -102,7 +102,7 @@
         "accepted": [[2, 2]],
         "reason": 0,
         "explanation": "Montagem conferida.",
-        "lesson": "Uma entrada aumenta o saldo. O gasto que já foi pago continua registrado.",
+        "lesson": "R$ 30 mais R$ 25 dão R$ 55. O reembolso é uma entrada. O gasto que já foi pago continua registrado.",
         "prediction": "Cai R$ 30",
         "detail": "Uma saída extra reduz o dinheiro livre no mesmo valor."
       },
@@ -124,14 +124,14 @@
         "accepted": [[1, 1]],
         "reason": -1,
         "explanation": "Montagem conferida.",
-        "lesson": "A tem preço maior por caneta, mas uma caixa custa só R$ 18 e atende a seis pessoas."
+        "lesson": "Uma caixa A custa só R$ 18 e já traz as 6 canetas. Na caixa B cada caneta sai mais barata, mas a compra custa R$ 25."
       },
       {
         "mechanic": "fin_arquiteto",
         "accepted": [[2, 2]],
         "reason": 2,
         "explanation": "Montagem conferida.",
-        "lesson": "Com 13 canetas, duas caixas A já não bastam. Compare três A com duas B.",
+        "lesson": "Três caixas A trazem 18 canetas e custam R$ 54. Duas caixas B trazem 20 canetas e custam R$ 50. B custa menos.",
         "prediction": "Duas A",
         "detail": "Nos dois casos é preciso comprar duas caixas. Compare os totais de R$ 36 e R$ 50."
       },
@@ -247,7 +247,7 @@
         "accepted": [[2, 4]],
         "reason": 1,
         "explanation": "Montagem conferida.",
-        "lesson": "A taxa de 3% rende R$ 9 por mês sobre R$ 300.",
+        "lesson": "3% de R$ 300 são R$ 9 por mês. Em três meses, o juro simples soma R$ 27.",
         "prediction": "R$ 48",
         "detail": "O ganho mensal é constante em R$ 12. Quatro meses somam R$ 48."
       },
@@ -305,7 +305,7 @@
         "accepted": [[6]],
         "reason": 2,
         "explanation": "Montagem conferida.",
-        "lesson": "Amortização é o que reduz o principal depois dos juros.",
+        "lesson": "R$ 70 menos R$ 16 de juros dão R$ 54. A parte que diminui a dívida se chama amortização.",
         "prediction": "Sim",
         "detail": "Seis prestações de R$ 70 somam R$ 420, R$ 60 acima do preço à vista."
       },
@@ -334,7 +334,7 @@
         "accepted": [[11]],
         "reason": 1,
         "explanation": "Montagem conferida.",
-        "lesson": "A diferença em reais é R$ 1. Dividir esse real pelo novo preço dá cerca de 0,91%.",
+        "lesson": "R$ 111 divididos por R$ 110 dão cerca de 1,009. São cerca de 0,9% a mais, porque o R$ 1 que sobra se compara com a cesta de R$ 110.",
         "prediction": "A mesma quantidade",
         "detail": "Os dois valores foram multiplicados pelo mesmo fator."
       },
@@ -385,7 +385,7 @@
         "accepted": [[10]],
         "reason": -1,
         "explanation": "Montagem conferida.",
-        "lesson": "Preço vezes quantidade dá o valor desta produção final no exemplo."
+        "lesson": "10 peças a R$ 12 dão R$ 120."
       },
       {
         "mechanic": "fin_arquiteto",
@@ -421,8 +421,8 @@
         "accepted": [[1, 0]],
         "reason": 1,
         "explanation": "Você diferenciou os dois casos.",
-        "lesson": "Compare os valores na nova data. Suponha que ficaram parados após a liberação.",
-        "prediction": "R$ 422",
+        "lesson": "Os dois planos chegam antes do dia 35. R$ 1.010 menos R$ 1.004 dão R$ 6 a mais no plano B.",
+        "prediction": "R$ 1.004",
         "detail": "A segunda quantia só chega quinze dias depois do pagamento."
       },
       {
@@ -766,7 +766,7 @@
       },
       {
         "mechanic": "fin_arquiteto",
-        "accepted": [[1, 0]],
+        "accepted": [[0, 1]],
         "reason": 1,
         "explanation": "Você diferenciou os dois casos.",
         "lesson": "Proteja também os dados de outras pessoas.",
@@ -795,10 +795,10 @@
       },
       {
         "mechanic": "fin_arquiteto",
-        "accepted": [[1, 0]],
+        "accepted": [[0, 1]],
         "reason": 0,
         "explanation": "Você diferenciou os dois casos.",
-        "lesson": "Compare 10% de cada preço.",
+        "lesson": "10% de R$ 200 são R$ 20 e 10% de R$ 150 são R$ 15. O desconto caiu R$ 5.",
         "prediction": "Diminui",
         "detail": "A base menor reduz o desconto de R$ 20 para R$ 15."
       },
@@ -807,7 +807,7 @@
         "accepted": [[1, 1, 0]],
         "reason": 1,
         "explanation": "Você usou evidências para justificar sua decisão.",
-        "lesson": "Um quarto. Sublinhe o que se pede, confira a unidade e teste a resposta de volta no enunciado."
+        "lesson": "Um quarto. O pedido custava R$ 120 e a economia foi de R$ 30. R$ 30 são um quarto de R$ 120."
       }
     ]
   },
@@ -943,7 +943,7 @@
         "accepted": [[1, 0]],
         "reason": 1,
         "explanation": "Você diferenciou os dois casos.",
-        "lesson": "Subtraia as parcelas recebidas das 240 previstas.",
+        "lesson": "240 menos 60 dão 180 parcelas. São mais 15 anos de renda.",
         "prediction": "15 anos",
         "detail": "A diferença é de 180 parcelas. Divida por 12 para obter anos."
       },
@@ -969,19 +969,19 @@
       },
       {
         "mechanic": "fin_arquiteto",
-        "accepted": [[1, 0]],
+        "accepted": [[0, 1]],
         "reason": 0,
         "explanation": "Você diferenciou os dois casos.",
-        "lesson": "Diferencie pedir o resgate e receber o dinheiro.",
-        "prediction": "Prazo de crédito",
-        "detail": "O horário do pedido e o crédito do dinheiro podem ser diferentes."
+        "lesson": "0h30 fica dentro da pausa, que vai de 0h a 1h. A partir de 1h o resgate volta, também no sábado.",
+        "prediction": "Na segunda",
+        "detail": "Sábado e domingo não são dias úteis."
       },
       {
         "mechanic": "fin_arquiteto",
         "accepted": [[1, 0, 1]],
         "reason": 1,
         "explanation": "Você usou evidências para justificar sua decisão.",
-        "lesson": "Condições de resgate e crédito nessa data. Confirme as condições atuais na fonte oficial antes de contar com o recurso."
+        "lesson": "Sim. O resgate também funciona no domingo. Às 9h já passou a pausa, que vai de 0h a 1h."
       }
     ]
   },
@@ -1001,9 +1001,9 @@
         "accepted": [[0, 1]],
         "reason": 2,
         "explanation": "Você diferenciou os dois casos.",
-        "lesson": "Compare cada data de liberação com o dia do uso.",
+        "lesson": "Os dias 190 e 270 chegam antes do dia 300. As duas servem para a nova data.",
         "prediction": "Só uma",
-        "detail": "Só a LCA libera antes do dia 50. A LCI chega depois."
+        "detail": "Só a LCA libera antes do dia 200. A LCI chega depois."
       },
       {
         "mechanic": "fin_arquiteto",
@@ -1056,10 +1056,10 @@
       },
       {
         "mechanic": "fin_arquiteto",
-        "accepted": [[1, 0]],
+        "accepted": [[0, 1]],
         "reason": 0,
         "explanation": "Você diferenciou os dois casos.",
-        "lesson": "Some os créditos elegíveis do titular antes de aplicar o teto.",
+        "lesson": "R$ 140 mil mais R$ 140 mil dão R$ 280 mil. Passam R$ 30 mil do teto de R$ 250 mil.",
         "prediction": "Somar os créditos",
         "detail": "A regra considera o conglomerado e o titular."
       },
@@ -1291,7 +1291,7 @@
         "accepted": [[6]],
         "reason": 1,
         "explanation": "Montagem conferida.",
-        "lesson": "O custo sobe de R$ 100 para R$ 108. A renda precisa acompanhar essa variação.",
+        "lesson": "A cesta subiu R$ 8 sobre R$ 100, ou 8%. A renda precisa subir os mesmos 8%.",
         "prediction": "Alta de 5%",
         "detail": "Metade de 20% menos metade de 10% resulta em 5%."
       },

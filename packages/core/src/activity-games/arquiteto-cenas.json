@@ -322,14 +322,14 @@
           "Agora está a ficha Kit. Para trocar, toque na outra ficha.",
           "Voltei à ficha Avulso só para mostrar o gesto. Agora decida você as duas linhas."
         ],
-        "ask": "E se o cabo já estivesse disponível e a capa fosse necessária?",
+        "ask": "A turma tem R$ 65, já tem o cabo e agora precisa da capa. O kit com microfone e capa custa R$ 60. Ele serve?",
         "proof": [
-          "Faltariam R$ 10 para o kit.",
-          "O kit atenderia ao novo pedido.",
-          "A capa seria sempre dispensável."
+          "Não. Faltariam R$ 10.",
+          "Sim. O kit cabe nos R$ 65.",
+          "Não. A capa nunca é necessária."
         ],
         "evidence": "Sem a capa, o total com o cabo é R$ 63.",
-        "cue": "A prioridade depende do objetivo e do que já existe.",
+        "cue": "O cabo já está com a turma. Compare só o preço do kit com os R$ 65.",
         "forecast": [
           "Com R$ 65, quanto sobra após comprar o microfone de R$ 48 e o cabo de R$ 15?",
           "R$ 17",
@@ -457,10 +457,10 @@
           "Ajustei transporte para R$ 30. Saldo livre · R$ 90.",
           "Reduzi transporte para R$ 0. Saldo livre · R$ 120. Agora é a sua vez."
         ],
-        "ask": "Um reembolso de R$ 25 entra no mês. Qual o novo saldo livre?",
+        "ask": "Ficaram R$ 30 livres. Um reembolso de R$ 25 entra no mês. Qual é o novo saldo livre?",
         "proof": ["R$ 55.", "R$ 5.", "R$ 25."],
-        "evidence": "Dos R$ 150 disponíveis, R$ 60 pagam material e R$ 60 vão para transporte.",
-        "cue": "Uma entrada aumenta o saldo. O gasto que já foi pago continua registrado.",
+        "evidence": "Dos R$ 150 disponíveis, R$ 60 pagam material e R$ 60 vão para transporte. Ficam R$ 30 livres.",
+        "cue": "Reembolso é dinheiro que volta para você. Ele aumenta ou diminui os R$ 30 livres?",
         "forecast": [
           "Se uma conta extra de R$ 30 aparecer e o restante ficar igual, o que acontece com o saldo?",
           "Não muda",
@@ -524,7 +524,7 @@
       {
         "kind": "lab",
         "q": "Caixa A com 6 canetas por R$ 18. Caixa B com 10 por R$ 25. Compare compras separadas.",
-        "goal": "Em cada oferta, use o mínimo de pacotes inteiros para obter 6 canetas.",
+        "goal": "Em cada oferta, use o mínimo de pacotes inteiros para ter pelo menos 6 canetas.",
         "h": "Não some as duas ofertas. Faça cada pedido atingir a meta com o menor número de pacotes.",
         "init": [0, 0],
         "bounds": [[0, 4], [0, 4]],
@@ -539,7 +539,7 @@
             {
               "label": "Pacotes B",
               "values": [0, 1, 2, 3, 4],
-              "img": "book",
+              "img": "pencil",
               "labels": ["0", "1", "2", "3", "4"]
             }
           ]
@@ -561,7 +561,7 @@
       {
         "kind": "lab",
         "q": "Caixa A com 6 canetas por R$ 18. Caixa B com 10 por R$ 25. Compare compras separadas.",
-        "goal": "Em cada oferta, use o mínimo de pacotes inteiros para obter 11 canetas.",
+        "goal": "Em cada oferta, use o mínimo de pacotes inteiros para ter pelo menos 11 canetas.",
         "h": "Não some as duas ofertas. Faça cada pedido atingir a meta com o menor número de pacotes.",
         "init": [0, 0],
         "bounds": [[0, 4], [0, 4]],
@@ -576,7 +576,7 @@
             {
               "label": "Pacotes B",
               "values": [0, 1, 2, 3, 4],
-              "img": "book",
+              "img": "pencil",
               "labels": ["0", "1", "2", "3", "4"]
             }
           ]
@@ -588,10 +588,10 @@
           "Ajustei pacotes b para 1. A · R$ 18   /   B · R$ 25.",
           "Reduzi pacotes b para 0. A · R$ 18   /   B · R$ 0. Agora é a sua vez."
         ],
-        "ask": "Se a turma precisar de 13 canetas, qual oferta única vence?",
-        "proof": ["A por R$ 36.", "A por R$ 54.", "B por R$ 50."],
+        "ask": "A caixa A traz 6 canetas por R$ 18 e a B traz 10 por R$ 25. Para ter 13 canetas, qual compra custa menos?",
+        "proof": ["Só caixas A, por R$ 36.", "Só caixas A, por R$ 54.", "Só caixas B, por R$ 50."],
         "evidence": "Duas caixas A custam R$ 36. Duas B custam R$ 50.",
-        "cue": "Quantas caixas de cada tipo cobrem 13 canetas? Calcule o total de cada pedido.",
+        "cue": "Quantas caixas A são precisas para chegar a 13 canetas? E quantas caixas B? Compare os dois totais.",
         "forecast": [
           "Para 11 pessoas, qual compra custa menos? A tem 6 canetas por R$ 18 e B tem 10 por R$ 25.",
           "Duas A",
@@ -1127,10 +1127,10 @@
           "Ajustei meses para 1. Montante · R$ 612.",
           "Reduzi meses para 0. Montante · R$ 600. Agora é a sua vez."
         ],
-        "ask": "Com a mesma taxa, qual seria o juro de dois meses sobre R$ 300?",
-        "proof": ["R$ 72.", "R$ 18.", "R$ 36."],
-        "evidence": "O ganho de R$ 72 em quatro meses veio de R$ 18 por mês.",
-        "cue": "Use a taxa mensal que você encontrou, agora sobre R$ 300. Quanto rende um mês? E dois?",
+        "ask": "A taxa continua em 3% ao mês. Qual é o juro simples de R$ 300 em três meses?",
+        "proof": ["R$ 54.", "R$ 27.", "R$ 72."],
+        "evidence": "O ganho de R$ 72 em quatro meses veio de R$ 18 por mês. São 3% de R$ 600 a cada mês.",
+        "cue": "Agora o capital é R$ 300. Ache o juro de um mês e conte os três meses.",
         "forecast": [
           "R$ 600 a juros simples de 2% ao mês rendem quanto em quatro meses?",
           "R$ 72",
@@ -1377,10 +1377,10 @@
           "Ajustei parcela para R$ 50. Total · R$ 300.",
           "Reduzi parcela para R$ 45. Total · R$ 270. Agora é a sua vez."
         ],
-        "ask": "Se a primeira tem R$ 12 de juros, quanto reduz a dívida principal?",
-        "proof": ["R$ 70.", "R$ 12.", "R$ 58."],
-        "evidence": "Cada prestação de R$ 70 contém uma parte de juros e outra de amortização.",
-        "cue": "Amortização é o que reduz o principal depois dos juros.",
+        "ask": "Na primeira prestação de R$ 70, cerca de R$ 16 são juros. Quanto ela diminui a dívida?",
+        "proof": ["R$ 70.", "R$ 86.", "R$ 54."],
+        "evidence": "Cada prestação é de R$ 70. Uma parte paga os juros e a outra diminui a dívida.",
+        "cue": "Os juros não diminuem a dívida. Separe essa parte dos R$ 70.",
         "forecast": [
           "Para o total ficar R$ 60 acima dos R$ 360, cada uma das seis prestações passa de R$ 65?",
           "Sim",
@@ -1432,15 +1432,15 @@
     "words": [
       "O mesmo dinheiro compra a mesma coisa?",
       "Inflação se refere ao nível geral de preços de um período.",
-      "Para manter o poder de compra, o líquido precisa acompanhar o preço da cesta.",
+      "Para comprar a mesma cesta, a renda precisa acompanhar o preço dela.",
       "Compare renda e custo da mesma quantidade de bens no mesmo período."
     ],
     "rounds": [
       {
         "kind": "lab",
         "q": "A renda inicial e o custo da cesta eram R$ 100. A cesta subiu 5%.",
-        "goal": "Ajuste o aumento bruto para manter o poder de compra.",
-        "h": "Para manter o poder de compra, o líquido precisa acompanhar o preço da cesta.",
+        "goal": "Ajuste o aumento da renda para comprar a mesma cesta.",
+        "h": "Para comprar a mesma cesta, a renda precisa acompanhar o preço dela.",
         "init": [0],
         "bounds": [[0, 16]],
         "visual": {
@@ -1478,13 +1478,13 @@
           "Ajustei aumento de renda para 2%. Variação real · -2,86%.",
           "Reduzi aumento de renda para 1%. Variação real · -3,81%. Agora é a sua vez."
         ],
-        "speech": ["Aumento de renda. 0%.", "Variação real · -4,76%", "Antes dos custos · R$ 100"]
+        "speech": ["Aumento de renda. 0%.", "Variação real · -4,76%", "Renda · R$ 100"]
       },
       {
         "kind": "lab",
         "q": "A renda inicial e o custo da cesta eram R$ 100. A cesta subiu 10%.",
         "goal": "Ache o menor aumento inteiro que permita comprar mais que antes.",
-        "h": "Para manter o poder de compra, o líquido precisa acompanhar o preço da cesta.",
+        "h": "Para comprar a mesma cesta, a renda precisa acompanhar o preço dela.",
         "init": [0],
         "bounds": [[0, 16]],
         "visual": {
@@ -1522,20 +1522,16 @@
           "Ajustei aumento de renda para 2%. Variação real · -7,27%.",
           "Reduzi aumento de renda para 1%. Variação real · -8,18%. Agora é a sua vez."
         ],
-        "ask": "Como calcular a variação real exata?",
-        "proof": [
-          "Usar só o ganho bruto.",
-          "Dividir 111 por 110 e subtrair 1.",
-          "Subtrair 110 de 111 e chamar de 1% exato."
-        ],
-        "evidence": "O saldo líquido chegou a R$ 111. A cesta passou de R$ 100 para R$ 110.",
-        "cue": "A conta exata compara quantas cestas o saldo compra agora. Qual opção faz essa comparação?",
+        "ask": "A renda foi a R$ 111 e a cesta, a R$ 110. Quanto a renda compra a mais que antes?",
+        "proof": ["11% a mais.", "Cerca de 0,9% a mais.", "Exatamente 1% a mais."],
+        "evidence": "A renda chegou a R$ 111. A cesta passou de R$ 100 para R$ 110.",
+        "cue": "Compare a renda nova com o preço novo da cesta: divida R$ 111 por R$ 110. O que passa de 1?",
         "forecast": [
           "A cesta e a renda sobem 10%. Quantas cestas a renda passa a comprar?",
           "Mais cestas",
           "A mesma quantidade"
         ],
-        "speech": ["Aumento de renda. 0%.", "Variação real · -9,09%", "Antes dos custos · R$ 100"]
+        "speech": ["Aumento de renda. 0%.", "Variação real · -9,09%", "Renda · R$ 100"]
       },
       {
         "kind": "review",
@@ -1636,7 +1632,7 @@
         },
         "example": [["set", 0, 0], ["set", 0, 1], ["set", 0, 0]],
         "lines": [
-          "Observe a primeira situação. Onde vejo a taxa cobrada do cliente?",
+          "Observe a primeira situação. Onde aparece o juro que o cliente vai pagar?",
           "Coloquei a ficha Meta na primeira linha. Agora vou trocar pela outra.",
           "Agora está a ficha Contrato. Para trocar, toque na outra ficha.",
           "Voltei à ficha Meta só para mostrar o gesto. Agora decida você as duas linhas."
@@ -1867,17 +1863,17 @@
       },
       {
         "kind": "pair",
-        "q": "Há R$ 400 guardados. O equipamento custa R$ 420 e será pago em 15 dias.",
+        "q": "Há R$ 1.000 guardados. O aluguel da câmera custa R$ 1.003 e será pago em 15 dias.",
         "goal": "Compare as fichas e decida em cada linha.",
         "h": "Leia a pergunta de cada linha e confira qual ficha responde a ela.",
         "init": [-1, -1],
         "bounds": [[-1, 1], [-1, 1]],
         "visual": {
           "cards": [
-            ["clock", "Plano A", "R$ 422 no dia 12"],
-            ["calendar", "Plano B", "R$ 440 no dia 30"]
+            ["clock", "Plano A", "R$ 1.004 no dia 12"],
+            ["calendar", "Plano B", "R$ 1.010 no dia 30"]
           ],
-          "rows": ["Qual tem projeção maior, mas chega tarde?", "Qual paga a tempo?"]
+          "rows": ["Qual tem projeção maior, mas chega tarde?", "Qual paga o aluguel a tempo?"]
         },
         "example": [["set", 0, 0], ["set", 0, 1], ["set", 0, 0]],
         "lines": [
@@ -1886,25 +1882,25 @@
           "Agora está a ficha Plano B. Para trocar, toque na outra ficha.",
           "Voltei à ficha Plano A só para mostrar o gesto. Agora decida você as duas linhas."
         ],
-        "ask": "Se a filmagem mudar para o dia 35 e os valores se mantiverem, qual é a vantagem de B?",
-        "proof": ["Apenas B cumpre o prazo.", "R$ 18 a mais.", "R$ 40 a mais."],
-        "evidence": "O prazo foi decisivo para a locação.",
-        "cue": "Compare os valores na nova data. Suponha que ficaram parados após a liberação.",
+        "ask": "A filmagem mudou para o dia 35. A paga R$ 1.004 e B paga R$ 1.010. Quanto B paga a mais?",
+        "proof": ["Só B chega a tempo.", "R$ 6 a mais.", "R$ 10 a mais."],
+        "evidence": "O prazo decidiu: só o plano A chega antes do dia 15.",
+        "cue": "No dia 35 os dois já chegaram. Compare R$ 1.010 com R$ 1.004.",
         "forecast": [
-          "R$ 422 ficam livres no dia 12 e R$ 440 no dia 30. Qual quantia pode pagar a filmagem no dia 15?",
-          "R$ 422",
-          "R$ 440"
+          "R$ 1.004 ficam livres no dia 12 e R$ 1.010 no dia 30. Qual quantia paga o aluguel no dia 15?",
+          "R$ 1.004",
+          "R$ 1.010"
         ],
         "speech": [
-          "Plano A. R$ 422 no dia 12",
-          "Plano B. R$ 440 no dia 30",
+          "Plano A. R$ 1.004 no dia 12",
+          "Plano B. R$ 1.010 no dia 30",
           "Qual tem projeção maior, mas chega tarde?",
-          "Qual paga a tempo?"
+          "Qual paga o aluguel a tempo?"
         ]
       },
       {
         "kind": "review",
-        "q": "Caio vai pagar o ingresso da festa de formatura na semana que vem. Nina junta dinheiro para um intercâmbio daqui a dois anos.",
+        "q": "Dedé vai pagar o ingresso da festa de formatura na semana que vem. Debinha junta dinheiro para um intercâmbio daqui a dois anos.",
         "goal": "Marque as duas conclusões que os dados sustentam.",
         "h": "A meta orienta quais prazos e riscos são aceitáveis.",
         "init": [0, 0, 0],
@@ -1991,7 +1987,7 @@
       },
       {
         "kind": "pair",
-        "q": "O título de Lia tem cobertura de crédito nas condições do contrato. Ela protege das duas perdas?",
+        "q": "O título de Debinha tem cobertura do Fundo Garantidor de Créditos, dentro do limite. Que risco apareceu em cada caso?",
         "goal": "Compare as fichas e decida em cada linha.",
         "h": "Leia a pergunta de cada linha e confira qual ficha responde a ela.",
         "init": [-1, -1],
@@ -1999,18 +1995,18 @@
         "visual": {
           "cards": [
             ["graph", "Mercado", "Preço de venda"],
-            ["shield", "Verificar", "Consultar cobertura"]
+            ["shield", "Crédito", "Falta de pagamento"]
           ],
           "rows": [
             "O banco que emitiu o título quebrou antes do vencimento.",
-            "Lia vendeu antes do vencimento e recebeu menos do que pagou."
+            "Debinha vendeu antes do vencimento e recebeu menos do que pagou."
           ]
         },
         "example": [["set", 0, 0], ["set", 0, 1], ["set", 0, 0]],
         "lines": [
-          "Observe a primeira situação. O emissor não pagou no vencimento.",
+          "Observe a primeira situação. O banco que emitiu o título quebrou antes do vencimento.",
           "Coloquei a ficha Mercado na primeira linha. Agora vou trocar pela outra.",
-          "Agora está a ficha Verificar. Para trocar, toque na outra ficha.",
+          "Agora está a ficha Crédito. Para trocar, toque na outra ficha.",
           "Voltei à ficha Mercado só para mostrar o gesto. Agora decida você as duas linhas."
         ],
         "ask": "O emissor está em dia, mas ninguém quer comprar o título agora. Que risco apareceu?",
@@ -2018,20 +2014,20 @@
         "evidence": "A cobertura vale para certas faltas de pagamento. O preço de venda pode oscilar.",
         "cue": "Releia o caso: o emissor paga em dia. O problema está em quem deve, no preço ou em conseguir vender agora?",
         "forecast": [
-          "Se Lia vender antes e receber menos por causa da cotação, que risco se concretizou?",
+          "Se Debinha vender antes e receber menos por causa da cotação, que risco se concretizou?",
           "De mercado",
           "De crédito"
         ],
         "speech": [
           "Mercado. Preço de venda",
-          "Verificar. Consultar cobertura",
+          "Crédito. Falta de pagamento",
           "O banco que emitiu o título quebrou antes do vencimento.",
-          "Lia vendeu antes do vencimento e recebeu menos do que pagou."
+          "Debinha vendeu antes do vencimento e recebeu menos do que pagou."
         ]
       },
       {
         "kind": "review",
-        "q": "O título de Rui tem cobertura de crédito nas regras do exemplo. Se vender hoje, ele recebe menos do que pagou.",
+        "q": "O título de Dedé tem cobertura de crédito nas regras do exemplo. Se vender hoje, ele recebe menos do que pagou.",
         "goal": "Marque as duas conclusões que os dados sustentam.",
         "h": "Perder na venda e sofrer falta de pagamento são riscos diferentes.",
         "init": [0, 0, 0],
@@ -2486,7 +2482,7 @@
       },
       {
         "kind": "pair",
-        "q": "A família de Davi pensa em dois títulos. Compare a finalidade e o período de pagamentos.",
+        "q": "A família de Dedé pensa em dois títulos. Compare a finalidade e o período de pagamentos.",
         "goal": "Compare as fichas e decida em cada linha.",
         "h": "Leia a pergunta de cada linha e confira qual ficha responde a ela.",
         "init": [-1, -1],
@@ -2497,13 +2493,13 @@
             ["calendar", "RendA+", "20 anos de renda"]
           ],
           "rows": [
-            "Pagar a faculdade de Davi mês a mês.",
+            "Pagar a faculdade de Dedé mês a mês.",
             "Ter uma renda extra durante a aposentadoria da avó."
           ]
         },
         "example": [["set", 0, 0], ["set", 0, 1], ["set", 0, 0]],
         "lines": [
-          "Observe a primeira situação. Financiar cinco anos de estudos.",
+          "Observe a primeira situação. Pagar a faculdade de Dedé mês a mês.",
           "Coloquei a ficha Educa+ na primeira linha. Agora vou trocar pela outra.",
           "Agora está a ficha RendA+. Para trocar, toque na outra ficha.",
           "Voltei à ficha Educa+ só para mostrar o gesto. Agora decida você as duas linhas."
@@ -2520,13 +2516,13 @@
         "speech": [
           "Educa+. 5 anos de renda",
           "RendA+. 20 anos de renda",
-          "Pagar a faculdade de Davi mês a mês.",
+          "Pagar a faculdade de Dedé mês a mês.",
           "Ter uma renda extra durante a aposentadoria da avó."
         ]
       },
       {
         "kind": "review",
-        "q": "Um vídeo diz que todos os títulos do Tesouro liberam o dinheiro na hora, como o Tesouro Reserva.",
+        "q": "Um vídeo diz que todo título do Tesouro deixa resgatar todos os dias, como o Tesouro Reserva. Regra de dezembro de 2026.",
         "goal": "Marque as duas conclusões que os dados sustentam.",
         "h": "Confira se o fluxo de recebimentos atende ao objetivo.",
         "init": [0, 0, 0],
@@ -2535,7 +2531,7 @@
           "img": "treasury",
           "items": [
             "Cada título tem condições próprias.",
-            "Todo título libera o dinheiro na mesma hora.",
+            "Todo título do Tesouro tem a regra do Tesouro Reserva.",
             "É preciso conferir o prazo de resgate."
           ]
         },
@@ -2559,7 +2555,7 @@
         },
         "speech": [
           "Cada título tem condições próprias.",
-          "Todo título libera o dinheiro na mesma hora.",
+          "Todo título do Tesouro tem a regra do Tesouro Reserva.",
           "É preciso conferir o prazo de resgate."
         ]
       }
@@ -2624,7 +2620,7 @@
         },
         "example": [["set", 0, 0], ["set", 0, 1], ["set", 0, 0]],
         "lines": [
-          "Observe a primeira situação. Qual representa uma dívida do banco?",
+          "Observe a primeira situação. Qual é uma dívida do banco?",
           "Coloquei a ficha RDC na primeira linha. Agora vou trocar pela outra.",
           "Agora está a ficha CDB. Para trocar, toque na outra ficha.",
           "Voltei à ficha RDC só para mostrar o gesto. Agora decida você as duas linhas."
@@ -3080,7 +3076,7 @@
       {
         "kind": "lab",
         "q": "Capital de R$ 100. Custo de R$ 2. A cesta de R$ 100 subiu 5%.",
-        "goal": "Ajuste o aumento bruto para manter o poder de compra.",
+        "goal": "Ajuste o ganho bruto para manter o poder de compra.",
         "h": "Para manter o poder de compra, o líquido precisa acompanhar o preço da cesta.",
         "init": [0],
         "bounds": [[0, 16]],
@@ -3124,7 +3120,7 @@
       {
         "kind": "lab",
         "q": "Capital de R$ 100. Custo de R$ 4. A cesta de R$ 100 subiu 10%.",
-        "goal": "Ache o menor aumento inteiro que permita comprar mais que antes.",
+        "goal": "Ache o menor ganho bruto inteiro que permita comprar mais que antes.",
         "h": "Para manter o poder de compra, o líquido precisa acompanhar o preço da cesta.",
         "init": [0],
         "bounds": [[0, 16]],
@@ -3375,7 +3371,7 @@
     "rounds": [
       {
         "kind": "link",
-        "q": "Uma mensagem no celular de Gabi pede um código e promete um prêmio. Identifique o papel de cada trecho.",
+        "q": "Uma mensagem no celular de Debinha pede um código e promete um prêmio. Identifique o papel de cada trecho.",
         "goal": "Arraste ou toque na ficha e depois no bilhete.",
         "h": "Leia um bilhete de cada vez e pergunte do que ele fala. Depois procure a ficha com essa descrição.",
         "init": [-1, -1, -1],
@@ -3396,13 +3392,13 @@
         "facts": [
           "“Responda em 30 segundos ou perde!”",
           "“Mande o código que chegou por SMS.”",
-          "Gabi abriu o aplicativo oficial que já usa."
+          "Debinha abriu o aplicativo oficial que já usa."
         ],
         "ids": [2, 0, 1],
         "speech": [
           "“Responda em 30 segundos ou perde!”",
           "“Mande o código que chegou por SMS.”",
-          "Gabi abriu o aplicativo oficial que já usa.",
+          "Debinha abriu o aplicativo oficial que já usa.",
           "Canal oficial. Acesso independente",
           "Pressão. Prazo forçado",
           "Segredo. Dado a proteger"
@@ -3410,7 +3406,7 @@
       },
       {
         "kind": "pair",
-        "q": "Um perfil com a foto do primo de Gabi manda um link e pede ajuda urgente. Monte uma sequência segura.",
+        "q": "Um perfil com a foto do primo de Debinha manda um link e pede ajuda urgente. Monte uma sequência segura.",
         "goal": "Compare as fichas e decida em cada linha.",
         "h": "Leia a pergunta de cada linha e confira qual ficha responde a ela.",
         "init": [-1, -1],
@@ -3421,24 +3417,24 @@
             ["phone", "Conferir", "Canal conhecido"]
           ],
           "rows": [
-            "Gabi já fechou a conversa. Como confirmar se era o primo?",
-            "O pedido de código acabou de chegar. Qual é o primeiro passo?"
+            "O pedido de código acabou de chegar. Qual é o primeiro passo?",
+            "Debinha já fechou a conversa. Como confirmar se era o primo?"
           ]
         },
         "example": [["set", 0, 0], ["set", 0, 1], ["set", 0, 0]],
         "lines": [
-          "Observe a primeira situação. Já fechei a mensagem. Como confirmar?",
+          "Observe a primeira situação. O pedido de código acabou de chegar. Qual é o primeiro passo?",
           "Coloquei a ficha Parar na primeira linha. Agora vou trocar pela outra.",
           "Agora está a ficha Conferir. Para trocar, toque na outra ficha.",
           "Voltei à ficha Parar só para mostrar o gesto. Agora decida você as duas linhas."
         ],
-        "ask": "Uma amiga de Gabi recebeu a mesma mensagem. Como ajudar?",
+        "ask": "Uma amiga de Debinha recebeu a mesma mensagem. Como ajudar?",
         "proof": [
           "Repassar o link para testar.",
           "Avisar sem repassar o link e chamar um adulto de confiança.",
           "Pedir o código dele."
         ],
-        "evidence": "Gabi fechou a conversa e ligou para o primo pelo número que já tinha. Era golpe.",
+        "evidence": "Debinha fechou a conversa e ligou para o primo pelo número que já tinha. Era golpe.",
         "cue": "Proteja também os dados de outras pessoas.",
         "forecast": [
           "Uma mensagem com a foto de um parente pede um código. Como confirmar quem enviou?",
@@ -3448,8 +3444,8 @@
         "speech": [
           "Parar. Não usar o link",
           "Conferir. Canal conhecido",
-          "Gabi já fechou a conversa. Como confirmar se era o primo?",
-          "O pedido de código acabou de chegar. Qual é o primeiro passo?"
+          "O pedido de código acabou de chegar. Qual é o primeiro passo?",
+          "Debinha já fechou a conversa. Como confirmar se era o primo?"
         ]
       },
       {
@@ -3497,7 +3493,7 @@
       "Como pensar e conferir suas respostas",
       "A operação deve responder ao que a pergunta pede.",
       "Hipótese · O que espero. Teste · O que mudo. Evidência · O que observei",
-      "Sublinhe o que se pede, confira a unidade e teste a resposta de volta no enunciado."
+      "Releia a última frase: ela pede a economia ou o preço final?"
     ],
     "rounds": [
       {
@@ -3543,28 +3539,28 @@
         "init": [-1, -1],
         "bounds": [[-1, 1], [-1, 1]],
         "visual": {
-          "cards": [["dial", "Teste B", "R$ 200 com 15%"], ["tag", "Teste A", "R$ 150 com 10%"]],
+          "cards": [["tag", "Teste A", "R$ 150 com 10%"], ["dial", "Teste B", "R$ 200 com 15%"]],
           "rows": ["Qual muda só o preço inicial?", "Qual muda só o percentual?"]
         },
         "example": [["set", 0, 0], ["set", 0, 1], ["set", 0, 0]],
         "lines": [
           "Observe a primeira situação. Qual muda só o preço inicial?",
           "Coloquei a ficha Teste B na primeira linha. Agora vou trocar pela outra.",
-          "Agora está a ficha Teste A. Para trocar, toque na outra ficha.",
+          "Agora está a ficha Teste B. Para trocar, toque na outra ficha.",
           "Voltei à ficha Teste B só para mostrar o gesto. Agora decida você as duas linhas."
         ],
         "ask": "No teste que mudou só o preço, o que aconteceu com o desconto em reais?",
         "proof": ["Caiu R$ 5.", "Ficou em R$ 20.", "Subiu R$ 5."],
         "evidence": "O preço passou de R$ 200 para R$ 150. O desconto continuou em 10%.",
-        "cue": "Compare 10% de cada preço.",
+        "cue": "Calcule 10% de R$ 200 e 10% de R$ 150. Depois compare.",
         "forecast": [
           "Com o desconto mantido em 10%, se o preço cair de R$ 200 para R$ 150, o desconto em reais…",
           "Fica igual",
           "Diminui"
         ],
         "speech": [
-          "Teste B. R$ 200 com 15%",
           "Teste A. R$ 150 com 10%",
+          "Teste B. R$ 200 com 15%",
           "Qual muda só o preço inicial?",
           "Qual muda só o percentual?"
         ]
@@ -3573,7 +3569,7 @@
         "kind": "review",
         "q": "A questão pede a economia em reais num pedido de R$ 120 com 25% de desconto. Um colega marcou R$ 90.",
         "goal": "Marque as duas conclusões que os dados sustentam.",
-        "h": "Sublinhe o que se pede, confira a unidade e teste a resposta de volta no enunciado.",
+        "h": "Releia a última frase: ela pede a economia ou o preço final?",
         "init": [0, 0, 0],
         "bounds": [[0, 1], [0, 1], [0, 1]],
         "visual": {
@@ -4174,10 +4170,10 @@
           "Agora está a ficha Plano B. Para trocar, toque na outra ficha.",
           "Voltei à ficha Plano A só para mostrar o gesto. Agora decida você as duas linhas."
         ],
-        "ask": "Quantas faltam para o plano B?",
+        "ask": "O plano B tem 240 parcelas e já pagou 60. Quantas faltam?",
         "proof": ["240 parcelas.", "180 parcelas.", "20 parcelas."],
-        "evidence": "Já foram pagas 60 parcelas de cada fluxo.",
-        "cue": "Subtraia as parcelas recebidas das 240 previstas.",
+        "evidence": "Cada plano já pagou 60 parcelas.",
+        "cue": "Comece nas 240 parcelas previstas e tire as que já saíram.",
         "forecast": [
           "Dois planos pagam 60 e 240 parcelas mensais. Quanto tempo a mais dura o segundo?",
           "20 anos",
@@ -4237,14 +4233,14 @@
     "skill": "Distinguir funções e condições: Tesouro Reserva e condições próprias",
     "words": [
       "Tesouro Reserva e condições próprias",
-      "Tesouro Reserva e Tesouro Selic não devem receber automaticamente as mesmas condições de acesso.",
+      "O Tesouro Reserva rende 100% da Selic. Pela regra de dezembro de 2026, dá para resgatar todos os dias, menos entre 0h e 1h.",
       "Referência · Taxa usada. Acesso · Prazo para receber. Condições · Outras regras",
-      "Confirme as condições atuais na fonte oficial antes de contar com o recurso."
+      "Compare o horário do pedido com a pausa, que vai de 0h a 1h."
     ],
     "rounds": [
       {
         "kind": "link",
-        "q": "Um post curto fala do Tesouro Reserva. Separe o que foi dito e o que ainda falta saber.",
+        "q": "Um post fala do Tesouro Reserva, com a regra de dezembro de 2026. Separe o que cada frase conta.",
         "goal": "Arraste ou toque na ficha e depois no bilhete.",
         "h": "Leia um bilhete de cada vez e pergunte do que ele fala. Depois procure a ficha com essa descrição.",
         "init": [-1, -1, -1],
@@ -4264,14 +4260,14 @@
         ],
         "facts": [
           "“Rende 100% da Selic.”",
-          "“Veja em quanto tempo o dinheiro cai na conta.”",
-          "“Leia os limites e as regras de uso.”"
+          "“Dá para resgatar todos os dias, menos entre 0h e 1h.”",
+          "“Dá para começar com R$ 1.”"
         ],
         "ids": [1, 0, 2],
         "speech": [
           "“Rende 100% da Selic.”",
-          "“Veja em quanto tempo o dinheiro cai na conta.”",
-          "“Leia os limites e as regras de uso.”",
+          "“Dá para resgatar todos os dias, menos entre 0h e 1h.”",
+          "“Dá para começar com R$ 1.”",
           "Acesso. Prazo para receber",
           "Referência. Taxa usada",
           "Condições. Outras regras"
@@ -4279,61 +4275,61 @@
       },
       {
         "kind": "pair",
-        "q": "Theo quer usar o dinheiro na sexta à noite, para a festa. Compare o post e o regulamento.",
+        "q": "Dedé quer usar o dinheiro na sexta à noite, para a festa. Compare o Tesouro Reserva e um fundo. Regra de dezembro de 2026.",
         "goal": "Compare as fichas e decida em cada linha.",
         "h": "Leia a pergunta de cada linha e confira qual ficha responde a ela.",
         "init": [-1, -1],
         "bounds": [[-1, 1], [-1, 1]],
         "visual": {
           "cards": [
-            ["book", "Regulamento", "Condições detalhadas"],
-            ["tag", "Anúncio", "Frase de divulgação"]
+            ["clock", "Tesouro Reserva", "Resgate todos os dias, menos de 0h a 1h"],
+            ["calendar", "Fundo", "Resgate só em dia útil, até 17h"]
           ],
           "rows": [
-            "Onde Theo leu “acesso amplo”?",
-            "Onde conferir horário e limites antes de contar com o saldo?"
+            "Qual serve para um pedido na sexta às 21h?",
+            "Em qual o pedido de sexta às 21h só sai na segunda?"
           ]
         },
         "example": [["set", 0, 0], ["set", 0, 1], ["set", 0, 0]],
         "lines": [
-          "Observe a primeira situação. Onde foi lido “acesso amplo”?",
-          "Coloquei a ficha Regulamento na primeira linha. Agora vou trocar pela outra.",
-          "Agora está a ficha Anúncio. Para trocar, toque na outra ficha.",
-          "Voltei à ficha Regulamento só para mostrar o gesto. Agora decida você as duas linhas."
+          "Observe a primeira situação. Qual serve para um pedido na sexta às 21h?",
+          "Coloquei a ficha Tesouro Reserva na primeira linha. Agora vou trocar pela outra.",
+          "Agora está a ficha Fundo. Para trocar, toque na outra ficha.",
+          "Voltei à ficha Tesouro Reserva só para mostrar o gesto. Agora decida você as duas linhas."
         ],
-        "ask": "O pedido pode ser feito na sexta, mas o crédito só chega na segunda. Serve para a festa?",
+        "ask": "Dedé pede o resgate do Tesouro Reserva no sábado, à 0h30. O que acontece?",
         "proof": [
-          "Não, se o dinheiro precisa estar disponível na sexta.",
-          "Sim, basta fazer o pedido.",
-          "Sim, porque acompanha a Selic."
+          "Ele precisa esperar até 1h.",
+          "Só dá para pedir na segunda.",
+          "O pedido passa na hora."
         ],
-        "evidence": "O anúncio promete acesso amplo. O regulamento descreve o crédito.",
-        "cue": "Diferencie pedir o resgate e receber o dinheiro.",
+        "evidence": "No Tesouro Reserva, o resgate para só entre 0h e 1h.",
+        "cue": "Veja se 0h30 fica dentro da pausa do Tesouro Reserva.",
         "forecast": [
-          "Para saber se um resgate chega na sexta à noite, qual informação procurar?",
-          "Prazo de crédito",
-          "Taxa anunciada"
+          "O fundo só paga em dia útil, até 17h. Um pedido feito na sexta às 21h sai quando?",
+          "Na segunda",
+          "No sábado"
         ],
         "speech": [
-          "Regulamento. Condições detalhadas",
-          "Anúncio. Frase de divulgação",
-          "Onde Theo leu “acesso amplo”?",
-          "Onde conferir horário e limites antes de contar com o saldo?"
+          "Tesouro Reserva. Resgate todos os dias, menos de 0h a 1h",
+          "Fundo. Resgate só em dia útil, até 17h",
+          "Qual serve para um pedido na sexta às 21h?",
+          "Em qual o pedido de sexta às 21h só sai na segunda?"
         ]
       },
       {
         "kind": "review",
-        "q": "Um banner do Tesouro Reserva diz “100% da Selic” e “acesso amplo”.",
+        "q": "Um banner diz: “Tesouro Reserva: 100% da Selic e dinheiro a qualquer hora”. Pela regra de dezembro de 2026, o resgate para entre 0h e 1h.",
         "goal": "Marque as duas conclusões que os dados sustentam.",
-        "h": "Confirme as condições atuais na fonte oficial antes de contar com o recurso.",
+        "h": "Compare o horário do pedido com a pausa, que vai de 0h a 1h.",
         "init": [0, 0, 0],
         "bounds": [[0, 1], [0, 1], [0, 1]],
         "visual": {
           "img": "clock",
           "items": [
-            "A referência aparece no anúncio.",
-            "Não há regra alguma para consultar.",
-            "Ainda faltam as condições de uso."
+            "O rendimento segue a Selic.",
+            "Dá para resgatar à 0h30.",
+            "O banner esqueceu a pausa da madrugada."
           ]
         },
         "example": [["flip", 0], ["flip", 1], ["flip", 1]],
@@ -4343,11 +4339,11 @@
           "Marquei também a frase B. Para tirar uma marca, toque de novo na frase.",
           "Desmarquei a B. Agora é a sua vez: leia as frases do seu caso e marque duas."
         ],
-        "ask": "O dinheiro vai pagar a viagem num domingo. O que verificar?",
+        "ask": "A viagem é num domingo e a conta vence às 9h. O Tesouro Reserva serve?",
         "proof": [
-          "Se o anúncio usa a palavra reserva.",
-          "Condições de resgate e crédito nessa data.",
-          "Apenas o nome do título."
+          "Não. Domingo não é dia útil.",
+          "Sim. O resgate também funciona no domingo.",
+          "Só se o pedido for feito à 0h30."
         ],
         "training": {
           "q": "Exemplo de treino · Uma playlist tem 12 músicas. Nina já ouviu 4.",
@@ -4359,9 +4355,9 @@
           "img": "plant"
         },
         "speech": [
-          "A referência aparece no anúncio.",
-          "Não há regra alguma para consultar.",
-          "Ainda faltam as condições de uso."
+          "O rendimento segue a Selic.",
+          "Dá para resgatar à 0h30.",
+          "O banner esqueceu a pausa da madrugada."
         ]
       }
     ]
@@ -4372,7 +4368,7 @@
     "skill": "Distinguir funções e condições: LCI e LCA",
     "words": [
       "LCI e LCA",
-      "LCI se liga ao setor imobiliário. LCA, ao agronegócio, como títulos de instituições financeiras.",
+      "LCI se liga ao setor imobiliário. LCA, ao agronegócio. As duas são emitidas por bancos e têm prazo mínimo de 6 meses.",
       "LCI · Imobiliário. LCA · Agronegócio. Carência · Espera mínima",
       "Saiba a partir de quando pode pedir o dinheiro e quando ele chega."
     ],
@@ -4414,36 +4410,36 @@
       },
       {
         "kind": "pair",
-        "q": "A formatura usa o dinheiro no dia 50. Considere somente as datas indicadas.",
+        "q": "A formatura usa o dinheiro no dia 200. Considere somente as datas indicadas.",
         "goal": "Compare as fichas e decida em cada linha.",
         "h": "Leia a pergunta de cada linha e confira qual ficha responde a ela.",
         "init": [-1, -1],
         "bounds": [[-1, 1], [-1, 1]],
         "visual": {
-          "cards": [["house", "LCI", "Libera no dia 90"], ["plant", "LCA", "Libera no dia 45"]],
-          "rows": ["Qual perde o prazo da formatura?", "Qual chega antes do dia 50?"]
+          "cards": [["house", "LCI", "Libera no dia 270"], ["plant", "LCA", "Libera no dia 190"]],
+          "rows": ["Qual perde o prazo da formatura?", "Qual chega antes do dia 200?"]
         },
         "example": [["set", 0, 0], ["set", 0, 1], ["set", 0, 0]],
         "lines": [
-          "Observe a primeira situação. Qual perde o prazo do projeto?",
+          "Observe a primeira situação. Qual perde o prazo da formatura?",
           "Coloquei a ficha LCI na primeira linha. Agora vou trocar pela outra.",
           "Agora está a ficha LCA. Para trocar, toque na outra ficha.",
           "Voltei à ficha LCI só para mostrar o gesto. Agora decida você as duas linhas."
         ],
-        "ask": "Se a formatura mudar para o dia 100, quais atendem ao novo prazo?",
+        "ask": "A LCI libera no dia 270 e a LCA, no dia 190. Se a formatura mudar para o dia 300, quais servem?",
         "proof": ["Só a LCI.", "Só a LCA.", "As duas."],
-        "evidence": "Uma LCI libera no dia 90 e uma LCA no dia 45.",
-        "cue": "Compare cada data de liberação com o dia 100.",
+        "evidence": "A LCI libera no dia 270 e a LCA, no dia 190. As duas ficam presas por pelo menos 6 meses.",
+        "cue": "Compare cada data de liberação com o dia 300.",
         "forecast": [
-          "A LCI libera no dia 90 e a LCA no dia 45. Quantas chegam antes do dia 50?",
+          "A LCI libera no dia 270 e a LCA no dia 190. Quantas chegam antes do dia 200?",
           "Só uma",
           "As duas"
         ],
         "speech": [
-          "LCI. Libera no dia 90",
-          "LCA. Libera no dia 45",
+          "LCI. Libera no dia 270",
+          "LCA. Libera no dia 190",
           "Qual perde o prazo da formatura?",
-          "Qual chega antes do dia 50?"
+          "Qual chega antes do dia 200?"
         ]
       },
       {
@@ -4549,7 +4545,7 @@
         },
         "example": [["set", 0, 0], ["set", 0, 1], ["set", 0, 0]],
         "lines": [
-          "Observe a primeira situação. RDC da cooperativa local.",
+          "Observe a primeira situação. RDC da cooperativa da escola de música.",
           "Coloquei a ficha FGC na primeira linha. Agora vou trocar pela outra.",
           "Agora está a ficha FGCoop. Para trocar, toque na outra ficha.",
           "Voltei à ficha FGC só para mostrar o gesto. Agora decida você as duas linhas."
@@ -4670,8 +4666,8 @@
         "bounds": [[-1, 1], [-1, 1]],
         "visual": {
           "cards": [
-            ["branch", "B", "Dois grupos independentes"],
-            ["account", "A", "Dois bancos do mesmo grupo"]
+            ["account", "A", "Dois bancos do mesmo grupo"],
+            ["branch", "B", "Dois grupos independentes"]
           ],
           "rows": [
             "Quando somar os dois antes do limite por grupo?",
@@ -4682,28 +4678,28 @@
         "lines": [
           "Observe a primeira situação. Quando somar os dois antes do limite por grupo?",
           "Coloquei a ficha B na primeira linha. Agora vou trocar pela outra.",
-          "Agora está a ficha A. Para trocar, toque na outra ficha.",
+          "Agora está a ficha B. Para trocar, toque na outra ficha.",
           "Voltei à ficha B só para mostrar o gesto. Agora decida você as duas linhas."
         ],
-        "ask": "Quanto excede o limite do grupo?",
+        "ask": "O teto é R$ 250 mil por grupo. No cenário A, os dois bancos do mesmo grupo têm R$ 140 mil cada um. Quanto passa do teto?",
         "proof": ["R$ 30 mil.", "R$ 0.", "R$ 140 mil."],
-        "evidence": "Há R$ 140 mil em cada banco do cenário A.",
-        "cue": "Some os créditos elegíveis do titular antes de aplicar o teto.",
+        "evidence": "No cenário A há R$ 140 mil em cada um dos dois bancos.",
+        "cue": "No mesmo grupo, os dois depósitos se somam. Só depois compare com R$ 250 mil.",
         "forecast": [
           "Duas marcas do mesmo grupo oferecem CDBs ao mesmo titular. Como avaliar o teto ordinário?",
           "Somar os créditos",
           "Dar um teto a cada marca"
         ],
         "speech": [
-          "B. Dois grupos independentes",
           "A. Dois bancos do mesmo grupo",
+          "B. Dois grupos independentes",
           "Quando somar os dois antes do limite por grupo?",
           "Quando testar cada limite por grupo separadamente?"
         ]
       },
       {
         "kind": "review",
-        "q": "Dois bancos com nomes diferentes, mas do mesmo grupo, têm CDBs elegíveis de Rita.",
+        "q": "Dois bancos com nomes diferentes, mas do mesmo grupo, têm CDBs elegíveis de Debinha.",
         "goal": "Marque as duas conclusões que os dados sustentam.",
         "h": "Marcas comerciais diferentes podem compartilhar um mesmo limite.",
         "init": [0, 0, 0],
@@ -4805,7 +4801,7 @@
         },
         "example": [["set", 0, 0], ["set", 0, 1], ["set", 0, 0]],
         "lines": [
-          "Observe a primeira situação. “Junho pagou R$ 2 a menos.”",
+          "Observe a primeira situação. “Abril pagou R$ 3 a menos.”",
           "Coloquei a ficha Dado na primeira linha. Agora vou trocar pela outra.",
           "Agora está a ficha Previsão. Para trocar, toque na outra ficha.",
           "Voltei à ficha Dado só para mostrar o gesto. Agora decida você as duas linhas."
@@ -4933,7 +4929,7 @@
         },
         "example": [["set", 0, 0], ["set", 0, 1], ["set", 0, 0]],
         "lines": [
-          "Observe a primeira situação. A ação ficou estável. O dólar ficou mais caro em reais.",
+          "Observe a primeira situação. A ação ficou parada em dólar. O dólar ficou mais caro em reais.",
           "Coloquei a ficha Ativo na primeira linha. Agora vou trocar pela outra.",
           "Agora está a ficha Câmbio. Para trocar, toque na outra ficha.",
           "Voltei à ficha Ativo só para mostrar o gesto. Agora decida você as duas linhas."
@@ -5728,10 +5724,10 @@
           "Ajustei peso dos alimentos para 20%. Variação da cesta · -4%.",
           "Reduzi peso dos alimentos para 10%. Variação da cesta · -7%. Agora é a sua vez."
         ],
-        "ask": "Que aumento de renda preservaria o poder de compra dessa cesta?",
+        "ask": "A cesta foi de R$ 100 para R$ 108. Quanto a renda precisa subir para comprar a mesma cesta?",
         "proof": ["20%.", "8%.", "10%."],
-        "evidence": "O gasto com alimentos subiu R$ 12 e o transporte caiu R$ 4.",
-        "cue": "O custo sobe de R$ 100 para R$ 108. A renda precisa acompanhar essa variação.",
+        "evidence": "O gasto com alimentos subiu R$ 12 e o transporte caiu R$ 4. A cesta foi de R$ 100 para R$ 108.",
+        "cue": "A cesta subiu R$ 8. Que parte dos R$ 100 é isso?",
         "forecast": [
           "Com comida subindo 20% e transporte caindo 10%, qual a variação da cesta se os pesos forem iguais?",
           "Alta de 5%",
@@ -5911,7 +5907,7 @@
       {
         "kind": "lab",
         "q": "A tem 750 g por R$ 12. B tem 1 kg por R$ 15. Sem frete nem perdas.",
-        "goal": "Em cada oferta, use o mínimo de pacotes inteiros para obter 1.500 g.",
+        "goal": "Em cada oferta, use o mínimo de pacotes inteiros para ter pelo menos 1.500 g.",
         "h": "Não some as duas ofertas. Faça cada pedido atingir a meta com o menor número de pacotes.",
         "init": [0, 0],
         "bounds": [[0, 4], [0, 4]],
@@ -5952,7 +5948,7 @@
       {
         "kind": "lab",
         "q": "A custa R$ 12 por 750 g e perde 10%. B custa R$ 15 por 1 kg e perde 20%. Frete por pedido de R$ 4 em A e R$ 8 em B.",
-        "goal": "Em cada oferta, use o mínimo de pacotes inteiros para obter 1.600 g.",
+        "goal": "Em cada oferta, use o mínimo de pacotes inteiros para ter pelo menos 1.600 g úteis.",
         "h": "Não some as duas ofertas. Faça cada pedido atingir a meta com o menor número de pacotes.",
         "init": [0, 0],
         "bounds": [[0, 4], [0, 4]],

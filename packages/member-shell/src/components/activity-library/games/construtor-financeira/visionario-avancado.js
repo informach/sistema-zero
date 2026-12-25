@@ -365,6 +365,45 @@ export function investigationIndex(n) {
   // Só o Visionário avalia a investigação: os testes e as metas dos casos próprios (revisão de 22/12/2026).
   return EXPERIMENTOS_VA[n] ? EXPERIMENTOS_VA[n][1].indexOf(METAS_VA[n]) : 3
 }
+
+// Os recados do teste usam os números do caso de cada faixa: a meta e o cálculo vêm do próprio teste.
+export function pedidoDoTeste(n, testes, metas) {
+  if (!testes[n]) return 'Compare as condições. Escolha a fonte que esclarece a mudança e registre.'
+  const naMeta = testes[n][5](metas[n])
+  return (
+    {
+      6: 'Procure o menor aporte que leva a ' + naMeta + ' ou mais.',
+      7: 'Procure a porcentagem de B que dá ' + naMeta + ', a mesma quantidade de A.',
+      26: 'Procure a diferença de R$ 0.',
+      44: 'Procure o primeiro mês em que a diferença é positiva.',
+    }[n] || 'Ajuste o teste para a condição da pergunta e registre.'
+  )
+}
+export function recadoDoTeste(n, testes, metas, x) {
+  const [, , , fmt, , fn] = testes[n],
+    meta = metas[n]
+  if (n === 6)
+    return x < meta
+      ? 'Os quatro aportes ainda não cobrem a meta.'
+      : 'A meta foi atingida. Teste se um aporte menor também funciona.'
+  if (n === 7)
+    return 'B ficou com ' + fn(x) + '. Compare com ' + fn(meta) + ' de A e ajuste a porcentagem.'
+  if (n === 26)
+    return x < meta
+      ? 'O pagamento ficou abaixo do valor de hoje atualizado.'
+      : 'O pagamento superou o valor equivalente. Procure o ponto de igualdade.'
+  if (n === 44)
+    return x < meta
+      ? 'Os saldos ainda coincidem. Avance um mês.'
+      : 'Já existe diferença. Volte até encontrar o primeiro mês em que ela aparece.'
+  return 'Você testou ' + fmt(x) + '. Confira a condição pedida na pergunta e ajuste o valor.'
+}
+export function legendaDaLiberacao(teste, mes) {
+  const limite = Math.max(...teste[1].filter((m) => teste[5](m) === 'A tempo'))
+  return mes <= limite
+    ? 'Liberação até o mês ' + limite + '.'
+    : 'Atraso em meses · ' + (mes - limite)
+}
 export function mountAdvanced({
   $,
   btn,
@@ -908,8 +947,8 @@ export function mountAdvanced({
             (numeric
               ? {
                   8:
-                    pick === 100
-                      ? 'O desconto incide sobre o novo preço. Quanto são 20% de R$ 120?'
+                    pick === 500
+                      ? 'O desconto incide sobre o novo preço. Quanto são 20% de R$ 600?'
                       : 'Primeiro aumente o valor em 20%. Depois multiplique por 0,80.',
                   9: 'Em juros simples, o acréscimo total é 3 × 10%. Divida o valor final por 1,30.',
                   10: 'O saldo cresceu por três multiplicações. Desfaça uma por vez, dividindo por 1,10.',
@@ -1396,22 +1435,7 @@ export function mountAdvanced({
       announceRead('Teste registrado no caderno.')
     }
     function retryVA() {
-      const [, values, , fmt, , fn] = experiments[n],
-        x = values[+$('trialRange').value]
-      if (n === 6)
-        return x < 28.75
-          ? 'Os quatro aportes ainda não cobrem a meta.'
-          : 'A meta foi atingida. Teste se um aporte menor também funciona.'
-      if (n === 7) return 'B separou ' + fn(x) + ' peças. Compare com as 60 de A e ajuste a fração.'
-      if (n === 26)
-        return x < 110
-          ? 'O pagamento ficou abaixo do valor de hoje atualizado.'
-          : 'O pagamento superou o valor equivalente. Procure o ponto de igualdade.'
-      if (n === 44)
-        return x < 2
-          ? 'Os saldos ainda coincidem. Avance um mês.'
-          : 'Já existe diferença. Volte até encontrar o primeiro mês em que ela aparece.'
-      return 'Você testou ' + fmt(x) + '. Confira a condição pedida na pergunta e ajuste o valor.'
+      return recadoDoTeste(n, experiments, goalsVA, experiments[n][1][+$('trialRange').value])
     }
 
     function trialTools() {
@@ -1476,16 +1500,7 @@ export function mountAdvanced({
       update()
     }
     function taskVA() {
-      if (!experiments[n])
-        return 'Compare as condições. Escolha a fonte que esclarece a mudança e registre.'
-      return (
-        {
-          6: 'Procure o menor aporte que leva a R$ 135 ou mais.',
-          7: 'Teste a fração que iguala as 60 peças de A.',
-          26: 'Procure a diferença de R$ 0.',
-          44: 'Procure o primeiro mês em que a diferença é positiva.',
-        }[n] || 'Ajuste o teste para a condição da pergunta e registre.'
-      )
+      return pedidoDoTeste(n, experiments, goalsVA)
     }
     function registerGuide(d) {
       d.querySelector('[data-do=close]').textContent = logbook().verified ? 'Decidir' : 'Voltar'
@@ -1501,12 +1516,7 @@ export function mountAdvanced({
       notice.classList.remove('good')
     }
     function graphVA(items, initial, i, fn, format) {
-      if (n === 46)
-        return (
-          '<small>' +
-          (items[i] <= 9 ? 'Liberação até o mês 9.' : 'Atraso em meses · ' + (items[i] - 9)) +
-          '</small>'
-        )
+      if (n === 46) return '<small>' + legendaDaLiberacao(experiments[n], items[i]) + '</small>'
       const v = items.map((x) =>
         Number(
           fn(x)

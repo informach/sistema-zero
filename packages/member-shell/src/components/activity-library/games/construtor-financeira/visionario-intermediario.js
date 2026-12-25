@@ -156,7 +156,7 @@ const viSounds = [
   'Mude a condição e confira se a conclusão continua válida.',
   'Teste as duas opções de cada ficha. Registre a evidência que sustenta sua decisão.',
   'Confira a decisão, a evidência e o que faria você mudar de ideia.',
-  'O que Bia aceita',
+  'O que Debinha aceita',
   'Só dinheiro',
   'O jogo',
   'Como obter o livro',
@@ -174,13 +174,13 @@ const viSounds = [
 
 const changedTests = {
   1: [
-    'O que Bia aceita',
+    'O que Debinha aceita',
     ['Só dinheiro', 'O jogo'],
     0,
     String,
     'Como obter o livro',
     (a) => (a === 'O jogo' ? 'Troca direta' : 'Vender e pagar'),
-    'Compare os caminhos antes de vender. Se Caio entregar o jogo a Bia, não poderá vendê-lo a Duda.',
+    'Compare os caminhos antes de vender. Se Dedé entregar o jogo a Debinha, não poderá vendê-lo ao vizinho.',
   ],
   19: [
     'Momento do saque',

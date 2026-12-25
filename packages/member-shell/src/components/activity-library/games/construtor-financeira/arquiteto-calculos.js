@@ -10,7 +10,7 @@ export const M = (valor) => {
 export const num = (x) =>
   (Math.abs(x) < 0.005 ? 0 : x).toLocaleString('pt-BR', { maximumFractionDigits: 2 })
 export const pct = (x) => num(x) + '%'
-export const mil = (x) => (x ? M(x) + ' mil' : M(0))
+export const mil = (x) => (x ? (M(x) + ' mil').replace(/^R\$ 1\.000 mil$/, 'R$ 1 milhão') : M(0))
 const diff = (x) =>
   Math.abs(x) < 0.001 ? 'Valor exato' : (x < 0 ? 'Faltam ' : 'Sobram ') + M(Math.abs(x))
 const interest = (p, i, x) => [p * (1 + i * x), p * (1 + i) ** x]
@@ -194,14 +194,14 @@ function calculate(n, r, x, y) {
         price = 100 + prices
       return data(
         'Variação real · ' + pct(100 * ((100 + x - cost) / price - 1)),
-        'Antes dos custos · ' + M(100 + x),
-        'Líquido',
+        (cost ? 'Antes dos custos · ' : 'Renda · ') + M(100 + x),
+        cost ? 'Líquido' : 'Renda',
         100 + x - cost,
         'Cesta',
         price,
         M,
         [
-          ['Custo', M(cost)],
+          ...(cost ? [['Custo', M(cost)]] : []),
           ['Poder de compra', M(((100 + x - cost) * 100) / price) + ' de hoje'],
         ],
       )

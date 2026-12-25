@@ -148,7 +148,7 @@ for (const tier of ['basico', 'intermediario', 'avancado'] as const) {
             'Mude a condição e confira se a conclusão continua válida.',
             'Teste as duas opções de cada ficha. Registre a evidência que sustenta sua decisão.',
             'Confira a decisão, a evidência e o que faria você mudar de ideia.',
-            'O que Bia aceita',
+            'O que Debinha aceita',
             'Só dinheiro',
             'O jogo',
             'Como obter o livro',

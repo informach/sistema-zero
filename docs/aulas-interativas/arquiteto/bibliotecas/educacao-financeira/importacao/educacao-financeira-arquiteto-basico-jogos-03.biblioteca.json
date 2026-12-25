@@ -577,7 +577,7 @@
                       "accepted": [[1, 0]],
                       "reason": 1,
                       "explanation": "Você diferenciou os dois casos.",
-                      "lesson": "A prioridade depende do objetivo e do que já existe."
+                      "lesson": "R$ 60 cabem em R$ 65 e sobram R$ 5. Como a turma já tem o cabo, a capa virou a prioridade."
                     }
                   }
                 },
@@ -794,7 +794,7 @@
                       "accepted": [[2, 2]],
                       "reason": 0,
                       "explanation": "Montagem conferida.",
-                      "lesson": "Uma entrada aumenta o saldo. O gasto que já foi pago continua registrado."
+                      "lesson": "R$ 30 mais R$ 25 dão R$ 55. O reembolso é uma entrada. O gasto que já foi pago continua registrado."
                     }
                   }
                 },
@@ -978,7 +978,7 @@
                       "accepted": [[1, 1]],
                       "reason": -1,
                       "explanation": "Montagem conferida.",
-                      "lesson": "A tem preço maior por caneta, mas uma caixa custa só R$ 18 e atende a seis pessoas."
+                      "lesson": "Uma caixa A custa só R$ 18 e já traz as 6 canetas. Na caixa B cada caneta sai mais barata, mas a compra custa R$ 25."
                     }
                   }
                 },
@@ -1013,7 +1013,7 @@
                       "accepted": [[2, 2]],
                       "reason": 2,
                       "explanation": "Montagem conferida.",
-                      "lesson": "Com 13 canetas, duas caixas A já não bastam. Compare três A com duas B."
+                      "lesson": "Três caixas A trazem 18 canetas e custam R$ 54. Duas caixas B trazem 20 canetas e custam R$ 50. B custa menos."
                     }
                   }
                 },
@@ -1873,7 +1873,7 @@
                       "accepted": [[2, 4]],
                       "reason": 1,
                       "explanation": "Montagem conferida.",
-                      "lesson": "A taxa de 3% rende R$ 9 por mês sobre R$ 300."
+                      "lesson": "3% de R$ 300 são R$ 9 por mês. Em três meses, o juro simples soma R$ 27."
                     }
                   }
                 },
@@ -2309,7 +2309,7 @@
                       "accepted": [[6]],
                       "reason": 2,
                       "explanation": "Montagem conferida.",
-                      "lesson": "Amortização é o que reduz o principal depois dos juros."
+                      "lesson": "R$ 70 menos R$ 16 de juros dão R$ 54. A parte que diminui a dívida se chama amortização."
                     }
                   }
                 },
@@ -2484,7 +2484,7 @@
                     "version": 1,
                     "prompt": "A renda inicial e o custo da cesta eram R$ 100. A cesta subiu 5%.",
                     "hints": [
-                      "Para manter o poder de compra, o líquido precisa acompanhar o preço da cesta."
+                      "Para comprar a mesma cesta, a renda precisa acompanhar o preço dela."
                     ],
                     "kind": "faisca_game",
                     "config": { "mechanic": "fin_arquiteto", "game": 12, "round": 1 },
@@ -2517,7 +2517,7 @@
                     "version": 1,
                     "prompt": "A renda inicial e o custo da cesta eram R$ 100. A cesta subiu 10%.",
                     "hints": [
-                      "Para manter o poder de compra, o líquido precisa acompanhar o preço da cesta."
+                      "Para comprar a mesma cesta, a renda precisa acompanhar o preço dela."
                     ],
                     "kind": "faisca_game",
                     "config": { "mechanic": "fin_arquiteto", "game": 12, "round": 2 },
@@ -2528,7 +2528,7 @@
                       "accepted": [[11]],
                       "reason": 1,
                       "explanation": "Montagem conferida.",
-                      "lesson": "A diferença em reais é R$ 1. Dividir esse real pelo novo preço dá cerca de 0,91%."
+                      "lesson": "R$ 111 divididos por R$ 110 dão cerca de 1,009. São cerca de 0,9% a mais, porque o R$ 1 que sobra se compara com a cesta de R$ 110."
                     }
                   }
                 },
@@ -2927,7 +2927,7 @@
                       "accepted": [[10]],
                       "reason": -1,
                       "explanation": "Montagem conferida.",
-                      "lesson": "Preço vezes quantidade dá o valor desta produção final no exemplo."
+                      "lesson": "10 peças a R$ 12 dão R$ 120."
                     }
                   }
                 },
@@ -3168,18 +3168,18 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Há R$ 400 guardados. O equipamento custa R$ 420 e será pago em 15 dias.",
+                    "prompt": "Há R$ 1.000 guardados. O aluguel da câmera custa R$ 1.003 e será pago em 15 dias.",
                     "hints": ["Leia a pergunta de cada linha e confira qual ficha responde a ela."],
                     "kind": "faisca_game",
                     "config": { "mechanic": "fin_arquiteto", "game": 15, "round": 2 },
                     "solution": {
                       "mechanic": "fin_arquiteto",
                       "detail": "A segunda quantia só chega quinze dias depois do pagamento.",
-                      "prediction": "R$ 422",
+                      "prediction": "R$ 1.004",
                       "accepted": [[1, 0]],
                       "reason": 1,
                       "explanation": "Você diferenciou os dois casos.",
-                      "lesson": "Compare os valores na nova data. Suponha que ficaram parados após a liberação."
+                      "lesson": "Os dois planos chegam antes do dia 35. R$ 1.010 menos R$ 1.004 dão R$ 6 a mais no plano B."
                     }
                   }
                 },
@@ -3201,7 +3201,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Caio vai pagar o ingresso da festa de formatura na semana que vem. Nina junta dinheiro para um intercâmbio daqui a dois anos.",
+                    "prompt": "Dedé vai pagar o ingresso da festa de formatura na semana que vem. Debinha junta dinheiro para um intercâmbio daqui a dois anos.",
                     "hints": ["A meta orienta quais prazos e riscos são aceitáveis."],
                     "kind": "faisca_game",
                     "config": { "mechanic": "fin_arquiteto", "game": 15, "round": 3 },
@@ -3383,7 +3383,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O título de Lia tem cobertura de crédito nas condições do contrato. Ela protege das duas perdas?",
+                    "prompt": "O título de Debinha tem cobertura do Fundo Garantidor de Créditos, dentro do limite. Que risco apareceu em cada caso?",
                     "hints": ["Leia a pergunta de cada linha e confira qual ficha responde a ela."],
                     "kind": "faisca_game",
                     "config": { "mechanic": "fin_arquiteto", "game": 16, "round": 2 },
@@ -3416,7 +3416,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O título de Rui tem cobertura de crédito nas regras do exemplo. Se vender hoje, ele recebe menos do que pagou.",
+                    "prompt": "O título de Dedé tem cobertura de crédito nas regras do exemplo. Se vender hoje, ele recebe menos do que pagou.",
                     "hints": ["Perder na venda e sofrer falta de pagamento são riscos diferentes."],
                     "kind": "faisca_game",
                     "config": { "mechanic": "fin_arquiteto", "game": 16, "round": 3 },
@@ -4251,7 +4251,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A família de Davi pensa em dois títulos. Compare a finalidade e o período de pagamentos.",
+                    "prompt": "A família de Dedé pensa em dois títulos. Compare a finalidade e o período de pagamentos.",
                     "hints": ["Leia a pergunta de cada linha e confira qual ficha responde a ela."],
                     "kind": "faisca_game",
                     "config": { "mechanic": "fin_arquiteto", "game": 20, "round": 2 },
@@ -4284,7 +4284,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um vídeo diz que todos os títulos do Tesouro liberam o dinheiro na hora, como o Tesouro Reserva.",
+                    "prompt": "Um vídeo diz que todo título do Tesouro deixa resgatar todos os dias, como o Tesouro Reserva. Regra de dezembro de 2026.",
                     "hints": ["Confira se o fluxo de recebimentos atende ao objetivo."],
                     "kind": "faisca_game",
                     "config": { "mechanic": "fin_arquiteto", "game": 20, "round": 3 },
@@ -5685,7 +5685,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Uma mensagem no celular de Gabi pede um código e promete um prêmio. Identifique o papel de cada trecho.",
+        "startingInstructions": "Uma mensagem no celular de Debinha pede um código e promete um prêmio. Identifique o papel de cada trecho.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -5729,7 +5729,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma mensagem no celular de Gabi pede um código e promete um prêmio. Identifique o papel de cada trecho.",
+                    "prompt": "Uma mensagem no celular de Debinha pede um código e promete um prêmio. Identifique o papel de cada trecho.",
                     "hints": [
                       "Leia um bilhete de cada vez e pergunte do que ele fala. Depois procure a ficha com essa descrição."
                     ],
@@ -5762,7 +5762,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um perfil com a foto do primo de Gabi manda um link e pede ajuda urgente. Monte uma sequência segura.",
+                    "prompt": "Um perfil com a foto do primo de Debinha manda um link e pede ajuda urgente. Monte uma sequência segura.",
                     "hints": ["Leia a pergunta de cada linha e confira qual ficha responde a ela."],
                     "kind": "faisca_game",
                     "config": { "mechanic": "fin_arquiteto", "game": 27, "round": 2 },
@@ -5770,7 +5770,7 @@
                       "mechanic": "fin_arquiteto",
                       "detail": "A foto pode ter sido copiada. Abra um contato verificado por conta própria.",
                       "prediction": "Usar outro canal conhecido",
-                      "accepted": [[1, 0]],
+                      "accepted": [[0, 1]],
                       "reason": 1,
                       "explanation": "Você diferenciou os dois casos.",
                       "lesson": "Proteja também os dados de outras pessoas."
@@ -5987,10 +5987,10 @@
                       "mechanic": "fin_arquiteto",
                       "detail": "A base menor reduz o desconto de R$ 20 para R$ 15.",
                       "prediction": "Diminui",
-                      "accepted": [[1, 0]],
+                      "accepted": [[0, 1]],
                       "reason": 0,
                       "explanation": "Você diferenciou os dois casos.",
-                      "lesson": "Compare 10% de cada preço."
+                      "lesson": "10% de R$ 200 são R$ 20 e 10% de R$ 150 são R$ 15. O desconto caiu R$ 5."
                     }
                   }
                 },
@@ -6013,9 +6013,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "A questão pede a economia em reais num pedido de R$ 120 com 25% de desconto. Um colega marcou R$ 90.",
-                    "hints": [
-                      "Sublinhe o que se pede, confira a unidade e teste a resposta de volta no enunciado."
-                    ],
+                    "hints": ["Releia a última frase: ela pede a economia ou o preço final?"],
                     "kind": "faisca_game",
                     "config": { "mechanic": "fin_arquiteto", "game": 28, "round": 3 },
                     "solution": {
@@ -6023,7 +6021,7 @@
                       "accepted": [[1, 1, 0]],
                       "reason": 1,
                       "explanation": "Você usou evidências para justificar sua decisão.",
-                      "lesson": "Um quarto. Sublinhe o que se pede, confira a unidade e teste a resposta de volta no enunciado."
+                      "lesson": "Um quarto. O pedido custava R$ 120 e a economia foi de R$ 30. R$ 30 são um quarto de R$ 120."
                     }
                   }
                 },
@@ -7065,7 +7063,7 @@
                       "accepted": [[1, 0]],
                       "reason": 1,
                       "explanation": "Você diferenciou os dois casos.",
-                      "lesson": "Subtraia as parcelas recebidas das 240 previstas."
+                      "lesson": "240 menos 60 dão 180 parcelas. São mais 15 anos de renda."
                     }
                   }
                 },
@@ -7192,7 +7190,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Um post curto fala do Tesouro Reserva. Separe o que foi dito e o que ainda falta saber.",
+        "startingInstructions": "Um post fala do Tesouro Reserva, com a regra de dezembro de 2026. Separe o que cada frase conta.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -7236,7 +7234,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um post curto fala do Tesouro Reserva. Separe o que foi dito e o que ainda falta saber.",
+                    "prompt": "Um post fala do Tesouro Reserva, com a regra de dezembro de 2026. Separe o que cada frase conta.",
                     "hints": [
                       "Leia um bilhete de cada vez e pergunte do que ele fala. Depois procure a ficha com essa descrição."
                     ],
@@ -7269,18 +7267,18 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Theo quer usar o dinheiro na sexta à noite, para a festa. Compare o post e o regulamento.",
+                    "prompt": "Dedé quer usar o dinheiro na sexta à noite, para a festa. Compare o Tesouro Reserva e um fundo. Regra de dezembro de 2026.",
                     "hints": ["Leia a pergunta de cada linha e confira qual ficha responde a ela."],
                     "kind": "faisca_game",
                     "config": { "mechanic": "fin_arquiteto", "game": 34, "round": 2 },
                     "solution": {
                       "mechanic": "fin_arquiteto",
-                      "detail": "O horário do pedido e o crédito do dinheiro podem ser diferentes.",
-                      "prediction": "Prazo de crédito",
-                      "accepted": [[1, 0]],
+                      "detail": "Sábado e domingo não são dias úteis.",
+                      "prediction": "Na segunda",
+                      "accepted": [[0, 1]],
                       "reason": 0,
                       "explanation": "Você diferenciou os dois casos.",
-                      "lesson": "Diferencie pedir o resgate e receber o dinheiro."
+                      "lesson": "0h30 fica dentro da pausa, que vai de 0h a 1h. A partir de 1h o resgate volta, também no sábado."
                     }
                   }
                 },
@@ -7302,10 +7300,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um banner do Tesouro Reserva diz “100% da Selic” e “acesso amplo”.",
-                    "hints": [
-                      "Confirme as condições atuais na fonte oficial antes de contar com o recurso."
-                    ],
+                    "prompt": "Um banner diz: “Tesouro Reserva: 100% da Selic e dinheiro a qualquer hora”. Pela regra de dezembro de 2026, o resgate para entre 0h e 1h.",
+                    "hints": ["Compare o horário do pedido com a pausa, que vai de 0h a 1h."],
                     "kind": "faisca_game",
                     "config": { "mechanic": "fin_arquiteto", "game": 34, "round": 3 },
                     "solution": {
@@ -7313,7 +7309,7 @@
                       "accepted": [[1, 0, 1]],
                       "reason": 1,
                       "explanation": "Você usou evidências para justificar sua decisão.",
-                      "lesson": "Condições de resgate e crédito nessa data. Confirme as condições atuais na fonte oficial antes de contar com o recurso."
+                      "lesson": "Sim. O resgate também funciona no domingo. Às 9h já passou a pausa, que vai de 0h a 1h."
                     }
                   }
                 },
@@ -7484,18 +7480,18 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A formatura usa o dinheiro no dia 50. Considere somente as datas indicadas.",
+                    "prompt": "A formatura usa o dinheiro no dia 200. Considere somente as datas indicadas.",
                     "hints": ["Leia a pergunta de cada linha e confira qual ficha responde a ela."],
                     "kind": "faisca_game",
                     "config": { "mechanic": "fin_arquiteto", "game": 35, "round": 2 },
                     "solution": {
                       "mechanic": "fin_arquiteto",
-                      "detail": "Só a LCA libera antes do dia 50. A LCI chega depois.",
+                      "detail": "Só a LCA libera antes do dia 200. A LCI chega depois.",
                       "prediction": "Só uma",
                       "accepted": [[0, 1]],
                       "reason": 2,
                       "explanation": "Você diferenciou os dois casos.",
-                      "lesson": "Compare cada data de liberação com o dia do uso."
+                      "lesson": "Os dias 190 e 270 chegam antes do dia 300. As duas servem para a nova data."
                     }
                   }
                 },
@@ -7920,10 +7916,10 @@
                       "mechanic": "fin_arquiteto",
                       "detail": "A regra considera o conglomerado e o titular.",
                       "prediction": "Somar os créditos",
-                      "accepted": [[1, 0]],
+                      "accepted": [[0, 1]],
                       "reason": 0,
                       "explanation": "Você diferenciou os dois casos.",
-                      "lesson": "Some os créditos elegíveis do titular antes de aplicar o teto."
+                      "lesson": "R$ 140 mil mais R$ 140 mil dão R$ 280 mil. Passam R$ 30 mil do teto de R$ 250 mil."
                     }
                   }
                 },
@@ -7945,7 +7941,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Dois bancos com nomes diferentes, mas do mesmo grupo, têm CDBs elegíveis de Rita.",
+                    "prompt": "Dois bancos com nomes diferentes, mas do mesmo grupo, têm CDBs elegíveis de Debinha.",
                     "hints": ["Marcas comerciais diferentes podem compartilhar um mesmo limite."],
                     "kind": "faisca_game",
                     "config": { "mechanic": "fin_arquiteto", "game": 37, "round": 3 },
@@ -9647,7 +9643,7 @@
                       "accepted": [[6]],
                       "reason": 1,
                       "explanation": "Montagem conferida.",
-                      "lesson": "O custo sobe de R$ 100 para R$ 108. A renda precisa acompanhar essa variação."
+                      "lesson": "A cesta subiu R$ 8 sobre R$ 100, ou 8%. A renda precisa subir os mesmos 8%."
                     }
                   }
                 },

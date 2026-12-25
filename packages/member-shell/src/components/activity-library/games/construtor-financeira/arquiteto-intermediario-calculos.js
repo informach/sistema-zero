@@ -11,7 +11,7 @@ export const M = (x) =>
     .replace(/\u00a0/g, ' ')
 export const num = (x) => roundedVI(x).toLocaleString('pt-BR', { maximumFractionDigits: 2 })
 export const pct = (x) => num(x) + '%'
-export const mil = (x) => (x ? M(x) + ' mil' : M(0))
+export const mil = (x) => (x ? (M(x) + ' mil').replace(/^R\$ 1\.000 mil$/, 'R$ 1 milhão') : M(0))
 const diff = (x) =>
   Math.abs(x) < 0.001 ? 'Valor exato' : (x < 0 ? 'Faltam ' : 'Sobram ') + M(Math.abs(x))
 const interest = (p, i, x) => [p * (1 + i * x), p * (1 + i) ** x]

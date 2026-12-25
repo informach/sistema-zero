@@ -54,7 +54,7 @@
       },
       {
         "kind": "lab",
-        "q": "Sua carteira tinha seis notas de R$ 100 do estágio. Reduza o volume sem perder dinheiro.",
+        "q": "Sua carteira tinha seis notas de R$ 100 da bolsa de estágio. Reduza o volume sem perder dinheiro.",
         "goal": "Monte R$ 600 com até quatro notas.",
         "h": "Compare uma nota de R$ 200 com duas de R$ 100. O que muda na quantidade e o que fica igual no valor?",
         "init": [0, 0],
@@ -89,7 +89,7 @@
           "Sim. A maior quantidade de notas sempre vale mais."
         ],
         "evidence": "A quantidade de notas mudou. O valor total ficou igual.",
-        "cue": "Quantidade de cédulas e valor monetário são grandezas distintas.",
+        "cue": "Uma nota de R$ 200 vale quantas de R$ 100? Contar notas responde à pergunta?",
         "forecast": ["Três notas podem valer tanto quanto seis?", "Não", "Sim"],
         "training": {
           "q": "Observe como cada nota altera a soma.",
@@ -104,7 +104,7 @@
       },
       {
         "kind": "review",
-        "q": "O primeiro salário de Rafa veio em oito notas de R$ 50. No banco, ele trocou todas por quatro notas de R$ 100.",
+        "q": "O primeiro salário de Dedé veio em oito notas de R$ 50. No banco, ele trocou todas por quatro notas de R$ 100.",
         "goal": "Marque as duas conclusões que os dados sustentam.",
         "h": "Separe quantas notas há de quanto dinheiro há.",
         "init": [0, 0, 0],
@@ -114,12 +114,12 @@
           "items": [
             "O valor se manteve.",
             "A quantidade de notas caiu de oito para quatro.",
-            "Rafa perdeu R$ 200 na troca."
+            "Dedé perdeu R$ 200 na troca."
           ]
         },
         "example": [["flip", 0], ["flip", 1], ["flip", 1]],
         "lines": [
-          "Um exemplo separado, que não é o seu caso. O primeiro salário de estágio de Rafa é R$ 900. Ele separa R$ 180 para a faculdade.",
+          "Um exemplo separado, que não é o seu caso. A primeira bolsa de estágio de Dedé é R$ 900. Ele separa R$ 180 para a faculdade.",
           "A frase A tem apoio nos dados do exemplo. Marquei a A.",
           "Marquei a B para conferir. Ela não tem apoio nos dados do exemplo.",
           "Tirei a B e marquei a C, que tem apoio nos dados. Agora é a sua vez, com o seu caso."
@@ -127,9 +127,9 @@
         "ask": "E se fossem nove notas de R$ 50 pelas mesmas quatro notas de R$ 100?",
         "proof": ["O valor aumentaria R$ 50.", "O valor cairia R$ 50.", "O valor não mudaria."],
         "training": {
-          "q": "Exemplo de treino · O primeiro salário de estágio de Rafa é R$ 900. Ele separa R$ 180 para a faculdade.",
+          "q": "Exemplo de treino · A primeira bolsa de estágio de Dedé é R$ 900. Ele separa R$ 180 para a faculdade.",
           "items": [
-            "Ele separa 20% do salário.",
+            "Ele separa 20% da bolsa.",
             "Sobram R$ 820 para o mês.",
             "Ficam R$ 720 para os outros gastos."
           ],
@@ -138,7 +138,7 @@
         "speech": [
           "O valor se manteve.",
           "A quantidade de notas caiu de oito para quatro.",
-          "Rafa perdeu R$ 200 na troca."
+          "Dedé perdeu R$ 200 na troca."
         ]
       }
     ]
@@ -326,8 +326,8 @@
         "lines": [
           "Veja a montagem inicial. Diferença · R$ 25.",
           "Adicional · R$ 50. Diferença · R$ 50.",
-          "Estojo avulso · R$ 60. O estojo avulso não entra no gasto quando só a mochila é necessária..",
-          "Voltei um passo. Estojo avulso · R$ 40. O estojo avulso não entra no gasto quando só a mochila é necessária.. Agora é a sua vez."
+          "Estojo avulso · R$ 60. O estojo avulso não entra no gasto quando só a mochila é necessária.",
+          "Voltei um passo. Estojo avulso · R$ 40. O estojo avulso não entra no gasto quando só a mochila é necessária. Agora é a sua vez."
         ],
         "training": {
           "q": "Exemplo de treino. Subtraia o preço da mochila do preço do conjunto. O estojo só entra na compra avulsa se tiver uso.",
@@ -367,8 +367,8 @@
         "lines": [
           "Veja a montagem inicial. Diferença · R$ 15.",
           "Adicional · R$ 50. Diferença · R$ 10.",
-          "Estojo avulso · R$ 60. O estojo avulso não entra no gasto quando só a mochila é necessária..",
-          "Voltei um passo. Estojo avulso · R$ 40. O estojo avulso não entra no gasto quando só a mochila é necessária.. Agora é a sua vez."
+          "Estojo avulso · R$ 60. Separados, os dois custam R$ 510. O conjunto custa R$ 500.",
+          "Voltei um passo. Agora é a sua vez."
         ],
         "ask": "Por que o conjunto compensa agora?",
         "proof": [
@@ -445,7 +445,7 @@
     "rounds": [
       {
         "kind": "lab",
-        "q": "Na conta do estágio há R$ 2.040, com R$ 1.020 já comprometidos. A nova compra custa R$ 1.030.",
+        "q": "Na conta em que cai a bolsa de estágio há R$ 2.040, com R$ 1.020 já comprometidos. A nova compra custa R$ 1.030.",
         "goal": "Registre o compromisso e a compra. Veja se o dinheiro basta.",
         "h": "Desconte os compromissos antes da compra.",
         "init": [0, 0],
@@ -502,7 +502,7 @@
       },
       {
         "kind": "lab",
-        "q": "Na conta do estágio há R$ 2.080, com R$ 1.040 já comprometidos. A nova compra custa R$ 1.060.",
+        "q": "Na conta em que cai a bolsa de estágio há R$ 2.080, com R$ 1.040 já comprometidos. A nova compra custa R$ 1.060.",
         "goal": "Registre o compromisso e a compra. Veja se o dinheiro basta.",
         "h": "Desconte os compromissos antes da compra.",
         "init": [0, 0],
@@ -718,7 +718,7 @@
         "init": [0, 0, 0],
         "bounds": [[0, 1], [0, 1], [0, 1]],
         "visual": {
-          "img": "pencil",
+          "img": "coat",
           "items": [
             "O pacote sai a R$ 52 por camiseta.",
             "Comprar só uma gasta R$ 49 a menos hoje.",
@@ -727,7 +727,7 @@
         },
         "example": [["flip", 0], ["flip", 1], ["flip", 1]],
         "lines": [
-          "Um exemplo separado, que não é o seu caso. Nina recebe R$ 1.500 de salário na carteira assinada e paga R$ 120 de contribuição ao INSS.",
+          "Um exemplo separado, que não é o seu caso. Debinha recebe R$ 1.700 líquidos no fim do mês e guarda R$ 170.",
           "A frase A tem apoio nos dados do exemplo. Marquei a A.",
           "Marquei a B para conferir. Ela não tem apoio nos dados do exemplo.",
           "Tirei a B e marquei a C, que tem apoio nos dados. Agora é a sua vez, com o seu caso."
@@ -735,11 +735,11 @@
         "ask": "Se as duas forem necessárias, quanto o pacote economiza?",
         "proof": ["R$ 6.", "R$ 49.", "R$ 55."],
         "training": {
-          "q": "Exemplo de treino · Nina recebe R$ 1.500 de salário na carteira assinada e paga R$ 120 de contribuição ao INSS.",
+          "q": "Exemplo de treino · Debinha recebe R$ 1.700 líquidos no fim do mês e guarda R$ 170.",
           "items": [
-            "A contribuição é 8% do salário.",
-            "O salário líquido é R$ 1.500.",
-            "Antes de outros descontos, sobram R$ 1.380."
+            "Ela guarda 10% do que recebe.",
+            "Sobram R$ 1.700 para gastar.",
+            "Sobram R$ 1.530 para gastar."
           ],
           "img": "pencil"
         },
@@ -852,7 +852,7 @@
           "Rodadas · 3. Acumulado · R$ 650.",
           "Voltei um passo. Rodadas · 2. Acumulado · R$ 500. Agora é a sua vez."
         ],
-        "ask": "Qual ajuste mantém os aportes de R$ 250 e alcança R$ 1.350?",
+        "ask": "Já há R$ 200 e cada aporte é de R$ 250. Qual ajuste alcança R$ 1.350?",
         "proof": [
           "Usar apenas os R$ 200 iniciais.",
           "Guardar por cinco rodadas.",
@@ -874,7 +874,7 @@
       },
       {
         "kind": "review",
-        "q": "Lara já tem R$ 60. Quatro aportes de R$ 85 completariam os R$ 400 da carteira de motorista. O preço subiu para R$ 450.",
+        "q": "Debinha já tem R$ 60. Quatro aportes de R$ 85 completariam os R$ 400 da carteira de motorista. O preço subiu para R$ 450.",
         "goal": "Marque as duas conclusões que os dados sustentam.",
         "h": "Desconte o valor que já está guardado.",
         "init": [0, 0, 0],
@@ -1029,7 +1029,7 @@
         },
         "example": [["flip", 0], ["flip", 1], ["flip", 1]],
         "lines": [
-          "Um exemplo separado, que não é o seu caso. O primeiro salário de estágio de Rafa é R$ 900. Ele separa R$ 180 para a faculdade.",
+          "Um exemplo separado, que não é o seu caso. A primeira bolsa de estágio de Dedé é R$ 900. Ele separa R$ 180 para a faculdade.",
           "A frase A tem apoio nos dados do exemplo. Marquei a A.",
           "Marquei a B para conferir. Ela não tem apoio nos dados do exemplo.",
           "Tirei a B e marquei a C, que tem apoio nos dados. Agora é a sua vez, com o seu caso."
@@ -1037,9 +1037,9 @@
         "ask": "Que porcentagem dos 300 de B daria a mesma quantidade de A?",
         "proof": ["60%.", "15%.", "30%."],
         "training": {
-          "q": "Exemplo de treino · O primeiro salário de estágio de Rafa é R$ 900. Ele separa R$ 180 para a faculdade.",
+          "q": "Exemplo de treino · A primeira bolsa de estágio de Dedé é R$ 900. Ele separa R$ 180 para a faculdade.",
           "items": [
-            "Ele separa 20% do salário.",
+            "Ele separa 20% da bolsa.",
             "Sobram R$ 820 para o mês.",
             "Ficam R$ 720 para os outros gastos."
           ],
@@ -1143,7 +1143,7 @@
           "O desconto de R$ 480 supera a alta de R$ 400."
         ],
         "evidence": "Preço final · R$ 1.920. Alta de R$ 400 · Queda de R$ 480.",
-        "cue": "Os R$ 80 vêm da troca de base.",
+        "cue": "Os 20% da queda foram calculados sobre qual preço?",
         "forecast": ["O preço volta a R$ 2.000?", "Não", "Sim"],
         "training": {
           "q": "Exemplo de treino. A queda atua sobre o valor depois da alta.",
@@ -1211,7 +1211,7 @@
     "rounds": [
       {
         "kind": "lab",
-        "q": "Após 3 meses a 10% ao mês, com juros simples, a aplicação do estágio chegou a R$ 1.300. Sem aportes.",
+        "q": "Após 3 meses a 10% ao mês, com juros simples, a aplicação de Debinha chegou a R$ 1.300. Sem aportes. Taxa inventada para facilitar a conta.",
         "goal": "Fixe o prazo em três meses e descubra o capital inicial.",
         "h": "Nos juros simples, cada mês soma 10% da mesma base. Teste capitais e compare com o saldo.",
         "init": [0, 0],
@@ -1264,7 +1264,7 @@
       },
       {
         "kind": "lab",
-        "q": "Após 3 meses a 10% ao mês, com juros simples, a aplicação do estágio chegou a R$ 2.600. Sem aportes.",
+        "q": "Após 3 meses a 10% ao mês, com juros simples, a aplicação de Debinha chegou a R$ 2.600. Sem aportes. Taxa inventada para facilitar a conta.",
         "goal": "Fixe o prazo em três meses e descubra o capital inicial.",
         "h": "Nos juros simples, cada mês soma 10% da mesma base. Teste capitais e compare com o saldo.",
         "init": [0, 0],
@@ -1304,7 +1304,7 @@
           "Meses · 2. Montante · R$ 1.200.",
           "Voltei um passo. Meses · 1. Montante · R$ 1.100. Agora é a sua vez."
         ],
-        "ask": "Como voltar dos R$ 2.600 ao capital?",
+        "ask": "Em juros simples de 10% ao mês, R$ 2.600 é o saldo depois de 3 meses. Que conta volta ao capital?",
         "proof": ["Subtrair 30% de R$ 2.600.", "Dividir por 1,30.", "Dividir por 1,10 três vezes."],
         "evidence": "Montante · R$ 2.600. Valor exato · alvo R$ 2.600.",
         "cue": "Nos juros simples, a base não muda. Que número junta os três meses de juros numa conta só?",
@@ -1322,7 +1322,7 @@
       },
       {
         "kind": "review",
-        "q": "Em juros simples de 5% ao mês, os R$ 400 de Theo viraram R$ 480 em quatro meses.",
+        "q": "Em juros simples de 5% ao mês, os R$ 400 de Dedé viraram R$ 480 em quatro meses.",
         "goal": "Marque as duas conclusões que os dados sustentam.",
         "h": "Nos juros simples, a base muda de um mês para o outro?",
         "init": [0, 0, 0],
@@ -1375,7 +1375,7 @@
     "rounds": [
       {
         "kind": "lab",
-        "q": "Após 3 meses a 10% ao mês, com juros compostos, a reserva da bolsa chegou a R$ 1.331. Sem aportes.",
+        "q": "Após 3 meses a 10% ao mês, com juros compostos, a aplicação de Dedé chegou a R$ 1.331. Sem aportes. Taxa inventada para facilitar a conta.",
         "goal": "Fixe o prazo em três meses e descubra o capital inicial.",
         "h": "Nos juros compostos, cada mês multiplica o saldo do mês anterior. Teste capitais e compare com o saldo.",
         "init": [0, 0],
@@ -1428,7 +1428,7 @@
       },
       {
         "kind": "lab",
-        "q": "Após 3 meses a 10% ao mês, com juros compostos, a reserva da bolsa chegou a R$ 2.662. Sem aportes.",
+        "q": "Após 3 meses a 10% ao mês, com juros compostos, a aplicação de Dedé chegou a R$ 2.662. Sem aportes. Taxa inventada para facilitar a conta.",
         "goal": "Fixe o prazo em três meses e descubra o capital inicial.",
         "h": "Nos juros compostos, cada mês multiplica o saldo do mês anterior. Teste capitais e compare com o saldo.",
         "init": [0, 0],
@@ -1468,7 +1468,7 @@
           "Meses · 2. Montante · R$ 1.210.",
           "Voltei um passo. Meses · 1. Montante · R$ 1.100. Agora é a sua vez."
         ],
-        "ask": "Como recuperar a base de R$ 2.000?",
+        "ask": "A 10% ao mês, com juros compostos, uma base virou R$ 2.662 em 3 meses. Que conta volta à base?",
         "proof": ["Dividir por 1,10 três vezes.", "Subtrair R$ 600.", "Dividir por 1,30."],
         "evidence": "Montante · R$ 2.662. Valor exato · alvo R$ 2.662.",
         "cue": "Pense em quantos meses de juros entraram no saldo e no que cada mês fez com ele.",
@@ -1608,7 +1608,7 @@
           "Opção · 2 × R$ 550. Livre hoje · R$ 600.",
           "Voltei um passo. Opção · Escolha. Livre hoje · R$ 1.150. Agora é a sua vez."
         ],
-        "ask": "O que mudou em relação ao caixa de R$ 1.500?",
+        "ask": "Na rodada anterior havia R$ 1.500. Agora há R$ 1.700. O que ficou possível?",
         "proof": [
           "Ainda faltam R$ 150 para manter a reserva.",
           "As duas parcelas agora custam R$ 1.000.",
@@ -1630,7 +1630,7 @@
       },
       {
         "kind": "review",
-        "q": "Caio tem R$ 900 e precisa de R$ 400 amanhã para a matrícula. O notebook custa R$ 600 à vista ou duas vezes de R$ 330, a primeira hoje.",
+        "q": "Dedé tem R$ 900 e precisa de R$ 400 amanhã para a matrícula. O notebook custa R$ 600 à vista ou duas vezes de R$ 330, a primeira hoje.",
         "goal": "Marque as duas conclusões que os dados sustentam.",
         "h": "Compare o caixa de amanhã com o total no fim do contrato.",
         "init": [0, 0, 0],
@@ -1645,7 +1645,7 @@
         },
         "example": [["flip", 0], ["flip", 1], ["flip", 1]],
         "lines": [
-          "Um exemplo separado, que não é o seu caso. Nina recebe R$ 1.500 de salário na carteira assinada e paga R$ 120 de contribuição ao INSS.",
+          "Um exemplo separado, que não é o seu caso. Debinha recebe R$ 1.700 líquidos no fim do mês e guarda R$ 170.",
           "A frase A tem apoio nos dados do exemplo. Marquei a A.",
           "Marquei a B para conferir. Ela não tem apoio nos dados do exemplo.",
           "Tirei a B e marquei a C, que tem apoio nos dados. Agora é a sua vez, com o seu caso."
@@ -1653,11 +1653,11 @@
         "ask": "Com mais R$ 150 hoje, quanto sobra pagando à vista e guardando a matrícula?",
         "proof": ["R$ 50.", "R$ 150.", "Faltam R$ 100."],
         "training": {
-          "q": "Exemplo de treino · Nina recebe R$ 1.500 de salário na carteira assinada e paga R$ 120 de contribuição ao INSS.",
+          "q": "Exemplo de treino · Debinha recebe R$ 1.700 líquidos no fim do mês e guarda R$ 170.",
           "items": [
-            "A contribuição é 8% do salário.",
-            "O salário líquido é R$ 1.500.",
-            "Antes de outros descontos, sobram R$ 1.380."
+            "Ela guarda 10% do que recebe.",
+            "Sobram R$ 1.700 para gastar.",
+            "Sobram R$ 1.530 para gastar."
           ],
           "img": "calendar"
         },
@@ -1752,14 +1752,14 @@
           "Inflação · 4%. Ganho real · 5,77%.",
           "Voltei um passo. Inflação · 2%. Ganho real · 7,84%. Agora é a sua vez."
         ],
-        "ask": "Por que o ganho de 5,66% é menor que 6%?",
+        "ask": "Com R$ 100 no começo, o saldo vai a R$ 112 e a cesta, a R$ 106. Por que o ganho é 5,66%, e não 6%?",
         "proof": [
           "O saldo final virou R$ 106.",
           "Os R$ 6 extras são comparados com a nova cesta de R$ 106.",
           "A inflação deve ser ignorada."
         ],
         "evidence": "Ganho real · 5,66%. Diferença · 6 pontos percentuais.",
-        "cue": "A razão entre os fatores é 1,12 dividida por 1,06.",
+        "cue": "Divida os R$ 6 que sobram pelo preço novo da cesta.",
         "forecast": ["O ganho real é exatamente 6%?", "Sim", "Não"],
         "training": {
           "q": "Exemplo de treino. Divida o saldo final pelo preço da cesta. Subtraia 1 e multiplique por 100.",
@@ -1774,7 +1774,7 @@
       },
       {
         "kind": "review",
-        "q": "O saldo líquido de Bia subiu 9% e os preços subiram 4% no mesmo período.",
+        "q": "O saldo líquido de Debinha subiu 9% e os preços subiram 4% no mesmo período.",
         "goal": "Marque as duas conclusões que os dados sustentam.",
         "h": "Compare fatores no mesmo intervalo de tempo.",
         "init": [0, 0, 0],
@@ -1826,7 +1826,7 @@
       "Caso inicial",
       "Nova condição",
       "A tarifa de abertura consta em uma ficha, sem valor divulgado.",
-      "A ficha completa informa que os juros são o único encargo deste exemplo.",
+      "A taxa caiu para 10,5%. A ficha ainda traz a tarifa de abertura, sem o valor.",
       "Critério",
       "O que verificar",
       "Taxa e custo total têm o mesmo significado?",
@@ -1842,7 +1842,7 @@
     "rounds": [
       {
         "kind": "link",
-        "q": "Caio pesquisa um empréstimo para a moto de entrega. Ligue cada bilhete à ficha.",
+        "q": "Dedé pesquisa um empréstimo para a moto de entrega. Ligue cada bilhete à ficha.",
         "goal": "Arraste ou toque na ficha e depois no bilhete.",
         "h": "Leia um bilhete de cada vez e pergunte do que ele fala. Depois procure a ficha com essa descrição.",
         "init": [-1, -1, -1],
@@ -1877,7 +1877,7 @@
       },
       {
         "kind": "pair",
-        "q": "A taxa de referência e o custo do empréstimo de Caio precisam andar juntos?",
+        "q": "A taxa de referência e o custo do empréstimo de Dedé precisam andar juntos?",
         "goal": "Compare as fichas e decida em cada linha.",
         "h": "Leia a pergunta de cada linha e confira qual ficha responde a ela.",
         "init": [-1, -1],
@@ -1889,7 +1889,7 @@
           ],
           "rows": [
             "Ficou em 10,5% na reunião do Copom.",
-            "Subiu para 26% depois que o banco revisou o risco de Caio."
+            "Subiu para 26% depois que o banco revisou o risco de Dedé."
           ]
         },
         "example": [["set", 0, 0], ["set", 0, 1], ["set", 0, 0]],
@@ -1905,8 +1905,8 @@
           "Não. A Selic fixa o preço de cada contrato.",
           "Não. A taxa só muda quando o Copom autoriza."
         ],
-        "evidence": "Ficou em 10,5% na reunião do Copom. → Meta Selic. Subiu para 26% depois que o banco revisou o risco de Caio. → Taxa do empréstimo.",
-        "cue": "A meta é uma referência. O que mais entra no preço que um banco cobra de Caio?",
+        "evidence": "Ficou em 10,5% na reunião do Copom. → Meta Selic. Subiu para 26% depois que o banco revisou o risco de Dedé. → Taxa do empréstimo.",
+        "cue": "A meta é uma referência. O que mais entra no preço que um banco cobra de Dedé?",
         "forecast": ["Qual ficha corresponde à situação A?", "Meta Selic", "Taxa do empréstimo"],
         "training": {
           "q": "Exemplo · o gesto de colocar e trocar uma ficha na primeira linha.",
@@ -1916,12 +1916,12 @@
           "Taxa do empréstimo. Preço do crédito",
           "Meta Selic. Referência nacional",
           "Ficou em 10,5% na reunião do Copom.",
-          "Subiu para 26% depois que o banco revisou o risco de Caio."
+          "Subiu para 26% depois que o banco revisou o risco de Dedé."
         ]
       },
       {
         "kind": "review",
-        "q": "Meta Selic de 10,5% ao ano. O empréstimo de Caio cobra 24% ao ano, antes das tarifas.",
+        "q": "Meta Selic de 10,5% ao ano. O empréstimo de Dedé cobra 24% ao ano, antes das tarifas.",
         "goal": "Marque as duas conclusões que os dados sustentam.",
         "h": "Taxa de juros e custo total querem dizer a mesma coisa?",
         "init": [0, 0, 0],
@@ -1936,7 +1936,7 @@
         },
         "example": [["flip", 0], ["flip", 1], ["flip", 1]],
         "lines": [
-          "Um exemplo separado, que não é o seu caso. O primeiro salário de estágio de Rafa é R$ 900. Ele separa R$ 180 para a faculdade.",
+          "Um exemplo separado, que não é o seu caso. A primeira bolsa de estágio de Dedé é R$ 900. Ele separa R$ 180 para a faculdade.",
           "A frase A tem apoio nos dados do exemplo. Marquei a A.",
           "Marquei a B para conferir. Ela não tem apoio nos dados do exemplo.",
           "Tirei a B e marquei a C, que tem apoio nos dados. Agora é a sua vez, com o seu caso."
@@ -1948,9 +1948,9 @@
           "Sim, basta a taxa coincidir com a Selic."
         ],
         "training": {
-          "q": "Exemplo de treino · O primeiro salário de estágio de Rafa é R$ 900. Ele separa R$ 180 para a faculdade.",
+          "q": "Exemplo de treino · A primeira bolsa de estágio de Dedé é R$ 900. Ele separa R$ 180 para a faculdade.",
           "items": [
-            "Ele separa 20% do salário.",
+            "Ele separa 20% da bolsa.",
             "Sobram R$ 820 para o mês.",
             "Ficam R$ 720 para os outros gastos."
           ],
@@ -1978,7 +1978,7 @@
     "rounds": [
       {
         "kind": "lab",
-        "q": "Seu brechó vendia 100 peças a R$ 50. Agora vende 100 peças a R$ 60.",
+        "q": "Seu ateliê de estamparia vendia 100 camisetas novas a R$ 50. Agora vende 100 a R$ 60.",
         "goal": "Ajuste preço e quantidade atuais. Compare faturamento e volume.",
         "h": "Receita é preço vezes quantidade. Observe qual fator mudou.",
         "init": [0, 0],
@@ -2019,7 +2019,7 @@
       },
       {
         "kind": "lab",
-        "q": "Seu brechó vendia 100 peças a R$ 50. Agora vende 90 peças a R$ 60.",
+        "q": "Seu ateliê de estamparia vendia 100 camisetas novas a R$ 50. Agora vende 90 a R$ 60.",
         "goal": "Ajuste preço e quantidade atuais. Compare faturamento e volume.",
         "h": "Receita é preço vezes quantidade. Observe qual fator mudou.",
         "init": [0, 0],
@@ -2069,7 +2069,7 @@
       },
       {
         "kind": "review",
-        "q": "O preço do brigadeiro que Lara vende subiu 25%. A quantidade vendida não mudou. A receita era R$ 800 por mês.",
+        "q": "O preço do brigadeiro que Debinha vende subiu 25%. A quantidade vendida não mudou. A receita era R$ 800 por mês.",
         "goal": "Marque as duas conclusões que os dados sustentam.",
         "h": "Aplique as mudanças de preço e de quantidade à receita do começo.",
         "init": [0, 0, 0],
@@ -2120,8 +2120,8 @@
       "Prazo para quê?",
       "Caso inicial",
       "Nova condição",
-      "O recurso será usado amanhã.",
-      "O recurso só será usado depois de três anos.",
+      "O dinheiro será usado amanhã, na inscrição.",
+      "O dinheiro só será usado daqui a dois anos.",
       "Critério",
       "O que verificar",
       "Veja a data de uso antes de olhar a taxa.",
@@ -2137,7 +2137,7 @@
     "rounds": [
       {
         "kind": "link",
-        "q": "Bia separa o dinheiro do estágio por objetivo. Que critério combina com cada bilhete?",
+        "q": "Debinha separa o dinheiro do estágio por objetivo. Que critério combina com cada bilhete?",
         "goal": "Arraste ou toque na ficha e depois no bilhete.",
         "h": "Leia um bilhete de cada vez e pergunte do que ele fala. Depois procure a ficha com essa descrição.",
         "init": [-1, -1, -1],
@@ -2172,7 +2172,7 @@
       },
       {
         "kind": "pair",
-        "q": "Em qual dos dois planos de Bia o acesso rápido ao dinheiro pesa mais?",
+        "q": "Em qual dos dois planos de Debinha o acesso rápido ao dinheiro pesa mais?",
         "goal": "Compare as fichas e decida em cada linha.",
         "h": "Leia a pergunta de cada linha e confira qual ficha responde a ela.",
         "init": [-1, -1],
@@ -2194,9 +2194,9 @@
           "Agora está a ficha Longo prazo. Para trocar, toque na outra ficha.",
           "Voltei à ficha Curto prazo só para mostrar o gesto. Agora decida você as duas linhas."
         ],
-        "ask": "Bia e o irmão têm objetivos com prazos diferentes. Devem escolher sempre a mesma aplicação?",
+        "ask": "Debinha tem dois planos com prazos diferentes. Dá para usar a mesma aplicação nos dois sem comparar nada?",
         "proof": [
-          "Sim. Há um produto melhor para todo mundo.",
+          "Sim. Há um produto melhor para qualquer plano.",
           "Não. Finalidade, prazo, acesso e riscos precisam ser comparados.",
           "Sim. Só a taxa anunciada decide."
         ],
@@ -2216,7 +2216,7 @@
       },
       {
         "kind": "review",
-        "q": "O CDB B paga mais. O A permite sacar hoje. O B prende o dinheiro por um ano. A inscrição de Bia vence amanhã.",
+        "q": "O CDB B paga mais. O A permite sacar hoje. O B prende o dinheiro por um ano. A inscrição de Debinha vence amanhã.",
         "goal": "Marque as duas conclusões que os dados sustentam.",
         "h": "Veja a data do uso antes de olhar a taxa.",
         "init": [0, 0, 0],
@@ -2410,8 +2410,8 @@
       "Vender ou esperar?",
       "Caso inicial",
       "Nova condição",
-      "Há proposta de recompra por R$ 880.",
-      "A nova proposta de recompra é de R$ 950.",
+      "Há proposta de recompra por R$ 1.950.",
+      "A nova proposta de recompra é de R$ 2.120.",
       "Critério",
       "O que verificar",
       "Compare a oferta de hoje ao que foi pago.",
@@ -2427,7 +2427,7 @@
     "rounds": [
       {
         "kind": "link",
-        "q": "Igor acompanha a vida de um título prefixado. Que critério combina com cada bilhete?",
+        "q": "Dedé acompanha a vida de um título prefixado. Que critério combina com cada bilhete?",
         "goal": "Arraste ou toque na ficha e depois no bilhete.",
         "h": "Leia um bilhete de cada vez e pergunte do que ele fala. Depois procure a ficha com essa descrição.",
         "init": [-1, -1, -1],
@@ -2462,7 +2462,7 @@
       },
       {
         "kind": "pair",
-        "q": "Quando o preço de mercado mexe no que Igor recebe?",
+        "q": "Quando o preço de mercado mexe no que Dedé recebe?",
         "goal": "Compare as fichas e decida em cada linha.",
         "h": "Leia a pergunta de cada linha e confira qual ficha responde a ela.",
         "init": [-1, -1],
@@ -2474,7 +2474,7 @@
           ],
           "rows": [
             "O título chega ao último dia e é pago.",
-            "Para pagar a viagem, Igor vende oito meses antes."
+            "Para pagar a viagem, Dedé vende oito meses antes."
           ]
         },
         "example": [["set", 0, 0], ["set", 0, 1], ["set", 0, 0]],
@@ -2490,7 +2490,7 @@
           "Sim. A data da venda não importa.",
           "Não. A venda antecipada pode ter preço diferente."
         ],
-        "evidence": "O título chega ao último dia e é pago. → Vencimento. Para pagar a viagem, Igor vende oito meses antes. → Venda antecipada.",
+        "evidence": "O título chega ao último dia e é pago. → Vencimento. Para pagar a viagem, Dedé vende oito meses antes. → Venda antecipada.",
         "cue": "A regra do contrato vale para quem espera. E para quem sai antes?",
         "forecast": ["Qual ficha corresponde à situação A?", "Venda antecipada", "Vencimento"],
         "training": {
@@ -2501,12 +2501,12 @@
           "Vencimento. Data combinada",
           "Venda antecipada. Preço do dia",
           "O título chega ao último dia e é pago.",
-          "Para pagar a viagem, Igor vende oito meses antes."
+          "Para pagar a viagem, Dedé vende oito meses antes."
         ]
       },
       {
         "kind": "review",
-        "q": "Por R$ 2.000, Igor comprou um título que paga R$ 2.300 no vencimento. Hoje a oferta de compra é R$ 1.950.",
+        "q": "Por R$ 2.000, Dedé comprou um título que paga R$ 2.300 no vencimento. Hoje a oferta de compra é R$ 1.950.",
         "goal": "Marque as duas conclusões que os dados sustentam.",
         "h": "Compare a oferta de hoje com o que foi pago.",
         "init": [0, 0, 0],
@@ -2521,7 +2521,7 @@
         },
         "example": [["flip", 0], ["flip", 1], ["flip", 1]],
         "lines": [
-          "Um exemplo separado, que não é o seu caso. Nina recebe R$ 1.500 de salário na carteira assinada e paga R$ 120 de contribuição ao INSS.",
+          "Um exemplo separado, que não é o seu caso. Debinha recebe R$ 1.700 líquidos no fim do mês e guarda R$ 170.",
           "A frase A tem apoio nos dados do exemplo. Marquei a A.",
           "Marquei a B para conferir. Ela não tem apoio nos dados do exemplo.",
           "Tirei a B e marquei a C, que tem apoio nos dados. Agora é a sua vez, com o seu caso."
@@ -2533,11 +2533,11 @@
           "O vencimento muda sozinho."
         ],
         "training": {
-          "q": "Exemplo de treino · Nina recebe R$ 1.500 de salário na carteira assinada e paga R$ 120 de contribuição ao INSS.",
+          "q": "Exemplo de treino · Debinha recebe R$ 1.700 líquidos no fim do mês e guarda R$ 170.",
           "items": [
-            "A contribuição é 8% do salário.",
-            "O salário líquido é R$ 1.500.",
-            "Antes de outros descontos, sobram R$ 1.380."
+            "Ela guarda 10% do que recebe.",
+            "Sobram R$ 1.700 para gastar.",
+            "Sobram R$ 1.530 para gastar."
           ],
           "img": "paper"
         },
@@ -2639,7 +2639,7 @@
           "A certeza de retorno de 110%."
         ],
         "evidence": "Taxa simulada · 8,8%. Ganho bruto · R$ 176.",
-        "cue": "O fator é conhecido. A referência futura continua incerta.",
+        "cue": "O que está escrito no contrato e o que pode mudar?",
         "forecast": ["A taxa simulada supera os 8% do CDI?", "Sim", "Não"],
         "training": {
           "q": "Exemplo de treino. Multiplique a taxa suposta pela fração contratada. É um cenário simplificado.",
@@ -2654,7 +2654,7 @@
       },
       {
         "kind": "review",
-        "q": "O CDB de Nina paga 104% do CDI. Para simular, ela supôs um CDI de 12,5% no período.",
+        "q": "O CDB de Debinha paga 104% do CDI. Para simular, ela supôs um CDI de 12,5% no período.",
         "goal": "Marque as duas conclusões que os dados sustentam.",
         "h": "Os 104% valem sobre o capital ou sobre a taxa do CDI?",
         "init": [0, 0, 0],
@@ -2701,8 +2701,8 @@
       "A regra da poupança",
       "Caso inicial",
       "Nova condição",
-      "Com 8%, só o depósito novo segue 70% da meta anual mensalizada, além da TR.",
-      "Acima de 8,5%, o novo usa a parcela de 0,5% ao mês. O antigo já seguia essa regra.",
+      "Com 7,5%, só o depósito novo segue 70% da meta anual mensalizada, além da TR.",
+      "Com 10%, o depósito novo passa a usar 0,5% ao mês. O antigo já seguia essa regra.",
       "Critério",
       "O que verificar",
       "Para depósitos novos, o limite entre as regras é 8,5% ao ano.",
@@ -2718,7 +2718,7 @@
     "rounds": [
       {
         "kind": "link",
-        "q": "A avó de Lara tem uma poupança antiga. Ligue cada bilhete à ficha.",
+        "q": "A avó de Debinha tem uma poupança antiga. Ligue cada bilhete à ficha.",
         "goal": "Arraste ou toque na ficha e depois no bilhete.",
         "h": "Leia um bilhete de cada vez e pergunte do que ele fala. Depois procure a ficha com essa descrição.",
         "init": [-1, -1, -1],
@@ -2797,7 +2797,7 @@
       },
       {
         "kind": "review",
-        "q": "A meta Selic está em 7,5% ao ano. A poupança da avó de Lara tem depósitos de 2009 e deste ano.",
+        "q": "A meta Selic está em 7,5% ao ano. A poupança da avó de Debinha tem depósitos de 2009 e deste ano.",
         "goal": "Marque as duas conclusões que os dados sustentam.",
         "h": "Para depósitos novos, em que nível da meta a regra muda?",
         "init": [0, 0, 0],
@@ -2812,7 +2812,7 @@
         },
         "example": [["flip", 0], ["flip", 1], ["flip", 1]],
         "lines": [
-          "Um exemplo separado, que não é o seu caso. O primeiro salário de estágio de Rafa é R$ 900. Ele separa R$ 180 para a faculdade.",
+          "Um exemplo separado, que não é o seu caso. A primeira bolsa de estágio de Dedé é R$ 900. Ele separa R$ 180 para a faculdade.",
           "A frase A tem apoio nos dados do exemplo. Marquei a A.",
           "Marquei a B para conferir. Ela não tem apoio nos dados do exemplo.",
           "Tirei a B e marquei a C, que tem apoio nos dados. Agora é a sua vez, com o seu caso."
@@ -2824,9 +2824,9 @@
           "Os dois usam 70% da Selic."
         ],
         "training": {
-          "q": "Exemplo de treino · O primeiro salário de estágio de Rafa é R$ 900. Ele separa R$ 180 para a faculdade.",
+          "q": "Exemplo de treino · A primeira bolsa de estágio de Dedé é R$ 900. Ele separa R$ 180 para a faculdade.",
           "items": [
-            "Ele separa 20% do salário.",
+            "Ele separa 20% da bolsa.",
             "Sobram R$ 820 para o mês.",
             "Ficam R$ 720 para os outros gastos."
           ],
@@ -2849,7 +2849,7 @@
       "Caso inicial",
       "Nova condição",
       "A única ficha disponível é do Tesouro Reserva.",
-      "Chegou uma segunda ficha oficial com o mesmo horário e a mesma data de consulta.",
+      "Chegou a ficha do Tesouro Selic, com outro horário de resgate e a mesma data de consulta.",
       "Critério",
       "O que verificar",
       "Observe o alcance e a data da informação.",
@@ -2865,7 +2865,7 @@
     "rounds": [
       {
         "kind": "link",
-        "q": "Bia lê a ficha de um título do Tesouro. Ligue cada bilhete à ficha.",
+        "q": "Debinha lê a ficha de um título do Tesouro. Ligue cada bilhete à ficha.",
         "goal": "Arraste ou toque na ficha e depois no bilhete.",
         "h": "Leia um bilhete de cada vez e pergunte do que ele fala. Depois procure a ficha com essa descrição.",
         "init": [-1, -1, -1],
@@ -2900,7 +2900,7 @@
       },
       {
         "kind": "pair",
-        "q": "Que informação ajuda Bia a planejar o dia do pagamento da inscrição?",
+        "q": "Que informação ajuda Debinha a planejar o dia do pagamento da inscrição?",
         "goal": "Compare as fichas e decida em cada linha.",
         "h": "Leia a pergunta de cada linha e confira qual ficha responde a ela.",
         "init": [-1, -1],
@@ -2910,7 +2910,10 @@
             ["clock", "Disponibilidade", "Quando usar"],
             ["dial", "Remuneração", "Como rende"]
           ],
-          "rows": ["Se pedir na terça, o dinheiro cai na quarta.", "O valor acompanha a Selic."]
+          "rows": [
+            "Neste título, quem pede na terça à noite recebe na quarta.",
+            "O valor acompanha a Selic."
+          ]
         },
         "example": [["set", 0, 0], ["set", 0, 1], ["set", 0, 0]],
         "lines": [
@@ -2925,7 +2928,7 @@
           "Nada. Todos têm o mesmo fluxo e acesso.",
           "As regras de cada título, que não são iguais por definição."
         ],
-        "evidence": "Se pedir na terça, o dinheiro cai na quarta. → Disponibilidade. O valor acompanha a Selic. → Remuneração.",
+        "evidence": "Neste título, quem pede na terça à noite recebe na quarta. → Disponibilidade. O valor acompanha a Selic. → Remuneração.",
         "cue": "Cada título tem a sua ficha. O que vale para um vale para todos?",
         "forecast": ["Qual ficha corresponde à situação A?", "Remuneração", "Disponibilidade"],
         "training": {
@@ -2935,7 +2938,7 @@
         "speech": [
           "Disponibilidade. Quando usar",
           "Remuneração. Como rende",
-          "Se pedir na terça, o dinheiro cai na quarta.",
+          "Neste título, quem pede na terça à noite recebe na quarta.",
           "O valor acompanha a Selic."
         ]
       },
@@ -2961,11 +2964,11 @@
           "Marquei a B para conferir. Ela não tem apoio nos dados do exemplo.",
           "Tirei a B e marquei a C, que tem apoio nos dados. Agora é a sua vez, com o seu caso."
         ],
-        "ask": "Duas fichas oficiais confirmam o mesmo horário hoje. O que dá para afirmar?",
+        "ask": "As fichas de hoje do Tesouro Reserva e do Tesouro Selic trazem horários de resgate diferentes. O que dá para afirmar?",
         "proof": [
-          "Os horários coincidem nesses dois casos, nessa data.",
-          "Todos os títulos sempre terão o mesmo horário.",
-          "As taxas dos dois títulos são iguais."
+          "Cada título segue a regra da própria ficha.",
+          "Uma das duas fichas está errada.",
+          "O título com mais horário rende mais."
         ],
         "training": {
           "q": "Exemplo de treino · Uma fatura de cartão de R$ 400 vence no dia 10. Bia paga R$ 150 nessa data.",
@@ -3023,7 +3026,7 @@
           "A ficha voltou ao lugar. Agora leia cada bilhete e decida você."
         ],
         "rows": [
-          ["branch", "RDC", "Depósito cooperativo"],
+          ["coop", "RDC", "Depósito cooperativo"],
           ["bank", "CDB", "Depósito bancário"],
           ["people", "Ação", "Participação"]
         ],
@@ -3050,10 +3053,7 @@
         "init": [-1, -1],
         "bounds": [[-1, 1], [-1, 1]],
         "visual": {
-          "cards": [
-            ["branch", "RDC", "Depósito cooperativo"],
-            ["bank", "CDB", "Depósito bancário"]
-          ],
+          "cards": [["coop", "RDC", "Depósito cooperativo"], ["bank", "CDB", "Depósito bancário"]],
           "rows": [
             "A cooperativa emite um recibo de depósito.",
             "O banco emite um certificado de depósito."
@@ -3253,7 +3253,7 @@
           "Sim. Trocar o nome do produto elimina o teto."
         ],
         "evidence": "Dentro dos limites · R$ 250 mil. Excedente · R$ 50 mil.",
-        "cue": "É necessário considerar o conjunto e também as demais regras de cobertura.",
+        "cue": "O teto é por produto ou por grupo? Some os dois saldos.",
         "forecast": ["Separar em produtos dobra a cobertura?", "Sim", "Não"],
         "training": {
           "q": "Exemplo de treino. Some os créditos de um mesmo grupo. Só então aplique o limite por titular.",
@@ -3268,7 +3268,7 @@
       },
       {
         "kind": "review",
-        "q": "O tio de Nina tem dois créditos elegíveis no mesmo conglomerado, de R$ 200 mil e R$ 90 mil. Há folga no teto global.",
+        "q": "O tio de Debinha tem dois créditos elegíveis no mesmo conglomerado, de R$ 200 mil e R$ 90 mil. Há folga no teto global.",
         "goal": "Marque as duas conclusões que os dados sustentam.",
         "h": "No mesmo grupo, os créditos do titular se somam antes do teto?",
         "init": [0, 0, 0],
@@ -3415,7 +3415,7 @@
           "Faltariam os valores de compra e venda."
         ],
         "evidence": "Resultado · -R$ 15. Venda R$ 445 + distribuição R$ 40.",
-        "cue": "O mesmo repasse pode acompanhar ganho ou perda.",
+        "cue": "Que valores entram na conta do resultado, além do repasse?",
         "forecast": ["Pode haver perda mesmo com o repasse?", "Sim", "Não"],
         "training": {
           "q": "Exemplo de treino. Some venda e distribuição. Subtraia o valor da compra.",
@@ -3430,7 +3430,7 @@
       },
       {
         "kind": "review",
-        "q": "Theo comprou uma ação por R$ 250 e recebeu R$ 15 de dividendos. O preço de venda ainda é desconhecido. Ignore custos.",
+        "q": "Dedé comprou uma ação por R$ 250 e recebeu R$ 15 de dividendos. O preço de venda ainda é desconhecido. Ignore custos.",
         "goal": "Marque as duas conclusões que os dados sustentam.",
         "h": "Some o que entra na venda e nos dividendos e desconte a compra.",
         "init": [0, 0, 0],
@@ -3445,7 +3445,7 @@
         },
         "example": [["flip", 0], ["flip", 1], ["flip", 1]],
         "lines": [
-          "Um exemplo separado, que não é o seu caso. Nina recebe R$ 1.500 de salário na carteira assinada e paga R$ 120 de contribuição ao INSS.",
+          "Um exemplo separado, que não é o seu caso. Debinha recebe R$ 1.700 líquidos no fim do mês e guarda R$ 170.",
           "A frase A tem apoio nos dados do exemplo. Marquei a A.",
           "Marquei a B para conferir. Ela não tem apoio nos dados do exemplo.",
           "Tirei a B e marquei a C, que tem apoio nos dados. Agora é a sua vez, com o seu caso."
@@ -3453,11 +3453,11 @@
         "ask": "Se a venda for por R$ 228, qual é o resultado total?",
         "proof": ["Perda de R$ 7.", "Ganho de R$ 15.", "Perda de R$ 22."],
         "training": {
-          "q": "Exemplo de treino · Nina recebe R$ 1.500 de salário na carteira assinada e paga R$ 120 de contribuição ao INSS.",
+          "q": "Exemplo de treino · Debinha recebe R$ 1.700 líquidos no fim do mês e guarda R$ 170.",
           "items": [
-            "A contribuição é 8% do salário.",
-            "O salário líquido é R$ 1.500.",
-            "Antes de outros descontos, sobram R$ 1.380."
+            "Ela guarda 10% do que recebe.",
+            "Sobram R$ 1.700 para gastar.",
+            "Sobram R$ 1.530 para gastar."
           ],
           "img": "graph"
         },
@@ -3477,7 +3477,7 @@
       "Por dentro dos fundos",
       "Caso inicial",
       "Nova condição",
-      "Os ativos são dívidas de empresas do agronegócio.",
+      "Os ativos do Fiagro são dívidas de produtores rurais.",
       "A nova composição mostra terras agrícolas no lugar das dívidas.",
       "Critério",
       "O que verificar",
@@ -3494,7 +3494,7 @@
     "rounds": [
       {
         "kind": "link",
-        "q": "Theo compara três fundos na corretora. Ligue cada bilhete à ficha.",
+        "q": "Dedé compara três fundos na corretora. Ligue cada bilhete à ficha.",
         "goal": "Arraste ou toque na ficha e depois no bilhete.",
         "h": "Leia um bilhete de cada vez e pergunte do que ele fala. Depois procure a ficha com essa descrição.",
         "init": [-1, -1, -1],
@@ -3529,7 +3529,7 @@
       },
       {
         "kind": "pair",
-        "q": "Que tipo de fundo aparece em cada descrição que Theo leu?",
+        "q": "Que tipo de fundo aparece em cada descrição que Dedé leu?",
         "goal": "Compare as fichas e decida em cada linha.",
         "h": "Leia a pergunta de cada linha e confira qual ficha responde a ela.",
         "init": [-1, -1],
@@ -3569,7 +3569,7 @@
       },
       {
         "kind": "review",
-        "q": "Um FII que Theo olhou investe em lojas de shopping. Um Fiagro investe em dívidas de produtores rurais.",
+        "q": "Um FII que Dedé olhou investe em lojas de shopping. Um Fiagro investe em dívidas de produtores rurais.",
         "goal": "Marque as duas conclusões que os dados sustentam.",
         "h": "O nome do fundo basta para descrever a carteira?",
         "init": [0, 0, 0],
@@ -3695,8 +3695,8 @@
           "Cesta · R$ 1.050. Ganho real · 0%.",
           "Voltei um passo. Cesta · R$ 1.000. Ganho real · 5%. Agora é a sua vez."
         ],
-        "ask": "Qual conta mede o ganho real?",
-        "proof": ["(1.120 ÷ 1.060 − 1) × 100.", "112 − 106.", "1.060 ÷ 1.120 × 100."],
+        "ask": "O saldo final é R$ 1.120 e a cesta passou a R$ 1.060. Qual conta mede o ganho real?",
+        "proof": ["(1.120 ÷ 1.060 − 1) × 100.", "1.120 − 1.060.", "1.060 ÷ 1.120 × 100."],
         "evidence": "Ganho real · 5,66%. Cestas compráveis · 1,0566.",
         "cue": "Quantas cestas novas o saldo compra? Transforme isso em porcentagem de ganho.",
         "forecast": ["O ganho real é exatamente 6%?", "Sim", "Não"],
@@ -3713,7 +3713,7 @@
       },
       {
         "kind": "review",
-        "q": "Os R$ 800 de Bia viraram R$ 864 líquidos. A cesta de R$ 800 passou a R$ 832.",
+        "q": "Os R$ 800 de Debinha viraram R$ 864 líquidos. A cesta de R$ 800 passou a R$ 832.",
         "goal": "Marque as duas conclusões que os dados sustentam.",
         "h": "Quantas cestas o saldo disponível compra?",
         "init": [0, 0, 0],
@@ -3728,7 +3728,7 @@
         },
         "example": [["flip", 0], ["flip", 1], ["flip", 1]],
         "lines": [
-          "Um exemplo separado, que não é o seu caso. O primeiro salário de estágio de Rafa é R$ 900. Ele separa R$ 180 para a faculdade.",
+          "Um exemplo separado, que não é o seu caso. A primeira bolsa de estágio de Dedé é R$ 900. Ele separa R$ 180 para a faculdade.",
           "A frase A tem apoio nos dados do exemplo. Marquei a A.",
           "Marquei a B para conferir. Ela não tem apoio nos dados do exemplo.",
           "Tirei a B e marquei a C, que tem apoio nos dados. Agora é a sua vez, com o seu caso."
@@ -3736,9 +3736,9 @@
         "ask": "Uma taxa extra de R$ 32 reduz o saldo a R$ 832. Qual o novo ganho real?",
         "proof": ["3,85%.", "0%.", "4%."],
         "training": {
-          "q": "Exemplo de treino · O primeiro salário de estágio de Rafa é R$ 900. Ele separa R$ 180 para a faculdade.",
+          "q": "Exemplo de treino · A primeira bolsa de estágio de Dedé é R$ 900. Ele separa R$ 180 para a faculdade.",
           "items": [
-            "Ele separa 20% do salário.",
+            "Ele separa 20% da bolsa.",
             "Sobram R$ 820 para o mês.",
             "Ficam R$ 720 para os outros gastos."
           ],
@@ -3766,7 +3766,7 @@
     "rounds": [
       {
         "kind": "lab",
-        "q": "Dois clientes do seu trabalho de design: A paga R$ 1.000 hoje. B paga R$ 1.000 daqui a 1 mês. Taxa de comparação de 10% ao mês.",
+        "q": "Dois clientes do seu trabalho de design: A paga R$ 1.000 hoje. B paga R$ 1.000 daqui a 1 mês. Taxa de comparação de 10% ao mês. Taxa inventada para facilitar a conta.",
         "goal": "Leve A à data de B. Fixe a taxa e o prazo.",
         "h": "Multiplique por 1 mais a taxa em cada mês.",
         "init": [0, 0],
@@ -3807,7 +3807,7 @@
       },
       {
         "kind": "lab",
-        "q": "Dois clientes do seu trabalho de design: A paga R$ 1.000 hoje. B paga R$ 1.000 daqui a 2 meses. Taxa de comparação de 10% ao mês.",
+        "q": "Dois clientes do seu trabalho de design: A paga R$ 1.000 hoje. B paga R$ 1.000 daqui a 2 meses. Taxa de comparação de 10% ao mês. Taxa inventada para facilitar a conta.",
         "goal": "Leve A à data de B. Fixe a taxa e o prazo.",
         "h": "Multiplique por 1 mais a taxa em cada mês.",
         "init": [0, 0],
@@ -3853,7 +3853,7 @@
       },
       {
         "kind": "review",
-        "q": "Igor pode receber R$ 500 hoje ou R$ 500 daqui a um ano. A taxa de comparação é 8% ao ano, sem risco nem custos.",
+        "q": "Dedé pode receber R$ 500 hoje ou R$ 500 daqui a um ano. A taxa de comparação é 8% ao ano, sem risco nem custos.",
         "goal": "Marque as duas conclusões que os dados sustentam.",
         "h": "Leve as duas propostas para a mesma data.",
         "init": [0, 0, 0],
@@ -4048,7 +4048,7 @@
       "Caso inicial",
       "Nova condição",
       "É a mesma base, a mesma taxa e a mesma pergunta.",
-      "O preço final é R$ 72. É preciso reconstruir a base que produziu esse valor.",
+      "O preço já veio com 15% de desconto. É preciso reconstruir a base que produziu esse valor.",
       "Critério",
       "O que verificar",
       "Procure uma mudança que obrigue a escolher o procedimento.",
@@ -4064,7 +4064,7 @@
     "rounds": [
       {
         "kind": "link",
-        "q": "Três colegas estudam para a OLITEF de jeitos diferentes. Que critério combina com cada bilhete?",
+        "q": "Debinha, Dedé e um colega estudam para a OLITEF de jeitos diferentes. Que critério combina com cada bilhete?",
         "goal": "Arraste ou toque na ficha e depois no bilhete.",
         "h": "Leia um bilhete de cada vez e pergunte do que ele fala. Depois procure a ficha com essa descrição.",
         "init": [-1, -1, -1],
@@ -4072,7 +4072,7 @@
         "visual": {},
         "example": [["pick", 1], ["place", 0], ["place", 0]],
         "lines": [
-          "Leia o primeiro bilhete. Caio copia os passos de uma questão resolvida.",
+          "Leia o primeiro bilhete. Dedé copia os passos de uma questão resolvida.",
           "Para mostrar o gesto, escolhi a ficha Transferir. Ainda não é uma resposta.",
           "A ficha entrou no bilhete. Para tirar, toque no bilhete de novo.",
           "A ficha voltou ao lugar. Agora leia cada bilhete e decida você."
@@ -4083,15 +4083,15 @@
           ["paper", "Conferir", "Testar o resultado"]
         ],
         "facts": [
-          "Caio copia os passos de uma questão resolvida.",
-          "Bia usa a mesma regra numa tabela nova.",
-          "Theo refaz a conta pela operação inversa."
+          "Dedé copia os passos de uma questão resolvida.",
+          "Debinha usa a mesma regra numa tabela nova.",
+          "Um colega refaz a conta pela operação inversa."
         ],
         "ids": [1, 0, 2],
         "speech": [
-          "Caio copia os passos de uma questão resolvida.",
-          "Bia usa a mesma regra numa tabela nova.",
-          "Theo refaz a conta pela operação inversa.",
+          "Dedé copia os passos de uma questão resolvida.",
+          "Debinha usa a mesma regra numa tabela nova.",
+          "Um colega refaz a conta pela operação inversa.",
           "Transferir. Usar em outro caso",
           "Repetir. Mesmo procedimento",
           "Conferir. Testar o resultado"
@@ -4121,7 +4121,7 @@
           "Agora está a ficha Repetir. Para trocar, toque na outra ficha.",
           "Voltei à ficha Transferir só para mostrar o gesto. Agora decida você as duas linhas."
         ],
-        "ask": "Depois de acertar uma questão conhecida, como conferir se Caio entendeu?",
+        "ask": "Depois de acertar uma questão conhecida, como conferir se Dedé entendeu?",
         "proof": [
           "Resolver uma situação nova e explicar o critério.",
           "Medir só a velocidade.",
@@ -4143,9 +4143,9 @@
       },
       {
         "kind": "review",
-        "q": "Caio calculou 15% de R$ 200 e achou R$ 30. Depois repetiu a mesma conta, sem erro.",
+        "q": "Dedé calculou 15% de R$ 200 e achou R$ 30. Depois repetiu a mesma conta, sem erro.",
         "goal": "Marque as duas conclusões que os dados sustentam.",
-        "h": "Que mudança obrigaria Caio a escolher o procedimento, em vez de repetir?",
+        "h": "Que mudança obrigaria Dedé a escolher o procedimento, em vez de repetir?",
         "init": [0, 0, 0],
         "bounds": [[0, 1], [0, 1], [0, 1]],
         "visual": {
@@ -4194,8 +4194,8 @@
       "Quem supervisiona?",
       "Caso inicial",
       "Nova condição",
-      "O banco informa as condições comerciais.",
-      "O supervisor pede atenção aos riscos, sem fazer recomendação individual.",
+      "A corretora informa as condições do fundo.",
+      "A CVM pede atenção aos riscos, sem escolher por ninguém.",
       "Critério",
       "O que verificar",
       "Qual é a função de cada participante?",
@@ -4211,7 +4211,7 @@
     "rounds": [
       {
         "kind": "link",
-        "q": "Pedro abre a primeira conta de investimentos. Ligue cada bilhete à ficha.",
+        "q": "Dedé abre a primeira conta de investimentos. Ligue cada bilhete à ficha.",
         "goal": "Arraste ou toque na ficha e depois no bilhete.",
         "h": "Leia um bilhete de cada vez e pergunte do que ele fala. Depois procure a ficha com essa descrição.",
         "init": [-1, -1, -1],
@@ -4232,13 +4232,13 @@
         "facts": [
           "O Banco Central confere se o banco segue as normas.",
           "O gerente apresenta um CDB do banco.",
-          "Pedro lê as condições e aceita a proposta."
+          "Dedé lê as condições e aceita a proposta."
         ],
         "ids": [1, 2, 0],
         "speech": [
           "O Banco Central confere se o banco segue as normas.",
           "O gerente apresenta um CDB do banco.",
-          "Pedro lê as condições e aceita a proposta.",
+          "Dedé lê as condições e aceita a proposta.",
           "Oferta. Atende o cliente",
           "Contratação. Decisão do cliente",
           "Supervisão. Fiscaliza o setor"
@@ -4258,7 +4258,7 @@
           ],
           "rows": [
             "A CVM investiga uma corretora.",
-            "A corretora mostra a Pedro as taxas de um fundo."
+            "A corretora mostra a Dedé as taxas de um fundo."
           ]
         },
         "example": [["set", 0, 0], ["set", 0, 1], ["set", 0, 0]],
@@ -4274,7 +4274,7 @@
           "Todo serviço financeiro tem o mesmo supervisor.",
           "Não. Supervisionar e oferecer são funções diferentes."
         ],
-        "evidence": "A CVM investiga uma corretora. → Supervisão. A corretora mostra a Pedro as taxas de um fundo. → Oferta.",
+        "evidence": "A CVM investiga uma corretora. → Supervisão. A corretora mostra a Dedé as taxas de um fundo. → Oferta.",
         "cue": "Quem fiscaliza vende produtos? Pense no papel de cada participante.",
         "forecast": ["Qual ficha corresponde à situação A?", "Supervisão", "Oferta"],
         "training": {
@@ -4285,12 +4285,12 @@
           "Supervisão. Fiscaliza o setor",
           "Oferta. Atende o cliente",
           "A CVM investiga uma corretora.",
-          "A corretora mostra a Pedro as taxas de um fundo."
+          "A corretora mostra a Dedé as taxas de um fundo."
         ]
       },
       {
         "kind": "review",
-        "q": "Uma corretora oferece um fundo a Pedro. A CVM verifica se a corretora segue as regras.",
+        "q": "Uma corretora oferece um fundo a Dedé. A CVM verifica se a corretora segue as regras.",
         "goal": "Marque as duas conclusões que os dados sustentam.",
         "h": "Qual é a função de cada participante?",
         "init": [0, 0, 0],
@@ -4305,23 +4305,23 @@
         },
         "example": [["flip", 0], ["flip", 1], ["flip", 1]],
         "lines": [
-          "Um exemplo separado, que não é o seu caso. Nina recebe R$ 1.500 de salário na carteira assinada e paga R$ 120 de contribuição ao INSS.",
+          "Um exemplo separado, que não é o seu caso. Debinha recebe R$ 1.700 líquidos no fim do mês e guarda R$ 170.",
           "A frase A tem apoio nos dados do exemplo. Marquei a A.",
           "Marquei a B para conferir. Ela não tem apoio nos dados do exemplo.",
           "Tirei a B e marquei a C, que tem apoio nos dados. Agora é a sua vez, com o seu caso."
         ],
-        "ask": "A CVM publica um alerta. Quem decide se o fundo serve ao objetivo de Pedro?",
+        "ask": "A CVM publica um alerta. Quem decide se o fundo serve ao objetivo de Dedé?",
         "proof": [
-          "Pedro, depois de investigar o alerta e as condições.",
+          "Dedé, depois de investigar o alerta e as condições.",
           "A CVM, que escolhe por ele.",
-          "O vendedor, sem consultar Pedro."
+          "O vendedor, sem consultar Dedé."
         ],
         "training": {
-          "q": "Exemplo de treino · Nina recebe R$ 1.500 de salário na carteira assinada e paga R$ 120 de contribuição ao INSS.",
+          "q": "Exemplo de treino · Debinha recebe R$ 1.700 líquidos no fim do mês e guarda R$ 170.",
           "items": [
-            "A contribuição é 8% do salário.",
-            "O salário líquido é R$ 1.500.",
-            "Antes de outros descontos, sobram R$ 1.380."
+            "Ela guarda 10% do que recebe.",
+            "Sobram R$ 1.700 para gastar.",
+            "Sobram R$ 1.530 para gastar."
           ],
           "img": "shield"
         },
@@ -4491,7 +4491,7 @@
     "rounds": [
       {
         "kind": "lab",
-        "q": "A conta do estágio tinha R$ 1.000, recebeu um depósito de R$ 300 e terminou com R$ 1.350. Sem saídas.",
+        "q": "A conta em que cai a bolsa de Debinha tinha R$ 1.000, recebeu um depósito de R$ 300 e terminou o ano com R$ 1.350. Sem saídas.",
         "goal": "Registre o depósito e o fechamento. Isole o rendimento.",
         "h": "Retire o dinheiro novo da diferença entre o fechamento e a abertura.",
         "init": [0, 0],
@@ -4541,7 +4541,7 @@
       },
       {
         "kind": "lab",
-        "q": "A conta do estágio tinha R$ 1.000, recebeu um depósito de R$ 500 e terminou com R$ 1.500. Sem saídas.",
+        "q": "A conta em que cai a bolsa de Dedé tinha R$ 1.000, recebeu um depósito de R$ 500 e terminou o mês com R$ 1.500. Sem saídas.",
         "goal": "Registre o depósito e o fechamento. Isole o rendimento.",
         "h": "Retire o dinheiro novo da diferença entre o fechamento e a abertura.",
         "init": [0, 0],
@@ -4578,14 +4578,14 @@
           "Saldo final · R$ 1.300. Rendimento · R$ 100.",
           "Voltei um passo. Saldo final · R$ 1.200. Rendimento · R$ 0. Agora é a sua vez."
         ],
-        "ask": "Um saldo aumentou depois de um depósito. Só isso demonstra que o produto rendeu essa diferença?",
+        "ask": "O saldo aumentou R$ 500. Isso prova que a conta rendeu?",
         "proof": [
-          "Não. É preciso separar aporte novo e rendimento.",
-          "Liquidez garante todo rendimento de um ciclo incompleto.",
-          "O hábito de poupar obriga usar uma caderneta."
+          "Não. É preciso tirar o depósito da diferença.",
+          "Sim. Todo aumento de saldo é rendimento.",
+          "Sim, se ninguém sacou."
         ],
         "evidence": "Rendimento · R$ 0. Variação do saldo · R$ 500.",
-        "cue": "Separe o que entrou de fora do que a aplicação gerou.",
+        "cue": "Quanto do aumento veio do depósito?",
         "forecast": ["O saldo pode aumentar sem rendimento?", "Sim", "Não"],
         "training": {
           "q": "Exemplo de treino. Retire o dinheiro novo da diferença entre o fechamento e a abertura.",
@@ -4600,7 +4600,7 @@
       },
       {
         "kind": "review",
-        "q": "A reserva de Theo passou de R$ 600 para R$ 780. Ele aportou R$ 150 e não sacou nada.",
+        "q": "A reserva de Dedé passou de R$ 600 para R$ 780. Ele aportou R$ 150 e não sacou nada.",
         "goal": "Marque as duas conclusões que os dados sustentam.",
         "h": "Que parte da alta veio de fora?",
         "init": [0, 0, 0],
@@ -4615,7 +4615,7 @@
         },
         "example": [["flip", 0], ["flip", 1], ["flip", 1]],
         "lines": [
-          "Um exemplo separado, que não é o seu caso. O primeiro salário de estágio de Rafa é R$ 900. Ele separa R$ 180 para a faculdade.",
+          "Um exemplo separado, que não é o seu caso. A primeira bolsa de estágio de Dedé é R$ 900. Ele separa R$ 180 para a faculdade.",
           "A frase A tem apoio nos dados do exemplo. Marquei a A.",
           "Marquei a B para conferir. Ela não tem apoio nos dados do exemplo.",
           "Tirei a B e marquei a C, que tem apoio nos dados. Agora é a sua vez, com o seu caso."
@@ -4623,9 +4623,9 @@
         "ask": "Se o aporte fosse de R$ 180 e o saldo final o mesmo, qual seria o ganho?",
         "proof": ["R$ 180.", "R$ 0.", "R$ 30."],
         "training": {
-          "q": "Exemplo de treino · O primeiro salário de estágio de Rafa é R$ 900. Ele separa R$ 180 para a faculdade.",
+          "q": "Exemplo de treino · A primeira bolsa de estágio de Dedé é R$ 900. Ele separa R$ 180 para a faculdade.",
           "items": [
-            "Ele separa 20% do salário.",
+            "Ele separa 20% da bolsa.",
             "Sobram R$ 820 para o mês.",
             "Ficam R$ 720 para os outros gastos."
           ],
@@ -4647,8 +4647,8 @@
       "IPCA+ antes do fim",
       "Caso inicial",
       "Nova condição",
-      "Na primeira consulta a recompra vale R$ 970.",
-      "Na segunda consulta a recompra vale R$ 1.030.",
+      "Na primeira consulta a recompra vale R$ 1.940.",
+      "Na segunda consulta a recompra vale R$ 2.060.",
       "Critério",
       "O que verificar",
       "Diferencie cotação de regra contratada.",
@@ -4664,7 +4664,7 @@
     "rounds": [
       {
         "kind": "link",
-        "q": "Igor lê o extrato do Tesouro IPCA+ que comprou. Ligue cada bilhete à ficha.",
+        "q": "Dedé lê o extrato do Tesouro IPCA+ que comprou. Ligue cada bilhete à ficha.",
         "goal": "Arraste ou toque na ficha e depois no bilhete.",
         "h": "Leia um bilhete de cada vez e pergunte do que ele fala. Depois procure a ficha com essa descrição.",
         "init": [-1, -1, -1],
@@ -4699,7 +4699,7 @@
       },
       {
         "kind": "pair",
-        "q": "Igor vai precisar vender o título hoje. Que dado indica o preço?",
+        "q": "Dedé vai precisar vender o título hoje. Que dado indica o preço?",
         "goal": "Compare as fichas e decida em cada linha.",
         "h": "Leia a pergunta de cada linha e confira qual ficha responde a ela.",
         "init": [-1, -1],
@@ -4740,7 +4740,7 @@
       },
       {
         "kind": "review",
-        "q": "Igor comprou um IPCA+ por R$ 2.000. Hoje a recompra vale R$ 1.940, mesmo com inflação positiva.",
+        "q": "Dedé comprou um IPCA+ por R$ 2.000. Hoje a recompra vale R$ 1.940, mesmo com inflação positiva.",
         "goal": "Marque as duas conclusões que os dados sustentam.",
         "h": "Separe a cotação do dia da regra do contrato.",
         "init": [0, 0, 0],
@@ -4791,8 +4791,8 @@
       "Renda com data final",
       "Caso inicial",
       "Nova condição",
-      "A composição é R$ 75 de amortização e R$ 25 de rendimento.",
-      "A parcela continua em R$ 100, com R$ 80 de amortização.",
+      "A composição é R$ 260 de capital e R$ 40 de rendimento.",
+      "A parcela continua em R$ 300, com R$ 268 de capital.",
       "Critério",
       "O que verificar",
       "Desconte o capital devolvido do pagamento.",
@@ -4808,7 +4808,7 @@
     "rounds": [
       {
         "kind": "link",
-        "q": "Júlia lê a parcela mensal do título da faculdade. Ligue cada bilhete à ficha.",
+        "q": "Debinha lê a parcela mensal do título da faculdade. Ligue cada bilhete à ficha.",
         "goal": "Arraste ou toque na ficha e depois no bilhete.",
         "h": "Leia um bilhete de cada vez e pergunte do que ele fala. Depois procure a ficha com essa descrição.",
         "init": [-1, -1, -1],
@@ -4843,7 +4843,7 @@
       },
       {
         "kind": "pair",
-        "q": "Na parcela de Júlia, quanto devolve o dinheiro aplicado e quanto é rendimento?",
+        "q": "Na parcela de Debinha, quanto devolve o dinheiro aplicado e quanto é rendimento?",
         "goal": "Compare as fichas e decida em cada linha.",
         "h": "Leia a pergunta de cada linha e confira qual ficha responde a ela.",
         "init": [-1, -1],
@@ -4862,14 +4862,14 @@
           "Agora está a ficha Rendimento. Para trocar, toque na outra ficha.",
           "Voltei à ficha Amortização só para mostrar o gesto. Agora decida você as duas linhas."
         ],
-        "ask": "Uma parcela mensal devolve parte do investimento e traz rendimentos. Dá para chamar tudo de juro eterno?",
+        "ask": "O pagamento de R$ 300 é todo rendimento?",
         "proof": [
-          "Os dois títulos pagam juros para sempre, sem devolver capital.",
-          "Não. O fluxo devolve capital e tem duração prevista.",
-          "O Educa+ garante vaga em qualquer faculdade."
+          "Sim, até o fim do contrato.",
+          "Não. R$ 260 são o próprio dinheiro voltando.",
+          "Sim, porque cai todo mês."
         ],
         "evidence": "R$ 260 da parcela reduzem o capital aplicado. → Amortização. R$ 40 da parcela são juros. → Rendimento.",
-        "cue": "O fluxo tem data para acabar? O que volta em cada parcela?",
+        "cue": "Quanto da parcela devolve o que foi aplicado?",
         "forecast": ["Qual ficha corresponde à situação A?", "Rendimento", "Amortização"],
         "training": {
           "q": "Exemplo · o gesto de colocar e trocar uma ficha na primeira linha.",
@@ -4931,8 +4931,8 @@
       "Ler além da taxa",
       "Caso inicial",
       "Nova condição",
-      "A manutenção coincide com a hora do pagamento.",
-      "A manutenção foi adiada. Ainda é preciso verificar processamento e crédito.",
+      "A ficha avisa uma pausa todo dia, da 0h à 1h.",
+      "A inscrição fecha à 0h30 de segunda-feira, dentro da pausa.",
       "Critério",
       "O que verificar",
       "Leia a regra de acesso separada da taxa.",
@@ -4948,7 +4948,7 @@
     "rounds": [
       {
         "kind": "link",
-        "q": "Bia analisa a ficha de uma aplicação para a reserva de emergência. Que critério combina com cada bilhete?",
+        "q": "Debinha analisa a ficha de uma aplicação para a reserva de emergência. Que critério combina com cada bilhete?",
         "goal": "Arraste ou toque na ficha e depois no bilhete.",
         "h": "Leia um bilhete de cada vez e pergunte do que ele fala. Depois procure a ficha com essa descrição.",
         "init": [-1, -1, -1],
@@ -4983,7 +4983,7 @@
       },
       {
         "kind": "pair",
-        "q": "Onde Bia acha quando o dinheiro vai estar disponível?",
+        "q": "Onde Debinha acha quando o dinheiro vai estar disponível?",
         "goal": "Compare as fichas e decida em cada linha.",
         "h": "Leia a pergunta de cada linha e confira qual ficha responde a ela.",
         "init": [-1, -1],
@@ -4995,7 +4995,7 @@
           ],
           "rows": [
             "A proposta mostra o indexador da aplicação.",
-            "As condições citam uma pausa de manutenção à noite."
+            "A ficha avisa que o resgate para todo dia, da 0h à 1h."
           ]
         },
         "example": [["set", 0, 0], ["set", 0, 1], ["set", 0, 0]],
@@ -5005,13 +5005,13 @@
           "Agora está a ficha Rentabilidade. Para trocar, toque na outra ficha.",
           "Voltei à ficha Acesso só para mostrar o gesto. Agora decida você as duas linhas."
         ],
-        "ask": "Uma oferta cita 100% da Selic e acesso amplo. Isso basta para concluir que não há condições a ler?",
+        "ask": "Uma oferta cita 100% da Selic e resgate todos os dias. Isso basta para concluir que não há mais nada a ler?",
         "proof": [
-          "Não. Ainda é preciso conferir regras, disponibilidade e outras condições.",
-          "Reserva é um índice da bolsa.",
-          "Produtos de nome parecido têm regras idênticas."
+          "Não. Ainda é preciso conferir horários, custos e outras condições.",
+          "Sim. Render 100% da Selic libera o dinheiro a qualquer hora.",
+          "Sim. Produtos de nome parecido têm regras idênticas."
         ],
-        "evidence": "A proposta mostra o indexador da aplicação. → Rentabilidade. As condições citam uma pausa de manutenção à noite. → Acesso.",
+        "evidence": "A proposta mostra o indexador da aplicação. → Rentabilidade. A ficha avisa que o resgate para todo dia, da 0h à 1h. → Acesso.",
         "cue": "Taxa e acesso respondem à mesma pergunta?",
         "forecast": ["Qual ficha corresponde à situação A?", "Rentabilidade", "Acesso"],
         "training": {
@@ -5022,12 +5022,12 @@
           "Acesso. Condições de resgate",
           "Rentabilidade. Regra de atualização",
           "A proposta mostra o indexador da aplicação.",
-          "As condições citam uma pausa de manutenção à noite."
+          "A ficha avisa que o resgate para todo dia, da 0h à 1h."
         ]
       },
       {
         "kind": "review",
-        "q": "Um post destaca 100% da Selic e acesso amplo. O regulamento prevê uma pausa de manutenção.",
+        "q": "Um post sobre o Tesouro Reserva destaca 100% da Selic e resgate todos os dias. Pela regra de dezembro de 2026, há uma pausa da 0h à 1h.",
         "goal": "Marque as duas conclusões que os dados sustentam.",
         "h": "Leia a regra de acesso separada da taxa.",
         "init": [0, 0, 0],
@@ -5047,11 +5047,11 @@
           "Marquei a B para conferir. Ela não tem apoio nos dados do exemplo.",
           "Tirei a B e marquei a C, que tem apoio nos dados. Agora é a sua vez, com o seu caso."
         ],
-        "ask": "A manutenção foi remarcada. O que Bia deve rever para pagar a inscrição?",
+        "ask": "A inscrição de Debinha fecha à 0h30 de segunda-feira. Quando ela deve pedir o resgate?",
         "proof": [
-          "A cor do post.",
-          "Se o dinheiro estará disponível antes do vencimento.",
-          "Se 100% da Selic quer dizer dobrar o dinheiro."
+          "À 0h15, que ainda é antes do prazo.",
+          "No domingo, antes da 0h.",
+          "Só na segunda, porque domingo não tem resgate."
         ],
         "training": {
           "q": "Exemplo de treino · Uma mensagem diz que a conta de Davi será bloqueada e pede a senha por um link.",
@@ -5078,8 +5078,8 @@
       "O que a sigla conta?",
       "Caso inicial",
       "Nova condição",
-      "O pagamento é daqui a 90 dias.",
-      "A nova data fica depois das duas liberações previstas.",
+      "O pagamento é daqui a 200 dias.",
+      "O pagamento passou para daqui a 400 dias. As duas datas de liberação continuam iguais.",
       "Critério",
       "O que verificar",
       "Observe quantos dias há até a meta.",
@@ -5095,7 +5095,7 @@
     "rounds": [
       {
         "kind": "link",
-        "q": "Pedro compara duas letras de crédito do mesmo banco. Ligue cada bilhete à ficha.",
+        "q": "Dedé compara duas letras de crédito do mesmo banco. Ligue cada bilhete à ficha.",
         "goal": "Arraste ou toque na ficha e depois no bilhete.",
         "h": "Leia um bilhete de cada vez e pergunte do que ele fala. Depois procure a ficha com essa descrição.",
         "init": [-1, -1, -1],
@@ -5130,7 +5130,7 @@
       },
       {
         "kind": "pair",
-        "q": "De onde vêm os créditos de cada letra que Pedro olhou?",
+        "q": "De onde vêm os créditos de cada letra que Dedé olhou?",
         "goal": "Compare as fichas e decida em cada linha.",
         "h": "Leia a pergunta de cada linha e confira qual ficha responde a ela.",
         "init": [-1, -1],
@@ -5171,7 +5171,7 @@
       },
       {
         "kind": "review",
-        "q": "Duas LCIs têm emissores e prazos diferentes. Pedro precisa do dinheiro em 120 dias. Uma libera em 90 e a outra em 360.",
+        "q": "Duas LCIs têm emissores e prazos diferentes. Dedé precisa do dinheiro em 200 dias. Uma libera em 190 e a outra em 360.",
         "goal": "Marque as duas conclusões que os dados sustentam.",
         "h": "Quantos dias faltam até o uso do dinheiro?",
         "init": [0, 0, 0],
@@ -5181,12 +5181,12 @@
           "items": [
             "A sigla garante prazos iguais.",
             "O setor do lastro é o mesmo.",
-            "Só uma libera antes do prazo de Pedro."
+            "Só uma libera antes do prazo de Dedé."
           ]
         },
         "example": [["flip", 0], ["flip", 1], ["flip", 1]],
         "lines": [
-          "Um exemplo separado, que não é o seu caso. Nina recebe R$ 1.500 de salário na carteira assinada e paga R$ 120 de contribuição ao INSS.",
+          "Um exemplo separado, que não é o seu caso. Debinha recebe R$ 1.700 líquidos no fim do mês e guarda R$ 170.",
           "A frase A tem apoio nos dados do exemplo. Marquei a A.",
           "Marquei a B para conferir. Ela não tem apoio nos dados do exemplo.",
           "Tirei a B e marquei a C, que tem apoio nos dados. Agora é a sua vez, com o seu caso."
@@ -5198,18 +5198,18 @@
           "A segunda continua atrasada."
         ],
         "training": {
-          "q": "Exemplo de treino · Nina recebe R$ 1.500 de salário na carteira assinada e paga R$ 120 de contribuição ao INSS.",
+          "q": "Exemplo de treino · Debinha recebe R$ 1.700 líquidos no fim do mês e guarda R$ 170.",
           "items": [
-            "A contribuição é 8% do salário.",
-            "O salário líquido é R$ 1.500.",
-            "Antes de outros descontos, sobram R$ 1.380."
+            "Ela guarda 10% do que recebe.",
+            "Sobram R$ 1.700 para gastar.",
+            "Sobram R$ 1.530 para gastar."
           ],
           "img": "plant"
         },
         "speech": [
           "A sigla garante prazos iguais.",
           "O setor do lastro é o mesmo.",
-          "Só uma libera antes do prazo de Pedro."
+          "Só uma libera antes do prazo de Dedé."
         ]
       }
     ]
@@ -5254,7 +5254,7 @@
         ],
         "rows": [
           ["bank", "FGC", "Instituições associadas"],
-          ["branch", "FGCoop", "Sistema cooperativo"],
+          ["coop", "FGCoop", "Sistema cooperativo"],
           ["graph", "Sem os dois", "Não é depósito coberto"]
         ],
         "facts": [
@@ -5282,7 +5282,7 @@
         "visual": {
           "cards": [
             ["bank", "FGC", "Instituições associadas"],
-            ["branch", "FGCoop", "Sistema cooperativo"]
+            ["coop", "FGCoop", "Sistema cooperativo"]
           ],
           "rows": [
             "Um CDB elegível no banco digital de Igor.",
@@ -5480,10 +5480,10 @@
           "Saldo B · R$ 120 mil. Dentro dos limites · R$ 240 mil.",
           "Voltei um passo. Saldo B · R$ 100 mil. Dentro dos limites · R$ 220 mil. Agora é a sua vez."
         ],
-        "ask": "Se os dois saldos estivessem no mesmo grupo, quanto ficaria acima do teto?",
+        "ask": "Se os dois saldos, de R$ 150 mil cada, estivessem no mesmo grupo, quanto passaria do teto de R$ 250 mil?",
         "proof": ["R$ 50 mil.", "Nada.", "R$ 150 mil."],
         "evidence": "Dentro dos limites · R$ 300 mil. Excedente · R$ 0.",
-        "cue": "No mesmo grupo, os saldos se somam antes do teto. Compare essa soma com o limite.",
+        "cue": "Some os dois saldos. Depois tire R$ 250 mil.",
         "forecast": ["Nos dois grupos, os R$ 300 mil cabem nos limites?", "Sim", "Não"],
         "training": {
           "q": "Exemplo de treino. Compare o saldo de cada grupo com seu próprio limite. Depois some os valores cobertos.",
@@ -5498,7 +5498,7 @@
       },
       {
         "kind": "review",
-        "q": "O tio de Nina tem R$ 150 mil elegíveis em cada um de dois bancos do mesmo grupo. Há folga global.",
+        "q": "O tio de Debinha tem R$ 150 mil elegíveis em cada um de dois bancos do mesmo grupo. Há folga global.",
         "goal": "Marque as duas conclusões que os dados sustentam.",
         "h": "De qual conglomerado é cada banco?",
         "init": [0, 0, 0],
@@ -5513,7 +5513,7 @@
         },
         "example": [["flip", 0], ["flip", 1], ["flip", 1]],
         "lines": [
-          "Um exemplo separado, que não é o seu caso. O primeiro salário de estágio de Rafa é R$ 900. Ele separa R$ 180 para a faculdade.",
+          "Um exemplo separado, que não é o seu caso. A primeira bolsa de estágio de Dedé é R$ 900. Ele separa R$ 180 para a faculdade.",
           "A frase A tem apoio nos dados do exemplo. Marquei a A.",
           "Marquei a B para conferir. Ela não tem apoio nos dados do exemplo.",
           "Tirei a B e marquei a C, que tem apoio nos dados. Agora é a sua vez, com o seu caso."
@@ -5521,9 +5521,9 @@
         "ask": "Se fossem dois grupos independentes, nas mesmas condições, quanto ficaria dentro dos tetos?",
         "proof": ["R$ 150 mil.", "R$ 300 mil.", "R$ 250 mil."],
         "training": {
-          "q": "Exemplo de treino · O primeiro salário de estágio de Rafa é R$ 900. Ele separa R$ 180 para a faculdade.",
+          "q": "Exemplo de treino · A primeira bolsa de estágio de Dedé é R$ 900. Ele separa R$ 180 para a faculdade.",
           "items": [
-            "Ele separa 20% do salário.",
+            "Ele separa 20% da bolsa.",
             "Sobram R$ 820 para o mês.",
             "Ficam R$ 720 para os outros gastos."
           ],
@@ -5545,8 +5545,8 @@
       "O mês seguinte",
       "Caso inicial",
       "Nova condição",
-      "Há recibos de abril e maio.",
-      "Há uma estimativa para junho, sem recibo de pagamento.",
+      "Há recibos de agosto e setembro.",
+      "Há uma estimativa para outubro, sem recibo de pagamento.",
       "Critério",
       "O que verificar",
       "Diferencie as datas dos recibos e da projeção.",
@@ -5562,7 +5562,7 @@
     "rounds": [
       {
         "kind": "link",
-        "q": "Theo organiza os dados do fundo imobiliário que comprou. Que critério combina com cada bilhete?",
+        "q": "Dedé organiza os dados do fundo imobiliário que comprou. Que critério combina com cada bilhete?",
         "goal": "Arraste ou toque na ficha e depois no bilhete.",
         "h": "Leia um bilhete de cada vez e pergunte do que ele fala. Depois procure a ficha com essa descrição.",
         "init": [-1, -1, -1],
@@ -5597,7 +5597,7 @@
       },
       {
         "kind": "pair",
-        "q": "Que registro de Theo comprova uma entrada e qual é uma previsão?",
+        "q": "Que registro de Dedé comprova uma entrada e qual é uma previsão?",
         "goal": "Compare as fichas e decida em cada linha.",
         "h": "Leia a pergunta de cada linha e confira qual ficha responde a ela.",
         "init": [-1, -1],
@@ -5641,7 +5641,7 @@
       },
       {
         "kind": "review",
-        "q": "O fundo de Theo pagou R$ 1,10 por cota em agosto e R$ 0,80 em setembro.",
+        "q": "O fundo de Dedé pagou R$ 1,10 por cota em agosto e R$ 0,80 em setembro.",
         "goal": "Marque as duas conclusões que os dados sustentam.",
         "h": "Separe a data dos comprovantes da data da projeção.",
         "init": [0, 0, 0],
@@ -5693,7 +5693,7 @@
       "Caso inicial",
       "Nova condição",
       "O relatório descreve empresas de setores diferentes.",
-      "Uma das empresas informa perda de receita. A outra não publicou mudança.",
+      "Uma das empresas perdeu o principal cliente. A outra não publicou mudança.",
       "Critério",
       "O que verificar",
       "Procure o vínculo entre o certificado e o ativo representado.",
@@ -5709,7 +5709,7 @@
     "rounds": [
       {
         "kind": "link",
-        "q": "Theo comprou um BDR de uma empresa de games. Ligue cada bilhete à ficha.",
+        "q": "Dedé comprou um BDR de uma empresa de games. Ligue cada bilhete à ficha.",
         "goal": "Arraste ou toque na ficha e depois no bilhete.",
         "h": "Leia um bilhete de cada vez e pergunte do que ele fala. Depois procure a ficha com essa descrição.",
         "init": [-1, -1, -1],
@@ -5717,7 +5717,7 @@
         "visual": {},
         "example": [["pick", 1], ["place", 0], ["place", 0]],
         "lines": [
-          "Leia o primeiro bilhete. Theo negocia o BDR na bolsa brasileira.",
+          "Leia o primeiro bilhete. Dedé negocia o BDR na bolsa brasileira.",
           "Para mostrar o gesto, escolhi a ficha Ativo representado. Ainda não é uma resposta.",
           "A ficha entrou no bilhete. Para tirar, toque no bilhete de novo.",
           "A ficha voltou ao lugar. Agora leia cada bilhete e decida você."
@@ -5728,13 +5728,13 @@
           ["dial", "Câmbio", "Relação entre moedas"]
         ],
         "facts": [
-          "Theo negocia o BDR na bolsa brasileira.",
+          "Dedé negocia o BDR na bolsa brasileira.",
           "A ação da empresa de games está na bolsa de outro país.",
           "O dólar ficou mais caro em reais."
         ],
         "ids": [2, 0, 1],
         "speech": [
-          "Theo negocia o BDR na bolsa brasileira.",
+          "Dedé negocia o BDR na bolsa brasileira.",
           "A ação da empresa de games está na bolsa de outro país.",
           "O dólar ficou mais caro em reais.",
           "Câmbio. Relação entre moedas",
@@ -5755,7 +5755,7 @@
             ["globe", "Ativo representado", "Origem da exposição"]
           ],
           "rows": [
-            "Theo comprou o recibo na bolsa daqui, em reais.",
+            "Dedé comprou o recibo na bolsa daqui, em reais.",
             "A empresa de games, que dá lastro ao recibo, teve prejuízo."
           ]
         },
@@ -5772,7 +5772,7 @@
           "Não. Depende do ativo representado e das condições.",
           "Todo ETF compra uma ação só."
         ],
-        "evidence": "Theo comprou o recibo na bolsa daqui, em reais. → Certificado. A empresa de games, que dá lastro ao recibo, teve prejuízo. → Ativo representado.",
+        "evidence": "Dedé comprou o recibo na bolsa daqui, em reais. → Certificado. A empresa de games, que dá lastro ao recibo, teve prejuízo. → Ativo representado.",
         "cue": "O que está por trás do certificado? É ali que o risco começa.",
         "forecast": ["Qual ficha corresponde à situação A?", "Certificado", "Ativo representado"],
         "training": {
@@ -5782,13 +5782,13 @@
         "speech": [
           "Certificado. Negociado aqui",
           "Ativo representado. Origem da exposição",
-          "Theo comprou o recibo na bolsa daqui, em reais.",
+          "Dedé comprou o recibo na bolsa daqui, em reais.",
           "A empresa de games, que dá lastro ao recibo, teve prejuízo."
         ]
       },
       {
         "kind": "review",
-        "q": "Theo tem dois BDRs de empresas de setores diferentes. Os dois são negociados em reais.",
+        "q": "Dedé tem dois BDRs de empresas de setores diferentes. Os dois são negociados em reais.",
         "goal": "Marque as duas conclusões que os dados sustentam.",
         "h": "Ache a ligação entre cada certificado e o ativo que ele representa.",
         "init": [0, 0, 0],
@@ -5839,8 +5839,8 @@
       "Lucro e distribuição",
       "Caso inicial",
       "Nova condição",
-      "No segundo trimestre o resultado foi reinvestido.",
-      "O novo comunicado aprova R$ 1 por ação para a data indicada.",
+      "No segundo semestre o lucro foi reinvestido.",
+      "O novo comunicado aprova R$ 0,50 por ação para a data indicada.",
       "Critério",
       "O que verificar",
       "Multiplique o repasse aprovado pela quantidade de ações.",
@@ -5856,7 +5856,7 @@
     "rounds": [
       {
         "kind": "link",
-        "q": "Nina acompanha a empresa de que é sócia. Ligue cada bilhete à ficha.",
+        "q": "Debinha acompanha a empresa de que é sócia. Ligue cada bilhete à ficha.",
         "goal": "Arraste ou toque na ficha e depois no bilhete.",
         "h": "Leia um bilhete de cada vez e pergunte do que ele fala. Depois procure a ficha com essa descrição.",
         "init": [-1, -1, -1],
@@ -5891,7 +5891,7 @@
       },
       {
         "kind": "pair",
-        "q": "O lucro da empresa e o valor repassado a Nina são a mesma coisa?",
+        "q": "O lucro da empresa e o valor repassado a Debinha são a mesma coisa?",
         "goal": "Compare as fichas e decida em cada linha.",
         "h": "Leia a pergunta de cada linha e confira qual ficha responde a ela.",
         "init": [-1, -1],
@@ -5903,7 +5903,7 @@
           ],
           "rows": [
             "A empresa vendeu menos e ganhou menos no trimestre.",
-            "Caiu na conta de Nina um valor por ação que ela tem."
+            "Caiu na conta de Debinha um valor por ação que ela tem."
           ]
         },
         "example": [["set", 0, 0], ["set", 0, 1], ["set", 0, 0]],
@@ -5919,7 +5919,7 @@
           "Dividendo é juro fixo garantido por mês.",
           "O preço de venda sozinho mostra todo o retorno."
         ],
-        "evidence": "A empresa vendeu menos e ganhou menos no trimestre. → Resultado. Caiu na conta de Nina um valor por ação que ela tem. → Distribuição.",
+        "evidence": "A empresa vendeu menos e ganhou menos no trimestre. → Resultado. Caiu na conta de Debinha um valor por ação que ela tem. → Distribuição.",
         "cue": "O retorno de quem é sócio vem de onde? E o que nele é garantido?",
         "forecast": ["Qual ficha corresponde à situação A?", "Resultado", "Distribuição"],
         "training": {
@@ -5930,12 +5930,12 @@
           "Distribuição. Repasse aos sócios",
           "Resultado. Desempenho da empresa",
           "A empresa vendeu menos e ganhou menos no trimestre.",
-          "Caiu na conta de Nina um valor por ação que ela tem."
+          "Caiu na conta de Debinha um valor por ação que ela tem."
         ]
       },
       {
         "kind": "review",
-        "q": "A empresa de Nina pagou R$ 0,60 por ação num semestre. No seguinte, teve lucro e reinvestiu tudo.",
+        "q": "A empresa de Debinha pagou R$ 0,60 por ação num semestre. No seguinte, teve lucro e reinvestiu tudo.",
         "goal": "Marque as duas conclusões que os dados sustentam.",
         "h": "Um repasse aprovado vale por ação. O que muda com o número de ações?",
         "init": [0, 0, 0],
@@ -6029,7 +6029,7 @@
       },
       {
         "kind": "lab",
-        "q": "Para a reserva da faculdade, compare 0,5% ao mês com 5,6% ao ano, antes da TR. Use capitalização composta.",
+        "q": "Para a reserva da faculdade, compare duas regras da poupança: 0,5% ao mês e 5,6% ao ano, antes da TR. Use capitalização composta.",
         "goal": "Converta a taxa mensal para doze meses. Compare o resultado com a taxa anual.",
         "h": "Repita o fator 1,005 a cada mês. A TR ficou fora deste teste.",
         "init": [0, 0],
@@ -6063,8 +6063,8 @@
           "Somar as duas taxas.",
           "Usar o mesmo período e conferir as regras e a TR."
         ],
-        "evidence": "Acumulado · 6,17%. Compare com 5,6% somente ao completar 12 meses..",
-        "cue": "Antes da TR, 0,5% ao mês equivale a cerca de 6,17% ao ano.",
+        "evidence": "Acumulado · 6,17%. Compare com 5,6% somente ao completar 12 meses.",
+        "cue": "0,5% é de um mês e 5,6% é de um ano. O que fazer antes de comparar?",
         "forecast": ["Em doze meses o acumulado supera 5,6%?", "Não", "Sim"],
         "training": {
           "q": "Exemplo de treino. Repita o fator 1,005 a cada mês. A TR ficou fora deste teste.",
@@ -6094,7 +6094,7 @@
         },
         "example": [["flip", 0], ["flip", 1], ["flip", 1]],
         "lines": [
-          "Um exemplo separado, que não é o seu caso. Nina recebe R$ 1.500 de salário na carteira assinada e paga R$ 120 de contribuição ao INSS.",
+          "Um exemplo separado, que não é o seu caso. Debinha recebe R$ 1.700 líquidos no fim do mês e guarda R$ 170.",
           "A frase A tem apoio nos dados do exemplo. Marquei a A.",
           "Marquei a B para conferir. Ela não tem apoio nos dados do exemplo.",
           "Tirei a B e marquei a C, que tem apoio nos dados. Agora é a sua vez, com o seu caso."
@@ -6102,11 +6102,11 @@
         "ask": "Que taxa anual equivale a 0,8% ao mês, com duas casas?",
         "proof": ["10,03%.", "9,60%.", "0,80%."],
         "training": {
-          "q": "Exemplo de treino · Nina recebe R$ 1.500 de salário na carteira assinada e paga R$ 120 de contribuição ao INSS.",
+          "q": "Exemplo de treino · Debinha recebe R$ 1.700 líquidos no fim do mês e guarda R$ 170.",
           "items": [
-            "A contribuição é 8% do salário.",
-            "O salário líquido é R$ 1.500.",
-            "Antes de outros descontos, sobram R$ 1.380."
+            "Ela guarda 10% do que recebe.",
+            "Sobram R$ 1.700 para gastar.",
+            "Sobram R$ 1.530 para gastar."
           ],
           "img": "jar"
         },
@@ -6151,7 +6151,7 @@
                 "R$ 800 mil",
                 "R$ 900 mil",
                 "R$ 950 mil",
-                "R$ 1.000 mil"
+                "R$ 1 milhão"
               ]
             },
             {
@@ -6185,7 +6185,7 @@
           "Já pago. R$ 0.",
           "Crédito. R$ 0.",
           "Pagamento possível · R$ 0",
-          "Margem global · R$ 1.000 mil"
+          "Margem global · R$ 1 milhão"
         ]
       },
       {
@@ -6209,7 +6209,7 @@
                 "R$ 800 mil",
                 "R$ 900 mil",
                 "R$ 950 mil",
-                "R$ 1.000 mil"
+                "R$ 1 milhão"
               ]
             },
             {
@@ -6242,7 +6242,7 @@
           "Todo o saldo global deve ser pago."
         ],
         "evidence": "Pagamento possível · R$ 250 mil. Margem global · R$ 300 mil.",
-        "cue": "As duas restrições valem ao mesmo tempo.",
+        "cue": "De quanto é o crédito? Quanto o teto do grupo permite?",
         "forecast": ["A margem global permite pagar os R$ 250 mil?", "Sim", "Não"],
         "training": {
           "q": "Exemplo de treino. Use o menor valor entre a margem global e o crédito dentro do limite ordinário.",
@@ -6252,12 +6252,12 @@
           "Já pago. R$ 0.",
           "Crédito. R$ 0.",
           "Pagamento possível · R$ 0",
-          "Margem global · R$ 1.000 mil"
+          "Margem global · R$ 1 milhão"
         ]
       },
       {
         "kind": "review",
-        "q": "Na mesma janela de quatro anos, o FGC já pagou R$ 850 mil ao avô de Nina. Um novo crédito elegível chega ao teto ordinário de R$ 250 mil.",
+        "q": "Na mesma janela de quatro anos, o FGC já pagou R$ 850 mil ao avô de Debinha. Um novo crédito elegível chega ao teto ordinário de R$ 250 mil.",
         "goal": "Marque as duas conclusões que os dados sustentam.",
         "h": "Confira os dois limites ao mesmo tempo: o ordinário e o que sobra do global.",
         "init": [0, 0, 0],
@@ -6415,14 +6415,14 @@
           "Aporte mensal · R$ 250. Livre no mês · R$ 590.",
           "Voltei um passo. Aporte mensal · R$ 200. Livre no mês · R$ 640. Agora é a sua vez."
         ],
-        "ask": "Como preservar mais dinheiro livre sem abandonar a meta?",
+        "ask": "Já há R$ 400 para a meta de R$ 3.600 em 10 meses. Como ter mais dinheiro livre sem abandonar a meta?",
         "proof": [
           "Usar o menor aporte suficiente de R$ 320, mantendo o mesmo lazer.",
           "Reduzir o aporte a R$ 250.",
-          "Ignorar o imprevisto já ocorrido."
+          "Gastar os R$ 400 já guardados e manter o aporte."
         ],
         "evidence": "O plano reserva lazer e atinge a meta. Um aporte maior deixa menos para o mês.",
-        "cue": "A meta exige pelo menos R$ 3.200 em dez meses. Aumentar o prazo permitiria aportar menos.",
+        "cue": "Quanto falta para a meta? Divida por dez meses.",
         "forecast": ["Manter R$ 250 por mês ainda basta?", "Sim", "Não"],
         "training": {
           "q": "Exemplo de treino. Divida o que falta pelo prazo. A soma de lazer e aporte não pode exceder R$ 1.140.",
@@ -6452,7 +6452,7 @@
         },
         "example": [["flip", 0], ["flip", 1], ["flip", 1]],
         "lines": [
-          "Um exemplo separado, que não é o seu caso. O primeiro salário de estágio de Rafa é R$ 900. Ele separa R$ 180 para a faculdade.",
+          "Um exemplo separado, que não é o seu caso. A primeira bolsa de estágio de Dedé é R$ 900. Ele separa R$ 180 para a faculdade.",
           "A frase A tem apoio nos dados do exemplo. Marquei a A.",
           "Marquei a B para conferir. Ela não tem apoio nos dados do exemplo.",
           "Tirei a B e marquei a C, que tem apoio nos dados. Agora é a sua vez, com o seu caso."
@@ -6460,9 +6460,9 @@
         "ask": "Se o prazo cair para dez meses, quanto aportar por mês?",
         "proof": ["R$ 200.", "R$ 240.", "R$ 300."],
         "training": {
-          "q": "Exemplo de treino · O primeiro salário de estágio de Rafa é R$ 900. Ele separa R$ 180 para a faculdade.",
+          "q": "Exemplo de treino · A primeira bolsa de estágio de Dedé é R$ 900. Ele separa R$ 180 para a faculdade.",
           "items": [
-            "Ele separa 20% do salário.",
+            "Ele separa 20% da bolsa.",
             "Sobram R$ 820 para o mês.",
             "Ficam R$ 720 para os outros gastos."
           ],
@@ -6563,14 +6563,14 @@
           "Meses · 5. Montante · R$ 3.153,04.",
           "Voltei um passo. Meses · 4. Montante · R$ 3.121,82. Agora é a sua vez."
         ],
-        "ask": "De onde vêm os R$ 25,16 de diferença?",
+        "ask": "De onde vêm os R$ 25,17 de diferença?",
         "proof": [
           "A taxa foi maior no regime composto.",
           "Houve um aporte extra.",
           "Os juros anteriores também renderam."
         ],
-        "evidence": "Montante · R$ 3.430,16. Simples R$ 3.405 · Diferença R$ 25,16.",
-        "cue": "O fator de 1,015 atuou sobre o saldo atualizado nove vezes.",
+        "evidence": "Montante · R$ 3.430,17. Simples R$ 3.405 · Diferença R$ 25,17.",
+        "cue": "Do segundo mês em diante, sobre que valor cada regime calcula os juros?",
         "forecast": ["Os saldos já diferem no primeiro mês?", "Sim", "Não"],
         "training": {
           "q": "Exemplo de treino. No regime simples só o capital inicial rende. Compare os meses 1 e 2.",
@@ -6737,8 +6737,8 @@
           "As contribuições de 6 e −6 pontos se compensam.",
           "Nenhum preço mudou."
         ],
-        "evidence": "Índice da cesta · 0%. Alimentos +6 p.p. · Transporte −6 p.p..",
-        "cue": "Os pesos mudam o impacto de cada preço no total.",
+        "evidence": "Índice da cesta · 0%. Alimentos +6 p.p. · Transporte −6 p.p.",
+        "cue": "Multiplique o peso de cada grupo pela variação dele.",
         "forecast": ["A cesta pode ficar estável com preços diferentes?", "Sim", "Não"],
         "training": {
           "q": "Exemplo de treino. Multiplique cada variação pelo peso inicial do grupo. Use sinal negativo para a queda.",
@@ -6753,7 +6753,7 @@
       },
       {
         "kind": "review",
-        "q": "Na cesta fixa de Bia, transporte pesa 30% e sobe 20%. Alimentação pesa 70% e cai 5%.",
+        "q": "Na cesta fixa de Debinha, transporte pesa 30% e sobe 20%. Alimentação pesa 70% e cai 5%.",
         "goal": "Marque as duas conclusões que os dados sustentam.",
         "h": "Quanto cada grupo pesa na cesta? Isso muda o efeito da variação.",
         "init": [0, 0, 0],
@@ -6807,7 +6807,7 @@
       {
         "kind": "lab",
         "q": "Intercâmbio de R$ 2.060 no mês 4. Aplicação de R$ 2.000 a 1% ao mês por 6 meses. Bloqueio até o mês 6.",
-        "goal": "Ajuste a liberação e o prazo do projeto. Desconte R$ 10 e 15% do ganho positivo.",
+        "goal": "Marque o mês em que o dinheiro é liberado e o mês do uso. A tela já desconta R$ 10 de tarifa e 20% de imposto sobre o ganho (de 181 a 360 dias).",
         "h": "Verifique a data antes do saldo. O líquido projetado vale no fim da aplicação, sem novos aportes.",
         "init": [0, 0],
         "bounds": [[0, 10], [0, 10]],
@@ -6838,12 +6838,12 @@
           "q": "Exemplo de treino. Verifique a data antes do saldo. O líquido projetado vale no fim da aplicação, sem novos aportes.",
           "init": [1, 1]
         },
-        "speech": ["Liberação. 0.", "Uso. 0.", "Acesso a tempo", "Líquido no mês 6 · R$ 2.094,58"]
+        "speech": ["Liberação. 0.", "Uso. 0.", "Acesso a tempo", "Líquido no mês 6 · R$ 2.088,43"]
       },
       {
         "kind": "lab",
         "q": "Intercâmbio de R$ 3.200 no mês 9. Aplicação de R$ 3.000 a 1,5% ao mês por 9 meses. Bloqueio até o mês 8.",
-        "goal": "Ajuste a liberação e o prazo do projeto. Desconte R$ 10 e 15% do ganho positivo.",
+        "goal": "Marque o mês em que o dinheiro é liberado e o mês do uso. A tela já desconta R$ 10 de tarifa e 20% de imposto sobre o ganho (de 181 a 360 dias).",
         "h": "Verifique a data antes do saldo. O líquido projetado vale no fim da aplicação, sem novos aportes.",
         "init": [0, 0],
         "bounds": [[0, 10], [0, 10]],
@@ -6870,26 +6870,26 @@
           "Uso · 2. Acesso a tempo.",
           "Voltei um passo. Uso · 1. Acesso atrasado. Agora é a sua vez."
         ],
-        "ask": "Qual conclusão cabe sob as hipóteses do exercício?",
+        "ask": "A meta é de R$ 3.200 no mês 9. Que conclusão cabe neste plano?",
         "proof": [
           "O líquido supera R$ 3.200 e há acesso no mês 9. Ainda é preciso verificar riscos e custos.",
           "O ganho é garantido por uma simulação.",
           "O saldo bruto já desconta o imposto."
         ],
-        "evidence": "Acesso a tempo. Líquido no mês 9 · R$ 3.355,64.",
-        "cue": "O líquido previsto considera imposto sobre o ganho e tarifa. Faltam confirmar condições reais de resgate e risco.",
+        "evidence": "Acesso a tempo. Líquido no mês 9 · R$ 3.334,14.",
+        "cue": "O dinheiro chega a tempo? E basta? Falta olhar o que a conta não mostra.",
         "forecast": ["A projeção líquida basta e a data permite acesso?", "Não", "Sim"],
         "training": {
           "q": "Exemplo de treino. Verifique a data antes do saldo. O líquido projetado vale no fim da aplicação, sem novos aportes.",
           "init": [1, 1]
         },
-        "speech": ["Liberação. 0.", "Uso. 0.", "Acesso a tempo", "Líquido no mês 9 · R$ 3.355,64"]
+        "speech": ["Liberação. 0.", "Uso. 0.", "Acesso a tempo", "Líquido no mês 9 · R$ 3.334,14"]
       },
       {
         "kind": "review",
-        "q": "Lara precisa de R$ 2.400 no mês 12 para a faculdade. A projeção líquida é R$ 2.486,50 no mês 12, com resgate liberado a partir do mês 10.",
+        "q": "Debinha precisa de R$ 2.400 no mês 12 para a faculdade. A projeção líquida é R$ 2.486,50 no mês 12, com resgate liberado a partir do mês 10.",
         "goal": "Marque as duas conclusões que os dados sustentam.",
-        "h": "O dinheiro vai estar livre no dia em que Lara precisa dele?",
+        "h": "O dinheiro vai estar livre no dia em que Debinha precisa dele?",
         "init": [0, 0, 0],
         "bounds": [[0, 1], [0, 1], [0, 1]],
         "visual": {
@@ -7020,7 +7020,7 @@
           "B, pois atende a meta e economiza R$ 40."
         ],
         "evidence": "A · R$ 320   /   B · R$ 280. A · 2.700 g úteis   /   B · 2.400 g úteis.",
-        "cue": "Quatro pacotes de A custam R$ 320. Três de B custam R$ 280, com os fretes.",
+        "cue": "Some o frete de cada pedido. Depois compare os totais.",
         "forecast": ["O frete maior impede B de ser a mais barata?", "Não", "Sim"],
         "training": {
           "q": "Exemplo de treino. Calcule o peso útil de cada pacote. Arredonde o número de pacotes para cima e some o frete uma vez.",
@@ -7035,7 +7035,7 @@
       },
       {
         "kind": "review",
-        "q": "A ONG de Lara precisa de 3.000 g úteis de ração. A rende 850 g por saco de R$ 20, com frete de R$ 6. B rende 1.100 g por R$ 24, com frete de R$ 10.",
+        "q": "A ONG de Debinha precisa de 3.000 g úteis de ração. A rende 850 g por saco de R$ 20, com frete de R$ 6. B rende 1.100 g por R$ 24, com frete de R$ 10.",
         "goal": "Marque as duas conclusões que os dados sustentam.",
         "h": "Compare os pedidos completos, com um frete por oferta.",
         "init": [0, 0, 0],
@@ -7050,7 +7050,7 @@
         },
         "example": [["flip", 0], ["flip", 1], ["flip", 1]],
         "lines": [
-          "Um exemplo separado, que não é o seu caso. Nina recebe R$ 1.500 de salário na carteira assinada e paga R$ 120 de contribuição ao INSS.",
+          "Um exemplo separado, que não é o seu caso. Debinha recebe R$ 1.700 líquidos no fim do mês e guarda R$ 170.",
           "A frase A tem apoio nos dados do exemplo. Marquei a A.",
           "Marquei a B para conferir. Ela não tem apoio nos dados do exemplo.",
           "Tirei a B e marquei a C, que tem apoio nos dados. Agora é a sua vez, com o seu caso."
@@ -7058,11 +7058,11 @@
         "ask": "Se o frete de B subir para R$ 16, qual oferta fica mais barata?",
         "proof": ["A, por R$ 2.", "B, por R$ 4.", "As duas empatam."],
         "training": {
-          "q": "Exemplo de treino · Nina recebe R$ 1.500 de salário na carteira assinada e paga R$ 120 de contribuição ao INSS.",
+          "q": "Exemplo de treino · Debinha recebe R$ 1.700 líquidos no fim do mês e guarda R$ 170.",
           "items": [
-            "A contribuição é 8% do salário.",
-            "O salário líquido é R$ 1.500.",
-            "Antes de outros descontos, sobram R$ 1.380."
+            "Ela guarda 10% do que recebe.",
+            "Sobram R$ 1.700 para gastar.",
+            "Sobram R$ 1.530 para gastar."
           ],
           "img": "market"
         },

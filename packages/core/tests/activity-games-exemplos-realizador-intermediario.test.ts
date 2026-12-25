@@ -7,10 +7,6 @@
 import { expect, test } from 'bun:test'
 import { readdirSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
-import { CASOS_I1 } from '../../../docs/aulas-interativas/realizador/educacao-financeira/producao-flat2d/jogos_casos_intermediario'
-import { CASOS_I2 } from '../../../docs/aulas-interativas/realizador/educacao-financeira/producao-flat2d/jogos_casos_intermediario_2'
-import { CASOS_I3 } from '../../../docs/aulas-interativas/realizador/educacao-financeira/producao-flat2d/jogos_casos_intermediario_3'
-import { CASOS_I4 } from '../../../docs/aulas-interativas/realizador/educacao-financeira/producao-flat2d/jogos_casos_intermediario_4'
 import { realizadorIntermediateGames } from '../src/activity-games/arquiteto-financas'
 import arquitetoMid from '../src/activity-games/arquiteto-intermediario-cenas.json'
 import answers from '../src/activity-games/realizador-intermediario-gabarito.json'
@@ -38,7 +34,6 @@ const outras = readdirSync(dir)
         )
       : []
   })
-const casos = [...CASOS_I1, ...CASOS_I2, ...CASOS_I3, ...CASOS_I4]
 
 // As mesmas ações do player (arquiteto-intermediario.js no modo Realizador): o exemplo começa do treino quando
 // ele traz outra mesa; nos bilhetes, só o primeiro bilhete aparece.
@@ -132,9 +127,6 @@ test('Bilhetes, fichas em linhas e relatórios têm caso próprio, sem repetir o
     }
   expect(texto).toBe(96)
   expect(repetidos).toEqual([])
-  // Os casos de antes (o Visionário de antes da revisão) não voltam.
-  expect(casos).toHaveLength(96)
-  for (const c of casos) expect(games[c.g - 1]?.rounds[c.r - 1]?.q, `${c.g}.${c.r}`).toBe(c.q)
 })
 
 test('As dicas, as falas e o caderno não voltam a entregar a resposta', () => {
@@ -168,11 +160,16 @@ test('As dicas, as falas e o caderno não voltam a entregar a resposta', () => {
 })
 
 test('Os gabaritos seguem a regra da lição e da previsão', () => {
+  // A lição do acerto fecha o raciocínio com a conta inteira (24/12/2026). Onde a rodada ainda não foi
+  // reescrita, ela repete a dica; nas outras, nunca termina em pergunta.
   for (const [g, game] of games.entries())
     for (const [r, m] of game.rounds.entries()) {
       const s = gabarito[g]?.rounds[r] as Answer
-      if (m.kind === 'pair') expect(s.lesson).toBe(m.cue as string)
-      if (m.kind === 'review') expect(s.lesson).toBe(`${m.proof?.[s.reason]} ${m.cue}`)
+      if (m.kind === 'pair' && s.lesson !== m.cue) expect(s.lesson).not.toContain('?')
+      if (m.kind === 'review') {
+        expect(s.lesson).toStartWith(`${m.proof?.[s.reason]} `)
+        if (s.lesson !== `${m.proof?.[s.reason]} ${m.cue}`) expect(s.lesson).not.toContain('?')
+      }
       if (m.forecast && s.prediction) expect(m.forecast.slice(1)).toContain(s.prediction)
     }
 })

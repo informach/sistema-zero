@@ -75,7 +75,7 @@
         "accepted": [[1, 0]],
         "reason": 1,
         "explanation": "Você diferenciou os dois casos.",
-        "lesson": "Reveja o que a empresa exige e compare o preço do kit com o dinheiro de Joana.",
+        "lesson": "R$ 230 cabem em R$ 250 e sobram R$ 20. Como a empresa exige o mouse, ele deixou de ser um extra.",
         "prediction": "R$ 25",
         "detail": "O adaptador também entra na conta: R$ 180 mais R$ 45 deixam R$ 25."
       },
@@ -105,7 +105,7 @@
         "accepted": [[2, 2]],
         "reason": 0,
         "explanation": "Montagem conferida.",
-        "lesson": "Uma entrada aumenta o saldo. O gasto que já foi pago continua registrado.",
+        "lesson": "R$ 300 mais R$ 250 dão R$ 550. O reembolso é uma entrada. O gasto que já foi pago continua registrado.",
         "prediction": "Cai R$ 300",
         "detail": "Uma saída extra reduz o dinheiro livre no mesmo valor."
       },
@@ -128,14 +128,14 @@
         "accepted": [[1, 1]],
         "reason": -1,
         "explanation": "Montagem conferida.",
-        "lesson": "A tem preço maior por caneta, mas uma caixa custa só R$ 54 e atende a seis pessoas."
+        "lesson": "Uma caixa A custa só R$ 54 e já traz as 6 canetas. Na caixa B cada caneta sai mais barata, mas a compra custa R$ 75."
       },
       {
         "mechanic": "fin_realizador",
         "accepted": [[2, 2]],
         "reason": 2,
         "explanation": "Montagem conferida.",
-        "lesson": "Conte quantas caixas de cada oferta chegam a 13 canetas e some o total de cada pedido.",
+        "lesson": "Três caixas A trazem 18 canetas e custam R$ 162. Duas caixas B trazem 20 canetas e custam R$ 150. B custa menos.",
         "prediction": "Duas A",
         "detail": "Nos dois casos é preciso comprar duas caixas. Compare os totais de R$ 108 e R$ 150."
       },
@@ -255,9 +255,9 @@
         "accepted": [[2, 4]],
         "reason": 1,
         "explanation": "Montagem conferida.",
-        "lesson": "Aplique a mesma taxa mensal ao novo valor e conte os dois meses.",
+        "lesson": "3% de R$ 1.200 são R$ 36 por mês. Em três meses, os juros simples somam R$ 108.",
         "prediction": "R$ 192",
-        "detail": "O ganho mensal é constante em R$ 48. Quatro meses somam R$ 192."
+        "detail": "O juro mensal é sempre R$ 48. Quatro meses somam R$ 192."
       },
       {
         "mechanic": "fin_realizador",
@@ -285,7 +285,7 @@
         "accepted": [[3]],
         "reason": 0,
         "explanation": "Montagem conferida.",
-        "lesson": "Some o juro do mês ao saldo que serviu de base.",
+        "lesson": "R$ 1.000 menos R$ 200 dão R$ 800 de dívida. Juros e encargos podem somar no máximo outros R$ 800. Depois do rotativo, o banco precisa oferecer um parcelamento.",
         "prediction": "Maior que o do segundo",
         "detail": "O terceiro mês começa com os juros dos dois meses anteriores na base."
       },
@@ -315,7 +315,7 @@
         "accepted": [[6]],
         "reason": 2,
         "explanation": "Montagem conferida.",
-        "lesson": "Amortização é o que reduz o principal depois dos juros.",
+        "lesson": "R$ 700 menos R$ 165 de juros dão R$ 535. A parte que diminui a dívida se chama amortização.",
         "prediction": "Sim",
         "detail": "Seis parcelas de R$ 700 somam R$ 4.200, R$ 600 acima do preço à vista."
       },
@@ -345,7 +345,7 @@
         "accepted": [[11]],
         "reason": 1,
         "explanation": "Montagem conferida.",
-        "lesson": "A conta exata divide a renda nova pelo preço novo da cesta e subtrai 1: cerca de 0,91% a mais.",
+        "lesson": "R$ 2.220 divididos por R$ 2.200 dão cerca de 1,009. São cerca de 0,9% a mais, porque os R$ 20 que sobram se comparam com a cesta de R$ 2.200.",
         "prediction": "A mesma quantidade",
         "detail": "Os dois valores foram multiplicados pelo mesmo fator."
       },
@@ -398,14 +398,14 @@
         "accepted": [[10]],
         "reason": -1,
         "explanation": "Montagem conferida.",
-        "lesson": "Preço vezes quantidade dá o valor desta produção final no exemplo."
+        "lesson": "10 peças a R$ 240 dão R$ 2.400 de produção final. O PIB soma os bens e serviços finais de um lugar num período."
       },
       {
         "mechanic": "fin_realizador",
         "accepted": [[8]],
         "reason": 2,
         "explanation": "Montagem conferida.",
-        "lesson": "Separe a mudança nas quantidades e a mudança nos preços. Este ateliê é só uma parte da economia.",
+        "lesson": "Foram 2 peças a menos em 10, uma queda de 20%. O preço subiu, por isso a receita continuou em R$ 2.400.",
         "prediction": "Menos peças",
         "detail": "A mesma receita passou de 10 peças de R$ 240 para 8 peças de R$ 300."
       },
@@ -435,8 +435,8 @@
         "accepted": [[1, 0]],
         "reason": 1,
         "explanation": "Você diferenciou os dois casos.",
-        "lesson": "Na nova data, os dois valores já estão livres? Compare quanto cada um entrega.",
-        "prediction": "R$ 3.160",
+        "lesson": "Os dois planos chegam antes do dia 45. R$ 3.141 menos R$ 3.110 dão R$ 31 a mais no plano B.",
+        "prediction": "R$ 3.110",
         "detail": "O plano B só libera o dinheiro 25 dias depois do vencimento."
       },
       {
@@ -465,7 +465,7 @@
         "accepted": [[1, 0]],
         "reason": 0,
         "explanation": "Você diferenciou os dois casos.",
-        "lesson": "O problema é o banco não pagar ou é conseguir o dinheiro antes da hora?",
+        "lesson": "É o risco de liquidez: Júlio não consegue transformar o CDB em dinheiro na hora em que precisa.",
         "prediction": "De mercado",
         "detail": "A perda veio do preço de venda. O banco continuava pagando em dia."
       },
@@ -495,7 +495,7 @@
         "accepted": [[0, 1]],
         "reason": 2,
         "explanation": "Você diferenciou os dois casos.",
-        "lesson": "Quantos pontos percentuais separam as duas taxas? Leve essa diferença aos R$ 5.000.",
+        "lesson": "A rendeu R$ 600 e B, R$ 675. A diferença é de R$ 75.",
         "prediction": "A",
         "detail": "B tem regra definida, mas o número final depende do CDI dos próximos meses."
       },
@@ -735,7 +735,7 @@
         "accepted": [[15]],
         "reason": 0,
         "explanation": "Montagem conferida.",
-        "lesson": "Tire os custos novos do saldo bruto antes de comparar com o preço da cesta.",
+        "lesson": "R$ 3.450 menos R$ 180 deixam R$ 3.270. Faltam R$ 30 para a cesta de R$ 3.300, então o saldo compra menos que antes.",
         "prediction": "Fica igual",
         "detail": "Depois dos custos restam R$ 3.300, o preço da mesma cesta."
       },
@@ -792,7 +792,7 @@
       },
       {
         "mechanic": "fin_realizador",
-        "accepted": [[1, 0]],
+        "accepted": [[0, 1]],
         "reason": 1,
         "explanation": "Você diferenciou os dois casos.",
         "lesson": "Proteja também quem pode cair no mesmo pedido.",
@@ -822,10 +822,10 @@
       },
       {
         "mechanic": "fin_realizador",
-        "accepted": [[1, 0]],
+        "accepted": [[0, 1]],
         "reason": 0,
         "explanation": "Você diferenciou os dois casos.",
-        "lesson": "O percentual é o mesmo. Mudou a base sobre a qual ele é calculado?",
+        "lesson": "8% de R$ 2.500 são R$ 200 e 8% de R$ 2.000 são R$ 160. O desconto caiu R$ 40.",
         "prediction": "Diminui",
         "detail": "Com a base menor, o desconto vai de R$ 200 para R$ 160."
       },
@@ -885,7 +885,7 @@
         "accepted": [[1, 0]],
         "reason": 1,
         "explanation": "Você diferenciou os dois casos.",
-        "lesson": "Escreva 90% como número decimal antes de multiplicar.",
+        "lesson": "0,9 vezes 12% dá 10,8%. É um pouco menos que o CDI.",
         "prediction": "Menor que o CDI",
         "detail": "Multiplicar uma taxa positiva por 0,9 diminui o valor."
       },
@@ -975,7 +975,7 @@
         "accepted": [[1, 0]],
         "reason": 1,
         "explanation": "Você diferenciou os dois casos.",
-        "lesson": "O plano B tem um total previsto. Desconte dele o que já foi pago.",
+        "lesson": "240 menos 36 dão 204 parcelas. São mais 17 anos de renda.",
         "prediction": "5 anos",
         "detail": "São 12 parcelas por ano: 60 parcelas dão 5 anos."
       },
@@ -1002,19 +1002,19 @@
       },
       {
         "mechanic": "fin_realizador",
-        "accepted": [[1, 0]],
+        "accepted": [[0, 1]],
         "reason": 0,
         "explanation": "Você diferenciou os dois casos.",
-        "lesson": "Olhe o dia em que o dinheiro aparece na conta, não o dia do pedido.",
-        "prediction": "O dia do crédito",
-        "detail": "O pedido pode ser aceito num dia e o dinheiro cair em outro."
+        "lesson": "0h40 cai dentro da pausa. Helena pode pedir antes da meia-noite ou depois de 1h, também no sábado.",
+        "prediction": "Na segunda",
+        "detail": "Sábado e domingo não são dias úteis."
       },
       {
         "mechanic": "fin_realizador",
         "accepted": [[1, 0, 1]],
         "reason": 1,
         "explanation": "Você usou evidências para justificar sua decisão.",
-        "lesson": "Nas regras de resgate e crédito de cada título. Separe quanto o título rende de quando o dinheiro fica disponível.",
+        "lesson": "Sim. O resgate funciona no feriado. Às 10h já passou a pausa, que vai de 0h a 1h.",
         "investigation": 0
       }
     ]
@@ -1035,9 +1035,9 @@
         "accepted": [[0, 1]],
         "reason": 2,
         "explanation": "Você diferenciou os dois casos.",
-        "lesson": "Ponha as duas datas de liberação ao lado do novo dia da entrada.",
+        "lesson": "Os dias 190 e 270 chegam antes do dia 300. As duas servem para a nova data.",
         "prediction": "Nenhuma",
-        "detail": "No dia 50, as duas letras ainda estão em carência."
+        "detail": "No dia 150, as duas letras ainda estão no prazo mínimo de 6 meses."
       },
       {
         "mechanic": "fin_realizador",
@@ -1092,10 +1092,10 @@
       },
       {
         "mechanic": "fin_realizador",
-        "accepted": [[1, 0]],
+        "accepted": [[0, 1]],
         "reason": 0,
         "explanation": "Você diferenciou os dois casos.",
-        "lesson": "Junte o que Wesley tem no mesmo grupo e compare com o limite.",
+        "lesson": "R$ 160 mil mais R$ 160 mil dão R$ 320 mil. Passam R$ 70 mil do teto de R$ 250 mil.",
         "prediction": "Para o grupo",
         "detail": "O limite ordinário considera o CPF e o conglomerado."
       },
@@ -1155,7 +1155,7 @@
         "accepted": [[1, 0]],
         "reason": 1,
         "explanation": "Você diferenciou os dois casos.",
-        "lesson": "Converta os 20 dólares em reais nas duas datas.",
+        "lesson": "20 dólares valiam R$ 110 e passaram a valer R$ 120. O valor em reais subiu R$ 10.",
         "prediction": "Cai",
         "detail": "Cada dólar da ação passa a valer menos reais."
       },
@@ -1215,7 +1215,7 @@
         "accepted": [[0, 1]],
         "reason": 2,
         "explanation": "Você diferenciou os dois casos.",
-        "lesson": "Aplique a regra da faixa e preste atenção ao período da taxa.",
+        "lesson": "70% de 6% dá 4,2%. Como a meta é anual, o resultado também é ao ano.",
         "prediction": "0,5% ao mês",
         "detail": "8,6% passa do limite de 8,5%, então vale o adicional fixo."
       },
@@ -1335,7 +1335,7 @@
         "accepted": [[6]],
         "reason": 1,
         "explanation": "Montagem conferida.",
-        "lesson": "Calcule a variação do custo da cesta inteira. A renda precisa acompanhar essa mesma variação.",
+        "lesson": "A cesta subiu R$ 200 sobre R$ 2.500, ou 8%. A renda precisa subir os mesmos 8%.",
         "prediction": "Alta de 5%",
         "detail": "Metade de 20% menos metade de 10% resulta em 5%."
       },
@@ -1395,7 +1395,7 @@
         "accepted": [[3, 2]],
         "reason": 2,
         "explanation": "Montagem conferida.",
-        "lesson": "Inclua o frete uma vez por pedido e confira o peso útil.",
+        "lesson": "B passa a custar R$ 246, porque R$ 228 mais R$ 18 dão R$ 246. A continua em R$ 240 e custa menos.",
         "prediction": "Faltam 250 g",
         "detail": "Dois pacotes fornecem 1.350 g depois das perdas."
       },

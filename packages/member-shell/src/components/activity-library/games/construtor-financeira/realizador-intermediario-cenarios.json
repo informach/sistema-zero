@@ -1,6 +1,6 @@
 [
   {
-    "ask": "Se Sueli aceitar a bicicleta ergométrica como pagamento, de que Joel deixa de depender?",
+    "ask": "Se Helena aceitar a bicicleta ergométrica como pagamento, de que Júlio deixa de depender?",
     "opts": [
       "De outra pessoa que compre a bicicleta.",
       "De saber o preço da furadeira.",
@@ -31,7 +31,7 @@
     ]
   },
   {
-    "ask": "Tiago foi transferido para uma unidade sem ônibus à noite, e o colega mudou de turno. Como fica a avaliação?",
+    "ask": "Júlio foi transferido para uma unidade sem ônibus à noite, e o colega mudou de turno. Como fica a avaliação?",
     "opts": [
       "Continua preferência, porque a moto é usada.",
       "Passa a ser necessidade, porque não sobrou alternativa viável.",
@@ -43,7 +43,7 @@
       "Depois da transferência",
       "Com a carona",
       "Sem a carona",
-      "Se o colega ainda fizesse o turno de Tiago, a carona cobriria o trajeto.",
+      "Se o colega ainda fizesse o turno de Júlio, a carona cobriria o trajeto.",
       "Sem carona e sem ônibus à noite, não sobra jeito viável de chegar à unidade nova.",
       "Anúncio",
       "Sem prazo",
@@ -52,7 +52,7 @@
     ]
   },
   {
-    "ask": "E se os R$ 120 fossem uma parcela que Ronaldo paga amanhã, em vez de receber?",
+    "ask": "E se os R$ 120 fossem uma parcela que Júlio paga amanhã, em vez de receber?",
     "opts": [
       "A conta cairá para R$ 830.",
       "A conta subirá para R$ 1.070.",
@@ -80,7 +80,7 @@
     "h": "A fatia mudou, mas a base continua sendo as separadas."
   },
   {
-    "ask": "Marina consegue R$ 180 de abatimento sobre o aluguel reajustado. Como fica frente ao início?",
+    "ask": "Helena consegue R$ 180 de abatimento sobre o aluguel reajustado. Como fica frente ao início?",
     "opts": [
       "R$ 1.470, R$ 30 abaixo do início.",
       "R$ 1.320, R$ 180 abaixo do início.",
@@ -96,7 +96,7 @@
     "h": "Quando os juros entram na dívida, qual é a base do segundo mês?"
   },
   {
-    "ask": "Se Luana sacar R$ 1.080 depois do primeiro mês, quanto o segundo mês rende?",
+    "ask": "Se Helena sacar R$ 1.080 depois do primeiro mês, quanto o segundo mês rende?",
     "opts": ["R$ 81,60.", "R$ 60.", "R$ 80."],
     "explain": "R$ 60.",
     "h": "Descubra a base que sobra depois do saque. O rendimento do mês sai dela."
@@ -237,13 +237,13 @@
     "h": "Compare o que as taxas explicam com a distância total. Sobra alguma diferença?"
   },
   {
-    "ask": "Se a tarifa caísse para R$ 30, qual seria o ganho real aproximado da reserva de Márcia?",
+    "ask": "Se a tarifa caísse para R$ 30, qual seria o ganho real aproximado da reserva de Helena?",
     "opts": ["0,94%.", "1% exato.", "8% exatos."],
     "explain": "0,94%.",
     "h": "Com a tarifa menor, quanto sobra da reserva? Compare esse valor com o preço novo das compras."
   },
   {
-    "ask": "Se Otávio recebesse os R$ 4.840 em um mês só, quanto isso valeria hoje?",
+    "ask": "Se Júlio recebesse os R$ 4.840 em um mês só, quanto isso valeria hoje?",
     "opts": ["R$ 4.400.", "R$ 4.356.", "R$ 4.000."],
     "explain": "R$ 4.400.",
     "h": "Agora só um mês separa o pagamento de hoje. Desfaça um único passo."
@@ -288,7 +288,7 @@
     "h": "A regra cita uma referência e uma parte fixa. Qual das duas muda e precisa ser consultada?"
   },
   {
-    "ask": "Se Sérgio tivesse esperado até o dia 16 para sacar, o que mudaria no ciclo?",
+    "ask": "Se Júlio tivesse esperado até o dia 16 para sacar, o que mudaria no ciclo?",
     "opts": [
       "Os R$ 2.000 também completariam o ciclo do dia 15.",
       "O banco cobraria uma multa pelo atraso.",
@@ -304,30 +304,26 @@
     "h": "Releia o que ficou travado no dia da compra em cada ficha."
   },
   {
-    "ask": "Depois de mais 12 pagamentos de cada série, quantas parcelas restarão ao todo?",
+    "ask": "Daqui a 12 meses, quantas parcelas ainda faltam nos dois títulos, somadas?",
     "opts": ["174.", "180.", "168."],
     "explain": "174.",
     "h": "Avance um ano nas duas séries. Uma série que acabou fica com zero, não com saldo negativo."
   },
   {
-    "ask": "O crédito passou a levar 20 minutos e a pausa termina às 4h10. Quando o dinheiro chega?",
-    "opts": [
-      "Às 4h30, antes do prazo.",
-      "Às 4h50, depois do prazo.",
-      "Às 4h10, quando a pausa acaba."
-    ],
-    "explain": "Às 4h30, antes do prazo.",
-    "h": "Comece do fim da pausa e acrescente a espera do crédito. Depois compare com 4h40.",
+    "ask": "E se o dinheiro cair em 5 minutos, com o pedido à 1h05? Quando ele chega?",
+    "opts": ["À 1h10, antes do prazo.", "À 1h25, depois do prazo.", "À 1h, quando a pausa acaba."],
+    "explain": "À 1h10, antes do prazo.",
+    "h": "Comece na hora do pedido e some a espera. Depois compare com 1h15.",
     "sources": [
-      "Tempo de crédito",
-      "40 minutos",
+      "Tempo de espera",
       "20 minutos",
-      "Com o pedido aceito às 4h10, o crédito chega às 4h50.",
-      "Com o pedido aceito às 4h10, o crédito chega 20 minutos depois do aceite.",
-      "Manutenção",
-      "Liquidação",
-      "Durante a pausa de treino, nenhum pedido é aceito.",
-      "Com o serviço de volta, ainda pode haver espera entre o pedido e o crédito."
+      "5 minutos",
+      "Com o pedido à 1h05, o dinheiro chega à 1h25.",
+      "Com o pedido à 1h05, o dinheiro chega 5 minutos depois do pedido.",
+      "Pausa",
+      "Depois da pausa",
+      "Entre 0h e 1h, nenhum pedido é aceito.",
+      "O pedido volta a ser aceito. Ainda pode haver uma espera até o dinheiro cair."
     ]
   },
   {

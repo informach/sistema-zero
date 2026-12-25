@@ -148,12 +148,12 @@
                     },
                     "solution": {
                       "mechanic": "fin_arquiteto",
-                      "detail": "Quantidade de cédulas e valor monetário são grandezas distintas.",
+                      "detail": "Três notas de R$ 20 somam R$ 60, o mesmo que seis de R$ 10.",
                       "prediction": "Sim",
                       "accepted": [[0, 3], [2, 2]],
                       "reason": 0,
                       "explanation": "Montagem conferida.",
-                      "lesson": "Quantidade de cédulas e valor monetário são grandezas distintas."
+                      "lesson": "Uma nota maior pode valer o mesmo que várias menores. O que conta é a soma."
                     }
                   }
                 },
@@ -838,12 +838,12 @@
                     },
                     "solution": {
                       "mechanic": "fin_arquiteto",
-                      "detail": "Os R$ 270 livres precisam cobrir a compra inteira.",
+                      "detail": "Sobram R$ 270 livres. Depois da compra de R$ 280, faltam R$ 10.",
                       "prediction": "Negativo",
                       "accepted": [[4, 5]],
                       "reason": 0,
                       "explanation": "Montagem conferida.",
-                      "lesson": "Os R$ 270 livres precisam cobrir a compra inteira."
+                      "lesson": "A compra de R$ 280 passa R$ 10 dos R$ 270 livres. Basta cortar esses R$ 10."
                     }
                   }
                 },
@@ -1066,7 +1066,7 @@
                     },
                     "solution": {
                       "mechanic": "fin_arquiteto",
-                      "detail": "R$ 79 menos R$ 40 deixam R$ 39 disponíveis.",
+                      "detail": "Cada peça do pacote sai por R$ 39,50, menos que R$ 40. Mesmo assim, o pacote tira R$ 79 do caixa.",
                       "prediction": "Não",
                       "accepted": [[3, 4]],
                       "reason": 2,
@@ -1520,12 +1520,12 @@
                     },
                     "solution": {
                       "mechanic": "fin_arquiteto",
-                      "detail": "O dobro da base pede metade da taxa para manter a quantidade.",
+                      "detail": "Metade de 120 são 60. Metade de 240 são 120.",
                       "prediction": "Não",
                       "accepted": [[2, 2]],
                       "reason": 0,
                       "explanation": "Montagem conferida.",
-                      "lesson": "O dobro da base pede metade da taxa para manter a quantidade."
+                      "lesson": "60 é metade de 120 e é um quarto de 240. O dobro do total pede metade da porcentagem."
                     }
                   }
                 },
@@ -1748,12 +1748,12 @@
                     },
                     "solution": {
                       "mechanic": "fin_arquiteto",
-                      "detail": "Os R$ 8 vêm da troca de base.",
+                      "detail": "A queda de 20% incide sobre R$ 240 e tira R$ 48. A alta só somou R$ 40.",
                       "prediction": "Não",
                       "accepted": [[5, 5]],
                       "reason": 2,
                       "explanation": "Montagem conferida.",
-                      "lesson": "Os R$ 8 vêm da troca de base."
+                      "lesson": "A alta foi 20% de R$ 200. A queda foi 20% de R$ 240, uma base maior. Por isso faltam R$ 8."
                     }
                   }
                 },
@@ -1885,7 +1885,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Após 3 meses a 10% ao mês, com juros simples, o saldo é R$ 130. Sem aportes.",
+        "startingInstructions": "Após 3 meses a 10% ao mês, com juros simples, o saldo é R$ 130. Sem aportes. Taxa inventada para facilitar a conta.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -1929,7 +1929,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Após 3 meses a 10% ao mês, com juros simples, o saldo é R$ 130. Sem aportes.",
+                    "prompt": "Após 3 meses a 10% ao mês, com juros simples, o saldo é R$ 130. Sem aportes. Taxa inventada para facilitar a conta.",
                     "hints": [
                       "Nos juros simples, cada mês soma 10% da mesma base. Teste capitais e compare com o saldo."
                     ],
@@ -1967,7 +1967,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Após 3 meses a 10% ao mês, com juros simples, o saldo é R$ 260. Sem aportes.",
+                    "prompt": "Após 3 meses a 10% ao mês, com juros simples, o saldo é R$ 260. Sem aportes. Taxa inventada para facilitar a conta.",
                     "hints": [
                       "Nos juros simples, cada mês soma 10% da mesma base. Teste capitais e compare com o saldo."
                     ],
@@ -1980,12 +1980,12 @@
                     },
                     "solution": {
                       "mechanic": "fin_arquiteto",
-                      "detail": "O ganho é 30% da base inicial. O total é 1,30 vez essa base.",
+                      "detail": "R$ 200 viram R$ 260 em três meses. O saldo final já inclui os juros.",
                       "prediction": "Sim",
                       "accepted": [[6, 3]],
                       "reason": 1,
                       "explanation": "Montagem conferida.",
-                      "lesson": "O ganho é 30% da base inicial. O total é 1,30 vez essa base."
+                      "lesson": "Em três meses, os juros somam 30% do capital. O saldo é 1,30 vez o capital. R$ 260 divididos por 1,30 dão R$ 200."
                     }
                   }
                 },
@@ -2117,7 +2117,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Após 3 meses a 10% ao mês, com juros compostos, o saldo é R$ 133,10. Sem aportes.",
+        "startingInstructions": "Após 3 meses a 10% ao mês, com juros compostos, o saldo é R$ 133,10. Sem aportes. Taxa inventada para facilitar a conta.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -2161,7 +2161,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Após 3 meses a 10% ao mês, com juros compostos, o saldo é R$ 133,10. Sem aportes.",
+                    "prompt": "Após 3 meses a 10% ao mês, com juros compostos, o saldo é R$ 133,10. Sem aportes. Taxa inventada para facilitar a conta.",
                     "hints": [
                       "Nos juros compostos, cada mês multiplica o saldo do mês anterior. Teste capitais e compare com o saldo."
                     ],
@@ -2199,7 +2199,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Após 3 meses a 10% ao mês, com juros compostos, o saldo é R$ 266,20. Sem aportes.",
+                    "prompt": "Após 3 meses a 10% ao mês, com juros compostos, o saldo é R$ 266,20. Sem aportes. Taxa inventada para facilitar a conta.",
                     "hints": [
                       "Nos juros compostos, cada mês multiplica o saldo do mês anterior. Teste capitais e compare com o saldo."
                     ],
@@ -2212,12 +2212,12 @@
                     },
                     "solution": {
                       "mechanic": "fin_arquiteto",
-                      "detail": "Cada passo inverso desfaz um dos três fatores.",
+                      "detail": "R$ 200 viram R$ 266,20 em três meses. O saldo final já inclui os juros.",
                       "prediction": "Sim",
                       "accepted": [[6, 3]],
                       "reason": 0,
                       "explanation": "Montagem conferida.",
-                      "lesson": "Cada passo inverso desfaz um dos três fatores."
+                      "lesson": "Cada mês multiplicou o saldo por 1,10. Dividir por 1,10 três vezes leva R$ 266,20 a R$ 200."
                     }
                   }
                 },
@@ -2444,12 +2444,12 @@
                     },
                     "solution": {
                       "mechanic": "fin_arquiteto",
-                      "detail": "Com R$ 340, a opção à vista preserva a reserva e custa R$ 20 a menos no total.",
+                      "detail": "Com R$ 130 reservados, sobram R$ 210. O preço à vista é R$ 200.",
                       "prediction": "Sim",
                       "accepted": [[3, 2]],
                       "reason": 2,
                       "explanation": "Montagem conferida.",
-                      "lesson": "Com R$ 340, a opção à vista preserva a reserva e custa R$ 20 a menos no total."
+                      "lesson": "À vista, a compra custa R$ 20 a menos que em duas parcelas. Depois da conta de amanhã, sobram R$ 10."
                     }
                   }
                 },
@@ -2676,12 +2676,12 @@
                     },
                     "solution": {
                       "mechanic": "fin_arquiteto",
-                      "detail": "A razão entre os fatores é 1,12 dividida por 1,06.",
+                      "detail": "A diferença de 6 pontos compara com a cesta antiga, de R$ 100. A cesta agora custa R$ 106.",
                       "prediction": "Não",
                       "accepted": [[3, 4]],
                       "reason": 1,
                       "explanation": "Montagem conferida.",
-                      "lesson": "A razão entre os fatores é 1,12 dividida por 1,06."
+                      "lesson": "R$ 6 divididos por R$ 106 dão 5,66%. A base é o preço novo da cesta."
                     }
                   }
                 },
@@ -3369,7 +3369,7 @@
                       "accepted": [[0, 1]],
                       "reason": 1,
                       "explanation": "Você diferenciou os dois casos.",
-                      "lesson": "A adequação depende da situação e das condições."
+                      "lesson": "O dinheiro da sexta precisa estar à mão. O outro pode esperar cinco anos. O prazo muda o que serve em cada um."
                     }
                   }
                 },
@@ -4056,12 +4056,12 @@
                     },
                     "solution": {
                       "mechanic": "fin_arquiteto",
-                      "detail": "O fator é conhecido. A referência futura continua incerta.",
+                      "detail": "110% de 8% são 8,8%. É mais que 8%.",
                       "prediction": "Sim",
                       "accepted": [[3, 4]],
                       "reason": 1,
                       "explanation": "Montagem conferida.",
-                      "lesson": "O fator é conhecido. A referência futura continua incerta."
+                      "lesson": "Os 110% estão no contrato. O CDI do futuro ninguém sabe."
                     }
                   }
                 },
@@ -4507,7 +4507,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual informação ajuda a planejar o dia do pagamento?",
+                    "prompt": "O título do Tesouro tem duas informações. Qual ajuda a planejar o dia do pagamento?",
                     "hints": ["Leia a pergunta de cada linha e confira qual ficha responde a ela."],
                     "kind": "faisca_game",
                     "config": {
@@ -4518,12 +4518,12 @@
                     },
                     "solution": {
                       "mechanic": "fin_arquiteto",
-                      "detail": "O resgate solicitado hoje cai no próximo dia útil. → Disponibilidade.",
+                      "detail": "Neste título, o resgate pedido à noite cai no próximo dia útil. → Disponibilidade.",
                       "prediction": "Disponibilidade",
                       "accepted": [[0, 1]],
                       "reason": 2,
                       "explanation": "Você diferenciou os dois casos.",
-                      "lesson": "Tesouro Reserva, Selic, Prefixado e outros têm características que devem ser distinguidas."
+                      "lesson": "Cada título tem a sua ficha. O Tesouro Reserva libera o dinheiro todos os dias. Os outros seguem as próprias regras."
                     }
                   }
                 },
@@ -4559,7 +4559,7 @@
                       "accepted": [[1, 0, 1]],
                       "reason": 0,
                       "explanation": "Você usou evidências para justificar sua decisão.",
-                      "lesson": "Os horários coincidem nesses dois casos e nessa data. Observe o alcance e a data da informação."
+                      "lesson": "Cada título segue a regra da própria ficha. O horário do Tesouro Reserva não vale sozinho para os outros."
                     }
                   }
                 },
@@ -4980,12 +4980,12 @@
                     },
                     "solution": {
                       "mechanic": "fin_arquiteto",
-                      "detail": "É necessário considerar o conjunto e também as demais regras de cobertura.",
+                      "detail": "Os dois saldos somam R$ 300 mil. No mesmo grupo, o teto continua em R$ 250 mil.",
                       "prediction": "Não",
                       "accepted": [[3, 3]],
                       "reason": 0,
                       "explanation": "Montagem conferida.",
-                      "lesson": "É necessário considerar o conjunto e também as demais regras de cobertura."
+                      "lesson": "São R$ 300 mil no mesmo grupo. O teto cobre R$ 250 mil e R$ 50 mil ficam fora."
                     }
                   }
                 },
@@ -5208,12 +5208,12 @@
                     },
                     "solution": {
                       "mechanic": "fin_arquiteto",
-                      "detail": "O mesmo repasse pode acompanhar ganho ou perda.",
+                      "detail": "R$ 89 mais R$ 8 dão R$ 97. A compra custou R$ 100.",
                       "prediction": "Sim",
                       "accepted": [[2, 2]],
                       "reason": 2,
                       "explanation": "Montagem conferida.",
-                      "lesson": "O mesmo repasse pode acompanhar ganho ou perda."
+                      "lesson": "Sem a compra e a venda, o repasse não mostra se houve ganho ou perda."
                     }
                   }
                 },
@@ -5807,7 +5807,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "A paga R$ 100 hoje. B paga R$ 100 daqui a 1 mês. Taxa de comparação de 10% ao mês.",
+        "startingInstructions": "A paga R$ 100 hoje. B paga R$ 100 daqui a 1 mês. Taxa de comparação de 10% ao mês. Taxa inventada para facilitar a conta.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -5851,7 +5851,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A paga R$ 100 hoje. B paga R$ 100 daqui a 1 mês. Taxa de comparação de 10% ao mês.",
+                    "prompt": "A paga R$ 100 hoje. B paga R$ 100 daqui a 1 mês. Taxa de comparação de 10% ao mês. Taxa inventada para facilitar a conta.",
                     "hints": ["Multiplique por 1 mais a taxa em cada mês."],
                     "kind": "faisca_game",
                     "config": {
@@ -5887,7 +5887,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A paga R$ 100 hoje. B paga R$ 100 daqui a 2 meses. Taxa de comparação de 10% ao mês.",
+                    "prompt": "A paga R$ 100 hoje. B paga R$ 100 daqui a 2 meses. Taxa de comparação de 10% ao mês. Taxa inventada para facilitar a conta.",
                     "hints": ["Multiplique por 1 mais a taxa em cada mês."],
                     "kind": "faisca_game",
                     "config": {
@@ -5898,7 +5898,7 @@
                     },
                     "solution": {
                       "mechanic": "fin_arquiteto",
-                      "detail": "Com 10% ao mês, R$ 100 passam a R$ 110 no primeiro mês e a R$ 121 no segundo.",
+                      "detail": "R$ 100 de hoje chegam a R$ 121 em dois meses. Valem mais que R$ 100 pagos lá.",
                       "prediction": "Não",
                       "accepted": [[4, 2]],
                       "reason": 2,
@@ -5925,7 +5925,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Ana pode receber R$ 100 hoje ou R$ 100 em um mês. A taxa de comparação é 10% ao mês, sem risco nem custos.",
+                    "prompt": "Debinha pode receber R$ 100 hoje ou R$ 100 em um mês. A taxa de comparação é 10% ao mês, sem risco nem custos.",
                     "hints": ["Escolha a mesma data para as duas propostas."],
                     "kind": "faisca_game",
                     "config": {
@@ -7048,12 +7048,12 @@
                     },
                     "solution": {
                       "mechanic": "fin_arquiteto",
-                      "detail": "Poder retirar não significa receber integralmente um ciclo ainda não encerrado.",
+                      "detail": "O saldo subiu R$ 50 só por causa do depósito.",
                       "prediction": "Sim",
                       "accepted": [[5, 6]],
                       "reason": 0,
                       "explanation": "Montagem conferida.",
-                      "lesson": "Poder retirar não significa receber integralmente um ciclo ainda não encerrado."
+                      "lesson": "O saldo subiu R$ 50 e o depósito foi de R$ 50. O rendimento foi zero."
                     }
                   }
                 },
@@ -7509,7 +7509,7 @@
                       "accepted": [[0, 1]],
                       "reason": 1,
                       "explanation": "Você diferenciou os dois casos.",
-                      "lesson": "Educa+ organiza pagamentos por cinco anos. RendA+, por vinte anos, a partir de uma data."
+                      "lesson": "R$ 75 devolvem o dinheiro aplicado. Só R$ 25 são ganho."
                     }
                   }
                 },
@@ -7737,7 +7737,7 @@
                       "accepted": [[1, 0]],
                       "reason": 0,
                       "explanation": "Você diferenciou os dois casos.",
-                      "lesson": "Tesouro Reserva e Tesouro Selic não devem receber automaticamente as mesmas condições de acesso."
+                      "lesson": "A taxa diz quanto rende. Horário de resgate e custos ficam em outras partes da ficha."
                     }
                   }
                 },
@@ -7759,7 +7759,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um cartaz destaca 100% da Selic e acesso amplo. O regulamento prevê uma janela de manutenção.",
+                    "prompt": "Um cartaz do Tesouro Reserva destaca 100% da Selic e resgate todos os dias. Pela regra de dezembro de 2026, há uma pausa da 0h à 1h.",
                     "hints": ["Leia a regra de acesso separada da taxa."],
                     "kind": "faisca_game",
                     "config": {
@@ -7773,7 +7773,7 @@
                       "accepted": [[1, 0, 1]],
                       "reason": 1,
                       "explanation": "Você usou evidências para justificar sua decisão.",
-                      "lesson": "Se o dinheiro estará disponível antes do vencimento. Leia a regra de acesso separada da taxa."
+                      "lesson": "Antes da 0h. Da 0h à 1h nenhum pedido é aceito, e à 1h a venda já acabou."
                     }
                   }
                 },
@@ -7987,7 +7987,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Duas LCIs têm emissores e prazos diferentes. A meta vence em 90 dias. Uma libera em 60 e a outra em 180.",
+                    "prompt": "Duas LCIs têm emissores e prazos diferentes. A meta vence em 200 dias. Uma libera em 190 e a outra em 360.",
                     "hints": ["Observe quantos dias há até a meta."],
                     "kind": "faisca_game",
                     "config": {
@@ -8418,12 +8418,12 @@
                     },
                     "solution": {
                       "mechanic": "fin_arquiteto",
-                      "detail": "R$ 300 mil menos o limite de R$ 250 mil.",
+                      "detail": "São R$ 150 mil em cada grupo. Cada um cabe no teto de R$ 250 mil.",
                       "prediction": "Sim",
                       "accepted": [[3, 3]],
                       "reason": 0,
                       "explanation": "Montagem conferida.",
-                      "lesson": "R$ 300 mil menos o limite de R$ 250 mil."
+                      "lesson": "R$ 300 mil menos R$ 250 mil dão R$ 50 mil acima do teto."
                     }
                   }
                 },
@@ -9237,7 +9237,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Compare 0,5% ao mês com 5,6% ao ano, antes da TR. Use capitalização composta.",
+        "startingInstructions": "A poupança rende 0,5% ao mês numa regra e 5,6% ao ano em outra, antes da TR. Compare as duas com capitalização composta.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -9281,7 +9281,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Compare 0,5% ao mês com 5,6% ao ano, antes da TR. Use capitalização composta.",
+                    "prompt": "A poupança rende 0,5% ao mês numa regra e 5,6% ao ano em outra, antes da TR. Compare as duas com capitalização composta.",
                     "hints": ["Repita o fator 1,005 a cada mês. A TR ficou fora deste teste."],
                     "kind": "faisca_game",
                     "config": {
@@ -9317,7 +9317,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Compare 0,5% ao mês com 5,6% ao ano, antes da TR. Use capitalização composta.",
+                    "prompt": "Duas regras da poupança: 0,5% ao mês ou 5,6% ao ano, antes da TR. Compare com capitalização composta.",
                     "hints": ["Repita o fator 1,005 a cada mês. A TR ficou fora deste teste."],
                     "kind": "faisca_game",
                     "config": {
@@ -9328,12 +9328,12 @@
                     },
                     "solution": {
                       "mechanic": "fin_arquiteto",
-                      "detail": "Antes da TR, 0,5% ao mês equivale a cerca de 6,17% ao ano.",
+                      "detail": "0,5% ao mês, juntando os doze meses, dá 6,17%. É mais que 5,6%.",
                       "prediction": "Sim",
                       "accepted": [[4, 12]],
                       "reason": 2,
                       "explanation": "Montagem conferida.",
-                      "lesson": "Antes da TR, 0,5% ao mês equivale a cerca de 6,17% ao ano."
+                      "lesson": "0,5% ao mês dá cerca de 6,17% em doze meses, antes da TR. Só então dá para comparar com 5,6% ao ano."
                     }
                   }
                 },
@@ -9560,12 +9560,12 @@
                     },
                     "solution": {
                       "mechanic": "fin_arquiteto",
-                      "detail": "As duas restrições valem ao mesmo tempo.",
+                      "detail": "Restam R$ 300 mil na margem global. O crédito de R$ 250 mil cabe nela.",
                       "prediction": "Sim",
                       "accepted": [[2, 5]],
                       "reason": 1,
                       "explanation": "Montagem conferida.",
-                      "lesson": "As duas restrições valem ao mesmo tempo."
+                      "lesson": "O crédito é de R$ 250 mil, igual ao teto do grupo. Ninguém recebe mais do que tinha a receber."
                     }
                   }
                 },
@@ -9810,7 +9810,7 @@
                     },
                     "solution": {
                       "mechanic": "fin_arquiteto",
-                      "detail": "A meta exige pelo menos R$ 1.600 em dez meses. Aumentar o prazo permitiria aportar menos.",
+                      "detail": "R$ 125 por mês somam R$ 1.250. Com os R$ 200 guardados, chega só a R$ 1.450.",
                       "prediction": "Não",
                       "accepted": [
                         [1, 4],
@@ -9838,7 +9838,7 @@
                       ],
                       "reason": 0,
                       "explanation": "Montagem conferida.",
-                      "lesson": "A meta exige pelo menos R$ 1.600 em dez meses. Aumentar o prazo permitiria aportar menos."
+                      "lesson": "Faltam R$ 1.600. Em dez meses, são R$ 160 por mês. Com o lazer igual, todo o resto fica livre."
                     }
                   }
                 },
@@ -10065,12 +10065,12 @@
                     },
                     "solution": {
                       "mechanic": "fin_arquiteto",
-                      "detail": "O fator de 1,015 atuou sobre o saldo atualizado nove vezes.",
+                      "detail": "No primeiro mês, os dois regimes calculam sobre os mesmos R$ 1.500.",
                       "prediction": "Não",
                       "accepted": [[3, 9]],
                       "reason": 2,
                       "explanation": "Montagem conferida.",
-                      "lesson": "O fator de 1,015 atuou sobre o saldo atualizado nove vezes."
+                      "lesson": "No regime composto, os juros de cada mês entram na base do mês seguinte. Em nove meses, isso soma R$ 12,58 a mais."
                     }
                   }
                 },
@@ -10295,12 +10295,12 @@
                     },
                     "solution": {
                       "mechanic": "fin_arquiteto",
-                      "detail": "Os pesos mudam o impacto de cada preço no total.",
+                      "detail": "Os alimentos puxam 6 pontos para cima e o transporte, 6 para baixo.",
                       "prediction": "Sim",
                       "accepted": [[4, 4]],
                       "reason": 1,
                       "explanation": "Montagem conferida.",
-                      "lesson": "Os pesos mudam o impacto de cada preço no total."
+                      "lesson": "40% de 15% dão +6 pontos. 60% de −10% dão −6 pontos. A soma é zero."
                     }
                   }
                 },
@@ -10525,12 +10525,12 @@
                     },
                     "solution": {
                       "mechanic": "fin_arquiteto",
-                      "detail": "O líquido previsto considera imposto sobre o ganho e tarifa. Faltam confirmar condições reais de resgate e risco.",
+                      "detail": "O líquido de R$ 1.667,07 passa dos R$ 1.600, e a liberação no mês 8 vem antes do mês 9.",
                       "prediction": "Sim",
                       "accepted": [[8, 9]],
                       "reason": 0,
                       "explanation": "Montagem conferida.",
-                      "lesson": "O líquido previsto considera imposto sobre o ganho e tarifa. Faltam confirmar condições reais de resgate e risco."
+                      "lesson": "R$ 1.667,07 passam de R$ 1.600 e o dinheiro sai no mês 8. A conta não mostra o risco de quem emitiu nem as condições reais de resgate."
                     }
                   }
                 },
@@ -10552,7 +10552,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O projeto precisa de R$ 1.600 no mês 9. A projeção líquida é R$ 1.677,82 no mês 9, com resgate permitido a partir do mês 8.",
+                    "prompt": "O projeto precisa de R$ 1.600 no mês 9. A projeção líquida é R$ 1.667,07 no mês 9, com resgate permitido a partir do mês 8.",
                     "hints": ["Confira se o recurso estará disponível no dia da despesa."],
                     "kind": "faisca_game",
                     "config": {
@@ -10755,12 +10755,12 @@
                     },
                     "solution": {
                       "mechanic": "fin_arquiteto",
-                      "detail": "Quatro pacotes de A custam R$ 64. Três de B custam R$ 56, com os fretes.",
+                      "detail": "Com os fretes, A custa R$ 64 e B, R$ 56.",
                       "prediction": "Não",
                       "accepted": [[4, 3]],
                       "reason": 2,
                       "explanation": "Montagem conferida.",
-                      "lesson": "Quatro pacotes de A custam R$ 64. Três de B custam R$ 56, com os fretes."
+                      "lesson": "Quatro pacotes de A e o frete dão R$ 64. Três de B e o frete dão R$ 56. B custa R$ 8 a menos."
                     }
                   }
                 },

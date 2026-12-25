@@ -130,6 +130,12 @@ test('Os testes do relatório usam os casos próprios do Realizador e os alvos c
   expect(experimentVI(5, {}, false, CASOS_DO_REALIZADOR)).toBe(EXPERIMENTOS_RI[5])
   expect(experimentVI(1, {}, true, CASOS_DO_REALIZADOR)).toBe(OUTROS_TESTES_RI[1])
   expect(chartVi(1, 'Só dinheiro', true, 770, CASOS_DO_REALIZADOR)).toBe('')
+  // O jogo 42 tem um segundo teste próprio (o limite global que ainda resta). Até 24/12/2026 ele estava na
+  // tabela dos gráficos, e a terceira rodada ficava sem o segundo teste.
+  const limite = experimentVI(42, {}, true, CASOS_DO_REALIZADOR)
+  expect(limite).toBe(OUTROS_TESTES_RI[42])
+  expect(limite).not.toBe(EXPERIMENTOS_RI[42])
+  expect(chartVi(42, limite?.[1][0], true, 770, CASOS_DO_REALIZADOR)).toBe('')
   // Jogo de fontes: sem teste, o "Investigar o caso" usa as fontes.
   expect(experimentVI(2, {}, false, CASOS_DO_REALIZADOR)).toBeUndefined()
   expect(chartVi(2, 0, false, 770, CASOS_DO_REALIZADOR)).toBe('')

@@ -2,10 +2,21 @@ import { expect, test } from 'bun:test'
 import { visionarioAdvancedCatalogue } from '@sistemazero/core/activity-games/catalog-visionario'
 import { calculateAdvanced } from '../src/components/activity-library/games/construtor-financeira/arquiteto-avancado-calculos'
 import {
+  EXPERIMENTOS_RA,
+  METAS_RA,
+} from '../src/components/activity-library/games/construtor-financeira/realizador-avancado-casos'
+import {
   calculateFilm,
   filmCash,
   investigationIndex,
+  legendaDaLiberacao,
+  pedidoDoTeste,
+  recadoDoTeste,
 } from '../src/components/activity-library/games/construtor-financeira/visionario-avancado'
+import {
+  EXPERIMENTOS_VA,
+  METAS_VA,
+} from '../src/components/activity-library/games/construtor-financeira/visionario-avancado-casos'
 import practice from '../src/components/activity-library/games/construtor-financeira/visionario-avancado-pratica.json'
 
 test('Os 48 testes correspondem ao avaliador e cada questão extra tem seu próprio enunciado', () => {
@@ -65,4 +76,28 @@ test('Ocupação, caixa e limite de desistências nas duas salas', () => {
             ])
           }
       }
+})
+test('O pedido e o recado do teste usam os números do caso, no Visionário e no Realizador', () => {
+  // Até 24/12/2026 as duas faixas liam a meta de R$ 135, as 60 peças e o mês 9 do Arquiteto.
+  for (const [testes, metas, meta, partes, mes] of [
+    [EXPERIMENTOS_VA, METAS_VA, 'R$ 450', '45', 12],
+    [EXPERIMENTOS_RA, METAS_RA, 'R$ 1.940', '32', 10],
+  ]) {
+    const liso = (t) => t.replaceAll('\u00a0', ' ')
+    expect(liso(pedidoDoTeste(6, testes, metas))).toContain(`leva a ${meta} ou mais`)
+    expect(pedidoDoTeste(7, testes, metas)).toContain(`dá ${partes}, a mesma quantidade`)
+    expect(recadoDoTeste(7, testes, metas, 5)).toContain(`Compare com ${partes} de A`)
+    for (const n of [6, 26, 44]) {
+      const [, valores] = testes[n]
+      const antes = valores.filter((x) => x < metas[n])
+      const depois = valores.filter((x) => x > metas[n])
+      const recados = (lista) => new Set(lista.map((x) => recadoDoTeste(n, testes, metas, x)))
+      expect(antes.length * depois.length).toBeGreaterThan(0)
+      expect(recados(antes).size).toBe(1)
+      expect(recados(depois).size).toBe(1)
+      expect(recados(antes)).not.toEqual(recados(depois))
+    }
+    expect(legendaDaLiberacao(testes[46], mes)).toBe(`Liberação até o mês ${mes}.`)
+    expect(legendaDaLiberacao(testes[46], mes + 1)).toBe('Atraso em meses · 1')
+  }
 })

@@ -562,23 +562,36 @@ export function mountArquiteto(element, host, ART, baseStyles, escapeText) {
     range3 = range(3)
   function forwardMsg() {
     if (realizador && r === 2) return tools.proofMessage()
+    if (m.turn && m.kind === 'pair') return 'Você separou os dois casos. Agora responda à pergunta.'
     return m.turn
       ? 'Use o resultado do teste para decidir.'
       : 'Agora, teste sua conclusão com uma mudança.'
   }
+  // As duas decisões das fichas, com o que está escrito na ficha escolhida em cada linha.
+  function pairChoices() {
+    return m.visual.rows.map((row, i) => [row, m.visual.cards[S[i]].slice(1).join(' · ')])
+  }
+  // Na segunda pergunta, o caso continua à vista (24/12/2026): o enunciado, o que a pessoa decidiu e o
+  // resultado. Sem isso, a conta pedia números que já tinham saído da tela.
   function casesCard(done) {
-    const img = pic(DATA[n - 1][1])
+    const pair = m.kind === 'pair',
+      right = (t) => '<b>' + ico('Check') + t + '</b>',
+      text = (t) => '<p>' + t + '</p>'
     return (
       '<div class="evidenceFile resultFile"><div>' +
-      img +
+      pic(DATA[n - 1][1]) +
       '<strong>' +
-      (done ? 'Sua decisão' : 'Você descobriu') +
-      '</strong></div><p>' +
-      (done ? m.ask : m.evidence) +
-      '</p><b>' +
-      ico('Check') +
-      (done ? m.why : 'Montagem conferida') +
-      '</b></div>'
+      (done ? 'Sua decisão' : pair ? 'Suas decisões' : 'Você descobriu') +
+      '</strong></div>' +
+      (done
+        ? text(m.ask) + right(m.why)
+        : text(m.q) +
+          (pair
+            ? pairChoices()
+                .map(([row, card]) => text(row) + right(card))
+                .join('') + text(m.evidence)
+            : text(m.evidence) + right('Montagem conferida'))) +
+      '</div>'
     )
   }
   function helpForReason() {
@@ -1487,14 +1500,7 @@ export function mountArquiteto(element, host, ART, baseStyles, escapeText) {
       $('play').dataset.state = demo ? 'demo' : phase
       if (r === 2 && !demo && !wonNow)
         tools.investigate(phase === 'why' ? $('work') : $('play').querySelector('.side'))
-      if (
-        !demo &&
-        phase === 'work' &&
-        n === 1 &&
-        (!realizador || r !== 2) &&
-        !msg &&
-        !historyList.length
-      )
+      if (!demo && phase === 'work' && n === 1 && r !== 2 && !msg && !historyList.length)
         $('play')
           .querySelector('.side')
           .insertAdjacentHTML(
@@ -1747,7 +1753,8 @@ export function mountArquiteto(element, host, ART, baseStyles, escapeText) {
       if (marks.includes('justificar')) {
         phase = 'why'
         save()
-        return feedback(realizador && r === 2 ? forwardMsg() : message, 'ok')
+        const own = (realizador && r === 2) || (m.turn && m.kind === 'pair')
+        return feedback(own ? forwardMsg() : message, 'ok')
       }
       if (!marks.includes('justificativa')) {
         phase = 'work'
@@ -2259,7 +2266,10 @@ export function mountArquiteto(element, host, ART, baseStyles, escapeText) {
       return say(
         phase === 'why'
           ? [
-              ...(m.turn ? [m.evidence] : [m.q, ...m.visual.items.filter((_, i) => S[i])]),
+              m.q,
+              ...(m.turn
+                ? [...(m.kind === 'pair' ? pairChoices().flat() : []), m.evidence]
+                : m.visual.items.filter((_, i) => S[i])),
               m.ask || 'Como você explicaria o resultado?',
               ...reasons(),
             ]

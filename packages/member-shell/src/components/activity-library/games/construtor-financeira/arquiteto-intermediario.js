@@ -194,6 +194,7 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
     ...images,
     ...Object.fromEntries(
       Object.entries({
+        coop: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" stroke="#0f1a33" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-width="4"><path d="M15 28h90v75H15z" fill="#ffd15a"/><rect x="8" y="15" width="104" height="29" rx="7" fill="#25c38f"/><path d="M42 103V63h36v40M60 64v36M9 104h102" fill="#fff"/><text x="60" y="34" font-size="14" font-weight="bold" text-anchor="middle" textLength="94" lengthAdjust="spacingAndGlyphs" font-family="sans-serif" fill="#0f1a33" stroke="none">COOPERATIVA</text></svg>',
         cinemaRA:
           '<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" stroke="#132647" stroke-width="4" stroke-linejoin="round"><rect fill="#2765eb" x="12" y="40" width="96" height="62" rx="9"/><path fill="#fff" d="M12 40h96v16H12z"/><path fill="#193256" d="M22 40h16L25 56H12zM52 40h16L55 56H39zM82 40h16L85 56H69z"/><g transform="rotate(-14 12 40)"><rect fill="#fff" x="12" y="24" width="96" height="16" rx="3"/><path fill="#193256" d="M12 24h16l10 16H22zM42 24h16l10 16H52zM72 24h16l10 16H82z"/></g><path d="M50 65l24 13-24 14z" fill="#ffca2c" stroke="#102350"/></svg>',
         gamepad:
@@ -1051,6 +1052,7 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
       return proof.readyRI()
         ? 'Agora escolha a conclusão que os dados sustentam.'
         : 'Registre duas condições diferentes. Compare os resultados antes de justificar.'
+    if (m.turn && m.kind === 'pair') return 'Você separou os dois casos. Agora responda à pergunta.'
     return m.turn
       ? 'Use o resultado do teste para decidir.'
       : 'Agora, teste sua conclusão com uma mudança.'
@@ -1058,12 +1060,16 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
   function labEvidence() {
     return advanced && (n === 1 || n === 43) ? snapshot() : m.evidence
   }
+  // Na segunda pergunta, o caso continua à vista (24/12/2026): o enunciado, o que a pessoa decidiu e o
+  // resultado. Sem isso, a conta pedia números que já tinham saído da tela.
   function casesCard(done) {
     if (m.kind === 'pair' && !done)
       return (
         '<div class="evidenceFile pairResult"><div>' +
         pic(DATA[n - 1][1]) +
-        '<strong>Suas decisões</strong></div>' +
+        '<strong>Suas decisões</strong></div><p>' +
+        m.q +
+        '</p>' +
         m.visual.rows
           .map(
             (row, i) =>
@@ -1073,20 +1079,19 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
               row +
               '</span><b>' +
               ico('Check') +
-              m.visual.cards[S[i]][1] +
+              m.visual.cards[S[i]].slice(1).join(' · ') +
               '</b></section>',
           )
           .join('') +
         '</div>'
       )
-    const img = pic(DATA[n - 1][1])
     return (
       '<div class="evidenceFile resultFile"><div>' +
-      img +
+      pic(DATA[n - 1][1]) +
       '<strong>' +
       (done ? 'Sua decisão' : 'Você descobriu') +
       '</strong></div><p>' +
-      (done ? m.ask : labEvidence()) +
+      (done ? m.ask : m.q + '</p><p>' + labEvidence()) +
       '</p><b>' +
       ico('Check') +
       (done ? m.why : 'Montagem conferida') +
@@ -2565,12 +2570,8 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
     $('play').scrollTop = 0
     if (phase === 'win') $('play').querySelector('[data-do=next]')?.focus({ preventScroll: true })
     if (phase === 'why' && type === 'ok') {
-      if (proof?.gateRI())
-        $('check')
-          .focus({ preventScroll: true })(
-            root.querySelector('.choices:not([hidden]) button') || $('check'),
-          )
-          ?.focus({ preventScroll: true })
+      const target = proof?.gateRI() ? null : root.querySelector('.choices:not([hidden]) button')
+      ;(target || $('check'))?.focus({ preventScroll: true })
       if (innerWidth < 741)
         root.querySelector('#play .side h2')?.scrollIntoView({ block: 'nearest' })
     }
@@ -2635,7 +2636,8 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
       if (marks.includes('justificar')) {
         phase = 'why'
         save()
-        return feedback(realizador && r === 2 ? forwardMsg() : message, 'ok')
+        const own = (realizador && r === 2) || (m.turn && m.kind === 'pair')
+        return feedback(own ? forwardMsg() : message, 'ok')
       }
       if (!marks.includes('justificativa')) {
         phase = 'work'
@@ -3297,7 +3299,8 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
       return say(
         phase === 'why'
           ? [
-              ...(m.turn ? [labEvidence()] : [m.q, ...m.visual.items.filter((_, i) => S[i])]),
+              m.q,
+              ...(m.turn ? [labEvidence()] : m.visual.items.filter((_, i) => S[i])),
               m.ask || 'Como você explicaria o resultado?',
               ...reasons(),
             ]

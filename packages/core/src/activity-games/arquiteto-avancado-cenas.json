@@ -89,7 +89,7 @@
           "Sim. A maior quantidade de notas sempre vale mais."
         ],
         "evidence": "A quantidade de notas mudou. O valor total ficou igual.",
-        "cue": "Quantidade de cédulas e valor monetário são grandezas distintas.",
+        "cue": "Uma nota de R$ 20 vale quantas de R$ 10? Contar notas responde à pergunta?",
         "forecast": ["Três notas podem valer tanto quanto seis?", "Não", "Sim"],
         "training": {
           "q": "Observe como cada nota altera a soma.",
@@ -327,8 +327,8 @@
         "lines": [
           "Veja a montagem inicial. Diferença · R$ 5.",
           "Adicional · R$ 10. Diferença · R$ 10.",
-          "Estojo avulso · R$ 12. O estojo avulso não entra no gasto quando só a mochila é necessária..",
-          "Voltei um passo. Estojo avulso · R$ 8. O estojo avulso não entra no gasto quando só a mochila é necessária.. Agora é a sua vez."
+          "Estojo avulso · R$ 12. O estojo avulso não entra no gasto quando só a mochila é necessária.",
+          "Voltei um passo. Estojo avulso · R$ 8. O estojo avulso não entra no gasto quando só a mochila é necessária. Agora é a sua vez."
         ],
         "training": {
           "q": "Exemplo de treino. Subtraia o preço da mochila do preço do conjunto. O estojo só entra na compra avulsa se tiver uso.",
@@ -368,8 +368,8 @@
         "lines": [
           "Veja a montagem inicial. Diferença · R$ 3.",
           "Adicional · R$ 10. Diferença · R$ 2.",
-          "Estojo avulso · R$ 12. O estojo avulso não entra no gasto quando só a mochila é necessária..",
-          "Voltei um passo. Estojo avulso · R$ 8. O estojo avulso não entra no gasto quando só a mochila é necessária.. Agora é a sua vez."
+          "Estojo avulso · R$ 12. Separados, os dois custam R$ 102. O conjunto custa R$ 100.",
+          "Voltei um passo. Agora é a sua vez."
         ],
         "ask": "Por que o conjunto compensa agora?",
         "proof": [
@@ -799,7 +799,7 @@
           "Rodadas · 3. Acumulado · R$ 65.",
           "Voltei um passo. Rodadas · 2. Acumulado · R$ 50. Agora é a sua vez."
         ],
-        "ask": "Qual ajuste mantém os aportes de R$ 25 e alcança R$ 135?",
+        "ask": "Já há R$ 20 e cada aporte é de R$ 25. Qual ajuste alcança R$ 135?",
         "proof": [
           "Usar apenas os R$ 20 iniciais.",
           "Guardar por cinco rodadas.",
@@ -1090,7 +1090,7 @@
           "O desconto de R$ 48 supera a alta de R$ 40."
         ],
         "evidence": "Preço final · R$ 192. Alta de R$ 40 · Queda de R$ 48.",
-        "cue": "Os R$ 8 vêm da troca de base.",
+        "cue": "Os 20% da queda foram calculados sobre qual preço?",
         "forecast": ["O preço volta a R$ 200?", "Não", "Sim"],
         "training": {
           "q": "Exemplo de treino. A queda atua sobre o valor depois da alta.",
@@ -1154,7 +1154,7 @@
     "rounds": [
       {
         "kind": "lab",
-        "q": "Após 3 meses a 10% ao mês, com juros simples, o saldo é R$ 130. Sem aportes.",
+        "q": "Após 3 meses a 10% ao mês, com juros simples, o saldo é R$ 130. Sem aportes. Taxa inventada para facilitar a conta.",
         "goal": "Fixe o prazo em três meses e descubra o capital inicial.",
         "h": "Nos juros simples, cada mês soma 10% da mesma base. Teste capitais e compare com o saldo.",
         "init": [0, 0],
@@ -1207,7 +1207,7 @@
       },
       {
         "kind": "lab",
-        "q": "Após 3 meses a 10% ao mês, com juros simples, o saldo é R$ 260. Sem aportes.",
+        "q": "Após 3 meses a 10% ao mês, com juros simples, o saldo é R$ 260. Sem aportes. Taxa inventada para facilitar a conta.",
         "goal": "Fixe o prazo em três meses e descubra o capital inicial.",
         "h": "Nos juros simples, cada mês soma 10% da mesma base. Teste capitais e compare com o saldo.",
         "init": [0, 0],
@@ -1247,7 +1247,7 @@
           "Meses · 2. Montante · R$ 120.",
           "Voltei um passo. Meses · 1. Montante · R$ 110. Agora é a sua vez."
         ],
-        "ask": "Como voltar dos R$ 260 ao capital?",
+        "ask": "Em juros simples de 10% ao mês, R$ 260 é o saldo depois de 3 meses. Que conta volta ao capital?",
         "proof": ["Subtrair 30% de R$ 260.", "Dividir por 1,30.", "Dividir por 1,10 três vezes."],
         "evidence": "Montante · R$ 260. Valor exato · alvo R$ 260.",
         "cue": "Nos juros simples, a base não muda. Que número junta os três meses de juros numa conta só?",
@@ -1314,7 +1314,7 @@
     "rounds": [
       {
         "kind": "lab",
-        "q": "Após 3 meses a 10% ao mês, com juros compostos, o saldo é R$ 133,10. Sem aportes.",
+        "q": "Após 3 meses a 10% ao mês, com juros compostos, o saldo é R$ 133,10. Sem aportes. Taxa inventada para facilitar a conta.",
         "goal": "Fixe o prazo em três meses e descubra o capital inicial.",
         "h": "Nos juros compostos, cada mês multiplica o saldo do mês anterior. Teste capitais e compare com o saldo.",
         "init": [0, 0],
@@ -1367,7 +1367,7 @@
       },
       {
         "kind": "lab",
-        "q": "Após 3 meses a 10% ao mês, com juros compostos, o saldo é R$ 266,20. Sem aportes.",
+        "q": "Após 3 meses a 10% ao mês, com juros compostos, o saldo é R$ 266,20. Sem aportes. Taxa inventada para facilitar a conta.",
         "goal": "Fixe o prazo em três meses e descubra o capital inicial.",
         "h": "Nos juros compostos, cada mês multiplica o saldo do mês anterior. Teste capitais e compare com o saldo.",
         "init": [0, 0],
@@ -1407,7 +1407,7 @@
           "Meses · 2. Montante · R$ 121.",
           "Voltei um passo. Meses · 1. Montante · R$ 110. Agora é a sua vez."
         ],
-        "ask": "Como recuperar a base de R$ 200?",
+        "ask": "A 10% ao mês, com juros compostos, uma base virou R$ 266,20 em 3 meses. Que conta volta à base?",
         "proof": ["Dividir por 1,10 três vezes.", "Subtrair R$ 60.", "Dividir por 1,30."],
         "evidence": "Montante · R$ 266,20. Valor exato · alvo R$ 266,20.",
         "cue": "Pense em quantos meses de juros entraram no saldo e no que cada mês fez com ele.",
@@ -1547,7 +1547,7 @@
           "Opção · 2 × R$ 110. Livre hoje · R$ 120.",
           "Voltei um passo. Opção · Escolha. Livre hoje · R$ 230. Agora é a sua vez."
         ],
-        "ask": "O que mudou em relação ao caixa de R$ 300?",
+        "ask": "Na rodada anterior havia R$ 300. Agora há R$ 340. O que ficou possível?",
         "proof": [
           "Ainda faltam R$ 30 para manter a reserva.",
           "As duas parcelas agora custam R$ 200.",
@@ -1691,14 +1691,14 @@
           "Inflação · 4%. Ganho real · 5,77%.",
           "Voltei um passo. Inflação · 2%. Ganho real · 7,84%. Agora é a sua vez."
         ],
-        "ask": "Por que o ganho de 5,66% é menor que 6%?",
+        "ask": "Com R$ 100 no começo, o saldo vai a R$ 112 e a cesta, a R$ 106. Por que o ganho é 5,66%, e não 6%?",
         "proof": [
           "O saldo final virou R$ 106.",
           "Os R$ 6 extras são comparados com a nova cesta de R$ 106.",
           "A inflação deve ser ignorada."
         ],
         "evidence": "Ganho real · 5,66%. Diferença · 6 pontos percentuais.",
-        "cue": "A razão entre os fatores é 1,12 dividida por 1,06.",
+        "cue": "Divida os R$ 6 que sobram pelo preço novo da cesta.",
         "forecast": ["O ganho real é exatamente 6%?", "Sim", "Não"],
         "training": {
           "q": "Exemplo de treino. Divida o saldo final pelo preço da cesta. Subtraia 1 e multiplique por 100.",
@@ -1761,7 +1761,7 @@
       "Caso inicial",
       "Nova condição",
       "A tarifa de abertura consta em uma ficha, sem valor divulgado.",
-      "A ficha completa informa que os juros são o único encargo deste exemplo.",
+      "A taxa caiu para 9%. A ficha ainda traz a tarifa de abertura, sem o valor.",
       "Critério",
       "O que verificar",
       "Taxa e custo total têm o mesmo significado?",
@@ -2126,14 +2126,14 @@
           "Agora está a ficha Longo prazo. Para trocar, toque na outra ficha.",
           "Voltei à ficha Curto prazo só para mostrar o gesto. Agora decida você as duas linhas."
         ],
-        "ask": "Duas pessoas têm objetivos com prazos diferentes. Devem escolher sempre a mesma aplicação?",
+        "ask": "Um projeto é para esta sexta e o outro, para daqui a cinco anos. Dá para usar a mesma aplicação nos dois sem comparar nada?",
         "proof": [
-          "Sim. Há um produto melhor para todo mundo.",
+          "Sim. Há um produto melhor para qualquer projeto.",
           "Não. Finalidade, prazo, acesso e riscos precisam ser comparados.",
           "Sim. Só a taxa anunciada determina a escolha."
         ],
         "evidence": "A escola cobra a inscrição nesta sexta. → Curto prazo. O projeto começa só daqui a cinco anos. → Longo prazo.",
-        "cue": "A adequação depende da situação e das condições.",
+        "cue": "O que muda de um projeto para o outro, além do valor?",
         "forecast": ["Qual ficha corresponde à situação A?", "Curto prazo", "Longo prazo"],
         "training": {
           "q": "Exemplo de treino. Compare as duas situações.",
@@ -2578,7 +2578,7 @@
           "A certeza de retorno de 110%."
         ],
         "evidence": "Taxa simulada · 8,8%. Ganho bruto · R$ 88.",
-        "cue": "O fator é conhecido. A referência futura continua incerta.",
+        "cue": "O que está escrito no contrato e o que pode mudar?",
         "forecast": ["A taxa simulada supera os 8% do CDI?", "Sim", "Não"],
         "training": {
           "q": "Exemplo de treino. Multiplique a taxa suposta pela fração contratada. É um cenário simplificado.",
@@ -2789,7 +2789,7 @@
       "Caso inicial",
       "Nova condição",
       "A única ficha disponível é do Tesouro Reserva.",
-      "Chegou uma segunda ficha oficial com o mesmo horário e a mesma data de consulta.",
+      "Chegou a ficha do Tesouro Selic, com outro horário de resgate e a mesma data de consulta.",
       "Critério",
       "O que verificar",
       "Observe o alcance e a data da informação.",
@@ -2840,7 +2840,7 @@
       },
       {
         "kind": "pair",
-        "q": "Qual informação ajuda a planejar o dia do pagamento?",
+        "q": "O título do Tesouro tem duas informações. Qual ajuda a planejar o dia do pagamento?",
         "goal": "Compare as fichas e decida em cada linha.",
         "h": "Leia a pergunta de cada linha e confira qual ficha responde a ela.",
         "init": [-1, -1],
@@ -2851,7 +2851,7 @@
             ["dial", "Remuneração", "Como rende"]
           ],
           "rows": [
-            "O resgate solicitado hoje cai no próximo dia útil.",
+            "Neste título, o resgate pedido à noite cai no próximo dia útil.",
             "O saldo acompanha uma taxa de referência."
           ]
         },
@@ -2862,14 +2862,14 @@
           "Agora está a ficha Remuneração. Para trocar, toque na outra ficha.",
           "Voltei à ficha Disponibilidade só para mostrar o gesto. Agora decida você as duas linhas."
         ],
-        "ask": "Um material atribui a todos os títulos as condições de disponibilidade do Tesouro Reserva. O que revisar?",
+        "ask": "Um texto diz que todo título do Tesouro tem o acesso do Tesouro Reserva. O que revisar?",
         "proof": [
           "Só a cor do anúncio.",
           "Nada. Todos têm o mesmo fluxo e acesso.",
           "As regras específicas de cada título, pois não são automaticamente iguais."
         ],
-        "evidence": "O resgate solicitado hoje cai no próximo dia útil. → Disponibilidade. O saldo acompanha uma taxa de referência. → Remuneração.",
-        "cue": "Tesouro Reserva, Selic, Prefixado e outros têm características que devem ser distinguidas.",
+        "evidence": "Neste título, o resgate pedido à noite cai no próximo dia útil. → Disponibilidade. O saldo acompanha uma taxa de referência. → Remuneração.",
+        "cue": "O que vale para o Tesouro Reserva está escrito na ficha dos outros títulos?",
         "forecast": ["Qual ficha corresponde à situação A?", "Remuneração", "Disponibilidade"],
         "training": {
           "q": "Exemplo de treino. Compare as duas situações.",
@@ -2879,7 +2879,7 @@
         "speech": [
           "Disponibilidade. Quando usar",
           "Remuneração. Como rende",
-          "O resgate solicitado hoje cai no próximo dia útil.",
+          "Neste título, o resgate pedido à noite cai no próximo dia útil.",
           "O saldo acompanha uma taxa de referência."
         ]
       },
@@ -2905,11 +2905,11 @@
           "Vamos verificar esta outra frase. A mesma condição vale para B.",
           "Tirei a frase B. A frase C também tem apoio nos dados. Agora é a sua vez, com o seu caso."
         ],
-        "ask": "Duas fichas oficiais confirmam o mesmo horário hoje. O que se pode afirmar?",
+        "ask": "As fichas de hoje do Tesouro Reserva e do Tesouro Selic trazem horários de resgate diferentes. O que dá para afirmar?",
         "proof": [
-          "Os horários coincidem nesses dois casos e nessa data.",
-          "Todos os títulos sempre terão o mesmo horário.",
-          "As taxas dos dois títulos são iguais."
+          "Cada título segue a regra da própria ficha.",
+          "Uma das duas fichas está errada.",
+          "O título com mais horário rende mais."
         ],
         "training": {
           "q": "Treino. Só o título A informa resgate no mesmo dia.",
@@ -2967,7 +2967,7 @@
           "A ficha voltou ao lugar. Agora leia cada bilhete e decida você."
         ],
         "rows": [
-          ["branch", "RDC", "Depósito cooperativo"],
+          ["coop", "RDC", "Depósito cooperativo"],
           ["bank", "CDB", "Depósito bancário"],
           ["people", "Ação", "Participação"]
         ],
@@ -2994,10 +2994,7 @@
         "init": [-1, -1],
         "bounds": [[-1, 1], [-1, 1]],
         "visual": {
-          "cards": [
-            ["branch", "RDC", "Depósito cooperativo"],
-            ["bank", "CDB", "Depósito bancário"]
-          ],
+          "cards": [["coop", "RDC", "Depósito cooperativo"], ["bank", "CDB", "Depósito bancário"]],
           "rows": [
             "Uma cooperativa emite recibo de depósito cooperativo.",
             "Um banco emite certificado de depósito bancário."
@@ -3198,7 +3195,7 @@
           "Sim. Trocar o nome do produto elimina o teto."
         ],
         "evidence": "Dentro dos limites · R$ 250 mil. Excedente · R$ 50 mil.",
-        "cue": "É necessário considerar o conjunto e também as demais regras de cobertura.",
+        "cue": "O teto é por produto ou por grupo? Some os dois saldos.",
         "forecast": ["Separar em produtos dobra a cobertura?", "Sim", "Não"],
         "training": {
           "q": "Exemplo de treino. Some os créditos de um mesmo grupo. Só então aplique o limite por titular.",
@@ -3342,7 +3339,7 @@
           "Faltariam os valores de compra e venda."
         ],
         "evidence": "Resultado · -R$ 3. Venda R$ 89 + distribuição R$ 8.",
-        "cue": "O mesmo repasse pode acompanhar ganho ou perda.",
+        "cue": "Que valores entram na conta do resultado, além do repasse?",
         "forecast": ["Pode haver perda mesmo com o repasse?", "Sim", "Não"],
         "training": {
           "q": "Exemplo de treino. Some venda e distribuição. Subtraia o valor da compra.",
@@ -3622,7 +3619,7 @@
           "Cesta · R$ 105. Ganho real · 0%.",
           "Voltei um passo. Cesta · R$ 100. Ganho real · 5%. Agora é a sua vez."
         ],
-        "ask": "Qual conta mede o ganho real?",
+        "ask": "O saldo final é R$ 112 e a cesta passou a R$ 106. Qual conta mede o ganho real?",
         "proof": ["(112 ÷ 106 − 1) × 100.", "112 − 106.", "106 ÷ 112 × 100."],
         "evidence": "Ganho real · 5,66%. Cestas compráveis · 1,0566.",
         "cue": "Quantas cestas novas o saldo compra? Transforme isso em porcentagem de ganho.",
@@ -3689,7 +3686,7 @@
     "rounds": [
       {
         "kind": "lab",
-        "q": "A paga R$ 100 hoje. B paga R$ 100 daqui a 1 mês. Taxa de comparação de 10% ao mês.",
+        "q": "A paga R$ 100 hoje. B paga R$ 100 daqui a 1 mês. Taxa de comparação de 10% ao mês. Taxa inventada para facilitar a conta.",
         "goal": "Leve A à data de B. Fixe a taxa e o prazo.",
         "h": "Multiplique por 1 mais a taxa em cada mês.",
         "init": [0, 0],
@@ -3730,7 +3727,7 @@
       },
       {
         "kind": "lab",
-        "q": "A paga R$ 100 hoje. B paga R$ 100 daqui a 2 meses. Taxa de comparação de 10% ao mês.",
+        "q": "A paga R$ 100 hoje. B paga R$ 100 daqui a 2 meses. Taxa de comparação de 10% ao mês. Taxa inventada para facilitar a conta.",
         "goal": "Leve A à data de B. Fixe a taxa e o prazo.",
         "h": "Multiplique por 1 mais a taxa em cada mês.",
         "init": [0, 0],
@@ -3776,7 +3773,7 @@
       },
       {
         "kind": "review",
-        "q": "Ana pode receber R$ 100 hoje ou R$ 100 em um mês. A taxa de comparação é 10% ao mês, sem risco nem custos.",
+        "q": "Debinha pode receber R$ 100 hoje ou R$ 100 em um mês. A taxa de comparação é 10% ao mês, sem risco nem custos.",
         "goal": "Marque as duas conclusões que os dados sustentam.",
         "h": "Escolha a mesma data para as duas propostas.",
         "init": [0, 0, 0],
@@ -4507,14 +4504,14 @@
           "Saldo final · R$ 130. Rendimento · R$ 10.",
           "Voltei um passo. Saldo final · R$ 120. Rendimento · R$ 0. Agora é a sua vez."
         ],
-        "ask": "Um saldo aumentou depois de um depósito. Só isso demonstra que o produto rendeu essa diferença?",
+        "ask": "O saldo aumentou R$ 50. Isso prova que a conta rendeu?",
         "proof": [
-          "Não. É preciso separar aporte novo e rendimento.",
-          "Liquidez garante todo rendimento de um ciclo incompleto.",
-          "O hábito de poupar obriga usar uma caderneta."
+          "Não. É preciso tirar o depósito da diferença.",
+          "Sim. Todo aumento de saldo é rendimento.",
+          "Sim, se ninguém sacou."
         ],
         "evidence": "Rendimento · R$ 0. Variação do saldo · R$ 50.",
-        "cue": "Separe o que entrou de fora do que a aplicação gerou.",
+        "cue": "Quanto do aumento veio do depósito?",
         "forecast": ["O saldo pode aumentar sem rendimento?", "Sim", "Não"],
         "training": {
           "q": "Exemplo de treino. Retire o dinheiro novo da diferença entre o fechamento e a abertura.",
@@ -4795,14 +4792,14 @@
           "Agora está a ficha Rendimento. Para trocar, toque na outra ficha.",
           "Voltei à ficha Amortização só para mostrar o gesto. Agora decida você as duas linhas."
         ],
-        "ask": "Um pagamento mensal devolve parte do investimento e inclui rendimentos. Podemos chamar tudo de juro perpétuo?",
+        "ask": "O pagamento de R$ 100 é todo rendimento?",
         "proof": [
-          "Os dois pagam juros para sempre sem devolver capital.",
-          "Não. O fluxo inclui devolução do capital e tem duração prevista.",
-          "Educa+ garante matrícula em qualquer faculdade."
+          "Sim, até o fim do contrato.",
+          "Não. R$ 75 são o próprio dinheiro voltando.",
+          "Sim, porque cai todo mês."
         ],
         "evidence": "R$ 75 da parcela reduzem o principal. → Amortização. R$ 25 da parcela são juros. → Rendimento.",
-        "cue": "Educa+ organiza pagamentos por cinco anos. RendA+, por vinte anos, a partir de uma data.",
+        "cue": "Quanto da parcela devolve o que foi aplicado?",
         "forecast": ["Qual ficha corresponde à situação A?", "Rendimento", "Amortização"],
         "training": {
           "q": "Exemplo de treino. Compare as duas situações.",
@@ -4864,8 +4861,8 @@
       "Ler além da taxa",
       "Caso inicial",
       "Nova condição",
-      "A manutenção coincide com a hora do pagamento.",
-      "A manutenção foi adiada. Ainda é preciso verificar processamento e crédito.",
+      "A ficha avisa uma pausa todo dia, da 0h à 1h.",
+      "A venda do ingresso acaba à 0h30, dentro da pausa.",
       "Critério",
       "O que verificar",
       "Leia a regra de acesso separada da taxa.",
@@ -4928,7 +4925,7 @@
           ],
           "rows": [
             "A proposta indica o indexador do título.",
-            "As condições explicam uma pausa de manutenção."
+            "A ficha avisa que o resgate para todo dia, da 0h à 1h."
           ]
         },
         "example": [["set", 0, 0], ["set", 0, 1], ["set", 0, 0]],
@@ -4941,11 +4938,11 @@
         "ask": "Uma oferta cita cem por cento da Selic e acesso amplo. Essas duas informações bastam para concluir que não há condição alguma a ler?",
         "proof": [
           "Não. Ainda é preciso conferir regras, disponibilidade e demais condições.",
-          "Reserva é um índice da bolsa.",
-          "Produtos com nomes parecidos têm todas as regras idênticas."
+          "Sim. Render 100% da Selic libera o dinheiro a qualquer hora.",
+          "Sim. Produtos com nomes parecidos têm todas as regras idênticas."
         ],
-        "evidence": "A proposta indica o indexador do título. → Rentabilidade. As condições explicam uma pausa de manutenção. → Acesso.",
-        "cue": "Tesouro Reserva e Tesouro Selic não devem receber automaticamente as mesmas condições de acesso.",
+        "evidence": "A proposta indica o indexador do título. → Rentabilidade. A ficha avisa que o resgate para todo dia, da 0h à 1h. → Acesso.",
+        "cue": "Quanto rende e quando o dinheiro sai são a mesma informação?",
         "forecast": ["Qual ficha corresponde à situação A?", "Rentabilidade", "Acesso"],
         "training": {
           "q": "Exemplo de treino. Compare as duas situações.",
@@ -4956,12 +4953,12 @@
           "Acesso. Condições de resgate",
           "Rentabilidade. Regra de atualização",
           "A proposta indica o indexador do título.",
-          "As condições explicam uma pausa de manutenção."
+          "A ficha avisa que o resgate para todo dia, da 0h à 1h."
         ]
       },
       {
         "kind": "review",
-        "q": "Um cartaz destaca 100% da Selic e acesso amplo. O regulamento prevê uma janela de manutenção.",
+        "q": "Um cartaz do Tesouro Reserva destaca 100% da Selic e resgate todos os dias. Pela regra de dezembro de 2026, há uma pausa da 0h à 1h.",
         "goal": "Marque as duas conclusões que os dados sustentam.",
         "h": "Leia a regra de acesso separada da taxa.",
         "init": [0, 0, 0],
@@ -4981,12 +4978,8 @@
           "Vamos verificar esta outra frase. A taxa assegura acesso naquele minuto.",
           "Tirei a frase B. A frase C também tem apoio nos dados. Agora é a sua vez, com o seu caso."
         ],
-        "ask": "A manutenção foi remarcada. O que rever para pagar uma conta?",
-        "proof": [
-          "A cor do anúncio.",
-          "Se o dinheiro estará disponível antes do vencimento.",
-          "Se 100% da Selic significa dobrar o dinheiro."
-        ],
+        "ask": "A venda do ingresso que Debinha quer acaba à 0h30. Até que horas ela pode pedir o resgate?",
+        "proof": ["Até 0h15.", "Antes da 0h.", "Só à 1h."],
         "training": {
           "q": "Treino. Há manutenção no horário em que você quer sacar.",
           "items": [
@@ -5012,8 +5005,8 @@
       "O que a sigla conta?",
       "Caso inicial",
       "Nova condição",
-      "O pagamento é daqui a 90 dias.",
-      "A nova data fica depois das duas liberações previstas.",
+      "O pagamento é daqui a 200 dias.",
+      "O pagamento passou para daqui a 400 dias. As duas datas de liberação continuam iguais.",
       "Critério",
       "O que verificar",
       "Observe quantos dias há até a meta.",
@@ -5106,7 +5099,7 @@
       },
       {
         "kind": "review",
-        "q": "Duas LCIs têm emissores e prazos diferentes. A meta vence em 90 dias. Uma libera em 60 e a outra em 180.",
+        "q": "Duas LCIs têm emissores e prazos diferentes. A meta vence em 200 dias. Uma libera em 190 e a outra em 360.",
         "goal": "Marque as duas conclusões que os dados sustentam.",
         "h": "Observe quantos dias há até a meta.",
         "init": [0, 0, 0],
@@ -5121,19 +5114,19 @@
         },
         "example": [["flip", 0], ["flip", 1], ["flip", 1]],
         "lines": [
-          "Treino. Uma LCI só libera em 60 dias. O gasto é em 30 dias.",
+          "Treino. Uma LCI só libera em 200 dias. O gasto é em 30 dias.",
           "A primeira frase tem apoio nos dados. O resgate chegaria tarde.",
           "Vamos verificar esta outra frase. A sigla assegura saque hoje.",
           "Tirei a frase B. A frase C também tem apoio nos dados. Agora é a sua vez, com o seu caso."
         ],
-        "ask": "A meta passa para 200 dias. O que concluir?",
+        "ask": "A meta passa para daqui a 400 dias. O que concluir?",
         "proof": [
           "Ambas cabem no prazo. Compare emissor, custos e riscos.",
           "Os emissores tornam-se iguais.",
           "A segunda continua atrasada."
         ],
         "training": {
-          "q": "Treino. Uma LCI só libera em 60 dias. O gasto é em 30 dias.",
+          "q": "Treino. Uma LCI só libera em 200 dias. O gasto é em 30 dias.",
           "items": [
             "O resgate chegaria tarde.",
             "A sigla assegura saque hoje.",
@@ -5189,7 +5182,7 @@
         ],
         "rows": [
           ["bank", "FGC", "Instituições associadas"],
-          ["branch", "FGCoop", "Sistema cooperativo"],
+          ["coop", "FGCoop", "Sistema cooperativo"],
           ["graph", "Sem os dois", "Não é depósito coberto"]
         ],
         "facts": [
@@ -5217,7 +5210,7 @@
         "visual": {
           "cards": [
             ["bank", "FGC", "Instituições associadas"],
-            ["branch", "FGCoop", "Sistema cooperativo"]
+            ["coop", "FGCoop", "Sistema cooperativo"]
           ],
           "rows": [
             "Depósito elegível no banco associado ao fundo garantidor de créditos.",
@@ -5419,10 +5412,10 @@
           "Saldo B · R$ 120 mil. Dentro dos limites · R$ 240 mil.",
           "Voltei um passo. Saldo B · R$ 100 mil. Dentro dos limites · R$ 220 mil. Agora é a sua vez."
         ],
-        "ask": "Se os dois saldos estivessem no mesmo grupo, quanto ficaria acima do teto?",
+        "ask": "Se os dois saldos, de R$ 150 mil cada, estivessem no mesmo grupo, quanto passaria do teto de R$ 250 mil?",
         "proof": ["R$ 50 mil.", "Nada.", "R$ 150 mil."],
         "evidence": "Dentro dos limites · R$ 300 mil. Excedente · R$ 0.",
-        "cue": "No mesmo grupo, os saldos se somam antes do teto. Compare essa soma com o limite.",
+        "cue": "Some os dois saldos. Depois tire R$ 250 mil.",
         "forecast": ["Nos dois grupos, os R$ 300 mil cabem nos limites?", "Sim", "Não"],
         "training": {
           "q": "Exemplo de treino. Compare o saldo de cada grupo com seu próprio limite. Depois some os valores cobertos.",
@@ -5936,7 +5929,7 @@
     "rounds": [
       {
         "kind": "lab",
-        "q": "Compare 0,5% ao mês com 5,6% ao ano, antes da TR. Use capitalização composta.",
+        "q": "A poupança rende 0,5% ao mês numa regra e 5,6% ao ano em outra, antes da TR. Compare as duas com capitalização composta.",
         "goal": "Reproduza seis meses a 0,5% ao mês.",
         "h": "Repita o fator 1,005 a cada mês. A TR ficou fora deste teste.",
         "init": [0, 0],
@@ -5977,7 +5970,7 @@
       },
       {
         "kind": "lab",
-        "q": "Compare 0,5% ao mês com 5,6% ao ano, antes da TR. Use capitalização composta.",
+        "q": "Duas regras da poupança: 0,5% ao mês ou 5,6% ao ano, antes da TR. Compare com capitalização composta.",
         "goal": "Converta a taxa mensal para doze meses. Compare o resultado com a taxa anual.",
         "h": "Repita o fator 1,005 a cada mês. A TR ficou fora deste teste.",
         "init": [0, 0],
@@ -6011,8 +6004,8 @@
           "Somar as duas taxas.",
           "Usar o mesmo período e conferir as regras e a TR."
         ],
-        "evidence": "Acumulado · 6,17%. Compare com 5,6% somente ao completar 12 meses..",
-        "cue": "Antes da TR, 0,5% ao mês equivale a cerca de 6,17% ao ano.",
+        "evidence": "Acumulado · 6,17%. Compare com 5,6% somente ao completar 12 meses.",
+        "cue": "0,5% é de um mês e 5,6% é de um ano. O que fazer antes de comparar?",
         "forecast": ["Em doze meses o acumulado supera 5,6%?", "Não", "Sim"],
         "training": {
           "q": "Exemplo de treino. Repita o fator 1,005 a cada mês. A TR ficou fora deste teste.",
@@ -6099,7 +6092,7 @@
                 "R$ 800 mil",
                 "R$ 900 mil",
                 "R$ 950 mil",
-                "R$ 1.000 mil"
+                "R$ 1 milhão"
               ]
             },
             {
@@ -6133,7 +6126,7 @@
           "Já pago. R$ 0.",
           "Crédito. R$ 0.",
           "Pagamento possível · R$ 0",
-          "Margem global · R$ 1.000 mil"
+          "Margem global · R$ 1 milhão"
         ]
       },
       {
@@ -6157,7 +6150,7 @@
                 "R$ 800 mil",
                 "R$ 900 mil",
                 "R$ 950 mil",
-                "R$ 1.000 mil"
+                "R$ 1 milhão"
               ]
             },
             {
@@ -6190,7 +6183,7 @@
           "Todo o saldo global deve ser pago."
         ],
         "evidence": "Pagamento possível · R$ 250 mil. Margem global · R$ 300 mil.",
-        "cue": "As duas restrições valem ao mesmo tempo.",
+        "cue": "De quanto é o crédito? Quanto o teto do grupo permite?",
         "forecast": ["A margem global permite pagar os R$ 250 mil?", "Sim", "Não"],
         "training": {
           "q": "Exemplo de treino. Use o menor valor entre a margem global e o crédito dentro do limite ordinário.",
@@ -6200,7 +6193,7 @@
           "Já pago. R$ 0.",
           "Crédito. R$ 0.",
           "Pagamento possível · R$ 0",
-          "Margem global · R$ 1.000 mil"
+          "Margem global · R$ 1 milhão"
         ]
       },
       {
@@ -6363,14 +6356,14 @@
           "Aporte mensal · R$ 125. Livre no mês · R$ 295.",
           "Voltei um passo. Aporte mensal · R$ 100. Livre no mês · R$ 320. Agora é a sua vez."
         ],
-        "ask": "Como preservar mais dinheiro livre sem abandonar a meta?",
+        "ask": "Já há R$ 200 para a meta de R$ 1.800 em 10 meses. Como ter mais dinheiro livre sem abandonar a meta?",
         "proof": [
           "Usar o menor aporte suficiente de R$ 160, mantendo o mesmo lazer.",
           "Reduzir o aporte a R$ 125.",
-          "Ignorar o imprevisto já ocorrido."
+          "Gastar os R$ 200 já guardados e manter o aporte."
         ],
         "evidence": "O plano reserva lazer e atinge a meta. Um aporte maior deixa menos para o mês.",
-        "cue": "A meta exige pelo menos R$ 1.600 em dez meses. Aumentar o prazo permitiria aportar menos.",
+        "cue": "Quanto falta para a meta? Divida por dez meses.",
         "forecast": ["Manter R$ 125 por mês ainda basta?", "Sim", "Não"],
         "training": {
           "q": "Exemplo de treino. Veja como lazer e aporte dividem o que sobra no mês.",
@@ -6518,7 +6511,7 @@
           "Os juros anteriores também renderam."
         ],
         "evidence": "Montante · R$ 1.715,08. Simples R$ 1.702,50 · Diferença R$ 12,58.",
-        "cue": "O fator de 1,015 atuou sobre o saldo atualizado nove vezes.",
+        "cue": "Do segundo mês em diante, sobre que valor cada regime calcula os juros?",
         "forecast": ["Os saldos já diferem no primeiro mês?", "Sim", "Não"],
         "training": {
           "q": "Exemplo de treino. No regime simples só o capital inicial rende. Compare os meses 1 e 2.",
@@ -6685,8 +6678,8 @@
           "As contribuições de 6 e −6 pontos se compensam.",
           "Nenhum preço mudou."
         ],
-        "evidence": "Índice da cesta · 0%. Alimentos +6 p.p. · Transporte −6 p.p..",
-        "cue": "Os pesos mudam o impacto de cada preço no total.",
+        "evidence": "Índice da cesta · 0%. Alimentos +6 p.p. · Transporte −6 p.p.",
+        "cue": "Multiplique o peso de cada grupo pela variação dele.",
         "forecast": ["A cesta pode ficar estável com preços diferentes?", "Sim", "Não"],
         "training": {
           "q": "Exemplo de treino. Multiplique cada variação pelo peso inicial do grupo. Use sinal negativo para a queda.",
@@ -6755,7 +6748,7 @@
       {
         "kind": "lab",
         "q": "Projeto de R$ 1.030 no mês 4. Aplicação de R$ 1.000 a 1% ao mês por 6 meses. Bloqueio até o mês 6.",
-        "goal": "Ajuste a liberação e o prazo do projeto. Desconte R$ 5 e 15% do ganho positivo.",
+        "goal": "Marque o mês em que o dinheiro é liberado e o mês do uso. A tela já desconta R$ 5 de tarifa e 20% de imposto sobre o ganho (de 181 a 360 dias).",
         "h": "Verifique a data antes do saldo. O líquido projetado vale no fim da aplicação, sem novos aportes.",
         "init": [0, 0],
         "bounds": [[0, 10], [0, 10]],
@@ -6786,12 +6779,12 @@
           "q": "Exemplo de treino. Verifique a data antes do saldo. O líquido projetado vale no fim da aplicação, sem novos aportes.",
           "init": [1, 1]
         },
-        "speech": ["Liberação. 0.", "Uso. 0.", "Acesso a tempo", "Líquido no mês 6 · R$ 1.047,29"]
+        "speech": ["Liberação. 0.", "Uso. 0.", "Acesso a tempo", "Líquido no mês 6 · R$ 1.044,22"]
       },
       {
         "kind": "lab",
         "q": "Projeto de R$ 1.600 no mês 9. Aplicação de R$ 1.500 a 1,5% ao mês por 9 meses. Bloqueio até o mês 8.",
-        "goal": "Ajuste a liberação e o prazo do projeto. Desconte R$ 5 e 15% do ganho positivo.",
+        "goal": "Marque o mês em que o dinheiro é liberado e o mês do uso. A tela já desconta R$ 5 de tarifa e 20% de imposto sobre o ganho (de 181 a 360 dias).",
         "h": "Verifique a data antes do saldo. O líquido projetado vale no fim da aplicação, sem novos aportes.",
         "init": [0, 0],
         "bounds": [[0, 10], [0, 10]],
@@ -6818,24 +6811,24 @@
           "Uso · 2. Acesso a tempo.",
           "Voltei um passo. Uso · 1. Acesso atrasado. Agora é a sua vez."
         ],
-        "ask": "Qual conclusão cabe sob as hipóteses do exercício?",
+        "ask": "A meta é de R$ 1.600 no mês 9. Que conclusão cabe neste plano?",
         "proof": [
           "O líquido supera R$ 1.600 e há acesso no mês 9. Ainda é preciso verificar riscos e custos.",
           "O ganho é garantido por uma simulação.",
           "O saldo bruto já desconta o imposto."
         ],
-        "evidence": "Acesso a tempo. Líquido no mês 9 · R$ 1.677,82.",
-        "cue": "O líquido previsto considera imposto sobre o ganho e tarifa. Faltam confirmar condições reais de resgate e risco.",
+        "evidence": "Acesso a tempo. Líquido no mês 9 · R$ 1.667,07.",
+        "cue": "O dinheiro chega a tempo? E basta? Falta olhar o que a conta não mostra.",
         "forecast": ["A projeção líquida basta e a data permite acesso?", "Não", "Sim"],
         "training": {
           "q": "Exemplo de treino. Verifique a data antes do saldo. O líquido projetado vale no fim da aplicação, sem novos aportes.",
           "init": [1, 1]
         },
-        "speech": ["Liberação. 0.", "Uso. 0.", "Acesso a tempo", "Líquido no mês 9 · R$ 1.677,82"]
+        "speech": ["Liberação. 0.", "Uso. 0.", "Acesso a tempo", "Líquido no mês 9 · R$ 1.667,07"]
       },
       {
         "kind": "review",
-        "q": "O projeto precisa de R$ 1.600 no mês 9. A projeção líquida é R$ 1.677,82 no mês 9, com resgate permitido a partir do mês 8.",
+        "q": "O projeto precisa de R$ 1.600 no mês 9. A projeção líquida é R$ 1.667,07 no mês 9, com resgate permitido a partir do mês 8.",
         "goal": "Marque as duas conclusões que os dados sustentam.",
         "h": "Confira se o recurso estará disponível no dia da despesa.",
         "init": [0, 0, 0],
@@ -6968,7 +6961,7 @@
           "B, pois atende a meta e economiza R$ 8."
         ],
         "evidence": "A · R$ 64   /   B · R$ 56. A · 2.700 g úteis   /   B · 2.400 g úteis.",
-        "cue": "Quatro pacotes de A custam R$ 64. Três de B custam R$ 56, com os fretes.",
+        "cue": "Some o frete de cada pedido. Depois compare os totais.",
         "forecast": ["O frete maior impede B de ser a mais barata?", "Não", "Sim"],
         "training": {
           "q": "Exemplo de treino. Calcule o peso útil de cada pacote. Arredonde o número de pacotes para cima e some o frete uma vez.",

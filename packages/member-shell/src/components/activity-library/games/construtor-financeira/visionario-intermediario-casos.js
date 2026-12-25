@@ -267,13 +267,13 @@ export const EXPERIMENTOS_VI = {
 // O "Outro cenário" (bônus) dos jogos 1 e 19 muda a pergunta e pede outro teste.
 export const OUTROS_TESTES_VI = {
   1: [
-    'O que Bia aceita',
+    'O que Debinha aceita',
     ['Só dinheiro', 'O patinete'],
     0,
     String,
     'Como conseguir o fone',
     (a) => (a === 'O patinete' ? 'Troca direta' : 'Vender e pagar'),
-    'Compare os caminhos antes de vender. Se Rafa entregar o patinete a Bia, não poderá vendê-lo ao vizinho.',
+    'Compare os caminhos antes de vender. Se Dedé entregar o patinete a Debinha, não poderá vendê-lo ao vizinho.',
   ],
   19: [
     'Momento do saque',
