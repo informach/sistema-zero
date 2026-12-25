@@ -17,7 +17,8 @@ O design system "Sistema Zero Kids" (fonte: `docs/propostas/padrao-plataforma-20
   `Janela`, `Festa` e `Recado` de lá pedem `ouvir` (as frases fixas, ou `null` quando não há o que
   ler): assim nenhuma tela esquece a voz.
 - **Página do servidor** (sem `'use client'`) não passa função nem ícone solto para uma peça: o React
-  recusa em produção e os testes não pegam. A parte com ícone ou clique vira um componente do cliente.
+  recusa, e só quando a página abre. A parte com ícone ou clique vira um componente do cliente. Quem
+  confere é `packages/community-kids/tests/design-system/servidor.test.ts`.
 - **Janela, festa ou recado?** `Janela` pergunta ou responde por cima da tela; `Festa` comemora o que é
   raro, em tela cheia, e vira cartão do Arquiteto em diante (os prêmios vão em `Ganhos`); `Recado` ocupa
   o lugar do que faltou, e com `daPagina` é a página inteira.
