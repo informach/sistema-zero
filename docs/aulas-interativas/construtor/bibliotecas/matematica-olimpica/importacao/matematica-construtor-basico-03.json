@@ -570,89 +570,168 @@
                     "representationTools": "math-board",
                     "figure": {
                       "kind": "illustration",
-                      "title": "Observe e mostre sua ideia",
-                      "description": "Há 3 símbolos e 3 molduras. Cada símbolo pode usar qualquer moldura. Quantos pares diferentes existem?",
+                      "title": "Observe o desenho",
+                      "description": "Duas tabelas, uma para cada cor. Cada tabela tem 3 linhas, uma por símbolo, e 3 colunas, uma por moldura.",
                       "width": 800,
-                      "height": 440,
+                      "height": 296,
                       "elements": [
                         {
                           "shape": "rect",
-                          "origin": [170, 80],
-                          "width": 60,
-                          "height": 60,
+                          "origin": [169.0, 70],
+                          "width": 62,
+                          "height": 62,
                           "color": "teal",
                           "outline": true
                         },
                         {
                           "shape": "rect",
-                          "origin": [230, 80],
-                          "width": 60,
-                          "height": 60,
+                          "origin": [231.0, 70],
+                          "width": 62,
+                          "height": 62,
                           "color": "teal",
                           "outline": true
                         },
                         {
                           "shape": "rect",
-                          "origin": [290, 80],
-                          "width": 60,
-                          "height": 60,
+                          "origin": [293.0, 70],
+                          "width": 62,
+                          "height": 62,
                           "color": "teal",
                           "outline": true
                         },
                         {
                           "shape": "rect",
-                          "origin": [170, 140],
-                          "width": 60,
-                          "height": 60,
+                          "origin": [169.0, 132],
+                          "width": 62,
+                          "height": 62,
                           "color": "teal",
                           "outline": true
                         },
                         {
                           "shape": "rect",
-                          "origin": [230, 140],
-                          "width": 60,
-                          "height": 60,
+                          "origin": [231.0, 132],
+                          "width": 62,
+                          "height": 62,
                           "color": "teal",
                           "outline": true
                         },
                         {
                           "shape": "rect",
-                          "origin": [290, 140],
-                          "width": 60,
-                          "height": 60,
+                          "origin": [293.0, 132],
+                          "width": 62,
+                          "height": 62,
                           "color": "teal",
                           "outline": true
                         },
                         {
                           "shape": "rect",
-                          "origin": [170, 200],
-                          "width": 60,
-                          "height": 60,
+                          "origin": [169.0, 194],
+                          "width": 62,
+                          "height": 62,
                           "color": "teal",
                           "outline": true
                         },
                         {
                           "shape": "rect",
-                          "origin": [230, 200],
-                          "width": 60,
-                          "height": 60,
+                          "origin": [231.0, 194],
+                          "width": 62,
+                          "height": 62,
                           "color": "teal",
                           "outline": true
                         },
                         {
                           "shape": "rect",
-                          "origin": [290, 200],
-                          "width": 60,
-                          "height": 60,
+                          "origin": [293.0, 194],
+                          "width": 62,
+                          "height": 62,
                           "color": "teal",
                           "outline": true
                         },
                         {
                           "shape": "text",
-                          "origin": [100, 400],
-                          "text": "Uma possibilidade por casa. Confira as regras.",
-                          "size": 24,
-                          "color": "ink"
+                          "origin": [222.8, 49.8],
+                          "text": "Cor 1",
+                          "size": 28,
+                          "color": "teal"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [445.0, 70],
+                          "width": 62,
+                          "height": 62,
+                          "color": "violet",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [507.0, 70],
+                          "width": 62,
+                          "height": 62,
+                          "color": "violet",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [569.0, 70],
+                          "width": 62,
+                          "height": 62,
+                          "color": "violet",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [445.0, 132],
+                          "width": 62,
+                          "height": 62,
+                          "color": "violet",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [507.0, 132],
+                          "width": 62,
+                          "height": 62,
+                          "color": "violet",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [569.0, 132],
+                          "width": 62,
+                          "height": 62,
+                          "color": "violet",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [445.0, 194],
+                          "width": 62,
+                          "height": 62,
+                          "color": "violet",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [507.0, 194],
+                          "width": 62,
+                          "height": 62,
+                          "color": "violet",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [569.0, 194],
+                          "width": 62,
+                          "height": 62,
+                          "color": "violet",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [498.8, 49.8],
+                          "text": "Cor 2",
+                          "size": 28,
+                          "color": "violet"
                         }
                       ]
                     }
@@ -824,145 +903,114 @@
                     "representationTools": "math-board",
                     "figure": {
                       "kind": "illustration",
-                      "title": "Observe e mostre sua ideia",
-                      "description": "Há 4 símbolos e 4 molduras. Cada símbolo pode usar qualquer moldura. Quantos pares diferentes existem?",
+                      "title": "Observe o desenho",
+                      "description": "Duas roletas iguais. Cada uma está dividida em 3 partes do mesmo tamanho, com os números 1, 2 e 3.",
                       "width": 800,
-                      "height": 440,
+                      "height": 340,
                       "elements": [
                         {
-                          "shape": "rect",
-                          "origin": [170, 80],
-                          "width": 60,
-                          "height": 60,
+                          "shape": "circle",
+                          "center": [230, 170],
+                          "radius": 130,
                           "color": "teal",
                           "outline": true
                         },
                         {
-                          "shape": "rect",
-                          "origin": [230, 80],
-                          "width": 60,
-                          "height": 60,
+                          "shape": "line",
+                          "points": [[230, 170], [230.0, 40.0]],
                           "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [290, 80],
-                          "width": 60,
-                          "height": 60,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [350, 80],
-                          "width": 60,
-                          "height": 60,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [170, 140],
-                          "width": 60,
-                          "height": 60,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [230, 140],
-                          "width": 60,
-                          "height": 60,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [290, 140],
-                          "width": 60,
-                          "height": 60,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [350, 140],
-                          "width": 60,
-                          "height": 60,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [170, 200],
-                          "width": 60,
-                          "height": 60,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [230, 200],
-                          "width": 60,
-                          "height": 60,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [290, 200],
-                          "width": 60,
-                          "height": 60,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [350, 200],
-                          "width": 60,
-                          "height": 60,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [170, 260],
-                          "width": 60,
-                          "height": 60,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [230, 260],
-                          "width": 60,
-                          "height": 60,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [290, 260],
-                          "width": 60,
-                          "height": 60,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [350, 260],
-                          "width": 60,
-                          "height": 60,
-                          "color": "teal",
-                          "outline": true
+                          "dashed": false
                         },
                         {
                           "shape": "text",
-                          "origin": [100, 400],
-                          "text": "Uma possibilidade por casa. Confira as regras.",
-                          "size": 24,
+                          "origin": [283.8, 146.5],
+                          "text": "1",
+                          "size": 40,
                           "color": "ink"
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[230, 170], [342.6, 235.0]],
+                          "color": "teal",
+                          "dashed": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [218.8, 259.0],
+                          "text": "2",
+                          "size": 40,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[230, 170], [117.4, 235.0]],
+                          "color": "teal",
+                          "dashed": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [153.8, 146.5],
+                          "text": "3",
+                          "size": 40,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "polygon",
+                          "points": [[216, 14], [244, 14], [230, 44]],
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [570, 170],
+                          "radius": 130,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[570, 170], [570.0, 40.0]],
+                          "color": "teal",
+                          "dashed": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [623.8, 146.5],
+                          "text": "1",
+                          "size": 40,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[570, 170], [682.6, 235.0]],
+                          "color": "teal",
+                          "dashed": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [558.8, 259.0],
+                          "text": "2",
+                          "size": 40,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[570, 170], [457.4, 235.0]],
+                          "color": "teal",
+                          "dashed": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [493.8, 146.5],
+                          "text": "3",
+                          "size": 40,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "polygon",
+                          "points": [[556, 14], [584, 14], [570, 44]],
+                          "color": "amber",
+                          "outline": false
                         }
                       ]
                     }
@@ -1138,217 +1186,206 @@
                     "representationTools": "math-board",
                     "figure": {
                       "kind": "illustration",
-                      "title": "Observe e mostre sua ideia",
-                      "description": "Há 5 símbolos e 5 molduras. Cada símbolo pode usar qualquer moldura. Quantos pares diferentes existem?",
+                      "title": "Observe o desenho",
+                      "description": "Tabela com 5 linhas, uma por símbolo, e 4 colunas, uma por moldura. A casa da estrela com a moldura redonda está riscada.",
                       "width": 800,
-                      "height": 440,
+                      "height": 420,
                       "elements": [
                         {
                           "shape": "rect",
-                          "origin": [170.0, 80.0],
-                          "width": 58.0,
-                          "height": 58.0,
+                          "origin": [276.0, 70],
+                          "width": 62,
+                          "height": 62,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[288.0, 82], [326.0, 120]],
+                          "color": "red",
+                          "dashed": false
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[326.0, 82], [288.0, 120]],
+                          "color": "red",
+                          "dashed": false
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [338.0, 70],
+                          "width": 62,
+                          "height": 62,
                           "color": "teal",
                           "outline": true
                         },
                         {
                           "shape": "rect",
-                          "origin": [228.0, 80.0],
-                          "width": 58.0,
-                          "height": 58.0,
+                          "origin": [400.0, 70],
+                          "width": 62,
+                          "height": 62,
                           "color": "teal",
                           "outline": true
                         },
                         {
                           "shape": "rect",
-                          "origin": [286.0, 80.0],
-                          "width": 58.0,
-                          "height": 58.0,
+                          "origin": [462.0, 70],
+                          "width": 62,
+                          "height": 62,
                           "color": "teal",
                           "outline": true
                         },
                         {
                           "shape": "rect",
-                          "origin": [344.0, 80.0],
-                          "width": 58.0,
-                          "height": 58.0,
+                          "origin": [276.0, 132],
+                          "width": 62,
+                          "height": 62,
                           "color": "teal",
                           "outline": true
                         },
                         {
                           "shape": "rect",
-                          "origin": [402.0, 80.0],
-                          "width": 58.0,
-                          "height": 58.0,
+                          "origin": [338.0, 132],
+                          "width": 62,
+                          "height": 62,
                           "color": "teal",
                           "outline": true
                         },
                         {
                           "shape": "rect",
-                          "origin": [170.0, 138.0],
-                          "width": 58.0,
-                          "height": 58.0,
+                          "origin": [400.0, 132],
+                          "width": 62,
+                          "height": 62,
                           "color": "teal",
                           "outline": true
                         },
                         {
                           "shape": "rect",
-                          "origin": [228.0, 138.0],
-                          "width": 58.0,
-                          "height": 58.0,
+                          "origin": [462.0, 132],
+                          "width": 62,
+                          "height": 62,
                           "color": "teal",
                           "outline": true
                         },
                         {
                           "shape": "rect",
-                          "origin": [286.0, 138.0],
-                          "width": 58.0,
-                          "height": 58.0,
+                          "origin": [276.0, 194],
+                          "width": 62,
+                          "height": 62,
                           "color": "teal",
                           "outline": true
                         },
                         {
                           "shape": "rect",
-                          "origin": [344.0, 138.0],
-                          "width": 58.0,
-                          "height": 58.0,
+                          "origin": [338.0, 194],
+                          "width": 62,
+                          "height": 62,
                           "color": "teal",
                           "outline": true
                         },
                         {
                           "shape": "rect",
-                          "origin": [402.0, 138.0],
-                          "width": 58.0,
-                          "height": 58.0,
+                          "origin": [400.0, 194],
+                          "width": 62,
+                          "height": 62,
                           "color": "teal",
                           "outline": true
                         },
                         {
                           "shape": "rect",
-                          "origin": [170.0, 196.0],
-                          "width": 58.0,
-                          "height": 58.0,
+                          "origin": [462.0, 194],
+                          "width": 62,
+                          "height": 62,
                           "color": "teal",
                           "outline": true
                         },
                         {
                           "shape": "rect",
-                          "origin": [228.0, 196.0],
-                          "width": 58.0,
-                          "height": 58.0,
+                          "origin": [276.0, 256],
+                          "width": 62,
+                          "height": 62,
                           "color": "teal",
                           "outline": true
                         },
                         {
                           "shape": "rect",
-                          "origin": [286.0, 196.0],
-                          "width": 58.0,
-                          "height": 58.0,
+                          "origin": [338.0, 256],
+                          "width": 62,
+                          "height": 62,
                           "color": "teal",
                           "outline": true
                         },
                         {
                           "shape": "rect",
-                          "origin": [344.0, 196.0],
-                          "width": 58.0,
-                          "height": 58.0,
+                          "origin": [400.0, 256],
+                          "width": 62,
+                          "height": 62,
                           "color": "teal",
                           "outline": true
                         },
                         {
                           "shape": "rect",
-                          "origin": [402.0, 196.0],
-                          "width": 58.0,
-                          "height": 58.0,
+                          "origin": [462.0, 256],
+                          "width": 62,
+                          "height": 62,
                           "color": "teal",
                           "outline": true
                         },
                         {
                           "shape": "rect",
-                          "origin": [170.0, 254.0],
-                          "width": 58.0,
-                          "height": 58.0,
+                          "origin": [276.0, 318],
+                          "width": 62,
+                          "height": 62,
                           "color": "teal",
                           "outline": true
                         },
                         {
                           "shape": "rect",
-                          "origin": [228.0, 254.0],
-                          "width": 58.0,
-                          "height": 58.0,
+                          "origin": [338.0, 318],
+                          "width": 62,
+                          "height": 62,
                           "color": "teal",
                           "outline": true
                         },
                         {
                           "shape": "rect",
-                          "origin": [286.0, 254.0],
-                          "width": 58.0,
-                          "height": 58.0,
+                          "origin": [400.0, 318],
+                          "width": 62,
+                          "height": 62,
                           "color": "teal",
                           "outline": true
                         },
                         {
                           "shape": "rect",
-                          "origin": [344.0, 254.0],
-                          "width": 58.0,
-                          "height": 58.0,
+                          "origin": [462.0, 318],
+                          "width": 62,
+                          "height": 62,
                           "color": "teal",
                           "outline": true
                         },
                         {
-                          "shape": "rect",
-                          "origin": [402.0, 254.0],
-                          "width": 58.0,
-                          "height": 58.0,
-                          "color": "teal",
-                          "outline": true
+                          "shape": "polygon",
+                          "points": [
+                            [240.0, 79.0],
+                            [245.7, 93.2],
+                            [260.9, 94.2],
+                            [249.2, 104.0],
+                            [252.9, 118.8],
+                            [240.0, 110.7],
+                            [227.1, 118.8],
+                            [230.8, 104.0],
+                            [219.1, 94.2],
+                            [234.3, 93.2]
+                          ],
+                          "color": "amber",
+                          "outline": false
                         },
                         {
-                          "shape": "rect",
-                          "origin": [170.0, 312.0],
-                          "width": 58.0,
-                          "height": 58.0,
-                          "color": "teal",
+                          "shape": "circle",
+                          "center": [307.0, 42],
+                          "radius": 20,
+                          "color": "blue",
                           "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [228.0, 312.0],
-                          "width": 58.0,
-                          "height": 58.0,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [286.0, 312.0],
-                          "width": 58.0,
-                          "height": 58.0,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [344.0, 312.0],
-                          "width": 58.0,
-                          "height": 58.0,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [402.0, 312.0],
-                          "width": 58.0,
-                          "height": 58.0,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [100, 400],
-                          "text": "Uma possibilidade por casa. Confira as regras.",
-                          "size": 24,
-                          "color": "ink"
                         }
                       ]
                     }

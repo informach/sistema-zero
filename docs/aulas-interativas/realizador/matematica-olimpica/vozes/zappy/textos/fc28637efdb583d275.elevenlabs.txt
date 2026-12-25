@@ -1,0 +1,1 @@
+[engaging, conversational voice] Os computadores escrevem números só com 0 e 1. Da direita para a esquerda, as casas valem 1, 2, 4, 8… Que número é 1101? Explique como ler e como escrever o 6 assim.

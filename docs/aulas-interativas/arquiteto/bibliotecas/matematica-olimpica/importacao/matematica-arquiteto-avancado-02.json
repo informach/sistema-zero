@@ -4693,7 +4693,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Agora as tiras têm 36 cm e 54 cm. Qual é o maior pedaço que corta as duas em partes iguais, sem sobra? Por que um pedaço maior não serve?",
+                    "prompt": "Duas tiras têm 36 cm e 54 cm. Qual é o maior pedaço que corta as duas em partes iguais, sem sobra? Por que um pedaço maior não serve?",
                     "hints": [
                       "Quais números dividem 36 sem sobra?",
                       "São 1, 2, 3, 4, 6, 9, 12, 18 e 36. Qual é o maior que também divide 54?"

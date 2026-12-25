@@ -786,7 +786,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Com os mesmos cartões 0, 4 e 5, sem repetir, quantos números de três algarismos existem?",
+                    "prompt": "Com os cartões 0, 4 e 5, sem repetir, quantos números de três algarismos existem?",
                     "hints": [
                       "Um número de três algarismos não começa com 0. Quais cartões podem ir na frente?",
                       "Na frente vai o 4 ou o 5. Depois sobram 2 cartões para trocar de lugar."

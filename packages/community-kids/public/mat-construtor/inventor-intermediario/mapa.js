@@ -566,7 +566,7 @@ const data = [
       j: 0,
       t: 'decimal',
       kind: 'numeric',
-      q: 'Com os mesmos cartões 0, 4 e 5, sem repetir, quantos números de três algarismos existem?',
+      q: 'Com os cartões 0, 4 e 5, sem repetir, quantos números de três algarismos existem?',
       o: [],
       hint: 'Um número de três algarismos não começa com 0. Quais cartões podem ir na frente?',
       lab: null,

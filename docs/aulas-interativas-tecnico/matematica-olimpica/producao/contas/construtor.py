@@ -304,9 +304,9 @@ REFERENCIAS = {
         lambda: len(list(product(range(4), range(2), range(3)))),
     'Uma caixa mede 5 cubinhos de comprimento, 2 de largura e 2 de altura. Já há 12 cubinhos dentro. Quantos ainda cabem?':
         lambda: len(list(product(range(5), range(2), range(2)))[12:]),
-    '5 crianças jogam bola e 4 nadam. 1 delas faz os dois. Quantas crianças há no clube?':
+    'No clube, todas as crianças jogam bola ou nadam. 5 jogam bola e 4 nadam. 1 delas faz os dois. Quantas crianças há no clube?':
         lambda: clubes(5, 4, 1)['algum'],
-    '6 crianças jogam bola e 5 nadam. 2 delas fazem os dois. Quantas crianças há no clube?':
+    'No clube, todas as crianças jogam bola ou nadam. 6 jogam bola e 5 nadam. 2 delas fazem os dois. Quantas crianças há no clube?':
         lambda: clubes(6, 5, 2)['algum'],
     'O clube tem 12 crianças. 7 jogam bola, 6 nadam e 3 fazem os dois. Quantas não fazem nenhum dos dois?':
         lambda: clubes(7, 6, 3, 12)['nenhum'],

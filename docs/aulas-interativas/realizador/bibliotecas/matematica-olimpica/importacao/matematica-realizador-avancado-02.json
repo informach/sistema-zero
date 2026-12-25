@@ -107,7 +107,7 @@
                         "Contei os fatores 5.",
                         "Lembrei do 25."
                       ],
-                      "explanation": "Não. O resto ainda contém um grupo completo do tamanho do divisor. Aumente o quociente em um e transforme o resto em zero."
+                      "explanation": "Os múltiplos de 5 são 5, 10, 15, 20, 25 e 30: 6 números. O 25 tem dois fatores 5. São 7 fatores 5, e há 2 de sobra: 7 zeros."
                     },
                     "representationTools": "math-board"
                   }
@@ -260,7 +260,7 @@
                         "Comparei os dois valores.",
                         "Expliquei por que o total engana."
                       ],
-                      "explanation": "Um bloco grande equivale a dois pequenos. O comprimento é o mesmo; a quantidade de unidades varia inversamente com o tamanho de cada unidade."
+                      "explanation": "A: 120.000 ÷ 300 = 400 pessoas por km². B: 90.000 ÷ 150 = 600. B tem menos gente no total, mas também menos espaço, e por isso é mais cheia."
                     },
                     "representationTools": "math-board"
                   }
@@ -413,7 +413,7 @@
                         "Conferi o ano que termina em 00.",
                         "Tirei a exceção."
                       ],
-                      "explanation": "Há cinco intervalos de um dia. Contando ambas as datas extremas, aparecem seis datas. A duração não conta a partida como um dia já transcorrido."
+                      "explanation": "De 2001 a 2100 há 25 anos que se dividem por 4. O 2100 termina em 00 e não se divide por 400, então sai. São 24 anos bissextos."
                     },
                     "representationTools": "math-board"
                   }
@@ -1025,7 +1025,7 @@
                         "Disse que dois números caem no mesmo resto.",
                         "Expliquei a diferença."
                       ],
-                      "explanation": "13. Sem 3, cada caixa comporta no máximo 2, total 12. Essa distribuição é possível; acrescentar uma força o objetivo."
+                      "explanation": "Só existem 4 restos na divisão por 4. Com 5 números, dois têm o mesmo resto. A diferença entre eles não deixa resto, então se divide por 4."
                     },
                     "representationTools": "math-board"
                   }
@@ -1178,7 +1178,7 @@
                         "Mostrei que 0 e 9 não aparecem juntos.",
                         "Comparei valores com pessoas."
                       ],
-                      "explanation": "7. Sem 4, cada caixa comporta no máximo 3, total 6. Essa distribuição é possível; acrescentar uma força o objetivo."
+                      "explanation": "Uma pessoa com 0 amigos e outra com 9 não podem estar na mesma festa. Então há no máximo 9 valores para 10 pessoas. Dois valores se repetem."
                     },
                     "representationTools": "math-board"
                   }
@@ -1331,7 +1331,7 @@
                         "Disse que dois pontos caem juntos.",
                         "Usei a diagonal como maior distância."
                       ],
-                      "explanation": "13. Sem 5, cada caixa comporta no máximo 4, total 12. Essa distribuição é possível; acrescentar uma força o objetivo."
+                      "explanation": "Corte em 4 quadradinhos de lado 1. Com 5 pontos, dois caem no mesmo. A maior distância dentro dele é a diagonal, que mede raiz de 1 + 1, ou seja, raiz de 2."
                     },
                     "representationTools": "math-board"
                   }
@@ -1637,7 +1637,7 @@
                         "Usei a porcentagem nova dela.",
                         "Calculei o total."
                       ],
-                      "explanation": "Ambas deixam 24. Os fatores de sobra são 1/2 e 2/3; em qualquer ordem, sobra (1/2)×(2/3)=1/3 do total."
+                      "explanation": "A parte sem água pesa 0,1 kg e não muda. No fim ela é 2% do peso. Se 2% são 0,1 kg, o total é 0,1 ÷ 0,02 = 5 kg."
                     },
                     "representationTools": "math-board"
                   }
@@ -1790,7 +1790,7 @@
                         "Usei 121 como base do desconto.",
                         "Expliquei por que não é 20%."
                       ],
-                      "explanation": "Ambas deixam 8. Os fatores de sobra são 1/2 e 2/3; em qualquer ordem, sobra (1/2)×(2/3)=1/3 do total."
+                      "explanation": "De 100 vai a 110 e a 121. Para voltar, saem 21 de 121, que é perto de 17,4%. A base agora é maior, por isso a porcentagem é menor que 21%."
                     },
                     "representationTools": "math-board"
                   }
@@ -1943,7 +1943,7 @@
                         "Disse qual é a base em cada um.",
                         "Expliquei de onde vem a diferença."
                       ],
-                      "explanation": "Ambas deixam 12. Os fatores de sobra são 1/2 e 2/3; em qualquer ordem, sobra (1/2)×(2/3)=1/3 do total."
+                      "explanation": "Sempre sobre 1.000: 1.000 + 3 × 100 = R$ 1.300. Sobre o total: 1.000 × 1,1 × 1,1 × 1,1 = R$ 1.331. A diferença de R$ 31 é juro sobre juro, e cresce a cada ano."
                     },
                     "representationTools": "math-board"
                   }
@@ -2096,7 +2096,7 @@
                         "Comparei o total.",
                         "Expliquei o tamanho diferente dos grupos."
                       ],
-                      "explanation": "Não. O fator é 1,2×0,8=0,96: fica 4% abaixo do início. O desconto usa a base já aumentada."
+                      "explanation": "Nos jovens, A cura 90% e B, 89%. Nos idosos, A cura 33% e B, 30%. A é melhor nos dois grupos. No total, A tem 39% e B, 83%, porque B foi testado quase só em jovens, que se curam mais."
                     },
                     "representationTools": "math-board"
                   }
@@ -2402,7 +2402,7 @@
                         "Mostrei que a diferença dos lados aumenta a soma.",
                         "Concluí que é o quadrado."
                       ],
-                      "explanation": "O retângulo 2×5 tem perímetro 14; a fila 1×10 tem perímetro 22. A fila tem mais bordas expostas."
+                      "explanation": "(a + b)² = (a − b)² + 4 × 36. A menor soma acontece com a − b = 0, ou seja, a = b = 6. O contorno é 24 m, e o quadrado ganha."
                     },
                     "representationTools": "math-board"
                   }
@@ -2555,7 +2555,7 @@
                         "Repeti o passo.",
                         "Usei a multiplicação por 1/2."
                       ],
-                      "explanation": "O retângulo 2×6 tem perímetro 16; a fila 1×12 tem perímetro 26. A fila tem mais bordas expostas."
+                      "explanation": "As quatro pontas que saem cobrem justamente o quadrado de dentro. Então ele tem metade da área. Depois de 5 vezes: 64 ÷ 32 = 2 cm²."
                     },
                     "representationTools": "math-board"
                   }
@@ -2708,7 +2708,7 @@
                         "Disse que a folha conta duas vezes.",
                         "Tirei a área do quadrado."
                       ],
-                      "explanation": "O retângulo 2×2 tem perímetro 8; a fila 1×4 tem perímetro 10. A fila tem mais bordas expostas."
+                      "explanation": "Cada quarto tem 3,14 × 100 ÷ 4 = 78,5 cm². Os dois somam 157. O quadrado tem 100. O que passa é a folha: 57 cm²."
                     },
                     "representationTools": "math-board"
                   }
@@ -2861,7 +2861,7 @@
                         "Expliquei por que somam metade.",
                         "Calculei a área que faltava."
                       ],
-                      "explanation": "O retângulo 2×3 tem perímetro 10; a fila 1×6 tem perímetro 14. A fila tem mais bordas expostas."
+                      "explanation": "O de cima e o de baixo somam metade do retângulo: 6 + 10 = 16. O da esquerda e o da direita também somam 16. Então o da esquerda tem 16 − 9 = 7."
                     },
                     "representationTools": "math-board"
                   }
@@ -3167,7 +3167,7 @@
                         "Tirei as contagens repetidas.",
                         "Devolvi quem está nos três."
                       ],
-                      "explanation": "União: 19. Nenhum: 2. Só A=10; só B=6; ambos=3; nenhum=2."
+                      "explanation": "Somando os grupos dá 120. Os pares somam 45 e foram contados duas vezes. Quem faz os três saiu três vezes e volta uma: 120 − 45 + 5 = 80. Não fazem nenhum: 100 − 80 = 20."
                     },
                     "representationTools": "math-board"
                   }
@@ -3320,7 +3320,7 @@
                         "Achei os que estão nas duas.",
                         "Tirei os repetidos uma vez."
                       ],
-                      "explanation": "União: 16. Nenhum: 2. Só A=6; só B=7; ambos=3; nenhum=2."
+                      "explanation": "São 333 múltiplos de 3 e 200 de 5. Os 66 múltiplos de 15 estão nas duas listas e contam uma vez só: 333 + 200 − 66 = 467."
                     },
                     "representationTools": "math-board"
                   }
@@ -3473,7 +3473,7 @@
                         "Usei o pior caso.",
                         "Mostrei que ele pode acontecer."
                       ],
-                      "explanation": "União: 18. Nenhum: 2. Só A=7; só B=8; ambos=3; nenhum=2."
+                      "explanation": "Não têm: 20, 25, 30 e 15, que somam 90. No pior caso são 90 pessoas diferentes. Sobram pelo menos 10 com as quatro coisas, e esse caso pode acontecer."
                     },
                     "representationTools": "math-board"
                   }
@@ -3626,7 +3626,7 @@
                         "Somei só as casas com 1.",
                         "Escrevi o 6."
                       ],
-                      "explanation": "Não. Uma centena e dez dezenas representam cem unidades; a decomposição muda, mas o total é conservado."
+                      "explanation": "1101 é 8 + 4 + 0 + 1 = 13. Para escrever 6, junte casas que somam 6: 4 + 2, que é 110."
                     },
                     "representationTools": "math-board"
                   }
@@ -3779,7 +3779,7 @@
                         "Usei (n − 1)(n + 1) = n² − 1.",
                         "Disse que vale para todo n."
                       ],
-                      "explanation": "Os catorze grupos se separam em dez e quatro, sem faltar nem repetir grupo. A distributividade conserva o total: 260+104=364."
+                      "explanation": "(n − 1) × (n + 1) = n² − 1. Somando 1 dá n². Com n = 1.000, o resultado é 1.000². Vale para todo inteiro n."
                     },
                     "representationTools": "math-board"
                   }
@@ -3932,7 +3932,7 @@
                         "Mostrei o passo de um para o outro.",
                         "Expliquei por que não há mais."
                       ],
-                      "explanation": "1234=7×176+2. Cento e setenta e seis veículos deixam duas pessoas sem lugar; são necessários 177 para transportar todos."
+                      "explanation": "1 caixa de 9 e 13 de 7 dão 9 + 91. O próximo jeito tem 7 caixas de 9 a mais: 8 de 9 e 4 de 7. Depois seriam 15 de 9, que passa de 100. São 2 jeitos."
                     },
                     "representationTools": "math-board"
                   }
@@ -4544,7 +4544,7 @@
                         "Achei o primeiro múltiplo dos dois.",
                         "Contei as voltas de cada uma."
                       ],
-                      "explanation": "18 cm, o MDC. Um comprimento que serve deve dividir os dois; todo divisor comum é no máximo o MDC."
+                      "explanation": "O primeiro número de dentes que se divide por 72 e por 48 é 144. A maior dá 144 ÷ 72 = 2 voltas e a menor, 144 ÷ 48 = 3 voltas."
                     },
                     "representationTools": "math-board"
                   }
@@ -4697,7 +4697,7 @@
                         "Cortei o piso em pedaços iguais.",
                         "Multipliquei pelos pedaços da diagonal."
                       ],
-                      "explanation": "6 cm, o MDC. Um comprimento que serve deve dividir os dois; todo divisor comum é no máximo o MDC."
+                      "explanation": "O maior número que divide 12 e 18 é 6. O piso tem, na diagonal, 6 pedaços de 2 por 3, e cada um tem 4 quadradinhos atravessados: 24. É o mesmo que 12 + 18 − 6."
                     },
                     "representationTools": "math-board"
                   }
@@ -4850,7 +4850,7 @@
                         "Calculei as duas áreas.",
                         "Expliquei por que o erro cresce."
                       ],
-                      "explanation": "9 cm, o MDC. Um comprimento que serve deve dividir os dois; todo divisor comum é no máximo o MDC."
+                      "explanation": "O lado fica entre 9,9 e 10,1. A área fica entre 98,01 e 102,01 cm². O lado erra 1%, e a área erra perto de 2%, porque o erro entra duas vezes."
                     },
                     "representationTools": "math-board"
                   }
@@ -5309,7 +5309,7 @@
                         "Achei as duas soluções da conta.",
                         "Conferi na equação do começo."
                       ],
-                      "explanation": "As soluções reais são 6 e −6. Se x representa comprimento positivo, só 6 é admissível."
+                      "explanation": "x + 6 = x² dá x² − x − 6 = 0, com soluções 3 e −2. Com 3, a raiz de 9 é 3: serve. Com −2, a raiz de 4 é 2, e não −2: não serve."
                     },
                     "representationTools": "math-board"
                   }

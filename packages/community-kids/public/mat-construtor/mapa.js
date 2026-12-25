@@ -872,7 +872,7 @@ const data = [
     [],
   ],
   [
-    '5 crianças jogam bola e 4 nadam. 1 delas faz os dois. Quantas crianças há no clube?',
+    'No clube, todas as crianças jogam bola ou nadam. 5 jogam bola e 4 nadam. 1 delas faz os dois. Quantas crianças há no clube?',
     [9, 10, 8, 7],
     null,
     [
@@ -883,7 +883,7 @@ const data = [
     [],
   ],
   [
-    '6 crianças jogam bola e 5 nadam. 2 delas fazem os dois. Quantas crianças há no clube?',
+    'No clube, todas as crianças jogam bola ou nadam. 6 jogam bola e 5 nadam. 2 delas fazem os dois. Quantas crianças há no clube?',
     [9, 11, 13, 7],
     null,
     [

@@ -589,38 +589,7 @@
     "difficulty": "basic",
     "variant": 1,
     "usage": "practice",
-    "referenceLabel": "A volta do retângulo",
-    "figure": {
-      "kind": "illustration",
-      "title": "Observe e mostre sua ideia",
-      "description": "Um retângulo tem lados 4 cm e 5 cm. Qual é o perímetro?",
-      "width": 800,
-      "height": 440,
-      "elements": [
-        {
-          "shape": "rect",
-          "origin": [170, 110],
-          "width": 420,
-          "height": 210,
-          "color": "teal",
-          "outline": true
-        },
-        {
-          "shape": "text",
-          "origin": [345, 365],
-          "text": "4 cm",
-          "size": 30,
-          "color": "ink"
-        },
-        {
-          "shape": "text",
-          "origin": [620, 230],
-          "text": "5 cm",
-          "size": 30,
-          "color": "ink"
-        }
-      ]
-    }
+    "referenceLabel": "A volta do retângulo"
   },
   {
     "topic": "perimetro",
@@ -977,7 +946,118 @@
     "difficulty": "intermediate",
     "variant": 4,
     "usage": "practice",
-    "referenceLabel": "Um quadrado inclinado na malha"
+    "referenceLabel": "Um quadrado inclinado na malha",
+    "figure": {
+      "kind": "illustration",
+      "title": "Observe o desenho",
+      "description": "Malha de quadradinhos de 1 cm². O quadrado inclinado tem os cantos nos pontos (4, 0), (7, 4), (3, 7) e (0, 3) de um quadrado de 7 por 7.",
+      "width": 800,
+      "height": 460,
+      "elements": [
+        {
+          "shape": "line",
+          "points": [[225, 40], [575, 40]],
+          "color": "teal",
+          "dashed": true
+        },
+        {
+          "shape": "line",
+          "points": [[225, 40], [225, 390]],
+          "color": "teal",
+          "dashed": true
+        },
+        {
+          "shape": "line",
+          "points": [[225, 90], [575, 90]],
+          "color": "teal",
+          "dashed": true
+        },
+        {
+          "shape": "line",
+          "points": [[275, 40], [275, 390]],
+          "color": "teal",
+          "dashed": true
+        },
+        {
+          "shape": "line",
+          "points": [[225, 140], [575, 140]],
+          "color": "teal",
+          "dashed": true
+        },
+        {
+          "shape": "line",
+          "points": [[325, 40], [325, 390]],
+          "color": "teal",
+          "dashed": true
+        },
+        {
+          "shape": "line",
+          "points": [[225, 190], [575, 190]],
+          "color": "teal",
+          "dashed": true
+        },
+        {
+          "shape": "line",
+          "points": [[375, 40], [375, 390]],
+          "color": "teal",
+          "dashed": true
+        },
+        {
+          "shape": "line",
+          "points": [[225, 240], [575, 240]],
+          "color": "teal",
+          "dashed": true
+        },
+        {
+          "shape": "line",
+          "points": [[425, 40], [425, 390]],
+          "color": "teal",
+          "dashed": true
+        },
+        {
+          "shape": "line",
+          "points": [[225, 290], [575, 290]],
+          "color": "teal",
+          "dashed": true
+        },
+        {
+          "shape": "line",
+          "points": [[475, 40], [475, 390]],
+          "color": "teal",
+          "dashed": true
+        },
+        {
+          "shape": "line",
+          "points": [[225, 340], [575, 340]],
+          "color": "teal",
+          "dashed": true
+        },
+        {
+          "shape": "line",
+          "points": [[525, 40], [525, 390]],
+          "color": "teal",
+          "dashed": true
+        },
+        {
+          "shape": "line",
+          "points": [[225, 390], [575, 390]],
+          "color": "teal",
+          "dashed": true
+        },
+        {
+          "shape": "line",
+          "points": [[575, 40], [575, 390]],
+          "color": "teal",
+          "dashed": true
+        },
+        {
+          "shape": "polygon",
+          "points": [[425, 40], [575, 240], [375, 390], [225, 190]],
+          "color": "violet",
+          "outline": true
+        }
+      ]
+    }
   },
   {
     "topic": "area",
@@ -1014,55 +1094,7 @@
     "difficulty": "basic",
     "variant": 1,
     "usage": "practice",
-    "referenceLabel": "Um bloco sem vazios",
-    "figure": {
-      "kind": "illustration",
-      "title": "Observe e mostre sua ideia",
-      "description": "Um bloco tem 4 cubinhos de comprimento, 2 de largura e 2 de altura, sem vazios. Quantos cubinhos há?",
-      "width": 800,
-      "height": 440,
-      "elements": [
-        {
-          "shape": "polygon",
-          "points": [[180, 150], [460, 150], [560, 80], [280, 80]],
-          "color": "blue",
-          "outline": true
-        },
-        {
-          "shape": "polygon",
-          "points": [[180, 150], [460, 150], [460, 330], [180, 330]],
-          "color": "teal",
-          "outline": true
-        },
-        {
-          "shape": "polygon",
-          "points": [[460, 150], [560, 80], [560, 260], [460, 330]],
-          "color": "violet",
-          "outline": true
-        },
-        {
-          "shape": "text",
-          "origin": [285, 390],
-          "text": "4",
-          "size": 31,
-          "color": "ink"
-        },
-        {
-          "shape": "text",
-          "origin": [575, 190],
-          "text": "2",
-          "size": 31,
-          "color": "ink"
-        },
-        {
-          "shape": "text",
-          "origin": [100, 250],
-          "text": "2",
-          "size": 31,
-          "color": "ink"
-        }
-      ]
-    }
+    "referenceLabel": "Um bloco sem vazios"
   },
   {
     "topic": "cubos",
@@ -1081,7 +1113,120 @@
     "variant": 2,
     "usage": "practice",
     "referenceLabel": "Cubinhos para fechar o bloco",
-    "unit": null
+    "unit": null,
+    "figure": {
+      "kind": "illustration",
+      "title": "Observe o desenho",
+      "description": "Vista de cima das torres. Atrás, da esquerda para a direita: 2, 2 e 1 cubinhos. Na frente: 2, 1 e 1.",
+      "width": 800,
+      "height": 330,
+      "elements": [
+        {
+          "shape": "text",
+          "origin": [141.3, 41.8],
+          "text": "Quantos cubinhos há em cada torre",
+          "size": 28,
+          "color": "ink"
+        },
+        {
+          "shape": "rect",
+          "origin": [250, 60],
+          "width": 100,
+          "height": 100,
+          "color": "teal",
+          "outline": true
+        },
+        {
+          "shape": "text",
+          "origin": [289.4, 123.3],
+          "text": "2",
+          "size": 38,
+          "color": "ink"
+        },
+        {
+          "shape": "rect",
+          "origin": [350, 60],
+          "width": 100,
+          "height": 100,
+          "color": "teal",
+          "outline": true
+        },
+        {
+          "shape": "text",
+          "origin": [389.4, 123.3],
+          "text": "2",
+          "size": 38,
+          "color": "ink"
+        },
+        {
+          "shape": "rect",
+          "origin": [450, 60],
+          "width": 100,
+          "height": 100,
+          "color": "teal",
+          "outline": true
+        },
+        {
+          "shape": "text",
+          "origin": [489.4, 123.3],
+          "text": "1",
+          "size": 38,
+          "color": "ink"
+        },
+        {
+          "shape": "rect",
+          "origin": [250, 160],
+          "width": 100,
+          "height": 100,
+          "color": "teal",
+          "outline": true
+        },
+        {
+          "shape": "text",
+          "origin": [289.4, 223.3],
+          "text": "2",
+          "size": 38,
+          "color": "ink"
+        },
+        {
+          "shape": "rect",
+          "origin": [350, 160],
+          "width": 100,
+          "height": 100,
+          "color": "teal",
+          "outline": true
+        },
+        {
+          "shape": "text",
+          "origin": [389.4, 223.3],
+          "text": "1",
+          "size": 38,
+          "color": "ink"
+        },
+        {
+          "shape": "rect",
+          "origin": [450, 160],
+          "width": 100,
+          "height": 100,
+          "color": "teal",
+          "outline": true
+        },
+        {
+          "shape": "text",
+          "origin": [489.4, 223.3],
+          "text": "1",
+          "size": 38,
+          "color": "ink"
+        },
+        {
+          "shape": "text",
+          "origin": [356.3, 299.1],
+          "text": "Frente",
+          "size": 26,
+          "color": "blue"
+        }
+      ]
+    }
   },
   {
     "topic": "cubos",
@@ -1100,7 +1245,120 @@
     "variant": 3,
     "usage": "practice",
     "referenceLabel": "Torres vistas de frente",
-    "unit": null
+    "unit": null,
+    "figure": {
+      "kind": "illustration",
+      "title": "Observe o desenho",
+      "description": "Vista de cima das torres. Atrás, da esquerda para a direita: 1, 2 e 3. Na frente: 3, 1 e 1.",
+      "width": 800,
+      "height": 330,
+      "elements": [
+        {
+          "shape": "text",
+          "origin": [298.1, 41.8],
+          "text": "Vista de cima",
+          "size": 28,
+          "color": "ink"
+        },
+        {
+          "shape": "rect",
+          "origin": [250, 60],
+          "width": 100,
+          "height": 100,
+          "color": "teal",
+          "outline": true
+        },
+        {
+          "shape": "text",
+          "origin": [289.4, 123.3],
+          "text": "1",
+          "size": 38,
+          "color": "ink"
+        },
+        {
+          "shape": "rect",
+          "origin": [350, 60],
+          "width": 100,
+          "height": 100,
+          "color": "teal",
+          "outline": true
+        },
+        {
+          "shape": "text",
+          "origin": [389.4, 123.3],
+          "text": "2",
+          "size": 38,
+          "color": "ink"
+        },
+        {
+          "shape": "rect",
+          "origin": [450, 60],
+          "width": 100,
+          "height": 100,
+          "color": "teal",
+          "outline": true
+        },
+        {
+          "shape": "text",
+          "origin": [489.4, 123.3],
+          "text": "3",
+          "size": 38,
+          "color": "ink"
+        },
+        {
+          "shape": "rect",
+          "origin": [250, 160],
+          "width": 100,
+          "height": 100,
+          "color": "teal",
+          "outline": true
+        },
+        {
+          "shape": "text",
+          "origin": [289.4, 223.3],
+          "text": "3",
+          "size": 38,
+          "color": "ink"
+        },
+        {
+          "shape": "rect",
+          "origin": [350, 160],
+          "width": 100,
+          "height": 100,
+          "color": "teal",
+          "outline": true
+        },
+        {
+          "shape": "text",
+          "origin": [389.4, 223.3],
+          "text": "1",
+          "size": 38,
+          "color": "ink"
+        },
+        {
+          "shape": "rect",
+          "origin": [450, 160],
+          "width": 100,
+          "height": 100,
+          "color": "teal",
+          "outline": true
+        },
+        {
+          "shape": "text",
+          "origin": [489.4, 223.3],
+          "text": "1",
+          "size": 38,
+          "color": "ink"
+        },
+        {
+          "shape": "text",
+          "origin": [356.3, 299.1],
+          "text": "Frente",
+          "size": 26,
+          "color": "blue"
+        }
+      ]
+    }
   },
   {
     "topic": "cubos",
@@ -2417,43 +2675,7 @@
     "difficulty": "basic",
     "variant": 1,
     "usage": "practice",
-    "referenceLabel": "Faltou o terceiro ângulo",
-    "figure": {
-      "kind": "illustration",
-      "title": "Observe e mostre sua ideia",
-      "description": "Um triângulo tem ângulos de 34° e 56°. Quanto mede o terceiro?",
-      "width": 800,
-      "height": 440,
-      "elements": [
-        {
-          "shape": "polygon",
-          "points": [[120, 335], [650, 335], [500, 70]],
-          "color": "teal",
-          "outline": true
-        },
-        {
-          "shape": "text",
-          "origin": [165, 310],
-          "text": "34°",
-          "size": 30,
-          "color": "ink"
-        },
-        {
-          "shape": "text",
-          "origin": [545, 310],
-          "text": "56°",
-          "size": 30,
-          "color": "ink"
-        },
-        {
-          "shape": "text",
-          "origin": [480, 125],
-          "text": "?",
-          "size": 35,
-          "color": "ink"
-        }
-      ]
-    }
+    "referenceLabel": "Faltou o terceiro ângulo"
   },
   {
     "topic": "angulos",
@@ -2836,55 +3058,7 @@
     "difficulty": "basic",
     "variant": 1,
     "usage": "practice",
-    "referenceLabel": "Três passos para a direita",
-    "figure": {
-      "kind": "illustration",
-      "title": "Observe e mostre sua ideia",
-      "description": "O ponto (4,5) anda três unidades para a direita. Qual fica sendo sua coordenada horizontal?",
-      "width": 800,
-      "height": 440,
-      "elements": [
-        {
-          "shape": "line",
-          "points": [[110, 355], [710, 355]],
-          "color": "ink",
-          "dashed": false
-        },
-        {
-          "shape": "line",
-          "points": [[110, 355], [110, 55]],
-          "color": "ink",
-          "dashed": false
-        },
-        {
-          "shape": "circle",
-          "center": [290, 180],
-          "radius": 10,
-          "color": "blue",
-          "outline": false
-        },
-        {
-          "shape": "text",
-          "origin": [300, 167],
-          "text": "(4; 5)",
-          "size": 24,
-          "color": "ink"
-        },
-        {
-          "shape": "line",
-          "points": [[290, 180], [425, 180]],
-          "color": "amber",
-          "dashed": false
-        },
-        {
-          "shape": "text",
-          "origin": [285, 410],
-          "text": "Três unidades para a direita",
-          "size": 28,
-          "color": "ink"
-        }
-      ]
-    }
+    "referenceLabel": "Três passos para a direita"
   },
   {
     "topic": "coordenadas",
@@ -3190,183 +3364,7 @@
     "difficulty": "intermediate",
     "variant": 1,
     "usage": "practice",
-    "referenceLabel": "Um par proibido",
-    "figure": {
-      "kind": "illustration",
-      "title": "Observe e mostre sua ideia",
-      "description": "Há 4 símbolos e 5 molduras. Exatamente um par é proibido e todos os outros são permitidos. Quantos pares podem ser feitos?",
-      "width": 800,
-      "height": 440,
-      "elements": [
-        {
-          "shape": "rect",
-          "origin": [170.0, 80.0],
-          "width": 58.0,
-          "height": 58.0,
-          "color": "teal",
-          "outline": true
-        },
-        {
-          "shape": "rect",
-          "origin": [228.0, 80.0],
-          "width": 58.0,
-          "height": 58.0,
-          "color": "teal",
-          "outline": true
-        },
-        {
-          "shape": "rect",
-          "origin": [286.0, 80.0],
-          "width": 58.0,
-          "height": 58.0,
-          "color": "teal",
-          "outline": true
-        },
-        {
-          "shape": "rect",
-          "origin": [344.0, 80.0],
-          "width": 58.0,
-          "height": 58.0,
-          "color": "teal",
-          "outline": true
-        },
-        {
-          "shape": "rect",
-          "origin": [402.0, 80.0],
-          "width": 58.0,
-          "height": 58.0,
-          "color": "teal",
-          "outline": true
-        },
-        {
-          "shape": "rect",
-          "origin": [170.0, 138.0],
-          "width": 58.0,
-          "height": 58.0,
-          "color": "teal",
-          "outline": true
-        },
-        {
-          "shape": "rect",
-          "origin": [228.0, 138.0],
-          "width": 58.0,
-          "height": 58.0,
-          "color": "teal",
-          "outline": true
-        },
-        {
-          "shape": "rect",
-          "origin": [286.0, 138.0],
-          "width": 58.0,
-          "height": 58.0,
-          "color": "teal",
-          "outline": true
-        },
-        {
-          "shape": "rect",
-          "origin": [344.0, 138.0],
-          "width": 58.0,
-          "height": 58.0,
-          "color": "teal",
-          "outline": true
-        },
-        {
-          "shape": "rect",
-          "origin": [402.0, 138.0],
-          "width": 58.0,
-          "height": 58.0,
-          "color": "teal",
-          "outline": true
-        },
-        {
-          "shape": "rect",
-          "origin": [170.0, 196.0],
-          "width": 58.0,
-          "height": 58.0,
-          "color": "teal",
-          "outline": true
-        },
-        {
-          "shape": "rect",
-          "origin": [228.0, 196.0],
-          "width": 58.0,
-          "height": 58.0,
-          "color": "teal",
-          "outline": true
-        },
-        {
-          "shape": "rect",
-          "origin": [286.0, 196.0],
-          "width": 58.0,
-          "height": 58.0,
-          "color": "teal",
-          "outline": true
-        },
-        {
-          "shape": "rect",
-          "origin": [344.0, 196.0],
-          "width": 58.0,
-          "height": 58.0,
-          "color": "teal",
-          "outline": true
-        },
-        {
-          "shape": "rect",
-          "origin": [402.0, 196.0],
-          "width": 58.0,
-          "height": 58.0,
-          "color": "teal",
-          "outline": true
-        },
-        {
-          "shape": "rect",
-          "origin": [170.0, 254.0],
-          "width": 58.0,
-          "height": 58.0,
-          "color": "teal",
-          "outline": true
-        },
-        {
-          "shape": "rect",
-          "origin": [228.0, 254.0],
-          "width": 58.0,
-          "height": 58.0,
-          "color": "teal",
-          "outline": true
-        },
-        {
-          "shape": "rect",
-          "origin": [286.0, 254.0],
-          "width": 58.0,
-          "height": 58.0,
-          "color": "teal",
-          "outline": true
-        },
-        {
-          "shape": "rect",
-          "origin": [344.0, 254.0],
-          "width": 58.0,
-          "height": 58.0,
-          "color": "teal",
-          "outline": true
-        },
-        {
-          "shape": "rect",
-          "origin": [402.0, 254.0],
-          "width": 58.0,
-          "height": 58.0,
-          "color": "teal",
-          "outline": true
-        },
-        {
-          "shape": "text",
-          "origin": [100, 400],
-          "text": "Uma possibilidade por casa. Confira as regras.",
-          "size": 24,
-          "color": "ink"
-        }
-      ]
-    }
+    "referenceLabel": "Um par proibido"
   },
   {
     "topic": "contagem",
@@ -3987,7 +3985,193 @@
     "variant": 1,
     "usage": "practice",
     "referenceLabel": "Turma B contra turma C",
-    "unit": null
+    "unit": null,
+    "figure": {
+      "kind": "illustration",
+      "title": "Observe o desenho",
+      "description": "Gráfico de colunas dos livros lidos, com linhas de 5 em 5 até 40. A turma A chega ao 20, a B ao 35, a C ao 10 e a D ao 25.",
+      "width": 800,
+      "height": 440,
+      "elements": [
+        {
+          "shape": "line",
+          "points": [[90, 370.0], [760, 370.0]],
+          "color": "ink",
+          "dashed": false
+        },
+        {
+          "shape": "text",
+          "origin": [48.3, 378.4],
+          "text": "0",
+          "size": 24,
+          "color": "ink"
+        },
+        {
+          "shape": "line",
+          "points": [[90, 331.2], [760, 331.2]],
+          "color": "ink",
+          "dashed": true
+        },
+        {
+          "shape": "text",
+          "origin": [48.3, 339.6],
+          "text": "5",
+          "size": 24,
+          "color": "ink"
+        },
+        {
+          "shape": "line",
+          "points": [[90, 292.5], [760, 292.5]],
+          "color": "ink",
+          "dashed": true
+        },
+        {
+          "shape": "text",
+          "origin": [41.6, 300.9],
+          "text": "10",
+          "size": 24,
+          "color": "ink"
+        },
+        {
+          "shape": "line",
+          "points": [[90, 253.8], [760, 253.8]],
+          "color": "ink",
+          "dashed": true
+        },
+        {
+          "shape": "text",
+          "origin": [41.6, 262.1],
+          "text": "15",
+          "size": 24,
+          "color": "ink"
+        },
+        {
+          "shape": "line",
+          "points": [[90, 215.0], [760, 215.0]],
+          "color": "ink",
+          "dashed": true
+        },
+        {
+          "shape": "text",
+          "origin": [41.6, 223.4],
+          "text": "20",
+          "size": 24,
+          "color": "ink"
+        },
+        {
+          "shape": "line",
+          "points": [[90, 176.2], [760, 176.2]],
+          "color": "ink",
+          "dashed": true
+        },
+        {
+          "shape": "text",
+          "origin": [41.6, 184.7],
+          "text": "25",
+          "size": 24,
+          "color": "ink"
+        },
+        {
+          "shape": "line",
+          "points": [[90, 137.5], [760, 137.5]],
+          "color": "ink",
+          "dashed": true
+        },
+        {
+          "shape": "text",
+          "origin": [41.6, 145.9],
+          "text": "30",
+          "size": 24,
+          "color": "ink"
+        },
+        {
+          "shape": "line",
+          "points": [[90, 98.8], [760, 98.8]],
+          "color": "ink",
+          "dashed": true
+        },
+        {
+          "shape": "text",
+          "origin": [41.6, 107.2],
+          "text": "35",
+          "size": 24,
+          "color": "ink"
+        },
+        {
+          "shape": "line",
+          "points": [[90, 60.0], [760, 60.0]],
+          "color": "ink",
+          "dashed": true
+        },
+        {
+          "shape": "text",
+          "origin": [41.6, 68.4],
+          "text": "40",
+          "size": 24,
+          "color": "ink"
+        },
+        {
+          "shape": "rect",
+          "origin": [133.0, 215.0],
+          "width": 99.0,
+          "height": 155.0,
+          "color": "blue",
+          "outline": false
+        },
+        {
+          "shape": "text",
+          "origin": [175.2, 414.1],
+          "text": "A",
+          "size": 26,
+          "color": "ink"
+        },
+        {
+          "shape": "rect",
+          "origin": [298.0, 98.8],
+          "width": 99.0,
+          "height": 271.2,
+          "color": "blue",
+          "outline": false
+        },
+        {
+          "shape": "text",
+          "origin": [340.2, 414.1],
+          "text": "B",
+          "size": 26,
+          "color": "ink"
+        },
+        {
+          "shape": "rect",
+          "origin": [463.0, 292.5],
+          "width": 99.0,
+          "height": 77.5,
+          "color": "blue",
+          "outline": false
+        },
+        {
+          "shape": "text",
+          "origin": [505.2, 414.1],
+          "text": "C",
+          "size": 26,
+          "color": "ink"
+        },
+        {
+          "shape": "rect",
+          "origin": [628.0, 176.2],
+          "width": 99.0,
+          "height": 193.8,
+          "color": "blue",
+          "outline": false
+        },
+        {
+          "shape": "text",
+          "origin": [670.2, 414.1],
+          "text": "D",
+          "size": 26,
+          "color": "ink"
+        }
+      ]
+    }
   },
   {
     "topic": "dados",
@@ -4006,7 +4190,208 @@
     "variant": 2,
     "usage": "practice",
     "referenceLabel": "Dia quente contra dia frio",
-    "unit": null
+    "unit": null,
+    "figure": {
+      "kind": "illustration",
+      "title": "Observe o desenho",
+      "description": "Gráfico de colunas da temperatura, com linhas de 5 em 5 até 40. Segunda chega a 25, terça a 30, quarta a 15, quinta a 35 e sexta a 20.",
+      "width": 800,
+      "height": 440,
+      "elements": [
+        {
+          "shape": "line",
+          "points": [[90, 370.0], [760, 370.0]],
+          "color": "ink",
+          "dashed": false
+        },
+        {
+          "shape": "text",
+          "origin": [48.3, 378.4],
+          "text": "0",
+          "size": 24,
+          "color": "ink"
+        },
+        {
+          "shape": "line",
+          "points": [[90, 331.2], [760, 331.2]],
+          "color": "ink",
+          "dashed": true
+        },
+        {
+          "shape": "text",
+          "origin": [48.3, 339.6],
+          "text": "5",
+          "size": 24,
+          "color": "ink"
+        },
+        {
+          "shape": "line",
+          "points": [[90, 292.5], [760, 292.5]],
+          "color": "ink",
+          "dashed": true
+        },
+        {
+          "shape": "text",
+          "origin": [41.6, 300.9],
+          "text": "10",
+          "size": 24,
+          "color": "ink"
+        },
+        {
+          "shape": "line",
+          "points": [[90, 253.8], [760, 253.8]],
+          "color": "ink",
+          "dashed": true
+        },
+        {
+          "shape": "text",
+          "origin": [41.6, 262.1],
+          "text": "15",
+          "size": 24,
+          "color": "ink"
+        },
+        {
+          "shape": "line",
+          "points": [[90, 215.0], [760, 215.0]],
+          "color": "ink",
+          "dashed": true
+        },
+        {
+          "shape": "text",
+          "origin": [41.6, 223.4],
+          "text": "20",
+          "size": 24,
+          "color": "ink"
+        },
+        {
+          "shape": "line",
+          "points": [[90, 176.2], [760, 176.2]],
+          "color": "ink",
+          "dashed": true
+        },
+        {
+          "shape": "text",
+          "origin": [41.6, 184.7],
+          "text": "25",
+          "size": 24,
+          "color": "ink"
+        },
+        {
+          "shape": "line",
+          "points": [[90, 137.5], [760, 137.5]],
+          "color": "ink",
+          "dashed": true
+        },
+        {
+          "shape": "text",
+          "origin": [41.6, 145.9],
+          "text": "30",
+          "size": 24,
+          "color": "ink"
+        },
+        {
+          "shape": "line",
+          "points": [[90, 98.8], [760, 98.8]],
+          "color": "ink",
+          "dashed": true
+        },
+        {
+          "shape": "text",
+          "origin": [41.6, 107.2],
+          "text": "35",
+          "size": 24,
+          "color": "ink"
+        },
+        {
+          "shape": "line",
+          "points": [[90, 60.0], [760, 60.0]],
+          "color": "ink",
+          "dashed": true
+        },
+        {
+          "shape": "text",
+          "origin": [41.6, 68.4],
+          "text": "40",
+          "size": 24,
+          "color": "ink"
+        },
+        {
+          "shape": "rect",
+          "origin": [126.4, 176.2],
+          "width": 79.2,
+          "height": 193.8,
+          "color": "blue",
+          "outline": false
+        },
+        {
+          "shape": "text",
+          "origin": [144.2, 414.1],
+          "text": "Seg",
+          "size": 26,
+          "color": "ink"
+        },
+        {
+          "shape": "rect",
+          "origin": [258.4, 137.5],
+          "width": 79.2,
+          "height": 232.5,
+          "color": "blue",
+          "outline": false
+        },
+        {
+          "shape": "text",
+          "origin": [276.2, 414.1],
+          "text": "Ter",
+          "size": 26,
+          "color": "ink"
+        },
+        {
+          "shape": "rect",
+          "origin": [390.4, 253.8],
+          "width": 79.2,
+          "height": 116.2,
+          "color": "blue",
+          "outline": false
+        },
+        {
+          "shape": "text",
+          "origin": [408.2, 414.1],
+          "text": "Qua",
+          "size": 26,
+          "color": "ink"
+        },
+        {
+          "shape": "rect",
+          "origin": [522.4, 98.8],
+          "width": 79.2,
+          "height": 271.2,
+          "color": "blue",
+          "outline": false
+        },
+        {
+          "shape": "text",
+          "origin": [540.2, 414.1],
+          "text": "Qui",
+          "size": 26,
+          "color": "ink"
+        },
+        {
+          "shape": "rect",
+          "origin": [654.4, 215.0],
+          "width": 79.2,
+          "height": 155.0,
+          "color": "blue",
+          "outline": false
+        },
+        {
+          "shape": "text",
+          "origin": [672.2, 414.1],
+          "text": "Sex",
+          "size": 26,
+          "color": "ink"
+        }
+      ]
+    }
   },
   {
     "topic": "dados",
@@ -4943,7 +5328,161 @@
     "difficulty": "basic",
     "variant": 1,
     "usage": "practice",
-    "referenceLabel": "Um lugar vazio no quadrado mágico"
+    "referenceLabel": "Um lugar vazio no quadrado mágico",
+    "figure": {
+      "kind": "illustration",
+      "title": "Observe o desenho",
+      "description": "Quadrado de 3 por 3. Na primeira linha estão 8, 1 e uma casa com estrela. Na segunda, 3, 5 e 7. Na terceira, 4, 9 e 2.",
+      "width": 800,
+      "height": 360,
+      "elements": [
+        {
+          "shape": "rect",
+          "origin": [250, 30],
+          "width": 100,
+          "height": 100,
+          "color": "teal",
+          "outline": true
+        },
+        {
+          "shape": "text",
+          "origin": [289.4, 93.3],
+          "text": "8",
+          "size": 38,
+          "color": "ink"
+        },
+        {
+          "shape": "rect",
+          "origin": [350, 30],
+          "width": 100,
+          "height": 100,
+          "color": "teal",
+          "outline": true
+        },
+        {
+          "shape": "text",
+          "origin": [389.4, 93.3],
+          "text": "1",
+          "size": 38,
+          "color": "ink"
+        },
+        {
+          "shape": "rect",
+          "origin": [450, 30],
+          "width": 100,
+          "height": 100,
+          "color": "teal",
+          "outline": true
+        },
+        {
+          "shape": "polygon",
+          "points": [
+            [500.0, 50.0],
+            [507.8, 69.3],
+            [528.5, 70.7],
+            [512.6, 84.1],
+            [517.6, 104.3],
+            [500.0, 93.2],
+            [482.4, 104.3],
+            [487.4, 84.1],
+            [471.5, 70.7],
+            [492.2, 69.3]
+          ],
+          "color": "amber",
+          "outline": false
+        },
+        {
+          "shape": "rect",
+          "origin": [250, 130],
+          "width": 100,
+          "height": 100,
+          "color": "teal",
+          "outline": true
+        },
+        {
+          "shape": "text",
+          "origin": [289.4, 193.3],
+          "text": "3",
+          "size": 38,
+          "color": "ink"
+        },
+        {
+          "shape": "rect",
+          "origin": [350, 130],
+          "width": 100,
+          "height": 100,
+          "color": "teal",
+          "outline": true
+        },
+        {
+          "shape": "text",
+          "origin": [389.4, 193.3],
+          "text": "5",
+          "size": 38,
+          "color": "ink"
+        },
+        {
+          "shape": "rect",
+          "origin": [450, 130],
+          "width": 100,
+          "height": 100,
+          "color": "teal",
+          "outline": true
+        },
+        {
+          "shape": "text",
+          "origin": [489.4, 193.3],
+          "text": "7",
+          "size": 38,
+          "color": "ink"
+        },
+        {
+          "shape": "rect",
+          "origin": [250, 230],
+          "width": 100,
+          "height": 100,
+          "color": "teal",
+          "outline": true
+        },
+        {
+          "shape": "text",
+          "origin": [289.4, 293.3],
+          "text": "4",
+          "size": 38,
+          "color": "ink"
+        },
+        {
+          "shape": "rect",
+          "origin": [350, 230],
+          "width": 100,
+          "height": 100,
+          "color": "teal",
+          "outline": true
+        },
+        {
+          "shape": "text",
+          "origin": [389.4, 293.3],
+          "text": "9",
+          "size": 38,
+          "color": "ink"
+        },
+        {
+          "shape": "rect",
+          "origin": [450, 230],
+          "width": 100,
+          "height": 100,
+          "color": "teal",
+          "outline": true
+        },
+        {
+          "shape": "text",
+          "origin": [489.4, 293.3],
+          "text": "2",
+          "size": 38,
+          "color": "ink"
+        }
+      ]
+    }
   },
   {
     "topic": "quadrados-magicos",
@@ -4962,7 +5501,119 @@
     "variant": 2,
     "usage": "practice",
     "referenceLabel": "Tudo soma dezoito",
-    "unit": null
+    "unit": null,
+    "figure": {
+      "kind": "illustration",
+      "title": "Observe o desenho",
+      "description": "Quadrado de 3 por 3. O 9 está no canto de cima à esquerda, o 6 no centro e a estrela no canto de baixo à direita. As outras casas estão vazias.",
+      "width": 800,
+      "height": 360,
+      "elements": [
+        {
+          "shape": "rect",
+          "origin": [250, 30],
+          "width": 100,
+          "height": 100,
+          "color": "teal",
+          "outline": true
+        },
+        {
+          "shape": "text",
+          "origin": [289.4, 93.3],
+          "text": "9",
+          "size": 38,
+          "color": "ink"
+        },
+        {
+          "shape": "rect",
+          "origin": [350, 30],
+          "width": 100,
+          "height": 100,
+          "color": "teal",
+          "outline": true
+        },
+        {
+          "shape": "rect",
+          "origin": [450, 30],
+          "width": 100,
+          "height": 100,
+          "color": "teal",
+          "outline": true
+        },
+        {
+          "shape": "rect",
+          "origin": [250, 130],
+          "width": 100,
+          "height": 100,
+          "color": "teal",
+          "outline": true
+        },
+        {
+          "shape": "rect",
+          "origin": [350, 130],
+          "width": 100,
+          "height": 100,
+          "color": "teal",
+          "outline": true
+        },
+        {
+          "shape": "text",
+          "origin": [389.4, 193.3],
+          "text": "6",
+          "size": 38,
+          "color": "ink"
+        },
+        {
+          "shape": "rect",
+          "origin": [450, 130],
+          "width": 100,
+          "height": 100,
+          "color": "teal",
+          "outline": true
+        },
+        {
+          "shape": "rect",
+          "origin": [250, 230],
+          "width": 100,
+          "height": 100,
+          "color": "teal",
+          "outline": true
+        },
+        {
+          "shape": "rect",
+          "origin": [350, 230],
+          "width": 100,
+          "height": 100,
+          "color": "teal",
+          "outline": true
+        },
+        {
+          "shape": "rect",
+          "origin": [450, 230],
+          "width": 100,
+          "height": 100,
+          "color": "teal",
+          "outline": true
+        },
+        {
+          "shape": "polygon",
+          "points": [
+            [500.0, 250.0],
+            [507.8, 269.3],
+            [528.5, 270.7],
+            [512.6, 284.1],
+            [517.6, 304.3],
+            [500.0, 293.2],
+            [482.4, 304.3],
+            [487.4, 284.1],
+            [471.5, 270.7],
+            [492.2, 269.3]
+          ],
+          "color": "amber",
+          "outline": false
+        }
+      ]
+    }
   },
   {
     "topic": "quadrados-magicos",
@@ -4981,7 +5632,126 @@
     "variant": 3,
     "usage": "practice",
     "referenceLabel": "Vinte e um em toda linha",
-    "unit": null
+    "unit": null,
+    "figure": {
+      "kind": "illustration",
+      "title": "Observe o desenho",
+      "description": "Quadrado de 3 por 3. Na primeira linha estão 10, 3 e uma casa vazia. Na segunda, o 9 está na última casa. A estrela fica no canto de baixo à direita.",
+      "width": 800,
+      "height": 360,
+      "elements": [
+        {
+          "shape": "rect",
+          "origin": [250, 30],
+          "width": 100,
+          "height": 100,
+          "color": "teal",
+          "outline": true
+        },
+        {
+          "shape": "text",
+          "origin": [278.7, 93.3],
+          "text": "10",
+          "size": 38,
+          "color": "ink"
+        },
+        {
+          "shape": "rect",
+          "origin": [350, 30],
+          "width": 100,
+          "height": 100,
+          "color": "teal",
+          "outline": true
+        },
+        {
+          "shape": "text",
+          "origin": [389.4, 93.3],
+          "text": "3",
+          "size": 38,
+          "color": "ink"
+        },
+        {
+          "shape": "rect",
+          "origin": [450, 30],
+          "width": 100,
+          "height": 100,
+          "color": "teal",
+          "outline": true
+        },
+        {
+          "shape": "rect",
+          "origin": [250, 130],
+          "width": 100,
+          "height": 100,
+          "color": "teal",
+          "outline": true
+        },
+        {
+          "shape": "rect",
+          "origin": [350, 130],
+          "width": 100,
+          "height": 100,
+          "color": "teal",
+          "outline": true
+        },
+        {
+          "shape": "rect",
+          "origin": [450, 130],
+          "width": 100,
+          "height": 100,
+          "color": "teal",
+          "outline": true
+        },
+        {
+          "shape": "text",
+          "origin": [489.4, 193.3],
+          "text": "9",
+          "size": 38,
+          "color": "ink"
+        },
+        {
+          "shape": "rect",
+          "origin": [250, 230],
+          "width": 100,
+          "height": 100,
+          "color": "teal",
+          "outline": true
+        },
+        {
+          "shape": "rect",
+          "origin": [350, 230],
+          "width": 100,
+          "height": 100,
+          "color": "teal",
+          "outline": true
+        },
+        {
+          "shape": "rect",
+          "origin": [450, 230],
+          "width": 100,
+          "height": 100,
+          "color": "teal",
+          "outline": true
+        },
+        {
+          "shape": "polygon",
+          "points": [
+            [500.0, 250.0],
+            [507.8, 269.3],
+            [528.5, 270.7],
+            [512.6, 284.1],
+            [517.6, 304.3],
+            [500.0, 293.2],
+            [482.4, 304.3],
+            [487.4, 284.1],
+            [471.5, 270.7],
+            [492.2, 269.3]
+          ],
+          "color": "amber",
+          "outline": false
+        }
+      ]
+    }
   },
   {
     "topic": "quadrados-magicos",
@@ -5000,7 +5770,133 @@
     "variant": 4,
     "usage": "practice",
     "referenceLabel": "Qual é a soma mágica?",
-    "unit": null
+    "unit": null,
+    "figure": {
+      "kind": "illustration",
+      "title": "Observe o desenho",
+      "description": "Quadrado de 3 por 3. Na primeira linha estão 11, 4 e 9. A estrela está embaixo do 11, e o 7, embaixo da estrela.",
+      "width": 800,
+      "height": 360,
+      "elements": [
+        {
+          "shape": "rect",
+          "origin": [250, 30],
+          "width": 100,
+          "height": 100,
+          "color": "teal",
+          "outline": true
+        },
+        {
+          "shape": "text",
+          "origin": [278.7, 93.3],
+          "text": "11",
+          "size": 38,
+          "color": "ink"
+        },
+        {
+          "shape": "rect",
+          "origin": [350, 30],
+          "width": 100,
+          "height": 100,
+          "color": "teal",
+          "outline": true
+        },
+        {
+          "shape": "text",
+          "origin": [389.4, 93.3],
+          "text": "4",
+          "size": 38,
+          "color": "ink"
+        },
+        {
+          "shape": "rect",
+          "origin": [450, 30],
+          "width": 100,
+          "height": 100,
+          "color": "teal",
+          "outline": true
+        },
+        {
+          "shape": "text",
+          "origin": [489.4, 93.3],
+          "text": "9",
+          "size": 38,
+          "color": "ink"
+        },
+        {
+          "shape": "rect",
+          "origin": [250, 130],
+          "width": 100,
+          "height": 100,
+          "color": "teal",
+          "outline": true
+        },
+        {
+          "shape": "polygon",
+          "points": [
+            [300.0, 150.0],
+            [307.8, 169.3],
+            [328.5, 170.7],
+            [312.6, 184.1],
+            [317.6, 204.3],
+            [300.0, 193.2],
+            [282.4, 204.3],
+            [287.4, 184.1],
+            [271.5, 170.7],
+            [292.2, 169.3]
+          ],
+          "color": "amber",
+          "outline": false
+        },
+        {
+          "shape": "rect",
+          "origin": [350, 130],
+          "width": 100,
+          "height": 100,
+          "color": "teal",
+          "outline": true
+        },
+        {
+          "shape": "rect",
+          "origin": [450, 130],
+          "width": 100,
+          "height": 100,
+          "color": "teal",
+          "outline": true
+        },
+        {
+          "shape": "rect",
+          "origin": [250, 230],
+          "width": 100,
+          "height": 100,
+          "color": "teal",
+          "outline": true
+        },
+        {
+          "shape": "text",
+          "origin": [289.4, 293.3],
+          "text": "7",
+          "size": 38,
+          "color": "ink"
+        },
+        {
+          "shape": "rect",
+          "origin": [350, 230],
+          "width": 100,
+          "height": 100,
+          "color": "teal",
+          "outline": true
+        },
+        {
+          "shape": "rect",
+          "origin": [450, 230],
+          "width": 100,
+          "height": 100,
+          "color": "teal",
+          "outline": true
+        }
+      ]
+    }
   },
   {
     "topic": "quadrados-magicos",
@@ -5318,7 +6214,7 @@
   },
   {
     "topic": "decimal",
-    "prompt": "Com os mesmos cartões 0, 4 e 5, sem repetir, quantos números de três algarismos existem?",
+    "prompt": "Com os cartões 0, 4 e 5, sem repetir, quantos números de três algarismos existem?",
     "answer": "4",
     "value": 4,
     "kind": "numeric",
@@ -6377,7 +7273,107 @@
     "variant": 4,
     "usage": "practice",
     "referenceLabel": "Dois esportes, nem mais nem menos",
-    "unit": null
+    "unit": null,
+    "figure": {
+      "kind": "illustration",
+      "title": "Observe o desenho",
+      "description": "Três círculos que se cruzam. Só futebol: 6. Só vôlei: 4. Só natação: 5. Futebol e vôlei: 3. Futebol e natação: 2. Vôlei e natação: 1. Os três: 2.",
+      "width": 800,
+      "height": 560,
+      "elements": [
+        {
+          "shape": "circle",
+          "center": [315, 210],
+          "radius": 155,
+          "color": "blue",
+          "outline": true
+        },
+        {
+          "shape": "circle",
+          "center": [485, 210],
+          "radius": 155,
+          "color": "violet",
+          "outline": true
+        },
+        {
+          "shape": "circle",
+          "center": [400, 350],
+          "radius": 155,
+          "color": "green",
+          "outline": true
+        },
+        {
+          "shape": "text",
+          "origin": [125.1, 41.8],
+          "text": "Futebol",
+          "size": 28,
+          "color": "blue"
+        },
+        {
+          "shape": "text",
+          "origin": [580.8, 41.8],
+          "text": "Vôlei",
+          "size": 28,
+          "color": "violet"
+        },
+        {
+          "shape": "text",
+          "origin": [345.1, 541.8],
+          "text": "Natação",
+          "size": 28,
+          "color": "green"
+        },
+        {
+          "shape": "text",
+          "origin": [235.5, 181.9],
+          "text": "6",
+          "size": 34,
+          "color": "ink"
+        },
+        {
+          "shape": "text",
+          "origin": [545.5, 181.9],
+          "text": "4",
+          "size": 34,
+          "color": "ink"
+        },
+        {
+          "shape": "text",
+          "origin": [390.5, 451.9],
+          "text": "5",
+          "size": 34,
+          "color": "ink"
+        },
+        {
+          "shape": "text",
+          "origin": [390.5, 136.9],
+          "text": "3",
+          "size": 34,
+          "color": "ink"
+        },
+        {
+          "shape": "text",
+          "origin": [285.5, 316.9],
+          "text": "2",
+          "size": 34,
+          "color": "ink"
+        },
+        {
+          "shape": "text",
+          "origin": [495.5, 316.9],
+          "text": "1",
+          "size": 34,
+          "color": "ink"
+        },
+        {
+          "shape": "text",
+          "origin": [390.5, 266.9],
+          "text": "2",
+          "size": 34,
+          "color": "ink"
+        }
+      ]
+    }
   },
   {
     "topic": "conjuntos",
@@ -6531,7 +7527,7 @@
   },
   {
     "topic": "operacoes",
-    "prompt": "Agora são outras crianças. Quantas gostam de futebol?",
+    "prompt": "No desenho, cada número conta crianças. Quantas gostam de futebol?",
     "answer": "10",
     "value": 10,
     "kind": "numeric",
@@ -6546,7 +7542,107 @@
     "variant": 1,
     "usage": "practice",
     "referenceLabel": "A turma do futebol",
-    "unit": null
+    "unit": null,
+    "figure": {
+      "kind": "illustration",
+      "title": "Observe o desenho",
+      "description": "Três círculos que se cruzam. Só futebol: 4. Só vôlei: 6. Só natação: 3. Futebol e vôlei: 2. Futebol e natação: 3. Vôlei e natação: 1. Os três: 1.",
+      "width": 800,
+      "height": 560,
+      "elements": [
+        {
+          "shape": "circle",
+          "center": [315, 210],
+          "radius": 155,
+          "color": "blue",
+          "outline": true
+        },
+        {
+          "shape": "circle",
+          "center": [485, 210],
+          "radius": 155,
+          "color": "violet",
+          "outline": true
+        },
+        {
+          "shape": "circle",
+          "center": [400, 350],
+          "radius": 155,
+          "color": "green",
+          "outline": true
+        },
+        {
+          "shape": "text",
+          "origin": [125.1, 41.8],
+          "text": "Futebol",
+          "size": 28,
+          "color": "blue"
+        },
+        {
+          "shape": "text",
+          "origin": [580.8, 41.8],
+          "text": "Vôlei",
+          "size": 28,
+          "color": "violet"
+        },
+        {
+          "shape": "text",
+          "origin": [345.1, 541.8],
+          "text": "Natação",
+          "size": 28,
+          "color": "green"
+        },
+        {
+          "shape": "text",
+          "origin": [235.5, 181.9],
+          "text": "4",
+          "size": 34,
+          "color": "ink"
+        },
+        {
+          "shape": "text",
+          "origin": [545.5, 181.9],
+          "text": "6",
+          "size": 34,
+          "color": "ink"
+        },
+        {
+          "shape": "text",
+          "origin": [390.5, 451.9],
+          "text": "3",
+          "size": 34,
+          "color": "ink"
+        },
+        {
+          "shape": "text",
+          "origin": [390.5, 136.9],
+          "text": "2",
+          "size": 34,
+          "color": "ink"
+        },
+        {
+          "shape": "text",
+          "origin": [285.5, 316.9],
+          "text": "3",
+          "size": 34,
+          "color": "ink"
+        },
+        {
+          "shape": "text",
+          "origin": [495.5, 316.9],
+          "text": "1",
+          "size": 34,
+          "color": "ink"
+        },
+        {
+          "shape": "text",
+          "origin": [390.5, 266.9],
+          "text": "1",
+          "size": 34,
+          "color": "ink"
+        }
+      ]
+    }
   },
   {
     "topic": "operacoes",
@@ -6565,7 +7661,107 @@
     "variant": 2,
     "usage": "practice",
     "referenceLabel": "Quantas só gostam de natação?",
-    "unit": null
+    "unit": null,
+    "figure": {
+      "kind": "illustration",
+      "title": "Observe o desenho",
+      "description": "Três círculos que se cruzam. Só futebol: 5. Só vôlei: 6. Só natação está com uma interrogação. Futebol e vôlei: 3. Futebol e natação: 2. Vôlei e natação: 1. Os três: 2.",
+      "width": 800,
+      "height": 560,
+      "elements": [
+        {
+          "shape": "circle",
+          "center": [315, 210],
+          "radius": 155,
+          "color": "blue",
+          "outline": true
+        },
+        {
+          "shape": "circle",
+          "center": [485, 210],
+          "radius": 155,
+          "color": "violet",
+          "outline": true
+        },
+        {
+          "shape": "circle",
+          "center": [400, 350],
+          "radius": 155,
+          "color": "green",
+          "outline": true
+        },
+        {
+          "shape": "text",
+          "origin": [125.1, 41.8],
+          "text": "Futebol",
+          "size": 28,
+          "color": "blue"
+        },
+        {
+          "shape": "text",
+          "origin": [580.8, 41.8],
+          "text": "Vôlei",
+          "size": 28,
+          "color": "violet"
+        },
+        {
+          "shape": "text",
+          "origin": [345.1, 541.8],
+          "text": "Natação",
+          "size": 28,
+          "color": "green"
+        },
+        {
+          "shape": "text",
+          "origin": [235.5, 181.9],
+          "text": "5",
+          "size": 34,
+          "color": "ink"
+        },
+        {
+          "shape": "text",
+          "origin": [545.5, 181.9],
+          "text": "6",
+          "size": 34,
+          "color": "ink"
+        },
+        {
+          "shape": "text",
+          "origin": [390.5, 451.9],
+          "text": "?",
+          "size": 34,
+          "color": "ink"
+        },
+        {
+          "shape": "text",
+          "origin": [390.5, 136.9],
+          "text": "3",
+          "size": 34,
+          "color": "ink"
+        },
+        {
+          "shape": "text",
+          "origin": [285.5, 316.9],
+          "text": "2",
+          "size": 34,
+          "color": "ink"
+        },
+        {
+          "shape": "text",
+          "origin": [495.5, 316.9],
+          "text": "1",
+          "size": 34,
+          "color": "ink"
+        },
+        {
+          "shape": "text",
+          "origin": [390.5, 266.9],
+          "text": "2",
+          "size": 34,
+          "color": "ink"
+        }
+      ]
+    }
   },
   {
     "topic": "operacoes",

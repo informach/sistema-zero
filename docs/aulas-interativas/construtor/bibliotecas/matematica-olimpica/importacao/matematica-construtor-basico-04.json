@@ -2520,127 +2520,100 @@
                     "representationTools": "math-board",
                     "figure": {
                       "kind": "illustration",
-                      "title": "As unidades de cada peça",
-                      "description": "Cada quadradinho desenhado representa uma unidade. As peças estão separadas para contar sem repetir nenhuma.",
+                      "title": "Observe o desenho",
+                      "description": "Molde de cubo em forma de cruz. Na fileira do meio estão 4, 1, 2 e 3. O 5 fica em cima do 1, e o 6, embaixo do 1.",
                       "width": 800,
-                      "height": 440,
+                      "height": 348,
                       "elements": [
                         {
-                          "shape": "text",
-                          "origin": [35, 65],
-                          "text": "Peça 1",
-                          "size": 22,
-                          "color": "ink"
-                        },
-                        {
                           "shape": "rect",
-                          "origin": [35, 85],
-                          "width": 25,
-                          "height": 25,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [63, 85],
-                          "width": 25,
-                          "height": 25,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [91, 85],
-                          "width": 25,
-                          "height": 25,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [119, 85],
-                          "width": 25,
-                          "height": 25,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [147, 85],
-                          "width": 25,
-                          "height": 25,
+                          "origin": [304.0, 30],
+                          "width": 96,
+                          "height": 96,
                           "color": "teal",
                           "outline": true
                         },
                         {
                           "shape": "text",
-                          "origin": [290, 65],
-                          "text": "Peça 2",
-                          "size": 22,
+                          "origin": [341.4, 91.3],
+                          "text": "5",
+                          "size": 38,
                           "color": "ink"
                         },
                         {
                           "shape": "rect",
-                          "origin": [290, 85],
-                          "width": 25,
-                          "height": 25,
-                          "color": "amber",
+                          "origin": [208.0, 126],
+                          "width": 96,
+                          "height": 96,
+                          "color": "teal",
                           "outline": true
                         },
                         {
                           "shape": "text",
-                          "origin": [545, 65],
-                          "text": "Peça 3",
-                          "size": 22,
+                          "origin": [245.4, 187.3],
+                          "text": "4",
+                          "size": 38,
                           "color": "ink"
                         },
                         {
                           "shape": "rect",
-                          "origin": [545, 85],
-                          "width": 25,
-                          "height": 25,
-                          "color": "blue",
+                          "origin": [304.0, 126],
+                          "width": 96,
+                          "height": 96,
+                          "color": "teal",
                           "outline": true
                         },
                         {
-                          "shape": "rect",
-                          "origin": [573, 85],
-                          "width": 25,
-                          "height": 25,
-                          "color": "blue",
-                          "outline": true
+                          "shape": "text",
+                          "origin": [341.4, 187.3],
+                          "text": "1",
+                          "size": 38,
+                          "color": "ink"
                         },
                         {
                           "shape": "rect",
-                          "origin": [601, 85],
-                          "width": 25,
-                          "height": 25,
-                          "color": "blue",
+                          "origin": [400.0, 126],
+                          "width": 96,
+                          "height": 96,
+                          "color": "teal",
                           "outline": true
                         },
                         {
-                          "shape": "rect",
-                          "origin": [629, 85],
-                          "width": 25,
-                          "height": 25,
-                          "color": "blue",
-                          "outline": true
+                          "shape": "text",
+                          "origin": [437.4, 187.3],
+                          "text": "2",
+                          "size": 38,
+                          "color": "ink"
                         },
                         {
                           "shape": "rect",
-                          "origin": [657, 85],
-                          "width": 25,
-                          "height": 25,
-                          "color": "blue",
+                          "origin": [496.0, 126],
+                          "width": 96,
+                          "height": 96,
+                          "color": "teal",
                           "outline": true
                         },
                         {
+                          "shape": "text",
+                          "origin": [533.4, 187.3],
+                          "text": "3",
+                          "size": 38,
+                          "color": "ink"
+                        },
+                        {
                           "shape": "rect",
-                          "origin": [685, 85],
-                          "width": 25,
-                          "height": 25,
-                          "color": "blue",
+                          "origin": [304.0, 222],
+                          "width": 96,
+                          "height": 96,
+                          "color": "teal",
                           "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [341.4, 283.3],
+                          "text": "6",
+                          "size": 38,
+                          "color": "ink"
                         }
                       ]
                     }

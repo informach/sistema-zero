@@ -103,7 +103,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Agora o cubo tem 4 × 4 × 4 cubinhos. Ele é pintado por fora e desmontado. Quantos cubinhos ficam sem nenhuma tinta?",
+                    "prompt": "Um cubo de 4 × 4 × 4 cubinhos é pintado por fora e depois desmontado. Quantos cubinhos ficam sem nenhuma tinta?",
                     "hints": [
                       "Tire a casca de fora. Que cubo sobra por dentro?",
                       "De cada lado sai uma camada: 4 − 2 = 2. Sobra um cubo de 2 × 2 × 2."

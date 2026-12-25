@@ -4174,7 +4174,193 @@
                       ],
                       "explanation": "A turma B leu 35, e a turma C, 10: 35 − 10 = 25."
                     },
-                    "representationTools": "math-board"
+                    "representationTools": "math-board",
+                    "figure": {
+                      "kind": "illustration",
+                      "title": "Observe o desenho",
+                      "description": "Gráfico de colunas dos livros lidos, com linhas de 5 em 5 até 40. A turma A chega ao 20, a B ao 35, a C ao 10 e a D ao 25.",
+                      "width": 800,
+                      "height": 440,
+                      "elements": [
+                        {
+                          "shape": "line",
+                          "points": [[90, 370.0], [760, 370.0]],
+                          "color": "ink",
+                          "dashed": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [48.3, 378.4],
+                          "text": "0",
+                          "size": 24,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[90, 331.2], [760, 331.2]],
+                          "color": "ink",
+                          "dashed": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [48.3, 339.6],
+                          "text": "5",
+                          "size": 24,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[90, 292.5], [760, 292.5]],
+                          "color": "ink",
+                          "dashed": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [41.6, 300.9],
+                          "text": "10",
+                          "size": 24,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[90, 253.8], [760, 253.8]],
+                          "color": "ink",
+                          "dashed": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [41.6, 262.1],
+                          "text": "15",
+                          "size": 24,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[90, 215.0], [760, 215.0]],
+                          "color": "ink",
+                          "dashed": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [41.6, 223.4],
+                          "text": "20",
+                          "size": 24,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[90, 176.2], [760, 176.2]],
+                          "color": "ink",
+                          "dashed": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [41.6, 184.7],
+                          "text": "25",
+                          "size": 24,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[90, 137.5], [760, 137.5]],
+                          "color": "ink",
+                          "dashed": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [41.6, 145.9],
+                          "text": "30",
+                          "size": 24,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[90, 98.8], [760, 98.8]],
+                          "color": "ink",
+                          "dashed": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [41.6, 107.2],
+                          "text": "35",
+                          "size": 24,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[90, 60.0], [760, 60.0]],
+                          "color": "ink",
+                          "dashed": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [41.6, 68.4],
+                          "text": "40",
+                          "size": 24,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [133.0, 215.0],
+                          "width": 99.0,
+                          "height": 155.0,
+                          "color": "blue",
+                          "outline": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [175.2, 414.1],
+                          "text": "A",
+                          "size": 26,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [298.0, 98.8],
+                          "width": 99.0,
+                          "height": 271.2,
+                          "color": "blue",
+                          "outline": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [340.2, 414.1],
+                          "text": "B",
+                          "size": 26,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [463.0, 292.5],
+                          "width": 99.0,
+                          "height": 77.5,
+                          "color": "blue",
+                          "outline": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [505.2, 414.1],
+                          "text": "C",
+                          "size": 26,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [628.0, 176.2],
+                          "width": 99.0,
+                          "height": 193.8,
+                          "color": "blue",
+                          "outline": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [670.2, 414.1],
+                          "text": "D",
+                          "size": 26,
+                          "color": "ink"
+                        }
+                      ]
+                    }
                   }
                 },
                 "learning": {
@@ -4344,7 +4530,208 @@
                       ],
                       "explanation": "O mais quente tem 35, e o mais frio, 15: 35 − 15 = 20. Essa diferença se chama amplitude."
                     },
-                    "representationTools": "math-board"
+                    "representationTools": "math-board",
+                    "figure": {
+                      "kind": "illustration",
+                      "title": "Observe o desenho",
+                      "description": "Gráfico de colunas da temperatura, com linhas de 5 em 5 até 40. Segunda chega a 25, terça a 30, quarta a 15, quinta a 35 e sexta a 20.",
+                      "width": 800,
+                      "height": 440,
+                      "elements": [
+                        {
+                          "shape": "line",
+                          "points": [[90, 370.0], [760, 370.0]],
+                          "color": "ink",
+                          "dashed": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [48.3, 378.4],
+                          "text": "0",
+                          "size": 24,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[90, 331.2], [760, 331.2]],
+                          "color": "ink",
+                          "dashed": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [48.3, 339.6],
+                          "text": "5",
+                          "size": 24,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[90, 292.5], [760, 292.5]],
+                          "color": "ink",
+                          "dashed": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [41.6, 300.9],
+                          "text": "10",
+                          "size": 24,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[90, 253.8], [760, 253.8]],
+                          "color": "ink",
+                          "dashed": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [41.6, 262.1],
+                          "text": "15",
+                          "size": 24,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[90, 215.0], [760, 215.0]],
+                          "color": "ink",
+                          "dashed": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [41.6, 223.4],
+                          "text": "20",
+                          "size": 24,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[90, 176.2], [760, 176.2]],
+                          "color": "ink",
+                          "dashed": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [41.6, 184.7],
+                          "text": "25",
+                          "size": 24,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[90, 137.5], [760, 137.5]],
+                          "color": "ink",
+                          "dashed": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [41.6, 145.9],
+                          "text": "30",
+                          "size": 24,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[90, 98.8], [760, 98.8]],
+                          "color": "ink",
+                          "dashed": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [41.6, 107.2],
+                          "text": "35",
+                          "size": 24,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[90, 60.0], [760, 60.0]],
+                          "color": "ink",
+                          "dashed": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [41.6, 68.4],
+                          "text": "40",
+                          "size": 24,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [126.4, 176.2],
+                          "width": 79.2,
+                          "height": 193.8,
+                          "color": "blue",
+                          "outline": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [144.2, 414.1],
+                          "text": "Seg",
+                          "size": 26,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [258.4, 137.5],
+                          "width": 79.2,
+                          "height": 232.5,
+                          "color": "blue",
+                          "outline": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [276.2, 414.1],
+                          "text": "Ter",
+                          "size": 26,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [390.4, 253.8],
+                          "width": 79.2,
+                          "height": 116.2,
+                          "color": "blue",
+                          "outline": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [408.2, 414.1],
+                          "text": "Qua",
+                          "size": 26,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [522.4, 98.8],
+                          "width": 79.2,
+                          "height": 271.2,
+                          "color": "blue",
+                          "outline": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [540.2, 414.1],
+                          "text": "Qui",
+                          "size": 26,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [654.4, 215.0],
+                          "width": 79.2,
+                          "height": 155.0,
+                          "color": "blue",
+                          "outline": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [672.2, 414.1],
+                          "text": "Sex",
+                          "size": 26,
+                          "color": "ink"
+                        }
+                      ]
+                    }
                   }
                 },
                 "learning": {

@@ -2475,7 +2475,22 @@
                       ],
                       "explanation": "Só os dois cantos de baixo encaixam no canto do quadrado: 2 cantos retos."
                     },
-                    "representationTools": "math-board"
+                    "representationTools": "math-board",
+                    "figure": {
+                      "kind": "illustration",
+                      "title": "Observe o desenho",
+                      "description": "Uma figura de 5 lados, como uma casinha: o chão, duas paredes em pé e um telhado de duas partes que se encontram em cima.",
+                      "width": 800,
+                      "height": 380,
+                      "elements": [
+                        {
+                          "shape": "polygon",
+                          "points": [[270, 340], [530, 340], [530, 170], [400, 50], [270, 170]],
+                          "color": "teal",
+                          "outline": true
+                        }
+                      ]
+                    }
                   }
                 },
                 "learning": {
@@ -3995,7 +4010,256 @@
                       },
                       "explanation": "De frente aparecem 2 quadrados nas duas. De cima, uma mostra 2 e a outra mostra 4."
                     },
-                    "representationTools": "math-board"
+                    "representationTools": "math-board",
+                    "figure": {
+                      "kind": "illustration",
+                      "title": "Observe o desenho",
+                      "description": "Duas construções. A da esquerda tem 2 cubinhos lado a lado. A da direita tem 2 cubinhos lado a lado e mais uma fila igual atrás.",
+                      "width": 800,
+                      "height": 330,
+                      "elements": [
+                        {
+                          "shape": "polygon",
+                          "points": [[110, 210], [190, 210], [226, 182], [146, 182]],
+                          "color": "paper",
+                          "outline": false
+                        },
+                        {
+                          "shape": "polygon",
+                          "points": [[110, 210], [190, 210], [226, 182], [146, 182]],
+                          "color": "blue",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [110, 210],
+                          "width": 80,
+                          "height": 80,
+                          "color": "paper",
+                          "outline": false
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [110, 210],
+                          "width": 80,
+                          "height": 80,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "polygon",
+                          "points": [[190, 210], [226, 182], [226, 262], [190, 290]],
+                          "color": "paper",
+                          "outline": false
+                        },
+                        {
+                          "shape": "polygon",
+                          "points": [[190, 210], [226, 182], [226, 262], [190, 290]],
+                          "color": "violet",
+                          "outline": true
+                        },
+                        {
+                          "shape": "polygon",
+                          "points": [[190, 210], [270, 210], [306, 182], [226, 182]],
+                          "color": "paper",
+                          "outline": false
+                        },
+                        {
+                          "shape": "polygon",
+                          "points": [[190, 210], [270, 210], [306, 182], [226, 182]],
+                          "color": "blue",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [190, 210],
+                          "width": 80,
+                          "height": 80,
+                          "color": "paper",
+                          "outline": false
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [190, 210],
+                          "width": 80,
+                          "height": 80,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "polygon",
+                          "points": [[270, 210], [306, 182], [306, 262], [270, 290]],
+                          "color": "paper",
+                          "outline": false
+                        },
+                        {
+                          "shape": "polygon",
+                          "points": [[270, 210], [306, 182], [306, 262], [270, 290]],
+                          "color": "violet",
+                          "outline": true
+                        },
+                        {
+                          "shape": "polygon",
+                          "points": [[506, 182], [586, 182], [622, 154], [542, 154]],
+                          "color": "paper",
+                          "outline": false
+                        },
+                        {
+                          "shape": "polygon",
+                          "points": [[506, 182], [586, 182], [622, 154], [542, 154]],
+                          "color": "blue",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [506, 182],
+                          "width": 80,
+                          "height": 80,
+                          "color": "paper",
+                          "outline": false
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [506, 182],
+                          "width": 80,
+                          "height": 80,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "polygon",
+                          "points": [[586, 182], [622, 154], [622, 234], [586, 262]],
+                          "color": "paper",
+                          "outline": false
+                        },
+                        {
+                          "shape": "polygon",
+                          "points": [[586, 182], [622, 154], [622, 234], [586, 262]],
+                          "color": "violet",
+                          "outline": true
+                        },
+                        {
+                          "shape": "polygon",
+                          "points": [[586, 182], [666, 182], [702, 154], [622, 154]],
+                          "color": "paper",
+                          "outline": false
+                        },
+                        {
+                          "shape": "polygon",
+                          "points": [[586, 182], [666, 182], [702, 154], [622, 154]],
+                          "color": "blue",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [586, 182],
+                          "width": 80,
+                          "height": 80,
+                          "color": "paper",
+                          "outline": false
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [586, 182],
+                          "width": 80,
+                          "height": 80,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "polygon",
+                          "points": [[666, 182], [702, 154], [702, 234], [666, 262]],
+                          "color": "paper",
+                          "outline": false
+                        },
+                        {
+                          "shape": "polygon",
+                          "points": [[666, 182], [702, 154], [702, 234], [666, 262]],
+                          "color": "violet",
+                          "outline": true
+                        },
+                        {
+                          "shape": "polygon",
+                          "points": [[470, 210], [550, 210], [586, 182], [506, 182]],
+                          "color": "paper",
+                          "outline": false
+                        },
+                        {
+                          "shape": "polygon",
+                          "points": [[470, 210], [550, 210], [586, 182], [506, 182]],
+                          "color": "blue",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [470, 210],
+                          "width": 80,
+                          "height": 80,
+                          "color": "paper",
+                          "outline": false
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [470, 210],
+                          "width": 80,
+                          "height": 80,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "polygon",
+                          "points": [[550, 210], [586, 182], [586, 262], [550, 290]],
+                          "color": "paper",
+                          "outline": false
+                        },
+                        {
+                          "shape": "polygon",
+                          "points": [[550, 210], [586, 182], [586, 262], [550, 290]],
+                          "color": "violet",
+                          "outline": true
+                        },
+                        {
+                          "shape": "polygon",
+                          "points": [[550, 210], [630, 210], [666, 182], [586, 182]],
+                          "color": "paper",
+                          "outline": false
+                        },
+                        {
+                          "shape": "polygon",
+                          "points": [[550, 210], [630, 210], [666, 182], [586, 182]],
+                          "color": "blue",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [550, 210],
+                          "width": 80,
+                          "height": 80,
+                          "color": "paper",
+                          "outline": false
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [550, 210],
+                          "width": 80,
+                          "height": 80,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "polygon",
+                          "points": [[630, 210], [666, 182], [666, 262], [630, 290]],
+                          "color": "paper",
+                          "outline": false
+                        },
+                        {
+                          "shape": "polygon",
+                          "points": [[630, 210], [666, 182], [666, 262], [630, 290]],
+                          "color": "violet",
+                          "outline": true
+                        }
+                      ]
+                    }
                   }
                 },
                 "learning": {

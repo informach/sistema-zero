@@ -1148,140 +1148,39 @@
                     "representationTools": "math-board",
                     "figure": {
                       "kind": "illustration",
-                      "title": "As unidades de cada peça",
-                      "description": "Cada quadradinho desenhado representa uma unidade. As peças estão separadas para contar sem repetir nenhuma.",
+                      "title": "Observe o desenho",
+                      "description": "Um molde aberto: um quadrado no meio e um triângulo saindo de cada lado dele.",
                       "width": 800,
                       "height": 440,
                       "elements": [
                         {
-                          "shape": "text",
-                          "origin": [35, 65],
-                          "text": "Peça 1",
-                          "size": 22,
-                          "color": "ink"
+                          "shape": "polygon",
+                          "points": [[330, 150], [470, 150], [470, 290], [330, 290]],
+                          "color": "blue",
+                          "outline": true
                         },
                         {
-                          "shape": "rect",
-                          "origin": [35, 85],
-                          "width": 25,
-                          "height": 25,
+                          "shape": "polygon",
+                          "points": [[330, 150], [470, 150], [400, 25]],
                           "color": "teal",
                           "outline": true
                         },
                         {
-                          "shape": "text",
-                          "origin": [290, 65],
-                          "text": "Peça 2",
-                          "size": 22,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [290, 85],
-                          "width": 25,
-                          "height": 25,
-                          "color": "amber",
+                          "shape": "polygon",
+                          "points": [[470, 150], [470, 290], [595, 220]],
+                          "color": "teal",
                           "outline": true
                         },
                         {
-                          "shape": "text",
-                          "origin": [545, 65],
-                          "text": "Peça 3",
-                          "size": 22,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [545, 85],
-                          "width": 25,
-                          "height": 25,
-                          "color": "blue",
+                          "shape": "polygon",
+                          "points": [[470, 290], [330, 290], [400, 415]],
+                          "color": "teal",
                           "outline": true
                         },
                         {
-                          "shape": "rect",
-                          "origin": [573, 85],
-                          "width": 25,
-                          "height": 25,
-                          "color": "blue",
-                          "outline": true
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [35, 200],
-                          "text": "Peça 4",
-                          "size": 22,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [35, 220],
-                          "width": 25,
-                          "height": 25,
-                          "color": "violet",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [63, 220],
-                          "width": 25,
-                          "height": 25,
-                          "color": "violet",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [91, 220],
-                          "width": 25,
-                          "height": 25,
-                          "color": "violet",
-                          "outline": true
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [290, 200],
-                          "text": "Peça 5",
-                          "size": 22,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [290, 220],
-                          "width": 25,
-                          "height": 25,
-                          "color": "green",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [318, 220],
-                          "width": 25,
-                          "height": 25,
-                          "color": "green",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [346, 220],
-                          "width": 25,
-                          "height": 25,
-                          "color": "green",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [374, 220],
-                          "width": 25,
-                          "height": 25,
-                          "color": "green",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [402, 220],
-                          "width": 25,
-                          "height": 25,
-                          "color": "green",
+                          "shape": "polygon",
+                          "points": [[330, 290], [330, 150], [205, 220]],
+                          "color": "teal",
                           "outline": true
                         }
                       ]
@@ -1495,7 +1394,52 @@
                       ],
                       "explanation": "São 3 arestas no triângulo da frente, 3 no de trás e 3 que ligam os dois: 3 + 3 + 3 = 9."
                     },
-                    "representationTools": "math-board"
+                    "representationTools": "math-board",
+                    "figure": {
+                      "kind": "illustration",
+                      "title": "Observe o desenho",
+                      "description": "Um prisma deitado: um triângulo na frente, outro igual atrás e três linhas ligando os cantos. As linhas de trás estão tracejadas.",
+                      "width": 800,
+                      "height": 360,
+                      "elements": [
+                        {
+                          "shape": "polygon",
+                          "points": [[180, 290], [360, 290], [270, 130]],
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[610, 230], [520, 70]],
+                          "color": "teal",
+                          "dashed": false
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[360, 290], [610, 230]],
+                          "color": "teal",
+                          "dashed": false
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[270, 130], [520, 70]],
+                          "color": "teal",
+                          "dashed": false
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[520, 70], [430, 230], [610, 230]],
+                          "color": "violet",
+                          "dashed": true
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[180, 290], [430, 230]],
+                          "color": "violet",
+                          "dashed": true
+                        }
+                      ]
+                    }
                   }
                 },
                 "learning": {

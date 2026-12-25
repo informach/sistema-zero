@@ -127,7 +127,118 @@
                       ],
                       "explanation": "O quadrado de fora tem 49. Os quatro cantos têm 6 cada, 24 ao todo. Sobram 49 − 24 = 25 cm²."
                     },
-                    "representationTools": "math-board"
+                    "representationTools": "math-board",
+                    "figure": {
+                      "kind": "illustration",
+                      "title": "Observe o desenho",
+                      "description": "Malha de quadradinhos de 1 cm². O quadrado inclinado tem os cantos nos pontos (4, 0), (7, 4), (3, 7) e (0, 3) de um quadrado de 7 por 7.",
+                      "width": 800,
+                      "height": 460,
+                      "elements": [
+                        {
+                          "shape": "line",
+                          "points": [[225, 40], [575, 40]],
+                          "color": "teal",
+                          "dashed": true
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[225, 40], [225, 390]],
+                          "color": "teal",
+                          "dashed": true
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[225, 90], [575, 90]],
+                          "color": "teal",
+                          "dashed": true
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[275, 40], [275, 390]],
+                          "color": "teal",
+                          "dashed": true
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[225, 140], [575, 140]],
+                          "color": "teal",
+                          "dashed": true
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[325, 40], [325, 390]],
+                          "color": "teal",
+                          "dashed": true
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[225, 190], [575, 190]],
+                          "color": "teal",
+                          "dashed": true
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[375, 40], [375, 390]],
+                          "color": "teal",
+                          "dashed": true
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[225, 240], [575, 240]],
+                          "color": "teal",
+                          "dashed": true
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[425, 40], [425, 390]],
+                          "color": "teal",
+                          "dashed": true
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[225, 290], [575, 290]],
+                          "color": "teal",
+                          "dashed": true
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[475, 40], [475, 390]],
+                          "color": "teal",
+                          "dashed": true
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[225, 340], [575, 340]],
+                          "color": "teal",
+                          "dashed": true
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[525, 40], [525, 390]],
+                          "color": "teal",
+                          "dashed": true
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[225, 390], [575, 390]],
+                          "color": "teal",
+                          "dashed": true
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[575, 40], [575, 390]],
+                          "color": "teal",
+                          "dashed": true
+                        },
+                        {
+                          "shape": "polygon",
+                          "points": [[425, 40], [575, 240], [375, 390], [225, 190]],
+                          "color": "violet",
+                          "outline": true
+                        }
+                      ]
+                    }
                   }
                 },
                 "learning": {

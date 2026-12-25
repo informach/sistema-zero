@@ -10127,7 +10127,7 @@ const data = [
       j: 0,
       t: 'cubos',
       kind: 'numeric',
-      q: 'Agora o cubo tem 4 × 4 × 4 cubinhos. Ele é pintado por fora e desmontado. Quantos cubinhos ficam sem nenhuma tinta?',
+      q: 'Um cubo de 4 × 4 × 4 cubinhos é pintado por fora e depois desmontado. Quantos cubinhos ficam sem nenhuma tinta?',
       vis: { t: 'painted', a: 4, b: 4, c: 4 },
       o: [],
       d: [

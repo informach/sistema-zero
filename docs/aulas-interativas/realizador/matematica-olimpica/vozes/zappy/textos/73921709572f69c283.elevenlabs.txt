@@ -1,0 +1,1 @@
+[engaging, conversational voice] A soma dos k primeiros números ímpares é k vezes k. Mostre que, com o próximo ímpar, a soma vira (k mais 1) vezes (k mais 1).

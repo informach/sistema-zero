@@ -4,6 +4,7 @@
  * importam este arquivo.
  */
 import { INTERACTIVE_CRITERION_RULE_REF } from '../activity-library/criteria'
+import { libraryLearnerName } from '../activity-library/learner-names'
 import {
   type ActivityManifest,
   ActivityManifestSchema,
@@ -290,6 +291,7 @@ export function createFaiscaBasicoManifest(): ActivityManifest {
       description:
         '13 jogos para 5 e 6 anos, com três rodadas cada: contar, padrões, formas, caminhos, medidas, tempo, pistas e chance. Lógica, raciocínio e resolver problemas, com a voz do Zappy e sem precisar ler.',
       curriculumFramework: null,
+      learner: libraryLearnerName(FAISCA_BASICO_LIBRARY_KEY),
     },
     activities: FAISCA_BASICO_ACTIVITIES.map(activityEntry),
   })
@@ -395,6 +397,7 @@ export function createFaiscaIntermediarioManifest(): ActivityManifest {
       description:
         '13 jogos para 5 e 6 anos que juntam duas condições: contar de dois em dois, trocas, padrões longe da vista, espelho, caminhos com paradas, medidas, dias da semana, pistas, chance e combinações. A terceira rodada é um cartão de desafio com três alternativas, lidas pelo Zappy.',
       curriculumFramework: null,
+      learner: libraryLearnerName(FAISCA_INTERMEDIARIO_LIBRARY_KEY),
     },
     activities: FAISCA_INTERMEDIARIO_ACTIVITIES.map((activity) =>
       faiscaActivityEntry(activity, INTERMEDIARIO),
@@ -502,6 +505,7 @@ export function createFaiscaAvancadoManifest(): ActivityManifest {
       description:
         '13 jogos para 5 e 6 anos que pedem inventar outro jeito, achar todos, achar o mínimo e mostrar quando o Zappy erra: carrinhos, elevador, balanças, figuras que crescem, quadrados escondidos, programas com defeito, dominós, régua quebrada, noites, pistas, meias no escuro, bandeiras e vistas de cima. A terceira rodada é um cartão de desafio com cinco alternativas, lidas pelo Zappy.',
       curriculumFramework: null,
+      learner: libraryLearnerName(FAISCA_AVANCADO_LIBRARY_KEY),
     },
     activities: FAISCA_AVANCADO_ACTIVITIES.map((activity) =>
       faiscaActivityEntry(activity, AVANCADO),
@@ -679,6 +683,7 @@ export function createExploradorBasicoManifest(): ActivityManifest {
       description:
         '32 jogos para 7 e 8 anos, um por aula do curso “Detetives dos números e das formas”, com três rodadas cada: o objeto, o desenho e o número. Dezenas, padrões, formas, barras, medidas, direções, tabelas, balança, caminhos, área, certeza, códigos, grupos, unidades, calendário e o maior número. E o que a BNCC do 2º e do 3º ano e as provas pedem: contas com troca, tabuada, divisão, partes do inteiro, sólidos, figuras planas, simetria, horas e minutos, litro, quilo e metro, chance, pesquisa e lógica. O jogo confere sozinho, com a voz do Zappy e sem teclado.',
       curriculumFramework: null,
+      learner: libraryLearnerName(EXPLORADOR_BASICO_LIBRARY_KEY),
     },
     activities: EXPLORADOR_BASICO_ACTIVITIES.map((activity) =>
       faiscaActivityEntry(activity, EXPLORADOR_BASICO),
@@ -816,6 +821,7 @@ export function createExploradorIntermediarioManifest(): ActivityManifest {
       description:
         '32 jogos para 7 e 8 anos, um por aula do curso “Detetives dos números e das formas”, com três rodadas cada. Cada jogo junta duas ideias e pede um passo a mais: duas etapas, achar todos, dois jeitos ou conferir a resposta do Dedé. Centenas, sequências, vistas, problemas de dois passos, metro e troco, giros, combinações, tabelas, balança, caminhos, dobras, padrões, certeza, pistas, grupos, quilo, calendário e relógio, e o melhor possível. E o que a BNCC do 2º e do 3º ano e as provas pedem: contas com troca, tabuada, divisão, partes do inteiro, sólidos, figuras planas, simetria, horas e minutos, litro, quilo e metro, chance, pesquisa e lógica. O jogo confere sozinho, com a voz do Zappy e sem teclado.',
       curriculumFramework: null,
+      learner: libraryLearnerName(EXPLORADOR_INTERMEDIARIO_LIBRARY_KEY),
     },
     activities: EXPLORADOR_INTERMEDIARIO_ACTIVITIES.map((activity) =>
       faiscaActivityEntry(activity, EXPLORADOR_INTERMEDIARIO),
@@ -956,6 +962,7 @@ export function createExploradorAvancadoManifest(): ActivityManifest {
       description:
         '32 jogos para 7 e 8 anos, um por aula do curso “Detetives dos números e das formas”, com três rodadas cada. A ideia vale sempre: provar que não falta nenhum, derrubar com um caso a frase do Dedé, prever o caso longe e inventar o seu, escolhendo o porquê entre três cartões. Números com o zero e até o milhar, padrões, vistas com menos cubos, filas, medidas, giros e espelhos, códigos, a do meio e a nivelada, o triplo, caminhos pela praça, a metade do retângulo, toques e intervalos, o pior caso, pistas, o resto, unidades, dias e datas e o menor contorno. E o que a BNCC do 2º e do 3º ano e as provas pedem: contas com troca, tabuada, divisão, partes do inteiro, sólidos, figuras planas, simetria, horas e minutos, litro, quilo e metro, chance, pesquisa e lógica. O jogo confere sozinho, com a voz do Zappy e sem teclado.',
       curriculumFramework: null,
+      learner: libraryLearnerName(EXPLORADOR_AVANCADO_LIBRARY_KEY),
     },
     activities: EXPLORADOR_AVANCADO_ACTIVITIES.map((activity) =>
       faiscaActivityEntry(activity, EXPLORADOR_AVANCADO),

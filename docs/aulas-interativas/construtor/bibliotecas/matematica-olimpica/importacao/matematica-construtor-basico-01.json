@@ -8607,112 +8607,127 @@
                     "representationTools": "math-board",
                     "figure": {
                       "kind": "illustration",
-                      "title": "Observe e mostre sua ideia",
-                      "description": "Um número tem 3 centenas, 3 dezenas e 2 unidades. Qual é ele?",
+                      "title": "Observe o desenho",
+                      "description": "4 fichas de mil, 3 fichas de dez e 2 fichas de um.",
                       "width": 800,
-                      "height": 440,
+                      "height": 360,
                       "elements": [
                         {
                           "shape": "rect",
-                          "origin": [40, 80],
-                          "width": 95,
-                          "height": 65,
-                          "color": "teal",
+                          "origin": [36, 48],
+                          "width": 92,
+                          "height": 62,
+                          "color": "violet",
                           "outline": true
                         },
                         {
                           "shape": "text",
-                          "origin": [44, 124],
-                          "text": "100",
-                          "size": 22,
+                          "origin": [52.9, 88.1],
+                          "text": "1000",
+                          "size": 26,
                           "color": "ink"
                         },
                         {
                           "shape": "rect",
-                          "origin": [145, 80],
-                          "width": 95,
-                          "height": 65,
-                          "color": "teal",
+                          "origin": [136, 48],
+                          "width": 92,
+                          "height": 62,
+                          "color": "violet",
                           "outline": true
                         },
                         {
                           "shape": "text",
-                          "origin": [149, 124],
-                          "text": "100",
-                          "size": 22,
+                          "origin": [152.9, 88.1],
+                          "text": "1000",
+                          "size": 26,
                           "color": "ink"
                         },
                         {
                           "shape": "rect",
-                          "origin": [250, 80],
-                          "width": 95,
-                          "height": 65,
-                          "color": "teal",
+                          "origin": [236, 48],
+                          "width": 92,
+                          "height": 62,
+                          "color": "violet",
                           "outline": true
                         },
                         {
                           "shape": "text",
-                          "origin": [254, 124],
-                          "text": "100",
-                          "size": 22,
+                          "origin": [252.9, 88.1],
+                          "text": "1000",
+                          "size": 26,
                           "color": "ink"
                         },
                         {
                           "shape": "rect",
-                          "origin": [40, 210],
-                          "width": 95,
-                          "height": 65,
+                          "origin": [336, 48],
+                          "width": 92,
+                          "height": 62,
+                          "color": "violet",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [352.9, 88.1],
+                          "text": "1000",
+                          "size": 26,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [36, 148],
+                          "width": 92,
+                          "height": 62,
                           "color": "blue",
                           "outline": true
                         },
                         {
                           "shape": "text",
-                          "origin": [48, 254],
+                          "origin": [67.4, 188.1],
                           "text": "10",
-                          "size": 22,
+                          "size": 26,
                           "color": "ink"
                         },
                         {
                           "shape": "rect",
-                          "origin": [145, 210],
-                          "width": 95,
-                          "height": 65,
+                          "origin": [136, 148],
+                          "width": 92,
+                          "height": 62,
                           "color": "blue",
                           "outline": true
                         },
                         {
                           "shape": "text",
-                          "origin": [153, 254],
+                          "origin": [167.4, 188.1],
                           "text": "10",
-                          "size": 22,
+                          "size": 26,
                           "color": "ink"
                         },
                         {
                           "shape": "rect",
-                          "origin": [250, 210],
-                          "width": 95,
-                          "height": 65,
+                          "origin": [236, 148],
+                          "width": 92,
+                          "height": 62,
                           "color": "blue",
                           "outline": true
                         },
                         {
                           "shape": "text",
-                          "origin": [258, 254],
+                          "origin": [267.4, 188.1],
                           "text": "10",
-                          "size": 22,
+                          "size": 26,
                           "color": "ink"
                         },
                         {
                           "shape": "circle",
-                          "center": [65, 355],
-                          "radius": 18,
+                          "center": [62, 280],
+                          "radius": 20,
                           "color": "amber",
                           "outline": false
                         },
                         {
                           "shape": "circle",
-                          "center": [170, 355],
-                          "radius": 18,
+                          "center": [162, 280],
+                          "radius": 20,
                           "color": "amber",
                           "outline": false
                         }
@@ -8890,142 +8905,202 @@
                     "representationTools": "math-board",
                     "figure": {
                       "kind": "illustration",
-                      "title": "Observe e mostre sua ideia",
-                      "description": "Um número tem 4 centenas, 4 dezenas e 2 unidades. Qual é ele?",
+                      "title": "Observe o desenho",
+                      "description": "3 fichas de dez mil, 4 fichas de mil, 5 fichas de dez e 2 fichas de um.",
                       "width": 800,
-                      "height": 440,
+                      "height": 460,
                       "elements": [
                         {
                           "shape": "rect",
-                          "origin": [40, 80],
-                          "width": 95,
-                          "height": 65,
-                          "color": "teal",
+                          "origin": [36, 48],
+                          "width": 92,
+                          "height": 62,
+                          "color": "red",
                           "outline": true
                         },
                         {
                           "shape": "text",
-                          "origin": [44, 124],
-                          "text": "100",
-                          "size": 22,
+                          "origin": [38.3, 88.1],
+                          "text": "10 mil",
+                          "size": 26,
                           "color": "ink"
                         },
                         {
                           "shape": "rect",
-                          "origin": [145, 80],
-                          "width": 95,
-                          "height": 65,
-                          "color": "teal",
+                          "origin": [136, 48],
+                          "width": 92,
+                          "height": 62,
+                          "color": "red",
                           "outline": true
                         },
                         {
                           "shape": "text",
-                          "origin": [149, 124],
-                          "text": "100",
-                          "size": 22,
+                          "origin": [138.3, 88.1],
+                          "text": "10 mil",
+                          "size": 26,
                           "color": "ink"
                         },
                         {
                           "shape": "rect",
-                          "origin": [250, 80],
-                          "width": 95,
-                          "height": 65,
-                          "color": "teal",
+                          "origin": [236, 48],
+                          "width": 92,
+                          "height": 62,
+                          "color": "red",
                           "outline": true
                         },
                         {
                           "shape": "text",
-                          "origin": [254, 124],
-                          "text": "100",
-                          "size": 22,
+                          "origin": [238.3, 88.1],
+                          "text": "10 mil",
+                          "size": 26,
                           "color": "ink"
                         },
                         {
                           "shape": "rect",
-                          "origin": [355, 80],
-                          "width": 95,
-                          "height": 65,
-                          "color": "teal",
+                          "origin": [36, 148],
+                          "width": 92,
+                          "height": 62,
+                          "color": "violet",
                           "outline": true
                         },
                         {
                           "shape": "text",
-                          "origin": [359, 124],
-                          "text": "100",
-                          "size": 22,
+                          "origin": [52.9, 188.1],
+                          "text": "1000",
+                          "size": 26,
                           "color": "ink"
                         },
                         {
                           "shape": "rect",
-                          "origin": [40, 210],
-                          "width": 95,
-                          "height": 65,
+                          "origin": [136, 148],
+                          "width": 92,
+                          "height": 62,
+                          "color": "violet",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [152.9, 188.1],
+                          "text": "1000",
+                          "size": 26,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [236, 148],
+                          "width": 92,
+                          "height": 62,
+                          "color": "violet",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [252.9, 188.1],
+                          "text": "1000",
+                          "size": 26,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [336, 148],
+                          "width": 92,
+                          "height": 62,
+                          "color": "violet",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [352.9, 188.1],
+                          "text": "1000",
+                          "size": 26,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [36, 248],
+                          "width": 92,
+                          "height": 62,
                           "color": "blue",
                           "outline": true
                         },
                         {
                           "shape": "text",
-                          "origin": [48, 254],
+                          "origin": [67.4, 288.1],
                           "text": "10",
-                          "size": 22,
+                          "size": 26,
                           "color": "ink"
                         },
                         {
                           "shape": "rect",
-                          "origin": [145, 210],
-                          "width": 95,
-                          "height": 65,
+                          "origin": [136, 248],
+                          "width": 92,
+                          "height": 62,
                           "color": "blue",
                           "outline": true
                         },
                         {
                           "shape": "text",
-                          "origin": [153, 254],
+                          "origin": [167.4, 288.1],
                           "text": "10",
-                          "size": 22,
+                          "size": 26,
                           "color": "ink"
                         },
                         {
                           "shape": "rect",
-                          "origin": [250, 210],
-                          "width": 95,
-                          "height": 65,
+                          "origin": [236, 248],
+                          "width": 92,
+                          "height": 62,
                           "color": "blue",
                           "outline": true
                         },
                         {
                           "shape": "text",
-                          "origin": [258, 254],
+                          "origin": [267.4, 288.1],
                           "text": "10",
-                          "size": 22,
+                          "size": 26,
                           "color": "ink"
                         },
                         {
                           "shape": "rect",
-                          "origin": [355, 210],
-                          "width": 95,
-                          "height": 65,
+                          "origin": [336, 248],
+                          "width": 92,
+                          "height": 62,
                           "color": "blue",
                           "outline": true
                         },
                         {
                           "shape": "text",
-                          "origin": [363, 254],
+                          "origin": [367.4, 288.1],
                           "text": "10",
-                          "size": 22,
+                          "size": 26,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [436, 248],
+                          "width": 92,
+                          "height": 62,
+                          "color": "blue",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [467.4, 288.1],
+                          "text": "10",
+                          "size": 26,
                           "color": "ink"
                         },
                         {
                           "shape": "circle",
-                          "center": [65, 355],
-                          "radius": 18,
+                          "center": [62, 380],
+                          "radius": 20,
                           "color": "amber",
                           "outline": false
                         },
                         {
                           "shape": "circle",
-                          "center": [170, 355],
-                          "radius": 18,
+                          "center": [162, 380],
+                          "radius": 20,
                           "color": "amber",
                           "outline": false
                         }
@@ -9203,172 +9278,268 @@
                     "representationTools": "math-board",
                     "figure": {
                       "kind": "illustration",
-                      "title": "Observe e mostre sua ideia",
-                      "description": "Um número tem 5 centenas, 5 dezenas e 2 unidades. Qual é ele?",
+                      "title": "Observe o desenho",
+                      "description": "2 fichas de mil, 13 fichas de cem e 5 fichas de um.",
                       "width": 800,
-                      "height": 440,
+                      "height": 360,
                       "elements": [
                         {
                           "shape": "rect",
-                          "origin": [40, 80],
-                          "width": 95,
-                          "height": 65,
+                          "origin": [36, 48],
+                          "width": 92,
+                          "height": 62,
+                          "color": "violet",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [52.9, 88.1],
+                          "text": "1000",
+                          "size": 26,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [136, 48],
+                          "width": 92,
+                          "height": 62,
+                          "color": "violet",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [152.9, 88.1],
+                          "text": "1000",
+                          "size": 26,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [36.0, 148],
+                          "width": 48.2,
+                          "height": 62,
                           "color": "teal",
                           "outline": true
                         },
                         {
                           "shape": "text",
-                          "origin": [44, 124],
+                          "origin": [43.3, 186.0],
                           "text": "100",
-                          "size": 22,
+                          "size": 20,
                           "color": "ink"
                         },
                         {
                           "shape": "rect",
-                          "origin": [145, 80],
-                          "width": 95,
-                          "height": 65,
+                          "origin": [92.2, 148],
+                          "width": 48.2,
+                          "height": 62,
                           "color": "teal",
                           "outline": true
                         },
                         {
                           "shape": "text",
-                          "origin": [149, 124],
+                          "origin": [99.4, 186.0],
                           "text": "100",
-                          "size": 22,
+                          "size": 20,
                           "color": "ink"
                         },
                         {
                           "shape": "rect",
-                          "origin": [250, 80],
-                          "width": 95,
-                          "height": 65,
+                          "origin": [148.3, 148],
+                          "width": 48.2,
+                          "height": 62,
                           "color": "teal",
                           "outline": true
                         },
                         {
                           "shape": "text",
-                          "origin": [254, 124],
+                          "origin": [155.6, 186.0],
                           "text": "100",
-                          "size": 22,
+                          "size": 20,
                           "color": "ink"
                         },
                         {
                           "shape": "rect",
-                          "origin": [355, 80],
-                          "width": 95,
-                          "height": 65,
+                          "origin": [204.5, 148],
+                          "width": 48.2,
+                          "height": 62,
                           "color": "teal",
                           "outline": true
                         },
                         {
                           "shape": "text",
-                          "origin": [359, 124],
+                          "origin": [211.7, 186.0],
                           "text": "100",
-                          "size": 22,
+                          "size": 20,
                           "color": "ink"
                         },
                         {
                           "shape": "rect",
-                          "origin": [460, 80],
-                          "width": 95,
-                          "height": 65,
+                          "origin": [260.6, 148],
+                          "width": 48.2,
+                          "height": 62,
                           "color": "teal",
                           "outline": true
                         },
                         {
                           "shape": "text",
-                          "origin": [464, 124],
+                          "origin": [267.9, 186.0],
                           "text": "100",
-                          "size": 22,
+                          "size": 20,
                           "color": "ink"
                         },
                         {
                           "shape": "rect",
-                          "origin": [40, 210],
-                          "width": 95,
-                          "height": 65,
-                          "color": "blue",
+                          "origin": [316.8, 148],
+                          "width": 48.2,
+                          "height": 62,
+                          "color": "teal",
                           "outline": true
                         },
                         {
                           "shape": "text",
-                          "origin": [48, 254],
-                          "text": "10",
-                          "size": 22,
+                          "origin": [324.0, 186.0],
+                          "text": "100",
+                          "size": 20,
                           "color": "ink"
                         },
                         {
                           "shape": "rect",
-                          "origin": [145, 210],
-                          "width": 95,
-                          "height": 65,
-                          "color": "blue",
+                          "origin": [372.9, 148],
+                          "width": 48.2,
+                          "height": 62,
+                          "color": "teal",
                           "outline": true
                         },
                         {
                           "shape": "text",
-                          "origin": [153, 254],
-                          "text": "10",
-                          "size": 22,
+                          "origin": [380.2, 186.0],
+                          "text": "100",
+                          "size": 20,
                           "color": "ink"
                         },
                         {
                           "shape": "rect",
-                          "origin": [250, 210],
-                          "width": 95,
-                          "height": 65,
-                          "color": "blue",
+                          "origin": [429.1, 148],
+                          "width": 48.2,
+                          "height": 62,
+                          "color": "teal",
                           "outline": true
                         },
                         {
                           "shape": "text",
-                          "origin": [258, 254],
-                          "text": "10",
-                          "size": 22,
+                          "origin": [436.4, 186.0],
+                          "text": "100",
+                          "size": 20,
                           "color": "ink"
                         },
                         {
                           "shape": "rect",
-                          "origin": [355, 210],
-                          "width": 95,
-                          "height": 65,
-                          "color": "blue",
+                          "origin": [485.2, 148],
+                          "width": 48.2,
+                          "height": 62,
+                          "color": "teal",
                           "outline": true
                         },
                         {
                           "shape": "text",
-                          "origin": [363, 254],
-                          "text": "10",
-                          "size": 22,
+                          "origin": [492.5, 186.0],
+                          "text": "100",
+                          "size": 20,
                           "color": "ink"
                         },
                         {
                           "shape": "rect",
-                          "origin": [460, 210],
-                          "width": 95,
-                          "height": 65,
-                          "color": "blue",
+                          "origin": [541.4, 148],
+                          "width": 48.2,
+                          "height": 62,
+                          "color": "teal",
                           "outline": true
                         },
                         {
                           "shape": "text",
-                          "origin": [468, 254],
-                          "text": "10",
-                          "size": 22,
+                          "origin": [548.7, 186.0],
+                          "text": "100",
+                          "size": 20,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [597.5, 148],
+                          "width": 48.2,
+                          "height": 62,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [604.8, 186.0],
+                          "text": "100",
+                          "size": 20,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [653.7, 148],
+                          "width": 48.2,
+                          "height": 62,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [661.0, 186.0],
+                          "text": "100",
+                          "size": 20,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [709.8, 148],
+                          "width": 48.2,
+                          "height": 62,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [717.1, 186.0],
+                          "text": "100",
+                          "size": 20,
                           "color": "ink"
                         },
                         {
                           "shape": "circle",
-                          "center": [65, 355],
-                          "radius": 18,
+                          "center": [62, 280],
+                          "radius": 20,
                           "color": "amber",
                           "outline": false
                         },
                         {
                           "shape": "circle",
-                          "center": [170, 355],
-                          "radius": 18,
+                          "center": [162, 280],
+                          "radius": 20,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [262, 280],
+                          "radius": 20,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [362, 280],
+                          "radius": 20,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [462, 280],
+                          "radius": 20,
                           "color": "amber",
                           "outline": false
                         }

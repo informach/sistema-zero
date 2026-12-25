@@ -3,7 +3,8 @@
 Os nomes ficam nas listas <faixa>.json desta pasta (chave do jogo -> nome). Este script leva o nome para
 os manifestos de importação, para o banco de questões, para os catálogos do Kids e para os dois mapas do
 Construtor que mostram o título. Também escreve a descrição, o assunto e o pré-requisito em português com
-acento. Pode rodar de novo quantas vezes precisar.
+acento, leva a resolução do banco para a explicação do jogo e põe no jogo o desenho de desenhos.py. O banco
+fica com o mesmo desenho do jogo. Pode rodar de novo quantas vezes precisar.
 
     python docs/aulas-interativas-tecnico/matematica-olimpica/producao/nomes/aplicar.py [--conferir]
 """
@@ -13,7 +14,11 @@ import re
 import subprocess
 import sys
 import unicodedata
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+
+sys.dont_write_bytecode = True
+from desenhos import DESENHOS  # noqa: E402
 
 AQUI = Path(__file__).resolve().parent
 RAIZ = AQUI.parents[4]
@@ -104,7 +109,34 @@ def textos(atividade):
         v['prerequisites'] = [ANTERIOR if x.startswith('Missão anterior: ') else x for x in v['prerequisites']]
 
 
-nomes, por_id = {}, {}
+def explicacao(atividade, banco):
+    """A explicação do jogo é a resolução do banco: ela não pode ficar de uma pergunta antiga."""
+    q = banco.get(atividade['key'])
+    if not q:
+        return
+    for v in atividade['content']['variants']:
+        for passo in v['steps']:
+            i = passo['workspace'].get('interaction') or {}
+            if i.get('kind') in ('numeric', 'choice', 'justification') and i.get('solution', {}).get('explanation'):
+                i['solution']['explanation'] = q['solution']
+
+
+def desenho(atividade):
+    """Põe o desenho certo em cada etapa e devolve o da pergunta principal, que o banco também guarda."""
+    principal = None
+    for v in atividade['content']['variants']:
+        for passo in v['steps']:
+            i = passo['workspace'].get('interaction') or {}
+            novo = DESENHOS.get(atividade['key'], {}).get(passo['key'])
+            if novo:
+                i['figure'] = novo
+                desenhados.add((atividade['key'], passo['key']))
+            if passo['key'] == 'resolver':
+                principal = i.get('figure')
+    return principal
+
+
+nomes, por_id, figuras, desenhados, pendentes = {}, {}, {}, set(), []
 for faixa in FAIXAS:
     nomes[faixa] = json.loads(ler(AQUI / f'{faixa}.json'))
 usados = {f: set() for f in FAIXAS}
@@ -113,6 +145,7 @@ usados = {f: set() for f in FAIXAS}
 pastas = sorted(AULAS.glob('*/bibliotecas/matematica-olimpica/importacao'))
 for pasta in pastas:
     faixa = pasta.relative_to(AULAS).parts[0]
+    banco = {q['id']: q for q in json.loads(ler(pasta.parent / 'banco-autoral.json'))}
     for p in sorted(pasta.glob('*.json')):
         d = json.loads(ler(p))
         if not isinstance(d, dict) or 'activities' not in d or 'library' not in d:
@@ -129,7 +162,10 @@ for pasta in pastas:
             elif faixa in nomes and re.search(r'· Desafio \d|novo encontro', a['content']['title']):
                 faltas.append(a['key'])
             textos(a)
-        gravar(p, ler(p), biome(p, d))
+            explicacao(a, banco)
+            if faixa in nomes:
+                figuras[a['key']] = desenho(a)
+        pendentes.append((p, d))
 
 for faixa in FAIXAS:
     faltas += sorted(set(nomes[faixa]) - usados[faixa])
@@ -137,7 +173,11 @@ for faixa in FAIXAS:
     banco = json.loads(ler(p))
     for q in banco:
         q['referenceLabel'] = nomes[faixa].get(q['id'], q['referenceLabel'])
-    gravar(p, ler(p), biome(p, banco))
+        if q['id'] in figuras:
+            q.pop('figure', None)
+            if figuras[q['id']]:
+                q['figure'] = figuras[q['id']]
+    pendentes.append((p, banco))
     for nivel in NIVEIS:
         nome = CATALOGO.get(f'{faixa}-{nivel}', f'{faixa}-{nivel}')
         p = CATALOGOS / f'{nome}.json'
@@ -156,5 +196,10 @@ for faixa in FAIXAS:
                     texto = texto.replace(aspas(antes), aspas(depois))
             gravar(mapa, ler(mapa), texto)
 
+with ThreadPoolExecutor(4) as grupo:  # a formatação é a parte demorada
+    for (p, _), texto in zip(pendentes, grupo.map(lambda x: biome(*x), pendentes)):
+        gravar(p, ler(p), texto)
+
+faltas += [f'desenho sem jogo: {k} {e}' for k, etapas in DESENHOS.items() for e in etapas if (k, e) not in desenhados]
 print(len(mudou), 'arquivos', 'a mudar' if CONFERIR else 'mudados', '| nomes sem jogo ou jogos sem nome:', faltas[:20], len(faltas))
 sys.exit(1 if faltas or (CONFERIR and mudou) else 0)

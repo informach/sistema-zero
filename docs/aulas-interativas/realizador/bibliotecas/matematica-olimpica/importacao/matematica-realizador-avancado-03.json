@@ -107,7 +107,7 @@
                         "Separei os casos de k.",
                         "Disse quando a reta só encosta."
                       ],
-                      "explanation": "As soluções reais são 2 e −2. Se x representa comprimento positivo, só 2 é admissível."
+                      "explanation": "x² = 2x + k vira (x − 1)² = k + 1. Com k maior que −1 há 2 pontos. Com k = −1 há 1. Com k menor que −1, nenhum."
                     },
                     "representationTools": "math-board"
                   }
@@ -260,7 +260,7 @@
                         "Testei os cantos da região.",
                         "Comparei os lucros."
                       ],
-                      "explanation": "As soluções reais são 3 e −3. Se x representa comprimento positivo, só 3 é admissível."
+                      "explanation": "Com x bolos e y tortas: 2x + y ≤ 8 e x + 2y ≤ 10. Os limites se cruzam em x = 2 e y = 4, com lucro 60 + 160 = R$ 220. Nos outros cantos: só bolos dá 120 e só tortas dá 200."
                     },
                     "representationTools": "math-board"
                   }
@@ -566,7 +566,7 @@
                         "Escrevi os dois em três partes.",
                         "Comparei parte com parte."
                       ],
-                      "explanation": "(a+b)²=a²+2ab+b², e 2ab>0 para estes a,b positivos. Logo a raiz de a²+b² é menor que a+b."
+                      "explanation": "2¹⁰ = 1.024, que é maior que 1.000. Então 2³⁰ = 1.024³ é maior que 1.000³, que é 1 bilhão."
                     },
                     "representationTools": "math-board"
                   }
@@ -719,7 +719,7 @@
                         "Transformei produto em soma.",
                         "Transformei divisão em subtração."
                       ],
-                      "explanation": "(a+b)²=a²+2ab+b², e 2ab>0 para estes a,b positivos. Logo a raiz de a²+b² é menor que a+b."
+                      "explanation": "log 8 = 3 × 0,3 = 0,9. log 5 = log 10 − log 2 = 1 − 0,3 = 0,7. log 500 = log 5 + log 100 = 0,7 + 2 = 2,7."
                     },
                     "representationTools": "math-board"
                   }
@@ -872,7 +872,7 @@
                         "Usei a diferença de quadrados.",
                         "Conferi o tamanho do resultado."
                       ],
-                      "explanation": "(a+b)²=a²+2ab+b², e 2ab>0 para estes a,b positivos. Logo a raiz de a²+b² é menor que a+b."
+                      "explanation": "Embaixo: (√5 − 2)(√5 + 2) = 5 − 4 = 1. Então o valor é √5 + 2, um pouco mais de 4,2."
                     },
                     "representationTools": "math-board"
                   }
@@ -1025,7 +1025,7 @@
                         "Usei o cosseno em 60°.",
                         "Expliquei o que muda acima de 90°."
                       ],
-                      "explanation": "O externo e o interno adjacente somam 180°. Os três internos também somam 180°. Subtrair o adjacente nas duas expressões deixa a soma dos outros dois."
+                      "explanation": "Com 90°: 9 + 64 = 73. Com 60°: 73 − 2 × 3 × 8 × 1/2 = 49, e o lado mede 7. Acima de 90°, o cosseno é negativo, e o quadrado passa de 73."
                     },
                     "representationTools": "math-board"
                   }
@@ -2096,7 +2096,7 @@
                         "Usei as três medidas.",
                         "Dividi por 8."
                       ],
-                      "explanation": "Vnovo=π(2r)²(h/2)=2πr²h: o volume dobra."
+                      "explanation": "A água é um cone com metade da altura e metade da largura. O volume é 200 × 1/2 × 1/2 × 1/2 = 200 ÷ 8 = 25 mL."
                     },
                     "representationTools": "math-board"
                   }
@@ -2708,7 +2708,7 @@
                         "Usei a simetria.",
                         "Calculei a altura."
                       ],
-                      "explanation": "O mínimo é 3, em x=6, pois o quadrado é não negativo e zera nesse ponto."
+                      "explanation": "20t − 5t² = 5t × (4 − t): a bola está no chão em 0 e em 4 s. O meio é 2 s. A altura é 40 − 20 = 20 m."
                     },
                     "representationTools": "math-board"
                   }
@@ -2861,7 +2861,7 @@
                         "Achei a maior e a menor altura.",
                         "Achei o tempo de uma volta."
                       ],
-                      "explanation": "O mínimo é 4, em x=2, pois o quadrado é não negativo e zera nesse ponto."
+                      "explanation": "O seno vai de −1 a 1. A altura vai de 8 − 6 = 2 até 8 + 6 = 14 m. Uma volta termina quando πt ÷ 10 = 2π, ou seja, t = 20 s."
                     },
                     "representationTools": "math-board"
                   }
@@ -3014,7 +3014,7 @@
                         "Escrevi a quantidade com o tempo.",
                         "Expliquei por que não chega a zero."
                       ],
-                      "explanation": "O mínimo é 5, em x=3, pois o quadrado é não negativo e zera nesse ponto."
+                      "explanation": "Depois de t horas há 80 × (1/2)^(t ÷ 4). Em 8 horas são 20 mg, e em 16 horas, 5 mg. Metade de um número positivo é positiva, então nunca chega a zero."
                     },
                     "representationTools": "math-board"
                   }
@@ -3320,7 +3320,7 @@
                         "Escrevi o que sobra depois do fator.",
                         "Resolvi a parte que sobrou."
                       ],
-                      "explanation": "P(x) = (x − 3)(x − 6). As raízes são 3 e 6. A soma é 9 e o produto é 18."
+                      "explanation": "Com x = 1: 1 − 7 + 14 − 8 = 0. Então (x − 1) é fator, e sobra x² − 6x + 8 = (x − 2)(x − 4). As soluções são 1, 2 e 4."
                     },
                     "representationTools": "math-board"
                   }
@@ -3473,7 +3473,7 @@
                         "Usei o quadrado da soma.",
                         "Tirei 2ab."
                       ],
-                      "explanation": "P(x) = (x − 2)(x − 4). As raízes são 2 e 4. A soma é 6 e o produto é 8."
+                      "explanation": "x² − 5x + 3 = (x − a)(x − b) dá a + b = 5 e ab = 3. Então a² + b² = 25 − 6 = 19."
                     },
                     "representationTools": "math-board"
                   }
@@ -3626,7 +3626,7 @@
                         "Usei os números que zeram o divisor.",
                         "Achei a e b."
                       ],
-                      "explanation": "P(x) = (x − 3)(x − 5). As raízes são 3 e 5. A soma é 8 e o produto é 15."
+                      "explanation": "P(x) = (x − 1)(x − 2) × Q(x) + ax + b. Com x = 1: a + b = 4. Com x = 2: 2a + b = 7. Então a = 3 e b = 1. O resto é 3x + 1."
                     },
                     "representationTools": "math-board"
                   }
@@ -3932,7 +3932,7 @@
                         "Separei pelo número de cartas certas.",
                         "Disse por que não há exatamente três certas."
                       ],
-                      "explanation": "Total C(10,3)=120. Proibidos: as duas fixas e uma entre 8, total 8. Permitidos=112."
+                      "explanation": "São 24 ordens. Todas certas: 1. Só duas certas: 6. Só uma certa: 4 × 2 = 8. Três certas não existe, porque a quarta também ficaria certa. Sobram 24 − 1 − 6 − 8 = 9."
                     },
                     "representationTools": "math-board"
                   }
@@ -4085,7 +4085,7 @@
                         "Contei cada caso em ordem.",
                         "Lembrei que o primeiro não é 0."
                       ],
-                      "explanation": "Total C(6,3)=20. Proibidos: as duas fixas e uma entre 4, total 4. Permitidos=16."
+                      "explanation": "Começa com 4: 1 número. Com 3: 3. Com 2: 6. Com 1: 10. Ao todo: 1 + 3 + 6 + 10 = 20."
                     },
                     "representationTools": "math-board"
                   }
@@ -4238,7 +4238,7 @@
                         "Expliquei de onde vem o último passo.",
                         "Usei a soma dos dois anteriores."
                       ],
-                      "explanation": "Total C(7,3)=35. Proibidos: as duas fixas e uma entre 5, total 5. Permitidos=30."
+                      "explanation": "O último passo vem de 1 ou de 2 degraus antes. Por isso cada valor é a soma dos dois anteriores: 1, 2, 3, 5, 8, 13, 21, 34, 55, 89."
                     },
                     "representationTools": "math-board"
                   }

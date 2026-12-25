@@ -1305,7 +1305,120 @@
                       ],
                       "explanation": "O bloco tem 12 e já há 9: faltam 12 − 9 = 3."
                     },
-                    "representationTools": "math-board"
+                    "representationTools": "math-board",
+                    "figure": {
+                      "kind": "illustration",
+                      "title": "Observe o desenho",
+                      "description": "Vista de cima das torres. Atrás, da esquerda para a direita: 2, 2 e 1 cubinhos. Na frente: 2, 1 e 1.",
+                      "width": 800,
+                      "height": 330,
+                      "elements": [
+                        {
+                          "shape": "text",
+                          "origin": [141.3, 41.8],
+                          "text": "Quantos cubinhos há em cada torre",
+                          "size": 28,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [250, 60],
+                          "width": 100,
+                          "height": 100,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [289.4, 123.3],
+                          "text": "2",
+                          "size": 38,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [350, 60],
+                          "width": 100,
+                          "height": 100,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [389.4, 123.3],
+                          "text": "2",
+                          "size": 38,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [450, 60],
+                          "width": 100,
+                          "height": 100,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [489.4, 123.3],
+                          "text": "1",
+                          "size": 38,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [250, 160],
+                          "width": 100,
+                          "height": 100,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [289.4, 223.3],
+                          "text": "2",
+                          "size": 38,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [350, 160],
+                          "width": 100,
+                          "height": 100,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [389.4, 223.3],
+                          "text": "1",
+                          "size": 38,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [450, 160],
+                          "width": 100,
+                          "height": 100,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [489.4, 223.3],
+                          "text": "1",
+                          "size": 38,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [356.3, 299.1],
+                          "text": "Frente",
+                          "size": 26,
+                          "color": "blue"
+                        }
+                      ]
+                    }
                   }
                 },
                 "learning": {
@@ -1475,7 +1588,120 @@
                       ],
                       "explanation": "Em cada coluna aparece a torre mais alta: 3 + 2 + 3 = 8 quadrados."
                     },
-                    "representationTools": "math-board"
+                    "representationTools": "math-board",
+                    "figure": {
+                      "kind": "illustration",
+                      "title": "Observe o desenho",
+                      "description": "Vista de cima das torres. Atrás, da esquerda para a direita: 1, 2 e 3. Na frente: 3, 1 e 1.",
+                      "width": 800,
+                      "height": 330,
+                      "elements": [
+                        {
+                          "shape": "text",
+                          "origin": [298.1, 41.8],
+                          "text": "Vista de cima",
+                          "size": 28,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [250, 60],
+                          "width": 100,
+                          "height": 100,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [289.4, 123.3],
+                          "text": "1",
+                          "size": 38,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [350, 60],
+                          "width": 100,
+                          "height": 100,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [389.4, 123.3],
+                          "text": "2",
+                          "size": 38,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [450, 60],
+                          "width": 100,
+                          "height": 100,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [489.4, 123.3],
+                          "text": "3",
+                          "size": 38,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [250, 160],
+                          "width": 100,
+                          "height": 100,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [289.4, 223.3],
+                          "text": "3",
+                          "size": 38,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [350, 160],
+                          "width": 100,
+                          "height": 100,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [389.4, 223.3],
+                          "text": "1",
+                          "size": 38,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [450, 160],
+                          "width": 100,
+                          "height": 100,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [489.4, 223.3],
+                          "text": "1",
+                          "size": 38,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [356.3, 299.1],
+                          "text": "Frente",
+                          "size": 26,
+                          "color": "blue"
+                        }
+                      ]
+                    }
                   }
                 },
                 "learning": {

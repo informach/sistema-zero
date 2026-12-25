@@ -3543,7 +3543,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Agora o sistema é x + y = 4 e 2x + 2y = 9. Quantos pares servem nas duas?",
+                    "prompt": "Um sistema tem x + y = 4 e 2x + 2y = 9. Quantos pares servem nas duas?",
                     "hints": [
                       "Dobre a primeira igualdade. 2x + 2y dá quanto?",
                       "Dá 8. A segunda diz que dá 9. As duas podem valer juntas?"

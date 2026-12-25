@@ -23917,10 +23917,10 @@
     ]
   },
   {
-    "id": "1f8fcb84acccbea68b",
+    "id": "b65f752818c5c39945",
     "personagem": "Zappy",
-    "texto": "Uma rifa tem 100 números a R$ 5 cada. O prêmio é de R$ 300. Em média, quantos reais se perde por número comprado?",
-    "roteiro": "[engaging, conversational voice] Uma rifa tem 100 números a R$ 5 cada. O prêmio é de R$ 300. Em média, quantos reais se perde por número comprado?",
+    "texto": "Uma rifa tem 100 números a R$ 5 cada. O prêmio é de R$ 300. Em média, quantos reais se perdem por número comprado?",
+    "roteiro": "[engaging, conversational voice] Uma rifa tem 100 números a R$ 5 cada. O prêmio é de R$ 300. Em média, quantos reais se perdem por número comprado?",
     "estado": "texto-pronto-audio-pendente",
     "ocorrencias": [
       {
@@ -31239,10 +31239,10 @@
     ]
   },
   {
-    "id": "58d610449bcf034704",
+    "id": "9ee882c14189ce62fc",
     "personagem": "Zappy",
-    "texto": "Agora use o menor número de cubos. De frente, as colunas têm 2 e 3. De lado, a fileira do fundo tem 3 e a da frente tem 1. Uma casa pode ficar vazia. Quantos cubos bastam?",
-    "roteiro": "[engaging, conversational voice] Agora use o menor número de cubos. De frente, as colunas têm 2 e 3. De lado, a fileira do fundo tem 3 e a da frente tem 1. Uma casa pode ficar vazia. Quantos cubos bastam?",
+    "texto": "Numa base de 2 por 2, as colunas têm 2 e 3 cubos de frente. De lado, a fileira do fundo tem 3 e a da frente tem 1. Uma casa pode ficar vazia. Qual é o menor número de cubos que dá essas vistas?",
+    "roteiro": "[engaging, conversational voice] Numa base de 2 por 2, as colunas têm 2 e 3 cubos de frente. De lado, a fileira do fundo tem 3 e a da frente tem 1. Uma casa pode ficar vazia. Qual é o menor número de cubos que dá essas vistas?",
     "estado": "texto-pronto-audio-pendente",
     "ocorrencias": [
       {

@@ -4359,7 +4359,7 @@ const data = [
         'Teste com uma caixa de 3 por 2 por 1. Qual é o volume?',
         'Era 6. Com o dobro, fica 6 por 4 por 2. Qual é o volume agora?',
       ],
-      e: 'Cada medida dobra: 2 × 2 × 2 = 8 vezes. De 6 vai para 48.',
+      e: 'Cada medida dobra: 2 × 2 × 2 = 8 vezes. Uma caixa de 3 por 2 por 1, por exemplo, vai de 6 para 48.',
       m: 'Teste: 3 × 2 × 1 = 6 e 6 × 4 × 2 = 48. São {r} vezes?',
       transfer: false,
       lab: null,

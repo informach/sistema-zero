@@ -3424,7 +3424,7 @@ const data = [
       t: 'mdc',
       kind: 'justification',
       rubric: ['Mostrei que 18 divide 36 e 54.', 'Testei o próximo tamanho, 36, e vi a sobra.'],
-      q: 'Agora as tiras têm 36 cm e 54 cm. Qual é o maior pedaço que corta as duas em partes iguais, sem sobra? Por que um pedaço maior não serve?',
+      q: 'Duas tiras têm 36 cm e 54 cm. Qual é o maior pedaço que corta as duas em partes iguais, sem sobra? Por que um pedaço maior não serve?',
       n: [36, 54],
       o: [],
       d: [
@@ -4031,7 +4031,7 @@ const data = [
       j: 0,
       t: 'sistemas',
       kind: 'choice',
-      q: 'Agora o sistema é x + y = 4 e 2x + 2y = 9. Quantos pares servem nas duas?',
+      q: 'Um sistema tem x + y = 4 e 2x + 2y = 9. Quantos pares servem nas duas?',
       n: [2, 9],
       o: [
         'Um só: 2 e 2,5',

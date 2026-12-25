@@ -260,7 +260,7 @@
                         "Tratei o 0 com cuidado.",
                         "Multipliquei as escolhas."
                       ],
-                      "explanation": "Existem quatro: a primeira posição tem duas escolhas não nulas e a segunda tem duas escolhas; a última fica determinada."
+                      "explanation": "O final tem 5 escolhas. A centena não pode ser 0 nem o final: 8. A dezena não pode ser nenhum dos dois: 8. São 5 × 8 × 8 = 320."
                     },
                     "representationTools": "math-board"
                   }
@@ -413,7 +413,7 @@
                         "Mostrei que cada algarismo aparece igual em cada casa.",
                         "Juntei as três casas."
                       ],
-                      "explanation": "Existem quatro: a primeira posição tem duas escolhas não nulas e a segunda tem duas escolhas; a última fica determinada."
+                      "explanation": "São 6 números. Em cada casa, cada algarismo aparece 2 vezes, e a casa soma 2 × 6 = 12. O total é 12 × 111 = 1.332."
                     },
                     "representationTools": "math-board"
                   }
@@ -566,7 +566,7 @@
                         "Mostrei o que se anula.",
                         "Pus o 99 em evidência."
                       ],
-                      "explanation": "Existem quatro: a primeira posição tem duas escolhas não nulas e a segunda tem duas escolhas; a última fica determinada."
+                      "explanation": "(100a + 10b + c) − (100c + 10b + a) = 99a − 99c = 99 × (a − c). O resultado é sempre 99 vezes um inteiro."
                     },
                     "representationTools": "math-board"
                   }
@@ -872,7 +872,7 @@
                         "Achei o mês em que se igualam.",
                         "Expliquei o que vem depois."
                       ],
-                      "explanation": "Na menor havia 6; na maior, 18. Se a menor é x, 3x−6=x+6, então x=6."
+                      "explanation": "A diferença é 600 e cai 100 por mês. Em 6 meses, as duas têm R$ 600. Depois disso, a segunda fica maior."
                     },
                     "representationTools": "math-board"
                   }
@@ -1025,7 +1025,7 @@
                         "Mostrei um jeito para cada valor.",
                         "Achei o maior valor."
                       ],
-                      "explanation": "Na menor havia 2; na maior, 6. Se a menor é x, 3x−2=x+2, então x=2."
+                      "explanation": "Cada peso pode ir sozinho num prato, junto com o objeto ou ficar fora. Assim saem 1, 3 − 1, 3, 3 + 1, 9 − 3 − 1, 9 − 3, 9 − 3 + 1, 9 − 1, 9, 9 + 1, 9 + 3 − 1, 9 + 3 e 9 + 3 + 1: todos de 1 até 13."
                     },
                     "representationTools": "math-board"
                   }
@@ -1178,7 +1178,7 @@
                         "Desfiz os passos na ordem contrária.",
                         "Conferi da frente para trás."
                       ],
-                      "explanation": "Na menor havia 3; na maior, 9. Se a menor é x, 3x−3=x+3, então x=3."
+                      "explanation": "Antes da 3ª hora: (0 + 10) × 2 = 20. Antes da 2ª: (20 + 10) × 2 = 60. No começo: (60 + 10) × 2 = 140 litros."
                     },
                     "representationTools": "math-board"
                   }
@@ -1331,7 +1331,7 @@
                         "Usei o resto do expoente.",
                         "Disse a posição no ciclo."
                       ],
-                      "explanation": "Nas posições 56 e 59. O bloco tem comprimento três; posições com diferença múltipla de três têm o mesmo símbolo."
+                      "explanation": "O último algarismo repete 7, 9, 3, 1, de 4 em 4. 2.026 = 4 × 506 + 2, então o resto é 2. O segundo do ciclo é 9."
                     },
                     "representationTools": "math-board"
                   }
@@ -1484,7 +1484,7 @@
                         "Separei o começo do ciclo.",
                         "Contei a posição dentro do ciclo."
                       ],
-                      "explanation": "Nas posições 57 e 60. O bloco tem comprimento três; posições com diferença múltipla de três têm o mesmo símbolo."
+                      "explanation": "A lista é 6, 3, 10, 5, 16, 8, 4, 2, 1, 4, 2, 1… O ciclo 4, 2, 1 começa na 7ª posição. As posições 9, 12, 15… são 1, e 30 é uma delas."
                     },
                     "representationTools": "math-board"
                   }
@@ -1637,7 +1637,7 @@
                         "Usei o resto de 100.",
                         "Li a posição certa."
                       ],
-                      "explanation": "Nas posições 58 e 61. O bloco tem comprimento três; posições com diferença múltipla de três têm o mesmo símbolo."
+                      "explanation": "O bloco tem 6 algarismos. 100 = 6 × 16 + 4. O 100º algarismo é o quarto do bloco: 8."
                     },
                     "representationTools": "math-board"
                   }
@@ -1790,7 +1790,7 @@
                         "Comparei os divisores do pulo e do 12.",
                         "Disse quais pulos passam por todos."
                       ],
-                      "explanation": "Nas posições 59 e 62. O bloco tem comprimento três; posições com diferença múltipla de três têm o mesmo símbolo."
+                      "explanation": "O número de saltos é 12 dividido pelo maior número que divide 12 e o pulo. Pulos de 1, 5, 7 e 11 passam por todos, porque só o 1 divide os dois."
                     },
                     "representationTools": "math-board"
                   }
@@ -1943,7 +1943,7 @@
                         "Expliquei por que isso funciona.",
                         "Escrevi a ordem."
                       ],
-                      "explanation": "Há 11: 5+7−1. A pessoa foi contada nas duas posições, então deve ser retirada uma contagem."
+                      "explanation": "Os quadrados são 1,96, 2, 2,25 e 3. A ordem é 1,4, raiz de 2, 1,5 e raiz de 3."
                     },
                     "representationTools": "math-board"
                   }
@@ -2096,7 +2096,7 @@
                         "Decidi se as pontas entram.",
                         "Contei todos."
                       ],
-                      "explanation": "Passam 36 segundos. Entre 7 toques há 6 intervalos, cada um com 6 segundos."
+                      "explanation": "x fica entre −2 e 8, sem as pontas: de −1 até 7. São 9 números. O 3 está no meio, com 4 de cada lado."
                     },
                     "representationTools": "math-board"
                   }
@@ -2249,7 +2249,7 @@
                         "Mostrei o que se anula.",
                         "Fiquei com a primeira e a última parte."
                       ],
-                      "explanation": "Passam 21 segundos. Entre 8 toques há 7 intervalos, cada um com 3 segundos."
+                      "explanation": "Cada fração 1/(n × (n + 1)) é 1/n − 1/(n + 1). As partes do meio se anulam e sobra 1 − 1/10 = 9/10."
                     },
                     "representationTools": "math-board"
                   }
@@ -2402,7 +2402,7 @@
                         "Achei o tempo até o encontro.",
                         "Usei esse tempo para o pássaro."
                       ],
-                      "explanation": "Passam 12 segundos. Entre 4 toques há 3 intervalos, cada um com 4 segundos."
+                      "explanation": "Os trens se aproximam 150 km por hora. Eles se encontram em 300 ÷ 150 = 2 horas. O pássaro voa essas 2 horas, a 100 km por hora: 200 km."
                     },
                     "representationTools": "math-board"
                   }
@@ -2555,7 +2555,7 @@
                         "Usei a diferença entre eles.",
                         "Dividi os 90° por essa diferença."
                       ],
-                      "explanation": "Passam 20 segundos. Entre 5 toques há 4 intervalos, cada um com 5 segundos."
+                      "explanation": "O ponteiro grande ganha 6 − 0,5 = 5,5° por minuto. 90 ÷ 5,5 dá 16 e quase 0,4: perto de 3h16."
                     },
                     "representationTools": "math-board"
                   }
@@ -2708,7 +2708,7 @@
                         "Disse quanto há em cada jarra.",
                         "Cheguei aos 4 litros."
                       ],
-                      "explanation": "Sim: 12×10=120 cm e 8×15=120 cm. A quantidade de unidades depende do tamanho da unidade."
+                      "explanation": "Encha a de 5 e passe 3 para a outra: sobram 2. Esvazie a de 3 e ponha os 2 nela. Encha a de 5 de novo e complete a de 3 com 1 litro. Ficam 4 litros na de 5."
                     },
                     "representationTools": "math-board"
                   }
@@ -3014,7 +3014,7 @@
                         "Disse quantas filas viram a mesma roda.",
                         "Dividi pelas repetições."
                       ],
-                      "explanation": "Com ordem: 56. Sem ordem: 28. Cada par não ordenado aparece em duas ordens, e as letras são distintas."
+                      "explanation": "Em fila são 5 × 4 × 3 × 2 × 1 = 120 jeitos. Cada roda pode começar em 5 lugares, então aparece em 5 filas. São 120 ÷ 5 = 24 rodas."
                     },
                     "representationTools": "math-board"
                   }
@@ -3167,7 +3167,7 @@
                         "Contei todas.",
                         "Tirei as que não servem."
                       ],
-                      "explanation": "Com ordem: 12. Sem ordem: 6. Cada par não ordenado aparece em duas ordens, e as letras são distintas."
+                      "explanation": "Cada cobertura entra ou não: 2⁶ = 64 pizzas. Uma não tem nada e 6 têm uma só. Sobram 64 − 1 − 6 = 57."
                     },
                     "representationTools": "math-board"
                   }
@@ -3320,7 +3320,7 @@
                         "Contei os pares sem ordem.",
                         "Expliquei por que os três na mesma linha não servem."
                       ],
-                      "explanation": "Com ordem: 20. Sem ordem: 10. Cada par não ordenado aparece em duas ordens, e as letras são distintas."
+                      "explanation": "2 em cima e 1 embaixo: 21 pares × 5 = 105. 1 em cima e 2 embaixo: 7 × 10 pares = 70. Ao todo: 175 triângulos."
                     },
                     "representationTools": "math-board"
                   }
@@ -3626,7 +3626,7 @@
                         "Expliquei por que o meio do caminho é par.",
                         "Disse onde começa e onde termina."
                       ],
-                      "explanation": "Passam 8: C(4,1) até o ponto e duas ordens depois. Totais C(6,2)=15. Evitam 7."
+                      "explanation": "Os dois cantos de baixo têm 3 linhas. Os outros têm 4, 4 e 2. Com só dois cantos ímpares, dá: comece num deles e termine no outro."
                     },
                     "representationTools": "math-board"
                   }
@@ -3779,7 +3779,7 @@
                         "Usei a soma em cada cruzamento.",
                         "Pus 0 acima da diagonal."
                       ],
-                      "explanation": "Passam 4: C(2,1) até o ponto e duas ordens depois. Totais C(4,2)=6. Evitam 2."
+                      "explanation": "Somando o que vem da esquerda e de baixo, e pondo 0 acima da diagonal, os tamanhos 1, 2, 3 e 4 dão 1, 2, 5 e 14 caminhos."
                     },
                     "representationTools": "math-board"
                   }
@@ -4544,7 +4544,7 @@
                         "Elevei ao quadrado.",
                         "Disse que a média sozinha não mostra isso."
                       ],
-                      "explanation": "A média era 9 e passou a 33,25. A mediana era 8 e passou a 10,5. A média mudou 24,25, e a mediana mudou 2,5. A medida muito grande puxa mais a média."
+                      "explanation": "Em A, as distâncias são 1, 0 e 1, com soma dos quadrados 2. Em B, são 3, 0 e 3, com soma 18. B é mais espalhada, mesmo com a mesma média. O desvio-padrão usa essa ideia."
                     },
                     "representationTools": "math-board"
                   }
@@ -4697,7 +4697,7 @@
                         "Dividi a distância toda pelo tempo todo.",
                         "Expliquei por que não é 50."
                       ],
-                      "explanation": "A média era 5 e passou a 29,25. A mediana era 4 e passou a 6,5. A média mudou 24,25, e a mediana mudou 2,5. A medida muito grande puxa mais a média."
+                      "explanation": "A ida leva 2 horas e a volta, 3. São 240 km em 5 horas: 48 km por hora. Não é 50 porque você passa mais tempo na velocidade menor."
                     },
                     "representationTools": "math-board"
                   }
@@ -4850,7 +4850,7 @@
                         "Disse o que multiplicar faz.",
                         "Usei a ideia de distância."
                       ],
-                      "explanation": "A média era 6 e passou a 30,25. A mediana era 5 e passou a 7,5. A média mudou 24,25, e a mediana mudou 2,5. A medida muito grande puxa mais a média."
+                      "explanation": "Somando 3, a média vai a 13 e o desvio fica em 2, porque todos andam juntos. Dobrando, a média vai a 26 e o desvio, a 4."
                     },
                     "representationTools": "math-board"
                   }
@@ -5003,7 +5003,7 @@
                         "Multipliquei os restos.",
                         "Andei os dias que sobraram."
                       ],
-                      "explanation": "Não. O resto ainda contém um grupo completo do tamanho do divisor. Aumente o quociente em um e transforme o resto em zero."
+                      "explanation": "1.000 = 142 × 7 + 6, resto 6. Então 1.000.000 deixa o mesmo resto que 6 × 6 = 36, que é 1. Um dia depois de quarta é quinta-feira."
                     },
                     "representationTools": "math-board"
                   }
@@ -5156,7 +5156,7 @@
                         "Expliquei por que o salto é 35.",
                         "Conferi os dois restos."
                       ],
-                      "explanation": "Não. O resto ainda contém um grupo completo do tamanho do divisor. Aumente o quociente em um e transforme o resto em zero."
+                      "explanation": "17 = 3 × 5 + 2 = 2 × 7 + 3. Somar 35 não muda os restos, porque 35 se divide por 5 e por 7. Os seguintes são 52, 87…"
                     },
                     "representationTools": "math-board"
                   }
@@ -5309,7 +5309,7 @@
                         "Achei os restos possíveis.",
                         "Usei o resto de 2.027."
                       ],
-                      "explanation": "Não. O resto ainda contém um grupo completo do tamanho do divisor. Aumente o quociente em um e transforme o resto em zero."
+                      "explanation": "Par ao quadrado deixa resto 0 e ímpar ao quadrado deixa resto 1. A soma de dois quadrados deixa 0, 1 ou 2. Como 2.027 deixa resto 3, ele não é soma de dois quadrados."
                     },
                     "representationTools": "math-board"
                   }

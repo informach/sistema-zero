@@ -1764,22 +1764,40 @@
     ]
   },
   {
-    "id": "56d7640fb0134d376e",
+    "id": "efec61e42bc159875a",
     "personagem": "Zappy",
-    "texto": "Explique por que a ideia funciona para todos os casos permitidos.",
-    "roteiro": "[engaging, conversational voice] Explique por que a ideia funciona para todos os casos permitidos.",
+    "texto": "A vista de cima está cheia. Então nenhuma casa da base fica vazia. Quantos cubinhos isso pede?",
+    "roteiro": "[engaging, conversational voice] A vista de cima está cheia. Então nenhuma casa da base fica vazia. Quantos cubinhos isso pede?",
     "estado": "texto-pronto-audio-pendente",
     "ocorrencias": [
       {
         "atividade": "mo.inventor.oficina-pecas.advanced",
         "etapa": "novo-caso",
         "funcao": "pista"
-      },
+      }
+    ]
+  },
+  {
+    "id": "402ca37dc65ebb759d",
+    "personagem": "Zappy",
+    "texto": "São 4 na base. De frente, cada uma das 2 colunas precisa ter 2 de altura. Quantos cubinhos faltam em cada uma?",
+    "roteiro": "[engaging, conversational voice] São 4 na base. De frente, cada uma das 2 colunas precisa ter 2 de altura. Quantos cubinhos faltam em cada uma?",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
       {
-        "atividade": "mo.inventor.oficina-pecas.basic",
+        "atividade": "mo.inventor.oficina-pecas.advanced",
         "etapa": "novo-caso",
         "funcao": "pista"
-      },
+      }
+    ]
+  },
+  {
+    "id": "9682e2ecfceae8bae8",
+    "personagem": "Zappy",
+    "texto": "De frente, você vê quantas fileiras há atrás?",
+    "roteiro": "[engaging, conversational voice] De frente, você vê quantas fileiras há atrás?",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
       {
         "atividade": "mo.inventor.oficina-pecas.intermediate",
         "etapa": "novo-caso",
@@ -1788,22 +1806,12 @@
     ]
   },
   {
-    "id": "4a3e400567ad52adce",
+    "id": "f326fe23fc92e9a20f",
     "personagem": "Zappy",
-    "texto": "Teste um caso pequeno e registre sua estratégia.",
-    "roteiro": "[engaging, conversational voice] Teste um caso pequeno e registre sua estratégia.",
+    "texto": "Imagine 3 cubinhos em fila. Agora ponha outra fila igual atrás. O que muda de frente?",
+    "roteiro": "[engaging, conversational voice] Imagine 3 cubinhos em fila. Agora ponha outra fila igual atrás. O que muda de frente?",
     "estado": "texto-pronto-audio-pendente",
     "ocorrencias": [
-      {
-        "atividade": "mo.inventor.oficina-pecas.advanced",
-        "etapa": "novo-caso",
-        "funcao": "pista"
-      },
-      {
-        "atividade": "mo.inventor.oficina-pecas.basic",
-        "etapa": "novo-caso",
-        "funcao": "pista"
-      },
       {
         "atividade": "mo.inventor.oficina-pecas.intermediate",
         "etapa": "novo-caso",
@@ -1812,10 +1820,10 @@
     ]
   },
   {
-    "id": "68393b23d6e3a44440",
+    "id": "1122d1bcba6f43937e",
     "personagem": "Zappy",
-    "texto": "Cubra o alvo com todas as peças, sem sobreposição e sem espaços vazios.",
-    "roteiro": "[engaging, conversational voice] Cubra o alvo com todas as peças, sem sobreposição e sem espaços vazios.",
+    "texto": "Encha a caixa com todas as peças, sem deixar buraco.",
+    "roteiro": "[engaging, conversational voice] Encha a caixa com todas as peças, sem deixar buraco.",
     "estado": "texto-pronto-audio-pendente",
     "ocorrencias": [
       {
@@ -1824,11 +1832,6 @@
         "funcao": "pergunta"
       },
       {
-        "atividade": "mo.inventor.oficina-pecas.basic",
-        "etapa": "montar",
-        "funcao": "pergunta"
-      },
-      {
         "atividade": "mo.inventor.oficina-pecas.intermediate",
         "etapa": "montar",
         "funcao": "pergunta"
@@ -1836,22 +1839,54 @@
     ]
   },
   {
-    "id": "4a35fba58a6ec5d5cb",
+    "id": "8f41a651f13bc3def1",
     "personagem": "Zappy",
-    "texto": "Procure os cantos e as bordas do alvo.",
-    "roteiro": "[engaging, conversational voice] Procure os cantos e as bordas do alvo.",
+    "texto": "Encha a caixa de 12 cubos com as 3 peças. Ela tem dois andares: Base e Topo. Escolha uma peça e toque nas casas que ela ocupa em cada andar.",
+    "roteiro": "[engaging, conversational voice] Encha a caixa de 12 cubos com as 3 peças. Ela tem dois andares: Base e Topo. Escolha uma peça e toque nas casas que ela ocupa em cada andar.",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.inventor.oficina-pecas.basic",
+        "etapa": "montar",
+        "funcao": "pergunta"
+      }
+    ]
+  },
+  {
+    "id": "5eb265badc4a59aea0",
+    "personagem": "Zappy",
+    "texto": "Comece pela peça maior, a P4. Ela pode girar.",
+    "roteiro": "[engaging, conversational voice] Comece pela peça maior, a P4. Ela pode girar.",
     "estado": "texto-pronto-audio-pendente",
     "ocorrencias": [
       {
         "atividade": "mo.inventor.oficina-pecas.advanced",
         "etapa": "montar",
         "funcao": "pista"
-      },
+      }
+    ]
+  },
+  {
+    "id": "d7aed7e85723a6761a",
+    "personagem": "Zappy",
+    "texto": "Encaixe a P4 num canto. Os buracos que sobram são das peças de 2 e de 1.",
+    "roteiro": "[engaging, conversational voice] Encaixe a P4 num canto. Os buracos que sobram são das peças de 2 e de 1.",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
       {
-        "atividade": "mo.inventor.oficina-pecas.basic",
+        "atividade": "mo.inventor.oficina-pecas.advanced",
         "etapa": "montar",
         "funcao": "pista"
-      },
+      }
+    ]
+  },
+  {
+    "id": "c1503e9d9ec1805e84",
+    "personagem": "Zappy",
+    "texto": "Comece pelas duas peças maiores. Gire uma delas.",
+    "roteiro": "[engaging, conversational voice] Comece pelas duas peças maiores. Gire uma delas.",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
       {
         "atividade": "mo.inventor.oficina-pecas.intermediate",
         "etapa": "montar",
@@ -1860,22 +1895,12 @@
     ]
   },
   {
-    "id": "ee85b3cce24df83b1c",
+    "id": "06c86387d0617664c7",
     "personagem": "Zappy",
-    "texto": "Compare a peça escolhida em outra orientação.",
-    "roteiro": "[engaging, conversational voice] Compare a peça escolhida em outra orientação.",
+    "texto": "Encaixe as duas peças de 5 cubinhos. Os dois buracos que sobram são das peças pequenas.",
+    "roteiro": "[engaging, conversational voice] Encaixe as duas peças de 5 cubinhos. Os dois buracos que sobram são das peças pequenas.",
     "estado": "texto-pronto-audio-pendente",
     "ocorrencias": [
-      {
-        "atividade": "mo.inventor.oficina-pecas.advanced",
-        "etapa": "montar",
-        "funcao": "pista"
-      },
-      {
-        "atividade": "mo.inventor.oficina-pecas.basic",
-        "etapa": "montar",
-        "funcao": "pista"
-      },
       {
         "atividade": "mo.inventor.oficina-pecas.intermediate",
         "etapa": "montar",
@@ -1884,46 +1909,68 @@
     ]
   },
   {
-    "id": "2bac32fce570d6149d",
+    "id": "fabe62a087979edd58",
     "personagem": "Zappy",
-    "texto": "Nos sólidos, confira também uma vista diferente antes de concluir.",
-    "roteiro": "[engaging, conversational voice] Nos sólidos, confira também uma vista diferente antes de concluir.",
+    "texto": "Comece pela peça de 6 cubos. Depois encaixe a de 5 e deixe a de 1 para o fim.",
+    "roteiro": "[engaging, conversational voice] Comece pela peça de 6 cubos. Depois encaixe a de 5 e deixe a de 1 para o fim.",
     "estado": "texto-pronto-audio-pendente",
     "ocorrencias": [
       {
-        "atividade": "mo.inventor.oficina-pecas.advanced",
-        "etapa": "montar",
-        "funcao": "pista"
-      },
-      {
         "atividade": "mo.inventor.oficina-pecas.basic",
-        "etapa": "montar",
-        "funcao": "pista"
-      },
-      {
-        "atividade": "mo.inventor.oficina-pecas.intermediate",
         "etapa": "montar",
         "funcao": "pista"
       }
     ]
   },
   {
-    "id": "5855d9a9215c123be7",
+    "id": "e3e1f0e306a78ad139",
     "personagem": "Zappy",
-    "texto": "A referência é uma solução possível. Qualquer montagem que preencha o alvo, com todas as peças dentro e sem sobreposição, é geometricamente válida.",
-    "roteiro": "[engaging, conversational voice] A referência é uma solução possível. Qualquer montagem que preencha o alvo, com todas as peças dentro e sem sobreposição, é geometricamente válida.",
+    "texto": "Toque em “Ver modelo da peça”. Conte quantos cubos dela ficam na Base e quantos no Topo.",
+    "roteiro": "[engaging, conversational voice] Toque em “Ver modelo da peça”. Conte quantos cubos dela ficam na Base e quantos no Topo.",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.inventor.oficina-pecas.basic",
+        "etapa": "montar",
+        "funcao": "pista"
+      }
+    ]
+  },
+  {
+    "id": "5a3498b03f47344587",
+    "personagem": "Zappy",
+    "texto": "As três peças enchem os dois andares: 5 mais 6 mais 1 é igual a 12 cubos, sem buraco e sem um cubo em cima do outro.",
+    "roteiro": "[engaging, conversational voice] As três peças enchem os dois andares: 5 mais 6 mais 1 é igual a 12 cubos, sem buraco e sem um cubo em cima do outro.",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.inventor.oficina-pecas.basic",
+        "etapa": "montar",
+        "funcao": "correcao-depois-da-tentativa"
+      }
+    ]
+  },
+  {
+    "id": "a94b16b584e89a0447",
+    "personagem": "Zappy",
+    "texto": "A peça de 6, as duas de 2 e as duas de 1 enchem os 12 lugares da caixa.",
+    "roteiro": "[engaging, conversational voice] A peça de 6, as duas de 2 e as duas de 1 enchem os 12 lugares da caixa.",
     "estado": "texto-pronto-audio-pendente",
     "ocorrencias": [
       {
         "atividade": "mo.inventor.oficina-pecas.advanced",
         "etapa": "montar",
         "funcao": "correcao-depois-da-tentativa"
-      },
-      {
-        "atividade": "mo.inventor.oficina-pecas.basic",
-        "etapa": "montar",
-        "funcao": "correcao-depois-da-tentativa"
-      },
+      }
+    ]
+  },
+  {
+    "id": "62cc2c864894b12c87",
+    "personagem": "Zappy",
+    "texto": "As duas peças de 5 e as duas de 1 enchem os 12 lugares da caixa.",
+    "roteiro": "[engaging, conversational voice] As duas peças de 5 e as duas de 1 enchem os 12 lugares da caixa.",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
       {
         "atividade": "mo.inventor.oficina-pecas.intermediate",
         "etapa": "montar",
@@ -1932,22 +1979,26 @@
     ]
   },
   {
-    "id": "385141217d879ca9b7",
+    "id": "5081636c89df0c9f68",
     "personagem": "Zappy",
-    "texto": "Duas construções diferentes podem ter a mesma vista de frente? Mostre um exemplo e diga qual outra informação ajudaria a distingui-las.",
-    "roteiro": "[engaging, conversational voice] Duas construções diferentes podem ter a mesma vista de frente? Mostre um exemplo e diga qual outra informação ajudaria a distingui-las.",
+    "texto": "Uma construção de cubinhos mostra um quadrado de 2 por 2 na vista de frente e outro na vista de cima. Qual é o menor número de cubinhos que ela pode ter? E o maior? Conte como pensou.",
+    "roteiro": "[engaging, conversational voice] Uma construção de cubinhos mostra um quadrado de 2 por 2 na vista de frente e outro na vista de cima. Qual é o menor número de cubinhos que ela pode ter? E o maior? Conte como pensou.",
     "estado": "texto-pronto-audio-pendente",
     "ocorrencias": [
       {
         "atividade": "mo.inventor.oficina-pecas.advanced",
         "etapa": "novo-caso",
         "funcao": "pergunta"
-      },
-      {
-        "atividade": "mo.inventor.oficina-pecas.basic",
-        "etapa": "novo-caso",
-        "funcao": "pergunta"
-      },
+      }
+    ]
+  },
+  {
+    "id": "136a7028185d9eb1de",
+    "personagem": "Zappy",
+    "texto": "Duas construções diferentes podem ter a mesma vista de frente? Conte com um exemplo e diga o que mais você olharia.",
+    "roteiro": "[engaging, conversational voice] Duas construções diferentes podem ter a mesma vista de frente? Conte com um exemplo e diga o que mais você olharia.",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
       {
         "atividade": "mo.inventor.oficina-pecas.intermediate",
         "etapa": "novo-caso",
@@ -1956,22 +2007,26 @@
     ]
   },
   {
-    "id": "a3e372360693c233a1",
+    "id": "ef755f7f2f3c8cba19",
     "personagem": "Zappy",
-    "texto": "Sim. Uma fileira de dois cubos e duas fileiras idênticas colocadas uma atrás da outra têm a mesma vista frontal de altura um. Uma vista superior ou lateral pode revelar a profundidade.",
-    "roteiro": "[engaging, conversational voice] Sim. Uma fileira de dois cubos e duas fileiras idênticas colocadas uma atrás da outra têm a mesma vista frontal de altura um. Uma vista superior ou lateral pode revelar a profundidade.",
+    "texto": "No mínimo 6 e no máximo 8. De cima, as 4 casas da base têm cubinho. De frente, cada coluna tem 2 de altura, e basta 1 cubinho a mais em cada uma: 4 mais 2 é igual a 6. No máximo, tudo fica cheio: 2 vezes 2 vezes 2 é igual a 8.",
+    "roteiro": "[engaging, conversational voice] No mínimo 6 e no máximo 8. De cima, as 4 casas da base têm cubinho. De frente, cada coluna tem 2 de altura, e basta 1 cubinho a mais em cada uma: 4 mais 2 é igual a 6. No máximo, tudo fica cheio: 2 vezes 2 vezes 2 é igual a 8.",
     "estado": "texto-pronto-audio-pendente",
     "ocorrencias": [
       {
         "atividade": "mo.inventor.oficina-pecas.advanced",
         "etapa": "novo-caso",
         "funcao": "correcao-depois-da-tentativa"
-      },
-      {
-        "atividade": "mo.inventor.oficina-pecas.basic",
-        "etapa": "novo-caso",
-        "funcao": "correcao-depois-da-tentativa"
-      },
+      }
+    ]
+  },
+  {
+    "id": "6ee169a2436ce83c26",
+    "personagem": "Zappy",
+    "texto": "Podem. Uma fila de 3 cubinhos e duas filas iguais, uma atrás da outra, têm a mesma vista de frente. Olhando de cima, dá para ver que uma tem 3 cubinhos e a outra tem 6.",
+    "roteiro": "[engaging, conversational voice] Podem. Uma fila de 3 cubinhos e duas filas iguais, uma atrás da outra, têm a mesma vista de frente. Olhando de cima, dá para ver que uma tem 3 cubinhos e a outra tem 6.",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
       {
         "atividade": "mo.inventor.oficina-pecas.intermediate",
         "etapa": "novo-caso",
@@ -7129,10 +7184,10 @@
     ]
   },
   {
-    "id": "d972fb2e190912b9a8",
+    "id": "cf12e2ba1d7ed156bc",
     "personagem": "Zappy",
-    "texto": "Duas construções diferentes podem ter a mesma vista de frente? Conte com um exemplo e diga de que outro lado você olharia.",
-    "roteiro": "[engaging, conversational voice] Duas construções diferentes podem ter a mesma vista de frente? Conte com um exemplo e diga de que outro lado você olharia.",
+    "texto": "As cinco peças têm 1, 2, 1, 6 e 2 cubinhos. Quantos cubinhos há ao todo?",
+    "roteiro": "[engaging, conversational voice] As cinco peças têm 1, 2, 1, 6 e 2 cubinhos. Quantos cubinhos há ao todo?",
     "estado": "texto-pronto-audio-pendente",
     "ocorrencias": [
       {
@@ -7143,10 +7198,10 @@
     ]
   },
   {
-    "id": "57df5805557de68f65",
+    "id": "3c921edf64b2405d08",
     "personagem": "Zappy",
-    "texto": "De frente, dá para ver o que está atrás?",
-    "roteiro": "[engaging, conversational voice] De frente, dá para ver o que está atrás?",
+    "texto": "Conte os cubinhos de cada peça, até os que ficam atrás.",
+    "roteiro": "[engaging, conversational voice] Conte os cubinhos de cada peça, até os que ficam atrás.",
     "estado": "texto-pronto-audio-pendente",
     "ocorrencias": [
       {
@@ -7157,10 +7212,10 @@
     ]
   },
   {
-    "id": "47bc94712c54891406",
+    "id": "6f3691f321db2af4cf",
     "personagem": "Zappy",
-    "texto": "No quadro, aumente para 2 fileiras. O que muda na vista de frente?",
-    "roteiro": "[engaging, conversational voice] No quadro, aumente para 2 fileiras. O que muda na vista de frente?",
+    "texto": "1 mais 2 mais 1 mais 6 mais 2 é igual a ?",
+    "roteiro": "[engaging, conversational voice] 1 mais 2 mais 1 mais 6 mais 2 é igual a ?",
     "estado": "texto-pronto-audio-pendente",
     "ocorrencias": [
       {
@@ -7171,10 +7226,10 @@
     ]
   },
   {
-    "id": "5e3a43d1a7a2655957",
+    "id": "f53ee48162bd42e3fe",
     "personagem": "Zappy",
-    "texto": "Podem. Uma parede de cubinhos e duas paredes iguais, uma atrás da outra, têm a mesma vista de frente. De cima dá para ver que uma construção tem 1 fileira e a outra tem 2.",
-    "roteiro": "[engaging, conversational voice] Podem. Uma parede de cubinhos e duas paredes iguais, uma atrás da outra, têm a mesma vista de frente. De cima dá para ver que uma construção tem 1 fileira e a outra tem 2.",
+    "texto": "1 mais 2 mais 1 mais 6 mais 2 é igual a 12 cubinhos. É o mesmo que uma caixa de 3 por 2 por 2.",
+    "roteiro": "[engaging, conversational voice] 1 mais 2 mais 1 mais 6 mais 2 é igual a 12 cubinhos. É o mesmo que uma caixa de 3 por 2 por 2.",
     "estado": "texto-pronto-audio-pendente",
     "ocorrencias": [
       {
@@ -8263,10 +8318,10 @@
     ]
   },
   {
-    "id": "fb8688ae2acf00cd6e",
+    "id": "66f1ba24f6efdbcf97",
     "personagem": "Zappy",
-    "texto": "Agora são outras crianças. Quantas gostam de futebol?",
-    "roteiro": "[engaging, conversational voice] Agora são outras crianças. Quantas gostam de futebol?",
+    "texto": "No desenho, cada número conta crianças. Quantas gostam de futebol?",
+    "roteiro": "[engaging, conversational voice] No desenho, cada número conta crianças. Quantas gostam de futebol?",
     "estado": "texto-pronto-audio-pendente",
     "ocorrencias": [
       {
@@ -14109,6 +14164,20 @@
     "ocorrencias": [
       {
         "atividade": "mo.inventor.oficina-pecas.basic",
+        "etapa": "novo-caso",
+        "funcao": "pergunta"
+      }
+    ]
+  },
+  {
+    "id": "ca4b7e130117c2a515",
+    "personagem": "Zappy",
+    "texto": "Este cubo está aberto. Quando ele fechar, que número fica de frente para o 3?",
+    "roteiro": "[engaging, conversational voice] Este cubo está aberto. Quando ele fechar, que número fica de frente para o 3?",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.inventor.oficina-pecas.basic",
         "etapa": "resolver",
         "funcao": "pergunta"
       }
@@ -14119,6 +14188,34 @@
     "personagem": "Zappy",
     "texto": "Os cubinhos dos cantos têm 3 faces pintadas. Onde ficam os que têm 2?",
     "roteiro": "[engaging, conversational voice] Os cubinhos dos cantos têm 3 faces pintadas. Onde ficam os que têm 2?",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.inventor.oficina-pecas.basic",
+        "etapa": "novo-caso",
+        "funcao": "pista"
+      }
+    ]
+  },
+  {
+    "id": "6aaab3d61996f73f94",
+    "personagem": "Zappy",
+    "texto": "Duas faces vizinhas no desenho se encostam. A de frente fica pulando uma.",
+    "roteiro": "[engaging, conversational voice] Duas faces vizinhas no desenho se encostam. A de frente fica pulando uma.",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.inventor.oficina-pecas.basic",
+        "etapa": "resolver",
+        "funcao": "pista"
+      }
+    ]
+  },
+  {
+    "id": "7d6ea85d9222d6291e",
+    "personagem": "Zappy",
+    "texto": "Na fileira 2, 3, 4, 5, pule uma casa a partir do 3.",
+    "roteiro": "[engaging, conversational voice] Na fileira 2, 3, 4, 5, pule uma casa a partir do 3.",
     "estado": "texto-pronto-audio-pendente",
     "ocorrencias": [
       {
@@ -14137,7 +14234,7 @@
     "ocorrencias": [
       {
         "atividade": "mo.inventor.oficina-pecas.basic",
-        "etapa": "resolver",
+        "etapa": "novo-caso",
         "funcao": "pista"
       }
     ]
@@ -14147,6 +14244,20 @@
     "personagem": "Zappy",
     "texto": "Fica um no meio de cada aresta, e o cubo tem 12 arestas: 12 cubinhos.",
     "roteiro": "[engaging, conversational voice] Fica um no meio de cada aresta, e o cubo tem 12 arestas: 12 cubinhos.",
+    "estado": "texto-pronto-audio-pendente",
+    "ocorrencias": [
+      {
+        "atividade": "mo.inventor.oficina-pecas.basic",
+        "etapa": "novo-caso",
+        "funcao": "correcao-depois-da-tentativa"
+      }
+    ]
+  },
+  {
+    "id": "61fde4067ba85966ee",
+    "personagem": "Zappy",
+    "texto": "Na fileira, a face de frente fica pulando uma: 3 com 5 e 2 com 4. O 1 e o 6 sobram um para o outro.",
+    "roteiro": "[engaging, conversational voice] Na fileira, a face de frente fica pulando uma: 3 com 5 e 2 com 4. O 1 e o 6 sobram um para o outro.",
     "estado": "texto-pronto-audio-pendente",
     "ocorrencias": [
       {
@@ -14451,10 +14562,10 @@
     ]
   },
   {
-    "id": "c2f979e357698229f4",
+    "id": "6d35ec238bc5a96ab2",
     "personagem": "Zappy",
-    "texto": "Com os mesmos cartões 0, 4 e 5, sem repetir, quantos números de três algarismos existem?",
-    "roteiro": "[engaging, conversational voice] Com os mesmos cartões 0, 4 e 5, sem repetir, quantos números de três algarismos existem?",
+    "texto": "Com os cartões 0, 4 e 5, sem repetir, quantos números de três algarismos existem?",
+    "roteiro": "[engaging, conversational voice] Com os cartões 0, 4 e 5, sem repetir, quantos números de três algarismos existem?",
     "estado": "texto-pronto-audio-pendente",
     "ocorrencias": [
       {

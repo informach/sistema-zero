@@ -502,7 +502,106 @@
                       },
                       "explanation": "A, B, D e F encostam na C. Só a E não encosta: ela fica do lado contrário."
                     },
-                    "representationTools": "math-board"
+                    "representationTools": "math-board",
+                    "figure": {
+                      "kind": "illustration",
+                      "title": "Observe o desenho",
+                      "description": "Molde de cubo. Na fileira do meio estão B, C, D e E. O A fica em cima do C, e o F, embaixo do C.",
+                      "width": 800,
+                      "height": 348,
+                      "elements": [
+                        {
+                          "shape": "rect",
+                          "origin": [304.0, 30],
+                          "width": 96,
+                          "height": 96,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [341.4, 91.3],
+                          "text": "A",
+                          "size": 38,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [208.0, 126],
+                          "width": 96,
+                          "height": 96,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [245.4, 187.3],
+                          "text": "B",
+                          "size": 38,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [304.0, 126],
+                          "width": 96,
+                          "height": 96,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [341.4, 187.3],
+                          "text": "C",
+                          "size": 38,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [400.0, 126],
+                          "width": 96,
+                          "height": 96,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [437.4, 187.3],
+                          "text": "D",
+                          "size": 38,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [496.0, 126],
+                          "width": 96,
+                          "height": 96,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [533.4, 187.3],
+                          "text": "E",
+                          "size": 38,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [304.0, 222],
+                          "width": 96,
+                          "height": 96,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [341.4, 283.3],
+                          "text": "F",
+                          "size": 38,
+                          "color": "ink"
+                        }
+                      ]
+                    }
                   }
                 },
                 "learning": {
@@ -878,7 +977,7 @@
                           "feedback": "48 é o novo volume do exemplo. A pergunta é quantas vezes cresceu."
                         }
                       ],
-                      "explanation": "Cada medida dobra: 2 × 2 × 2 = 8 vezes. De 6 vai para 48."
+                      "explanation": "Cada medida dobra: 2 × 2 × 2 = 8 vezes. Uma caixa de 3 por 2 por 1, por exemplo, vai de 6 para 48."
                     },
                     "representationTools": "math-board"
                   }

@@ -907,7 +907,7 @@ REFERENCIAS = {
     'faces pintadas?': lambda: pintados(3, 3, 3, faces=2),
     'Um cubo de 3 × 3 × 3 cubinhos é pintado por fora e depois desmontado. Quantos cubinhos têm três faces '
     'pintadas?': lambda: pintados(3, 3, 3, faces=3),
-    'Agora o cubo tem 4 × 4 × 4 cubinhos. Ele é pintado por fora e desmontado. Quantos cubinhos ficam sem '
+    'Um cubo de 4 × 4 × 4 cubinhos é pintado por fora e depois desmontado. Quantos cubinhos ficam sem '
     'nenhuma tinta?': lambda: pintados(4, 4, 4, faces=0),
     # Contar sem repetir nem esquecer
     'Quantas duplas diferentes dá para formar com 8 pessoas?': lambda: duplas(8),

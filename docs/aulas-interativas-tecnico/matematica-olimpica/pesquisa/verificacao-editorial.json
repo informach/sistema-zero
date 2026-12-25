@@ -117,7 +117,7 @@
   "arquivosVerificados": [
     {
       "arquivo": "docs/aulas-interativas/arquiteto/bibliotecas/matematica-olimpica/banco-autoral.json",
-      "sha256": "fa7be46e59a3a9a2214c1e9296551a8a4f25369ce81f29158d429ec093a3c9e5"
+      "sha256": "935dd572521de6184adfa2b3604eec4ae297ea8c51afc3bf6f6d6545e4400fff"
     },
     {
       "arquivo": "docs/aulas-interativas/arquiteto/matematica-olimpica/simulados/canguru-b.privado.json",
@@ -137,7 +137,7 @@
     },
     {
       "arquivo": "docs/aulas-interativas/construtor/bibliotecas/matematica-olimpica/banco-autoral.json",
-      "sha256": "fbf837ab6b81b4878a6aef993788355a77229ea1f0e54cc0a10f0d130304e344"
+      "sha256": "997153c017158dfa212e70a7e3136596f6a2ea545b01a251b74d795244de6e0d"
     },
     {
       "arquivo": "docs/aulas-interativas/construtor/matematica-olimpica/simulados/canguru-p.privado.json",
@@ -169,7 +169,7 @@
     },
     {
       "arquivo": "docs/aulas-interativas/inventor/bibliotecas/matematica-olimpica/banco-autoral.json",
-      "sha256": "8231804ffa76cd92c0902166f2e09c2c289e915402b2e18635533ab813f19930"
+      "sha256": "8c9b40e110ecb078f6b2a2ca7bf6c45e3305f980ac6bba0bf8e009d83af0a6d9"
     },
     {
       "arquivo": "docs/aulas-interativas/inventor/matematica-olimpica/simulados/canguru-e.privado.json",
@@ -189,7 +189,7 @@
     },
     {
       "arquivo": "docs/aulas-interativas/visionario/bibliotecas/matematica-olimpica/banco-autoral.json",
-      "sha256": "10fb1314bd57c22038133ba7aa10b7610e8d54203c54eb4acd282e394935d671"
+      "sha256": "10b7db13f890303f12f3dbc343ab726288225f651eb5b5d1b6c57f2ba1654e97"
     },
     {
       "arquivo": "docs/aulas-interativas/visionario/matematica-olimpica/simulados/canguru-j.privado.json",

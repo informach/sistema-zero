@@ -1588,7 +1588,7 @@
                         "Contei os minutos que passaram.",
                         "Mostrei que são voltas inteiras."
                       ],
-                      "explanation": "Quadrado. 57 dividido por 3 não deixa resto. Então é o último símbolo do bloco: o quadrado."
+                      "explanation": "Do minuto 3 ao 19 passam 16 minutos, que são 2 voltas. A cabine volta ao mesmo lugar: 20 m."
                     },
                     "representationTools": "math-board"
                   }
@@ -1741,7 +1741,7 @@
                         "Contei os grupos inteiros.",
                         "Juntei os números que sobraram."
                       ],
-                      "explanation": "Estrela. 58 dividido por 3 deixa resto 1. O 1º símbolo do bloco é a estrela."
+                      "explanation": "Cada grupo soma 6. Em 20 números há 6 grupos, que dão 36, e sobram 1 e 3. A soma é 40."
                     },
                     "representationTools": "math-board"
                   }
@@ -1893,7 +1893,7 @@
                         "Achei o primeiro encontro.",
                         "Contei os encontros até 60 segundos."
                       ],
-                      "explanation": "Círculo. 59 dividido por 3 deixa resto 2. O 2º símbolo do bloco é o círculo."
+                      "explanation": "Elas se encontram aos 12, 24, 36, 48 e 60 segundos: 5 vezes."
                     },
                     "representationTools": "math-board"
                   }

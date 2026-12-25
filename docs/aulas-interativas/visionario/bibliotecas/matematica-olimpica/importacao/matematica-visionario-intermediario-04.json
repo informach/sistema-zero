@@ -5137,7 +5137,120 @@
                         "o4": "O preço fica na altura do ponto. As alturas são diferentes."
                       }
                     },
-                    "representationTools": "math-board"
+                    "representationTools": "math-board",
+                    "figure": {
+                      "kind": "illustration",
+                      "title": "Observe o desenho",
+                      "description": "Gráfico de pontos. Na horizontal, a idade do carro. Na vertical, o preço. Da esquerda para a direita, os pontos vão ficando mais baixos.",
+                      "width": 800,
+                      "height": 440,
+                      "elements": [
+                        {
+                          "shape": "line",
+                          "points": [[90, 40], [90, 370], [760, 370]],
+                          "color": "ink",
+                          "dashed": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [323.1, 419.1],
+                          "text": "Idade do carro",
+                          "size": 26,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [113.6, 34.1],
+                          "text": "Preço",
+                          "size": 26,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [150, 70],
+                          "radius": 11,
+                          "color": "blue",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [210, 100],
+                          "radius": 11,
+                          "color": "blue",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [246.0, 82.0],
+                          "radius": 11,
+                          "color": "blue",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [294.0, 130],
+                          "radius": 11,
+                          "color": "blue",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [342.0, 148.0],
+                          "radius": 11,
+                          "color": "blue",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [390, 142.0],
+                          "radius": 11,
+                          "color": "blue",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [438.0, 190],
+                          "radius": 11,
+                          "color": "blue",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [492.0, 202.0],
+                          "radius": 11,
+                          "color": "blue",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [546.0, 250],
+                          "radius": 11,
+                          "color": "blue",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [600.0, 244.0],
+                          "radius": 11,
+                          "color": "blue",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [660.0, 286.0],
+                          "radius": 11,
+                          "color": "blue",
+                          "outline": false
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [714.0, 304.0],
+                          "radius": 11,
+                          "color": "blue",
+                          "outline": false
+                        }
+                      ]
+                    }
                   }
                 },
                 "learning": {

@@ -969,7 +969,107 @@
                       ],
                       "explanation": "Gostam de dois esportes 3 + 2 + 1 = 6 crianças. As 2 do meio gostam dos três."
                     },
-                    "representationTools": "math-board"
+                    "representationTools": "math-board",
+                    "figure": {
+                      "kind": "illustration",
+                      "title": "Observe o desenho",
+                      "description": "Três círculos que se cruzam. Só futebol: 6. Só vôlei: 4. Só natação: 5. Futebol e vôlei: 3. Futebol e natação: 2. Vôlei e natação: 1. Os três: 2.",
+                      "width": 800,
+                      "height": 560,
+                      "elements": [
+                        {
+                          "shape": "circle",
+                          "center": [315, 210],
+                          "radius": 155,
+                          "color": "blue",
+                          "outline": true
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [485, 210],
+                          "radius": 155,
+                          "color": "violet",
+                          "outline": true
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [400, 350],
+                          "radius": 155,
+                          "color": "green",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [125.1, 41.8],
+                          "text": "Futebol",
+                          "size": 28,
+                          "color": "blue"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [580.8, 41.8],
+                          "text": "Vôlei",
+                          "size": 28,
+                          "color": "violet"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [345.1, 541.8],
+                          "text": "Natação",
+                          "size": 28,
+                          "color": "green"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [235.5, 181.9],
+                          "text": "6",
+                          "size": 34,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [545.5, 181.9],
+                          "text": "4",
+                          "size": 34,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [390.5, 451.9],
+                          "text": "5",
+                          "size": 34,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [390.5, 136.9],
+                          "text": "3",
+                          "size": 34,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [285.5, 316.9],
+                          "text": "2",
+                          "size": 34,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [495.5, 316.9],
+                          "text": "1",
+                          "size": 34,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [390.5, 266.9],
+                          "text": "2",
+                          "size": 34,
+                          "color": "ink"
+                        }
+                      ]
+                    }
                   }
                 },
                 "learning": {
@@ -1106,7 +1206,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Agora são outras crianças. Quantas gostam de futebol?",
+                    "prompt": "No desenho, cada número conta crianças. Quantas gostam de futebol?",
                     "hints": [
                       "O círculo do futebol tem quatro partes. Ache as quatro no desenho.",
                       "Some a parte só do futebol com as três que ele divide com os outros."
@@ -1139,7 +1239,107 @@
                       ],
                       "explanation": "Dentro do círculo do futebol: 4 + 2 + 3 + 1 = 10 crianças."
                     },
-                    "representationTools": "math-board"
+                    "representationTools": "math-board",
+                    "figure": {
+                      "kind": "illustration",
+                      "title": "Observe o desenho",
+                      "description": "Três círculos que se cruzam. Só futebol: 4. Só vôlei: 6. Só natação: 3. Futebol e vôlei: 2. Futebol e natação: 3. Vôlei e natação: 1. Os três: 1.",
+                      "width": 800,
+                      "height": 560,
+                      "elements": [
+                        {
+                          "shape": "circle",
+                          "center": [315, 210],
+                          "radius": 155,
+                          "color": "blue",
+                          "outline": true
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [485, 210],
+                          "radius": 155,
+                          "color": "violet",
+                          "outline": true
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [400, 350],
+                          "radius": 155,
+                          "color": "green",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [125.1, 41.8],
+                          "text": "Futebol",
+                          "size": 28,
+                          "color": "blue"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [580.8, 41.8],
+                          "text": "Vôlei",
+                          "size": 28,
+                          "color": "violet"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [345.1, 541.8],
+                          "text": "Natação",
+                          "size": 28,
+                          "color": "green"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [235.5, 181.9],
+                          "text": "4",
+                          "size": 34,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [545.5, 181.9],
+                          "text": "6",
+                          "size": 34,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [390.5, 451.9],
+                          "text": "3",
+                          "size": 34,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [390.5, 136.9],
+                          "text": "2",
+                          "size": 34,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [285.5, 316.9],
+                          "text": "3",
+                          "size": 34,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [495.5, 316.9],
+                          "text": "1",
+                          "size": 34,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [390.5, 266.9],
+                          "text": "1",
+                          "size": 34,
+                          "color": "ink"
+                        }
+                      ]
+                    }
                   }
                 },
                 "learning": {
@@ -1305,7 +1505,107 @@
                       ],
                       "explanation": "As partes escritas somam 5 + 6 + 3 + 2 + 1 + 2 = 19. Faltam 25 − 19 = 6."
                     },
-                    "representationTools": "math-board"
+                    "representationTools": "math-board",
+                    "figure": {
+                      "kind": "illustration",
+                      "title": "Observe o desenho",
+                      "description": "Três círculos que se cruzam. Só futebol: 5. Só vôlei: 6. Só natação está com uma interrogação. Futebol e vôlei: 3. Futebol e natação: 2. Vôlei e natação: 1. Os três: 2.",
+                      "width": 800,
+                      "height": 560,
+                      "elements": [
+                        {
+                          "shape": "circle",
+                          "center": [315, 210],
+                          "radius": 155,
+                          "color": "blue",
+                          "outline": true
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [485, 210],
+                          "radius": 155,
+                          "color": "violet",
+                          "outline": true
+                        },
+                        {
+                          "shape": "circle",
+                          "center": [400, 350],
+                          "radius": 155,
+                          "color": "green",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [125.1, 41.8],
+                          "text": "Futebol",
+                          "size": 28,
+                          "color": "blue"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [580.8, 41.8],
+                          "text": "Vôlei",
+                          "size": 28,
+                          "color": "violet"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [345.1, 541.8],
+                          "text": "Natação",
+                          "size": 28,
+                          "color": "green"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [235.5, 181.9],
+                          "text": "5",
+                          "size": 34,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [545.5, 181.9],
+                          "text": "6",
+                          "size": 34,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [390.5, 451.9],
+                          "text": "?",
+                          "size": 34,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [390.5, 136.9],
+                          "text": "3",
+                          "size": 34,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [285.5, 316.9],
+                          "text": "2",
+                          "size": 34,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [495.5, 316.9],
+                          "text": "1",
+                          "size": 34,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [390.5, 266.9],
+                          "text": "2",
+                          "size": 34,
+                          "color": "ink"
+                        }
+                      ]
+                    }
                   }
                 },
                 "learning": {
@@ -3885,7 +4185,106 @@
                         "opcao-e7f6c011776e8db7cd330b54": "O 6 fica de frente para o 1."
                       }
                     },
-                    "representationTools": "math-board"
+                    "representationTools": "math-board",
+                    "figure": {
+                      "kind": "illustration",
+                      "title": "Observe o desenho",
+                      "description": "Molde de cubo. Na fileira do meio estão 2, 3, 4 e 5. O 1 fica em cima do 2, e o 6, embaixo do 4.",
+                      "width": 800,
+                      "height": 348,
+                      "elements": [
+                        {
+                          "shape": "rect",
+                          "origin": [208.0, 30],
+                          "width": 96,
+                          "height": 96,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [245.4, 91.3],
+                          "text": "1",
+                          "size": 38,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [208.0, 126],
+                          "width": 96,
+                          "height": 96,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [245.4, 187.3],
+                          "text": "2",
+                          "size": 38,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [304.0, 126],
+                          "width": 96,
+                          "height": 96,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [341.4, 187.3],
+                          "text": "3",
+                          "size": 38,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [400.0, 126],
+                          "width": 96,
+                          "height": 96,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [437.4, 187.3],
+                          "text": "4",
+                          "size": 38,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [496.0, 126],
+                          "width": 96,
+                          "height": 96,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [533.4, 187.3],
+                          "text": "5",
+                          "size": 38,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [400.0, 222],
+                          "width": 96,
+                          "height": 96,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [437.4, 283.3],
+                          "text": "6",
+                          "size": 38,
+                          "color": "ink"
+                        }
+                      ]
+                    }
                   }
                 },
                 "learning": {

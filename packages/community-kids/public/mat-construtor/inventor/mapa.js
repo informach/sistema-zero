@@ -763,7 +763,7 @@ const data = [
       j: 0,
       kind: 'numeric',
       t: 'operacoes',
-      q: 'Agora são outras crianças. Quantas gostam de futebol?',
+      q: 'No desenho, cada número conta crianças. Quantas gostam de futebol?',
       o: [],
       hint: 'O círculo do futebol tem quatro partes. Ache as quatro no desenho.',
       lab: null,

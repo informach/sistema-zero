@@ -2100,7 +2100,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma rifa tem 100 números a R$ 5 cada. O prêmio é de R$ 300. Em média, quantos reais se perde por número comprado?",
+                    "prompt": "Uma rifa tem 100 números a R$ 5 cada. O prêmio é de R$ 300. Em média, quantos reais se perdem por número comprado?",
                     "hints": ["Imagine comprar os 100 números.", "Você paga 500 e ganha 300."],
                     "kind": "numeric",
                     "config": {

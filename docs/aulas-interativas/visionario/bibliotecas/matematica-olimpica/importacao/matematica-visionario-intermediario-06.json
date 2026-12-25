@@ -1633,7 +1633,193 @@
                       ],
                       "explanation": "12 + 8 = 20 pessoas, que é a metade de 40: 50%."
                     },
-                    "representationTools": "math-board"
+                    "representationTools": "math-board",
+                    "figure": {
+                      "kind": "illustration",
+                      "title": "Observe o desenho",
+                      "description": "Histograma do tempo de ônibus. De 0 a 10 minutos: 6 pessoas. De 10 a 20: 14. De 20 a 30: 12. De 30 a 40: 8.",
+                      "width": 800,
+                      "height": 440,
+                      "elements": [
+                        {
+                          "shape": "line",
+                          "points": [[90, 370.0], [760, 370.0]],
+                          "color": "ink",
+                          "dashed": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [48.3, 378.4],
+                          "text": "0",
+                          "size": 24,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[90, 331.2], [760, 331.2]],
+                          "color": "ink",
+                          "dashed": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [48.3, 339.6],
+                          "text": "2",
+                          "size": 24,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[90, 292.5], [760, 292.5]],
+                          "color": "ink",
+                          "dashed": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [48.3, 300.9],
+                          "text": "4",
+                          "size": 24,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[90, 253.8], [760, 253.8]],
+                          "color": "ink",
+                          "dashed": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [48.3, 262.1],
+                          "text": "6",
+                          "size": 24,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[90, 215.0], [760, 215.0]],
+                          "color": "ink",
+                          "dashed": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [48.3, 223.4],
+                          "text": "8",
+                          "size": 24,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[90, 176.2], [760, 176.2]],
+                          "color": "ink",
+                          "dashed": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [41.6, 184.7],
+                          "text": "10",
+                          "size": 24,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[90, 137.5], [760, 137.5]],
+                          "color": "ink",
+                          "dashed": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [41.6, 145.9],
+                          "text": "12",
+                          "size": 24,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[90, 98.8], [760, 98.8]],
+                          "color": "ink",
+                          "dashed": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [41.6, 107.2],
+                          "text": "14",
+                          "size": 24,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[90, 60.0], [760, 60.0]],
+                          "color": "ink",
+                          "dashed": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [41.6, 68.4],
+                          "text": "16",
+                          "size": 24,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [133.0, 253.8],
+                          "width": 99.0,
+                          "height": 116.2,
+                          "color": "blue",
+                          "outline": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [138.8, 414.1],
+                          "text": "0 a 10",
+                          "size": 26,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [298.0, 98.8],
+                          "width": 99.0,
+                          "height": 271.2,
+                          "color": "blue",
+                          "outline": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [296.5, 414.1],
+                          "text": "10 a 20",
+                          "size": 26,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [463.0, 137.5],
+                          "width": 99.0,
+                          "height": 232.5,
+                          "color": "blue",
+                          "outline": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [461.5, 414.1],
+                          "text": "20 a 30",
+                          "size": 26,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [628.0, 215.0],
+                          "width": 99.0,
+                          "height": 155.0,
+                          "color": "blue",
+                          "outline": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [626.5, 414.1],
+                          "text": "30 a 40",
+                          "size": 26,
+                          "color": "ink"
+                        }
+                      ]
+                    }
                   }
                 },
                 "learning": {
@@ -1803,7 +1989,120 @@
                       ],
                       "explanation": "Em ordem, a 5ª das 9 idades é 23."
                     },
-                    "representationTools": "math-board"
+                    "representationTools": "math-board",
+                    "figure": {
+                      "kind": "illustration",
+                      "title": "Observe o desenho",
+                      "description": "Tabela de ramos e folhas. Dezena 1: unidades 2, 5 e 8. Dezena 2: unidades 0, 3 e 7. Dezena 3: unidades 1, 4 e 6.",
+                      "width": 800,
+                      "height": 330,
+                      "elements": [
+                        {
+                          "shape": "text",
+                          "origin": [223.0, 49.8],
+                          "text": "Dezena",
+                          "size": 28,
+                          "color": "blue"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [427.3, 49.8],
+                          "text": "Unidades",
+                          "size": 28,
+                          "color": "violet"
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[360, 20], [360, 310]],
+                          "color": "ink",
+                          "dashed": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [259.4, 123.3],
+                          "text": "1",
+                          "size": 38,
+                          "color": "blue"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [409.4, 123.3],
+                          "text": "2",
+                          "size": 38,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [489.4, 123.3],
+                          "text": "5",
+                          "size": 38,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [569.4, 123.3],
+                          "text": "8",
+                          "size": 38,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [259.4, 203.3],
+                          "text": "2",
+                          "size": 38,
+                          "color": "blue"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [409.4, 203.3],
+                          "text": "0",
+                          "size": 38,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [489.4, 203.3],
+                          "text": "3",
+                          "size": 38,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [569.4, 203.3],
+                          "text": "7",
+                          "size": 38,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [259.4, 283.3],
+                          "text": "3",
+                          "size": 38,
+                          "color": "blue"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [409.4, 283.3],
+                          "text": "1",
+                          "size": 38,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [489.4, 283.3],
+                          "text": "4",
+                          "size": 38,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [569.4, 283.3],
+                          "text": "6",
+                          "size": 38,
+                          "color": "ink"
+                        }
+                      ]
+                    }
                   }
                 },
                 "learning": {
@@ -1973,7 +2272,156 @@
                       ],
                       "explanation": "45 − 20 = 25. Essa medida se chama intervalo interquartil."
                     },
-                    "representationTools": "math-board"
+                    "representationTools": "math-board",
+                    "figure": {
+                      "kind": "illustration",
+                      "title": "Observe o desenho",
+                      "description": "Diagrama de caixa das notas, com um eixo de 10 a 60. A linha começa em 10, a caixa começa em 20, a marca do meio está em 30, a caixa termina em 45 e a linha termina em 60.",
+                      "width": 800,
+                      "height": 300,
+                      "elements": [
+                        {
+                          "shape": "line",
+                          "points": [[60.0, 230], [740.0, 230]],
+                          "color": "ink",
+                          "dashed": false
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[60.0, 230], [60.0, 245]],
+                          "color": "ink",
+                          "dashed": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [46.6, 278.4],
+                          "text": "10",
+                          "size": 24,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[128.0, 230], [128.0, 245]],
+                          "color": "ink",
+                          "dashed": false
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[196.0, 230], [196.0, 245]],
+                          "color": "ink",
+                          "dashed": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [182.6, 278.4],
+                          "text": "20",
+                          "size": 24,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[264.0, 230], [264.0, 245]],
+                          "color": "ink",
+                          "dashed": false
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[332.0, 230], [332.0, 245]],
+                          "color": "ink",
+                          "dashed": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [318.6, 278.4],
+                          "text": "30",
+                          "size": 24,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[400.0, 230], [400.0, 245]],
+                          "color": "ink",
+                          "dashed": false
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[468.0, 230], [468.0, 245]],
+                          "color": "ink",
+                          "dashed": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [454.6, 278.4],
+                          "text": "40",
+                          "size": 24,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[536.0, 230], [536.0, 245]],
+                          "color": "ink",
+                          "dashed": false
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[604.0, 230], [604.0, 245]],
+                          "color": "ink",
+                          "dashed": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [590.6, 278.4],
+                          "text": "50",
+                          "size": 24,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[672.0, 230], [672.0, 245]],
+                          "color": "ink",
+                          "dashed": false
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[740.0, 230], [740.0, 245]],
+                          "color": "ink",
+                          "dashed": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [726.6, 278.4],
+                          "text": "60",
+                          "size": 24,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[60.0, 120], [196.0, 120]],
+                          "color": "teal",
+                          "dashed": false
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[536.0, 120], [740.0, 120]],
+                          "color": "teal",
+                          "dashed": false
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [196.0, 70],
+                          "width": 340.0,
+                          "height": 100,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[332.0, 70], [332.0, 170]],
+                          "color": "amber",
+                          "dashed": false
+                        }
+                      ]
+                    }
                   }
                 },
                 "learning": {
