@@ -145,7 +145,7 @@ describe('objetivos da parte no servidor', () => {
       kind: 'video',
       sortOrder: 1,
       contentRevision: REVISION,
-      content: { kind: 'video', provider: 'vimeo', ref: '123456789' },
+      content: { kind: 'video', provider: 'vimeo', src: 'https://vimeo.com/123456789' },
     })
     const estrutura = ctx.learningRepository.structures.get(ctx.lessonId)!
     ctx.learningRepository.structures.set(ctx.lessonId, {
