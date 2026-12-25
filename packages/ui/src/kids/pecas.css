@@ -1867,15 +1867,16 @@
     height: calc(var(--fx-icone) * 0.9);
     flex: none;
   }
+  /* No celular vira só a palavra, para caber ao lado do título. Até o Explorador continua botão. */
   @media (width < 40rem) {
-    .kz-ver.kz-botao {
+    .kz-ver.kz-botao:not(:is([data-band="faisca"], [data-band="explorador"]) *) {
       min-height: 2.75rem;
       padding: 0;
       background: none;
       box-shadow: none;
       font-size: var(--fx-texto);
     }
-    .kz-ver.kz-botao > svg {
+    .kz-ver.kz-botao:not(:is([data-band="faisca"], [data-band="explorador"]) *) > svg {
       display: none;
     }
   }
@@ -2565,6 +2566,15 @@
     height: 1.15em;
     flex: none;
   }
+  .kz-abas button > img {
+    flex: none;
+    width: 1.75em;
+    height: 1.75em;
+    object-fit: contain;
+  }
+  .kz-abas button:has(> img) {
+    padding-inline: 0.5em 0.8em;
+  }
   .kz-abas button:is([aria-pressed="true"], [aria-selected="true"], [aria-checked="true"]) {
     background: var(--sz-action);
     box-shadow: 0 calc(var(--fx-relevo) * 0.6) 0 var(--sz-action-step);
@@ -2634,6 +2644,11 @@
   .kz-filtro--lista > .kz-filtro__lista {
     display: inline-flex;
   }
+  /* Com o desenho, as opções podem não caber no painel: descem de linha inteiras, sem apertar. */
+  :is([data-band="faisca"], [data-band="explorador"]) .kz-filtro > .kz-abas,
+  .kz-abas:has(> button > img) {
+    flex-wrap: wrap;
+  }
   .kz-filtro__lista > select {
     min-height: var(--fx-toque);
     max-width: 100%;
@@ -2644,6 +2659,7 @@
     background: none;
     color: inherit;
     font: inherit;
+    text-overflow: ellipsis;
     appearance: none;
     cursor: pointer;
   }
@@ -2676,11 +2692,12 @@
   .kz-procurar__caixa > .kz-campo__caixa {
     padding-inline-start: calc(var(--fx-icone) + 1.875rem);
   }
+  /* Até o Explorador as opções continuam à vista: a lista do aparelho esconde e só tem palavras. */
   @media (width < 48rem) {
-    .kz-filtro > .kz-abas {
+    .kz-filtro:not(:is([data-band="faisca"], [data-band="explorador"]) *) > .kz-abas {
       display: none;
     }
-    .kz-filtro__lista {
+    .kz-filtro:not(:is([data-band="faisca"], [data-band="explorador"]) *) > .kz-filtro__lista {
       display: inline-flex;
     }
   }
@@ -4366,6 +4383,36 @@
       line-height: 1;
     }
   }
+  /* Quem ainda não lê acha a ação pelo desenho com a palavra, que desce para baixo dele. */
+  @container kz-editor (width < 80rem) {
+    [data-band="explorador"] .kz-editor__fim > .kz-botao--figura,
+    [data-band="faisca"] .kz-editor__fim[data-curto] > .kz-botao--figura {
+      flex-direction: column;
+      gap: 2px;
+      width: auto;
+      min-width: var(--fx-toque);
+      padding: 3px 7px;
+      font-size: 0.8125rem;
+      line-height: 1;
+    }
+  }
+  @container kz-editor (width < 64rem) {
+    [data-band="faisca"] .kz-editor__fim > .kz-botao--figura {
+      flex-direction: column;
+      gap: 3px;
+      width: auto;
+      min-width: var(--fx-toque);
+      padding: 3px 7px;
+      font-size: 0.8125rem;
+      line-height: 1;
+    }
+  }
+  :is([data-band="faisca"], [data-band="explorador"])
+    .kz-editor__fim
+    > .kz-botao--figura
+    > .kz-ladrilho {
+    --kz-lado: calc(var(--fx-toque) * 0.48);
+  }
   /* Com os botões da aula na barra, o Ouvir fica só com o desenho: o lugar é do nome e das ações. */
   .kz-barra:has(> .kz-editor__da-aula) > .kz-editor__comeco > .kz-ouvir {
     width: var(--fx-ouvir);
@@ -4877,8 +4924,19 @@
   }
   /* No tablet em pé o Ouvir da barra dá o lugar ao nome inteiro; o do painel continua. */
   @container kz-montar (width < 56rem) {
-    .kz-montar:not([data-fechada]) .kz-editor__comeco > .kz-ouvir {
+    .kz-montar .kz-editor__guardado > .kz-ouvir,
+    .kz-montar .kz-editor__guardado:has(> .kz-ouvir:only-child) {
       display: none;
+    }
+  }
+  /* A letra maior da Faísca e do Explorador: o nome desce para duas linhas em vez de ser cortado. */
+  @container kz-montar (width < 64rem) {
+    :is([data-band="faisca"], [data-band="explorador"]) .kz-montar .kz-editor__nome {
+      font-size: var(--fx-cartao);
+      line-height: 1.1;
+    }
+    :is([data-band="faisca"], [data-band="explorador"]) .kz-montar .kz-editor__nome > span {
+      white-space: normal;
     }
   }
   /* Quando não guardou, o aviso vira botão: ele quebra em duas linhas e toma o lugar do nome. */
@@ -4897,13 +4955,6 @@
       height: 1px;
       overflow: hidden;
       clip-path: inset(50%);
-    }
-    .kz-montar .kz-editor__guardado:has(> .kz-botao) ~ .kz-botao--figura {
-      width: var(--fx-toque);
-      justify-content: center;
-      padding: 0;
-      gap: 0;
-      font-size: 0;
     }
   }
   /* No celular o nome desce para o miolo, e o último botão da barra volta a ter a palavra. */

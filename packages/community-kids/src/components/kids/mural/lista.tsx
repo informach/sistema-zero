@@ -3,6 +3,7 @@
 import { EsqueletoDeCriacoes } from '@sistemazero/member-shell/components/estados/esqueletos-de-lista'
 import { Abas, Filtro, Grade } from '@sistemazero/member-shell/components/kids'
 import { muralOrigins } from '@sistemazero/member-shell/components/mural-origin'
+import { Gamepad2, Sparkles } from 'lucide-react'
 import type { HubThreadView } from '@/lib/types'
 import { FimDaLista } from '../convivio/fim-da-lista'
 import type { EstadoDoEspaco } from '../convivio/tipos'
@@ -17,8 +18,8 @@ import { CartaoDoMural } from './cartao'
  * Construtor em diante, também "Quem criou" e, no Arquiteto com turma, "Minha turma".
  */
 const DO_EXPLORADOR = [
-  { id: 'recent', nome: 'Novos' },
-  { id: 'plays', nome: 'Mais jogados' },
+  { id: 'recent', nome: 'Novos', icone: Sparkles },
+  { id: 'plays', nome: 'Mais jogados', icone: Gamepad2 },
 ] as const
 const QUEM_CRIOU = muralOrigins.map(({ value, label }) => ({ id: value, nome: label }))
 const VAZIO_DE = {

@@ -22,7 +22,12 @@ import {
   Zap,
 } from 'lucide-react'
 import { type ReactNode, useState } from 'react'
-import { AVATAR_FILTERS, type AvatarShopItem, avatarPoses } from '../../../lib/avatar-pack'
+import {
+  AVATAR_FILTERS,
+  type AvatarShopItem,
+  type AvatarTabId,
+  avatarPoses,
+} from '../../../lib/avatar-pack'
 import {
   FUNDOS_DA_FOTO,
   GRUPOS_DO_PERSONAGEM,
@@ -88,14 +93,15 @@ export function FiguraDaPeca({ item, className }: { item: AvatarShopItem; classN
 
 const NA_FAISCA = GRUPOS.filter(({ id }) => id !== 'enfeite')
 /** Quem ainda não lê reconhece a parte por uma peça dela. */
-const MAIS_PARTES = MAIS_PARTES_DA_FAISCA.map((id) => {
+const comPeca = (id: AvatarTabId) => {
   const thumb = miniaturaDaParte(id)
   return {
     id,
     nome: PARTES_DO_PERSONAGEM[id].nome,
     figura: thumb ? <img src={avatarFileUrl(thumb)} alt="" loading="lazy" /> : null,
   }
-})
+}
+const MAIS_PARTES = MAIS_PARTES_DA_FAISCA.map(comPeca)
 
 /** As partes, o que mostrar e a prateleira. */
 export function Pecas({
@@ -136,6 +142,9 @@ export function Pecas({
     </Botao>
   )
   const itens = naFaisca ? editor.allItems : editor.items
+  // Os tipos são só palavras ("Para usar com chapéu"): para quem ainda não lê, o Ouvir diz quais são.
+  const tiposEmVoz =
+    naFaisca || tab.id === 'rosto' || kinds.length < 2 ? [] : kinds.map((k) => `${k.label}.`)
   return (
     <>
       <Familias
@@ -174,7 +183,7 @@ export function Pecas({
       ) : null}
       <div className="kz-linha flex-wrap">
         <h2 className="kz-nome">{convite}</h2>
-        <ZappyOuvirButton textos={[`${convite}.`]} compacto />
+        <ZappyOuvirButton textos={[`${convite}.`, ...tiposEmVoz]} compacto />
         {faixa === 'explorador' ? quais : null}
       </div>
       {!naFaisca && (partes.length > 1 || kinds.length > 1) ? (
@@ -182,7 +191,9 @@ export function Pecas({
           {partes.length > 1 ? (
             <Abas
               rotulo="Qual parte"
-              abas={partes.map((id) => ({ id, nome: PARTES_DO_PERSONAGEM[id].nome }))}
+              abas={partes.map((id) =>
+                faixa === 'explorador' ? comPeca(id) : { id, nome: PARTES_DO_PERSONAGEM[id].nome },
+              )}
               aberta={tab.id}
               onAbrir={editor.chooseTab}
             />

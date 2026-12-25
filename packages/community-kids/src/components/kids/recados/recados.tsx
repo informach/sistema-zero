@@ -16,6 +16,7 @@ import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { type ReactNode, useEffect, useState } from 'react'
 import { apiGet } from '@/lib/api'
+import { cn } from '@/lib/cn'
 import type { TeacherThreadSummaryView } from '@/lib/types'
 import { FimDaLista } from '../convivio/fim-da-lista'
 import { semMarcas } from '../convivio/mensagem'
@@ -199,8 +200,8 @@ function Conversas({
 }
 
 /**
- * O cartão inteiro abre a conversa. Do tablet em diante aparece também o botão "Abrir", com o Ouvir
- * da mensagem ao lado até o Explorador.
+ * O cartão inteiro abre a conversa. Até o Explorador, o Ouvir da mensagem fica nele em qualquer
+ * tela; do tablet em diante aparece também o botão "Abrir".
  */
 function CartaoDoRecado({
   recado,
@@ -247,13 +248,19 @@ function CartaoDoRecado({
           </span>
         ) : null}
       </div>
-      <span className="flex flex-none items-center gap-3 max-sm:hidden">
+      <span className={cn('flex flex-none items-center gap-3', !crianca && 'max-sm:hidden')}>
         {crianca ? (
           <span className="relative z-10">
             <OuvirTexto texto={`${nome}. ${previa ?? ''}`} rotulo="Ouvir o recado" />
           </span>
         ) : null}
-        <Botao como="span" papel={principal ? 'seguir' : 'outro'} icone={Mail} aria-hidden>
+        <Botao
+          como="span"
+          papel={principal ? 'seguir' : 'outro'}
+          icone={Mail}
+          className="max-sm:hidden"
+          aria-hidden
+        >
           Abrir
         </Botao>
       </span>
