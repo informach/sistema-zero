@@ -1248,6 +1248,30 @@ const emPares = (...quadros) =>
     quadros.join('') +
     '</div>',
   comLargura = (w, h) => '<div style="width:' + w + 'px;max-width:100%;margin:auto">' + h + '</div>'
+// Reta numérica em partes iguais. `rotulos` diz o texto de alguns tracinhos, `pontos` são
+// [valor, cor, nome] e `faixas` são [começo, fim, cor, texto], desenhadas em cima da reta.
+const reta = (de, ate, partes, rotulos, pontos = [], faixas = []) => {
+  const X = (t) => 34 + (372 * (t - de)) / (ate - de)
+  return svg(
+    440,
+    116,
+    path('M14 64H426') +
+      rep(partes + 1, (j) => {
+        const x = X(de + ((ate - de) * j) / partes)
+        return (
+          path('M' + x + ' ' + (rotulos[j] ? 52 : 56) + 'V' + (rotulos[j] ? 78 : 72)) +
+          (rotulos[j] ? tx(x, 102, rotulos[j], 17) : '')
+        )
+      }) +
+      faixas
+        .map(
+          ([a, b, cor, t]) =>
+            rect(X(a), 26, X(b) - X(a), 22, cor, 3) + (t ? tx((X(a) + X(b)) / 2, 43, t, 15) : ''),
+        )
+        .join('') +
+      pontos.map(([v, cor, t]) => pt(X(v), 64, 8, cor) + (t ? tx(X(v), 22, t, 18) : '')).join(''),
+  )
+}
 // Barra de comprimento: cada pedaço tem o tamanho certo dentro do total.
 const barra = (nome, total, pedacos) =>
   (nome ? cap(nome) : '') +

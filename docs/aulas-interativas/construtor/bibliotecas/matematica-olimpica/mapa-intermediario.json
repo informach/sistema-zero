@@ -597,6 +597,11 @@
             "caso": 60
           },
           {
+            "chave": "caminhos-3",
+            "etapa": 3,
+            "caso": 52
+          },
+          {
             "chave": "caminhos-4",
             "etapa": 3,
             "caso": 62
@@ -617,11 +622,6 @@
             "chave": "laboratorio.l07.labirinto-e-retrocesso",
             "etapa": 1,
             "caso": 280
-          },
-          {
-            "chave": "caminhos-4",
-            "etapa": 2,
-            "caso": 61
           },
           {
             "chave": "caminhos-4",
@@ -647,13 +647,13 @@
           },
           {
             "chave": "caminhos-4",
-            "etapa": 5,
-            "caso": 64
+            "etapa": 2,
+            "caso": 61
           },
           {
-            "chave": "caminhos-3",
-            "etapa": 3,
-            "caso": 52
+            "chave": "caminhos-4",
+            "etapa": 5,
+            "caso": 64
           },
           {
             "chave": "caminhos-recuperacao-2",
@@ -702,11 +702,6 @@
         [
           {
             "chave": "caminhos-5",
-            "etapa": 2,
-            "caso": 71
-          },
-          {
-            "chave": "caminhos-5",
             "etapa": 1,
             "caso": 70
           },
@@ -736,11 +731,6 @@
             "caso": 77
           },
           {
-            "chave": "caminhos-5",
-            "etapa": 9,
-            "caso": 78
-          },
-          {
             "chave": "laboratorio.l07.distancia-total",
             "etapa": 1,
             "caso": 278
@@ -756,6 +746,16 @@
             "chave": "caminhos-5",
             "etapa": 6,
             "caso": 75
+          },
+          {
+            "chave": "caminhos-5",
+            "etapa": 2,
+            "caso": 71
+          },
+          {
+            "chave": "caminhos-5",
+            "etapa": 9,
+            "caso": 78
           }
         ]
       ]
@@ -1518,18 +1518,8 @@
           },
           {
             "chave": "tabelas-4",
-            "etapa": 6,
-            "caso": 206
-          },
-          {
-            "chave": "tabelas-4",
             "etapa": 7,
             "caso": 207
-          },
-          {
-            "chave": "tabelas-4",
-            "etapa": 8,
-            "caso": 208
           },
           {
             "chave": "tabelas-4",
@@ -1542,6 +1532,16 @@
             "chave": "laboratorio.l14.tabela-barras",
             "etapa": 1,
             "caso": 290
+          },
+          {
+            "chave": "tabelas-4",
+            "etapa": 6,
+            "caso": 206
+          },
+          {
+            "chave": "tabelas-4",
+            "etapa": 8,
+            "caso": 208
           }
         ]
       ]
@@ -1615,11 +1615,6 @@
           },
           {
             "chave": "tabelas-5",
-            "etapa": 6,
-            "caso": 216
-          },
-          {
-            "chave": "tabelas-5",
             "etapa": 7,
             "caso": 217
           },
@@ -1627,11 +1622,6 @@
             "chave": "tabelas-5",
             "etapa": 8,
             "caso": 218
-          },
-          {
-            "chave": "tabelas-5",
-            "etapa": 9,
-            "caso": 219
           },
           {
             "chave": "tabelas-5",
@@ -1649,6 +1639,16 @@
             "chave": "tabelas-5",
             "etapa": 4,
             "caso": 214
+          },
+          {
+            "chave": "tabelas-5",
+            "etapa": 6,
+            "caso": 216
+          },
+          {
+            "chave": "tabelas-5",
+            "etapa": 9,
+            "caso": 219
           }
         ]
       ]
@@ -1694,6 +1694,11 @@
             "chave": "mo.construtor.dados.intermediate.4",
             "etapa": 1,
             "caso": 360
+          },
+          {
+            "chave": "mo.construtor.gavetas.intermediate.2",
+            "etapa": 1,
+            "caso": 391
           }
         ],
         [
@@ -1711,11 +1716,6 @@
             "chave": "mo.construtor.gavetas.intermediate.1",
             "etapa": 1,
             "caso": 390
-          },
-          {
-            "chave": "mo.construtor.gavetas.intermediate.2",
-            "etapa": 1,
-            "caso": 391
           },
           {
             "chave": "mo.construtor.gavetas.intermediate.3",
@@ -1833,6 +1833,16 @@
             "caso": 246
           },
           {
+            "chave": "investigacao.tempo-e-medidas",
+            "etapa": 1,
+            "caso": 134
+          },
+          {
+            "chave": "investigacao.tempo-e-medidas",
+            "etapa": 2,
+            "caso": 135
+          },
+          {
             "chave": "laboratorio.l04.relogio-e-duracao",
             "etapa": 1,
             "caso": 276
@@ -1873,6 +1883,16 @@
             "chave": "tempo-e-medidas-5",
             "etapa": 5,
             "caso": 261
+          },
+          {
+            "chave": "tempo-e-medidas-5",
+            "etapa": 2,
+            "caso": 258
+          },
+          {
+            "chave": "tempo-e-medidas-3",
+            "etapa": 9,
+            "caso": 245
           }
         ],
         [
@@ -1911,26 +1931,6 @@
           },
           {
             "chave": "tempo-e-medidas-2",
-            "etapa": 2,
-            "caso": 230
-          },
-          {
-            "chave": "tempo-e-medidas-2",
-            "etapa": 3,
-            "caso": 231
-          },
-          {
-            "chave": "tempo-e-medidas-2",
-            "etapa": 4,
-            "caso": 232
-          },
-          {
-            "chave": "tempo-e-medidas-2",
-            "etapa": 5,
-            "caso": 233
-          },
-          {
-            "chave": "tempo-e-medidas-2",
             "etapa": 6,
             "caso": 234
           },
@@ -1952,9 +1952,31 @@
         ],
         [
           {
+            "chave": "tempo-e-medidas-2",
+            "etapa": 2,
+            "caso": 230
+          },
+          {
+            "chave": "tempo-e-medidas-2",
+            "etapa": 3,
+            "caso": 231
+          },
+          {
+            "chave": "tempo-e-medidas-2",
+            "etapa": 7,
+            "caso": 235
+          },
+          {
             "chave": "laboratorio.l04.calendario",
             "etapa": 1,
             "caso": 273
+          }
+        ],
+        [
+          {
+            "chave": "tempo-e-medidas-2",
+            "etapa": 4,
+            "caso": 232
           },
           {
             "chave": "tempo-e-medidas-5",
@@ -1962,31 +1984,9 @@
             "caso": 266
           },
           {
-            "chave": "tempo-e-medidas-5",
-            "etapa": 2,
-            "caso": 258
-          }
-        ],
-        [
-          {
             "chave": "tempo-e-medidas-2",
-            "etapa": 7,
-            "caso": 235
-          },
-          {
-            "chave": "investigacao.tempo-e-medidas",
-            "etapa": 1,
-            "caso": 134
-          },
-          {
-            "chave": "investigacao.tempo-e-medidas",
-            "etapa": 2,
-            "caso": 135
-          },
-          {
-            "chave": "investigacao.tempo-e-medidas",
-            "etapa": 3,
-            "caso": 136
+            "etapa": 5,
+            "caso": 233
           }
         ]
       ]
@@ -2002,9 +2002,9 @@
             "caso": 275
           },
           {
-            "chave": "tempo-e-medidas-3",
-            "etapa": 1,
-            "caso": 237
+            "chave": "investigacao.tempo-e-medidas",
+            "etapa": 3,
+            "caso": 136
           },
           {
             "chave": "tempo-e-medidas-3",
@@ -2018,11 +2018,6 @@
           },
           {
             "chave": "tempo-e-medidas-3",
-            "etapa": 4,
-            "caso": 240
-          },
-          {
-            "chave": "tempo-e-medidas-3",
             "etapa": 5,
             "caso": 241
           },
@@ -2033,18 +2028,8 @@
           },
           {
             "chave": "tempo-e-medidas-3",
-            "etapa": 7,
-            "caso": 243
-          },
-          {
-            "chave": "tempo-e-medidas-3",
             "etapa": 8,
             "caso": 244
-          },
-          {
-            "chave": "tempo-e-medidas-5",
-            "etapa": 7,
-            "caso": 263
           },
           {
             "chave": "tempo-e-medidas-5",
@@ -2052,19 +2037,9 @@
             "caso": 264
           },
           {
-            "chave": "tempo-e-medidas-recuperacao-1",
-            "etapa": 2,
-            "caso": 268
-          },
-          {
             "chave": "tempo-e-medidas-recuperacao-2",
             "etapa": 2,
             "caso": 271
-          },
-          {
-            "chave": "tempo-e-medidas-3",
-            "etapa": 9,
-            "caso": 245
           }
         ],
         [
@@ -2152,6 +2127,21 @@
             "chave": "laboratorio.l04.capacidade",
             "etapa": 1,
             "caso": 274
+          },
+          {
+            "chave": "tempo-e-medidas-3",
+            "etapa": 1,
+            "caso": 237
+          },
+          {
+            "chave": "tempo-e-medidas-recuperacao-1",
+            "etapa": 2,
+            "caso": 268
+          },
+          {
+            "chave": "tempo-e-medidas-3",
+            "etapa": 7,
+            "caso": 243
           }
         ],
         [
@@ -2231,6 +2221,16 @@
             "chave": "mo.construtor.medidas-unidades.intermediate.4",
             "etapa": 1,
             "caso": 380
+          },
+          {
+            "chave": "tempo-e-medidas-3",
+            "etapa": 4,
+            "caso": 240
+          },
+          {
+            "chave": "tempo-e-medidas-5",
+            "etapa": 7,
+            "caso": 263
           }
         ]
       ]

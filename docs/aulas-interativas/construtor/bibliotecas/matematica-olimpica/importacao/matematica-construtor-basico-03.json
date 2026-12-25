@@ -465,7 +465,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 55",
-        "description": "Resolver, conferir e explicar uma relação de contagem.",
+        "description": "Resolver e conferir um problema sobre todas as combinações.",
         "objectives": [
           {
             "key": "objetivo",
@@ -533,10 +533,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um adesivo usa 1 símbolo e 1 moldura. Há 3 símbolos e 5 molduras. Quantos adesivos diferentes dá para fazer?",
+                    "prompt": "Um adesivo usa 1 cor, 1 símbolo e 1 moldura. Há 2 cores, 3 símbolos e 3 molduras. Quantos adesivos diferentes dá para fazer?",
                     "hints": [
-                      "Complete a linha do primeiro símbolo. Quantos adesivos ela tem?",
-                      "Cada linha tem 5 adesivos. São 3 linhas."
+                      "Pense só na cor azul. Quantos adesivos ela tem?",
+                      "A outra cor tem o mesmo número de adesivos da azul."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -544,23 +544,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 15,
+                      "value": 18,
                       "tolerance": 0,
                       "misreads": [
                         {
+                          "value": 9,
+                          "feedback": "9 são os adesivos de uma cor só. Há 2 cores."
+                        },
+                        {
                           "value": 8,
-                          "feedback": "8 é 3 mais 5. Cada símbolo usa as 5 molduras."
+                          "feedback": "8 é 2 mais 3 mais 3. Cada símbolo combina com todas as molduras."
                         },
                         {
-                          "value": 5,
-                          "feedback": "5 é só a primeira linha."
-                        },
-                        {
-                          "value": 10,
-                          "feedback": "10 são 2 linhas. A tabela tem 3."
+                          "value": 6,
+                          "feedback": "6 é 2 vezes 3. Faltou uma das escolhas."
                         }
                       ],
-                      "explanation": "Cada um dos 3 símbolos usa 5 molduras: 3 × 5 = 15."
+                      "explanation": "Com uma cor há 3 × 3 = 9 adesivos. Com 2 cores são 2 × 9 = 18."
                     },
                     "representationTools": "math-board",
                     "figure": {
@@ -719,7 +719,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 56",
-        "description": "Resolver, conferir e explicar uma relação de contagem.",
+        "description": "Resolver e conferir um problema sobre chance com duas roletas.",
         "objectives": [
           {
             "key": "objetivo",
@@ -787,10 +787,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um adesivo usa 1 símbolo e 1 moldura. Há 4 símbolos e 4 molduras. Quantos adesivos diferentes dá para fazer?",
+                    "prompt": "Debinha gira as duas roletas e soma os dois números. Qual soma tem mais chance de sair?",
                     "hints": [
-                      "Pense em um símbolo só. Com quantas molduras ele combina?",
-                      "Cada símbolo faz 4 adesivos. São 4 símbolos."
+                      "De quantos jeitos sai a soma 2? E a soma 3?",
+                      "São 9 jeitos de as roletas pararem. Conte quantos dão cada soma."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -798,27 +798,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 16,
+                      "value": 4,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 4,
-                          "feedback": "4 é só a primeira linha."
+                          "value": 6,
+                          "feedback": "O 6 só sai de um jeito: 3 e 3."
                         },
                         {
-                          "value": 8,
-                          "feedback": "Você somou 4 e 4. Cada símbolo usa as 4 molduras."
+                          "value": 3,
+                          "feedback": "O 3 sai de dois jeitos: 1 e 2, ou 2 e 1. Outra soma sai de mais jeitos."
                         },
                         {
-                          "value": 12,
-                          "feedback": "Em 12 faltou uma linha inteira."
-                        },
-                        {
-                          "value": 20,
-                          "feedback": "20 tem uma linha a mais. São 4 símbolos."
+                          "value": 5,
+                          "feedback": "O 5 sai de dois jeitos: 2 e 3, ou 3 e 2. Outra soma sai de mais jeitos."
                         }
                       ],
-                      "explanation": "Cada um dos 4 símbolos usa 4 molduras: 4 × 4 = 16."
+                      "explanation": "O 4 sai de 3 jeitos: 1 e 3, 2 e 2, 3 e 1. Nenhuma outra soma sai de tantos jeitos."
                     },
                     "representationTools": "math-board",
                     "figure": {
@@ -1932,7 +1928,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 61",
-        "description": "Resolver, conferir e explicar uma relação de logica.",
+        "description": "Resolver e conferir um problema sobre ordem numa fila.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2000,40 +1996,40 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Ana, Bia, Caio e Davi estão em fila. Ana está logo atrás de Davi. Bia é a última. Caio está na frente de Davi. Quem é o segundo da fila?",
+                    "prompt": "Debinha, Dedé, Helena e Júlio estão em fila. Debinha está logo atrás de Dedé. Júlio é o último. Helena está na frente de Dedé. Quem é o segundo da fila?",
                     "hints": [
-                      "Comece pela pista mais certa: Bia é a última.",
-                      "Ponha Davi e Ana juntos, nessa ordem. Caio vem antes deles."
+                      "Comece pela pista mais certa: Júlio é o último.",
+                      "Ponha Dedé e Debinha juntos, nessa ordem. Helena vem antes deles."
                     ],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Ana"
+                          "label": "Debinha"
                         },
                         {
                           "id": "opcao-2",
-                          "label": "Bia"
+                          "label": "Júlio"
                         },
                         {
                           "id": "opcao-3",
-                          "label": "Davi"
+                          "label": "Dedé"
                         },
                         {
                           "id": "opcao-4",
-                          "label": "Caio"
+                          "label": "Helena"
                         }
                       ]
                     },
                     "solution": {
                       "answerId": "opcao-3",
                       "feedbackByChoiceId": {
-                        "opcao-1": "Ana está logo atrás de Davi, e Caio também está na frente dela.",
-                        "opcao-2": "Bia é a última da fila.",
-                        "opcao-4": "Caio está na frente de Davi. Ninguém fica na frente dele."
+                        "opcao-1": "Debinha está logo atrás de Dedé, e Helena também está na frente dela.",
+                        "opcao-2": "A pista diz que Júlio é o último.",
+                        "opcao-4": "Helena está na frente de Dedé. Ninguém fica na frente dela."
                       },
-                      "explanation": "A ordem é Caio, Davi, Ana e Bia. O segundo é Davi."
+                      "explanation": "A ordem é Helena, Dedé, Debinha e Júlio. O segundo é Dedé."
                     },
                     "representationTools": "math-board"
                   }
@@ -3108,7 +3104,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 68",
-        "description": "Resolver, conferir e explicar uma relação de operacoes.",
+        "description": "Resolver e conferir um problema sobre quantidades em que uma é o dobro da outra.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3176,10 +3172,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Helena comprou 7 caixas com 24 lápis em cada uma. Quantos lápis são ao todo?",
+                    "prompt": "Dedé guardou 36 lápis em 2 caixas. A caixa grande ficou com o dobro da pequena. Quantos lápis há na caixa pequena?",
                     "hints": [
-                      "Faça em duas partes: 7 caixas de 20 e 7 vezes 4.",
-                      "7 × 20 dá 140. Agora faça 7 × 4 e junte."
+                      "Para cada lápis da pequena, quantos vão na grande?",
+                      "Juntas, as caixas têm 3 partes iguais. A pequena é uma delas."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3187,27 +3183,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 168,
+                      "value": 12,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 31,
-                          "feedback": "31 é 7 mais 24. São 7 caixas, e cada uma tem 24 lápis."
+                          "value": 18,
+                          "feedback": "Com 18 em cada uma, as caixas ficariam iguais."
                         },
                         {
-                          "value": 148,
-                          "feedback": "148 perdeu 2 dezenas. 7 × 4 dá 28, não 8."
+                          "value": 24,
+                          "feedback": "24 é o que há na caixa grande."
                         },
                         {
-                          "value": 144,
-                          "feedback": "144 são os lápis de 6 caixas. São 7."
-                        },
-                        {
-                          "value": 140,
-                          "feedback": "140 é só 7 × 20. Faltam os 4 de cada caixa."
+                          "value": 9,
+                          "feedback": "Com 9 na pequena e 18 na grande são só 27 lápis."
                         }
                       ],
-                      "explanation": "7 × 20 = 140 e 7 × 4 = 28. 140 + 28 = 168."
+                      "explanation": "A pequena vale 1 parte e a grande vale 2. São 3 partes: 36 ÷ 3 = 12."
                     },
                     "representationTools": "math-board"
                   }
@@ -3614,7 +3606,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 71",
-        "description": "Resolver, conferir e explicar uma relação de trocas posicionais.",
+        "description": "Resolver e conferir um problema sobre preço com centavos.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3682,34 +3674,40 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Some 1.357 e 2.468. Faça as trocas que precisar. Quanto dá?",
+                    "prompt": "Debinha comprou um suco de R$ 2,50 e um pão de R$ 1,75. Quanto ela gastou ao todo?",
                     "hints": [
-                      "Comece pelas unidades: 7 + 8 = 15. Vai 1 dezena.",
-                      "Nas dezenas são 1 + 5 + 6 = 12. Vai 1 centena."
+                      "Some primeiro os centavos: 50 mais 75. Passou de 1 real?",
+                      "Troque 100 centavos por 1 real e junte aos reais."
                     ],
-                    "kind": "numeric",
+                    "kind": "choice",
                     "config": {
-                      "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"]
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "R$ 3,25"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "R$ 4,25"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "R$ 3,75"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "R$ 4,75"
+                        }
+                      ]
                     },
                     "solution": {
-                      "value": 3825,
-                      "tolerance": 0,
-                      "misreads": [
-                        {
-                          "value": 3715,
-                          "feedback": "3.715 esquece as duas trocas."
-                        },
-                        {
-                          "value": 3815,
-                          "feedback": "3.815 esquece a dezena que veio das unidades."
-                        },
-                        {
-                          "value": 3725,
-                          "feedback": "3.725 esquece a centena que veio das dezenas."
-                        }
-                      ],
-                      "explanation": "7 + 8 = 15: vai 1 dezena. 1 + 5 + 6 = 12: vai 1 centena. O total é 3.825."
+                      "answerId": "opcao-2",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "50 centavos mais 75 centavos passam de 1 real. Faltou juntar esse real.",
+                        "opcao-3": "R$ 3,75 é 2,00 mais 1,75. Faltaram os 50 centavos do suco.",
+                        "opcao-4": "R$ 4,75 é 3,00 mais 1,75. O suco custa R$ 2,50."
+                      },
+                      "explanation": "50 centavos mais 75 centavos são 1 real e 25 centavos. Com 2 reais mais 1 real, dá R$ 4,25."
                     },
                     "representationTools": "math-board"
                   }
@@ -3780,7 +3778,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 72",
-        "description": "Resolver, conferir e explicar uma relação de trocas posicionais.",
+        "description": "Resolver e conferir um problema sobre troco com centavos.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3848,38 +3846,45 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Quanto é 5.003 menos 2.748?",
+                    "prompt": "Júlio pagou com R$ 5,00 um lanche de R$ 3,65. Quanto ele recebe de troco?",
                     "hints": [
-                      "Não dá para tirar 8 de 3. Troque 1 milhar por 10 centenas e siga até as unidades.",
-                      "Agora em cima há 4, 9, 9 e 13. Tire 2, 7, 4 e 8."
+                      "Quanto falta de R$ 3,65 para chegar a R$ 4,00?",
+                      "Junte o que falta de R$ 4,00 até R$ 5,00."
                     ],
-                    "kind": "numeric",
+                    "kind": "choice",
                     "config": {
-                      "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"]
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "R$ 2,65"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "R$ 1,45"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "R$ 1,35"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "R$ 2,35"
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "R$ 8,65"
+                        }
+                      ]
                     },
                     "solution": {
-                      "value": 2255,
-                      "tolerance": 0,
-                      "misreads": [
-                        {
-                          "value": 3745,
-                          "feedback": "3.745 tira sempre o menor do maior. Só dá para tirar do número de cima."
-                        },
-                        {
-                          "value": 2355,
-                          "feedback": "2.355 esquece a centena que virou 10 dezenas."
-                        },
-                        {
-                          "value": 3255,
-                          "feedback": "3.255 esquece o milhar que virou 10 centenas."
-                        },
-                        {
-                          "value": 2265,
-                          "feedback": "2.265 esquece a dezena que virou 10 unidades."
-                        }
-                      ],
-                      "explanation": "Trocando, 5.003 vira 4 milhares, 9 centenas, 9 dezenas e 13 unidades. Tirando 2.748, ficam 2.255."
+                      "answerId": "opcao-3",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "R$ 3,65 mais R$ 2,65 dá mais de 6 reais. Júlio só deu 5.",
+                        "opcao-2": "R$ 3,65 mais R$ 1,45 dá R$ 5,10. Passou 10 centavos.",
+                        "opcao-4": "R$ 3,65 mais R$ 2,35 dá R$ 6,00. Passou 1 real.",
+                        "opcao-5": "R$ 8,65 é a soma. O troco é o que sobra dos 5 reais."
+                      },
+                      "explanation": "De R$ 3,65 até R$ 4,00 faltam 35 centavos. Até R$ 5,00 falta mais 1 real: R$ 1,35."
                     },
                     "representationTools": "math-board"
                   }
@@ -5633,7 +5638,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 83",
-        "description": "Resolver, conferir e explicar uma relação de medidas unidades.",
+        "description": "Resolver e conferir um problema sobre metros e centímetros.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5701,10 +5706,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "3 metros e 40 centímetros são quantos centímetros?",
+                    "prompt": "Um tapete mede 1,5 metro. Quantos centímetros são?",
                     "hints": [
-                      "Troque primeiro os 3 metros por centímetros. Cada metro são 100.",
-                      "3 metros são 300. Junte os 40 centímetros."
+                      "Quantos centímetros tem 1 metro inteiro?",
+                      "0,5 metro é a metade de 1 metro. Quantos centímetros são?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5715,23 +5720,23 @@
                       }
                     },
                     "solution": {
-                      "value": 340,
+                      "value": 150,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 43,
-                          "feedback": "43 é 3 mais 40. Cada metro tem 100 centímetros."
+                          "value": 105,
+                          "feedback": "105 centímetros são 1 metro e 5 centímetros. 0,5 metro é meio metro."
                         },
                         {
-                          "value": 300,
-                          "feedback": "300 são só os 3 metros. Faltam os 40 centímetros."
+                          "value": 15,
+                          "feedback": "15 centímetros é menor que 1 metro. O tapete passa de 1 metro."
                         },
                         {
-                          "value": 3040,
-                          "feedback": "3.040 conta 1.000 em cada metro. Um metro tem 100 centímetros."
+                          "value": 1500,
+                          "feedback": "1.500 centímetros são 15 metros."
                         }
                       ],
-                      "explanation": "3 metros são 300 centímetros. 300 + 40 = 340."
+                      "explanation": "1 metro são 100 centímetros e meio metro são 50: 100 + 50 = 150."
                     },
                     "representationTools": "math-board"
                   }

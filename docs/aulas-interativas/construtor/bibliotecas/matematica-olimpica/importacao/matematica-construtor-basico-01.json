@@ -11184,7 +11184,7 @@
                     "prompt": "Na fila, Debinha tem 6 crianças na frente e 4 atrás. Quantas crianças há na fila?",
                     "hints": [
                       "Desenhe a fila com os botões: quem está na frente e quem está atrás.",
-                      "Junte as 6 da frente e as 4 de trás. Depois conte a Debinha."
+                      "Junte as 6 da frente e as 4 de trás. Depois conte Debinha."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -11197,18 +11197,18 @@
                       "misreads": [
                         {
                           "value": 10,
-                          "feedback": "10 esquece a Debinha."
+                          "feedback": "10 esquece Debinha."
                         },
                         {
                           "value": 12,
-                          "feedback": "12 conta a Debinha duas vezes."
+                          "feedback": "12 conta Debinha duas vezes."
                         },
                         {
                           "value": 2,
                           "feedback": "2 é 6 menos 4. A fila tem todas as crianças."
                         }
                       ],
-                      "explanation": "São 6 na frente, a Debinha e 4 atrás: 6 + 1 + 4 = 11."
+                      "explanation": "São 6 na frente, Debinha e 4 atrás: 6 + 1 + 4 = 11."
                     },
                     "representationTools": "math-board"
                   }

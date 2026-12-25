@@ -537,7 +537,7 @@
     "id": "7e7456bf-0c70-593f-9379-7a29fa94cf58",
     "atividade": "Avançado · Desafio 12",
     "etapa": 0,
-    "tipo": "choice"
+    "tipo": "numeric"
   },
   {
     "id": "4668040c-fe18-53d4-9f05-e3d58cd16f1f",
@@ -693,7 +693,7 @@
     "id": "24258c46-c908-5cc2-9358-bfd8234b869f",
     "atividade": "Avançado · Desafio 38",
     "etapa": 0,
-    "tipo": "numeric"
+    "tipo": "choice"
   },
   {
     "id": "69a84329-07a6-5db7-806c-e01830d61c4c",
@@ -759,13 +759,13 @@
     "id": "08c692b3-b00b-5d67-9d7d-4f297e469d26",
     "atividade": "Avançado · Desafio 49",
     "etapa": 0,
-    "tipo": "choice"
+    "tipo": "numeric"
   },
   {
     "id": "49b0255c-8d04-529c-93af-ccfb725744ee",
     "atividade": "Avançado · Desafio 50",
     "etapa": 0,
-    "tipo": "choice"
+    "tipo": "numeric"
   },
   {
     "id": "caad9567-3280-55ea-9278-65e112d0434f",
@@ -783,7 +783,7 @@
     "id": "0259263b-f85f-54e8-81e7-ea9e96fd2b99",
     "atividade": "Avançado · Desafio 53",
     "etapa": 0,
-    "tipo": "numeric"
+    "tipo": "choice"
   },
   {
     "id": "99f42ade-3686-5564-af8e-36ff668ae0d9",
@@ -843,7 +843,7 @@
     "id": "1a4f427c-b32a-5cf9-9494-457403afa452",
     "atividade": "Oficina de peças · Avançado",
     "etapa": 0,
-    "tipo": "numeric"
+    "tipo": "choice"
   },
   {
     "id": "1a4f427c-b32a-5cf9-9494-457403afa452",
@@ -855,6 +855,6 @@
     "id": "1a4f427c-b32a-5cf9-9494-457403afa452",
     "atividade": "Oficina de peças · Avançado",
     "etapa": 2,
-    "tipo": "choice"
+    "tipo": "numeric"
   }
 ]

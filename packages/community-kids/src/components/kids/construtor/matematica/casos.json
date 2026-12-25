@@ -517,12 +517,12 @@
   {
     "atividade": "Básico · Desafio 71",
     "etapa": 0,
-    "tipo": "numeric"
+    "tipo": "choice"
   },
   {
     "atividade": "Básico · Desafio 72",
     "etapa": 0,
-    "tipo": "numeric"
+    "tipo": "choice"
   },
   {
     "atividade": "Básico · Desafio 73",

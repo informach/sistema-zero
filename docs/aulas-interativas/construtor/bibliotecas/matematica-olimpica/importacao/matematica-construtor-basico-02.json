@@ -1149,7 +1149,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 23",
-        "description": "Resolver, conferir e explicar uma relação de regua.",
+        "description": "Resolver e conferir um problema sobre medida com meio centímetro.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1217,10 +1217,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma fita começa na marca 7 da régua e termina na marca 16. Quantos centímetros ela mede?",
+                    "prompt": "Uma fita começa na marca 7 da régua e termina em 15,5. Quantos centímetros ela mede?",
                     "hints": [
-                      "Marque os espaços da régua que ficam embaixo da fita.",
-                      "Do 7 ao 10 são 3. Continue até o 16."
+                      "Quantos espaços inteiros a fita cobre a partir do 7?",
+                      "Meio espaço vale 0,5 cm. Junte aos inteiros."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1231,23 +1231,23 @@
                       }
                     },
                     "solution": {
-                      "value": 9,
+                      "value": 8.5,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 16,
-                          "feedback": "16 é onde a fita termina. Ela não começa no zero."
+                          "value": 15.5,
+                          "feedback": "15,5 é onde a fita termina. Ela não começa no zero."
                         },
                         {
-                          "value": 10,
-                          "feedback": "10 é o número de marcas. Entre elas há um espaço a menos."
+                          "value": 9,
+                          "feedback": "No último espaço a fita cobre só a metade."
                         },
                         {
-                          "value": 23,
-                          "feedback": "23 é 7 mais 16. A fita vai de uma marca até a outra."
+                          "value": 22.5,
+                          "feedback": "22,5 é 7 mais 15,5. O pedaço da régua antes do 7 não tem fita."
                         }
                       ],
-                      "explanation": "Do 7 ao 16 são 9 espaços de 1 cm: 16 − 7 = 9 cm."
+                      "explanation": "Do 7 ao 15 são 8 espaços. Mais meio espaço: 8,5 cm."
                     },
                     "representationTools": "math-board",
                     "figure": {
@@ -1976,7 +1976,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 26",
-        "description": "Resolver, conferir e explicar uma relação de fracoes.",
+        "description": "Resolver e conferir um problema sobre metade de uma figura.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2044,37 +2044,34 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma fita de 18 cm foi cortada em 6 partes iguais. Quanto mede cada parte?",
+                    "prompt": "Metade da fita de cima está pintada. A fita de baixo tem 6 partes iguais. Quantas partes você pinta para ficar igual?",
                     "hints": [
-                      "Teste 2 cm em cada parte. Quanto medem as 6 partes juntas?",
-                      "Com 2 cm são 12 cm. Aumente 1 cm em cada parte."
+                      "Pinte uma parte. O amarelo já chegou ao meio?",
+                      "A metade divide as 6 partes em dois grupos iguais."
                     ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"],
-                      "unit": {
-                        "symbol": "cm"
-                      }
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
                       "value": 3,
                       "tolerance": 0,
                       "misreads": [
                         {
+                          "value": 2,
+                          "feedback": "Com 2 partes o amarelo não chega ao meio da fita."
+                        },
+                        {
+                          "value": 1,
+                          "feedback": "1 parte de 6 é um pedaço pequeno. A metade é maior."
+                        },
+                        {
                           "value": 4,
-                          "feedback": "6 partes de 4 cm fazem 24 cm. A fita tem 18."
-                        },
-                        {
-                          "value": 6,
-                          "feedback": "6 é o número de partes. A pergunta quer o tamanho de uma."
-                        },
-                        {
-                          "value": 12,
-                          "feedback": "12 é 18 menos 6. Aqui a fita é repartida em 6."
+                          "feedback": "Com 4 partes o amarelo passa do meio da fita."
                         }
                       ],
-                      "explanation": "6 partes de 3 cm fazem 18 cm: 18 ÷ 6 = 3."
+                      "explanation": "Pintar 3 de 6 partes cobre metade da fita: 3/6 é igual a 1/2."
                     },
                     "representationTools": "math-board"
                   }
@@ -3495,7 +3492,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 35",
-        "description": "Resolver, conferir e explicar uma relação de proporcao.",
+        "description": "Resolver e conferir um problema sobre simetria no espelho.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3563,10 +3560,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Para cada 2 peças claras há 7 escuras. Com 8 peças claras, quantas são as escuras?",
+                    "prompt": "O mosaico fica igual dos dois lados do espelho. O lado direito já começou a ser pintado. Quantos quadradinhos faltam pintar?",
                     "hints": [
-                      "Cada modelo tem 2 claras. Quantos modelos dão 8 claras?",
-                      "São 4 modelos. Cada um tem 7 escuras."
+                      "Quantos quadradinhos estão pintados do lado esquerdo?",
+                      "Procure no lado direito os que já têm par."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3574,27 +3571,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 28,
+                      "value": 5,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 13,
-                          "feedback": "13 só soma 5 às claras. Cada modelo traz 2 claras e 7 escuras."
+                          "value": 7,
+                          "feedback": "7 são os pintados do lado esquerdo. O direito já tem 2."
                         },
                         {
-                          "value": 21,
-                          "feedback": "21 são as escuras de 3 modelos. Com 8 claras são 4."
+                          "value": 2,
+                          "feedback": "2 são os que já estão pintados no direito."
                         },
                         {
-                          "value": 56,
-                          "feedback": "56 é 7 vezes 8. As 8 claras não são 8 modelos."
+                          "value": 9,
+                          "feedback": "9 junta os pintados dos dois lados. Faltam menos."
                         },
                         {
-                          "value": 14,
-                          "feedback": "14 são as escuras de 2 modelos. Com 8 claras são 4."
+                          "value": 6,
+                          "feedback": "Com 6, um quadradinho não teria par do outro lado."
                         }
                       ],
-                      "explanation": "8 claras são 4 modelos. Cada um tem 7 escuras: 4 × 7 = 28."
+                      "explanation": "O lado esquerdo tem 7 pintados e o direito já tem 2: 7 − 2 = 5."
                     },
                     "representationTools": "math-board"
                   }

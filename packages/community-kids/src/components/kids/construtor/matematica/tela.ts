@@ -20,9 +20,18 @@ export const levelNames = {
  * botão "Ver exemplo": nível novo entra aqui junto com o arquivo.
  */
 export const exampleLevels: readonly (keyof typeof levelNames)[] = [
+  'basico',
+  'intermediario',
+  'avancado',
   'inventor',
   'inventor-intermediario',
   'inventor-avancado',
+  'arquiteto-basico',
+  'arquiteto-intermediario',
+  'arquiteto-avancado',
+  'visionario-basico',
+  'visionario-intermediario',
+  'visionario-avancado',
 ]
 /** O maior mapa: as 48 missões de Educação financeira do Arquiteto em diante. */
 const MAIOR_MAPA = 48

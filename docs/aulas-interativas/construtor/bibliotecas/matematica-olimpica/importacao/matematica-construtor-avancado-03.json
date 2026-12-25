@@ -85,7 +85,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O Dedé montou retângulos com 12 quadradinhos. O de 3 por 4 tem contorno 14. Ele quer ter certeza de que esse é o menor contorno. O que falta fazer?",
+                    "prompt": "Dedé montou retângulos com 12 quadradinhos. O de 3 por 4 tem contorno 14. Ele quer ter certeza de que esse é o menor contorno. O que falta fazer?",
                     "hints": [
                       "Que outros retângulos usam exatamente 12 quadradinhos?",
                       "Procure dois números que, multiplicados, dão 12."
@@ -257,7 +257,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A Debinha diz: “Todo quadrado é um retângulo.” O Dedé diz: “Todo retângulo é um quadrado.” Quem está certo?",
+                    "prompt": "Debinha diz: “Todo quadrado é um retângulo.” Dedé diz: “Todo retângulo é um quadrado.” Quem está certo?",
                     "hints": [
                       "Um retângulo tem 4 lados e 4 cantos retos. O quadrado também tem?",
                       "Mude a largura. Basta um retângulo que não seja quadrado para derrubar uma das frases."
@@ -267,11 +267,11 @@
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Só a Debinha"
+                          "label": "Só Debinha"
                         },
                         {
                           "id": "opcao-2",
-                          "label": "Só o Dedé"
+                          "label": "Só Dedé"
                         },
                         {
                           "id": "opcao-3",
@@ -756,7 +756,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O Dedé vai guardar cartas em 4 envelopes. Ele quer ter certeza de que um envelope fica com 4 ou mais. Por que 12 cartas não bastam?",
+                    "prompt": "Dedé vai guardar cartas em 4 envelopes. Ele quer ter certeza de que um envelope fica com 4 ou mais. Por que 12 cartas não bastam?",
                     "hints": [
                       "Tente arrumar as 12 cartas sem nenhum envelope chegar a 4.",
                       "Reparta as cartas por igual nos 4 envelopes. Quantas ficam em cada um?"
@@ -1105,34 +1105,40 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Cinco peças vão encher uma caixa. Elas têm 1, 1, 2, 3 e 5 cubinhos. Quantos cubinhos há ao todo?",
+                    "prompt": "Este molde tem 1 quadrado e 4 triângulos. Que figura aparece quando ele é dobrado?",
                     "hints": [
-                      "Marque cada peça uma vez, enquanto soma.",
-                      "Junte primeiro 5, 3 e 2. Depois some as duas peças de 1."
+                      "Deixe o quadrado parado, como base. O que acontece com os triângulos?",
+                      "As 4 pontas se encontram em cima. Que figura tem uma ponta só em cima?"
                     ],
-                    "kind": "numeric",
+                    "kind": "choice",
                     "config": {
-                      "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"]
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Um cubo"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Uma pirâmide"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Um prisma de base triangular"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "Um cone"
+                        }
+                      ]
                     },
                     "solution": {
-                      "value": 12,
-                      "tolerance": 0,
-                      "misreads": [
-                        {
-                          "value": 11,
-                          "feedback": "Duas peças têm 1 cubinho. Conte as duas."
-                        },
-                        {
-                          "value": 5,
-                          "feedback": "5 é o número de peças. Também é o tamanho da maior. Some os cubinhos de todas."
-                        },
-                        {
-                          "value": 10,
-                          "feedback": "10 é 2 mais 3 mais 5. Faltam as duas peças de 1 cubinho."
-                        }
-                      ],
-                      "explanation": "1 + 1 + 2 + 3 + 5 = 12 cubinhos. É o que cabe na caixa de 3 por 2 com 2 camadas."
+                      "answerId": "opcao-2",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "O cubo tem 6 quadrados e nenhum triângulo.",
+                        "opcao-3": "Esse prisma tem 2 triângulos e 3 retângulos.",
+                        "opcao-4": "O cone tem uma parte curva. Este molde só tem lados retos."
+                      },
+                      "explanation": "O quadrado vira a base. Os 4 triângulos sobem e se encontram em uma ponta: é uma pirâmide de base quadrada."
                     },
                     "representationTools": "math-board",
                     "figure": {
@@ -1451,35 +1457,38 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Duas montagens de cubos têm a mesma vista de frente. Elas são iguais?",
+                    "prompt": "Aresta é a linha onde duas faces se encontram. Quantas arestas tem este prisma de base triangular?",
                     "hints": [
-                      "Teste no brinquedo: guarde uma montagem e mude só uma pilha de trás.",
-                      "Onde fica o cubo que você não vê de frente?"
+                      "Conte primeiro as arestas do triângulo da frente.",
+                      "Depois conte as do triângulo de trás e as que ligam os dois."
                     ],
-                    "kind": "choice",
+                    "kind": "numeric",
                     "config": {
-                      "choices": [
-                        {
-                          "id": "opcao-1",
-                          "label": "Não. Pode haver cubos atrás que a frente esconde"
-                        },
-                        {
-                          "id": "opcao-2",
-                          "label": "Sim. A vista de frente mostra todos os cubos"
-                        },
-                        {
-                          "id": "opcao-3",
-                          "label": "Sim. Vista igual quer dizer a mesma quantidade"
-                        }
-                      ]
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "answerId": "opcao-1",
-                      "feedbackByChoiceId": {
-                        "opcao-2": "A frente mostra só a pilha mais alta de cada coluna. O que está atrás dela não aparece.",
-                        "opcao-3": "Teste no brinquedo: tire um cubo de trás. A frente mudou?"
-                      },
-                      "explanation": "De frente, uma pilha alta esconde a que está atrás dela. Dá para tirar um cubo de trás, e a vista continua a mesma. Para ter certeza, é preciso olhar de outro lado."
+                      "value": 9,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 6,
+                          "feedback": "6 são as pontas. A pergunta quer as linhas."
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "5 são as faces: 2 triângulos e 3 retângulos."
+                        },
+                        {
+                          "value": 3,
+                          "feedback": "3 são as arestas de um triângulo só. Há outro triângulo atrás e linhas entre os dois."
+                        },
+                        {
+                          "value": 8,
+                          "feedback": "8 são as arestas de uma pirâmide de base quadrada. Procure a linha que faltou contar."
+                        }
+                      ],
+                      "explanation": "São 3 arestas no triângulo da frente, 3 no de trás e 3 que ligam os dois: 3 + 3 + 3 = 9."
                     },
                     "representationTools": "math-board"
                   }

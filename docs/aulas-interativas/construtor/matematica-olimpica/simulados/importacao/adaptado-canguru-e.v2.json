@@ -337,7 +337,7 @@
                     },
                     "figure": {
                       "kind": "explorador",
-                      "title": "As moedas do Dedé",
+                      "title": "As moedas de Dedé",
                       "description": "Três grupos de moedas: 3 moedas de 50 centavos, 4 moedas de 25 centavos e 2 moedas de 10 centavos. Embaixo: 100 centavos fazem 1 real.",
                       "desenho": "coe-moedas",
                       "valores": {
@@ -349,7 +349,7 @@
                 },
                 "learning": {
                   "skillKey": "construtor-aula-19",
-                  "problemFamilyKey": "simulado-construtor:adaptado-canguru-e:3pts",
+                  "problemFamilyKey": "simulado-construtor:adaptado-canguru-e:treino-avancado-23:3pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.adaptado-canguru-e.v2.1"
@@ -365,7 +365,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Os murais são iguais. Ana dividiu o seu em 10 partes iguais e pintou 4. Caio dividiu o seu em 5 partes iguais. Quantas ele pinta para pintar o mesmo?",
+                    "prompt": "Os murais são iguais. Debinha dividiu o seu em 10 partes iguais e pintou 4. Dedé dividiu o seu em 5 partes iguais. Quantas ele pinta para pintar o mesmo?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
@@ -400,29 +400,29 @@
                       "answerId": "a",
                       "feedbackByChoiceId": {
                         "blank": "Ficou em branco.",
-                        "b": "6 são as partes que a Ana deixou sem pintar.",
+                        "b": "6 são as partes que Debinha deixou sem pintar.",
                         "c": "Contou o mesmo número de partes, mas as dele são o dobro das dela.",
-                        "d": "3 são as partes que ficariam sem pintar no mural do Caio.",
-                        "e": "5 é o mural inteiro do Caio. Ele pinta só uma parte."
+                        "d": "3 são as partes que ficariam sem pintar no mural de Dedé.",
+                        "e": "5 é o mural inteiro de Dedé. Ele pinta só uma parte."
                       },
-                      "explanation": "Cada parte do Caio vale 2 partes da Ana. As 4 partes dela formam 2 pares: ele pinta 2 partes. Quatro décimos e dois quintos são a mesma parte do mural."
+                      "explanation": "Cada parte de Dedé vale 2 partes de Debinha. As 4 partes dela formam 2 pares: ele pinta 2 partes. Quatro décimos e dois quintos são a mesma parte do mural."
                     },
                     "figure": {
                       "kind": "explorador",
                       "title": "Os dois murais",
-                      "description": "Dois murais retangulares do mesmo tamanho. O da Ana está dividido em 10 partes iguais (5 colunas e 2 fileiras), com 4 partes da fileira de cima pintadas. O do Caio está dividido em 5 partes iguais (5 colunas), sem nada pintado.",
+                      "description": "Dois murais retangulares do mesmo tamanho. O de Debinha está dividido em 10 partes iguais (5 colunas e 2 fileiras), com 4 partes da fileira de cima pintadas. O de Dedé está dividido em 5 partes iguais (5 colunas), sem nada pintado.",
                       "desenho": "coe-murais",
                       "valores": {
                         "grades": [[5, 2], [5, 1]],
                         "pintadas": [4, 0],
-                        "nomes": ["Ana", "Caio"]
+                        "nomes": ["Debinha", "Dedé"]
                       }
                     }
                   }
                 },
                 "learning": {
                   "skillKey": "construtor-aula-04",
-                  "problemFamilyKey": "simulado-construtor:adaptado-canguru-e:3pts",
+                  "problemFamilyKey": "simulado-construtor:adaptado-canguru-e:treino-intermediario-25:3pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.adaptado-canguru-e.v2.2"
@@ -494,7 +494,7 @@
                 },
                 "learning": {
                   "skillKey": "construtor-aula-13",
-                  "problemFamilyKey": "simulado-construtor:adaptado-canguru-e:3pts",
+                  "problemFamilyKey": "simulado-construtor:adaptado-canguru-e:treino-basico-13:3pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.adaptado-canguru-e.v2.3"
@@ -567,7 +567,7 @@
                 },
                 "learning": {
                   "skillKey": "construtor-aula-10",
-                  "problemFamilyKey": "simulado-construtor:adaptado-canguru-e:3pts",
+                  "problemFamilyKey": "simulado-construtor:adaptado-canguru-e:treino-basico-10:3pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.adaptado-canguru-e.v2.4"
@@ -623,7 +623,7 @@
                         "c": "Contou todos os cantos. Nem todo canto é reto.",
                         "e": "Contou os cantos do losango. Eles não são retos."
                       },
-                      "explanation": "Confira cada canto com a ponta de uma folha. Quadrado: 4. Retângulo: 4. Triângulo: 1. Trapézio: 2. Losango: nenhum. 4 + 4 + 1 + 2 = 11."
+                      "explanation": "Canto reto é igual ao canto de um quadrado. Aqui, ele tem um lado deitado e um lado em pé. Quadrado: 4. Retângulo: 4. Triângulo: 1. Trapézio: 2. Losango: nenhum. 4 + 4 + 1 + 2 = 11."
                     },
                     "figure": {
                       "kind": "explorador",
@@ -638,7 +638,7 @@
                 },
                 "learning": {
                   "skillKey": "construtor-aula-25",
-                  "problemFamilyKey": "simulado-construtor:adaptado-canguru-e:3pts",
+                  "problemFamilyKey": "simulado-construtor:adaptado-canguru-e:treino-intermediario-14:3pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.adaptado-canguru-e.v2.5"
@@ -654,7 +654,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A tabela mostra quantas maçãs cada criança colheu. Se juntarem tudo e repartirem igualmente, com quantas maçãs cada uma fica?",
+                    "prompt": "A tabela mostra quantas maçãs cada um colheu. Se juntarem tudo e repartirem igualmente, com quantas maçãs cada um fica?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
@@ -690,19 +690,19 @@
                       "feedbackByChoiceId": {
                         "blank": "Ficou em branco.",
                         "a": "9 é quem colheu mais.",
-                        "c": "24 é o total. Falta repartir entre as 4 crianças.",
+                        "c": "24 é o total. Falta repartir entre os 4.",
                         "d": "Achou o meio entre 9 e 1. Os dois 7 também entram na conta.",
                         "e": "7 é o número que mais aparece, não a parte de cada um."
                       },
-                      "explanation": "Juntas: 9 + 1 + 7 + 7 = 24 maçãs. Repartindo entre 4 crianças, cada uma fica com 6. Confira: 6 + 6 + 6 + 6 = 24."
+                      "explanation": "Juntas: 9 + 1 + 7 + 7 = 24 maçãs. Repartindo entre os 4, cada um fica com 6. Confira: 6 + 6 + 6 + 6 = 24."
                     },
                     "figure": {
                       "kind": "explorador",
                       "title": "As maçãs colhidas",
-                      "description": "Uma tabela de uma linha: Ana colheu 9 maçãs, Bia colheu 1, Caio colheu 7 e Dedé colheu 7.",
+                      "description": "Uma tabela de uma linha: Dedé colheu 9 maçãs, Helena colheu 1, Júlio colheu 7 e Zappy colheu 7.",
                       "desenho": "tabela-dupla",
                       "valores": {
-                        "colunas": ["Ana", "Bia", "Caio", "Dedé"],
+                        "colunas": ["Dedé", "Helena", "Júlio", "Zappy"],
                         "linhas": ["maçãs"],
                         "numeros": [[9, 1, 7, 7]],
                         "titulo": "maçãs colhidas"
@@ -712,7 +712,7 @@
                 },
                 "learning": {
                   "skillKey": "construtor-aula-11",
-                  "problemFamilyKey": "simulado-construtor:adaptado-canguru-e:3pts",
+                  "problemFamilyKey": "simulado-construtor:adaptado-canguru-e:treino-avancado-20:3pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.adaptado-canguru-e.v2.6"
@@ -785,7 +785,7 @@
                 },
                 "learning": {
                   "skillKey": "construtor-aula-02",
-                  "problemFamilyKey": "simulado-construtor:adaptado-canguru-e:3pts",
+                  "problemFamilyKey": "simulado-construtor:adaptado-canguru-e:treino-avancado-22:3pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.adaptado-canguru-e.v2.7"
@@ -845,7 +845,7 @@
                     },
                     "figure": {
                       "kind": "explorador",
-                      "title": "A compra da Debinha",
+                      "title": "A compra de Debinha",
                       "description": "Duas etiquetas: caderno, R$ 12,50; caneta, R$ 2,85. Ao lado, uma nota de R$ 20,00, usada para pagar.",
                       "desenho": "coe-compras",
                       "valores": {
@@ -858,7 +858,7 @@
                 },
                 "learning": {
                   "skillKey": "construtor-aula-18",
-                  "problemFamilyKey": "simulado-construtor:adaptado-canguru-e:3pts",
+                  "problemFamilyKey": "simulado-construtor:adaptado-canguru-e:treino-basico-19:3pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.adaptado-canguru-e.v2.8"
@@ -929,7 +929,7 @@
                 },
                 "learning": {
                   "skillKey": "construtor-aula-06",
-                  "problemFamilyKey": "simulado-construtor:adaptado-canguru-e:4pts",
+                  "problemFamilyKey": "simulado-construtor:adaptado-canguru-e:treino-basico-06:4pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.adaptado-canguru-e.v2.9"
@@ -1003,7 +1003,7 @@
                 },
                 "learning": {
                   "skillKey": "construtor-aula-14",
-                  "problemFamilyKey": "simulado-construtor:adaptado-canguru-e:4pts",
+                  "problemFamilyKey": "simulado-construtor:adaptado-canguru-e:treino-intermediario-24:4pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.adaptado-canguru-e.v2.10"
@@ -1079,7 +1079,7 @@
                 },
                 "learning": {
                   "skillKey": "construtor-aula-16",
-                  "problemFamilyKey": "simulado-construtor:adaptado-canguru-e:4pts",
+                  "problemFamilyKey": "simulado-construtor:adaptado-canguru-e:treino-avancado-21:4pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.adaptado-canguru-e.v2.11"
@@ -1095,7 +1095,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Lia escreve a palavra CANGURU sem parar: CANGURUCANGURUCANGURU… Qual é a 100ª letra que ela escreve?",
+                    "prompt": "Debinha escreve a palavra CANGURU sem parar: CANGURUCANGURUCANGURU… Qual é a 100ª letra que ela escreve?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
@@ -1152,7 +1152,7 @@
                 },
                 "learning": {
                   "skillKey": "construtor-aula-21",
-                  "problemFamilyKey": "simulado-construtor:adaptado-canguru-e:4pts",
+                  "problemFamilyKey": "simulado-construtor:adaptado-canguru-e:treino-intermediario-16:4pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.adaptado-canguru-e.v2.12"
@@ -1226,7 +1226,7 @@
                 },
                 "learning": {
                   "skillKey": "construtor-aula-09",
-                  "problemFamilyKey": "simulado-construtor:adaptado-canguru-e:4pts",
+                  "problemFamilyKey": "simulado-construtor:adaptado-canguru-e:treino-intermediario-04:4pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.adaptado-canguru-e.v2.13"
@@ -1299,7 +1299,7 @@
                 },
                 "learning": {
                   "skillKey": "construtor-aula-23",
-                  "problemFamilyKey": "simulado-construtor:adaptado-canguru-e:4pts",
+                  "problemFamilyKey": "simulado-construtor:adaptado-canguru-e:treino-intermediario-21:4pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.adaptado-canguru-e.v2.14"
@@ -1370,7 +1370,7 @@
                 },
                 "learning": {
                   "skillKey": "construtor-aula-08",
-                  "problemFamilyKey": "simulado-construtor:adaptado-canguru-e:4pts",
+                  "problemFamilyKey": "simulado-construtor:adaptado-canguru-e:treino-avancado-22:4pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.adaptado-canguru-e.v2.15"
@@ -1450,7 +1450,7 @@
                 },
                 "learning": {
                   "skillKey": "construtor-aula-04",
-                  "problemFamilyKey": "simulado-construtor:adaptado-canguru-e:4pts",
+                  "problemFamilyKey": "simulado-construtor:adaptado-canguru-e:treino-intermediario-19:4pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.adaptado-canguru-e.v2.16"
@@ -1510,7 +1510,7 @@
                     },
                     "figure": {
                       "kind": "explorador",
-                      "title": "O que a Debinha disse",
+                      "title": "O que Debinha disse",
                       "description": "Uma menina, Debinha, com um balão de fala: multiplicando dois números, o resultado sempre fica maior que cada um deles!",
                       "desenho": "coe-balao",
                       "valores": {
@@ -1527,7 +1527,7 @@
                 },
                 "learning": {
                   "skillKey": "construtor-aula-12",
-                  "problemFamilyKey": "simulado-construtor:adaptado-canguru-e:5pts",
+                  "problemFamilyKey": "simulado-construtor:adaptado-canguru-e:treino-avancado-25:5pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.adaptado-canguru-e.v2.17"
@@ -1598,7 +1598,7 @@
                 },
                 "learning": {
                   "skillKey": "construtor-aula-15",
-                  "problemFamilyKey": "simulado-construtor:adaptado-canguru-e:5pts",
+                  "problemFamilyKey": "simulado-construtor:adaptado-canguru-e:treino-intermediario-19:5pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.adaptado-canguru-e.v2.18"
@@ -1614,7 +1614,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na lousa estão os números de 1 a 12. Ana apaga dois números e escreve a soma deles. Ela repete isso até sobrar um número só. Que número sobra?",
+                    "prompt": "Na lousa estão os números de 1 a 12. Helena apaga dois números e escreve a soma deles. Ela repete isso até sobrar um número só. Que número sobra?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
@@ -1670,7 +1670,7 @@
                 },
                 "learning": {
                   "skillKey": "construtor-aula-07",
-                  "problemFamilyKey": "simulado-construtor:adaptado-canguru-e:5pts",
+                  "problemFamilyKey": "simulado-construtor:adaptado-canguru-e:treino-avancado-23:5pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.adaptado-canguru-e.v2.19"
@@ -1747,7 +1747,7 @@
                 },
                 "learning": {
                   "skillKey": "construtor-aula-17",
-                  "problemFamilyKey": "simulado-construtor:adaptado-canguru-e:5pts",
+                  "problemFamilyKey": "simulado-construtor:adaptado-canguru-e:treino-avancado-18:5pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.adaptado-canguru-e.v2.20"
@@ -1818,7 +1818,7 @@
                 },
                 "learning": {
                   "skillKey": "construtor-aula-25",
-                  "problemFamilyKey": "simulado-construtor:adaptado-canguru-e:5pts",
+                  "problemFamilyKey": "simulado-construtor:adaptado-canguru-e:treino-avancado-10:5pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.adaptado-canguru-e.v2.21"
@@ -1890,7 +1890,7 @@
                 },
                 "learning": {
                   "skillKey": "construtor-aula-03",
-                  "problemFamilyKey": "simulado-construtor:adaptado-canguru-e:5pts",
+                  "problemFamilyKey": "simulado-construtor:adaptado-canguru-e:treino-intermediario-16:5pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.adaptado-canguru-e.v2.22"
@@ -1975,7 +1975,7 @@
                 },
                 "learning": {
                   "skillKey": "construtor-aula-10",
-                  "problemFamilyKey": "simulado-construtor:adaptado-canguru-e:5pts",
+                  "problemFamilyKey": "simulado-construtor:adaptado-canguru-e:treino-avancado-11:5pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.adaptado-canguru-e.v2.23"

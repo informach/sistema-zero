@@ -109,7 +109,7 @@
           },
           {
             "key": "questao-08",
-            "statement": "Questão 8: Frações do mesmo inteiro.",
+            "statement": "Questão 8: A peça que completa a figura.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -117,7 +117,7 @@
           },
           {
             "key": "questao-09",
-            "statement": "Questão 9: O lado encostado sai do contorno.",
+            "statement": "Questão 9: Folha dobrada e furada.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -141,7 +141,7 @@
           },
           {
             "key": "questao-12",
-            "statement": "Questão 12: O que o resto diz.",
+            "statement": "Questão 12: A construção vista de trás.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -157,7 +157,7 @@
           },
           {
             "key": "questao-14",
-            "statement": "Questão 14: Duas porcentagens da mesma base.",
+            "statement": "Questão 14: A fila contada dos dois lados.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -237,7 +237,7 @@
           },
           {
             "key": "questao-24",
-            "statement": "Questão 24: Chance com casos igualmente prováveis.",
+            "statement": "Questão 24: O quadro sem figura repetida.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -350,7 +350,7 @@
                 },
                 "learning": {
                   "skillKey": "construtor-aula-19",
-                  "problemFamilyKey": "simulado-construtor:canguru-p:3pts",
+                  "problemFamilyKey": "simulado-construtor:canguru-p:treino-basico-17:3pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.canguru-p.v2.1"
@@ -424,7 +424,7 @@
                 },
                 "learning": {
                   "skillKey": "construtor-aula-22",
-                  "problemFamilyKey": "simulado-construtor:canguru-p:3pts",
+                  "problemFamilyKey": "simulado-construtor:canguru-p:treino-basico-22:3pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.canguru-p.v2.2"
@@ -498,7 +498,7 @@
                 },
                 "learning": {
                   "skillKey": "construtor-aula-02",
-                  "problemFamilyKey": "simulado-construtor:canguru-p:3pts",
+                  "problemFamilyKey": "simulado-construtor:canguru-p:treino-basico-02:3pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.canguru-p.v2.3"
@@ -514,30 +514,30 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Ana, Bia, Caio, Dedé e Edu escrevem os números em ordem, um de cada vez: Ana escreve 1, Bia 2, e assim por diante. Quem escreve o 48?",
+                    "prompt": "Debinha, Dedé, Helena, Júlio e Zappy escrevem os números em ordem, um de cada vez: Debinha escreve 1, Dedé 2, e assim por diante. Quem escreve o 48?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "a",
-                          "label": "Edu"
+                          "label": "Zappy"
                         },
                         {
                           "id": "b",
-                          "label": "Caio"
+                          "label": "Helena"
                         },
                         {
                           "id": "c",
-                          "label": "Bia"
-                        },
-                        {
-                          "id": "d",
                           "label": "Dedé"
                         },
                         {
+                          "id": "d",
+                          "label": "Júlio"
+                        },
+                        {
                           "id": "e",
-                          "label": "Ana"
+                          "label": "Debinha"
                         },
                         {
                           "id": "blank",
@@ -549,20 +549,20 @@
                       "answerId": "b",
                       "feedbackByChoiceId": {
                         "blank": "Ficou em branco.",
-                        "a": "O Edu escreve os números da tabuada do 5, como o 45 e o 50. O 48 não está nela.",
-                        "c": "A Bia escreve o 47: parou um antes.",
-                        "d": "O Dedé escreve o 49: passou um.",
-                        "e": "A Ana escreve o 46, que começa a volta depois do 45."
+                        "a": "Zappy escreve os números da tabuada do 5, como o 45 e o 50. O 48 não está nela.",
+                        "c": "Dedé escreve o 47: parou um antes.",
+                        "d": "Júlio escreve o 49: passou um.",
+                        "e": "Debinha escreve o 46, que começa a volta depois do 45."
                       },
-                      "explanation": "A cada volta, o Edu escreve 5, 10, 15, 20… Ele escreve o 45. Depois vêm a Ana com o 46, a Bia com o 47 e o Caio com o 48."
+                      "explanation": "A cada volta, Zappy escreve 5, 10, 15, 20… Ele escreve o 45. Depois vêm Debinha com o 46, Dedé com o 47 e Helena com o 48."
                     },
                     "figure": {
                       "kind": "explorador",
                       "title": "Quem escreve cada número",
-                      "description": "Uma tabela com as colunas Ana, Bia, Caio, Dedé e Edu. Nas linhas: 1 a 5, 6 a 10 e 11 a 15. Depois, reticências e a pergunta: 48, quem?",
+                      "description": "Uma tabela com as colunas Debinha, Dedé, Helena, Júlio e Zappy. Nas linhas: 1 a 5, 6 a 10 e 11 a 15. Depois, reticências e a pergunta: 48, quem?",
                       "desenho": "cop-ciclo",
                       "valores": {
-                        "nomes": ["Ana", "Bia", "Caio", "Dedé", "Edu"],
+                        "nomes": ["Debinha", "Dedé", "Helena", "Júlio", "Zappy"],
                         "linhas": 3,
                         "pergunta": "48: quem?"
                       }
@@ -571,7 +571,7 @@
                 },
                 "learning": {
                   "skillKey": "construtor-aula-03",
-                  "problemFamilyKey": "simulado-construtor:canguru-p:3pts",
+                  "problemFamilyKey": "simulado-construtor:canguru-p:treino-intermediario-16:3pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.canguru-p.v2.4"
@@ -647,7 +647,7 @@
                 },
                 "learning": {
                   "skillKey": "construtor-aula-11",
-                  "problemFamilyKey": "simulado-construtor:canguru-p:3pts",
+                  "problemFamilyKey": "simulado-construtor:canguru-p:treino-basico-11:3pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.canguru-p.v2.5"
@@ -718,7 +718,7 @@
                 },
                 "learning": {
                   "skillKey": "construtor-aula-06",
-                  "problemFamilyKey": "simulado-construtor:canguru-p:3pts",
+                  "problemFamilyKey": "simulado-construtor:canguru-p:treino-intermediario-15:3pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.canguru-p.v2.6"
@@ -792,7 +792,7 @@
                 },
                 "learning": {
                   "skillKey": "construtor-aula-07",
-                  "problemFamilyKey": "simulado-construtor:canguru-p:3pts",
+                  "problemFamilyKey": "simulado-construtor:canguru-p:treino-basico-14:3pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.canguru-p.v2.7"
@@ -808,30 +808,30 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A pizza tem 8 fatias iguais. O Dedé comeu um quarto da pizza e a Debinha, três oitavos. Quantas fatias sobraram?",
+                    "prompt": "Falta uma peça para completar o quadrado de 4 por 4. A peça pode girar. Qual é ela?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "a",
-                          "label": "5"
+                          "label": "fila de 4"
                         },
                         {
                           "id": "b",
-                          "label": "1"
+                          "label": "peça em T"
                         },
                         {
                           "id": "c",
-                          "label": "4"
+                          "label": "peça em Z"
                         },
                         {
                           "id": "d",
-                          "label": "6"
+                          "label": "quadrado de 2 por 2"
                         },
                         {
                           "id": "e",
-                          "label": "3"
+                          "label": "peça em L"
                         },
                         {
                           "id": "blank",
@@ -843,27 +843,40 @@
                       "answerId": "e",
                       "feedbackByChoiceId": {
                         "blank": "Ficou em branco.",
-                        "a": "5 são as fatias comidas: 2 do Dedé e 3 da Debinha.",
-                        "b": "Achou que um quarto são 4 fatias. Um quarto de 8 fatias são 2.",
-                        "c": "Juntou um quarto e três oitavos como 4 oitavos. Um quarto são 2 oitavos.",
-                        "d": "Tirou só as fatias do Dedé."
+                        "a": "Em cima faltam só 3 em fila. O outro que falta está embaixo.",
+                        "b": "No T, o quadradinho sozinho fica no meio da fila de 3. Aqui ele fica na ponta.",
+                        "c": "O Z tem duas filas de 2. No buraco há uma fila de 3.",
+                        "d": "O quadrado tem 2 em cima e 2 embaixo. No buraco são 3 em cima e 1 embaixo."
                       },
-                      "explanation": "Um quarto de 8 fatias são 2 fatias. Três oitavos são 3 fatias. Comeram 2 + 3 = 5; sobraram 8 − 5 = 3."
+                      "explanation": "Olhe só o buraco. Em cima faltam 3 em fila. Embaixo falta 1, bem na ponta dessa fila. Uma fila de 3 com mais 1 na ponta é a peça em L."
                     },
                     "figure": {
                       "kind": "explorador",
-                      "title": "A pizza em 8 fatias",
-                      "description": "Uma pizza redonda cortada em 8 fatias iguais, nenhuma marcada.",
-                      "desenho": "cop-pizza",
+                      "title": "O quadrado incompleto",
+                      "description": "Um quadrado de 4 por 4 quadradinhos com um buraco. Faltam os 3 últimos quadradinhos da fileira de cima e o 2º da fileira logo abaixo.",
+                      "desenho": "co-malha-l",
                       "valores": {
-                        "fatias": 8
+                        "celulas": [
+                          [1, 1],
+                          [1, 2],
+                          [3, 2],
+                          [4, 2],
+                          [1, 3],
+                          [2, 3],
+                          [3, 3],
+                          [4, 3],
+                          [1, 4],
+                          [2, 4],
+                          [3, 4],
+                          [4, 4]
+                        ]
                       }
                     }
                   }
                 },
                 "learning": {
-                  "skillKey": "construtor-aula-04",
-                  "problemFamilyKey": "simulado-construtor:canguru-p:3pts",
+                  "skillKey": "construtor-aula-06",
+                  "problemFamilyKey": "simulado-construtor:canguru-p:treino-intermediario-15:3pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.canguru-p.v2.8"
@@ -879,30 +892,30 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Dois retângulos iguais, de 5 cm por 2 cm, são encostados pelo lado de 5 cm. Quantos centímetros tem o contorno da nova figura?",
+                    "prompt": "Dedé dobrou uma folha ao meio duas vezes. Depois fez 2 furos nela, longe das dobras. Quantos furos aparecem quando a folha abre?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "a",
-                          "label": "28"
+                          "label": "4"
                         },
                         {
                           "id": "b",
-                          "label": "18"
+                          "label": "8"
                         },
                         {
                           "id": "c",
-                          "label": "20"
+                          "label": "2"
                         },
                         {
                           "id": "d",
-                          "label": "14"
+                          "label": "6"
                         },
                         {
                           "id": "e",
-                          "label": "23"
+                          "label": "16"
                         },
                         {
                           "id": "blank",
@@ -914,28 +927,28 @@
                       "answerId": "b",
                       "feedbackByChoiceId": {
                         "blank": "Ficou em branco.",
-                        "a": "Somou os dois contornos. O lado encostado deixa de ser contorno nas duas peças.",
-                        "c": "20 é a área, em quadradinhos de 1 cm.",
-                        "d": "14 é o contorno de um retângulo só.",
-                        "e": "Tirou o lado encostado só uma vez. Ele estava nos dois contornos."
+                        "a": "Contou 2 camadas. Com duas dobras, a folha fica com 4 camadas.",
+                        "c": "2 são os furos que se veem na folha dobrada.",
+                        "d": "Somou as 4 camadas com os 2 furos. Cada furo atravessa as 4 camadas.",
+                        "e": "Contou 8 camadas. Isso pede três dobras."
                       },
-                      "explanation": "Juntos, eles formam um retângulo de 5 cm por 4 cm. Ande pelo contorno: 5 + 4 + 5 + 4 = 18 cm."
+                      "explanation": "A primeira dobra faz 2 camadas. A segunda faz 4. Cada furo atravessa as 4 camadas e vira 4 furos. São 4 + 4 = 8."
                     },
                     "figure": {
                       "kind": "explorador",
-                      "title": "Dois retângulos que vão se encostar",
-                      "description": "Dois retângulos iguais na malha de 1 cm, de 5 cm por 2 cm, um em cima do outro, com setas mostrando que vão se encostar pelo lado de 5 cm.",
-                      "desenho": "cop-retangulos",
+                      "title": "A folha dobrada duas vezes",
+                      "description": "Três desenhos em ordem: a folha aberta, a folha dobrada ao meio e a folha dobrada ao meio de novo, com 2 furos. Embaixo, a pergunta: ao abrir, quantos?",
+                      "desenho": "papel-dobrado",
                       "valores": {
-                        "largura": 5,
-                        "altura": 2
+                        "dobras": 2,
+                        "furos": 2
                       }
                     }
                   }
                 },
                 "learning": {
-                  "skillKey": "construtor-aula-08",
-                  "problemFamilyKey": "simulado-construtor:canguru-p:4pts",
+                  "skillKey": "construtor-aula-07",
+                  "problemFamilyKey": "simulado-construtor:canguru-p:treino-intermediario-14:4pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.canguru-p.v2.9"
@@ -1007,7 +1020,7 @@
                 },
                 "learning": {
                   "skillKey": "construtor-aula-10",
-                  "problemFamilyKey": "simulado-construtor:canguru-p:4pts",
+                  "problemFamilyKey": "simulado-construtor:canguru-p:treino-intermediario-09:4pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.canguru-p.v2.10"
@@ -1023,7 +1036,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A Debinha tem 3 blusas, 2 saias e 2 bonés. Ela sai com uma blusa, uma saia e um boné. De quantos jeitos diferentes ela pode se vestir?",
+                    "prompt": "Debinha tem 3 blusas, 2 saias e 2 bonés. Ela sai com uma blusa, uma saia e um boné. De quantos jeitos diferentes ela pode se vestir?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
@@ -1079,7 +1092,7 @@
                 },
                 "learning": {
                   "skillKey": "construtor-aula-09",
-                  "problemFamilyKey": "simulado-construtor:canguru-p:4pts",
+                  "problemFamilyKey": "simulado-construtor:canguru-p:treino-basico-09:4pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.canguru-p.v2.11"
@@ -1095,30 +1108,30 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O Dedé tem 50 figurinhas e cada página do álbum tem 6 espaços. Ele enche uma página de cada vez. Quantas figurinhas faltam para completar a última página?",
+                    "prompt": "Você vê a construção de frente. Debinha olha por trás. Da esquerda para a direita, que alturas ela vê?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "a",
-                          "label": "4"
+                          "label": "1, 3 e 2"
                         },
                         {
                           "id": "b",
-                          "label": "2"
+                          "label": "2, 3 e 1"
                         },
                         {
                           "id": "c",
-                          "label": "8"
+                          "label": "1, 1 e 2"
                         },
                         {
                           "id": "d",
-                          "label": "9"
+                          "label": "3, 2 e 1"
                         },
                         {
                           "id": "e",
-                          "label": "6"
+                          "label": "2, 4 e 3"
                         },
                         {
                           "id": "blank",
@@ -1130,28 +1143,27 @@
                       "answerId": "a",
                       "feedbackByChoiceId": {
                         "blank": "Ficou em branco.",
-                        "b": "2 é o resto: as figurinhas que ficam na última página. Faltam as outras.",
-                        "c": "8 são as páginas cheias.",
-                        "d": "9 são as páginas usadas, contando a última.",
-                        "e": "6 é uma página inteira. A última já tem 2."
+                        "b": "Essa é a vista de frente. Por trás, a esquerda e a direita se trocam.",
+                        "c": "Contou só a fileira de trás. A torre de 3 é mais alta e aparece por cima.",
+                        "d": "Pôs as alturas em ordem de tamanho. Siga a ordem em que as torres estão.",
+                        "e": "Somou as duas fileiras. Em cada lugar aparece só a torre mais alta."
                       },
-                      "explanation": "8 páginas cheias usam 48 figurinhas. Sobram 2 para a 9ª página, que tem 6 espaços: faltam 6 − 2 = 4."
+                      "explanation": "De frente aparecem 2, 3 e 1. Quem olha por trás vê os mesmos lugares na ordem contrária: 1, 3 e 2. Em cada lugar vale a torre mais alta."
                     },
                     "figure": {
                       "kind": "explorador",
-                      "title": "As figurinhas e o álbum",
-                      "description": "Uma pilha de 50 figurinhas e uma página vazia do álbum com 6 espaços.",
-                      "desenho": "cop-album",
+                      "title": "A construção vista de frente",
+                      "description": "Uma construção de cubos com 3 torres de largura e 2 de fundo. De frente, da esquerda para a direita, aparecem alturas de 2, 3 e 1. A palavra frente está escrita embaixo.",
+                      "desenho": "cp-cubos",
                       "valores": {
-                        "figurinhas": 50,
-                        "espacos": 6
+                        "torres": [[2, 1, 1], [1, 3, 1]]
                       }
                     }
                   }
                 },
                 "learning": {
-                  "skillKey": "construtor-aula-21",
-                  "problemFamilyKey": "simulado-construtor:canguru-p:4pts",
+                  "skillKey": "construtor-aula-06",
+                  "problemFamilyKey": "simulado-construtor:canguru-p:treino-intermediario-15:4pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.canguru-p.v2.12"
@@ -1225,7 +1237,7 @@
                 },
                 "learning": {
                   "skillKey": "construtor-aula-16",
-                  "problemFamilyKey": "simulado-construtor:canguru-p:4pts",
+                  "problemFamilyKey": "simulado-construtor:canguru-p:treino-avancado-21:4pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.canguru-p.v2.13"
@@ -1241,30 +1253,30 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O muro tem 40 tijolos. A turma pintou 25% dos tijolos de azul e 10% de vermelho. Cada tijolo recebeu no máximo uma cor. Quantos tijolos ficaram sem pintar?",
+                    "prompt": "Debinha é a 6ª da frente para trás. Helena é a 4ª de trás para a frente. Entre as duas há 3 pessoas. Quantas pessoas há na fila?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "a",
-                          "label": "14"
+                          "label": "10"
                         },
                         {
                           "id": "b",
-                          "label": "26"
+                          "label": "13"
                         },
                         {
                           "id": "c",
-                          "label": "5"
+                          "label": "15"
                         },
                         {
                           "id": "d",
-                          "label": "65"
+                          "label": "14"
                         },
                         {
                           "id": "e",
-                          "label": "30"
+                          "label": "12"
                         },
                         {
                           "id": "blank",
@@ -1276,28 +1288,31 @@
                       "answerId": "b",
                       "feedbackByChoiceId": {
                         "blank": "Ficou em branco.",
-                        "a": "14 são os pintados: 10 azuis e 4 vermelhos.",
-                        "c": "Tirou 35 tijolos. 25% e 10% são partes de 40, não números de tijolos.",
-                        "d": "65% é a parte sem pintar, não o número de tijolos.",
-                        "e": "Tirou só os azuis."
+                        "a": "Somou 6 e 4 e esqueceu as 3 pessoas que estão entre as duas.",
+                        "c": "Contou Debinha e Helena de novo, junto com as pessoas do meio.",
+                        "d": "Contou uma delas duas vezes. O 6 já conta Debinha, e o 4 já conta Helena.",
+                        "e": "Contou só 2 pessoas entre as duas. São 3."
                       },
-                      "explanation": "25% é um quarto: um quarto de 40 são 10 tijolos. 10% é um décimo: 4 tijolos. Pintaram 14; sem pintar: 40 − 14 = 26."
+                      "explanation": "Da frente até Debinha são 6 pessoas, com ela. Entre as duas há 3. De Helena até o fim são 4, com ela. Juntando: 6 + 3 + 4 = 13."
                     },
                     "figure": {
                       "kind": "explorador",
-                      "title": "O muro de 40 tijolos",
-                      "description": "Um muro de 4 fileiras de 10 tijolos, nenhum pintado. Embaixo: 40 tijolos, 25% azul e 10% vermelho.",
-                      "desenho": "cop-muro",
+                      "title": "A fila de Debinha e Helena",
+                      "description": "Uma fila de pessoas, da frente para trás. Debinha é a 6ª da frente. Atrás dela vêm 3 pessoas e depois Helena, que é a 4ª de trás. Reticências mostram que há mais pessoas nas pontas.",
+                      "desenho": "fila-duas-pistas",
                       "valores": {
-                        "colunas": 10,
-                        "linhas": 4
+                        "frente": 6,
+                        "tras": 4,
+                        "entre": 3,
+                        "nomeA": "Debinha",
+                        "nomeB": "Helena"
                       }
                     }
                   }
                 },
                 "learning": {
-                  "skillKey": "construtor-aula-13",
-                  "problemFamilyKey": "simulado-construtor:canguru-p:4pts",
+                  "skillKey": "construtor-aula-12",
+                  "problemFamilyKey": "simulado-construtor:canguru-p:treino-intermediario-11:4pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.canguru-p.v2.14"
@@ -1369,7 +1384,7 @@
                 },
                 "learning": {
                   "skillKey": "construtor-aula-23",
-                  "problemFamilyKey": "simulado-construtor:canguru-p:4pts",
+                  "problemFamilyKey": "simulado-construtor:canguru-p:treino-basico-23:4pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.canguru-p.v2.15"
@@ -1442,7 +1457,7 @@
                 },
                 "learning": {
                   "skillKey": "construtor-aula-05",
-                  "problemFamilyKey": "simulado-construtor:canguru-p:4pts",
+                  "problemFamilyKey": "simulado-construtor:canguru-p:treino-intermediario-01:4pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.canguru-p.v2.16"
@@ -1515,7 +1530,7 @@
                 },
                 "learning": {
                   "skillKey": "construtor-aula-15",
-                  "problemFamilyKey": "simulado-construtor:canguru-p:5pts",
+                  "problemFamilyKey": "simulado-construtor:canguru-p:treino-intermediario-19:5pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.canguru-p.v2.17"
@@ -1587,7 +1602,7 @@
                 },
                 "learning": {
                   "skillKey": "construtor-aula-09",
-                  "problemFamilyKey": "simulado-construtor:canguru-p:5pts",
+                  "problemFamilyKey": "simulado-construtor:canguru-p:treino-intermediario-04:5pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.canguru-p.v2.18"
@@ -1658,7 +1673,7 @@
                 },
                 "learning": {
                   "skillKey": "construtor-aula-24",
-                  "problemFamilyKey": "simulado-construtor:canguru-p:5pts",
+                  "problemFamilyKey": "simulado-construtor:canguru-p:treino-basico-24:5pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.canguru-p.v2.19"
@@ -1807,7 +1822,7 @@
                 },
                 "learning": {
                   "skillKey": "construtor-aula-03",
-                  "problemFamilyKey": "simulado-construtor:canguru-p:5pts",
+                  "problemFamilyKey": "simulado-construtor:canguru-p:treino-avancado-17:5pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.canguru-p.v2.21"
@@ -1823,7 +1838,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A Debinha guardou 42 lápis em três caixas. A do meio tem o dobro da menor, e a maior tem o dobro da do meio. Quantos lápis há na maior?",
+                    "prompt": "Debinha guardou 42 lápis em três caixas. A do meio tem o dobro da menor, e a maior tem o dobro da do meio. Quantos lápis há na maior?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
@@ -1880,7 +1895,7 @@
                 },
                 "learning": {
                   "skillKey": "construtor-aula-18",
-                  "problemFamilyKey": "simulado-construtor:canguru-p:5pts",
+                  "problemFamilyKey": "simulado-construtor:canguru-p:treino-basico-18:5pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.canguru-p.v2.22"
@@ -1952,7 +1967,7 @@
                 },
                 "learning": {
                   "skillKey": "construtor-aula-06",
-                  "problemFamilyKey": "simulado-construtor:canguru-p:5pts",
+                  "problemFamilyKey": "simulado-construtor:canguru-p:treino-basico-06:5pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.canguru-p.v2.23"
@@ -1968,30 +1983,30 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Em cada roleta, as partes têm a mesma chance de sair. A Debinha gira as duas e soma os números. Qual é a chance de a soma dar 4?",
+                    "prompt": "Complete o quadro com estrela, lua, sol e coração, sem repetir figura na linha nem na coluna. Que figura fica no lugar do “?”?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "a",
-                          "label": "1 em 6"
+                          "label": "estrela"
                         },
                         {
                           "id": "b",
-                          "label": "2 em 6"
+                          "label": "coração"
                         },
                         {
                           "id": "c",
-                          "label": "1 em 4"
+                          "label": "sol"
                         },
                         {
                           "id": "d",
-                          "label": "1 em 5"
+                          "label": "lua"
                         },
                         {
                           "id": "e",
-                          "label": "4 em 6"
+                          "label": "cabe mais de uma"
                         },
                         {
                           "id": "blank",
@@ -2003,27 +2018,44 @@
                       "answerId": "b",
                       "feedbackByChoiceId": {
                         "blank": "Ficou em branco.",
-                        "a": "Achou só o 2 com 2. O 3 com 1 também dá 4.",
-                        "c": "Tratou as somas 2, 3, 4 e 5 como igualmente prováveis. A soma 3 sai de dois jeitos.",
-                        "d": "Contou as partes das duas roletas. Os casos são os pares de números.",
-                        "e": "4 em 6 é a chance de a soma não dar 4."
+                        "a": "A estrela já está na linha e na coluna do “?”.",
+                        "c": "O sol da última coluna só pode ficar na 1ª linha. Então ele não serve aqui.",
+                        "d": "A lua da 2ª linha só pode ficar na 1ª casa. Ali já não cabem coração, sol nem estrela.",
+                        "e": "Só uma serve. Procure primeiro as casas em que só cabe uma figura."
                       },
-                      "explanation": "Cada número da roleta 1 vai com cada número da roleta 2: são 6 casos, todos com a mesma chance. A soma dá 4 em 2 deles, 2 com 2 e 3 com 1: 2 em 6."
+                      "explanation": "Na 1ª linha faltam estrela e sol. A última coluna já tem estrela: ali vai o sol. Na 2ª linha, a 1ª casa só pode ser lua. Faltam coração e sol, e o sol já está na última coluna. No “?” vai o coração."
                     },
                     "figure": {
                       "kind": "explorador",
-                      "title": "As duas roletas",
-                      "description": "Duas roletas com ponteiro. A roleta 1 tem 3 partes iguais: 1, 2 e 3. A roleta 2 tem 2 partes iguais: 1 e 2.",
-                      "desenho": "cop-roletas",
+                      "title": "O quadro das quatro figuras",
+                      "description": "Um quadro de 4 linhas e 4 colunas. Na 1ª linha: coração, vazia, lua, vazia. Na 2ª: vazia, vazia, estrela, ponto de interrogação. Na 3ª: sol, lua, vazia, estrela. A 4ª linha está vazia.",
+                      "desenho": "ano-latino",
                       "valores": {
-                        "roletas": [[1, 2, 3], [1, 2]]
+                        "casas": [
+                          "coracao",
+                          "-",
+                          "lua",
+                          "-",
+                          "-",
+                          "-",
+                          "estrela",
+                          "?",
+                          "sol",
+                          "lua",
+                          "-",
+                          "estrela",
+                          "-",
+                          "-",
+                          "-",
+                          "-"
+                        ]
                       }
                     }
                   }
                 },
                 "learning": {
-                  "skillKey": "construtor-aula-09",
-                  "problemFamilyKey": "simulado-construtor:canguru-p:5pts",
+                  "skillKey": "construtor-aula-12",
+                  "problemFamilyKey": "simulado-construtor:canguru-p:treino-intermediario-19:5pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.canguru-p.v2.24"
@@ -2073,21 +2105,18 @@
           "skillKeys": [
             "construtor-aula-02",
             "construtor-aula-03",
-            "construtor-aula-04",
             "construtor-aula-05",
             "construtor-aula-06",
             "construtor-aula-07",
-            "construtor-aula-08",
             "construtor-aula-09",
             "construtor-aula-10",
             "construtor-aula-11",
-            "construtor-aula-13",
+            "construtor-aula-12",
             "construtor-aula-15",
             "construtor-aula-16",
             "construtor-aula-17",
             "construtor-aula-18",
             "construtor-aula-19",
-            "construtor-aula-21",
             "construtor-aula-22",
             "construtor-aula-23",
             "construtor-aula-24"

@@ -234,8 +234,23 @@ function saltos() {
 }
 
 // 4. A fita em seis partes: partes, medida conhecida, quantas partes ela cobre e quantas pintar.
-const FITA = { 57: [6, 12, 6, 0], 58: [6, 18, 6, 0], 59: [8, 48, 8, 3], 60: [6, 15, 3, 6] }
+const FITA = { 57: [6, 12, 6, 0], 59: [8, 48, 8, 3], 60: [6, 15, 3, 6] }
 function fita() {
+  if (i === 58) {
+    const tira = (y, p, q, nome) =>
+      rep(
+        p,
+        (k) =>
+          rect(10 + (k * 440) / p, y, 440 / p, 46, k < q ? gold : 'white', 3) +
+          tx(10 + ((k + 0.5) * 440) / p, y + 31, nome, 20),
+      )
+    return {
+      tela:
+        svg(460, 134, tira(8, 2, 1, '1/2') + tira(78, 6, s.n, '1/6')) +
+        contador('Partes pintadas', 6),
+      faz: 'Pinte a fita de baixo até o pedaço amarelo ficar do tamanho do de cima.',
+    }
+  }
   const [partes, medida, cobre, pinta] = FITA[i],
     certo = medida / cobre,
     max = certo + 2,
@@ -269,6 +284,7 @@ function fita() {
     ...(i === 57 && {
       valor: s.n,
       falta: s.n ? '' : 'Escolha o tamanho de cada parte.',
+      engano: s.n > 4 ? '6 partes de ' + s.n + ' cm fazem ' + 6 * s.n + ' cm. A fita tem 12.' : '',
     }),
   }
 }
@@ -430,21 +446,13 @@ function blocoEscondido() {
   }
   if (i === 134)
     return {
-      tela: emColunas(
-        3,
-        PECAS.map((p, j) =>
-          marca(
-            j,
-            cubos(p.map((k) => casa3d(k, cores[j]))).replace(
-              'class=art',
-              'style="width:' + [150, 76, 150][j] + 'px;max-width:100%;display:block;margin:auto"',
-            ) +
-              'Peça ' +
-              (j + 1),
-          ),
+      tela:
+        molde(s.n) +
+        controles(
+          muda('Dobrar um pouco', 's.n++', s.n < 3),
+          muda('Abrir um pouco', 's.n--', s.n > 0),
         ),
-      ),
-      faz: 'Marque cada peça depois de contar os cubinhos dela.',
+      faz: 'O 1 fica no chão. Dobre o molde aos poucos, até fechar o cubo.',
     }
   // A primeira peça já está no lugar. As outras entram onde a criança toca, se couberem.
   if (s.pieces[0]?.length !== 5) s.pieces = [[...PECAS[0]]]
@@ -699,22 +707,74 @@ const PARES = {
     ['Sol', 'Balão'],
   ],
   86: [2, 6],
-  87: [3, 5],
-  88: [4, 4],
   89: [5, 4, 1],
 }
+// Uma tabela com o que vai nas linhas, o que vai nas colunas e um botão em cada encontro.
+const tabelaDePares = (linhas, colunas, casa) =>
+  '<div class=pairGrid><div class=grid style="grid-template-columns:repeat(' +
+  (colunas.length + 1) +
+  ',auto);align-items:center;justify-items:center"><span></span>' +
+  colunas.join('') +
+  linhas.map((l, r) => l + rep(colunas.length, (c) => casa(r, c))).join('') +
+  '</div></div>'
+const moldura = (c) => '<b class="frameShape f' + c + '" style="margin:auto"></b>'
+const MOLDURAS = ['quadrada', 'redonda', 'de canto redondo', 'tracejada', 'dupla', 'pontilhada']
+const SIMBOLOS = ['★', '◆', '●', '▲', '■']
+function tresEscolhas() {
+  return {
+    tela: emColunas(
+      2,
+      [
+        ['Azul', '#1b5cf3'],
+        ['Laranja', '#d2550b'],
+      ].map(([nome, cor], k) =>
+        box(
+          nome,
+          tabelaDePares(
+            SIMBOLOS.slice(0, 3).map((t) =>
+              big(t).replace('class=big', 'class=big style="color:' + cor + '"'),
+            ),
+            range(3).map(moldura),
+            (r, c) => {
+              const j = k * 9 + r * 3 + c
+              return marca(
+                j,
+                s.a.includes(j) ? '✓' : '·',
+                nome + ', símbolo ' + (r + 1) + ' com moldura ' + MOLDURAS[c],
+              )
+            },
+          ),
+        ),
+      ),
+    ),
+    faz: 'Cada lugar das tabelas é um adesivo diferente. Marque uma linha de cada vez.',
+  }
+}
+function somaDasRoletas() {
+  if (cardMode) return { tela: row(roleta([1, 2, 3]) + roleta([1, 2, 3])) }
+  return {
+    tela: tabelaDePares([1, 2, 3].map(big), [1, 2, 3].map(big), (r, c) => {
+      const j = r * 3 + c
+      return marca(
+        j,
+        s.a.includes(j) ? r + c + 2 : '+',
+        'Uma roleta no ' + (r + 1) + ' e a outra no ' + (c + 1),
+      )
+    }),
+    faz: 'Cada lugar é um jeito de as roletas pararem. Toque em todos e olhe a soma que mais aparece.',
+  }
+}
 function combinacoes() {
+  if (i === 87) return tresEscolhas()
+  if (i === 88) return somaDasRoletas()
   const [L, C, proibido] = PARES[i],
-    simbolos = ['★', '◆', '●', '▲', '■'],
     adesivo = typeof L === 'number',
     linhas = adesivo ? L : L.length,
-    colunas = adesivo ? C : C.length,
-    molduras = ['quadrada', 'redonda', 'de canto redondo', 'tracejada', 'dupla', 'pontilhada'],
-    moldura = (c) => '<b class="frameShape f' + c + '" style="margin:auto"></b>'
+    colunas = adesivo ? C : C.length
   if (cardMode)
     return {
       tela:
-        box('Símbolos', big(simbolos.slice(0, linhas).join(' '))) +
+        box('Símbolos', big(SIMBOLOS.slice(0, linhas).join(' '))) +
         box(
           'Molduras',
           '<div class=pairGrid style="display:flex;gap:14px;justify-content:center">' +
@@ -740,14 +800,14 @@ function combinacoes() {
           c = (j % (colunas + 1)) - 1
         if (r < 0 && c < 0) return '<span></span>'
         if (r < 0) return adesivo ? moldura(c) : '<b>' + C[c] + '</b>'
-        if (c < 0) return adesivo ? big(simbolos[r]) : '<b>' + L[r] + '</b>'
+        if (c < 0) return adesivo ? big(SIMBOLOS[r]) : '<b>' + L[r] + '</b>'
         return btn(
           s.a.includes(j) ? '✓' : '·',
           'marcarPar(' + j + ',' + Number(!!proibido && r === 0 && c === 1) + ')',
           s.a.includes(j),
           'aria-label="' +
             (adesivo
-              ? 'Símbolo ' + (r + 1) + ' com moldura ' + molduras[c]
+              ? 'Símbolo ' + (r + 1) + ' com moldura ' + MOLDURAS[c]
               : L[r] + ' com ' + C[c].toLowerCase()) +
             '"',
         )
@@ -992,7 +1052,7 @@ function filaDeCriancas() {
       faz: 'Monte a fila com as pistas. Depois conte todas as crianças.',
     }
   if (i === 93) {
-    const nomes = ['Ana', 'Bia', 'Caio', 'Davi']
+    const nomes = ['Debinha', 'Júlio', 'Dedé', 'Helena']
     return {
       tela:
         emColunas(
@@ -1050,8 +1110,44 @@ function partes() {
 }
 
 // 14. O mosaico: claras e escuras de um modelo.
-const MODELO = { 65: [2, 6], 66: [3, 5], 67: [2, 7], 68: [4, 3] }
+const MODELO = { 65: [2, 6], 66: [3, 5], 68: [4, 3] }
+// O mosaico do espelho tem 4 linhas de 6. Cada linha diz o que está pintado de cada lado.
+const ESPELHO = ['.x.|...', 'xxx|x..', '.xx|...', '..x|x..']
+function espelho() {
+  const pintado = (y, x) => ESPELHO[y].replace('|', '')[x] === 'x'
+  window.espelhar = (k) => {
+    if (!pintado(Math.floor(k / 6), 5 - (k % 6))) {
+      pose(1)
+      return msg('Do outro lado do espelho, esse lugar está vazio.')
+    }
+    toggle(k)
+  }
+  return {
+    tela:
+      '<div class=grid style="grid-template-columns:repeat(3,auto) 7px repeat(3,auto)">' +
+      rep(4, (y) =>
+        rep(
+          6,
+          (x) =>
+            (x === 3 ? '<span style="background:#172541;border-radius:4px"></span>' : '') +
+            (x < 3 || pintado(y, x) || cardMode
+              ? '<div class=cell style="background:' +
+                (pintado(y, x) ? gold : 'white') +
+                ';box-shadow:inset 0 0 0 2px var(--edge)"></div>'
+              : btn(
+                  '',
+                  'espelhar(' + (y * 6 + x) + ')',
+                  s.a.includes(y * 6 + x),
+                  'aria-label="Linha ' + (y + 1) + ', quadradinho ' + (x + 1) + '"',
+                )),
+        ),
+      ) +
+      '</div>',
+    faz: 'A linha escura é o espelho. Pinte o lado direito até ele ficar igual ao esquerdo.',
+  }
+}
 function mosaico() {
+  if (i === 67) return espelho()
   const [c, e] = MODELO[i],
     { n } = s,
     largo = Math.max(c, e),
@@ -1145,20 +1241,8 @@ function caixas() {
 
 // 16. Quem usa os dois clubes: quantos jogam bola, quantos nadam, quantos fazem os dois e o total.
 const CLUBES = { 82: [5, 4, 1], 83: [6, 5, 2], 84: [7, 6, 3, 12], 85: [7, 5, 2, 10] }
-const NOMES = [
-  'Ana',
-  'Bia',
-  'Caio',
-  'Davi',
-  'Eva',
-  'Gil',
-  'Iara',
-  'João',
-  'Lia',
-  'Nina',
-  'Rui',
-  'Téo',
-]
+// São 12 crianças: cada uma tem um crachá com uma letra.
+const NOMES = [...'ABCDEFGHIJKL']
 function clubes() {
   const [bola, nada, dois, total] = CLUBES[i],
     listaBola = range(bola),
@@ -1170,7 +1254,7 @@ function clubes() {
       box(
         nome,
         '<div style="display:flex;flex-wrap:wrap;gap:6px;justify-content:center">' +
-          quem.map((j) => marca(j, NOMES[j])).join('') +
+          quem.map((j) => marca(j, NOMES[j], 'Crachá ' + NOMES[j])).join('') +
           '</div>',
       )
   if (cardMode)
@@ -1198,7 +1282,7 @@ function clubes() {
       (total ? tag('Clube: ' + total + ' crianças') : '') +
       lista('Bola', listaBola) +
       lista('Natação', listaNada),
-    faz: 'Toque nos nomes para contar. Quem está nas duas listas acende nas duas.',
+    faz: 'Cada letra é o crachá de uma criança. Quem está nas duas listas acende nas duas.',
   }
 }
 
@@ -1288,10 +1372,31 @@ function cofre() {
 }
 
 // 18. A oficina das operações
-const OFICINA = { 98: [2, 6], 99: [4, 5], 100: [7, 24], 101: [6, 25, 14] }
+const OFICINA = { 98: [2, 6], 99: [4, 5], 101: [6, 25, 14] }
 const PARTILHA = { 9: [27, 3, 'Criança', 'figurinhas'], 12: [40, 8, 'Saquinho', 'botões'] }
 function oficina() {
   const { a, n } = s
+  if (i === 100)
+    return {
+      tela:
+        tag(cardMode ? 'São 36 lápis' : 'Ainda para guardar: ' + (36 - 3 * n) + ' lápis') +
+        emColunas(
+          2,
+          ['Caixa pequena', 'Caixa grande'].map((nome, j) =>
+            box(
+              nome,
+              cardMode
+                ? big(j ? 'o dobro' : '?')
+                : '<div class=shares>' + (dots(n * (j + 1)) || '–') + '</div>',
+            ),
+          ),
+        ) +
+        controles(
+          muda('Pôr 1 na pequena e 2 na grande', 's.n++', n < 12),
+          muda('Tirar 1 da pequena e 2 da grande', 's.n--', n > 0),
+        ),
+      faz: 'A grande recebe sempre o dobro. Guarde até não sobrar nada. Depois conte a pequena.',
+    }
   if (PARTILHA[i]) {
     const [total, quantos, nome, coisas] = PARTILHA[i]
     return {
@@ -1331,19 +1436,26 @@ function oficina() {
 }
 
 // 19. Troca de dez
-const CONTAS = { 102: [1227, 2368], 103: [1357, 2468], 104: [5003, -2748], 105: [3600, -1257] }
+const CONTAS = { 102: [1227, 2368], 103: [250, 175], 104: [500, -365], 105: [3600, -1257] }
 function trocaDeDez() {
   const [x, y] = CONTAS[i],
     menos = y < 0,
     cima = String(x).split('').map(Number),
     baixo = String(Math.abs(y)).split('').map(Number),
-    nomes = ['Milhar', 'Centena', 'Dezena', 'Unidade']
+    // Nos casos de dinheiro, a conta é em centavos: 1 real são 10 moedas de 10 centavos.
+    dinheiro = cima.length === 3,
+    nomes = dinheiro
+      ? ['1 real', '10 centavos', '1 centavo']
+      : ['Milhar', 'Centena', 'Dezena', 'Unidade'],
+    quanto = (t) => (dinheiro ? 'R$ ' + (t / 100).toFixed(2).replace('.', ',') : milhar(t)),
+    colunas = nomes.length,
+    ordens = '<div class=orders style="grid-template-columns:repeat(' + colunas + ',1fr)">'
   if (cardMode)
     return {
       tela:
-        '<div class=orders>' +
+        ordens +
         rep(
-          4,
+          colunas,
           (j) =>
             '<div><b>' +
             nomes[j] +
@@ -1354,10 +1466,10 @@ function trocaDeDez() {
             '</strong></div>',
         ) +
         '</div>' +
-        tag(milhar(x) + (menos ? ' − ' : ' + ') + milhar(Math.abs(y)) + ' = ?'),
+        tag(quanto(x) + (menos ? ' − ' : ' + ') + quanto(Math.abs(y)) + ' = ?'),
     }
   // `s.v` guarda as trocas: na soma, quantas dezenas saíram da coluna; na conta de menos, o número de cima.
-  if (s.v.length !== 4) s.v = menos ? cima : [0, 0, 0, 0]
+  if (s.v.length !== colunas) s.v = menos ? [...cima] : cima.map(() => 0)
   const veio = (j) => (menos ? 0 : s.v[j + 1] || 0)
   window.trocaOrdem = (j) => {
     if (menos) {
@@ -1381,12 +1493,12 @@ function trocaDeDez() {
     }
     change()
   }
-  const mudou = s.v.toString() !== (menos ? cima : [0, 0, 0, 0]).toString()
+  const mudou = s.v.toString() !== (menos ? cima : cima.map(() => 0)).toString()
   return {
     tela:
-      '<div class=orders>' +
+      ordens +
       rep(
-        4,
+        colunas,
         (j) =>
           '<div><b>' +
           nomes[j] +
@@ -1397,14 +1509,14 @@ function trocaDeDez() {
               '</strong><small>tirar ' +
               baixo[j] +
               '</small>' +
-              (j < 3
+              (j < colunas - 1
                 ? btn(
                     '1 vira 10',
                     'trocaOrdem(' + j + ')',
                     false,
                     'aria-label="Trocar 1 de ' +
                       nomes[j].toLowerCase() +
-                      ' por 10 da ordem à direita" ' +
+                      ' por 10 da coluna à direita" ' +
                       (s.v[j] ? '' : 'disabled'),
                   )
                 : '')
@@ -1422,9 +1534,13 @@ function trocaDeDez() {
       ) +
       '</div>' +
       row(btn('Desfazer as trocas', 's.v=[];change()', false, mudou ? '' : 'disabled')),
-    faz: menos
-      ? 'Quando não der para tirar, troque 1 da ordem à esquerda por 10. Comece pela unidade.'
-      : 'Some cada coluna, a partir da unidade. Quando passar de 9, troque 10 por 1 da coluna à esquerda.',
+    faz: dinheiro
+      ? menos
+        ? 'Quando não der para tirar, troque 1 da coluna à esquerda por 10. Comece pelo centavo.'
+        : 'Some cada coluna, a partir do centavo. Quando passar de 9, troque 10 por 1 da esquerda.'
+      : menos
+        ? 'Quando não der para tirar, troque 1 da ordem à esquerda por 10. Comece pela unidade.'
+        : 'Some cada coluna, a partir da unidade. Quando passar de 9, troque 10 por 1 da coluna à esquerda.',
   }
 }
 
@@ -1588,7 +1704,7 @@ function comSobra() {
 }
 
 // 22. A régua que não começa no zero: começo, fim (ou o tamanho) e quantos espaços a régua mostra.
-const REGUA = { 53: [3, 9, 12], 54: [2, 7, 12], 55: [7, 16, 17], 56: [5, null, 15] }
+const REGUA = { 53: [3, 9, 12], 54: [2, 7, 12], 55: [7, 15.5, 17], 56: [5, null, 15] }
 function regua() {
   const { a, n } = s
   if (i === 25) {
@@ -1688,9 +1804,12 @@ function regua() {
         ' 34" style="width:100%;display:block;overflow:visible" fill="none" stroke="#172541" stroke-width="2">' +
         rep(tem + 1, (j) => path('M' + j * W + ' 0v10') + tx(j * W, 30, j, 18)) +
         '</svg></div>',
-      faz: ate
-        ? 'Cada espaço da régua mede 1 cm. Marque os que ficam embaixo da fita.'
-        : 'Cada espaço da régua mede 1 cm. Marque 8 espaços a partir do 5.',
+      faz:
+        i === 55
+          ? 'Cada espaço mede 1 cm. No último, a fita cobre só a metade: 0,5 cm.'
+          : ate
+            ? 'Cada espaço da régua mede 1 cm. Marque os que ficam embaixo da fita.'
+            : 'Cada espaço da régua mede 1 cm. Marque 8 espaços a partir do 5.',
     }
   }
   if (i === 117) {
@@ -1724,29 +1843,48 @@ function regua() {
       faz: 'Ande do 365 até o fim da fita. Depois junte os saltos.',
     }
   }
-  const metros = { 114: 2, 115: 3, 116: 4 }[i],
+  if (i === 115)
+    return {
+      tela: emColunas(
+        1,
+        [
+          [360, '1 metro', '100 centímetros'],
+          [180, '0,5 metro', '50 centímetros'],
+        ].map(([w, antes, depois], j) =>
+          marca(
+            j,
+            figura(
+              w,
+              w,
+              56,
+              rect(4, 6, w - 8, 42, j ? gold : mint, 4) +
+                tx(w / 2, 34, a.includes(j) ? depois : antes, 20),
+            ),
+            antes,
+          ),
+        ),
+      ),
+      faz: '1,5 metro é 1 metro e mais meio metro. Toque em cada pedaço para trocar por centímetros.',
+    }
+  const metros = { 114: 2, 116: 4 }[i],
     corta = i === 116
   return {
-    tela:
-      emColunas(
-        corta ? 2 : 1,
-        range(metros).map((j) => {
-          const on = a.includes(j) && !cardMode,
-            barra = figura(
-              corta ? 220 : 360,
-              corta ? 240 : 360,
-              56,
-              rect(4, 6, corta ? 232 : 352, 42, mint, 4) +
-                (on && corta
-                  ? path('M120 6V48') + tx(62, 34, '50 cm', 19) + tx(178, 34, '50 cm', 19)
-                  : tx(corta ? 120 : 180, 34, on ? '100 centímetros' : '1 metro', 20)),
-            )
-          return cardMode ? barra : marca(j, barra, j + 1 + 'º metro')
-        }),
-      ) +
-      (i === 115
-        ? figura(150, 150, 56, rect(4, 6, 141, 42, gold, 4) + tx(74, 34, '40 centímetros', 16))
-        : ''),
+    tela: emColunas(
+      corta ? 2 : 1,
+      range(metros).map((j) => {
+        const on = a.includes(j) && !cardMode,
+          barra = figura(
+            corta ? 220 : 360,
+            corta ? 240 : 360,
+            56,
+            rect(4, 6, corta ? 232 : 352, 42, mint, 4) +
+              (on && corta
+                ? path('M120 6V48') + tx(62, 34, '50 cm', 19) + tx(178, 34, '50 cm', 19)
+                : tx(corta ? 120 : 180, 34, on ? '100 centímetros' : '1 metro', 20)),
+          )
+        return cardMode ? barra : marca(j, barra, j + 1 + 'º metro')
+      }),
+    ),
     faz: corta
       ? 'Toque em cada metro para cortar em pedaços de 50 cm. Depois conte os pedaços.'
       : 'Toque em cada metro para trocar por centímetros. Depois faça a conta.',
@@ -1764,7 +1902,7 @@ function semanas() {
       7,
       nomes.map(
         (t, j) =>
-          '<div class=cell style="width:62px' +
+          '<div class=cell style="width:min(62px,5.4vw)' +
           (j === m ? ';background:' + gold : '') +
           '">' +
           t +
@@ -1814,7 +1952,7 @@ function semanas() {
 }
 
 // 24. O maior cadeado
-const CARTAS = { 122: [0, 2, 3], 123: [0, 4, 5, 7], 124: [0, 4, 5], 125: [0, 3, 5, 8] }
+const CARTAS = { 122: [0, 2, 3], 123: [0, 4, 5, 7], 124: [2, 4, 5, 8], 125: [0, 3, 5, 8] }
 function cadeado() {
   const cartas = CARTAS[i],
     { a } = s
@@ -1835,13 +1973,18 @@ function cadeado() {
             btn(big(t), 'toggle(' + t + ')', s.a.includes(t), 'aria-label="Carta ' + t + '"'),
           )
           .join(''),
-      ),
+      ) +
+      (i === 124 && s.a.length === 4
+        ? tag('De ' + milhar(numero) + ' até 5.000: ' + milhar(Math.abs(5000 - numero)))
+        : ''),
     faz: 'Toque nas cartas na ordem do seu número. Toque de novo para tirar.',
     ...(direto && {
       valor: numero,
       falta: s.a.length < cartas.length ? 'Use todas as cartas, uma vez cada.' : '',
       engano: !s.a[0]
-        ? ''
+        ? i === 123 && numero !== 457
+          ? 'Com zero na frente, ' + s.a.join('') + ' é só ' + numero + '. Ele tem três algarismos.'
+          : ''
         : i === 123 && numero > 4057 && ![4075, 4507, 5047, 7540].includes(numero)
           ? s.a[0] === 4
             ? 'Em ' +
@@ -1859,9 +2002,20 @@ function cadeado() {
 }
 
 // 25. Triângulos escondidos: quantos cantos.
-const CANTOS = { 126: 5, 127: 6, 128: 8 }
+const CANTOS = { 126: 5, 127: 6 }
 function triangulos() {
   const { a, n } = s
+  if (i === 128)
+    return {
+      tela:
+        poly(5, cardMode ? [] : a.flatMap((j) => [2, 3].map((k) => [j, (j + k) % 5])), true) +
+        controles(
+          range(5)
+            .map((j) => marca(j, j + 1, 'Diagonais do canto ' + (j + 1)))
+            .join(''),
+        ),
+      faz: 'Toque em um canto para ver as diagonais dele. Conte cada linha uma vez só.',
+    }
   if (i === 129) {
     if (cardMode) return { tela: row(box('Triângulos', big(7)) + box('Cantos', big('?'))) }
     const q = n + 4

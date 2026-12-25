@@ -183,7 +183,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 82",
-        "description": "Resolver, conferir e explicar uma relação de divisao euclidiana.",
+        "description": "Resolver e conferir um problema sobre divisão com sobra e números grandes.",
         "objectives": [
           {
             "key": "objetivo",
@@ -251,10 +251,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "São 1.063 adesivos em pacotes de 7. Quantos pacotes ficam cheios?",
+                    "prompt": "Uma festa na ilha terá 12.300 pessoas. O navio leva 1.000 em cada viagem. Quantas viagens ele faz para levar todas?",
                     "hints": [
-                      "100 pacotes levam 700 adesivos. Restam 363.",
-                      "50 pacotes levam 350. Quantos adesivos restam? Dá para mais um pacote?"
+                      "Quantos milhares inteiros há em 12.300?",
+                      "Quem sobra também precisa viajar."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -262,23 +262,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 151,
+                      "value": 13,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 6,
-                          "feedback": "6 são os adesivos que sobram. A pergunta quer pacotes."
+                          "value": 12,
+                          "feedback": "12 viagens levam 12.000 pessoas. Ainda ficam 300 esperando."
                         },
                         {
-                          "value": 152,
-                          "feedback": "152 pacotes pedem 1.064 adesivos. Falta 1."
+                          "value": 123,
+                          "feedback": "123 viagens seria levando 100 pessoas por vez."
                         },
                         {
-                          "value": 150,
-                          "feedback": "150 pacotes usam 1.050. Restam 13, e ainda dá para encher mais."
+                          "value": 300,
+                          "feedback": "300 são as pessoas da última viagem."
+                        },
+                        {
+                          "value": 1230,
+                          "feedback": "1.230 viagens seria levando 10 pessoas por vez."
                         }
                       ],
-                      "explanation": "151 pacotes de 7 usam 1.057 adesivos. Sobram 6, que não enchem outro."
+                      "explanation": "12 viagens levam 12.000 pessoas. As outras 300 precisam de mais uma: 13 viagens."
                     },
                     "representationTools": "math-board"
                   }
@@ -515,7 +519,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 84",
-        "description": "Resolver, conferir e explicar uma relação de divisao euclidiana.",
+        "description": "Resolver e conferir um problema sobre dinheiro com centavos.",
         "objectives": [
           {
             "key": "objetivo",
@@ -583,10 +587,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "São 1.105 adesivos. Cada envelope leva 7. Quantos envelopes são precisos para guardar todos?",
+                    "prompt": "Dedé tem R$ 20,00. Cada volta no trenzinho custa R$ 4,50. Quantas voltas ele pode pagar?",
                     "hints": [
-                      "Forme os grupos de 7. Quantos grupos cheios você fez?",
-                      "Restou adesivo? Ele também precisa de um envelope."
+                      "Quanto custam 2 voltas juntas?",
+                      "2 voltas custam R$ 9,00. E 4 voltas?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -594,23 +598,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 158,
+                      "value": 4,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 157,
-                          "feedback": "157 envelopes guardam 1.099. Ainda há adesivos de fora."
+                          "value": 5,
+                          "feedback": "5 voltas custam R$ 22,50. Passa dos 20 reais."
                         },
                         {
-                          "value": 6,
-                          "feedback": "6 são os adesivos do último envelope."
+                          "value": 3,
+                          "feedback": "Depois de 3 voltas ainda sobram R$ 6,50. Dá para pagar mais uma."
                         },
                         {
-                          "value": 150,
-                          "feedback": "150 envelopes guardam 1.050. Faltam 55 adesivos."
+                          "value": 2,
+                          "feedback": "2 é o número de reais que sobra no fim."
                         }
                       ],
-                      "explanation": "157 envelopes guardam 1.099. Os 6 que restam precisam de mais um: 158."
+                      "explanation": "4 voltas custam R$ 18,00, e sobram R$ 2,00. Não dá para outra volta."
                     },
                     "representationTools": "math-board"
                   }
@@ -850,7 +854,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 86",
-        "description": "Resolver, conferir e explicar uma relação de medidas unidades.",
+        "description": "Resolver e conferir um problema sobre quilos e gramas com vírgula.",
         "objectives": [
           {
             "key": "objetivo",
@@ -918,37 +922,34 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma mochila aguenta 3 quilos. Dentro há dois livros de 1.200 gramas cada um. Quantos gramas ainda cabem?",
+                    "prompt": "Uma caixa leva 2,5 quilos de arroz e 3,75 quilos de feijão. Quantos quilos são ao todo?",
                     "hints": [
-                      "Quanto pesam os dois livros juntos?",
-                      "3 quilos são 3.000 gramas. Quanto falta?"
+                      "Separe os quilos inteiros do resto. 0,5 quilo são 500 gramas.",
+                      "500 mais 750 gramas passam de 1 quilo. Quanto passa?"
                     ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"],
-                      "unit": {
-                        "symbol": "g"
-                      }
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 600,
+                      "value": 6.25,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 1800,
-                          "feedback": "1.800 tira só um livro. São dois."
+                          "value": 5.8,
+                          "feedback": "0,5 vale 500 gramas, e não 50. Junte 500 com 750."
                         },
                         {
-                          "value": 2400,
-                          "feedback": "2.400 é o peso dos dois livros. Quanto falta para 3 quilos?"
+                          "value": 5.25,
+                          "feedback": "500 gramas mais 750 gramas passam de 1 quilo. Faltou juntar esse quilo."
                         },
                         {
-                          "value": 400,
-                          "feedback": "400 falta de 2.600 até 3.000. Os livros pesam 2.400."
+                          "value": 6.75,
+                          "feedback": "6,75 é 3 mais 3,75. O arroz pesa 2,5 quilos."
                         }
                       ],
-                      "explanation": "Os livros pesam 2.400 gramas. 3 quilos são 3.000. 3.000 − 2.400 = 600."
+                      "explanation": "2 + 3 = 5 quilos. 500 + 750 = 1.250 gramas, que são 1,25 quilo. Ao todo: 6,25 quilos."
                     },
                     "representationTools": "math-board"
                   }
@@ -1256,7 +1257,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma caixa aguenta 5 quilos. Já há 4.650 gramas nela. O Dedé quer pôr um livro de 500 gramas. De quantos gramas o peso vai passar?",
+                    "prompt": "Uma caixa aguenta 5 quilos. Já há 4.650 gramas nela. Dedé quer pôr um livro de 500 gramas. De quantos gramas o peso vai passar?",
                     "hints": [
                       "Quanto pesa tudo junto, com o livro?",
                       "5 quilos são 5.000 gramas. Quanto passou?"
@@ -2947,7 +2948,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O Dedé guarda bolinhas em 2 caixas, sem olhar. Quantas bolinhas ele precisa guardar para ter certeza de que uma das caixas ficou com 4 ou mais?",
+                    "prompt": "Dedé guarda bolinhas em 2 caixas, sem olhar. Quantas bolinhas ele precisa guardar para ter certeza de que uma das caixas ficou com 4 ou mais?",
                     "hints": [
                       "Pense no maior azar: quantas cabem sem nenhuma caixa chegar a 4?",
                       "E se vier mais uma bolinha?"
@@ -3045,7 +3046,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 99",
-        "description": "Resolver, conferir e explicar uma relação de gavetas.",
+        "description": "Resolver e conferir um problema sobre a chance em uma roleta.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3113,34 +3114,40 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A Debinha guarda bolinhas em 3 caixas, sem olhar. Quantas bolinhas ela precisa guardar para ter certeza de que uma das caixas ficou com 4 ou mais?",
+                    "prompt": "A roleta tem 8 partes iguais: 3 azuis e 5 amarelas. Qual é a chance de ela parar no azul?",
                     "hints": [
-                      "Pense no maior azar: quantas cabem sem nenhuma caixa chegar a 4?",
-                      "E se vier mais uma bolinha?"
+                      "Em quantas partes a roleta pode parar?",
+                      "Quantas dessas partes são azuis?"
                     ],
-                    "kind": "numeric",
+                    "kind": "choice",
                     "config": {
-                      "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"]
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "3 em 5"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "3 em 8"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "5 em 8"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "1 em 3"
+                        }
+                      ]
                     },
                     "solution": {
-                      "value": 10,
-                      "tolerance": 0,
-                      "misreads": [
-                        {
-                          "value": 9,
-                          "feedback": "Com 9, podem ficar 3 em cada caixa."
-                        },
-                        {
-                          "value": 12,
-                          "feedback": "Com 10 já dá certeza. Tente pôr 10 sem deixar 4 juntas."
-                        },
-                        {
-                          "value": 4,
-                          "feedback": "Com 4, elas podem ficar espalhadas pelas caixas."
-                        }
-                      ],
-                      "explanation": "No maior azar ficam 3 em cada caixa: 9. A próxima faz 4 em uma delas: 10."
+                      "answerId": "opcao-2",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "5 são só as partes amarelas. A roleta pode parar em qualquer uma das partes.",
+                        "opcao-3": "5 em 8 é a chance de parar no amarelo.",
+                        "opcao-4": "O azul tem 3 partes, mas a roleta tem mais que 3."
+                      },
+                      "explanation": "São 8 partes iguais e 3 são azuis. A chance de parar no azul é de 3 em 8."
                     },
                     "representationTools": "math-board"
                   }
@@ -3279,7 +3286,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Numa gaveta há muitas meias de 4 cores. O Dedé tira meias sem olhar. Quantas ele precisa tirar para ter certeza de ter 3 da mesma cor?",
+                    "prompt": "Numa gaveta há muitas meias de 4 cores. Dedé tira meias sem olhar. Quantas ele precisa tirar para ter certeza de ter 3 da mesma cor?",
                     "hints": [
                       "Pense no maior azar: quantas podem sair sem ter 3 da mesma cor?",
                       "E se ele tirar mais uma?"
@@ -3377,7 +3384,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 101",
-        "description": "Resolver, conferir e explicar uma relação de gavetas.",
+        "description": "Resolver e conferir um problema sobre o maior azar.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3445,10 +3452,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um pote tem muitas balas de 5 sabores. A Debinha tira balas sem olhar. Quantas ela precisa tirar para ter certeza de ter 2 do mesmo sabor?",
+                    "prompt": "Um pote tem 5 balas de uva e 3 de limão. Dedé tira balas sem olhar. Quantas ele precisa tirar para ter certeza de pegar os dois sabores?",
                     "hints": [
-                      "Pense no maior azar: quantas podem sair sem repetir o sabor?",
-                      "E se ela tirar mais uma?"
+                      "Pense no maior azar. Qual sabor pode sair mais vezes seguidas?",
+                      "Depois que esse sabor acaba, qual sai?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3461,18 +3468,22 @@
                       "misreads": [
                         {
                           "value": 2,
-                          "feedback": "As 2 primeiras podem ser de sabores diferentes."
+                          "feedback": "As 2 balas podem ser do mesmo sabor."
+                        },
+                        {
+                          "value": 4,
+                          "feedback": "As 4 podem ser todas de uva."
+                        },
+                        {
+                          "value": 8,
+                          "feedback": "8 são todas as balas. A certeza chega antes."
                         },
                         {
                           "value": 5,
-                          "feedback": "Com 5, pode sair uma de cada sabor."
-                        },
-                        {
-                          "value": 10,
-                          "feedback": "Com 6 já dá certeza. Tente tirar 6 sem repetir o sabor."
+                          "feedback": "No maior azar, as 5 são todas de uva."
                         }
                       ],
-                      "explanation": "No maior azar sai uma de cada sabor: 5. A próxima repete algum: 6."
+                      "explanation": "No maior azar, saem primeiro as 5 de uva. A próxima é de limão com certeza: 5 + 1 = 6."
                     },
                     "representationTools": "math-board"
                   }

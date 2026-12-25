@@ -524,7 +524,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um caminho tem 1 quilômetro. O Dedé já andou 400 metros. Quantos metros faltam?",
+                    "prompt": "Um caminho tem 1 quilômetro. Dedé já andou 400 metros. Quantos metros faltam?",
                     "hints": ["1 quilômetro são 1.000 metros.", "Quanto falta de 400 até 1.000?"],
                     "kind": "numeric",
                     "config": {
@@ -695,7 +695,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Lia saiu às 7h40 e chegou às 8h10. Como achar quantos minutos passaram?",
+                    "prompt": "Debinha saiu às 7h40 e chegou às 8h10. Como achar quantos minutos passaram?",
                     "hints": [
                       "Leve o relógio das 7h40 até a hora cheia.",
                       "Depois ande da hora cheia até a chegada."
@@ -1122,7 +1122,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um caminho tem 1 quilômetro. O Dedé já andou 400 metros. Quantos metros faltam?",
+                    "prompt": "Um caminho tem 1 quilômetro. Dedé já andou 400 metros. Quantos metros faltam?",
                     "hints": ["1 quilômetro são 1.000 metros.", "Quanto falta de 400 até 1.000?"],
                     "kind": "numeric",
                     "config": {
@@ -1293,7 +1293,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Lia saiu às 7h40 e chegou às 8h10. Como achar quantos minutos passaram?",
+                    "prompt": "Debinha saiu às 7h40 e chegou às 8h10. Como achar quantos minutos passaram?",
                     "hints": [
                       "Leve o relógio das 7h40 até a hora cheia.",
                       "Depois ande da hora cheia até a chegada."
@@ -3189,9 +3189,9 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma corrida começou às 9h. Bia terminou 1 hora e 20 minutos depois. Caio terminou às 10h05. Caio chegou quantos minutos antes de Bia?",
+                    "prompt": "Uma corrida começou às 9h. Debinha terminou 1 hora e 20 minutos depois. Dedé terminou às 10h05. Ele chegou quantos minutos antes de Debinha?",
                     "hints": [
-                      "A que horas Bia terminou?",
+                      "A que horas Debinha terminou?",
                       "Quantos minutos vão das 10h05 até esse horário?"
                     ],
                     "kind": "numeric",
@@ -3205,18 +3205,18 @@
                       "misreads": [
                         {
                           "value": 5,
-                          "feedback": "5 são os minutos do horário de Caio. Falta comparar com Bia."
+                          "feedback": "5 são os minutos do horário de Dedé. Falta comparar com Debinha."
                         },
                         {
                           "value": 20,
-                          "feedback": "20 vão das 10h até a chegada de Bia. Caio não chegou às 10h."
+                          "feedback": "20 vão das 10h até a chegada de Debinha. Dedé não chegou às 10h."
                         },
                         {
                           "value": 25,
                           "feedback": "25 é 20 mais 5. A pergunta quer a diferença."
                         }
                       ],
-                      "explanation": "Bia terminou às 10h20 e Caio às 10h05. De 5 até 20 são 15 minutos."
+                      "explanation": "Debinha terminou às 10h20 e Dedé às 10h05. De 5 até 20 são 15 minutos."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -3361,7 +3361,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O Dedé disse que a sala dele tem 8 centímetros de comprimento. O que está errado?",
+                    "prompt": "Dedé disse que a sala dele tem 8 centímetros de comprimento. O que está errado?",
                     "hints": [
                       "Mostre com os dedos quanto são 8 centímetros.",
                       "Que unidade serve para o tamanho de uma sala?"
@@ -3419,7 +3419,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma fita tem 1 metro e 40 centímetros. A Debinha quer pedaços de 20 centímetros. Coloque em ordem os passos para saber quantos pedaços ela corta.",
+                    "prompt": "Uma fita tem 1 metro e 40 centímetros. Debinha quer pedaços de 20 centímetros. Coloque em ordem os passos para saber quantos pedaços ela corta.",
                     "hints": [
                       "A fita e os pedaços precisam estar na mesma unidade.",
                       "Só dá para dividir depois de saber quantos centímetros a fita tem."
@@ -3789,9 +3789,9 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma corrida começou às 9h. Bia terminou 1 hora e 20 minutos depois. Caio terminou às 10h05. Caio chegou quantos minutos antes de Bia?",
+                    "prompt": "Uma corrida começou às 9h. Debinha terminou 1 hora e 20 minutos depois. Dedé terminou às 10h05. Ele chegou quantos minutos antes de Debinha?",
                     "hints": [
-                      "A que horas Bia terminou?",
+                      "A que horas Debinha terminou?",
                       "Quantos minutos vão das 10h05 até esse horário?"
                     ],
                     "kind": "numeric",
@@ -3805,18 +3805,18 @@
                       "misreads": [
                         {
                           "value": 5,
-                          "feedback": "5 são os minutos do horário de Caio. Falta comparar com Bia."
+                          "feedback": "5 são os minutos do horário de Dedé. Falta comparar com Debinha."
                         },
                         {
                           "value": 20,
-                          "feedback": "20 vão das 10h até a chegada de Bia. Caio não chegou às 10h."
+                          "feedback": "20 vão das 10h até a chegada de Debinha. Dedé não chegou às 10h."
                         },
                         {
                           "value": 25,
                           "feedback": "25 é 20 mais 5. A pergunta quer a diferença."
                         }
                       ],
-                      "explanation": "Bia terminou às 10h20 e Caio às 10h05. De 5 até 20 são 15 minutos."
+                      "explanation": "Debinha terminou às 10h20 e Dedé às 10h05. De 5 até 20 são 15 minutos."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -3961,7 +3961,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O Dedé disse que a sala dele tem 8 centímetros de comprimento. O que está errado?",
+                    "prompt": "Dedé disse que a sala dele tem 8 centímetros de comprimento. O que está errado?",
                     "hints": [
                       "Mostre com os dedos quanto são 8 centímetros.",
                       "Que unidade serve para o tamanho de uma sala?"
@@ -4019,7 +4019,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma fita tem 1 metro e 40 centímetros. A Debinha quer pedaços de 20 centímetros. Coloque em ordem os passos para saber quantos pedaços ela corta.",
+                    "prompt": "Uma fita tem 1 metro e 40 centímetros. Debinha quer pedaços de 20 centímetros. Coloque em ordem os passos para saber quantos pedaços ela corta.",
                     "hints": [
                       "A fita e os pedaços precisam estar na mesma unidade.",
                       "Só dá para dividir depois de saber quantos centímetros a fita tem."
@@ -12779,7 +12779,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 01",
-        "description": "Resolver, conferir e explicar uma relação de decimal.",
+        "description": "Resolver e conferir um problema sobre o maior número com as cartas.",
         "objectives": [
           {
             "key": "objetivo",
@@ -12847,10 +12847,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Use os algarismos 0, 2 e 3, uma vez cada um. Qual é o maior número de três algarismos que dá para formar?",
+                    "prompt": "Use os algarismos 0, 3, 5 e 7, uma vez cada um. Qual é o maior número de quatro algarismos que dá para formar?",
                     "hints": [
-                      "Qual algarismo deve ficar nas centenas para o número ser grande?",
-                      "Dos dois que sobraram, qual vai nas dezenas?"
+                      "O primeiro algarismo vale mais. Qual carta vai na frente?",
+                      "Ponha as outras cartas da maior para a menor."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -12858,31 +12858,31 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 320,
+                      "value": 7530,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 302,
-                          "feedback": "302 já começa com o 3. Troque o que vem depois."
+                          "value": 3057,
+                          "feedback": "3.057 é o menor número de quatro algarismos com essas cartas."
                         },
                         {
-                          "value": 230,
-                          "feedback": "230 começa com 2. Há um algarismo maior para as centenas."
+                          "value": 7053,
+                          "feedback": "Em 7.053 o zero vem cedo demais. Ponha antes as cartas maiores."
                         },
                         {
-                          "value": 203,
-                          "feedback": "203 começa com 2. Há um algarismo maior para as centenas."
+                          "value": 5730,
+                          "feedback": "5.730 começa com 5. Há uma carta maior para a frente."
                         },
                         {
-                          "value": 32,
-                          "feedback": "Com zero na frente, 032 é só 32. Ele tem dois algarismos."
+                          "value": 7350,
+                          "feedback": "Em 7.350 o 3 vem antes do 5. Troque os dois."
                         },
                         {
-                          "value": 23,
-                          "feedback": "Com zero na frente, 023 é só 23. Ele tem dois algarismos."
+                          "value": 7503,
+                          "feedback": "Em 7.503 o zero vem antes do 3. Troque os dois."
                         }
                       ],
-                      "explanation": "O 3 vai nas centenas e o 2 nas dezenas. O 0 fica no fim: 320."
+                      "explanation": "O maior algarismo vai na frente. Depois os outros, do maior para o menor: 7.530."
                     },
                     "representationTools": "math-board"
                   }
@@ -12953,7 +12953,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 02",
-        "description": "Resolver, conferir e explicar uma relação de decimal.",
+        "description": "Resolver e conferir um problema sobre o menor número com as cartas.",
         "objectives": [
           {
             "key": "objetivo",
@@ -13021,10 +13021,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Use os algarismos 0, 3 e 4, uma vez cada um. Qual é o maior número ímpar de três algarismos que dá para formar?",
+                    "prompt": "Use os algarismos 0, 2, 4, 7 e 9, uma vez cada um. Qual é o menor número de cinco algarismos que dá para formar?",
                     "hints": [
-                      "Um número é ímpar ou par por causa do último algarismo. Qual destes serve?",
-                      "O último é o 3. Arrume o 4 e o 0 nos outros lugares."
+                      "O zero não pode ser o primeiro. Qual é a menor carta depois dele?",
+                      "Depois da primeira carta, ponha as outras da menor para a maior."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -13032,31 +13032,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 403,
+                      "value": 20479,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 430,
-                          "feedback": "430 é o maior de todos. Mas ele é par, porque acaba em 0."
+                          "value": 2479,
+                          "feedback": "Com zero na frente, o número tem só quatro algarismos."
                         },
                         {
-                          "value": 304,
-                          "feedback": "304 acaba em 4. Ele é par."
+                          "value": 24079,
+                          "feedback": "Em 24.079 o 4 vem antes do zero. O zero deixa o número menor."
                         },
                         {
-                          "value": 340,
-                          "feedback": "340 acaba em 0. Ele é par."
+                          "value": 97420,
+                          "feedback": "97.420 é o maior número. A pergunta quer o menor."
                         },
                         {
-                          "value": 43,
-                          "feedback": "Com zero na frente, 043 é só 43. Ele tem dois algarismos."
-                        },
-                        {
-                          "value": 34,
-                          "feedback": "Com zero na frente, 034 é só 34. Ele tem dois algarismos."
+                          "value": 40279,
+                          "feedback": "40.279 começa com 4. Há uma carta menor que pode ir na frente."
                         }
                       ],
-                      "explanation": "Para ser ímpar, o número acaba em 3. Sobram o 4 e o 0: 403."
+                      "explanation": "O zero não pode ir na frente, então começa o 2. Depois vêm 0, 4, 7 e 9: 20.479."
                     },
                     "representationTools": "math-board"
                   }
@@ -13127,7 +13123,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 03",
-        "description": "Resolver, conferir e explicar uma relação de decimal.",
+        "description": "Resolver e conferir um problema sobre o número mais perto de 60.000.",
         "objectives": [
           {
             "key": "objetivo",
@@ -13195,10 +13191,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Use os algarismos 0, 4 e 5, uma vez cada um. Qual é o menor número de três algarismos que dá para formar?",
+                    "prompt": "Use os algarismos 0, 2, 5, 6 e 8, uma vez cada um. Qual número de cinco algarismos fica mais perto de 60.000?",
                     "hints": [
-                      "O 0 pode ficar nas centenas?",
-                      "Dos outros dois, qual deixa o número menor? Depois ponha o 0."
+                      "Comece com 6. Qual carta deixa o número logo acima de 60.000?",
+                      "Depois de 6 e 0, ponha as outras da menor para a maior."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -13206,23 +13202,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 405,
+                      "value": 60258,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 45,
-                          "feedback": "Com zero na frente, 045 é só 45. Ele tem dois algarismos."
+                          "value": 58620,
+                          "feedback": "De 58.620 até 60.000 faltam 1.380. Teste também um número maior que 60.000."
                         },
                         {
-                          "value": 450,
-                          "feedback": "450 já começa com o 4. Troque o que vem depois."
+                          "value": 60285,
+                          "feedback": "60.285 passa 285 do 60.000. Dá para passar menos."
                         },
                         {
-                          "value": 540,
-                          "feedback": "540 é o maior. A pergunta quer o menor."
+                          "value": 62058,
+                          "feedback": "62.058 passa 2.058 do 60.000. Ponha o zero logo depois do 6."
+                        },
+                        {
+                          "value": 60528,
+                          "feedback": "60.528 passa 528 do 60.000. Dá para passar menos."
                         }
                       ],
-                      "explanation": "O 0 não pode ir na frente. O 4 vai nas centenas e o 0 nas dezenas: 405."
+                      "explanation": "Começando com 6 e 0, o menor é 60.258: passa só 258. Abaixo de 60.000, o maior é 58.620, que está mais longe."
                     },
                     "representationTools": "math-board"
                   }
@@ -13293,7 +13293,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 04",
-        "description": "Resolver, conferir e explicar uma relação de decimal.",
+        "description": "Resolver e conferir um problema sobre o valor de cada algarismo.",
         "objectives": [
           {
             "key": "objetivo",
@@ -13361,10 +13361,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Use os algarismos 0, 5 e 6, uma vez cada um. Quantos números de três algarismos dá para formar?",
+                    "prompt": "Um número tem 3 centenas de milhar, 4 milhares, 12 dezenas e 5 unidades. Que número é esse?",
                     "hints": [
-                      "Escreva os números que começam com 5.",
-                      "Agora os que começam com 6. O 0 pode começar?"
+                      "Quanto valem 12 dezenas?",
+                      "Não há dezena de milhar. Nesse lugar vai o zero."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -13372,23 +13372,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 4,
+                      "value": 304125,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 6,
-                          "feedback": "6 conta 056 e 065. Com zero na frente, eles têm só dois algarismos."
+                          "value": 34125,
+                          "feedback": "Em 34.125 o 3 vale 30 mil. São 3 centenas de milhar: 300 mil."
                         },
                         {
-                          "value": 2,
-                          "feedback": "2 são só os que começam com 5. Faltam os outros."
+                          "value": 340125,
+                          "feedback": "Em 340.125 o 4 vale 40 mil. São só 4 milhares."
                         },
                         {
-                          "value": 3,
-                          "feedback": "3 é a quantidade de algarismos. Escreva os números."
+                          "value": 304017,
+                          "feedback": "12 dezenas valem 120, e não 12."
+                        },
+                        {
+                          "value": 304025,
+                          "feedback": "12 dezenas passam de 100. Faltou uma centena."
                         }
                       ],
-                      "explanation": "São 506, 560, 605 e 650: 4 números."
+                      "explanation": "300.000 + 4.000 + 120 + 5 = 304.125. As 12 dezenas viram 1 centena e 2 dezenas."
                     },
                     "representationTools": "math-board"
                   }
@@ -13459,7 +13463,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 05",
-        "description": "Resolver, conferir e explicar uma relação de igualdade.",
+        "description": "Resolver e conferir um problema sobre valores iguais dos dois lados.",
         "objectives": [
           {
             "key": "objetivo",
@@ -13527,10 +13531,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Duas caixas iguais e mais 2 valem 14. Quanto vale cada caixa?",
+                    "prompt": "De um lado há 3 caixas iguais e mais 4. Do outro, 1 caixa igual e mais 16. Os dois lados valem o mesmo. Quanto vale cada caixa?",
                     "hints": [
-                      "Tire dos dois lados o 2 que está fora das caixas.",
-                      "Sobrou só o valor das duas caixas. Reparta ao meio."
+                      "Tire 1 caixa de cada lado. O que sobra?",
+                      "Depois tire 4 de cada lado e divida o resto por 2."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -13543,18 +13547,22 @@
                       "misreads": [
                         {
                           "value": 12,
-                          "feedback": "12 é o valor das duas caixas juntas."
+                          "feedback": "12 é o que duas caixas valem juntas. A pergunta quer uma só."
                         },
                         {
-                          "value": 7,
-                          "feedback": "7 é metade de 14. Antes tire o 2 que está fora das caixas."
+                          "value": 5,
+                          "feedback": "Com 5 em cada caixa, um lado vale 19 e o outro vale 21."
                         },
                         {
-                          "value": 8,
-                          "feedback": "Duas caixas de 8 já dão 16. Passou de 14."
+                          "value": 4,
+                          "feedback": "Com 4 em cada caixa, um lado vale 16 e o outro vale 20."
+                        },
+                        {
+                          "value": 10,
+                          "feedback": "Com 10 em cada caixa, um lado vale 34 e o outro vale 26."
                         }
                       ],
-                      "explanation": "Tire 2 dos dois lados: 14 − 2 = 12. São duas caixas iguais: 12 ÷ 2 = 6."
+                      "explanation": "Tirando 1 caixa de cada lado, ficam 2 caixas mais 4 iguais a 16. As 2 caixas valem 12, e cada uma vale 6."
                     },
                     "representationTools": "math-board"
                   }
@@ -13625,7 +13633,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 06",
-        "description": "Resolver, conferir e explicar uma relação de igualdade.",
+        "description": "Resolver e conferir um problema sobre partes iguais e uma sobra.",
         "objectives": [
           {
             "key": "objetivo",
@@ -13693,10 +13701,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Três caixas iguais e mais 3 valem 18. Quanto vale cada caixa?",
+                    "prompt": "Pensei em três números: o verde, o azul e o rosa. O azul é o dobro do verde. O rosa é 2 a mais que o azul. Juntos, os três somam 37. Qual é o número verde?",
                     "hints": [
-                      "Tire dos dois lados o 3 que está fora das caixas.",
-                      "O que sobrou é de três caixas iguais. Reparta em 3."
+                      "Tire os 2 a mais do rosa. Quanto somam as partes iguais?",
+                      "São 5 partes iguais. Quanto vale cada uma?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -13704,23 +13712,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 5,
+                      "value": 7,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 6,
-                          "feedback": "6 é 18 dividido por 3. Antes tire o 3 que está fora das caixas."
+                          "value": 14,
+                          "feedback": "14 é o número azul. O verde é a metade dele."
                         },
                         {
-                          "value": 15,
-                          "feedback": "15 é o valor das três caixas juntas."
+                          "value": 16,
+                          "feedback": "16 é o número rosa. A pergunta quer o verde."
                         },
                         {
-                          "value": 7,
-                          "feedback": "Três caixas de 7 já dão 21. Passou de 18."
+                          "value": 8,
+                          "feedback": "Com 8 no verde, os três somam 42. Passou de 37."
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "Com 5 no verde, os três somam 27. Ainda falta."
                         }
                       ],
-                      "explanation": "Tire 3 dos dois lados: 18 − 3 = 15. São três caixas iguais: 15 ÷ 3 = 5."
+                      "explanation": "O verde vale 1 parte, o azul 2 e o rosa 2 e mais 2. São 5 partes e mais 2: 37 − 2 = 35 e 35 ÷ 5 = 7."
                     },
                     "representationTools": "math-board"
                   }
@@ -14290,7 +14302,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 10",
-        "description": "Resolver, conferir e explicar uma relação de ciclo.",
+        "description": "Resolver e conferir um problema sobre a posição de um número na sequência.",
         "objectives": [
           {
             "key": "objetivo",
@@ -14358,35 +14370,38 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "As figuras se repetem assim: estrela, círculo, quadrado. Qual figura fica na posição 29?",
+                    "prompt": "Uma sequência começa em 8 e sobe de 4 em 4. Em que posição aparece o número 40?",
                     "hints": [
-                      "Conte de 3 em 3 até chegar perto de 29.",
-                      "Na 27ª um grupo acabou. Quais são as duas figuras seguintes?"
+                      "Quanto falta de 8 até 40? Quantos aumentos de 4 são?",
+                      "O 8 já é o 1º número. Junte ele aos aumentos."
                     ],
-                    "kind": "choice",
+                    "kind": "numeric",
                     "config": {
-                      "choices": [
-                        {
-                          "id": "opcao-1",
-                          "label": "Estrela"
-                        },
-                        {
-                          "id": "opcao-2",
-                          "label": "Círculo"
-                        },
-                        {
-                          "id": "opcao-3",
-                          "label": "Quadrado"
-                        }
-                      ]
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "answerId": "opcao-2",
-                      "feedbackByChoiceId": {
-                        "opcao-1": "A estrela começa cada grupo. Na 27ª um grupo acabou. Conte a partir daí.",
-                        "opcao-3": "O quadrado fecha cada grupo: 3, 6, 9… O 29 não está nessa lista."
-                      },
-                      "explanation": "Na 27ª um grupo acabou. Depois vêm a estrela, na 28ª, e o círculo, na 29ª."
+                      "value": 9,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 8,
+                          "feedback": "8 são os aumentos de 4. O número do começo também ocupa uma posição."
+                        },
+                        {
+                          "value": 10,
+                          "feedback": "10 é 40 dividido por 4. A sequência não começa no 4."
+                        },
+                        {
+                          "value": 32,
+                          "feedback": "32 é quanto falta de 8 até 40. A pergunta quer a posição."
+                        },
+                        {
+                          "value": 7,
+                          "feedback": "Na 7ª posição está o 32. Ainda não chegou ao 40."
+                        }
+                      ],
+                      "explanation": "De 8 até 40 faltam 32, que são 8 aumentos de 4. Com o primeiro número, o 40 fica na 9ª posição."
                     },
                     "representationTools": "math-board"
                   }

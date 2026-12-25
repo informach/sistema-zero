@@ -220,6 +220,51 @@ def metros(pedacos, vale):
     return sum(vale for cm in pedacos for _ in range(cm))
 
 
+def mais_perto(opcoes, alvo):
+    """A opção com a menor distância até o alvo, sem empate."""
+    ordem = sorted(opcoes, key=lambda n: abs(n - alvo))
+    assert abs(ordem[0] - alvo) < abs(ordem[1] - alvo), 'empate'
+    return ordem[0]
+
+
+def mais_vezes(resultados):
+    """O resultado que mais aparece, sem empate."""
+    lista = list(resultados)
+    ordem = sorted(set(lista), key=lista.count, reverse=True)
+    assert lista.count(ordem[0]) > lista.count(ordem[1]), 'empate'
+    return ordem[0]
+
+
+def falta_no_espelho(linhas):
+    """Dobra o mosaico no espelho e conta o que ainda não tem par do lado direito."""
+    falta = 0
+    for linha in linhas:
+        esquerdo, direito = linha.split('|')
+        falta += sum(a == 'x' and b != 'x' for a, b in zip(esquerdo, reversed(direito)))
+    return falta
+
+
+def meios_centimetros(comeco, fim):
+    """Anda na régua de meio em meio centímetro."""
+    marca, andou = Fraction(comeco), 0
+    while marca < Fraction(fim):
+        marca += Fraction(1, 2)
+        andou += 1
+    return Fraction(andou, 2)
+
+
+def lousa():
+    """Troca sempre os dois primeiros pela soma, e também os dois últimos: dá o mesmo número."""
+    finais = set()
+    for pega in (0, -1):
+        numeros_na_lousa = [1, 2, 3, 4, 5, 6]
+        while len(numeros_na_lousa) > 1:
+            numeros_na_lousa.append(numeros_na_lousa.pop(pega) + numeros_na_lousa.pop(pega))
+        finais.add(numeros_na_lousa[0])
+    assert len(finais) == 1, finais
+    return finais.pop()
+
+
 REFERENCIAS = {
     # Básico
     'Um número tem 4 milhares, 3 dezenas e 2 unidades. Que número é esse?': lambda: placas(m=4, d=3, u=2),
@@ -269,10 +314,6 @@ REFERENCIAS = {
         lambda: quantos_nos_dois(7, 5, 10),
     'Um adesivo usa 1 símbolo e 1 moldura. Há 2 símbolos e 6 molduras. Quantos adesivos diferentes dá para fazer?':
         lambda: pares(2, 6),
-    'Um adesivo usa 1 símbolo e 1 moldura. Há 3 símbolos e 5 molduras. Quantos adesivos diferentes dá para fazer?':
-        lambda: pares(3, 5),
-    'Um adesivo usa 1 símbolo e 1 moldura. Há 4 símbolos e 4 molduras. Quantos adesivos diferentes dá para fazer?':
-        lambda: pares(4, 4),
     'Há 5 símbolos e 4 molduras. A estrela não pode usar a moldura redonda. Quantos adesivos diferentes dá para fazer?':
         lambda: pares(5, 4, [(0, 1)]),
     'O robô vai da casa C1 até a casa F4 e anda uma casa por vez. Quantos passos tem o caminho mais curto?':
@@ -286,14 +327,11 @@ REFERENCIAS = {
     'Júlio comprou 6 caixas com 25 cadernos em cada uma e mais 14 cadernos soltos. Quantos cadernos são ao todo?':
         lambda: sum([25] * 6) + 14,
     'Some 1.227 e 2.368. Junte 10 unidades para formar 1 dezena. Quanto dá?': lambda: acha(lambda t: t - 2368 == 1227),
-    'Some 1.357 e 2.468. Faça as trocas que precisar. Quanto dá?': lambda: acha(lambda t: t - 2468 == 1357),
-    'Quanto é 5.003 menos 2.748?': lambda: acha(lambda t: t + 2748 == 5003),
     'Dedé tinha 1.257 pontos. No fim do jogo ficou com 3.600. Quantos pontos ele ganhou?':
         lambda: acha(lambda t: 1257 + t == 3600),
     'São 96 ovos. Cada caixa leva 6. Quantas caixas ficam cheias?': lambda: encher(96, 6)[0],
     'Quantos grupos completos de 7 cabem em 1.046?': lambda: encher(1046, 7)[0],
     'São 1.105 figurinhas em pacotes de 7. Quantas ficam fora dos pacotes cheios?': lambda: encher(1105, 7)[1],
-    '3 metros e 40 centímetros são quantos centímetros?': lambda: sum([100] * 3 + [40]),
     'Uma corda de 4 metros foi cortada em pedaços de 50 centímetros. Quantos pedaços são?':
         lambda: encher(sum([100] * 4), 50)[0],
     'Uma fita tinha 5 metros. Debinha usou 365 centímetros. Quantos centímetros sobraram?':
@@ -305,42 +343,27 @@ REFERENCIAS = {
     'Numa figura, as linhas que saem do canto dourado formaram 7 triângulos. Quantos cantos a figura tem?':
         lambda: acha(lambda n: n > 2 and triangulos(n) == 7, 30),
     # Intermediário
-    'Use os algarismos 0, 3 e 4, uma vez cada um. Qual é o maior número ímpar de três algarismos que dá para formar?':
-        lambda: max(n for n in numeros((0, 3, 4)) if n % 2),
-    'Use os algarismos 0, 4 e 5, uma vez cada um. Qual é o menor número de três algarismos que dá para formar?':
-        lambda: numeros((0, 4, 5))[0],
-    'Use os algarismos 0, 5 e 6, uma vez cada um. Quantos números de três algarismos dá para formar?':
-        lambda: len(numeros((0, 5, 6))),
-    'Três caixas iguais e mais 3 valem 18. Quanto vale cada caixa?': lambda: acha(lambda c: c + c + c + 3 == 18),
     'De um lado há duas caixas iguais e mais 4. Do outro, 1 caixa igual e mais 12. Os dois lados valem o mesmo. Quanto vale a caixa?':
         lambda: acha(lambda c: c + c + 4 == c + 12),
     'Pensei em um número. Dobrei e tirei 5. Deu 15. Em que número pensei?': lambda: acha(lambda n: n + n - 5 == 15),
-    'Na fila há 3 crianças antes da Debinha, 6 entre ela e o Dedé e 3 depois dele. Quantas crianças há na fila?':
+    'Na fila há 3 crianças antes de Debinha, 6 entre ela e Dedé e 3 depois dele. Quantas crianças há na fila?':
         lambda: fila(3, 6, 3),
-    'A fila tem 14 crianças. A Debinha é a 10ª da esquerda para a direita. O Dedé é o 9º da direita para a esquerda. Quantas crianças há entre eles?':
+    'A fila tem 14 crianças. Debinha é a 10ª da esquerda para a direita. Dedé é o 9º da direita para a esquerda. Quantas crianças há entre eles?':
         lambda: entre(14, 10, 9),
-    'A fila tem 15 crianças. O Dedé está bem no meio. Quantas crianças estão na frente dele?':
+    'A fila tem 15 crianças. Dedé está bem no meio. Quantas crianças estão na frente dele?':
         lambda: acha(lambda n: len(range(15)[:n]) == len(range(15)[n + 1:]), 14),
     'Uma oficina começa às 8h30 e termina às 10h10. No meio há 20 minutos de lanche. Quantos minutos sobram para a oficina?':
         lambda: len(range(minutos((8, 30), (10, 10)))[20:]),
     'O treino de vôlei vai das 8h35 às 10h10. O de futebol dura 80 minutos. Quantos minutos o de vôlei tem a mais?':
         lambda: len(range(80, minutos((8, 35), (10, 10)))),
-    'Uma fita mede 380 centímetros. Quantos centímetros faltam para ela ter 4 metros?':
-        lambda: len(range(380, sum([100] * 4))),
-    'Uma coleção tem 18 peças. A Debinha usa metade. Depois usa um terço do que sobrou. Quantas peças ela usou ao todo?':
+    'Uma coleção tem 18 peças. Debinha usa metade. Depois usa um terço do que sobrou. Quantas peças ela usou ao todo?':
         lambda: parte(18, 2) + parte(18 - parte(18, 2), 3),
-    'A Debinha usou metade das peças. Depois usou um terço do que sobrou. No fim sobraram 10 peças. Quantas havia no começo?':
+    'Debinha usou metade das peças. Depois usou um terço do que sobrou. No fim sobraram 10 peças. Quantas havia no começo?':
         lambda: acha(lambda n: n % 6 == 0 and parte(parte(n, 2), 3, 2) == 10, 300),
-    'Um jogo custa 80 reais e está com 25% de desconto. 25% é o mesmo que um quarto. De quantos reais é o desconto?':
-        lambda: por_cento(80, 25),
     'O jogo custa 80 reais e está com 25% de desconto. 25% é o mesmo que um quarto. Quantos reais você paga?':
         lambda: por_cento(80, 100 - 25),
-    'Uma mochila custava 100 reais. O preço subiu 50%. Depois caiu 50% do preço novo. Quanto ela custa agora?':
-        lambda: por_cento(por_cento(100, 100 + 50), 100 - 50),
     'Neste mapa, cada 1 cm vale 20 metros de verdade. A rua mede 3 cm no mapa. Quantos metros ela tem?':
         lambda: metros([3], 20),
-    'Neste mapa, cada 1 cm vale 30 metros de verdade. A rua mede 4 cm no mapa. Quantos metros ela tem?':
-        lambda: metros([4], 30),
     'Neste mapa, cada 1 cm vale 40 metros de verdade. Uma rua tem 120 metros. Quantos centímetros ela mede no mapa?':
         lambda: acha(lambda cm: metros([cm], 40) == 120, 100),
     'Neste mapa, cada 1 cm vale 50 metros de verdade. O caminho tem um pedaço de 2 cm e outro de 3 cm. Quantos metros ele tem ao todo?':
@@ -351,8 +374,6 @@ REFERENCIAS = {
         lambda: acha(lambda n: canto_a_canto((0, 0), (1, 0), lado=n) == 24, 50),
     'Três tapetes quadrados de lado 5 m formam um L. Quantos metros tem a volta por fora?':
         lambda: canto_a_canto((0, 0), (0, 1), (1, 0), lado=5),
-    'O piso tem 6 por 5 ladrilhos. Tiraram um pedaço quadrado de 2 por 2. Quantos ladrilhos ficaram?':
-        lambda: len(casas(6, 5) - casas(2, 2)),
     'O piso tem 7 por 6 ladrilhos. Tiraram dois pedaços, cada um de 3 por 2. Quantos ladrilhos ficaram?':
         lambda: len(casas(7, 6) - casas(3, 2) - {(x + 4, y + 4) for x, y in casas(3, 2)}),
     'O piso tem 8 por 7 ladrilhos. Tiraram um pedaço e ficaram 50. Quantos ladrilhos tinha o pedaço?':
@@ -363,8 +384,6 @@ REFERENCIAS = {
         lambda: nivelar([4, 5, 6]),
     'A primeira torre tem 5 cubinhos. Cada torre tem 1 a mais que a anterior. São 3 torres. Quantos cubinhos há ao todo?':
         lambda: sum(saltos(5, 1, k) for k in (1, 2, 3)),
-    'Na turma, 10 crianças têm gato, 9 têm cachorro e 3 têm os dois. Quantas crianças têm só gato?':
-        lambda: clubes(10, 9, 3)['so_a'],
     'Todas as crianças da sala gostam de manga ou de uva. 11 gostam de manga, 10 gostam de uva e 3 gostam das duas. Quantas gostam de uma fruta só?':
         lambda: clubes(11, 10, 3)['so_a'] + clubes(11, 10, 3)['so_b'],
     'Na turma há 20 crianças. Todas nadam ou correm. 12 nadam e 11 correm. Quantas fazem os dois?':
@@ -384,40 +403,28 @@ REFERENCIAS = {
     'Cada mesa tem 5 lugares. 26 crianças vão sentar. Quantos lugares ficam vazios na última mesa?':
         lambda: next(f for f in count(0) if encher(26 + f, 5)[1] == 0),
     'Faça a conta: 4.002 − 1.766. Quanto dá?': lambda: acha(lambda t: t + 1766 == 4002),
-    'Um álbum tem lugar para 4.003 figurinhas. O Dedé já colou 1.736. Quantas faltam?':
+    'Um álbum tem lugar para 4.003 figurinhas. Dedé já colou 1.736. Quantas faltam?':
         lambda: acha(lambda t: 1736 + t == 4003),
-    'Uma cidade tinha 4.004 árvores. Depois de uma chuva forte, ficaram 1.746. Quantas árvores caíram?':
-        lambda: acha(lambda t: 1746 + t == 4004),
-    'Dois números somam 4.005. Um deles é 1.756. Qual é o outro?': lambda: acha(lambda t: 1756 + t == 4005),
-    'O Dedé fez 24 × 14 assim: 20 × 10 = 200 e 4 × 4 = 16. Ele esqueceu as partes B e C. Quanto elas somam juntas?':
+    'Dedé fez 24 × 14 assim: 20 × 10 = 200 e 4 × 4 = 16. Ele esqueceu as partes B e C. Quanto elas somam juntas?':
         lambda: len(casas(24, 14) - casas(20, 10) - {(x + 20, y + 10) for x, y in casas(4, 4)}),
     'São 1.046 adesivos em pacotes de 7. Quantos adesivos sobram depois de encher todos os pacotes que der?':
         lambda: encher(1046, 7)[1],
-    'São 1.063 adesivos em pacotes de 7. Quantos pacotes ficam cheios?': lambda: encher(1063, 7)[0],
-    'São 1.105 adesivos. Cada envelope leva 7. Quantos envelopes são precisos para guardar todos?':
-        lambda: viagens(1105, 7),
     'Uma caixa aguenta 2 quilos. Já há 1.650 gramas dentro dela. Quantos gramas ainda cabem?':
         lambda: len(range(1650, sum([1000] * 2))),
-    'Uma mochila aguenta 3 quilos. Dentro há dois livros de 1.200 gramas cada um. Quantos gramas ainda cabem?':
-        lambda: len(range(1200 + 1200, sum([1000] * 3))),
     'Uma sacola aguenta 4 quilos. Já há 3.650 gramas nela. Cada pacote de biscoito pesa 100 gramas. Quantos pacotes inteiros ainda cabem?':
         lambda: max(n for n in range(50) if sum([3650] + [100] * n) <= sum([1000] * 4)),
-    'Uma caixa aguenta 5 quilos. Já há 4.650 gramas nela. O Dedé quer pôr um livro de 500 gramas. De quantos gramas o peso vai passar?':
+    'Uma caixa aguenta 5 quilos. Já há 4.650 gramas nela. Dedé quer pôr um livro de 500 gramas. De quantos gramas o peso vai passar?':
         lambda: len(range(sum([1000] * 5), 4650 + 500)),
     'Quantos cantos retos tem esta figura?': lambda: cantos_retos(CASINHA),
     'Cortaram uma ponta deste quadrado. Quantos cantos retos ficaram?': lambda: cantos_retos(QUADRADO_CORTADO),
-    'Numa gaveta há muitas meias de 4 cores. O Dedé tira meias sem olhar. Quantas ele precisa tirar para ter certeza de ter 3 da mesma cor?':
+    'Numa gaveta há muitas meias de 4 cores. Dedé tira meias sem olhar. Quantas ele precisa tirar para ter certeza de ter 3 da mesma cor?':
         lambda: garante(4, 3),
-    'Um pote tem muitas balas de 5 sabores. A Debinha tira balas sem olhar. Quantas ela precisa tirar para ter certeza de ter 2 do mesmo sabor?':
-        lambda: garante(5, 2),
     # Avançado
     'Use os algarismos 0, 2 e 3, sem repetir nenhum. Quantos números de 3 algarismos dá para formar?':
         lambda: len(numeros((0, 2, 3))),
-    'Use os algarismos 0, 3 e 4, sem repetir nenhum. Qual é o menor número de 3 algarismos que dá para formar?':
-        lambda: numeros((0, 3, 4))[0],
     'Uma senha usa os algarismos 0, 5 e 6, sem repetir nenhum. Numa senha, o zero pode ficar na frente. Quantas senhas diferentes existem?':
         lambda: len(numeros((0, 5, 6), zero_na_frente=True)),
-    'A Debinha tem o triplo de figurinhas do Dedé. Ela dá 2 figurinhas para ele, e os dois ficam com a mesma quantidade. Quantas a Debinha tinha no começo?':
+    'Debinha tem o triplo de figurinhas de Dedé. Ela dá 2 figurinhas para ele, e os dois ficam com a mesma quantidade. Quantas Debinha tinha no começo?':
         lambda: triplo(2)[1],
     'A caixa azul tem o triplo de bolinhas da amarela. Você passa 3 bolinhas da azul para a amarela, e as duas ficam iguais. Com quantas bolinhas cada caixa fica?':
         lambda: triplo(3)[0] + 3,
@@ -425,9 +432,7 @@ REFERENCIAS = {
         lambda: sum(triplo(5)),
     'O padrão repete estrela, círculo, quadrado. A 29ª figura é um círculo. Em que posição está o próximo círculo?':
         lambda: next(b for a, b in zip(lugares('círculo'), lugares('círculo')[1:]) if a == 29),
-    'O padrão repete estrela, círculo, quadrado. De quantas em quantas posições o quadrado aparece?':
-        lambda: min(b - a for a, b in zip(lugares('quadrado'), lugares('quadrado')[1:])),
-    'A Debinha é a 5ª da fila, contando da frente. Contando de trás, ela é a 7ª. Quantas crianças há na fila?':
+    'Debinha é a 5ª da fila, contando da frente. Contando de trás, ela é a 7ª. Quantas crianças há na fila?':
         lambda: acha(lambda n: n >= 7 and range(1, n + 1)[-7] == 5, 40),
     'Um sino tocou 4 vezes. De um toque até o próximo passam 6 segundos. Quantos segundos passam do primeiro ao último toque?':
         lambda: toques(4, 6)[-1],
@@ -437,12 +442,8 @@ REFERENCIAS = {
         lambda: toques(6, 4)[5],
     'Um sino toca de 5 em 5 segundos. O primeiro toque é no segundo 0 e o último é no segundo 30. Quantas vezes ele toca?':
         lambda: len(range(0, 31, 5)),
-    'O Dedé usou um terço das peças dele. Depois usou a metade do que sobrou. Ficou com 20 peças. Quantas ele tinha no começo?':
+    'Dedé usou um terço das peças dele. Depois usou a metade do que sobrou. Ficou com 20 peças. Quantas ele tinha no começo?':
         lambda: acha(lambda n: n % 6 == 0 and parte(parte(n, 3, 2), 2) == 20, 300),
-    'Um jogo custava 100 reais. O preço subiu 20% e depois caiu 20%. Quanto ele custa agora?':
-        lambda: por_cento(por_cento(100, 100 + 20), 100 - 20),
-    'Com 6 quadradinhos, a Debinha montou uma fila de 1 por 6 e um retângulo de 2 por 3. Quantos lados o contorno da fila tem a mais?':
-        lambda: contorno(casas(1, 6)) - contorno(casas(2, 3)),
     'Uma fila tem 10 quadradinhos, um ao lado do outro. Quanto mede o contorno da fila?': lambda: contorno(casas(10, 1)),
     'Numa base de 2 por 2, você vê duas torres de 2 cubos olhando de frente. De lado, também vê duas torres de 2 cubos. Qual é o menor número de cubos que dá essas duas vistas?':
         vistas_de_duas_torres,
@@ -458,8 +459,6 @@ REFERENCIAS = {
         lambda: len({a + b for a in 'ABCD' for b in 'ABCD' if a != b}),
     'São 5 amigos: A, B, C, D e E. Quantas duplas diferentes eles podem formar? A dupla AB é a mesma que BA.':
         lambda: duplas(5),
-    'Com 6 letras dá para formar 30 códigos de 2 letras diferentes. Se AB e BA forem a mesma dupla, quantas duplas são?':
-        lambda: len({frozenset(c) for c in permutations('ABCDEF', 2)}),
     'Num torneio com 7 times, cada time joga uma vez com cada um dos outros. Quantos jogos acontecem?':
         lambda: duplas(7),
     'Vá da bolinha verde até a estrela, só para a direita ou para cima. São 6 caminhos ao todo. Quantos passam pelo ponto rosa?':
@@ -468,11 +467,11 @@ REFERENCIAS = {
         lambda: sum((2, 1) not in c for c in caminhos(3, 2)),
     'Da bolinha verde ao ponto rosa há 4 caminhos. Do ponto rosa à estrela há 2. Quantos caminhos vão da bolinha à estrela passando pelo ponto rosa?':
         lambda: passam(4, 2, (3, 1)),
-    'A Debinha leu 2 páginas na segunda, 4 na terça e 9 na quarta. Reparta as páginas para os três dias ficarem iguais. Quantas páginas ficam em cada dia?':
+    'Debinha leu 2 páginas na segunda, 4 na terça e 9 na quarta. Reparta as páginas para os três dias ficarem iguais. Quantas páginas ficam em cada dia?':
         lambda: nivelar([2, 4, 9]),
-    'O Dedé fez 3 gols em um jogo, 5 em outro e 10 em outro. Qual é a média de gols por jogo? A média é quanto seria se todos os jogos tivessem o mesmo número de gols.':
+    'Dedé fez 3 gols em um jogo, 5 em outro e 10 em outro. Qual é a média de gols por jogo? A média é quanto seria se todos os jogos tivessem o mesmo número de gols.':
         lambda: nivelar([3, 5, 10]),
-    'O Dedé quer uma média de 8 páginas por dia em três dias. No primeiro dia leu 5 e no segundo leu 7. Quantas precisa ler no terceiro?':
+    'Dedé quer uma média de 8 páginas por dia em três dias. No primeiro dia leu 5 e no segundo leu 7. Quantas precisa ler no terceiro?':
         lambda: acha(lambda n: sum((5, 7, n)) == sum((8, 8, 8)), 100),
     '1.234 passageiros vão viajar de van. Em cada van cabem 7. A conta 1.234 ÷ 7 dá 176 e sobram 2. Quantas vans são necessárias para levar todos?':
         lambda: viagens(1234, 7),
@@ -486,4 +485,83 @@ REFERENCIAS = {
         lambda: garante(3, 3),
     'São 5 caixas. Quantas peças são necessárias, no mínimo, para ter certeza de que uma caixa fica com 5 ou mais?':
         lambda: garante(5, 5),
+    # Conteúdo que faltava: vírgula, dinheiro, chance, reta, números grandes
+    'Metade da fita de cima está pintada. A fita de baixo tem 6 partes iguais. Quantas partes você pinta para ficar igual?':
+        lambda: acha(lambda n: Fraction(n, 6) == Fraction(1, 2), 6),
+    'Um adesivo usa 1 cor, 1 símbolo e 1 moldura. Há 2 cores, 3 símbolos e 3 molduras. Quantos adesivos diferentes dá para fazer?':
+        lambda: len(set(product('ab', 'xyz', '123'))),
+    'Debinha gira as duas roletas e soma os dois números. Qual soma tem mais chance de sair?':
+        lambda: mais_vezes(a + b for a in (1, 2, 3) for b in (1, 2, 3)),
+    'O mosaico fica igual dos dois lados do espelho. O lado direito já começou a ser pintado. Quantos quadradinhos faltam pintar?':
+        lambda: falta_no_espelho(['.x.|...', 'xxx|x..', '.xx|...', '..x|x..']),
+    'Dedé guardou 36 lápis em 2 caixas. A caixa grande ficou com o dobro da pequena. Quantos lápis há na caixa pequena?':
+        lambda: acha(lambda n: n + n + n == 36),
+    'Uma fita começa na marca 7 da régua e termina em 15,5. Quantos centímetros ela mede?':
+        lambda: meios_centimetros('7', '15.5'),
+    'Um tapete mede 1,5 metro. Quantos centímetros são?': lambda: parte(100, 1) + parte(100, 2),
+    'Use as cartas 2, 4, 5 e 8, uma vez cada, para formar um número de quatro algarismos. Qual número fica mais perto de 5.000?':
+        lambda: mais_perto(numeros([2, 4, 5, 8]), 5000),
+    'Diagonal é a linha que liga dois cantos que não são vizinhos. Quantas diagonais tem esta figura de 5 cantos?':
+        lambda: sum(b - a not in (1, 4) for a, b in combinations(range(5), 2)),
+    'Use os algarismos 0, 3, 5 e 7, uma vez cada um. Qual é o maior número de quatro algarismos que dá para formar?':
+        lambda: max(numeros([0, 3, 5, 7])),
+    'Use os algarismos 0, 2, 4, 7 e 9, uma vez cada um. Qual é o menor número de cinco algarismos que dá para formar?':
+        lambda: min(numeros([0, 2, 4, 7, 9])),
+    'Use os algarismos 0, 2, 5, 6 e 8, uma vez cada um. Qual número de cinco algarismos fica mais perto de 60.000?':
+        lambda: mais_perto(numeros([0, 2, 5, 6, 8]), 60_000),
+    'Um número tem 3 centenas de milhar, 4 milhares, 12 dezenas e 5 unidades. Que número é esse?':
+        lambda: placas(c=3) * 1_000 + placas(m=4, d=12, u=5),
+    'Uma cidade tem 47.630 pessoas. Arredonde esse número para a dezena de milhar mais próxima. Quanto dá?':
+        lambda: mais_perto(range(0, 100_001, 10_000), 47_630),
+    'Qual destes números está mais perto de 60.000?': lambda: mais_perto([58_900, 61_100, 60_900, 59_050], 60_000),
+    'De um lado há 3 caixas iguais e mais 4. Do outro, 1 caixa igual e mais 16. Os dois lados valem o mesmo. Quanto vale cada caixa?':
+        lambda: acha(lambda c: c + c + c + 4 == c + 16),
+    'Pensei em três números: o verde, o azul e o rosa. O azul é o dobro do verde. O rosa é 2 a mais que o azul. Juntos, os três somam 37. Qual é o número verde?':
+        lambda: acha(lambda v: v + (v + v) + (v + v + 2) == 37),
+    'Uma sequência começa em 8 e sobe de 4 em 4. Em que posição aparece o número 40?':
+        lambda: next(k for k in count(1) if saltos(8, 4, k) == 40),
+    'Uma sequência começa em 0,5 e soma 0,5 de cada vez. Qual é o 9º número?':
+        lambda: saltos(Fraction(1, 2), Fraction(1, 2), 9),
+    'Num jogo, o time Azul e o time Verde fizeram de 0 a 2 gols cada um. O Azul venceu. Quantos placares diferentes podem ter acontecido?':
+        lambda: sum(azul > verde for azul, verde in product(range(3), repeat=2)),
+    'Uma festa na ilha terá 12.300 pessoas. O navio leva 1.000 em cada viagem. Quantas viagens ele faz para levar todas?':
+        lambda: viagens(12_300, 1_000),
+    'Dedé tem R$ 20,00. Cada volta no trenzinho custa R$ 4,50. Quantas voltas ele pode pagar?':
+        lambda: encher(2_000, 450)[0],
+    'Um tapete mede 2,5 metros por 2 metros. Quantos metros tem a volta toda?':
+        lambda: contorno(casas(5, 4), Fraction(1, 2)),
+    'Um cubo de 3 por 3 por 3 foi pintado por fora. Depois ele foi separado em cubinhos. Quantos cubinhos têm 3 lados pintados?':
+        lambda: sum(sum(c in (0, 2) for c in lugar) == 3 for lugar in product(range(3), repeat=3)),
+    'Uma fita vai da marca 2,5 à marca 9 da régua. Quantos centímetros ela mede?': lambda: meios_centimetros('2.5', '9'),
+    'Uma fita de 6 centímetros começa na marca 2,5 da régua. Em que marca ela termina?':
+        lambda: saltos(Fraction('2.5'), Fraction(1, 2), 13),
+    'A reta vai de 0 a 1 e tem 8 partes iguais. Contando a partir do 0, em que tracinho fica a fração 3/4?':
+        lambda: acha(lambda n: Fraction(n, 8) == Fraction(3, 4), 8),
+    'A reta vai de 0 a 1 e tem 10 partes iguais. Que número fica no 7º tracinho depois do 0?':
+        lambda: sum([Fraction(1, 10)] * 7),
+    'Entre o 3 e o 4, a reta tem 5 partes iguais. Que número fica no 2º tracinho depois do 3?':
+        lambda: saltos(Fraction(3), Fraction(1, 5), 3),
+    'Debinha pintou 6 das 8 partes iguais de uma barra. Dedé tem uma barra do mesmo tamanho, com 4 partes iguais. Quantas partes ele pinta para ficar igual?':
+        lambda: acha(lambda n: Fraction(n, 4) == Fraction(6, 8), 4),
+    'Uma mochila custa 60 reais e está com 10% de desconto. Dedé paga com 100 reais. Quantos reais ele recebe de troco?':
+        lambda: 100 - por_cento(60, 100 - 10),
+    'Um pote tem 5 balas de uva e 3 de limão. Dedé tira balas sem olhar. Quantas ele precisa tirar para ter certeza de pegar os dois sabores?':
+        lambda: next(n for n in count(1) if all(len(set(c)) == 2 for c in combinations('uuuuulll', n))),
+    'Uma caixa leva 2,5 quilos de arroz e 3,75 quilos de feijão. Quantos quilos são ao todo?':
+        lambda: Fraction(2_500 + 3_750, 1_000),
+    'Uma luz azul pisca de 4 em 4 segundos. Uma amarela pisca de 6 em 6. Elas acabaram de piscar juntas. Daqui a quantos segundos piscam juntas de novo?':
+        lambda: min(set(toques(10, 4)[1:]) & set(toques(10, 6)[1:])),
+    'Pense nos números de 1 a 24. Quantos deles não são múltiplos de 4?':
+        lambda: len(set(range(1, 25)) - {4 * k for k in range(1, 25)}),
+    'Uma senha tem 3 algarismos. O do meio é 7. O primeiro é o dobro do último. Os três juntos somam 13. Qual é a senha?':
+        lambda: acha(lambda n: len(str(n)) == 3 and str(n)[1] == '7' and int(str(n)[0]) == 2 * int(str(n)[2])
+                     and sum(map(int, str(n))) == 13, 999),
+    'Dedé tem entre 20 e 30 figurinhas. De 4 em 4, sobra 1. De 5 em 5, sobram 4. Quantas figurinhas ele tem?':
+        lambda: acha(lambda n: 20 < n < 30 and encher(n, 4)[1] == 1 and encher(n, 5)[1] == 4, 40),
+    'Uma fábrica fez 23.450 adesivos. Em cada caixa vão 1.000. Quantas caixas ficam cheias?':
+        lambda: encher(23_450, 1_000)[0],
+    'Uma foto mede 4 por 6 centímetros. Na foto ampliada, o lado menor passou a medir 8, e ela não ficou esticada. Quanto mede o lado maior?':
+        lambda: acha(lambda n: Fraction(8, 4) == Fraction(n, 6), 100),
+    'Na lousa estão os números 1, 2, 3, 4, 5 e 6. Dedé apaga dois deles e escreve a soma no lugar. Ele repete até sobrar um número só. Que número sobra?':
+        lousa,
 }

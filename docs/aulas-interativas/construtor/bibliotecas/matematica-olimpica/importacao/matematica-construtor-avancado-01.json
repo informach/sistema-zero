@@ -413,35 +413,35 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Ana e Bia juntas pesam 60 quilos. Bia e Caio juntos pesam 70. Ana e Caio juntos pesam 66. Quem é o mais pesado?",
+                    "prompt": "As malas de Debinha e Dedé pesam juntas 60 quilos. As de Dedé e Júlio pesam 70. As de Debinha e Júlio pesam 66. Qual é a mala mais pesada?",
                     "hints": [
-                      "Compare duas duplas que têm a mesma pessoa.",
-                      "A Ana está na dupla de 60 e na de 66. Quem entrou no lugar da Bia?"
+                      "Compare duas duplas que têm a mesma mala.",
+                      "A mala de Debinha está na dupla de 60 e na de 66. Que mala entrou no lugar da de Dedé?"
                     ],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
-                          "id": "opcao-dea210f058b407db5c1b5ea8",
-                          "label": "Ana"
+                          "id": "opcao-1",
+                          "label": "A de Debinha"
                         },
                         {
-                          "id": "opcao-0e7122a2e3cc889bf4c02edb",
-                          "label": "Caio"
+                          "id": "opcao-2",
+                          "label": "A de Júlio"
                         },
                         {
-                          "id": "opcao-209b552bda702ca854d65044",
-                          "label": "Bia"
+                          "id": "opcao-3",
+                          "label": "A de Dedé"
                         }
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-0e7122a2e3cc889bf4c02edb",
+                      "answerId": "opcao-2",
                       "feedbackByChoiceId": {
-                        "opcao-dea210f058b407db5c1b5ea8": "As duas duplas com a Ana são as mais leves: 60 e 66.",
-                        "opcao-209b552bda702ca854d65044": "Compare as duplas com a Ana. Com a Bia são 60 quilos. Com o Caio são 66."
+                        "opcao-1": "As duas duplas com a mala de Debinha são as mais leves: 60 e 66.",
+                        "opcao-3": "Compare as duplas com a mala de Debinha. Com a de Dedé são 60 quilos. Com a de Júlio são 66."
                       },
-                      "explanation": "Com a Ana, trocar Bia por Caio aumenta o peso de 60 para 66: Caio pesa mais que Bia. Com a Bia, trocar Ana por Caio aumenta de 60 para 70: Caio pesa mais que Ana."
+                      "explanation": "Com a mala de Debinha, trocar a de Dedé pela de Júlio aumenta o peso de 60 para 66. Com a de Dedé, trocar a de Debinha pela de Júlio aumenta de 60 para 70. A de Júlio pesa mais que as duas."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -587,7 +587,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A Debinha diz: “O livro é mais pesado que o caderno, e o caderno é mais pesado que o livro.” O que há de errado?",
+                    "prompt": "Debinha diz: “O livro é mais pesado que o caderno, e o caderno é mais pesado que o livro.” O que há de errado?",
                     "hints": [
                       "Ponha a primeira frase na balança. Que lado desce?",
                       "Agora leia a segunda frase. A balança pode descer dos dois lados?"
@@ -704,7 +704,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Os dois pacotes têm balas iguais e pesam o mesmo. O Dedé tira 1 bala de cada pacote. Por que a balança continua equilibrada?",
+                    "prompt": "Os dois pacotes têm balas iguais e pesam o mesmo. Dedé tira 1 bala de cada pacote. Por que a balança continua equilibrada?",
                     "hints": [
                       "Compare o que saiu de um lado com o que saiu do outro.",
                       "O que aconteceria se a bala saísse de um pacote só?"
@@ -1025,35 +1025,35 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Ana e Bia juntas pesam 60 quilos. Bia e Caio juntos pesam 70. Ana e Caio juntos pesam 66. Quem é o mais pesado?",
+                    "prompt": "As malas de Debinha e Dedé pesam juntas 60 quilos. As de Dedé e Júlio pesam 70. As de Debinha e Júlio pesam 66. Qual é a mala mais pesada?",
                     "hints": [
-                      "Compare duas duplas que têm a mesma pessoa.",
-                      "A Ana está na dupla de 60 e na de 66. Quem entrou no lugar da Bia?"
+                      "Compare duas duplas que têm a mesma mala.",
+                      "A mala de Debinha está na dupla de 60 e na de 66. Que mala entrou no lugar da de Dedé?"
                     ],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
-                          "id": "opcao-dea210f058b407db5c1b5ea8",
-                          "label": "Ana"
+                          "id": "opcao-1",
+                          "label": "A de Debinha"
                         },
                         {
-                          "id": "opcao-0e7122a2e3cc889bf4c02edb",
-                          "label": "Caio"
+                          "id": "opcao-2",
+                          "label": "A de Júlio"
                         },
                         {
-                          "id": "opcao-209b552bda702ca854d65044",
-                          "label": "Bia"
+                          "id": "opcao-3",
+                          "label": "A de Dedé"
                         }
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-0e7122a2e3cc889bf4c02edb",
+                      "answerId": "opcao-2",
                       "feedbackByChoiceId": {
-                        "opcao-dea210f058b407db5c1b5ea8": "As duas duplas com a Ana são as mais leves: 60 e 66.",
-                        "opcao-209b552bda702ca854d65044": "Compare as duplas com a Ana. Com a Bia são 60 quilos. Com o Caio são 66."
+                        "opcao-1": "As duas duplas com a mala de Debinha são as mais leves: 60 e 66.",
+                        "opcao-3": "Compare as duplas com a mala de Debinha. Com a de Dedé são 60 quilos. Com a de Júlio são 66."
                       },
-                      "explanation": "Com a Ana, trocar Bia por Caio aumenta o peso de 60 para 66: Caio pesa mais que Bia. Com a Bia, trocar Ana por Caio aumenta de 60 para 70: Caio pesa mais que Ana."
+                      "explanation": "Com a mala de Debinha, trocar a de Dedé pela de Júlio aumenta o peso de 60 para 66. Com a de Dedé, trocar a de Debinha pela de Júlio aumenta de 60 para 70. A de Júlio pesa mais que as duas."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -1199,7 +1199,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A Debinha diz: “O livro é mais pesado que o caderno, e o caderno é mais pesado que o livro.” O que há de errado?",
+                    "prompt": "Debinha diz: “O livro é mais pesado que o caderno, e o caderno é mais pesado que o livro.” O que há de errado?",
                     "hints": [
                       "Ponha a primeira frase na balança. Que lado desce?",
                       "Agora leia a segunda frase. A balança pode descer dos dois lados?"
@@ -1316,7 +1316,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Os dois pacotes têm balas iguais e pesam o mesmo. O Dedé tira 1 bala de cada pacote. Por que a balança continua equilibrada?",
+                    "prompt": "Os dois pacotes têm balas iguais e pesam o mesmo. Dedé tira 1 bala de cada pacote. Por que a balança continua equilibrada?",
                     "hints": [
                       "Compare o que saiu de um lado com o que saiu do outro.",
                       "O que aconteceria se a bala saísse de um pacote só?"
@@ -1990,7 +1990,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A Debinha pôs um dominó no tabuleiro. Depois, os outros não couberam. O que ela deve fazer?",
+                    "prompt": "Debinha pôs um dominó no tabuleiro. Depois, os outros não couberam. O que ela deve fazer?",
                     "hints": [
                       "Cubra o tabuleiro e veja se sobra um quadradinho sozinho.",
                       "Tire um dominó e gire. Os outros agora cabem?"
@@ -2589,7 +2589,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A Debinha pôs um dominó no tabuleiro. Depois, os outros não couberam. O que ela deve fazer?",
+                    "prompt": "Debinha pôs um dominó no tabuleiro. Depois, os outros não couberam. O que ela deve fazer?",
                     "hints": [
                       "Cubra o tabuleiro e veja se sobra um quadradinho sozinho.",
                       "Tire um dominó e gire. Os outros agora cabem?"
@@ -3393,7 +3393,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O Dedé quer saber se duas figuras são a mesma peça. Por que contar os quadradinhos e medir o contorno ajuda?",
+                    "prompt": "Dedé quer saber se duas figuras são a mesma peça. Por que contar os quadradinhos e medir o contorno ajuda?",
                     "hints": [
                       "Conte os quadradinhos. Gire a peça e conte outra vez.",
                       "Se uma figura tem 3 quadradinhos e a outra tem 4, elas podem ser a mesma peça?"
@@ -3451,9 +3451,9 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O Dedé girou uma peça um quarto de volta para a direita. Depois virou a peça num espelho. Coloque em ordem os passos para ela voltar ao começo.",
+                    "prompt": "Dedé girou uma peça um quarto de volta para a direita. Depois virou a peça num espelho. Coloque em ordem os passos para ela voltar ao começo.",
                     "hints": [
-                      "Qual foi a última coisa que o Dedé fez?",
+                      "Qual foi a última coisa que Dedé fez?",
                       "Para calçar, primeiro a meia e depois o tênis. Para descalçar, o tênis sai antes. Aqui é igual."
                     ],
                     "kind": "ordering",
@@ -3999,7 +3999,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O Dedé quer saber se duas figuras são a mesma peça. Por que contar os quadradinhos e medir o contorno ajuda?",
+                    "prompt": "Dedé quer saber se duas figuras são a mesma peça. Por que contar os quadradinhos e medir o contorno ajuda?",
                     "hints": [
                       "Conte os quadradinhos. Gire a peça e conte outra vez.",
                       "Se uma figura tem 3 quadradinhos e a outra tem 4, elas podem ser a mesma peça?"
@@ -4057,9 +4057,9 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O Dedé girou uma peça um quarto de volta para a direita. Depois virou a peça num espelho. Coloque em ordem os passos para ela voltar ao começo.",
+                    "prompt": "Dedé girou uma peça um quarto de volta para a direita. Depois virou a peça num espelho. Coloque em ordem os passos para ela voltar ao começo.",
                     "hints": [
-                      "Qual foi a última coisa que o Dedé fez?",
+                      "Qual foi a última coisa que Dedé fez?",
                       "Para calçar, primeiro a meia e depois o tênis. Para descalçar, o tênis sai antes. Aqui é igual."
                     ],
                     "kind": "ordering",
@@ -4620,7 +4620,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma escada tem 12 degraus. A Debinha sobe de 2 em 2. Quantos passos ela dá para chegar ao topo?",
+                    "prompt": "Uma escada tem 12 degraus. Debinha sobe de 2 em 2. Quantos passos ela dá para chegar ao topo?",
                     "hints": [
                       "Comece no chão, no 0, e suba de 2 em 2.",
                       "Quantas vezes o 2 cabe em 12?"
@@ -4735,10 +4735,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Numa corrida, o Dedé chegou em 4º lugar. Atrás dele chegaram 5 crianças. Quantas crianças correram?",
+                    "prompt": "Numa corrida, Dedé chegou em 4º lugar. Atrás dele chegaram 5 crianças. Quantas crianças correram?",
                     "hints": [
                       "Quem chegou em 4º tem quantas crianças na frente?",
-                      "Junte quem está na frente, o Dedé e quem está atrás."
+                      "Junte quem está na frente, Dedé e quem está atrás."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4751,7 +4751,7 @@
                       "misreads": [
                         {
                           "value": 8,
-                          "feedback": "Faltou contar o Dedé. São 3 na frente, ele e 5 atrás."
+                          "feedback": "Faltou contar Dedé. São 3 na frente, ele e 5 atrás."
                         },
                         {
                           "value": 5,
@@ -4762,7 +4762,7 @@
                           "feedback": "Não é para multiplicar. Conte quem está na frente e quem está atrás."
                         }
                       ],
-                      "explanation": "Na frente do Dedé chegaram 3. Com ele e os 5 de trás: 3 + 1 + 5 = 9 crianças."
+                      "explanation": "Na frente de Dedé chegaram 3. Com ele e os 5 de trás: 3 + 1 + 5 = 9 crianças."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -5217,7 +5217,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma escada tem 12 degraus. A Debinha sobe de 2 em 2. Quantos passos ela dá para chegar ao topo?",
+                    "prompt": "Uma escada tem 12 degraus. Debinha sobe de 2 em 2. Quantos passos ela dá para chegar ao topo?",
                     "hints": [
                       "Comece no chão, no 0, e suba de 2 em 2.",
                       "Quantas vezes o 2 cabe em 12?"
@@ -5332,10 +5332,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Numa corrida, o Dedé chegou em 4º lugar. Atrás dele chegaram 5 crianças. Quantas crianças correram?",
+                    "prompt": "Numa corrida, Dedé chegou em 4º lugar. Atrás dele chegaram 5 crianças. Quantas crianças correram?",
                     "hints": [
                       "Quem chegou em 4º tem quantas crianças na frente?",
-                      "Junte quem está na frente, o Dedé e quem está atrás."
+                      "Junte quem está na frente, Dedé e quem está atrás."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5348,7 +5348,7 @@
                       "misreads": [
                         {
                           "value": 8,
-                          "feedback": "Faltou contar o Dedé. São 3 na frente, ele e 5 atrás."
+                          "feedback": "Faltou contar Dedé. São 3 na frente, ele e 5 atrás."
                         },
                         {
                           "value": 5,
@@ -5359,7 +5359,7 @@
                           "feedback": "Não é para multiplicar. Conte quem está na frente e quem está atrás."
                         }
                       ],
-                      "explanation": "Na frente do Dedé chegaram 3. Com ele e os 5 de trás: 3 + 1 + 5 = 9 crianças."
+                      "explanation": "Na frente de Dedé chegaram 3. Com ele e os 5 de trás: 3 + 1 + 5 = 9 crianças."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -5766,7 +5766,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Da casa à escola há 10 caminhos. D é direita e C é cima. A Debinha já escreveu 9. Qual caminho falta na lista?",
+                    "prompt": "Da casa à escola há 10 caminhos. D é direita e C é cima. Debinha já escreveu 9. Qual caminho falta na lista?",
                     "hints": [
                       "Todo caminho tem 3 letras D e 2 letras C.",
                       "Leia os caminhos que começam com C. A segunda subida já apareceu em que lugares?"
@@ -5970,7 +5970,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Da casa à escola há 10 caminhos. D é direita e C é cima. A Debinha já escreveu 9. Qual caminho falta na lista?",
+                    "prompt": "Da casa à escola há 10 caminhos. D é direita e C é cima. Debinha já escreveu 9. Qual caminho falta na lista?",
                     "hints": [
                       "Todo caminho tem 3 letras D e 2 letras C.",
                       "Leia os caminhos que começam com C. A segunda subida já apareceu em que lugares?"
@@ -7887,7 +7887,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Copos de água que a Debinha bebeu: segunda 6, terça 4, quarta 7, quinta 5, sexta 8, sábado 3, domingo 2.\n\nMonte o gráfico igual à tabela. Em quantos dias ela bebeu mais de 5 copos?",
+                    "prompt": "Copos de água que Debinha bebeu: segunda 6, terça 4, quarta 7, quinta 5, sexta 8, sábado 3, domingo 2.\n\nMonte o gráfico igual à tabela. Em quantos dias ela bebeu mais de 5 copos?",
                     "hints": [
                       "Olhe a linha do 5 no gráfico.",
                       "Quais barras passam dela? A que só encosta não conta."
@@ -7940,7 +7940,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Minutos que o Dedé leu: segunda 10, terça 20, quarta 15, quinta 35, sexta 25, sábado 40, domingo 30.\n\nNo gráfico, cada quadradinho vale 5 minutos. Quantos quadradinhos tem a barra de quinta-feira?",
+                    "prompt": "Minutos que Dedé leu: segunda 10, terça 20, quarta 15, quinta 35, sexta 25, sábado 40, domingo 30.\n\nNo gráfico, cada quadradinho vale 5 minutos. Quantos quadradinhos tem a barra de quinta-feira?",
                     "hints": [
                       "Cada quadradinho vale 5 minutos. Dois quadradinhos valem 10.",
                       "Conte de 5 em 5 até chegar a 35. Quantos quadradinhos você usou?"
@@ -7993,7 +7993,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Páginas que a Debinha leu: segunda 12, terça 8, quarta 15, quinta 10, sexta 20, sábado 5, domingo 14.\n\nDe segunda a sexta, quantas páginas ela leu a mais do que no fim de semana?",
+                    "prompt": "Páginas que Debinha leu: segunda 12, terça 8, quarta 15, quinta 10, sexta 20, sábado 5, domingo 14.\n\nDe segunda a sexta, quantas páginas ela leu a mais do que no fim de semana?",
                     "hints": [
                       "Separe a semana em duas partes: de segunda a sexta, e sábado com domingo.",
                       "Some cada parte. Depois tire a menor da maior."
@@ -8081,7 +8081,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Copos de água que a Debinha bebeu: segunda 6, terça 4, quarta 7, quinta 5, sexta 8, sábado 3, domingo 2.\n\nMonte o gráfico igual à tabela. Em quantos dias ela bebeu mais de 5 copos?",
+                    "prompt": "Copos de água que Debinha bebeu: segunda 6, terça 4, quarta 7, quinta 5, sexta 8, sábado 3, domingo 2.\n\nMonte o gráfico igual à tabela. Em quantos dias ela bebeu mais de 5 copos?",
                     "hints": [
                       "Olhe a linha do 5 no gráfico.",
                       "Quais barras passam dela? A que só encosta não conta."
@@ -8134,7 +8134,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Minutos que o Dedé leu: segunda 10, terça 20, quarta 15, quinta 35, sexta 25, sábado 40, domingo 30.\n\nNo gráfico, cada quadradinho vale 5 minutos. Quantos quadradinhos tem a barra de quinta-feira?",
+                    "prompt": "Minutos que Dedé leu: segunda 10, terça 20, quarta 15, quinta 35, sexta 25, sábado 40, domingo 30.\n\nNo gráfico, cada quadradinho vale 5 minutos. Quantos quadradinhos tem a barra de quinta-feira?",
                     "hints": [
                       "Cada quadradinho vale 5 minutos. Dois quadradinhos valem 10.",
                       "Conte de 5 em 5 até chegar a 35. Quantos quadradinhos você usou?"
@@ -8187,7 +8187,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Páginas que a Debinha leu: segunda 12, terça 8, quarta 15, quinta 10, sexta 20, sábado 5, domingo 14.\n\nDe segunda a sexta, quantas páginas ela leu a mais do que no fim de semana?",
+                    "prompt": "Páginas que Debinha leu: segunda 12, terça 8, quarta 15, quinta 10, sexta 20, sábado 5, domingo 14.\n\nDe segunda a sexta, quantas páginas ela leu a mais do que no fim de semana?",
                     "hints": [
                       "Separe a semana em duas partes: de segunda a sexta, e sábado com domingo.",
                       "Some cada parte. Depois tire a menor da maior."
@@ -8465,7 +8465,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A escola fica 2 quarteirões ao norte e 3 a leste da casa de Iris. Ela já andou os 3 quarteirões para o leste. Para onde deve virar agora?",
+                    "prompt": "A escola fica 2 quarteirões ao norte e 3 a leste da casa de Debinha. Ela já andou os 3 quarteirões para o leste. Para onde deve virar agora?",
                     "hints": [
                       "Ela está olhando para o leste. O norte fica de que lado dela?",
                       "Trace os 3 passos para a direita. Para onde está a estrela?"
@@ -8474,24 +8474,24 @@
                     "config": {
                       "choices": [
                         {
-                          "id": "opcao-6adb703a8dc21ef3d3535443",
+                          "id": "opcao-1",
                           "label": "Para a esquerda, rumo ao norte"
                         },
                         {
-                          "id": "opcao-71a3160b949351b27de70c0e",
+                          "id": "opcao-2",
                           "label": "Para a direita, rumo ao norte"
                         },
                         {
-                          "id": "opcao-d0d75cfb4c40b9e79b51af12",
+                          "id": "opcao-3",
                           "label": "Seguir em frente mais 2 quarteirões"
                         }
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-6adb703a8dc21ef3d3535443",
+                      "answerId": "opcao-1",
                       "feedbackByChoiceId": {
-                        "opcao-71a3160b949351b27de70c0e": "Quem olha para o leste tem o sul à direita.",
-                        "opcao-d0d75cfb4c40b9e79b51af12": "Em frente ela continua indo para o leste. Os 3 quarteirões a leste já acabaram."
+                        "opcao-2": "Quem olha para o leste tem o sul à direita.",
+                        "opcao-3": "Em frente ela continua indo para o leste. Os 3 quarteirões a leste já acabaram."
                       },
                       "explanation": "Ela está olhando para o leste. O norte fica à esquerda dela. Virando para a esquerda, faltam 2 quarteirões."
                     },
@@ -8523,7 +8523,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Da casa de Iris até a escola são 2 quarteirões ao norte e 3 a leste. Quantos quarteirões ela anda, no mínimo, seguindo as ruas?",
+                    "prompt": "Da casa de Debinha até a escola são 2 quarteirões ao norte e 3 a leste. Quantos quarteirões ela anda, no mínimo, seguindo as ruas?",
                     "hints": [
                       "Trace um caminho até a estrela, sem voltar para trás.",
                       "Conte os passos para o norte e os passos para o leste. Junte os dois."
@@ -8580,7 +8580,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Numa rua reta, o parque fica ao norte da praça. A padaria fica ao sul da praça. Iris vai do parque até a padaria por essa rua. Por onde ela passa?",
+                    "prompt": "Numa rua reta, o parque fica ao norte da praça. A padaria fica ao sul da praça. Debinha vai do parque até a padaria por essa rua. Por onde ela passa?",
                     "hints": [
                       "Marque o parque e a padaria no desenho. O que há entre os dois?",
                       "No desenho, o norte fica em cima. Ela sobe ou desce?"
@@ -8589,24 +8589,24 @@
                     "config": {
                       "choices": [
                         {
-                          "id": "opcao-21b19964de6c7d21f84341f5",
+                          "id": "opcao-1",
                           "label": "Pela praça, andando para o sul"
                         },
                         {
-                          "id": "opcao-b2a76f6506c982372e06cbf3",
+                          "id": "opcao-2",
                           "label": "Sem passar pela praça"
                         },
                         {
-                          "id": "opcao-cc5f44005747e34118c86be1",
+                          "id": "opcao-3",
                           "label": "Pela praça, andando para o norte"
                         }
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-21b19964de6c7d21f84341f5",
+                      "answerId": "opcao-1",
                       "feedbackByChoiceId": {
-                        "opcao-b2a76f6506c982372e06cbf3": "A praça fica entre o parque e a padaria.",
-                        "opcao-cc5f44005747e34118c86be1": "O parque já é o lugar mais ao norte. A padaria fica do outro lado."
+                        "opcao-2": "A praça fica entre o parque e a padaria.",
+                        "opcao-3": "O parque já é o lugar mais ao norte. A padaria fica do outro lado."
                       },
                       "explanation": "O parque fica no norte, a praça no meio e a padaria no sul. Ela passa pela praça andando para o sul."
                     },
@@ -8695,33 +8695,33 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Iris está 3 passos ao norte de uma árvore. O tesouro está 3 passos ao sul da árvore. Quantos passos ela anda até o tesouro, em linha reta?",
+                    "prompt": "Debinha está 3 passos ao norte de uma árvore. O tesouro está 3 passos ao sul da árvore. Quantos passos ela anda até o tesouro, em linha reta?",
                     "hints": [
-                      "Marque o caminho da Iris até a árvore. Quantos passos são?",
+                      "Marque o caminho de Debinha até a árvore. Quantos passos são?",
                       "Continue da árvore até o tesouro e junte os passos."
                     ],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
-                          "id": "opcao-29a8c634349ecadcb6932538",
+                          "id": "opcao-1",
                           "label": "6 passos para o sul"
                         },
                         {
-                          "id": "opcao-4f35cdcb6b8c902e1322ad2a",
+                          "id": "opcao-2",
                           "label": "3 passos para o sul"
                         },
                         {
-                          "id": "opcao-5f724aa4cd50a3c4f874ef9c",
+                          "id": "opcao-3",
                           "label": "6 passos para o norte"
                         }
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-29a8c634349ecadcb6932538",
+                      "answerId": "opcao-1",
                       "feedbackByChoiceId": {
-                        "opcao-4f35cdcb6b8c902e1322ad2a": "Com 3 passos ela só chega à árvore.",
-                        "opcao-5f724aa4cd50a3c4f874ef9c": "O tesouro fica ao sul. Andando para o norte ela se afasta."
+                        "opcao-2": "Com 3 passos ela só chega à árvore.",
+                        "opcao-3": "O tesouro fica ao sul. Andando para o norte ela se afasta."
                       },
                       "explanation": "São 3 passos até a árvore e mais 3 até o tesouro: 3 + 3 = 6, sempre para o sul."
                     },
@@ -8753,10 +8753,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O Dedé explicou: “Saia da porta, vire à direita e ande até a segunda rua.” A Debinha saiu de costas para a rua e virou para o lado errado. O que faltou dizer?",
+                    "prompt": "Dedé explicou: “Saia da porta, vire à direita e ande até a segunda rua.” Debinha saiu de costas para a rua e virou para o lado errado. O que faltou dizer?",
                     "hints": [
                       "Vire a figura e olhe a seta vermelha. A direita continua no mesmo lugar?",
-                      "O que a Debinha precisava saber antes de virar?"
+                      "O que Debinha precisava saber antes de virar?"
                     ],
                     "kind": "choice",
                     "config": {
@@ -8778,7 +8778,7 @@
                     "solution": {
                       "answerId": "opcao-55be46b5015e04eed00a9ad9",
                       "feedbackByChoiceId": {
-                        "opcao-7dd1cf6fefcaa67916443f2c": "A Debinha fez tudo o que ele disse, e mesmo assim errou o lado.",
+                        "opcao-7dd1cf6fefcaa67916443f2c": "Debinha fez tudo o que ele disse, e mesmo assim errou o lado.",
                         "opcao-25f5dcac4424a1ec1fa70d48": "O nome da rua diz onde parar. O erro foi antes, na hora de virar."
                       },
                       "explanation": "A direita depende de para onde a pessoa olha. Ele precisava dizer para que lado olhar antes de virar."
@@ -8868,7 +8868,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O Dedé diz: “Vire à esquerda na padaria.” A Debinha diz: “Vire para o norte na padaria.” Qual instrução serve para qualquer pessoa, venha de onde vier?",
+                    "prompt": "Dedé diz: “Vire à esquerda na padaria.” Debinha diz: “Vire para o norte na padaria.” Qual instrução serve para qualquer pessoa, venha de onde vier?",
                     "hints": [
                       "Vire a figura. O norte mudou de lugar?",
                       "A esquerda da pessoa mudou de lugar?"
@@ -8926,7 +8926,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Para ir à escola, a Debinha andou 3 quadras para o norte e depois 2 para o leste. Coloque em ordem os passos da volta para casa, pelo mesmo caminho.",
+                    "prompt": "Para ir à escola, Debinha andou 3 quadras para o norte e depois 2 para o leste. Coloque em ordem os passos da volta para casa, pelo mesmo caminho.",
                     "hints": [
                       "Qual foi o último trecho da ida? Ele é o primeiro da volta.",
                       "O contrário de leste é oeste. O contrário de norte é sul."
@@ -9075,7 +9075,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A escola fica 2 quarteirões ao norte e 3 a leste da casa de Iris. Ela já andou os 3 quarteirões para o leste. Para onde deve virar agora?",
+                    "prompt": "A escola fica 2 quarteirões ao norte e 3 a leste da casa de Debinha. Ela já andou os 3 quarteirões para o leste. Para onde deve virar agora?",
                     "hints": [
                       "Ela está olhando para o leste. O norte fica de que lado dela?",
                       "Trace os 3 passos para a direita. Para onde está a estrela?"
@@ -9084,24 +9084,24 @@
                     "config": {
                       "choices": [
                         {
-                          "id": "opcao-6adb703a8dc21ef3d3535443",
+                          "id": "opcao-1",
                           "label": "Para a esquerda, rumo ao norte"
                         },
                         {
-                          "id": "opcao-71a3160b949351b27de70c0e",
+                          "id": "opcao-2",
                           "label": "Para a direita, rumo ao norte"
                         },
                         {
-                          "id": "opcao-d0d75cfb4c40b9e79b51af12",
+                          "id": "opcao-3",
                           "label": "Seguir em frente mais 2 quarteirões"
                         }
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-6adb703a8dc21ef3d3535443",
+                      "answerId": "opcao-1",
                       "feedbackByChoiceId": {
-                        "opcao-71a3160b949351b27de70c0e": "Quem olha para o leste tem o sul à direita.",
-                        "opcao-d0d75cfb4c40b9e79b51af12": "Em frente ela continua indo para o leste. Os 3 quarteirões a leste já acabaram."
+                        "opcao-2": "Quem olha para o leste tem o sul à direita.",
+                        "opcao-3": "Em frente ela continua indo para o leste. Os 3 quarteirões a leste já acabaram."
                       },
                       "explanation": "Ela está olhando para o leste. O norte fica à esquerda dela. Virando para a esquerda, faltam 2 quarteirões."
                     },
@@ -9133,7 +9133,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Da casa de Iris até a escola são 2 quarteirões ao norte e 3 a leste. Quantos quarteirões ela anda, no mínimo, seguindo as ruas?",
+                    "prompt": "Da casa de Debinha até a escola são 2 quarteirões ao norte e 3 a leste. Quantos quarteirões ela anda, no mínimo, seguindo as ruas?",
                     "hints": [
                       "Trace um caminho até a estrela, sem voltar para trás.",
                       "Conte os passos para o norte e os passos para o leste. Junte os dois."
@@ -9190,7 +9190,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Numa rua reta, o parque fica ao norte da praça. A padaria fica ao sul da praça. Iris vai do parque até a padaria por essa rua. Por onde ela passa?",
+                    "prompt": "Numa rua reta, o parque fica ao norte da praça. A padaria fica ao sul da praça. Debinha vai do parque até a padaria por essa rua. Por onde ela passa?",
                     "hints": [
                       "Marque o parque e a padaria no desenho. O que há entre os dois?",
                       "No desenho, o norte fica em cima. Ela sobe ou desce?"
@@ -9199,24 +9199,24 @@
                     "config": {
                       "choices": [
                         {
-                          "id": "opcao-21b19964de6c7d21f84341f5",
+                          "id": "opcao-1",
                           "label": "Pela praça, andando para o sul"
                         },
                         {
-                          "id": "opcao-b2a76f6506c982372e06cbf3",
+                          "id": "opcao-2",
                           "label": "Sem passar pela praça"
                         },
                         {
-                          "id": "opcao-cc5f44005747e34118c86be1",
+                          "id": "opcao-3",
                           "label": "Pela praça, andando para o norte"
                         }
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-21b19964de6c7d21f84341f5",
+                      "answerId": "opcao-1",
                       "feedbackByChoiceId": {
-                        "opcao-b2a76f6506c982372e06cbf3": "A praça fica entre o parque e a padaria.",
-                        "opcao-cc5f44005747e34118c86be1": "O parque já é o lugar mais ao norte. A padaria fica do outro lado."
+                        "opcao-2": "A praça fica entre o parque e a padaria.",
+                        "opcao-3": "O parque já é o lugar mais ao norte. A padaria fica do outro lado."
                       },
                       "explanation": "O parque fica no norte, a praça no meio e a padaria no sul. Ela passa pela praça andando para o sul."
                     },
@@ -9305,33 +9305,33 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Iris está 3 passos ao norte de uma árvore. O tesouro está 3 passos ao sul da árvore. Quantos passos ela anda até o tesouro, em linha reta?",
+                    "prompt": "Debinha está 3 passos ao norte de uma árvore. O tesouro está 3 passos ao sul da árvore. Quantos passos ela anda até o tesouro, em linha reta?",
                     "hints": [
-                      "Marque o caminho da Iris até a árvore. Quantos passos são?",
+                      "Marque o caminho de Debinha até a árvore. Quantos passos são?",
                       "Continue da árvore até o tesouro e junte os passos."
                     ],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
-                          "id": "opcao-29a8c634349ecadcb6932538",
+                          "id": "opcao-1",
                           "label": "6 passos para o sul"
                         },
                         {
-                          "id": "opcao-4f35cdcb6b8c902e1322ad2a",
+                          "id": "opcao-2",
                           "label": "3 passos para o sul"
                         },
                         {
-                          "id": "opcao-5f724aa4cd50a3c4f874ef9c",
+                          "id": "opcao-3",
                           "label": "6 passos para o norte"
                         }
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-29a8c634349ecadcb6932538",
+                      "answerId": "opcao-1",
                       "feedbackByChoiceId": {
-                        "opcao-4f35cdcb6b8c902e1322ad2a": "Com 3 passos ela só chega à árvore.",
-                        "opcao-5f724aa4cd50a3c4f874ef9c": "O tesouro fica ao sul. Andando para o norte ela se afasta."
+                        "opcao-2": "Com 3 passos ela só chega à árvore.",
+                        "opcao-3": "O tesouro fica ao sul. Andando para o norte ela se afasta."
                       },
                       "explanation": "São 3 passos até a árvore e mais 3 até o tesouro: 3 + 3 = 6, sempre para o sul."
                     },
@@ -9363,10 +9363,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O Dedé explicou: “Saia da porta, vire à direita e ande até a segunda rua.” A Debinha saiu de costas para a rua e virou para o lado errado. O que faltou dizer?",
+                    "prompt": "Dedé explicou: “Saia da porta, vire à direita e ande até a segunda rua.” Debinha saiu de costas para a rua e virou para o lado errado. O que faltou dizer?",
                     "hints": [
                       "Vire a figura e olhe a seta vermelha. A direita continua no mesmo lugar?",
-                      "O que a Debinha precisava saber antes de virar?"
+                      "O que Debinha precisava saber antes de virar?"
                     ],
                     "kind": "choice",
                     "config": {
@@ -9388,7 +9388,7 @@
                     "solution": {
                       "answerId": "opcao-55be46b5015e04eed00a9ad9",
                       "feedbackByChoiceId": {
-                        "opcao-7dd1cf6fefcaa67916443f2c": "A Debinha fez tudo o que ele disse, e mesmo assim errou o lado.",
+                        "opcao-7dd1cf6fefcaa67916443f2c": "Debinha fez tudo o que ele disse, e mesmo assim errou o lado.",
                         "opcao-25f5dcac4424a1ec1fa70d48": "O nome da rua diz onde parar. O erro foi antes, na hora de virar."
                       },
                       "explanation": "A direita depende de para onde a pessoa olha. Ele precisava dizer para que lado olhar antes de virar."
@@ -9478,7 +9478,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O Dedé diz: “Vire à esquerda na padaria.” A Debinha diz: “Vire para o norte na padaria.” Qual instrução serve para qualquer pessoa, venha de onde vier?",
+                    "prompt": "Dedé diz: “Vire à esquerda na padaria.” Debinha diz: “Vire para o norte na padaria.” Qual instrução serve para qualquer pessoa, venha de onde vier?",
                     "hints": [
                       "Vire a figura. O norte mudou de lugar?",
                       "A esquerda da pessoa mudou de lugar?"
@@ -9536,7 +9536,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Para ir à escola, a Debinha andou 3 quadras para o norte e depois 2 para o leste. Coloque em ordem os passos da volta para casa, pelo mesmo caminho.",
+                    "prompt": "Para ir à escola, Debinha andou 3 quadras para o norte e depois 2 para o leste. Coloque em ordem os passos da volta para casa, pelo mesmo caminho.",
                     "hints": [
                       "Qual foi o último trecho da ida? Ele é o primeiro da volta.",
                       "O contrário de leste é oeste. O contrário de norte é sul."
@@ -12636,7 +12636,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Avançado · Desafio 02",
-        "description": "Resolver, conferir e explicar uma relação de decimal.",
+        "description": "Resolver e conferir um problema sobre uma senha com pistas.",
         "objectives": [
           {
             "key": "objetivo",
@@ -12704,10 +12704,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Use os algarismos 0, 3 e 4, sem repetir nenhum. Qual é o menor número de 3 algarismos que dá para formar?",
+                    "prompt": "Uma senha tem 3 algarismos. O do meio é 7. O primeiro é o dobro do último. Os três juntos somam 13. Qual é a senha?",
                     "hints": [
-                      "O zero não pode ficar na frente. Qual é o menor algarismo que pode?",
-                      "A centena já é 3. Que algarismo deixa a dezena menor?"
+                      "Tire o 7 do total. Quanto somam os outros dois?",
+                      "Um é o dobro do outro e juntos dão 6. Quais são?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -12715,23 +12715,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 304,
+                      "value": 472,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 34,
-                          "feedback": "034 é o mesmo que 34. Só tem 2 algarismos."
+                          "value": 274,
+                          "feedback": "Em 274 o último é o dobro do primeiro. Inverta os dois."
                         },
                         {
-                          "value": 340,
-                          "feedback": "340 tem 3 algarismos, mas existe um menor. Olhe a dezena."
+                          "value": 373,
+                          "feedback": "3 + 7 + 3 dá 13. Mas o primeiro não é o dobro do último."
                         },
                         {
-                          "value": 403,
-                          "feedback": "403 começa com 4 centenas. Dá para começar com menos."
+                          "value": 874,
+                          "feedback": "8 é o dobro de 4. Mas 8 + 7 + 4 dá 19."
                         }
                       ],
-                      "explanation": "O zero não pode ficar na frente, então a centena é 3. Na dezena vai o 0 e na unidade o 4: 304."
+                      "explanation": "Tirando o 7, os outros dois somam 13 − 7 = 6. O dobro e o último somam 6: são 4 e 2. A senha é 472."
                     },
                     "representationTools": "math-board"
                   }
@@ -12870,7 +12870,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O Dedé usou os algarismos 0, 4 e 5 e formou 405, 450, 504 e 540. Por que ele não contou o 045?",
+                    "prompt": "Dedé usou os algarismos 0, 4 e 5 e formou 405, 450, 504 e 540. Por que ele não contou o 045?",
                     "hints": [
                       "Monte 045 com as cartas. Quantas centenas ele tem?",
                       "Como você lê 045? Compare com 45."
@@ -13207,10 +13207,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A Debinha tem o triplo de figurinhas do Dedé. Ela dá 2 figurinhas para ele, e os dois ficam com a mesma quantidade. Quantas a Debinha tinha no começo?",
+                    "prompt": "Debinha tem o triplo de figurinhas de Dedé. Ela dá 2 figurinhas para ele, e os dois ficam com a mesma quantidade. Quantas Debinha tinha no começo?",
                     "hints": [
-                      "Escolha com quantas o Dedé começa. Passe 2 e veja se as barras ficam iguais.",
-                      "A Debinha tem 3 montinhos e o Dedé tem 1. Quantos montinhos ela passa para empatar?"
+                      "Escolha com quantas Dedé começa. Passe 2 e veja se as barras ficam iguais.",
+                      "Debinha tem 3 montinhos e Dedé tem 1. Quantos montinhos ela passa para empatar?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -13223,7 +13223,7 @@
                       "misreads": [
                         {
                           "value": 2,
-                          "feedback": "2 é o que o Dedé tinha. O triplo de 2 é da Debinha."
+                          "feedback": "2 é o que Dedé tinha. O triplo de 2 é de Debinha."
                         },
                         {
                           "value": 4,
@@ -13234,7 +13234,7 @@
                           "feedback": "8 são as figurinhas dos dois juntos."
                         }
                       ],
-                      "explanation": "Faça montinhos iguais: 3 da Debinha e 1 do Dedé. Ela passa 1 montinho e ficam 2 para cada um. O montinho tem 2 figurinhas, então ela tinha 3 × 2 = 6."
+                      "explanation": "Faça montinhos iguais: 3 de Debinha e 1 de Dedé. Ela passa 1 montinho e ficam 2 para cada um. O montinho tem 2 figurinhas, então ela tinha 3 × 2 = 6."
                     },
                     "representationTools": "math-board"
                   }
@@ -13539,9 +13539,9 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A Debinha tinha o triplo de conchas do Dedé. Ela deu 4 conchas, e os dois ficaram iguais. O Dedé tinha 4 conchas no começo. Por quê?",
+                    "prompt": "Debinha tinha o triplo de conchas de Dedé. Ela deu 4 conchas, e os dois ficaram iguais. Dedé tinha 4 conchas no começo. Por quê?",
                     "hints": [
-                      "Imagine as conchas da Debinha em 3 montinhos iguais ao do Dedé.",
+                      "Imagine as conchas de Debinha em 3 montinhos iguais ao de Dedé.",
                       "Quantos montinhos precisam mudar de lado para cada um ficar com 2?"
                     ],
                     "kind": "choice",
@@ -14142,7 +14142,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Avançado · Desafio 11",
-        "description": "Resolver, conferir e explicar uma relação de ciclo.",
+        "description": "Resolver e conferir um problema sobre múltiplos comuns.",
         "objectives": [
           {
             "key": "objetivo",
@@ -14210,10 +14210,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O padrão repete estrela, círculo, quadrado. De quantas em quantas posições o quadrado aparece?",
+                    "prompt": "Uma luz azul pisca de 4 em 4 segundos. Uma amarela pisca de 6 em 6. Elas acabaram de piscar juntas. Daqui a quantos segundos piscam juntas de novo?",
                     "hints": [
-                      "Continue o padrão e marque as posições dos quadrados.",
-                      "O primeiro quadrado está na 3ª posição. Onde está o segundo?"
+                      "Em que segundos a azul pisca? Conte de 4 em 4.",
+                      "Agora conte a amarela, de 6 em 6. Qual número aparece nas duas listas primeiro?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -14221,23 +14221,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 3,
+                      "value": 12,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 2,
-                          "feedback": "Entre um quadrado e o outro há 2 figuras. A posição do quadrado também conta."
+                          "value": 24,
+                          "feedback": "No segundo 24 elas também piscam juntas, mas isso já aconteceu antes."
                         },
                         {
-                          "value": 1,
-                          "feedback": "De 1 em 1 seriam quadrados seguidos."
+                          "value": 10,
+                          "feedback": "10 é 4 mais 6. No segundo 10 nenhuma das duas pisca."
                         },
                         {
                           "value": 6,
-                          "feedback": "De 6 em 6 você pulou um quadrado no caminho."
+                          "feedback": "No segundo 6 só a amarela pisca."
                         }
                       ],
-                      "explanation": "Os quadrados estão nas posições 3, 6, 9 e 12. A cada 3 posições aparece um."
+                      "explanation": "A azul pisca em 4, 8 e 12. A amarela pisca em 6 e 12. As duas piscam juntas no segundo 12."
                     },
                     "representationTools": "math-board"
                   }
@@ -14308,7 +14308,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Avançado · Desafio 12",
-        "description": "Resolver, conferir e explicar uma relação de ciclo.",
+        "description": "Resolver e conferir um problema sobre múltiplos de 4.",
         "objectives": [
           {
             "key": "objetivo",
@@ -14376,35 +14376,38 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O padrão repete estrela, círculo, quadrado. Que figura está na posição 36?",
+                    "prompt": "Pense nos números de 1 a 24. Quantos deles não são múltiplos de 4?",
                     "hints": [
-                      "Em que posições os quadrados aparecem? Comece por 3 e 6.",
-                      "Veja se 36 fecha blocos inteiros de 3 ou se sobra alguma posição."
+                      "Conte de 4 em 4 até o 24. Quantos múltiplos são?",
+                      "Tire esses múltiplos dos 24 números."
                     ],
-                    "kind": "choice",
+                    "kind": "numeric",
                     "config": {
-                      "choices": [
-                        {
-                          "id": "opcao-1",
-                          "label": "Estrela"
-                        },
-                        {
-                          "id": "opcao-2",
-                          "label": "Círculo"
-                        },
-                        {
-                          "id": "opcao-3",
-                          "label": "Quadrado"
-                        }
-                      ]
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "answerId": "opcao-3",
-                      "feedbackByChoiceId": {
-                        "opcao-1": "A estrela começa cada bloco. Ela está na posição 34 e na 37.",
-                        "opcao-2": "O círculo está na posição 35 e na 38."
-                      },
-                      "explanation": "O bloco tem 3 figuras. 36 ÷ 3 = 12 blocos inteiros, sem sobrar nada. A posição 36 é a última de um bloco: quadrado."
+                      "value": 18,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 6,
+                          "feedback": "6 são os múltiplos de 4. A pergunta quer os outros."
+                        },
+                        {
+                          "value": 20,
+                          "feedback": "20 é 24 menos 4. Conte quantos múltiplos de 4 há até o 24."
+                        },
+                        {
+                          "value": 17,
+                          "feedback": "Faltou um. Entre um múltiplo de 4 e o próximo há 3 números."
+                        },
+                        {
+                          "value": 24,
+                          "feedback": "24 são todos os números. Tire os múltiplos de 4."
+                        }
+                      ],
+                      "explanation": "De 4 em 4 até 24 há 6 múltiplos: 24 ÷ 4 = 6. Os outros são 24 − 6 = 18."
                     },
                     "representationTools": "math-board"
                   }
@@ -14495,7 +14498,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Mapa do Construtor · 21 · Lugares e grupos. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Construtor · 15 · Entre dois toques. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -14543,7 +14546,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A Debinha é a 5ª da fila, contando da frente. Contando de trás, ela é a 7ª. Quantas crianças há na fila?",
+                    "prompt": "Debinha é a 5ª da fila, contando da frente. Contando de trás, ela é a 7ª. Quantas crianças há na fila?",
                     "hints": [
                       "Ela é a 5ª. Quantas crianças estão na frente dela?",
                       "Ela é a 7ª de trás para a frente. Quantas estão atrás dela?"
@@ -14559,11 +14562,11 @@
                       "misreads": [
                         {
                           "value": 12,
-                          "feedback": "12 é 5 mais 7. A Debinha foi contada duas vezes."
+                          "feedback": "12 é 5 mais 7. Debinha foi contada duas vezes."
                         },
                         {
                           "value": 10,
-                          "feedback": "10 são as outras crianças. Falta a Debinha."
+                          "feedback": "10 são as outras crianças. Falta Debinha."
                         },
                         {
                           "value": 2,
@@ -15373,7 +15376,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A Debinha mediu uma mesa com peças de 10 centímetros e usou 12. O Dedé mediu a mesma mesa com peças de 15 centímetros e usou 8. As duas medidas podem estar certas?",
+                    "prompt": "Debinha mediu uma mesa com peças de 10 centímetros e usou 12. Dedé mediu a mesma mesa com peças de 15 centímetros e usou 8. As duas medidas podem estar certas?",
                     "hints": [
                       "Quantos centímetros dão as 12 peças de 10?",
                       "Agora veja quantos centímetros dão as 8 peças de 15. Compare."
@@ -15540,7 +15543,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O Dedé tinha 24 peças. Primeiro usou a metade. Depois usou um terço do que sobrou. Com quantas peças ele ficou?",
+                    "prompt": "Dedé tinha 24 peças. Primeiro usou a metade. Depois usou um terço do que sobrou. Com quantas peças ele ficou?",
                     "hints": [
                       "Quantas peças sobraram depois que ele usou a metade?",
                       "Reparta esse resto em 3 partes iguais e tire uma."
@@ -15706,9 +15709,9 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O Dedé e a Debinha têm 36 peças cada um. Ele usa a metade e depois um terço do que sobrou. Ela usa um terço e depois a metade do que sobrou. Quem fica com mais peças?",
+                    "prompt": "Dedé e Debinha têm 36 peças cada um. Ele usa a metade e depois um terço do que sobrou. Ela usa um terço e depois a metade do que sobrou. Quem fica com mais peças?",
                     "hints": [
-                      "Faça as duas partes da conta do Dedé. Depois as da Debinha.",
+                      "Faça as duas partes da conta de Dedé. Depois as de Debinha.",
                       "Depois da primeira vez, ele tem 18 e ela tem 24. O que acontece na segunda?"
                     ],
                     "kind": "choice",
@@ -15716,11 +15719,11 @@
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "O Dedé"
+                          "label": "Dedé"
                         },
                         {
                           "id": "opcao-2",
-                          "label": "A Debinha"
+                          "label": "Debinha"
                         },
                         {
                           "id": "opcao-3",
@@ -15734,7 +15737,7 @@
                         "opcao-1": "Ele começou usando a metade. Faça a segunda parte da conta para os dois.",
                         "opcao-2": "Depois da primeira vez ela tem mais. Mas ainda falta usar a metade."
                       },
-                      "explanation": "O Dedé: 36, depois 18, depois 18 − 6 = 12. A Debinha: 36, depois 24, depois 24 − 12 = 12. Os dois ficam com 12."
+                      "explanation": "Dedé: 36, depois 18, depois 18 − 6 = 12. Debinha: 36, depois 24, depois 24 − 12 = 12. Os dois ficam com 12."
                     },
                     "representationTools": "math-board"
                   }
@@ -15873,7 +15876,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A Debinha tinha 48 peças. Usou a metade e depois um terço do que sobrou. Que parte das 48 peças ela ainda tem?",
+                    "prompt": "Debinha tinha 48 peças. Usou a metade e depois um terço do que sobrou. Que parte das 48 peças ela ainda tem?",
                     "hints": [
                       "Ache primeiro com quantas peças ela ficou.",
                       "Quantas vezes esse resto cabe em 48?"

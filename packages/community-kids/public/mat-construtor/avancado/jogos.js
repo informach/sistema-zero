@@ -7,7 +7,6 @@ const LISTA = ['DDDCC', 'DDCDC', 'DDCCD', 'DCDDC', 'DCDCD', 'DCCDD', 'CDDDC', 'C
 // Os números de cada brinquedo moram aqui: assim a pergunta pode ser escrita em palavras.
 const DADOS = {
     78: [0, 2, 3],
-    79: [0, 3, 4],
     80: [0, 4, 5],
     81: [0, 5, 6],
     82: [2],
@@ -16,8 +15,6 @@ const DADOS = {
     85: [5],
     86: [28],
     87: [29],
-    88: [1],
-    89: [31],
     91: [4, 6],
     92: [5, 3],
     93: [6, 4],
@@ -27,8 +24,6 @@ const DADOS = {
     98: [48],
     99: [60],
     102: [4],
-    103: [6],
-    104: [8],
     105: [10],
     109: [20, 9, 12, 3],
     110: [18, 10, 9, 3],
@@ -36,7 +31,6 @@ const DADOS = {
     112: [22, 12, 11, 3],
     113: [4],
     114: [5],
-    115: [6],
     116: [7],
     117: [2],
     118: [3],
@@ -83,6 +77,378 @@ const DADOS = {
     53: [10, 20, 15, 35, 25, 40, 30],
     54: [12, 8, 15, 10, 20, 5, 14],
   }
+// Os brinquedos de um caso só: cada um devolve o desenho, a instrução e o que ainda falta fazer.
+const milhares = (t) => t.toLocaleString('pt-BR', { useGrouping: 'always' }),
+  reais = (t) => 'R$ ' + t.toFixed(2).replace('.', ','),
+  // Uma moeda ou uma nota de 1 real, com o valor escrito.
+  moeda = (x, y, valor) =>
+    pt(x, y, 17, valor === 25 ? '#e8a95b' : valor === 10 ? '#f3c77f' : '#cfd8e6') +
+    tx(x, y + 5, valor, 14)
+const SO_UM = {
+  126: () => {
+    const q = 20 + s.n,
+      // Cada coluna é um grupo. O que não completa a última coluna fica amarelo.
+      grupos = (de, x0) =>
+        tx(x0 + (de === 4 ? 91 : 65), 18, 'De ' + de + ' em ' + de, 17) +
+        rep(q, (j) =>
+          pt(x0 + Math.floor(j / de) * 26, 44 + (j % de) * 26, 10, j < q - (q % de) ? mint : gold),
+        )
+    return [
+      mat(
+        svg(420, 166, grupos(4, 22) + grupos(5, 266)) +
+          cards(
+            tap('−', 's.n--', false, s.n ? '' : 'disabled') +
+              num(q + ' figurinhas') +
+              tap('+', 's.n++', false, s.n < 10 ? '' : 'disabled'),
+          ),
+      ),
+      'Mude o total. As amarelas sobraram: precisa sobrar 1 de um lado e 4 do outro.',
+    ]
+  },
+  127: () => {
+    const resta = 23450 - 1000 * s.n
+    return [
+      mat(
+        cap('23.450 adesivos, 1.000 em cada caixa') +
+          cards(
+            num(s.n + (s.n === 1 ? ' caixa cheia' : ' caixas cheias')) +
+              num('Fora das caixas: ' + milhares(resta), true),
+          ) +
+          cards(
+            tap('Encher 10 caixas', 's.n+=10', false, resta >= 10000 ? '' : 'disabled') +
+              tap('Encher 1 caixa', 's.n++', false, resta >= 1000 ? '' : 'disabled') +
+              tap('Recomeçar', 's.n=0', false, s.n ? '' : 'disabled'),
+          ),
+      ),
+      'Encha as caixas até não dar mais para completar outra.',
+    ]
+  },
+  128: () => {
+    // n: reais que cada amigo já recebeu. m: os 2 reais trocados por moedas. k: moedas entregues.
+    const { n, m, k } = s,
+      sobra = 10 - 4 * n
+    return [
+      mat(
+        cards(
+          rep(4, (j) =>
+            box(
+              'Amigo ' + (j + 1),
+              num(
+                (n ? n + (n > 1 ? ' reais' : ' real') : '0') + (k ? ' + 50 centavos' : ''),
+                !!(n || k),
+              ),
+            ),
+          ),
+        ) +
+          note(
+            k
+              ? 'O dinheiro acabou.'
+              : m
+                ? 'Falta repartir 4 moedas de 50 centavos.'
+                : 'Ainda há ' + sobra + ' reais para repartir.',
+          ) +
+          cards(
+            tap('Dar 1 real a cada um', 's.n++', false, sobra >= 4 ? '' : 'disabled') +
+              tap('Trocar 2 reais por moedas', 's.m=1', false, n === 2 && !m ? '' : 'disabled') +
+              tap('Dar 1 moeda a cada um', 's.k=1', false, m && !k ? '' : 'disabled') +
+              tap('Recomeçar', 's.n=s.m=s.k=0', false, n ? '' : 'disabled'),
+          ),
+      ),
+      'Reparta por igual. Quando não der mais 1 real para cada um, troque o que sobrou.',
+    ]
+  },
+  140: () => [
+    svg(
+      330,
+      250,
+      s.n
+        ? path('M70 196L200 226L282 168L152 142Z', gold) +
+            path('M70 196L176 26L200 226Z', blue) +
+            path('M200 226L176 26L282 168Z', '#a6ceff')
+        : rect(121, 81, 88, 88, gold, 0) +
+            path('M121 81L165 7L209 81Z', blue) +
+            path('M209 81L283 125L209 169Z', '#a6ceff') +
+            path('M209 169L165 243L121 169Z', blue) +
+            path('M121 169L47 125L121 81Z', '#a6ceff'),
+    ) + cards(tap(s.n ? 'Abrir de novo' : 'Levantar os triângulos', 's.n=1-s.n')),
+    'O quadrado é a base. Levante os triângulos e veja onde as pontas se encontram.',
+  ],
+  142: () => {
+    const p = [
+        [62, 190],
+        [62, 62],
+        [150, 190],
+        [226, 160],
+        [226, 32],
+        [314, 160],
+      ],
+      nomes = ['frente', 'frente', 'frente', 'trás', 'trás', 'trás', 'lado', 'lado', 'lado'],
+      linhas = [
+        [0, 1],
+        [1, 2],
+        [2, 0],
+        [3, 4],
+        [4, 5],
+        [5, 3],
+        [0, 3],
+        [1, 4],
+        [2, 5],
+      ]
+    return [
+      svg(
+        376,
+        222,
+        path('M' + p[0] + 'L' + p[1] + 'L' + p[2] + 'Z', '#ffe9a8') +
+          path('M' + p[1] + 'L' + p[4] + 'L' + p[5] + 'L' + p[2] + 'Z', '#dcebff') +
+          linhas
+            .map(([u, v], j) => {
+              const on = s.a.includes(j),
+                d = 'M' + p[u] + 'L' + p[v],
+                atras = [3, 5, 6].includes(j)
+              return alvo(
+                'aresta' + j,
+                'Linha ' + (j + 1) + ', ' + nomes[j] + (on ? ', marcada' : ''),
+                'toggle(' + j + ')',
+                '<path d="' +
+                  d +
+                  '" stroke="transparent" stroke-width="26"/><path d="' +
+                  d +
+                  '" stroke="' +
+                  (on ? '#db4e24' : '#172541') +
+                  '" stroke-width="' +
+                  (on ? 7 : 3) +
+                  '"' +
+                  (atras ? ' stroke-dasharray="7 6"' : '') +
+                  '/>',
+              )
+            })
+            .join('') +
+          p.map(([x, y]) => pt(x, y, 5, 'white')).join(''),
+      ) + note('A linha tracejada fica atrás, escondida.'),
+      'Toque em cada aresta para marcar. Marque também as que ficam atrás.',
+    ]
+  },
+  88: () => {
+    const linha = (nome, cor, passo, q, y) =>
+      tx(38, y + 6, nome, 15) +
+      path('M76 ' + y + 'H372') +
+      rep(
+        q + 1,
+        (j) =>
+          pt(84 + j * passo * 11.6, y, 9, cor) + tx(84 + j * passo * 11.6, y + 27, j * passo, 14),
+      )
+    return [
+      mat(
+        cap('Os segundos em que cada luz pisca') +
+          svg(388, 136, linha('Azul', blue, 4, s.n, 26) + linha('Amarela', gold, 6, s.m, 94)) +
+          cards(
+            tap('Azul: +4 segundos', 's.n++', false, s.n < 6 ? '' : 'disabled') +
+              tap('Amarela: +6 segundos', 's.m++', false, s.m < 4 ? '' : 'disabled') +
+              tap('Recomeçar', 's.n=s.m=0', false, s.n || s.m ? '' : 'disabled'),
+          ),
+      ),
+      'As duas piscaram no 0. Avance uma luz de cada vez até elas piscarem no mesmo segundo.',
+    ]
+  },
+  89: () => [
+    mat(
+      grid(
+        8,
+        rep(24, (j) => btn(j + 1, 'toggle(' + j + ')', s.a.includes(j))),
+        48,
+      ) + note('Os múltiplos de 4 são 4, 8, 12 e assim por diante, de 4 em 4.'),
+    ),
+    'Marque os múltiplos de 4. A pergunta quer os que ficaram sem marca.',
+  ],
+  79: () => {
+    const [c, u] = [s.n, s.m]
+    return [
+      mat(
+        cap('A senha') +
+          cards(num(c || '?', !!c) + num(7) + num(u || '?', !!u)) +
+          counter('no primeiro', 'n', 9) +
+          counter('no último', 'm', 9) +
+          note(
+            c && u
+              ? c + ' + 7 + ' + u + ' = ' + (c + 7 + u) + '. Precisa dar 13.'
+              : 'Escolha os dois algarismos que faltam.',
+          ),
+      ),
+      'Teste o primeiro e o último. O primeiro precisa ser o dobro do último.',
+    ]
+  },
+  103: () => {
+    const lado = s.n ? 27 : 13.5,
+      [w, h] = [6 * lado, 4 * lado],
+      X = 160 - w / 2,
+      Y = 72 - h / 2
+    return [
+      mat(
+        svg(
+          320,
+          172,
+          rep(24, (j) =>
+            rect(
+              X + (j % 6) * lado,
+              Y + Math.floor(j / 6) * lado,
+              lado,
+              lado,
+              Math.floor(j / 6) < 2 ? '#cfe5ff' : '#bdebc9',
+              0,
+            ),
+          ) +
+            pt(X + 4.5 * lado, Y + lado, lado * 0.6, gold) +
+            path(
+              'M' +
+                (X + 0.5 * lado) +
+                ' ' +
+                (Y + 3 * lado) +
+                'l' +
+                1.5 * lado +
+                ' ' +
+                -2 * lado +
+                'l' +
+                1.5 * lado +
+                ' ' +
+                2 * lado +
+                'Z',
+              mint,
+            ) +
+            tx(160, Y + h + 24, s.n ? '? centímetros' : '6 centímetros', 16) +
+            tx(X - 26, 78, s.n ? '8 cm' : '4 cm', 15),
+        ) +
+          tap(s.n ? 'Voltar à foto pequena' : 'Ampliar a foto', 's.n=1-s.n') +
+          note(
+            s.n
+              ? 'O lado menor foi de 4 para 8 centímetros.'
+              : 'Cada quadradinho da foto tem 1 centímetro.',
+          ),
+      ),
+      'Amplie a foto. O que aconteceu com o lado menor acontece também com o maior.',
+    ]
+  },
+  104: () => {
+    const base = 1 + s.n,
+      altura = 8 - base
+    return [
+      mat(
+        svg(
+          300,
+          192,
+          rep(base * altura, (j) =>
+            rect(
+              150 - base * 12 + (j % base) * 24,
+              96 - altura * 12 + Math.floor(j / base) * 24,
+              24,
+              24,
+              '#bdebc9',
+              0,
+            ),
+          ) +
+            '<rect x="' +
+            (150 - base * 12) +
+            '" y="' +
+            (96 - altura * 12) +
+            '" width="' +
+            base * 24 +
+            '" height="' +
+            altura * 24 +
+            '" stroke="#a5672f" stroke-width="5"/>',
+        ) +
+          cards(
+            tap('−', 's.n--', false, s.n ? '' : 'disabled') +
+              num(altura + ' por ' + base) +
+              tap('+', 's.n++', false, s.n < 6 ? '' : 'disabled'),
+          ) +
+          note('A volta usa sempre os 16 metros. Área: ' + altura + ' × ' + base + ' = ?'),
+      ),
+      'Mude a forma do canteiro. Conte os quadradinhos de dentro em cada uma.',
+    ]
+  },
+  130: () => {
+    const grupos = [
+      [5, 50, 2.5],
+      [3, 25, 0.75],
+      [4, 10, 0.4],
+    ]
+    return [
+      mat(
+        svg(
+          330,
+          146,
+          grupos
+            .map(
+              ([q, valor, total], k) =>
+                rep(q, (j) => moeda(26 + j * 40, 24 + k * 48, valor)) +
+                tx(272, 30 + k * 48, s.a.includes(k) ? reais(total) : '?', 18),
+            )
+            .join(''),
+        ) +
+          (cardMode
+            ? ''
+            : cards(
+                grupos
+                  .map(([, valor], k) =>
+                    btn('Somar as de ' + valor, 'toggle(' + k + ')', s.a.includes(k)),
+                  )
+                  .join(''),
+              )) +
+          note('1 real são 100 centavos.'),
+      ),
+      'Some cada tipo de moeda. Depois junte os três valores.',
+    ]
+  },
+  100: () => {
+    // b guarda os números que estão na lousa. Vazio quer dizer que ninguém começou ainda.
+    const lousa = s.b.length ? s.b : [1, 2, 3, 4, 5, 6]
+    window.trocarDois = (j) => {
+      if (!s.a.length || s.a[0] === j) return toggle(j)
+      const soma = lousa[s.a[0]] + lousa[j]
+      s.b = [...lousa.filter((_, t) => t !== j && t !== s.a[0]), soma]
+      s.a = []
+      change()
+    }
+    return [
+      mat(
+        cap('A lousa') +
+          cards(
+            lousa
+              .map((t, j) => (cardMode ? num(t) : btn(t, 'trocarDois(' + j + ')', s.a.includes(j))))
+              .join(''),
+          ) +
+          cards(tap('Recomeçar', 's.a=[];s.b=[]', false, s.b.length ? '' : 'disabled')) +
+          note(
+            lousa.length > 1
+              ? 'Ainda há ' + lousa.length + ' números na lousa.'
+              : 'Sobrou um número só.',
+          ),
+      ),
+      'Toque em dois números para trocar os dois pela soma. Repita até sobrar um só.',
+    ]
+  },
+  106: () => {
+    const numeros = [8, 7, 10, 12],
+      q = numeros[s.n % 4]
+    return [
+      mat(
+        cards(numeros.map((t, j) => tap(t, 's.n=' + j, s.n === j)).join('')) +
+          svg(
+            200,
+            96,
+            rep(q, (j) =>
+              pt(40 + (j % 4) * 40, 18 + Math.floor(j / 4) * 30, 11, j < q - (q % 4) ? mint : gold),
+            ),
+          ) +
+          note(
+            q +
+              (q % 2 ? ' é ímpar. ' : ' é par. ') +
+              (q % 4 ? 'De 4 em 4, sobram ' + (q % 4) + '.' : 'De 4 em 4, não sobra nada.'),
+          ),
+      ),
+      'Toque em cada número. Procure um que seja par e que não seja múltiplo de 4.',
+    ]
+  },
+}
 function render() {
   let [q, v, exp, hints, opts, , kind, title] = data[i],
     nums = (q.match(/\d+/g) || []).map(Number),
@@ -151,6 +517,33 @@ function render() {
           marcas: [CASA, ['escola', 'Escola', ESCOLA]],
           trilha: andar([3, 'direita', 2]).trilha,
         }) + H
+  } else if (SO_UM[i]) {
+    ;[H, ins, need = ''] = SO_UM[i]()
+  } else if (i === 36 || i === 90) {
+    let size = i === 36 ? 4 + n : 5 + n,
+      pos = i === 36 ? 4 : 5
+    H = mat(
+      cards(rep(size, (j) => num(j === pos - 1 ? '★' : j + 1, j === pos - 1))) +
+        plus('atrás', 10) +
+        note(
+          i === 36
+            ? 'A frente da corrida fica à esquerda.'
+            : 'Contando de trás, a estrela é a ' + (size - pos + 1) + 'ª.',
+        ),
+    )
+    ins =
+      i === 36
+        ? 'A estrela é Dedé, em 4º lugar. Ponha as crianças que chegaram atrás dele.'
+        : 'A estrela é Debinha, a 5ª da frente. Ponha crianças atrás até ela ser a 7ª de trás.'
+  } else if (i === 32) {
+    H = mat(
+      grid(
+        8,
+        rep(48, (j) => btn(j < n ? '●' : '·', 's.n=' + (j + 1) + ';change()', j < n)),
+        39,
+      ) + note('Cadeiras ocupadas: ' + n + '.'),
+    )
+    ins = 'Toque em uma cadeira. Ela e todas as de antes ficam ocupadas.'
   } else if (i === 46) {
     const falta = LUGARES.findIndex((_, j) => !s.p[j]),
       vez = s.k
@@ -260,9 +653,9 @@ function render() {
         ['Boneca', 'Carro'],
       ],
       4: [
-        ['Ana + Bia', '60 kg'],
-        ['Bia + Caio', '70 kg'],
-        ['Ana + Caio', '66 kg'],
+        ['Debinha + Dedé', '60 kg'],
+        ['Dedé + Júlio', '70 kg'],
+        ['Debinha + Júlio', '66 kg'],
       ],
       5: [['2 × A', '3 × B']],
       7: [
@@ -306,9 +699,9 @@ function render() {
       H += table(
         ['Dupla', 'kg'],
         [
-          ['Ana + Bia', 60],
-          ['Bia + Caio', 70],
-          ['Ana + Caio', 66],
+          ['Debinha + Dedé', 60],
+          ['Dedé + Júlio', 70],
+          ['Debinha + Júlio', 66],
         ],
       )
   } else if (i === 2 || i === 6) {
@@ -367,7 +760,7 @@ function render() {
       'Use − e + para mudar o começo da barra de baixo. A de cima tem sempre o triplo. Passe ' +
       x +
       ' e compare as duas.'
-  } else if (i === 33 || (i >= 125 && i <= 128) || i === 131) {
+  } else if (i === 33 || i === 125 || i === 131) {
     if (i === 131) {
       let left = Math.max(0, 1234 - 7 * n)
       H = mat(
@@ -387,20 +780,19 @@ function render() {
       H = mat(cap('Balões que sobram') + cards(dots(30 - n * 2)) + plus('crianças', 15))
       ins = 'Entregue 2 balões para cada criança. Pare quando sobrarem 4.'
     } else {
-      const [sobra, pote] = {
-        125: ['as bolinhas', 'saquinho'],
-        126: ['as figurinhas', 'pacote'],
-        127: ['as canetas', 'estojo'],
-        128: ['os botões', 'pote'],
-      }[i]
+      const bolinhas = () =>
+        svg(
+          240,
+          54,
+          rep(x, (j) => pt(120 + (j - (x - 1) / 2) * 38, 26, 14, blue)),
+        )
       H = mat(
         cap('Ficou de fora') +
-          (n ? note('Nada.') : pecasDeFora(i, x)) +
-          (n ? box('Mais um ' + pote, pecasDeFora(i, x)) : '') +
-          cards(tap(n ? 'Tirar do ' + pote : 'Pôr em um ' + pote, 's.n=1-s.n')),
+          (n ? note('Nada.') + box('Mais um saquinho', bolinhas()) : bolinhas()) +
+          cards(tap(n ? 'Tirar do saquinho' : 'Pôr em um saquinho', 's.n=1-s.n')),
       )
-      ins = 'Ponha ' + sobra + ' de fora em um ' + pote + '. Ele enche?'
-      if (!n) need = 'Toque em “Pôr em um ' + pote + '” e veja se ele enche.'
+      ins = 'Ponha as bolinhas de fora em um saquinho. Ele enche?'
+      if (!n) need = 'Toque em “Pôr em um saquinho” e veja se ele enche.'
     }
   } else if (g === 4) {
     const nome = i === 138 ? 'Envelope ' : 'Caixa ',
@@ -740,43 +1132,25 @@ function render() {
     )
     ins =
       'Escolha uma peça e toque onde vai a estrela dela. Toque na peça do tabuleiro para tirar. As casas escuras têm uma faixa azul.'
-  } else if (i === 23 || i === 24 || i === 106) {
+  } else if (i === 23) {
+    H = mat(
+      grid(
+        n ? 6 : 3,
+        rep(6, (j) => num('■', j < 3)),
+        53,
+      ) + tap('Mover os pedaços', 's.n=1-s.n'),
+    )
+    ins = 'Mova os pedaços e conte os quadradinhos outra vez.'
+  } else if (i === 24) {
     H =
-      i === 23
-        ? mat(
-            grid(
-              n ? 6 : 3,
-              rep(6, (j) => num('■', j < 3)),
-              53,
-            ) + tap('Mover os pedaços', 's.n=1-s.n'),
-          )
-        : svg(
-            330,
-            170,
-            rect(45, 15, 234, 140, '#eaf2ff', 0) +
-              path('M45 155L279 155L279 15Z', mint) +
-              (n ? path('M45 15L45 155L279 15Z', gold) : ''),
-          ) + tap(n ? 'Tirar a cópia' : 'Juntar uma cópia', 's.n=1-s.n')
-    if (i === 24)
-      H =
-        svg(
-          250,
-          178,
-          '<path d="M28 14H178V164H28Z" stroke-dasharray="5 4" stroke="#7891bc"/>' +
-            path('M28 164L78 14H178V164Z', mint) +
-            path(n ? 'M178 164V14H228Z' : 'M28 164V14H78Z', gold),
-        ) + tap(n ? 'Repor recorte' : 'Mover recorte', 's.n=1-s.n')
-    ins =
-      i === 23
-        ? 'Mova os pedaços e conte os quadradinhos outra vez.'
-        : 'Mova o recorte e compare as duas figuras.'
-    if (i === 106) {
-      ins = 'Junte uma cópia do triângulo. Que figura as duas peças formam?'
-      if (!n) need = 'Toque em “Juntar uma cópia” e compare com o retângulo.'
-    }
-  } else if (i === 140) {
-    H = cubes([1, 1, 2, 3, 5]) + selectMark([1, 1, 2, 3, 5])
-    ins = 'Toque no número de cada peça enquanto soma.'
+      svg(
+        250,
+        178,
+        '<path d="M28 14H178V164H28Z" stroke-dasharray="5 4" stroke="#7891bc"/>' +
+          path('M28 164L78 14H178V164Z', mint) +
+          path(n ? 'M178 164V14H228Z' : 'M28 164V14H78Z', gold),
+      ) + tap(n ? 'Repor recorte' : 'Mover recorte', 's.n=1-s.n')
+    ins = 'Mova o recorte e compare as duas figuras.'
   } else if (i === 141) {
     const shape = [[0], [0], [0, 1], [0, 1, 7], [0, 1, 7, 2, 8]]
     const layer = (off, example) =>
@@ -844,7 +1218,7 @@ function render() {
     if (falta !== undefined) need = 'Falta pôr a peça ' + (falta + 1) + ' na caixa.'
     why =
       'As duas camadas ficaram cheias. São 3 × 2 = 6 cubinhos em cada uma: 6 + 6 = 12 cubinhos, sem sobrar espaço.'
-  } else if (i === 107 || i === 142) {
+  } else if (i === 107) {
     let u = s.stack.slice(0, 4),
       front = [Math.max(u[0], u[2]), Math.max(u[1], u[3])],
       side = [Math.max(u[0], u[1]), Math.max(u[2], u[3])]
@@ -876,9 +1250,7 @@ function render() {
         ),
     )
     ins =
-      i === 107
-        ? 'Toque em uma pilha para mudar a altura. A frente e o lado precisam continuar com duas torres de 2.'
-        : 'Os números mostram a altura das pilhas, vistas de cima. Guarde uma montagem. Depois mude uma pilha e olhe a frente.'
+      'Toque em uma pilha para mudar a altura. A frente e o lado precisam continuar com duas torres de 2.'
   } else if (i === 57 || i === 59) {
     H = mat(
       cap('↑ Norte') +
@@ -886,7 +1258,7 @@ function render() {
           1,
           (i === 57
             ? ['Parque', 'Praça', 'Padaria']
-            : ['Menino', '1', '2', 'Árvore', '4', '5', 'Tesouro']
+            : ['Debinha', '1', '2', 'Árvore', '4', '5', 'Tesouro']
           )
             .map((t, j) => btn(t, 'toggle(' + j + ')', a.includes(j)))
             .join(''),
@@ -894,7 +1266,7 @@ function render() {
         ) +
         cap('Sul ↓'),
     )
-    ins = 'Toque nos lugares por onde Iris passa, na ordem.'
+    ins = 'Toque nos lugares por onde Debinha passa, na ordem.'
   } else if (i === 64) {
     const pessoa = (x0, nome, olha) =>
       '<g transform="translate(' +
@@ -962,7 +1334,7 @@ function render() {
     if (i === 41)
       H +=
         grid(3, LISTA.map((t) => '<b>' + [...t].join(' ') + '</b>').join(''), 120) +
-        note('Os 9 caminhos que a Debinha escreveu.')
+        note('Os 9 caminhos que Debinha escreveu.')
     if (i === 76) {
       q =
         'Vá da bolinha verde até a estrela, sem passar pelas pedras. Qual é o menor número de passos?'
@@ -1198,7 +1570,7 @@ function render() {
       if (!a[0] && i !== 81)
         return msg(
           i === 80
-            ? 'O Dedé não contou o ' + t + '. Quantas centenas ele tem?'
+            ? 'Dedé não contou o ' + t + '. Quantas centenas ele tem?'
             : 'Com o zero na frente, ' + t + ' é o mesmo que ' + Number(t) + '.',
         )
       b.push(t)
@@ -1244,7 +1616,7 @@ function render() {
       ),
     )
     ins = 'Cada casa é uma roupa: uma camiseta com uma bermuda. Marque as que dá para montar.'
-  } else if (i === 39) {
+  } else if (i === 39 || i === 115) {
     const amigos = 'ABCD'
     window.amigo = (j) => {
       if (a.includes(j) || !L) return toggle(j)
@@ -1280,7 +1652,7 @@ function render() {
     if (!b.length) need = 'Toque em dois amigos para formar a primeira dupla.'
   } else if (g === 18) {
     const abc = 'ABCDEFG',
-      dupla = i === 114 || i === 116 || (i === 115 && m),
+      dupla = i === 114 || i === 116,
       valem = (j) => range(x).filter((t) => t !== j && (!dupla || t > j))
     window.linhaToda = (j) => {
       const ids = valem(j).map((t) => j * x + t)
@@ -1323,10 +1695,7 @@ function render() {
                 }),
             ),
           43,
-        ) +
-        (i === 115
-          ? tap(m ? 'Separar AB e BA' : 'Juntar AB com BA', '[s.a,s.b]=[s.b,s.a];s.m=1-s.m')
-          : ''),
+        ),
     )
     ins =
       'Cada casa junta a letra da linha com a da coluna. Toque na letra da linha para marcar a linha toda.'
@@ -1485,31 +1854,6 @@ function render() {
       i === 124
         ? 'Aumente o 3º dia. O que passa da linha precisa completar o que falta nos outros dias.'
         : 'Passe de uma coluna para a outra até todas ficarem iguais.'
-  } else if (i === 32) {
-    H = mat(
-      grid(
-        8,
-        rep(48, (j) => btn(j < n ? '●' : '·', 's.n=' + (j + 1) + ';change()', j < n)),
-        39,
-      ) + note('Cadeiras ocupadas: ' + n + '.'),
-    )
-    ins = 'Toque em uma cadeira. Ela e todas as de antes ficam ocupadas.'
-  } else if (i === 36 || i === 90) {
-    let size = i === 36 ? 4 + n : 5 + n,
-      pos = i === 36 ? 4 : 5
-    H = mat(
-      cards(rep(size, (j) => num(j === pos - 1 ? '★' : j + 1, j === pos - 1))) +
-        plus('atrás', 10) +
-        note(
-          i === 36
-            ? 'A frente da corrida fica à esquerda.'
-            : 'Contando de trás, a estrela é a ' + (size - pos + 1) + 'ª.',
-        ),
-    )
-    ins =
-      i === 36
-        ? 'A estrela é o Dedé, em 4º lugar. Ponha as crianças que chegaram atrás dele.'
-        : 'A estrela é a Debinha, a 5ª da frente. Ponha crianças atrás até ela ser a 7ª de trás.'
   } else if (g === 20) {
     const [primeiro, segundo] = {
         109: ['Bola', 'Natação'],
@@ -1617,38 +1961,6 @@ function render() {
     )
     ins = 'Faça a troca. O que muda e o que continua igual?'
     if (!n) need = 'Toque em “Trocar uma centena” e compare o antes e o depois.'
-  } else if (i === 130) {
-    H = mat(
-      svg(
-        306,
-        177,
-        rect(10, 22, 286, 110, mint, 0) +
-          rect(10, 132, 286, 44, gold, 0) +
-          tx(150, 17, '26') +
-          tx(152, 80, n ? '260' : '26 × 10') +
-          tx(152, 159, m ? '104' : '26 × 4'),
-      ) + cards(tap('Parte de cima', 's.n=1-s.n') + tap('Parte de baixo', 's.m=1-s.m')),
-    )
-    ins = 'Toque em cada parte para ver quanto ela vale. Depois junte as duas.'
-    if (!n || !m) need = 'Abra as duas partes antes de juntar.'
-  } else if (i === 100) {
-    const partes = (valor, cor, tirou) =>
-      tape(
-        range(5).map((j) => [valor / 5, tirou && j === 4 ? '#f2f5ff' : cor, valor / 5]),
-        120,
-      )
-    H = mat(
-      cap('O preço: 100 reais') +
-        partes(100, mint) +
-        tap('Subir 20%', 's.n=1', n) +
-        (n
-          ? cap('O preço novo: 120 reais') +
-            partes(120, gold, m) +
-            tap(m ? 'Desfazer' : 'Cortar 20%', 's.m=1-s.m', m)
-          : '') +
-        note('20% é uma de 5 partes iguais.'),
-    )
-    ins = 'Suba o preço e depois corte. A parte cortada é igual à que entrou?'
   } else if (g === 23) {
     const metadeAntes = [x, x / 2, x / 3],
       tercoAntes = [x, (x * 2) / 3, x / 3],
@@ -1906,6 +2218,7 @@ function render() {
     })
   if (
     cardMode &&
+    !SO_UM[i] &&
     (!board.querySelector('svg,.tape,.cells') ||
       (board.innerText.trim().length < 3 && !board.querySelector('svg')))
   ) {

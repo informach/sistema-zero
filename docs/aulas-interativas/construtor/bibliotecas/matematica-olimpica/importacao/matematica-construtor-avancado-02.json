@@ -85,7 +85,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O Dedé usou um terço das peças dele. Depois usou a metade do que sobrou. Ficou com 20 peças. Quantas ele tinha no começo?",
+                    "prompt": "Dedé usou um terço das peças dele. Depois usou a metade do que sobrou. Ficou com 20 peças. Quantas ele tinha no começo?",
                     "hints": [
                       "Comece pelo fim. 20 é a metade de quanto?",
                       "Ele tinha usado um terço, então o que sobrou são dois terços. Quanto vale cada terço?"
@@ -187,7 +187,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Avançado · Desafio 23",
-        "description": "Resolver, conferir e explicar uma relação de porcentagem.",
+        "description": "Resolver e conferir um problema sobre somas que não mudam.",
         "objectives": [
           {
             "key": "objetivo",
@@ -255,10 +255,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um jogo custava 100 reais. O preço subiu 20% e depois caiu 20%. Quanto ele custa agora?",
+                    "prompt": "Na lousa estão os números 1, 2, 3, 4, 5 e 6. Dedé apaga dois deles e escreve a soma no lugar. Ele repete até sobrar um número só. Que número sobra?",
                     "hints": [
-                      "Quanto são 20% de 100? Some ao preço.",
-                      "Agora calcule 20% do preço novo. Tire esse valor dele."
+                      "Some todos os números da lousa antes de começar.",
+                      "Troque dois e some tudo outra vez. O total mudou?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -266,27 +266,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 96,
+                      "value": 21,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 100,
-                          "feedback": "A subida foi de 20% de 100. A queda foi de 20% de um preço maior."
+                          "value": 11,
+                          "feedback": "11 é 5 mais 6. Os outros números também entram na soma."
                         },
                         {
-                          "value": 80,
-                          "feedback": "80 é só a queda, sem a subida antes."
+                          "value": 15,
+                          "feedback": "15 é a soma de 1 até 5. Faltou um número."
                         },
                         {
-                          "value": 120,
-                          "feedback": "120 é o preço depois da subida. Ainda falta a queda."
+                          "value": 12,
+                          "feedback": "Quando dois saem, a soma deles fica na lousa. Nada se perde."
                         },
                         {
-                          "value": 104,
-                          "feedback": "Refaça a queda. 20% do preço novo são mais que 20 reais."
+                          "value": 6,
+                          "feedback": "6 é o maior número do começo. Cada troca junta dois números."
                         }
                       ],
-                      "explanation": "20% de 100 são 20: o preço foi para 120. Agora 20% de 120 são 24: 120 − 24 = 96 reais."
+                      "explanation": "Trocar dois números pela soma não muda o total da lousa. O total é 1 + 2 + 3 + 4 + 5 + 6 = 21, e é isso que sobra."
                     },
                     "representationTools": "math-board"
                   }
@@ -357,7 +357,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Avançado · Desafio 24",
-        "description": "Resolver, conferir e explicar uma relação de proporcao.",
+        "description": "Resolver e conferir um problema sobre um exemplo que derruba a frase.",
         "objectives": [
           {
             "key": "objetivo",
@@ -425,35 +425,35 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um quadrado tem 2 centímetros de lado. Se todos os lados dobrarem, o que acontece com a área?",
+                    "prompt": "Dedé diz: “Se os lados de um quadrado dobram, a área também dobra.” Qual exemplo mostra que a frase é falsa?",
                     "hints": [
-                      "Conte os quadradinhos do quadrado pequeno. Depois dobre os lados e conte de novo.",
-                      "Quantos quadrados iguais ao pequeno cabem dentro do grande?"
+                      "O exemplo precisa ter o lado dobrado. Em qual isso acontece?",
+                      "Dobre os lados no desenho e conte os quadradinhos do quadrado grande."
                     ],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Ela dobra"
+                          "label": "O lado vai de 2 para 3, e a área vai de 4 para 9"
                         },
                         {
                           "id": "opcao-2",
-                          "label": "Ela fica 4 vezes a de antes"
+                          "label": "O lado vai de 2 para 4, e a área vai de 4 para 16"
                         },
                         {
                           "id": "opcao-3",
-                          "label": "Ela fica 8 vezes a de antes"
+                          "label": "O lado vai de 2 para 4, e a área vai de 4 para 8"
                         }
                       ]
                     },
                     "solution": {
                       "answerId": "opcao-2",
                       "feedbackByChoiceId": {
-                        "opcao-1": "O lado dobrou. A área cresce na largura e também na altura. Conte os quadradinhos.",
-                        "opcao-3": "Conte os quadradinhos de antes e os de depois. Quantos quadrados pequenos cabem no grande?"
+                        "opcao-1": "Aqui o lado não dobrou. O dobro de 2 é 4.",
+                        "opcao-3": "O quadrado de lado 4 não tem 8 quadradinhos. Conte de novo."
                       },
-                      "explanation": "Antes eram 2 × 2 = 4 quadradinhos. Depois são 4 × 4 = 16. Como 16 é 4 × 4, a área nova é 4 vezes a de antes. Dobrar os lados não dobra a área."
+                      "explanation": "O lado dobrou, de 2 para 4. A área foi de 4 para 16, que é 4 vezes maior. Esse exemplo derruba a frase."
                     },
                     "representationTools": "math-board"
                   }
@@ -691,7 +691,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Avançado · Desafio 26",
-        "description": "Resolver, conferir e explicar uma relação de perimetro.",
+        "description": "Resolver e conferir um problema sobre a ampliação de uma foto.",
         "objectives": [
           {
             "key": "objetivo",
@@ -759,34 +759,37 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Com 6 quadradinhos, a Debinha montou uma fila de 1 por 6 e um retângulo de 2 por 3. Quantos lados o contorno da fila tem a mais?",
+                    "prompt": "Uma foto mede 4 por 6 centímetros. Na foto ampliada, o lado menor passou a medir 8, e ela não ficou esticada. Quanto mede o lado maior?",
                     "hints": [
-                      "Meça o contorno das duas figuras.",
-                      "Agora tire o contorno menor do maior."
+                      "De 4 para 8, o lado menor ficou quantas vezes maior?",
+                      "Faça o mesmo com o lado de 6 centímetros."
                     ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"]
+                      "acceptedForms": ["integer", "decimal", "fraction"],
+                      "unit": {
+                        "symbol": "cm"
+                      }
                     },
                     "solution": {
-                      "value": 4,
+                      "value": 12,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 14,
-                          "feedback": "14 é o contorno da fila. Compare com o do retângulo."
-                        },
-                        {
                           "value": 10,
-                          "feedback": "10 é o contorno do retângulo. Compare com o da fila."
+                          "feedback": "10 é 6 mais 4. O lado menor não só aumentou 4: ele dobrou."
                         },
                         {
-                          "value": 0,
-                          "feedback": "As duas têm 6 quadradinhos. Mas os contornos são diferentes."
+                          "value": 6,
+                          "feedback": "6 era o lado maior de antes. A foto inteira cresceu."
+                        },
+                        {
+                          "value": 14,
+                          "feedback": "14 é 8 mais 6. O lado maior também precisa dobrar."
                         }
                       ],
-                      "explanation": "A fila mede 6 + 1 + 6 + 1 = 14. O retângulo mede 3 + 2 + 3 + 2 = 10. A diferença é 14 − 10 = 4."
+                      "explanation": "O lado menor foi de 4 para 8: dobrou. O lado maior também dobra: 6 × 2 = 12."
                     },
                     "representationTools": "math-board"
                   }
@@ -857,7 +860,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Avançado · Desafio 27",
-        "description": "Resolver, conferir e explicar uma relação de perimetro.",
+        "description": "Resolver e conferir um problema sobre a maior área com a mesma volta.",
         "objectives": [
           {
             "key": "objetivo",
@@ -925,35 +928,40 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Com 8 quadradinhos, a fila de 1 por 8 tem contorno 18. O retângulo de 2 por 4 tem contorno 12. Por que a fila tem um contorno maior?",
+                    "prompt": "Debinha tem 16 metros de cerca para dar a volta em um canteiro de 4 cantos retos. Com qual medida o canteiro tem mais espaço dentro?",
                     "hints": [
-                      "Conte em quantos lugares um quadradinho encosta em outro.",
-                      "Lado encostado não aparece no contorno. Qual figura esconde mais lados?"
+                      "A cerca é sempre a mesma. Conte os quadradinhos de dentro de cada canteiro.",
+                      "Faça 1 × 7, 2 × 6, 3 × 5 e 4 × 4. Qual é o maior?"
                     ],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Porque na fila menos lados ficam encostados"
+                          "label": "1 por 7"
                         },
                         {
                           "id": "opcao-2",
-                          "label": "Porque a fila tem mais quadradinhos"
+                          "label": "2 por 6"
                         },
                         {
                           "id": "opcao-3",
-                          "label": "Porque a fila é mais comprida, e comprido é sempre maior"
+                          "label": "3 por 5"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "4 por 4"
                         }
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-1",
+                      "answerId": "opcao-4",
                       "feedbackByChoiceId": {
-                        "opcao-2": "As duas figuras têm 8 quadradinhos.",
-                        "opcao-3": "A fila é comprida, mas também é fina. Olhe quantos lados ficam escondidos em cada figura."
+                        "opcao-1": "1 por 7 tem só 7 quadradinhos dentro.",
+                        "opcao-2": "2 por 6 tem 12 quadradinhos dentro. Existe um maior.",
+                        "opcao-3": "3 por 5 tem 15 quadradinhos dentro. Existe um maior."
                       },
-                      "explanation": "Lado encostado não entra no contorno. Na fila há 7 encontros entre quadradinhos. No retângulo há 10. A fila esconde menos lados, então sobram mais do lado de fora."
+                      "explanation": "Todos usam 16 metros de cerca. As áreas são 7, 12, 15 e 16. O quadrado de 4 por 4 tem a maior."
                     },
                     "representationTools": "math-board"
                   }
@@ -1190,7 +1198,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Avançado · Desafio 29",
-        "description": "Resolver, conferir e explicar uma relação de area.",
+        "description": "Resolver e conferir um problema sobre um exemplo que derruba a frase.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1258,35 +1266,40 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O triângulo e o retângulo têm a mesma base e a mesma altura. Que parte do retângulo o triângulo ocupa?",
+                    "prompt": "Debinha diz: “Todo número par é múltiplo de 4.” Qual número mostra que a frase é falsa?",
                     "hints": [
-                      "Junte uma cópia do triângulo. Que figura aparece?",
-                      "Se duas cópias iguais cobrem o retângulo, quanto cobre uma?"
+                      "O exemplo precisa ser um número par.",
+                      "Forme grupos de 4 com cada número par. Em qual sobra alguma coisa?"
                     ],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Um terço"
+                          "label": "8"
                         },
                         {
                           "id": "opcao-2",
-                          "label": "Metade"
+                          "label": "7"
                         },
                         {
                           "id": "opcao-3",
-                          "label": "O retângulo inteiro"
+                          "label": "10"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "12"
                         }
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-2",
+                      "answerId": "opcao-3",
                       "feedbackByChoiceId": {
-                        "opcao-1": "Junte uma cópia do triângulo. Duas peças iguais já bastam para formar a mesma área do retângulo.",
-                        "opcao-3": "Ainda sobra espaço do retângulo fora do triângulo."
+                        "opcao-1": "8 é par e é múltiplo de 4: 4 × 2 = 8. Ele combina com a frase.",
+                        "opcao-2": "7 é ímpar. A frase só fala dos números pares.",
+                        "opcao-4": "12 é par e é múltiplo de 4: 4 × 3 = 12. Ele combina com a frase."
                       },
-                      "explanation": "Duas cópias do triângulo montam o retângulo inteiro. Uma cópia é a metade."
+                      "explanation": "10 é par. De 4 em 4, sobram 2: ele não é múltiplo de 4. Um exemplo já derruba a frase."
                     },
                     "representationTools": "math-board"
                   }
@@ -2694,7 +2707,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Avançado · Desafio 38",
-        "description": "Resolver, conferir e explicar uma relação de contagem.",
+        "description": "Resolver e conferir um problema sobre a chance de uma dupla.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2762,34 +2775,40 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Com 6 letras dá para formar 30 códigos de 2 letras diferentes. Se AB e BA forem a mesma dupla, quantas duplas são?",
+                    "prompt": "Helena vai sortear uma dupla entre 4 amigos: A, B, C e D. Todas as duplas têm a mesma chance. Qual é a chance de sair a dupla A e B?",
                     "hints": [
-                      "Marque AB. Que outro código é a mesma dupla?",
-                      "Os 30 códigos se juntam de 2 em 2."
+                      "Quantas duplas A pode formar?",
+                      "Junte as duplas sem A: BC, BD e CD. Quantas são ao todo?"
                     ],
-                    "kind": "numeric",
+                    "kind": "choice",
                     "config": {
-                      "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"]
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "1 em 4"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "1 em 12"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "2 em 4"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "1 em 6"
+                        }
+                      ]
                     },
                     "solution": {
-                      "value": 15,
-                      "tolerance": 0,
-                      "misreads": [
-                        {
-                          "value": 30,
-                          "feedback": "30 conta AB e BA separados. Agora eles são a mesma dupla."
-                        },
-                        {
-                          "value": 28,
-                          "feedback": "Não é só AB e BA que viram uma dupla. Isso acontece com todos os códigos."
-                        },
-                        {
-                          "value": 60,
-                          "feedback": "As duplas são menos que os códigos, não mais."
-                        }
-                      ],
-                      "explanation": "Cada dupla aparece em 2 códigos, como AB e BA: 30 ÷ 2 = 15 duplas."
+                      "answerId": "opcao-4",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "4 são os amigos. Conte as duplas que podem sair.",
+                        "opcao-2": "12 conta cada dupla duas vezes. A com B é a mesma dupla que B com A.",
+                        "opcao-3": "A dupla tem 2 amigos, mas o sorteio é de duplas. Conte quantas existem."
+                      },
+                      "explanation": "As duplas são AB, AC, AD, BC, BD e CD. São 6, e só uma é AB: 1 em 6."
                     },
                     "representationTools": "math-board"
                   }
@@ -3777,7 +3796,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A Debinha leu 2 páginas na segunda, 4 na terça e 9 na quarta. Reparta as páginas para os três dias ficarem iguais. Quantas páginas ficam em cada dia?",
+                    "prompt": "Debinha leu 2 páginas na segunda, 4 na terça e 9 na quarta. Reparta as páginas para os três dias ficarem iguais. Quantas páginas ficam em cada dia?",
                     "hints": [
                       "Tire páginas da coluna mais alta e ponha na mais baixa.",
                       "Junte todas as páginas e reparta por igual nos 3 dias."
@@ -3943,7 +3962,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O Dedé fez 3 gols em um jogo, 5 em outro e 10 em outro. Qual é a média de gols por jogo? A média é quanto seria se todos os jogos tivessem o mesmo número de gols.",
+                    "prompt": "Dedé fez 3 gols em um jogo, 5 em outro e 10 em outro. Qual é a média de gols por jogo? A média é quanto seria se todos os jogos tivessem o mesmo número de gols.",
                     "hints": [
                       "Quantos gols ele fez nos três jogos juntos?",
                       "Reparta esse total em 3 partes iguais."
@@ -4109,7 +4128,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Em três dias a Debinha leu 4, 6 e 14 páginas. A média foi 8 por dia. No quarto dia ela não leu nada. O que acontece com a média dos quatro dias?",
+                    "prompt": "Em três dias Debinha leu 4, 6 e 14 páginas. A média foi 8 por dia. No quarto dia ela não leu nada. O que acontece com a média dos quatro dias?",
                     "hints": [
                       "Quantas páginas há ao todo? Esse total mudou no quarto dia?",
                       "Reparta as mesmas 24 páginas em 4 dias."
@@ -4276,7 +4295,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O Dedé quer uma média de 8 páginas por dia em três dias. No primeiro dia leu 5 e no segundo leu 7. Quantas precisa ler no terceiro?",
+                    "prompt": "Dedé quer uma média de 8 páginas por dia em três dias. No primeiro dia leu 5 e no segundo leu 7. Quantas precisa ler no terceiro?",
                     "hints": [
                       "Quantas páginas são 8 por dia em 3 dias?",
                       "Quantas ele já leu nos dois primeiros dias? Veja o que falta para o total."
@@ -4446,7 +4465,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A Debinha separou bolinhas em saquinhos de 6. Ela disse que o resto da divisão é 6. O que está certo?",
+                    "prompt": "Debinha separou bolinhas em saquinhos de 6. Ela disse que o resto da divisão é 6. O que está certo?",
                     "hints": [
                       "Quantas bolinhas enchem um saquinho?",
                       "Olhe para o que sobrou. Dá para formar mais um grupo de 6?"
@@ -4545,7 +4564,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Avançado · Desafio 49",
-        "description": "Resolver, conferir e explicar uma relação de operacoes.",
+        "description": "Resolver e conferir um problema sobre um número que deixa sobras.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4613,35 +4632,34 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A Debinha separou figurinhas em pacotes de 3. Ela disse que o resto da divisão é 3. O que está certo?",
+                    "prompt": "Dedé tem entre 20 e 30 figurinhas. De 4 em 4, sobra 1. De 5 em 5, sobram 4. Quantas figurinhas ele tem?",
                     "hints": [
-                      "Quantas figurinhas enchem um pacote?",
-                      "Olhe para o que sobrou. Dá para formar mais um grupo de 3?"
+                      "Quais números de 20 a 30 deixam 1 de fora, de 4 em 4?",
+                      "Teste esses números de 5 em 5. Qual deixa 4 de fora?"
                     ],
-                    "kind": "choice",
+                    "kind": "numeric",
                     "config": {
-                      "choices": [
-                        {
-                          "id": "opcao-1",
-                          "label": "O resto pode ser 3. A conta acabou"
-                        },
-                        {
-                          "id": "opcao-2",
-                          "label": "Dá para encher mais um pacote. O resto é 0"
-                        },
-                        {
-                          "id": "opcao-3",
-                          "label": "O resto certo é 2, o maior que existe"
-                        }
-                      ]
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "answerId": "opcao-2",
-                      "feedbackByChoiceId": {
-                        "opcao-1": "Com 3 figurinhas de fora, ainda dá para encher mais um pacote.",
-                        "opcao-3": "Numa divisão por 3, 2 é mesmo o maior resto. Mas aqui ficaram 3 figurinhas de fora."
-                      },
-                      "explanation": "Se sobraram 3, ainda cabe mais um grupo de 3. Aí não sobra nada: o resto é 0. Numa divisão por 3, o resto é sempre menor que 3."
+                      "value": 29,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 21,
+                          "feedback": "Com 21, de 4 em 4 sobra 1. Mas de 5 em 5 também sobra só 1."
+                        },
+                        {
+                          "value": 24,
+                          "feedback": "Com 24, de 5 em 5 sobram 4. Mas de 4 em 4 não sobra nada."
+                        },
+                        {
+                          "value": 25,
+                          "feedback": "Com 25, de 4 em 4 sobra 1. Mas de 5 em 5 não sobra nada."
+                        }
+                      ],
+                      "explanation": "De 4 em 4 sobra 1 com 21, 25 e 29. De 5 em 5 sobram 4 com 24 e 29. Só o 29 está nas duas listas."
                     },
                     "representationTools": "math-board"
                   }
@@ -4712,7 +4730,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Avançado · Desafio 50",
-        "description": "Resolver, conferir e explicar uma relação de operacoes.",
+        "description": "Resolver e conferir um problema sobre divisão de números grandes por 1.000.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4780,35 +4798,34 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A Debinha separou canetas em estojos de 4. Ela disse que o resto da divisão é 4. O que está certo?",
+                    "prompt": "Uma fábrica fez 23.450 adesivos. Em cada caixa vão 1.000. Quantas caixas ficam cheias?",
                     "hints": [
-                      "Quantas canetas enchem um estojo?",
-                      "Olhe para o que sobrou. Dá para formar mais um grupo de 4?"
+                      "Quantos adesivos cabem em 10 caixas? E em 20?",
+                      "Depois de 20 caixas ficam 3.450 adesivos. Quantas caixas ainda enchem?"
                     ],
-                    "kind": "choice",
+                    "kind": "numeric",
                     "config": {
-                      "choices": [
-                        {
-                          "id": "opcao-1",
-                          "label": "O resto pode ser 4. A conta acabou"
-                        },
-                        {
-                          "id": "opcao-2",
-                          "label": "Dá para encher mais um estojo. O resto é 0"
-                        },
-                        {
-                          "id": "opcao-3",
-                          "label": "O resto certo é 3, o maior que existe"
-                        }
-                      ]
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "answerId": "opcao-2",
-                      "feedbackByChoiceId": {
-                        "opcao-1": "Com 4 canetas de fora, ainda dá para encher mais um estojo.",
-                        "opcao-3": "Numa divisão por 4, 3 é mesmo o maior resto. Mas aqui ficaram 4 canetas de fora."
-                      },
-                      "explanation": "Se sobraram 4, ainda cabe mais um grupo de 4. Aí não sobra nada: o resto é 0. Numa divisão por 4, o resto é sempre menor que 4."
+                      "value": 23,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 24,
+                          "feedback": "Na última caixa entram só 450 adesivos. Ela não fica cheia."
+                        },
+                        {
+                          "value": 234,
+                          "feedback": "234 caixas cheias seria com 100 adesivos em cada uma."
+                        },
+                        {
+                          "value": 450,
+                          "feedback": "450 são os adesivos que ficam de fora."
+                        }
+                      ],
+                      "explanation": "Em 23.450 há 23 milhares inteiros. Ficam 23 caixas cheias e sobram 450 adesivos."
                     },
                     "representationTools": "math-board"
                   }
@@ -4879,7 +4896,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Avançado · Desafio 51",
-        "description": "Resolver, conferir e explicar uma relação de operacoes.",
+        "description": "Resolver e conferir um problema sobre dinheiro repartido por igual.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4947,35 +4964,40 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A Debinha separou botões em potes de 5. Ela disse que o resto da divisão é 5. O que está certo?",
+                    "prompt": "Quatro amigos vão repartir 10 reais por igual, sem sobrar nada. Quanto cada um recebe?",
                     "hints": [
-                      "Quantos botões enchem um pote?",
-                      "Olhe para o que sobrou. Dá para formar mais um grupo de 5?"
+                      "Dê 1 real para cada um, enquanto der. Quantos reais sobram?",
+                      "Troque os 2 reais que sobraram por 4 moedas iguais. Quanto vale cada uma?"
                     ],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "O resto pode ser 5. A conta acabou"
+                          "label": "R$ 2,00"
                         },
                         {
                           "id": "opcao-2",
-                          "label": "Dá para encher mais um pote. O resto é 0"
+                          "label": "R$ 4,00"
                         },
                         {
                           "id": "opcao-3",
-                          "label": "O resto certo é 4, o maior que existe"
+                          "label": "R$ 2,20"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "R$ 2,50"
                         }
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-2",
+                      "answerId": "opcao-4",
                       "feedbackByChoiceId": {
-                        "opcao-1": "Com 5 botões de fora, ainda dá para encher mais um pote.",
-                        "opcao-3": "Numa divisão por 5, 4 é mesmo o maior resto. Mas aqui ficaram 5 botões de fora."
+                        "opcao-1": "Com 2 reais para cada um, sobram 2 reais. Troque essa sobra por moedas.",
+                        "opcao-2": "Com 4 reais para cada um seriam 16 reais.",
+                        "opcao-3": "Quatro vezes R$ 2,20 são R$ 8,80. Ainda sobra dinheiro."
                       },
-                      "explanation": "Se sobraram 5, ainda cabe mais um grupo de 5. Aí não sobra nada: o resto é 0. Numa divisão por 5, o resto é sempre menor que 5."
+                      "explanation": "Cada um recebe 2 reais e sobram 2. Os 2 reais viram 4 moedas de 50 centavos, uma para cada um: R$ 2,50."
                     },
                     "representationTools": "math-board"
                   }
@@ -5114,7 +5136,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Em uma conta de menos, a Debinha trocou 1 centena por 10 dezenas. O número mudou de valor?",
+                    "prompt": "Em uma conta de menos, Debinha trocou 1 centena por 10 dezenas. O número mudou de valor?",
                     "hints": ["Quanto vale 1 dezena?", "Some 10 dezenas. Compare com 1 centena."],
                     "kind": "choice",
                     "config": {
@@ -5210,7 +5232,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Avançado · Desafio 53",
-        "description": "Resolver, conferir e explicar uma relação de multiplicar decompor.",
+        "description": "Resolver e conferir um problema sobre moedas e centavos.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5278,30 +5300,40 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Para calcular 26 × 14, separe o 14 em 10 e 4. Faça 26 × 10 e 26 × 4. Depois junte. Quanto dá?",
+                    "prompt": "Dedé juntou 5 moedas de 50 centavos, 3 de 25 e 4 de 10. Quanto dinheiro ele tem?",
                     "hints": [
-                      "Faça primeiro 26 × 10.",
-                      "Agora faça 26 × 4: são 4 grupos de 26. Junte com a primeira parte."
+                      "Quanto valem juntas as 5 moedas de 50 centavos?",
+                      "Faça o mesmo com as de 25 e as de 10. Depois junte os três valores."
                     ],
-                    "kind": "numeric",
+                    "kind": "choice",
                     "config": {
-                      "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"]
-                    },
-                    "solution": {
-                      "value": 364,
-                      "tolerance": 0,
-                      "misreads": [
+                      "choices": [
                         {
-                          "value": 264,
-                          "feedback": "264 é 260 mais 4. A parte de baixo é 26 × 4, não só 4."
+                          "id": "opcao-1",
+                          "label": "R$ 3,25"
                         },
                         {
-                          "value": 224,
-                          "feedback": "224 é 20 × 10 mais 6 × 4. Os 26 inteiros entram nas duas partes."
+                          "id": "opcao-2",
+                          "label": "R$ 3,65"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "R$ 2,90"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "R$ 12,00"
                         }
-                      ],
-                      "explanation": "26 × 10 = 260 e 26 × 4 = 104. Juntando as duas partes, 260 + 104 = 364. Os 14 grupos de 26 foram separados em 10 grupos e 4 grupos, sem faltar nenhum."
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-2",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Faltaram as 4 moedas de 10 centavos.",
+                        "opcao-3": "Faltaram as 3 moedas de 25 centavos.",
+                        "opcao-4": "12 é o número de moedas, e não o dinheiro."
+                      },
+                      "explanation": "5 × 50 = 250, 3 × 25 = 75 e 4 × 10 = 40. Juntando: 250 + 75 + 40 = 365 centavos, que são R$ 3,65."
                     },
                     "representationTools": "math-board"
                   }

@@ -1137,7 +1137,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 50",
-        "description": "Resolver, conferir e explicar uma relação de transformacoes.",
+        "description": "Resolver e conferir um problema sobre canto reto no relógio.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1205,40 +1205,45 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A roda-gigante tem 4 cabines. A cada toque, ela gira um quarto de volta no sentido do relógio. A cabine azul está em cima. Depois de 18 toques, onde ela está?",
+                    "prompt": "Às 3 horas em ponto, os ponteiros do relógio formam um canto reto. Em qual destas horas isso também acontece?",
                     "hints": [
-                      "A cada 4 toques a cabine azul volta para cima. Conte de 4 em 4 até perto de 18.",
-                      "Depois de 16 toques ela está em cima. Dê os que faltam."
+                      "Um canto reto é um quarto de volta. Quantos números há do 12 até o 3?",
+                      "Procure uma hora em que os ponteiros fiquem a 3 números um do outro."
                     ],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Em cima"
+                          "label": "6 horas"
                         },
                         {
                           "id": "opcao-2",
-                          "label": "À direita"
+                          "label": "4 horas"
                         },
                         {
                           "id": "opcao-3",
-                          "label": "Embaixo"
+                          "label": "9 horas"
                         },
                         {
                           "id": "opcao-4",
-                          "label": "À esquerda"
+                          "label": "12 horas"
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "1 hora"
                         }
                       ]
                     },
                     "solution": {
                       "answerId": "opcao-3",
                       "feedbackByChoiceId": {
-                        "opcao-1": "Em cima ela fica depois de 16 toques. Aqui são 18.",
-                        "opcao-2": "À direita ela fica depois de 17 toques. Aqui são 18.",
-                        "opcao-4": "À esquerda ela fica depois de 19 toques. Aqui são 18."
+                        "opcao-1": "Às 6 horas os ponteiros formam uma linha reta, sem canto.",
+                        "opcao-2": "Às 4 horas a abertura é maior que um canto reto.",
+                        "opcao-4": "Às 12 horas um ponteiro fica em cima do outro.",
+                        "opcao-5": "À 1 hora a abertura é menor que um canto reto."
                       },
-                      "explanation": "A cada 4 toques a cabine azul volta para cima. Depois de 16 toques ela está em cima. Faltam 2: ela para embaixo."
+                      "explanation": "Às 9 horas um ponteiro aponta para o 12 e o outro para o 9. Entre eles há um quarto de volta: um canto reto."
                     },
                     "representationTools": "math-board"
                   }
@@ -1481,7 +1486,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 52",
-        "description": "Resolver, conferir e explicar uma relação de transformacoes.",
+        "description": "Resolver e conferir um problema sobre relógio no espelho.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1549,40 +1554,45 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A roda-gigante tem 4 cabines. A cada toque, ela gira um quarto de volta no sentido do relógio. A cabine azul está em cima. Depois de 40 toques, onde ela está?",
+                    "prompt": "Dedé olha o relógio pelo espelho. No espelho parecem 4 horas em ponto. Que horas são de verdade?",
                     "hints": [
-                      "A cada 4 toques a cabine azul volta para cima.",
-                      "Conte de 4 em 4. Você cai certinho no 40 ou sobra algum toque?"
+                      "O espelho troca o lado direito pelo esquerdo. O 12 fica no mesmo lugar.",
+                      "O 4 está 4 números depois do 12. De verdade, o ponteiro está 4 números antes do 12."
                     ],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Em cima"
+                          "label": "4 horas"
                         },
                         {
                           "id": "opcao-2",
-                          "label": "À direita"
+                          "label": "8 horas"
                         },
                         {
                           "id": "opcao-3",
-                          "label": "Embaixo"
+                          "label": "10 horas"
                         },
                         {
                           "id": "opcao-4",
-                          "label": "À esquerda"
+                          "label": "2 horas"
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "7 horas"
                         }
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-1",
+                      "answerId": "opcao-2",
                       "feedbackByChoiceId": {
-                        "opcao-2": "À direita ela fica depois de 37 toques. Aqui são 40.",
-                        "opcao-3": "Embaixo ela fica depois de 38 toques. Aqui são 40.",
-                        "opcao-4": "À esquerda ela fica depois de 39 toques. Aqui são 40."
+                        "opcao-1": "4 horas é o que aparece no espelho. Ele troca a direita pela esquerda.",
+                        "opcao-3": "Às 10 horas o espelho mostra 2 horas.",
+                        "opcao-4": "Às 2 horas o espelho mostra 10 horas.",
+                        "opcao-5": "Às 7 horas o espelho mostra 5 horas."
                       },
-                      "explanation": "A cada 4 toques a cabine azul volta para cima. 40 são 10 voltas inteiras de 4 toques. Ela para em cima."
+                      "explanation": "O espelho troca a direita pela esquerda. O ponteiro que parece no 4 está no 8: são 8 horas."
                     },
                     "representationTools": "math-board"
                   }
@@ -1819,7 +1829,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 54",
-        "description": "Resolver, conferir e explicar uma relação de conjuntos.",
+        "description": "Resolver e conferir um problema sobre a cor com mais chance.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1887,31 +1897,40 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na turma, 10 crianças têm gato, 9 têm cachorro e 3 têm os dois. Quantas crianças têm só gato?",
-                    "hints": ["Ache no desenho quem tem gato.", "Tire quem tem os dois."],
-                    "kind": "numeric",
+                    "prompt": "Um saco tem 5 bolinhas azuis, 2 vermelhas e 1 verde. Dedé tira uma sem olhar. Que cor tem mais chance de sair?",
+                    "hints": [
+                      "Conte quantas bolinhas há de cada cor.",
+                      "Quanto mais bolinhas de uma cor, mais chance ela tem."
+                    ],
+                    "kind": "choice",
                     "config": {
-                      "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"]
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Vermelha"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Verde"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Azul"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "Todas têm a mesma chance"
+                        }
+                      ]
                     },
                     "solution": {
-                      "value": 7,
-                      "tolerance": 0,
-                      "misreads": [
-                        {
-                          "value": 10,
-                          "feedback": "10 conta também quem tem gato e cachorro."
-                        },
-                        {
-                          "value": 13,
-                          "feedback": "13 é 10 mais 3. As 3 já estão entre as 10."
-                        },
-                        {
-                          "value": 1,
-                          "feedback": "1 é 10 menos 9. Os cachorros não entram nesta pergunta."
-                        }
-                      ],
-                      "explanation": "Das 10 que têm gato, 3 também têm cachorro. 10 − 3 = 7."
+                      "answerId": "opcao-3",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Há só 2 vermelhas. Outra cor tem mais bolinhas.",
+                        "opcao-2": "Há só 1 verde. Ela é a que tem menos chance.",
+                        "opcao-4": "Teriam a mesma chance se houvesse o mesmo número de cada cor."
+                      },
+                      "explanation": "Há 5 azuis, 2 vermelhas e 1 verde. A cor com mais bolinhas tem mais chance de sair: azul."
                     },
                     "representationTools": "math-board"
                   }
@@ -2382,7 +2401,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A Debinha faz crachás com 2 desenhos e 6 molduras. Só a estrela na moldura 1 não pode. Quantos crachás diferentes ela pode fazer?",
+                    "prompt": "Debinha faz crachás com 2 desenhos e 6 molduras. Só a estrela na moldura 1 não pode. Quantos crachás diferentes ela pode fazer?",
                     "hints": [
                       "Conte primeiro todos os pares, como se tudo pudesse.",
                       "Quantos pares têm a estrela na moldura 1? Tire esses."
@@ -2592,7 +2611,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 58",
-        "description": "Resolver, conferir e explicar uma relação de contagem.",
+        "description": "Resolver e conferir um problema sobre todos os placares possíveis.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2660,10 +2679,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O Dedé pinta 3 desenhos com 3 cores. O círculo não pode ser vermelho. Cada figura leva 1 desenho e 1 cor. Quantas figuras diferentes dá para fazer?",
+                    "prompt": "Num jogo, o time Azul e o time Verde fizeram de 0 a 2 gols cada um. O Azul venceu. Quantos placares diferentes podem ter acontecido?",
                     "hints": [
-                      "Conte as cores de cada desenho, um de cada vez.",
-                      "Quantas cores o círculo pode ter?"
+                      "Se o Azul fez 1 gol, quantos o Verde pode ter feito?",
+                      "Se o Azul fez 2 gols, quantos o Verde pode ter feito? Junte os dois casos."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2671,23 +2690,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 8,
+                      "value": 3,
                       "tolerance": 0,
                       "misreads": [
                         {
                           "value": 9,
-                          "feedback": "9 conta também o círculo vermelho. Esse não pode."
+                          "feedback": "9 são todos os placares de 0 a 2 gols. Em alguns o Azul não venceu."
                         },
                         {
                           "value": 6,
-                          "feedback": "6 tira as 3 figuras do círculo. Só a vermelha não pode."
+                          "feedback": "6 são os placares sem empate. Em metade deles o Verde venceu."
                         },
                         {
-                          "value": 5,
-                          "feedback": "5 é bem menos. Conte cada desenho com as cores que ele pode ter."
+                          "value": 2,
+                          "feedback": "Falta um placar. O Azul pode vencer com 1 gol ou com 2."
                         }
                       ],
-                      "explanation": "A estrela tem 3 cores, o losango tem 3 e o círculo só 2. 3 + 3 + 2 = 8 figuras."
+                      "explanation": "O Azul vence por 1 a 0, 2 a 0 e 2 a 1. São 3 placares."
                     },
                     "representationTools": "math-board",
                     "figure": {
@@ -4104,7 +4123,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Regra do jogo: todo cartão de triângulo é listrado. O Dedé pegou um cartão listrado. Ele é de triângulo com certeza?",
+                    "prompt": "Regra do jogo: todo cartão de triângulo é listrado. Dedé pegou um cartão listrado. Ele é de triângulo com certeza?",
                     "hints": [
                       "A regra diz alguma coisa sobre os quadrados?",
                       "Ponha listras no quadrado. A regra foi quebrada?"
@@ -4271,35 +4290,35 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Ana, Bia e Caio têm um bicho cada: gato, peixe e cão. Ana não tem gato. O bicho de Bia mora na água. Quem tem o cão?",
+                    "prompt": "Debinha, Dedé e Júlio têm um bicho cada: gato, peixe e cão. Debinha não tem gato. O bicho de Dedé mora na água. Quem tem o cão?",
                     "hints": [
-                      "Comece pela pista de Bia. Que bicho mora na água?",
-                      "Sobram gato e cão. Ana não tem gato."
+                      "Comece pela pista de Dedé. Que bicho mora na água?",
+                      "Sobram gato e cão. Debinha não tem gato."
                     ],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Ana"
+                          "label": "Debinha"
                         },
                         {
                           "id": "opcao-2",
-                          "label": "Bia"
+                          "label": "Dedé"
                         },
                         {
                           "id": "opcao-3",
-                          "label": "Caio"
+                          "label": "Júlio"
                         }
                       ]
                     },
                     "solution": {
                       "answerId": "opcao-1",
                       "feedbackByChoiceId": {
-                        "opcao-2": "O cão não mora na água. Bia tem outro bicho.",
-                        "opcao-3": "Se o cão fosse de Caio, Ana ficaria com o gato. A pista diz que não."
+                        "opcao-2": "O cão não mora na água. Dedé tem outro bicho.",
+                        "opcao-3": "Se o cão fosse de Júlio, Debinha ficaria com o gato. A pista diz que não."
                       },
-                      "explanation": "O peixe é de Bia. Ana não tem gato, então tem o cão. O gato é de Caio."
+                      "explanation": "O peixe é de Dedé. Debinha não tem gato, então tem o cão. O gato é de Júlio."
                     },
                     "representationTools": "math-board"
                   }
@@ -4438,40 +4457,40 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Quatro crianças correram. Ana chegou antes de Bia. Caio chegou depois de Bia. Davi chegou em primeiro. Quem chegou em segundo?",
+                    "prompt": "Debinha, Helena, Júlio e Dedé correram. Debinha chegou antes de Helena. Júlio chegou depois de Helena. Dedé chegou em primeiro. Quem chegou em segundo?",
                     "hints": [
-                      "Ponha Davi no primeiro lugar.",
-                      "Ana vem antes de Bia, e Caio vem depois. Quem fica logo atrás de Davi?"
+                      "Ponha Dedé no primeiro lugar.",
+                      "Debinha vem antes de Helena, e Júlio vem depois. Quem fica logo atrás de Dedé?"
                     ],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Davi"
+                          "label": "Dedé"
                         },
                         {
                           "id": "opcao-2",
-                          "label": "Ana"
+                          "label": "Debinha"
                         },
                         {
                           "id": "opcao-3",
-                          "label": "Bia"
+                          "label": "Helena"
                         },
                         {
                           "id": "opcao-4",
-                          "label": "Caio"
+                          "label": "Júlio"
                         }
                       ]
                     },
                     "solution": {
                       "answerId": "opcao-2",
                       "feedbackByChoiceId": {
-                        "opcao-1": "Davi foi o primeiro.",
-                        "opcao-3": "Ana chegou antes de Bia. E Davi chegou antes das duas.",
-                        "opcao-4": "Caio chegou depois de Bia, que veio depois de Ana."
+                        "opcao-1": "Dedé chegou em primeiro.",
+                        "opcao-3": "Debinha chegou antes de Helena. E Dedé chegou antes das duas.",
+                        "opcao-4": "Júlio chegou depois de Helena, que veio depois de Debinha."
                       },
-                      "explanation": "A ordem é Davi, Ana, Bia e Caio. Ana foi a segunda."
+                      "explanation": "A ordem é Dedé, Debinha, Helena e Júlio. Debinha foi a segunda."
                     },
                     "representationTools": "math-board"
                   }
@@ -4777,7 +4796,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Dedé, Debinha e Lia tomaram sucos diferentes: uva, manga e limão. Dedé não tomou uva nem limão. Lia não tomou uva. Quem tomou uva?",
+                    "prompt": "Dedé, Debinha e Júlio tomaram sucos diferentes: uva, manga e limão. Dedé não tomou uva nem limão. Júlio não tomou uva. Quem tomou uva?",
                     "hints": [
                       "Marque o que as pistas proíbem.",
                       "Se dois não tomaram uva, quem sobrou?"
@@ -4795,7 +4814,7 @@
                         },
                         {
                           "id": "opcao-3",
-                          "label": "Lia"
+                          "label": "Júlio"
                         }
                       ]
                     },
@@ -4803,9 +4822,9 @@
                       "answerId": "opcao-2",
                       "feedbackByChoiceId": {
                         "opcao-1": "A pista diz que Dedé não tomou uva.",
-                        "opcao-3": "A pista diz que Lia não tomou uva."
+                        "opcao-3": "A pista diz que Júlio não tomou uva."
                       },
-                      "explanation": "Dedé tomou manga. Lia não tomou uva, então tomou limão. A uva ficou com Debinha."
+                      "explanation": "Dedé tomou manga. Júlio não tomou uva, então tomou limão. A uva ficou com Debinha."
                     },
                     "representationTools": "math-board"
                   }
@@ -5774,7 +5793,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um álbum tem lugar para 4.003 figurinhas. O Dedé já colou 1.736. Quantas faltam?",
+                    "prompt": "Um álbum tem lugar para 4.003 figurinhas. Dedé já colou 1.736. Quantas faltam?",
                     "hints": [
                       "O que falta é a diferença entre 4.003 e 1.736.",
                       "Nas unidades não dá para tirar 6 de 3. A troca começa no milhar."
@@ -5872,7 +5891,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 75",
-        "description": "Resolver, conferir e explicar uma relação de trocas posicionais.",
+        "description": "Resolver e conferir um problema sobre arredondar para a dezena de milhar.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5940,10 +5959,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma cidade tinha 4.004 árvores. Depois de uma chuva forte, ficaram 1.746. Quantas árvores caíram?",
+                    "prompt": "Uma cidade tem 47.630 pessoas. Arredonde esse número para a dezena de milhar mais próxima. Quanto dá?",
                     "hints": [
-                      "Tire as que ficaram do total.",
-                      "Nas unidades não dá para tirar 6 de 4. A troca começa no milhar."
+                      "Entre quais dezenas de milhar está o 47.630?",
+                      "O meio do caminho é 45.000. O 47.630 passou do meio?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5951,23 +5970,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 2258,
+                      "value": 50000,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 3742,
-                          "feedback": "3.742 tira o menor do maior em cada coluna. Quando falta, é preciso trocar."
+                          "value": 40000,
+                          "feedback": "De 40.000 até 47.630 são 7.630. O 47.630 está longe do 40.000."
                         },
                         {
-                          "value": 5750,
-                          "feedback": "5.750 é a soma. As que ficaram fazem parte das 4.004."
+                          "value": 48000,
+                          "feedback": "48.000 é arredondar para o milhar. A pergunta quer a dezena de milhar."
                         },
                         {
-                          "value": 2268,
-                          "feedback": "Uma dezena foi trocada por 10 unidades. Ela precisa sair das dezenas."
+                          "value": 47000,
+                          "feedback": "47.000 não é uma dezena de milhar. Elas são 10.000, 20.000, 30.000…"
                         }
                       ],
-                      "explanation": "4.004 − 1.746 = 2.258. Conferindo: 2.258 + 1.746 = 4.004."
+                      "explanation": "47.630 fica entre 40.000 e 50.000. Até 50.000 faltam só 2.370, então arredonda para 50.000."
                     },
                     "representationTools": "math-board"
                   }
@@ -6038,7 +6057,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 76",
-        "description": "Resolver, conferir e explicar uma relação de trocas posicionais.",
+        "description": "Resolver e conferir um problema sobre distância entre números grandes.",
         "objectives": [
           {
             "key": "objetivo",
@@ -6106,10 +6125,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Dois números somam 4.005. Um deles é 1.756. Qual é o outro?",
+                    "prompt": "Qual destes números está mais perto de 60.000?",
                     "hints": [
-                      "Se você tira um dos números da soma, sobra o outro.",
-                      "Nas unidades não dá para tirar 6 de 5. A troca começa no milhar."
+                      "Ache a distância de cada número até 60.000.",
+                      "O número mais perto tem a menor distância. Compare 900, 950 e 1.100."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -6117,23 +6136,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 2249,
+                      "value": 60900,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 5761,
-                          "feedback": "5.761 é maior que a soma. O outro número faz parte dos 4.005."
+                          "value": 58900,
+                          "feedback": "Entre 58.900 e 60.000 há 1.100. Há número mais perto."
                         },
                         {
-                          "value": 3751,
-                          "feedback": "3.751 tira o menor do maior em cada coluna. Quando falta, é preciso trocar."
+                          "value": 61100,
+                          "feedback": "Entre 60.000 e 61.100 há 1.100. Há número mais perto."
                         },
                         {
-                          "value": 2259,
-                          "feedback": "Uma dezena foi trocada por 10 unidades. Ela precisa sair das dezenas."
+                          "value": 59050,
+                          "feedback": "Entre 59.050 e 60.000 há 950. Há número mais perto."
                         }
                       ],
-                      "explanation": "4.005 − 1.756 = 2.249. Conferindo: 2.249 + 1.756 = 4.005."
+                      "explanation": "De 60.000 até 60.900 há 900. Os outros estão a 950 ou a 1.100."
                     },
                     "representationTools": "math-board"
                   }
@@ -6370,7 +6389,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 78",
-        "description": "Resolver, conferir e explicar uma relação de multiplicar decompor.",
+        "description": "Resolver e conferir um problema sobre os cubinhos de um cubo pintado.",
         "objectives": [
           {
             "key": "objetivo",
@@ -6438,10 +6457,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um pátio mede 23 por 13 metros. Corte os lados em dezenas e unidades: ficam 4 partes. Quantos metros quadrados tem o pátio todo?",
+                    "prompt": "Um cubo de 3 por 3 por 3 foi pintado por fora. Depois ele foi separado em cubinhos. Quantos cubinhos têm 3 lados pintados?",
                     "hints": [
-                      "Comece pela parte maior: 20 por 10.",
-                      "Faça as outras três partes e some as quatro."
+                      "Em que lugar do cubo um cubinho aparece por três lados?",
+                      "Conte os cantos de cima. Depois os de baixo."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -6449,23 +6468,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 299,
+                      "value": 8,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 209,
-                          "feedback": "209 junta só as partes A e D. Faltam B e C."
+                          "value": 27,
+                          "feedback": "27 são todos os cubinhos do cubo."
                         },
                         {
-                          "value": 260,
-                          "feedback": "260 é 20 vezes 13. O lado mede 23."
+                          "value": 12,
+                          "feedback": "12 são os que têm 2 lados pintados."
                         },
                         {
-                          "value": 36,
-                          "feedback": "36 é 23 mais 13. O pátio tem 23 fileiras de 13."
+                          "value": 6,
+                          "feedback": "6 são os que têm só 1 lado pintado."
+                        },
+                        {
+                          "value": 4,
+                          "feedback": "4 são só os da camada de cima. Olhe também as outras camadas."
                         }
                       ],
-                      "explanation": "A = 20 × 10 = 200. B = 3 × 10 = 30. C = 20 × 3 = 60. D = 3 × 3 = 9. Tudo junto: 299."
+                      "explanation": "Só os cubinhos dos cantos têm 3 lados pintados. O cubo tem 8 cantos: 4 em cima e 4 embaixo."
                     },
                     "representationTools": "math-board"
                   }
@@ -6604,7 +6627,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O Dedé fez 24 × 14 assim: 20 × 10 = 200 e 4 × 4 = 16. Ele esqueceu as partes B e C. Quanto elas somam juntas?",
+                    "prompt": "Dedé fez 24 × 14 assim: 20 × 10 = 200 e 4 × 4 = 16. Ele esqueceu as partes B e C. Quanto elas somam juntas?",
                     "hints": [
                       "A parte B mede 4 por 10. Quanto dá?",
                       "A parte C mede 20 por 4. Some com a B."
@@ -6628,7 +6651,7 @@
                         },
                         {
                           "value": 216,
-                          "feedback": "216 é o que o Dedé já tinha somado."
+                          "feedback": "216 é o que Dedé já tinha somado."
                         }
                       ],
                       "explanation": "B = 4 × 10 = 40. C = 20 × 4 = 80. 40 + 80 = 120. Com os 216 dele, 24 × 14 = 336."

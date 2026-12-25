@@ -29,7 +29,7 @@ const data = [
   ],
   [
     'São 4 pacotes com pesos diferentes. Você pesa dois de cada vez. O mais pesado fica na balança e enfrenta o próximo. Quantas pesagens bastam para achar o mais pesado?',
-    [3, 4, 2, 6],
+    [4, 3, 2, 6],
     null,
     [
       'Pese A com B. Quem ganhar continua na balança.',
@@ -56,14 +56,14 @@ const data = [
     [],
   ],
   [
-    'Ana e Bia juntas pesam 60 quilos. Bia e Caio juntos pesam 70. Ana e Caio juntos pesam 66. Quem é o mais pesado?',
+    'As malas de Debinha e Dedé pesam juntas 60 quilos. As de Dedé e Júlio pesam 70. As de Debinha e Júlio pesam 66. Qual é a mala mais pesada?',
     [],
     null,
     [
-      'Compare duas duplas que têm a mesma pessoa.',
-      'A Ana está na dupla de 60 e na de 66. Quem entrou no lugar da Bia?',
+      'Compare duas duplas que têm a mesma mala.',
+      'A mala de Debinha está na dupla de 60 e na de 66. Que mala entrou no lugar da de Dedé?',
     ],
-    ['Ana', 'Caio', 'Bia'],
+    ['A de Debinha', 'A de Júlio', 'A de Dedé'],
     [],
     'choice',
     'Quem é mais pesado?',
@@ -98,7 +98,7 @@ const data = [
     [],
   ],
   [
-    'A Debinha diz: “O livro é mais pesado que o caderno, e o caderno é mais pesado que o livro.” O que há de errado?',
+    'Debinha diz: “O livro é mais pesado que o caderno, e o caderno é mais pesado que o livro.” O que há de errado?',
     [],
     null,
     [
@@ -135,7 +135,7 @@ const data = [
     [],
   ],
   [
-    'Os dois pacotes têm balas iguais e pesam o mesmo. O Dedé tira 1 bala de cada pacote. Por que a balança continua equilibrada?',
+    'Os dois pacotes têm balas iguais e pesam o mesmo. Dedé tira 1 bala de cada pacote. Por que a balança continua equilibrada?',
     [],
     null,
     [
@@ -155,7 +155,7 @@ const data = [
   ],
   [
     'Um tabuleiro de 4 por 6 quadradinhos vai ser coberto com dominós. Cada dominó cobre 2 quadradinhos. Quantos dominós são necessários?',
-    [10, 24, 12],
+    [10, 12, 24],
     null,
     [
       'Quantos quadradinhos tem o tabuleiro? São 4 fileiras de 6.',
@@ -183,7 +183,7 @@ const data = [
   ],
   [
     'Um retângulo de 6 por 4 vai ser coberto com quadrados de 2 por 2. Quantos quadrados cabem?',
-    [6, 12, 5, 24],
+    [12, 5, 24, 6],
     null,
     [
       'Quantas peças de 2 cabem na largura 6?',
@@ -211,7 +211,7 @@ const data = [
   ],
   [
     'Uma mesa de 60 por 40 centímetros vai ser coberta com azulejos quadrados de 20 centímetros de lado. Quantos azulejos são necessários?',
-    [6, 5, 3, 120],
+    [5, 6, 3, 120],
     null,
     ['Quantas vezes 20 cabe em 60?', 'Agora veja quantas vezes 20 cabe em 40. São as fileiras.'],
     [],
@@ -240,7 +240,7 @@ const data = [
   ],
   [
     'Uma parede de 8 por 3 quadradinhos vai ser coberta com tiras. Cada tira cobre 3 quadradinhos. Quantas tiras são necessárias?',
-    [8, 11, 24],
+    [11, 8, 24],
     null,
     [
       'Ponha uma tira em pé. Quantas colunas ela cobre?',
@@ -253,7 +253,7 @@ const data = [
     [],
   ],
   [
-    'A Debinha pôs um dominó no tabuleiro. Depois, os outros não couberam. O que ela deve fazer?',
+    'Debinha pôs um dominó no tabuleiro. Depois, os outros não couberam. O que ela deve fazer?',
     [],
     null,
     [
@@ -291,7 +291,7 @@ const data = [
   ],
   [
     'Uma folha foi dobrada ao meio duas vezes. Depois ganhou 1 furo no meio da parte dobrada. Quantos furos aparecem quando ela é aberta?',
-    [1, 2, 4, 8],
+    [4, 1, 2, 8],
     null,
     [
       'Quantas camadas de papel há depois da primeira dobra?',
@@ -319,7 +319,7 @@ const data = [
   ],
   [
     'Monte peças com 4 quadradinhos. Cada quadradinho encosta em outro por um lado inteiro. Peça girada ou espelhada conta como a mesma. Quantas peças diferentes existem?',
-    [4, 5, 7, 2],
+    [4, 7, 5, 2],
     null,
     [
       'Comece pela fila de 4. Depois mude um quadradinho de lugar.',
@@ -351,7 +351,7 @@ const data = [
   ],
   [
     'Um retângulo de 2 por 3 foi cortado em dois pedaços. Os pedaços mudaram de lugar, sem um ficar em cima do outro. Quantos quadradinhos tem a nova figura?',
-    [5, 6, 12, 3],
+    [6, 5, 12, 3],
     null,
     [
       'Conte os quadradinhos do retângulo antes do corte.',
@@ -383,7 +383,7 @@ const data = [
   ],
   [
     'Monte peças com 3 quadradinhos. Cada quadradinho encosta em outro por um lado inteiro. Peça girada ou espelhada conta como a mesma. Quantas peças diferentes existem?',
-    [1, 2, 4, 6],
+    [1, 4, 2, 6],
     null,
     ['Monte a fila de 3 e guarde.', 'Agora mova só um quadradinho da ponta. Que forma aparece?'],
     [],
@@ -411,7 +411,7 @@ const data = [
     [],
   ],
   [
-    'O Dedé quer saber se duas figuras são a mesma peça. Por que contar os quadradinhos e medir o contorno ajuda?',
+    'Dedé quer saber se duas figuras são a mesma peça. Por que contar os quadradinhos e medir o contorno ajuda?',
     [],
     null,
     [
@@ -429,11 +429,11 @@ const data = [
     [],
   ],
   [
-    'O Dedé girou uma peça um quarto de volta para a direita. Depois virou a peça num espelho. Coloque em ordem os passos para ela voltar ao começo.',
+    'Dedé girou uma peça um quarto de volta para a direita. Depois virou a peça num espelho. Coloque em ordem os passos para ela voltar ao começo.',
     [],
     null,
     [
-      'Qual foi a última coisa que o Dedé fez?',
+      'Qual foi a última coisa que Dedé fez?',
       'Para calçar, primeiro a meia e depois o tênis. Para descalçar, o tênis sai antes. Aqui é igual.',
     ],
     [
@@ -467,7 +467,7 @@ const data = [
   ],
   [
     'Uma rua tem 40 metros. Vão plantar uma árvore a cada 10 metros, com uma árvore em cada ponta. Quantas árvores serão plantadas?',
-    [4, 5, 40, 3],
+    [5, 4, 40, 3],
     null,
     [
       'Marque uma árvore no 0. Depois ande de 10 em 10.',
@@ -481,7 +481,7 @@ const data = [
   ],
   [
     'Um livro tem páginas numeradas de 1 a 12. Quantos algarismos foram escritos nos números das páginas?',
-    [24, 15, 12, 18],
+    [15, 24, 12, 18],
     null,
     [
       'Quantas páginas têm só 1 algarismo?',
@@ -495,7 +495,7 @@ const data = [
   ],
   [
     'Um auditório tem 6 fileiras com 8 cadeiras cada. 40 pessoas sentaram. Quantas cadeiras ficaram vazias?',
-    [8, 48, 26, 40],
+    [48, 26, 40, 8],
     null,
     ['Quantas cadeiras há ao todo nas 6 fileiras?', 'Do total, tire as 40 pessoas que sentaram.'],
     [],
@@ -506,7 +506,7 @@ const data = [
   ],
   [
     'Numa festa, cada criança ganhou 2 balões. Havia 30 balões e sobraram 4. Quantas crianças havia?',
-    [15, 26, 13, 17],
+    [13, 15, 26, 17],
     null,
     ['Primeiro tire os 4 balões que sobraram.', 'Agora separe os balões entregues de 2 em 2.'],
     [],
@@ -516,8 +516,8 @@ const data = [
     [],
   ],
   [
-    'Uma escada tem 12 degraus. A Debinha sobe de 2 em 2. Quantos passos ela dá para chegar ao topo?',
-    [7, 6, 12, 24],
+    'Uma escada tem 12 degraus. Debinha sobe de 2 em 2. Quantos passos ela dá para chegar ao topo?',
+    [7, 12, 6, 24],
     null,
     ['Comece no chão, no 0, e suba de 2 em 2.', 'Quantas vezes o 2 cabe em 12?'],
     [],
@@ -541,12 +541,12 @@ const data = [
     [],
   ],
   [
-    'Numa corrida, o Dedé chegou em 4º lugar. Atrás dele chegaram 5 crianças. Quantas crianças correram?',
-    [8, 9, 5, 20],
+    'Numa corrida, Dedé chegou em 4º lugar. Atrás dele chegaram 5 crianças. Quantas crianças correram?',
+    [8, 5, 20, 9],
     null,
     [
       'Quem chegou em 4º tem quantas crianças na frente?',
-      'Junte quem está na frente, o Dedé e quem está atrás.',
+      'Junte quem está na frente, Dedé e quem está atrás.',
     ],
     [],
     [],
@@ -589,7 +589,7 @@ const data = [
   ],
   [
     'Quantas duplas diferentes dá para formar com 4 amigos?',
-    [4, 6, 12],
+    [6, 4, 12],
     null,
     [
       'Comece pelo amigo A. Com quem ele pode fazer dupla?',
@@ -616,7 +616,7 @@ const data = [
     [],
   ],
   [
-    'Da casa à escola há 10 caminhos. D é direita e C é cima. A Debinha já escreveu 9. Qual caminho falta na lista?',
+    'Da casa à escola há 10 caminhos. D é direita e C é cima. Debinha já escreveu 9. Qual caminho falta na lista?',
     [],
     null,
     [
@@ -631,7 +631,7 @@ const data = [
   ],
   [
     'Da casa à escola há 10 caminhos, só para a direita ou para cima. Quantos deles passam pela praça, o ponto rosa?',
-    [5, 4, 6, 10],
+    [5, 6, 4, 10],
     null,
     [
       'De quantos jeitos você chega da casa até a praça?',
@@ -772,7 +772,7 @@ const data = [
   ],
   [
     'Uma cerca repete azul, azul, amarela. Ela tem 20 tábuas e começa com um bloco inteiro. Quantas tábuas são amarelas?',
-    [7, 10, 6, 3, 14],
+    [6, 7, 10, 3, 14],
     null,
     [
       'Quantos blocos de 3 cabem em 20 tábuas?',
@@ -785,8 +785,8 @@ const data = [
     [],
   ],
   [
-    'Copos de água que a Debinha bebeu: segunda 6, terça 4, quarta 7, quinta 5, sexta 8, sábado 3, domingo 2.\n\nMonte o gráfico igual à tabela. Em quantos dias ela bebeu mais de 5 copos?',
-    [4, 3, 5],
+    'Copos de água que Debinha bebeu: segunda 6, terça 4, quarta 7, quinta 5, sexta 8, sábado 3, domingo 2.\n\nMonte o gráfico igual à tabela. Em quantos dias ela bebeu mais de 5 copos?',
+    [4, 5, 3],
     null,
     ['Olhe a linha do 5 no gráfico.', 'Quais barras passam dela? A que só encosta não conta.'],
     [],
@@ -796,8 +796,8 @@ const data = [
     [],
   ],
   [
-    'Minutos que o Dedé leu: segunda 10, terça 20, quarta 15, quinta 35, sexta 25, sábado 40, domingo 30.\n\nNo gráfico, cada quadradinho vale 5 minutos. Quantos quadradinhos tem a barra de quinta-feira?',
-    [35, 7, 8],
+    'Minutos que Dedé leu: segunda 10, terça 20, quarta 15, quinta 35, sexta 25, sábado 40, domingo 30.\n\nNo gráfico, cada quadradinho vale 5 minutos. Quantos quadradinhos tem a barra de quinta-feira?',
+    [35, 8, 7],
     null,
     [
       'Cada quadradinho vale 5 minutos. Dois quadradinhos valem 10.',
@@ -810,7 +810,7 @@ const data = [
     [],
   ],
   [
-    'Páginas que a Debinha leu: segunda 12, terça 8, quarta 15, quinta 10, sexta 20, sábado 5, domingo 14.\n\nDe segunda a sexta, quantas páginas ela leu a mais do que no fim de semana?',
+    'Páginas que Debinha leu: segunda 12, terça 8, quarta 15, quinta 10, sexta 20, sábado 5, domingo 14.\n\nDe segunda a sexta, quantas páginas ela leu a mais do que no fim de semana?',
     [65, 84, 46, 51, 60],
     null,
     [
@@ -824,7 +824,7 @@ const data = [
     [],
   ],
   [
-    'A escola fica 2 quarteirões ao norte e 3 a leste da casa de Iris. Ela já andou os 3 quarteirões para o leste. Para onde deve virar agora?',
+    'A escola fica 2 quarteirões ao norte e 3 a leste da casa de Debinha. Ela já andou os 3 quarteirões para o leste. Para onde deve virar agora?',
     [],
     null,
     [
@@ -842,8 +842,8 @@ const data = [
     [],
   ],
   [
-    'Da casa de Iris até a escola são 2 quarteirões ao norte e 3 a leste. Quantos quarteirões ela anda, no mínimo, seguindo as ruas?',
-    [5, 6, 3, 7],
+    'Da casa de Debinha até a escola são 2 quarteirões ao norte e 3 a leste. Quantos quarteirões ela anda, no mínimo, seguindo as ruas?',
+    [6, 3, 7, 5],
     null,
     [
       'Trace um caminho até a estrela, sem voltar para trás.',
@@ -856,7 +856,7 @@ const data = [
     [],
   ],
   [
-    'Numa rua reta, o parque fica ao norte da praça. A padaria fica ao sul da praça. Iris vai do parque até a padaria por essa rua. Por onde ela passa?',
+    'Numa rua reta, o parque fica ao norte da praça. A padaria fica ao sul da praça. Debinha vai do parque até a padaria por essa rua. Por onde ela passa?',
     [],
     null,
     [
@@ -871,7 +871,7 @@ const data = [
   ],
   [
     'Ande 4 quarteirões ao norte, 2 a leste, 1 ao sul e 2 a oeste. No fim, você está quantos quarteirões ao norte do começo?',
-    [3, 5, 9, 4],
+    [5, 3, 9, 4],
     null,
     [
       'Trace o caminho com as setas, uma parte de cada vez.',
@@ -884,11 +884,11 @@ const data = [
     [],
   ],
   [
-    'Iris está 3 passos ao norte de uma árvore. O tesouro está 3 passos ao sul da árvore. Quantos passos ela anda até o tesouro, em linha reta?',
+    'Debinha está 3 passos ao norte de uma árvore. O tesouro está 3 passos ao sul da árvore. Quantos passos ela anda até o tesouro, em linha reta?',
     [],
     null,
     [
-      'Marque o caminho da Iris até a árvore. Quantos passos são?',
+      'Marque o caminho de Debinha até a árvore. Quantos passos são?',
       'Continue da árvore até o tesouro e junte os passos.',
     ],
     ['6 passos para o sul', '3 passos para o sul', '6 passos para o norte'],
@@ -898,12 +898,12 @@ const data = [
     [],
   ],
   [
-    'O Dedé explicou: “Saia da porta, vire à direita e ande até a segunda rua.” A Debinha saiu de costas para a rua e virou para o lado errado. O que faltou dizer?',
+    'Dedé explicou: “Saia da porta, vire à direita e ande até a segunda rua.” Debinha saiu de costas para a rua e virou para o lado errado. O que faltou dizer?',
     [],
     null,
     [
       'Vire a figura e olhe a seta vermelha. A direita continua no mesmo lugar?',
-      'O que a Debinha precisava saber antes de virar?',
+      'O que Debinha precisava saber antes de virar?',
     ],
     [
       'Dizer para que lado olhar ao sair da porta',
@@ -917,7 +917,7 @@ const data = [
   ],
   [
     'Num mapa, cada quadrado vale 100 metros. A biblioteca fica a 4 quadrados da escola, em linha reta. Quantos metros são?',
-    [400, 104, 40, 4],
+    [104, 40, 400, 4],
     null,
     [
       'Quantos metros vale 1 quadrado? E 2 quadrados?',
@@ -930,7 +930,7 @@ const data = [
     [],
   ],
   [
-    'O Dedé diz: “Vire à esquerda na padaria.” A Debinha diz: “Vire para o norte na padaria.” Qual instrução serve para qualquer pessoa, venha de onde vier?',
+    'Dedé diz: “Vire à esquerda na padaria.” Debinha diz: “Vire para o norte na padaria.” Qual instrução serve para qualquer pessoa, venha de onde vier?',
     [],
     null,
     ['Vire a figura. O norte mudou de lugar?', 'A esquerda da pessoa mudou de lugar?'],
@@ -945,7 +945,7 @@ const data = [
     [],
   ],
   [
-    'Para ir à escola, a Debinha andou 3 quadras para o norte e depois 2 para o leste. Coloque em ordem os passos da volta para casa, pelo mesmo caminho.',
+    'Para ir à escola, Debinha andou 3 quadras para o norte e depois 2 para o leste. Coloque em ordem os passos da volta para casa, pelo mesmo caminho.',
     [],
     null,
     [
@@ -984,7 +984,7 @@ const data = [
   ],
   [
     'Cada linha do quadro tem 5 números seguidos. A 1ª linha vai de 1 a 5, e a 2ª vai de 6 a 10. Qual é o primeiro número da 6ª linha?',
-    [26, 30, 21, 25],
+    [30, 21, 25, 26],
     null,
     [
       'Veja como cada linha começa: 1, 6, 11. Quanto aumenta?',
@@ -1012,7 +1012,7 @@ const data = [
   ],
   [
     'Uma cerca é feita com palitos. Com 1 quadrado são 4 palitos. Com 2 quadrados são 7. Com 3 quadrados são 10. Quantos palitos são com 6 quadrados?',
-    [24, 19, 22, 18],
+    [24, 22, 19, 18],
     null,
     [
       'Cada quadrado novo usa quantos palitos? Conte só os novos.',
@@ -1040,7 +1040,7 @@ const data = [
   ],
   [
     'Os números crescem de 6 em 6: 6, 12, 18, 24. Qual é o 8º número?',
-    [42, 48, 14, 32],
+    [48, 42, 14, 32],
     null,
     ['O 4º número é 24. Continue somando 6.', 'Do 4º ao 8º número são 4 saltos de 6.'],
     [],
@@ -1065,7 +1065,7 @@ const data = [
   ],
   [
     'O dia 4 deste mês é uma terça-feira. Que dia do mês é a terceira terça-feira depois dela?',
-    [11, 18, 25, 7],
+    [25, 11, 18, 7],
     null,
     [
       'De uma terça-feira até a próxima, passam quantos dias?',
@@ -1116,7 +1116,7 @@ const data = [
   ],
   [
     'Uma fila de números começa em 5 e cresce de 4 em 4: 5, 9, 13. Qual é o 10º número?',
-    [45, 40, 41, 37, 50],
+    [45, 41, 40, 37, 50],
     null,
     ['Do 1º ao 2º número há 1 salto. E do 1º ao 10º?', 'Some esses saltos de 4 ao 5 do começo.'],
     [],
@@ -1181,7 +1181,7 @@ const data = [
   ],
   [
     'Use os algarismos 0, 2 e 3, sem repetir nenhum. Quantos números de 3 algarismos dá para formar?',
-    [6, 4, 2, 3],
+    [6, 2, 3, 4],
     null,
     [
       'Que algarismo não pode ficar na frente?',
@@ -1194,12 +1194,12 @@ const data = [
     [],
   ],
   [
-    'Use os algarismos 0, 3 e 4, sem repetir nenhum. Qual é o menor número de 3 algarismos que dá para formar?',
-    [34, 304, 340, 403],
+    'Uma senha tem 3 algarismos. O do meio é 7. O primeiro é o dobro do último. Os três juntos somam 13. Qual é a senha?',
+    [274, 373, 472, 874],
     null,
     [
-      'O zero não pode ficar na frente. Qual é o menor algarismo que pode?',
-      'A centena já é 3. Que algarismo deixa a dezena menor?',
+      'Tire o 7 do total. Quanto somam os outros dois?',
+      'Um é o dobro do outro e juntos dão 6. Quais são?',
     ],
     [],
     [],
@@ -1208,7 +1208,7 @@ const data = [
     [],
   ],
   [
-    'O Dedé usou os algarismos 0, 4 e 5 e formou 405, 450, 504 e 540. Por que ele não contou o 045?',
+    'Dedé usou os algarismos 0, 4 e 5 e formou 405, 450, 504 e 540. Por que ele não contou o 045?',
     [],
     null,
     ['Monte 045 com as cartas. Quantas centenas ele tem?', 'Como você lê 045? Compare com 45.'],
@@ -1224,7 +1224,7 @@ const data = [
   ],
   [
     'Uma senha usa os algarismos 0, 5 e 6, sem repetir nenhum. Numa senha, o zero pode ficar na frente. Quantas senhas diferentes existem?',
-    [4, 6, 3, 9, 5],
+    [6, 4, 3, 9, 5],
     null,
     [
       'Ponha o 0 na frente e troque os outros dois. Quantas senhas aparecem?',
@@ -1237,12 +1237,12 @@ const data = [
     [],
   ],
   [
-    'A Debinha tem o triplo de figurinhas do Dedé. Ela dá 2 figurinhas para ele, e os dois ficam com a mesma quantidade. Quantas a Debinha tinha no começo?',
+    'Debinha tem o triplo de figurinhas de Dedé. Ela dá 2 figurinhas para ele, e os dois ficam com a mesma quantidade. Quantas Debinha tinha no começo?',
     [2, 6, 4, 8],
     null,
     [
-      'Escolha com quantas o Dedé começa. Passe 2 e veja se as barras ficam iguais.',
-      'A Debinha tem 3 montinhos e o Dedé tem 1. Quantos montinhos ela passa para empatar?',
+      'Escolha com quantas Dedé começa. Passe 2 e veja se as barras ficam iguais.',
+      'Debinha tem 3 montinhos e Dedé tem 1. Quantos montinhos ela passa para empatar?',
     ],
     [],
     [],
@@ -1252,7 +1252,7 @@ const data = [
   ],
   [
     'A caixa azul tem o triplo de bolinhas da amarela. Você passa 3 bolinhas da azul para a amarela, e as duas ficam iguais. Com quantas bolinhas cada caixa fica?',
-    [3, 9, 6, 12],
+    [3, 9, 12, 6],
     null,
     [
       'Passe 3 bolinhas e compare as barras. Mude o começo até elas empatarem.',
@@ -1265,11 +1265,11 @@ const data = [
     [],
   ],
   [
-    'A Debinha tinha o triplo de conchas do Dedé. Ela deu 4 conchas, e os dois ficaram iguais. O Dedé tinha 4 conchas no começo. Por quê?',
+    'Debinha tinha o triplo de conchas de Dedé. Ela deu 4 conchas, e os dois ficaram iguais. Dedé tinha 4 conchas no começo. Por quê?',
     [],
     null,
     [
-      'Imagine as conchas da Debinha em 3 montinhos iguais ao do Dedé.',
+      'Imagine as conchas de Debinha em 3 montinhos iguais ao de Dedé.',
       'Quantos montinhos precisam mudar de lado para cada um ficar com 2?',
     ],
     [
@@ -1312,7 +1312,7 @@ const data = [
   ],
   [
     'O padrão repete estrela, círculo, quadrado. A 29ª figura é um círculo. Em que posição está o próximo círculo?',
-    [30, 31, 32, 58],
+    [32, 30, 31, 58],
     null,
     [
       'Continue o padrão depois do círculo da posição 29.',
@@ -1325,12 +1325,12 @@ const data = [
     [],
   ],
   [
-    'O padrão repete estrela, círculo, quadrado. De quantas em quantas posições o quadrado aparece?',
-    [2, 3, 1, 6],
+    'Uma luz azul pisca de 4 em 4 segundos. Uma amarela pisca de 6 em 6. Elas acabaram de piscar juntas. Daqui a quantos segundos piscam juntas de novo?',
+    [24, 10, 12, 6],
     null,
     [
-      'Continue o padrão e marque as posições dos quadrados.',
-      'O primeiro quadrado está na 3ª posição. Onde está o segundo?',
+      'Em que segundos a azul pisca? Conte de 4 em 4.',
+      'Agora conte a amarela, de 6 em 6. Qual número aparece nas duas listas primeiro?',
     ],
     [],
     [],
@@ -1339,21 +1339,18 @@ const data = [
     [],
   ],
   [
-    'O padrão repete estrela, círculo, quadrado. Que figura está na posição 36?',
-    [],
+    'Pense nos números de 1 a 24. Quantos deles não são múltiplos de 4?',
+    [6, 20, 17, 18, 24],
     null,
-    [
-      'Em que posições os quadrados aparecem? Comece por 3 e 6.',
-      'Veja se 36 fecha blocos inteiros de 3 ou se sobra alguma posição.',
-    ],
-    ['Estrela', 'Círculo', 'Quadrado'],
+    ['Conte de 4 em 4 até o 24. Quantos múltiplos são?', 'Tire esses múltiplos dos 24 números.'],
     [],
-    'choice',
+    [],
+    'numeric',
     'Avançado · Desafio 12',
     [],
   ],
   [
-    'A Debinha é a 5ª da fila, contando da frente. Contando de trás, ela é a 7ª. Quantas crianças há na fila?',
+    'Debinha é a 5ª da fila, contando da frente. Contando de trás, ela é a 7ª. Quantas crianças há na fila?',
     [12, 11, 10, 2],
     null,
     [
@@ -1368,7 +1365,7 @@ const data = [
   ],
   [
     'Um sino tocou 4 vezes. De um toque até o próximo passam 6 segundos. Quantos segundos passam do primeiro ao último toque?',
-    [24, 18, 12, 10],
+    [18, 24, 12, 10],
     null,
     [
       'Avance um toque de cada vez e conte os espaços entre eles.',
@@ -1382,7 +1379,7 @@ const data = [
   ],
   [
     'Uma luz piscou 5 vezes, sempre com o mesmo intervalo. Da primeira à última piscada passaram 12 segundos. Quantos segundos dura cada intervalo?',
-    [4, 3, 12, 2],
+    [4, 12, 2, 3],
     null,
     [
       'Quantos espaços existem entre 5 piscadas?',
@@ -1396,7 +1393,7 @@ const data = [
   ],
   [
     'Um sino toca de 4 em 4 segundos. O primeiro toque foi agora, no zero. Em que segundo vem o 6º toque?',
-    [24, 20, 16, 10],
+    [24, 16, 20, 10],
     null,
     [
       'O 1º toque é no 0 e o 2º é no 4. Continue de 4 em 4.',
@@ -1423,7 +1420,7 @@ const data = [
     [],
   ],
   [
-    'A Debinha mediu uma mesa com peças de 10 centímetros e usou 12. O Dedé mediu a mesma mesa com peças de 15 centímetros e usou 8. As duas medidas podem estar certas?',
+    'Debinha mediu uma mesa com peças de 10 centímetros e usou 12. Dedé mediu a mesma mesa com peças de 15 centímetros e usou 8. As duas medidas podem estar certas?',
     [],
     null,
     [
@@ -1441,8 +1438,8 @@ const data = [
     [],
   ],
   [
-    'O Dedé tinha 24 peças. Primeiro usou a metade. Depois usou um terço do que sobrou. Com quantas peças ele ficou?',
-    [4, 8, 12, 16],
+    'Dedé tinha 24 peças. Primeiro usou a metade. Depois usou um terço do que sobrou. Com quantas peças ele ficou?',
+    [4, 12, 16, 8],
     null,
     [
       'Quantas peças sobraram depois que ele usou a metade?',
@@ -1455,21 +1452,21 @@ const data = [
     [],
   ],
   [
-    'O Dedé e a Debinha têm 36 peças cada um. Ele usa a metade e depois um terço do que sobrou. Ela usa um terço e depois a metade do que sobrou. Quem fica com mais peças?',
+    'Dedé e Debinha têm 36 peças cada um. Ele usa a metade e depois um terço do que sobrou. Ela usa um terço e depois a metade do que sobrou. Quem fica com mais peças?',
     [],
     null,
     [
-      'Faça as duas partes da conta do Dedé. Depois as da Debinha.',
+      'Faça as duas partes da conta de Dedé. Depois as de Debinha.',
       'Depois da primeira vez, ele tem 18 e ela tem 24. O que acontece na segunda?',
     ],
-    ['O Dedé', 'A Debinha', 'Ninguém. Os dois ficam com a mesma quantidade'],
+    ['Dedé', 'Debinha', 'Ninguém. Os dois ficam com a mesma quantidade'],
     [],
     'choice',
     'Avançado · Desafio 20',
     [],
   ],
   [
-    'A Debinha tinha 48 peças. Usou a metade e depois um terço do que sobrou. Que parte das 48 peças ela ainda tem?',
+    'Debinha tinha 48 peças. Usou a metade e depois um terço do que sobrou. Que parte das 48 peças ela ainda tem?',
     [],
     null,
     ['Ache primeiro com quantas peças ela ficou.', 'Quantas vezes esse resto cabe em 48?'],
@@ -1480,7 +1477,7 @@ const data = [
     [],
   ],
   [
-    'O Dedé usou um terço das peças dele. Depois usou a metade do que sobrou. Ficou com 20 peças. Quantas ele tinha no começo?',
+    'Dedé usou um terço das peças dele. Depois usou a metade do que sobrou. Ficou com 20 peças. Quantas ele tinha no começo?',
     [40, 60, 90, 120, 30],
     null,
     [
@@ -1494,12 +1491,12 @@ const data = [
     [],
   ],
   [
-    'Um jogo custava 100 reais. O preço subiu 20% e depois caiu 20%. Quanto ele custa agora?',
-    [100, 80, 96, 120, 104],
+    'Na lousa estão os números 1, 2, 3, 4, 5 e 6. Dedé apaga dois deles e escreve a soma no lugar. Ele repete até sobrar um número só. Que número sobra?',
+    [11, 15, 12, 21, 6],
     null,
     [
-      'Quanto são 20% de 100? Some ao preço.',
-      'Agora calcule 20% do preço novo. Tire esse valor dele.',
+      'Some todos os números da lousa antes de começar.',
+      'Troque dois e some tudo outra vez. O total mudou?',
     ],
     [],
     [],
@@ -1508,14 +1505,18 @@ const data = [
     [],
   ],
   [
-    'Um quadrado tem 2 centímetros de lado. Se todos os lados dobrarem, o que acontece com a área?',
+    'Dedé diz: “Se os lados de um quadrado dobram, a área também dobra.” Qual exemplo mostra que a frase é falsa?',
     [],
     null,
     [
-      'Conte os quadradinhos do quadrado pequeno. Depois dobre os lados e conte de novo.',
-      'Quantos quadrados iguais ao pequeno cabem dentro do grande?',
+      'O exemplo precisa ter o lado dobrado. Em qual isso acontece?',
+      'Dobre os lados no desenho e conte os quadradinhos do quadrado grande.',
     ],
-    ['Ela dobra', 'Ela fica 4 vezes a de antes', 'Ela fica 8 vezes a de antes'],
+    [
+      'O lado vai de 2 para 3, e a área vai de 4 para 9',
+      'O lado vai de 2 para 4, e a área vai de 4 para 16',
+      'O lado vai de 2 para 4, e a área vai de 4 para 8',
+    ],
     [],
     'choice',
     'Avançado · Desafio 24',
@@ -1533,10 +1534,13 @@ const data = [
     [],
   ],
   [
-    'Com 6 quadradinhos, a Debinha montou uma fila de 1 por 6 e um retângulo de 2 por 3. Quantos lados o contorno da fila tem a mais?',
-    [14, 10, 4, 0],
+    'Uma foto mede 4 por 6 centímetros. Na foto ampliada, o lado menor passou a medir 8, e ela não ficou esticada. Quanto mede o lado maior?',
+    [12, 10, 6, 14],
     null,
-    ['Meça o contorno das duas figuras.', 'Agora tire o contorno menor do maior.'],
+    [
+      'De 4 para 8, o lado menor ficou quantas vezes maior?',
+      'Faça o mesmo com o lado de 6 centímetros.',
+    ],
     [],
     [],
     'numeric',
@@ -1544,18 +1548,14 @@ const data = [
     [],
   ],
   [
-    'Com 8 quadradinhos, a fila de 1 por 8 tem contorno 18. O retângulo de 2 por 4 tem contorno 12. Por que a fila tem um contorno maior?',
+    'Debinha tem 16 metros de cerca para dar a volta em um canteiro de 4 cantos retos. Com qual medida o canteiro tem mais espaço dentro?',
     [],
     null,
     [
-      'Conte em quantos lugares um quadradinho encosta em outro.',
-      'Lado encostado não aparece no contorno. Qual figura esconde mais lados?',
+      'A cerca é sempre a mesma. Conte os quadradinhos de dentro de cada canteiro.',
+      'Faça 1 × 7, 2 × 6, 3 × 5 e 4 × 4. Qual é o maior?',
     ],
-    [
-      'Porque na fila menos lados ficam encostados',
-      'Porque a fila tem mais quadradinhos',
-      'Porque a fila é mais comprida, e comprido é sempre maior',
-    ],
+    ['1 por 7', '2 por 6', '3 por 5', '4 por 4'],
     [],
     'choice',
     'Avançado · Desafio 27',
@@ -1563,7 +1563,7 @@ const data = [
   ],
   [
     'Uma fila tem 10 quadradinhos, um ao lado do outro. Quanto mede o contorno da fila?',
-    [20, 22, 10, 40],
+    [20, 10, 22, 40],
     null,
     ['Quantos lados há na parte de cima da fila? E na de baixo?', 'Não esqueça as duas pontas.'],
     [],
@@ -1573,14 +1573,14 @@ const data = [
     [],
   ],
   [
-    'O triângulo e o retângulo têm a mesma base e a mesma altura. Que parte do retângulo o triângulo ocupa?',
+    'Debinha diz: “Todo número par é múltiplo de 4.” Qual número mostra que a frase é falsa?',
     [],
     null,
     [
-      'Junte uma cópia do triângulo. Que figura aparece?',
-      'Se duas cópias iguais cobrem o retângulo, quanto cobre uma?',
+      'O exemplo precisa ser um número par.',
+      'Forme grupos de 4 com cada número par. Em qual sobra alguma coisa?',
     ],
-    ['Um terço', 'Metade', 'O retângulo inteiro'],
+    ['8', '7', '10', '12'],
     [],
     'choice',
     'Avançado · Desafio 29',
@@ -1588,7 +1588,7 @@ const data = [
   ],
   [
     'Numa base de 2 por 2, você vê duas torres de 2 cubos olhando de frente. De lado, também vê duas torres de 2 cubos. Qual é o menor número de cubos que dá essas duas vistas?',
-    [2, 4, 6, 8],
+    [4, 2, 6, 8],
     null,
     [
       'Teste no brinquedo: tire uma pilha e veja se a frente ou o lado mudou.',
@@ -1620,7 +1620,7 @@ const data = [
   ],
   [
     'Numa turma de 20 alunos, 9 jogam bola, 12 nadam e 3 fazem as duas coisas. Quantos não fazem nenhuma das duas?',
-    [2, 18, 3, 8],
+    [18, 2, 3, 8],
     null,
     [
       'Ponha no meio os 3 alunos que fazem as duas coisas.',
@@ -1648,7 +1648,7 @@ const data = [
   ],
   [
     'Numa turma de 20 alunos, 11 jogam xadrez, 10 jogam damas e 3 jogam os dois. Quantos jogam só um dos dois jogos?',
-    [21, 18, 15, 8, 2],
+    [21, 15, 18, 8, 2],
     null,
     [
       'Quantos jogam xadrez, mas não jogam damas?',
@@ -1662,7 +1662,7 @@ const data = [
   ],
   [
     'Numa turma de 22 alunos, 12 têm gato e 11 têm cachorro. 2 não têm nenhum dos dois. Quantos têm gato e cachorro?',
-    [1, 3, 23, 20, 5],
+    [1, 23, 20, 3, 5],
     null,
     [
       'Quantos alunos têm pelo menos um bicho?',
@@ -1690,7 +1690,7 @@ const data = [
   ],
   [
     'São 5 amigos: A, B, C, D e E. Quantas duplas diferentes eles podem formar? A dupla AB é a mesma que BA.',
-    [20, 10, 5, 15],
+    [20, 5, 15, 10],
     null,
     [
       'Com quantos amigos o A pode fazer dupla?',
@@ -1703,19 +1703,19 @@ const data = [
     [],
   ],
   [
-    'Com 6 letras dá para formar 30 códigos de 2 letras diferentes. Se AB e BA forem a mesma dupla, quantas duplas são?',
-    [30, 15, 28, 60],
+    'Helena vai sortear uma dupla entre 4 amigos: A, B, C e D. Todas as duplas têm a mesma chance. Qual é a chance de sair a dupla A e B?',
+    [],
     null,
-    ['Marque AB. Que outro código é a mesma dupla?', 'Os 30 códigos se juntam de 2 em 2.'],
+    ['Quantas duplas A pode formar?', 'Junte as duplas sem A: BC, BD e CD. Quantas são ao todo?'],
+    ['1 em 4', '1 em 12', '2 em 4', '1 em 6'],
     [],
-    [],
-    'numeric',
+    'choice',
     'Avançado · Desafio 38',
     [],
   ],
   [
     'Num torneio com 7 times, cada time joga uma vez com cada um dos outros. Quantos jogos acontecem?',
-    [42, 49, 21, 7, 6],
+    [21, 42, 49, 7, 6],
     null,
     [
       'Quantos jogos faz o time A?',
@@ -1729,7 +1729,7 @@ const data = [
   ],
   [
     'Vá da bolinha verde até a estrela, só para a direita ou para cima. São 6 caminhos ao todo. Quantos passam pelo ponto rosa?',
-    [2, 4, 6, 3],
+    [2, 6, 4, 3],
     null,
     [
       'Trace um caminho que passa pelo ponto rosa e guarde.',
@@ -1757,7 +1757,7 @@ const data = [
   ],
   [
     'Da bolinha verde ao ponto rosa há 4 caminhos. Do ponto rosa à estrela há 2. Quantos caminhos vão da bolinha à estrela passando pelo ponto rosa?',
-    [6, 7, 8, 15, 4],
+    [6, 8, 7, 15, 4],
     null,
     [
       'Escolha um dos 4 começos. De quantos jeitos ele pode terminar?',
@@ -1790,8 +1790,8 @@ const data = [
     [],
   ],
   [
-    'A Debinha leu 2 páginas na segunda, 4 na terça e 9 na quarta. Reparta as páginas para os três dias ficarem iguais. Quantas páginas ficam em cada dia?',
-    [15, 5, 4, 9],
+    'Debinha leu 2 páginas na segunda, 4 na terça e 9 na quarta. Reparta as páginas para os três dias ficarem iguais. Quantas páginas ficam em cada dia?',
+    [15, 4, 5, 9],
     null,
     [
       'Tire páginas da coluna mais alta e ponha na mais baixa.',
@@ -1804,8 +1804,8 @@ const data = [
     [],
   ],
   [
-    'O Dedé fez 3 gols em um jogo, 5 em outro e 10 em outro. Qual é a média de gols por jogo? A média é quanto seria se todos os jogos tivessem o mesmo número de gols.',
-    [18, 5, 6, 10],
+    'Dedé fez 3 gols em um jogo, 5 em outro e 10 em outro. Qual é a média de gols por jogo? A média é quanto seria se todos os jogos tivessem o mesmo número de gols.',
+    [18, 5, 10, 6],
     null,
     ['Quantos gols ele fez nos três jogos juntos?', 'Reparta esse total em 3 partes iguais.'],
     [],
@@ -1815,7 +1815,7 @@ const data = [
     [],
   ],
   [
-    'Em três dias a Debinha leu 4, 6 e 14 páginas. A média foi 8 por dia. No quarto dia ela não leu nada. O que acontece com a média dos quatro dias?',
+    'Em três dias Debinha leu 4, 6 e 14 páginas. A média foi 8 por dia. No quarto dia ela não leu nada. O que acontece com a média dos quatro dias?',
     [],
     null,
     [
@@ -1833,8 +1833,8 @@ const data = [
     [],
   ],
   [
-    'O Dedé quer uma média de 8 páginas por dia em três dias. No primeiro dia leu 5 e no segundo leu 7. Quantas precisa ler no terceiro?',
-    [8, 12, 24, 6, 9],
+    'Dedé quer uma média de 8 páginas por dia em três dias. No primeiro dia leu 5 e no segundo leu 7. Quantas precisa ler no terceiro?',
+    [8, 24, 6, 9, 12],
     null,
     [
       'Quantas páginas são 8 por dia em 3 dias?',
@@ -1847,7 +1847,7 @@ const data = [
     [],
   ],
   [
-    'A Debinha separou bolinhas em saquinhos de 6. Ela disse que o resto da divisão é 6. O que está certo?',
+    'Debinha separou bolinhas em saquinhos de 6. Ela disse que o resto da divisão é 6. O que está certo?',
     [],
     null,
     [
@@ -1865,61 +1865,49 @@ const data = [
     [],
   ],
   [
-    'A Debinha separou figurinhas em pacotes de 3. Ela disse que o resto da divisão é 3. O que está certo?',
-    [],
+    'Dedé tem entre 20 e 30 figurinhas. De 4 em 4, sobra 1. De 5 em 5, sobram 4. Quantas figurinhas ele tem?',
+    [21, 29, 24, 25],
     null,
     [
-      'Quantas figurinhas enchem um pacote?',
-      'Olhe para o que sobrou. Dá para formar mais um grupo de 3?',
-    ],
-    [
-      'O resto pode ser 3. A conta acabou',
-      'Dá para encher mais um pacote. O resto é 0',
-      'O resto certo é 2, o maior que existe',
+      'Quais números de 20 a 30 deixam 1 de fora, de 4 em 4?',
+      'Teste esses números de 5 em 5. Qual deixa 4 de fora?',
     ],
     [],
-    'choice',
+    [],
+    'numeric',
     'Avançado · Desafio 49',
     [],
   ],
   [
-    'A Debinha separou canetas em estojos de 4. Ela disse que o resto da divisão é 4. O que está certo?',
-    [],
+    'Uma fábrica fez 23.450 adesivos. Em cada caixa vão 1.000. Quantas caixas ficam cheias?',
+    [24, 234, 23, 450],
     null,
     [
-      'Quantas canetas enchem um estojo?',
-      'Olhe para o que sobrou. Dá para formar mais um grupo de 4?',
-    ],
-    [
-      'O resto pode ser 4. A conta acabou',
-      'Dá para encher mais um estojo. O resto é 0',
-      'O resto certo é 3, o maior que existe',
+      'Quantos adesivos cabem em 10 caixas? E em 20?',
+      'Depois de 20 caixas ficam 3.450 adesivos. Quantas caixas ainda enchem?',
     ],
     [],
-    'choice',
+    [],
+    'numeric',
     'Avançado · Desafio 50',
     [],
   ],
   [
-    'A Debinha separou botões em potes de 5. Ela disse que o resto da divisão é 5. O que está certo?',
+    'Quatro amigos vão repartir 10 reais por igual, sem sobrar nada. Quanto cada um recebe?',
     [],
     null,
     [
-      'Quantos botões enchem um pote?',
-      'Olhe para o que sobrou. Dá para formar mais um grupo de 5?',
+      'Dê 1 real para cada um, enquanto der. Quantos reais sobram?',
+      'Troque os 2 reais que sobraram por 4 moedas iguais. Quanto vale cada uma?',
     ],
-    [
-      'O resto pode ser 5. A conta acabou',
-      'Dá para encher mais um pote. O resto é 0',
-      'O resto certo é 4, o maior que existe',
-    ],
+    ['R$ 2,00', 'R$ 4,00', 'R$ 2,20', 'R$ 2,50'],
     [],
     'choice',
     'Avançado · Desafio 51',
     [],
   ],
   [
-    'Em uma conta de menos, a Debinha trocou 1 centena por 10 dezenas. O número mudou de valor?',
+    'Em uma conta de menos, Debinha trocou 1 centena por 10 dezenas. O número mudou de valor?',
     [],
     null,
     ['Quanto vale 1 dezena?', 'Some 10 dezenas. Compare com 1 centena.'],
@@ -1934,22 +1922,22 @@ const data = [
     [],
   ],
   [
-    'Para calcular 26 × 14, separe o 14 em 10 e 4. Faça 26 × 10 e 26 × 4. Depois junte. Quanto dá?',
-    [264, 364, 224],
+    'Dedé juntou 5 moedas de 50 centavos, 3 de 25 e 4 de 10. Quanto dinheiro ele tem?',
+    [],
     null,
     [
-      'Faça primeiro 26 × 10.',
-      'Agora faça 26 × 4: são 4 grupos de 26. Junte com a primeira parte.',
+      'Quanto valem juntas as 5 moedas de 50 centavos?',
+      'Faça o mesmo com as de 25 e as de 10. Depois junte os três valores.',
     ],
+    ['R$ 3,25', 'R$ 3,65', 'R$ 2,90', 'R$ 12,00'],
     [],
-    [],
-    'numeric',
+    'choice',
     'Avançado · Desafio 53',
     [],
   ],
   [
     '1.234 passageiros vão viajar de van. Em cada van cabem 7. A conta 1.234 ÷ 7 dá 176 e sobram 2. Quantas vans são necessárias para levar todos?',
-    [176, 177, 178, 174],
+    [176, 178, 174, 177],
     null,
     [
       'Os 2 que sobraram também precisam viajar.',
@@ -1963,7 +1951,7 @@ const data = [
   ],
   [
     'Um fio mede 12 clipes pequenos. O mesmo fio mede 6 clipes grandes. Quantos clipes pequenos têm o tamanho de 1 clipe grande?',
-    [6, 2, 18, 72],
+    [6, 18, 72, 2],
     null,
     [
       'Preencha as duas fitas. Onde termina o primeiro clipe grande?',
@@ -1977,7 +1965,7 @@ const data = [
   ],
   [
     'Uma viagem começou em 28 de abril e terminou em 3 de maio. Abril tem 30 dias. Quantos dias se passaram do primeiro ao último?',
-    [25, 6, 5, 4, 3],
+    [25, 6, 4, 3, 5],
     null,
     [
       'Escreva as datas em ordem: 28, 29, 30, 1, 2, 3.',
@@ -1990,7 +1978,7 @@ const data = [
     [],
   ],
   [
-    'O Dedé montou retângulos com 12 quadradinhos. O de 3 por 4 tem contorno 14. Ele quer ter certeza de que esse é o menor contorno. O que falta fazer?',
+    'Dedé montou retângulos com 12 quadradinhos. O de 3 por 4 tem contorno 14. Ele quer ter certeza de que esse é o menor contorno. O que falta fazer?',
     [],
     null,
     [
@@ -2009,14 +1997,14 @@ const data = [
     [],
   ],
   [
-    'A Debinha diz: “Todo quadrado é um retângulo.” O Dedé diz: “Todo retângulo é um quadrado.” Quem está certo?',
+    'Debinha diz: “Todo quadrado é um retângulo.” Dedé diz: “Todo retângulo é um quadrado.” Quem está certo?',
     [],
     null,
     [
       'Um retângulo tem 4 lados e 4 cantos retos. O quadrado também tem?',
       'Mude a largura. Basta um retângulo que não seja quadrado para derrubar uma das frases.',
     ],
-    ['Só a Debinha', 'Só o Dedé', 'Os dois'],
+    ['Só Debinha', 'Só Dedé', 'Os dois'],
     [],
     'choice',
     'Avançado · Desafio 58',
@@ -2038,7 +2026,7 @@ const data = [
   ],
   [
     'São 3 caixas. Quantas peças são necessárias, no mínimo, para ter certeza de que uma caixa fica com 3 ou mais?',
-    [3, 6, 7, 9],
+    [7, 3, 6, 9],
     null,
     [
       'Quantas peças cabem em cada caixa sem chegar a 3?',
@@ -2051,7 +2039,7 @@ const data = [
     [],
   ],
   [
-    'O Dedé vai guardar cartas em 4 envelopes. Ele quer ter certeza de que um envelope fica com 4 ou mais. Por que 12 cartas não bastam?',
+    'Dedé vai guardar cartas em 4 envelopes. Ele quer ter certeza de que um envelope fica com 4 ou mais. Por que 12 cartas não bastam?',
     [],
     null,
     [
@@ -2070,7 +2058,7 @@ const data = [
   ],
   [
     'São 5 caixas. Quantas peças são necessárias, no mínimo, para ter certeza de que uma caixa fica com 5 ou mais?',
-    [5, 20, 21, 25],
+    [21, 5, 20, 25],
     null,
     [
       'Quantas peças cabem em cada caixa sem chegar a 5?',
@@ -2083,16 +2071,16 @@ const data = [
     [],
   ],
   [
-    'Cinco peças vão encher uma caixa. Elas têm 1, 1, 2, 3 e 5 cubinhos. Quantos cubinhos há ao todo?',
-    [12, 11, 5, 10],
+    'Este molde tem 1 quadrado e 4 triângulos. Que figura aparece quando ele é dobrado?',
+    [],
     null,
     [
-      'Marque cada peça uma vez, enquanto soma.',
-      'Junte primeiro 5, 3 e 2. Depois some as duas peças de 1.',
+      'Deixe o quadrado parado, como base. O que acontece com os triângulos?',
+      'As 4 pontas se encontram em cima. Que figura tem uma ponta só em cima?',
     ],
+    ['Um cubo', 'Uma pirâmide', 'Um prisma de base triangular', 'Um cone'],
     [],
-    [],
-    'numeric',
+    'choice',
     'Oficina de peças · Avançado',
     [],
   ],
@@ -2111,20 +2099,16 @@ const data = [
     [],
   ],
   [
-    'Duas montagens de cubos têm a mesma vista de frente. Elas são iguais?',
-    [],
+    'Aresta é a linha onde duas faces se encontram. Quantas arestas tem este prisma de base triangular?',
+    [6, 5, 9, 3, 8],
     null,
     [
-      'Teste no brinquedo: guarde uma montagem e mude só uma pilha de trás.',
-      'Onde fica o cubo que você não vê de frente?',
-    ],
-    [
-      'Não. Pode haver cubos atrás que a frente esconde',
-      'Sim. A vista de frente mostra todos os cubos',
-      'Sim. Vista igual quer dizer a mesma quantidade',
+      'Conte primeiro as arestas do triângulo da frente.',
+      'Depois conte as do triângulo de trás e as que ligam os dois.',
     ],
     [],
-    'choice',
+    [],
+    'numeric',
     'Oficina de peças · Avançado',
     [],
   ],
@@ -2157,7 +2141,7 @@ const games = [
     ],
     [
       'Cabe mais um grupo?',
-      [33],
+      [33, 32],
       [125, 126, 127, 128],
       [131],
       'Compare a sobra com o tamanho do grupo. O que acontece com quem sobrou?',
@@ -2212,7 +2196,7 @@ const games = [
       'Compare o que aparece de frente com o que fica escondido atrás.',
     ],
     [
-      'As ruas de Iris',
+      'As ruas de Debinha',
       [55, 56, 57],
       [58, 59, 61],
       [76],
@@ -2245,8 +2229,8 @@ const games = [
     ],
     [
       'Entre dois toques',
-      [30, 34, 91],
-      [92, 93, 94, 35],
+      [30, 34, 91, 36],
+      [92, 93, 94, 35, 90],
       [133],
       'Marque o início antes de contar os espaços entre duas marcas.',
       'Marque o início antes de contar os espaços entre duas marcas.',
@@ -2254,7 +2238,7 @@ const games = [
     [
       'Figuras que crescem',
       [65, 66, 67],
-      [68, 69, 70, 71, 72, 73],
+      [72, 68, 69, 70, 71, 73],
       [74],
       'Descubra o que muda entre duas etapas vizinhas.',
       'Descubra o que muda entre duas etapas vizinhas.',
@@ -2293,9 +2277,9 @@ const games = [
     ],
     [
       'Lugares e grupos',
-      [32, 36, 38],
-      [109, 110, 90],
-      [111, 112],
+      [38, 109],
+      [110, 111],
+      [112],
       'Ao juntar os grupos, quem foi contado duas vezes?',
       'Ao juntar os grupos, quem foi contado duas vezes?',
     ],

@@ -75,9 +75,16 @@ function abrir(nivel: (typeof niveis)[number]): {
       {
         innerWidth: 1366,
         structuredClone,
+        // Os roteiros do Construtor, ao abrir, também olham o tamanho da tela e somam uma folha de estilo.
+        ResizeObserver: class {
+          observe() {}
+        },
         document: {
           getElementById: () => ({ insertAdjacentHTML() {} }),
           querySelector: () => ({ addEventListener() {} }),
+          createElement: () => ({}),
+          head: { append() {} },
+          fonts: { ready: new Promise(() => {}) },
         },
         window: { addEventListener() {} },
       },

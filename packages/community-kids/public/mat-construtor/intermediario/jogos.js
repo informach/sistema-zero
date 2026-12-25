@@ -60,8 +60,7 @@ const NOMES = {
     20: [4, [], 0, [36], 'cartao', 'em cada cartão', 1],
     22: [3, [], 1, [10], 'estrela', 'em cada estrela', 1],
     21: [2, [5], 1, [12], 'caixa', 'em cada caixa', 1],
-    297: [2, [2], 0, [14], 'caixa', 'em cada caixa', 1],
-    298: [3, [3], 0, [18], 'caixa', 'em cada caixa', 1],
+    297: [3, [4], 1, [16], 'caixa', 'em cada caixa', 1],
     299: [2, [4], 1, [12], 'caixa', 'em cada caixa', 1],
     282: [2, [3], 0, [11], 'caixa', 'em cada caixa', 1],
     283: [2, [200], 0, [1200], 'caixa', 'g em cada caixa', 100],
@@ -85,8 +84,8 @@ const NOMES = {
       ['1', '2', '3', '4', '5', '6'],
     ],
     350: [
-      ['Estrela', 'Losango', 'Círculo'],
-      ['Azul', 'Amarelo', 'Vermelho'],
+      ['Azul 0', 'Azul 1', 'Azul 2'],
+      ['Verde 0', 'Verde 1', 'Verde 2'],
     ],
     351: [
       ['Estrela', 'Losango', 'Círculo', 'Triângulo'],
@@ -97,8 +96,8 @@ const NOMES = {
       ['Vermelho', 'Azul', 'Amarelo'],
     ],
     121: [
-      ['Ana', 'Bia', 'Caio'],
-      ['Ana', 'Bia', 'Caio'],
+      ['Debinha', 'Dedé', 'Helena'],
+      ['Debinha', 'Dedé', 'Helena'],
     ],
     123: [
       ['Uva', 'Coco', 'Limão', 'Manga'],
@@ -162,15 +161,7 @@ const NOMES = {
     166: { w: 8, h: 0, casas: true, quem: 'crianca' },
     81: { w: 5, h: 3, alvo: [5, 3], casas: true },
     84: { w: 7, h: 2, inicio: [7, 2], casas: true, lugares: [['', 'B', 0, 0]] },
-    46: {
-      quem: 'crianca',
-      w: 4,
-      h: 3,
-      lugares: [
-        ['escola', 'Escola', 0, 0],
-        ['predio', 'Hospital', 4, 3],
-      ],
-    },
+    46: { w: 3, h: 3, alvo: [3, 2], rosa: [0, 3], casas: true, nomes: true },
   },
   // Os caminhos do jogo 9: nome, pedaços e o que mais importa para escolher.
   ROTAS = {
@@ -263,8 +254,6 @@ const NOMES = {
     183: ['azul', 'verde', 'amarela', 'vermelha'],
     172: ['1', '2', '3', '4', '5'],
     301: ['estrela', 'círculo', 'quadrado'],
-    302: ['estrela', 'círculo', 'quadrado'],
-    303: ['estrela', 'círculo', 'quadrado'],
     304: ['estrela', 'círculo', 'quadrado'],
   },
   // As tabelas dos jogos 17 e 18: títulos das colunas e linhas. O ? é o número que falta.
@@ -291,14 +280,6 @@ const NOMES = {
         ['Azul', 3, 1],
         ['Verde', 0, 3],
         ['Amarelo', 1, 1],
-      ],
-    ],
-    189: [
-      ['Hora do dia', 'Graus'],
-      [
-        ['Manhã', 18],
-        ['Tarde', 27],
-        ['Noite', 21],
       ],
     ],
     190: [
@@ -350,16 +331,6 @@ const NOMES = {
         ['Total', '', 20, ''],
       ],
     ],
-    207: [
-      ['Dia', 'Minutos'],
-      [
-        ['Segunda', 20],
-        ['Terça', 25],
-        ['Quarta', 15],
-        ['Quinta', '?'],
-        ['Total', 80],
-      ],
-    ],
     208: [
       ['Quem', 'Turma A', 'Turma B', 'Total'],
       [
@@ -379,15 +350,15 @@ const NOMES = {
     195: [
       ['Quem', '1ª rodada', '2ª rodada', '3ª rodada'],
       [
-        ['Ana', 8, 6, 9],
-        ['Bia', 7, 10, 5],
+        ['Debinha', 8, 6, 9],
+        ['Dedé', 7, 10, 5],
       ],
     ],
     196: [
       ['Quem', 'Março', 'Abril'],
       [
-        ['Caio', 4, 6],
-        ['Duda', 7, 2],
+        ['Dedé', 4, 6],
+        ['Debinha', 7, 2],
       ],
     ],
     197: [
@@ -415,8 +386,8 @@ const NOMES = {
     211: [
       ['Quem', 'Ano passado', 'Agora'],
       [
-        ['Ana', 128, 135],
-        ['Beto', 131, 136],
+        ['Debinha', 128, 135],
+        ['Dedé', 131, 136],
       ],
     ],
     212: [
@@ -450,12 +421,12 @@ const NOMES = {
       ],
     ],
     216: [
-      ['Quem', 'Hoje', 'Daqui a 3 anos'],
+      ['Árvore', 'Hoje', 'Daqui a 3 anos'],
       [
-        ['Ana', 9, '?'],
-        ['Bia', 11, '?'],
-        ['Caio', 8, '?'],
-        ['Duda', 12, '?'],
+        ['Ipê', 9, '?'],
+        ['Mangueira', 11, '?'],
+        ['Goiabeira', 8, '?'],
+        ['Jabuticabeira', 12, '?'],
       ],
     ],
     217: [
@@ -555,21 +526,711 @@ const NOMES = {
     274: ['A vasilha de 2 litros', 2000, 0, [[250, '1 copo']], 'mL'],
     249: ['A caixa na balança', 1200, 300, [[200, '1 lata']], 'g'],
     377: ['A caixa aguenta 2 quilos', 2000, 1650, [[50, '50 g']], 'g'],
-    378: [
-      'A mochila aguenta 3 quilos',
-      3000,
-      0,
-      [
-        [1200, '1 livro'],
-        [100, '100 g'],
-      ],
-      'g',
-    ],
     379: ['A sacola aguenta 4 quilos', 4000, 3650, [[100, '1 pacote']], 'g'],
     380: ['A caixa aguenta 5 quilos', 5000, 4650, [[500, 'o livro']], 'g'],
   },
   // Os números que a criança monta com as cartas.
   MONTA = [293, 294]
+// Os brinquedos de um caso só: cada um devolve o desenho, a instrução e o que ainda falta fazer.
+const milhares = (t) => t.toLocaleString('pt-BR', { useGrouping: 'always' }),
+  reais = (t) => 'R$ ' + t.toFixed(2).replace('.', ','),
+  somar = (lista, falta) =>
+    note(
+      lista.length > 1
+        ? lista.map(milhares).join(' + ') + ' = ?'
+        : lista.length
+          ? milhares(lista[0]) + ' + …'
+          : falta,
+    ),
+  // Uma sequência que cresce: mostra o lugar de cada número.
+  sequencia = (comeco, passo, ate) => {
+    const q = Math.min(ate, 3 + s.n)
+    return (
+      cards(
+        rep(q, (j) => num(j + 1 + 'º: ' + milhares(comeco + passo * j))) +
+          (cardMode ? num('…') : ''),
+      ) +
+      cards(
+        tap('Somar ' + milhares(passo), 's.n++', false, q < ate ? '' : 'disabled') +
+          tap('Desfazer', 's.n--', false, s.n ? '' : 'disabled'),
+      )
+    )
+  },
+  // A régua de 0 a 12 com a fita. `de` é onde ela começa, e `b` guarda os pedaços já andados.
+  reguaDaFita = (de, ate) => {
+    const X = (t) => 25 + t * 28,
+      andou = s.b.reduce((x, y) => x + y, 0)
+    return (
+      svg(
+        386,
+        112,
+        rect(11, 38, 364, 60, '#ffdc85') +
+          rep(
+            25,
+            (j) =>
+              path('M' + X(j / 2) + ' 38v' + (j % 2 ? 12 : 23)) +
+              (j % 2 ? '' : tx(X(j / 2), 84, j / 2, 15)),
+          ) +
+          (ate ? rect(X(de), 8, X(ate) - X(de), 24, mint, 3) : path('M' + X(de) + ' 4v34')) +
+          (andou ? rect(X(de), 12, 28 * andou, 16, gold, 3) : ''),
+      ) +
+      cards(
+        [1, 0.5]
+          .map((t) =>
+            tap(
+              'Andar ' + milhares(t) + ' cm',
+              's.b.push(' + t + ')',
+              false,
+              de + andou + t > (ate || 12) ? 'disabled' : '',
+            ),
+          )
+          .join('') + tap('Desfazer', 's.b.pop()', false, s.b.length ? '' : 'disabled'),
+      ) +
+      somar(s.b, 'A fita começa na marca 2,5.')
+    )
+  },
+  // Partes iguais entre dois números: a criança anda uma parte por vez até a interrogação.
+  partesDaReta = (de, ate, partes, onde) => {
+    const vale = (ate - de) / partes
+    return (
+      reta(
+        de,
+        ate,
+        partes,
+        { 0: milhares(de), [partes]: milhares(ate) },
+        [[de + vale * onde, red, '?']],
+        s.n ? [[de, de + vale * s.n, gold, '']] : [],
+      ) +
+      cards(
+        tap('Andar 1 parte', 's.n++', false, s.n < onde ? '' : 'disabled') +
+          tap('Voltar', 's.n--', false, s.n ? '' : 'disabled'),
+      ) +
+      note(
+        s.n
+          ? (de ? milhares(de) + ' + ' : '') +
+              range(s.n)
+                .map(() => milhares(vale))
+                .join(' + ') +
+              ' = ?'
+          : 'Reparta a distância de ' +
+              milhares(de) +
+              ' a ' +
+              milhares(ate) +
+              ' em ' +
+              partes +
+              ' partes. Quanto vale uma?',
+      )
+    )
+  },
+  // Os algarismos do jogo 20: as cartas de cada caso e o nome dos lugares, da direita para a esquerda.
+  CARTAS = { 293: [0, 3, 5, 7], 294: [0, 2, 4, 7, 9], 295: [0, 2, 5, 6, 8] },
+  LUGARES = ['Unidades', 'Dezenas', 'Centenas', 'Milhares', 'Dezenas de milhar'],
+  montarNumero = () => {
+    const cartas = CARTAS[i],
+      { a } = s,
+      numero = Number(a.join(''))
+    if (a.some((t) => !cartas.includes(t))) s.a = []
+    return [
+      mat(
+        grid(
+          cartas.length,
+          LUGARES.slice(0, cartas.length)
+            .reverse()
+            .map((t) => '<b>' + t + '</b>')
+            .join('') + rep(cartas.length, (j) => num(a[j] ?? '□', a[j] != null)),
+          96,
+        ) + cards(cartas.map((t) => btn(t, 'toggle(' + t + ')', a.includes(t))).join('')),
+      ) +
+        (i === 295 && a.length === cartas.length
+          ? note('De ' + milhares(numero) + ' até 60.000: ' + milhares(Math.abs(60000 - numero)))
+          : ''),
+      'Toque nas cartas na ordem do número. Toque de novo para tirar.',
+      a.length < cartas.length
+        ? 'O número ainda não está pronto. Use as ' + cartas.length + ' cartas.'
+        : a[0] === 0
+          ? 'Com zero na frente, o número é só ' + milhares(numero) + '. Troque a primeira carta.'
+          : '',
+    ]
+  }
+const SO_UM = {
+  298: () => [
+    mat(
+      barra('Verde', 6, [[1, s.n || '?', mint]]) +
+        barra(
+          'Azul: o dobro do verde',
+          6,
+          range(2).map(() => [1, s.n || '?', '#a6ceff']),
+        ) +
+        barra('Rosa: 2 a mais que o azul', 6, [
+          ...range(2).map(() => [1, s.n || '?', '#ffb7d5']),
+          [0.5, '+2', gold],
+        ]) +
+        note(
+          s.n
+            ? s.n +
+                ' + ' +
+                2 * s.n +
+                ' + ' +
+                (2 * s.n + 2) +
+                ' = ' +
+                (5 * s.n + 2) +
+                '. Precisa dar 37.'
+            : 'As três partes juntas somam 37.',
+        ) +
+        counter('no verde', 'n', 12),
+    ),
+    'Teste um valor para o verde. As outras partes mudam junto.',
+  ],
+  374: () => {
+    const resta = Math.max(0, 12300 - 1000 * s.n)
+    return [
+      mat(
+        cap('12.300 pessoas, 1.000 em cada viagem') +
+          cards(
+            num(s.n + (s.n === 1 ? ' viagem' : ' viagens')) +
+              num(resta ? 'Esperando: ' + milhares(resta) : 'Ninguém esperando', true),
+          ) +
+          cards(
+            tap('+10 viagens', 's.n+=10', false, resta > 9000 ? '' : 'disabled') +
+              tap('+1 viagem', 's.n++', false, resta ? '' : 'disabled'),
+          ) +
+          cards(
+            tap('−10', 's.n-=10', false, s.n < 10 ? 'disabled' : '') +
+              tap('−1', 's.n--', false, s.n ? '' : 'disabled'),
+          ),
+      ),
+      'Faça viagens até não sobrar ninguém esperando. A última também conta.',
+    ]
+  },
+  376: () => {
+    const sobra = 20 - 4.5 * s.n
+    window.pagar = () => {
+      if (sobra < 4.5) {
+        pose(1)
+        return msg('O dinheiro que sobrou não paga outra volta.')
+      }
+      s.n++
+      change()
+    }
+    return [
+      mat(
+        barra('Os 20 reais de Dedé', 20, [
+          ...range(s.n).map((j) => [4.5, '4,50', j % 2 ? gold : mint]),
+          ...(s.n ? [] : [[20, 'R$ 20,00', '#a6ceff']]),
+        ]) +
+          cards(num('Ainda tem: ' + reais(sobra), true)) +
+          cards(
+            btn('Pagar 1 volta', 'pagar()') +
+              tap('Desfazer', 's.n--', false, s.n ? '' : 'disabled'),
+          ),
+      ),
+      'Pague uma volta por vez, até o dinheiro não dar mais. Depois conte as voltas.',
+    ]
+  },
+  342: () => {
+    const h = ((2 + s.n) % 12) + 1
+    return [
+      comLargura(230, clockAt(60 * h)) +
+        cards(
+          tap('Voltar 1 hora', 's.n=(s.n+11)%12') +
+            num(h + 'h') +
+            tap('Avançar 1 hora', 's.n=(s.n+1)%12'),
+        ),
+      'Às 3 horas os ponteiros formam um canto reto. Ande de hora em hora e procure outro.',
+    ]
+  },
+  344: () => {
+    // Sem números, para a criança olhar a posição dos ponteiros.
+    const relogio = (h, noEspelho) =>
+        '<div style="width:190px;max-width:100%;margin:auto' +
+        (noEspelho ? ';transform:scaleX(-1)' : '') +
+        '">' +
+        svg(
+          200,
+          200,
+          pt(100, 100, 94, noEspelho ? '#e3f1ff' : 'white') +
+            rep(12, (j) => {
+              const [x, y] = [Math.sin((j * Math.PI) / 6), -Math.cos((j * Math.PI) / 6)]
+              return path('M' + [100 + 80 * x, 100 + 80 * y] + 'L' + [100 + 88 * x, 100 + 88 * y])
+            }) +
+            '<g stroke-width="8">' +
+            path(
+              'M100 100L' +
+                [100 + 44 * Math.sin((h * Math.PI) / 6), 100 - 44 * Math.cos((h * Math.PI) / 6)],
+            ) +
+            '</g><g stroke="#1b5cf3" stroke-width="5">' +
+            path('M100 100V34') +
+            '</g>' +
+            pt(100, 100, 7, gold),
+        ) +
+        '</div>',
+      h = cardMode ? 8 : ((s.n + 11) % 12) + 1
+    return [
+      cardMode
+        ? cap('No espelho') + relogio(h, true)
+        : emPares(
+            '<div>' + cap('De verdade: ' + h + 'h') + relogio(h) + '</div>',
+            '<div>' + cap('No espelho') + relogio(h, true) + '</div>',
+          ) +
+          cards(tap('Voltar 1 hora', 's.n=(s.n+11)%12') + tap('Avançar 1 hora', 's.n=(s.n+1)%12')),
+      'Mude o relógio de verdade até o espelho mostrar 4 horas.',
+    ]
+  },
+  334: () => {
+    const lados = [
+      ['Em cima', 2.5, 'M70 40H290', 180, 28],
+      ['Direita', 2, 'M290 40V200', 330, 126],
+      ['Embaixo', 2.5, 'M70 200H290', 180, 228],
+      ['Esquerda', 2, 'M70 40V200', 30, 126],
+    ]
+    return [
+      svg(
+        360,
+        236,
+        rect(70, 40, 220, 160, '#def6ed', 0) +
+          lados
+            .map(([nome, mede, d, x, y], j) => {
+              const on = s.a.includes(j)
+              return alvo(
+                'lado' + j,
+                nome + ', ' + milhares(mede) + ' metros',
+                'toggle(' + j + ')',
+                '<path d="' +
+                  d +
+                  '" stroke="transparent" stroke-width="30"/><path d="' +
+                  d +
+                  '" stroke="' +
+                  (on ? '#db4e24' : '#172541') +
+                  '" stroke-width="' +
+                  (on ? 9 : 4) +
+                  '"/>' +
+                  tx(x, y, milhares(mede) + ' m', 17),
+                on,
+              )
+            })
+            .join(''),
+      ) +
+        somar(
+          s.a.map((j) => lados[j][1]),
+          'Toque nos lados, um por um.',
+        ),
+      'Toque nos quatro lados do tapete. Some as medidas para dar a volta toda.',
+    ]
+  },
+  370: () => [
+    cardMode
+      ? comLargura(250, construcao(Array(9).fill(3)))
+      : comLargura(150, construcao(Array(9).fill(3))) +
+        '<div style="display:grid;grid-template-columns:repeat(3,auto);gap:16px;justify-content:center">' +
+        ['De cima', 'Do meio', 'De baixo']
+          .map(
+            (nome, z) =>
+              '<div>' +
+              cap(nome) +
+              grid(
+                3,
+                rep(9, (k) => {
+                  const j = z * 9 + k,
+                    pintados = [z, Math.floor(k / 3), k % 3].filter((t) => t !== 1).length
+                  return btn(
+                    s.a.includes(j) ? pintados : '·',
+                    'toggle(' + j + ')',
+                    s.a.includes(j),
+                    'aria-label="Camada ' + nome.toLowerCase() + ', cubinho ' + (k + 1) + '"',
+                  )
+                }),
+                46,
+              ) +
+              '</div>',
+          )
+          .join('') +
+        '</div>',
+    'Estas são as 3 camadas do cubo. Toque em um cubinho para ver quantos lados dele têm tinta.',
+  ],
+  302: () => [mat(sequencia(8, 4, 12)), 'Some 4 de cada vez. Em que lugar aparece o 40?'],
+  303: () => [mat(sequencia(0.5, 0.5, 8)), 'Some 0,5 de cada vez. O 9º número é você quem acha.'],
+  346: () => {
+    const cores = [blue, red, mint],
+      bolas = [0, 1, 0, 2, 0, 1, 0, 0],
+      fila = [0, 0, 0]
+    return [
+      svg(
+        360,
+        206,
+        s.n
+          ? ['Azuis', 'Vermelhas', 'Verdes'].map((t, k) => tx(62, 46 + k * 62, t, 18)).join('') +
+              bolas.map((k) => pt(144 + 42 * fila[k]++, 40 + k * 62, 17, cores[k])).join('')
+          : path('M120 34Q60 196 120 196H240Q300 196 240 34L254 10H106ZM120 34H240', '#e6cfa2') +
+              bolas
+                .map((k, j) =>
+                  pt(
+                    138 + (j % 3) * 42 + (j > 5 ? 21 : 0),
+                    168 - Math.floor(j / 3) * 40,
+                    17,
+                    cores[k],
+                  ),
+                )
+                .join(''),
+      ) + cards(tap(s.n ? 'Pôr de volta no saco' : 'Separar por cor', 's.n=1-s.n')),
+      'Separe as bolinhas por cor. De que cor há mais bolinhas para sair?',
+    ]
+  },
+  391: () => {
+    const azul = [0, 3, 5],
+      ponto = (t, r) => [
+        120 + r * Math.sin((t * Math.PI) / 4),
+        122 - r * Math.cos((t * Math.PI) / 4),
+      ]
+    let conta = 0
+    return [
+      comLargura(
+        240,
+        svg(
+          240,
+          232,
+          rep(8, (j) => {
+            const cor = azul.includes(j),
+              conto = s.k === 2 || (s.k === 1 && cor),
+              [x, y] = ponto(j + 0.5, 68)
+            return (
+              path(
+                'M120 122L' + ponto(j, 102) + 'A102 102 0 0 1 ' + ponto(j + 1, 102) + 'Z',
+                cor ? blue : gold,
+              ) + (conto ? tx(x, y + 8, ++conta, 24) : '')
+            )
+          }) + path('M108 6H132L120 34Z', red),
+        ),
+      ) +
+        cards(
+          tap('Contar as azuis', 's.k=s.k===1?0:1', s.k === 1) +
+            tap('Contar todas as partes', 's.k=s.k===2?0:2', s.k === 2),
+        ),
+      'Conte primeiro as partes azuis. Depois conte todas as partes da roleta.',
+    ]
+  },
+  393: () => {
+    const sabores = [
+        ['uva', 5, '#9056c4'],
+        ['limão', 3, '#a8d64f'],
+      ],
+      sairam = sabores.map((_, k) => s.a.filter((t) => t === k).length),
+      bala = (x, y, cor) =>
+        path('M' + (x - 9) + ' ' + y + 'l-9 -8v16ZM' + (x + 9) + ' ' + y + 'l9 -8v16Z', cor) +
+        rect(x - 10, y - 9, 20, 18, cor, 8)
+    return [
+      svg(
+        380,
+        cardMode ? 104 : 168,
+        sabores
+          .map(
+            ([nome, q, cor], k) =>
+              tx(66, 34 + k * 48, nome, 19) +
+              rep(q - sairam[k], (j) => bala(140 + j * 46, 28 + k * 48, cor)),
+          )
+          .join('') +
+          (cardMode
+            ? ''
+            : path('M14 108H366') +
+              (s.a.length
+                ? s.a.map((k, j) => bala(32 + j * 45, 140, sabores[k][2])).join('')
+                : tx(190, 146, 'As balas que saírem ficam aqui', 16))),
+      ) +
+        cards(
+          sabores
+            .map(([nome, q], k) =>
+              tap(
+                'Sai uma de ' + nome,
+                's.a.push(' + k + ')',
+                false,
+                sairam[k] < q ? '' : 'disabled',
+              ),
+            )
+            .join('') + tap('Desfazer', 's.a.pop()', false, s.a.length ? '' : 'disabled'),
+        ) +
+        note(
+          sairam.every(Boolean)
+            ? 'Já saiu uma de cada sabor.'
+            : 'Ainda não saíram os dois sabores.',
+        ),
+      'Pense no maior azar: quantas balas podem sair antes de aparecer o segundo sabor?',
+    ]
+  },
+  293: montarNumero,
+  294: montarNumero,
+  295: montarNumero,
+  296: () => {
+    const partes = [
+      ['3 centenas de milhar', 300000],
+      ['4 milhares', 4000],
+      ['12 dezenas', 120],
+      ['5 unidades', 5],
+    ]
+    return [
+      mat(
+        '<div class=notes>' +
+          partes
+            .map(([nome, vale], j) => {
+              const texto = nome + (s.a.includes(j) ? ': ' + milhares(vale) : '')
+              return cardMode
+                ? num(texto, s.a.includes(j))
+                : btn(texto, 'toggle(' + j + ')', s.a.includes(j))
+            })
+            .join('') +
+          '</div>' +
+          (cardMode
+            ? ''
+            : somar(
+                s.a.map((j) => partes[j][1]),
+                'Toque em cada parte para ver quanto ela vale.',
+              )),
+      ),
+      'Toque nas quatro partes. Depois junte tudo em um número só.',
+    ]
+  },
+  367: () => [
+    mat(
+      reta(
+        40000,
+        50000,
+        10,
+        { 0: '40.000', 5: '45.000', 10: '50.000' },
+        [[47630, red, '']],
+        [
+          ...(s.a.includes(0) ? [[40000, 47630, '#a6ceff', '7.630']] : []),
+          ...(s.a.includes(1) ? [[47630, 50000, gold, '2.370']] : []),
+        ],
+      ) +
+        cards(
+          btn('Distância até 40.000', 'toggle(0)', s.a.includes(0)) +
+            btn('Distância até 50.000', 'toggle(1)', s.a.includes(1)),
+        ),
+    ),
+    'O ponto vermelho é o 47.630. Compare as duas distâncias.',
+  ],
+  368: () => {
+    const lista = data[368][1],
+      ultimo = lista[s.a.at(-1)]
+    return [
+      mat(
+        reta(
+          58000,
+          62000,
+          8,
+          { 0: '58.000', 2: '59.000', 4: '60.000', 6: '61.000', 8: '62.000' },
+          s.a.map((j) => [lista[j], red, '']),
+          ultimo ? [[Math.min(ultimo, 60000), Math.max(ultimo, 60000), gold, '']] : [],
+        ) +
+          note(
+            ultimo
+              ? 'Entre ' + milhares(ultimo) + ' e 60.000: ' + milhares(Math.abs(60000 - ultimo))
+              : 'Cada tracinho vale 500.',
+          ) +
+          selectMark(lista.map(milhares)),
+      ),
+      'Toque em um número para pôr na reta. Compare a distância de cada um até 60.000.',
+    ]
+  },
+  313: () => [
+    mat(reguaDaFita(2.5, 9)),
+    'Ande sobre a fita, do começo ao fim. Depois some os pedaços.',
+  ],
+  314: () => [
+    mat(reguaDaFita(2.5)),
+    'Ande 6 centímetros a partir da marca 2,5. Leia a marca onde parou.',
+  ],
+  315: () => [
+    mat(
+      reta(
+        0,
+        1,
+        8,
+        { 0: '0', 8: '1' },
+        s.n ? [[s.n / 8, red, '']] : [],
+        s.k ? range(4).map((j) => [j / 4, (j + 1) / 4, j < 3 ? gold : 'white', '1/4']) : [],
+      ) +
+        counter(s.n === 1 ? 'tracinho andado' : 'tracinhos andados', 'n', 8) +
+        cards(tap(s.k ? 'Esconder os quartos' : 'Mostrar os quartos', 's.k=1-s.k')),
+    ),
+    '3/4 são 3 das 4 partes iguais da reta. Leve o ponto até o fim da terceira parte.',
+  ],
+  316: () => [
+    mat(partesDaReta(0, 1, 10, 7)),
+    'Ande uma parte por vez até a interrogação. Some as partes.',
+  ],
+  326: () => [
+    mat(partesDaReta(3, 4, 5, 2)),
+    'Descubra quanto vale cada parte. Depois ande até a interrogação.',
+  ],
+  378: () => [
+    mat(
+      [
+        [
+          'Arroz: 2,5 kg',
+          [
+            [2, '2 kg'],
+            [0.5, '500 g'],
+          ],
+          2.5,
+        ],
+        [
+          'Feijão: 3,75 kg',
+          [
+            [3, '3 kg'],
+            [0.75, '750 g'],
+          ],
+          3.75,
+        ],
+      ]
+        .map(
+          ([nome, partes, total], j) =>
+            (cardMode ? cap(nome) : btn(nome, 'toggle(' + j + ')', s.a.includes(j))) +
+            tape(
+              s.a.includes(j)
+                ? partes.map(([t, texto], r) => [t, r ? gold : mint, texto])
+                : [[total, '#a6ceff', '']],
+              4,
+            ),
+        )
+        .join('') + note('1 quilo são 1.000 gramas.'),
+    ),
+    'Toque em cada pacote para separar os quilos inteiros do resto. Some os dois tipos.',
+  ],
+  321: () => [
+    mat(
+      barra(
+        'Dedé comeu 1/2',
+        8,
+        s.n
+          ? range(8).map((j) => [1, '', j < 4 ? gold : 'white'])
+          : [
+              [4, '1/2', gold],
+              [4, '', 'white'],
+            ],
+      ) +
+        barra(
+          'Debinha comeu 3/8',
+          8,
+          range(8).map((j) => [1, '', j < 3 ? gold : 'white']),
+        ) +
+        cards(tap(s.n ? 'Juntar as partes de Dedé' : 'Cortar a de Dedé em 8 partes', 's.n=1-s.n')),
+    ),
+    'As barras são iguais. O amarelo é o que cada um comeu. Corte a de Dedé e compare.',
+  ],
+  319: () => [
+    mat(
+      barra(
+        'A barra de Debinha',
+        8,
+        range(8).map((j) => [1, '', j < 6 ? gold : 'white']),
+      ) +
+        barra(
+          'A barra de Dedé',
+          4,
+          range(4).map((j) => [1, '', j < s.n ? gold : 'white']),
+        ) +
+        counter(s.n === 1 ? 'parte pintada' : 'partes pintadas', 'n', 4),
+    ),
+    'Pinte a barra de Dedé até o amarelo ficar do mesmo tamanho nas duas.',
+  ],
+  324: () => [
+    mat(
+      barra(
+        'O preço: 60 reais',
+        10,
+        range(10).map((j) => [1, s.n ? (j ? '6' : '−6') : '', s.n && !j ? gold : mint]),
+      ) +
+        (s.m
+          ? barra('Os 100 reais de Dedé', 100, [
+              [54, 'a mochila', mint],
+              [46, 'troco: ?', gold],
+            ])
+          : '') +
+        cards(
+          tap('Separar 10%', 's.n=1', false, s.n ? 'disabled' : '') +
+            tap('Pagar com 100 reais', 's.m=1', false, s.n && !s.m ? '' : 'disabled') +
+            tap('Desfazer', 's.m?s.m=0:s.n=0', false, s.n ? '' : 'disabled'),
+        ),
+    ),
+    '10% é 1 de 10 partes iguais. Tire o desconto e depois ache o troco.',
+  ],
+  189: () => {
+    const graus = [18, 27, 21],
+      X = (j) => 92 + j * 116,
+      Y = (t) => 190 - (t - 10) * 7.5
+    return [
+      cap('Temperatura do dia, em graus') +
+        svg(
+          390,
+          228,
+          rep(
+            5,
+            (j) =>
+              path('M46 ' + Y(10 + 5 * j) + 'H374').replace('<path', '<path stroke="#c3cfe4"') +
+              tx(24, Y(10 + 5 * j) + 6, 10 + 5 * j, 15),
+          ) +
+            '<path d="M' +
+            graus.map((t, j) => X(j) + ' ' + Y(t)).join('L') +
+            '" stroke="#1b5cf3" stroke-width="4"/>' +
+            graus
+              .map((t, j) =>
+                alvo(
+                  'ponto' + j,
+                  ['Manhã', 'Tarde', 'Noite'][j] + ', ' + t + ' graus',
+                  'toggle(' + j + ')',
+                  pt(X(j), Y(t), 22, 'transparent').replace('<circle', '<circle stroke="none"') +
+                    pt(X(j), Y(t), 9, s.a.includes(j) ? gold : 'white') +
+                    tx(X(j), Y(t) - 17, t, 18),
+                  s.a.includes(j),
+                ),
+              )
+              .join('') +
+            ['Manhã', 'Tarde', 'Noite'].map((t, j) => tx(X(j), 220, t, 16)).join(''),
+        ),
+      'Toque no ponto mais alto e no ponto mais baixo da linha. Compare os dois números.',
+    ]
+  },
+  207: () => {
+    const dias = [
+      ['Segunda', 20],
+      ['Terça', 25],
+      ['Quarta', 15],
+      ['Quinta', 0],
+    ]
+    return [
+      cap('Minutos de leitura de Dedé. Total: 80') +
+        svg(
+          390,
+          212,
+          path('M20 180H372') +
+            dias
+              .map(([nome, t], j) =>
+                t
+                  ? alvo(
+                      'dia' + j,
+                      nome + ', ' + t + ' minutos',
+                      'toggle(' + j + ')',
+                      rect(36 + j * 84, 180 - t * 5.6, 58, t * 5.6, s.a.includes(j) ? gold : blue) +
+                        tx(65 + j * 84, 174 - t * 5.6, t, 18) +
+                        tx(65 + j * 84, 203, nome, 15),
+                      s.a.includes(j),
+                    )
+                  : rect(36 + j * 84, 90, 58, 90, 'none').replace(
+                      '<rect',
+                      '<rect stroke-dasharray="7 6"',
+                    ) +
+                    tx(65 + j * 84, 144, '?', 28) +
+                    tx(65 + j * 84, 203, nome, 15),
+              )
+              .join(''),
+        ) +
+        somar(
+          s.a.map((j) => dias[j][1]),
+          'Toque nas barras que você vai somar.',
+        ),
+      'Some os três dias que aparecem. Quanto falta para o total?',
+    ]
+  },
+}
 function render() {
   const [texto, v, exp, hints, opts, , kind, title] = data[i],
     { n, m, a, b, k, l } = s,
@@ -644,6 +1305,8 @@ function render() {
           ? 'Ainda há objetos sem número. Toque nos cinco nomes de baixo.'
           : ''
     }
+  } else if (SO_UM[i]) {
+    ;[H, ins, need = ''] = SO_UM[i]()
   } else if (TROCAS[i]) {
     const [inicio, regras] = TROCAS[i],
       lista = s.p.length ? s.p : inicio
@@ -673,7 +1336,7 @@ function render() {
     )
     if (i === 17) {
       H = balanca(lista, Array(5).fill('ameixa'), -1) + botoes
-      ins = 'À direita estão as 5 ameixas do Dedé. Troque as frutas da esquerda e compare.'
+      ins = 'À direita estão as 5 ameixas de Dedé. Troque as frutas da esquerda e compare.'
     } else {
       H = balanca(inicio, lista) + botoes
       ins = 'Troque o que está no prato da direita. A balança continua reta. Conte no fim.'
@@ -932,25 +1595,30 @@ function render() {
   } else if (PARES[i]) {
     const [linhas, colunas] = PARES[i],
       c = colunas.length,
-      proibido = (x, y) =>
-        (i === 349 && !x && !y) || (i === 350 && x === 2 && y === 2) || (i === 351 && !x && y < 2),
+      proibido = (x, y) => (i === 349 && !x && !y) || (i === 351 && !x && y < 2),
       recusa = (x, y) =>
-        [120, 125, 121, 123, 352].includes(i) && x === y
-          ? {
-              120: 'As duas listras ficariam da mesma cor.',
-              125: 'O ' + linhas[x] + ' apareceria duas vezes no mesmo número.',
-              121: 'Ninguém aperta a própria mão.',
-              123: 'O pote leva dois sabores diferentes.',
-              352: 'Um time não joga contra ele mesmo.',
-            }[i]
-          : [121, 123, 352].includes(i) && x > y
-            ? linhas[y] +
-              ' e ' +
-              linhas[x] +
-              ' já têm lugar na tabela. Toque na linha ' +
-              linhas[y] +
-              '.'
-            : ''
+        i === 350
+          ? x === y
+            ? x + ' a ' + y + ' é empate.'
+            : x < y
+              ? 'Azul ' + x + ' e Verde ' + y + ': quem venceu foi o Verde.'
+              : ''
+          : [120, 125, 121, 123, 352].includes(i) && x === y
+            ? {
+                120: 'As duas listras ficariam da mesma cor.',
+                125: 'O ' + linhas[x] + ' apareceria duas vezes no mesmo número.',
+                121: 'Ninguém aperta a própria mão.',
+                123: 'O pote leva dois sabores diferentes.',
+                352: 'Um time não joga contra ele mesmo.',
+              }[i]
+            : [121, 123, 352].includes(i) && x > y
+              ? linhas[y] +
+                ' e ' +
+                linhas[x] +
+                ' já têm lugar na tabela. Toque na linha ' +
+                linhas[y] +
+                '.'
+              : ''
     window.par = (x, y) => {
       const t = recusa(x, y)
       if (t) {
@@ -971,7 +1639,7 @@ function render() {
           124: 'Animal e cor',
           125: 'Primeiro e segundo algarismo',
           349: 'Desenhos e molduras',
-          350: 'Desenhos e cores',
+          350: 'Gols do Azul e gols do Verde',
           351: 'Desenhos e molduras',
           352: 'Quem joga contra quem',
         }[i],
@@ -1008,9 +1676,11 @@ function render() {
         ),
     )
     ins =
-      i >= 349 && i <= 351
-        ? 'Toque nos encontros que podem. O × é o que não pode. Depois conte as marcas.'
-        : 'Cada quadradinho é um par. Marque uma linha por vez e depois conte as marcas.'
+      i === 350
+        ? 'Cada quadradinho é um placar. Marque só os que o Azul venceu.'
+        : i === 349 || i === 351
+          ? 'Toque nos encontros que podem. O × é o que não pode. Depois conte as marcas.'
+          : 'Cada quadradinho é um par. Marque uma linha por vez e depois conte as marcas.'
   } else if (GRUPOS[i]) {
     const [nome, tipo, total, cabe, comVaga] = GRUPOS[i],
       dentro = Math.min(total, n * cabe),
@@ -1105,9 +1775,9 @@ function render() {
       )
     ins = 'São as mesmas 18 bolinhas. Junte dos dois jeitos e compare os grupos.'
   } else if (g === 4) {
-    const total = { 373: 1046, 374: 1063, 375: 1084, 376: 1105 }[i],
+    const total = { 373: 1046, 375: 1084 }[i],
       resta = total - 7 * n,
-      nome = i === 376 ? 'envelope' : 'pacote'
+      nome = 'pacote'
     window.formar = (t) => {
       if (7 * t > resta) {
         pose(1)
@@ -1155,7 +1825,7 @@ function render() {
     )
     ins =
       i === 52
-        ? 'Toque nas ruas por onde a Debinha pode ir.'
+        ? 'Toque nas ruas por onde Debinha pode ir.'
         : 'Os três caminhos da ponte estão fechados. Toque nos que continuam abertos.'
   } else if (i === 56) {
     const fila = ['A', ...a.map((j) => 'BC'[j])]
@@ -1342,7 +2012,7 @@ function render() {
             }[guarda] || 'Leve o robô até a estrela. Ache todos os caminhos e depois conte.'
           : {
               149: 'Mova uma formiga e depois a outra. Compare onde elas param.',
-              46: 'Ande pelas ruas até o hospital. Conte os quarteirões do caminho azul.',
+              46: 'Passe primeiro pelo ponto rosa. Depois leve o robô até a estrela e conte os passos.',
               81: 'Leve o robô até a estrela. Conte os passos do caminho azul.',
               84: 'Leve o robô até o ponto B. Conte os passos do caminho azul.',
             }[i] || 'Use as setas para mover o robô. A casa amarela é o começo.'
@@ -1442,7 +2112,7 @@ function render() {
       ['Até a saída', 8, '#accbff'],
     ]
     H = mat(
-      cap('O caminho da Debinha') +
+      cap('O caminho de Debinha') +
         tape(
           a.map((j) => [trechos[j][1], trechos[j][2], trechos[j][1]]),
           18,
@@ -1732,7 +2402,7 @@ function render() {
     } else if (i === 138) {
       window.contar = (j) => (j === 4 ? change() : toggle(j))
       H = filaDeCriancas(9, { 4: 'Dedé' }, a, 'contar')
-      ins = 'Conte a partir da direita até chegar ao Dedé. Toque nas crianças para marcar.'
+      ins = 'Conte a partir da direita até chegar a Dedé. Toque nas crianças para marcar.'
     } else if (FILAS) {
       const quem = i === 308 ? ['Dedé'] : ['Debinha', 'Dedé'],
         vez = quem.findIndex((_, j) => j === m) < 0 ? 0 : m,
@@ -1765,9 +2435,9 @@ function render() {
         )
       ins = prontos
         ? i === 308
-          ? 'Há o mesmo tanto de crianças dos dois lados do Dedé? Confira.'
+          ? 'Há o mesmo tanto de crianças dos dois lados de Dedé? Confira.'
           : 'Agora conte só as crianças que ficaram entre os dois.'
-        : 'Toque no lugar ' + (quem[vez] === 'Dedé' ? 'do Dedé' : 'da Debinha') + ' na fila.'
+        : 'Toque no lugar ' + (quem[vez] === 'Dedé' ? 'de Dedé' : 'de Debinha') + ' na fila.'
     } else if (i === 127) {
       const passo = 60,
         X = (j) => 34 + j * passo
@@ -1854,9 +2524,9 @@ function render() {
           rep(6, (j) => {
             const u = 150 + 98 * Math.sin((j * Math.PI) / 3),
               t = 122 - 92 * Math.cos((j * Math.PI) / 3),
-              nome = { 0: 'Bia', 3: 'Caio' }[j]
+              nome = { 0: 'Debinha', 3: 'Dedé' }[j]
             return nome
-              ? pt(u, t, 23, mint) + tx(u, t + 6, nome, 16)
+              ? pt(u, t, 23, mint) + tx(u + 60, t + 6, nome, 16)
               : alvo(
                   'cadeira' + j,
                   'Cadeira ' + j,
@@ -1866,23 +2536,22 @@ function render() {
                 )
           }),
       )
-      ins = 'Vá da Bia até o Caio por um lado da mesa. Marque quem está no caminho.'
+      ins = 'Vá de Debinha até Dedé por um lado da mesa. Marque quem está no caminho.'
     }
   } else if (g === 11) {
     const comeco = { 155: 1, 164: 2, 167: 3, 154: 3 }[i] || 0
     if (i === 139 || i === 162) {
-      const ana = i === 139,
-        nome = ana ? 'Ana' : 'Dedé'
+      const dela = i === 139
       H =
         pessoa(
-          nome + (m ? ' de costas' : ' de frente'),
+          'Dedé ' + (m ? 'de costas' : 'de frente'),
           m,
-          ana ? ['Esquerda', 'do Bruno'] : ['Seu lado', 'esquerdo'],
-          ana ? ['Direita', 'do Bruno'] : ['Seu lado', 'direito'],
+          dela ? ['Esquerda', 'de Debinha'] : ['Seu lado', 'esquerdo'],
+          dela ? ['Direita', 'de Debinha'] : ['Seu lado', 'direito'],
         ) + cards(tap(m ? 'Virar de frente' : 'Virar de costas', 's.m=1-s.m'))
-      ins = ana
-        ? 'É assim que o Bruno vê a Ana. De que lado do desenho está a mão?'
-        : 'Vire o Dedé de costas e compare. A mão direita mudou de lado para você?'
+      ins = dela
+        ? 'É assim que Debinha vê Dedé. De que lado do desenho está a mão?'
+        : 'Vire Dedé de costas e compare. A mão direita mudou de lado para você?'
     } else if (i === 142) {
       const janela = (x, cor) =>
         rect(x, 62, 54, 50, cor, 3) + path('M' + (x + 27) + ' 62v50M' + x + ' 87h54')
@@ -1904,7 +2573,7 @@ function render() {
         note(m ? 'Por dentro, olhando para a porta.' : 'Por fora, olhando para a porta.') +
         cards(tap(m ? 'Sair da casa' : 'Entrar na casa', 's.m=1-s.m'))
       ins = 'Entre na casa e olhe para a porta. As janelas trocaram de lado?'
-    } else if (i >= 341 && i <= 344) {
+    } else if (i === 341 || i === 343) {
       const cabines = [blue, gold, red, mint]
       H =
         svg(
@@ -2018,7 +2687,7 @@ function render() {
             : note('Cada giro é de um quarto de volta.'))
       ins =
         {
-          153: 'A seta mostra para onde a Debinha olha. Dê meia-volta: são 2 giros.',
+          153: 'A seta mostra para onde Debinha olha. Dê meia-volta: são 2 giros.',
           154: 'A parte amarela já foi percorrida. Gire até o ponteiro voltar ao 12.',
           156: 'Dê 2 giros para a direita. Veja onde a seta para.',
           157: 'Dê 6 giros. O laço mostra a frente. A cada 4, ela volta ao começo.',
@@ -2031,7 +2700,6 @@ function render() {
   } else if (g === 12) {
     const PISOS = {
       333: [8, 5, [[4, 2]]],
-      334: [6, 5, [[3, 2]], 2],
       335: [
         7,
         6,
@@ -2042,9 +2710,8 @@ function render() {
       ],
     }[i]
     if (PISOS) {
-      const [w, h, buracos, largura = 3] = PISOS,
-        fora = (x, y) =>
-          n && buracos.some(([u, t]) => x >= u && x < u + largura && y >= t && y < t + 2)
+      const [w, h, buracos] = PISOS,
+        fora = (x, y) => n && buracos.some(([u, t]) => x >= u && x < u + 3 && y >= t && y < t + 2)
       H =
         svg(
           w * 38 + 40,
@@ -2073,7 +2740,7 @@ function render() {
                       '" y="' +
                       (24 + t * 38) +
                       '" width="' +
-                      largura * 38 +
+                      3 * 38 +
                       '" height="76" stroke="#d3332f" stroke-width="4" stroke-dasharray="7 5"/>',
                   )
                   .join('')),
@@ -2697,7 +3364,7 @@ function render() {
             '.'
       why = 'As quatro peças têm 3 + 6 + 2 + 1 = 12 cubinhos. A caixa ficou cheia.'
     } else if (i >= 369 && i <= 372) {
-      const [x, y] = { 369: [22, 16], 370: [23, 13], 371: [24, 14], 372: [25, 15] }[i],
+      const [x, y] = { 369: [22, 16], 371: [24, 14], 372: [25, 15] }[i],
         w = 200,
         h = 120,
         d = 22 * (x - 20) + 14,
@@ -3178,21 +3845,19 @@ function render() {
       {
         190: 'Toque no lugar que a pergunta pede. Conte a linha e depois a coluna.',
         192: 'Toque nos títulos e nos números. O que cada um diz?',
-        200: 'Olhe a linha do Dedé. Que conta com 4 e 6 dá o total?',
+        200: 'Olhe a linha de Dedé. Que conta com 4 e 6 dá o total?',
         208: 'Ache o número que falta pela linha. Depois ache pela coluna.',
         206: 'Olhe a linha das meninas. Ela já tem o total.',
         134: 'Toque no começo e no fim de cada coisa. Qual delas pega as 15h30?',
-        216: 'Marque os dois mais novos. Depois some 3 anos para cada um.',
+        216: 'Marque as duas mais novas. Depois some 3 anos para cada uma.',
         215: 'Some cada compra. Qual não passa de 20 reais?',
         218: 'Toque só nos números que a pergunta de exemplo pede.',
         187: 'Ache quanto tempo passa entre a saída e a chegada de cada ônibus.',
       }[i] || 'Toque nos números que a pergunta pede. Deixe os outros de fora.'
-  } else if (i >= 390 && i <= 393) {
+  } else if (i === 390 || i === 392) {
     const [caixas, limite, tipo, nome, acao] = {
         390: [2, 4, 'bolinha', 'caixa', 'Pôr na caixa'],
-        391: [3, 4, 'bolinha', 'caixa', 'Pôr na caixa'],
         392: [4, 3, 'meia', 'cor', 'Tirar da cor'],
-        393: [5, 2, 'bala', 'sabor', 'Tirar do sabor'],
       }[i],
       u = range(caixas).map((j) => a.filter((t) => t === j).length),
       cheia = u.some((t) => t >= limite)
@@ -3207,19 +3872,15 @@ function render() {
       ) +
       note(
         cheia
-          ? 'Já há ' +
-              limite +
-              (i < 392 ? ' em uma caixa.' : i === 392 ? ' da mesma cor.' : ' do mesmo sabor.')
-          : 'Ainda não há ' +
-              limite +
-              (i < 392 ? ' em nenhuma caixa.' : i === 392 ? ' da mesma cor.' : ' do mesmo sabor.'),
+          ? 'Já há ' + limite + (i === 390 ? ' em uma caixa.' : ' da mesma cor.')
+          : 'Ainda não há ' + limite + (i === 390 ? ' em nenhuma caixa.' : ' da mesma cor.'),
       )
     ins =
       'Pense no maior azar: ' +
-      (i < 392 ? 'guarde' : 'tire') +
+      (i === 390 ? 'guarde' : 'tire') +
       ' o máximo que der sem chegar a ' +
       limite +
-      (i < 392 ? ' numa caixa.' : i === 392 ? ' da mesma cor.' : ' do mesmo sabor.') +
+      (i === 390 ? ' numa caixa.' : ' da mesma cor.') +
       ' E mais uma?'
   } else if (i === 356) {
     const cartoes = [
@@ -3279,11 +3940,11 @@ function render() {
     const [linhas, colunas] =
       i === 357
         ? [
-            ['Ana', 'Bia', 'Caio'],
+            ['Debinha', 'Dedé', 'Júlio'],
             ['Gato', 'Peixe', 'Cão'],
           ]
         : [
-            ['Dedé', 'Debinha', 'Lia'],
+            ['Dedé', 'Debinha', 'Júlio'],
             ['Uva', 'Manga', 'Limão'],
           ]
     H = mat(
@@ -3322,7 +3983,7 @@ function render() {
     )
     ins = 'Leia uma pista por vez e marque no quadro. Cada linha e cada coluna têm um só ✓.'
   } else if (i === 358) {
-    const nomes = ['Ana', 'Bia', 'Caio', 'Davi']
+    const nomes = ['Debinha', 'Helena', 'Júlio', 'Dedé']
     H = mat(
       cap('Ordem de chegada') +
         cards(rep(4, (j) => num(j + 1 + 'º ' + (nomes[a[j]] ?? '?'), a[j] != null))) +
@@ -3367,7 +4028,6 @@ function render() {
   } else if (g === 18) {
     const [x, y, nomeA, nomeB] = {
       345: [9, 12, 'Bola', 'Xadrez'],
-      346: [10, 9, 'Gato', 'Cachorro'],
       347: [11, 10, 'Manga', 'Uva'],
       348: [12, 11, 'Nadam', 'Correm'],
     }[i]
@@ -3397,55 +4057,11 @@ function render() {
       i === 348
         ? 'Quem faz os dois vai para o meio e conta uma vez só. Pare quando houver 20.'
         : 'Ponha 3 no meio: são as crianças que contam nos dois grupos.'
-  } else if (i >= 293 && i <= 296) {
-    const cartas = { 293: [0, 2, 3], 294: [0, 3, 4], 295: [0, 4, 5], 296: [0, 5, 6] }[i]
-    window.carta = (t) => {
-      if (i === 296 && L === 3) s.a = []
-      if (s.a.includes(t)) s.a.splice(s.a.indexOf(t), 1)
-      else s.a.push(t)
-      let fala = ''
-      if (i === 296 && s.a.length === 3) {
-        const feito = s.a.join('')
-        if (feito[0] === '0')
-          fala =
-            'Com zero na frente, ' + feito + ' é só ' + Number(feito) + '. Ele tem dois algarismos.'
-        else if (s.b.includes(feito)) fala = 'O ' + feito + ' você já achou.'
-        else s.b.push(feito)
-      }
-      change()
-      if (fala) {
-        pose(1)
-        msg(fala)
-      }
-    }
-    H = mat(
-      grid(
-        3,
-        ['Centenas', 'Dezenas', 'Unidades'].map((t) => '<b>' + t + '</b>').join('') +
-          rep(3, (j) => num(a[j] ?? '□', a[j] != null)),
-        104,
-      ) +
-        cards(cartas.map((t) => btn(t, 'carta(' + t + ')', a.includes(t))).join('')) +
-        (i === 296 && !cardMode
-          ? note(
-              b.length ? 'Números que você já achou' : 'Os números que você montar ficam aqui.',
-            ) + (b.length ? cards(b.map((t) => num(t)).join('')) : '')
-          : ''),
-    )
-    ins =
-      i === 296
-        ? 'Toque nas três cartas para montar um número. Ache todos.'
-        : 'Toque nas cartas na ordem do número. Toque de novo para tirar.'
-    if (MONTA.includes(i)) need = L < 3 ? 'O número ainda não está pronto. Use as três cartas.' : ''
   } else if (g === 19) {
-    const [x, y] = { 365: [4002, 1766], 366: [4003, 1736], 367: [4004, 1746], 368: [4005, 1756] }[
-        i
-      ],
+    const [x, y] = { 365: [4002, 1766], 366: [4003, 1736] }[i],
       [nomeX, nomeY] = {
         365: ['O número inteiro', 'O que foi tirado'],
         366: ['Cabem no álbum', 'Já coladas'],
-        367: ['Antes da chuva', 'Ficaram'],
-        368: ['A soma dos dois', 'O que você sabe'],
       }[i]
     H = mat(
       barra(nomeX + ': ' + milhar(x), x, [[x, '', '#a6ceff']]) +
@@ -3550,7 +4166,7 @@ function render() {
           : {
               311: 'No meio há 20 minutos de lanche.',
               312: 'O futebol dura 80 minutos.',
-              261: 'Bia: 1 hora e 20 minutos. Caio: às 10h05.',
+              261: 'Debinha: 1 hora e 20 minutos. Dedé: às 10h05.',
             }[i] || 'Cada salto aparece aqui.',
       )
     ins =
@@ -3561,7 +4177,7 @@ function render() {
         226: 'Mova o ponteiro grande e veja o que o pequeno faz.',
         228: 'Avance 25 minutos. Leia a hora no relógio.',
         270: 'Avance 85 minutos. São 60 e mais 25.',
-        261: 'Avance até a chegada de Bia. Compare com a de Caio, às 10h05.',
+        261: 'Avance até a chegada de Debinha. Compare com a de Dedé, às 10h05.',
         311: 'Avance até as 10h10 e some os saltos. Depois tire o lanche.',
         312: 'Avance até as 10h10 e some os saltos. Depois compare com o futebol.',
         381: 'Avance 70 minutos. Pare na hora cheia no caminho.',
@@ -3724,7 +4340,7 @@ function render() {
       231: 'Cada linha é uma semana. Marque as segundas e as quartas das 6 semanas.',
       232: 'Hoje é a sexta em amarelo. Volte 9 dias, marcando um por um.',
       233: 'Marque as terças-feiras. Qual é a última?',
-      234: 'Marque todos os dias em que Ana ficou doente, do 12 ao 15.',
+      234: 'Marque todos os dias em que Debinha ficou doente, do 12 ao 15.',
       236: 'Marque uma semana inteira por vez. Quantos dias ficam de fora?',
       170: 'Hoje é a terça em amarelo. Ande 10 dias para a frente.',
       173: 'Hoje é o sábado em amarelo. Ande 21 dias para a frente.',
@@ -3819,49 +4435,24 @@ function render() {
         .join(''),
     )
     ins = 'Toque para mudar a unidade de cada coisa. Qual dá um número fácil de ler?'
-  } else if (i === 238 || (i >= 313 && i <= 316)) {
-    const fitas = {
-        238: [
-          ['Lápis', '15 cm', 15],
-          ['Barbante', 'meio metro', 50],
-          ['Clipe', '3 cm', 3],
-        ],
-        313: [
-          ['Uma fita', '2 metros', 200],
-          ['A outra', '235 cm', 235],
-        ],
-        314: [
-          ['Fita azul', '3 metros', 300, blue],
-          ['Fita rosa', '280 cm', 280, '#ff9ecb'],
-        ],
-        315: [
-          ['A fita', '380 cm', 380],
-          ['O que ela precisa ter', '4 metros', 400],
-        ],
-        316: [
-          ['Os três pedaços', '80 + 80 + 80 cm', 240],
-          ['A medida', '2 metros', 200],
-        ],
-      }[i],
-      maior = Math.max(...fitas.map(([, , t]) => t))
+  } else if (i === 238) {
+    const coisas = [
+      ['Lápis', '15 cm', 15],
+      ['Barbante', 'meio metro', 50],
+      ['Clipe', '3 cm', 3],
+    ]
     H = mat(
-      fitas
+      coisas
         .map(
-          ([nome, medida, t, cor], j) =>
+          ([nome, medida, t], j) =>
             btn(nome + ': ' + medida, 'toggle(' + j + ')', a.includes(j)) +
-            tape(
-              i === 316 && !j && a.includes(0)
-                ? [80, 80, 80].map((p, r) => [p, r % 2 ? gold : mint, '80'])
-                : [[a.includes(j) ? t : 0, cor || (j ? gold : mint), '']],
-              maior,
-            ),
+            tape([[a.includes(j) ? t : 0, j ? gold : mint, '']], 50),
         )
-        .join('') +
-        note(i === 238 ? '1 metro são 100 cm. Meio metro é a metade.' : '1 metro são 100 cm.'),
+        .join('') + note('1 metro são 100 cm. Meio metro é a metade.'),
     )
     ins = 'Toque em cada uma para esticar a barra. Compare onde elas terminam.'
-  } else if (i >= 325 && i <= 328) {
-    const [vale, limite] = { 325: [20, 3], 326: [30, 4], 327: [40, 5], 328: [50, 5] }[i]
+  } else if (i === 325 || i === 327 || i === 328) {
+    const [vale, limite] = { 325: [20, 3], 327: [40, 5], 328: [50, 5] }[i]
     H =
       svg(
         390,
@@ -3886,7 +4477,7 @@ function render() {
         : i === 328
           ? 'Meça os 2 cm e depois os 3 cm. Some os metros.'
           : 'Meça a rua no mapa, 1 cm por vez. Some os metros.'
-  } else if (g === 22) {
+  } else if ([237, 239, 240, 241, 242, 243, 263, 268, 271].includes(i)) {
     // Fitas, tábuas e cordas: a barra inteira e os pedaços que a criança põe ou corta.
     const FITA = {
       237: ['A fita de 2 metros', 200, 10, 'Cortar 10 cm', 6, 'cm', true],
@@ -3927,7 +4518,7 @@ function render() {
       ins =
         {
           237: 'Corte até tirar 60 cm. A parte verde é o que sobrou.',
-          243: 'Ande os 400 metros do Dedé. A parte verde é o que falta.',
+          243: 'Ande os 400 metros de Dedé. A parte verde é o que falta.',
           268: 'Corte o pedaço de 35 cm. Quanto mede a parte verde?',
           240: 'Corte a corda até acabar a parte verde. Depois conte os pedaços.',
           263: 'Corte a fita até acabar a parte verde. Depois conte os pedaços.',
@@ -4036,7 +4627,6 @@ function render() {
         253: 'Despeje canecas até encher o balde. Conte quantas foram.',
         274: 'Ponha 4 copos na vasilha. Some os mililitros e passe para litros.',
         377: 'Ponha pesinhos de 50 g até a caixa chegar ao limite. Some os que você pôs.',
-        378: 'Ponha os dois livros. Depois complete com 100 g por vez até o limite.',
         379: 'Ponha um pacote inteiro por vez. Pare quando não couber mais.',
         380: 'Ponha o livro na caixa. Quanto passou dos 5 quilos?',
       }[i] || 'Ponha um copo por vez até encher a jarra. Depois conte os copos.'
@@ -4165,7 +4755,7 @@ function render() {
     // As duas mudanças do jogo 25. A segunda é feita sobre o que ficou depois da primeira.
     const azul = '#a6ceff',
       usado = '#edf2f9'
-    if (i === 321 || i === 322) {
+    if (i === 322) {
       const desconto = n > 0
       H = mat(
         barra(
@@ -4183,10 +4773,7 @@ function render() {
           ) +
           note('A barra tem 4 partes iguais. 25% é uma delas.'),
       )
-      ins =
-        i === 321
-          ? 'Os 80 reais estão em 4 partes iguais. Quanto vale uma parte?'
-          : 'A parte amarela é o desconto. Você paga as partes verdes.'
+      ins = 'A parte amarela é o desconto. Você paga as partes verdes.'
     } else if (i === 320) {
       H = mat(
         barra('No fim: 10 peças', 3, [
@@ -4217,9 +4804,7 @@ function render() {
       const [total, partes, usa, texto1, partes2, texto2, sobe] = {
           317: [12, 2, 1, 'Usar metade', 3, 'Usar um terço do que sobrou'],
           318: [18, 2, 1, 'Usar metade', 3, 'Usar um terço do que sobrou'],
-          319: [24, 3, 1, 'Usar um terço', 2, 'Usar metade do que sobrou'],
           323: [200, 5, 0, 'Subir 20%', 4, 'Cair 25% do preço novo', true],
-          324: [100, 2, 0, 'Subir 50%', 2, 'Cair 50% do preço novo', true],
         }[i],
         nome = sobe ? 'O preço: ' + total + ' reais' : 'A coleção: ' + total + ' peças',
         escala = sobe ? partes + 1 : partes,
@@ -4333,6 +4918,18 @@ function render() {
   get('speech').scrollTop = 0
   fit()
 }
+// Os números montados que o gabarito já explica. Nos outros, a tela aponta a primeira carta trocada.
+const EXPLICADOS = [3057, 7053, 5730, 7350, 7503, 24079, 97420, 40279]
+function cartaTrocada() {
+  const maior = i === 293,
+    ordem = [...CARTAS[i]].sort((a, b) => (maior ? b - a : a - b)),
+    numero = Number(s.a.join(''))
+  // O menor número não começa com zero: a menor carta depois dele vai na frente.
+  if (!maior) ordem.unshift(...ordem.splice(1, 1))
+  const j = s.a.findIndex((t, k) => t !== ordem[k])
+  if (j < 0 || EXPLICADOS.includes(numero)) return ''
+  return `Em ${milhares(numero)}, a ${j + 1}ª carta é ${s.a[j]}. Há uma carta ${maior ? 'maior' : 'menor'} para esse lugar.`
+}
 function verify() {
   if (trial) return backCard()
   if (won) return next()
@@ -4349,7 +4946,11 @@ function verify() {
   let answer = options[j]
   if (sortMode) answer = JSON.stringify(s.a)
   if (i === 395) answer = ''
-  if (MONTA.includes(i) && !options.length) answer = s.a.join('')
+  if (MONTA.includes(i) && !options.length) {
+    const engano = cartaTrocada()
+    if (engano) return wrong(engano)
+    answer = s.a.join('')
+  }
   get('play').inert = true
   check.innerText = 'Conferindo…'
   send({

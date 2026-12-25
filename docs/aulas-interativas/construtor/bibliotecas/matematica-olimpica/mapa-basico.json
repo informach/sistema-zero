@@ -211,11 +211,6 @@
             "chave": "mo.construtor.cubos.basic.1",
             "etapa": 1,
             "caso": 77
-          },
-          {
-            "chave": "mo.construtor.oficina-pecas.basic",
-            "etapa": 1,
-            "caso": 134
           }
         ],
         [
@@ -223,6 +218,11 @@
             "chave": "mo.construtor.cubos.basic.2",
             "etapa": 1,
             "caso": 78
+          },
+          {
+            "chave": "mo.construtor.oficina-pecas.basic",
+            "etapa": 1,
+            "caso": 134
           },
           {
             "chave": "mo.construtor.oficina-pecas.basic",

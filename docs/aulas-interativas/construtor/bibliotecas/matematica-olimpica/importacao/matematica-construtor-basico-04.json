@@ -719,7 +719,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 92",
-        "description": "Resolver, conferir e explicar uma relação de extremos.",
+        "description": "Resolver e conferir um problema sobre o número mais perto de 5.000.",
         "objectives": [
           {
             "key": "objetivo",
@@ -787,10 +787,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Use as cartas 0, 4 e 5, uma vez cada. Qual é o maior número de três algarismos?",
+                    "prompt": "Use as cartas 2, 4, 5 e 8, uma vez cada, para formar um número de quatro algarismos. Qual número fica mais perto de 5.000?",
                     "hints": [
-                      "A primeira carta vale mais. Qual é a maior carta?",
-                      "O 5 vai na frente. Das que sobraram, a maior vem em seguida."
+                      "O número pode ser um pouco menor ou um pouco maior que 5.000. Teste os dois.",
+                      "Começando com 4, que carta vem depois para chegar mais perto de 5.000?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -798,27 +798,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 540,
+                      "value": 4852,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 54,
-                          "feedback": "Em 54 faltou usar o zero."
+                          "value": 5248,
+                          "feedback": "5.248 passa 248 do 5.000. Um número menor que 5.000 chega mais perto."
                         },
                         {
-                          "value": 504,
-                          "feedback": "Em 504, o 4 está nas unidades. Ele vale mais nas dezenas."
+                          "value": 4258,
+                          "feedback": "4.258 está longe do 5.000. Depois do 4, ponha as cartas maiores."
                         },
                         {
-                          "value": 405,
-                          "feedback": "405 é o menor, não o maior."
+                          "value": 4825,
+                          "feedback": "Entre 4.825 e 5.000 faltam 175. Troque as duas últimas cartas."
                         },
                         {
-                          "value": 450,
-                          "feedback": "450 começa com 4. O 5 vale mais nas centenas."
+                          "value": 5284,
+                          "feedback": "5.284 passa 284 do 5.000. Há número mais perto."
                         }
                       ],
-                      "explanation": "O maior algarismo vai na frente: 5. Depois o 4 e o 0: 540."
+                      "explanation": "Abaixo de 5.000, o maior é 4.852: faltam 148. Acima, o menor é 5.248: passa 248. O 4.852 fica mais perto."
                     },
                     "representationTools": "math-board"
                   }
@@ -1391,7 +1391,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 96",
-        "description": "Resolver, conferir e explicar uma relação de poligonos.",
+        "description": "Resolver e conferir um problema sobre as diagonais de uma figura.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1459,10 +1459,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma figura tem 8 cantos. Do canto dourado saem linhas até os cantos que não são vizinhos dele. Quantos triângulos aparecem?",
+                    "prompt": "Diagonal é a linha que liga dois cantos que não são vizinhos. Quantas diagonais tem esta figura de 5 cantos?",
                     "hints": [
-                      "O canto dourado não se liga aos 2 vizinhos nem a ele mesmo.",
-                      "São 5 linhas. Quantos pedaços 5 linhas formam?"
+                      "De um canto saem 2 diagonais. Ligue também os outros cantos.",
+                      "A linha do canto 1 ao 3 é a mesma do 3 ao 1. Conte uma vez."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1470,27 +1470,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 6,
+                      "value": 5,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 5,
-                          "feedback": "5 é o número de linhas. Conte os pedaços."
+                          "value": 10,
+                          "feedback": "10 conta cada diagonal duas vezes, uma em cada ponta."
                         },
                         {
-                          "value": 8,
-                          "feedback": "8 é o número de cantos."
+                          "value": 2,
+                          "feedback": "2 são as diagonais de um canto só. Há 5 cantos."
+                        },
+                        {
+                          "value": 3,
+                          "feedback": "Faltam diagonais. Olhe as que saem dos outros cantos."
                         },
                         {
                           "value": 7,
-                          "feedback": "7 é um pedaço a mais. O canto dourado e os 2 vizinhos dele não têm linha."
-                        },
-                        {
-                          "value": 4,
-                          "feedback": "4 são os triângulos de uma figura de 6 cantos."
+                          "feedback": "Alguma linha foi contada duas vezes."
                         }
                       ],
-                      "explanation": "São sempre 2 a menos que o número de lados: 8 − 2 = 6."
+                      "explanation": "De cada canto saem 2 diagonais: 5 × 2 = 10. Cada uma foi contada nas duas pontas: 10 ÷ 2 = 5."
                     },
                     "representationTools": "math-board"
                   }
@@ -2483,10 +2483,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um bloco foi feito com 3 peças. Elas têm 5, 1 e 6 cubinhos. Quantos cubinhos tem o bloco?",
+                    "prompt": "Este molde dobrado vira um cubo. O 1 fica no chão. Que número fica do lado oposto ao 1?",
                     "hints": [
-                      "Olhe uma peça de cada vez. Quantos cubinhos tem cada uma?",
-                      "As peças têm 5, 1 e 6 cubinhos. Junte os três números."
+                      "Os vizinhos do 1 viram paredes. Quais números encostam nele?",
+                      "Dobre até o fim e veja quem virou a tampa."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2494,23 +2494,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 12,
+                      "value": 3,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 3,
-                          "feedback": "3 é o número de peças. A pergunta quer os cubinhos."
+                          "value": 4,
+                          "feedback": "O 4 encosta no 1. Vizinho não fica do lado oposto."
                         },
                         {
-                          "value": 11,
-                          "feedback": "11 junta só as peças de 5 e de 6. Falta a de 1."
+                          "value": 5,
+                          "feedback": "O 5 encosta no 1. Ele vira uma parede do cubo."
                         },
                         {
                           "value": 6,
-                          "feedback": "6 é só a peça maior."
+                          "feedback": "O 6 encosta no 1. Ele vira uma parede do cubo."
                         }
                       ],
-                      "explanation": "Junte os cubinhos das 3 peças: 5 + 1 + 6 = 12."
+                      "explanation": "O 2, o 4, o 5 e o 6 encostam no 1 e viram paredes. O 3 fecha o cubo por cima, do lado oposto ao 1."
                     },
                     "representationTools": "math-board",
                     "figure": {

@@ -1,7 +1,7 @@
 const data = [
   [
     'Há 6 pares de meias na caixa. Quantas meias há ao todo?',
-    [6, 8, 12],
+    [12, 6, 8],
     null,
     ['Marque um par. Já são 2 meias.', 'Continue de 2 em 2, um par de cada vez, até o sexto par.'],
     [],
@@ -24,7 +24,7 @@ const data = [
   ],
   [
     'Uma estante tem 3 prateleiras. Em cada uma há 10 livros. Quantos livros há ao todo?',
-    [30, 13, 10, 20],
+    [13, 30, 10, 20],
     null,
     [
       'Marque a primeira prateleira. Já são 10 livros.',
@@ -50,7 +50,7 @@ const data = [
   ],
   [
     'Na garagem há 4 triciclos e 3 bicicletas. Quantas rodas há ao todo?',
-    [21, 7, 14, 18, 12],
+    [21, 18, 7, 14, 12],
     null,
     [
       'Conte primeiro só os triciclos, de 3 em 3.',
@@ -76,7 +76,7 @@ const data = [
   ],
   [
     'Há 8 crianças em fila. Entre duas crianças vizinhas há um espaço. Quantos espaços há na fila?',
-    [8, 7, 9, 6],
+    [7, 8, 9, 6],
     null,
     [
       'Com 2 crianças há 1 espaço. E com 3 crianças?',
@@ -95,7 +95,7 @@ const data = [
   ],
   [
     'Há 7 bicicletas. Cada uma tem 2 rodas. Quantas rodas há ao todo?',
-    [9, 14, 7, 12],
+    [9, 7, 12, 14],
     null,
     ['Marque uma bicicleta. Já são 2 rodas.', 'Continue de 2 em 2 até a sétima bicicleta.'],
     [],
@@ -103,7 +103,7 @@ const data = [
   ],
   [
     '27 figurinhas são repartidas igualmente entre 3 crianças. Quantas figurinhas cada uma recebe?',
-    [24, 8, 10, 9],
+    [24, 8, 9, 10],
     null,
     [
       'Dê 5 para cada criança. Quantas sobram?',
@@ -122,7 +122,7 @@ const data = [
   ],
   [
     'Uma bandeja tinha 5 fileiras de 4 pães. As crianças comeram 3 pães. Quantos pães sobraram?',
-    [20, 17, 6, 23, 13],
+    [17, 20, 6, 23, 13],
     null,
     [
       'Descubra primeiro quantos pães cabem na bandeja cheia.',
@@ -144,7 +144,7 @@ const data = [
   ],
   [
     'Um convite usa 1 cor e 1 desenho. Há 4 cores e 2 desenhos. Quantos convites diferentes dá para fazer?',
-    [6, 4, 7, 8],
+    [6, 4, 8, 7],
     null,
     ['Escolha uma cor. Com quantos desenhos ela combina?', 'Cada cor faz 2 convites. São 4 cores.'],
     [],
@@ -152,7 +152,7 @@ const data = [
   ],
   [
     'Empréstimos da biblioteca: segunda 13, terça 21, quarta 16.\n\nQuantos livros foram emprestados na terça?',
-    [13, 16, 21, 50],
+    [13, 16, 50, 21],
     null,
     [
       'A pergunta quer um dia só. Ache o nome dele na tabela.',
@@ -163,7 +163,7 @@ const data = [
   ],
   [
     'Votos no bicho preferido: gato 12, cão 17, peixe 5. Cada criança votou uma vez.\n\nQuantas crianças votaram?',
-    [29, 34, 24, 17],
+    [34, 29, 24, 17],
     null,
     [
       'Cada voto é de uma criança. Quais linhas entram na conta?',
@@ -174,7 +174,7 @@ const data = [
   ],
   [
     'Frutas da cesta: 15 maçãs e algumas peras. São 37 frutas ao todo.\n\nQuantas peras há?',
-    [52, 37, 23, 22],
+    [52, 37, 22, 23],
     null,
     ['Os 37 são maçãs e peras juntas. Quais você já conhece?', 'Tire as 15 maçãs do total de 37.'],
     [],
@@ -193,7 +193,7 @@ const data = [
   ],
   [
     'Folhas usadas na oficina: 23 de manhã e 18 à tarde.\n\nQuantas folhas foram usadas no dia todo?',
-    [31, 5, 41, 23],
+    [31, 41, 5, 23],
     null,
     [
       'O dia todo tem manhã e tarde. Quais números entram na conta?',
@@ -204,7 +204,7 @@ const data = [
   ],
   [
     'Ingressos vendidos: 26 no sábado e 60 nos dois dias juntos.\n\nQuantos foram vendidos no domingo?',
-    [86, 34, 44, 60],
+    [86, 44, 34, 60],
     null,
     [
       'Os 60 são sábado e domingo juntos. Qual dia você já conhece?',
@@ -363,7 +363,7 @@ const data = [
   ],
   [
     'Um número tem 4 milhares, 3 dezenas e 2 unidades. Que número é esse?',
-    [4032, 432, 4320, 4302],
+    [432, 4032, 4320, 4302],
     null,
     [
       '4 milhares são 4.000. Quanto são 3 dezenas?',
@@ -404,7 +404,7 @@ const data = [
   ],
   [
     'Um pacote e um peso de 35 g equilibram 80 g. Quantos gramas pesa o pacote?',
-    [115, 45, 55, 35],
+    [115, 55, 35, 45],
     null,
     ['O pacote mais 35 tem que dar 80. Teste 40 no pacote.', 'Com 40 dá 75. Quanto falta para 80?'],
     [],
@@ -412,7 +412,7 @@ const data = [
   ],
   [
     '3 caixas iguais e 5 bolinhas pesam o mesmo que 26 bolinhas. Uma caixa pesa quantas bolinhas?',
-    [21, 7, 31, 8, 6],
+    [21, 31, 7, 8, 6],
     null,
     [
       'Tire 5 bolinhas de cada lado. A balança continua reta.',
@@ -445,7 +445,7 @@ const data = [
   ],
   [
     'Uma fila de números começa no 5 e sobe de 4 em 4. Qual é o sexto número?',
-    [25, 29, 24, 21],
+    [29, 25, 24, 21],
     null,
     [
       'O 5 já é o primeiro. Quantos saltos faltam para chegar ao sexto?',
@@ -456,7 +456,7 @@ const data = [
   ],
   [
     'Uma fila de números começa no 7 e sobe de 6 em 6. Qual é o décimo número?',
-    [60, 67, 54, 61, 55],
+    [60, 67, 54, 55, 61],
     null,
     [
       'O 7 já é o primeiro. Quantos saltos faltam para chegar ao décimo?',
@@ -478,7 +478,7 @@ const data = [
   ],
   [
     'Há 12 crianças em fila. Debinha é a terceira. Quantas estão na frente dela?',
-    [3, 9, 2, 11],
+    [2, 3, 9, 11],
     null,
     [
       'Ache Debinha na fila. Ela é a terceira a partir da frente.',
@@ -504,14 +504,14 @@ const data = [
     null,
     [
       'Desenhe a fila com os botões: quem está na frente e quem está atrás.',
-      'Junte as 6 da frente e as 4 de trás. Depois conte a Debinha.',
+      'Junte as 6 da frente e as 4 de trás. Depois conte Debinha.',
     ],
     [],
     [],
   ],
   [
     'Há 15 crianças em fila. Dedé é o quarto a partir da frente. Debinha é a terceira a partir do fim. Quantas crianças há entre os dois?',
-    [8, 9, 10, 7],
+    [9, 10, 7, 8],
     null,
     [
       'Ache Dedé contando a partir da frente. Ache Debinha contando a partir do fim.',
@@ -577,7 +577,7 @@ const data = [
   ],
   [
     'Uma fita começa na marca 2 da régua e termina na marca 7. Quantos centímetros ela mede?',
-    [5, 7, 6, 9],
+    [7, 5, 6, 9],
     null,
     [
       'Marque os espaços da régua que ficam embaixo da fita.',
@@ -587,12 +587,12 @@ const data = [
     [],
   ],
   [
-    'Uma fita começa na marca 7 da régua e termina na marca 16. Quantos centímetros ela mede?',
-    [16, 9, 10, 23],
+    'Uma fita começa na marca 7 da régua e termina em 15,5. Quantos centímetros ela mede?',
+    [15.5, 9, 8.5, 22.5],
     null,
     [
-      'Marque os espaços da régua que ficam embaixo da fita.',
-      'Do 7 ao 10 são 3. Continue até o 16.',
+      'Quantos espaços inteiros a fita cobre a partir do 7?',
+      'Meio espaço vale 0,5 cm. Junte aos inteiros.',
     ],
     [],
     [],
@@ -610,7 +610,7 @@ const data = [
   ],
   [
     'Uma fita de 12 cm foi cortada em 6 partes iguais. Quanto mede cada parte?',
-    [1, 2, 3, 4],
+    [2, 1, 3, 4],
     null,
     [
       'Comece com 1 cm em cada parte. As 6 partes cobrem a fita toda?',
@@ -620,19 +620,19 @@ const data = [
     [],
   ],
   [
-    'Uma fita de 18 cm foi cortada em 6 partes iguais. Quanto mede cada parte?',
-    [4, 6, 12, 3],
+    'Metade da fita de cima está pintada. A fita de baixo tem 6 partes iguais. Quantas partes você pinta para ficar igual?',
+    [2, 3, 1, 4],
     null,
     [
-      'Teste 2 cm em cada parte. Quanto medem as 6 partes juntas?',
-      'Com 2 cm são 12 cm. Aumente 1 cm em cada parte.',
+      'Pinte uma parte. O amarelo já chegou ao meio?',
+      'A metade divide as 6 partes em dois grupos iguais.',
     ],
     [],
     [],
   ],
   [
     'Uma fita de 48 cm foi cortada em 8 partes iguais. Quanto medem 3 partes juntas?',
-    [6, 16, 18, 24, 11],
+    [18, 6, 16, 24, 11],
     null,
     [
       'Descubra primeiro quanto mede uma parte: 48 dividido por 8.',
@@ -643,7 +643,7 @@ const data = [
   ],
   [
     'Uma fita foi cortada em 6 partes iguais. 3 partes juntas medem 15 cm. Quanto media a fita inteira?',
-    [30, 90, 5, 18, 45],
+    [90, 5, 30, 18, 45],
     null,
     [
       'Descubra primeiro quanto mede uma parte. 3 partes medem 15 cm.',
@@ -662,7 +662,7 @@ const data = [
   ],
   [
     '50% são 2 de 4 partes iguais, ou a metade. Quanto é 50% de 60?',
-    [15, 50, 45, 30],
+    [15, 50, 30, 45],
     null,
     [
       'Reparta os 60 em 4 partes iguais. Quanto há em cada uma?',
@@ -673,7 +673,7 @@ const data = [
   ],
   [
     '75% são 3 de 4 partes iguais. Quanto é 75% de 80?',
-    [20, 40, 60, 75, 80],
+    [20, 40, 75, 80, 60],
     null,
     [
       'Reparta os 80 em 4 partes iguais. Quanto há em cada uma?',
@@ -684,7 +684,7 @@ const data = [
   ],
   [
     '10% é 1 de 10 partes iguais. Quanto é 10% de 70?',
-    [7, 10, 60, 35, 14],
+    [10, 7, 60, 35, 14],
     null,
     ['Reparta os 70 em 10 partes iguais.', 'Pense no número que, repetido 10 vezes, dá 70.'],
     [],
@@ -703,7 +703,7 @@ const data = [
   ],
   [
     'Para cada 3 peças claras há 5 escuras. Com 9 peças claras, quantas são as escuras?',
-    [15, 11, 10, 5],
+    [11, 15, 10, 5],
     null,
     [
       'Ponha modelos iguais até ter 9 peças claras. Quantos modelos são?',
@@ -713,19 +713,19 @@ const data = [
     [],
   ],
   [
-    'Para cada 2 peças claras há 7 escuras. Com 8 peças claras, quantas são as escuras?',
-    [13, 21, 56, 28, 14],
+    'O mosaico fica igual dos dois lados do espelho. O lado direito já começou a ser pintado. Quantos quadradinhos faltam pintar?',
+    [7, 2, 5, 9, 6],
     null,
     [
-      'Cada modelo tem 2 claras. Quantos modelos dão 8 claras?',
-      'São 4 modelos. Cada um tem 7 escuras.',
+      'Quantos quadradinhos estão pintados do lado esquerdo?',
+      'Procure no lado direito os que já têm par.',
     ],
     [],
     [],
   ],
   [
     'Para cada 4 peças claras há 3 escuras. Com 15 peças escuras, quantas são as claras?',
-    [16, 20, 60, 12, 24],
+    [16, 60, 12, 24, 20],
     null,
     [
       'Cada modelo tem 3 escuras. Quantos modelos dão 15 escuras?',
@@ -736,7 +736,7 @@ const data = [
   ],
   [
     'Um cartão mede 5 cm de largura e 2 cm de altura. Quanto mede o contorno?',
-    [7, 10, 12, 14],
+    [14, 7, 10, 12],
     null,
     [
       'Toque nos lados, um por um, até dar a volta.',
@@ -755,7 +755,7 @@ const data = [
   ],
   [
     'Um cartão mede 5 cm por 3 cm. Quanto mede o contorno?',
-    [8, 15, 16, 13, 11],
+    [16, 8, 15, 13, 11],
     null,
     [
       'O cartão tem 2 lados de 5 cm e 2 lados de 3 cm.',
@@ -766,7 +766,7 @@ const data = [
   ],
   [
     'O contorno de um quadrado mede 20 cm. Quanto mede cada lado?',
-    [4, 10, 80, 5, 16],
+    [4, 10, 5, 80, 16],
     null,
     ['O quadrado tem 4 lados iguais. Juntos, eles medem 20 cm.', 'Reparta 20 em 4 partes iguais.'],
     [],
@@ -785,7 +785,7 @@ const data = [
   ],
   [
     'O chão tem 3 fileiras com 5 quadradinhos cada uma. Quantos quadradinhos cobrem o chão?',
-    [15, 8, 10, 16],
+    [8, 10, 16, 15],
     null,
     [
       'Pinte uma fileira. Já são 5 quadradinhos.',
@@ -796,7 +796,7 @@ const data = [
   ],
   [
     'O chão tem 4 fileiras com 6 quadradinhos cada uma. Um tapete cobre 5 deles. Quantos quadradinhos ficam à vista?',
-    [24, 29, 19, 5],
+    [19, 24, 29, 5],
     null,
     [
       'Descubra primeiro o chão todo: 4 fileiras de 6.',
@@ -807,7 +807,7 @@ const data = [
   ],
   [
     'Um chão teria 5 fileiras com 5 quadradinhos, mas falta um canto de 2 fileiras com 2. Quantos quadradinhos ele tem?',
-    [25, 21, 23, 29],
+    [25, 23, 29, 21],
     null,
     [
       'Imagine o quadrado inteiro: 5 fileiras de 5.',
@@ -818,7 +818,7 @@ const data = [
   ],
   [
     'Um bloco tem 2 cubinhos de comprimento, 2 de largura e 2 de altura. Quantos cubinhos ele tem?',
-    [7, 4, 8, 6],
+    [7, 4, 6, 8],
     null,
     [
       'Separe as camadas. Quantos cubinhos há na de baixo?',
@@ -829,7 +829,7 @@ const data = [
   ],
   [
     'Um bloco tem 3 cubinhos de comprimento, 2 de largura e 2 de altura. Quantos cubinhos ele tem?',
-    [12, 10, 6, 7],
+    [10, 6, 12, 7],
     null,
     [
       'Separe as camadas. Quantos cubinhos há na de baixo?',
@@ -840,7 +840,7 @@ const data = [
   ],
   [
     'Um bloco tem 4 cubinhos de comprimento, 2 de largura e 3 de altura. Quantos cubinhos ele tem?',
-    [9, 18, 8, 16, 24],
+    [9, 18, 8, 24, 16],
     null,
     [
       'Quantos cubinhos cabem na camada de baixo? São 2 fileiras de 4.',
@@ -851,7 +851,7 @@ const data = [
   ],
   [
     'Uma caixa mede 5 cubinhos de comprimento, 2 de largura e 2 de altura. Já há 12 cubinhos dentro. Quantos ainda cabem?',
-    [20, 8, 32, 10, 9],
+    [20, 32, 10, 8, 9],
     null,
     [
       'Descubra primeiro quantos cubinhos cabem na caixa vazia.',
@@ -873,7 +873,7 @@ const data = [
   ],
   [
     '5 crianças jogam bola e 4 nadam. 1 delas faz os dois. Quantas crianças há no clube?',
-    [9, 8, 10, 7],
+    [9, 10, 8, 7],
     null,
     [
       'Ache o nome que está nas duas listas.',
@@ -884,7 +884,7 @@ const data = [
   ],
   [
     '6 crianças jogam bola e 5 nadam. 2 delas fazem os dois. Quantas crianças há no clube?',
-    [11, 13, 7, 9],
+    [9, 11, 13, 7],
     null,
     [
       'Ache os nomes que estão nas duas listas.',
@@ -895,7 +895,7 @@ const data = [
   ],
   [
     'O clube tem 12 crianças. 7 jogam bola, 6 nadam e 3 fazem os dois. Quantas não fazem nenhum dos dois?',
-    [10, 2, 5, 9, 3],
+    [10, 5, 9, 2, 3],
     null,
     [
       'Descubra quantas fazem alguma coisa. Quem faz os dois conta uma vez só.',
@@ -917,7 +917,7 @@ const data = [
   ],
   [
     'Um adesivo usa 1 símbolo e 1 moldura. Há 2 símbolos e 6 molduras. Quantos adesivos diferentes dá para fazer?',
-    [8, 6, 12, 11],
+    [8, 12, 6, 11],
     null,
     [
       'Complete a linha do primeiro símbolo. Quantos adesivos ela tem?',
@@ -927,30 +927,30 @@ const data = [
     [],
   ],
   [
-    'Um adesivo usa 1 símbolo e 1 moldura. Há 3 símbolos e 5 molduras. Quantos adesivos diferentes dá para fazer?',
-    [15, 8, 5, 10],
+    'Um adesivo usa 1 cor, 1 símbolo e 1 moldura. Há 2 cores, 3 símbolos e 3 molduras. Quantos adesivos diferentes dá para fazer?',
+    [18, 9, 8, 6],
     null,
     [
-      'Complete a linha do primeiro símbolo. Quantos adesivos ela tem?',
-      'Cada linha tem 5 adesivos. São 3 linhas.',
+      'Pense só na cor azul. Quantos adesivos ela tem?',
+      'A outra cor tem o mesmo número de adesivos da azul.',
     ],
     [],
     [],
   ],
   [
-    'Um adesivo usa 1 símbolo e 1 moldura. Há 4 símbolos e 4 molduras. Quantos adesivos diferentes dá para fazer?',
-    [4, 8, 12, 16, 20],
+    'Debinha gira as duas roletas e soma os dois números. Qual soma tem mais chance de sair?',
+    [6, 3, 5, 4],
     null,
     [
-      'Pense em um símbolo só. Com quantas molduras ele combina?',
-      'Cada símbolo faz 4 adesivos. São 4 símbolos.',
+      'De quantos jeitos sai a soma 2? E a soma 3?',
+      'São 9 jeitos de as roletas pararem. Conte quantos dão cada soma.',
     ],
     [],
     [],
   ],
   [
     'Há 5 símbolos e 4 molduras. A estrela não pode usar a moldura redonda. Quantos adesivos diferentes dá para fazer?',
-    [20, 9, 19, 16, 15],
+    [20, 19, 9, 16, 15],
     null,
     [
       'Conte primeiro todos os pares, sem pensar na estrela.',
@@ -961,7 +961,7 @@ const data = [
   ],
   [
     'O robô anda uma casa por vez e não passa pelas pedras. A estrela está 5 casas para a direita e 2 para cima. Quantos passos tem o caminho mais curto?',
-    [8, 5, 9, 7],
+    [8, 7, 5, 9],
     null,
     [
       'Ande para a direita ou para cima. Se houver pedra, use a outra seta.',
@@ -983,7 +983,7 @@ const data = [
   ],
   [
     'O robô vai da casa C1 até a casa F4 e anda uma casa por vez. Quantos passos tem o caminho mais curto?',
-    [7, 6, 3, 8, 5],
+    [7, 3, 6, 8, 5],
     null,
     [
       'Quantos passos há da letra C até a letra F?',
@@ -993,19 +993,19 @@ const data = [
     [],
   ],
   [
-    'Ana, Bia, Caio e Davi estão em fila. Ana está logo atrás de Davi. Bia é a última. Caio está na frente de Davi. Quem é o segundo da fila?',
+    'Debinha, Dedé, Helena e Júlio estão em fila. Debinha está logo atrás de Dedé. Júlio é o último. Helena está na frente de Dedé. Quem é o segundo da fila?',
     [],
     null,
     [
-      'Comece pela pista mais certa: Bia é a última.',
-      'Ponha Davi e Ana juntos, nessa ordem. Caio vem antes deles.',
+      'Comece pela pista mais certa: Júlio é o último.',
+      'Ponha Dedé e Debinha juntos, nessa ordem. Helena vem antes deles.',
     ],
-    ['Ana', 'Bia', 'Davi', 'Caio'],
+    ['Debinha', 'Júlio', 'Dedé', 'Helena'],
     [],
   ],
   [
     'Num gráfico de colunas, as linhas vão de 2 em 2. A coluna da pipa para no meio, entre o 6 e o 8.\n\nQuantas crianças escolheram a pipa?',
-    [6, 8, 7, 4],
+    [6, 7, 8, 4],
     null,
     [
       'Vá do alto da coluna da pipa até os números da esquerda.',
@@ -1016,7 +1016,7 @@ const data = [
   ],
   [
     'Num gráfico de votos, a coluna da bola para no 4, a da boneca no 10 e a da pipa no 7.\n\nQuantas crianças votaram?',
-    [21, 20, 14, 22],
+    [20, 14, 22, 21],
     null,
     [
       'Leia uma coluna de cada vez, começando pela bola.',
@@ -1027,7 +1027,7 @@ const data = [
   ],
   [
     'O gráfico mostra os livros lidos: 6 em março, 9 em abril e 14 em maio.\n\nQuantos livros foram lidos a mais em maio do que em março?',
-    [14, 20, 5, 8, 3],
+    [14, 20, 5, 3, 8],
     null,
     [
       'Leia as duas colunas da pergunta: a de maio e a de março.',
@@ -1038,7 +1038,7 @@ const data = [
   ],
   [
     'Numa votação, 30 crianças escolheram uma cor: verde 7, azul 12, rosa 5 e as outras laranja.\n\nQuantas escolheram laranja?',
-    [24, 6, 54, 11, 30],
+    [24, 54, 11, 6, 30],
     null,
     ['Junte as três cores que você já conhece.', 'As três cores somam 24. Quanto falta para 30?'],
     [],
@@ -1046,7 +1046,7 @@ const data = [
   ],
   [
     'Há 2 caixas com 6 peças em cada uma. Quantas peças há ao todo?',
-    [8, 6, 12, 4],
+    [8, 6, 4, 12],
     null,
     ['Marque a primeira caixa. Já são 6 peças.', 'A outra caixa também tem 6. Junte as duas.'],
     [],
@@ -1054,26 +1054,26 @@ const data = [
   ],
   [
     'Há 4 caixas com 5 peças em cada uma. Quantas peças há ao todo?',
-    [9, 20, 15, 5],
+    [20, 9, 15, 5],
     null,
     ['Marque uma caixa. Já são 5 peças.', 'Cada caixa aumenta a conta em 5. São 4 caixas.'],
     [],
     [],
   ],
   [
-    'Helena comprou 7 caixas com 24 lápis em cada uma. Quantos lápis são ao todo?',
-    [31, 148, 144, 168, 140],
+    'Dedé guardou 36 lápis em 2 caixas. A caixa grande ficou com o dobro da pequena. Quantos lápis há na caixa pequena?',
+    [18, 12, 24, 9],
     null,
     [
-      'Faça em duas partes: 7 caixas de 20 e 7 vezes 4.',
-      '7 × 20 dá 140. Agora faça 7 × 4 e junte.',
+      'Para cada lápis da pequena, quantos vão na grande?',
+      'Juntas, as caixas têm 3 partes iguais. A pequena é uma delas.',
     ],
     [],
     [],
   ],
   [
     'Júlio comprou 6 caixas com 25 cadernos em cada uma e mais 14 cadernos soltos. Quantos cadernos são ao todo?',
-    [150, 164, 45, 234, 136],
+    [164, 150, 45, 234, 136],
     null,
     [
       'Descubra primeiro quantos cadernos há nas 6 caixas.',
@@ -1084,7 +1084,7 @@ const data = [
   ],
   [
     'Some 1.227 e 2.368. Junte 10 unidades para formar 1 dezena. Quanto dá?',
-    [3585, 3595, 35815, 3695],
+    [3585, 35815, 3695, 3595],
     null,
     [
       'Comece pelas unidades: 7 + 8. Dá para trocar 10?',
@@ -1094,30 +1094,27 @@ const data = [
     [],
   ],
   [
-    'Some 1.357 e 2.468. Faça as trocas que precisar. Quanto dá?',
-    [3715, 3815, 3725, 3825],
+    'Debinha comprou um suco de R$ 2,50 e um pão de R$ 1,75. Quanto ela gastou ao todo?',
+    [],
     null,
     [
-      'Comece pelas unidades: 7 + 8 = 15. Vai 1 dezena.',
-      'Nas dezenas são 1 + 5 + 6 = 12. Vai 1 centena.',
+      'Some primeiro os centavos: 50 mais 75. Passou de 1 real?',
+      'Troque 100 centavos por 1 real e junte aos reais.',
     ],
-    [],
+    ['R$ 3,25', 'R$ 4,25', 'R$ 3,75', 'R$ 4,75'],
     [],
   ],
   [
-    'Quanto é 5.003 menos 2.748?',
-    [3745, 2355, 2255, 3255, 2265],
-    null,
-    [
-      'Não dá para tirar 8 de 3. Troque 1 milhar por 10 centenas e siga até as unidades.',
-      'Agora em cima há 4, 9, 9 e 13. Tire 2, 7, 4 e 8.',
-    ],
+    'Júlio pagou com R$ 5,00 um lanche de R$ 3,65. Quanto ele recebe de troco?',
     [],
+    null,
+    ['Quanto falta de R$ 3,65 para chegar a R$ 4,00?', 'Junte o que falta de R$ 4,00 até R$ 5,00.'],
+    ['R$ 2,65', 'R$ 1,45', 'R$ 1,35', 'R$ 2,35', 'R$ 8,65'],
     [],
   ],
   [
     'Dedé tinha 1.257 pontos. No fim do jogo ficou com 3.600. Quantos pontos ele ganhou?',
-    [4857, 2343, 2457, 2443, 2353],
+    [4857, 2457, 2443, 2343, 2353],
     null,
     [
       'Pense no que falta de 1.257 para chegar a 3.600. A conta é de menos.',
@@ -1128,7 +1125,7 @@ const data = [
   ],
   [
     'Faça 22 × 16 em duas partes: 22 × 10 e 22 × 6. Quanto dá?',
-    [220, 132, 342, 352],
+    [220, 352, 132, 342],
     null,
     ['Abra as duas partes. Quanto dá cada uma?', 'As partes dão 220 e 132. Junte as duas.'],
     [],
@@ -1136,7 +1133,7 @@ const data = [
   ],
   [
     'Faça 23 × 13 em duas partes: 23 × 10 e 23 × 3. Quanto dá?',
-    [230, 299, 253, 69],
+    [230, 253, 69, 299],
     null,
     ['Abra as duas partes. Quanto dá cada uma?', 'As partes dão 230 e 69. Junte as duas.'],
     [],
@@ -1144,7 +1141,7 @@ const data = [
   ],
   [
     'Quanto é 34 × 27? Faça em duas partes: 34 × 20 e 34 × 7.',
-    [680, 578, 898, 918, 238],
+    [680, 578, 898, 238, 918],
     null,
     ['34 × 2 dá 68. Então 34 × 20 dá 680.', 'Agora faça 34 × 7: 210 mais 28. Junte com 680.'],
     [],
@@ -1152,7 +1149,7 @@ const data = [
   ],
   [
     'Um ônibus leva 45 crianças. Quantas crianças cabem em 16 ônibus?',
-    [61, 450, 720, 690, 270],
+    [61, 720, 450, 690, 270],
     null,
     [
       'Faça em duas partes: 10 ônibus e mais 6 ônibus.',
@@ -1163,7 +1160,7 @@ const data = [
   ],
   [
     'São 96 ovos. Cada caixa leva 6. Quantas caixas ficam cheias?',
-    [90, 15, 16, 17],
+    [90, 15, 17, 16],
     null,
     [
       'Encha 10 caixas de uma vez. Quantos ovos sobram?',
@@ -1174,7 +1171,7 @@ const data = [
   ],
   [
     'São 75 crianças. Cada van leva 8. Quantas vans são necessárias para levar todas?',
-    [9, 10, 8, 67],
+    [10, 9, 8, 67],
     null,
     [
       'Encha as vans, uma por uma, até sobrarem menos de 8 crianças.',
@@ -1185,7 +1182,7 @@ const data = [
   ],
   [
     'Quantos grupos completos de 7 cabem em 1.046?',
-    [150, 148, 1039, 104, 149],
+    [150, 149, 148, 1039, 104],
     null,
     [
       'Comece com 100 grupos: são 700. Quanto sobra?',
@@ -1196,7 +1193,7 @@ const data = [
   ],
   [
     'São 1.105 figurinhas em pacotes de 7. Quantas ficam fora dos pacotes cheios?',
-    [157, 6, 7, 13, 0],
+    [6, 157, 7, 13, 0],
     null,
     [
       'Encha 100 pacotes: são 700. Quantas figurinhas sobram?',
@@ -1207,7 +1204,7 @@ const data = [
   ],
   [
     '2 metros são quantos centímetros?',
-    [102, 200, 20, 2000],
+    [200, 102, 20, 2000],
     null,
     [
       '1 metro são 100 centímetros. Marque a primeira barra.',
@@ -1217,19 +1214,19 @@ const data = [
     [],
   ],
   [
-    '3 metros e 40 centímetros são quantos centímetros?',
-    [43, 300, 3040, 340],
+    'Um tapete mede 1,5 metro. Quantos centímetros são?',
+    [150, 105, 15, 1500],
     null,
     [
-      'Troque primeiro os 3 metros por centímetros. Cada metro são 100.',
-      '3 metros são 300. Junte os 40 centímetros.',
+      'Quantos centímetros tem 1 metro inteiro?',
+      '0,5 metro é a metade de 1 metro. Quantos centímetros são?',
     ],
     [],
     [],
   ],
   [
     'Uma corda de 4 metros foi cortada em pedaços de 50 centímetros. Quantos pedaços são?',
-    [4, 200, 8, 2, 46],
+    [8, 4, 200, 2, 46],
     null,
     [
       'Comece por 1 metro. Ele tem 100 cm. Quantos pedaços de 50 cabem nele?',
@@ -1240,7 +1237,7 @@ const data = [
   ],
   [
     'Uma fita tinha 5 metros. Debinha usou 365 centímetros. Quantos centímetros sobraram?',
-    [135, 360, 235, 145, 865],
+    [360, 235, 135, 145, 865],
     null,
     [
       'Troque os 5 metros por centímetros. Cada metro são 100.',
@@ -1295,7 +1292,7 @@ const data = [
   ],
   [
     'Use as cartas 0, 2 e 3, uma vez cada. Qual é o maior número de três algarismos?',
-    [320, 302, 230, 203, 32, 23],
+    [302, 230, 203, 32, 23, 320],
     null,
     [
       'A primeira carta vale mais. Qual é a maior carta?',
@@ -1316,19 +1313,19 @@ const data = [
     [],
   ],
   [
-    'Use as cartas 0, 4 e 5, uma vez cada. Qual é o maior número de três algarismos?',
-    [54, 504, 405, 540, 450],
+    'Use as cartas 2, 4, 5 e 8, uma vez cada, para formar um número de quatro algarismos. Qual número fica mais perto de 5.000?',
+    [5248, 4852, 4258, 4825, 5284],
     null,
     [
-      'A primeira carta vale mais. Qual é a maior carta?',
-      'O 5 vai na frente. Das que sobraram, a maior vem em seguida.',
+      'O número pode ser um pouco menor ou um pouco maior que 5.000. Teste os dois.',
+      'Começando com 4, que carta vem depois para chegar mais perto de 5.000?',
     ],
     [],
     [],
   ],
   [
     'Use as cartas 0, 3, 5 e 8, uma vez cada. Qual é o maior número ímpar de quatro algarismos?',
-    [8530, 8503, 8305, 5803, 853],
+    [8530, 8305, 5803, 8503, 853],
     null,
     [
       'Um número ímpar termina em 1, 3, 5, 7 ou 9. Quais cartas servem para o fim?',
@@ -1339,7 +1336,7 @@ const data = [
   ],
   [
     'Uma figura tem 5 cantos. Do canto dourado saem linhas até os cantos que não são vizinhos dele. Quantos triângulos aparecem?',
-    [2, 5, 3, 4],
+    [2, 3, 5, 4],
     null,
     [
       'Ligue o ponto dourado aos cantos que não estão ao lado dele.',
@@ -1360,12 +1357,12 @@ const data = [
     [],
   ],
   [
-    'Uma figura tem 8 cantos. Do canto dourado saem linhas até os cantos que não são vizinhos dele. Quantos triângulos aparecem?',
-    [5, 8, 7, 6, 4],
+    'Diagonal é a linha que liga dois cantos que não são vizinhos. Quantas diagonais tem esta figura de 5 cantos?',
+    [10, 2, 3, 7, 5],
     null,
     [
-      'O canto dourado não se liga aos 2 vizinhos nem a ele mesmo.',
-      'São 5 linhas. Quantos pedaços 5 linhas formam?',
+      'De um canto saem 2 diagonais. Ligue também os outros cantos.',
+      'A linha do canto 1 ao 3 é a mesma do 3 ao 1. Conte uma vez.',
     ],
     [],
     [],
@@ -1394,7 +1391,7 @@ const data = [
   ],
   [
     'Guarde 7 bolinhas em 3 caixas. A caixa mais cheia deve ter o menor número possível. Quantas bolinhas ela terá?',
-    [3, 4, 5, 6, 7],
+    [4, 5, 6, 3, 7],
     null,
     [
       'Ponha uma em cada caixa e repita. Quantas sobram no fim?',
@@ -1405,7 +1402,7 @@ const data = [
   ],
   [
     'Guarde 13 bolinhas em 4 caixas. A caixa mais cheia deve ter o menor número possível. Quantas bolinhas ela terá?',
-    [3, 13, 4, 5, 9],
+    [4, 3, 13, 5, 9],
     null,
     [
       'Reparta por igual primeiro. Quantas cabem em cada caixa?',
@@ -1416,7 +1413,7 @@ const data = [
   ],
   [
     'Há 15 crianças na sala. A semana tem 7 dias. Pelo menos quantas delas nasceram no mesmo dia da semana?',
-    [2, 7, 8, 3, 15],
+    [2, 7, 8, 15, 3],
     null,
     [
       'Espalhe as crianças pelos 7 dias, o mais igual que der.',
@@ -1426,12 +1423,12 @@ const data = [
     [],
   ],
   [
-    'Um bloco foi feito com 3 peças. Elas têm 5, 1 e 6 cubinhos. Quantos cubinhos tem o bloco?',
-    [3, 12, 11, 6],
+    'Este molde dobrado vira um cubo. O 1 fica no chão. Que número fica do lado oposto ao 1?',
+    [3, 4, 5, 6],
     null,
     [
-      'Olhe uma peça de cada vez. Quantos cubinhos tem cada uma?',
-      'As peças têm 5, 1 e 6 cubinhos. Junte os três números.',
+      'Os vizinhos do 1 viram paredes. Quais números encostam nele?',
+      'Dobre até o fim e veja quem virou a tampa.',
     ],
     [],
     [],
@@ -1515,7 +1512,7 @@ const games = [
   ['A pista dos saltos', [23, 41], [42], [43, 44]],
   ['A fita em seis partes', [57], [58], [59, 60]],
   ['Os pratos do mercado', [30, 31], [37, 38], [39, 40]],
-  ['O bloco escondido', [77, 134], [78, 135], [79, 80]],
+  ['O bloco escondido', [77], [78, 134, 135], [79, 80]],
   ['Gira e confere', [28], [136], [81]],
   ['O chão e a cerca', [27, 73, 74, 75, 76], [69, 70], [71, 72]],
   ['A fábrica de combinações', [10, 13], [86, 87], [88, 89]],

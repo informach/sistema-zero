@@ -17,7 +17,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 11",
-        "description": "Resolver, conferir e explicar uma relação de ciclo.",
+        "description": "Resolver e conferir um problema sobre sequência com vírgula.",
         "objectives": [
           {
             "key": "objetivo",
@@ -85,35 +85,38 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "As figuras se repetem assim: estrela, círculo, quadrado. Qual figura fica na posição 30?",
+                    "prompt": "Uma sequência começa em 0,5 e soma 0,5 de cada vez. Qual é o 9º número?",
                     "hints": [
-                      "Conte de 3 em 3. Você cai no 30?",
-                      "Que figura fecha cada grupo de 3?"
+                      "Dois aumentos de 0,5 formam 1 inteiro.",
+                      "O 8º número é 4. Qual vem depois?"
                     ],
-                    "kind": "choice",
+                    "kind": "numeric",
                     "config": {
-                      "choices": [
-                        {
-                          "id": "opcao-1",
-                          "label": "Estrela"
-                        },
-                        {
-                          "id": "opcao-2",
-                          "label": "Círculo"
-                        },
-                        {
-                          "id": "opcao-3",
-                          "label": "Quadrado"
-                        }
-                      ]
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "answerId": "opcao-3",
-                      "feedbackByChoiceId": {
-                        "opcao-1": "A estrela começa cada grupo. Veja onde o 30 cai ao contar de 3 em 3.",
-                        "opcao-2": "O círculo fica no meio de cada grupo. Veja onde o 30 cai ao contar de 3 em 3."
-                      },
-                      "explanation": "De 3 em 3 se chega certinho a 30. Ali um grupo acaba: quadrado."
+                      "value": 4.5,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 9,
+                          "feedback": "9 é a posição. Cada número vale só meio a mais que o anterior."
+                        },
+                        {
+                          "value": 4,
+                          "feedback": "4 é o 8º número. Falta somar 0,5."
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "5 é o 10º número. Passou um."
+                        },
+                        {
+                          "value": 0.9,
+                          "feedback": "0,9 é menor que 1. Dois meios já formam 1."
+                        }
+                      ],
+                      "explanation": "O 2º número é 1, o 4º é 2 e o 8º é 4. O 9º é 4 + 0,5 = 4,5."
                     },
                     "representationTools": "math-board"
                   }
@@ -419,10 +422,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A fila tem 12 crianças. A Debinha é a 3ª da esquerda para a direita. O Dedé é o 4º da direita para a esquerda. Quantas crianças há entre eles?",
+                    "prompt": "A fila tem 12 crianças. Debinha é a 3ª da esquerda para a direita. Dedé é o 4º da direita para a esquerda. Quantas crianças há entre eles?",
                     "hints": [
-                      "Ache o lugar do Dedé contando da esquerda.",
-                      "Agora conte só quem ficou no meio, sem a Debinha e sem o Dedé."
+                      "Ache o lugar de Dedé contando da esquerda.",
+                      "Agora conte só quem ficou no meio, sem Debinha e sem Dedé."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -439,14 +442,14 @@
                         },
                         {
                           "value": 6,
-                          "feedback": "6 conta também a Debinha ou o Dedé. Conte só quem ficou no meio."
+                          "feedback": "6 conta também Debinha ou Dedé. Conte só quem ficou no meio."
                         },
                         {
                           "value": 9,
-                          "feedback": "9 é o lugar do Dedé contando da esquerda."
+                          "feedback": "9 é o lugar de Dedé contando da esquerda."
                         }
                       ],
-                      "explanation": "Contando da esquerda, o Dedé é o 9º. Entre a 3ª e o 9º estão 4, 5, 6, 7 e 8: 5 crianças."
+                      "explanation": "Contando da esquerda, Dedé é o 9º. Entre a 3ª e o 9º estão 4, 5, 6, 7 e 8: 5 crianças."
                     },
                     "representationTools": "math-board"
                   }
@@ -585,10 +588,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na fila há 3 crianças antes da Debinha, 6 entre ela e o Dedé e 3 depois dele. Quantas crianças há na fila?",
+                    "prompt": "Na fila há 3 crianças antes de Debinha, 6 entre ela e Dedé e 3 depois dele. Quantas crianças há na fila?",
                     "hints": [
-                      "Monte a fila em ordem: antes, a Debinha, o meio, o Dedé, depois.",
-                      "Você contou a Debinha e o Dedé?"
+                      "Monte a fila em ordem: antes, Debinha, o meio, Dedé, depois.",
+                      "Você contou Debinha e Dedé?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -601,18 +604,18 @@
                       "misreads": [
                         {
                           "value": 12,
-                          "feedback": "12 soma 3, 6 e 3. Faltam a Debinha e o Dedé."
+                          "feedback": "12 soma 3, 6 e 3. Faltam Debinha e Dedé."
                         },
                         {
                           "value": 13,
-                          "feedback": "Falta 1. A Debinha e o Dedé também estão na fila."
+                          "feedback": "Falta 1. Debinha e Dedé também estão na fila."
                         },
                         {
                           "value": 9,
                           "feedback": "9 é só de um lado até o meio. Continue até o fim da fila."
                         }
                       ],
-                      "explanation": "3 + 1 + 6 + 1 + 3 = 14 crianças, com a Debinha e o Dedé."
+                      "explanation": "3 + 1 + 6 + 1 + 3 = 14 crianças, com Debinha e Dedé."
                     },
                     "representationTools": "math-board"
                   }
@@ -751,9 +754,9 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A fila tem 14 crianças. A Debinha é a 10ª da esquerda para a direita. O Dedé é o 9º da direita para a esquerda. Quantas crianças há entre eles?",
+                    "prompt": "A fila tem 14 crianças. Debinha é a 10ª da esquerda para a direita. Dedé é o 9º da direita para a esquerda. Quantas crianças há entre eles?",
                     "hints": [
-                      "Conte da esquerda o lugar do Dedé. Há 8 crianças à direita dele.",
+                      "Conte da esquerda o lugar de Dedé. Há 8 crianças à direita dele.",
                       "Agora conte quem está entre os dois lugares."
                     ],
                     "kind": "numeric",
@@ -771,14 +774,14 @@
                         },
                         {
                           "value": 4,
-                          "feedback": "4 conta também a Debinha ou o Dedé. Conte só quem ficou no meio."
+                          "feedback": "4 conta também Debinha ou Dedé. Conte só quem ficou no meio."
                         },
                         {
                           "value": 5,
                           "feedback": "5 é 10 mais 9 menos 14. Esse número conta os dois."
                         }
                       ],
-                      "explanation": "Contando da esquerda, o Dedé é o 6º. Entre o 6º e a 10ª estão 7, 8 e 9: 3 crianças."
+                      "explanation": "Contando da esquerda, Dedé é o 6º. Entre o 6º e a 10ª estão 7, 8 e 9: 3 crianças."
                     },
                     "representationTools": "math-board"
                   }
@@ -917,9 +920,9 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A fila tem 15 crianças. O Dedé está bem no meio. Quantas crianças estão na frente dele?",
+                    "prompt": "A fila tem 15 crianças. Dedé está bem no meio. Quantas crianças estão na frente dele?",
                     "hints": [
-                      "Tire o Dedé da fila. Quantas crianças sobram?",
+                      "Tire Dedé da fila. Quantas crianças sobram?",
                       "No meio, há tantas na frente quantas atrás."
                     ],
                     "kind": "numeric",
@@ -933,7 +936,7 @@
                       "misreads": [
                         {
                           "value": 8,
-                          "feedback": "8 é o lugar do Dedé. Ele não está na frente dele mesmo."
+                          "feedback": "8 é o lugar de Dedé. Ele não está na frente dele mesmo."
                         },
                         {
                           "value": 14,
@@ -944,7 +947,7 @@
                           "feedback": "15 é a fila inteira."
                         }
                       ],
-                      "explanation": "Tirando o Dedé, sobram 14. Metade fica na frente: 7 crianças."
+                      "explanation": "Tirando Dedé, sobram 14. Metade fica na frente: 7 crianças."
                     },
                     "representationTools": "math-board"
                   }
@@ -1694,7 +1697,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 21",
-        "description": "Resolver, conferir e explicar uma relação de regua.",
+        "description": "Resolver e conferir um problema sobre medida com meio centímetro.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1762,10 +1765,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma fita mede 2 metros. Outra mede 235 centímetros. Quantos centímetros uma tem a mais que a outra?",
+                    "prompt": "Uma fita vai da marca 2,5 à marca 9 da régua. Quantos centímetros ela mede?",
                     "hints": [
-                      "1 metro são 100 centímetros. Passe a primeira fita para centímetros.",
-                      "Agora as duas estão em centímetros. Compare."
+                      "Quanto falta da marca 2,5 até a marca 3?",
+                      "Quantos centímetros há da marca 3 até a 9? Junte os dois pedaços."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1776,23 +1779,23 @@
                       }
                     },
                     "solution": {
-                      "value": 35,
+                      "value": 6.5,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 233,
-                          "feedback": "233 é 235 menos 2. Os 2 são metros. Passe para centímetros."
+                          "value": 9,
+                          "feedback": "9 é a marca do fim. A fita não começa no zero."
                         },
                         {
-                          "value": 435,
-                          "feedback": "435 junta as duas fitas. A pergunta quer a diferença."
+                          "value": 11.5,
+                          "feedback": "11,5 é 9 mais 2,5. O pedaço da régua antes da fita não conta."
                         },
                         {
-                          "value": 135,
-                          "feedback": "135 seria se a primeira tivesse 1 metro. Ela tem 2."
+                          "value": 7.5,
+                          "feedback": "Passou 1. Da marca 2,5 até a 3 é só meio centímetro."
                         }
                       ],
-                      "explanation": "2 metros são 200 centímetros. 235 − 200 = 35."
+                      "explanation": "Da marca 2,5 até a 3 é meio centímetro. Da 3 até a 9 são 6. A fita mede 6,5 centímetros."
                     },
                     "representationTools": "math-board"
                   }
@@ -1863,7 +1866,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 22",
-        "description": "Resolver, conferir e explicar uma relação de regua.",
+        "description": "Resolver e conferir um problema sobre medida que começa fora do zero.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1931,35 +1934,34 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma fita azul mede 3 metros. Uma rosa mede 280 centímetros. Qual é a mais comprida?",
+                    "prompt": "Uma fita de 6 centímetros começa na marca 2,5 da régua. Em que marca ela termina?",
                     "hints": [
-                      "1 metro são 100 centímetros. Quantos há em 3 metros?",
-                      "Compare esse número com 280."
+                      "Ponha o começo da fita na marca 2,5 e ande 1 centímetro. Onde você chega?",
+                      "Continue de 1 em 1 até completar 6 centímetros."
                     ],
-                    "kind": "choice",
+                    "kind": "numeric",
                     "config": {
-                      "choices": [
-                        {
-                          "id": "opcao-1",
-                          "label": "A azul"
-                        },
-                        {
-                          "id": "opcao-2",
-                          "label": "A rosa, porque 280 é maior que 3"
-                        },
-                        {
-                          "id": "opcao-3",
-                          "label": "As duas medem o mesmo"
-                        }
-                      ]
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "answerId": "opcao-1",
-                      "feedbackByChoiceId": {
-                        "opcao-2": "O 3 são metros e o 280 são centímetros. Passe para a mesma unidade.",
-                        "opcao-3": "3 metros não são 280 centímetros. Faça a troca."
-                      },
-                      "explanation": "3 metros são 300 centímetros. É mais que 280."
+                      "value": 8.5,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 6,
+                          "feedback": "6 é o tamanho da fita. Ela não começa no zero."
+                        },
+                        {
+                          "value": 3.5,
+                          "feedback": "3,5 é 6 menos 2,5. A fita anda para a frente."
+                        },
+                        {
+                          "value": 8,
+                          "feedback": "Faltou meio centímetro. A fita começa na marca 2,5, e não na 2."
+                        }
+                      ],
+                      "explanation": "Da marca 2,5, ande 6 centímetros: 2,5 + 6 = 8,5."
                     },
                     "representationTools": "math-board"
                   }
@@ -2030,7 +2032,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 23",
-        "description": "Resolver, conferir e explicar uma relação de regua.",
+        "description": "Resolver e conferir um problema sobre fração na reta.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2098,10 +2100,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma fita mede 380 centímetros. Quantos centímetros faltam para ela ter 4 metros?",
+                    "prompt": "A reta vai de 0 a 1 e tem 8 partes iguais. Contando a partir do 0, em que tracinho fica a fração 3/4?",
                     "hints": [
-                      "Quantos centímetros há em 4 metros?",
-                      "Quanto falta de 380 até esse número?"
+                      "Divida a reta em 4 partes iguais. Cada quarto pega quantos tracinhos?",
+                      "3/4 são três dessas partes."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2112,23 +2114,23 @@
                       }
                     },
                     "solution": {
-                      "value": 20,
+                      "value": 6,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 376,
-                          "feedback": "376 é 380 menos 4. Os 4 são metros. Passe para centímetros."
+                          "value": 3,
+                          "feedback": "No 3º tracinho está 3/8, que é menos que a metade. 3/4 é mais que a metade."
                         },
                         {
-                          "value": 120,
-                          "feedback": "Com mais 120 ela teria 5 metros."
+                          "value": 4,
+                          "feedback": "No 4º tracinho está a metade da reta. 3/4 é mais que a metade."
                         },
                         {
-                          "value": 80,
-                          "feedback": "80 é o que ela já tem depois dos 3 metros."
+                          "value": 7,
+                          "feedback": "No 7º tracinho falta só 1 parte para chegar ao 1. Para 3/4 falta mais."
                         }
                       ],
-                      "explanation": "4 metros são 400 centímetros. 400 − 380 = 20."
+                      "explanation": "Cada quarto da reta vale 2 partes de 8. Três quartos são 6 partes: 6º tracinho."
                     },
                     "representationTools": "math-board"
                   }
@@ -2199,7 +2201,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 24",
-        "description": "Resolver, conferir e explicar uma relação de regua.",
+        "description": "Resolver e conferir um problema sobre número com vírgula na reta.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2267,35 +2269,34 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Três pedaços de fita medem 80 centímetros cada um. Juntos eles passam de 2 metros?",
+                    "prompt": "A reta vai de 0 a 1 e tem 10 partes iguais. Que número fica no 7º tracinho depois do 0?",
                     "hints": [
-                      "Quanto medem 2 pedaços juntos? E 3?",
-                      "2 metros são 200 centímetros. Compare."
+                      "O 1 foi repartido em 10 partes. Quanto vale cada uma?",
+                      "No 1º tracinho está 0,1. No 2º está 0,2. Continue."
                     ],
-                    "kind": "choice",
+                    "kind": "numeric",
                     "config": {
-                      "choices": [
-                        {
-                          "id": "opcao-1",
-                          "label": "Não, eles medem 83 centímetros"
-                        },
-                        {
-                          "id": "opcao-2",
-                          "label": "Não, eles medem 160 centímetros"
-                        },
-                        {
-                          "id": "opcao-3",
-                          "label": "Sim, eles medem 240 centímetros"
-                        }
-                      ]
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "answerId": "opcao-3",
-                      "feedbackByChoiceId": {
-                        "opcao-1": "83 é 80 mais 3. O 3 é o número de pedaços.",
-                        "opcao-2": "160 são só 2 pedaços. São 3."
-                      },
-                      "explanation": "80 + 80 + 80 = 240 centímetros. 2 metros são 200."
+                      "value": 0.7,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 7,
+                          "feedback": "7 é a ordem do tracinho. A reta termina no 1."
+                        },
+                        {
+                          "value": 0.07,
+                          "feedback": "0,07 é quase zero. O 7º tracinho já passou da metade da reta."
+                        },
+                        {
+                          "value": 0.3,
+                          "feedback": "0,3 é o que falta do 7º tracinho até o 1."
+                        }
+                      ],
+                      "explanation": "São 10 partes iguais, e cada uma vale 0,1. Sete partes valem 0,7."
                     },
                     "representationTools": "math-board"
                   }
@@ -2434,7 +2435,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma coleção tem 12 peças. O Dedé usa metade. Depois usa um terço do que sobrou. Quantas peças sobram no fim?",
+                    "prompt": "Uma coleção tem 12 peças. Dedé usa metade. Depois usa um terço do que sobrou. Quantas peças sobram no fim?",
                     "hints": [
                       "Primeiro tire a metade. Quantas sobram?",
                       "O um terço é só do que sobrou. Reparta em 3 partes e tire uma."
@@ -2600,7 +2601,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma coleção tem 18 peças. A Debinha usa metade. Depois usa um terço do que sobrou. Quantas peças ela usou ao todo?",
+                    "prompt": "Uma coleção tem 18 peças. Debinha usa metade. Depois usa um terço do que sobrou. Quantas peças ela usou ao todo?",
                     "hints": [
                       "Quantas peças ela usou na primeira vez? Quantas sobraram?",
                       "Reparta as que sobraram em 3. Some uma parte ao que ela já usou."
@@ -2698,7 +2699,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 27",
-        "description": "Resolver, conferir e explicar uma relação de fracoes.",
+        "description": "Resolver e conferir um problema sobre frações iguais.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2766,10 +2767,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma coleção tem 24 peças. O Dedé usa um terço. Depois usa metade do que sobrou. Quantas peças sobram no fim?",
+                    "prompt": "Debinha pintou 6 das 8 partes iguais de uma barra. Dedé tem uma barra do mesmo tamanho, com 4 partes iguais. Quantas partes ele pinta para ficar igual?",
                     "hints": [
-                      "Reparta as 24 em 3 partes e tire uma. Quantas sobram?",
-                      "Agora tire metade do que sobrou."
+                      "Uma parte de Dedé tem o tamanho de quantas partes de Debinha?",
+                      "Junte as 6 partes de 2 em 2."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2777,23 +2778,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 8,
+                      "value": 3,
                       "tolerance": 0,
                       "misreads": [
                         {
+                          "value": 6,
+                          "feedback": "A barra de Dedé só tem 4 partes. As partes dele são maiores."
+                        },
+                        {
+                          "value": 2,
+                          "feedback": "2 partes de 4 são a metade. Debinha pintou mais que a metade."
+                        },
+                        {
                           "value": 4,
-                          "feedback": "4 é 24 menos 8 menos 12. A metade é só do que sobrou, não das 24."
-                        },
-                        {
-                          "value": 16,
-                          "feedback": "16 é depois de usar o um terço. Ele usou mais."
-                        },
-                        {
-                          "value": 12,
-                          "feedback": "12 é a metade de 24. Primeiro ele usou um terço."
+                          "feedback": "4 partes são a barra toda. Debinha deixou um pedaço sem pintar."
                         }
                       ],
-                      "explanation": "Um terço de 24 é 8: sobram 16. Metade de 16 é 8: sobram 8."
+                      "explanation": "Cada parte de Dedé vale 2 de Debinha. 6 ÷ 2 = 3: 3/4 é igual a 6/8."
                     },
                     "representationTools": "math-board"
                   }
@@ -2932,7 +2933,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A Debinha usou metade das peças. Depois usou um terço do que sobrou. No fim sobraram 10 peças. Quantas havia no começo?",
+                    "prompt": "Debinha usou metade das peças. Depois usou um terço do que sobrou. No fim sobraram 10 peças. Quantas havia no começo?",
                     "hints": [
                       "Comece pelo fim. As 10 peças são 2 de 3 partes iguais. Quanto vale uma?",
                       "Você achou quantas havia antes do um terço. Isso era metade do começo."
@@ -3030,7 +3031,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 29",
-        "description": "Resolver, conferir e explicar uma relação de porcentagem.",
+        "description": "Resolver e conferir um problema sobre comparação de frações.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3098,34 +3099,35 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um jogo custa 80 reais e está com 25% de desconto. 25% é o mesmo que um quarto. De quantos reais é o desconto?",
+                    "prompt": "Duas barras de chocolate são iguais. Dedé comeu 1/2 da barra dele. Debinha comeu 3/8 da barra dela. Quem comeu mais?",
                     "hints": [
-                      "Reparta os 80 reais em 4 partes iguais.",
-                      "Metade de 80 é 40. Quanto é metade de 40?"
+                      "Corte a barra de Dedé em 8 pedaços. Quantos formam a metade?",
+                      "Compare os pedaços do mesmo tamanho."
                     ],
-                    "kind": "numeric",
+                    "kind": "choice",
                     "config": {
-                      "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"]
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Debinha"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Dedé"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Os dois comeram igual"
+                        }
+                      ]
                     },
                     "solution": {
-                      "value": 20,
-                      "tolerance": 0,
-                      "misreads": [
-                        {
-                          "value": 25,
-                          "feedback": "25% não são 25 reais. É um quarto do preço."
-                        },
-                        {
-                          "value": 60,
-                          "feedback": "60 é o que se paga depois do desconto. A pergunta quer o desconto."
-                        },
-                        {
-                          "value": 40,
-                          "feedback": "40 é a metade do preço. O desconto é um quarto."
-                        }
-                      ],
-                      "explanation": "Um quarto de 80 é 80 ÷ 4 = 20 reais."
+                      "answerId": "opcao-2",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "O 3 é maior que o 1, mas cada pedaço de 3/8 é bem menor que uma metade.",
+                        "opcao-3": "Para comer igual, Debinha precisaria comer 4/8, que é a metade."
+                      },
+                      "explanation": "1/2 é o mesmo que 4/8. 4/8 é mais que 3/8: Dedé comeu mais."
                     },
                     "representationTools": "math-board"
                   }
@@ -3528,7 +3530,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 32",
-        "description": "Resolver, conferir e explicar uma relação de porcentagem.",
+        "description": "Resolver e conferir um problema sobre desconto e troco.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3596,10 +3598,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma mochila custava 100 reais. O preço subiu 50%. Depois caiu 50% do preço novo. Quanto ela custa agora?",
+                    "prompt": "Uma mochila custa 60 reais e está com 10% de desconto. Dedé paga com 100 reais. Quantos reais ele recebe de troco?",
                     "hints": [
-                      "50% é a metade. Some metade de 100 ao preço.",
-                      "Agora tire metade do preço novo."
+                      "10% é 1 de 10 partes iguais. Quanto é 1 parte de 60?",
+                      "Tire o desconto do preço. Depois tire esse preço dos 100 reais."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3607,23 +3609,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 75,
+                      "value": 46,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 100,
-                          "feedback": "A subida foi sobre 100. A queda foi sobre um preço maior."
+                          "value": 40,
+                          "feedback": "40 seria o troco sem o desconto."
                         },
                         {
-                          "value": 150,
-                          "feedback": "150 é depois de subir. O preço ainda caiu."
+                          "value": 54,
+                          "feedback": "54 reais é o preço com o desconto. Falta achar o troco."
                         },
                         {
                           "value": 50,
-                          "feedback": "50 é metade de 100. A queda é metade do preço novo."
+                          "feedback": "10% de 60 são 6 reais, e não 10."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "6 reais é o desconto. Falta achar o preço e o troco."
                         }
                       ],
-                      "explanation": "50% é metade. Metade de 100 é 50: fica 150. Metade de 150 é 75."
+                      "explanation": "10% de 60 são 6 reais. A mochila fica por 54. O troco é 100 − 54 = 46."
                     },
                     "representationTools": "math-board"
                   }
@@ -3863,7 +3869,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 34",
-        "description": "Resolver, conferir e explicar uma relação de proporcao.",
+        "description": "Resolver e conferir um problema sobre número com vírgula entre dois inteiros.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3931,8 +3937,11 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Neste mapa, cada 1 cm vale 30 metros de verdade. A rua mede 4 cm no mapa. Quantos metros ela tem?",
-                    "hints": ["Quantos metros vale 1 cm do mapa?", "2 cm valem 60 metros. E 4 cm?"],
+                    "prompt": "Entre o 3 e o 4, a reta tem 5 partes iguais. Que número fica no 2º tracinho depois do 3?",
+                    "hints": [
+                      "1 inteiro repartido em 5 partes: quanto vale cada uma?",
+                      "O 1º tracinho é 3,2. Qual é o próximo?"
+                    ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
@@ -3942,23 +3951,27 @@
                       }
                     },
                     "solution": {
-                      "value": 120,
+                      "value": 3.4,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 34,
-                          "feedback": "34 é 30 mais 4. Cada centímetro vale 30 metros."
+                          "value": 3.2,
+                          "feedback": "3,2 fica no 1º tracinho. Ande mais uma parte."
                         },
                         {
-                          "value": 90,
-                          "feedback": "90 metros são 3 cm. A rua tem 4."
+                          "value": 5,
+                          "feedback": "5 passa do 4. O tracinho está entre o 3 e o 4."
                         },
                         {
-                          "value": 30,
-                          "feedback": "30 metros são só 1 cm do mapa."
+                          "value": 3.5,
+                          "feedback": "3,5 fica no meio, entre o 2º e o 3º tracinho."
+                        },
+                        {
+                          "value": 3.02,
+                          "feedback": "3,02 fica quase em cima do 3."
                         }
                       ],
-                      "explanation": "São 4 pedaços de 30 metros: 30 + 30 + 30 + 30 = 120."
+                      "explanation": "Do 3 ao 4 há 1 inteiro. Em 5 partes, cada uma vale 0,2. No 2º tracinho está 3 + 0,4 = 3,4."
                     },
                     "representationTools": "math-board"
                   }
@@ -5209,7 +5222,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 42",
-        "description": "Resolver, conferir e explicar uma relação de area.",
+        "description": "Resolver e conferir um problema sobre contorno com meio metro.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5277,34 +5290,37 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O piso tem 6 por 5 ladrilhos. Tiraram um pedaço quadrado de 2 por 2. Quantos ladrilhos ficaram?",
+                    "prompt": "Um tapete mede 2,5 metros por 2 metros. Quantos metros tem a volta toda?",
                     "hints": [
-                      "Quantos ladrilhos tem o piso inteiro?",
-                      "Quantos há no quadrado de 2 por 2? Tire esses."
+                      "Junte primeiro os dois lados de 2,5 metros.",
+                      "Agora junte os dois lados de 2 metros."
                     ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"]
+                      "acceptedForms": ["integer", "decimal", "fraction"],
+                      "unit": {
+                        "symbol": "m"
+                      }
                     },
                     "solution": {
-                      "value": 26,
+                      "value": 9,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 30,
-                          "feedback": "30 é o piso inteiro. Falta tirar o pedaço."
+                          "value": 4.5,
+                          "feedback": "4,5 são só dois lados. O tapete tem quatro."
                         },
                         {
-                          "value": 28,
-                          "feedback": "28 tira só 2. O quadrado de 2 por 2 tem mais ladrilhos."
+                          "value": 5,
+                          "feedback": "5 são só os dois lados de 2,5 metros. Faltam os outros dois."
                         },
                         {
-                          "value": 4,
-                          "feedback": "4 são os ladrilhos que saíram."
+                          "value": 8,
+                          "feedback": "Os dois lados maiores medem 2,5 cada um. Juntos dão 5, e não 4."
                         }
                       ],
-                      "explanation": "O piso tem 6 × 5 = 30 ladrilhos. O pedaço tem 2 × 2 = 4. 30 − 4 = 26."
+                      "explanation": "2,5 + 2,5 = 5 e 2 + 2 = 4. A volta toda tem 5 + 4 = 9 metros."
                     },
                     "representationTools": "math-board"
                   }

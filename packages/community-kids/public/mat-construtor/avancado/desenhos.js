@@ -534,22 +534,6 @@ function graficoDaSemana({ valores, linhas, unidade, rotulos, tocar = [], marcad
     .join('')
   return svg(368, 228, fundo + barras + toques)
 }
-// As peças que sobraram da divisão: bolinhas, figurinhas, canetas ou botões, em fila.
-function pecasDeFora(caso, quantas) {
-  const peca = {
-    125: (x) => pt(x, 26, 14, blue),
-    126: (x) => rect(x - 13, 8, 26, 36, gold, 3) + pt(x, 24, 7, 'white'),
-    127: (x) =>
-      rect(x - 6, 14, 12, 34, mint, 2) +
-      path('M' + (x - 6) + ' 14L' + x + ' 3L' + (x + 6) + ' 14Z', 'white'),
-    128: (x) => pt(x, 26, 15, red) + pt(x - 4, 26, 2, 'white') + pt(x + 4, 26, 2, 'white'),
-  }[caso]
-  return svg(
-    240,
-    54,
-    rep(quantas, (j) => peca(120 + (j - (quantas - 1) / 2) * 38)),
-  )
-}
 // As cinco peças de 4 quadradinhos, cada casa em [coluna, linha].
 const PECAS = [
   [

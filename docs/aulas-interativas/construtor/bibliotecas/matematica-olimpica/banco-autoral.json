@@ -646,14 +646,14 @@
   },
   {
     "topic": "decimal",
-    "prompt": "Use os algarismos 0, 2 e 3, uma vez cada um. Qual é o maior número de três algarismos que dá para formar?",
-    "answer": "320",
-    "value": 320,
+    "prompt": "Use os algarismos 0, 3, 5 e 7, uma vez cada um. Qual é o maior número de quatro algarismos que dá para formar?",
+    "answer": "7530",
+    "value": 7530,
     "kind": "numeric",
-    "solution": "O 3 vai nas centenas e o 2 nas dezenas. O 0 fica no fim: 320.",
+    "solution": "O maior algarismo vai na frente. Depois os outros, do maior para o menor: 7.530.",
     "hints": [
-      "Qual algarismo deve ficar nas centenas para o número ser grande?",
-      "Dos dois que sobraram, qual vai nas dezenas?"
+      "O primeiro algarismo vale mais. Qual carta vai na frente?",
+      "Ponha as outras cartas da maior para a menor."
     ],
     "unit": null,
     "id": "mo.construtor.decimal.intermediate.1",
@@ -665,14 +665,14 @@
   },
   {
     "topic": "decimal",
-    "prompt": "Use os algarismos 0, 3 e 4, uma vez cada um. Qual é o maior número ímpar de três algarismos que dá para formar?",
-    "answer": "403",
-    "value": 403,
+    "prompt": "Use os algarismos 0, 2, 4, 7 e 9, uma vez cada um. Qual é o menor número de cinco algarismos que dá para formar?",
+    "answer": "20479",
+    "value": 20479,
     "kind": "numeric",
-    "solution": "Para ser ímpar, o número acaba em 3. Sobram o 4 e o 0: 403.",
+    "solution": "O zero não pode ir na frente, então começa o 2. Depois vêm 0, 4, 7 e 9: 20.479.",
     "hints": [
-      "Um número é ímpar ou par por causa do último algarismo. Qual destes serve?",
-      "O último é o 3. Arrume o 4 e o 0 nos outros lugares."
+      "O zero não pode ser o primeiro. Qual é a menor carta depois dele?",
+      "Depois da primeira carta, ponha as outras da menor para a maior."
     ],
     "unit": null,
     "id": "mo.construtor.decimal.intermediate.2",
@@ -684,14 +684,14 @@
   },
   {
     "topic": "decimal",
-    "prompt": "Use os algarismos 0, 4 e 5, uma vez cada um. Qual é o menor número de três algarismos que dá para formar?",
-    "answer": "405",
-    "value": 405,
+    "prompt": "Use os algarismos 0, 2, 5, 6 e 8, uma vez cada um. Qual número de cinco algarismos fica mais perto de 60.000?",
+    "answer": "60258",
+    "value": 60258,
     "kind": "numeric",
-    "solution": "O 0 não pode ir na frente. O 4 vai nas centenas e o 0 nas dezenas: 405.",
+    "solution": "Começando com 6 e 0, o menor é 60.258: passa só 258. Abaixo de 60.000, o maior é 58.620, que está mais longe.",
     "hints": [
-      "O 0 pode ficar nas centenas?",
-      "Dos outros dois, qual deixa o número menor? Depois ponha o 0."
+      "Comece com 6. Qual carta deixa o número logo acima de 60.000?",
+      "Depois de 6 e 0, ponha as outras da menor para a maior."
     ],
     "unit": null,
     "id": "mo.construtor.decimal.intermediate.3",
@@ -703,15 +703,12 @@
   },
   {
     "topic": "decimal",
-    "prompt": "Use os algarismos 0, 5 e 6, uma vez cada um. Quantos números de três algarismos dá para formar?",
-    "answer": "4",
-    "value": 4,
+    "prompt": "Um número tem 3 centenas de milhar, 4 milhares, 12 dezenas e 5 unidades. Que número é esse?",
+    "answer": "304125",
+    "value": 304125,
     "kind": "numeric",
-    "solution": "São 506, 560, 605 e 650: 4 números.",
-    "hints": [
-      "Escreva os números que começam com 5.",
-      "Agora os que começam com 6. O 0 pode começar?"
-    ],
+    "solution": "300.000 + 4.000 + 120 + 5 = 304.125. As 12 dezenas viram 1 centena e 2 dezenas.",
+    "hints": ["Quanto valem 12 dezenas?", "Não há dezena de milhar. Nesse lugar vai o zero."],
     "unit": null,
     "id": "mo.construtor.decimal.intermediate.4",
     "band": "construtor",
@@ -741,14 +738,14 @@
   },
   {
     "topic": "decimal",
-    "prompt": "Use os algarismos 0, 3 e 4, sem repetir nenhum. Qual é o menor número de 3 algarismos que dá para formar?",
-    "answer": "304",
-    "value": 304,
+    "prompt": "Uma senha tem 3 algarismos. O do meio é 7. O primeiro é o dobro do último. Os três juntos somam 13. Qual é a senha?",
+    "answer": "472",
+    "value": 472,
     "kind": "numeric",
-    "solution": "O zero não pode ficar na frente, então a centena é 3. Na dezena vai o 0 e na unidade o 4: 304.",
+    "solution": "Tirando o 7, os outros dois somam 13 − 7 = 6. O dobro e o último somam 6: são 4 e 2. A senha é 472.",
     "hints": [
-      "O zero não pode ficar na frente. Qual é o menor algarismo que pode?",
-      "A centena já é 3. Que algarismo deixa a dezena menor?"
+      "Tire o 7 do total. Quanto somam os outros dois?",
+      "Um é o dobro do outro e juntos dão 6. Quais são?"
     ],
     "unit": null,
     "id": "mo.construtor.decimal.advanced.2",
@@ -760,7 +757,7 @@
   },
   {
     "topic": "decimal",
-    "prompt": "O Dedé usou os algarismos 0, 4 e 5 e formou 405, 450, 504 e 540. Por que ele não contou o 045?",
+    "prompt": "Dedé usou os algarismos 0, 4 e 5 e formou 405, 450, 504 e 540. Por que ele não contou o 045?",
     "answer": "É o mesmo que 45, que tem 2 algarismos",
     "choices": [
       {
@@ -885,14 +882,14 @@
   },
   {
     "topic": "igualdade",
-    "prompt": "Duas caixas iguais e mais 2 valem 14. Quanto vale cada caixa?",
+    "prompt": "De um lado há 3 caixas iguais e mais 4. Do outro, 1 caixa igual e mais 16. Os dois lados valem o mesmo. Quanto vale cada caixa?",
     "answer": "6",
     "value": 6,
     "kind": "numeric",
-    "solution": "Tire 2 dos dois lados: 14 − 2 = 12. São duas caixas iguais: 12 ÷ 2 = 6.",
+    "solution": "Tirando 1 caixa de cada lado, ficam 2 caixas mais 4 iguais a 16. As 2 caixas valem 12, e cada uma vale 6.",
     "hints": [
-      "Tire dos dois lados o 2 que está fora das caixas.",
-      "Sobrou só o valor das duas caixas. Reparta ao meio."
+      "Tire 1 caixa de cada lado. O que sobra?",
+      "Depois tire 4 de cada lado e divida o resto por 2."
     ],
     "unit": null,
     "id": "mo.construtor.igualdade.intermediate.1",
@@ -904,14 +901,14 @@
   },
   {
     "topic": "igualdade",
-    "prompt": "Três caixas iguais e mais 3 valem 18. Quanto vale cada caixa?",
-    "answer": "5",
-    "value": 5,
+    "prompt": "Pensei em três números: o verde, o azul e o rosa. O azul é o dobro do verde. O rosa é 2 a mais que o azul. Juntos, os três somam 37. Qual é o número verde?",
+    "answer": "7",
+    "value": 7,
     "kind": "numeric",
-    "solution": "Tire 3 dos dois lados: 18 − 3 = 15. São três caixas iguais: 15 ÷ 3 = 5.",
+    "solution": "O verde vale 1 parte, o azul 2 e o rosa 2 e mais 2. São 5 partes e mais 2: 37 − 2 = 35 e 35 ÷ 5 = 7.",
     "hints": [
-      "Tire dos dois lados o 3 que está fora das caixas.",
-      "O que sobrou é de três caixas iguais. Reparta em 3."
+      "Tire os 2 a mais do rosa. Quanto somam as partes iguais?",
+      "São 5 partes iguais. Quanto vale cada uma?"
     ],
     "unit": null,
     "id": "mo.construtor.igualdade.intermediate.2",
@@ -958,14 +955,14 @@
   },
   {
     "topic": "igualdade",
-    "prompt": "A Debinha tem o triplo de figurinhas do Dedé. Ela dá 2 figurinhas para ele, e os dois ficam com a mesma quantidade. Quantas a Debinha tinha no começo?",
+    "prompt": "Debinha tem o triplo de figurinhas de Dedé. Ela dá 2 figurinhas para ele, e os dois ficam com a mesma quantidade. Quantas Debinha tinha no começo?",
     "answer": "6",
     "value": 6,
     "kind": "numeric",
-    "solution": "Faça montinhos iguais: 3 da Debinha e 1 do Dedé. Ela passa 1 montinho e ficam 2 para cada um. O montinho tem 2 figurinhas, então ela tinha 3 × 2 = 6.",
+    "solution": "Faça montinhos iguais: 3 de Debinha e 1 de Dedé. Ela passa 1 montinho e ficam 2 para cada um. O montinho tem 2 figurinhas, então ela tinha 3 × 2 = 6.",
     "hints": [
-      "Escolha com quantas o Dedé começa. Passe 2 e veja se as barras ficam iguais.",
-      "A Debinha tem 3 montinhos e o Dedé tem 1. Quantos montinhos ela passa para empatar?"
+      "Escolha com quantas Dedé começa. Passe 2 e veja se as barras ficam iguais.",
+      "Debinha tem 3 montinhos e Dedé tem 1. Quantos montinhos ela passa para empatar?"
     ],
     "unit": null,
     "id": "mo.construtor.igualdade.advanced.1",
@@ -996,7 +993,7 @@
   },
   {
     "topic": "igualdade",
-    "prompt": "A Debinha tinha o triplo de conchas do Dedé. Ela deu 4 conchas, e os dois ficaram iguais. O Dedé tinha 4 conchas no começo. Por quê?",
+    "prompt": "Debinha tinha o triplo de conchas de Dedé. Ela deu 4 conchas, e os dois ficaram iguais. Dedé tinha 4 conchas no começo. Por quê?",
     "answer": "Ela tinha 3 montinhos iguais ao dele e deu 1 inteiro",
     "choices": [
       {
@@ -1014,7 +1011,7 @@
     "kind": "choice",
     "solution": "São 3 montinhos dela e 1 dele. Para empatar, 1 montinho muda de lado e ficam 2 para cada um. Ela deu 4 conchas, então cada montinho tem 4.",
     "hints": [
-      "Imagine as conchas da Debinha em 3 montinhos iguais ao do Dedé.",
+      "Imagine as conchas de Debinha em 3 montinhos iguais ao de Dedé.",
       "Quantos montinhos precisam mudar de lado para cada um ficar com 2?"
     ],
     "id": "mo.construtor.igualdade.advanced.3",
@@ -1151,27 +1148,16 @@
   },
   {
     "topic": "ciclo",
-    "prompt": "As figuras se repetem assim: estrela, círculo, quadrado. Qual figura fica na posição 29?",
-    "answer": "Círculo",
-    "choices": [
-      {
-        "label": "Estrela",
-        "feedback": "A estrela começa cada grupo. Na 27ª um grupo acabou. Conte a partir daí."
-      },
-      {
-        "label": "Círculo"
-      },
-      {
-        "label": "Quadrado",
-        "feedback": "O quadrado fecha cada grupo: 3, 6, 9… O 29 não está nessa lista."
-      }
-    ],
-    "kind": "choice",
-    "solution": "Na 27ª um grupo acabou. Depois vêm a estrela, na 28ª, e o círculo, na 29ª.",
+    "prompt": "Uma sequência começa em 8 e sobe de 4 em 4. Em que posição aparece o número 40?",
+    "answer": "9",
+    "value": 9,
+    "kind": "numeric",
+    "solution": "De 8 até 40 faltam 32, que são 8 aumentos de 4. Com o primeiro número, o 40 fica na 9ª posição.",
     "hints": [
-      "Conte de 3 em 3 até chegar perto de 29.",
-      "Na 27ª um grupo acabou. Quais são as duas figuras seguintes?"
+      "Quanto falta de 8 até 40? Quantos aumentos de 4 são?",
+      "O 8 já é o 1º número. Junte ele aos aumentos."
     ],
+    "unit": null,
     "id": "mo.construtor.ciclo.intermediate.2",
     "band": "construtor",
     "difficulty": "intermediate",
@@ -1181,24 +1167,13 @@
   },
   {
     "topic": "ciclo",
-    "prompt": "As figuras se repetem assim: estrela, círculo, quadrado. Qual figura fica na posição 30?",
-    "answer": "Quadrado",
-    "choices": [
-      {
-        "label": "Estrela",
-        "feedback": "A estrela começa cada grupo. Veja onde o 30 cai ao contar de 3 em 3."
-      },
-      {
-        "label": "Círculo",
-        "feedback": "O círculo fica no meio de cada grupo. Veja onde o 30 cai ao contar de 3 em 3."
-      },
-      {
-        "label": "Quadrado"
-      }
-    ],
-    "kind": "choice",
-    "solution": "De 3 em 3 se chega certinho a 30. Ali um grupo acaba: quadrado.",
-    "hints": ["Conte de 3 em 3. Você cai no 30?", "Que figura fecha cada grupo de 3?"],
+    "prompt": "Uma sequência começa em 0,5 e soma 0,5 de cada vez. Qual é o 9º número?",
+    "answer": "4.5",
+    "value": 4.5,
+    "kind": "numeric",
+    "solution": "O 2º número é 1, o 4º é 2 e o 8º é 4. O 9º é 4 + 0,5 = 4,5.",
+    "hints": ["Dois aumentos de 0,5 formam 1 inteiro.", "O 8º número é 4. Qual vem depois?"],
+    "unit": null,
     "id": "mo.construtor.ciclo.intermediate.3",
     "band": "construtor",
     "difficulty": "intermediate",
@@ -1291,14 +1266,14 @@
   },
   {
     "topic": "ciclo",
-    "prompt": "O padrão repete estrela, círculo, quadrado. De quantas em quantas posições o quadrado aparece?",
-    "answer": "3",
-    "value": 3,
+    "prompt": "Uma luz azul pisca de 4 em 4 segundos. Uma amarela pisca de 6 em 6. Elas acabaram de piscar juntas. Daqui a quantos segundos piscam juntas de novo?",
+    "answer": "12",
+    "value": 12,
     "kind": "numeric",
-    "solution": "Os quadrados estão nas posições 3, 6, 9 e 12. A cada 3 posições aparece um.",
+    "solution": "A azul pisca em 4, 8 e 12. A amarela pisca em 6 e 12. As duas piscam juntas no segundo 12.",
     "hints": [
-      "Continue o padrão e marque as posições dos quadrados.",
-      "O primeiro quadrado está na 3ª posição. Onde está o segundo?"
+      "Em que segundos a azul pisca? Conte de 4 em 4.",
+      "Agora conte a amarela, de 6 em 6. Qual número aparece nas duas listas primeiro?"
     ],
     "unit": null,
     "id": "mo.construtor.ciclo.advanced.3",
@@ -1310,27 +1285,16 @@
   },
   {
     "topic": "ciclo",
-    "prompt": "O padrão repete estrela, círculo, quadrado. Que figura está na posição 36?",
-    "answer": "Quadrado",
-    "choices": [
-      {
-        "label": "Estrela",
-        "feedback": "A estrela começa cada bloco. Ela está na posição 34 e na 37."
-      },
-      {
-        "label": "Círculo",
-        "feedback": "O círculo está na posição 35 e na 38."
-      },
-      {
-        "label": "Quadrado"
-      }
-    ],
-    "kind": "choice",
-    "solution": "O bloco tem 3 figuras. 36 ÷ 3 = 12 blocos inteiros, sem sobrar nada. A posição 36 é a última de um bloco: quadrado.",
+    "prompt": "Pense nos números de 1 a 24. Quantos deles não são múltiplos de 4?",
+    "answer": "18",
+    "value": 18,
+    "kind": "numeric",
+    "solution": "De 4 em 4 até 24 há 6 múltiplos: 24 ÷ 4 = 6. Os outros são 24 − 6 = 18.",
     "hints": [
-      "Em que posições os quadrados aparecem? Comece por 3 e 6.",
-      "Veja se 36 fecha blocos inteiros de 3 ou se sobra alguma posição."
+      "Conte de 4 em 4 até o 24. Quantos múltiplos são?",
+      "Tire esses múltiplos dos 24 números."
     ],
+    "unit": null,
     "id": "mo.construtor.ciclo.advanced.4",
     "band": "construtor",
     "difficulty": "advanced",
@@ -1382,10 +1346,10 @@
     "answer": "11",
     "value": 11,
     "kind": "numeric",
-    "solution": "São 6 na frente, a Debinha e 4 atrás: 6 + 1 + 4 = 11.",
+    "solution": "São 6 na frente, Debinha e 4 atrás: 6 + 1 + 4 = 11.",
     "hints": [
       "Desenhe a fila com os botões: quem está na frente e quem está atrás.",
-      "Junte as 6 da frente e as 4 de trás. Depois conte a Debinha."
+      "Junte as 6 da frente e as 4 de trás. Depois conte Debinha."
     ],
     "unit": null,
     "id": "mo.construtor.fila.basic.3",
@@ -1416,14 +1380,14 @@
   },
   {
     "topic": "fila",
-    "prompt": "A fila tem 12 crianças. A Debinha é a 3ª da esquerda para a direita. O Dedé é o 4º da direita para a esquerda. Quantas crianças há entre eles?",
+    "prompt": "A fila tem 12 crianças. Debinha é a 3ª da esquerda para a direita. Dedé é o 4º da direita para a esquerda. Quantas crianças há entre eles?",
     "answer": "5",
     "value": 5,
     "kind": "numeric",
-    "solution": "Contando da esquerda, o Dedé é o 9º. Entre a 3ª e o 9º estão 4, 5, 6, 7 e 8: 5 crianças.",
+    "solution": "Contando da esquerda, Dedé é o 9º. Entre a 3ª e o 9º estão 4, 5, 6, 7 e 8: 5 crianças.",
     "hints": [
-      "Ache o lugar do Dedé contando da esquerda.",
-      "Agora conte só quem ficou no meio, sem a Debinha e sem o Dedé."
+      "Ache o lugar de Dedé contando da esquerda.",
+      "Agora conte só quem ficou no meio, sem Debinha e sem Dedé."
     ],
     "unit": null,
     "id": "mo.construtor.fila.intermediate.1",
@@ -1435,14 +1399,14 @@
   },
   {
     "topic": "fila",
-    "prompt": "Na fila há 3 crianças antes da Debinha, 6 entre ela e o Dedé e 3 depois dele. Quantas crianças há na fila?",
+    "prompt": "Na fila há 3 crianças antes de Debinha, 6 entre ela e Dedé e 3 depois dele. Quantas crianças há na fila?",
     "answer": "14",
     "value": 14,
     "kind": "numeric",
-    "solution": "3 + 1 + 6 + 1 + 3 = 14 crianças, com a Debinha e o Dedé.",
+    "solution": "3 + 1 + 6 + 1 + 3 = 14 crianças, com Debinha e Dedé.",
     "hints": [
-      "Monte a fila em ordem: antes, a Debinha, o meio, o Dedé, depois.",
-      "Você contou a Debinha e o Dedé?"
+      "Monte a fila em ordem: antes, Debinha, o meio, Dedé, depois.",
+      "Você contou Debinha e Dedé?"
     ],
     "unit": null,
     "id": "mo.construtor.fila.intermediate.2",
@@ -1454,13 +1418,13 @@
   },
   {
     "topic": "fila",
-    "prompt": "A fila tem 14 crianças. A Debinha é a 10ª da esquerda para a direita. O Dedé é o 9º da direita para a esquerda. Quantas crianças há entre eles?",
+    "prompt": "A fila tem 14 crianças. Debinha é a 10ª da esquerda para a direita. Dedé é o 9º da direita para a esquerda. Quantas crianças há entre eles?",
     "answer": "3",
     "value": 3,
     "kind": "numeric",
-    "solution": "Contando da esquerda, o Dedé é o 6º. Entre o 6º e a 10ª estão 7, 8 e 9: 3 crianças.",
+    "solution": "Contando da esquerda, Dedé é o 6º. Entre o 6º e a 10ª estão 7, 8 e 9: 3 crianças.",
     "hints": [
-      "Conte da esquerda o lugar do Dedé. Há 8 crianças à direita dele.",
+      "Conte da esquerda o lugar de Dedé. Há 8 crianças à direita dele.",
       "Agora conte quem está entre os dois lugares."
     ],
     "unit": null,
@@ -1473,13 +1437,13 @@
   },
   {
     "topic": "fila",
-    "prompt": "A fila tem 15 crianças. O Dedé está bem no meio. Quantas crianças estão na frente dele?",
+    "prompt": "A fila tem 15 crianças. Dedé está bem no meio. Quantas crianças estão na frente dele?",
     "answer": "7",
     "value": 7,
     "kind": "numeric",
-    "solution": "Tirando o Dedé, sobram 14. Metade fica na frente: 7 crianças.",
+    "solution": "Tirando Dedé, sobram 14. Metade fica na frente: 7 crianças.",
     "hints": [
-      "Tire o Dedé da fila. Quantas crianças sobram?",
+      "Tire Dedé da fila. Quantas crianças sobram?",
       "No meio, há tantas na frente quantas atrás."
     ],
     "unit": null,
@@ -1492,7 +1456,7 @@
   },
   {
     "topic": "fila",
-    "prompt": "A Debinha é a 5ª da fila, contando da frente. Contando de trás, ela é a 7ª. Quantas crianças há na fila?",
+    "prompt": "Debinha é a 5ª da fila, contando da frente. Contando de trás, ela é a 7ª. Quantas crianças há na fila?",
     "answer": "11",
     "value": 11,
     "kind": "numeric",
@@ -2122,14 +2086,14 @@
   },
   {
     "topic": "regua",
-    "prompt": "Uma fita começa na marca 7 da régua e termina na marca 16. Quantos centímetros ela mede?",
-    "answer": "9",
-    "value": 9,
+    "prompt": "Uma fita começa na marca 7 da régua e termina em 15,5. Quantos centímetros ela mede?",
+    "answer": "8.5",
+    "value": 8.5,
     "kind": "numeric",
-    "solution": "Do 7 ao 16 são 9 espaços de 1 cm: 16 − 7 = 9 cm.",
+    "solution": "Do 7 ao 15 são 8 espaços. Mais meio espaço: 8,5 cm.",
     "hints": [
-      "Marque os espaços da régua que ficam embaixo da fita.",
-      "Do 7 ao 10 são 3. Continue até o 16."
+      "Quantos espaços inteiros a fita cobre a partir do 7?",
+      "Meio espaço vale 0,5 cm. Junte aos inteiros."
     ],
     "unit": "cm",
     "id": "mo.construtor.regua.basic.3",
@@ -2141,7 +2105,7 @@
     "figure": {
       "kind": "illustration",
       "title": "Observe e mostre sua ideia",
-      "description": "Uma fita começa na marca 7 da régua e termina na marca 16. Quantos centímetros ela mede?",
+      "description": "Uma fita começa na marca 7 da régua e termina em 15,5. Quantos centímetros ela mede?",
       "width": 800,
       "height": 440,
       "elements": [
@@ -2480,14 +2444,14 @@
   },
   {
     "topic": "regua",
-    "prompt": "Uma fita mede 2 metros. Outra mede 235 centímetros. Quantos centímetros uma tem a mais que a outra?",
-    "answer": "35",
-    "value": 35,
+    "prompt": "Uma fita vai da marca 2,5 à marca 9 da régua. Quantos centímetros ela mede?",
+    "answer": "6.5",
+    "value": 6.5,
     "kind": "numeric",
-    "solution": "2 metros são 200 centímetros. 235 − 200 = 35.",
+    "solution": "Da marca 2,5 até a 3 é meio centímetro. Da 3 até a 9 são 6. A fita mede 6,5 centímetros.",
     "hints": [
-      "1 metro são 100 centímetros. Passe a primeira fita para centímetros.",
-      "Agora as duas estão em centímetros. Compare."
+      "Quanto falta da marca 2,5 até a marca 3?",
+      "Quantos centímetros há da marca 3 até a 9? Junte os dois pedaços."
     ],
     "unit": "cm",
     "id": "mo.construtor.regua.intermediate.1",
@@ -2499,27 +2463,16 @@
   },
   {
     "topic": "regua",
-    "prompt": "Uma fita azul mede 3 metros. Uma rosa mede 280 centímetros. Qual é a mais comprida?",
-    "answer": "A azul",
-    "choices": [
-      {
-        "label": "A azul"
-      },
-      {
-        "label": "A rosa, porque 280 é maior que 3",
-        "feedback": "O 3 são metros e o 280 são centímetros. Passe para a mesma unidade."
-      },
-      {
-        "label": "As duas medem o mesmo",
-        "feedback": "3 metros não são 280 centímetros. Faça a troca."
-      }
-    ],
-    "kind": "choice",
-    "solution": "3 metros são 300 centímetros. É mais que 280.",
+    "prompt": "Uma fita de 6 centímetros começa na marca 2,5 da régua. Em que marca ela termina?",
+    "answer": "8.5",
+    "value": 8.5,
+    "kind": "numeric",
+    "solution": "Da marca 2,5, ande 6 centímetros: 2,5 + 6 = 8,5.",
     "hints": [
-      "1 metro são 100 centímetros. Quantos há em 3 metros?",
-      "Compare esse número com 280."
+      "Ponha o começo da fita na marca 2,5 e ande 1 centímetro. Onde você chega?",
+      "Continue de 1 em 1 até completar 6 centímetros."
     ],
+    "unit": null,
     "id": "mo.construtor.regua.intermediate.2",
     "band": "construtor",
     "difficulty": "intermediate",
@@ -2529,12 +2482,15 @@
   },
   {
     "topic": "regua",
-    "prompt": "Uma fita mede 380 centímetros. Quantos centímetros faltam para ela ter 4 metros?",
-    "answer": "20",
-    "value": 20,
+    "prompt": "A reta vai de 0 a 1 e tem 8 partes iguais. Contando a partir do 0, em que tracinho fica a fração 3/4?",
+    "answer": "6",
+    "value": 6,
     "kind": "numeric",
-    "solution": "4 metros são 400 centímetros. 400 − 380 = 20.",
-    "hints": ["Quantos centímetros há em 4 metros?", "Quanto falta de 380 até esse número?"],
+    "solution": "Cada quarto da reta vale 2 partes de 8. Três quartos são 6 partes: 6º tracinho.",
+    "hints": [
+      "Divida a reta em 4 partes iguais. Cada quarto pega quantos tracinhos?",
+      "3/4 são três dessas partes."
+    ],
     "unit": "cm",
     "id": "mo.construtor.regua.intermediate.3",
     "band": "construtor",
@@ -2545,24 +2501,16 @@
   },
   {
     "topic": "regua",
-    "prompt": "Três pedaços de fita medem 80 centímetros cada um. Juntos eles passam de 2 metros?",
-    "answer": "Sim, eles medem 240 centímetros",
-    "choices": [
-      {
-        "label": "Não, eles medem 83 centímetros",
-        "feedback": "83 é 80 mais 3. O 3 é o número de pedaços."
-      },
-      {
-        "label": "Não, eles medem 160 centímetros",
-        "feedback": "160 são só 2 pedaços. São 3."
-      },
-      {
-        "label": "Sim, eles medem 240 centímetros"
-      }
+    "prompt": "A reta vai de 0 a 1 e tem 10 partes iguais. Que número fica no 7º tracinho depois do 0?",
+    "answer": "0.7",
+    "value": 0.7,
+    "kind": "numeric",
+    "solution": "São 10 partes iguais, e cada uma vale 0,1. Sete partes valem 0,7.",
+    "hints": [
+      "O 1 foi repartido em 10 partes. Quanto vale cada uma?",
+      "No 1º tracinho está 0,1. No 2º está 0,2. Continue."
     ],
-    "kind": "choice",
-    "solution": "80 + 80 + 80 = 240 centímetros. 2 metros são 200.",
-    "hints": ["Quanto medem 2 pedaços juntos? E 3?", "2 metros são 200 centímetros. Compare."],
+    "unit": null,
     "id": "mo.construtor.regua.intermediate.4",
     "band": "construtor",
     "difficulty": "intermediate",
@@ -2572,7 +2520,7 @@
   },
   {
     "topic": "regua",
-    "prompt": "A Debinha mediu uma mesa com peças de 10 centímetros e usou 12. O Dedé mediu a mesma mesa com peças de 15 centímetros e usou 8. As duas medidas podem estar certas?",
+    "prompt": "Debinha mediu uma mesa com peças de 10 centímetros e usou 12. Dedé mediu a mesma mesa com peças de 15 centímetros e usou 8. As duas medidas podem estar certas?",
     "answer": "Sim. As duas dão 120 centímetros",
     "choices": [
       {
@@ -2621,16 +2569,16 @@
   },
   {
     "topic": "fracoes",
-    "prompt": "Uma fita de 18 cm foi cortada em 6 partes iguais. Quanto mede cada parte?",
+    "prompt": "Metade da fita de cima está pintada. A fita de baixo tem 6 partes iguais. Quantas partes você pinta para ficar igual?",
     "answer": "3",
     "value": 3,
     "kind": "numeric",
-    "solution": "6 partes de 3 cm fazem 18 cm: 18 ÷ 6 = 3.",
+    "solution": "Pintar 3 de 6 partes cobre metade da fita: 3/6 é igual a 1/2.",
     "hints": [
-      "Teste 2 cm em cada parte. Quanto medem as 6 partes juntas?",
-      "Com 2 cm são 12 cm. Aumente 1 cm em cada parte."
+      "Pinte uma parte. O amarelo já chegou ao meio?",
+      "A metade divide as 6 partes em dois grupos iguais."
     ],
-    "unit": "cm",
+    "unit": null,
     "id": "mo.construtor.fracoes.basic.2",
     "band": "construtor",
     "difficulty": "basic",
@@ -2678,7 +2626,7 @@
   },
   {
     "topic": "fracoes",
-    "prompt": "Uma coleção tem 12 peças. O Dedé usa metade. Depois usa um terço do que sobrou. Quantas peças sobram no fim?",
+    "prompt": "Uma coleção tem 12 peças. Dedé usa metade. Depois usa um terço do que sobrou. Quantas peças sobram no fim?",
     "answer": "4",
     "value": 4,
     "kind": "numeric",
@@ -2697,7 +2645,7 @@
   },
   {
     "topic": "fracoes",
-    "prompt": "Uma coleção tem 18 peças. A Debinha usa metade. Depois usa um terço do que sobrou. Quantas peças ela usou ao todo?",
+    "prompt": "Uma coleção tem 18 peças. Debinha usa metade. Depois usa um terço do que sobrou. Quantas peças ela usou ao todo?",
     "answer": "12",
     "value": 12,
     "kind": "numeric",
@@ -2716,14 +2664,14 @@
   },
   {
     "topic": "fracoes",
-    "prompt": "Uma coleção tem 24 peças. O Dedé usa um terço. Depois usa metade do que sobrou. Quantas peças sobram no fim?",
-    "answer": "8",
-    "value": 8,
+    "prompt": "Debinha pintou 6 das 8 partes iguais de uma barra. Dedé tem uma barra do mesmo tamanho, com 4 partes iguais. Quantas partes ele pinta para ficar igual?",
+    "answer": "3",
+    "value": 3,
     "kind": "numeric",
-    "solution": "Um terço de 24 é 8: sobram 16. Metade de 16 é 8: sobram 8.",
+    "solution": "Cada parte de Dedé vale 2 de Debinha. 6 ÷ 2 = 3: 3/4 é igual a 6/8.",
     "hints": [
-      "Reparta as 24 em 3 partes e tire uma. Quantas sobram?",
-      "Agora tire metade do que sobrou."
+      "Uma parte de Dedé tem o tamanho de quantas partes de Debinha?",
+      "Junte as 6 partes de 2 em 2."
     ],
     "unit": null,
     "id": "mo.construtor.fracoes.intermediate.3",
@@ -2735,7 +2683,7 @@
   },
   {
     "topic": "fracoes",
-    "prompt": "A Debinha usou metade das peças. Depois usou um terço do que sobrou. No fim sobraram 10 peças. Quantas havia no começo?",
+    "prompt": "Debinha usou metade das peças. Depois usou um terço do que sobrou. No fim sobraram 10 peças. Quantas havia no começo?",
     "answer": "30",
     "value": 30,
     "kind": "numeric",
@@ -2754,7 +2702,7 @@
   },
   {
     "topic": "fracoes",
-    "prompt": "O Dedé tinha 24 peças. Primeiro usou a metade. Depois usou um terço do que sobrou. Com quantas peças ele ficou?",
+    "prompt": "Dedé tinha 24 peças. Primeiro usou a metade. Depois usou um terço do que sobrou. Com quantas peças ele ficou?",
     "answer": "8",
     "value": 8,
     "kind": "numeric",
@@ -2773,15 +2721,15 @@
   },
   {
     "topic": "fracoes",
-    "prompt": "O Dedé e a Debinha têm 36 peças cada um. Ele usa a metade e depois um terço do que sobrou. Ela usa um terço e depois a metade do que sobrou. Quem fica com mais peças?",
+    "prompt": "Dedé e Debinha têm 36 peças cada um. Ele usa a metade e depois um terço do que sobrou. Ela usa um terço e depois a metade do que sobrou. Quem fica com mais peças?",
     "answer": "Ninguém. Os dois ficam com a mesma quantidade",
     "choices": [
       {
-        "label": "O Dedé",
+        "label": "Dedé",
         "feedback": "Ele começou usando a metade. Faça a segunda parte da conta para os dois."
       },
       {
-        "label": "A Debinha",
+        "label": "Debinha",
         "feedback": "Depois da primeira vez ela tem mais. Mas ainda falta usar a metade."
       },
       {
@@ -2789,9 +2737,9 @@
       }
     ],
     "kind": "choice",
-    "solution": "O Dedé: 36, depois 18, depois 18 − 6 = 12. A Debinha: 36, depois 24, depois 24 − 12 = 12. Os dois ficam com 12.",
+    "solution": "Dedé: 36, depois 18, depois 18 − 6 = 12. Debinha: 36, depois 24, depois 24 − 12 = 12. Os dois ficam com 12.",
     "hints": [
-      "Faça as duas partes da conta do Dedé. Depois as da Debinha.",
+      "Faça as duas partes da conta de Dedé. Depois as de Debinha.",
       "Depois da primeira vez, ele tem 18 e ela tem 24. O que acontece na segunda?"
     ],
     "id": "mo.construtor.fracoes.advanced.2",
@@ -2803,7 +2751,7 @@
   },
   {
     "topic": "fracoes",
-    "prompt": "A Debinha tinha 48 peças. Usou a metade e depois um terço do que sobrou. Que parte das 48 peças ela ainda tem?",
+    "prompt": "Debinha tinha 48 peças. Usou a metade e depois um terço do que sobrou. Que parte das 48 peças ela ainda tem?",
     "answer": "Um terço",
     "choices": [
       {
@@ -2830,7 +2778,7 @@
   },
   {
     "topic": "fracoes",
-    "prompt": "O Dedé usou um terço das peças dele. Depois usou a metade do que sobrou. Ficou com 20 peças. Quantas ele tinha no começo?",
+    "prompt": "Dedé usou um terço das peças dele. Depois usou a metade do que sobrou. Ficou com 20 peças. Quantas ele tinha no começo?",
     "answer": "60",
     "value": 60,
     "kind": "numeric",
@@ -2922,16 +2870,27 @@
   },
   {
     "topic": "porcentagem",
-    "prompt": "Um jogo custa 80 reais e está com 25% de desconto. 25% é o mesmo que um quarto. De quantos reais é o desconto?",
-    "answer": "20",
-    "value": 20,
-    "kind": "numeric",
-    "solution": "Um quarto de 80 é 80 ÷ 4 = 20 reais.",
-    "hints": [
-      "Reparta os 80 reais em 4 partes iguais.",
-      "Metade de 80 é 40. Quanto é metade de 40?"
+    "prompt": "Duas barras de chocolate são iguais. Dedé comeu 1/2 da barra dele. Debinha comeu 3/8 da barra dela. Quem comeu mais?",
+    "answer": "Dedé",
+    "choices": [
+      {
+        "label": "Debinha",
+        "feedback": "O 3 é maior que o 1, mas cada pedaço de 3/8 é bem menor que uma metade."
+      },
+      {
+        "label": "Dedé"
+      },
+      {
+        "label": "Os dois comeram igual",
+        "feedback": "Para comer igual, Debinha precisaria comer 4/8, que é a metade."
+      }
     ],
-    "unit": null,
+    "kind": "choice",
+    "solution": "1/2 é o mesmo que 4/8. 4/8 é mais que 3/8: Dedé comeu mais.",
+    "hints": [
+      "Corte a barra de Dedé em 8 pedaços. Quantos formam a metade?",
+      "Compare os pedaços do mesmo tamanho."
+    ],
     "id": "mo.construtor.porcentagem.intermediate.1",
     "band": "construtor",
     "difficulty": "intermediate",
@@ -2979,12 +2938,15 @@
   },
   {
     "topic": "porcentagem",
-    "prompt": "Uma mochila custava 100 reais. O preço subiu 50%. Depois caiu 50% do preço novo. Quanto ela custa agora?",
-    "answer": "75",
-    "value": 75,
+    "prompt": "Uma mochila custa 60 reais e está com 10% de desconto. Dedé paga com 100 reais. Quantos reais ele recebe de troco?",
+    "answer": "46",
+    "value": 46,
     "kind": "numeric",
-    "solution": "50% é metade. Metade de 100 é 50: fica 150. Metade de 150 é 75.",
-    "hints": ["50% é a metade. Some metade de 100 ao preço.", "Agora tire metade do preço novo."],
+    "solution": "10% de 60 são 6 reais. A mochila fica por 54. O troco é 100 − 54 = 46.",
+    "hints": [
+      "10% é 1 de 10 partes iguais. Quanto é 1 parte de 60?",
+      "Tire o desconto do preço. Depois tire esse preço dos 100 reais."
+    ],
     "unit": null,
     "id": "mo.construtor.porcentagem.intermediate.4",
     "band": "construtor",
@@ -2995,14 +2957,14 @@
   },
   {
     "topic": "porcentagem",
-    "prompt": "Um jogo custava 100 reais. O preço subiu 20% e depois caiu 20%. Quanto ele custa agora?",
-    "answer": "96",
-    "value": 96,
+    "prompt": "Na lousa estão os números 1, 2, 3, 4, 5 e 6. Dedé apaga dois deles e escreve a soma no lugar. Ele repete até sobrar um número só. Que número sobra?",
+    "answer": "21",
+    "value": 21,
     "kind": "numeric",
-    "solution": "20% de 100 são 20: o preço foi para 120. Agora 20% de 120 são 24: 120 − 24 = 96 reais.",
+    "solution": "Trocar dois números pela soma não muda o total da lousa. O total é 1 + 2 + 3 + 4 + 5 + 6 = 21, e é isso que sobra.",
     "hints": [
-      "Quanto são 20% de 100? Some ao preço.",
-      "Agora calcule 20% do preço novo. Tire esse valor dele."
+      "Some todos os números da lousa antes de começar.",
+      "Troque dois e some tudo outra vez. O total mudou?"
     ],
     "unit": null,
     "id": "mo.construtor.porcentagem.advanced.1",
@@ -3052,14 +3014,14 @@
   },
   {
     "topic": "proporcao",
-    "prompt": "Para cada 2 peças claras há 7 escuras. Com 8 peças claras, quantas são as escuras?",
-    "answer": "28",
-    "value": 28,
+    "prompt": "O mosaico fica igual dos dois lados do espelho. O lado direito já começou a ser pintado. Quantos quadradinhos faltam pintar?",
+    "answer": "5",
+    "value": 5,
     "kind": "numeric",
-    "solution": "8 claras são 4 modelos. Cada um tem 7 escuras: 4 × 7 = 28.",
+    "solution": "O lado esquerdo tem 7 pintados e o direito já tem 2: 7 − 2 = 5.",
     "hints": [
-      "Cada modelo tem 2 claras. Quantos modelos dão 8 claras?",
-      "São 4 modelos. Cada um tem 7 escuras."
+      "Quantos quadradinhos estão pintados do lado esquerdo?",
+      "Procure no lado direito os que já têm par."
     ],
     "unit": null,
     "id": "mo.construtor.proporcao.basic.3",
@@ -3106,12 +3068,15 @@
   },
   {
     "topic": "proporcao",
-    "prompt": "Neste mapa, cada 1 cm vale 30 metros de verdade. A rua mede 4 cm no mapa. Quantos metros ela tem?",
-    "answer": "120",
-    "value": 120,
+    "prompt": "Entre o 3 e o 4, a reta tem 5 partes iguais. Que número fica no 2º tracinho depois do 3?",
+    "answer": "3.4",
+    "value": 3.4,
     "kind": "numeric",
-    "solution": "São 4 pedaços de 30 metros: 30 + 30 + 30 + 30 = 120.",
-    "hints": ["Quantos metros vale 1 cm do mapa?", "2 cm valem 60 metros. E 4 cm?"],
+    "solution": "Do 3 ao 4 há 1 inteiro. Em 5 partes, cada uma vale 0,2. No 2º tracinho está 3 + 0,4 = 3,4.",
+    "hints": [
+      "1 inteiro repartido em 5 partes: quanto vale cada uma?",
+      "O 1º tracinho é 3,2. Qual é o próximo?"
+    ],
     "unit": "m",
     "id": "mo.construtor.proporcao.intermediate.2",
     "band": "construtor",
@@ -3154,26 +3119,26 @@
   },
   {
     "topic": "proporcao",
-    "prompt": "Um quadrado tem 2 centímetros de lado. Se todos os lados dobrarem, o que acontece com a área?",
-    "answer": "Ela fica 4 vezes a de antes",
+    "prompt": "Dedé diz: “Se os lados de um quadrado dobram, a área também dobra.” Qual exemplo mostra que a frase é falsa?",
+    "answer": "O lado vai de 2 para 4, e a área vai de 4 para 16",
     "choices": [
       {
-        "label": "Ela dobra",
-        "feedback": "O lado dobrou. A área cresce na largura e também na altura. Conte os quadradinhos."
+        "label": "O lado vai de 2 para 3, e a área vai de 4 para 9",
+        "feedback": "Aqui o lado não dobrou. O dobro de 2 é 4."
       },
       {
-        "label": "Ela fica 4 vezes a de antes"
+        "label": "O lado vai de 2 para 4, e a área vai de 4 para 16"
       },
       {
-        "label": "Ela fica 8 vezes a de antes",
-        "feedback": "Conte os quadradinhos de antes e os de depois. Quantos quadrados pequenos cabem no grande?"
+        "label": "O lado vai de 2 para 4, e a área vai de 4 para 8",
+        "feedback": "O quadrado de lado 4 não tem 8 quadradinhos. Conte de novo."
       }
     ],
     "kind": "choice",
-    "solution": "Antes eram 2 × 2 = 4 quadradinhos. Depois são 4 × 4 = 16. Como 16 é 4 × 4, a área nova é 4 vezes a de antes. Dobrar os lados não dobra a área.",
+    "solution": "O lado dobrou, de 2 para 4. A área foi de 4 para 16, que é 4 vezes maior. Esse exemplo derruba a frase.",
     "hints": [
-      "Conte os quadradinhos do quadrado pequeno. Depois dobre os lados e conte de novo.",
-      "Quantos quadrados iguais ao pequeno cabem dentro do grande?"
+      "O exemplo precisa ter o lado dobrado. Em qual isso acontece?",
+      "Dobre os lados no desenho e conte os quadradinhos do quadrado grande."
     ],
     "id": "mo.construtor.proporcao.advanced.1",
     "band": "construtor",
@@ -3484,13 +3449,16 @@
   },
   {
     "topic": "perimetro",
-    "prompt": "Com 6 quadradinhos, a Debinha montou uma fila de 1 por 6 e um retângulo de 2 por 3. Quantos lados o contorno da fila tem a mais?",
-    "answer": "4",
-    "value": 4,
+    "prompt": "Uma foto mede 4 por 6 centímetros. Na foto ampliada, o lado menor passou a medir 8, e ela não ficou esticada. Quanto mede o lado maior?",
+    "answer": "12",
+    "value": 12,
     "kind": "numeric",
-    "solution": "A fila mede 6 + 1 + 6 + 1 = 14. O retângulo mede 3 + 2 + 3 + 2 = 10. A diferença é 14 − 10 = 4.",
-    "hints": ["Meça o contorno das duas figuras.", "Agora tire o contorno menor do maior."],
-    "unit": null,
+    "solution": "O lado menor foi de 4 para 8: dobrou. O lado maior também dobra: 6 × 2 = 12.",
+    "hints": [
+      "De 4 para 8, o lado menor ficou quantas vezes maior?",
+      "Faça o mesmo com o lado de 6 centímetros."
+    ],
+    "unit": "cm",
     "id": "mo.construtor.perimetro.advanced.2",
     "band": "construtor",
     "difficulty": "advanced",
@@ -3500,26 +3468,30 @@
   },
   {
     "topic": "perimetro",
-    "prompt": "Com 8 quadradinhos, a fila de 1 por 8 tem contorno 18. O retângulo de 2 por 4 tem contorno 12. Por que a fila tem um contorno maior?",
-    "answer": "Porque na fila menos lados ficam encostados",
+    "prompt": "Debinha tem 16 metros de cerca para dar a volta em um canteiro de 4 cantos retos. Com qual medida o canteiro tem mais espaço dentro?",
+    "answer": "4 por 4",
     "choices": [
       {
-        "label": "Porque na fila menos lados ficam encostados"
+        "label": "1 por 7",
+        "feedback": "1 por 7 tem só 7 quadradinhos dentro."
       },
       {
-        "label": "Porque a fila tem mais quadradinhos",
-        "feedback": "As duas figuras têm 8 quadradinhos."
+        "label": "2 por 6",
+        "feedback": "2 por 6 tem 12 quadradinhos dentro. Existe um maior."
       },
       {
-        "label": "Porque a fila é mais comprida, e comprido é sempre maior",
-        "feedback": "A fila é comprida, mas também é fina. Olhe quantos lados ficam escondidos em cada figura."
+        "label": "3 por 5",
+        "feedback": "3 por 5 tem 15 quadradinhos dentro. Existe um maior."
+      },
+      {
+        "label": "4 por 4"
       }
     ],
     "kind": "choice",
-    "solution": "Lado encostado não entra no contorno. Na fila há 7 encontros entre quadradinhos. No retângulo há 10. A fila esconde menos lados, então sobram mais do lado de fora.",
+    "solution": "Todos usam 16 metros de cerca. As áreas são 7, 12, 15 e 16. O quadrado de 4 por 4 tem a maior.",
     "hints": [
-      "Conte em quantos lugares um quadradinho encosta em outro.",
-      "Lado encostado não aparece no contorno. Qual figura esconde mais lados?"
+      "A cerca é sempre a mesma. Conte os quadradinhos de dentro de cada canteiro.",
+      "Faça 1 × 7, 2 × 6, 3 × 5 e 4 × 4. Qual é o maior?"
     ],
     "id": "mo.construtor.perimetro.advanced.3",
     "band": "construtor",
@@ -4176,16 +4148,16 @@
   },
   {
     "topic": "area",
-    "prompt": "O piso tem 6 por 5 ladrilhos. Tiraram um pedaço quadrado de 2 por 2. Quantos ladrilhos ficaram?",
-    "answer": "26",
-    "value": 26,
+    "prompt": "Um tapete mede 2,5 metros por 2 metros. Quantos metros tem a volta toda?",
+    "answer": "9",
+    "value": 9,
     "kind": "numeric",
-    "solution": "O piso tem 6 × 5 = 30 ladrilhos. O pedaço tem 2 × 2 = 4. 30 − 4 = 26.",
+    "solution": "2,5 + 2,5 = 5 e 2 + 2 = 4. A volta toda tem 5 + 4 = 9 metros.",
     "hints": [
-      "Quantos ladrilhos tem o piso inteiro?",
-      "Quantos há no quadrado de 2 por 2? Tire esses."
+      "Junte primeiro os dois lados de 2,5 metros.",
+      "Agora junte os dois lados de 2 metros."
     ],
-    "unit": null,
+    "unit": "m",
     "id": "mo.construtor.area.intermediate.2",
     "band": "construtor",
     "difficulty": "intermediate",
@@ -4233,26 +4205,30 @@
   },
   {
     "topic": "area",
-    "prompt": "O triângulo e o retângulo têm a mesma base e a mesma altura. Que parte do retângulo o triângulo ocupa?",
-    "answer": "Metade",
+    "prompt": "Debinha diz: “Todo número par é múltiplo de 4.” Qual número mostra que a frase é falsa?",
+    "answer": "10",
     "choices": [
       {
-        "label": "Um terço",
-        "feedback": "Junte uma cópia do triângulo. Duas peças iguais já bastam para formar a mesma área do retângulo."
+        "label": "8",
+        "feedback": "8 é par e é múltiplo de 4: 4 × 2 = 8. Ele combina com a frase."
       },
       {
-        "label": "Metade"
+        "label": "7",
+        "feedback": "7 é ímpar. A frase só fala dos números pares."
       },
       {
-        "label": "O retângulo inteiro",
-        "feedback": "Ainda sobra espaço do retângulo fora do triângulo."
+        "label": "10"
+      },
+      {
+        "label": "12",
+        "feedback": "12 é par e é múltiplo de 4: 4 × 3 = 12. Ele combina com a frase."
       }
     ],
     "kind": "choice",
-    "solution": "Duas cópias do triângulo montam o retângulo inteiro. Uma cópia é a metade.",
+    "solution": "10 é par. De 4 em 4, sobram 2: ele não é múltiplo de 4. Um exemplo já derruba a frase.",
     "hints": [
-      "Junte uma cópia do triângulo. Que figura aparece?",
-      "Se duas cópias iguais cobrem o retângulo, quanto cobre uma?"
+      "O exemplo precisa ser um número par.",
+      "Forme grupos de 4 com cada número par. Em qual sobra alguma coisa?"
     ],
     "id": "mo.construtor.area.advanced.1",
     "band": "construtor",
@@ -5240,30 +5216,34 @@
   },
   {
     "topic": "transformacoes",
-    "prompt": "A roda-gigante tem 4 cabines. A cada toque, ela gira um quarto de volta no sentido do relógio. A cabine azul está em cima. Depois de 18 toques, onde ela está?",
-    "answer": "Embaixo",
+    "prompt": "Às 3 horas em ponto, os ponteiros do relógio formam um canto reto. Em qual destas horas isso também acontece?",
+    "answer": "9 horas",
     "choices": [
       {
-        "label": "Em cima",
-        "feedback": "Em cima ela fica depois de 16 toques. Aqui são 18."
+        "label": "6 horas",
+        "feedback": "Às 6 horas os ponteiros formam uma linha reta, sem canto."
       },
       {
-        "label": "À direita",
-        "feedback": "À direita ela fica depois de 17 toques. Aqui são 18."
+        "label": "4 horas",
+        "feedback": "Às 4 horas a abertura é maior que um canto reto."
       },
       {
-        "label": "Embaixo"
+        "label": "9 horas"
       },
       {
-        "label": "À esquerda",
-        "feedback": "À esquerda ela fica depois de 19 toques. Aqui são 18."
+        "label": "12 horas",
+        "feedback": "Às 12 horas um ponteiro fica em cima do outro."
+      },
+      {
+        "label": "1 hora",
+        "feedback": "À 1 hora a abertura é menor que um canto reto."
       }
     ],
     "kind": "choice",
-    "solution": "A cada 4 toques a cabine azul volta para cima. Depois de 16 toques ela está em cima. Faltam 2: ela para embaixo.",
+    "solution": "Às 9 horas um ponteiro aponta para o 12 e o outro para o 9. Entre eles há um quarto de volta: um canto reto.",
     "hints": [
-      "A cada 4 toques a cabine azul volta para cima. Conte de 4 em 4 até perto de 18.",
-      "Depois de 16 toques ela está em cima. Dê os que faltam."
+      "Um canto reto é um quarto de volta. Quantos números há do 12 até o 3?",
+      "Procure uma hora em que os ponteiros fiquem a 3 números um do outro."
     ],
     "id": "mo.construtor.transformacoes.intermediate.2",
     "band": "construtor",
@@ -5308,30 +5288,34 @@
   },
   {
     "topic": "transformacoes",
-    "prompt": "A roda-gigante tem 4 cabines. A cada toque, ela gira um quarto de volta no sentido do relógio. A cabine azul está em cima. Depois de 40 toques, onde ela está?",
-    "answer": "Em cima",
+    "prompt": "Dedé olha o relógio pelo espelho. No espelho parecem 4 horas em ponto. Que horas são de verdade?",
+    "answer": "8 horas",
     "choices": [
       {
-        "label": "Em cima"
+        "label": "4 horas",
+        "feedback": "4 horas é o que aparece no espelho. Ele troca a direita pela esquerda."
       },
       {
-        "label": "À direita",
-        "feedback": "À direita ela fica depois de 37 toques. Aqui são 40."
+        "label": "8 horas"
       },
       {
-        "label": "Embaixo",
-        "feedback": "Embaixo ela fica depois de 38 toques. Aqui são 40."
+        "label": "10 horas",
+        "feedback": "Às 10 horas o espelho mostra 2 horas."
       },
       {
-        "label": "À esquerda",
-        "feedback": "À esquerda ela fica depois de 39 toques. Aqui são 40."
+        "label": "2 horas",
+        "feedback": "Às 2 horas o espelho mostra 10 horas."
+      },
+      {
+        "label": "7 horas",
+        "feedback": "Às 7 horas o espelho mostra 5 horas."
       }
     ],
     "kind": "choice",
-    "solution": "A cada 4 toques a cabine azul volta para cima. 40 são 10 voltas inteiras de 4 toques. Ela para em cima.",
+    "solution": "O espelho troca a direita pela esquerda. O ponteiro que parece no 4 está no 8: são 8 horas.",
     "hints": [
-      "A cada 4 toques a cabine azul volta para cima.",
-      "Conte de 4 em 4. Você cai certinho no 40 ou sobra algum toque?"
+      "O espelho troca o lado direito pelo esquerdo. O 12 fica no mesmo lugar.",
+      "O 4 está 4 números depois do 12. De verdade, o ponteiro está 4 números antes do 12."
     ],
     "id": "mo.construtor.transformacoes.intermediate.4",
     "band": "construtor",
@@ -5467,13 +5451,31 @@
   },
   {
     "topic": "conjuntos",
-    "prompt": "Na turma, 10 crianças têm gato, 9 têm cachorro e 3 têm os dois. Quantas crianças têm só gato?",
-    "answer": "7",
-    "value": 7,
-    "kind": "numeric",
-    "solution": "Das 10 que têm gato, 3 também têm cachorro. 10 − 3 = 7.",
-    "hints": ["Ache no desenho quem tem gato.", "Tire quem tem os dois."],
-    "unit": null,
+    "prompt": "Um saco tem 5 bolinhas azuis, 2 vermelhas e 1 verde. Dedé tira uma sem olhar. Que cor tem mais chance de sair?",
+    "answer": "Azul",
+    "choices": [
+      {
+        "label": "Vermelha",
+        "feedback": "Há só 2 vermelhas. Outra cor tem mais bolinhas."
+      },
+      {
+        "label": "Verde",
+        "feedback": "Há só 1 verde. Ela é a que tem menos chance."
+      },
+      {
+        "label": "Azul"
+      },
+      {
+        "label": "Todas têm a mesma chance",
+        "feedback": "Teriam a mesma chance se houvesse o mesmo número de cada cor."
+      }
+    ],
+    "kind": "choice",
+    "solution": "Há 5 azuis, 2 vermelhas e 1 verde. A cor com mais bolinhas tem mais chance de sair: azul.",
+    "hints": [
+      "Conte quantas bolinhas há de cada cor.",
+      "Quanto mais bolinhas de uma cor, mais chance ela tem."
+    ],
     "id": "mo.construtor.conjuntos.intermediate.2",
     "band": "construtor",
     "difficulty": "intermediate",
@@ -5725,14 +5727,14 @@
   },
   {
     "topic": "contagem",
-    "prompt": "Um adesivo usa 1 símbolo e 1 moldura. Há 3 símbolos e 5 molduras. Quantos adesivos diferentes dá para fazer?",
-    "answer": "15",
-    "value": 15,
+    "prompt": "Um adesivo usa 1 cor, 1 símbolo e 1 moldura. Há 2 cores, 3 símbolos e 3 molduras. Quantos adesivos diferentes dá para fazer?",
+    "answer": "18",
+    "value": 18,
     "kind": "numeric",
-    "solution": "Cada um dos 3 símbolos usa 5 molduras: 3 × 5 = 15.",
+    "solution": "Com uma cor há 3 × 3 = 9 adesivos. Com 2 cores são 2 × 9 = 18.",
     "hints": [
-      "Complete a linha do primeiro símbolo. Quantos adesivos ela tem?",
-      "Cada linha tem 5 adesivos. São 3 linhas."
+      "Pense só na cor azul. Quantos adesivos ela tem?",
+      "A outra cor tem o mesmo número de adesivos da azul."
     ],
     "unit": null,
     "id": "mo.construtor.contagem.basic.2",
@@ -5744,7 +5746,7 @@
     "figure": {
       "kind": "illustration",
       "title": "Observe e mostre sua ideia",
-      "description": "Um adesivo usa 1 símbolo e 1 moldura. Há 3 símbolos e 5 molduras. Quantos adesivos diferentes dá para fazer?",
+      "description": "Um adesivo usa 1 cor, 1 símbolo e 1 moldura. Há 2 cores, 3 símbolos e 3 molduras. Quantos adesivos diferentes dá para fazer?",
       "width": 800,
       "height": 440,
       "elements": [
@@ -5832,14 +5834,14 @@
   },
   {
     "topic": "contagem",
-    "prompt": "Um adesivo usa 1 símbolo e 1 moldura. Há 4 símbolos e 4 molduras. Quantos adesivos diferentes dá para fazer?",
-    "answer": "16",
-    "value": 16,
+    "prompt": "Debinha gira as duas roletas e soma os dois números. Qual soma tem mais chance de sair?",
+    "answer": "4",
+    "value": 4,
     "kind": "numeric",
-    "solution": "Cada um dos 4 símbolos usa 4 molduras: 4 × 4 = 16.",
+    "solution": "O 4 sai de 3 jeitos: 1 e 3, 2 e 2, 3 e 1. Nenhuma outra soma sai de tantos jeitos.",
     "hints": [
-      "Pense em um símbolo só. Com quantas molduras ele combina?",
-      "Cada símbolo faz 4 adesivos. São 4 símbolos."
+      "De quantos jeitos sai a soma 2? E a soma 3?",
+      "São 9 jeitos de as roletas pararem. Conte quantos dão cada soma."
     ],
     "unit": null,
     "id": "mo.construtor.contagem.basic.3",
@@ -5851,7 +5853,7 @@
     "figure": {
       "kind": "illustration",
       "title": "Observe e mostre sua ideia",
-      "description": "Um adesivo usa 1 símbolo e 1 moldura. Há 4 símbolos e 4 molduras. Quantos adesivos diferentes dá para fazer?",
+      "description": "Debinha gira as duas roletas e soma os dois números. Qual soma tem mais chance de sair?",
       "width": 800,
       "height": 440,
       "elements": [
@@ -6230,7 +6232,7 @@
   },
   {
     "topic": "contagem",
-    "prompt": "A Debinha faz crachás com 2 desenhos e 6 molduras. Só a estrela na moldura 1 não pode. Quantos crachás diferentes ela pode fazer?",
+    "prompt": "Debinha faz crachás com 2 desenhos e 6 molduras. Só a estrela na moldura 1 não pode. Quantos crachás diferentes ela pode fazer?",
     "answer": "11",
     "value": 11,
     "kind": "numeric",
@@ -6249,7 +6251,7 @@
     "figure": {
       "kind": "illustration",
       "title": "Observe e mostre sua ideia",
-      "description": "A Debinha faz crachás com 2 desenhos e 6 molduras. Só a estrela na moldura 1 não pode. Quantos crachás diferentes ela pode fazer?",
+      "description": "Debinha faz crachás com 2 desenhos e 6 molduras. Só a estrela na moldura 1 não pode. Quantos crachás diferentes ela pode fazer?",
       "width": 800,
       "height": 440,
       "elements": [
@@ -6361,14 +6363,14 @@
   },
   {
     "topic": "contagem",
-    "prompt": "O Dedé pinta 3 desenhos com 3 cores. O círculo não pode ser vermelho. Cada figura leva 1 desenho e 1 cor. Quantas figuras diferentes dá para fazer?",
-    "answer": "8",
-    "value": 8,
+    "prompt": "Num jogo, o time Azul e o time Verde fizeram de 0 a 2 gols cada um. O Azul venceu. Quantos placares diferentes podem ter acontecido?",
+    "answer": "3",
+    "value": 3,
     "kind": "numeric",
-    "solution": "A estrela tem 3 cores, o losango tem 3 e o círculo só 2. 3 + 3 + 2 = 8 figuras.",
+    "solution": "O Azul vence por 1 a 0, 2 a 0 e 2 a 1. São 3 placares.",
     "hints": [
-      "Conte as cores de cada desenho, um de cada vez.",
-      "Quantas cores o círculo pode ter?"
+      "Se o Azul fez 1 gol, quantos o Verde pode ter feito?",
+      "Se o Azul fez 2 gols, quantos o Verde pode ter feito? Junte os dois casos."
     ],
     "unit": null,
     "id": "mo.construtor.contagem.intermediate.2",
@@ -6380,7 +6382,7 @@
     "figure": {
       "kind": "illustration",
       "title": "Observe e mostre sua ideia",
-      "description": "O Dedé pinta 3 desenhos com 3 cores. O círculo não pode ser vermelho. Cada figura leva 1 desenho e 1 cor. Quantas figuras diferentes dá para fazer?",
+      "description": "Num jogo, o time Azul e o time Verde fizeram de 0 a 2 gols cada um. O Azul venceu. Quantos placares diferentes podem ter acontecido?",
       "width": 800,
       "height": 440,
       "elements": [
@@ -6904,13 +6906,31 @@
   },
   {
     "topic": "contagem",
-    "prompt": "Com 6 letras dá para formar 30 códigos de 2 letras diferentes. Se AB e BA forem a mesma dupla, quantas duplas são?",
-    "answer": "15",
-    "value": 15,
-    "kind": "numeric",
-    "solution": "Cada dupla aparece em 2 códigos, como AB e BA: 30 ÷ 2 = 15 duplas.",
-    "hints": ["Marque AB. Que outro código é a mesma dupla?", "Os 30 códigos se juntam de 2 em 2."],
-    "unit": null,
+    "prompt": "Helena vai sortear uma dupla entre 4 amigos: A, B, C e D. Todas as duplas têm a mesma chance. Qual é a chance de sair a dupla A e B?",
+    "answer": "1 em 6",
+    "choices": [
+      {
+        "label": "1 em 4",
+        "feedback": "4 são os amigos. Conte as duplas que podem sair."
+      },
+      {
+        "label": "1 em 12",
+        "feedback": "12 conta cada dupla duas vezes. A com B é a mesma dupla que B com A."
+      },
+      {
+        "label": "2 em 4",
+        "feedback": "A dupla tem 2 amigos, mas o sorteio é de duplas. Conte quantas existem."
+      },
+      {
+        "label": "1 em 6"
+      }
+    ],
+    "kind": "choice",
+    "solution": "As duplas são AB, AC, AD, BC, BD e CD. São 6, e só uma é AB: 1 em 6.",
+    "hints": [
+      "Quantas duplas A pode formar?",
+      "Junte as duplas sem A: BC, BD e CD. Quantas são ao todo?"
+    ],
     "id": "mo.construtor.contagem.advanced.3",
     "band": "construtor",
     "difficulty": "advanced",
@@ -7129,30 +7149,30 @@
   },
   {
     "topic": "logica",
-    "prompt": "Ana, Bia, Caio e Davi estão em fila. Ana está logo atrás de Davi. Bia é a última. Caio está na frente de Davi. Quem é o segundo da fila?",
-    "answer": "Davi",
+    "prompt": "Debinha, Dedé, Helena e Júlio estão em fila. Debinha está logo atrás de Dedé. Júlio é o último. Helena está na frente de Dedé. Quem é o segundo da fila?",
+    "answer": "Dedé",
     "choices": [
       {
-        "label": "Ana",
-        "feedback": "Ana está logo atrás de Davi, e Caio também está na frente dela."
+        "label": "Debinha",
+        "feedback": "Debinha está logo atrás de Dedé, e Helena também está na frente dela."
       },
       {
-        "label": "Bia",
-        "feedback": "Bia é a última da fila."
+        "label": "Júlio",
+        "feedback": "A pista diz que Júlio é o último."
       },
       {
-        "label": "Davi"
+        "label": "Dedé"
       },
       {
-        "label": "Caio",
-        "feedback": "Caio está na frente de Davi. Ninguém fica na frente dele."
+        "label": "Helena",
+        "feedback": "Helena está na frente de Dedé. Ninguém fica na frente dela."
       }
     ],
     "kind": "choice",
-    "solution": "A ordem é Caio, Davi, Ana e Bia. O segundo é Davi.",
+    "solution": "A ordem é Helena, Dedé, Debinha e Júlio. O segundo é Dedé.",
     "hints": [
-      "Comece pela pista mais certa: Bia é a última.",
-      "Ponha Davi e Ana juntos, nessa ordem. Caio vem antes deles."
+      "Comece pela pista mais certa: Júlio é o último.",
+      "Ponha Dedé e Debinha juntos, nessa ordem. Helena vem antes deles."
     ],
     "id": "mo.construtor.logica.basic.1",
     "band": "construtor",
@@ -7163,7 +7183,7 @@
   },
   {
     "topic": "logica",
-    "prompt": "Regra do jogo: todo cartão de triângulo é listrado. O Dedé pegou um cartão listrado. Ele é de triângulo com certeza?",
+    "prompt": "Regra do jogo: todo cartão de triângulo é listrado. Dedé pegou um cartão listrado. Ele é de triângulo com certeza?",
     "answer": "Não, pode ser um quadrado listrado",
     "choices": [
       {
@@ -7307,26 +7327,26 @@
   },
   {
     "topic": "dados",
-    "prompt": "Ana, Bia e Caio têm um bicho cada: gato, peixe e cão. Ana não tem gato. O bicho de Bia mora na água. Quem tem o cão?",
-    "answer": "Ana",
+    "prompt": "Debinha, Dedé e Júlio têm um bicho cada: gato, peixe e cão. Debinha não tem gato. O bicho de Dedé mora na água. Quem tem o cão?",
+    "answer": "Debinha",
     "choices": [
       {
-        "label": "Ana"
+        "label": "Debinha"
       },
       {
-        "label": "Bia",
-        "feedback": "O cão não mora na água. Bia tem outro bicho."
+        "label": "Dedé",
+        "feedback": "O cão não mora na água. Dedé tem outro bicho."
       },
       {
-        "label": "Caio",
-        "feedback": "Se o cão fosse de Caio, Ana ficaria com o gato. A pista diz que não."
+        "label": "Júlio",
+        "feedback": "Se o cão fosse de Júlio, Debinha ficaria com o gato. A pista diz que não."
       }
     ],
     "kind": "choice",
-    "solution": "O peixe é de Bia. Ana não tem gato, então tem o cão. O gato é de Caio.",
+    "solution": "O peixe é de Dedé. Debinha não tem gato, então tem o cão. O gato é de Júlio.",
     "hints": [
-      "Comece pela pista de Bia. Que bicho mora na água?",
-      "Sobram gato e cão. Ana não tem gato."
+      "Comece pela pista de Dedé. Que bicho mora na água?",
+      "Sobram gato e cão. Debinha não tem gato."
     ],
     "id": "mo.construtor.dados.intermediate.1",
     "band": "construtor",
@@ -7337,30 +7357,30 @@
   },
   {
     "topic": "dados",
-    "prompt": "Quatro crianças correram. Ana chegou antes de Bia. Caio chegou depois de Bia. Davi chegou em primeiro. Quem chegou em segundo?",
-    "answer": "Ana",
+    "prompt": "Debinha, Helena, Júlio e Dedé correram. Debinha chegou antes de Helena. Júlio chegou depois de Helena. Dedé chegou em primeiro. Quem chegou em segundo?",
+    "answer": "Debinha",
     "choices": [
       {
-        "label": "Davi",
-        "feedback": "Davi foi o primeiro."
+        "label": "Dedé",
+        "feedback": "Dedé chegou em primeiro."
       },
       {
-        "label": "Ana"
+        "label": "Debinha"
       },
       {
-        "label": "Bia",
-        "feedback": "Ana chegou antes de Bia. E Davi chegou antes das duas."
+        "label": "Helena",
+        "feedback": "Debinha chegou antes de Helena. E Dedé chegou antes das duas."
       },
       {
-        "label": "Caio",
-        "feedback": "Caio chegou depois de Bia, que veio depois de Ana."
+        "label": "Júlio",
+        "feedback": "Júlio chegou depois de Helena, que veio depois de Debinha."
       }
     ],
     "kind": "choice",
-    "solution": "A ordem é Davi, Ana, Bia e Caio. Ana foi a segunda.",
+    "solution": "A ordem é Dedé, Debinha, Helena e Júlio. Debinha foi a segunda.",
     "hints": [
-      "Ponha Davi no primeiro lugar.",
-      "Ana vem antes de Bia, e Caio vem depois. Quem fica logo atrás de Davi?"
+      "Ponha Dedé no primeiro lugar.",
+      "Debinha vem antes de Helena, e Júlio vem depois. Quem fica logo atrás de Dedé?"
     ],
     "id": "mo.construtor.dados.intermediate.2",
     "band": "construtor",
@@ -7401,7 +7421,7 @@
   },
   {
     "topic": "dados",
-    "prompt": "Dedé, Debinha e Lia tomaram sucos diferentes: uva, manga e limão. Dedé não tomou uva nem limão. Lia não tomou uva. Quem tomou uva?",
+    "prompt": "Dedé, Debinha e Júlio tomaram sucos diferentes: uva, manga e limão. Dedé não tomou uva nem limão. Júlio não tomou uva. Quem tomou uva?",
     "answer": "Debinha",
     "choices": [
       {
@@ -7412,12 +7432,12 @@
         "label": "Debinha"
       },
       {
-        "label": "Lia",
-        "feedback": "A pista diz que Lia não tomou uva."
+        "label": "Júlio",
+        "feedback": "A pista diz que Júlio não tomou uva."
       }
     ],
     "kind": "choice",
-    "solution": "Dedé tomou manga. Lia não tomou uva, então tomou limão. A uva ficou com Debinha.",
+    "solution": "Dedé tomou manga. Júlio não tomou uva, então tomou limão. A uva ficou com Debinha.",
     "hints": ["Marque o que as pistas proíbem.", "Se dois não tomaram uva, quem sobrou?"],
     "id": "mo.construtor.dados.intermediate.4",
     "band": "construtor",
@@ -7428,7 +7448,7 @@
   },
   {
     "topic": "dados",
-    "prompt": "A Debinha leu 2 páginas na segunda, 4 na terça e 9 na quarta. Reparta as páginas para os três dias ficarem iguais. Quantas páginas ficam em cada dia?",
+    "prompt": "Debinha leu 2 páginas na segunda, 4 na terça e 9 na quarta. Reparta as páginas para os três dias ficarem iguais. Quantas páginas ficam em cada dia?",
     "answer": "5",
     "value": 5,
     "kind": "numeric",
@@ -7447,7 +7467,7 @@
   },
   {
     "topic": "dados",
-    "prompt": "O Dedé fez 3 gols em um jogo, 5 em outro e 10 em outro. Qual é a média de gols por jogo? A média é quanto seria se todos os jogos tivessem o mesmo número de gols.",
+    "prompt": "Dedé fez 3 gols em um jogo, 5 em outro e 10 em outro. Qual é a média de gols por jogo? A média é quanto seria se todos os jogos tivessem o mesmo número de gols.",
     "answer": "6",
     "value": 6,
     "kind": "numeric",
@@ -7466,7 +7486,7 @@
   },
   {
     "topic": "dados",
-    "prompt": "Em três dias a Debinha leu 4, 6 e 14 páginas. A média foi 8 por dia. No quarto dia ela não leu nada. O que acontece com a média dos quatro dias?",
+    "prompt": "Em três dias Debinha leu 4, 6 e 14 páginas. A média foi 8 por dia. No quarto dia ela não leu nada. O que acontece com a média dos quatro dias?",
     "answer": "Diminui, porque o mesmo total se reparte em mais um dia",
     "choices": [
       {
@@ -7496,7 +7516,7 @@
   },
   {
     "topic": "dados",
-    "prompt": "O Dedé quer uma média de 8 páginas por dia em três dias. No primeiro dia leu 5 e no segundo leu 7. Quantas precisa ler no terceiro?",
+    "prompt": "Dedé quer uma média de 8 páginas por dia em três dias. No primeiro dia leu 5 e no segundo leu 7. Quantas precisa ler no terceiro?",
     "answer": "12",
     "value": 12,
     "kind": "numeric",
@@ -7553,14 +7573,14 @@
   },
   {
     "topic": "operacoes",
-    "prompt": "Helena comprou 7 caixas com 24 lápis em cada uma. Quantos lápis são ao todo?",
-    "answer": "168",
-    "value": 168,
+    "prompt": "Dedé guardou 36 lápis em 2 caixas. A caixa grande ficou com o dobro da pequena. Quantos lápis há na caixa pequena?",
+    "answer": "12",
+    "value": 12,
     "kind": "numeric",
-    "solution": "7 × 20 = 140 e 7 × 4 = 28. 140 + 28 = 168.",
+    "solution": "A pequena vale 1 parte e a grande vale 2. São 3 partes: 36 ÷ 3 = 12.",
     "hints": [
-      "Faça em duas partes: 7 caixas de 20 e 7 vezes 4.",
-      "7 × 20 dá 140. Agora faça 7 × 4 e junte."
+      "Para cada lápis da pequena, quantos vão na grande?",
+      "Juntas, as caixas têm 3 partes iguais. A pequena é uma delas."
     ],
     "unit": null,
     "id": "mo.construtor.operacoes.basic.3",
@@ -7664,7 +7684,7 @@
   },
   {
     "topic": "operacoes",
-    "prompt": "A Debinha separou bolinhas em saquinhos de 6. Ela disse que o resto da divisão é 6. O que está certo?",
+    "prompt": "Debinha separou bolinhas em saquinhos de 6. Ela disse que o resto da divisão é 6. O que está certo?",
     "answer": "Dá para encher mais um saquinho. O resto é 0",
     "choices": [
       {
@@ -7694,27 +7714,16 @@
   },
   {
     "topic": "operacoes",
-    "prompt": "A Debinha separou figurinhas em pacotes de 3. Ela disse que o resto da divisão é 3. O que está certo?",
-    "answer": "Dá para encher mais um pacote. O resto é 0",
-    "choices": [
-      {
-        "label": "O resto pode ser 3. A conta acabou",
-        "feedback": "Com 3 figurinhas de fora, ainda dá para encher mais um pacote."
-      },
-      {
-        "label": "Dá para encher mais um pacote. O resto é 0"
-      },
-      {
-        "label": "O resto certo é 2, o maior que existe",
-        "feedback": "Numa divisão por 3, 2 é mesmo o maior resto. Mas aqui ficaram 3 figurinhas de fora."
-      }
-    ],
-    "kind": "choice",
-    "solution": "Se sobraram 3, ainda cabe mais um grupo de 3. Aí não sobra nada: o resto é 0. Numa divisão por 3, o resto é sempre menor que 3.",
+    "prompt": "Dedé tem entre 20 e 30 figurinhas. De 4 em 4, sobra 1. De 5 em 5, sobram 4. Quantas figurinhas ele tem?",
+    "answer": "29",
+    "value": 29,
+    "kind": "numeric",
+    "solution": "De 4 em 4 sobra 1 com 21, 25 e 29. De 5 em 5 sobram 4 com 24 e 29. Só o 29 está nas duas listas.",
     "hints": [
-      "Quantas figurinhas enchem um pacote?",
-      "Olhe para o que sobrou. Dá para formar mais um grupo de 3?"
+      "Quais números de 20 a 30 deixam 1 de fora, de 4 em 4?",
+      "Teste esses números de 5 em 5. Qual deixa 4 de fora?"
     ],
+    "unit": null,
     "id": "mo.construtor.operacoes.advanced.2",
     "band": "construtor",
     "difficulty": "advanced",
@@ -7724,27 +7733,16 @@
   },
   {
     "topic": "operacoes",
-    "prompt": "A Debinha separou canetas em estojos de 4. Ela disse que o resto da divisão é 4. O que está certo?",
-    "answer": "Dá para encher mais um estojo. O resto é 0",
-    "choices": [
-      {
-        "label": "O resto pode ser 4. A conta acabou",
-        "feedback": "Com 4 canetas de fora, ainda dá para encher mais um estojo."
-      },
-      {
-        "label": "Dá para encher mais um estojo. O resto é 0"
-      },
-      {
-        "label": "O resto certo é 3, o maior que existe",
-        "feedback": "Numa divisão por 4, 3 é mesmo o maior resto. Mas aqui ficaram 4 canetas de fora."
-      }
-    ],
-    "kind": "choice",
-    "solution": "Se sobraram 4, ainda cabe mais um grupo de 4. Aí não sobra nada: o resto é 0. Numa divisão por 4, o resto é sempre menor que 4.",
+    "prompt": "Uma fábrica fez 23.450 adesivos. Em cada caixa vão 1.000. Quantas caixas ficam cheias?",
+    "answer": "23",
+    "value": 23,
+    "kind": "numeric",
+    "solution": "Em 23.450 há 23 milhares inteiros. Ficam 23 caixas cheias e sobram 450 adesivos.",
     "hints": [
-      "Quantas canetas enchem um estojo?",
-      "Olhe para o que sobrou. Dá para formar mais um grupo de 4?"
+      "Quantos adesivos cabem em 10 caixas? E em 20?",
+      "Depois de 20 caixas ficam 3.450 adesivos. Quantas caixas ainda enchem?"
     ],
+    "unit": null,
     "id": "mo.construtor.operacoes.advanced.3",
     "band": "construtor",
     "difficulty": "advanced",
@@ -7754,26 +7752,30 @@
   },
   {
     "topic": "operacoes",
-    "prompt": "A Debinha separou botões em potes de 5. Ela disse que o resto da divisão é 5. O que está certo?",
-    "answer": "Dá para encher mais um pote. O resto é 0",
+    "prompt": "Quatro amigos vão repartir 10 reais por igual, sem sobrar nada. Quanto cada um recebe?",
+    "answer": "R$ 2,50",
     "choices": [
       {
-        "label": "O resto pode ser 5. A conta acabou",
-        "feedback": "Com 5 botões de fora, ainda dá para encher mais um pote."
+        "label": "R$ 2,00",
+        "feedback": "Com 2 reais para cada um, sobram 2 reais. Troque essa sobra por moedas."
       },
       {
-        "label": "Dá para encher mais um pote. O resto é 0"
+        "label": "R$ 4,00",
+        "feedback": "Com 4 reais para cada um seriam 16 reais."
       },
       {
-        "label": "O resto certo é 4, o maior que existe",
-        "feedback": "Numa divisão por 5, 4 é mesmo o maior resto. Mas aqui ficaram 5 botões de fora."
+        "label": "R$ 2,20",
+        "feedback": "Quatro vezes R$ 2,20 são R$ 8,80. Ainda sobra dinheiro."
+      },
+      {
+        "label": "R$ 2,50"
       }
     ],
     "kind": "choice",
-    "solution": "Se sobraram 5, ainda cabe mais um grupo de 5. Aí não sobra nada: o resto é 0. Numa divisão por 5, o resto é sempre menor que 5.",
+    "solution": "Cada um recebe 2 reais e sobram 2. Os 2 reais viram 4 moedas de 50 centavos, uma para cada um: R$ 2,50.",
     "hints": [
-      "Quantos botões enchem um pote?",
-      "Olhe para o que sobrou. Dá para formar mais um grupo de 5?"
+      "Dê 1 real para cada um, enquanto der. Quantos reais sobram?",
+      "Troque os 2 reais que sobraram por 4 moedas iguais. Quanto vale cada uma?"
     ],
     "id": "mo.construtor.operacoes.advanced.4",
     "band": "construtor",
@@ -7803,16 +7805,31 @@
   },
   {
     "topic": "trocas-posicionais",
-    "prompt": "Some 1.357 e 2.468. Faça as trocas que precisar. Quanto dá?",
-    "answer": "3825",
-    "value": 3825,
-    "kind": "numeric",
-    "solution": "7 + 8 = 15: vai 1 dezena. 1 + 5 + 6 = 12: vai 1 centena. O total é 3.825.",
-    "hints": [
-      "Comece pelas unidades: 7 + 8 = 15. Vai 1 dezena.",
-      "Nas dezenas são 1 + 5 + 6 = 12. Vai 1 centena."
+    "prompt": "Debinha comprou um suco de R$ 2,50 e um pão de R$ 1,75. Quanto ela gastou ao todo?",
+    "answer": "R$ 4,25",
+    "choices": [
+      {
+        "label": "R$ 3,25",
+        "feedback": "50 centavos mais 75 centavos passam de 1 real. Faltou juntar esse real."
+      },
+      {
+        "label": "R$ 4,25"
+      },
+      {
+        "label": "R$ 3,75",
+        "feedback": "R$ 3,75 é 2,00 mais 1,75. Faltaram os 50 centavos do suco."
+      },
+      {
+        "label": "R$ 4,75",
+        "feedback": "R$ 4,75 é 3,00 mais 1,75. O suco custa R$ 2,50."
+      }
     ],
-    "unit": null,
+    "kind": "choice",
+    "solution": "50 centavos mais 75 centavos são 1 real e 25 centavos. Com 2 reais mais 1 real, dá R$ 4,25.",
+    "hints": [
+      "Some primeiro os centavos: 50 mais 75. Passou de 1 real?",
+      "Troque 100 centavos por 1 real e junte aos reais."
+    ],
     "id": "mo.construtor.trocas-posicionais.basic.2",
     "band": "construtor",
     "difficulty": "basic",
@@ -7822,16 +7839,35 @@
   },
   {
     "topic": "trocas-posicionais",
-    "prompt": "Quanto é 5.003 menos 2.748?",
-    "answer": "2255",
-    "value": 2255,
-    "kind": "numeric",
-    "solution": "Trocando, 5.003 vira 4 milhares, 9 centenas, 9 dezenas e 13 unidades. Tirando 2.748, ficam 2.255.",
-    "hints": [
-      "Não dá para tirar 8 de 3. Troque 1 milhar por 10 centenas e siga até as unidades.",
-      "Agora em cima há 4, 9, 9 e 13. Tire 2, 7, 4 e 8."
+    "prompt": "Júlio pagou com R$ 5,00 um lanche de R$ 3,65. Quanto ele recebe de troco?",
+    "answer": "R$ 1,35",
+    "choices": [
+      {
+        "label": "R$ 2,65",
+        "feedback": "R$ 3,65 mais R$ 2,65 dá mais de 6 reais. Júlio só deu 5."
+      },
+      {
+        "label": "R$ 1,45",
+        "feedback": "R$ 3,65 mais R$ 1,45 dá R$ 5,10. Passou 10 centavos."
+      },
+      {
+        "label": "R$ 1,35"
+      },
+      {
+        "label": "R$ 2,35",
+        "feedback": "R$ 3,65 mais R$ 2,35 dá R$ 6,00. Passou 1 real."
+      },
+      {
+        "label": "R$ 8,65",
+        "feedback": "R$ 8,65 é a soma. O troco é o que sobra dos 5 reais."
+      }
     ],
-    "unit": null,
+    "kind": "choice",
+    "solution": "De R$ 3,65 até R$ 4,00 faltam 35 centavos. Até R$ 5,00 falta mais 1 real: R$ 1,35.",
+    "hints": [
+      "Quanto falta de R$ 3,65 para chegar a R$ 4,00?",
+      "Junte o que falta de R$ 4,00 até R$ 5,00."
+    ],
     "id": "mo.construtor.trocas-posicionais.basic.3",
     "band": "construtor",
     "difficulty": "basic",
@@ -7879,7 +7915,7 @@
   },
   {
     "topic": "trocas-posicionais",
-    "prompt": "Um álbum tem lugar para 4.003 figurinhas. O Dedé já colou 1.736. Quantas faltam?",
+    "prompt": "Um álbum tem lugar para 4.003 figurinhas. Dedé já colou 1.736. Quantas faltam?",
     "answer": "2267",
     "value": 2267,
     "kind": "numeric",
@@ -7898,14 +7934,14 @@
   },
   {
     "topic": "trocas-posicionais",
-    "prompt": "Uma cidade tinha 4.004 árvores. Depois de uma chuva forte, ficaram 1.746. Quantas árvores caíram?",
-    "answer": "2258",
-    "value": 2258,
+    "prompt": "Uma cidade tem 47.630 pessoas. Arredonde esse número para a dezena de milhar mais próxima. Quanto dá?",
+    "answer": "50000",
+    "value": 50000,
     "kind": "numeric",
-    "solution": "4.004 − 1.746 = 2.258. Conferindo: 2.258 + 1.746 = 4.004.",
+    "solution": "47.630 fica entre 40.000 e 50.000. Até 50.000 faltam só 2.370, então arredonda para 50.000.",
     "hints": [
-      "Tire as que ficaram do total.",
-      "Nas unidades não dá para tirar 6 de 4. A troca começa no milhar."
+      "Entre quais dezenas de milhar está o 47.630?",
+      "O meio do caminho é 45.000. O 47.630 passou do meio?"
     ],
     "unit": null,
     "id": "mo.construtor.trocas-posicionais.intermediate.3",
@@ -7917,14 +7953,14 @@
   },
   {
     "topic": "trocas-posicionais",
-    "prompt": "Dois números somam 4.005. Um deles é 1.756. Qual é o outro?",
-    "answer": "2249",
-    "value": 2249,
+    "prompt": "Qual destes números está mais perto de 60.000?",
+    "answer": "60900",
+    "value": 60900,
     "kind": "numeric",
-    "solution": "4.005 − 1.756 = 2.249. Conferindo: 2.249 + 1.756 = 4.005.",
+    "solution": "De 60.000 até 60.900 há 900. Os outros estão a 950 ou a 1.100.",
     "hints": [
-      "Se você tira um dos números da soma, sobra o outro.",
-      "Nas unidades não dá para tirar 6 de 5. A troca começa no milhar."
+      "Ache a distância de cada número até 60.000.",
+      "O número mais perto tem a menor distância. Compare 900, 950 e 1.100."
     ],
     "unit": null,
     "id": "mo.construtor.trocas-posicionais.intermediate.4",
@@ -7936,7 +7972,7 @@
   },
   {
     "topic": "trocas-posicionais",
-    "prompt": "Em uma conta de menos, a Debinha trocou 1 centena por 10 dezenas. O número mudou de valor?",
+    "prompt": "Em uma conta de menos, Debinha trocou 1 centena por 10 dezenas. O número mudou de valor?",
     "answer": "Não. 10 dezenas valem o mesmo que 1 centena",
     "choices": [
       {
@@ -8055,14 +8091,14 @@
   },
   {
     "topic": "multiplicar-decompor",
-    "prompt": "Um pátio mede 23 por 13 metros. Corte os lados em dezenas e unidades: ficam 4 partes. Quantos metros quadrados tem o pátio todo?",
-    "answer": "299",
-    "value": 299,
+    "prompt": "Um cubo de 3 por 3 por 3 foi pintado por fora. Depois ele foi separado em cubinhos. Quantos cubinhos têm 3 lados pintados?",
+    "answer": "8",
+    "value": 8,
     "kind": "numeric",
-    "solution": "A = 20 × 10 = 200. B = 3 × 10 = 30. C = 20 × 3 = 60. D = 3 × 3 = 9. Tudo junto: 299.",
+    "solution": "Só os cubinhos dos cantos têm 3 lados pintados. O cubo tem 8 cantos: 4 em cima e 4 embaixo.",
     "hints": [
-      "Comece pela parte maior: 20 por 10.",
-      "Faça as outras três partes e some as quatro."
+      "Em que lugar do cubo um cubinho aparece por três lados?",
+      "Conte os cantos de cima. Depois os de baixo."
     ],
     "unit": null,
     "id": "mo.construtor.multiplicar-decompor.intermediate.2",
@@ -8074,7 +8110,7 @@
   },
   {
     "topic": "multiplicar-decompor",
-    "prompt": "O Dedé fez 24 × 14 assim: 20 × 10 = 200 e 4 × 4 = 16. Ele esqueceu as partes B e C. Quanto elas somam juntas?",
+    "prompt": "Dedé fez 24 × 14 assim: 20 × 10 = 200 e 4 × 4 = 16. Ele esqueceu as partes B e C. Quanto elas somam juntas?",
     "answer": "120",
     "value": 120,
     "kind": "numeric",
@@ -8109,16 +8145,31 @@
   },
   {
     "topic": "multiplicar-decompor",
-    "prompt": "Para calcular 26 × 14, separe o 14 em 10 e 4. Faça 26 × 10 e 26 × 4. Depois junte. Quanto dá?",
-    "answer": "364",
-    "value": 364,
-    "kind": "numeric",
-    "solution": "26 × 10 = 260 e 26 × 4 = 104. Juntando as duas partes, 260 + 104 = 364. Os 14 grupos de 26 foram separados em 10 grupos e 4 grupos, sem faltar nenhum.",
-    "hints": [
-      "Faça primeiro 26 × 10.",
-      "Agora faça 26 × 4: são 4 grupos de 26. Junte com a primeira parte."
+    "prompt": "Dedé juntou 5 moedas de 50 centavos, 3 de 25 e 4 de 10. Quanto dinheiro ele tem?",
+    "answer": "R$ 3,65",
+    "choices": [
+      {
+        "label": "R$ 3,25",
+        "feedback": "Faltaram as 4 moedas de 10 centavos."
+      },
+      {
+        "label": "R$ 3,65"
+      },
+      {
+        "label": "R$ 2,90",
+        "feedback": "Faltaram as 3 moedas de 25 centavos."
+      },
+      {
+        "label": "R$ 12,00",
+        "feedback": "12 é o número de moedas, e não o dinheiro."
+      }
     ],
-    "unit": null,
+    "kind": "choice",
+    "solution": "5 × 50 = 250, 3 × 25 = 75 e 4 × 10 = 40. Juntando: 250 + 75 + 40 = 365 centavos, que são R$ 3,65.",
+    "hints": [
+      "Quanto valem juntas as 5 moedas de 50 centavos?",
+      "Faça o mesmo com as de 25 e as de 10. Depois junte os três valores."
+    ],
     "id": "mo.construtor.multiplicar-decompor.advanced.1",
     "band": "construtor",
     "difficulty": "advanced",
@@ -8223,15 +8274,12 @@
   },
   {
     "topic": "divisao-euclidiana",
-    "prompt": "São 1.063 adesivos em pacotes de 7. Quantos pacotes ficam cheios?",
-    "answer": "151",
-    "value": 151,
+    "prompt": "Uma festa na ilha terá 12.300 pessoas. O navio leva 1.000 em cada viagem. Quantas viagens ele faz para levar todas?",
+    "answer": "13",
+    "value": 13,
     "kind": "numeric",
-    "solution": "151 pacotes de 7 usam 1.057 adesivos. Sobram 6, que não enchem outro.",
-    "hints": [
-      "100 pacotes levam 700 adesivos. Restam 363.",
-      "50 pacotes levam 350. Quantos adesivos restam? Dá para mais um pacote?"
-    ],
+    "solution": "12 viagens levam 12.000 pessoas. As outras 300 precisam de mais uma: 13 viagens.",
+    "hints": ["Quantos milhares inteiros há em 12.300?", "Quem sobra também precisa viajar."],
     "unit": null,
     "id": "mo.construtor.divisao-euclidiana.intermediate.2",
     "band": "construtor",
@@ -8261,15 +8309,12 @@
   },
   {
     "topic": "divisao-euclidiana",
-    "prompt": "São 1.105 adesivos. Cada envelope leva 7. Quantos envelopes são precisos para guardar todos?",
-    "answer": "158",
-    "value": 158,
+    "prompt": "Dedé tem R$ 20,00. Cada volta no trenzinho custa R$ 4,50. Quantas voltas ele pode pagar?",
+    "answer": "4",
+    "value": 4,
     "kind": "numeric",
-    "solution": "157 envelopes guardam 1.099. Os 6 que restam precisam de mais um: 158.",
-    "hints": [
-      "Forme os grupos de 7. Quantos grupos cheios você fez?",
-      "Restou adesivo? Ele também precisa de um envelope."
-    ],
+    "solution": "4 voltas custam R$ 18,00, e sobram R$ 2,00. Não dá para outra volta.",
+    "hints": ["Quanto custam 2 voltas juntas?", "2 voltas custam R$ 9,00. E 4 voltas?"],
     "unit": null,
     "id": "mo.construtor.divisao-euclidiana.intermediate.4",
     "band": "construtor",
@@ -8318,14 +8363,14 @@
   },
   {
     "topic": "medidas-unidades",
-    "prompt": "3 metros e 40 centímetros são quantos centímetros?",
-    "answer": "340",
-    "value": 340,
+    "prompt": "Um tapete mede 1,5 metro. Quantos centímetros são?",
+    "answer": "150",
+    "value": 150,
     "kind": "numeric",
-    "solution": "3 metros são 300 centímetros. 300 + 40 = 340.",
+    "solution": "1 metro são 100 centímetros e meio metro são 50: 100 + 50 = 150.",
     "hints": [
-      "Troque primeiro os 3 metros por centímetros. Cada metro são 100.",
-      "3 metros são 300. Junte os 40 centímetros."
+      "Quantos centímetros tem 1 metro inteiro?",
+      "0,5 metro é a metade de 1 metro. Quantos centímetros são?"
     ],
     "unit": "cm",
     "id": "mo.construtor.medidas-unidades.basic.2",
@@ -8391,13 +8436,16 @@
   },
   {
     "topic": "medidas-unidades",
-    "prompt": "Uma mochila aguenta 3 quilos. Dentro há dois livros de 1.200 gramas cada um. Quantos gramas ainda cabem?",
-    "answer": "600",
-    "value": 600,
+    "prompt": "Uma caixa leva 2,5 quilos de arroz e 3,75 quilos de feijão. Quantos quilos são ao todo?",
+    "answer": "6.25",
+    "value": 6.25,
     "kind": "numeric",
-    "solution": "Os livros pesam 2.400 gramas. 3 quilos são 3.000. 3.000 − 2.400 = 600.",
-    "hints": ["Quanto pesam os dois livros juntos?", "3 quilos são 3.000 gramas. Quanto falta?"],
-    "unit": "g",
+    "solution": "2 + 3 = 5 quilos. 500 + 750 = 1.250 gramas, que são 1,25 quilo. Ao todo: 6,25 quilos.",
+    "hints": [
+      "Separe os quilos inteiros do resto. 0,5 quilo são 500 gramas.",
+      "500 mais 750 gramas passam de 1 quilo. Quanto passa?"
+    ],
+    "unit": null,
     "id": "mo.construtor.medidas-unidades.intermediate.2",
     "band": "construtor",
     "difficulty": "intermediate",
@@ -8426,7 +8474,7 @@
   },
   {
     "topic": "medidas-unidades",
-    "prompt": "Uma caixa aguenta 5 quilos. Já há 4.650 gramas nela. O Dedé quer pôr um livro de 500 gramas. De quantos gramas o peso vai passar?",
+    "prompt": "Uma caixa aguenta 5 quilos. Já há 4.650 gramas nela. Dedé quer pôr um livro de 500 gramas. De quantos gramas o peso vai passar?",
     "answer": "150",
     "value": 150,
     "kind": "numeric",
@@ -8803,14 +8851,14 @@
   },
   {
     "topic": "extremos",
-    "prompt": "Use as cartas 0, 4 e 5, uma vez cada. Qual é o maior número de três algarismos?",
-    "answer": "540",
-    "value": 540,
+    "prompt": "Use as cartas 2, 4, 5 e 8, uma vez cada, para formar um número de quatro algarismos. Qual número fica mais perto de 5.000?",
+    "answer": "4852",
+    "value": 4852,
     "kind": "numeric",
-    "solution": "O maior algarismo vai na frente: 5. Depois o 4 e o 0: 540.",
+    "solution": "Abaixo de 5.000, o maior é 4.852: faltam 148. Acima, o menor é 5.248: passa 248. O 4.852 fica mais perto.",
     "hints": [
-      "A primeira carta vale mais. Qual é a maior carta?",
-      "O 5 vai na frente. Das que sobraram, a maior vem em seguida."
+      "O número pode ser um pouco menor ou um pouco maior que 5.000. Teste os dois.",
+      "Começando com 4, que carta vem depois para chegar mais perto de 5.000?"
     ],
     "unit": null,
     "id": "mo.construtor.extremos.basic.3",
@@ -8860,7 +8908,7 @@
   },
   {
     "topic": "extremos",
-    "prompt": "O Dedé montou retângulos com 12 quadradinhos. O de 3 por 4 tem contorno 14. Ele quer ter certeza de que esse é o menor contorno. O que falta fazer?",
+    "prompt": "Dedé montou retângulos com 12 quadradinhos. O de 3 por 4 tem contorno 14. Ele quer ter certeza de que esse é o menor contorno. O que falta fazer?",
     "answer": "Medir também o de 1 por 12 e o de 2 por 6",
     "choices": [
       {
@@ -8932,14 +8980,14 @@
   },
   {
     "topic": "poligonos",
-    "prompt": "Uma figura tem 8 cantos. Do canto dourado saem linhas até os cantos que não são vizinhos dele. Quantos triângulos aparecem?",
-    "answer": "6",
-    "value": 6,
+    "prompt": "Diagonal é a linha que liga dois cantos que não são vizinhos. Quantas diagonais tem esta figura de 5 cantos?",
+    "answer": "5",
+    "value": 5,
     "kind": "numeric",
-    "solution": "São sempre 2 a menos que o número de lados: 8 − 2 = 6.",
+    "solution": "De cada canto saem 2 diagonais: 5 × 2 = 10. Cada uma foi contada nas duas pontas: 10 ÷ 2 = 5.",
     "hints": [
-      "O canto dourado não se liga aos 2 vizinhos nem a ele mesmo.",
-      "São 5 linhas. Quantos pedaços 5 linhas formam?"
+      "De um canto saem 2 diagonais. Ligue também os outros cantos.",
+      "A linha do canto 1 ao 3 é a mesma do 3 ao 1. Conte uma vez."
     ],
     "unit": null,
     "id": "mo.construtor.poligonos.basic.3",
@@ -9072,14 +9120,14 @@
   },
   {
     "topic": "poligonos",
-    "prompt": "A Debinha diz: “Todo quadrado é um retângulo.” O Dedé diz: “Todo retângulo é um quadrado.” Quem está certo?",
-    "answer": "Só a Debinha",
+    "prompt": "Debinha diz: “Todo quadrado é um retângulo.” Dedé diz: “Todo retângulo é um quadrado.” Quem está certo?",
+    "answer": "Só Debinha",
     "choices": [
       {
-        "label": "Só a Debinha"
+        "label": "Só Debinha"
       },
       {
-        "label": "Só o Dedé",
+        "label": "Só Dedé",
         "feedback": "Mude a largura da figura. Ela continua com 4 cantos retos, mas os lados ficam diferentes."
       },
       {
@@ -9178,7 +9226,7 @@
   },
   {
     "topic": "gavetas",
-    "prompt": "O Dedé guarda bolinhas em 2 caixas, sem olhar. Quantas bolinhas ele precisa guardar para ter certeza de que uma das caixas ficou com 4 ou mais?",
+    "prompt": "Dedé guarda bolinhas em 2 caixas, sem olhar. Quantas bolinhas ele precisa guardar para ter certeza de que uma das caixas ficou com 4 ou mais?",
     "answer": "7",
     "value": 7,
     "kind": "numeric",
@@ -9197,16 +9245,28 @@
   },
   {
     "topic": "gavetas",
-    "prompt": "A Debinha guarda bolinhas em 3 caixas, sem olhar. Quantas bolinhas ela precisa guardar para ter certeza de que uma das caixas ficou com 4 ou mais?",
-    "answer": "10",
-    "value": 10,
-    "kind": "numeric",
-    "solution": "No maior azar ficam 3 em cada caixa: 9. A próxima faz 4 em uma delas: 10.",
-    "hints": [
-      "Pense no maior azar: quantas cabem sem nenhuma caixa chegar a 4?",
-      "E se vier mais uma bolinha?"
+    "prompt": "A roleta tem 8 partes iguais: 3 azuis e 5 amarelas. Qual é a chance de ela parar no azul?",
+    "answer": "3 em 8",
+    "choices": [
+      {
+        "label": "3 em 5",
+        "feedback": "5 são só as partes amarelas. A roleta pode parar em qualquer uma das partes."
+      },
+      {
+        "label": "3 em 8"
+      },
+      {
+        "label": "5 em 8",
+        "feedback": "5 em 8 é a chance de parar no amarelo."
+      },
+      {
+        "label": "1 em 3",
+        "feedback": "O azul tem 3 partes, mas a roleta tem mais que 3."
+      }
     ],
-    "unit": null,
+    "kind": "choice",
+    "solution": "São 8 partes iguais e 3 são azuis. A chance de parar no azul é de 3 em 8.",
+    "hints": ["Em quantas partes a roleta pode parar?", "Quantas dessas partes são azuis?"],
     "id": "mo.construtor.gavetas.intermediate.2",
     "band": "construtor",
     "difficulty": "intermediate",
@@ -9216,7 +9276,7 @@
   },
   {
     "topic": "gavetas",
-    "prompt": "Numa gaveta há muitas meias de 4 cores. O Dedé tira meias sem olhar. Quantas ele precisa tirar para ter certeza de ter 3 da mesma cor?",
+    "prompt": "Numa gaveta há muitas meias de 4 cores. Dedé tira meias sem olhar. Quantas ele precisa tirar para ter certeza de ter 3 da mesma cor?",
     "answer": "9",
     "value": 9,
     "kind": "numeric",
@@ -9235,14 +9295,14 @@
   },
   {
     "topic": "gavetas",
-    "prompt": "Um pote tem muitas balas de 5 sabores. A Debinha tira balas sem olhar. Quantas ela precisa tirar para ter certeza de ter 2 do mesmo sabor?",
+    "prompt": "Um pote tem 5 balas de uva e 3 de limão. Dedé tira balas sem olhar. Quantas ele precisa tirar para ter certeza de pegar os dois sabores?",
     "answer": "6",
     "value": 6,
     "kind": "numeric",
-    "solution": "No maior azar sai uma de cada sabor: 5. A próxima repete algum: 6.",
+    "solution": "No maior azar, saem primeiro as 5 de uva. A próxima é de limão com certeza: 5 + 1 = 6.",
     "hints": [
-      "Pense no maior azar: quantas podem sair sem repetir o sabor?",
-      "E se ela tirar mais uma?"
+      "Pense no maior azar. Qual sabor pode sair mais vezes seguidas?",
+      "Depois que esse sabor acaba, qual sai?"
     ],
     "unit": null,
     "id": "mo.construtor.gavetas.intermediate.4",
@@ -9292,7 +9352,7 @@
   },
   {
     "topic": "gavetas",
-    "prompt": "O Dedé vai guardar cartas em 4 envelopes. Ele quer ter certeza de que um envelope fica com 4 ou mais. Por que 12 cartas não bastam?",
+    "prompt": "Dedé vai guardar cartas em 4 envelopes. Ele quer ter certeza de que um envelope fica com 4 ou mais. Por que 12 cartas não bastam?",
     "answer": "Dá para pôr 3 cartas em cada envelope",
     "choices": [
       {

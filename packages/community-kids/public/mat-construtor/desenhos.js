@@ -111,7 +111,8 @@ function clock(m) {
       pt(100, 100, 6, red),
   )
 }
-function poly(len, lines = []) {
+// `lines` sai do canto dourado; com `todos`, cada linha é um par de cantos e todos têm número.
+function poly(len, lines = [], todos = false) {
   const p = range(len).map((j) => [
     120 + 99 * Math.sin((2 * Math.PI * j) / len),
     120 - 99 * Math.cos((2 * Math.PI * j) / len),
@@ -120,13 +121,65 @@ function poly(len, lines = []) {
     240,
     240,
     path('M' + p.join('L') + 'Z', '#b2f2dd') +
-      lines.map((j) => path('M120 21L' + p[j])).join('') +
+      lines.map((j) => path('M' + (todos ? p[j[0]] + 'L' + p[j[1]] : '120 21L' + p[j]))).join('') +
       p
         .map(
           ([u, v], j) =>
-            pt(u, v, 13, j ? '#263767' : gold) + (j ? tx(u, v + 5, j, 15, 'white') : ''),
+            pt(u, v, 13, j || todos ? '#263767' : gold) +
+            (j || todos ? tx(u, v + 5, todos ? j + 1 : j, 15, 'white') : ''),
         )
         .join(''),
+  )
+}
+// Uma roleta com partes iguais e o ponteiro em cima.
+function roleta(nomes, cores = [gold, mint, '#d9e6ff']) {
+  const q = nomes.length,
+    ponto = (a, r) => [100 + r * Math.sin(a), 108 - r * Math.cos(a)]
+  return figura(
+    190,
+    200,
+    204,
+    rep(q, (j) => {
+      const a = (2 * Math.PI * j) / q,
+        b = (2 * Math.PI * (j + 1)) / q
+      return (
+        path(
+          'M100 108L' + ponto(a, 88) + 'A88 88 0 ' + (q < 2 ? 1 : 0) + ' 1 ' + ponto(b, 88) + 'Z',
+          cores[j % cores.length],
+        ) + tx(ponto((a + b) / 2, 54)[0], ponto((a + b) / 2, 54)[1] + 9, nomes[j], 28)
+      )
+    }) + path('M88 4H112L100 32Z', red),
+  )
+}
+// O molde do cubo, dobrado em 3 passos: o 1 é o chão, os vizinhos sobem e o 3 fecha por cima.
+function molde(passo) {
+  const g = (passo * Math.PI) / 6,
+    [c, q] = [Math.cos(g), Math.sin(g)],
+    [c2, q2] = [1 + c + Math.cos(2 * g), q + Math.sin(2 * g)],
+    faces = [
+      [5, [0, 1, 0], [1, 1, 0], [1, 1 + c, q], [0, 1 + c, q]],
+      [1, [0, 0, 0], [1, 0, 0], [1, 1, 0], [0, 1, 0]],
+      [2, [0, 0, 0], [0, 1, 0], [-c, 1, q], [-c, 0, q]],
+      [4, [1, 0, 0], [1, 1, 0], [1 + c, 1, q], [1 + c, 0, q]],
+      [3, [1 + c, 0, q], [1 + c, 1, q], [c2, 1, q2], [c2, 0, q2]],
+      [6, [0, 0, 0], [1, 0, 0], [1, -c, q], [0, -c, q]],
+    ],
+    ponto = ([x, y, z]) => [106 + 74 * x + 40 * y, 190 - 38 * y - 74 * z]
+  return svg(
+    390,
+    232,
+    faces
+      .map(([nome, ...v]) => {
+        const p = v.map(ponto),
+          meio = [0, 1].map((k) => p.reduce((t, u) => t + u[k], 0) / 4)
+        return (
+          '<g fill-opacity=".72">' +
+          path('M' + p.join('L') + 'Z', nome === 1 ? gold : '#c7dbff') +
+          '</g>' +
+          tx(meio[0], meio[1] + 9, nome, 26)
+        )
+      })
+      .join(''),
   )
 }
 // As coisas que vão para os grupos e para a balança. Cada uma cabe num quadrado de 40.
