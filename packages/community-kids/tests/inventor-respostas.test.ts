@@ -11,6 +11,7 @@ import {
   evaluateActivityInteraction,
 } from '@sistemazero/core/activity-interactions/evaluate'
 import { parseActivityManifestJson } from '@sistemazero/core/activity-manifests'
+import basic from '../src/components/kids/construtor/matematica/inventor.json'
 import advanced from '../src/components/kids/construtor/matematica/inventor-avancado.json'
 import intermediate from '../src/components/kids/construtor/matematica/inventor-intermediario.json'
 
@@ -55,6 +56,7 @@ function interacoes(nivel: string, partes: number, casos: { atividade: string; e
     return passo.workspace.interaction
   }
 }
+const doBasico = interacoes('basico', 5, basic)
 const doIntermediario = interacoes('intermediario', 6, intermediate)
 const doAvancado = interacoes('avancado', 4, advanced)
 const confere = (interacao: ActivityInteractionDefinition, estado: unknown) =>
@@ -102,50 +104,41 @@ test('passos que não dependem um do outro valem nas duas ordens', () => {
   }
 })
 
-test('os quatro quadrados mágicos do Básico existem e só têm uma casa possível', () => {
-  const perguntas = naTela<string[]>(
+test('os quatro quadrados mágicos do Básico existem e só deixam um número na casa pedida', () => {
+  type Magico = { q: string; casas: (number | null)[]; estrela: number }
+  const desenhados = naTela<(Magico & { i: number })[]>(
     'inventor',
-    `return data.filter((d) => d.t === 'quadrados-magicos' && d.kind === 'numeric').map((d) => d.q)`,
+    `return data.flatMap((d, i) => {
+      if (d.t !== 'quadrados-magicos' || d.kind !== 'numeric') return []
+      if (d.fig) return [{ i, q: d.q, casas: d.fig.casas, estrela: d.fig.estrela }]
+      const [a, b] = d.q.match(/\\d+/g).slice(-2).map(Number)
+      return [{ i, q: d.q, casas: [a, b, null, null, null, null, null, null, null], estrela: 2 }]
+    })`,
   )
-  expect(perguntas).toHaveLength(4)
-  for (const pergunta of perguntas) {
-    const [soma = 0, a = 0, b = 0] = (pergunta.match(/\d+/g) ?? []).slice(-3).map(Number)
-    const centro = soma / 3
-    const c = soma - a - b
-    const linhas = [
-      a,
-      b,
-      c,
-      centro + c - a,
-      centro,
-      centro + a - c,
-      2 * centro - c,
-      2 * centro - b,
-      2 * centro - a,
-    ]
-    expect(new Set(linhas).size, pergunta).toBe(9)
-    expect(
-      linhas.every((n) => Number.isInteger(n) && n > 0),
-      pergunta,
-    ).toBe(true)
-    for (const trio of [
-      [0, 1, 2],
-      [3, 4, 5],
-      [6, 7, 8],
-      [0, 3, 6],
-      [1, 4, 7],
-      [2, 5, 8],
-      [0, 4, 8],
-      [2, 4, 6],
-    ])
-      expect(
-        trio.reduce((s, k) => s + (linhas[k] ?? 0), 0),
-        pergunta,
-      ).toBe(soma)
+  expect(desenhados).toHaveLength(4)
+  for (const { i, q, casas, estrela } of desenhados) {
+    const soma = Number(q.match(/soma (\d+)/)?.[1] ?? 0)
+    const achados = new Set<number>()
+    for (let centro = 1; centro <= 15; centro++)
+      for (let a = 1; a < 2 * centro; a++)
+        for (let c = 1; c < 2 * centro; c++) {
+          if (soma && soma !== 3 * centro) continue
+          const b = 3 * centro - a - c
+          const quadrado = [a, b, c, centro + c - a, centro, centro + a - c]
+          quadrado.push(2 * centro - c, 2 * centro - b, 2 * centro - a)
+          if (quadrado.some((n) => n < 1) || new Set(quadrado).size !== 9) continue
+          if (casas.every((n, k) => n === null || n === quadrado[k]))
+            achados.add(quadrado[estrela] ?? 0)
+        }
+    expect([...achados], q).toHaveLength(1)
+    const [resposta] = achados
+    expect(confere(doBasico(i), { kind: 'numeric', answer: String(resposta) }).result, q).toBe(
+      'passed',
+    )
   }
 })
 
-test('o calendário do Básico mostra só as duas primeiras semanas, e a resposta sai da conta', () => {
+test('no calendário do Básico, a resposta sai da conta e as alternativas seguem a semana', () => {
   const semana = [
     'Segunda-feira',
     'Terça-feira',
@@ -155,19 +148,26 @@ test('o calendário do Básico mostra só as duas primeiras semanas, e a respost
     'Sábado',
     'Domingo',
   ]
-  const casos = naTela<{ q: string; o: string[] }[]>(
+  const casos = naTela<{ i: number; q: string; o: string[] }[]>(
     'inventor',
-    `return data.filter((d) => d.t === 'calendario' && d.kind === 'choice').map(({ q, o }) => ({ q, o }))`,
+    `return data.flatMap(({ t, kind, q, o }, i) =>
+      t === 'calendario' && kind === 'choice' ? [{ i, q, o }] : [])`,
   )
-  expect(casos).toHaveLength(4)
-  for (const { q, o } of casos) {
+  expect(casos).toHaveLength(3)
+  for (const { i, q, o } of casos) {
     const inicio = semana.findIndex((dia) =>
       q.toLowerCase().includes(`hoje é ${dia.toLowerCase()}`),
     )
-    const dias = Number(q.match(/(\d+) dias/)?.[1])
-    expect(o, q).toContain(semana[(inicio + dias) % 7] ?? '')
-    expect(o, q).toHaveLength(5)
-    // As alternativas seguem a ordem da semana.
+    const dias = Number(q.match(/(\d+) dias/)?.[1]) * (q.includes('foi há') ? -1 : 1)
+    const certa = semana[(((inicio + dias) % 7) + 7) % 7] ?? ''
+    const interacao = doBasico(i)
+    if (interacao.kind !== 'choice') throw new Error(`${q}: deveria ser de escolha.`)
+    const { choices } = interacao.config
+    expect(
+      choices.map(({ label }) => label),
+      q,
+    ).toEqual(o)
+    expect(choices.find(({ id }) => id === interacao.solution.answerId)?.label, q).toBe(certa)
     const ordem = o.map((dia) => semana.indexOf(dia))
     expect(ordem, q).toEqual([...ordem].sort((x, y) => x - y))
   }
@@ -196,10 +196,10 @@ test('no Avançado, o desenho não escreve o número pedido antes do acerto', ()
   const paineis = naTela<{ q: string; antes: string; depois: string }[]>(
     'inventor-avancado',
     `const casos = [
-      ...[178, 179, 180, 181].map((c) => [c, { v: 2 }]),
-      ...[224, 225, 226, 227].map((c) => [c, {}]),
-      ...[277, 278, 279].map((c) => [c, { v: 1, showStats: true }]),
-      ...[281, 282, 283].map((c) => [c, { v: 3, showOut: true }]),
+      [178, { v: 2 }],
+      [224, {}],
+      [277, { v: 1, showStats: true }],
+      [281, { v: 3, showOut: true }],
     ]
     return casos.map(([c, estado]) => {
       D = data[c]; options = D.o; ans = ''; S = estado
@@ -213,6 +213,27 @@ test('no Avançado, o desenho não escreve o número pedido antes do acerto', ()
     expect(antes, q).toContain('?')
     expect(antes, q).not.toBe(depois)
     expect(antes + depois, q).not.toMatch(/NaN|Infinity|undefined/)
+  }
+})
+
+test('todo desenho feito por medida, nos três níveis, abre sem conta quebrada, antes e depois do acerto', () => {
+  for (const nivel of ['inventor', 'inventor-intermediario', 'inventor-avancado']) {
+    const paineis = naTela<{ q: string; html: string }[]>(
+      nivel,
+      `return data.filter((d) => d.fig).map((d) => {
+        D = d; options = D.o; ans = ''; S = {}
+        win = false
+        const antes = tool()
+        win = true
+        return { q: D.q, html: antes + tool() }
+      })`,
+    )
+    expect(paineis.length).toBeGreaterThan(0)
+    const quebradas = paineis.filter(({ html }) => /NaN|Infinity|undefined/.test(html))
+    expect(
+      quebradas.map(({ q }) => q),
+      nivel,
+    ).toEqual([])
   }
 })
 

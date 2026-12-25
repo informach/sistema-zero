@@ -2,13 +2,22 @@
 // `como` é a etapa que empresta o desenho; `tela` é o que muda nele a cada passo.
 const exemplos = [
   {
-    como: 6,
-    q: 'Uma fita de 42 cm é repartida em seis partes iguais. Quanto mede cada parte?',
-    r: '7',
+    como: 3,
+    q: 'Dedé usou um quarto de uma fita de 28 cm. Quantos centímetros sobraram?',
+    r: '21',
+    dados: {
+      fig: { t: 'faixa', cap: 'A fita em 4 partes iguais', todo: 28, n: 4, unid: ' cm', max: 10 },
+    },
     passos: [
-      { fala: 'A fita toda mede 42 cm. São 6 partes do mesmo tamanho.', tela: { v: 0 } },
-      { fala: 'Teste 5 cm em cada parte: 6 × 5 = 30. Ainda faltam 12 cm.', tela: { v: 5 } },
-      { fala: 'Com 7 cm a conta fecha: 6 × 7 = 42. Cada parte mede 7 cm.', tela: { v: 7 } },
+      {
+        fala: 'Um quarto é uma de 4 partes iguais. Reparta os 28 cm em 4 partes.',
+        tela: { fv: 0 },
+      },
+      { fala: 'Faça a divisão: 28 ÷ 4 = 7. Cada parte mede 7 cm.', tela: { fv: 7 } },
+      {
+        fala: 'Dedé usou 1 parte. Sobraram 3 partes de 7 cm: 3 × 7 = 21 cm.',
+        tela: { fv: 7, fm: [1, 2, 3] },
+      },
     ],
   },
   {
@@ -53,54 +62,71 @@ const exemplos = [
     como: 32,
     q: 'Para cada 3 peças claras há 5 escuras. Se há 9 claras, quantas escuras mantêm a razão?',
     r: '15',
+    dados: {
+      fig: {
+        t: 'razao',
+        cap: 'As duas cores crescem juntas',
+        nomes: ['Claras', 'Escuras'],
+        a: 3,
+        b: 5,
+        max: 5,
+      },
+    },
     passos: [
-      { fala: 'Cada grupo tem 3 peças claras e 5 escuras.', tela: { u: 1 } },
+      { fala: 'Cada grupo tem 3 peças claras e 5 escuras.', tela: { fu: 1 } },
       {
         fala: 'Com 2 grupos, são 6 claras e 10 escuras. As duas cores aumentam juntas.',
-        tela: { u: 2 },
+        tela: { fu: 2 },
       },
       {
         fala: 'Para ter 9 claras, faça 3 grupos: 9 ÷ 3 = 3. As escuras são 3 × 5 = 15.',
-        tela: { u: 3 },
+        tela: { fu: 3 },
       },
     ],
   },
   {
     como: 44,
-    q: 'Há 3 símbolos e 5 molduras. Cada símbolo pode usar qualquer moldura. Quantos pares diferentes existem?',
-    r: '15',
+    q: 'Um doce tem 1 massa e 1 calda. Há 3 massas e 3 caldas, mas a massa de coco não sai com calda de uva. Quantos doces dá para montar?',
+    r: '8',
+    dados: {
+      fig: {
+        t: 'pares',
+        cap: 'Massa com calda',
+        lins: ['Coco', 'Milho', 'Cacau'],
+        cols: ['Uva', 'Mel', 'Limão'],
+        nota: 'Cada casa é um par: uma massa e uma calda.',
+      },
+    },
     passos: [
+      { fala: 'Cada massa pode sair com 3 caldas. São 3 × 3 = 9 pares ao todo.', tela: { fm: [] } },
+      { fala: 'Marque os pares que podem. Coco com uva fica de fora.', tela: { fm: [1, 2] } },
       {
-        fala: 'O primeiro símbolo pode usar cada uma das 5 molduras. São 5 pares.',
-        tela: { pa: range(5) },
-      },
-      {
-        fala: 'O segundo símbolo forma outros 5 pares: 5 + 5 = 10.',
-        tela: { pa: range(10) },
-      },
-      {
-        fala: 'São 3 símbolos com 5 pares cada um: 3 × 5 = 15 pares.',
-        tela: { pa: range(15) },
+        fala: 'Só 1 par é proibido: 9 − 1 = 8. Dá para montar 8 doces.',
+        tela: { fm: [1, 2, 3, 4, 5, 6, 7, 8] },
       },
     ],
   },
   {
     como: 56,
-    q: 'Calcule 1265 + 2378, mostrando as trocas entre ordens.',
-    r: '3643',
+    q: 'Júlio comprou uma bola de R$ 14,65 e uma corda de R$ 21,78. Quanto ele gastou, em reais?',
+    r: '36,43',
+    dados: {
+      fig: {
+        t: 'soma',
+        cap: 'Vírgula embaixo de vírgula',
+        a: 1465,
+        b: 2178,
+        nomes: ['Dezena', 'Unidade', 'Décimo', 'Centésimo'],
+        virg: 2,
+      },
+    },
     passos: [
       {
-        fala: 'Unidades: 5 + 8 = 13. Fica 3, e 1 dezena vai para a coluna ao lado.',
-        tela: { v: 0 },
+        fala: 'Comece pelos centésimos: 5 + 8 = 13. Fica 3, e 1 vai para a coluna ao lado.',
+        tela: { fv: 0 },
       },
-      {
-        fala: 'Dezenas: 6 + 7 + 1 = 14. Fica 4, e 1 centena vai para a coluna ao lado.',
-        tela: { v: 1 },
-      },
-      {
-        fala: 'Centenas: 2 + 3 + 1 = 6. Milhares: 1 + 2 = 3. O total é 3643.',
-        tela: { v: 2 },
-      },
+      { fala: 'Décimos: 6 + 7 + 1 = 14. Fica 4, e 1 vai para a unidade.', tela: { fv: 1 } },
+      { fala: 'Unidades: 4 + 1 + 1 = 6. Dezenas: 1 + 2 = 3. O total é R$ 36,43.', tela: { fv: 2 } },
     ],
   },
   {
@@ -218,28 +244,31 @@ const exemplos = [
     ],
   },
   {
-    como: 123,
-    q: 'Há 13 pessoas em fila. Uma está em sexto lugar da esquerda. Quantas estão antes dela?',
-    r: '5',
-    passos: [
-      { fala: 'Conte da esquerda até o sexto lugar. A estrela está ali.', tela: { pa: [] } },
-      { fala: 'Antes dela estão os lugares 1, 2, 3, 4 e 5.', tela: { pa: range(5) } },
-      {
-        fala: 'A pessoa da estrela não conta: 6 − 1 = 5. Há 5 pessoas antes dela.',
-        tela: { pa: range(5) },
-        fim: true,
+    como: 124,
+    q: 'Debinha, Dedé e Júlio tocam flauta, tambor e violão, um cada um. Dedé não toca flauta nem tambor. Debinha não toca flauta. Quem toca flauta?',
+    r: 'Júlio',
+    dados: {
+      fig: {
+        t: 'pistas',
+        cap: 'Um instrumento para cada pessoa',
+        nomes: ['Debinha', 'Dedé', 'Júlio'],
+        cols: ['flauta', 'tambor', 'violão'],
       },
-    ].map((passo) => ({
-      ...passo,
-      desenho: () =>
-        panel(
-          'Da esquerda para a direita',
-          grid(8, 2, (k) =>
-            k > 12 ? '<span></span>' : btn(k === 5 ? '★' : k + 1, '', S.pa.includes(k)),
-          ),
-          win ? big('6 − 1 = 5') : '',
-        ),
-    })),
+    },
+    passos: [
+      {
+        fala: 'Marque ✗ no que as pistas proíbem. Dedé não toca flauta nem tambor.',
+        tela: { fp: { '1-0': 1, '1-1': 1 } },
+      },
+      {
+        fala: 'Para Dedé só sobra o violão. E Debinha não toca flauta.',
+        tela: { fp: { '1-0': 1, '1-1': 1, '1-2': 2, '0-0': 1 } },
+      },
+      {
+        fala: 'A flauta não é de Dedé nem de Debinha. Quem toca flauta é Júlio.',
+        tela: { fp: { '1-0': 1, '1-1': 1, '1-2': 2, '0-0': 1, '2-0': 2 } },
+      },
+    ],
   },
   {
     como: 128,
@@ -261,18 +290,22 @@ const exemplos = [
     ],
   },
   {
-    como: 139,
-    q: 'Este caminho vai de A até B, e cada passo tem 5 metros. Quantos metros ele tem?',
-    r: '20',
-    dados: {
-      lab: { start: { x: 0, y: 0 }, target: { x: 3, y: 1 }, commands: [], heading: 0, unit: 5 },
-    },
+    como: 134,
+    q: 'Vá de A até B andando 1 passo para a direita e 3 para cima, em qualquer ordem. Quantos caminhos diferentes existem?',
+    r: '4',
+    dados: { fig: { t: 'caminho', cap: 'Faça um caminho e guarde', lados: [1, 3] } },
     passos: [
-      { fala: 'A saída é no A, e a chegada é no B. Cada passo vale 5 metros.' },
-      { fala: 'Ande 2 passos para a direita: 2 × 5 = 10 metros.', tela: { commands: [1, 1] } },
       {
-        fala: 'Mais um para a direita e um para cima. São 4 passos: 4 × 5 = 20 metros.',
-        tela: { commands: [1, 1, 1, 0] },
+        fala: 'Faça um caminho: primeiro para a direita, depois três para cima. Guarde.',
+        tela: { fg: ['DCCC'] },
+      },
+      {
+        fala: 'Agora mude só a hora de ir para a direita: depois de 1 passo para cima, ou de 2.',
+        tela: { fg: ['DCCC', 'CDCC'], fc: 'CCD' },
+      },
+      {
+        fala: 'A direita pode ser o 1º, o 2º, o 3º ou o 4º passo. São 4 caminhos.',
+        tela: { fg: ['DCCC', 'CDCC', 'CCDC', 'CCCD'] },
       },
     ],
   },
@@ -305,15 +338,22 @@ const exemplos = [
   },
   {
     como: 162,
-    q: 'Qual é a área dividida por π de um círculo de raio 3?',
-    r: '9',
+    q: 'Uma roda tem 20 cm de diâmetro. Use π ≈ 3. Quantos centímetros mede a volta dela?',
+    r: '60',
+    dados: { fig: { t: 'roda', cap: 'A volta da roda, aberta', d: 20, unid: 'cm', mede: true } },
     passos: [
-      { fala: 'A área do círculo é raio × raio × π. O raio deste mede 3.', tela: { v: 0 } },
-      { fala: 'Raio × raio é o quadrado amarelo: 3 × 3 = 9.', tela: { v: 1 } },
       {
-        fala: 'A área é 9 × π. Quando você divide por π, fica só o 9.',
-        tela: { v: 1 },
-        desenho: () => tool() + big('9 × π ÷ π = 9'),
+        fala: 'A linha de baixo é a volta da roda, aberta. Meça com o diâmetro, que tem 20 cm.',
+        tela: { fk: 0 },
+      },
+      {
+        fala: 'O diâmetro coube 3 vezes, e sobrou um pedacinho. Por isso usamos π ≈ 3.',
+        tela: { fk: 3 },
+      },
+      {
+        fala: 'São 3 diâmetros de 20 cm: 3 × 20 = 60. A volta mede mais ou menos 60 cm.',
+        tela: { fk: 3 },
+        desenho: () => tool() + big('3 × 20 = 60'),
       },
     ],
   },
@@ -374,20 +414,31 @@ const exemplos = [
     })),
   },
   {
-    como: 192,
-    q: 'Os dois dados foram lançados 30 vezes. Em que fração dos lançamentos a soma deu 6?',
-    r: '1/6',
-    dados: { lab: { faces: 6, sum: 6, trials: 30, seed: 1016 } },
+    como: 190,
+    q: 'Três caixas têm 2, 6 e 4 lápis. Se todas tivessem a mesma quantidade, quantos lápis haveria em cada uma?',
+    r: '4',
+    dados: {
+      fig: {
+        t: 'colunas',
+        cap: 'Lápis em cada caixa',
+        rot: ['1ª', '2ª', '3ª'],
+        val: [2, 6, 4],
+        esc: 1,
+        ate: 7,
+        nivel: true,
+        toca: false,
+      },
+    },
     passos: [
-      { fala: 'Cada casa mostra a soma de um lançamento. São 30 casas.', tela: { pa: [] } },
+      { fala: 'Na altura 3, passam 4 lápis da linha e falta só 1. Suba a linha.', tela: { fn: 3 } },
       {
-        fala: 'Marque todas as casas com 6. A soma 6 saiu 5 vezes.',
-        tela: { pa: [12, 13, 18, 22, 29] },
+        fala: 'Na altura 4, passam 2 e faltam 2. O que passa preenche o que falta.',
+        tela: { fn: 4 },
       },
       {
-        fala: 'São 5 em 30: a fração é 5/30. Divida os dois números por 5 e fica 1/6.',
-        tela: { pa: [12, 13, 18, 22, 29] },
-        desenho: () => tool() + big('5/30 = 1/6'),
+        fala: 'Na conta: 2 + 6 + 4 = 12, e 12 ÷ 3 = 4. A média é 4 lápis.',
+        tela: { fn: 4 },
+        desenho: () => tool() + big('12 ÷ 3 = 4'),
       },
     ],
   },
@@ -403,25 +454,35 @@ const exemplos = [
   },
   {
     como: 202,
-    q: 'Três peças têm 4, 5 e 3 cubos e enchem uma caixa de dois andares. Quantas casas tem cada andar?',
-    r: '6',
+    q: 'Este cubo está aberto. Quando ele fechar, que número fica de frente para o 1?',
+    r: '4',
+    dados: {
+      fig: {
+        t: 'rede',
+        cap: 'O cubo aberto',
+        casas: [
+          [0, 1, 1],
+          [1, 1, 3],
+          [2, 1, 4],
+          [3, 1, 6],
+          [1, 0, 2],
+          [1, 2, 5],
+        ],
+        nota: 'Na fileira, a face de frente fica pulando uma.',
+      },
+    },
     passos: [
       {
-        fala: 'Junte os cubos das três peças: 4 + 5 + 3 = 12.',
-        desenho: () =>
-          panel(
-            'Os cubos das três peças',
-            flex([4, 5, 3].map((n, k) => `<span class="pair">${dots(n, k % 2)}</span>`).join('')) +
-              big('4 + 5 + 3 = 12'),
-          ),
+        fala: 'O 1 e o 3 são vizinhos: eles se encostam numa dobra. O 3 não fica de frente para o 1.',
+        tela: { fm: [0, 1] },
       },
       {
-        fala: 'A caixa cheia tem 12 cubos em 2 andares iguais.',
-        desenho: () => panel('A caixa cheia', blocks(3, 2, 2) + big('12 cubos')),
+        fala: 'Siga a fileira 1, 3, 4, 6. Quando ela fecha, o 4 fica do outro lado do 3.',
+        tela: { fm: [1, 2] },
       },
       {
-        fala: 'Divida pelos andares: 12 ÷ 2 = 6. Cada andar tem 6 casas.',
-        desenho: () => panel('Um andar', blocks(3, 2, 1) + big('12 ÷ 2 = 6')),
+        fala: 'Pule uma casa a partir do 1: é o 4. O 4 fica de frente para o 1.',
+        tela: { fm: [0, 2] },
       },
     ],
   },

@@ -46,7 +46,7 @@ export const contas: (() => number | string)[] = [
     const restos = new Set(ate(200).flatMap((n) => (n % 6 === 4 ? [(n + 5) % 6] : [])))
     return restos.size === 1 ? ([...restos][0] ?? -1) : -1
   },
-  () => ate(100).find((s) => s % 6 === 0 && s % 8 === 0) ?? 0,
+  () => ate(50).find((peca) => peca + peca + peca + peca + 3 === peca + 15) ?? 0,
   () => ate(13).filter((lugar) => lugar > 2 && lugar < 13 - 3 + 1).length,
   // Um retângulo de 6 por 3, lado a lado.
   () => {
@@ -64,7 +64,8 @@ export const contas: (() => number | string)[] = [
       .find((x) => (x + 5) / 2 === 2) ?? 0,
   // Um polígono regular: cada canto de fora vira 360 ÷ 10.
   () => ate(10).reduce((soma) => soma + (180 - 360 / 10), 0),
-  () => Math.hypot(9, 12),
+  // Minuto a minuto, durante 210 minutos.
+  () => Math.round(ate(3 * 60 + 30).reduce((km) => km + 14 / 60, 0)),
   () => {
     const fichas = ['a', 'a', 'a', 'm', 'm', 'm', 'm']
     const tiradas = fichas.flatMap((x, i) => fichas.flatMap((y, j) => (i === j ? [] : [x + y])))
@@ -72,13 +73,8 @@ export const contas: (() => number | string)[] = [
   },
   () => ate(12).find((pontos) => pontos + pontos + pontos === 1 + 6 + 5) ?? 0,
   () => ate(3002).find((x) => x + 1458 === 3002) ?? 0,
-  // Fatias muito finas da pirâmide, da ponta até a base.
-  () => {
-    const fatias = 100000
-    let volume = 0
-    for (let k = 0; k < fatias; k++) volume += 30 * ((k + 0.5) / fatias) ** 2 * (5 / fatias)
-    return Math.round(volume)
-  },
+  // Enche a caixa cubo a cubo.
+  () => ate(4).flatMap(() => ate(3).flatMap(() => ate(2))).length,
   () =>
     ate(3)
       .flatMap(() => ate(2).flatMap(() => ate(3)))

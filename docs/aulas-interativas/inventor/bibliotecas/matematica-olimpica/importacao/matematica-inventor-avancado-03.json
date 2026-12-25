@@ -1367,7 +1367,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Avançado · Desafio 43",
-        "description": "Resolver, conferir e explicar uma relação de logica.",
+        "description": "Resolver, conferir e explicar uma relação de lógica.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1485,7 +1485,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Logica",
+              "topic": "Lógica",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -1692,7 +1692,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Avançado · Desafio 45",
-        "description": "Resolver, conferir e explicar uma relação de dados.",
+        "description": "Resolver, conferir e explicar: tirar um valor da média.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1760,10 +1760,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Os pontos de três partidas foram 5, 7 e 12. Na partida seguinte, foram 88. Quanto a média aumentou?",
+                    "prompt": "A média de 5 números é 8. Um deles sai, e a média dos outros 4 passa a ser 7. Que número saiu?",
                     "hints": [
-                      "Ache a média das três primeiras: some tudo e divida pela quantidade de partidas.",
-                      "A média era 24 ÷ 3 = 8. Agora são 4 partidas: 24 + 88 = 112. Divida por 4 e compare."
+                      "Quanto somam os 5 números juntos?",
+                      "Os 5 somam 40, e os 4 que ficaram somam 28."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1771,27 +1771,31 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 20,
+                      "value": 12,
                       "tolerance": 0,
                       "misreads": [
                         {
+                          "value": 1,
+                          "feedback": "1 é a diferença das médias. Compare as somas."
+                        },
+                        {
                           "value": 28,
-                          "feedback": "28 é a nova média. Quanto ela aumentou desde a primeira?"
+                          "feedback": "28 é a soma dos quatro que ficaram."
+                        },
+                        {
+                          "value": 40,
+                          "feedback": "40 é a soma dos cinco."
                         },
                         {
                           "value": 8,
-                          "feedback": "8 é a média das três primeiras partidas."
+                          "feedback": "Se saísse o 8, a média não mudaria."
                         },
                         {
-                          "value": 2.5,
-                          "feedback": "2,5 é quanto a mediana subiu. A pergunta é da média."
-                        },
-                        {
-                          "value": 80,
-                          "feedback": "80 é a distância do 88 até a primeira média. O 88 ainda se reparte entre as 4 partidas."
+                          "value": 15,
+                          "feedback": "15 somou as duas médias."
                         }
                       ],
-                      "explanation": "Antes: 5 + 7 + 12 = 24 e 24 ÷ 3 = 8. Depois: 24 + 88 = 112 e 112 ÷ 4 = 28. A média aumentou 28 − 8 = 20. O valor do meio, a mediana, foi de 7 para 9,5: subiu só 2,5."
+                      "explanation": "Antes: 5 × 8 = 40. Depois: 4 × 7 = 28. Saiu 40 − 28 = 12."
                     },
                     "representationTools": "math-board"
                   }
@@ -1862,7 +1866,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Avançado · Desafio 46",
-        "description": "Resolver, conferir e explicar uma relação de dados.",
+        "description": "Resolver, conferir e explicar: o valor que muda a média.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1930,10 +1934,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Os pontos de três partidas foram 6, 8 e 13. Na partida seguinte, foram 69. Quanto a média aumentou?",
+                    "prompt": "Em 4 partidas, a média de um time foi 6 pontos. Quantos pontos ele precisa fazer na 5ª para a média virar 7?",
                     "hints": [
-                      "Ache a média das três primeiras: some tudo e divida pela quantidade de partidas.",
-                      "A média era 27 ÷ 3 = 9. Agora são 4 partidas: 27 + 69 = 96. Divida por 4 e compare."
+                      "Quantos pontos o time já tem ao todo?",
+                      "São 24 pontos em 4 partidas. Com média 7, quantos seriam em 5?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1941,27 +1945,31 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 15,
+                      "value": 11,
                       "tolerance": 0,
                       "misreads": [
                         {
+                          "value": 7,
+                          "feedback": "Com 7, a média sobe só um pouquinho."
+                        },
+                        {
+                          "value": 35,
+                          "feedback": "35 é a soma das cinco partidas. O time já tem 24."
+                        },
+                        {
+                          "value": 8,
+                          "feedback": "8 não basta: 24 + 8 = 32, e faltam 3."
+                        },
+                        {
                           "value": 24,
-                          "feedback": "24 é a nova média. Quanto ela aumentou desde a primeira?"
+                          "feedback": "24 são os pontos que o time já tem."
                         },
                         {
-                          "value": 9,
-                          "feedback": "9 é a média das três primeiras partidas."
-                        },
-                        {
-                          "value": 2.5,
-                          "feedback": "2,5 é quanto a mediana subiu. A pergunta é da média."
-                        },
-                        {
-                          "value": 60,
-                          "feedback": "60 é a distância do 69 até a primeira média. O 69 ainda se reparte entre as 4 partidas."
+                          "value": 1,
+                          "feedback": "1 é quanto a média sobe. São 5 partidas."
                         }
                       ],
-                      "explanation": "Antes: 6 + 8 + 13 = 27 e 27 ÷ 3 = 9. Depois: 27 + 69 = 96 e 96 ÷ 4 = 24. A média aumentou 24 − 9 = 15. O valor do meio, a mediana, foi de 8 para 10,5: subiu só 2,5."
+                      "explanation": "Com média 7, são 5 × 7 = 35 pontos. O time já tem 24: faltam 11."
                     },
                     "representationTools": "math-board"
                   }
@@ -2187,7 +2195,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Avançado · Desafio 48",
-        "description": "Resolver, conferir e explicar uma relação de trocas posicionais.",
+        "description": "Resolver, conferir e explicar: trocar polegadas por centímetros.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2255,10 +2263,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "300 é igual a 1 centena e quantas dezenas?",
+                    "prompt": "Uma polegada tem mais ou menos 2,5 cm. A tela de uma televisão mede 40 polegadas. Quantos centímetros são?",
                     "hints": [
-                      "Troque as centenas por dezenas até sobrar uma centena só.",
-                      "Duas centenas viram dezenas. Cada centena são 10 dezenas."
+                      "Quantos centímetros são 2 polegadas? E 4?",
+                      "4 polegadas são 10 cm. Quantos grupos de 4 há em 40?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2266,27 +2274,31 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 20,
+                      "value": 100,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 2,
-                          "feedback": "2 são as centenas trocadas. Cada uma vira 10 dezenas."
+                          "value": 16,
+                          "feedback": "16 dividiu por 2,5. Cada polegada vale mais que 1 cm."
                         },
                         {
-                          "value": 200,
-                          "feedback": "200 são unidades. Quantas dezenas fazem 200?"
+                          "value": 42.5,
+                          "feedback": "42,5 somou. São 40 vezes 2,5."
                         },
                         {
-                          "value": 10,
-                          "feedback": "10 dezenas são só uma das centenas trocadas."
+                          "value": 80,
+                          "feedback": "80 usou 2 cm para cada polegada."
                         },
                         {
-                          "value": 30,
-                          "feedback": "30 dezenas são as três centenas. Uma ficou sem trocar."
+                          "value": 1000,
+                          "feedback": "1000 andou a vírgula uma casa a mais."
+                        },
+                        {
+                          "value": 25,
+                          "feedback": "25 cm são 10 polegadas."
                         }
                       ],
-                      "explanation": "1 centena são 100, e faltam 200 para 300. 200 são 20 dezenas. O número continua o mesmo, 300."
+                      "explanation": "4 polegadas são 10 cm. 40 polegadas são 10 vezes mais: 100 cm."
                     },
                     "representationTools": "math-board"
                   }
@@ -2357,7 +2369,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Avançado · Desafio 49",
-        "description": "Resolver, conferir e explicar uma relação de multiplicar decompor.",
+        "description": "Resolver, conferir e explicar: minutos, horas e litros.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2425,10 +2437,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Quanto é 26 × 14? Separe o 14 em 10 e 4 para ajudar.",
+                    "prompt": "Uma torneira pinga 5 mL por minuto. Quantos litros ela desperdiça num dia inteiro?",
                     "hints": [
-                      "Separe o 14 em 10 e 4. Faça uma conta de cada vez.",
-                      "26 × 10 = 260 e 26 × 4 = 104. Junte as duas partes."
+                      "Ache primeiro quanto ela pinga em 1 hora, que tem 60 minutos.",
+                      "São 300 mL por hora. Um dia tem 24 horas, e 1 litro tem 1000 mL."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2436,31 +2448,31 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 364,
+                      "value": 7.2,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 260,
-                          "feedback": "260 é só 26 × 10. Falta a parte de 26 × 4."
+                          "value": 7200,
+                          "feedback": "7200 está em mililitros. 1 litro tem 1000 mL."
                         },
                         {
-                          "value": 104,
-                          "feedback": "104 é só 26 × 4. Falta a parte de 26 × 10."
+                          "value": 0.3,
+                          "feedback": "0,3 litro é o que pinga em 1 hora."
                         },
                         {
-                          "value": 40,
-                          "feedback": "40 é 26 + 14. Aqui são 14 grupos de 26."
+                          "value": 0.12,
+                          "feedback": "0,12 usou 24 minutos. Um dia tem 24 horas."
                         },
                         {
-                          "value": 224,
-                          "feedback": "224 é 20 × 10 + 6 × 4. Cada parte do 14 multiplica o 26 inteiro."
+                          "value": 72,
+                          "feedback": "72 andou a vírgula uma casa a menos."
                         },
                         {
-                          "value": 130,
-                          "feedback": "26 × 4 é 104. Na soma, use 260 + 104."
+                          "value": 300,
+                          "feedback": "300 é o que pinga em 1 hora, em mililitros."
                         }
                       ],
-                      "explanation": "14 grupos de 26 são 10 grupos e mais 4 grupos: 260 + 104 = 364."
+                      "explanation": "Em 1 hora são 300 mL. Em 24 horas são 7200 mL, que são 7,2 litros."
                     },
                     "representationTools": "math-board"
                   }
@@ -2494,7 +2506,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Multiplicar decompor",
+              "topic": "Multiplicação por partes",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -2531,7 +2543,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Avançado · Desafio 50",
-        "description": "Resolver, conferir e explicar uma relação de divisao euclidiana.",
+        "description": "Resolver, conferir e explicar uma relação de divisão com resto.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2664,7 +2676,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Divisao euclidiana",
+              "topic": "Divisão com resto",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -2701,7 +2713,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Avançado · Desafio 51",
-        "description": "Resolver, conferir e explicar uma relação de poligonos.",
+        "description": "Resolver, conferir e explicar uma relação de polígonos.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2819,7 +2831,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Poligonos",
+              "topic": "Polígonos",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -2856,7 +2868,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Avançado · Desafio 52",
-        "description": "Resolver, conferir e explicar uma relação de quadrados magicos.",
+        "description": "Resolver, conferir e explicar uma relação de quadrados mágicos.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2974,7 +2986,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Quadrados magicos",
+              "topic": "Quadrados mágicos",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -3185,7 +3197,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Avançado · Desafio 54",
-        "description": "Resolver, conferir e explicar uma relação de decimal.",
+        "description": "Resolver, conferir e explicar uma relação de números decimais.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3318,7 +3330,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Decimal",
+              "topic": "Números decimais",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -3355,7 +3367,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Avançado · Desafio 55",
-        "description": "Resolver, conferir e explicar uma relação de decimal.",
+        "description": "Resolver, conferir e explicar uma relação de números decimais.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3488,7 +3500,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Decimal",
+              "topic": "Números decimais",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -3525,7 +3537,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Avançado · Desafio 56",
-        "description": "Resolver, conferir e explicar uma relação de decimal.",
+        "description": "Resolver, conferir e explicar uma relação de números decimais.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3658,7 +3670,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Decimal",
+              "topic": "Números decimais",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -3695,7 +3707,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Avançado · Desafio 57",
-        "description": "Resolver, conferir e explicar uma relação de decimal.",
+        "description": "Resolver, conferir e explicar uma relação de números decimais.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3824,7 +3836,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Decimal",
+              "topic": "Números decimais",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -4027,7 +4039,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Avançado · Desafio 59",
-        "description": "Resolver, conferir e explicar uma relação de igualdade.",
+        "description": "Resolver, conferir e explicar: comparar duas pesagens.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4095,10 +4107,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma coleção tem o triplo de peças da outra. Se 5 peças passam da maior para a menor, as duas ficam iguais. Quantas peças havia na coleção menor?",
+                    "prompt": "Um cubo e uma esfera pesam juntos 10 kg. Dois cubos e uma esfera pesam 14 kg. Quantos quilos pesa a esfera?",
                     "hints": [
-                      "A maior perde 5 e a menor ganha 5. Quanto era a diferença entre elas?",
-                      "A diferença era 10. A maior tem 3 partes e a menor tem 1. Quantas partes são a diferença?"
+                      "Compare as duas pesagens. O que entrou a mais na segunda?",
+                      "Entrou um cubo, e o peso subiu 4 kg. Quanto sobra para a esfera na primeira pesagem?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4106,23 +4118,31 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 5,
+                      "value": 6,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 15,
-                          "feedback": "15 é a coleção maior. A pergunta quer a menor."
+                          "value": 4,
+                          "feedback": "4 é o cubo: ele é o que entrou a mais."
                         },
                         {
-                          "value": 10,
-                          "feedback": "10 é quanto cada uma tem depois da passagem. Quantas a menor tinha antes?"
+                          "value": 5,
+                          "feedback": "5 reparte 10 por igual, mas os pesos são diferentes."
                         },
                         {
-                          "value": 20,
-                          "feedback": "20 são as duas coleções juntas."
+                          "value": 24,
+                          "feedback": "24 juntou as duas pesagens."
+                        },
+                        {
+                          "value": 2,
+                          "feedback": "Um cubo pesa 4 kg. Tire esse peso dos 10."
+                        },
+                        {
+                          "value": 7,
+                          "feedback": "7 reparte 14 por igual."
                         }
                       ],
-                      "explanation": "Passar 5 peças tira 5 da maior e põe 5 na menor: a diferença era de 10. A maior tem 3 partes e a menor tem 1. A diferença são 2 partes, então cada parte vale 5. Confira: 5 e 15 viram 10 e 10."
+                      "explanation": "O cubo a mais pesa 14 − 10 = 4 kg. A esfera pesa 10 − 4 = 6 kg."
                     },
                     "representationTools": "math-board"
                   }
@@ -4193,7 +4213,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Avançado · Desafio 60",
-        "description": "Resolver, conferir e explicar uma relação de igualdade.",
+        "description": "Resolver, conferir e explicar: a diferença que não muda.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4261,10 +4281,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma coleção tem o triplo de peças da outra. Se 6 peças passam da maior para a menor, as duas ficam iguais. Quantas peças havia na coleção menor?",
+                    "prompt": "Um pote tem 30 balas, e outro tem 12. Todo dia sai 1 bala de cada pote. Depois de quantos dias o primeiro tem quatro vezes o que há no segundo?",
                     "hints": [
-                      "A maior perde 6 e a menor ganha 6. Quanto era a diferença entre elas?",
-                      "A diferença era 12. A maior tem 3 partes e a menor tem 1. Quantas partes são a diferença?"
+                      "A diferença entre os potes muda com o passar dos dias?",
+                      "A diferença é sempre 18. Quando um tem quatro vezes o outro, a diferença são 3 partes."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4277,18 +4297,26 @@
                       "misreads": [
                         {
                           "value": 18,
-                          "feedback": "18 é a coleção maior. A pergunta quer a menor."
-                        },
-                        {
-                          "value": 12,
-                          "feedback": "12 é quanto cada uma tem depois da passagem. Quantas a menor tinha antes?"
+                          "feedback": "18 é a diferença entre os potes."
                         },
                         {
                           "value": 24,
-                          "feedback": "24 são as duas coleções juntas."
+                          "feedback": "24 é quanto sobra no primeiro pote."
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "Em 12 dias, o segundo pote fica vazio."
+                        },
+                        {
+                          "value": 4,
+                          "feedback": "Em 4 dias ficam 26 e 8. Ainda não é quatro vezes."
+                        },
+                        {
+                          "value": 3,
+                          "feedback": "Em 3 dias ficam 27 e 9, que é três vezes."
                         }
                       ],
-                      "explanation": "Passar 6 peças tira 6 da maior e põe 6 na menor: a diferença era de 12. A maior tem 3 partes e a menor tem 1. A diferença são 2 partes, então cada parte vale 6. Confira: 6 e 18 viram 12 e 12."
+                      "explanation": "A diferença de 18 vale 3 partes de 6. O segundo pote chega a 6 em 12 − 6 = 6 dias."
                     },
                     "representationTools": "math-board"
                   }
@@ -4359,7 +4387,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Avançado · Desafio 61",
-        "description": "Resolver, conferir e explicar uma relação de igualdade.",
+        "description": "Resolver, conferir e explicar: equação com o número dos dois lados.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4427,10 +4455,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma coleção tem o triplo de peças da outra. Se 2 peças passam da maior para a menor, as duas ficam iguais. Quantas peças havia na coleção menor?",
+                    "prompt": "O dobro de um número, menos 7, dá o mesmo que esse número mais 5. Que número é esse?",
                     "hints": [
-                      "A maior perde 2 e a menor ganha 2. Quanto era a diferença entre elas?",
-                      "A diferença era 4. A maior tem 3 partes e a menor tem 1. Quantas partes são a diferença?"
+                      "Ponha os dois lados numa balança e some 7 em cada um.",
+                      "De um lado fica o dobro. Do outro, o número mais 12."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4438,23 +4466,31 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 2,
+                      "value": 12,
                       "tolerance": 0,
                       "misreads": [
                         {
+                          "value": 2,
+                          "feedback": "2 é 7 − 5. Some 7 dos dois lados."
+                        },
+                        {
                           "value": 6,
-                          "feedback": "6 é a coleção maior. A pergunta quer a menor."
+                          "feedback": "Com 6, um lado dá 5 e o outro dá 11."
                         },
                         {
                           "value": 4,
-                          "feedback": "4 é quanto cada uma tem depois da passagem. Quantas a menor tinha antes?"
+                          "feedback": "Com 4, um lado dá 1 e o outro dá 9."
                         },
                         {
-                          "value": 8,
-                          "feedback": "8 são as duas coleções juntas."
+                          "value": 24,
+                          "feedback": "24 é o dobro do número."
+                        },
+                        {
+                          "value": 17,
+                          "feedback": "17 é quanto dá cada lado."
                         }
                       ],
-                      "explanation": "Passar 2 peças tira 2 da maior e põe 2 na menor: a diferença era de 4. A maior tem 3 partes e a menor tem 1. A diferença são 2 partes, então cada parte vale 2. Confira: 2 e 6 viram 4 e 4."
+                      "explanation": "Somando 7 nos dois lados, o dobro é o número mais 12. Então o número é 12: 24 − 7 = 17 e 12 + 5 = 17."
                     },
                     "representationTools": "math-board"
                   }
@@ -5353,7 +5389,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Avançado · Desafio 67",
-        "description": "Resolver, conferir e explicar uma relação de espacial.",
+        "description": "Resolver, conferir e explicar uma relação de figuras espaciais.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5471,7 +5507,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Espacial",
+              "topic": "Figuras espaciais",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -5678,7 +5714,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Avançado · Desafio 69",
-        "description": "Resolver, conferir e explicar uma relação de conjuntos.",
+        "description": "Resolver, conferir e explicar: contar os que ficam de fora.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5746,10 +5782,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Numa turma de 26, 12 jogam futebol, 12 jogam vôlei e 3 jogam os dois. Quantos não jogam nenhum?",
+                    "prompt": "De 1 a 30, quantos números não são divisíveis por 2 nem por 3?",
                     "hints": [
-                      "Descubra quantos jogam pelo menos um. Os 3 do meio contam uma vez só.",
-                      "12 + 12 − 3 = 21. São 26 na turma: 26 − 21 = ?"
+                      "Risque os pares. Depois risque os divisíveis por 3 que sobraram.",
+                      "São 15 pares. Dos ímpares, 3, 9, 15, 21 e 27 também saem."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5757,31 +5793,31 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 5,
+                      "value": 10,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 21,
-                          "feedback": "21 são os que jogam pelo menos um. A pergunta quer quem não joga nenhum."
+                          "value": 5,
+                          "feedback": "5 tirou duas vezes os que são divisíveis pelos dois, como o 6."
                         },
                         {
-                          "value": 24,
-                          "feedback": "24 conta duas vezes os 3 que jogam os dois."
+                          "value": 20,
+                          "feedback": "20 são os que você riscou."
                         },
                         {
-                          "value": 3,
-                          "feedback": "3 são os que jogam os dois."
+                          "value": 15,
+                          "feedback": "15 riscou só os pares."
                         },
                         {
-                          "value": 2,
-                          "feedback": "Você tirou duas vezes os 3 que jogam os dois."
+                          "value": 25,
+                          "feedback": "25 riscou só os divisíveis por 6."
                         },
                         {
-                          "value": 9,
-                          "feedback": "9 são os que jogam só futebol."
+                          "value": 11,
+                          "feedback": "Confira o 27: ele é divisível por 3."
                         }
                       ],
-                      "explanation": "Só futebol: 12 − 3 = 9. Só vôlei: 12 − 3 = 9. Os dois: 3. Juntos são 21, e 26 − 21 = 5."
+                      "explanation": "Saem 15 pares e mais 5 ímpares divisíveis por 3. Sobram 30 − 20 = 10."
                     },
                     "representationTools": "math-board"
                   }

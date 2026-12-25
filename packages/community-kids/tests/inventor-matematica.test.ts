@@ -1151,17 +1151,23 @@ test('Realizador Básico pergunta o dia do vencimento e corrige cada engano da c
     .flatMap((variant) => variant.steps)
     .flatMap((step) => (step.workspace.kind === 'interactive' ? [step.workspace.interaction] : []))
     .flatMap((x) => (x.kind === 'choice' && x.prompt.includes('Uma conta vence') ? [x] : []))
-  expect(interactions.map((x) => Number(/daqui a (\d+) dias/.exec(x.prompt)?.[1]))).toEqual([
-    37, 45, 60, 40,
-  ])
-  for (const interaction of interactions) {
-    const total = Number(/daqui a (\d+) dias/.exec(interaction.prompt)?.[1])
+  // Dois casos de semanas e dois de datas, com meses de tamanhos diferentes.
+  const answers = ['quarta-feira', 'domingo', 'dia 8', '19 dias']
+  const after = (year: number, month: number, day: number, days: number) =>
+    new Date(Date.UTC(year, month - 1, day + days)).getUTCDate()
+  expect([days[37 % 7], days[(3 + 45) % 7], `dia ${after(2027, 6, 18, 20)}`]).toEqual(
+    answers.slice(0, 3),
+  )
+  expect(after(2027, 5, 22, 19)).toBe(10)
+  expect(interactions).toHaveLength(4)
+  for (const [k, interaction] of interactions.entries()) {
+    expect(interaction.config.choices).toHaveLength(5)
     for (const choice of interaction.config.choices) {
       const { result } = evaluateActivityInteraction(interaction, {
         kind: 'choice',
         choiceId: choice.id,
       })
-      expect(result === 'passed').toBe(choice.label === days[total % 7])
+      expect(result === 'passed').toBe(choice.label === answers[k])
       if (result !== 'passed')
         expect(interaction.solution.feedbackByChoiceId?.[choice.id]).toBeTruthy()
     }
@@ -1186,12 +1192,12 @@ test('Realizador Básico pergunta o dia do vencimento e corrige cada engano da c
   )
   expect(tasks).toHaveLength(4)
   for (const { q, o } of tasks) {
-    const total = Number(/daqui a (\d+) dias/.exec(q)?.[1])
     expect(o).toHaveLength(5)
-    expect(o.map((day) => days.indexOf(day))).toEqual(
-      o.map((day) => days.indexOf(day)).sort((a, b) => a - b),
-    )
+    const week = /Hoje é (.+?)\. Uma conta vence daqui a (\d+) dias\. Em que dia da semana/.exec(q)
+    if (!week) continue
+    const [start, total] = [days.indexOf(week[1]!), Number(week[2])]
     // A certa, quem contou só as semanas inteiras, um dia antes e um dia depois.
-    for (const shift of [0, -(total % 7), -1, 1]) expect(o).toContain(days[(total + shift) % 7]!)
+    for (const shift of [0, -(total % 7), -1, 1])
+      expect(o).toContain(days[(start + total + shift) % 7]!)
   }
 })

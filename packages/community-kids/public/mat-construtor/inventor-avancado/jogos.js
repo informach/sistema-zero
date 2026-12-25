@@ -23,6 +23,7 @@ function tool() {
         '</div>',
     )
   }
+  if (D.fig) return figuras[D.fig.t](D.fig)
   if (i === 114) return workshop(j)
   if (j === 8) return twoWays(i)
   if (i === 0 || i === 1) {

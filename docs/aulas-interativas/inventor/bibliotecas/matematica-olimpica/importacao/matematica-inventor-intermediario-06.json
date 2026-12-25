@@ -17,7 +17,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 90",
-        "description": "Resolver, conferir e explicar uma relação de algoritmos.",
+        "description": "Resolver, conferir e explicar: três contas de trás para a frente.",
         "objectives": [
           {
             "key": "objetivo",
@@ -85,10 +85,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma máquina dobra e depois soma 6. Sua saída foi 16. Qual era a entrada?",
+                    "prompt": "Uma máquina triplica, depois tira 6 e depois divide por 2. Saiu 9. Que número entrou?",
                     "hints": [
-                      "A última conta da máquina foi + 6. Desfaça essa primeiro.",
-                      "16 − 6 = 10. Agora desfaça o dobro."
+                      "Volte pela última conta. O que desfaz dividir por 2?",
+                      "9 × 2 = 18. Depois, 18 + 6 = 24. Falta desfazer o triplo."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -96,31 +96,31 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 5,
+                      "value": 8,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 38,
-                          "feedback": "Você passou 16 pela máquina. 16 é a saída."
+                          "value": 24,
+                          "feedback": "24 é o número já triplicado. Falta dividir por 3."
                         },
                         {
-                          "value": 10,
-                          "feedback": "10 é o primeiro passo da volta. Falta desfazer o dobro."
+                          "value": 18,
+                          "feedback": "18 desfez só a última conta."
                         },
                         {
-                          "value": 20,
-                          "feedback": "Para desfazer o dobro, divida por 2."
+                          "value": 4,
+                          "feedback": "4 tirou 6 em vez de somar. Para desfazer um menos, some."
                         },
                         {
-                          "value": 11,
-                          "feedback": "Para desfazer uma soma, use a subtração."
+                          "value": 10.5,
+                          "feedback": "Essa é a saída quando entra 9. Aqui o 9 saiu."
                         },
                         {
-                          "value": 2,
-                          "feedback": "Você desfez na mesma ordem. Comece pela última conta."
+                          "value": 5,
+                          "feedback": "Volte na ordem contrária: vezes 2, mais 6, dividido por 3."
                         }
                       ],
-                      "explanation": "16 − 6 = 10 e 10 ÷ 2 = 5. Conferindo: 2 × 5 + 6 = 16."
+                      "explanation": "Voltando: 9 × 2 = 18, 18 + 6 = 24 e 24 ÷ 3 = 8."
                     },
                     "representationTools": "math-board"
                   }
@@ -191,7 +191,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 91",
-        "description": "Resolver, conferir e explicar uma relação de algoritmos.",
+        "description": "Resolver, conferir e explicar: o que fica igual.",
         "objectives": [
           {
             "key": "objetivo",
@@ -259,10 +259,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma máquina dobra e depois soma 3. Sua saída foi 15. Qual era a entrada?",
+                    "prompt": "Uma máquina dobra e depois tira 7. Um único número entra e sai igual. Que número é esse?",
                     "hints": [
-                      "A última conta da máquina foi + 3. Desfaça essa primeiro.",
-                      "15 − 3 = 12. Agora desfaça o dobro."
+                      "Teste números e compare a entrada com a saída.",
+                      "Dobrar é somar o próprio número. Depois a máquina tira 7. Quando as duas coisas se cancelam?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -270,31 +270,31 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 6,
+                      "value": 7,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 33,
-                          "feedback": "Você passou 15 pela máquina. 15 é a saída."
+                          "value": 14,
+                          "feedback": "Com 14, sai 28 − 7 = 21."
                         },
                         {
-                          "value": 12,
-                          "feedback": "12 é o primeiro passo da volta. Falta desfazer o dobro."
+                          "value": 0,
+                          "feedback": "Com 0, a máquina tira 7 e sai menos que zero."
                         },
                         {
-                          "value": 24,
-                          "feedback": "Para desfazer o dobro, divida por 2."
+                          "value": 3.5,
+                          "feedback": "Com 3,5, sai 7 − 7 = 0."
                         },
                         {
-                          "value": 9,
-                          "feedback": "Para desfazer uma soma, use a subtração."
+                          "value": 8,
+                          "feedback": "Com 8, sai 16 − 7 = 9. Quase."
                         },
                         {
-                          "value": 4.5,
-                          "feedback": "Você desfez na mesma ordem. Comece pela última conta."
+                          "value": 6,
+                          "feedback": "Com 6, sai 12 − 7 = 5. Quase."
                         }
                       ],
-                      "explanation": "15 − 3 = 12 e 12 ÷ 2 = 6. Conferindo: 2 × 6 + 3 = 15."
+                      "explanation": "7 × 2 = 14 e 14 − 7 = 7. Dobrar soma 7, e a máquina tira os mesmos 7."
                     },
                     "representationTools": "math-board"
                   }
@@ -365,7 +365,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 92",
-        "description": "Resolver, conferir e explicar uma relação de algoritmos.",
+        "description": "Resolver, conferir e explicar: desfazer na ordem contrária.",
         "objectives": [
           {
             "key": "objetivo",
@@ -433,10 +433,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma máquina dobra e depois soma 4. Sua saída foi 8. Qual era a entrada?",
+                    "prompt": "Zappy pensou num número, somou 4, triplicou e tirou 10. Deu 20. Em que número ele pensou?",
                     "hints": [
-                      "A última conta da máquina foi + 4. Desfaça essa primeiro.",
-                      "8 − 4 = 4. Agora desfaça o dobro."
+                      "Volte pela última conta: antes de tirar 10, quanto era?",
+                      "20 + 10 = 30. Antes de triplicar era 10. E antes de somar 4?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -444,31 +444,31 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 2,
+                      "value": 6,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 20,
-                          "feedback": "Você passou 8 pela máquina. 8 é a saída."
+                          "value": 10,
+                          "feedback": "10 é antes de triplicar. Falta tirar o 4 que ele somou."
                         },
                         {
-                          "value": 4,
-                          "feedback": "4 é o primeiro passo da volta. Falta desfazer o dobro."
+                          "value": 62,
+                          "feedback": "62 é o que daria se ele pensasse no 20."
                         },
                         {
-                          "value": 8,
-                          "feedback": "Para desfazer o dobro, divida por 2."
+                          "value": 8.666666666666666,
+                          "feedback": "Desfaça na ordem contrária: primeiro some 10, depois divida por 3."
                         },
                         {
-                          "value": 6,
-                          "feedback": "Para desfazer uma soma, use a subtração."
+                          "value": 14,
+                          "feedback": "Para desfazer o somar 4, tire 4."
                         },
                         {
-                          "value": 0,
-                          "feedback": "Você desfez na mesma ordem. Comece pela última conta."
+                          "value": 30,
+                          "feedback": "30 é antes de tirar 10. Faltam duas contas."
                         }
                       ],
-                      "explanation": "8 − 4 = 4 e 4 ÷ 2 = 2. Conferindo: 2 × 2 + 4 = 8."
+                      "explanation": "Voltando: 20 + 10 = 30, 30 ÷ 3 = 10 e 10 − 4 = 6."
                     },
                     "representationTools": "math-board"
                   }
@@ -539,7 +539,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 93",
-        "description": "Resolver, conferir e explicar uma relação de decimal.",
+        "description": "Resolver, conferir e explicar: senha e número são diferentes.",
         "objectives": [
           {
             "key": "objetivo",
@@ -607,10 +607,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Forme o maior número de três algarismos usando uma vez cada um: 0, 4, 5.",
+                    "prompt": "Com os cartões 0, 4 e 5, sem repetir, quantas senhas de três algarismos existem? A senha pode começar com 0.",
                     "hints": [
-                      "O maior algarismo vai na casa que vale mais.",
-                      "Centena: 5. Agora ponha o maior dos que sobraram na dezena."
+                      "Escolha o 1º cartão. Quantos sobram para o 2º? E para o 3º?",
+                      "São 3 escolhas para o 1º, 2 para o 2º e 1 para o 3º. Multiplique."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -618,23 +618,31 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 540,
+                      "value": 6,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 450,
-                          "feedback": "450 pode crescer. Troque o algarismo das centenas."
+                          "value": 4,
+                          "feedback": "4 deixa de fora as que começam com 0. Numa senha, elas valem."
                         },
                         {
-                          "value": 504,
-                          "feedback": "504 pode crescer. Deixe o 0 na casa que vale menos."
+                          "value": 27,
+                          "feedback": "27 deixou repetir os cartões."
                         },
                         {
-                          "value": 45,
-                          "feedback": "0 na frente deixa o número com só dois algarismos."
+                          "value": 3,
+                          "feedback": "3 é a quantidade de cartões. Troque a ordem deles."
+                        },
+                        {
+                          "value": 9,
+                          "feedback": "9 é 3 × 3. Depois do 1º cartão sobram 2, e depois 1."
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "Falta uma. Para cada primeiro cartão existem 2 senhas."
                         }
                       ],
-                      "explanation": "O maior algarismo vai nas centenas e o 0 fica nas unidades: 540."
+                      "explanation": "São 3 × 2 × 1 = 6: 045, 054, 405, 450, 504 e 540."
                     },
                     "representationTools": "math-board"
                   }
@@ -668,7 +676,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Decimal",
+              "topic": "Números decimais",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -705,7 +713,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 94",
-        "description": "Resolver, conferir e explicar uma relação de decimal.",
+        "description": "Resolver, conferir e explicar: o zero não começa um número.",
         "objectives": [
           {
             "key": "objetivo",
@@ -773,10 +781,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Forme o maior número de três algarismos usando uma vez cada um: 0, 5, 6.",
+                    "prompt": "Com os mesmos cartões 0, 4 e 5, sem repetir, quantos números de três algarismos existem?",
                     "hints": [
-                      "O maior algarismo vai na casa que vale mais.",
-                      "Centena: 6. Agora ponha o maior dos que sobraram na dezena."
+                      "Um número de três algarismos não começa com 0. Quais cartões podem ir na frente?",
+                      "Na frente vai o 4 ou o 5. Depois sobram 2 cartões para trocar de lugar."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -784,23 +792,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 650,
+                      "value": 4,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 560,
-                          "feedback": "560 pode crescer. Troque o algarismo das centenas."
+                          "value": 6,
+                          "feedback": "6 conta 045 e 054. Eles valem 45 e 54, que têm só dois algarismos."
                         },
                         {
-                          "value": 605,
-                          "feedback": "605 pode crescer. Deixe o 0 na casa que vale menos."
+                          "value": 2,
+                          "feedback": "2 são os que começam com 4. Faltam os que começam com 5."
                         },
                         {
-                          "value": 56,
-                          "feedback": "0 na frente deixa o número com só dois algarismos."
+                          "value": 3,
+                          "feedback": "Conte quantos começam com 4. Depois conte quantos começam com 5."
+                        },
+                        {
+                          "value": 18,
+                          "feedback": "18 deixou repetir os cartões."
                         }
                       ],
-                      "explanation": "O maior algarismo vai nas centenas e o 0 fica nas unidades: 650."
+                      "explanation": "Na frente vai 4 ou 5, e cada um dá 2 números: 405, 450, 504 e 540."
                     },
                     "representationTools": "math-board"
                   }
@@ -834,7 +846,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Decimal",
+              "topic": "Números decimais",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -871,7 +883,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 95",
-        "description": "Resolver, conferir e explicar uma relação de decimal.",
+        "description": "Resolver, conferir e explicar: começar pela casa que tem regra.",
         "objectives": [
           {
             "key": "objetivo",
@@ -939,10 +951,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Forme o maior número de três algarismos usando uma vez cada um: 0, 6, 7.",
+                    "prompt": "Com os cartões 1, 2, 3 e 4, sem repetir, quantos números pares de três algarismos existem?",
                     "hints": [
-                      "O maior algarismo vai na casa que vale mais.",
-                      "Centena: 7. Agora ponha o maior dos que sobraram na dezena."
+                      "Quem decide se o número é par é o último algarismo. Comece por ele.",
+                      "No fim vai o 2 ou o 4. Depois sobram 3 cartões para a frente e 2 para o meio."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -950,23 +962,31 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 760,
+                      "value": 12,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 670,
-                          "feedback": "670 pode crescer. Troque o algarismo das centenas."
+                          "value": 24,
+                          "feedback": "24 são todos os números de três cartões. Metade termina em 1 ou em 3."
                         },
                         {
-                          "value": 706,
-                          "feedback": "706 pode crescer. Deixe o 0 na casa que vale menos."
+                          "value": 6,
+                          "feedback": "6 são os que terminam em 2. Faltam os que terminam em 4."
                         },
                         {
-                          "value": 67,
-                          "feedback": "0 na frente deixa o número com só dois algarismos."
+                          "value": 32,
+                          "feedback": "32 deixou repetir os cartões."
+                        },
+                        {
+                          "value": 4,
+                          "feedback": "Você usou só parte das trocas. Cada final dá 3 × 2 números."
+                        },
+                        {
+                          "value": 18,
+                          "feedback": "São 2 finais possíveis, e cada um dá 3 × 2 = 6 números."
                         }
                       ],
-                      "explanation": "O maior algarismo vai nas centenas e o 0 fica nas unidades: 760."
+                      "explanation": "O final é 2 ou 4. Cada um deixa 3 × 2 = 6 números: 2 × 6 = 12."
                     },
                     "representationTools": "math-board"
                   }
@@ -1000,7 +1020,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Decimal",
+              "topic": "Números decimais",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -1037,7 +1057,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 96",
-        "description": "Resolver, conferir e explicar uma relação de decimal.",
+        "description": "Resolver, conferir e explicar: separar em casos.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1105,10 +1125,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Forme o maior número de três algarismos usando uma vez cada um: 0, 2, 3.",
+                    "prompt": "Com os cartões 0, 1, 2 e 3, sem repetir, quantos números pares de três algarismos existem?",
                     "hints": [
-                      "O maior algarismo vai na casa que vale mais.",
-                      "Centena: 3. Agora ponha o maior dos que sobraram na dezena."
+                      "Separe em dois casos: os que terminam em 0 e os que terminam em 2.",
+                      "Terminando em 0 são 3 × 2 = 6. Terminando em 2, a frente não pode ser 0. Quantos são?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1116,23 +1136,31 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 320,
+                      "value": 10,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 230,
-                          "feedback": "230 pode crescer. Troque o algarismo das centenas."
+                          "value": 12,
+                          "feedback": "12 deixou o 0 ir na frente quando o final é 2."
                         },
                         {
-                          "value": 302,
-                          "feedback": "302 pode crescer. Deixe o 0 na casa que vale menos."
+                          "value": 6,
+                          "feedback": "6 são os que terminam em 0. Faltam os que terminam em 2."
                         },
                         {
-                          "value": 23,
-                          "feedback": "0 na frente deixa o número com só dois algarismos."
+                          "value": 4,
+                          "feedback": "4 são os que terminam em 2. Faltam os que terminam em 0."
+                        },
+                        {
+                          "value": 18,
+                          "feedback": "18 são todos os números, pares e ímpares."
+                        },
+                        {
+                          "value": 24,
+                          "feedback": "24 conta também os que começam com 0."
                         }
                       ],
-                      "explanation": "O maior algarismo vai nas centenas e o 0 fica nas unidades: 320."
+                      "explanation": "Terminando em 0 são 3 × 2 = 6. Terminando em 2 são 2 × 2 = 4. Ao todo, 10."
                     },
                     "representationTools": "math-board"
                   }
@@ -1166,7 +1194,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Decimal",
+              "topic": "Números decimais",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -1203,7 +1231,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 97",
-        "description": "Resolver, conferir e explicar uma relação de igualdade.",
+        "description": "Resolver, conferir e explicar: da frase para a igualdade.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1271,10 +1299,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na balança, duas peças iguais mais 4 unidades fazem 14 unidades. Quanto vale cada peça?",
+                    "prompt": "Um número mais o dobro dele, menos 5, dá 22. Que número é esse?",
                     "hints": [
-                      "Tire as 4 unidades dos dois lados da balança.",
-                      "14 − 4 = 10. São duas peças iguais: 10 ÷ 2 = ?"
+                      "Um número mais o dobro dele são quantas vezes o número?",
+                      "São 3 vezes o número, menos 5. Antes de tirar 5, quanto era?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1282,27 +1310,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 5,
+                      "value": 9,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 10,
-                          "feedback": "10 é o peso das duas peças juntas. A pergunta quer uma."
+                          "value": 27,
+                          "feedback": "27 é o triplo do número. Falta dividir por 3."
                         },
                         {
-                          "value": 7,
-                          "feedback": "Você dividiu 14 por 2. Tire antes as 4 unidades."
+                          "value": 11,
+                          "feedback": "11 dividiu 22 por 2. São 3 vezes o número, e falta desfazer o menos 5."
                         },
                         {
-                          "value": 9,
-                          "feedback": "As 4 unidades saem do 14. Tire, em vez de somar."
+                          "value": 5.666666666666667,
+                          "feedback": "Para desfazer o menos 5, some 5."
                         },
                         {
-                          "value": 3,
-                          "feedback": "Tire as 4 unidades antes de dividir por 2."
+                          "value": 13.5,
+                          "feedback": "O número mais o dobro são 3 partes, e não 2."
                         }
                       ],
-                      "explanation": "14 − 4 = 10 e 10 ÷ 2 = 5. Conferindo: 5 + 5 + 4 = 14."
+                      "explanation": "São 3 vezes o número. 22 + 5 = 27, e 27 ÷ 3 = 9."
                     },
                     "representationTools": "math-board"
                   }
@@ -1373,7 +1401,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 98",
-        "description": "Resolver, conferir e explicar uma relação de igualdade.",
+        "description": "Resolver, conferir e explicar: tirar um negativo.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1441,10 +1469,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na balança, duas peças iguais mais 5 unidades fazem 17 unidades. Quanto vale cada peça?",
+                    "prompt": "Cada cartão vermelho vale −2 pontos. Dedé estava com 4 pontos e devolveu 3 cartões vermelhos. Com quantos pontos ele ficou?",
                     "hints": [
-                      "Tire as 5 unidades dos dois lados da balança.",
-                      "17 − 5 = 12. São duas peças iguais: 12 ÷ 2 = ?"
+                      "Tirar um cartão de −2 faz os pontos subirem ou descerem?",
+                      "Cada cartão devolvido tira uma perda de 2. Os pontos sobem 2 por cartão."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1452,27 +1480,31 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 6,
+                      "value": 10,
                       "tolerance": 0,
                       "misreads": [
                         {
+                          "value": -2,
+                          "feedback": "−2 é o que aconteceria se ele ganhasse os cartões. Ele devolveu."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "6 devolveu só um cartão. São 3."
+                        },
+                        {
+                          "value": 1,
+                          "feedback": "1 tirou 3 pontos. Cada cartão mexe em 2."
+                        },
+                        {
                           "value": 12,
-                          "feedback": "12 é o peso das duas peças juntas. A pergunta quer uma."
+                          "feedback": "12 é 4 × 3. Cada cartão mexe em 2 pontos."
                         },
                         {
-                          "value": 8.5,
-                          "feedback": "Você dividiu 17 por 2. Tire antes as 5 unidades."
-                        },
-                        {
-                          "value": 11,
-                          "feedback": "As 5 unidades saem do 17. Tire, em vez de somar."
-                        },
-                        {
-                          "value": 3.5,
-                          "feedback": "Tire as 5 unidades antes de dividir por 2."
+                          "value": 9,
+                          "feedback": "Tirar −6 faz subir 6. Conte de 2 em 2, três vezes, a partir do 4."
                         }
                       ],
-                      "explanation": "17 − 5 = 12 e 12 ÷ 2 = 6. Conferindo: 6 + 6 + 5 = 17."
+                      "explanation": "Tirar uma perda faz subir: 4 − 3 × (−2) = 4 + 6 = 10 pontos."
                     },
                     "representationTools": "math-board"
                   }
@@ -1543,7 +1575,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 99",
-        "description": "Resolver, conferir e explicar uma relação de igualdade.",
+        "description": "Resolver, conferir e explicar: problema com igualdade.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1611,10 +1643,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na balança, duas peças iguais mais 6 unidades fazem 12 unidades. Quanto vale cada peça?",
+                    "prompt": "Debinha, Dedé e Zappy têm 30 figurinhas juntos. Dedé tem 2 a mais que Debinha, e Zappy tem 2 a mais que Dedé. Quantas Debinha tem?",
                     "hints": [
-                      "Tire as 6 unidades dos dois lados da balança.",
-                      "12 − 6 = 6. São duas peças iguais: 6 ÷ 2 = ?"
+                      "Pense em todos com a mesma quantidade de Debinha. Quantas figurinhas passam?",
+                      "Dedé tem 2 a mais, e Zappy, 4 a mais que Debinha. São 6 a mais ao todo."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1622,23 +1654,31 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 3,
+                      "value": 8,
                       "tolerance": 0,
                       "misreads": [
                         {
+                          "value": 10,
+                          "feedback": "10 é repartir por igual. Dedé e Zappy têm mais que Debinha."
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "12 é a quantidade de Zappy."
+                        },
+                        {
+                          "value": 24,
+                          "feedback": "24 são 3 vezes a quantidade de Debinha. Falta dividir."
+                        },
+                        {
                           "value": 6,
-                          "feedback": "Você dividiu 12 por 2. Tire antes as 6 unidades."
+                          "feedback": "Tire as 6 a mais e divida 24 por 3."
                         },
                         {
                           "value": 9,
-                          "feedback": "As 6 unidades saem do 12. Tire, em vez de somar."
-                        },
-                        {
-                          "value": 0,
-                          "feedback": "Tire as 6 unidades antes de dividir por 2."
+                          "feedback": "Zappy tem 4 a mais que Debinha, e não 2."
                         }
                       ],
-                      "explanation": "12 − 6 = 6 e 6 ÷ 2 = 3. Conferindo: 3 + 3 + 6 = 12."
+                      "explanation": "Tirando as 6 a mais, ficam 24, e 24 ÷ 3 = 8. Debinha tem 8."
                     },
                     "representationTools": "math-board"
                   }
@@ -1709,7 +1749,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 100",
-        "description": "Resolver, conferir e explicar uma relação de igualdade.",
+        "description": "Resolver, conferir e explicar: negativos num problema.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1777,10 +1817,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na balança, duas peças iguais mais 2 unidades fazem 10 unidades. Quanto vale cada peça?",
+                    "prompt": "Num desafio de 10 perguntas, cada acerto vale 5 pontos e cada erro vale −2. Júlio respondeu todas e fez 29 pontos. Quantas ele acertou?",
                     "hints": [
-                      "Tire as 2 unidades dos dois lados da balança.",
-                      "10 − 2 = 8. São duas peças iguais: 8 ÷ 2 = ?"
+                      "Se ele acertasse todas, faria 50. Quanto cada erro muda no total?",
+                      "Trocar um acerto por um erro tira 7 pontos: perde os 5 e mais 2. De 50 até 29 faltam 21."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1788,27 +1828,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 4,
+                      "value": 7,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 8,
-                          "feedback": "8 é o peso das duas peças juntas. A pergunta quer uma."
-                        },
-                        {
-                          "value": 5,
-                          "feedback": "Você dividiu 10 por 2. Tire antes as 2 unidades."
+                          "value": 3,
+                          "feedback": "3 são os erros. A pergunta quer os acertos."
                         },
                         {
                           "value": 6,
-                          "feedback": "As 2 unidades saem do 10. Tire, em vez de somar."
+                          "feedback": "Com 6 acertos e 4 erros são 30 − 8 = 22."
                         },
                         {
-                          "value": 3,
-                          "feedback": "Tire as 2 unidades antes de dividir por 2."
+                          "value": 8,
+                          "feedback": "Com 8 acertos e 2 erros são 40 − 4 = 36."
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "Com 5 acertos e 5 erros são 25 − 10 = 15."
                         }
                       ],
-                      "explanation": "10 − 2 = 8 e 8 ÷ 2 = 4. Conferindo: 4 + 4 + 2 = 10."
+                      "explanation": "De 50 até 29 são 21 pontos. Cada erro muda 7: são 3 erros e 7 acertos."
                     },
                     "representationTools": "math-board"
                   }
@@ -2053,7 +2093,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 102",
-        "description": "Resolver, conferir e explicar uma relação de fila.",
+        "description": "Resolver, conferir e explicar: posição de trás para a frente.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2121,10 +2161,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Numa fila de 15 pessoas, A está na posição 3 da esquerda e B na posição 4 da direita. Quantas pessoas há entre elas?",
+                    "prompt": "Numa fila, Dedé é o 3º da esquerda, e Debinha é a 4ª da direita. Dedé está antes de Debinha, com 8 pessoas entre eles. Quantas pessoas há na fila?",
                     "hints": [
-                      "Conte as pessoas até A e as pessoas de B em diante. Tire todas do total.",
-                      "Até A são 3. De B em diante são 4. 15 − 3 − 4 = ?"
+                      "Quantas pessoas há até Dedé, contando com ele? E de Debinha até o fim?",
+                      "São 3 até Dedé e 4 a partir de Debinha. Junte com as 8 do meio."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2132,35 +2172,31 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 8,
+                      "value": 15,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 6,
-                          "feedback": "A e B já saíram quando você tirou 3 e 4. Não tire de novo."
-                        },
-                        {
                           "value": 12,
-                          "feedback": "Você tirou só as 3 até A. Falta tirar as de B em diante."
+                          "feedback": "12 deixou Dedé e as pessoas antes dele de fora."
                         },
                         {
-                          "value": 11,
-                          "feedback": "Você tirou só as 4 de B em diante. Falta tirar as até A."
+                          "value": 13,
+                          "feedback": "13 contou só quem está fora dos dois lugares. Some 3, 8 e 4."
                         },
                         {
                           "value": 7,
-                          "feedback": "7 são as pessoas até A e de B em diante. A pergunta quer as do meio."
+                          "feedback": "7 são as pessoas das pontas. Faltam as 8 do meio."
                         },
                         {
-                          "value": 9,
-                          "feedback": "Confira se A e B ficaram fora da conta."
+                          "value": 17,
+                          "feedback": "Dedé e Debinha já estão no 3 e no 4."
                         },
                         {
-                          "value": 10,
-                          "feedback": "A e B não estão entre eles. Tire os dois."
+                          "value": 11,
+                          "feedback": "11 deixou de fora Debinha e quem está depois dela."
                         }
                       ],
-                      "explanation": "Até A são 3 e de B em diante são 4. 15 − 3 − 4 = 8 pessoas."
+                      "explanation": "Até Dedé são 3, no meio são 8 e a partir de Debinha são 4: 15 pessoas."
                     },
                     "representationTools": "math-board"
                   }
@@ -2231,7 +2267,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 103",
-        "description": "Resolver, conferir e explicar uma relação de fila.",
+        "description": "Resolver, conferir e explicar: quando as posições se cruzam.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2299,10 +2335,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Numa fila de 16 pessoas, A está na posição 3 da esquerda e B na posição 4 da direita. Quantas pessoas há entre elas?",
+                    "prompt": "Numa fila de 10 pessoas, Dedé é o 7º da esquerda, e Debinha é a 6ª da direita. Quantas pessoas há entre os dois?",
                     "hints": [
-                      "Conte as pessoas até A e as pessoas de B em diante. Tire todas do total.",
-                      "Até A são 3. De B em diante são 4. 16 − 3 − 4 = ?"
+                      "Ache o lugar de Debinha contando da esquerda.",
+                      "A 6ª da direita é a 5ª da esquerda. Quem fica entre o 5º e o 7º lugar?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2310,31 +2346,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 9,
+                      "value": 1,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 7,
-                          "feedback": "7 são as pessoas até A e de B em diante. A pergunta quer as do meio."
+                          "value": 3,
+                          "feedback": "3 é 7 + 6 − 10. Marque os dois lugares na fila e conte o meio."
                         },
                         {
-                          "value": 13,
-                          "feedback": "Você tirou só as 3 até A. Falta tirar as de B em diante."
+                          "value": 0,
+                          "feedback": "Os lugares são 5 e 7. Há alguém no 6."
                         },
                         {
-                          "value": 12,
-                          "feedback": "Você tirou só as 4 de B em diante. Falta tirar as até A."
+                          "value": 2,
+                          "feedback": "Do 5º ao 7º são 2 passos, mas só um lugar fica no meio."
                         },
                         {
-                          "value": 10,
-                          "feedback": "Confira se A e B ficaram fora da conta."
-                        },
-                        {
-                          "value": 11,
-                          "feedback": "A e B não estão entre eles. Tire os dois."
+                          "value": 4,
+                          "feedback": "A 6ª da direita não está no 4º lugar. Conte: 10, 9, 8, 7, 6, 5."
                         }
                       ],
-                      "explanation": "Até A são 3 e de B em diante são 4. 16 − 3 − 4 = 9 pessoas."
+                      "explanation": "Debinha está no 5º lugar, e Dedé, no 7º. Só o 6º fica entre eles."
                     },
                     "representationTools": "math-board"
                   }
@@ -2405,7 +2437,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 104",
-        "description": "Resolver, conferir e explicar uma relação de fila.",
+        "description": "Resolver, conferir e explicar: contar espaços, não objetos.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2473,10 +2505,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Numa fila de 12 pessoas, A está na posição 3 da esquerda e B na posição 4 da direita. Quantas pessoas há entre elas?",
+                    "prompt": "Uma rua tem 12 postes em linha reta, um a cada 5 metros. Quantos metros há do primeiro ao último poste?",
                     "hints": [
-                      "Conte as pessoas até A e as pessoas de B em diante. Tire todas do total.",
-                      "Até A são 3. De B em diante são 4. 12 − 3 − 4 = ?"
+                      "Conte os espaços entre os postes, e não os postes.",
+                      "Entre 2 postes há 1 espaço. Entre 3, há 2. E entre 12?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2484,31 +2516,31 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 5,
+                      "value": 55,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 3,
-                          "feedback": "A e B já saíram quando você tirou 3 e 4. Não tire de novo."
+                          "value": 60,
+                          "feedback": "60 usou 12 espaços. O primeiro poste não tem espaço antes dele."
                         },
                         {
-                          "value": 9,
-                          "feedback": "Você tirou só as 3 até A. Falta tirar as de B em diante."
+                          "value": 65,
+                          "feedback": "Entre 12 postes há menos espaços que postes."
                         },
                         {
-                          "value": 8,
-                          "feedback": "Você tirou só as 4 de B em diante. Falta tirar as até A."
+                          "value": 50,
+                          "feedback": "50 usou 10 espaços. São 11."
                         },
                         {
-                          "value": 7,
-                          "feedback": "A e B não estão entre eles. Tire os dois."
+                          "value": 12,
+                          "feedback": "12 é a quantidade de postes."
                         },
                         {
-                          "value": 6,
-                          "feedback": "Confira se A e B ficaram fora da conta."
+                          "value": 17,
+                          "feedback": "Cada espaço tem 5 metros. Multiplique os espaços por 5."
                         }
                       ],
-                      "explanation": "Até A são 3 e de B em diante são 4. 12 − 3 − 4 = 5 pessoas."
+                      "explanation": "Entre 12 postes há 11 espaços: 11 × 5 = 55 metros."
                     },
                     "representationTools": "math-board"
                   }
@@ -2746,7 +2778,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 106",
-        "description": "Resolver, conferir e explicar uma relação de ciclo.",
+        "description": "Resolver, conferir e explicar: da ordem para a posição.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2814,35 +2846,42 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Estrela, círculo e quadrado se repetem nessa ordem. Que símbolo fica na posição 36?",
+                    "prompt": "Estrela, círculo e quadrado se repetem nessa ordem. Em que posição fica o 15º círculo?",
                     "hints": [
-                      "Quantos grupos de 3 cabem em 36? Sobra alguma posição?",
-                      "36 = 12 × 3. A posição fecha um grupo."
+                      "Cada grupo de 3 tem um círculo. Em que lugar do grupo ele fica?",
+                      "Antes do 15º círculo há 14 grupos inteiros, ou 42 símbolos."
                     ],
-                    "kind": "choice",
+                    "kind": "numeric",
                     "config": {
-                      "choices": [
-                        {
-                          "id": "opcao-2f6412b83fb63667d8c4b260",
-                          "label": "Estrela"
-                        },
-                        {
-                          "id": "opcao-b6802094bd531d172289cfea",
-                          "label": "Círculo"
-                        },
-                        {
-                          "id": "opcao-cb0a64bafea0d47775b7153d",
-                          "label": "Quadrado"
-                        }
-                      ]
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "answerId": "opcao-cb0a64bafea0d47775b7153d",
-                      "explanation": "36 = 12 × 3. A posição fecha um grupo, e o último é o quadrado.",
-                      "feedbackByChoiceId": {
-                        "opcao-2f6412b83fb63667d8c4b260": "A estrela fica nas posições 1, 4, 7, 10… A 36 está nessa fila?",
-                        "opcao-b6802094bd531d172289cfea": "O círculo fica nas posições 2, 5, 8, 11… A 36 está nessa fila?"
-                      }
+                      "value": 44,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 45,
+                          "feedback": "45 é o fim do 15º grupo, que é um quadrado. O círculo vem antes."
+                        },
+                        {
+                          "value": 30,
+                          "feedback": "30 é 15 × 2. Cada grupo tem 3 símbolos."
+                        },
+                        {
+                          "value": 42,
+                          "feedback": "42 são os 14 grupos inteiros. Falta andar até o círculo."
+                        },
+                        {
+                          "value": 43,
+                          "feedback": "43 é a estrela do 15º grupo."
+                        },
+                        {
+                          "value": 47,
+                          "feedback": "47 já é o 16º círculo."
+                        }
+                      ],
+                      "explanation": "São 14 grupos inteiros, 14 × 3 = 42 símbolos. O círculo é o 2º do próximo: posição 44."
                     },
                     "representationTools": "math-board"
                   }
@@ -2913,7 +2952,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 107",
-        "description": "Resolver, conferir e explicar uma relação de ciclo.",
+        "description": "Resolver, conferir e explicar: contar dentro do padrão.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2981,35 +3020,38 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Estrela, círculo e quadrado se repetem nessa ordem. Que símbolo fica na posição 37?",
+                    "prompt": "Agora a ordem que se repete é estrela, círculo, quadrado, círculo. Quantos círculos há entre os 50 primeiros símbolos?",
                     "hints": [
-                      "Quantos grupos de 3 cabem em 37? Sobra alguma posição?",
-                      "37 = 12 × 3 + 1. Conte 1 no começo do grupo."
+                      "O grupo tem 4 símbolos. Quantos círculos há em cada grupo?",
+                      "50 ÷ 4 dá 12 grupos e sobram 2 símbolos. Quais são esses 2?"
                     ],
-                    "kind": "choice",
+                    "kind": "numeric",
                     "config": {
-                      "choices": [
-                        {
-                          "id": "opcao-2f6412b83fb63667d8c4b260",
-                          "label": "Estrela"
-                        },
-                        {
-                          "id": "opcao-b6802094bd531d172289cfea",
-                          "label": "Círculo"
-                        },
-                        {
-                          "id": "opcao-cb0a64bafea0d47775b7153d",
-                          "label": "Quadrado"
-                        }
-                      ]
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "answerId": "opcao-2f6412b83fb63667d8c4b260",
-                      "explanation": "37 = 12 × 3 + 1. É a 1ª figura do grupo: estrela.",
-                      "feedbackByChoiceId": {
-                        "opcao-b6802094bd531d172289cfea": "O círculo fica nas posições 2, 5, 8, 11… A 37 está nessa fila?",
-                        "opcao-cb0a64bafea0d47775b7153d": "O quadrado fica nas posições 3, 6, 9… 37 é múltiplo de 3?"
-                      }
+                      "value": 25,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 12,
+                          "feedback": "12 é a quantidade de grupos. Cada grupo tem 2 círculos."
+                        },
+                        {
+                          "value": 24,
+                          "feedback": "24 conta os 12 grupos inteiros. Entre os 2 símbolos que sobram há mais um."
+                        },
+                        {
+                          "value": 26,
+                          "feedback": "Dos 2 símbolos que sobram, o primeiro é estrela."
+                        },
+                        {
+                          "value": 13,
+                          "feedback": "Cada grupo tem 2 círculos, e não 1."
+                        }
+                      ],
+                      "explanation": "São 12 grupos com 2 círculos: 24. Sobram estrela e círculo: mais 1. Ao todo, 25."
                     },
                     "representationTools": "math-board"
                   }
@@ -3236,7 +3278,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 109",
-        "description": "Resolver, conferir e explicar uma relação de espacial.",
+        "description": "Resolver, conferir e explicar: volume de um objeto na água.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3304,10 +3346,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma pirâmide tem base com área 60 e altura 2. Qual é o volume dela?",
+                    "prompt": "O fundo de um aquário mede 50 cm por 40 cm. Uma pedra afundou, e a água subiu 3 cm. Qual é o volume da pedra, em centímetros cúbicos?",
                     "hints": [
-                      "Três pirâmides iguais enchem um prisma de mesma base e altura.",
-                      "O prisma tem 60 × 2 = 120. Uma pirâmide é um terço disso."
+                      "A água que subiu ocupa o mesmo espaço que a pedra. Que forma tem essa água?",
+                      "É uma camada de 50 por 40, com 3 cm de altura."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3315,27 +3357,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 40,
+                      "value": 6000,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 120,
-                          "feedback": "120 é o volume do prisma. A pirâmide é um terço."
+                          "value": 93,
+                          "feedback": "93 somou as medidas. O volume multiplica as três."
                         },
                         {
-                          "value": 60,
-                          "feedback": "A pirâmide é um terço do prisma, não a metade."
+                          "value": 2000,
+                          "feedback": "2000 é a área do fundo. Falta a altura de 3 cm."
                         },
                         {
-                          "value": 62,
-                          "feedback": "Você somou. Para o volume, multiplique a base pela altura."
+                          "value": 600,
+                          "feedback": "Confira os zeros: 50 × 40 = 2000."
                         },
                         {
-                          "value": 20,
-                          "feedback": "Falta multiplicar pela altura."
+                          "value": 270,
+                          "feedback": "A camada de água tem três medidas. Multiplique as três."
                         }
                       ],
-                      "explanation": "O prisma tem 60 × 2 = 120. A pirâmide é um terço: 120 ÷ 3 = 40."
+                      "explanation": "A camada de água tem 50 × 40 × 3 = 6000 cm³. É o volume da pedra."
                     },
                     "representationTools": "math-board"
                   }
@@ -3369,7 +3411,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Espacial",
+              "topic": "Figuras espaciais",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -3406,7 +3448,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 110",
-        "description": "Resolver, conferir e explicar uma relação de espacial.",
+        "description": "Resolver, conferir e explicar: litros num aquário pela metade.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3474,10 +3516,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma pirâmide tem base com área 90 e altura 2. Qual é o volume dela?",
+                    "prompt": "Um aquário mede 40 cm por 25 cm no fundo e 30 cm de altura. Ele está com água até a metade. Quantos litros de água há nele? 1 litro são 1000 cm³.",
                     "hints": [
-                      "Três pirâmides iguais enchem um prisma de mesma base e altura.",
-                      "O prisma tem 90 × 2 = 180. Uma pirâmide é um terço disso."
+                      "Até que altura vai a água? Use essa altura no volume.",
+                      "A água tem 40 cm por 25 cm por 15 cm. Cada centímetro de altura são 40 × 25 = 1000 cm³."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3485,27 +3527,31 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 60,
+                      "value": 15,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 180,
-                          "feedback": "180 é o volume do prisma. A pirâmide é um terço."
-                        },
-                        {
-                          "value": 90,
-                          "feedback": "A pirâmide é um terço do prisma, não a metade."
-                        },
-                        {
-                          "value": 92,
-                          "feedback": "Você somou. Para o volume, multiplique a base pela altura."
-                        },
-                        {
                           "value": 30,
-                          "feedback": "Falta multiplicar pela altura."
+                          "feedback": "30 litros é o aquário cheio. A água vai só até a metade."
+                        },
+                        {
+                          "value": 15000,
+                          "feedback": "15000 é o volume em cm³. Quantos litros são?"
+                        },
+                        {
+                          "value": 1000,
+                          "feedback": "1000 cm³ é uma camada de 1 cm de altura. Quantas camadas a água tem?"
+                        },
+                        {
+                          "value": 80,
+                          "feedback": "80 somou as medidas. O volume multiplica as três."
+                        },
+                        {
+                          "value": 150,
+                          "feedback": "Confira os zeros: 15000 cm³, e cada litro são 1000 cm³."
                         }
                       ],
-                      "explanation": "O prisma tem 90 × 2 = 180. A pirâmide é um terço: 180 ÷ 3 = 60."
+                      "explanation": "A água tem 40 × 25 × 15 = 15000 cm³. São 15 litros."
                     },
                     "representationTools": "math-board"
                   }
@@ -3539,7 +3585,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Espacial",
+              "topic": "Figuras espaciais",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -3576,7 +3622,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 111",
-        "description": "Resolver, conferir e explicar uma relação de espacial.",
+        "description": "Resolver, conferir e explicar: caber com unidades maiores.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3644,10 +3690,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma pirâmide tem base com área 54 e altura 2. Qual é o volume dela?",
+                    "prompt": "Uma caixa mede 6 cm por 4 cm por 4 cm. Quantos cubos de 2 cm de aresta cabem nela, sem sobrar espaço?",
                     "hints": [
-                      "Três pirâmides iguais enchem um prisma de mesma base e altura.",
-                      "O prisma tem 54 × 2 = 108. Uma pirâmide é um terço disso."
+                      "Quantos cubos cabem em cada direção?",
+                      "Cabem 3 no comprimento, 2 na largura e 2 na altura."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3655,27 +3701,31 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 36,
+                      "value": 12,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 108,
-                          "feedback": "108 é o volume do prisma. A pirâmide é um terço."
+                          "value": 96,
+                          "feedback": "96 é o volume em cm³. Cada cubo ocupa 8."
                         },
                         {
-                          "value": 54,
-                          "feedback": "A pirâmide é um terço do prisma, não a metade."
+                          "value": 48,
+                          "feedback": "48 dividiu 96 por 2. Cada cubo ocupa 2 × 2 × 2 = 8 cm³."
                         },
                         {
-                          "value": 56,
-                          "feedback": "Você somou. Para o volume, multiplique a base pela altura."
+                          "value": 7,
+                          "feedback": "7 somou 3 + 2 + 2. As camadas se multiplicam."
                         },
                         {
-                          "value": 18,
-                          "feedback": "Falta multiplicar pela altura."
+                          "value": 24,
+                          "feedback": "24 é o fundo da caixa, em cm²."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "6 é uma camada só. São duas."
                         }
                       ],
-                      "explanation": "O prisma tem 54 × 2 = 108. A pirâmide é um terço: 108 ÷ 3 = 36."
+                      "explanation": "Cabem 3 × 2 × 2 = 12 cubos."
                     },
                     "representationTools": "math-board"
                   }
@@ -3709,7 +3759,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Espacial",
+              "topic": "Figuras espaciais",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -3746,7 +3796,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 112",
-        "description": "Resolver, conferir e explicar uma relação de espacial.",
+        "description": "Resolver, conferir e explicar: área de todas as faces.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3814,10 +3864,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma pirâmide tem base com área 24 e altura 2. Qual é o volume dela?",
+                    "prompt": "Um bloco mede 4 cm por 3 cm por 2 cm. Quantos centímetros quadrados de adesivo cobrem todas as faces dele?",
                     "hints": [
-                      "Três pirâmides iguais enchem um prisma de mesma base e altura.",
-                      "O prisma tem 24 × 2 = 48. Uma pirâmide é um terço disso."
+                      "O bloco tem 6 faces, iguais de duas em duas. Quais são as três diferentes?",
+                      "As faces têm 4 × 3 = 12, 4 × 2 = 8 e 3 × 2 = 6. Cada uma aparece duas vezes."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3825,27 +3875,31 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 16,
+                      "value": 52,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 48,
-                          "feedback": "48 é o volume do prisma. A pirâmide é um terço."
-                        },
-                        {
                           "value": 24,
-                          "feedback": "A pirâmide é um terço do prisma, não a metade."
+                          "feedback": "24 é o volume. O adesivo cobre as faces por fora."
                         },
                         {
                           "value": 26,
-                          "feedback": "Você somou. Para o volume, multiplique a base pela altura."
+                          "feedback": "26 são três faces. Cada uma tem outra igual do lado oposto."
                         },
                         {
-                          "value": 8,
-                          "feedback": "Falta multiplicar pela altura."
+                          "value": 9,
+                          "feedback": "9 somou as medidas."
+                        },
+                        {
+                          "value": 36,
+                          "feedback": "36 é o contorno, e não a área das faces."
+                        },
+                        {
+                          "value": 72,
+                          "feedback": "As 6 faces não são iguais."
                         }
                       ],
-                      "explanation": "O prisma tem 24 × 2 = 48. A pirâmide é um terço: 48 ÷ 3 = 16."
+                      "explanation": "12 + 8 + 6 = 26, e cada face aparece duas vezes: 2 × 26 = 52 cm²."
                     },
                     "representationTools": "math-board"
                   }
@@ -3879,7 +3933,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Espacial",
+              "topic": "Figuras espaciais",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -4086,7 +4140,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 114",
-        "description": "Resolver, conferir e explicar uma relação de conjuntos.",
+        "description": "Resolver, conferir e explicar: dois grupos, de trás para a frente.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4154,10 +4208,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "12 pessoas fazem natação, 12 fazem futebol e 3 fazem os dois. Quantas fazem pelo menos um?",
+                    "prompt": "Uma turma tem 25 crianças. 12 fazem natação, 9 fazem futebol e 8 não fazem nenhum dos dois. Quantas fazem os dois?",
                     "hints": [
-                      "Quem faz os dois aparece na natação e também no futebol.",
-                      "12 + 12 = 24. Os 3 que fazem os dois foram contados duas vezes."
+                      "Quantas crianças fazem pelo menos um dos dois?",
+                      "Fazem algum 25 − 8 = 17. Mas 12 + 9 são 21. Por que passou?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4165,27 +4219,31 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 21,
+                      "value": 4,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 24,
-                          "feedback": "Os 3 que fazem os dois foram contados duas vezes."
+                          "value": 17,
+                          "feedback": "17 são as que fazem algum esporte. Falta achar as que fazem os dois."
                         },
                         {
-                          "value": 27,
-                          "feedback": "Você somou os 3 mais uma vez. Eles já estão nas duas listas."
-                        },
-                        {
-                          "value": 18,
-                          "feedback": "Quem faz os dois também faz pelo menos um. Conte essas pessoas uma vez."
+                          "value": 21,
+                          "feedback": "21 conta duas vezes quem faz os dois."
                         },
                         {
                           "value": 3,
-                          "feedback": "3 são só os que fazem os dois."
+                          "feedback": "3 é 12 − 9. Compare a soma com quem faz algum esporte."
+                        },
+                        {
+                          "value": 0,
+                          "feedback": "12 + 9 + 8 = 29, mais que 25. Alguém foi contado duas vezes."
+                        },
+                        {
+                          "value": 29,
+                          "feedback": "29 passa da turma."
                         }
                       ],
-                      "explanation": "12 + 12 = 24. Tirando a repetição: 24 − 3 = 21 pessoas."
+                      "explanation": "Fazem algum 25 − 8 = 17. Somando 12 + 9 = 21, 4 foram contadas duas vezes: fazem os dois."
                     },
                     "representationTools": "math-board"
                   }
@@ -4256,7 +4314,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 115",
-        "description": "Resolver, conferir e explicar uma relação de conjuntos.",
+        "description": "Resolver, conferir e explicar: três grupos sem o desenho pronto.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4324,10 +4382,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "13 pessoas fazem natação, 9 fazem futebol e 3 fazem os dois. Quantas fazem pelo menos um?",
+                    "prompt": "10 crianças fazem natação, 9 fazem futebol e 8 fazem vôlei. Cada par de esportes tem 3 crianças em comum, e só 1 faz os três. Quantas crianças são ao todo?",
                     "hints": [
-                      "Quem faz os dois aparece na natação e também no futebol.",
-                      "13 + 9 = 22. Os 3 que fazem os dois foram contados duas vezes."
+                      "Some os três grupos. Quem foi contado mais de uma vez?",
+                      "A soma é 27. Tire 3 de cada par. A criança que faz os três saiu demais: ponha de volta."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4339,23 +4397,27 @@
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 22,
-                          "feedback": "Os 3 que fazem os dois foram contados duas vezes."
+                          "value": 27,
+                          "feedback": "27 conta mais de uma vez quem faz mais de um esporte."
                         },
                         {
-                          "value": 25,
-                          "feedback": "Você somou os 3 mais uma vez. Eles já estão nas duas listas."
+                          "value": 18,
+                          "feedback": "18 tirou três vezes a criança que faz os três. Ela precisa voltar uma vez."
                         },
                         {
-                          "value": 16,
-                          "feedback": "Quem faz os dois também faz pelo menos um. Conte essas pessoas uma vez."
+                          "value": 26,
+                          "feedback": "26 tirou só a criança que faz os três."
                         },
                         {
-                          "value": 3,
-                          "feedback": "3 são só os que fazem os dois."
+                          "value": 17,
+                          "feedback": "Depois de tirar os 9 dos pares, a criança que faz os três volta."
+                        },
+                        {
+                          "value": 20,
+                          "feedback": "Confira: 27 − 9 + 1."
                         }
                       ],
-                      "explanation": "13 + 9 = 22. Tirando a repetição: 22 − 3 = 19 pessoas."
+                      "explanation": "10 + 9 + 8 = 27. Tirando 3 de cada par, 18. A que faz os três volta uma vez: 19."
                     },
                     "representationTools": "math-board"
                   }
@@ -4426,7 +4488,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 116",
-        "description": "Resolver, conferir e explicar uma relação de conjuntos.",
+        "description": "Resolver, conferir e explicar: o mínimo em comum.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4494,10 +4556,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "9 pessoas fazem natação, 10 fazem futebol e 3 fazem os dois. Quantas fazem pelo menos um?",
+                    "prompt": "Numa turma de 30 crianças, 20 gostam de suco e 18 gostam de leite. No mínimo, quantas gostam dos dois?",
                     "hints": [
-                      "Quem faz os dois aparece na natação e também no futebol.",
-                      "9 + 10 = 19. Os 3 que fazem os dois foram contados duas vezes."
+                      "Para ter poucas com os dois, espalhe: ponha as de leite primeiro em quem não gosta de suco.",
+                      "São 30 − 20 = 10 crianças que não gostam de suco. Tire essas 10 das 18 de leite."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4505,27 +4567,31 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 16,
+                      "value": 8,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 19,
-                          "feedback": "Os 3 que fazem os dois foram contados duas vezes."
+                          "value": 2,
+                          "feedback": "2 é 20 − 18. Compare a soma com a turma."
                         },
                         {
-                          "value": 22,
-                          "feedback": "Você somou os 3 mais uma vez. Eles já estão nas duas listas."
+                          "value": 38,
+                          "feedback": "38 é a soma. A turma tem 30."
                         },
                         {
-                          "value": 13,
-                          "feedback": "Quem faz os dois também faz pelo menos um. Conte essas pessoas uma vez."
+                          "value": 18,
+                          "feedback": "18 é o máximo. A pergunta quer o mínimo."
                         },
                         {
-                          "value": 3,
-                          "feedback": "3 são só os que fazem os dois."
+                          "value": 0,
+                          "feedback": "20 + 18 passa de 30. Alguém gosta dos dois."
+                        },
+                        {
+                          "value": 10,
+                          "feedback": "10 são as que não gostam de suco."
                         }
                       ],
-                      "explanation": "9 + 10 = 19. Tirando a repetição: 19 − 3 = 16 pessoas."
+                      "explanation": "20 + 18 = 38, e a turma tem 30. Pelo menos 38 − 30 = 8 foram contadas duas vezes."
                     },
                     "representationTools": "math-board"
                   }
@@ -4596,7 +4662,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 117",
-        "description": "Resolver, conferir e explicar uma relação de operacoes.",
+        "description": "Resolver, conferir e explicar uma relação de operações.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4725,7 +4791,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Operacoes",
+              "topic": "Operações",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -4762,7 +4828,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 118",
-        "description": "Resolver, conferir e explicar uma relação de operacoes.",
+        "description": "Resolver, conferir e explicar: arredondar para cima.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4830,10 +4896,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Guarde 31 peças em caixas que comportam no máximo 6. Qual é a menor quantidade de caixas para guardar todas?",
+                    "prompt": "Num passeio vão 31 crianças e 4 adultos. Cada van leva 6 pessoas. Quantas vans, no mínimo, levam todo mundo?",
                     "hints": [
-                      "Encha as caixas com 6 peças. Sobrou alguma peça sem caixa?",
-                      "5 caixas cheias guardam 30 peças. Falta 1. Onde ela vai?"
+                      "Todo mundo ocupa lugar, também os adultos. Quantas pessoas são?",
+                      "São 35 pessoas. 5 vans levam 30. Sobra gente?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4846,18 +4912,22 @@
                       "misreads": [
                         {
                           "value": 5,
-                          "feedback": "5 caixas guardam 30 peças. Uma peça fica de fora."
+                          "feedback": "5 vans levam 30 pessoas. Ainda faltam 5."
                         },
                         {
-                          "value": 1,
-                          "feedback": "1 é o que sobra. A pergunta quer as caixas."
+                          "value": 7,
+                          "feedback": "Em 7 vans cabem 42 pessoas. São lugares demais para 35."
                         },
                         {
-                          "value": 25,
-                          "feedback": "25 é 31 − 6. Encha uma caixa de cada vez."
+                          "value": 35,
+                          "feedback": "35 é a quantidade de pessoas."
+                        },
+                        {
+                          "value": 10,
+                          "feedback": "Junte as crianças e os adultos antes de repartir nas vans."
                         }
                       ],
-                      "explanation": "31 = 6 × 5 + 1. São 5 caixas cheias e mais uma para o que sobrou: 6 caixas."
+                      "explanation": "São 31 + 4 = 35 pessoas. 5 vans levam 30, e as outras 5 pessoas pedem mais uma: 6 vans."
                     },
                     "representationTools": "math-board"
                   }
@@ -4891,7 +4961,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Operacoes",
+              "topic": "Operações",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -4928,7 +4998,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 119",
-        "description": "Resolver, conferir e explicar uma relação de operacoes.",
+        "description": "Resolver, conferir e explicar: divisão de trás para a frente.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4996,10 +5066,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Guarde 19 peças em caixas que comportam no máximo 3. Qual é a menor quantidade de caixas para guardar todas?",
+                    "prompt": "Dedé guardou peças em 7 caixas. Em cada uma cabem 3 peças, e só a última não ficou cheia. Qual é o menor número de peças que ele pode ter?",
                     "hints": [
-                      "Encha as caixas com 3 peças. Sobrou alguma peça sem caixa?",
-                      "6 caixas cheias guardam 18 peças. Falta 1. Onde ela vai?"
+                      "As 6 primeiras caixas estão cheias. Quanto pode haver na última?",
+                      "6 caixas cheias têm 18 peças. A última tem pelo menos uma."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5007,23 +5077,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 7,
+                      "value": 19,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 6,
-                          "feedback": "6 caixas guardam 18 peças. Uma peça fica de fora."
+                          "value": 21,
+                          "feedback": "21 enche as 7 caixas. A última não ficou cheia."
                         },
                         {
-                          "value": 1,
-                          "feedback": "1 é o que sobra. A pergunta quer as caixas."
+                          "value": 18,
+                          "feedback": "18 peças cabem em 6 caixas. A última estaria vazia."
                         },
                         {
-                          "value": 16,
-                          "feedback": "16 é 19 − 3. Encha uma caixa de cada vez."
+                          "value": 20,
+                          "feedback": "20 também serve, mas a pergunta quer o menor número."
+                        },
+                        {
+                          "value": 7,
+                          "feedback": "7 é a quantidade de caixas."
                         }
                       ],
-                      "explanation": "19 = 3 × 6 + 1. São 6 caixas cheias e mais uma para o que sobrou: 7 caixas."
+                      "explanation": "São 6 × 3 = 18 peças nas caixas cheias e pelo menos 1 na última: 19."
                     },
                     "representationTools": "math-board"
                   }
@@ -5057,7 +5131,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Operacoes",
+              "topic": "Operações",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -5094,7 +5168,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 120",
-        "description": "Resolver, conferir e explicar uma relação de operacoes.",
+        "description": "Resolver, conferir e explicar: escolher as gavetas certas.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5162,10 +5236,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Guarde 9 peças em caixas que comportam no máximo 4. Qual é a menor quantidade de caixas para guardar todas?",
+                    "prompt": "Há cartões com os números de 1 a 10. No escuro, quantos cartões é preciso tirar para garantir dois que somam 11?",
                     "hints": [
-                      "Encha as caixas com 4 peças. Sobrou alguma peça sem caixa?",
-                      "2 caixas cheias guardam 8 peças. Falta 1. Onde ela vai?"
+                      "Forme as duplas que somam 11: 1 e 10, 2 e 9... Quantas duplas são?",
+                      "São 5 duplas. No maior azar, sai um cartão de cada dupla."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5173,23 +5247,31 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 3,
+                      "value": 6,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 2,
-                          "feedback": "2 caixas guardam 8 peças. Uma peça fica de fora."
+                          "value": 11,
+                          "feedback": "11 é a soma pedida, e só há 10 cartões."
                         },
                         {
-                          "value": 1,
-                          "feedback": "1 é o que sobra. A pergunta quer as caixas."
+                          "value": 2,
+                          "feedback": "2 só acontece com sorte."
                         },
                         {
                           "value": 5,
-                          "feedback": "5 é 9 − 4. Encha uma caixa de cada vez."
+                          "feedback": "Com 5 cartões, pode sair um de cada dupla: 1, 2, 3, 4 e 5."
+                        },
+                        {
+                          "value": 10,
+                          "feedback": "10 são todos os cartões. Dá para garantir antes."
+                        },
+                        {
+                          "value": 9,
+                          "feedback": "Junte os cartões em duplas que somam 11. São só 5 duplas."
                         }
                       ],
-                      "explanation": "9 = 4 × 2 + 1. São 2 caixas cheias e mais uma para o que sobrou: 3 caixas."
+                      "explanation": "São 5 duplas que somam 11. Com 6 cartões, uma dupla sai completa."
                     },
                     "representationTools": "math-board"
                   }
@@ -5223,7 +5305,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Operacoes",
+              "topic": "Operações",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -5260,7 +5342,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 121",
-        "description": "Resolver, conferir e explicar uma relação de medidas unidades.",
+        "description": "Resolver, conferir e explicar: distância e tempo.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5328,10 +5410,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma caixa aguenta até 4 kg. Ela já tem 3650 g. Quantos gramas ainda cabem?",
+                    "prompt": "Debinha pedala 12 km em 1 hora, sempre no mesmo ritmo. Quantos quilômetros ela pedala em 2 horas e meia?",
                     "hints": [
-                      "Passe os 4 kg para gramas. Um quilo tem 1000 gramas.",
-                      "4 kg são 4000 g. 4000 − 3650 = ?"
+                      "Quanto ela pedala em 2 horas? E em meia hora?",
+                      "São 24 km em 2 horas e 6 km em meia hora."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5339,31 +5421,31 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 350,
+                      "value": 30,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 3646,
-                          "feedback": "4 kg são quantos gramas? Faça a conta toda em gramas."
+                          "value": 24,
+                          "feedback": "24 são só as 2 horas. Falta a meia hora."
                         },
                         {
-                          "value": 4000,
-                          "feedback": "4000 g é o que a caixa aguenta. Já há 3650 g nela."
+                          "value": 14.5,
+                          "feedback": "14,5 somou. A cada hora são 12 km."
                         },
                         {
-                          "value": 7650,
-                          "feedback": "Você somou. A pergunta quer o quanto ainda cabe."
+                          "value": 27.6,
+                          "feedback": "Meia hora é metade de 1 hora: 6 km."
                         },
                         {
-                          "value": 0.35,
-                          "feedback": "Escreva em gramas."
+                          "value": 36,
+                          "feedback": "36 são 3 horas."
                         },
                         {
-                          "value": 450,
-                          "feedback": "Confira a conta das centenas."
+                          "value": 27,
+                          "feedback": "Meia hora são 6 km, metade de 12."
                         }
                       ],
-                      "explanation": "4 kg são 4000 g. 4000 − 3650 = 350 g."
+                      "explanation": "São 24 km em 2 horas e 6 km em meia hora: 30 km."
                     },
                     "representationTools": "math-board"
                   }
@@ -5397,7 +5479,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Medidas unidades",
+              "topic": "Medidas e unidades",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -5434,7 +5516,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 122",
-        "description": "Resolver, conferir e explicar uma relação de medidas unidades.",
+        "description": "Resolver, conferir e explicar: velocidade.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5502,10 +5584,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma caixa aguenta até 5 kg. Ela já tem 4650 g. Quantos gramas ainda cabem?",
+                    "prompt": "Um carro anda 90 km em 1 hora e meia, sempre no mesmo ritmo. Quantos quilômetros ele anda em 1 hora?",
                     "hints": [
-                      "Passe os 5 kg para gramas. Um quilo tem 1000 gramas.",
-                      "5 kg são 5000 g. 5000 − 4650 = ?"
+                      "Uma hora e meia são quantas meias horas?",
+                      "São 3 meias horas para 90 km. Quanto ele anda em cada meia hora?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5513,31 +5595,31 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 350,
+                      "value": 60,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 4645,
-                          "feedback": "5 kg são quantos gramas? Faça a conta toda em gramas."
+                          "value": 30,
+                          "feedback": "30 é o que ele anda em meia hora."
                         },
                         {
-                          "value": 5000,
-                          "feedback": "5000 g é o que a caixa aguenta. Já há 4650 g nela."
+                          "value": 135,
+                          "feedback": "135 multiplicou por 1,5. Em 1 hora ele anda menos que em 1 hora e meia."
                         },
                         {
-                          "value": 9650,
-                          "feedback": "Você somou. A pergunta quer o quanto ainda cabe."
+                          "value": 45,
+                          "feedback": "45 é metade de 90. Uma hora não é metade de uma hora e meia."
                         },
                         {
-                          "value": 0.35,
-                          "feedback": "Escreva em gramas."
+                          "value": 80,
+                          "feedback": "Reparta 90 km em 3 meias horas."
                         },
                         {
-                          "value": 450,
-                          "feedback": "Confira a conta das centenas."
+                          "value": 90,
+                          "feedback": "90 km é em 1 hora e meia."
                         }
                       ],
-                      "explanation": "5 kg são 5000 g. 5000 − 4650 = 350 g."
+                      "explanation": "São 3 meias horas de 30 km. Em 1 hora são 2: 60 km."
                     },
                     "representationTools": "math-board"
                   }
@@ -5571,7 +5653,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Medidas unidades",
+              "topic": "Medidas e unidades",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -5608,7 +5690,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 123",
-        "description": "Resolver, conferir e explicar uma relação de medidas unidades.",
+        "description": "Resolver, conferir e explicar: velocidade e tempo, proporção inversa.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5676,10 +5758,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma caixa aguenta até 6 kg. Ela já tem 5650 g. Quantos gramas ainda cabem?",
+                    "prompt": "Indo a 60 km por hora, uma viagem dura 3 horas. Indo a 90 km por hora, quantas horas ela dura?",
                     "hints": [
-                      "Passe os 6 kg para gramas. Um quilo tem 1000 gramas.",
-                      "6 kg são 6000 g. 6000 − 5650 = ?"
+                      "O caminho é o mesmo. Quantos quilômetros ele tem?",
+                      "São 60 × 3 = 180 km. A 90 km por hora, quanto tempo leva?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5687,31 +5769,31 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 350,
+                      "value": 2,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 5644,
-                          "feedback": "6 kg são quantos gramas? Faça a conta toda em gramas."
+                          "value": 4.5,
+                          "feedback": "4,5 aumentou o tempo. Mais depressa, a viagem dura menos."
                         },
                         {
-                          "value": 6000,
-                          "feedback": "6000 g é o que a caixa aguenta. Já há 5650 g nela."
+                          "value": 180,
+                          "feedback": "180 é o tamanho do caminho, em km."
                         },
                         {
-                          "value": 11650,
-                          "feedback": "Você somou. A pergunta quer o quanto ainda cabe."
+                          "value": 1.5,
+                          "feedback": "A velocidade não dobrou. Ela foi de 60 para 90."
                         },
                         {
-                          "value": 0.35,
-                          "feedback": "Escreva em gramas."
+                          "value": 1,
+                          "feedback": "Em 1 hora ele anda 90 km. O caminho tem 180."
                         },
                         {
-                          "value": 450,
-                          "feedback": "Confira a conta das centenas."
+                          "value": 2.5,
+                          "feedback": "Ache o tamanho do caminho e divida por 90."
                         }
                       ],
-                      "explanation": "6 kg são 6000 g. 6000 − 5650 = 350 g."
+                      "explanation": "O caminho tem 60 × 3 = 180 km. A 90 km por hora: 180 ÷ 90 = 2 horas."
                     },
                     "representationTools": "math-board"
                   }
@@ -5745,7 +5827,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Medidas unidades",
+              "topic": "Medidas e unidades",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -5782,7 +5864,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 124",
-        "description": "Resolver, conferir e explicar uma relação de medidas unidades.",
+        "description": "Resolver, conferir e explicar: encontro de dois corredores.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5850,10 +5932,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma caixa aguenta até 2 kg. Ela já tem 1650 g. Quantos gramas ainda cabem?",
+                    "prompt": "Uma pista reta tem 100 m. Dedé sai de uma ponta e corre 6 m por segundo. Debinha sai da outra, na mesma hora, e corre 4 m por segundo. Em quantos segundos eles se encontram?",
                     "hints": [
-                      "Passe os 2 kg para gramas. Um quilo tem 1000 gramas.",
-                      "2 kg são 2000 g. 2000 − 1650 = ?"
+                      "A cada segundo, quantos metros a distância entre os dois diminui?",
+                      "Em 1 segundo, Dedé anda 6 m e Debinha anda 4 m. Quanto a distância diminui?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5861,31 +5943,31 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 350,
+                      "value": 10,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 1648,
-                          "feedback": "2 kg são quantos gramas? Faça a conta toda em gramas."
+                          "value": 50,
+                          "feedback": "50 usou 6 − 4. Um vai na direção do outro, então os dois metros se somam."
                         },
                         {
-                          "value": 2000,
-                          "feedback": "2000 g é o que a caixa aguenta. Já há 1650 g nela."
+                          "value": 25,
+                          "feedback": "25 usou só o ritmo de Debinha."
                         },
                         {
-                          "value": 3650,
-                          "feedback": "Você somou. A pergunta quer o quanto ainda cabe."
+                          "value": 16.666666666666668,
+                          "feedback": "100 ÷ 6 usou só o ritmo de Dedé."
                         },
                         {
-                          "value": 0.35,
-                          "feedback": "Escreva em gramas."
+                          "value": 20,
+                          "feedback": "Os dois juntos vencem 100 m, e não 200."
                         },
                         {
-                          "value": 450,
-                          "feedback": "Confira a conta das centenas."
+                          "value": 5,
+                          "feedback": "Em 5 segundos eles andaram 50 m juntos. Falta metade."
                         }
                       ],
-                      "explanation": "2 kg são 2000 g. 2000 − 1650 = 350 g."
+                      "explanation": "Juntos eles vencem 6 + 4 = 10 m por segundo. 100 ÷ 10 = 10 segundos."
                     },
                     "representationTools": "math-board"
                   }
@@ -5919,7 +6001,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Medidas unidades",
+              "topic": "Medidas e unidades",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"

@@ -94,42 +94,42 @@
     "id": "056a85b2-4228-57f2-a30f-83d562b21b82",
     "atividade": "Contar com restrições",
     "etapa": 0,
-    "tipo": "choice",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "056a85b2-4228-57f2-a30f-83d562b21b82",
     "atividade": "Contar com restrições",
     "etapa": 1,
-    "tipo": "choice",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "056a85b2-4228-57f2-a30f-83d562b21b82",
     "atividade": "Contar com restrições",
     "etapa": 2,
-    "tipo": "choice",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "056a85b2-4228-57f2-a30f-83d562b21b82",
     "atividade": "Contar com restrições",
     "etapa": 3,
-    "tipo": "choice",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "056a85b2-4228-57f2-a30f-83d562b21b82",
     "atividade": "Contar com restrições",
     "etapa": 4,
-    "tipo": "choice",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "056a85b2-4228-57f2-a30f-83d562b21b82",
     "atividade": "Contar com restrições",
     "etapa": 5,
-    "tipo": "choice",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
@@ -409,28 +409,28 @@
     "id": "a6ea7b66-b363-51d9-9deb-019a58efe8e4",
     "atividade": "Garantias no pior caso",
     "etapa": 1,
-    "tipo": "choice",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "a6ea7b66-b363-51d9-9deb-019a58efe8e4",
     "atividade": "Garantias no pior caso",
     "etapa": 2,
-    "tipo": "choice",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "a6ea7b66-b363-51d9-9deb-019a58efe8e4",
     "atividade": "Garantias no pior caso",
     "etapa": 3,
-    "tipo": "choice",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "a6ea7b66-b363-51d9-9deb-019a58efe8e4",
     "atividade": "Garantias no pior caso",
     "etapa": 4,
-    "tipo": "choice",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
@@ -486,42 +486,42 @@
     "id": "9e51ab83-3b13-56f1-ab52-3f6a458d059b",
     "atividade": "Distribuições e limites",
     "etapa": 0,
-    "tipo": "choice",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "9e51ab83-3b13-56f1-ab52-3f6a458d059b",
     "atividade": "Distribuições e limites",
     "etapa": 1,
-    "tipo": "choice",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "9e51ab83-3b13-56f1-ab52-3f6a458d059b",
     "atividade": "Distribuições e limites",
     "etapa": 2,
-    "tipo": "choice",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "9e51ab83-3b13-56f1-ab52-3f6a458d059b",
     "atividade": "Distribuições e limites",
     "etapa": 3,
-    "tipo": "choice",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "9e51ab83-3b13-56f1-ab52-3f6a458d059b",
     "atividade": "Distribuições e limites",
     "etapa": 4,
-    "tipo": "choice",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "9e51ab83-3b13-56f1-ab52-3f6a458d059b",
     "atividade": "Distribuições e limites",
     "etapa": 5,
-    "tipo": "choice",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
@@ -787,7 +787,7 @@
     "id": "1e0a17e2-92f4-56b2-98ed-720ec6ca7079",
     "atividade": "Argumentos e contraexemplos",
     "etapa": 7,
-    "tipo": "numeric",
+    "tipo": "choice",
     "transferencia": false
   },
   {
@@ -927,7 +927,7 @@
     "id": "961d26f6-b6ff-5508-a096-7a205313fbad",
     "atividade": "Restos que organizam",
     "etapa": 0,
-    "tipo": "choice",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
@@ -941,14 +941,14 @@
     "id": "961d26f6-b6ff-5508-a096-7a205313fbad",
     "atividade": "Restos que organizam",
     "etapa": 2,
-    "tipo": "choice",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "961d26f6-b6ff-5508-a096-7a205313fbad",
     "atividade": "Restos que organizam",
     "etapa": 3,
-    "tipo": "choice",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
@@ -1004,35 +1004,35 @@
     "id": "b9775808-f4ff-5bd7-bad8-9714e30f3f78",
     "atividade": "Ciclos numéricos",
     "etapa": 1,
-    "tipo": "choice",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "b9775808-f4ff-5bd7-bad8-9714e30f3f78",
     "atividade": "Ciclos numéricos",
     "etapa": 2,
-    "tipo": "choice",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "b9775808-f4ff-5bd7-bad8-9714e30f3f78",
     "atividade": "Ciclos numéricos",
     "etapa": 3,
-    "tipo": "choice",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "b9775808-f4ff-5bd7-bad8-9714e30f3f78",
     "atividade": "Ciclos numéricos",
     "etapa": 4,
-    "tipo": "choice",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "b9775808-f4ff-5bd7-bad8-9714e30f3f78",
     "atividade": "Ciclos numéricos",
     "etapa": 5,
-    "tipo": "choice",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
@@ -1872,7 +1872,7 @@
     "id": "fdb807a1-8066-5b41-a05e-8915409c377f",
     "atividade": "Modelo e frequência",
     "etapa": 4,
-    "tipo": "choice",
+    "tipo": "numeric",
     "transferencia": false
   },
   {

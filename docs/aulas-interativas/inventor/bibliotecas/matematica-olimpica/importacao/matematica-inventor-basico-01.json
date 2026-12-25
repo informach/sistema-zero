@@ -2094,10 +2094,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma moldura quadrada usa 148 cm de fita em uma volta. Quanto mede cada lado em cm?",
+                    "prompt": "Com 28 m de cerca, Júlio fecha um canteiro retangular. Cada lado mede um número inteiro de metros. Qual é a maior área possível, em metros quadrados?",
                     "hints": [
-                      "O quadrado tem 4 lados iguais, e a fita dá a volta inteira.",
-                      "148 ÷ 4 = ?"
+                      "A cerca é fixa: largura e comprimento somam 14. Teste pares e compare as áreas.",
+                      "5 × 9 = 45 e 6 × 8 = 48. O que acontece quando os lados se aproximam mais?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2105,23 +2105,31 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 37,
+                      "value": 49,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 74,
-                          "feedback": "74 é a metade de 148: são dois lados juntos."
+                          "value": 48,
+                          "feedback": "6 × 8 = 48 é bom, mas dá para aproximar mais os lados."
                         },
                         {
-                          "value": 592,
-                          "feedback": "592 é 148 × 4. Um lado é menor que a volta toda."
+                          "value": 28,
+                          "feedback": "28 são os metros de cerca. A área é largura × comprimento."
                         },
                         {
-                          "value": 144,
-                          "feedback": "144 é 148 − 4. Reparta a fita em 4 partes iguais."
+                          "value": 13,
+                          "feedback": "1 × 13 é o canteiro mais fino, com a menor área."
+                        },
+                        {
+                          "value": 196,
+                          "feedback": "14 × 14 usaria 56 m de cerca."
+                        },
+                        {
+                          "value": 45,
+                          "feedback": "5 × 9 = 45. Aproxime mais os lados."
                         }
                       ],
-                      "explanation": "148 ÷ 4 = 37. Cada lado mede 37 cm."
+                      "explanation": "Os lados somam 14. A maior área aparece com lados iguais: 7 × 7 = 49 m²."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -2151,10 +2159,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Dois retângulos de áreas 26 e 35 cm² são unidos sem sobreposição. Qual é a área da união em cm²?",
+                    "prompt": "De um retângulo de 9 cm por 6 cm, tiramos um quadrado de 2 cm em cada canto. Que área sobra, em centímetros quadrados?",
                     "hints": [
-                      "Os retângulos ficam lado a lado, sem um cobrir o outro. Junte as duas áreas.",
-                      "26 + 35 = ?"
+                      "Ache a área do retângulo inteiro e a de um quadradinho do canto.",
+                      "O retângulo tem 54 cm². Cada canto tem 4 cm², e são 4 cantos."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2162,23 +2170,31 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 61,
+                      "value": 38,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 9,
-                          "feedback": "9 é a diferença entre as áreas. A pergunta quer as duas juntas."
+                          "value": 54,
+                          "feedback": "54 é o retângulo inteiro. Falta tirar os cantos."
                         },
                         {
-                          "value": 910,
-                          "feedback": "910 é 26 × 35. Para juntar, some."
+                          "value": 50,
+                          "feedback": "50 tirou um canto só. São quatro."
                         },
                         {
-                          "value": 51,
-                          "feedback": "Falta uma dezena: 6 + 5 = 11, e passa 1."
+                          "value": 46,
+                          "feedback": "46 tirou 8. Cada canto tem 2 × 2 = 4 cm²."
+                        },
+                        {
+                          "value": 30,
+                          "feedback": "30 é o contorno. A pergunta é a área."
+                        },
+                        {
+                          "value": 16,
+                          "feedback": "16 é o que saiu. A pergunta é o que sobrou."
                         }
                       ],
-                      "explanation": "26 + 35 = 61 cm². Nenhuma parte foi contada duas vezes."
+                      "explanation": "9 × 6 = 54. Os quatro cantos somam 4 × 4 = 16. Sobram 54 − 16 = 38 cm²."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -2292,10 +2308,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma moldura quadrada usa 148 cm de fita em uma volta. Quanto mede cada lado em cm?",
+                    "prompt": "Com 28 m de cerca, Júlio fecha um canteiro retangular. Cada lado mede um número inteiro de metros. Qual é a maior área possível, em metros quadrados?",
                     "hints": [
-                      "O quadrado tem 4 lados iguais, e a fita dá a volta inteira.",
-                      "148 ÷ 4 = ?"
+                      "A cerca é fixa: largura e comprimento somam 14. Teste pares e compare as áreas.",
+                      "5 × 9 = 45 e 6 × 8 = 48. O que acontece quando os lados se aproximam mais?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2303,23 +2319,31 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 37,
+                      "value": 49,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 74,
-                          "feedback": "74 é a metade de 148: são dois lados juntos."
+                          "value": 48,
+                          "feedback": "6 × 8 = 48 é bom, mas dá para aproximar mais os lados."
                         },
                         {
-                          "value": 592,
-                          "feedback": "592 é 148 × 4. Um lado é menor que a volta toda."
+                          "value": 28,
+                          "feedback": "28 são os metros de cerca. A área é largura × comprimento."
                         },
                         {
-                          "value": 144,
-                          "feedback": "144 é 148 − 4. Reparta a fita em 4 partes iguais."
+                          "value": 13,
+                          "feedback": "1 × 13 é o canteiro mais fino, com a menor área."
+                        },
+                        {
+                          "value": 196,
+                          "feedback": "14 × 14 usaria 56 m de cerca."
+                        },
+                        {
+                          "value": 45,
+                          "feedback": "5 × 9 = 45. Aproxime mais os lados."
                         }
                       ],
-                      "explanation": "148 ÷ 4 = 37. Cada lado mede 37 cm."
+                      "explanation": "Os lados somam 14. A maior área aparece com lados iguais: 7 × 7 = 49 m²."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -2349,10 +2373,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Dois retângulos de áreas 26 e 35 cm² são unidos sem sobreposição. Qual é a área da união em cm²?",
+                    "prompt": "De um retângulo de 9 cm por 6 cm, tiramos um quadrado de 2 cm em cada canto. Que área sobra, em centímetros quadrados?",
                     "hints": [
-                      "Os retângulos ficam lado a lado, sem um cobrir o outro. Junte as duas áreas.",
-                      "26 + 35 = ?"
+                      "Ache a área do retângulo inteiro e a de um quadradinho do canto.",
+                      "O retângulo tem 54 cm². Cada canto tem 4 cm², e são 4 cantos."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2360,23 +2384,31 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 61,
+                      "value": 38,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 9,
-                          "feedback": "9 é a diferença entre as áreas. A pergunta quer as duas juntas."
+                          "value": 54,
+                          "feedback": "54 é o retângulo inteiro. Falta tirar os cantos."
                         },
                         {
-                          "value": 910,
-                          "feedback": "910 é 26 × 35. Para juntar, some."
+                          "value": 50,
+                          "feedback": "50 tirou um canto só. São quatro."
                         },
                         {
-                          "value": 51,
-                          "feedback": "Falta uma dezena: 6 + 5 = 11, e passa 1."
+                          "value": 46,
+                          "feedback": "46 tirou 8. Cada canto tem 2 × 2 = 4 cm²."
+                        },
+                        {
+                          "value": 30,
+                          "feedback": "30 é o contorno. A pergunta é a área."
+                        },
+                        {
+                          "value": 16,
+                          "feedback": "16 é o que saiu. A pergunta é o que sobrou."
                         }
                       ],
-                      "explanation": "26 + 35 = 61 cm². Nenhuma parte foi contada duas vezes."
+                      "explanation": "9 × 6 = 54. Os quatro cantos somam 4 × 4 = 16. Sobram 54 − 16 = 38 cm²."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -2657,31 +2689,34 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma máquina dobra o número recebido. Que número produz ao receber 13?",
-                    "hints": ["Dobrar é juntar duas vezes a mesma quantidade.", "2 × 13 = ?"],
+                    "prompt": "Uma mesa tem 4 cadeiras. Duas mesas juntas têm 6, e três têm 8. Quantas cadeiras têm 10 mesas juntas em fila?",
+                    "hints": [
+                      "A cada mesa nova, quantas cadeiras a mais aparecem?",
+                      "Cada mesa põe 2 cadeiras, e as pontas da fila têm mais 2: 10 × 2 + 2 = ?"
+                    ],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
-                          "id": "opcao-5f9c4ab08cac7457e9111a30",
-                          "label": "26"
+                          "id": "opcao-d59eced1ded07f84c145592f",
+                          "label": "40"
                         },
                         {
-                          "id": "opcao-e629fa6598d732768f7c726b",
-                          "label": "15"
+                          "id": "opcao-785f3ec7eb32f30b90cd0fcf",
+                          "label": "22"
                         },
                         {
-                          "id": "opcao-f57e5cb1f4532c008183057e",
-                          "label": "169"
+                          "id": "opcao-c2356069e9d1e79ca9243781",
+                          "label": "24"
                         }
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-5f9c4ab08cac7457e9111a30",
-                      "explanation": "Dobrar é multiplicar por 2: 2 × 13 = 26.",
+                      "answerId": "opcao-785f3ec7eb32f30b90cd0fcf",
+                      "explanation": "Cada mesa põe 2 cadeiras, e as pontas da fila têm 2: 10 × 2 + 2 = 22.",
                       "feedbackByChoiceId": {
-                        "opcao-e629fa6598d732768f7c726b": "15 é 13 + 2. Dobrar não é somar 2.",
-                        "opcao-f57e5cb1f4532c008183057e": "169 é 13 × 13. Dobrar é multiplicar por 2."
+                        "opcao-d59eced1ded07f84c145592f": "40 conta 4 em cada mesa. Quando duas mesas se juntam, somem as cadeiras do meio.",
+                        "opcao-c2356069e9d1e79ca9243781": "24 seriam 11 mesas. A cada mesa nova entram só 2 cadeiras."
                       }
                     },
                     "provenance": {
@@ -2886,31 +2921,34 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma máquina soma 5 ao número recebido. Sua saída foi 17. Qual era a entrada?",
-                    "hints": ["A máquina somou 5 e saiu 17. O que desfaz “somar 5”?", "17 − 5 = ?"],
+                    "prompt": "A 1ª figura tem 5 bolinhas, a 2ª tem 8 e a 3ª tem 11. Seguindo o padrão, qual figura tem 35 bolinhas?",
+                    "hints": [
+                      "De uma figura para a outra entram 3 bolinhas. Quantos aumentos levam de 5 até 35?",
+                      "35 − 5 = 30, e 30 ÷ 3 = 10 aumentos. A 1ª figura ainda não tem aumento."
+                    ],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
-                          "id": "opcao-785f3ec7eb32f30b90cd0fcf",
-                          "label": "22"
+                          "id": "opcao-ce237e4bab044190a6055fd2",
+                          "label": "10ª"
                         },
                         {
-                          "id": "opcao-b4944c6ff08dc6f43da2e9c8",
-                          "label": "85"
+                          "id": "opcao-223ffc0102fa3e871e507a83",
+                          "label": "12ª"
                         },
                         {
-                          "id": "opcao-6b51d431df5d7f141cbececc",
-                          "label": "12"
+                          "id": "opcao-3eaf99a62dbe3362232a2155",
+                          "label": "11ª"
                         }
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-6b51d431df5d7f141cbececc",
-                      "explanation": "Para desfazer “somar 5”, tire 5: 17 − 5 = 12. Conferindo, 12 + 5 = 17.",
+                      "answerId": "opcao-3eaf99a62dbe3362232a2155",
+                      "explanation": "São 30 ÷ 3 = 10 aumentos depois da 1ª figura. É a 11ª.",
                       "feedbackByChoiceId": {
-                        "opcao-785f3ec7eb32f30b90cd0fcf": "22 é 17 + 5. A máquina já somou 5: agora é preciso desfazer.",
-                        "opcao-b4944c6ff08dc6f43da2e9c8": "85 é 17 × 5. A máquina soma, não multiplica."
+                        "opcao-ce237e4bab044190a6055fd2": "10 é o número de aumentos. A 1ª figura já existe antes do primeiro aumento.",
+                        "opcao-223ffc0102fa3e871e507a83": "A 12ª tem 5 + 11 × 3 = 38 bolinhas."
                       }
                     },
                     "provenance": {
@@ -3026,31 +3064,34 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma máquina dobra o número recebido. Que número produz ao receber 13?",
-                    "hints": ["Dobrar é juntar duas vezes a mesma quantidade.", "2 × 13 = ?"],
+                    "prompt": "Uma mesa tem 4 cadeiras. Duas mesas juntas têm 6, e três têm 8. Quantas cadeiras têm 10 mesas juntas em fila?",
+                    "hints": [
+                      "A cada mesa nova, quantas cadeiras a mais aparecem?",
+                      "Cada mesa põe 2 cadeiras, e as pontas da fila têm mais 2: 10 × 2 + 2 = ?"
+                    ],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
-                          "id": "opcao-5f9c4ab08cac7457e9111a30",
-                          "label": "26"
+                          "id": "opcao-d59eced1ded07f84c145592f",
+                          "label": "40"
                         },
                         {
-                          "id": "opcao-e629fa6598d732768f7c726b",
-                          "label": "15"
+                          "id": "opcao-785f3ec7eb32f30b90cd0fcf",
+                          "label": "22"
                         },
                         {
-                          "id": "opcao-f57e5cb1f4532c008183057e",
-                          "label": "169"
+                          "id": "opcao-c2356069e9d1e79ca9243781",
+                          "label": "24"
                         }
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-5f9c4ab08cac7457e9111a30",
-                      "explanation": "Dobrar é multiplicar por 2: 2 × 13 = 26.",
+                      "answerId": "opcao-785f3ec7eb32f30b90cd0fcf",
+                      "explanation": "Cada mesa põe 2 cadeiras, e as pontas da fila têm 2: 10 × 2 + 2 = 22.",
                       "feedbackByChoiceId": {
-                        "opcao-e629fa6598d732768f7c726b": "15 é 13 + 2. Dobrar não é somar 2.",
-                        "opcao-f57e5cb1f4532c008183057e": "169 é 13 × 13. Dobrar é multiplicar por 2."
+                        "opcao-d59eced1ded07f84c145592f": "40 conta 4 em cada mesa. Quando duas mesas se juntam, somem as cadeiras do meio.",
+                        "opcao-c2356069e9d1e79ca9243781": "24 seriam 11 mesas. A cada mesa nova entram só 2 cadeiras."
                       }
                     },
                     "provenance": {
@@ -3255,31 +3296,34 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma máquina soma 5 ao número recebido. Sua saída foi 17. Qual era a entrada?",
-                    "hints": ["A máquina somou 5 e saiu 17. O que desfaz “somar 5”?", "17 − 5 = ?"],
+                    "prompt": "A 1ª figura tem 5 bolinhas, a 2ª tem 8 e a 3ª tem 11. Seguindo o padrão, qual figura tem 35 bolinhas?",
+                    "hints": [
+                      "De uma figura para a outra entram 3 bolinhas. Quantos aumentos levam de 5 até 35?",
+                      "35 − 5 = 30, e 30 ÷ 3 = 10 aumentos. A 1ª figura ainda não tem aumento."
+                    ],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
-                          "id": "opcao-785f3ec7eb32f30b90cd0fcf",
-                          "label": "22"
+                          "id": "opcao-ce237e4bab044190a6055fd2",
+                          "label": "10ª"
                         },
                         {
-                          "id": "opcao-b4944c6ff08dc6f43da2e9c8",
-                          "label": "85"
+                          "id": "opcao-223ffc0102fa3e871e507a83",
+                          "label": "12ª"
                         },
                         {
-                          "id": "opcao-6b51d431df5d7f141cbececc",
-                          "label": "12"
+                          "id": "opcao-3eaf99a62dbe3362232a2155",
+                          "label": "11ª"
                         }
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-6b51d431df5d7f141cbececc",
-                      "explanation": "Para desfazer “somar 5”, tire 5: 17 − 5 = 12. Conferindo, 12 + 5 = 17.",
+                      "answerId": "opcao-3eaf99a62dbe3362232a2155",
+                      "explanation": "São 30 ÷ 3 = 10 aumentos depois da 1ª figura. É a 11ª.",
                       "feedbackByChoiceId": {
-                        "opcao-785f3ec7eb32f30b90cd0fcf": "22 é 17 + 5. A máquina já somou 5: agora é preciso desfazer.",
-                        "opcao-b4944c6ff08dc6f43da2e9c8": "85 é 17 × 5. A máquina soma, não multiplica."
+                        "opcao-ce237e4bab044190a6055fd2": "10 é o número de aumentos. A 1ª figura já existe antes do primeiro aumento.",
+                        "opcao-223ffc0102fa3e871e507a83": "A 12ª tem 5 + 11 × 3 = 38 bolinhas."
                       }
                     },
                     "provenance": {
@@ -10596,7 +10640,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 01",
-        "description": "Resolver, conferir e explicar uma relação de fracoes.",
+        "description": "Resolver, conferir e explicar: comparar frações do mesmo inteiro.",
         "objectives": [
           {
             "key": "objetivo",
@@ -10664,34 +10708,35 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma fita de 24 cm é repartida em seis partes iguais. Quanto mede cada parte?",
+                    "prompt": "Dedé comeu 3/5 de uma barra. Debinha comeu 2/3 de outra barra igual. Quem comeu mais?",
                     "hints": [
-                      "As 6 partes juntas medem 24 cm. Reparta em 6 partes iguais.",
-                      "24 ÷ 6 = ?"
+                      "Reparta as duas barras no mesmo número de pedaços. Procure um número que dê certo nas duas.",
+                      "Reparta em 15: 3/5 são 9 pedaços. E 2/3 são quantos?"
                     ],
-                    "kind": "numeric",
+                    "kind": "choice",
                     "config": {
-                      "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"]
+                      "choices": [
+                        {
+                          "id": "opcao-3978e7fbefdcadbc4c7d3f35",
+                          "label": "Dedé"
+                        },
+                        {
+                          "id": "opcao-7c63e598b3f9e4ea7259ec88",
+                          "label": "Debinha"
+                        },
+                        {
+                          "id": "opcao-522236ed516bbc0f4019e7ec",
+                          "label": "Os dois comeram igual"
+                        }
+                      ]
                     },
                     "solution": {
-                      "value": 4,
-                      "tolerance": 0,
-                      "misreads": [
-                        {
-                          "value": 18,
-                          "feedback": "18 é 24 − 6. Repartir em partes iguais é dividir."
-                        },
-                        {
-                          "value": 6,
-                          "feedback": "6 é a quantidade de partes. A pergunta quer a medida de cada uma."
-                        },
-                        {
-                          "value": 144,
-                          "feedback": "144 é 24 × 6. Uma parte é menor que a fita toda."
-                        }
-                      ],
-                      "explanation": "24 ÷ 6 = 4. Cada parte mede 4 cm, e 6 partes de 4 cm formam os 24 cm."
+                      "answerId": "opcao-7c63e598b3f9e4ea7259ec88",
+                      "explanation": "Em 15 pedaços, 3/5 são 9 e 2/3 são 10. Debinha comeu 1 pedaço a mais.",
+                      "feedbackByChoiceId": {
+                        "opcao-3978e7fbefdcadbc4c7d3f35": "Em 15 pedaços, Dedé comeu 9. Compare com os de Debinha.",
+                        "opcao-522236ed516bbc0f4019e7ec": "Uma parte pintada passa da outra. Olhe o fim de cada uma."
+                      }
                     },
                     "representationTools": "math-board"
                   }
@@ -10725,7 +10770,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Fracoes",
+              "topic": "Frações",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -10762,7 +10807,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 02",
-        "description": "Resolver, conferir e explicar uma relação de fracoes.",
+        "description": "Resolver, conferir e explicar: somar frações com partes diferentes.",
         "objectives": [
           {
             "key": "objetivo",
@@ -10830,10 +10875,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma fita de 30 cm é repartida em seis partes iguais. Quanto mede cada parte?",
+                    "prompt": "Debinha pintou 1/2 de um painel de manhã e 1/3 à tarde. Que fração do painel ela pintou?",
                     "hints": [
-                      "As 6 partes juntas medem 30 cm. Reparta em 6 partes iguais.",
-                      "30 ÷ 6 = ?"
+                      "Meio e terço são pedaços de tamanhos diferentes. Reparta as duas barras no mesmo número de partes.",
+                      "Em 6 partes, 1/2 vira 3/6 e 1/3 vira 2/6. Quantos sextos são ao todo?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -10841,23 +10886,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 5,
+                      "value": 0.8333333333333334,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 24,
-                          "feedback": "24 é 30 − 6. Repartir em partes iguais é dividir."
+                          "value": 0.4,
+                          "feedback": "2/5 somou em cima e embaixo. Assim daria menos que a metade, e ela já pintou metade de manhã."
                         },
                         {
-                          "value": 6,
-                          "feedback": "6 é a quantidade de partes. A pergunta quer a medida de cada uma."
+                          "value": 0.16666666666666666,
+                          "feedback": "1/6 é o que falta pintar."
                         },
                         {
-                          "value": 180,
-                          "feedback": "180 é 30 × 6. Uma parte é menor que a fita toda."
+                          "value": 0.3333333333333333,
+                          "feedback": "2/6 é só a parte da tarde."
                         }
                       ],
-                      "explanation": "30 ÷ 6 = 5. Cada parte mede 5 cm, e 6 partes de 5 cm formam os 30 cm."
+                      "explanation": "Em 6 partes, 1/2 são 3/6 e 1/3 são 2/6. Ao todo, 3 + 2 = 5 partes: 5/6 do painel."
                     },
                     "representationTools": "math-board"
                   }
@@ -10891,7 +10936,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Fracoes",
+              "topic": "Frações",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -10928,7 +10973,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 03",
-        "description": "Resolver, conferir e explicar uma relação de fracoes.",
+        "description": "Resolver, conferir e explicar: fração do que sobrou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -10996,10 +11041,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma fita de 36 cm é repartida em seis partes iguais. Quanto mede cada parte?",
+                    "prompt": "Uma fita tem 36 cm. Dedé usou 1/3 dela. Depois, usou 1/4 do que sobrou. Quantos centímetros sobraram?",
                     "hints": [
-                      "As 6 partes juntas medem 36 cm. Reparta em 6 partes iguais.",
-                      "36 ÷ 6 = ?"
+                      "Comece pela primeira parte: um terço de 36 cm. Veja quanto sobra antes de seguir.",
+                      "36 ÷ 3 = 12, e sobram 24. Agora tire um quarto de 24."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -11007,19 +11052,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 6,
+                      "value": 18,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 30,
-                          "feedback": "30 é 36 − 6. Repartir em partes iguais é dividir."
+                          "value": 15,
+                          "feedback": "15 tirou 1/4 da fita inteira. O segundo pedaço é 1/4 do que sobrou, 24 cm."
                         },
                         {
-                          "value": 216,
-                          "feedback": "216 é 36 × 6. Uma parte é menor que a fita toda."
+                          "value": 24,
+                          "feedback": "24 é o que sobrou depois do primeiro pedaço. Falta tirar o segundo."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "6 é o segundo pedaço que ele usou."
+                        },
+                        {
+                          "value": 21,
+                          "feedback": "21 tirou 12 e depois 3. Um quarto de 24 é 6."
                         }
                       ],
-                      "explanation": "36 ÷ 6 = 6. Cada parte mede 6 cm, e 6 partes de 6 cm formam os 36 cm."
+                      "explanation": "Primeiro, 36 − 12 = 24. Um quarto de 24 é 6. Sobram 24 − 6 = 18 cm."
                     },
                     "representationTools": "math-board"
                   }
@@ -11053,7 +11106,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Fracoes",
+              "topic": "Frações",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -11090,7 +11143,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 04",
-        "description": "Resolver, conferir e explicar uma relação de fracoes.",
+        "description": "Resolver, conferir e explicar: do pedaço para o inteiro.",
         "objectives": [
           {
             "key": "objetivo",
@@ -11158,10 +11211,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma fita de 12 cm é repartida em seis partes iguais. Quanto mede cada parte?",
+                    "prompt": "Dois quintos de uma fita medem 14 cm. Quanto mede a fita toda, em centímetros?",
                     "hints": [
-                      "As 6 partes juntas medem 12 cm. Reparta em 6 partes iguais.",
-                      "12 ÷ 6 = ?"
+                      "Dois quintos são 2 partes de 5. Descubra quanto mede uma parte só.",
+                      "Uma parte mede 14 ÷ 2 = 7. A fita tem 5 partes: 5 × 7 = ?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -11169,19 +11222,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 2,
+                      "value": 35,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 6,
-                          "feedback": "6 é a quantidade de partes. A pergunta quer a medida de cada uma."
+                          "value": 7,
+                          "feedback": "7 é uma parte só. A fita tem 5 partes."
                         },
                         {
-                          "value": 72,
-                          "feedback": "72 é 12 × 6. Uma parte é menor que a fita toda."
+                          "value": 28,
+                          "feedback": "28 é o dobro de 14, ou 4 partes. A fita tem 5."
+                        },
+                        {
+                          "value": 70,
+                          "feedback": "70 é 14 × 5. Mas 14 cm já são 2 partes, não uma."
+                        },
+                        {
+                          "value": 21,
+                          "feedback": "21 é o que falta: as outras 3 partes."
                         }
                       ],
-                      "explanation": "12 ÷ 6 = 2. Cada parte mede 2 cm, e 6 partes de 2 cm formam os 12 cm."
+                      "explanation": "Uma parte mede 14 ÷ 2 = 7 cm. A fita toda tem 5 partes: 5 × 7 = 35 cm."
                     },
                     "representationTools": "math-board"
                   }
@@ -11215,7 +11276,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Fracoes",
+              "topic": "Frações",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -11419,7 +11480,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 06",
-        "description": "Resolver, conferir e explicar uma relação de porcentagem.",
+        "description": "Resolver, conferir e explicar: 15% por partes.",
         "objectives": [
           {
             "key": "objetivo",
@@ -11487,27 +11548,42 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Quanto é 25% de 100?",
-                    "hints": ["25% é um quarto. Reparta 100 em 4 partes iguais.", "100 ÷ 4 = ?"],
+                    "prompt": "Quanto é 15% de 60?",
+                    "hints": [
+                      "Comece por 10%, que é um décimo de 60. Depois ache 5%.",
+                      "10% são 6, e 5% são a metade, 3. Junte os dois."
+                    ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 25,
+                      "value": 9,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 50,
-                          "feedback": "50 é a metade de 100, ou 50%."
+                          "value": 15,
+                          "feedback": "15 é a porcentagem. Falta achar quanto ela vale em 60."
                         },
                         {
-                          "value": 75,
-                          "feedback": "75 é o que sobra quando se tira 25%."
+                          "value": 6,
+                          "feedback": "6 são só 10%. Faltam os outros 5%."
+                        },
+                        {
+                          "value": 45,
+                          "feedback": "45 é 60 − 15. Achar 15% não é tirar 15."
+                        },
+                        {
+                          "value": 51,
+                          "feedback": "51 é o que sobra depois de tirar 15%."
+                        },
+                        {
+                          "value": 4,
+                          "feedback": "4 é 60 ÷ 15. Porcentagem é uma parte de 100."
                         }
                       ],
-                      "explanation": "25% é um quarto. 100 ÷ 4 = 25."
+                      "explanation": "10% de 60 são 6 e 5% são 3. Juntos, 15% são 9."
                     },
                     "representationTools": "math-board"
                   }
@@ -11578,7 +11654,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 07",
-        "description": "Resolver, conferir e explicar uma relação de porcentagem.",
+        "description": "Resolver, conferir e explicar: preço com desconto.",
         "objectives": [
           {
             "key": "objetivo",
@@ -11646,35 +11722,38 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Quanto é 25% de 120?",
-                    "hints": ["25% é um quarto. Reparta 120 em 4 partes iguais.", "120 ÷ 4 = ?"],
+                    "prompt": "Um boné custa R$ 40 e está com 15% de desconto. Quanto ele custa agora, em reais?",
+                    "hints": [
+                      "Ache o desconto em reais: 10% de 40 mais 5% de 40.",
+                      "10% são 4 e 5% são 2. O desconto é de 6 reais. Quanto fica o preço?"
+                    ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 30,
+                      "value": 34,
                       "tolerance": 0,
                       "misreads": [
                         {
                           "value": 25,
-                          "feedback": "25 é a porcentagem. Falta achar quanto ela vale em 120."
+                          "feedback": "25 tirou 15 reais. O desconto é de 15%, e não de 15 reais."
                         },
                         {
-                          "value": 60,
-                          "feedback": "60 é a metade de 120, ou 50%."
+                          "value": 6,
+                          "feedback": "6 é o desconto. Falta tirar dos 40."
                         },
                         {
-                          "value": 95,
-                          "feedback": "95 é 120 − 25. Achar 25% não é tirar 25."
+                          "value": 46,
+                          "feedback": "Desconto diminui o preço. Você somou."
                         },
                         {
-                          "value": 90,
-                          "feedback": "90 é o que sobra quando se tira 25%."
+                          "value": 36,
+                          "feedback": "36 tirou só 10%. Faltam os outros 5%."
                         }
                       ],
-                      "explanation": "25% é um quarto. 120 ÷ 4 = 30."
+                      "explanation": "15% de 40 são 4 + 2 = 6 reais. O boné custa 40 − 6 = 34 reais."
                     },
                     "representationTools": "math-board"
                   }
@@ -11745,7 +11824,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 08",
-        "description": "Resolver, conferir e explicar uma relação de porcentagem.",
+        "description": "Resolver, conferir e explicar: da fração para a porcentagem.",
         "objectives": [
           {
             "key": "objetivo",
@@ -11813,35 +11892,42 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Quanto é 25% de 40?",
-                    "hints": ["25% é um quarto. Reparta 40 em 4 partes iguais.", "40 ÷ 4 = ?"],
+                    "prompt": "De 20 sementes, 12 nasceram. Qual é a porcentagem das que nasceram?",
+                    "hints": [
+                      "Porcentagem conta de 100 em 100. Quanto vale cada semente, se 20 sementes são 100%?",
+                      "Cada semente vale 100 ÷ 20 = 5%. E 12 sementes?"
+                    ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 10,
+                      "value": 60,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 25,
-                          "feedback": "25 é a porcentagem. Falta achar quanto ela vale em 40."
+                          "value": 12,
+                          "feedback": "12 é a quantidade de sementes. Em 100, seriam mais."
                         },
                         {
-                          "value": 20,
-                          "feedback": "20 é a metade de 40, ou 50%."
+                          "value": 40,
+                          "feedback": "40% são as que não nasceram."
                         },
                         {
-                          "value": 15,
-                          "feedback": "15 é 40 − 25. Achar 25% não é tirar 25."
+                          "value": 8,
+                          "feedback": "8 é quantas não nasceram."
                         },
                         {
-                          "value": 30,
-                          "feedback": "30 é o que sobra quando se tira 25%."
+                          "value": 0.6,
+                          "feedback": "3/5 é a fração. Escreva quantos por cento ela vale."
+                        },
+                        {
+                          "value": 24,
+                          "feedback": "Cada semente vale 5%, e não 2%."
                         }
                       ],
-                      "explanation": "25% é um quarto. 40 ÷ 4 = 10."
+                      "explanation": "Cada semente vale 5%. As 12 que nasceram são 12 × 5 = 60%."
                     },
                     "representationTools": "math-board"
                   }
@@ -11912,7 +11998,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 09",
-        "description": "Resolver, conferir e explicar uma relação de proporcao.",
+        "description": "Resolver, conferir e explicar: razão.",
         "objectives": [
           {
             "key": "objetivo",
@@ -11980,10 +12066,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Para cada 4 peças claras há 5 escuras. Se há 8 claras, quantas escuras mantêm a razão?",
+                    "prompt": "Para cada 4 peças claras há 5 escuras. Se há 16 claras, quantas escuras mantêm a razão?",
                     "hints": [
-                      "De 4 para 8, as claras foram multiplicadas por quanto? Faça igual com as escuras.",
-                      "8 ÷ 4 = 2. Então 2 × 5 = ?"
+                      "Conte os grupos: de 4 em 4, quantas vezes você chega a 16?",
+                      "São 16 ÷ 4 = 4 grupos. Cada grupo tem 5 escuras: 4 × 5 = ?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -11991,23 +12077,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 10,
+                      "value": 20,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 9,
-                          "feedback": "9 é 5 + 4. Não some a diferença: as claras dobraram, e as escuras dobram também."
+                          "value": 17,
+                          "feedback": "17 somou 1 às claras. A cada grupo, a diferença aumenta."
                         },
                         {
                           "value": 5,
-                          "feedback": "5 escuras são para 4 claras. Agora há 8."
+                          "feedback": "5 são as escuras de um grupo só."
                         },
                         {
-                          "value": 8,
-                          "feedback": "8 é a quantidade de claras. A pergunta quer as escuras."
+                          "value": 4,
+                          "feedback": "4 é a quantidade de grupos."
+                        },
+                        {
+                          "value": 80,
+                          "feedback": "80 multiplicou 16 por 5. As 16 claras formam 4 grupos."
                         }
                       ],
-                      "explanation": "4 × 2 = 8. Fazendo igual com as escuras, 5 × 2 = 10."
+                      "explanation": "São 4 grupos: 4 × 4 = 16 claras e 4 × 5 = 20 escuras."
                     },
                     "representationTools": "math-board"
                   }
@@ -12041,7 +12131,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Proporcao",
+              "topic": "Proporção",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -12078,7 +12168,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 10",
-        "description": "Resolver, conferir e explicar uma relação de proporcao.",
+        "description": "Resolver, conferir e explicar: escala do mapa.",
         "objectives": [
           {
             "key": "objetivo",
@@ -12146,10 +12236,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Para cada 5 peças claras há 6 escuras. Se há 10 claras, quantas escuras mantêm a razão?",
+                    "prompt": "Num mapa, 2 cm valem 3 km de estrada. Quantos quilômetros valem 9 cm?",
                     "hints": [
-                      "De 5 para 10, as claras foram multiplicadas por quanto? Faça igual com as escuras.",
-                      "10 ÷ 5 = 2. Então 2 × 6 = ?"
+                      "Veja quantas vezes 2 cm cabem em 9 cm. Não dá um número inteiro.",
+                      "8 cm são 4 vezes: 12 km. Falta 1 cm, que é a metade de 2 cm. Quantos km ele vale?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -12157,23 +12247,31 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 12,
+                      "value": 13.5,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 11,
-                          "feedback": "11 é 6 + 5. Não some a diferença: as claras dobraram, e as escuras dobram também."
-                        },
-                        {
-                          "value": 6,
-                          "feedback": "6 escuras são para 5 claras. Agora há 10."
-                        },
-                        {
                           "value": 10,
-                          "feedback": "10 é a quantidade de claras. A pergunta quer as escuras."
+                          "feedback": "10 somou 1. A cada 2 cm são 3 km a mais, e não 1."
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "12 km são 8 cm. Falta mais 1 cm."
+                        },
+                        {
+                          "value": 27,
+                          "feedback": "27 usou 3 km para cada 1 cm. São 3 km para cada 2 cm."
+                        },
+                        {
+                          "value": 15,
+                          "feedback": "15 km são 10 cm. O caminho tem 9."
+                        },
+                        {
+                          "value": 12.5,
+                          "feedback": "1 cm vale metade de 3 km: 1,5 km."
                         }
                       ],
-                      "explanation": "5 × 2 = 10. Fazendo igual com as escuras, 6 × 2 = 12."
+                      "explanation": "8 cm valem 12 km, e 1 cm vale 1,5 km. Ao todo, 12 + 1,5 = 13,5 km."
                     },
                     "representationTools": "math-board"
                   }
@@ -12207,7 +12305,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Proporcao",
+              "topic": "Proporção",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -12244,7 +12342,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 11",
-        "description": "Resolver, conferir e explicar uma relação de proporcao.",
+        "description": "Resolver, conferir e explicar: proporção inversa.",
         "objectives": [
           {
             "key": "objetivo",
@@ -12312,10 +12410,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Para cada 6 peças claras há 3 escuras. Se há 12 claras, quantas escuras mantêm a razão?",
+                    "prompt": "Com 3 torneiras iguais, um tanque enche em 8 horas. Com 6 torneiras iguais a essas, ele enche em quantas horas?",
                     "hints": [
-                      "De 6 para 12, as claras foram multiplicadas por quanto? Faça igual com as escuras.",
-                      "12 ÷ 6 = 2. Então 2 × 3 = ?"
+                      "Pense antes da conta: com mais torneiras, o tempo aumenta ou diminui?",
+                      "O número de torneiras dobrou. O tempo cai pela metade: 8 ÷ 2 = ?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -12323,23 +12421,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 6,
+                      "value": 4,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 9,
-                          "feedback": "9 é 3 + 6. Não some a diferença: as claras dobraram, e as escuras dobram também."
+                          "value": 16,
+                          "feedback": "16 dobrou o tempo. Com mais torneiras, o tanque enche mais depressa."
                         },
                         {
-                          "value": 3,
-                          "feedback": "3 escuras são para 6 claras. Agora há 12."
+                          "value": 11,
+                          "feedback": "11 somou 3. O tanque é o mesmo: o que muda é a água que entra por hora."
                         },
                         {
-                          "value": 12,
-                          "feedback": "12 é a quantidade de claras. A pergunta quer as escuras."
+                          "value": 5,
+                          "feedback": "5 tirou 3 horas porque há 3 torneiras a mais. Pense quantas vezes mais água entra."
+                        },
+                        {
+                          "value": 24,
+                          "feedback": "24 horas é o tempo de uma torneira sozinha."
                         }
                       ],
-                      "explanation": "6 × 2 = 12. Fazendo igual com as escuras, 3 × 2 = 6."
+                      "explanation": "Com o dobro de torneiras, entra o dobro de água por hora. O tempo cai pela metade: 4 horas."
                     },
                     "representationTools": "math-board"
                   }
@@ -12373,7 +12475,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Proporcao",
+              "topic": "Proporção",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -12410,7 +12512,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 12",
-        "description": "Resolver, conferir e explicar uma relação de proporcao.",
+        "description": "Resolver, conferir e explicar: proporção inversa.",
         "objectives": [
           {
             "key": "objetivo",
@@ -12478,10 +12580,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Para cada 2 peças claras há 4 escuras. Se há 4 claras, quantas escuras mantêm a razão?",
+                    "prompt": "Com 6 pintores, um muro fica pronto em 10 horas. Com 4 pintores no mesmo ritmo, ele fica pronto em quantas horas?",
                     "hints": [
-                      "De 2 para 4, as claras foram multiplicadas por quanto? Faça igual com as escuras.",
-                      "4 ÷ 2 = 2. Então 2 × 4 = ?"
+                      "Com menos gente, demora mais. Descubra quanto tempo um pintor levaria sozinho.",
+                      "Sozinho, um pintor levaria 6 × 10 = 60 horas. Reparta 60 entre 4 pintores."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -12489,19 +12591,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 8,
+                      "value": 15,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 6,
-                          "feedback": "6 é 4 + 2. Não some a diferença: as claras dobraram, e as escuras dobram também."
+                          "value": 8,
+                          "feedback": "8 é menos tempo. Com menos pintores, demora mais."
                         },
                         {
-                          "value": 4,
-                          "feedback": "4 é a quantidade de claras. A pergunta quer as escuras."
+                          "value": 12,
+                          "feedback": "12 somou 2 horas porque saíram 2 pintores. Faça pelo trabalho de um pintor."
+                        },
+                        {
+                          "value": 60,
+                          "feedback": "60 horas é o tempo de um pintor sozinho."
+                        },
+                        {
+                          "value": 20,
+                          "feedback": "20 dobrou o tempo. Os pintores não caíram pela metade: de 6 foram para 4."
                         }
                       ],
-                      "explanation": "2 × 2 = 4. Fazendo igual com as escuras, 4 × 2 = 8."
+                      "explanation": "O muro pede 6 × 10 = 60 horas de um pintor. Com 4, são 60 ÷ 4 = 15 horas."
                     },
                     "representationTools": "math-board"
                   }
@@ -12535,7 +12645,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Proporcao",
+              "topic": "Proporção",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -12572,7 +12682,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 13",
-        "description": "Resolver, conferir e explicar uma relação de perimetro.",
+        "description": "Resolver, conferir e explicar uma relação de perímetro.",
         "objectives": [
           {
             "key": "objetivo",
@@ -12705,7 +12815,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Perimetro",
+              "topic": "Perímetro",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -12742,7 +12852,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 14",
-        "description": "Resolver, conferir e explicar uma relação de perimetro.",
+        "description": "Resolver, conferir e explicar: área de figura recortada.",
         "objectives": [
           {
             "key": "objetivo",
@@ -12810,10 +12920,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um retângulo tem lados 5 cm e 6 cm. Qual é o perímetro?",
+                    "prompt": "Uma sala é um retângulo de 6 m por 5 m sem um canto de 2 m por 2 m. Qual é a área da sala, em metros quadrados?",
                     "hints": [
-                      "O perímetro é a volta inteira. Some os quatro lados.",
-                      "5 + 6 = 11. A volta tem isso duas vezes: 2 × 11 = ?"
+                      "Ache a área do retângulo inteiro. Depois tire o canto.",
+                      "O retângulo inteiro tem 30 m². O canto tem 2 × 2. Quanto sobra?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -12821,27 +12931,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 22,
+                      "value": 26,
                       "tolerance": 0,
                       "misreads": [
                         {
                           "value": 30,
-                          "feedback": "30 é a área, 5 × 6. O perímetro é a volta."
+                          "feedback": "30 é o retângulo inteiro. Falta tirar o canto."
                         },
                         {
-                          "value": 11,
-                          "feedback": "11 soma só dois lados. O retângulo tem quatro."
+                          "value": 34,
+                          "feedback": "34 somou o canto. Ele não faz parte da sala."
                         },
                         {
-                          "value": 16,
-                          "feedback": "Falta um lado de 6 cm."
+                          "value": 22,
+                          "feedback": "22 é o contorno. A área conta os quadrados de dentro."
                         },
                         {
-                          "value": 17,
-                          "feedback": "Falta um lado de 5 cm."
+                          "value": 28,
+                          "feedback": "28 tirou 2. O canto tem 2 × 2 = 4 m²."
                         }
                       ],
-                      "explanation": "5 + 6 + 5 + 6 = 22 cm."
+                      "explanation": "6 × 5 = 30, e o canto tem 2 × 2 = 4. A sala tem 30 − 4 = 26 m²."
                     },
                     "representationTools": "math-board"
                   }
@@ -12875,7 +12985,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Perimetro",
+              "topic": "Perímetro",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"

@@ -2329,3 +2329,759 @@ function geometry(j) {
       (tri ? flex(btn('Trocar figura', 'edit({sq:!S.sq})')) : ''),
   )
 }
+// ── Desenhos por medida ──
+// Desenhos por medida: o caso traz `fig` (o tipo `t` e os números), e a função daquele tipo monta o quadro.
+// O que a criança mexe fica em `S` com nomes que começam por `f`. Conta que daria a resposta mostra “?”.
+const figNum = (n) => String(+n.toFixed(4)).replace('.', ',').replace('-', '−')
+const figDin = (n) => `R$ ${n.toFixed(2).replace('.', ',')}`
+const figSvg = (h, fala) => svg(h).replace('aria-hidden="true"', `role="img" aria-label="${fala}"`)
+const figRet = (x, y, w, h, cor, borda = 'var(--dark)', r = 4) =>
+  `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${cor}" stroke="${borda}" stroke-width="2"/>`
+const figBola = (x, y, r = 8, cor = '#ffc02e') =>
+  `<circle cx="${x}" cy="${y}" r="${r}" fill="${cor}" stroke="#142047" stroke-width="2"/>`
+const figPol = (pontos, cor, extra = '') =>
+  `<polygon points="${pontos.map((p) => p.join()).join(' ')}" fill="${cor}" stroke="var(--dark)" stroke-width="3" stroke-linejoin="round" ${extra}/>`
+const figTxt = (x, y, t, tam = 19, onde = 'middle') =>
+  `<text x="${x}" y="${y}" text-anchor="${onde}" style="font-size:${tam}px">${t}</text>`
+const figLer = (h) => `<div class="reading">${h}</div>`
+// Reta com números: `de` e `ate` são as pontas; `cada`, de quanto em quanto aparece um número.
+function figReta(f) {
+  const p = S.fp ?? f.ini ?? f.de,
+    passo = f.passo ?? 1,
+    x = (n) => 24 + ((n - f.de) * 352) / (f.ate - f.de),
+    riscos = range(Math.round((f.ate - f.de) / passo) + 1).map(
+      (k) => +(f.de + k * passo).toFixed(6),
+    ),
+    andou = Math.round((p - (f.ini ?? f.de)) / passo),
+    [menos, mais] = f.lados ?? ['←', '→']
+  return panel(
+    f.cap,
+    figSvg(
+      line(x(f.de), 105, x(f.ate), 105, 'var(--dark)', 4) +
+        riscos
+          .map((n) => {
+            const cheio = Math.abs(n / f.cada - Math.round(n / f.cada)) < 1e-6
+            return (
+              line(x(n), cheio ? 93 : 99, x(n), cheio ? 117 : 111, 'var(--dark)', 2) +
+              (cheio ? figTxt(x(n), 141, figNum(n), f.letra ?? 18) : '')
+            )
+          })
+          .join('') +
+        (f.ini == null || p === f.ini
+          ? ''
+          : `<path d="M${x(f.ini)} 84Q${(x(f.ini) + x(p)) / 2} 30 ${x(p)} 84" fill="none" stroke="var(--berry)" stroke-width="4" stroke-dasharray="7 6"/>`) +
+        (f.marcas ?? [])
+          .map(([n, t]) => line(x(n), 72, x(n), 105, '#d46312', 4) + figTxt(x(n), 62, t, 18))
+          .join('') +
+        figBola(x(p), 105, 10),
+      f.fala ?? f.cap,
+    ),
+    flex(
+      btn(menos, `edit({fp:${+(p - passo).toFixed(6)}})`, false, p <= f.de ? 'disabled' : '') +
+        btn(mais, `edit({fp:${+(p + passo).toFixed(6)}})`, false, p >= f.ate ? 'disabled' : '') +
+        btn('Voltar ao começo', 'edit({fp:{}})'),
+    ) +
+      figLer(
+        andou
+          ? `Andou ${Math.abs(andou)} ${Math.abs(andou) === 1 ? 'passo' : 'passos'} ${andou > 0 ? (f.para?.[1] ?? 'para a direita') : (f.para?.[0] ?? 'para a esquerda')}${f.vale ? ` · ${f.vale}` : ''}`
+          : (f.vale ?? 'A bolinha está no começo.'),
+      ),
+  )
+}
+// Gráfico de colunas. Tocar num nome leva a altura até a escala. `livre` é a coluna que a criança levanta.
+function figColunas(f) {
+  const y = (v) => 152 - (v * 136) / f.ate,
+    larg = 340 / f.val.length,
+    x = (k) => 44 + larg * k,
+    val = f.val.map((v, k) => (k === f.livre ? (S.fv ?? 0) : v)),
+    alvo = S.fa ?? -1,
+    linha = f.media ?? (f.nivel ? (S.fn ?? Math.min(...f.val)) : null),
+    passa = sum(val.map((v) => Math.max(0, v - (linha ?? 0)))),
+    falta = sum(val.map((v) => Math.max(0, (linha ?? 0) - v)))
+  return panel(
+    f.cap,
+    figSvg(
+      range(Math.floor(f.ate / f.esc) + 1)
+        .map(
+          (k) =>
+            line(44, y(k * f.esc), 390, y(k * f.esc), '#c6d2ea', 1.5) +
+            figTxt(36, y(k * f.esc) + 6, figNum(k * f.esc), 16, 'end'),
+        )
+        .join('') +
+        val
+          .map(
+            (v, k) =>
+              figRet(
+                x(k) + larg * 0.18,
+                y(v),
+                larg * 0.64,
+                152 - y(v),
+                k === alvo ? 'var(--berry)' : k === f.livre ? '#ffc02e' : 'var(--edge)',
+              ) + figTxt(x(k) + larg / 2, 174, f.rot[k], f.letra ?? 16),
+          )
+          .join('') +
+        (alvo >= 0
+          ? line(44, y(val[alvo]), x(alvo) + larg * 0.82, y(val[alvo]), '#d46312', 3)
+          : '') +
+        (linha == null ? '' : line(44, y(linha), 390, y(linha), '#087d54', 4)),
+      `${f.cap}: ${f.val.map((v, k) => `${f.rot[k]} ${v == null || k === f.livre ? 'sem valor' : figNum(v)}`).join(', ')}`,
+    ),
+    (f.toca === false
+      ? ''
+      : flex(
+          f.rot.map((r, k) => btn(r, `edit({fa:${alvo === k ? -1 : k}})`, alvo === k)).join(''),
+        )) +
+      (f.nivel ? step('fn', 'Altura igual', linha, 0, f.ate) : '') +
+      (f.livre == null ? '' : step('fv', f.rot[f.livre], val[f.livre], 0, f.ate, f.salto ?? 1)) +
+      (linha == null
+        ? ''
+        : figLer(
+            f.soma
+              ? S.fv
+                ? `Soma: ${sum(val)}`
+                : `Levante a ${f.rot[f.livre]} coluna.`
+              : `Passa da linha: ${passa} · Falta para a linha: ${falta}${passa === falta && passa ? ' ✓' : ''}`,
+          )),
+  )
+}
+function figTabela(f) {
+  const n = f.cab.length,
+    w = 384 / n,
+    h = Math.min(38, 184 / (f.lin.length + 1))
+  return panel(
+    f.cap,
+    figSvg(
+      [f.cab, ...f.lin]
+        .map((linha, r) =>
+          linha
+            .map(
+              (t, k) =>
+                figRet(
+                  8 + w * k,
+                  4 + h * r,
+                  w,
+                  h,
+                  r ? (S.fl === r ? '#ffe39a' : 'white') : 'var(--ground)',
+                  'var(--edge)',
+                  0,
+                ) +
+                figTxt(
+                  8 + w * (k + 0.5),
+                  4 + h * (r + 0.5) + 6,
+                  t === '?' && win && f.certo ? f.certo : t,
+                  f.letra ?? 17,
+                ),
+            )
+            .join(''),
+        )
+        .join(''),
+      [f.cab, ...f.lin].map((l) => l.join(', ')).join('; '),
+    ),
+    f.lin.length > 1
+      ? flex(
+          f.lin
+            .map((l, r) =>
+              btn(
+                l[0],
+                `edit({fl:${S.fl === r + 1 ? 0 : r + 1}})`,
+                S.fl === r + 1,
+                `aria-label="Marcar a linha ${l[0]}"`,
+              ),
+            )
+            .join(''),
+        )
+      : '',
+  )
+}
+// Tabela de pistas: cada botão passa por vazio, ✗ (não pode) e ✓ (é este).
+function figPistas(f) {
+  const m = S.fp ?? {}
+  return panel(
+    f.cap,
+    f.nomes
+      .map((nome, i) =>
+        flex(
+          `<b>${nome}</b>` +
+            f.cols
+              .map((c, j) => {
+                const k = `${i}-${j}`,
+                  v = m[k] ?? 0
+                return btn(
+                  `${c}${['', ' ✗', ' ✓'][v]}`,
+                  `edit({fp:{...S.fp,'${k}':${(v + 1) % 3}}})`,
+                  v === 2,
+                  `aria-label="${nome}, ${c}: ${(f.marcas ?? ['sem marca', 'não pode', 'é este'])[v]}"`,
+                )
+              })
+              .join(''),
+        ),
+      )
+      .join(''),
+    flex(btn('Limpar', 'edit({fp:{}})')) +
+      figLer(f.nota ?? 'Toque uma vez para ✗ (não pode) e outra para ✓ (é este).'),
+  )
+}
+// Diagrama de 2 ou 3 grupos. `val` traz o que se sabe; `mexe`, as partes que a criança testa; `somas`, a conferência.
+function figVenn(f) {
+  const tres = f.nomes.length === 3,
+    c = tres
+      ? [
+          [160, 68],
+          [240, 68],
+          [200, 124],
+        ]
+      : [
+          [155, 92],
+          [245, 92],
+        ],
+    r = tres ? 58 : 76,
+    onde = tres
+      ? {
+          a: [128, 56],
+          b: [272, 56],
+          c: [200, 163],
+          ab: [200, 48],
+          ac: [160, 112],
+          bc: [240, 112],
+          abc: [200, 90],
+          fora: [372, 180],
+        }
+      : { a: [116, 98], b: [284, 98], ab: [200, 98], fora: [372, 180] },
+    cor = ['#1b5cf3', '#ffc02e', '#087d54'],
+    val = (k) => S.fr?.[k] ?? f.mexe?.find((m) => m[0] === k)?.[2] ?? f.val[k],
+    mostra = (k) => val(k) ?? ((win && f.certo?.[k]) || '?')
+  return panel(
+    f.cap,
+    figSvg(
+      figRet(4, 4, 392, 182, 'none', 'var(--edge)', 12) +
+        c
+          .map(
+            ([x, y], k) =>
+              `<circle cx="${x}" cy="${y}" r="${r}" fill="${cor[k]}" fill-opacity=".22" stroke="${cor[k]}" stroke-width="3"/>`,
+          )
+          .join('') +
+        [
+          figTxt(tres ? 98 : 74, 24, f.nomes[0], 16, 'end'),
+          figTxt(
+            tres ? 302 : Math.min(326, 390 - 9.5 * f.nomes[1].length),
+            24,
+            f.nomes[1],
+            16,
+            'start',
+          ),
+          tres ? figTxt(262, 172, f.nomes[2], 16, 'start') : '',
+        ].join('') +
+        Object.keys(onde)
+          .filter((k) => k !== 'fora' || 'fora' in f.val || val('fora') != null)
+          .map((k) => figTxt(...onde[k], mostra(k), 21))
+          .join(''),
+      `Grupos: ${f.nomes.join(', ')}. ${Object.entries(f.val)
+        .map(([k, v]) => `${figParte(k, f.nomes)}: ${v ?? 'não se sabe'}`)
+        .join('; ')}`,
+    ),
+    (f.mexe ?? [])
+      .map(([k, nome, , max]) => {
+        const v = val(k)
+        return flex(
+          btn(
+            '−',
+            `edit({fr:{...S.fr,${k}:${v - 1}}})`,
+            false,
+            `${v <= 0 ? 'disabled ' : ''}aria-label="Diminuir ${nome}"`,
+          ) +
+            `<b>${nome} ${v}</b>` +
+            btn(
+              '+',
+              `edit({fr:{...S.fr,${k}:${v + 1}}})`,
+              false,
+              `${v >= max ? 'disabled ' : ''}aria-label="Aumentar ${nome}"`,
+            ),
+        )
+      })
+      .join('') +
+      (f.somas ?? [])
+        .map(([nome, partes, pede]) => {
+          const s = sum(partes.map(val))
+          return figLer(
+            `${nome}: ${partes.map(mostra).join(' + ')} = ${pede == null ? (win ? s : '?') : `${s} ${s === pede ? '✓' : `(precisa dar ${pede})`}`}`,
+          )
+        })
+        .join(''),
+  )
+}
+const figParte = (k, nomes) =>
+  k === 'fora'
+    ? 'fora dos círculos'
+    : `${k.length === nomes.length ? 'em todos' : `só em ${[...k].map((l) => nomes['abc'.indexOf(l)]).join(' e ')}`}`
+// Quantas vezes cabe: k × `cada`, comparado com `tem`.
+function figVezes(f) {
+  const k = S.fk ?? 1,
+    mostra = f.din ? figDin : (n) => `${figNum(n)}${f.unid ?? ''}`,
+    t = +(k * f.cada + (f.mais ?? 0)).toFixed(6)
+  return panel(
+    f.cap,
+    big(`${k} × ${mostra(f.cada)}${f.mais ? ` + ${mostra(f.mais)}` : ''} = ${mostra(t)}`) +
+      `<div class="meter"><div style="width:${Math.min(100, (100 * t) / f.tem)}%"></div></div>` +
+      figLer(
+        `${f.nomeTem ?? 'Você tem'} ${mostra(f.tem)} · ${t > f.tem ? 'Passou.' : t === f.tem ? 'Deu certinho.' : 'Ainda cabe.'}`,
+      ),
+    step('fk', f.nome, k, 0, f.max),
+  )
+}
+// Tabela de razão: as duas quantidades crescem juntas. `ks` são as linhas; `alvo`, a linha da pergunta.
+function figRazao(f) {
+  const n = S.fu ?? 1,
+    ks = f.ks ?? range(f.max).map((k) => k + 1),
+    esconde = (k, j) => !win && k === f.alvo && j === (f.pede ?? 1)
+  return panel(
+    f.cap,
+    figSvg(
+      [null, ...ks.slice(0, n)]
+        .map((k, r) =>
+          [0, 1]
+            .map((j) => {
+              const h = Math.min(36, 184 / (ks.length + 1))
+              return (
+                figRet(
+                  30 + 170 * j,
+                  4 + h * r,
+                  170,
+                  h,
+                  r ? 'white' : 'var(--ground)',
+                  'var(--edge)',
+                  0,
+                ) +
+                figTxt(
+                  115 + 170 * j,
+                  4 + h * (r + 0.5) + 6,
+                  r
+                    ? esconde(k, j)
+                      ? '?'
+                      : figNum([f.a, f.b][j] * k) + (f.unid?.[j] ?? '')
+                    : f.nomes[j],
+                  18,
+                )
+              )
+            })
+            .join(''),
+        )
+        .join(''),
+      `${f.nomes[0]} ${f.a}, ${f.nomes[1]} ${f.b}`,
+    ),
+    step('fu', 'Linhas', n, 1, ks.length),
+  )
+}
+// Cartões de algarismos para formar um número.
+function figCartas(f) {
+  const seq = S.fc ?? [],
+    casas = f.casas ?? f.cartas.length
+  return panel(
+    f.cap,
+    big(
+      range(casas)
+        .map((k) => (seq[k] == null ? '□' : f.cartas[seq[k]]))
+        .join('  '),
+    ) +
+      flex(
+        f.cartas
+          .map((c, k) =>
+            btn(
+              c,
+              `edit({fc:[...(S.fc||[]),${k}]})`,
+              false,
+              seq.includes(k) || seq.length >= casas ? 'disabled' : '',
+            ),
+          )
+          .join(''),
+      ),
+    flex(
+      btn('Desfazer', 'edit({fc:S.fc?.slice(0,-1)})', false, seq.length ? '' : 'disabled') +
+        (f.usa === false
+          ? ''
+          : btn(
+              'Usar número',
+              `ans='${seq.map((k) => f.cartas[k]).join('')}';edit({})`,
+              false,
+              seq.length === casas ? '' : 'disabled',
+            )),
+    ),
+  )
+}
+// Figura na malha. `lados` = medidas da malha; `pol` = [pontos, cor]; `cotas` = [x, y, texto]; `outra` = como fica depois do botão.
+function figFigura(f) {
+  const v = S.fo && f.outra ? { ...f, ...f.outra } : f,
+    [w, h] = f.lados,
+    q = Math.min(372 / w, 172 / h),
+    x = (n) => 200 + (n - w / 2) * q,
+    y = (n) => 95 - (n - h / 2) * q
+  return panel(
+    v.cap,
+    figSvg(
+      (f.malha === false
+        ? ''
+        : range(w + 1)
+            .map((k) => line(x(k), y(0), x(k), y(h), '#dae4f9', 1.5))
+            .join('') +
+          range(h + 1)
+            .map((k) => line(x(0), y(k), x(w), y(k), '#dae4f9', 1.5))
+            .join('')) +
+        v.pol
+          .map(([p, cor = 'var(--ground)']) =>
+            figPol(
+              p.map(([a, b]) => [x(a), y(b)]),
+              cor,
+            ),
+          )
+          .join('') +
+        (v.riscos ?? [])
+          .map(
+            ([a, b, c, d]) =>
+              `<path d="M${x(a)} ${y(b)}L${x(c)} ${y(d)}" stroke="#d46312" stroke-width="3" stroke-dasharray="7 5" fill="none"/>`,
+          )
+          .join('') +
+        (v.cotas ?? [])
+          .map(([a, b, t]) =>
+            figTxt(x(a), y(b) + 6, t === '?' && win && f.certo ? f.certo : t, f.letra ?? 18),
+          )
+          .join(''),
+      f.fala ?? f.cap,
+    ),
+    (f.outra ? btn(S.fo ? f.botao[1] : f.botao[0], 'edit({fo:!S.fo})', !!S.fo) : '') +
+      (v.nota ? figLer(v.nota) : ''),
+  )
+}
+// Bloco de cubinhos aberto em camadas; tocar marca um cubinho.
+function figCamadas(f) {
+  const [w, d, h] = f.lados,
+    m = S.fm ?? []
+  return panel(
+    f.cap,
+    blocks(w, d, h) +
+      flex(
+        range(h)
+          .map(
+            (z) =>
+              `<div class="layer">${h > 1 ? ['Embaixo', ...range(h - 2).map(() => 'No meio'), 'Em cima'][z] : 'Camada'}` +
+              grid(w, d, (k) => {
+                const n = z * w * d + k
+                return btn(
+                  '',
+                  `mark('fm',${n})`,
+                  m.includes(n),
+                  `aria-label="Camada ${z + 1}, cubinho ${k + 1}"`,
+                )
+              }) +
+              '</div>',
+          )
+          .join(''),
+      ),
+    figLer(f.nota ?? 'Marque os cubinhos que servem e conte camada por camada.'),
+  )
+}
+// Termos um depois do outro. `mais` soma sempre o mesmo; `vezes` multiplica; `itens` traz a lista pronta.
+function figSequencia(f) {
+  const u = S.fu ?? Math.min(3, f.pede),
+    itens =
+      f.itens ??
+      range(f.pede + (f.folga ?? 0)).map((k) => (f.vezes ? f.de * f.vezes ** k : f.de + f.mais * k))
+  return panel(
+    f.cap,
+    flex(
+      itens
+        .slice(0, u)
+        .map((n, k) => `<span class="term">${k === f.pede - 1 && !win ? '?' : figNum(n)}</span>`)
+        .join(''),
+    ),
+    step('fu', 'Posição', u, 1, itens.length) + (f.nota ? figLer(f.nota) : ''),
+  )
+}
+// Números em ordem para marcar.
+function figQuadro(f) {
+  return panel(
+    f.cap,
+    grid(f.cols, Math.ceil((f.ate - f.de + 1) / f.cols), (k) =>
+      f.de + k > f.ate
+        ? '<span></span>'
+        : btn(f.rot?.[k] ?? f.de + k, `mark('fm',${k})`, S.fm?.includes(k)),
+    ),
+    flex(btn('Limpar', 'edit({fm:[]})')) + figLer(f.nota ?? 'Marque os que servem e conte.'),
+  )
+}
+// Tabela de combinar: linha com coluna. `fora` são os pares que não valem; `soma` escreve a soma dentro.
+function figPares(f) {
+  const w = f.cols.length,
+    m = S.fm ?? []
+  return panel(
+    f.cap,
+    grid(w + 1, f.lins.length + 1, (k) => {
+      const i = Math.floor(k / (w + 1)) - 1,
+        j = (k % (w + 1)) - 1
+      if (i < 0 || j < 0)
+        return `<span class="sq">${i < 0 && j < 0 ? '' : i < 0 ? f.cols[j] : f.lins[i]}</span>`
+      const n = i * w + j,
+        t = f.soma ? +f.lins[i] + +f.cols[j] : ''
+      return btn(
+        m.includes(n) ? t || '✓' : t,
+        `mark('fm',${n})`,
+        m.includes(n),
+        `aria-label="${f.lins[i]} com ${f.cols[j]}"`,
+      )
+    }),
+    flex(btn('Limpar', 'edit({fm:[]})')) + figLer(f.nota ?? 'Marque os pares que valem e conte.'),
+  )
+}
+// Círculo repartido. `fatias` em graus (ou só a quantidade de fatias iguais); `rot` escreve em cada uma.
+function figPizza(f) {
+  const partes = f.fatias ?? range(f.n).map(() => 360 / f.n),
+    m = S.fm ?? [],
+    p = (a, r) => [200 + r * Math.sin((a * Math.PI) / 180), 95 - r * Math.cos((a * Math.PI) / 180)]
+  let ini = 0
+  const fatias = partes.map((g, k) => {
+    const de = ini
+    ini += g
+    return (
+      `<path d="M200 95L${p(de, 86)}A86 86 0 ${g > 180 ? 1 : 0} 1 ${p(ini, 86)}Z" fill="${m.includes(k) ? 'var(--berry)' : (f.cor?.[k] ?? 'var(--ground)')}" stroke="white" stroke-width="3"/>` +
+      `<text x="${p(de + g / 2, 56)[0]}" y="${p(de + g / 2, 56)[1] + 6}" text-anchor="middle" style="font-size:16px${m.includes(k) ? ';fill:white' : ''}">${f.rot ? (f.rot[k] === '?' && win && f.certo ? f.certo : f.rot[k]) : ''}</text>`
+    )
+  })
+  return panel(
+    f.cap,
+    figSvg(fatias.join(''), f.fala ?? f.cap),
+    (f.toca === false
+      ? ''
+      : flex(
+          partes
+            .map((_, k) =>
+              btn(
+                f.nomes?.[k] ?? k + 1,
+                `mark('fm',${k})`,
+                m.includes(k),
+                `aria-label="Fatia ${f.nomes?.[k] ?? k + 1}"`,
+              ),
+            )
+            .join(''),
+        )) + (f.nota ? figLer(f.nota) : ''),
+  )
+}
+// Duas frações em barras do mesmo tamanho, repartidas de novo em `d` partes.
+function figBarras(f) {
+  const d = S.fd ?? 1,
+    linha = ([n, q, nome], k) => {
+      const y = 18 + 84 * k,
+        cabe = (n * d) / q
+      return (
+        figRet(20, y, 360, 46, 'white') +
+        `<rect x="20" y="${y}" width="${(360 * n) / q}" height="46" rx="4" fill="${k ? '#ffc02e' : 'var(--edge)'}"/>` +
+        range(q - 1)
+          .map((j) =>
+            line(20 + (360 * (j + 1)) / q, y, 20 + (360 * (j + 1)) / q, y + 46, 'var(--dark)', 3),
+          )
+          .join('') +
+        (d > 1
+          ? range(d - 1)
+              .map((j) =>
+                line(
+                  20 + (360 * (j + 1)) / d,
+                  y + 4,
+                  20 + (360 * (j + 1)) / d,
+                  y + 42,
+                  '#d46312',
+                  1.5,
+                ),
+              )
+              .join('')
+          : '') +
+        figTxt(
+          200,
+          y + 68,
+          `${nome ? `${nome}: ` : ''}${n}/${q}${d > 1 ? (Number.isInteger(cabe) && Number.isInteger(d / q) ? ` = ${cabe}/${d}` : ` não cabe certo em ${d} partes`) : ''}`,
+          18,
+        )
+      )
+    }
+  return panel(
+    f.cap,
+    figSvg(
+      f.barras.map(linha).join(''),
+      f.barras.map(([n, q]) => `${n} de ${q} partes`).join(' e '),
+    ),
+    step('fd', 'Repartir em', d, 1, f.max) + (f.nota ? figLer(f.nota) : ''),
+  )
+}
+// Uma faixa em partes iguais: a criança testa quanto vale cada uma.
+function figFaixa(f) {
+  const v = S.fv ?? 0,
+    m = S.fm ?? [],
+    t = +(v * f.n).toFixed(6),
+    u = f.unid ?? ''
+  return panel(
+    f.cap ?? `Divida em ${f.n} partes iguais`,
+    `<div class="measureLine"><span>${f.escondido && !win ? '?' : figNum(f.todo)}${u}</span></div>` +
+      `<div class="strip2">${range(f.n)
+        .map((k) =>
+          btn(
+            v ? figNum(v) : '?',
+            `mark('fm',${k})`,
+            m.includes(k),
+            `aria-label="Parte ${k + 1} de ${f.n}" style="flex:1${m.includes(k) ? '' : ';color:inherit'}"`,
+          ),
+        )
+        .join('')}</div>` +
+      figLer(
+        m.length
+          ? `${m.length} de ${f.n} marcadas${v ? ` · ${m.length} × ${figNum(v)}${u}` : ''}`
+          : 'Toque nas partes para marcar.',
+      ),
+    step('fv', 'Cada parte', v, 0, f.max ?? f.todo, f.salto ?? 1) +
+      (v && !f.escondido
+        ? figLer(
+            `${f.n} × ${figNum(v)} = ${figNum(t)}${u} · ${t === f.todo ? '✓ deu o total' : t < f.todo ? 'ainda falta' : 'passou'}`,
+          )
+        : ''),
+  )
+}
+// Guardar peças em caixas, uma por toque.
+function figGavetas(f) {
+  const ar = S.ar ?? Array(f.caixas).fill(0),
+    usou = sum(ar)
+  return panel(
+    f.cap ?? 'Guarde uma peça por toque',
+    figLer(
+      f.pecas ? `Faltam guardar: ${f.pecas - usou}` : `${f.conta ?? 'Peças guardadas'}: ${usou}`,
+    ) +
+      flex(
+        ar
+          .map((x, k) =>
+            btn(
+              `${f.nomes?.[k] ?? `▣ ${k + 1}`}<br>${x}`,
+              `edit({ar:${JSON.stringify(ar.map((y, l) => y + (k === l ? 1 : 0)))}})`,
+              x === Math.max(...ar) && x > 0,
+              (f.pecas && usou >= f.pecas) || (f.cabe && x >= f.cabe[k]) ? 'disabled' : '',
+            ),
+          )
+          .join(''),
+      ),
+    flex(btn('Esvaziar', 'edit({ar:null})')) + (f.nota ? figLer(f.nota) : ''),
+  )
+}
+// Quadro só com texto grande e, se houver, uma linha de apoio.
+function figTexto(f) {
+  return panel(
+    f.cap,
+    f.linhas.map((t) => big(t === '?' && win && f.certo ? f.certo : t)).join(''),
+    f.nota ? figLer(f.nota) : '',
+  )
+}
+// Bandeira de listras: cada toque troca a cor da listra; as diferentes ficam guardadas.
+function figListras(f) {
+  const cor = { azul: '#1b5cf3', verde: '#087d54', amarela: '#ffc02e', vermelha: '#c2410c' },
+    l = S.fl ?? Array(f.n).fill(-1),
+    g = S.fg ?? [],
+    cheia = l.every((k) => k >= 0),
+    igual = l.some((k, j) => j && k >= 0 && k === l[j - 1]),
+    nome = l.map((k) => f.cores[k]?.[0].toUpperCase()).join('')
+  return panel(
+    f.cap,
+    figSvg(
+      l
+        .map((k, j) =>
+          figRet(
+            110,
+            12 + (j * 166) / f.n,
+            180,
+            166 / f.n,
+            k < 0 ? 'white' : cor[f.cores[k]],
+            'var(--dark)',
+            0,
+          ),
+        )
+        .join(''),
+      `Bandeira: ${l.map((k) => f.cores[k] ?? 'sem cor').join(', ')}`,
+    ) + (g.length ? figLer(`Guardadas: ${g.join(' · ')}`) : ''),
+    flex(
+      l
+        .map((_, j) =>
+          btn(
+            `${j + 1}ª listra`,
+            `edit({fl:${JSON.stringify(l.map((k, i) => (i === j ? (k + 1) % f.cores.length : k)))}})`,
+          ),
+        )
+        .join('') +
+        btn(
+          'Guardar',
+          `edit({fg:[...(S.fg||[]),'${nome}']})`,
+          false,
+          cheia && !igual && !g.includes(nome) ? '' : 'disabled',
+        ),
+    ) +
+      figLer(
+        igual
+          ? 'Duas listras vizinhas têm a mesma cor. Troque uma.'
+          : cheia && g.includes(nome)
+            ? 'Esta já está guardada.'
+            : 'Toque numa listra para trocar a cor.',
+      ),
+  )
+}
+// O mesmo divisor testado em um ou dois números.
+function figDivide(f) {
+  const d = S.fd ?? f.min ?? 1
+  return panel(
+    f.cap,
+    f.as.map((a) => big(`${a} ÷ ${d}: ${a % d ? `sobra ${a % d}` : 'não sobra ✓'}`)).join(''),
+    step('fd', f.nome ?? 'Dividir por', d, f.min ?? 1, f.max) + (f.nota ? figLer(f.nota) : ''),
+  )
+}
+// Cerca de tamanho fixo: muda a largura, e o comprimento acompanha. `muro` fecha um dos lados.
+function figCerca(f) {
+  const max = f.muro ? Math.floor((f.total - 1) / 2) : f.total / 2 - 1,
+    w = S.fw ?? 1,
+    h = f.muro ? f.total - 2 * w : f.total / 2 - w,
+    u = f.unid ?? 'm',
+    q = Math.min(300 / (f.muro ? f.total - 2 : f.total / 2 - 1), 130 / max)
+  return panel(
+    f.cap,
+    figSvg(
+      figRet(
+        200 - (h * q) / 2,
+        92 - (w * q) / 2,
+        h * q,
+        w * q,
+        'var(--ground)',
+        'var(--berry)',
+        0,
+      ) +
+        (f.muro ? line(30, 92 - (w * q) / 2, 370, 92 - (w * q) / 2, 'var(--dark)', 8) : '') +
+        figTxt(200, 92 + (w * q) / 2 + 22, `${h} ${u}`) +
+        figTxt(200 - (h * q) / 2 - 26, 98, `${w} ${u}`),
+      `Retângulo de ${w} ${u} por ${h} ${u}`,
+    ) + big(`Área: ${w} × ${h}`),
+    step('fw', 'Largura', w, 1, max) +
+      figLer(
+        `${f.nome ?? 'Cerca'}: ${w} + ${h} + ${w}${f.muro ? '' : ` + ${h}`} = ${f.total} ${u}`,
+      ),
+  )
+}
+const figuras = {
+  reta: figReta,
+  colunas: figColunas,
+  tabela: figTabela,
+  pistas: figPistas,
+  venn: figVenn,
+  vezes: figVezes,
+  razao: figRazao,
+  cartas: figCartas,
+  figura: figFigura,
+  camadas: figCamadas,
+  sequencia: figSequencia,
+  quadro: figQuadro,
+  pares: figPares,
+  pizza: figPizza,
+  barras: figBarras,
+  faixa: figFaixa,
+  gavetas: figGavetas,
+  texto: figTexto,
+  listras: figListras,
+  divide: figDivide,
+  cerca: figCerca,
+}

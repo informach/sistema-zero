@@ -17,7 +17,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 15",
-        "description": "Resolver, conferir e explicar uma relação de perimetro.",
+        "description": "Resolver, conferir e explicar: contorno de figura recortada.",
         "objectives": [
           {
             "key": "objetivo",
@@ -85,10 +85,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um retângulo tem lados 6 cm e 3 cm. Qual é o perímetro?",
+                    "prompt": "Uma sala é um retângulo de 6 m por 5 m sem um canto de 2 m por 2 m. Quantos metros tem o contorno dela?",
                     "hints": [
-                      "O perímetro é a volta inteira. Some os quatro lados.",
-                      "6 + 3 = 9. A volta tem isso duas vezes: 2 × 9 = ?"
+                      "Os dois lados do canto são iguais aos pedaços que saíram do retângulo.",
+                      "O contorno é igual ao do retângulo inteiro: 6 + 5 + 6 + 5."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -96,23 +96,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 18,
+                      "value": 22,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 9,
-                          "feedback": "9 soma só dois lados. O retângulo tem quatro."
+                          "value": 26,
+                          "feedback": "26 é a área. O contorno é a volta da sala."
                         },
                         {
-                          "value": 15,
-                          "feedback": "Falta um lado de 3 cm."
+                          "value": 18,
+                          "feedback": "18 tirou 4 m. Os dois lados do canto entram no lugar dos que saíram."
                         },
                         {
-                          "value": 12,
-                          "feedback": "Falta um lado de 6 cm."
+                          "value": 11,
+                          "feedback": "11 é 6 + 5, só metade da volta."
+                        },
+                        {
+                          "value": 14,
+                          "feedback": "Faltam lados. A sala tem 6 lados."
                         }
                       ],
-                      "explanation": "6 + 3 + 6 + 3 = 18 cm."
+                      "explanation": "O canto troca 2 m por 2 m em cada direção. O contorno continua 6 + 5 + 6 + 5 = 22 m."
                     },
                     "representationTools": "math-board"
                   }
@@ -146,7 +150,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Perimetro",
+              "topic": "Perímetro",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -183,7 +187,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 16",
-        "description": "Resolver, conferir e explicar uma relação de perimetro.",
+        "description": "Resolver, conferir e explicar: área do triângulo.",
         "objectives": [
           {
             "key": "objetivo",
@@ -251,10 +255,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um retângulo tem lados 2 cm e 4 cm. Qual é o perímetro?",
+                    "prompt": "Um triângulo tem base de 8 cm e altura de 5 cm. Qual é a área dele, em centímetros quadrados?",
                     "hints": [
-                      "O perímetro é a volta inteira. Some os quatro lados.",
-                      "2 + 4 = 6. A volta tem isso duas vezes: 2 × 6 = ?"
+                      "Complete um retângulo em volta do triângulo. Que parte dele o triângulo ocupa?",
+                      "O retângulo tem 8 × 5 = 40 cm². O triângulo é a metade."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -262,23 +266,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 12,
+                      "value": 20,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 8,
-                          "feedback": "Falta um lado de 4 cm."
+                          "value": 40,
+                          "feedback": "40 é o retângulo inteiro. O triângulo ocupa a metade."
                         },
                         {
-                          "value": 6,
-                          "feedback": "6 soma só dois lados. O retângulo tem quatro."
+                          "value": 13,
+                          "feedback": "13 é 8 + 5. A área multiplica as medidas."
                         },
                         {
-                          "value": 10,
-                          "feedback": "Falta um lado de 2 cm."
+                          "value": 26,
+                          "feedback": "26 é o contorno do retângulo."
                         }
                       ],
-                      "explanation": "2 + 4 + 2 + 4 = 12 cm."
+                      "explanation": "O triângulo é metade do retângulo de 8 por 5: 40 ÷ 2 = 20 cm²."
                     },
                     "representationTools": "math-board"
                   }
@@ -312,7 +316,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Perimetro",
+              "topic": "Perímetro",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -349,7 +353,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 17",
-        "description": "Resolver, conferir e explicar uma relação de area.",
+        "description": "Resolver, conferir e explicar: área do paralelogramo.",
         "objectives": [
           {
             "key": "objetivo",
@@ -417,31 +421,34 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um retângulo tem 4 linhas e 5 colunas de quadradinhos. Quantos quadradinhos formam a área dele?",
-                    "hints": ["São 4 linhas, e cada linha tem 5 quadradinhos.", "4 × 5 = ?"],
+                    "prompt": "Um paralelogramo tem base de 7 cm e altura de 4 cm. Qual é a área dele, em centímetros quadrados?",
+                    "hints": [
+                      "Recorte a ponta da esquerda e encaixe na direita. Que figura aparece?",
+                      "Vira um retângulo de 7 por 4. Multiplique."
+                    ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 20,
+                      "value": 28,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 18,
-                          "feedback": "18 é a medida da volta. A área conta os quadradinhos de dentro."
+                          "value": 22,
+                          "feedback": "22 é o contorno do retângulo. A área multiplica base e altura."
                         },
                         {
-                          "value": 9,
-                          "feedback": "9 é 4 + 5. Cada uma das 4 linhas tem 5 quadradinhos."
+                          "value": 11,
+                          "feedback": "11 é 7 + 4. A área multiplica as medidas."
                         },
                         {
-                          "value": 15,
-                          "feedback": "Falta uma linha de 5 quadradinhos."
+                          "value": 14,
+                          "feedback": "14 é a metade. Quem leva metade é o triângulo."
                         }
                       ],
-                      "explanation": "4 linhas de 5: 4 × 5 = 20 quadradinhos."
+                      "explanation": "Recortando a ponta, ele vira um retângulo de 7 por 4: 28 cm²."
                     },
                     "representationTools": "math-board"
                   }
@@ -475,7 +482,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Area",
+              "topic": "Área",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -512,7 +519,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 18",
-        "description": "Resolver, conferir e explicar uma relação de area.",
+        "description": "Resolver, conferir e explicar: área do trapézio.",
         "objectives": [
           {
             "key": "objetivo",
@@ -580,31 +587,42 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um retângulo tem 5 linhas e 6 colunas de quadradinhos. Quantos quadradinhos formam a área dele?",
-                    "hints": ["São 5 linhas, e cada linha tem 6 quadradinhos.", "5 × 6 = ?"],
+                    "prompt": "Um trapézio tem lados paralelos de 8 m e 4 m. A distância entre eles é de 3 m. Qual é a área, em metros quadrados?",
+                    "hints": [
+                      "Junte outro trapézio igual, de cabeça para baixo. Que figura os dois formam?",
+                      "Os dois formam um paralelogramo de base 8 + 4 = 12 e altura 3. Um deles é a metade."
+                    ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 30,
+                      "value": 18,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 22,
-                          "feedback": "22 é a medida da volta. A área conta os quadradinhos de dentro."
-                        },
-                        {
-                          "value": 11,
-                          "feedback": "11 é 5 + 6. Cada uma das 5 linhas tem 6 quadradinhos."
+                          "value": 36,
+                          "feedback": "36 é a área dos dois trapézios juntos. Falta dividir por 2."
                         },
                         {
                           "value": 24,
-                          "feedback": "Falta uma linha de 6 quadradinhos."
+                          "feedback": "24 é 8 × 3. Em cima, o trapézio é mais estreito."
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "12 é 4 × 3. Embaixo, o trapézio é mais largo."
+                        },
+                        {
+                          "value": 15,
+                          "feedback": "15 soma as medidas. A área multiplica."
+                        },
+                        {
+                          "value": 96,
+                          "feedback": "96 multiplicou as três medidas. Some 8 e 4 antes."
                         }
                       ],
-                      "explanation": "5 linhas de 6: 5 × 6 = 30 quadradinhos."
+                      "explanation": "Dois trapézios formam um paralelogramo de 12 por 3, com 36 m². Um deles tem 18 m²."
                     },
                     "representationTools": "math-board"
                   }
@@ -638,7 +656,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Area",
+              "topic": "Área",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -675,7 +693,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 19",
-        "description": "Resolver, conferir e explicar uma relação de area.",
+        "description": "Resolver, conferir e explicar: volta da roda com π.",
         "objectives": [
           {
             "key": "objetivo",
@@ -743,27 +761,42 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um retângulo tem 6 linhas e 3 colunas de quadradinhos. Quantos quadradinhos formam a área dele?",
-                    "hints": ["São 6 linhas, e cada linha tem 3 quadradinhos.", "6 × 3 = ?"],
+                    "prompt": "A roda de um carrinho tem 40 cm de diâmetro. Use π ≈ 3. Quantos metros o carrinho anda em 10 voltas da roda?",
+                    "hints": [
+                      "π ≈ 3 diz que a volta da roda mede mais ou menos 3 diâmetros. Quanto anda em 1 volta?",
+                      "1 volta anda 3 × 40 = 120 cm. São 10 voltas. Depois passe para metros."
+                    ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 18,
+                      "value": 12,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 9,
-                          "feedback": "9 é 6 + 3. Cada uma das 6 linhas tem 3 quadradinhos."
+                          "value": 120,
+                          "feedback": "120 cm é uma volta só. São 10 voltas, e a resposta é em metros."
                         },
                         {
-                          "value": 15,
-                          "feedback": "Falta uma linha de 3 quadradinhos."
+                          "value": 1200,
+                          "feedback": "1200 são os centímetros. A resposta é em metros: 100 cm formam 1 m."
+                        },
+                        {
+                          "value": 4,
+                          "feedback": "4 m usou o diâmetro no lugar da volta. A volta mede 3 diâmetros."
+                        },
+                        {
+                          "value": 1.2,
+                          "feedback": "1,2 m é uma volta só. São 10."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "6 m usou a metade do diâmetro. Use os 40 cm."
                         }
                       ],
-                      "explanation": "6 linhas de 3: 6 × 3 = 18 quadradinhos."
+                      "explanation": "1 volta anda 3 × 40 = 120 cm. 10 voltas andam 1200 cm, que são 12 m."
                     },
                     "representationTools": "math-board"
                   }
@@ -797,7 +830,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Area",
+              "topic": "Área",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -834,7 +867,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 20",
-        "description": "Resolver, conferir e explicar uma relação de area.",
+        "description": "Resolver, conferir e explicar: do contorno para o diâmetro.",
         "objectives": [
           {
             "key": "objetivo",
@@ -902,31 +935,38 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um retângulo tem 2 linhas e 4 colunas de quadradinhos. Quantos quadradinhos formam a área dele?",
-                    "hints": ["São 2 linhas, e cada linha tem 4 quadradinhos.", "2 × 4 = ?"],
+                    "prompt": "A roda de um triciclo anda 90 cm em 1 volta. Use π ≈ 3. Quantos centímetros tem o diâmetro da roda?",
+                    "hints": [
+                      "A volta mede mais ou menos 3 diâmetros. Aqui você já sabe a volta.",
+                      "3 diâmetros medem 90 cm. Quanto mede um?"
+                    ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 8,
+                      "value": 30,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 12,
-                          "feedback": "12 é a medida da volta. A área conta os quadradinhos de dentro."
+                          "value": 270,
+                          "feedback": "270 é 90 × 3. O diâmetro é menor que a volta."
                         },
                         {
-                          "value": 6,
-                          "feedback": "6 é 2 + 4. Cada uma das 2 linhas tem 4 quadradinhos."
+                          "value": 45,
+                          "feedback": "45 é a metade. A volta tem 3 diâmetros, e não 2."
                         },
                         {
-                          "value": 4,
-                          "feedback": "Falta uma linha de 4 quadradinhos."
+                          "value": 15,
+                          "feedback": "15 cm é o raio, metade do diâmetro."
+                        },
+                        {
+                          "value": 87,
+                          "feedback": "π multiplica o diâmetro. Desfaça com uma divisão."
                         }
                       ],
-                      "explanation": "2 linhas de 4: 2 × 4 = 8 quadradinhos."
+                      "explanation": "3 diâmetros medem 90 cm: 90 ÷ 3 = 30 cm."
                     },
                     "representationTools": "math-board"
                   }
@@ -960,7 +1000,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Area",
+              "topic": "Área",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -1159,7 +1199,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 22",
-        "description": "Resolver, conferir e explicar uma relação de cubos.",
+        "description": "Resolver, conferir e explicar: cubos que faltam.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1227,10 +1267,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um bloco tem 5 cubinhos de comprimento, 2 de largura e 2 de altura, sem vazios. Quantos cubinhos há?",
+                    "prompt": "O desenho mostra torres de cubinhos. Quantos cubinhos faltam para completar um bloco de 3 por 2, com 2 de altura?",
                     "hints": [
-                      "Conte os cubinhos de uma camada: 5 de comprimento e 2 de largura.",
-                      "Uma camada tem 5 × 2 = 10 cubinhos. São 2 camadas: 2 × 10 = ?"
+                      "Conte os cubinhos do bloco completo. Depois os que já estão lá.",
+                      "O bloco completo tem 3 × 2 × 2 = 12. As torres têm 2, 2, 1, 2, 1 e 1."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1238,23 +1278,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 20,
+                      "value": 3,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 10,
-                          "feedback": "10 é uma camada só. O bloco tem 2."
-                        },
-                        {
                           "value": 9,
-                          "feedback": "9 soma as três medidas. Conte uma camada e multiplique."
+                          "feedback": "9 são os que já estão lá. Quantos faltam para 12?"
                         },
                         {
-                          "value": 48,
-                          "feedback": "Você contou os quadradinhos do lado de fora. Conte os cubinhos."
+                          "value": 12,
+                          "feedback": "12 é o bloco completo. Parte já está montada."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "6 é uma camada. Conte torre por torre."
+                        },
+                        {
+                          "value": 2,
+                          "feedback": "Olhe de cima: são 3 torres com altura 1."
                         }
                       ],
-                      "explanation": "Uma camada tem 5 × 2 = 10 cubinhos. Com 2 camadas, são 20."
+                      "explanation": "O bloco tem 12 e já há 9: faltam 12 − 9 = 3."
                     },
                     "representationTools": "math-board"
                   }
@@ -1325,7 +1369,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 23",
-        "description": "Resolver, conferir e explicar uma relação de cubos.",
+        "description": "Resolver, conferir e explicar: da vista de cima à de frente.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1393,10 +1437,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um bloco tem 6 cubinhos de comprimento, 2 de largura e 2 de altura, sem vazios. Quantos cubinhos há?",
+                    "prompt": "Na vista de cima, cada número diz a altura da torre. De frente, quantos quadrados você vê?",
                     "hints": [
-                      "Conte os cubinhos de uma camada: 6 de comprimento e 2 de largura.",
-                      "Uma camada tem 6 × 2 = 12 cubinhos. São 2 camadas: 2 × 12 = ?"
+                      "De frente, as torres de trás se escondem. Em cada coluna, você vê só a mais alta.",
+                      "As mais altas de cada coluna são 3, 2 e 3. Some as três."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1404,23 +1448,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 24,
+                      "value": 8,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 12,
-                          "feedback": "12 é uma camada só. O bloco tem 2."
+                          "value": 11,
+                          "feedback": "11 são todos os cubinhos. De frente, parte fica escondida."
                         },
                         {
-                          "value": 10,
-                          "feedback": "10 soma as três medidas. Conte uma camada e multiplique."
+                          "value": 6,
+                          "feedback": "6 são só as torres da frente. Uma torre de trás é mais alta e aparece."
                         },
                         {
-                          "value": 56,
-                          "feedback": "Você contou os quadradinhos do lado de fora. Conte os cubinhos."
+                          "value": 3,
+                          "feedback": "3 é a quantidade de colunas. Some as alturas que aparecem."
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "5 são só as torres de trás. Compare com as da frente."
                         }
                       ],
-                      "explanation": "Uma camada tem 6 × 2 = 12 cubinhos. Com 2 camadas, são 24."
+                      "explanation": "Em cada coluna aparece a torre mais alta: 3 + 2 + 3 = 8 quadrados."
                     },
                     "representationTools": "math-board"
                   }
@@ -1491,7 +1539,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 24",
-        "description": "Resolver, conferir e explicar uma relação de cubos.",
+        "description": "Resolver, conferir e explicar: faces, vértices e arestas.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1559,10 +1607,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um bloco tem 2 cubinhos de comprimento, 2 de largura e 2 de altura, sem vazios. Quantos cubinhos há?",
+                    "prompt": "Um prisma tem as duas bases com 6 lados. Quantas arestas ele tem ao todo?",
                     "hints": [
-                      "Conte os cubinhos de uma camada: 2 de comprimento e 2 de largura.",
-                      "Uma camada tem 2 × 2 = 4 cubinhos. São 2 camadas: 2 × 4 = ?"
+                      "Arestas são as linhas onde duas faces se encontram. Conte as da base de baixo.",
+                      "São 6 embaixo e 6 em cima. Faltam as que ligam uma base à outra."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1570,23 +1618,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 8,
+                      "value": 18,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 4,
-                          "feedback": "4 é uma camada só. O bloco tem 2."
+                          "value": 12,
+                          "feedback": "12 são as arestas das duas bases. Faltam as que ficam em pé. Ou você contou os vértices."
                         },
                         {
                           "value": 6,
-                          "feedback": "6 soma as três medidas. Conte uma camada e multiplique."
+                          "feedback": "6 são as arestas de uma base só."
+                        },
+                        {
+                          "value": 8,
+                          "feedback": "8 é o número de faces. Arestas são as linhas."
                         },
                         {
                           "value": 24,
-                          "feedback": "Você contou os quadradinhos do lado de fora. Conte os cubinhos."
+                          "feedback": "Cada aresta em pé vale por duas faces. Conte cada linha uma vez só."
                         }
                       ],
-                      "explanation": "Uma camada tem 2 × 2 = 4 cubinhos. Com 2 camadas, são 8."
+                      "explanation": "São 6 em cada base e 6 em pé: 6 + 6 + 6 = 18."
                     },
                     "representationTools": "math-board"
                   }
@@ -1823,7 +1875,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 26",
-        "description": "Resolver, conferir e explicar uma relação de divisibilidade.",
+        "description": "Resolver, conferir e explicar: resto da divisão.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1891,10 +1943,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Dividindo 31 por 6, qual é o resto?",
+                    "prompt": "Dividindo 38 por 7, qual é o resto?",
                     "hints": [
-                      "Forme grupos de 6 até não dar mais. Quantas sobram?",
-                      "6 × 5 = 30. De 30 até 31 faltam quantos?"
+                      "Tire grupos de 7 até não dar mais. Quanto sobra?",
+                      "5 × 7 = 35. Quanto falta de 35 até 38?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1902,23 +1954,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 1,
+                      "value": 3,
                       "tolerance": 0,
                       "misreads": [
                         {
                           "value": 5,
-                          "feedback": "5 é a quantidade de grupos. A pergunta quer o que sobra."
+                          "feedback": "5 é quantos grupos de 7 cabem. A pergunta é o que sobra."
                         },
                         {
-                          "value": 7,
-                          "feedback": "Sobrando 7, ainda dá para formar outro grupo de 6."
+                          "value": 10,
+                          "feedback": "Em 10 ainda cabe mais um grupo de 7."
                         },
                         {
-                          "value": 0,
-                          "feedback": "6 × 5 = 30, e não 31. Alguma coisa sobra."
+                          "value": 4,
+                          "feedback": "4 é o que falta para 42. O resto é o que passou de 35."
+                        },
+                        {
+                          "value": 31,
+                          "feedback": "31 tirou um grupo só. Tire mais."
                         }
                       ],
-                      "explanation": "31 = 6 × 5 + 1. O resto é 1."
+                      "explanation": "Cabem 5 grupos de 7, que são 35. Sobram 38 − 35 = 3."
                     },
                     "representationTools": "math-board"
                   }
@@ -1989,7 +2045,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 27",
-        "description": "Resolver, conferir e explicar uma relação de divisibilidade.",
+        "description": "Resolver, conferir e explicar: resto da divisão.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2057,10 +2113,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Dividindo 19 por 3, qual é o resto?",
+                    "prompt": "Dividindo 50 por 8, qual é o resto?",
                     "hints": [
-                      "Forme grupos de 3 até não dar mais. Quantas sobram?",
-                      "3 × 6 = 18. De 18 até 19 faltam quantos?"
+                      "Tire grupos de 8 até não dar mais. Quanto sobra?",
+                      "6 × 8 = 48. Quanto falta de 48 até 50?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2068,23 +2124,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 1,
+                      "value": 2,
                       "tolerance": 0,
                       "misreads": [
                         {
                           "value": 6,
-                          "feedback": "6 é a quantidade de grupos. A pergunta quer o que sobra."
+                          "feedback": "6 é quantos grupos de 8 cabem. A pergunta é o que sobra."
                         },
                         {
-                          "value": 4,
-                          "feedback": "Sobrando 4, ainda dá para formar outro grupo de 3."
+                          "value": 10,
+                          "feedback": "Em 10 ainda cabe mais um grupo de 8."
                         },
                         {
-                          "value": 0,
-                          "feedback": "3 × 6 = 18, e não 19. Alguma coisa sobra."
+                          "value": 42,
+                          "feedback": "42 tirou um grupo só. Tire mais."
                         }
                       ],
-                      "explanation": "19 = 3 × 6 + 1. O resto é 1."
+                      "explanation": "Cabem 6 grupos de 8, que são 48. Sobram 50 − 48 = 2."
                     },
                     "representationTools": "math-board"
                   }
@@ -2155,7 +2211,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 28",
-        "description": "Resolver, conferir e explicar uma relação de divisibilidade.",
+        "description": "Resolver, conferir e explicar: resto da divisão.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2223,10 +2279,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Dividindo 9 por 4, qual é o resto?",
+                    "prompt": "Dividindo 95 por 12, qual é o resto?",
                     "hints": [
-                      "Forme grupos de 4 até não dar mais. Quantas sobram?",
-                      "4 × 2 = 8. De 8 até 9 faltam quantos?"
+                      "Tire grupos de 12 até não dar mais. O resto pode ser maior que 9.",
+                      "7 × 12 = 84. Quanto falta de 84 até 95?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2234,23 +2290,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 1,
+                      "value": 11,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 2,
-                          "feedback": "2 é a quantidade de grupos. A pergunta quer o que sobra."
+                          "value": 7,
+                          "feedback": "7 é quantos grupos de 12 cabem. A pergunta é o que sobra."
                         },
                         {
-                          "value": 5,
-                          "feedback": "Sobrando 5, ainda dá para formar outro grupo de 4."
+                          "value": 1,
+                          "feedback": "1 é o que falta para 96. O resto é o que passou de 84."
                         },
                         {
-                          "value": 0,
-                          "feedback": "4 × 2 = 8, e não 9. Alguma coisa sobra."
+                          "value": 23,
+                          "feedback": "Em 23 ainda cabe mais um grupo de 12."
+                        },
+                        {
+                          "value": 35,
+                          "feedback": "Em 35 ainda cabem mais grupos de 12."
                         }
                       ],
-                      "explanation": "9 = 4 × 2 + 1. O resto é 1."
+                      "explanation": "Cabem 7 grupos de 12, que são 84. Sobram 95 − 84 = 11."
                     },
                     "representationTools": "math-board"
                   }
@@ -2321,7 +2381,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 29",
-        "description": "Resolver, conferir e explicar uma relação de mdc.",
+        "description": "Resolver, conferir e explicar uma relação de máximo divisor comum.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2458,7 +2518,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Mdc",
+              "topic": "Máximo divisor comum",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -2495,7 +2555,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 30",
-        "description": "Resolver, conferir e explicar uma relação de mdc.",
+        "description": "Resolver, conferir e explicar: divisores em situação.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2563,10 +2623,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é o máximo divisor comum de 30 e 45?",
+                    "prompt": "30 alunos vão formar grupos iguais, sem sobrar ninguém. Cada grupo terá de 2 a 10 alunos. Quantos tamanhos de grupo dão certo?",
                     "hints": [
-                      "Liste os números que dividem 30 sem sobra. Quais deles também dividem 45?",
-                      "1, 2, 3, 5, 6, 10, 15, 30 dividem 30. Teste cada um em 45, começando pelo maior."
+                      "Teste cada tamanho, de 2 a 10. Quais dividem 30 sem sobra?",
+                      "Com 2, 3 e 5 dá certo. Continue testando até o 10."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2574,27 +2634,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 15,
+                      "value": 5,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 90,
-                          "feedback": "90 é múltiplo dos dois. O máximo divisor comum cabe dentro dos dois."
+                          "value": 8,
+                          "feedback": "8 são todos os divisores de 30. Os grupos têm só de 2 a 10 alunos."
                         },
                         {
-                          "value": 5,
-                          "feedback": "5 divide os dois números, mas existe um maior."
+                          "value": 6,
+                          "feedback": "O 1 não vale: os grupos começam em 2."
                         },
                         {
-                          "value": 3,
-                          "feedback": "3 divide os dois números, mas existe um maior."
+                          "value": 4,
+                          "feedback": "Confira o 6 e o 10: 30 ÷ 6 = 5 e 30 ÷ 10 = 3."
                         },
                         {
-                          "value": 1,
-                          "feedback": "1 divide qualquer número. Procure um maior."
+                          "value": 9,
+                          "feedback": "9 são todos os tamanhos de 2 a 10. Em alguns sobra gente."
                         }
                       ],
-                      "explanation": "30 = 2 × 15 e 45 = 3 × 15. Nenhum número maior que 15 divide os dois. O máximo divisor comum (MDC) é 15."
+                      "explanation": "Dão certo grupos de 2, 3, 5, 6 e 10. São 5 tamanhos."
                     },
                     "representationTools": "math-board"
                   }
@@ -2628,7 +2688,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Mdc",
+              "topic": "Máximo divisor comum",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -2665,7 +2725,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 31",
-        "description": "Resolver, conferir e explicar uma relação de mdc.",
+        "description": "Resolver, conferir e explicar: maior divisor comum.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2733,10 +2793,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é o máximo divisor comum de 36 e 54?",
+                    "prompt": "Duas fitas, uma de 36 cm e outra de 54 cm, serão cortadas em pedaços iguais, sem sobra. Quantos centímetros tem o maior pedaço possível?",
                     "hints": [
-                      "Liste os números que dividem 36 sem sobra. Quais deles também dividem 54?",
-                      "1, 2, 3, 4, 6, 9, 12, 18, 36 dividem 36. Teste cada um em 54, começando pelo maior."
+                      "O tamanho do pedaço precisa dividir 36 e 54 sem sobra. Procure o maior.",
+                      "O 9 serve nos dois: 36 ÷ 9 = 4 e 54 ÷ 9 = 6. Existe um maior?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2748,27 +2808,27 @@
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 108,
-                          "feedback": "108 é múltiplo dos dois. O máximo divisor comum cabe dentro dos dois."
-                        },
-                        {
                           "value": 9,
-                          "feedback": "9 divide os dois números, mas existe um maior."
+                          "feedback": "9 serve, mas o dobro dele também serve."
                         },
                         {
                           "value": 6,
-                          "feedback": "6 divide os dois números, mas existe um maior."
-                        },
-                        {
-                          "value": 3,
-                          "feedback": "3 divide os dois números, mas existe um maior."
+                          "feedback": "6 serve, mas há maiores."
                         },
                         {
                           "value": 2,
-                          "feedback": "2 divide os dois números, mas existe um maior."
+                          "feedback": "2 serve, mas é bem pequeno. Procure o maior."
+                        },
+                        {
+                          "value": 108,
+                          "feedback": "O pedaço não pode ser maior que a fita."
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "54 ÷ 12 deixa sobra."
                         }
                       ],
-                      "explanation": "36 = 2 × 18 e 54 = 3 × 18. Nenhum número maior que 18 divide os dois. O máximo divisor comum (MDC) é 18."
+                      "explanation": "36 = 2 × 18 e 54 = 3 × 18. Nenhum número maior divide os dois. O pedaço tem 18 cm."
                     },
                     "representationTools": "math-board"
                   }
@@ -2802,7 +2862,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Mdc",
+              "topic": "Máximo divisor comum",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -2839,7 +2899,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 32",
-        "description": "Resolver, conferir e explicar uma relação de mdc.",
+        "description": "Resolver, conferir e explicar: números primos.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2907,10 +2967,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é o máximo divisor comum de 12 e 18?",
+                    "prompt": "Número primo tem só dois divisores: o 1 e ele mesmo. Quantos números primos há entre 20 e 30?",
                     "hints": [
-                      "Liste os números que dividem 12 sem sobra. Quais deles também dividem 18?",
-                      "1, 2, 3, 4, 6, 12 dividem 12. Teste cada um em 18, começando pelo maior."
+                      "Os pares não servem: o 2 divide todos. Teste os ímpares.",
+                      "Sobram 21, 23, 25, 27 e 29. Quais deles dão para dividir por 3 ou por 5?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2918,27 +2978,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 6,
+                      "value": 2,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 36,
-                          "feedback": "36 é múltiplo dos dois. O máximo divisor comum cabe dentro dos dois."
+                          "value": 5,
+                          "feedback": "5 são todos os ímpares. O 21, o 25 e o 27 têm outros divisores."
                         },
                         {
                           "value": 3,
-                          "feedback": "3 divide os dois números, mas existe um maior."
+                          "feedback": "Confira o 21 e o 27: os dois dão para dividir por 3."
                         },
                         {
-                          "value": 2,
-                          "feedback": "2 divide os dois números, mas existe um maior."
+                          "value": 4,
+                          "feedback": "Confira o 21, o 25 e o 27. Eles têm outros divisores."
                         },
                         {
                           "value": 1,
-                          "feedback": "1 divide qualquer número. Procure um maior."
+                          "feedback": "São mais: teste o 23 e o 29."
                         }
                       ],
-                      "explanation": "12 = 2 × 6 e 18 = 3 × 6. Nenhum número maior que 6 divide os dois. O máximo divisor comum (MDC) é 6."
+                      "explanation": "21 e 27 são divisíveis por 3, e 25, por 5. Ficam o 23 e o 29: 2 primos."
                     },
                     "representationTools": "math-board"
                   }
@@ -2972,7 +3032,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Mdc",
+              "topic": "Máximo divisor comum",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -3009,7 +3069,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 33",
-        "description": "Resolver, conferir e explicar uma relação de paridade.",
+        "description": "Resolver, conferir e explicar: número com resto pedido.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3077,10 +3137,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é o resto de 13 na divisão por 2?",
+                    "prompt": "Qual é o primeiro número maior que 40 que deixa resto 5 na divisão por 6?",
                     "hints": [
-                      "Forme pares com 13 peças. Sobra alguma sem par?",
-                      "6 pares usam 12 peças. De 12 até 13 falta quanto?"
+                      "Procure um número da tabuada do 6 perto de 40. Depois some 5.",
+                      "36 está na tabuada do 6. Quanto é 36 + 5?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3088,23 +3148,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 1,
+                      "value": 41,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 6,
-                          "feedback": "6 é a quantidade de pares. A pergunta quer o que sobra."
+                          "value": 47,
+                          "feedback": "47 também serve, mas há um menor."
                         },
                         {
-                          "value": 0,
-                          "feedback": "Resto 0 é dos números pares. 13 é ímpar."
+                          "value": 45,
+                          "feedback": "45 é 40 + 5. O resto conta a partir da tabuada do 6."
                         },
                         {
-                          "value": 2,
-                          "feedback": "Se sobram 2, dá para formar mais um par."
+                          "value": 35,
+                          "feedback": "35 deixa resto 5, mas é menor que 40."
+                        },
+                        {
+                          "value": 46,
+                          "feedback": "46 deixa resto 4."
                         }
                       ],
-                      "explanation": "13 = 2 × 6 + 1. O resto é 1, porque 13 é ímpar."
+                      "explanation": "36 = 6 × 6. Com mais 5, dá 41, que já passa de 40."
                     },
                     "representationTools": "math-board"
                   }
@@ -3175,7 +3239,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 34",
-        "description": "Resolver, conferir e explicar uma relação de paridade.",
+        "description": "Resolver, conferir e explicar: o que não muda: par ou ímpar.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3243,34 +3307,40 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é o resto de 15 na divisão por 2?",
+                    "prompt": "Há 9 cartas com a estrela para cima. Em cada jogada, você vira 2 cartas quaisquer. Depois de 3 jogadas, quantas estrelas podem estar para cima?",
                     "hints": [
-                      "Forme pares com 15 peças. Sobra alguma sem par?",
-                      "7 pares usam 14 peças. De 14 até 15 falta quanto?"
+                      "Faça uma jogada no desenho. O que acontece com o número de estrelas?",
+                      "Cada jogada tira 2, põe 2 ou não muda. Saindo do 9, o número é sempre ímpar."
                     ],
-                    "kind": "numeric",
+                    "kind": "choice",
                     "config": {
-                      "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"]
+                      "choices": [
+                        {
+                          "id": "opcao-4b227777d4dd1fc61c6f884f",
+                          "label": "4"
+                        },
+                        {
+                          "id": "opcao-ef2d127de37b942baad06145",
+                          "label": "5"
+                        },
+                        {
+                          "id": "opcao-e7f6c011776e8db7cd330b54",
+                          "label": "6"
+                        },
+                        {
+                          "id": "opcao-2c624232cdd221771294dfbb",
+                          "label": "8"
+                        }
+                      ]
                     },
                     "solution": {
-                      "value": 1,
-                      "tolerance": 0,
-                      "misreads": [
-                        {
-                          "value": 7,
-                          "feedback": "7 é a quantidade de pares. A pergunta quer o que sobra."
-                        },
-                        {
-                          "value": 0,
-                          "feedback": "Resto 0 é dos números pares. 15 é ímpar."
-                        },
-                        {
-                          "value": 2,
-                          "feedback": "Se sobram 2, dá para formar mais um par."
-                        }
-                      ],
-                      "explanation": "15 = 2 × 7 + 1. O resto é 1, porque 15 é ímpar."
+                      "answerId": "opcao-ef2d127de37b942baad06145",
+                      "explanation": "A cada jogada, a conta muda 2 ou fica igual. Saindo do 9, ela é sempre ímpar. Das opções, só o 5 serve.",
+                      "feedbackByChoiceId": {
+                        "opcao-4b227777d4dd1fc61c6f884f": "Cada jogada muda a conta em 2 ou não muda nada. De 9, dá para chegar a 4?",
+                        "opcao-e7f6c011776e8db7cd330b54": "Teste: de 9 você vai para 7. De 7 dá para ir a 9, 7 ou 5. Nunca a um par.",
+                        "opcao-2c624232cdd221771294dfbb": "Virando 2 de cada vez, o número não muda de 1 em 1."
+                      }
                     },
                     "representationTools": "math-board"
                   }
@@ -3341,7 +3411,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 35",
-        "description": "Resolver, conferir e explicar uma relação de paridade.",
+        "description": "Resolver, conferir e explicar: dominós e cores.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3409,10 +3479,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é o resto de 17 na divisão por 2?",
+                    "prompt": "Um tabuleiro de 4 por 4, pintado como o de xadrez, perdeu 3 casas claras. Cada dominó cobre 2 casas vizinhas. Quantos dominós cabem, no máximo?",
                     "hints": [
-                      "Forme pares com 17 peças. Sobra alguma sem par?",
-                      "8 pares usam 16 peças. De 16 até 17 falta quanto?"
+                      "Todo dominó cobre uma casa clara e uma escura. Quantas casas claras ficaram?",
+                      "Eram 8 claras e saíram 3. Cada dominó gasta uma clara: 8 − 3 = ?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3420,23 +3490,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 1,
+                      "value": 5,
                       "tolerance": 0,
                       "misreads": [
                         {
+                          "value": 6,
+                          "feedback": "Sobraram 13 casas, mas cada dominó precisa de uma clara. Conte as claras."
+                        },
+                        {
                           "value": 8,
-                          "feedback": "8 é a quantidade de pares. A pergunta quer o que sobra."
+                          "feedback": "8 dominós cobrem o tabuleiro inteiro. Faltam 3 casas claras."
                         },
                         {
-                          "value": 0,
-                          "feedback": "Resto 0 é dos números pares. 17 é ímpar."
+                          "value": 3,
+                          "feedback": "3 é quantas casas saíram."
                         },
                         {
-                          "value": 2,
-                          "feedback": "Se sobram 2, dá para formar mais um par."
+                          "value": 4,
+                          "feedback": "Tente arrumar os dominós de outro jeito. Cabe mais um."
                         }
                       ],
-                      "explanation": "17 = 2 × 8 + 1. O resto é 1, porque 17 é ímpar."
+                      "explanation": "Sobraram 5 casas claras, e cada dominó usa uma. Cabem no máximo 5."
                     },
                     "representationTools": "math-board"
                   }
@@ -3507,7 +3581,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 36",
-        "description": "Resolver, conferir e explicar uma relação de paridade.",
+        "description": "Resolver, conferir e explicar: o que não muda: par ou ímpar.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3575,34 +3649,40 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é o resto de 9 na divisão por 2?",
+                    "prompt": "Dedé tem 1 pedaço de fita. A cada vez, ele corta um pedaço em 3. Depois de alguns cortes, quantos pedaços ele pode ter?",
                     "hints": [
-                      "Forme pares com 9 peças. Sobra alguma sem par?",
-                      "4 pares usam 8 peças. De 8 até 9 falta quanto?"
+                      "Faça um corte: de 1 pedaço vão para 3. E depois do segundo corte?",
+                      "A conta aumenta de 2 em 2: 1, 3, 5, 7... São sempre números ímpares."
                     ],
-                    "kind": "numeric",
+                    "kind": "choice",
                     "config": {
-                      "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"]
+                      "choices": [
+                        {
+                          "id": "opcao-2c624232cdd221771294dfbb",
+                          "label": "8"
+                        },
+                        {
+                          "id": "opcao-e629fa6598d732768f7c726b",
+                          "label": "15"
+                        },
+                        {
+                          "id": "opcao-f5ca38f748a1d6eaf726b8a4",
+                          "label": "20"
+                        },
+                        {
+                          "id": "opcao-4a44dc15364204a80fe80e90",
+                          "label": "10"
+                        }
+                      ]
                     },
                     "solution": {
-                      "value": 1,
-                      "tolerance": 0,
-                      "misreads": [
-                        {
-                          "value": 4,
-                          "feedback": "4 é a quantidade de pares. A pergunta quer o que sobra."
-                        },
-                        {
-                          "value": 0,
-                          "feedback": "Resto 0 é dos números pares. 9 é ímpar."
-                        },
-                        {
-                          "value": 2,
-                          "feedback": "Se sobram 2, dá para formar mais um par."
-                        }
-                      ],
-                      "explanation": "9 = 2 × 4 + 1. O resto é 1, porque 9 é ímpar."
+                      "answerId": "opcao-e629fa6598d732768f7c726b",
+                      "explanation": "Cada corte aumenta a conta em 2. Saindo do 1, só dá número ímpar. Das opções, só o 15.",
+                      "feedbackByChoiceId": {
+                        "opcao-2c624232cdd221771294dfbb": "Cada corte troca 1 pedaço por 3: a conta aumenta 2. Saindo do 1, dá para chegar a 8?",
+                        "opcao-f5ca38f748a1d6eaf726b8a4": "De 1 você vai para 3, 5, 7... O 20 aparece nessa lista?",
+                        "opcao-4a44dc15364204a80fe80e90": "De 1 você vai para 3, 5, 7... O 10 não aparece."
+                      }
                     },
                     "representationTools": "math-board"
                   }
@@ -3673,7 +3753,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 37",
-        "description": "Resolver, conferir e explicar uma relação de gavetas.",
+        "description": "Resolver, conferir e explicar: garantir uma quantidade.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3741,10 +3821,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Você guarda 5 peças em 4 caixas, do jeito que quiser. Uma das caixas sempre fica com pelo menos quantas peças?",
+                    "prompt": "Você guarda 9 peças em 4 caixas, do jeito que quiser. Uma das caixas sempre fica com pelo menos quantas peças?",
                     "hints": [
-                      "Tente deixar todas as caixas com o menor número de peças. Ponha uma em cada.",
-                      "Com 1 em cada caixa, cabem só 4 peças. Para onde vai a peça 5?"
+                      "Espalhe o mais igual que der. Com 2 em cada caixa, quantas peças você já usou?",
+                      "Com 2 em cada uma, foram 8 peças. Onde vai a que falta?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3752,19 +3832,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 2,
+                      "value": 3,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 1,
-                          "feedback": "1 é a peça que sobrou. Ela entra numa caixa que já tem outra."
+                          "value": 2,
+                          "feedback": "Com 2 em cada caixa cabem só 8 peças. Falta guardar uma."
                         },
                         {
                           "value": 5,
-                          "feedback": "5 numa caixa só pode acontecer, mas não acontece sempre."
+                          "feedback": "5 pode acontecer, mas não é sempre. Espalhe melhor."
+                        },
+                        {
+                          "value": 9,
+                          "feedback": "Pôr tudo numa caixa é um jeito. A pergunta é o que acontece sempre."
+                        },
+                        {
+                          "value": 1,
+                          "feedback": "Com 1 em cada caixa, ainda sobram 5 peças."
                         }
                       ],
-                      "explanation": "Com 1 em cada caixa cabem só 4 peças. A peça que falta entra numa caixa que já tem 1. Alguma caixa fica com pelo menos 2."
+                      "explanation": "Com 2 em cada caixa vão 8 peças. A 9ª faz uma caixa ficar com 3."
                     },
                     "representationTools": "math-board"
                   }
@@ -3835,7 +3923,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 38",
-        "description": "Resolver, conferir e explicar uma relação de gavetas.",
+        "description": "Resolver, conferir e explicar: garantir uma quantidade.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3903,10 +3991,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Você guarda 6 peças em 5 caixas, do jeito que quiser. Uma das caixas sempre fica com pelo menos quantas peças?",
+                    "prompt": "Você guarda 17 peças em 5 caixas, do jeito que quiser. Uma das caixas sempre fica com pelo menos quantas peças?",
                     "hints": [
-                      "Tente deixar todas as caixas com o menor número de peças. Ponha uma em cada.",
-                      "Com 1 em cada caixa, cabem só 5 peças. Para onde vai a peça 6?"
+                      "Espalhe o mais igual que der. Quantas peças cada caixa recebe antes de sobrar?",
+                      "Com 3 em cada uma, foram 15 peças. Sobram 2 para guardar."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3914,19 +4002,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 2,
+                      "value": 4,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 1,
-                          "feedback": "1 é a peça que sobrou. Ela entra numa caixa que já tem outra."
+                          "value": 3,
+                          "feedback": "Com 3 em cada caixa cabem só 15 peças. Faltam 2."
                         },
                         {
-                          "value": 6,
-                          "feedback": "6 numa caixa só pode acontecer, mas não acontece sempre."
+                          "value": 5,
+                          "feedback": "5 é a quantidade de caixas. Espalhe as peças e veja a mais cheia."
+                        },
+                        {
+                          "value": 2,
+                          "feedback": "Com 2 em cada caixa cabem só 10 peças."
+                        },
+                        {
+                          "value": 17,
+                          "feedback": "Pôr tudo numa caixa é um jeito. A pergunta é o que acontece sempre."
                         }
                       ],
-                      "explanation": "Com 1 em cada caixa cabem só 5 peças. A peça que falta entra numa caixa que já tem 1. Alguma caixa fica com pelo menos 2."
+                      "explanation": "Com 3 em cada caixa vão 15 peças. As 2 que sobram fazem alguma caixa ficar com 4."
                     },
                     "representationTools": "math-board"
                   }
@@ -3997,7 +4093,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 39",
-        "description": "Resolver, conferir e explicar uma relação de gavetas.",
+        "description": "Resolver, conferir e explicar: o menor número que garante.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4065,10 +4161,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Você guarda 7 peças em 6 caixas, do jeito que quiser. Uma das caixas sempre fica com pelo menos quantas peças?",
+                    "prompt": "São 4 caixas. Quantas peças, no mínimo, garantem que alguma caixa fique com 3 peças?",
                     "hints": [
-                      "Tente deixar todas as caixas com o menor número de peças. Ponha uma em cada.",
-                      "Com 1 em cada caixa, cabem só 6 peças. Para onde vai a peça 7?"
+                      "Tente adiar: guarde o máximo sem nenhuma caixa chegar a 3.",
+                      "Com 2 em cada caixa vão 8 peças, e nenhuma tem 3. E a próxima peça?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4076,19 +4172,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 2,
+                      "value": 9,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 1,
-                          "feedback": "1 é a peça que sobrou. Ela entra numa caixa que já tem outra."
+                          "value": 8,
+                          "feedback": "Com 8 peças ainda dá para pôr 2 em cada caixa. Falta uma."
+                        },
+                        {
+                          "value": 3,
+                          "feedback": "Com 3 peças, elas podem ir para caixas diferentes."
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "12 encheria as quatro com 3. A pergunta pede uma caixa só."
                         },
                         {
                           "value": 7,
-                          "feedback": "7 numa caixa só pode acontecer, mas não acontece sempre."
+                          "feedback": "Com 7 peças dá para deixar 2, 2, 2 e 1."
                         }
                       ],
-                      "explanation": "Com 1 em cada caixa cabem só 6 peças. A peça que falta entra numa caixa que já tem 1. Alguma caixa fica com pelo menos 2."
+                      "explanation": "Dá para guardar 8 sem nenhuma chegar a 3: 2 em cada. A 9ª peça garante."
                     },
                     "representationTools": "math-board"
                   }
@@ -4159,7 +4263,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 40",
-        "description": "Resolver, conferir e explicar uma relação de gavetas.",
+        "description": "Resolver, conferir e explicar: garantir no maior azar.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4227,10 +4331,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Você guarda 3 peças em 2 caixas, do jeito que quiser. Uma das caixas sempre fica com pelo menos quantas peças?",
+                    "prompt": "Uma gaveta tem 6 meias azuis e 8 pretas. No escuro, quantas meias é preciso tirar para garantir 2 azuis?",
                     "hints": [
-                      "Tente deixar todas as caixas com o menor número de peças. Ponha uma em cada.",
-                      "Com 1 em cada caixa, cabem só 2 peças. Para onde vai a peça 3?"
+                      "Pense no maior azar: saem as pretas primeiro. Quantas são?",
+                      "No azar, saem as 8 pretas e 1 azul. São 9 meias. E a próxima?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4238,19 +4342,31 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 2,
+                      "value": 10,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 1,
-                          "feedback": "1 é a peça que sobrou. Ela entra numa caixa que já tem outra."
+                          "value": 2,
+                          "feedback": "2 meias podem sair pretas. É preciso garantir."
                         },
                         {
-                          "value": 3,
-                          "feedback": "3 numa caixa só pode acontecer, mas não acontece sempre."
+                          "value": 8,
+                          "feedback": "As 8 primeiras podem ser todas pretas."
+                        },
+                        {
+                          "value": 9,
+                          "feedback": "Com 9 meias, podem sair 8 pretas e só 1 azul."
+                        },
+                        {
+                          "value": 14,
+                          "feedback": "14 são todas. Dá para garantir com menos."
+                        },
+                        {
+                          "value": 4,
+                          "feedback": "Com 4 meias, todas podem ser pretas."
                         }
                       ],
-                      "explanation": "Com 1 em cada caixa cabem só 2 peças. A peça que falta entra numa caixa que já tem 1. Alguma caixa fica com pelo menos 2."
+                      "explanation": "No maior azar saem 8 pretas e 1 azul: 9 meias. A 10ª só pode ser azul."
                     },
                     "representationTools": "math-board"
                   }
@@ -4321,7 +4437,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 41",
-        "description": "Resolver, conferir e explicar uma relação de equacao.",
+        "description": "Resolver, conferir e explicar: equação.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4389,10 +4505,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Resolva 3x+4=19.",
+                    "prompt": "Resolva 3x + 4 = 19.",
                     "hints": [
-                      "3x quer dizer 3 vezes x. Tire 4 dos dois lados da balança.",
-                      "19 − 4 = 15. Então 3x = 15. Divida por 3."
+                      "3x quer dizer 3 vezes x. Tire o 4 dos dois lados.",
+                      "19 − 4 = 15. Três vezes x dá 15. Quanto vale x?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4405,14 +4521,22 @@
                       "misreads": [
                         {
                           "value": 15,
-                          "feedback": "15 é 3x, três vezes o valor. Falta dividir por 3."
+                          "feedback": "15 é quanto valem os três x juntos. Falta dividir por 3."
+                        },
+                        {
+                          "value": 7.666666666666667,
+                          "feedback": "Para desfazer o mais 4, tire 4."
                         },
                         {
                           "value": 12,
-                          "feedback": "3x é 3 vezes x. Para desfazer, divida por 3, não tire 3."
+                          "feedback": "12 tirou 4 e depois 3. O 3 está multiplicando."
+                        },
+                        {
+                          "value": 7,
+                          "feedback": "3 × 7 + 4 = 25. Passa de 19."
                         }
                       ],
-                      "explanation": "19 − 4 = 15 e 15 ÷ 3 = 5. Conferindo, 3 × 5 + 4 = 19."
+                      "explanation": "19 − 4 = 15, e 15 ÷ 3 = 5. Confira: 3 × 5 + 4 = 19."
                     },
                     "representationTools": "math-board"
                   }
@@ -4446,7 +4570,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Equacao",
+              "topic": "Equação",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -4483,7 +4607,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 42",
-        "description": "Resolver, conferir e explicar uma relação de equacao.",
+        "description": "Resolver, conferir e explicar: equação em situação.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4551,10 +4675,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Resolva 3x+5=23.",
+                    "prompt": "Alugar uma bicicleta custa R$ 5 fixos mais R$ 3 por hora. Júlio pagou R$ 26. Por quantas horas ele alugou?",
                     "hints": [
-                      "3x quer dizer 3 vezes x. Tire 5 dos dois lados da balança.",
-                      "23 − 5 = 18. Então 3x = 18. Divida por 3."
+                      "Tire primeiro o valor fixo, que não depende das horas.",
+                      "26 − 5 = 21 reais de horas. Cada hora custa 3."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4562,19 +4686,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 6,
+                      "value": 7,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 18,
-                          "feedback": "18 é 3x, três vezes o valor. Falta dividir por 3."
+                          "value": 21,
+                          "feedback": "21 são os reais pagos pelas horas. Falta dividir por 3."
                         },
                         {
-                          "value": 15,
-                          "feedback": "3x é 3 vezes x. Para desfazer, divida por 3, não tire 3."
+                          "value": 8.666666666666666,
+                          "feedback": "Tire os 5 reais fixos antes de dividir."
+                        },
+                        {
+                          "value": 8,
+                          "feedback": "8 horas custam 5 + 24 = 29 reais. Passa de 26."
+                        },
+                        {
+                          "value": 3.25,
+                          "feedback": "Os 5 reais são pagos uma vez só, e não a cada hora."
                         }
                       ],
-                      "explanation": "23 − 5 = 18 e 18 ÷ 3 = 6. Conferindo, 3 × 6 + 5 = 23."
+                      "explanation": "26 − 5 = 21, e 21 ÷ 3 = 7 horas. Confira: 5 + 7 × 3 = 26."
                     },
                     "representationTools": "math-board"
                   }
@@ -4608,7 +4740,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Equacao",
+              "topic": "Equação",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -4645,7 +4777,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 43",
-        "description": "Resolver, conferir e explicar uma relação de equacao.",
+        "description": "Resolver, conferir e explicar: repartir em partes desiguais.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4713,10 +4845,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Resolva 3x+6=15.",
+                    "prompt": "Dedé tem o triplo das figurinhas de Debinha. Juntos, eles têm 40. Quantas figurinhas Debinha tem?",
                     "hints": [
-                      "3x quer dizer 3 vezes x. Tire 6 dos dois lados da balança.",
-                      "15 − 6 = 9. Então 3x = 9. Divida por 3."
+                      "Desenhe Debinha com 1 parte. Dedé tem quantas partes iguais a essa?",
+                      "Ao todo são 1 + 3 = 4 partes, que valem 40. Quanto vale uma?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4724,19 +4856,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 3,
+                      "value": 10,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 9,
-                          "feedback": "9 é 3x, três vezes o valor. Falta dividir por 3."
+                          "value": 30,
+                          "feedback": "30 são as de Dedé. A pergunta é sobre Debinha."
                         },
                         {
-                          "value": 6,
-                          "feedback": "3x é 3 vezes x. Para desfazer, divida por 3, não tire 3."
+                          "value": 13.333333333333334,
+                          "feedback": "São 4 partes ao todo: 1 de Debinha e 3 de Dedé."
+                        },
+                        {
+                          "value": 20,
+                          "feedback": "20 é a metade. Dedé tem o triplo, e não o mesmo tanto."
+                        },
+                        {
+                          "value": 37,
+                          "feedback": "O triplo é 3 vezes, e não 3 a mais."
                         }
                       ],
-                      "explanation": "15 − 6 = 9 e 9 ÷ 3 = 3. Conferindo, 3 × 3 + 6 = 15."
+                      "explanation": "São 4 partes iguais: 40 ÷ 4 = 10. Debinha tem 10, e Dedé tem 30."
                     },
                     "representationTools": "math-board"
                   }
@@ -4770,7 +4910,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Equacao",
+              "topic": "Equação",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -4807,7 +4947,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 44",
-        "description": "Resolver, conferir e explicar uma relação de equacao.",
+        "description": "Resolver, conferir e explicar: duas trocas na balança.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4875,10 +5015,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Resolva 3x+2=14.",
+                    "prompt": "Duas bolas e um cubo pesam 13 g. Uma bola pesa 2 g a mais que o cubo. Quantos gramas pesa uma bola?",
                     "hints": [
-                      "3x quer dizer 3 vezes x. Tire 2 dos dois lados da balança.",
-                      "14 − 2 = 12. Então 3x = 12. Divida por 3."
+                      "Troque cada bola por um cubo e mais 2 g. Quantos cubos ficam no prato?",
+                      "Ficam 3 cubos e 4 g, que pesam 13 g. Ache o cubo e depois a bola."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4886,19 +5026,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 4,
+                      "value": 5,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 12,
-                          "feedback": "12 é 3x, três vezes o valor. Falta dividir por 3."
+                          "value": 3,
+                          "feedback": "3 g é o cubo. A bola pesa 2 g a mais."
                         },
                         {
-                          "value": 9,
-                          "feedback": "3x é 3 vezes x. Para desfazer, divida por 3, não tire 3."
+                          "value": 4.333333333333333,
+                          "feedback": "As três peças não pesam igual. A bola tem 2 g a mais."
+                        },
+                        {
+                          "value": 7,
+                          "feedback": "Duas bolas de 7 g já passam de 13 g."
+                        },
+                        {
+                          "value": 4,
+                          "feedback": "Se a bola pesa 4, o cubo pesa 2: 4 + 4 + 2 = 10."
                         }
                       ],
-                      "explanation": "14 − 2 = 12 e 12 ÷ 3 = 4. Conferindo, 3 × 4 + 2 = 14."
+                      "explanation": "3 cubos e 4 g pesam 13 g. Os 3 cubos pesam 9 g, e cada um, 3 g. A bola pesa 3 + 2 = 5 g."
                     },
                     "representationTools": "math-board"
                   }
@@ -4932,7 +5080,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Equacao",
+              "topic": "Equação",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -4969,173 +5117,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 45",
-        "description": "Resolver, conferir e explicar uma relação de potencias.",
-        "objectives": [
-          {
-            "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
-            "criterionKeys": ["resposta"]
-          }
-        ],
-        "criteria": [
-          {
-            "key": "resposta",
-            "statement": "Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
-            "verification": "interactive_check",
-            "scope": "creator_action",
-            "requiresAuthorialChange": false,
-            "ruleRef": "interactive-response-v1"
-          }
-        ],
-        "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
-        "startingInstructions": "Mapa do Inventor · 10 · Ciclos e potências. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
-        "playtestProcedure": [],
-        "homeGuide": null,
-        "professionalGuide": null,
-        "homeGuidance": [
-          "Leia sem enfatizar a resposta. Peça que a pessoa mostre sua estratégia.",
-          "Depois da correção, proponha outro caso e registre o apoio utilizado."
-        ],
-        "professionalGuidance": [
-          "Pedir uma hipótese em um exemplo concreto. Conferir número, unidade, notação e condições antes de usar uma expressão geral.",
-          "Relacionar caso pequeno, diagrama ou tabela e símbolo. Explicar o que permanece e o que muda em cada registro.",
-          "Registrar previsão e testar uma mudança por vez. Separar resultado observado e interpretação; oferecer modelo de registro.",
-          "Pedir alteração de um exemplo e discussão do limite da hipótese. Oferecer pistas por necessidade, sem pressupor autonomia por idade.",
-          "Justificativa curta com condições claras e aplicação em outro caso. Vários testes favoráveis não bastam para provar afirmação universal."
-        ],
-        "variants": [
-          {
-            "key": "individual",
-            "title": "Uma solução sua",
-            "modality": "interactive",
-            "interactionPolicy": {
-              "mode": "practice"
-            },
-            "audience": "home",
-            "devices": ["desktop", "tablet", "phone"],
-            "format": "solve",
-            "authorialContribution": "Construir uma solução, registrar o raciocínio e conferir as condições.",
-            "requiredChanges": [],
-            "baseline": null,
-            "solution": null,
-            "estimatedMinutes": 6,
-            "prerequisites": [],
-            "supports": [
-              "Exemplos numéricos antes da generalização. Diagrama, tabela e expressão conectados explicitamente. Planejar em etapas."
-            ],
-            "alternatives": [
-              "Responder por desenho ou fala com registro fiel por quem acompanha.",
-              "Usar botões e teclado quando o gesto motor não é o objetivo."
-            ],
-            "steps": [
-              {
-                "key": "resolver",
-                "title": "Sua solução",
-                "learnerDocument": null,
-                "workspace": {
-                  "kind": "interactive",
-                  "interaction": {
-                    "version": 1,
-                    "prompt": "Quanto vale 2 elevado a 4?",
-                    "hints": [
-                      "2 elevado a 4 é 2 × 2 × 2 × 2. Multiplique dois por vez.",
-                      "2 elevado a 3 é 8. Dobre: 2 × 8 = ?"
-                    ],
-                    "kind": "numeric",
-                    "config": {
-                      "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"]
-                    },
-                    "solution": {
-                      "value": 16,
-                      "tolerance": 0,
-                      "misreads": [
-                        {
-                          "value": 8,
-                          "feedback": "8 é 2 elevado a 3. Falta multiplicar por 2 mais uma vez."
-                        },
-                        {
-                          "value": 32,
-                          "feedback": "32 é 2 elevado a 5. Você multiplicou uma vez a mais."
-                        },
-                        {
-                          "value": 24,
-                          "feedback": "O número pequeno não fica ao lado. Ele diz quantas vezes o 2 se repete."
-                        }
-                      ],
-                      "explanation": "2 × 2 × 2 × 2 = 16."
-                    },
-                    "representationTools": "math-board"
-                  }
-                },
-                "learning": {
-                  "skillKey": "potencias",
-                  "problemFamilyKey": "mo:potencias:basic",
-                  "purpose": "independent-practice",
-                  "domain": "common",
-                  "sourceItemId": "mo.inventor.potencias.basic.1"
-                },
-                "criterionKeys": ["resposta"],
-                "assets": []
-              }
-            ]
-          }
-        ],
-        "record": {
-          "levels": {
-            "from": 6,
-            "to": 7
-          },
-          "suggestedAges": {
-            "from": 11,
-            "to": 12
-          },
-          "primaryArea": "ma-operacoes-calculo",
-          "secondaryAreas": [],
-          "ageBand": "inventor",
-          "learningArea": "matematica",
-          "pedagogicalClassifications": [
-            {
-              "ageBand": "inventor",
-              "topic": "Potencias",
-              "difficulty": {
-                "from": "basic",
-                "to": "basic"
-              },
-              "status": "reviewed",
-              "rationale": "Uma relação central explícita.",
-              "objective": "Resolver e conferir a relação deste problema.",
-              "prerequisites": ["Retomar o conceito correspondente no curso."],
-              "supports": [
-                "Exemplos numéricos antes da generalização. Diagrama, tabela e expressão conectados explicitamente. Planejar em etapas."
-              ],
-              "rubricVersion": 1
-            }
-          ]
-        },
-        "learning": {
-          "sourceNamespace": "sistemazero.matematica.olimpica",
-          "sourceKey": "mo.inventor.potencias.basic.1",
-          "sourceKind": "mission",
-          "skillKeys": ["potencias"],
-          "prerequisiteKeys": [],
-          "trackKeys": [],
-          "stage": "practice",
-          "gradeRange": {
-            "from": 6,
-            "to": 7
-          }
-        }
-      }
-    },
-    {
-      "sourceNamespace": "sistemazero.matematica.olimpica",
-      "key": "mo.inventor.potencias.basic.2",
-      "contentVersion": 2,
-      "content": {
-        "title": "Básico · Desafio 46",
-        "description": "Resolver, conferir e explicar uma relação de potencias.",
+        "description": "Resolver, conferir e explicar: potências.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5205,8 +5187,8 @@
                     "version": 1,
                     "prompt": "Quanto vale 2 elevado a 5?",
                     "hints": [
-                      "2 elevado a 5 é 2 × 2 × 2 × 2 × 2. Multiplique dois por vez.",
-                      "2 elevado a 4 é 16. Dobre: 2 × 16 = ?"
+                      "2 elevado a 5 é o 2 multiplicado por ele mesmo, com 5 fatores.",
+                      "2 × 2 × 2 × 2 = 16. Falta multiplicar por mais um 2."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5219,22 +5201,192 @@
                       "misreads": [
                         {
                           "value": 10,
-                          "feedback": "10 é 2 × 5. Aqui o 2 é multiplicado por ele mesmo."
-                        },
-                        {
-                          "value": 25,
-                          "feedback": "O número pequeno não fica ao lado. Ele diz quantas vezes o 2 se repete."
+                          "feedback": "10 é 2 × 5. Aqui o 2 aparece 5 vezes numa conta de vezes."
                         },
                         {
                           "value": 16,
-                          "feedback": "16 é 2 elevado a 4. Falta multiplicar por 2 mais uma vez."
+                          "feedback": "16 tem quatro fatores 2. Falta mais um."
+                        },
+                        {
+                          "value": 25,
+                          "feedback": "25 é 5 × 5. O número que se repete é o 2."
                         },
                         {
                           "value": 64,
-                          "feedback": "64 é 2 elevado a 6. Você multiplicou uma vez a mais."
+                          "feedback": "64 tem seis fatores 2. São só cinco."
                         }
                       ],
                       "explanation": "2 × 2 × 2 × 2 × 2 = 32."
+                    },
+                    "representationTools": "math-board"
+                  }
+                },
+                "learning": {
+                  "skillKey": "potencias",
+                  "problemFamilyKey": "mo:potencias:basic",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "mo.inventor.potencias.basic.1"
+                },
+                "criterionKeys": ["resposta"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 6,
+            "to": 7
+          },
+          "suggestedAges": {
+            "from": 11,
+            "to": 12
+          },
+          "primaryArea": "ma-operacoes-calculo",
+          "secondaryAreas": [],
+          "ageBand": "inventor",
+          "learningArea": "matematica",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "inventor",
+              "topic": "Potências",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "Uma relação central explícita.",
+              "objective": "Resolver e conferir a relação deste problema.",
+              "prerequisites": ["Retomar o conceito correspondente no curso."],
+              "supports": [
+                "Exemplos numéricos antes da generalização. Diagrama, tabela e expressão conectados explicitamente. Planejar em etapas."
+              ],
+              "rubricVersion": 1
+            }
+          ]
+        },
+        "learning": {
+          "sourceNamespace": "sistemazero.matematica.olimpica",
+          "sourceKey": "mo.inventor.potencias.basic.1",
+          "sourceKind": "mission",
+          "skillKeys": ["potencias"],
+          "prerequisiteKeys": [],
+          "trackKeys": [],
+          "stage": "practice",
+          "gradeRange": {
+            "from": 6,
+            "to": 7
+          }
+        }
+      }
+    },
+    {
+      "sourceNamespace": "sistemazero.matematica.olimpica",
+      "key": "mo.inventor.potencias.basic.2",
+      "contentVersion": 2,
+      "content": {
+        "title": "Básico · Desafio 46",
+        "description": "Resolver, conferir e explicar: potências.",
+        "objectives": [
+          {
+            "key": "objetivo",
+            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "criterionKeys": ["resposta"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "resposta",
+            "statement": "Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [],
+        "startingInstructions": "Mapa do Inventor · 10 · Ciclos e potências. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Leia sem enfatizar a resposta. Peça que a pessoa mostre sua estratégia.",
+          "Depois da correção, proponha outro caso e registre o apoio utilizado."
+        ],
+        "professionalGuidance": [
+          "Pedir uma hipótese em um exemplo concreto. Conferir número, unidade, notação e condições antes de usar uma expressão geral.",
+          "Relacionar caso pequeno, diagrama ou tabela e símbolo. Explicar o que permanece e o que muda em cada registro.",
+          "Registrar previsão e testar uma mudança por vez. Separar resultado observado e interpretação; oferecer modelo de registro.",
+          "Pedir alteração de um exemplo e discussão do limite da hipótese. Oferecer pistas por necessidade, sem pressupor autonomia por idade.",
+          "Justificativa curta com condições claras e aplicação em outro caso. Vários testes favoráveis não bastam para provar afirmação universal."
+        ],
+        "variants": [
+          {
+            "key": "individual",
+            "title": "Uma solução sua",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "practice"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Construir uma solução, registrar o raciocínio e conferir as condições.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 6,
+            "prerequisites": [],
+            "supports": [
+              "Exemplos numéricos antes da generalização. Diagrama, tabela e expressão conectados explicitamente. Planejar em etapas."
+            ],
+            "alternatives": [
+              "Responder por desenho ou fala com registro fiel por quem acompanha.",
+              "Usar botões e teclado quando o gesto motor não é o objetivo."
+            ],
+            "steps": [
+              {
+                "key": "resolver",
+                "title": "Sua solução",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Quanto vale 3³, que se lê 3 ao cubo?",
+                    "hints": [
+                      "3³ é 3 × 3 × 3. Faça a primeira multiplicação.",
+                      "3 × 3 = 9. Agora 9 × 3 = ?"
+                    ],
+                    "kind": "numeric",
+                    "config": {
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
+                    },
+                    "solution": {
+                      "value": 27,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 9,
+                          "feedback": "9 é 3 × 3. Falta multiplicar por mais um 3."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "6 é 3 + 3. Aqui a conta é de vezes."
+                        },
+                        {
+                          "value": 81,
+                          "feedback": "81 tem quatro fatores 3. São só três."
+                        },
+                        {
+                          "value": 33,
+                          "feedback": "O 3 pequeno diz quantas vezes o 3 aparece na conta."
+                        }
+                      ],
+                      "explanation": "3 × 3 × 3 = 27. É o número de cubinhos num cubo de lado 3."
                     },
                     "representationTools": "math-board"
                   }
@@ -5268,7 +5420,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Potencias",
+              "topic": "Potências",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -5305,7 +5457,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 47",
-        "description": "Resolver, conferir e explicar uma relação de potencias.",
+        "description": "Resolver, conferir e explicar: final que se repete.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5373,10 +5525,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Quanto vale 2 elevado a 6?",
+                    "prompt": "Qual é o último algarismo de 2 elevado a 10?",
                     "hints": [
-                      "2 elevado a 6 é 2 × 2 × 2 × 2 × 2 × 2. Multiplique dois por vez.",
-                      "2 elevado a 5 é 32. Dobre: 2 × 32 = ?"
+                      "Olhe só o último algarismo de cada potência: 2, 4, 8, 16, 32... Ele se repete?",
+                      "Os finais repetem 2, 4, 8, 6. O 9º é 2 de novo. E o 10º?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5384,31 +5536,31 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 64,
+                      "value": 4,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 12,
-                          "feedback": "12 é 2 × 6. Aqui o 2 é multiplicado por ele mesmo."
+                          "value": 2,
+                          "feedback": "2 é o final da 9ª potência. Falta mais um passo."
                         },
                         {
-                          "value": 36,
-                          "feedback": "36 é 6 × 6. O número que se repete é o 2."
+                          "value": 0,
+                          "feedback": "20 é 2 × 10. Aqui o 2 se multiplica 10 vezes."
                         },
                         {
-                          "value": 32,
-                          "feedback": "32 é 2 elevado a 5. Falta multiplicar por 2 mais uma vez."
+                          "value": 8,
+                          "feedback": "8 é o final da 3ª, da 7ª e da 11ª potência."
                         },
                         {
-                          "value": 128,
-                          "feedback": "128 é 2 elevado a 7. Você multiplicou uma vez a mais."
+                          "value": 6,
+                          "feedback": "6 é o final da 4ª e da 8ª potência."
                         },
                         {
-                          "value": 26,
-                          "feedback": "O número pequeno não fica ao lado. Ele diz quantas vezes o 2 se repete."
+                          "value": 1024,
+                          "feedback": "1024 é a potência inteira. A pergunta pede só o último algarismo."
                         }
                       ],
-                      "explanation": "2 × 2 × 2 × 2 × 2 × 2 = 64."
+                      "explanation": "Os finais repetem 2, 4, 8, 6. O 10º é igual ao 2º: 4. E 2 elevado a 10 é 1024."
                     },
                     "representationTools": "math-board"
                   }
@@ -5442,7 +5594,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Potencias",
+              "topic": "Potências",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -5479,7 +5631,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 48",
-        "description": "Resolver, conferir e explicar uma relação de potencias.",
+        "description": "Resolver, conferir e explicar: potências em situação.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5547,31 +5699,38 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Quanto vale 2 elevado a 2?",
-                    "hints": ["2 elevado a 2 é 2 × 2. Multiplique dois por vez.", "2 × 2 = ?"],
+                    "prompt": "Uma árvore tem 2 galhos. Cada galho tem 5 ramos, e cada ramo tem 5 folhas. Quantas folhas há?",
+                    "hints": [
+                      "Conte os ramos primeiro. Depois as folhas de cada ramo.",
+                      "São 2 × 5 = 10 ramos. Cada um tem 5 folhas."
+                    ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 4,
+                      "value": 50,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 2,
-                          "feedback": "2 é 2 elevado a 1. Falta multiplicar por 2 mais uma vez."
+                          "value": 12,
+                          "feedback": "12 somou tudo. Cada galho tem os seus ramos, e cada ramo tem as suas folhas."
                         },
                         {
-                          "value": 8,
-                          "feedback": "8 é 2 elevado a 3. Você multiplicou uma vez a mais."
+                          "value": 10,
+                          "feedback": "10 são os ramos. Falta contar as folhas."
                         },
                         {
-                          "value": 22,
-                          "feedback": "O número pequeno não fica ao lado. Ele diz quantas vezes o 2 se repete."
+                          "value": 25,
+                          "feedback": "25 são as folhas de um galho só. São 2 galhos."
+                        },
+                        {
+                          "value": 100,
+                          "feedback": "100 usou o 2 duas vezes. Só os 5 se repetem: 2 × 5 × 5."
                         }
                       ],
-                      "explanation": "2 × 2 = 4. Aqui a potência é igual a 2 + 2, mas isso só acontece com o 2 elevado a 2."
+                      "explanation": "2 × 5 × 5 = 2 × 5² = 50 folhas."
                     },
                     "representationTools": "math-board"
                   }
@@ -5605,7 +5764,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Potencias",
+              "topic": "Potências",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -5642,7 +5801,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 49",
-        "description": "Resolver, conferir e explicar uma relação de angulos.",
+        "description": "Resolver, conferir e explicar uma relação de ângulos.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5779,7 +5938,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Angulos",
+              "topic": "Ângulos",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"

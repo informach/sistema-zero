@@ -17,7 +17,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 125",
-        "description": "Resolver, conferir e explicar uma relação de calendario.",
+        "description": "Resolver, conferir e explicar uma relação de calendário.",
         "objectives": [
           {
             "key": "objetivo",
@@ -154,7 +154,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Calendario",
+              "topic": "Calendário",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -191,7 +191,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 126",
-        "description": "Resolver, conferir e explicar uma relação de calendario.",
+        "description": "Resolver, conferir e explicar: horário de começo.",
         "objectives": [
           {
             "key": "objetivo",
@@ -259,42 +259,40 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um filme começa às 9h45 e dura 85 minutos. Quantos minutos depois das 10h ele termina?",
+                    "prompt": "Um filme dura 95 minutos e terminou às 21h10. A que horas ele começou?",
                     "hints": [
-                      "Quantos minutos faltam de 9h45 até 10h? Tire esses minutos.",
-                      "De 9h45 até 10h são 15 minutos. 85 − 15 = ?"
+                      "Volte 1 hora inteira a partir de 21h10. Quantos minutos ainda faltam?",
+                      "95 minutos são 1 hora e 35 minutos. De 21h10, volte para 20h10 e depois mais 35."
                     ],
-                    "kind": "numeric",
+                    "kind": "choice",
                     "config": {
-                      "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"]
+                      "choices": [
+                        {
+                          "id": "opcao-54c536c65ee2c6149db4e0ff",
+                          "label": "19h35"
+                        },
+                        {
+                          "id": "opcao-9d9dfde46a8b82830a2874fa",
+                          "label": "20h15"
+                        },
+                        {
+                          "id": "opcao-e5888fe2c2081d4ef1882d44",
+                          "label": "19h45"
+                        },
+                        {
+                          "id": "opcao-7b45091c650ee9cf0dc384e8",
+                          "label": "22h45"
+                        }
+                      ]
                     },
                     "solution": {
-                      "value": 70,
-                      "tolerance": 0,
-                      "misreads": [
-                        {
-                          "value": 85,
-                          "feedback": "85 é a duração toda. Uma parte dela foi antes das 10h."
-                        },
-                        {
-                          "value": 15,
-                          "feedback": "15 minutos é a parte antes das 10h."
-                        },
-                        {
-                          "value": 40,
-                          "feedback": "Você tirou 45. De 9h45 até 10h são só 15 minutos."
-                        },
-                        {
-                          "value": 100,
-                          "feedback": "Você somou. Os 15 minutos ficam antes das 10h."
-                        },
-                        {
-                          "value": 130,
-                          "feedback": "Você somou os 45 minutos. Conte a partir das 10h."
-                        }
-                      ],
-                      "explanation": "De 9h45 até 10h são 15 minutos. 85 − 15 = 70 minutos depois das 10h."
+                      "answerId": "opcao-54c536c65ee2c6149db4e0ff",
+                      "explanation": "Voltando 1 hora, são 20h10. Voltando mais 35 minutos, são 19h35.",
+                      "feedbackByChoiceId": {
+                        "opcao-9d9dfde46a8b82830a2874fa": "De 20h15 a 21h10 são 55 minutos. Faltam 40.",
+                        "opcao-e5888fe2c2081d4ef1882d44": "De 19h45 a 21h10 são 85 minutos. Faltam 10.",
+                        "opcao-7b45091c650ee9cf0dc384e8": "22h45 é 95 minutos depois. Volte no tempo."
+                      }
                     },
                     "representationTools": "math-board"
                   }
@@ -328,7 +326,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Calendario",
+              "topic": "Calendário",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -365,7 +363,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 127",
-        "description": "Resolver, conferir e explicar uma relação de calendario.",
+        "description": "Resolver, conferir e explicar: menor múltiplo comum.",
         "objectives": [
           {
             "key": "objetivo",
@@ -433,10 +431,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um filme começa às 9h45 e dura 90 minutos. Quantos minutos depois das 10h ele termina?",
+                    "prompt": "Dois sinais tocam juntos agora. Um toca a cada 16 segundos, e o outro, a cada 24. Daqui a quantos segundos eles tocam juntos de novo?",
                     "hints": [
-                      "Quantos minutos faltam de 9h45 até 10h? Tire esses minutos.",
-                      "De 9h45 até 10h são 15 minutos. 90 − 15 = ?"
+                      "Liste os momentos de cada sinal. Qual é o primeiro que aparece nas duas listas?",
+                      "Liste os tempos do sinal de 24. Qual é o primeiro que também está na tabuada do 16?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -444,31 +442,31 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 75,
+                      "value": 48,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 90,
-                          "feedback": "90 é a duração toda. Uma parte dela foi antes das 10h."
+                          "value": 40,
+                          "feedback": "40 somou os dois tempos. O sinal de 16 não toca aos 40."
                         },
                         {
-                          "value": 15,
-                          "feedback": "15 minutos é a parte antes das 10h."
+                          "value": 8,
+                          "feedback": "8 divide os dois números, mas nenhum sinal toca aos 8."
                         },
                         {
-                          "value": 45,
-                          "feedback": "Você tirou 45. De 9h45 até 10h são só 15 minutos."
+                          "value": 384,
+                          "feedback": "384 serve, mas eles tocam juntos antes."
                         },
                         {
-                          "value": 105,
-                          "feedback": "Você somou. Os 15 minutos ficam antes das 10h."
+                          "value": 24,
+                          "feedback": "24 não está na tabuada do 16."
                         },
                         {
-                          "value": 135,
-                          "feedback": "Você somou os 45 minutos. Conte a partir das 10h."
+                          "value": 96,
+                          "feedback": "96 também serve, mas eles tocam juntos antes."
                         }
                       ],
-                      "explanation": "De 9h45 até 10h são 15 minutos. 90 − 15 = 75 minutos depois das 10h."
+                      "explanation": "O de 16 toca aos 16, 32 e 48. O de 24, aos 24 e 48. O primeiro em comum é 48."
                     },
                     "representationTools": "math-board"
                   }
@@ -502,7 +500,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Calendario",
+              "topic": "Calendário",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -539,7 +537,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 128",
-        "description": "Resolver, conferir e explicar uma relação de calendario.",
+        "description": "Resolver, conferir e explicar: menor múltiplo comum com horário.",
         "objectives": [
           {
             "key": "objetivo",
@@ -607,42 +605,40 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um filme começa às 9h45 e dura 70 minutos. Quantos minutos depois das 10h ele termina?",
+                    "prompt": "Um ônibus sai a cada 12 minutos, e outro, a cada 18 minutos. Os dois saíram juntos às 8h10. A que horas eles saem juntos de novo?",
                     "hints": [
-                      "Quantos minutos faltam de 9h45 até 10h? Tire esses minutos.",
-                      "De 9h45 até 10h são 15 minutos. 70 − 15 = ?"
+                      "Daqui a quantos minutos os dois saem juntos? Liste os tempos de cada um.",
+                      "O primeiro sai aos 12, 24 e 36. O segundo, aos 18 e 36. Some isso às 8h10."
                     ],
-                    "kind": "numeric",
+                    "kind": "choice",
                     "config": {
-                      "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"]
+                      "choices": [
+                        {
+                          "id": "opcao-696f7c8d6a716e4b1c7b7920",
+                          "label": "8h40"
+                        },
+                        {
+                          "id": "opcao-d4f105daef83a50127d493b7",
+                          "label": "8h46"
+                        },
+                        {
+                          "id": "opcao-53e50730a7279345f76804de",
+                          "label": "8h16"
+                        },
+                        {
+                          "id": "opcao-10c9c5c294ba450b244e7d5d",
+                          "label": "9h22"
+                        }
+                      ]
                     },
                     "solution": {
-                      "value": 55,
-                      "tolerance": 0,
-                      "misreads": [
-                        {
-                          "value": 70,
-                          "feedback": "70 é a duração toda. Uma parte dela foi antes das 10h."
-                        },
-                        {
-                          "value": 15,
-                          "feedback": "15 minutos é a parte antes das 10h."
-                        },
-                        {
-                          "value": 25,
-                          "feedback": "Você tirou 45. De 9h45 até 10h são só 15 minutos."
-                        },
-                        {
-                          "value": 85,
-                          "feedback": "Você somou. Os 15 minutos ficam antes das 10h."
-                        },
-                        {
-                          "value": 115,
-                          "feedback": "Você somou os 45 minutos. Conte a partir das 10h."
-                        }
-                      ],
-                      "explanation": "De 9h45 até 10h são 15 minutos. 70 − 15 = 55 minutos depois das 10h."
+                      "answerId": "opcao-d4f105daef83a50127d493b7",
+                      "explanation": "Os dois saem juntos 36 minutos depois: 8h10 mais 36 minutos são 8h46.",
+                      "feedbackByChoiceId": {
+                        "opcao-696f7c8d6a716e4b1c7b7920": "8h40 é 30 minutos depois, 12 + 18. O ônibus de 12 não sai nesse horário.",
+                        "opcao-53e50730a7279345f76804de": "8h16 é 6 minutos depois. Nenhum dos dois sai antes de 12 minutos.",
+                        "opcao-10c9c5c294ba450b244e7d5d": "9h22 é 72 minutos depois. Eles saem juntos antes."
+                      }
                     },
                     "representationTools": "math-board"
                   }
@@ -676,7 +672,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Calendario",
+              "topic": "Calendário",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -967,10 +963,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "As quatro peças têm 5, 5, 1 e 1 cubinhos. Quantos cubinhos há ao todo?",
+                    "prompt": "A caixa mede 3 por 2 por 2 cubinhos. Duas peças têm 5 cubinhos cada. Quantos cubinhos faltam para encher a caixa?",
                     "hints": [
-                      "Conte os cubinhos de cada peça, até os que ficam atrás.",
-                      "5 + 5 + 1 + 1 = ?"
+                      "Quantos cubinhos cabem na caixa inteira?",
+                      "A caixa leva 3 × 2 × 2 cubinhos. Quantos cubinhos as duas peças têm juntas?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -978,27 +974,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 12,
+                      "value": 2,
                       "tolerance": 0,
                       "misreads": [
                         {
+                          "value": 12,
+                          "feedback": "12 é a caixa inteira. As peças já ocupam 10."
+                        },
+                        {
+                          "value": 7,
+                          "feedback": "7 é 3 + 2 + 2, e as medidas da caixa se multiplicam. Mas não é isso que falta."
+                        },
+                        {
                           "value": 10,
-                          "feedback": "10 são só as duas peças maiores. Faltam as duas pequenas."
+                          "feedback": "10 são as duas peças juntas."
                         },
                         {
-                          "value": 4,
-                          "feedback": "4 é a quantidade de peças. Conte os cubinhos."
-                        },
-                        {
-                          "value": 11,
-                          "feedback": "Falta uma peça pequena."
-                        },
-                        {
-                          "value": 6,
-                          "feedback": "Falta uma das peças maiores."
+                          "value": 1,
+                          "feedback": "Conte de novo: a caixa leva 12, e as peças têm 5 + 5."
                         }
                       ],
-                      "explanation": "5 + 5 + 1 + 1 = 12 cubinhos."
+                      "explanation": "A caixa leva 3 × 2 × 2 = 12 cubinhos. As peças têm 10. Faltam 2."
                     },
                     "representationTools": "math-board"
                   }
@@ -1030,7 +1026,7 @@
                     "config": {
                       "challenge": {
                         "id": "mo-inventor-1",
-                        "nome": "Montagem 3×2×2",
+                        "nome": "Montagem 3 × 2 × 2",
                         "conhecidoComo": "Oficina de peças do Sistema Zero",
                         "faixa": "b",
                         "objetivo": "Cubra o alvo com todas as peças, sem sobreposição e sem espaços vazios.",

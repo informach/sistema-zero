@@ -17,7 +17,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 85",
-        "description": "Resolver, conferir e explicar uma relação de multiplicar decompor.",
+        "description": "Resolver, conferir e explicar: divisível por 3.",
         "objectives": [
           {
             "key": "objetivo",
@@ -85,10 +85,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Calcule 22×14 decompondo o segundo fator em 10+4.",
+                    "prompt": "Qual é o maior algarismo que pode ficar no lugar do □ para 4□2 ser divisível por 3?",
                     "hints": [
-                      "Separe o 14 em 10 + 4. Multiplique 22 por cada parte e some.",
-                      "22 × 10 = 220 e 22 × 4 = 88. Agora some: 220 + 88 = ?"
+                      "Um número é divisível por 3 quando a soma dos algarismos dele também é.",
+                      "4 + 2 = 6. Que algarismos, somados a 6, dão um número da tabuada do 3?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -96,27 +96,31 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 308,
+                      "value": 9,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 220,
-                          "feedback": "220 é só 22 × 10. Falta 22 × 4."
+                          "value": 6,
+                          "feedback": "6 serve, porque 4 + 6 + 2 = 12. Mas há um maior."
                         },
                         {
-                          "value": 88,
-                          "feedback": "88 é só 22 × 4. Falta 22 × 10."
+                          "value": 3,
+                          "feedback": "3 serve, porque 4 + 3 + 2 = 9. Mas há maiores."
                         },
                         {
-                          "value": 224,
-                          "feedback": "224 soma 4. Mas é 22 × 4 que falta somar."
+                          "value": 0,
+                          "feedback": "0 serve, porque 4 + 0 + 2 = 6. Mas é o menor de todos."
                         },
                         {
-                          "value": 36,
-                          "feedback": "36 é 22 + 14. A conta é de multiplicar."
+                          "value": 8,
+                          "feedback": "4 + 8 + 2 = 14, e 14 não está na tabuada do 3."
+                        },
+                        {
+                          "value": 7,
+                          "feedback": "4 + 7 + 2 = 13, e 13 não está na tabuada do 3."
                         }
                       ],
-                      "explanation": "22 × 10 = 220 e 22 × 4 = 88. 220 + 88 = 308."
+                      "explanation": "Servem 0, 3, 6 e 9. O maior é 9: 4 + 9 + 2 = 15, e 492 ÷ 3 = 164."
                     },
                     "representationTools": "math-board"
                   }
@@ -150,7 +154,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Multiplicar decompor",
+              "topic": "Multiplicação por partes",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -187,7 +191,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 86",
-        "description": "Resolver, conferir e explicar uma relação de divisao euclidiana.",
+        "description": "Resolver, conferir e explicar uma relação de divisão com resto.",
         "objectives": [
           {
             "key": "objetivo",
@@ -316,7 +320,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Divisao euclidiana",
+              "topic": "Divisão com resto",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -353,7 +357,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 87",
-        "description": "Resolver, conferir e explicar uma relação de divisao euclidiana.",
+        "description": "Resolver, conferir e explicar: divisível por 9.",
         "objectives": [
           {
             "key": "objetivo",
@@ -421,10 +425,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é o quociente inteiro de 1106 dividido por 7?",
+                    "prompt": "Que algarismo no lugar do □ deixa 5□1 divisível por 9?",
                     "hints": [
-                      "Quantos grupos de 7 cabem em 1106? Comece com 100 grupos, que são 700.",
-                      "150 grupos de 7 são 1050. Sobram 56. Quantos 7 ainda cabem em 56?"
+                      "Para ser divisível por 9, a soma dos algarismos também precisa ser.",
+                      "5 + 1 = 6. Quanto falta para 9?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -432,23 +436,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 158,
+                      "value": 3,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 159,
-                          "feedback": "7 × 159 = 1113, que passa de 1106."
+                          "value": 9,
+                          "feedback": "5 + 9 + 1 = 15, e 15 não está na tabuada do 9."
                         },
                         {
-                          "value": 157,
-                          "feedback": "7 × 157 = 1099. Ainda cabe mais um grupo de 7."
+                          "value": 0,
+                          "feedback": "5 + 0 + 1 = 6. Serve para o 3, mas não para o 9."
                         },
                         {
-                          "value": 150,
-                          "feedback": "Com 150 grupos ainda sobram 56. Dá para formar mais grupos de 7."
+                          "value": 6,
+                          "feedback": "5 + 6 + 1 = 12. Serve para o 3, mas não para o 9."
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "No □ cabe um algarismo só, de 0 a 9."
                         }
                       ],
-                      "explanation": "7 × 158 = 1106, sem sobra. O quociente inteiro, a quantidade de grupos completos, é 158."
+                      "explanation": "5 + 3 + 1 = 9, e 531 ÷ 9 = 59."
                     },
                     "representationTools": "math-board"
                   }
@@ -482,7 +490,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Divisao euclidiana",
+              "topic": "Divisão com resto",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -519,7 +527,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 88",
-        "description": "Resolver, conferir e explicar uma relação de divisao euclidiana.",
+        "description": "Resolver, conferir e explicar: divisível por 3 e não por 9.",
         "objectives": [
           {
             "key": "objetivo",
@@ -587,38 +595,40 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é o quociente inteiro de 1123 dividido por 7?",
+                    "prompt": "O número 2□4 é divisível por 3, mas não por 9. Que algarismos podem ficar no □?",
                     "hints": [
-                      "Quantos grupos de 7 cabem em 1123? Comece com 100 grupos, que são 700.",
-                      "150 grupos de 7 são 1050. Sobram 73. Quantos 7 ainda cabem em 73?"
+                      "Ache primeiro os que servem para o 3. Depois tire o que serve para o 9.",
+                      "Para o 3 servem 0, 3, 6 e 9. Com qual deles a soma dá 9?"
                     ],
-                    "kind": "numeric",
+                    "kind": "choice",
                     "config": {
-                      "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"]
+                      "choices": [
+                        {
+                          "id": "opcao-a6cf5ec2e597be52a7108eff",
+                          "label": "0, 3, 6 e 9"
+                        },
+                        {
+                          "id": "opcao-4e07408562bedb8b60ce05c1",
+                          "label": "3"
+                        },
+                        {
+                          "id": "opcao-c5a5ea4d526f42d6f254c6e7",
+                          "label": "0, 6 e 9"
+                        },
+                        {
+                          "id": "opcao-acb559fbaa14bb97423694b6",
+                          "label": "6 e 9"
+                        }
+                      ]
                     },
                     "solution": {
-                      "value": 160,
-                      "tolerance": 0,
-                      "misreads": [
-                        {
-                          "value": 161,
-                          "feedback": "7 × 161 = 1127, que passa de 1123."
-                        },
-                        {
-                          "value": 159,
-                          "feedback": "7 × 159 = 1113. Ainda cabe mais um grupo de 7."
-                        },
-                        {
-                          "value": 3,
-                          "feedback": "3 é o que sobra. A pergunta quer quantos grupos se formam."
-                        },
-                        {
-                          "value": 150,
-                          "feedback": "Com 150 grupos ainda sobram 73. Dá para formar mais grupos de 7."
-                        }
-                      ],
-                      "explanation": "7 × 160 = 1120 e sobram 3. O quociente inteiro, a quantidade de grupos completos, é 160."
+                      "answerId": "opcao-c5a5ea4d526f42d6f254c6e7",
+                      "explanation": "Para o 3 servem 0, 3, 6 e 9. Com 3, a soma é 9 e o número é divisível por 9. Ficam 0, 6 e 9.",
+                      "feedbackByChoiceId": {
+                        "opcao-a6cf5ec2e597be52a7108eff": "Com 3, a soma é 9, e o número fica divisível por 9. Esse não pode.",
+                        "opcao-4e07408562bedb8b60ce05c1": "Com 3, a soma é 9. Aí ele é divisível por 9, e não pode ser.",
+                        "opcao-acb559fbaa14bb97423694b6": "Teste o 0: 2 + 0 + 4 = 6. Dá para dividir por 3, mas não por 9."
+                      }
                     },
                     "representationTools": "math-board"
                   }
@@ -652,7 +662,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Divisao euclidiana",
+              "topic": "Divisão com resto",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -689,7 +699,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 89",
-        "description": "Resolver, conferir e explicar uma relação de divisao euclidiana.",
+        "description": "Resolver, conferir e explicar: soma de um grupo que se repete.",
         "objectives": [
           {
             "key": "objetivo",
@@ -757,10 +767,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é o quociente inteiro de 1044 dividido por 7?",
+                    "prompt": "Uma sequência repete sempre 2, 1, 5. Qual é a soma dos 20 primeiros números?",
                     "hints": [
-                      "Quantos grupos de 7 cabem em 1044? Comece com 100 grupos, que são 700.",
-                      "140 grupos de 7 são 980. Sobram 64. Quantos 7 ainda cabem em 64?"
+                      "Some um grupo: 2 + 1 + 5. Depois veja quantos grupos cabem em 20.",
+                      "São 6 grupos de soma 8, ou 18 números. Faltam os 2 seguintes."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -768,27 +778,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 149,
+                      "value": 51,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 150,
-                          "feedback": "7 × 150 = 1050, que passa de 1044."
+                          "value": 48,
+                          "feedback": "48 são os 6 grupos inteiros. Faltam o 19º e o 20º números."
                         },
                         {
-                          "value": 148,
-                          "feedback": "7 × 148 = 1036. Ainda cabe mais um grupo de 7."
+                          "value": 56,
+                          "feedback": "56 são 7 grupos, ou 21 números. São só 20."
                         },
                         {
-                          "value": 1,
-                          "feedback": "1 é o que sobra. A pergunta quer quantos grupos se formam."
+                          "value": 50,
+                          "feedback": "Os 2 números que faltam são 2 e 1. Some os dois."
                         },
                         {
-                          "value": 140,
-                          "feedback": "Com 140 grupos ainda sobram 64. Dá para formar mais grupos de 7."
+                          "value": 160,
+                          "feedback": "8 é a soma de 3 números, e não de cada um."
                         }
                       ],
-                      "explanation": "7 × 149 = 1043 e sobra 1. O quociente inteiro, a quantidade de grupos completos, é 149."
+                      "explanation": "6 grupos somam 6 × 8 = 48. Os 2 que faltam são 2 e 1: 48 + 2 + 1 = 51."
                     },
                     "representationTools": "math-board"
                   }
@@ -822,7 +832,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Divisao euclidiana",
+              "topic": "Divisão com resto",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -859,7 +869,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 90",
-        "description": "Resolver, conferir e explicar uma relação de poligonos.",
+        "description": "Resolver, conferir e explicar: ângulos com retas paralelas.",
         "objectives": [
           {
             "key": "objetivo",
@@ -927,10 +937,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um polígono convexo tem 7 lados. Em quantos triângulos ele se divide ao traçar todas as diagonais a partir de um vértice?",
+                    "prompt": "Duas ruas paralelas são cortadas por uma avenida. O ângulo amarelo, na rua de cima, mede 130°. Quanto mede o ângulo azul, na rua de baixo?",
                     "hints": [
-                      "Fique em um vértice só. Ligue esse vértice a cada um que não é vizinho dele.",
-                      "Saem 4 diagonais. Conte os triângulos: há um a mais que as diagonais."
+                      "Copie o ângulo amarelo na rua de baixo. O que ele forma com o azul?",
+                      "Os dois juntos formam meia-volta, que tem 180°. Quanto falta para 130?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -938,23 +948,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 5,
+                      "value": 50,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 4,
-                          "feedback": "4 é a quantidade de diagonais. Conte os triângulos entre elas."
+                          "value": 130,
+                          "feedback": "130 é a cópia do amarelo. O azul fica ao lado dela."
                         },
                         {
-                          "value": 7,
-                          "feedback": "7 é a quantidade de lados. Conte os triângulos do desenho."
+                          "value": 40,
+                          "feedback": "40 é 130 − 90. Os dois juntos formam 180, e não 90."
                         },
                         {
-                          "value": 6,
-                          "feedback": "O vértice de onde você sai tem dois vizinhos. Não dá para fazer triângulo com esses dois lados sozinhos."
+                          "value": 230,
+                          "feedback": "230 é o que falta para a volta toda. Aqui é meia-volta."
                         }
                       ],
-                      "explanation": "De um vértice saem 4 diagonais, que formam 5 triângulos: 7 − 2 = 5."
+                      "explanation": "A cópia do amarelo mede 130° e forma meia-volta com o azul: 180 − 130 = 50."
                     },
                     "representationTools": "math-board"
                   }
@@ -988,7 +998,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Poligonos",
+              "topic": "Polígonos",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -1025,7 +1035,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 91",
-        "description": "Resolver, conferir e explicar uma relação de poligonos.",
+        "description": "Resolver, conferir e explicar uma relação de polígonos.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1154,7 +1164,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Poligonos",
+              "topic": "Polígonos",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -1191,7 +1201,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 92",
-        "description": "Resolver, conferir e explicar uma relação de poligonos.",
+        "description": "Resolver, conferir e explicar: ângulos do quadrilátero.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1259,10 +1269,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um polígono convexo tem 9 lados. Em quantos triângulos ele se divide ao traçar todas as diagonais a partir de um vértice?",
+                    "prompt": "Um quadrilátero tem ângulos de 80°, 95° e 110°. Quanto mede o quarto ângulo?",
                     "hints": [
-                      "Fique em um vértice só. Ligue esse vértice a cada um que não é vizinho dele.",
-                      "Saem 6 diagonais. Conte os triângulos: há um a mais que as diagonais."
+                      "Uma diagonal reparte o quadrilátero em 2 triângulos. Quanto somam os ângulos dele?",
+                      "2 × 180 = 360. Some os três que você sabe: 80 + 95 + 110 = 285."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1270,23 +1280,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 7,
+                      "value": 75,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 6,
-                          "feedback": "6 é a quantidade de diagonais. Conte os triângulos entre elas."
+                          "value": 285,
+                          "feedback": "285 é a soma dos três. Quanto falta para 360?"
                         },
                         {
-                          "value": 9,
-                          "feedback": "9 é a quantidade de lados. Conte os triângulos do desenho."
+                          "value": 105,
+                          "feedback": "105 é o que passou de 180. O quadrilátero tem dois triângulos: 360."
                         },
                         {
-                          "value": 8,
-                          "feedback": "O vértice de onde você sai tem dois vizinhos. Não dá para fazer triângulo com esses dois lados sozinhos."
+                          "value": 90,
+                          "feedback": "Só no retângulo todos medem 90. Faça a conta com 360."
                         }
                       ],
-                      "explanation": "De um vértice saem 6 diagonais, que formam 7 triângulos: 9 − 2 = 7."
+                      "explanation": "Os quatro ângulos somam 360. O quarto mede 360 − 285 = 75."
                     },
                     "representationTools": "math-board"
                   }
@@ -1320,7 +1330,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Poligonos",
+              "topic": "Polígonos",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -1357,7 +1367,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 93",
-        "description": "Resolver, conferir e explicar uma relação de poligonos.",
+        "description": "Resolver, conferir e explicar: ângulos do relógio.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1425,10 +1435,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um polígono convexo tem 5 lados. Em quantos triângulos ele se divide ao traçar todas as diagonais a partir de um vértice?",
+                    "prompt": "São 4 horas em ponto. Quantos graus tem o ângulo entre os dois ponteiros?",
                     "hints": [
-                      "Fique em um vértice só. Ligue esse vértice a cada um que não é vizinho dele.",
-                      "Saem 2 diagonais. Conte os triângulos: há um a mais que as diagonais."
+                      "A volta toda do relógio tem 360°. Em quantos espaços iguais ela está repartida?",
+                      "São 12 espaços: 360 ÷ 12 = 30 graus em cada um. Quantos espaços há do 12 até o 4?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1436,23 +1446,31 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 3,
+                      "value": 120,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 2,
-                          "feedback": "2 é a quantidade de diagonais. Conte os triângulos entre elas."
-                        },
-                        {
-                          "value": 5,
-                          "feedback": "5 é a quantidade de lados. Conte os triângulos do desenho."
-                        },
-                        {
                           "value": 4,
-                          "feedback": "O vértice de onde você sai tem dois vizinhos. Não dá para fazer triângulo com esses dois lados sozinhos."
+                          "feedback": "4 é a hora, ou os espaços. Cada espaço tem 30°."
+                        },
+                        {
+                          "value": 40,
+                          "feedback": "Cada espaço tem 30°, e não 10°."
+                        },
+                        {
+                          "value": 240,
+                          "feedback": "240 é o lado maior. O ângulo entre os ponteiros é o menor."
+                        },
+                        {
+                          "value": 20,
+                          "feedback": "20 são os minutos entre o 12 e o 4. A pergunta é em graus."
+                        },
+                        {
+                          "value": 90,
+                          "feedback": "90° é às 3 horas. Falta mais um espaço."
                         }
                       ],
-                      "explanation": "De um vértice saem 2 diagonais, que formam 3 triângulos: 5 − 2 = 3."
+                      "explanation": "Do 12 ao 4 são 4 espaços de 30°: 4 × 30 = 120."
                     },
                     "representationTools": "math-board"
                   }
@@ -1486,7 +1504,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Poligonos",
+              "topic": "Polígonos",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -1523,7 +1541,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 94",
-        "description": "Resolver, conferir e explicar uma relação de quadrados magicos.",
+        "description": "Resolver, conferir e explicar uma relação de quadrados mágicos.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1656,7 +1674,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Quadrados magicos",
+              "topic": "Quadrados mágicos",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -1693,7 +1711,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 95",
-        "description": "Resolver, conferir e explicar uma relação de quadrados magicos.",
+        "description": "Resolver, conferir e explicar: quadrado mágico.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1761,10 +1779,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Neste quadrado mágico, toda linha, toda coluna e toda diagonal soma 18. Na primeira linha já estão 9 e 2. Que número falta?",
+                    "prompt": "Neste quadrado mágico, toda linha, toda coluna e toda diagonal soma 18. Que número vai na estrela?",
                     "hints": [
-                      "Some 9 e 2, que já estão na linha. Quanto falta para chegar a 18?",
-                      "9 + 2 = 11. Agora 18 − 11 = ?"
+                      "Procure uma linha, coluna ou diagonal com a estrela e só mais dois números.",
+                      "A diagonal tem 9, 6 e a estrela: 9 + 6 = 15. Quanto falta para 18?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1772,27 +1790,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 7,
+                      "value": 3,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 11,
-                          "feedback": "11 é a soma dos dois números que já estão na linha. Quanto falta para 18?"
-                        },
-                        {
-                          "value": 18,
-                          "feedback": "18 é a soma da linha inteira. 9 e 2 já estão lá."
-                        },
-                        {
-                          "value": 9,
-                          "feedback": "9 é 18 − 9. Falta tirar o 2 também."
+                          "value": 15,
+                          "feedback": "15 é 9 + 6. Falta ver quanto falta para 18."
                         },
                         {
                           "value": 6,
-                          "feedback": "6 é um terço da soma: é o número do meio do quadrado."
+                          "feedback": "6 já está no centro. Some a diagonal: 9 + 6 + estrela."
+                        },
+                        {
+                          "value": 9,
+                          "feedback": "9 já está no canto. Some a diagonal: 9 + 6 + estrela."
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "12 é 18 − 6. Na diagonal também está o 9."
                         }
                       ],
-                      "explanation": "9 + 2 = 11. De 11 até 18 faltam 7. Agora todas as linhas, colunas e diagonais somam 18."
+                      "explanation": "9 + 6 = 15, e 18 − 15 = 3. A diagonal fica 9 + 6 + 3 = 18."
                     },
                     "representationTools": "math-board"
                   }
@@ -1826,7 +1844,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Quadrados magicos",
+              "topic": "Quadrados mágicos",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -1863,7 +1881,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 96",
-        "description": "Resolver, conferir e explicar uma relação de quadrados magicos.",
+        "description": "Resolver, conferir e explicar: quadrado mágico em dois passos.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1931,10 +1949,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Neste quadrado mágico, toda linha, toda coluna e toda diagonal soma 21. Na primeira linha já estão 10 e 3. Que número falta?",
+                    "prompt": "Neste quadrado mágico, toda linha, toda coluna e toda diagonal soma 21. Que número vai na estrela?",
                     "hints": [
-                      "Some 10 e 3, que já estão na linha. Quanto falta para chegar a 21?",
-                      "10 + 3 = 13. Agora 21 − 13 = ?"
+                      "A estrela está numa coluna com uma casa vazia. Ache essa casa antes.",
+                      "A linha de cima tem 10 e 3: o canto é 21 − 13 = 8. Agora a coluna: 8 + 9 + estrela."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1942,27 +1960,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 8,
+                      "value": 4,
                       "tolerance": 0,
                       "misreads": [
                         {
+                          "value": 8,
+                          "feedback": "8 é o canto de cima. Falta achar a estrela, embaixo."
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "12 é 21 − 9. A coluna ainda tem o canto de cima."
+                        },
+                        {
+                          "value": 17,
+                          "feedback": "17 é 8 + 9. Quanto falta para 21?"
+                        },
+                        {
                           "value": 13,
-                          "feedback": "13 é a soma dos dois números que já estão na linha. Quanto falta para 21?"
-                        },
-                        {
-                          "value": 21,
-                          "feedback": "21 é a soma da linha inteira. 10 e 3 já estão lá."
-                        },
-                        {
-                          "value": 11,
-                          "feedback": "11 é 21 − 10. Falta tirar o 3 também."
-                        },
-                        {
-                          "value": 7,
-                          "feedback": "7 é um terço da soma: é o número do meio do quadrado."
+                          "feedback": "13 é 10 + 3. Isso ajuda a achar o canto de cima."
                         }
                       ],
-                      "explanation": "10 + 3 = 13. De 13 até 21 faltam 8. Agora todas as linhas, colunas e diagonais somam 21."
+                      "explanation": "O canto de cima é 21 − 10 − 3 = 8. Na coluna, 21 − 8 − 9 = 4."
                     },
                     "representationTools": "math-board"
                   }
@@ -1996,7 +2014,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Quadrados magicos",
+              "topic": "Quadrados mágicos",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -2033,7 +2051,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 97",
-        "description": "Resolver, conferir e explicar uma relação de quadrados magicos.",
+        "description": "Resolver, conferir e explicar: quadrado mágico sem a soma.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2101,10 +2119,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Neste quadrado mágico, toda linha, toda coluna e toda diagonal soma 24. Na primeira linha já estão 11 e 4. Que número falta?",
+                    "prompt": "Neste quadrado mágico, toda linha, toda coluna e toda diagonal tem a mesma soma. Que número vai na estrela?",
                     "hints": [
-                      "Some 11 e 4, que já estão na linha. Quanto falta para chegar a 24?",
-                      "11 + 4 = 15. Agora 24 − 15 = ?"
+                      "Ninguém disse qual é a soma. Que linha já está completa?",
+                      "A linha de cima soma 11 + 4 + 9 = 24. Na 1ª coluna, 11 + 7 = 18. Quanto falta?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2112,27 +2130,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 9,
+                      "value": 6,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 15,
-                          "feedback": "15 é a soma dos dois números que já estão na linha. Quanto falta para 24?"
-                        },
-                        {
                           "value": 24,
-                          "feedback": "24 é a soma da linha inteira. 11 e 4 já estão lá."
+                          "feedback": "24 é a soma de cada fila. A estrela é só o que falta na coluna."
                         },
                         {
-                          "value": 13,
-                          "feedback": "13 é 24 − 11. Falta tirar o 4 também."
+                          "value": 18,
+                          "feedback": "18 é 11 + 7. Quanto falta para 24?"
                         },
                         {
                           "value": 8,
-                          "feedback": "8 é um terço da soma: é o número do meio do quadrado."
+                          "feedback": "Na coluna da estrela estão o 11 e o 7. Some os dois e compare com 24."
+                        },
+                        {
+                          "value": 10,
+                          "feedback": "Confira a soma: 11 + 10 + 7 = 28."
                         }
                       ],
-                      "explanation": "11 + 4 = 15. De 15 até 24 faltam 9. Agora todas as linhas, colunas e diagonais somam 24."
+                      "explanation": "A linha de cima dá a soma: 24. Na 1ª coluna, 24 − 11 − 7 = 6."
                     },
                     "representationTools": "math-board"
                   }
@@ -2166,7 +2184,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Quadrados magicos",
+              "topic": "Quadrados mágicos",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -2373,7 +2391,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 99",
-        "description": "Resolver, conferir e explicar uma relação de algoritmos.",
+        "description": "Resolver, conferir e explicar: máquina de trás para a frente.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2441,10 +2459,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma máquina dobra a entrada e soma 6. Qual saída produz a entrada 5?",
+                    "prompt": "Uma máquina dobra a entrada e soma 6. Saiu 20. Que número entrou?",
                     "hints": [
-                      "Faça na ordem da máquina: primeiro dobre, depois some.",
-                      "2 × 5 = 10. Agora some 6."
+                      "Volte pelo caminho. A última conta foi somar 6. Como desfazer?",
+                      "20 − 6 = 14. Antes disso, a máquina dobrou. Qual é a metade de 14?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2452,27 +2470,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 16,
+                      "value": 7,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 22,
-                          "feedback": "22 somou 6 antes de dobrar. A máquina dobra primeiro."
+                          "value": 46,
+                          "feedback": "46 é o que sai quando entra 20. Aqui 20 é a saída."
                         },
                         {
-                          "value": 10,
-                          "feedback": "10 é só o dobro. Falta somar 6."
+                          "value": 13,
+                          "feedback": "Desfaça primeiro o que foi feito por último: o mais 6."
                         },
                         {
-                          "value": 11,
-                          "feedback": "11 é 5 + 6. Falta dobrar o 5 primeiro."
+                          "value": 14,
+                          "feedback": "14 é o número já dobrado. Falta achar a metade."
                         },
                         {
-                          "value": -0.5,
-                          "feedback": "Você desfez a máquina. A pergunta quer o que sai."
+                          "value": 4,
+                          "feedback": "4 é 20 ÷ 2 − 6. Desfaça na ordem contrária: primeiro o mais 6."
                         }
                       ],
-                      "explanation": "Primeiro 2 × 5 = 10. Depois 10 + 6 = 16."
+                      "explanation": "20 − 6 = 14, e a metade de 14 é 7. Confira: 7 × 2 + 6 = 20."
                     },
                     "representationTools": "math-board"
                   }
@@ -2543,7 +2561,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 100",
-        "description": "Resolver, conferir e explicar uma relação de algoritmos.",
+        "description": "Resolver, conferir e explicar: fluxograma.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2611,10 +2629,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma máquina dobra a entrada e soma 3. Qual saída produz a entrada 6?",
+                    "prompt": "No fluxograma, número par é dividido por 2, e número ímpar ganha 3. Entrou 9. Que número sai?",
                     "hints": [
-                      "Faça na ordem da máquina: primeiro dobre, depois some.",
-                      "2 × 6 = 12. Agora some 3."
+                      "Leia a pergunta do losango: 9 é par?",
+                      "9 é ímpar. Siga o caminho do não: 9 + 3 = ?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2622,27 +2640,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 15,
+                      "value": 12,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 18,
-                          "feedback": "18 somou 3 antes de dobrar. A máquina dobra primeiro."
+                          "value": 4.5,
+                          "feedback": "9 é ímpar. O caminho do sim é só para os pares."
                         },
                         {
-                          "value": 12,
-                          "feedback": "12 é só o dobro. Falta somar 3."
+                          "value": 6,
+                          "feedback": "6 passou duas vezes pelas setas. Aqui o número passa uma vez só."
                         },
                         {
-                          "value": 9,
-                          "feedback": "9 é 6 + 3. Falta dobrar o 6 primeiro."
-                        },
-                        {
-                          "value": 1.5,
-                          "feedback": "Você desfez a máquina. A pergunta quer o que sai."
+                          "value": 27,
+                          "feedback": "O não manda somar 3, e não multiplicar."
                         }
                       ],
-                      "explanation": "Primeiro 2 × 6 = 12. Depois 12 + 3 = 15."
+                      "explanation": "9 é ímpar, então segue pelo não: 9 + 3 = 12."
                     },
                     "representationTools": "math-board"
                   }
@@ -2713,7 +2727,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 101",
-        "description": "Resolver, conferir e explicar uma relação de algoritmos.",
+        "description": "Resolver, conferir e explicar: fluxograma com repetição.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2781,10 +2795,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma máquina dobra a entrada e soma 4. Qual saída produz a entrada 2?",
+                    "prompt": "No fluxograma, número par é dividido por 2, e número ímpar ganha 3. O número passa duas vezes. Entrou 14. Que número sai?",
                     "hints": [
-                      "Faça na ordem da máquina: primeiro dobre, depois some.",
-                      "2 × 2 = 4. Agora some 4."
+                      "Faça a primeira volta: 14 é par?",
+                      "14 ÷ 2 = 7. Agora o 7 entra na segunda volta. Ele é par?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2792,27 +2806,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 8,
+                      "value": 10,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 12,
-                          "feedback": "12 somou 4 antes de dobrar. A máquina dobra primeiro."
+                          "value": 7,
+                          "feedback": "7 é o fim da primeira volta. Falta passar mais uma vez."
                         },
                         {
-                          "value": 4,
-                          "feedback": "4 é só o dobro. Falta somar 4."
+                          "value": 3.5,
+                          "feedback": "7 é ímpar. Na segunda volta, ele ganha 3."
                         },
                         {
-                          "value": 6,
-                          "feedback": "6 é 2 + 4. Falta dobrar o 2 primeiro."
+                          "value": 17,
+                          "feedback": "14 é par. Na primeira volta, ele é dividido por 2."
                         },
                         {
-                          "value": -1,
-                          "feedback": "Você desfez a máquina. A pergunta quer o que sai."
+                          "value": 5,
+                          "feedback": "5 passou três vezes pelas setas. Aqui o número passa só duas."
                         }
                       ],
-                      "explanation": "Primeiro 2 × 2 = 4. Depois 4 + 4 = 8."
+                      "explanation": "14 é par: 14 ÷ 2 = 7. O 7 é ímpar: 7 + 3 = 10."
                     },
                     "representationTools": "math-board"
                   }
@@ -2883,7 +2897,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 102",
-        "description": "Resolver, conferir e explicar uma relação de decimal.",
+        "description": "Resolver, conferir e explicar: trocas entre as casas.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2951,10 +2965,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um número tem 4 centenas, 5 dezenas e 2 unidades. Qual é ele?",
+                    "prompt": "Um número tem 4 centenas, 15 dezenas e 2 unidades. Qual é ele?",
                     "hints": [
-                      "4 centenas valem 400. 5 dezenas valem 50. Junte tudo.",
-                      "400 + 50 + 2 = ?"
+                      "15 dezenas não cabem numa casa só. Troque 10 dezenas por 1 centena.",
+                      "Ficam 5 centenas, 5 dezenas e 2 unidades. Escreva o número."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2962,23 +2976,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 452,
+                      "value": 552,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 11,
-                          "feedback": "11 soma os algarismos. Cada um vale pela casa em que está."
+                          "value": 4152,
+                          "feedback": "4152 pôs o 15 numa casa só. Cada casa leva um algarismo."
                         },
                         {
-                          "value": 254,
-                          "feedback": "254 trocou a casa das centenas com a das unidades."
+                          "value": 452,
+                          "feedback": "452 perdeu a troca: 10 dezenas viram mais 1 centena."
                         },
                         {
-                          "value": 425,
-                          "feedback": "425 trocou as dezenas com as unidades."
+                          "value": 457,
+                          "feedback": "Some 400, 150 e 2."
+                        },
+                        {
+                          "value": 21,
+                          "feedback": "21 somou as quantidades. Cada casa tem o seu valor."
                         }
                       ],
-                      "explanation": "400 + 50 + 2 = 452."
+                      "explanation": "15 dezenas são 1 centena e 5 dezenas. O número é 400 + 150 + 2 = 552."
                     },
                     "representationTools": "math-board"
                   }
@@ -3012,7 +3030,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Decimal",
+              "topic": "Números decimais",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -3049,7 +3067,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 103",
-        "description": "Resolver, conferir e explicar uma relação de decimal.",
+        "description": "Resolver, conferir e explicar: casas depois da vírgula.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3117,10 +3135,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um número tem 5 centenas, 6 dezenas e 2 unidades. Qual é ele?",
+                    "prompt": "Um número tem 3 inteiros, 14 décimos e 5 centésimos. Qual é ele?",
                     "hints": [
-                      "5 centenas valem 500. 6 dezenas valem 60. Junte tudo.",
-                      "500 + 60 + 2 = ?"
+                      "10 décimos formam 1 inteiro. O que acontece com 14 décimos?",
+                      "14 décimos são 1 inteiro e 4 décimos. Ficam 4 inteiros, 4 décimos e 5 centésimos."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3128,23 +3146,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 562,
+                      "value": 4.45,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 13,
-                          "feedback": "13 soma os algarismos. Cada um vale pela casa em que está."
+                          "value": 3.145,
+                          "feedback": "3,145 pôs o 14 em duas casas. Troque 10 décimos por 1 inteiro."
                         },
                         {
-                          "value": 265,
-                          "feedback": "265 trocou a casa das centenas com a das unidades."
+                          "value": 3.45,
+                          "feedback": "3,45 perdeu a troca: 10 décimos viram mais 1 inteiro."
                         },
                         {
-                          "value": 526,
-                          "feedback": "526 trocou as dezenas com as unidades."
+                          "value": 445,
+                          "feedback": "Falta a vírgula depois dos inteiros."
+                        },
+                        {
+                          "value": 17.5,
+                          "feedback": "14 são décimos, e não inteiros."
                         }
                       ],
-                      "explanation": "500 + 60 + 2 = 562."
+                      "explanation": "14 décimos são 1 inteiro e 4 décimos. O número é 3 + 1,4 + 0,05 = 4,45."
                     },
                     "representationTools": "math-board"
                   }
@@ -3178,7 +3200,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Decimal",
+              "topic": "Números decimais",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -3215,7 +3237,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 104",
-        "description": "Resolver, conferir e explicar uma relação de decimal.",
+        "description": "Resolver, conferir e explicar: arredondar.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3283,10 +3305,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um número tem 6 centenas, 3 dezenas e 2 unidades. Qual é ele?",
+                    "prompt": "Arredonde 4738 para a centena mais próxima. Que número dá?",
                     "hints": [
-                      "6 centenas valem 600. 3 dezenas valem 30. Junte tudo.",
-                      "600 + 30 + 2 = ?"
+                      "As centenas vizinhas são 4700 e 4800. De qual delas o 4738 está mais perto?",
+                      "Até o 4700 são 38. Até o 4800 são 62. Qual distância é menor?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3294,23 +3316,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 632,
+                      "value": 4700,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 11,
-                          "feedback": "11 soma os algarismos. Cada um vale pela casa em que está."
+                          "value": 4800,
+                          "feedback": "4800 está a 62 de distância. A outra vizinha está mais perto."
                         },
                         {
-                          "value": 236,
-                          "feedback": "236 trocou a casa das centenas com a das unidades."
+                          "value": 4740,
+                          "feedback": "4740 arredondou para a dezena. A pergunta pede a centena."
                         },
                         {
-                          "value": 623,
-                          "feedback": "623 trocou as dezenas com as unidades."
+                          "value": 5000,
+                          "feedback": "5000 arredondou para o milhar. A pergunta pede a centena."
+                        },
+                        {
+                          "value": 4000,
+                          "feedback": "Troque só as dezenas e as unidades por zero."
                         }
                       ],
-                      "explanation": "600 + 30 + 2 = 632."
+                      "explanation": "4738 está a 38 do 4700 e a 62 do 4800. Fica 4700."
                     },
                     "representationTools": "math-board"
                   }
@@ -3344,7 +3370,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Decimal",
+              "topic": "Números decimais",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -3381,7 +3407,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 105",
-        "description": "Resolver, conferir e explicar uma relação de decimal.",
+        "description": "Resolver, conferir e explicar: comparar decimais.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3449,30 +3475,35 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um número tem 2 centenas, 4 dezenas e 2 unidades. Qual é ele?",
+                    "prompt": "Qual é o maior número: 0,8 ou 0,75?",
                     "hints": [
-                      "2 centenas valem 200. 4 dezenas valem 40. Junte tudo.",
-                      "200 + 40 + 2 = ?"
+                      "Deixe os dois com o mesmo número de casas depois da vírgula.",
+                      "0,8 é igual a 0,80. Compare 80 centésimos com 75 centésimos."
                     ],
-                    "kind": "numeric",
+                    "kind": "choice",
                     "config": {
-                      "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"]
-                    },
-                    "solution": {
-                      "value": 242,
-                      "tolerance": 0,
-                      "misreads": [
+                      "choices": [
                         {
-                          "value": 8,
-                          "feedback": "8 soma os algarismos. Cada um vale pela casa em que está."
+                          "id": "opcao-870832a6e38931f23a57956d",
+                          "label": "0,8"
                         },
                         {
-                          "value": 224,
-                          "feedback": "224 trocou as dezenas com as unidades."
+                          "id": "opcao-5cdfe92c4030fae9bc02fbea",
+                          "label": "0,75"
+                        },
+                        {
+                          "id": "opcao-e01f5fa7e41393c729a7cc77",
+                          "label": "São iguais"
                         }
-                      ],
-                      "explanation": "200 + 40 + 2 = 242."
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-870832a6e38931f23a57956d",
+                      "explanation": "0,8 são 80 centésimos, e 0,75 são 75 centésimos. O maior é 0,8.",
+                      "feedbackByChoiceId": {
+                        "opcao-5cdfe92c4030fae9bc02fbea": "75 é maior que 8, mas aqui são 75 centésimos. E 0,8 são quantos centésimos?",
+                        "opcao-e01f5fa7e41393c729a7cc77": "0,8 é o mesmo que 0,80. Compare 80 com 75."
+                      }
                     },
                     "representationTools": "math-board"
                   }
@@ -3506,7 +3537,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Decimal",
+              "topic": "Números decimais",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -3543,7 +3574,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 106",
-        "description": "Resolver, conferir e explicar uma relação de igualdade.",
+        "description": "Resolver, conferir e explicar: igualdade.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3611,10 +3642,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "4+□=9. Qual é o número escondido?",
+                    "prompt": "7 + □ = 19. Qual é o número escondido?",
                     "hints": [
-                      "Tire 4 dos dois pratos da balança. O que sobra no outro?",
-                      "9 − 4 = ?"
+                      "Os dois lados pesam igual. Quanto falta de 7 até 19?",
+                      "Tire 7 dos dois lados: 19 − 7 = ?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3622,19 +3653,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 5,
+                      "value": 12,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 13,
-                          "feedback": "13 é 4 + 9. O 9 já é o total."
+                          "value": 26,
+                          "feedback": "26 é 7 + 19. O número escondido está dentro do 19."
                         },
                         {
-                          "value": 9,
-                          "feedback": "9 é o total dos dois juntos. Uma parte dele é 4."
+                          "value": 19,
+                          "feedback": "19 é o lado todo. O 7 já está lá."
+                        },
+                        {
+                          "value": 7,
+                          "feedback": "7 já está na balança. Quanto falta para 19?"
                         }
                       ],
-                      "explanation": "9 − 4 = 5. Conferindo, 4 + 5 = 9."
+                      "explanation": "Tirando 7 dos dois lados, sobra 19 − 7 = 12. Confira: 7 + 12 = 19."
                     },
                     "representationTools": "math-board"
                   }
@@ -3705,7 +3740,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 107",
-        "description": "Resolver, conferir e explicar uma relação de igualdade.",
+        "description": "Resolver, conferir e explicar: igualdade com vezes.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3773,10 +3808,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "5+□=11. Qual é o número escondido?",
+                    "prompt": "2 × □ = 14. Qual é o número escondido?",
                     "hints": [
-                      "Tire 5 dos dois pratos da balança. O que sobra no outro?",
-                      "11 − 5 = ?"
+                      "São dois pesos iguais de um lado e 14 do outro. Quanto pesa cada um?",
+                      "Divida os dois lados por 2: 14 ÷ 2 = ?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3784,19 +3819,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 6,
+                      "value": 7,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 16,
-                          "feedback": "16 é 5 + 11. O 11 já é o total."
+                          "value": 12,
+                          "feedback": "12 é 14 − 2. O 2 está multiplicando, então desfaça com uma divisão."
                         },
                         {
-                          "value": 11,
-                          "feedback": "11 é o total dos dois juntos. Uma parte dele é 5."
+                          "value": 28,
+                          "feedback": "28 é 2 × 14. O número escondido é menor que 14."
+                        },
+                        {
+                          "value": 16,
+                          "feedback": "16 é 14 + 2. O 2 está multiplicando."
                         }
                       ],
-                      "explanation": "11 − 5 = 6. Conferindo, 5 + 6 = 11."
+                      "explanation": "14 ÷ 2 = 7. Confira: 2 × 7 = 14."
                     },
                     "representationTools": "math-board"
                   }
@@ -3867,7 +3906,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 108",
-        "description": "Resolver, conferir e explicar uma relação de igualdade.",
+        "description": "Resolver, conferir e explicar: equação de dois passos.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3935,10 +3974,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "6+□=9. Qual é o número escondido?",
+                    "prompt": "2 × □ + 3 = 21. Qual é o número escondido?",
                     "hints": [
-                      "Tire 6 dos dois pratos da balança. O que sobra no outro?",
-                      "9 − 6 = ?"
+                      "Desfaça de trás para a frente. O que foi feito por último: vezes 2 ou mais 3?",
+                      "Tire o 3: 21 − 3 = 18. Agora divida por 2."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3946,19 +3985,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 3,
+                      "value": 9,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 15,
-                          "feedback": "15 é 6 + 9. O 9 já é o total."
+                          "value": 18,
+                          "feedback": "18 são os dois números juntos. Falta dividir por 2."
                         },
                         {
-                          "value": 9,
-                          "feedback": "9 é o total dos dois juntos. Uma parte dele é 6."
+                          "value": 12,
+                          "feedback": "12 somou 3 em vez de tirar. Desfaça o mais 3 primeiro."
+                        },
+                        {
+                          "value": 10.5,
+                          "feedback": "Antes de dividir por 2, tire o 3."
+                        },
+                        {
+                          "value": 16,
+                          "feedback": "16 tirou 3 e depois 2. O 2 está multiplicando."
                         }
                       ],
-                      "explanation": "9 − 6 = 3. Conferindo, 6 + 3 = 9."
+                      "explanation": "Tire o 3: 21 − 3 = 18. Divida por 2: 9. Confira: 2 × 9 + 3 = 21."
                     },
                     "representationTools": "math-board"
                   }
@@ -4029,7 +4076,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 109",
-        "description": "Resolver, conferir e explicar uma relação de igualdade.",
+        "description": "Resolver, conferir e explicar: equação de dois passos.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4097,10 +4144,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "2+□=6. Qual é o número escondido?",
+                    "prompt": "3 × □ − 4 = 20. Qual é o número escondido?",
                     "hints": [
-                      "Tire 2 dos dois pratos da balança. O que sobra no outro?",
-                      "6 − 2 = ?"
+                      "O 4 foi tirado no fim. Como você desfaz isso?",
+                      "Some 4 dos dois lados: 20 + 4 = 24. Agora divida por 3."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4108,19 +4155,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 4,
+                      "value": 8,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 8,
-                          "feedback": "8 é 2 + 6. O 6 já é o total."
+                          "value": 24,
+                          "feedback": "24 são os três números juntos. Falta dividir por 3."
                         },
                         {
-                          "value": 6,
-                          "feedback": "6 é o total dos dois juntos. Uma parte dele é 2."
+                          "value": 5.333333333333333,
+                          "feedback": "Para desfazer o menos 4, some 4."
+                        },
+                        {
+                          "value": 20,
+                          "feedback": "20 é o resultado da conta. Desfaça o menos 4 e o vezes 3."
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "12 × 3 − 4 = 32. Passa de 20."
                         }
                       ],
-                      "explanation": "6 − 2 = 4. Conferindo, 2 + 4 = 6."
+                      "explanation": "Some 4: 20 + 4 = 24. Divida por 3: 8. Confira: 3 × 8 − 4 = 20."
                     },
                     "representationTools": "math-board"
                   }
@@ -4191,7 +4246,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 110",
-        "description": "Resolver, conferir e explicar uma relação de fila.",
+        "description": "Resolver, conferir e explicar: posição na fila.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4259,10 +4314,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Há 14 pessoas em fila. Uma está em terceiro lugar da esquerda. Quantas estão antes dela?",
+                    "prompt": "Na fila, Debinha é a 4ª pessoa contando da esquerda e a 5ª contando da direita. Quantas pessoas há na fila?",
                     "hints": [
-                      "Quem está na frente da pessoa? Conte só esses.",
-                      "Ela é a 3ª. Conte a 1ª e a 2ª pessoa."
+                      "Quantas pessoas estão antes de Debinha? E depois dela?",
+                      "Antes dela há 3, e depois dela, 4. Falta contar a própria Debinha."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4270,23 +4325,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 2,
+                      "value": 8,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 3,
-                          "feedback": "3 conta a própria pessoa também."
+                          "value": 9,
+                          "feedback": "9 é 4 + 5. Debinha foi contada duas vezes."
                         },
                         {
-                          "value": 11,
-                          "feedback": "11 são as pessoas que estão depois dela."
+                          "value": 7,
+                          "feedback": "7 são as outras pessoas. Falta contar Debinha."
                         },
                         {
-                          "value": 13,
-                          "feedback": "13 são todas as outras pessoas da fila."
+                          "value": 5,
+                          "feedback": "5 vale só para um lado. Junte os dois lados."
                         }
                       ],
-                      "explanation": "Antes da 3ª estão a 1ª e a 2ª pessoa. São 2."
+                      "explanation": "São 3 pessoas antes, Debinha e 4 depois: 3 + 1 + 4 = 8."
                     },
                     "representationTools": "math-board"
                   }
@@ -4357,7 +4412,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 111",
-        "description": "Resolver, conferir e explicar uma relação de fila.",
+        "description": "Resolver, conferir e explicar: tabela de pistas.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4425,34 +4480,40 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Há 15 pessoas em fila. Uma está em terceiro lugar da esquerda. Quantas estão antes dela?",
+                    "prompt": "Debinha, Dedé e Helena levaram bola, corda e peteca, uma coisa cada um. Dedé não levou bola nem corda. Debinha não levou bola. Quem levou a bola?",
                     "hints": [
-                      "Quem está na frente da pessoa? Conte só esses.",
-                      "Ela é a 3ª. Conte a 1ª e a 2ª pessoa."
+                      "Marque ✗ no que não pode. Dedé só pode ter levado uma coisa: qual?",
+                      "Dedé levou a peteca. A bola não é de Dedé nem de Debinha. Quem sobra?"
                     ],
-                    "kind": "numeric",
+                    "kind": "choice",
                     "config": {
-                      "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"]
+                      "choices": [
+                        {
+                          "id": "opcao-7c63e598b3f9e4ea7259ec88",
+                          "label": "Debinha"
+                        },
+                        {
+                          "id": "opcao-3978e7fbefdcadbc4c7d3f35",
+                          "label": "Dedé"
+                        },
+                        {
+                          "id": "opcao-be991096d386adb5bf7ad819",
+                          "label": "Helena"
+                        },
+                        {
+                          "id": "opcao-dcc403340a5aaa5a98cbdf04",
+                          "label": "Não dá para saber"
+                        }
+                      ]
                     },
                     "solution": {
-                      "value": 2,
-                      "tolerance": 0,
-                      "misreads": [
-                        {
-                          "value": 3,
-                          "feedback": "3 conta a própria pessoa também."
-                        },
-                        {
-                          "value": 12,
-                          "feedback": "12 são as pessoas que estão depois dela."
-                        },
-                        {
-                          "value": 14,
-                          "feedback": "14 são todas as outras pessoas da fila."
-                        }
-                      ],
-                      "explanation": "Antes da 3ª estão a 1ª e a 2ª pessoa. São 2."
+                      "answerId": "opcao-be991096d386adb5bf7ad819",
+                      "explanation": "Dedé levou a peteca, e Debinha, a corda. A bola ficou com Helena.",
+                      "feedbackByChoiceId": {
+                        "opcao-7c63e598b3f9e4ea7259ec88": "A segunda pista diz que Debinha não levou bola.",
+                        "opcao-3978e7fbefdcadbc4c7d3f35": "A primeira pista diz que Dedé não levou bola.",
+                        "opcao-dcc403340a5aaa5a98cbdf04": "Dá, sim. Risque quem não pode e veja quem sobra."
+                      }
                     },
                     "representationTools": "math-board"
                   }
@@ -4523,7 +4584,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 112",
-        "description": "Resolver, conferir e explicar uma relação de fila.",
+        "description": "Resolver, conferir e explicar: verdade ou mentira.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4591,34 +4652,35 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Há 16 pessoas em fila. Uma está em terceiro lugar da esquerda. Quantas estão antes dela?",
+                    "prompt": "Alguém guardou a bola. Debinha diz: “Fui eu”. Dedé diz: “Não fui eu”. Helena diz: “Não foi a Debinha”. Só uma fala é verdade. Quem guardou a bola?",
                     "hints": [
-                      "Quem está na frente da pessoa? Conte só esses.",
-                      "Ela é a 3ª. Conte a 1ª e a 2ª pessoa."
+                      "Teste uma pessoa de cada vez. Se foi Debinha, quais falas são verdade?",
+                      "Se foi Dedé, Debinha mente e Dedé mente. E a fala de Helena?"
                     ],
-                    "kind": "numeric",
+                    "kind": "choice",
                     "config": {
-                      "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"]
+                      "choices": [
+                        {
+                          "id": "opcao-7c63e598b3f9e4ea7259ec88",
+                          "label": "Debinha"
+                        },
+                        {
+                          "id": "opcao-3978e7fbefdcadbc4c7d3f35",
+                          "label": "Dedé"
+                        },
+                        {
+                          "id": "opcao-be991096d386adb5bf7ad819",
+                          "label": "Helena"
+                        }
+                      ]
                     },
                     "solution": {
-                      "value": 2,
-                      "tolerance": 0,
-                      "misreads": [
-                        {
-                          "value": 3,
-                          "feedback": "3 conta a própria pessoa também."
-                        },
-                        {
-                          "value": 13,
-                          "feedback": "13 são as pessoas que estão depois dela."
-                        },
-                        {
-                          "value": 15,
-                          "feedback": "15 são todas as outras pessoas da fila."
-                        }
-                      ],
-                      "explanation": "Antes da 3ª estão a 1ª e a 2ª pessoa. São 2."
+                      "answerId": "opcao-3978e7fbefdcadbc4c7d3f35",
+                      "explanation": "Se foi Dedé, só a fala de Helena é verdade. Nos outros casos, duas falas seriam verdade.",
+                      "feedbackByChoiceId": {
+                        "opcao-7c63e598b3f9e4ea7259ec88": "Se foi Debinha, a fala dela é verdade e a de Dedé também. São duas.",
+                        "opcao-be991096d386adb5bf7ad819": "Se foi Helena, a fala de Dedé é verdade e a de Helena também. São duas."
+                      }
                     },
                     "representationTools": "math-board"
                   }
@@ -4689,7 +4751,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 113",
-        "description": "Resolver, conferir e explicar uma relação de fila.",
+        "description": "Resolver, conferir e explicar: tabela de pistas.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4757,34 +4819,40 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Há 12 pessoas em fila. Uma está em terceiro lugar da esquerda. Quantas estão antes dela?",
+                    "prompt": "Debinha, Dedé, Helena e Júlio têm um bicho cada: gato, cão, peixe e ave. Debinha não tem gato nem cão. Dedé tem o peixe. Helena não tem gato. Quem tem o gato?",
                     "hints": [
-                      "Quem está na frente da pessoa? Conte só esses.",
-                      "Ela é a 3ª. Conte a 1ª e a 2ª pessoa."
+                      "Marque ✗ no que cada pista proíbe. Comece por quem tem certeza: Dedé.",
+                      "Debinha não tem gato, Dedé tem o peixe, e Helena não tem gato. Quem sobra?"
                     ],
-                    "kind": "numeric",
+                    "kind": "choice",
                     "config": {
-                      "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"]
+                      "choices": [
+                        {
+                          "id": "opcao-7c63e598b3f9e4ea7259ec88",
+                          "label": "Debinha"
+                        },
+                        {
+                          "id": "opcao-3978e7fbefdcadbc4c7d3f35",
+                          "label": "Dedé"
+                        },
+                        {
+                          "id": "opcao-be991096d386adb5bf7ad819",
+                          "label": "Helena"
+                        },
+                        {
+                          "id": "opcao-00b0aacd724027dc243e92f0",
+                          "label": "Júlio"
+                        }
+                      ]
                     },
                     "solution": {
-                      "value": 2,
-                      "tolerance": 0,
-                      "misreads": [
-                        {
-                          "value": 3,
-                          "feedback": "3 conta a própria pessoa também."
-                        },
-                        {
-                          "value": 9,
-                          "feedback": "9 são as pessoas que estão depois dela."
-                        },
-                        {
-                          "value": 11,
-                          "feedback": "11 são todas as outras pessoas da fila."
-                        }
-                      ],
-                      "explanation": "Antes da 3ª estão a 1ª e a 2ª pessoa. São 2."
+                      "answerId": "opcao-00b0aacd724027dc243e92f0",
+                      "explanation": "Debinha tem a ave, Dedé, o peixe, e Helena, o cão. O gato é de Júlio.",
+                      "feedbackByChoiceId": {
+                        "opcao-7c63e598b3f9e4ea7259ec88": "A primeira pista diz que Debinha não tem gato.",
+                        "opcao-3978e7fbefdcadbc4c7d3f35": "Dedé tem o peixe, e cada um tem um bicho só.",
+                        "opcao-be991096d386adb5bf7ad819": "A última pista diz que Helena não tem gato."
+                      }
                     },
                     "representationTools": "math-board"
                   }
@@ -4855,7 +4923,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 114",
-        "description": "Resolver, conferir e explicar uma relação de ciclo.",
+        "description": "Resolver, conferir e explicar: termo distante da sequência.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4923,10 +4991,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A sequência começa em 4 e aumenta sempre de 3 em 3. Qual é o quarto termo?",
+                    "prompt": "Uma sequência começa em 5 e aumenta sempre de 4 em 4. Qual é o 10º número dela?",
                     "hints": [
-                      "O primeiro número é 4. Dele até o quarto são quantos aumentos?",
-                      "São 3 aumentos de 3: 4 + 3 × 3 = ?"
+                      "O 5 já é o 1º número. Quantos aumentos faltam até o 10º?",
+                      "São 9 aumentos de 4: 9 × 4 = 36. Junte o 5 do começo."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4934,23 +5002,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 13,
+                      "value": 41,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 16,
-                          "feedback": "16 é 4 × 4. A sequência soma 3 de cada vez."
+                          "value": 45,
+                          "feedback": "45 fez 10 aumentos. O 1º número ainda não tem aumento."
                         },
                         {
-                          "value": 10,
-                          "feedback": "10 é o terceiro número. Falta um aumento."
+                          "value": 37,
+                          "feedback": "37 é o 9º número. Falta um aumento."
                         },
                         {
-                          "value": 12,
-                          "feedback": "12 é 4 × 3. A sequência não começa no zero: começa em 4."
+                          "value": 40,
+                          "feedback": "40 é 10 × 4. Conte 9 aumentos e junte o 5."
+                        },
+                        {
+                          "value": 36,
+                          "feedback": "36 são só os aumentos. Falta juntar o 5 do começo."
                         }
                       ],
-                      "explanation": "Os números são 4, 7, 10, 13. São 3 aumentos: 4 + 3 × 3 = 13."
+                      "explanation": "Até o 10º são 9 aumentos: 9 × 4 = 36. Com o 5 do começo, 41."
                     },
                     "representationTools": "math-board"
                   }
@@ -5021,7 +5093,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 115",
-        "description": "Resolver, conferir e explicar uma relação de ciclo.",
+        "description": "Resolver, conferir e explicar: posição na sequência.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5089,10 +5161,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A sequência começa em 5 e aumenta sempre de 3 em 3. Qual é o quarto termo?",
+                    "prompt": "A sequência é 5, 12, 19, 26, e continua de 7 em 7. Em que posição está o 40?",
                     "hints": [
-                      "O primeiro número é 5. Dele até o quarto são quantos aumentos?",
-                      "São 3 aumentos de 3: 5 + 3 × 3 = ?"
+                      "Veja quanto o 40 está acima do 5. Quantos aumentos de 7 são?",
+                      "40 − 5 = 35, e 35 ÷ 7 = 5 aumentos. O 5 está na posição 1."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5100,27 +5172,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 14,
+                      "value": 6,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 17,
-                          "feedback": "17 é o quinto número. Do primeiro ao quarto são só 3 aumentos."
+                          "value": 5,
+                          "feedback": "5 é o número de aumentos. O primeiro número já ocupa a posição 1."
                         },
                         {
-                          "value": 11,
-                          "feedback": "11 é o terceiro número. Falta um aumento."
+                          "value": 7,
+                          "feedback": "7 é o tamanho do aumento."
                         },
                         {
-                          "value": 12,
-                          "feedback": "12 é 4 × 3. A sequência não começa no zero: começa em 5."
+                          "value": 8,
+                          "feedback": "Escreva os números: 26, 33, 40. Conte as posições."
                         },
                         {
-                          "value": 20,
-                          "feedback": "20 é 5 × 4. A sequência soma 3 de cada vez."
+                          "value": 40,
+                          "feedback": "40 é o número. A pergunta é em que lugar ele está."
                         }
                       ],
-                      "explanation": "Os números são 5, 8, 11, 14. São 3 aumentos: 5 + 3 × 3 = 14."
+                      "explanation": "São 5 aumentos de 7 até o 40. Contando o primeiro número, ele está na posição 6."
                     },
                     "representationTools": "math-board"
                   }
@@ -5191,7 +5263,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 116",
-        "description": "Resolver, conferir e explicar uma relação de ciclo.",
+        "description": "Resolver, conferir e explicar: menor múltiplo comum.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5259,10 +5331,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A sequência começa em 6 e aumenta sempre de 3 em 3. Qual é o quarto termo?",
+                    "prompt": "Uma luz azul pisca a cada 4 segundos, e uma verde, a cada 6 segundos. Elas piscaram juntas agora. Daqui a quantos segundos piscam juntas de novo?",
                     "hints": [
-                      "O primeiro número é 6. Dele até o quarto são quantos aumentos?",
-                      "São 3 aumentos de 3: 6 + 3 × 3 = ?"
+                      "Conte de 4 em 4 para a azul e de 6 em 6 para a verde.",
+                      "A verde pisca em 6, 12, 18. Qual é o primeiro número que aparece nas duas listas?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5270,23 +5342,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 15,
+                      "value": 12,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 18,
-                          "feedback": "18 é o quinto número. Do primeiro ao quarto são só 3 aumentos."
-                        },
-                        {
-                          "value": 12,
-                          "feedback": "12 é 4 × 3. A sequência não começa no zero: começa em 6."
-                        },
-                        {
                           "value": 24,
-                          "feedback": "24 é 6 × 4. A sequência soma 3 de cada vez."
+                          "feedback": "Em 24 elas piscam juntas, mas já tinham piscado antes."
+                        },
+                        {
+                          "value": 10,
+                          "feedback": "10 é 4 + 6. No segundo 10 nenhuma das duas pisca."
+                        },
+                        {
+                          "value": 2,
+                          "feedback": "2 é a diferença entre 6 e 4."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "No segundo 6 só a verde pisca."
                         }
                       ],
-                      "explanation": "Os números são 6, 9, 12, 15. São 3 aumentos: 6 + 3 × 3 = 15."
+                      "explanation": "Azul: 4, 8, 12. Verde: 6, 12. As duas piscam no segundo 12."
                     },
                     "representationTools": "math-board"
                   }
@@ -5357,7 +5433,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 117",
-        "description": "Resolver, conferir e explicar uma relação de ciclo.",
+        "description": "Resolver, conferir e explicar: múltiplos comuns.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5425,10 +5501,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A sequência começa em 2 e aumenta sempre de 3 em 3. Qual é o quarto termo?",
+                    "prompt": "Um sinal toca a cada 6 minutos, e outro, a cada 9 minutos. Os dois tocaram juntos agora. Quantas vezes tocam juntos nos próximos 60 minutos?",
                     "hints": [
-                      "O primeiro número é 2. Dele até o quarto são quantos aumentos?",
-                      "São 3 aumentos de 3: 2 + 3 × 3 = ?"
+                      "Ache primeiro em que minuto eles tocam juntos de novo.",
+                      "Eles tocam juntos no minuto 18. Depois, de 18 em 18. Até onde dá, sem passar de 60?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5436,23 +5512,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 11,
+                      "value": 3,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 14,
-                          "feedback": "14 é o quinto número. Do primeiro ao quarto são só 3 aumentos."
+                          "value": 4,
+                          "feedback": "4 contou o toque de agora. A pergunta é sobre os próximos."
                         },
                         {
-                          "value": 8,
-                          "feedback": "8 é 2 × 4. A sequência soma 3 de cada vez."
+                          "value": 18,
+                          "feedback": "18 é o minuto do primeiro encontro. A pergunta é quantos encontros."
                         },
                         {
-                          "value": 12,
-                          "feedback": "12 é 4 × 3. A sequência não começa no zero: começa em 2."
+                          "value": 2,
+                          "feedback": "Confira até o fim: 18, 36 e mais um."
+                        },
+                        {
+                          "value": 1,
+                          "feedback": "54 minutos não é a única conta: eles se encontram mais cedo, no 18."
                         }
                       ],
-                      "explanation": "Os números são 2, 5, 8, 11. São 3 aumentos: 2 + 3 × 3 = 11."
+                      "explanation": "Eles tocam juntos nos minutos 18, 36 e 54. São 3 vezes."
                     },
                     "representationTools": "math-board"
                   }
@@ -5523,7 +5603,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 118",
-        "description": "Resolver, conferir e explicar uma relação de espacial.",
+        "description": "Resolver, conferir e explicar: faces, vértices e arestas.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5591,10 +5671,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um bloco retangular tem dimensões 4, 5 e 2. Qual é seu volume?",
+                    "prompt": "Uma pirâmide tem a base quadrada. Quantos vértices ela tem?",
                     "hints": [
-                      "O volume é comprimento × largura × altura. Comece pelos dois primeiros.",
-                      "4 × 5 = 20. Agora 20 × 2 = ?"
+                      "Vértices são as pontas. Conte as da base e procure a que falta.",
+                      "A base tem 4 pontas. Há mais uma no alto."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5602,31 +5682,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 40,
+                      "value": 5,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 20,
-                          "feedback": "20 é só o fundo do bloco. Falta multiplicar pela altura, 2."
-                        },
-                        {
-                          "value": 11,
-                          "feedback": "11 soma as medidas. O volume multiplica."
-                        },
-                        {
-                          "value": 76,
-                          "feedback": "Essa é a medida das faces de fora. O volume conta o que cabe dentro."
-                        },
-                        {
-                          "value": 10,
-                          "feedback": "Falta multiplicar por 4."
+                          "value": 4,
+                          "feedback": "4 são as pontas da base. Falta a do alto."
                         },
                         {
                           "value": 8,
-                          "feedback": "Falta multiplicar por 5."
+                          "feedback": "8 é o número de arestas, ou os vértices do cubo."
+                        },
+                        {
+                          "value": 1,
+                          "feedback": "1 é a ponta do alto. A base também tem pontas."
                         }
                       ],
-                      "explanation": "4 × 5 × 2 = 40. Cabem 40 cubos de medida 1."
+                      "explanation": "São 4 pontas na base e 1 no alto: 5 vértices."
                     },
                     "representationTools": "math-board"
                   }
@@ -5660,7 +5732,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Espacial",
+              "topic": "Figuras espaciais",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -5697,7 +5769,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 119",
-        "description": "Resolver, conferir e explicar uma relação de espacial.",
+        "description": "Resolver, conferir e explicar: volume.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5765,10 +5837,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um bloco retangular tem dimensões 5, 6 e 2. Qual é seu volume?",
+                    "prompt": "Uma caixa mede 5 cm de comprimento, 6 cm de largura e 2 cm de altura. Qual é o volume dela, em centímetros cúbicos?",
                     "hints": [
-                      "O volume é comprimento × largura × altura. Comece pelos dois primeiros.",
-                      "5 × 6 = 30. Agora 30 × 2 = ?"
+                      "O volume conta os cubinhos de 1 cm que cabem dentro. Comece por uma camada.",
+                      "Uma camada tem 5 × 6 = 30 cubinhos. São 2 camadas."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5781,7 +5853,7 @@
                       "misreads": [
                         {
                           "value": 30,
-                          "feedback": "30 é só o fundo do bloco. Falta multiplicar pela altura, 2."
+                          "feedback": "30 é uma camada só. A caixa tem 2."
                         },
                         {
                           "value": 13,
@@ -5789,18 +5861,10 @@
                         },
                         {
                           "value": 104,
-                          "feedback": "Essa é a medida das faces de fora. O volume conta o que cabe dentro."
-                        },
-                        {
-                          "value": 12,
-                          "feedback": "Falta multiplicar por 5."
-                        },
-                        {
-                          "value": 10,
-                          "feedback": "Falta multiplicar por 6."
+                          "feedback": "104 é a medida das faces de fora. O volume conta o que cabe dentro."
                         }
                       ],
-                      "explanation": "5 × 6 × 2 = 60. Cabem 60 cubos de medida 1."
+                      "explanation": "5 × 6 × 2 = 60 cm³."
                     },
                     "representationTools": "math-board"
                   }
@@ -5834,7 +5898,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Espacial",
+              "topic": "Figuras espaciais",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"

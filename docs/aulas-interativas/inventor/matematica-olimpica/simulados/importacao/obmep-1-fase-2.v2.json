@@ -239,7 +239,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A Bia tem 120 figurinhas. Primeiro, ela dá um terço delas à irmã. Depois, dá um quarto das que sobraram a um amigo.\n\na) Quantas figurinhas sobram depois da primeira doação?",
+                    "prompt": "Debinha tem 120 figurinhas. Primeiro, ela dá um terço delas a Dedé. Depois, dá um quarto das que sobraram a Júlio.\n\na) Quantas figurinhas sobram depois da primeira doação?",
                     "hints": [],
                     "kind": "numeric",
                     "config": {
@@ -255,28 +255,28 @@
                       "misreads": [
                         {
                           "value": 40,
-                          "feedback": "Essa é a parte que foi para a irmã. A pergunta é o que ficou com a Bia."
+                          "feedback": "Essa é a parte que foi para Dedé. A pergunta é o que ficou com Debinha."
                         }
                       ],
-                      "explanation": "Divida a barra das 120 em 3 partes iguais: cada parte tem 120 ÷ 3 = 40. Uma parte vai para a irmã e ficam 2 partes: 40 + 40 = 80."
+                      "explanation": "Divida a barra das 120 em 3 partes iguais: cada parte tem 120 ÷ 3 = 40. Uma parte vai para Dedé e ficam 2 partes: 40 + 40 = 80."
                     },
                     "figure": {
                       "kind": "explorador",
-                      "title": "As figurinhas da Bia e as duas doações",
-                      "description": "Uma barra inteira com a legenda 120 figurinhas. Embaixo, dois cartões em ordem: primeiro, um terço para a irmã; depois, um quarto do que sobrou para o amigo.",
+                      "title": "As figurinhas de Debinha e as duas doações",
+                      "description": "Uma barra inteira com a legenda 120 figurinhas. Embaixo, dois cartões em ordem: primeiro, um terço para Dedé; depois, um quarto do que sobrou para Júlio.",
                       "desenho": "in2-barra-fracoes",
                       "valores": {
                         "total": 120,
                         "coisa": "figurinhas",
-                        "primeiro": ["um terço", "para a irmã"],
-                        "segundo": ["um quarto do", "que sobrou", "para o amigo"]
+                        "primeiro": ["um terço", "para Dedé"],
+                        "segundo": ["um quarto do", "que sobrou", "para Júlio"]
                       }
                     }
                   }
                 },
                 "learning": {
                   "skillKey": "inventor-aula-02",
-                  "problemFamilyKey": "simulado-inventor:obmep-1-fase-2:q1:a",
+                  "problemFamilyKey": "simulado-inventor:obmep-1-fase-2:treino-basico-01:q1:a",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.obmep-1-fase-2.v2.1a"
@@ -292,7 +292,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A Bia tem 120 figurinhas. Primeiro, ela dá um terço delas à irmã. Depois, dá um quarto das que sobraram a um amigo.\n\nb) Quantas figurinhas sobram depois das duas doações?",
+                    "prompt": "Debinha tem 120 figurinhas. Primeiro, ela dá um terço delas a Dedé. Depois, dá um quarto das que sobraram a Júlio.\n\nb) Quantas figurinhas sobram depois das duas doações?",
                     "hints": [],
                     "kind": "numeric",
                     "config": {
@@ -312,28 +312,28 @@
                         },
                         {
                           "value": 20,
-                          "feedback": "Essa é a parte que foi para o amigo. A pergunta é o que ficou com a Bia."
+                          "feedback": "Essa é a parte que foi para Júlio. A pergunta é o que ficou com Debinha."
                         }
                       ],
-                      "explanation": "Agora a barra é a das 80 que sobraram. Dividida em 4 partes iguais, cada uma tem 80 ÷ 4 = 20. Uma vai para o amigo e ficam 3: 20 + 20 + 20 = 60."
+                      "explanation": "Agora a barra é a das 80 que sobraram. Dividida em 4 partes iguais, cada uma tem 80 ÷ 4 = 20. Uma vai para Júlio e ficam 3: 20 + 20 + 20 = 60."
                     },
                     "figure": {
                       "kind": "explorador",
-                      "title": "As figurinhas da Bia e as duas doações",
-                      "description": "Uma barra inteira com a legenda 120 figurinhas. Embaixo, dois cartões em ordem: primeiro, um terço para a irmã; depois, um quarto do que sobrou para o amigo.",
+                      "title": "As figurinhas de Debinha e as duas doações",
+                      "description": "Uma barra inteira com a legenda 120 figurinhas. Embaixo, dois cartões em ordem: primeiro, um terço para Dedé; depois, um quarto do que sobrou para Júlio.",
                       "desenho": "in2-barra-fracoes",
                       "valores": {
                         "total": 120,
                         "coisa": "figurinhas",
-                        "primeiro": ["um terço", "para a irmã"],
-                        "segundo": ["um quarto do", "que sobrou", "para o amigo"]
+                        "primeiro": ["um terço", "para Dedé"],
+                        "segundo": ["um quarto do", "que sobrou", "para Júlio"]
                       }
                     }
                   }
                 },
                 "learning": {
                   "skillKey": "inventor-aula-02",
-                  "problemFamilyKey": "simulado-inventor:obmep-1-fase-2:q1:b",
+                  "problemFamilyKey": "simulado-inventor:obmep-1-fase-2:treino-basico-01:q1:b",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.obmep-1-fase-2.v2.1b"
@@ -349,7 +349,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A Bia tem 120 figurinhas. Primeiro, ela dá um terço delas à irmã. Depois, dá um quarto das que sobraram a um amigo.\n\nc) Com qualquer quantidade que dê para dividir assim, sobra a metade da coleção. Explique por quê, com palavras ou barras.",
+                    "prompt": "Debinha tem 120 figurinhas. Primeiro, ela dá um terço delas a Dedé. Depois, dá um quarto das que sobraram a Júlio.\n\nc) Com qualquer quantidade que dê para dividir assim, sobra a metade da coleção. Explique por quê, com palavras ou barras.",
                     "hints": [],
                     "kind": "justification",
                     "config": {
@@ -368,21 +368,21 @@
                     },
                     "figure": {
                       "kind": "explorador",
-                      "title": "As figurinhas da Bia e as duas doações",
-                      "description": "Uma barra inteira com a legenda 120 figurinhas. Embaixo, dois cartões em ordem: primeiro, um terço para a irmã; depois, um quarto do que sobrou para o amigo.",
+                      "title": "As figurinhas de Debinha e as duas doações",
+                      "description": "Uma barra inteira com a legenda 120 figurinhas. Embaixo, dois cartões em ordem: primeiro, um terço para Dedé; depois, um quarto do que sobrou para Júlio.",
                       "desenho": "in2-barra-fracoes",
                       "valores": {
                         "total": 120,
                         "coisa": "figurinhas",
-                        "primeiro": ["um terço", "para a irmã"],
-                        "segundo": ["um quarto do", "que sobrou", "para o amigo"]
+                        "primeiro": ["um terço", "para Dedé"],
+                        "segundo": ["um quarto do", "que sobrou", "para Júlio"]
                       }
                     }
                   }
                 },
                 "learning": {
                   "skillKey": "inventor-aula-02",
-                  "problemFamilyKey": "simulado-inventor:obmep-1-fase-2:q1:c",
+                  "problemFamilyKey": "simulado-inventor:obmep-1-fase-2:treino-basico-01:q1:c",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.obmep-1-fase-2.v2.1c"
@@ -436,7 +436,7 @@
                 },
                 "learning": {
                   "skillKey": "inventor-aula-09",
-                  "problemFamilyKey": "simulado-inventor:obmep-1-fase-2:q2:a",
+                  "problemFamilyKey": "simulado-inventor:obmep-1-fase-2:treino-basico-11:q2:a",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.obmep-1-fase-2.v2.2a"
@@ -494,7 +494,7 @@
                 },
                 "learning": {
                   "skillKey": "inventor-aula-09",
-                  "problemFamilyKey": "simulado-inventor:obmep-1-fase-2:q2:b",
+                  "problemFamilyKey": "simulado-inventor:obmep-1-fase-2:treino-basico-11:q2:b",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.obmep-1-fase-2.v2.2b"
@@ -540,7 +540,7 @@
                 },
                 "learning": {
                   "skillKey": "inventor-aula-09",
-                  "problemFamilyKey": "simulado-inventor:obmep-1-fase-2:q2:c",
+                  "problemFamilyKey": "simulado-inventor:obmep-1-fase-2:treino-basico-11:q2:c",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.obmep-1-fase-2.v2.2c"
@@ -592,7 +592,7 @@
                 },
                 "learning": {
                   "skillKey": "inventor-aula-27",
-                  "problemFamilyKey": "simulado-inventor:obmep-1-fase-2:q3:a",
+                  "problemFamilyKey": "simulado-inventor:obmep-1-fase-2:treino-basico-13:q3:a",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.obmep-1-fase-2.v2.3a"
@@ -648,7 +648,7 @@
                 },
                 "learning": {
                   "skillKey": "inventor-aula-27",
-                  "problemFamilyKey": "simulado-inventor:obmep-1-fase-2:q3:b",
+                  "problemFamilyKey": "simulado-inventor:obmep-1-fase-2:treino-basico-13:q3:b",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.obmep-1-fase-2.v2.3b"
@@ -695,7 +695,7 @@
                 },
                 "learning": {
                   "skillKey": "inventor-aula-27",
-                  "problemFamilyKey": "simulado-inventor:obmep-1-fase-2:q3:c",
+                  "problemFamilyKey": "simulado-inventor:obmep-1-fase-2:treino-basico-13:q3:c",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.obmep-1-fase-2.v2.3c"
@@ -751,7 +751,7 @@
                 },
                 "learning": {
                   "skillKey": "inventor-aula-19",
-                  "problemFamilyKey": "simulado-inventor:obmep-1-fase-2:q4:a",
+                  "problemFamilyKey": "simulado-inventor:obmep-1-fase-2:treino-basico-05:q4:a",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.obmep-1-fase-2.v2.4a"
@@ -767,7 +767,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um código usa só as letras A, B e C, que podem se repetir, mas nunca lado a lado: ABA vale, AAB não vale.\n\nb) Quantos códigos de 3 letras existem? Organize numa árvore.",
+                    "prompt": "Um código usa só as letras A, B e C, que podem se repetir, mas nunca lado a lado: ABA vale, AAB não vale.\n\nb) Quantos códigos de 3 letras existem? Se ajudar, rabisque uma árvore na figura.",
                     "hints": [],
                     "kind": "numeric",
                     "config": {
@@ -807,7 +807,7 @@
                 },
                 "learning": {
                   "skillKey": "inventor-aula-19",
-                  "problemFamilyKey": "simulado-inventor:obmep-1-fase-2:q4:b",
+                  "problemFamilyKey": "simulado-inventor:obmep-1-fase-2:treino-basico-05:q4:b",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.obmep-1-fase-2.v2.4b"
@@ -855,7 +855,7 @@
                 },
                 "learning": {
                   "skillKey": "inventor-aula-19",
-                  "problemFamilyKey": "simulado-inventor:obmep-1-fase-2:q4:c",
+                  "problemFamilyKey": "simulado-inventor:obmep-1-fase-2:treino-basico-05:q4:c",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.obmep-1-fase-2.v2.4c"
@@ -910,7 +910,7 @@
                 },
                 "learning": {
                   "skillKey": "inventor-aula-18",
-                  "problemFamilyKey": "simulado-inventor:obmep-1-fase-2:q5:a",
+                  "problemFamilyKey": "simulado-inventor:obmep-1-fase-2:treino-basico-08:q5:a",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.obmep-1-fase-2.v2.5a"
@@ -965,7 +965,7 @@
                 },
                 "learning": {
                   "skillKey": "inventor-aula-18",
-                  "problemFamilyKey": "simulado-inventor:obmep-1-fase-2:q5:b",
+                  "problemFamilyKey": "simulado-inventor:obmep-1-fase-2:treino-basico-08:q5:b",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.obmep-1-fase-2.v2.5b"
@@ -1012,7 +1012,7 @@
                 },
                 "learning": {
                   "skillKey": "inventor-aula-18",
-                  "problemFamilyKey": "simulado-inventor:obmep-1-fase-2:q5:c",
+                  "problemFamilyKey": "simulado-inventor:obmep-1-fase-2:treino-basico-08:q5:c",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.obmep-1-fase-2.v2.5c"
@@ -1028,7 +1028,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um retângulo de papel quadriculado tem 10 quadradinhos de comprimento e 8 de altura. De cada um dos quatro cantos, recorta-se um pedaço de 2 quadradinhos de comprimento e 1 de altura.\n\na) Qual era a área do retângulo antes dos recortes?",
+                    "prompt": "Um retângulo numa malha tem 10 quadradinhos de comprimento e 8 de altura. De cada um dos quatro cantos, recorta-se um pedaço de 2 quadradinhos de comprimento e 1 de altura.\n\na) Qual era a área do retângulo antes dos recortes?",
                     "hints": [],
                     "kind": "numeric",
                     "config": {
@@ -1069,7 +1069,7 @@
                 },
                 "learning": {
                   "skillKey": "inventor-aula-12",
-                  "problemFamilyKey": "simulado-inventor:obmep-1-fase-2:q6:a",
+                  "problemFamilyKey": "simulado-inventor:obmep-1-fase-2:treino-basico-17:q6:a",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.obmep-1-fase-2.v2.6a"
@@ -1085,7 +1085,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um retângulo de papel quadriculado tem 10 quadradinhos de comprimento e 8 de altura. De cada um dos quatro cantos, recorta-se um pedaço de 2 quadradinhos de comprimento e 1 de altura.\n\nb) Quantos quadradinhos sobram depois dos quatro recortes?",
+                    "prompt": "Um retângulo numa malha tem 10 quadradinhos de comprimento e 8 de altura. De cada um dos quatro cantos, recorta-se um pedaço de 2 quadradinhos de comprimento e 1 de altura.\n\nb) Quantos quadradinhos sobram depois dos quatro recortes?",
                     "hints": [],
                     "kind": "numeric",
                     "config": {
@@ -1130,7 +1130,7 @@
                 },
                 "learning": {
                   "skillKey": "inventor-aula-12",
-                  "problemFamilyKey": "simulado-inventor:obmep-1-fase-2:q6:b",
+                  "problemFamilyKey": "simulado-inventor:obmep-1-fase-2:treino-basico-17:q6:b",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.obmep-1-fase-2.v2.6b"
@@ -1146,7 +1146,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um retângulo de papel quadriculado tem 10 quadradinhos de comprimento e 8 de altura. De cada um dos quatro cantos, recorta-se um pedaço de 2 quadradinhos de comprimento e 1 de altura.\n\nc) O contorno ficou maior, menor ou igual ao do retângulo? Explique.",
+                    "prompt": "Um retângulo numa malha tem 10 quadradinhos de comprimento e 8 de altura. De cada um dos quatro cantos, recorta-se um pedaço de 2 quadradinhos de comprimento e 1 de altura.\n\nc) O contorno ficou maior, menor ou igual ao do retângulo? Explique.",
                     "hints": [],
                     "kind": "justification",
                     "config": {
@@ -1179,7 +1179,7 @@
                 },
                 "learning": {
                   "skillKey": "inventor-aula-12",
-                  "problemFamilyKey": "simulado-inventor:obmep-1-fase-2:q6:c",
+                  "problemFamilyKey": "simulado-inventor:obmep-1-fase-2:treino-basico-17:q6:c",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.obmep-1-fase-2.v2.6c"

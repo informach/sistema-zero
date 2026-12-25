@@ -17,7 +17,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Avançado · Desafio 70",
-        "description": "Resolver, conferir e explicar uma relação de conjuntos.",
+        "description": "Resolver, conferir e explicar: dois grupos com porcentagem.",
         "objectives": [
           {
             "key": "objetivo",
@@ -85,10 +85,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Numa turma de 28, 13 jogam futebol, 9 jogam vôlei e 3 jogam os dois. Quantos não jogam nenhum?",
+                    "prompt": "Numa turma de 40 alunos, 75% gostam de suco e 55% gostam de leite. Todo mundo gosta de pelo menos um. Quantos alunos gostam dos dois?",
                     "hints": [
-                      "Descubra quantos jogam pelo menos um. Os 3 do meio contam uma vez só.",
-                      "13 + 9 − 3 = 19. São 28 na turma: 28 − 19 = ?"
+                      "Passe as porcentagens para alunos. Quanto é 75% de 40?",
+                      "São 30 de suco e 22 de leite, em 40 alunos. A soma passa de 40. Quanto?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -96,31 +96,31 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 9,
+                      "value": 12,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 19,
-                          "feedback": "19 são os que jogam pelo menos um. A pergunta quer quem não joga nenhum."
+                          "value": 52,
+                          "feedback": "52 contou duas vezes quem gosta dos dois."
+                        },
+                        {
+                          "value": 30,
+                          "feedback": "30 é a parte dos dois em porcentagem, ou quem gosta de suco. Passe para alunos."
                         },
                         {
                           "value": 22,
-                          "feedback": "22 conta duas vezes os 3 que jogam os dois."
+                          "feedback": "22 são os que gostam de leite."
                         },
                         {
-                          "value": 3,
-                          "feedback": "3 são os que jogam os dois."
-                        },
-                        {
-                          "value": 6,
-                          "feedback": "Você tirou duas vezes os 3 que jogam os dois."
+                          "value": 18,
+                          "feedback": "18 são os que só gostam de suco."
                         },
                         {
                           "value": 10,
-                          "feedback": "10 são os que jogam só futebol."
+                          "feedback": "10 são os que não gostam de suco."
                         }
                       ],
-                      "explanation": "Só futebol: 13 − 3 = 10. Só vôlei: 9 − 3 = 6. Os dois: 3. Juntos são 19, e 28 − 19 = 9."
+                      "explanation": "São 30 de suco e 22 de leite: 52. A turma tem 40, então 52 − 40 = 12 gostam dos dois."
                     },
                     "representationTools": "math-board"
                   }
@@ -346,7 +346,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Avançado · Desafio 72",
-        "description": "Resolver, conferir e explicar uma relação de operacoes.",
+        "description": "Resolver, conferir e explicar uma relação de operações.",
         "objectives": [
           {
             "key": "objetivo",
@@ -476,7 +476,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Operacoes",
+              "topic": "Operações",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -513,7 +513,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Avançado · Desafio 73",
-        "description": "Resolver, conferir e explicar uma relação de operacoes.",
+        "description": "Resolver, conferir e explicar uma relação de operações.",
         "objectives": [
           {
             "key": "objetivo",
@@ -650,7 +650,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Operacoes",
+              "topic": "Operações",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -687,7 +687,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Avançado · Desafio 74",
-        "description": "Resolver, conferir e explicar uma relação de operacoes.",
+        "description": "Resolver, conferir e explicar uma relação de operações.",
         "objectives": [
           {
             "key": "objetivo",
@@ -820,7 +820,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Operacoes",
+              "topic": "Operações",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -857,7 +857,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Avançado · Desafio 75",
-        "description": "Resolver, conferir e explicar uma relação de operacoes.",
+        "description": "Resolver, conferir e explicar uma relação de operações.",
         "objectives": [
           {
             "key": "objetivo",
@@ -975,7 +975,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Operacoes",
+              "topic": "Operações",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -1012,7 +1012,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Avançado · Desafio 76",
-        "description": "Resolver, conferir e explicar uma relação de medidas unidades.",
+        "description": "Resolver, conferir e explicar: a mesma medida com duas unidades.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1080,10 +1080,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma fita mede 12 blocos pequenos. A mesma fita mede 6 blocos grandes. Quantos blocos pequenos cabem num bloco grande?",
+                    "prompt": "A mesma fita mede 12 blocos pequenos ou 8 blocos grandes. Cada bloco grande tem 3 cm. Quantos centímetros tem um bloco pequeno?",
                     "hints": [
-                      "As duas medidas são da mesma fita. Pinte as duas no quadro.",
-                      "12 pequenos ocupam o mesmo que 6 grandes. Reparta 12 por 6."
+                      "Quantos centímetros tem a fita inteira?",
+                      "A fita tem 8 × 3 = 24 cm. Reparta entre os 12 blocos pequenos."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1095,27 +1095,27 @@
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 6,
-                          "feedback": "6 é quantos blocos grandes a fita tem."
+                          "value": 4.5,
+                          "feedback": "4,5 é maior que o bloco grande. O pequeno precisa ser menor."
                         },
                         {
-                          "value": 12,
-                          "feedback": "12 é a fita inteira em blocos pequenos."
+                          "value": 24,
+                          "feedback": "24 é a fita inteira, em centímetros."
                         },
                         {
-                          "value": 18,
-                          "feedback": "18 junta duas medidas da mesma fita."
+                          "value": 4,
+                          "feedback": "4 são os blocos pequenos a mais."
                         },
                         {
-                          "value": 72,
-                          "feedback": "72 é 12 × 6. Reparta os 12 pequenos entre os 6 grandes."
+                          "value": 36,
+                          "feedback": "36 seria a fita se o pequeno tivesse 3 cm."
                         },
                         {
-                          "value": 0.5,
-                          "feedback": "É o contrário: o bloco grande é maior que o pequeno."
+                          "value": 1.5,
+                          "feedback": "Dois pequenos não valem um grande: são 12 para 8."
                         }
                       ],
-                      "explanation": "12 ÷ 6 = 2. Um bloco grande tem o tamanho de 2 pequenos. A fita é a mesma, só muda o tamanho do bloco."
+                      "explanation": "A fita tem 8 × 3 = 24 cm. Cada pequeno tem 24 ÷ 12 = 2 cm."
                     },
                     "representationTools": "math-board"
                   }
@@ -1149,7 +1149,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Medidas unidades",
+              "topic": "Medidas e unidades",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -1186,7 +1186,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Avançado · Desafio 77",
-        "description": "Resolver, conferir e explicar uma relação de calendario.",
+        "description": "Resolver, conferir e explicar uma relação de calendário.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1323,7 +1323,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Calendario",
+              "topic": "Calendário",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -1360,7 +1360,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Avançado · Desafio 78",
-        "description": "Resolver, conferir e explicar uma relação de extremos.",
+        "description": "Resolver, conferir e explicar: maior área com o mesmo contorno.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1428,10 +1428,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Com 12 quadradinhos, monte um retângulo cheio. Qual é o menor contorno que ele pode ter?",
+                    "prompt": "Um retângulo tem contorno de 24 cm, e os lados são números inteiros. Qual é a maior área que ele pode ter, em centímetros quadrados?",
                     "hints": [
-                      "Que retângulos têm 12 quadradinhos? Comece por 1 por 12.",
-                      "Os contornos são: 1 por 12 → 26 e 2 por 6 → 16. Falta o 3 por 4."
+                      "Comprimento e largura juntos dão metade do contorno: 12 cm.",
+                      "Teste 3 e 9, depois 4 e 8. A área cresce quando os lados ficam parecidos?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1439,27 +1439,31 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 14,
+                      "value": 36,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 26,
-                          "feedback": "26 é o do 1 por 12. Existe um menor."
+                          "value": 35,
+                          "feedback": "35 é 5 por 7. Falta testar um par de lados."
                         },
                         {
-                          "value": 16,
-                          "feedback": "16 é o do 2 por 6. Existe um menor."
+                          "value": 32,
+                          "feedback": "32 é 4 por 8. Dá para crescer."
                         },
                         {
-                          "value": 12,
-                          "feedback": "12 é a quantidade de quadradinhos. Conte os lados de fora."
+                          "value": 11,
+                          "feedback": "11 é 1 por 11, a menor de todas."
                         },
                         {
-                          "value": 7,
-                          "feedback": "7 é 3 + 4. Faltam os outros dois lados."
+                          "value": 144,
+                          "feedback": "144 é 12 por 12. O contorno seria 48."
+                        },
+                        {
+                          "value": 27,
+                          "feedback": "27 é 3 por 9. Dá para crescer."
                         }
                       ],
-                      "explanation": "Só há três retângulos: 1 por 12 dá 26, 2 por 6 dá 16 e 3 por 4 dá 14. O menor é 14."
+                      "explanation": "Os lados somam 12. A maior área é a do quadrado de 6 por 6: 36 cm². Todo quadrado também é retângulo."
                     },
                     "representationTools": "math-board"
                   }
@@ -1677,7 +1681,7 @@
                     "config": {
                       "challenge": {
                         "id": "mo-inventor-2",
-                        "nome": "Montagem 3×2×2",
+                        "nome": "Montagem 3 × 2 × 2",
                         "conhecidoComo": "Oficina de peças do Sistema Zero",
                         "faixa": "b",
                         "objetivo": "Cubra o alvo com todas as peças, sem sobreposição e sem espaços vazios.",
@@ -1831,10 +1835,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Duas construções diferentes podem ter a mesma vista de frente? Conte com um exemplo e diga de que outro lado você olharia.",
+                    "prompt": "Uma construção de cubinhos mostra um quadrado de 2 por 2 na vista de frente e outro na vista de cima. Qual é o menor número de cubinhos que ela pode ter? E o maior? Conte como pensou.",
                     "hints": [
-                      "De frente, dá para ver o que está atrás?",
-                      "No quadro, aumente para 2 fileiras. O que muda na vista de frente?"
+                      "A vista de cima está cheia. Então nenhuma casa da base fica vazia. Quantos cubinhos isso pede?",
+                      "São 4 na base. De frente, cada uma das 2 colunas precisa ter 2 de altura. Quantos cubinhos faltam em cada uma?"
                     ],
                     "kind": "justification",
                     "config": {
@@ -1842,12 +1846,12 @@
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "Podem. Uma parede de cubinhos e duas paredes iguais, uma atrás da outra, têm a mesma vista de frente. De cima dá para ver que uma construção tem 1 fileira e a outra tem 2.",
+                      "sampleResponse": "No mínimo 6 e no máximo 8. De cima, as 4 casas da base têm cubinho. De frente, cada coluna tem 2 de altura, e basta 1 cubinho a mais em cada uma: 4 + 2 = 6. No máximo, tudo fica cheio: 2 × 2 × 2 = 8.",
                       "rubric": [
-                        "Dei um exemplo com duas construções.",
-                        "Disse que outra vista mostra a diferença."
+                        "Disse o menor número e mostrei que ele basta.",
+                        "Disse o maior número e expliquei por quê."
                       ],
-                      "explanation": "Podem. Uma parede de cubinhos e duas paredes iguais, uma atrás da outra, têm a mesma vista de frente. De cima dá para ver que uma construção tem 1 fileira e a outra tem 2."
+                      "explanation": "No mínimo 6 e no máximo 8. De cima, as 4 casas da base têm cubinho. De frente, cada coluna tem 2 de altura, e basta 1 cubinho a mais em cada uma: 4 + 2 = 6. No máximo, tudo fica cheio: 2 × 2 × 2 = 8."
                     },
                     "representationTools": "math-board"
                   }

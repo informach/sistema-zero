@@ -45,7 +45,7 @@
     "id": "679e2d78-5e09-58cd-88ee-edb2ccb0ff42",
     "atividade": "Básico · Desafio 01",
     "etapa": 0,
-    "tipo": "numeric",
+    "tipo": "choice",
     "transferencia": false
   },
   {
@@ -360,7 +360,7 @@
     "id": "db1bf6e5-6c5e-5181-8864-27bad96dca34",
     "atividade": "Básico · Desafio 105",
     "etapa": 0,
-    "tipo": "numeric",
+    "tipo": "choice",
     "transferencia": false
   },
   {
@@ -465,7 +465,7 @@
     "id": "c159b74f-1df2-5b25-ba04-895cf41e5d79",
     "atividade": "Básico · Desafio 88",
     "etapa": 0,
-    "tipo": "numeric",
+    "tipo": "choice",
     "transferencia": false
   },
   {
@@ -514,7 +514,7 @@
     "id": "f931371c-83b4-5b41-ad10-1859912cdb05",
     "atividade": "Básico · Desafio 34",
     "etapa": 0,
-    "tipo": "numeric",
+    "tipo": "choice",
     "transferencia": false
   },
   {
@@ -528,7 +528,7 @@
     "id": "6b6036b6-c78b-50f7-8727-2075c9dd2eb5",
     "atividade": "Básico · Desafio 36",
     "etapa": 0,
-    "tipo": "numeric",
+    "tipo": "choice",
     "transferencia": false
   },
   {
@@ -647,7 +647,7 @@
     "id": "dec33dd9-e056-579d-8ccd-2792cdd62838",
     "atividade": "Básico · Desafio 135",
     "etapa": 0,
-    "tipo": "choice",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
@@ -871,21 +871,21 @@
     "id": "f4e28903-1990-5d95-b0b1-058798514792",
     "atividade": "Básico · Desafio 111",
     "etapa": 0,
-    "tipo": "numeric",
+    "tipo": "choice",
     "transferencia": false
   },
   {
     "id": "8bf1f202-4485-5b66-90f0-fc9a1675e035",
     "atividade": "Básico · Desafio 112",
     "etapa": 0,
-    "tipo": "numeric",
+    "tipo": "choice",
     "transferencia": false
   },
   {
     "id": "515d56e6-44f1-502f-b143-3cd62dc0f628",
     "atividade": "Básico · Desafio 113",
     "etapa": 0,
-    "tipo": "numeric",
+    "tipo": "choice",
     "transferencia": false
   },
   {
@@ -906,21 +906,21 @@
     "id": "5104608d-f701-5e12-9d38-e858fc70f89a",
     "atividade": "Básico · Desafio 58",
     "etapa": 0,
-    "tipo": "numeric",
+    "tipo": "choice",
     "transferencia": false
   },
   {
     "id": "95394ca7-9b3a-53c9-8af8-5c03eb48aa03",
     "atividade": "Básico · Desafio 59",
     "etapa": 0,
-    "tipo": "numeric",
+    "tipo": "choice",
     "transferencia": false
   },
   {
     "id": "b47e7ba9-69ff-5170-934b-7242c58292c1",
     "atividade": "Básico · Desafio 60",
     "etapa": 0,
-    "tipo": "numeric",
+    "tipo": "choice",
     "transferencia": false
   },
   {
@@ -1095,7 +1095,7 @@
     "id": "872e49b1-7270-574e-a6ff-1c2f8b0a930b",
     "atividade": "Básico · Desafio 51",
     "etapa": 0,
-    "tipo": "numeric",
+    "tipo": "choice",
     "transferencia": false
   },
   {
@@ -1144,14 +1144,14 @@
     "id": "dea4f0b7-9142-5360-b023-9ee35299d5a9",
     "atividade": "Básico · Desafio 54",
     "etapa": 0,
-    "tipo": "numeric",
+    "tipo": "choice",
     "transferencia": false
   },
   {
     "id": "fe3543ed-582f-5b23-940f-500b35a56392",
     "atividade": "Básico · Desafio 55",
     "etapa": 0,
-    "tipo": "numeric",
+    "tipo": "choice",
     "transferencia": false
   },
   {
@@ -1417,7 +1417,7 @@
     "id": "6cf73993-aa89-59ad-b87d-f89bd8149b1a",
     "atividade": "Oficina de peças · Básico",
     "etapa": 0,
-    "tipo": "numeric",
+    "tipo": "choice",
     "transferencia": false
   },
   {
@@ -1431,7 +1431,7 @@
     "id": "6cf73993-aa89-59ad-b87d-f89bd8149b1a",
     "atividade": "Oficina de peças · Básico",
     "etapa": 2,
-    "tipo": "justification",
+    "tipo": "numeric",
     "transferencia": false
   }
 ]

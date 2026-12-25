@@ -5479,7 +5479,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 01",
-        "description": "Resolver, conferir e explicar uma relação de fracoes.",
+        "description": "Resolver, conferir e explicar uma relação de frações.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5604,7 +5604,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Fracoes",
+              "topic": "Frações",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -5641,7 +5641,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 02",
-        "description": "Resolver, conferir e explicar uma relação de fracoes.",
+        "description": "Resolver, conferir e explicar: etapas de trás para a frente.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5709,10 +5709,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma coleção tem 30 peças. Usa-se metade dela e depois um terço do que restou. Quantas peças sobram?",
+                    "prompt": "Dedé usou metade de uma coleção e depois um terço do que sobrou. Ficaram 10 peças. Quantas peças havia no começo?",
                     "hints": [
-                      "Tire a metade primeiro. O terço é do que restou, não das peças do começo.",
-                      "Metade de 30 são 15. Um terço de 15 são 5. Tire: 15 − 5 = ?"
+                      "Volte pelo caminho. As 10 peças são que parte do que sobrou da metade?",
+                      "As 10 são dois terços da metade. Cada terço tem 5, então a metade tem 15."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5720,19 +5720,31 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 10,
+                      "value": 30,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 15,
-                          "feedback": "15 é o que ficou depois da metade. Ainda sai um terço disso."
+                          "value": 60,
+                          "feedback": "60 dobrou demais. As 10 peças são 2 dos 3 terços da metade."
                         },
                         {
-                          "value": 5,
-                          "feedback": "5 é o terço que saiu, e também é o que daria tirar um terço das 30. O terço é do que restou, e a pergunta quer o que sobrou."
+                          "value": 15,
+                          "feedback": "15 é a metade da coleção. Falta a outra metade."
+                        },
+                        {
+                          "value": 20,
+                          "feedback": "20 é 10 × 2. Antes de dobrar, devolva o terço que ele usou."
+                        },
+                        {
+                          "value": 40,
+                          "feedback": "As 10 são 2 terços da metade. A metade tem 15."
+                        },
+                        {
+                          "value": 25,
+                          "feedback": "Depois de achar a metade, 15, some a outra metade."
                         }
                       ],
-                      "explanation": "Metade de 30 são 15. Um terço de 15 são 5. 15 − 5 = 10 peças."
+                      "explanation": "Um terço da metade são 5. A metade tem 15, e a coleção tem 30 peças."
                     },
                     "representationTools": "math-board"
                   }
@@ -5766,7 +5778,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Fracoes",
+              "topic": "Frações",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -5803,7 +5815,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 03",
-        "description": "Resolver, conferir e explicar uma relação de fracoes.",
+        "description": "Resolver, conferir e explicar: fração que sobra do todo.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5871,10 +5883,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma coleção tem 36 peças. Usa-se metade dela e depois um terço do que restou. Quantas peças sobram?",
+                    "prompt": "Debinha usou metade das folhas de um bloco e depois um terço do que sobrou. Que fração do bloco ficou?",
                     "hints": [
-                      "Tire a metade primeiro. O terço é do que restou, não das peças do começo.",
-                      "Metade de 36 são 18. Um terço de 18 são 6. Tire: 18 − 6 = ?"
+                      "Não importa quantas folhas eram. Reparta o bloco em 6 partes iguais.",
+                      "Metade são 3 partes. Das 3 que sobram, um terço é 1 parte. Quantas ficam?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5882,19 +5894,31 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 12,
+                      "value": 0.3333333333333333,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 18,
-                          "feedback": "18 é o que ficou depois da metade. Ainda sai um terço disso."
+                          "value": 0.16666666666666666,
+                          "feedback": "1/6 é o que ela usou na segunda vez."
                         },
                         {
-                          "value": 6,
-                          "feedback": "6 é o terço que saiu, e também é o que daria tirar um terço das 36. O terço é do que restou, e a pergunta quer o que sobrou."
+                          "value": 0.6666666666666666,
+                          "feedback": "2/3 é o que ela usou ao todo."
+                        },
+                        {
+                          "value": 0.5,
+                          "feedback": "1/2 é o que sobrou depois da primeira vez."
+                        },
+                        {
+                          "value": 0.4,
+                          "feedback": "O bloco foi repartido em 6 partes, e não em 5."
+                        },
+                        {
+                          "value": 2,
+                          "feedback": "São 2 partes de 6. Escreva como fração."
                         }
                       ],
-                      "explanation": "Metade de 36 são 18. Um terço de 18 são 6. 18 − 6 = 12 peças."
+                      "explanation": "Em 6 partes, ela usa 3 e depois 1. Ficam 2 de 6, que é 1/3."
                     },
                     "representationTools": "math-board"
                   }
@@ -5928,7 +5952,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Fracoes",
+              "topic": "Frações",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -5965,7 +5989,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 04",
-        "description": "Resolver, conferir e explicar uma relação de fracoes.",
+        "description": "Resolver, conferir e explicar: duas frações seguidas, de trás para a frente.",
         "objectives": [
           {
             "key": "objetivo",
@@ -6033,10 +6057,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma coleção tem 12 peças. Usa-se metade dela e depois um terço do que restou. Quantas peças sobram?",
+                    "prompt": "Júlio gastou 1/4 do dinheiro num livro. Depois, gastou 2/3 do que sobrou num jogo. Ficou com R$ 15. Quantos reais ele tinha?",
                     "hints": [
-                      "Tire a metade primeiro. O terço é do que restou, não das peças do começo.",
-                      "Metade de 12 são 6. Um terço de 6 são 2. Tire: 6 − 2 = ?"
+                      "Reparta o dinheiro em 4 partes. O livro levou uma. Quantas sobraram?",
+                      "Sobraram 3 partes, e o jogo levou 2 delas. Os R$ 15 são a última parte."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -6044,19 +6068,31 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 4,
+                      "value": 60,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 6,
-                          "feedback": "6 é o que ficou depois da metade. Ainda sai um terço disso."
+                          "value": 45,
+                          "feedback": "45 é o que ele tinha depois do livro. Falta a parte do livro."
                         },
                         {
-                          "value": 2,
-                          "feedback": "2 é o terço que saiu, e também é o que daria tirar um terço das 12. O terço é do que restou, e a pergunta quer o que sobrou."
+                          "value": 15,
+                          "feedback": "15 é o que sobrou no fim."
+                        },
+                        {
+                          "value": 30,
+                          "feedback": "Os R$ 15 são 1 parte de 4, e não metade."
+                        },
+                        {
+                          "value": 20,
+                          "feedback": "Depois do jogo sobra 1 parte de 4. Ela vale R$ 15."
+                        },
+                        {
+                          "value": 180,
+                          "feedback": "180 dividiu demais. Os R$ 15 são 1 parte de 4."
                         }
                       ],
-                      "explanation": "Metade de 12 são 6. Um terço de 6 são 2. 6 − 2 = 4 peças."
+                      "explanation": "O livro leva 1 parte de 4, e o jogo leva 2. Sobra 1 parte, que vale R$ 15: 4 × 15 = 60 reais."
                     },
                     "representationTools": "math-board"
                   }
@@ -6090,7 +6126,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Fracoes",
+              "topic": "Frações",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -6301,7 +6337,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 06",
-        "description": "Resolver, conferir e explicar uma relação de porcentagem.",
+        "description": "Resolver, conferir e explicar: duas mudanças de trás para a frente.",
         "objectives": [
           {
             "key": "objetivo",
@@ -6369,10 +6405,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma quantidade de 500 aumenta 20% e depois diminui 25% do novo valor. Qual é o resultado?",
+                    "prompt": "Uma quantidade aumentou 20% e depois diminuiu 25% do novo valor. Terminou em 450. Quanto era no começo?",
                     "hints": [
-                      "Aumente 500 primeiro. A redução é sobre o valor novo.",
-                      "500 + 20% = 600. Agora tire 25% de 600, que é um quarto."
+                      "Volte pelo caminho. Os 450 são quantos por cento do valor antes da queda?",
+                      "Os 450 são 75%, então antes da queda eram 600. E 600 é 120% de quanto?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -6380,31 +6416,31 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 450,
+                      "value": 500,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 475,
-                          "feedback": "Você juntou +20% com −25% sobre 500. Os 25% são do valor novo."
-                        },
-                        {
                           "value": 600,
-                          "feedback": "600 é o valor depois do aumento. Falta a redução."
+                          "feedback": "600 é o valor depois do aumento. Falta voltar mais uma etapa."
                         },
                         {
-                          "value": 375,
-                          "feedback": "Você tirou 25% de 500. Falta o aumento de antes."
+                          "value": 405,
+                          "feedback": "405 aplicou as mudanças de novo. Volte pelo caminho."
                         },
                         {
-                          "value": 150,
-                          "feedback": "150 é o tamanho da redução. Qual é o resultado?"
+                          "value": 473,
+                          "feedback": "As duas mudanças não se juntam em 5%. Desfaça uma de cada vez."
                         },
                         {
-                          "value": 575,
-                          "feedback": "Você tirou 25 unidades. A redução é de 25%."
+                          "value": 480,
+                          "feedback": "Para desfazer o aumento de 20%, os 600 são 120%, e não 100%."
+                        },
+                        {
+                          "value": 472.5,
+                          "feedback": "As porcentagens são de valores diferentes. Desfaça uma de cada vez."
                         }
                       ],
-                      "explanation": "500 + 20% = 600. 25% de 600 são 150: 600 − 150 = 450."
+                      "explanation": "450 são 75% de 600, e 600 são 120% de 500. No começo eram 500."
                     },
                     "representationTools": "math-board"
                   }
@@ -6475,7 +6511,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 07",
-        "description": "Resolver, conferir e explicar uma relação de porcentagem.",
+        "description": "Resolver, conferir e explicar: mudanças que parecem se cancelar.",
         "objectives": [
           {
             "key": "objetivo",
@@ -6543,10 +6579,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma quantidade de 600 aumenta 20% e depois diminui 25% do novo valor. Qual é o resultado?",
+                    "prompt": "Um preço de R$ 100 subiu 20% e depois caiu 20% do novo valor. Quantos por cento ele ficou menor que no começo?",
                     "hints": [
-                      "Aumente 600 primeiro. A redução é sobre o valor novo.",
-                      "600 + 20% = 720. Agora tire 25% de 720, que é um quarto."
+                      "Faça uma mudança de cada vez. Quanto fica depois do aumento?",
+                      "Depois do aumento são R$ 120. Agora ache 20% de 120."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -6554,31 +6590,31 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 540,
+                      "value": 4,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 570,
-                          "feedback": "Você juntou +20% com −25% sobre 600. Os 25% são do valor novo."
+                          "value": 0,
+                          "feedback": "20% de 120 é mais que 20% de 100. As mudanças não se cancelam."
                         },
                         {
-                          "value": 720,
-                          "feedback": "720 é o valor depois do aumento. Falta a redução."
+                          "value": 24,
+                          "feedback": "24 reais é quanto caiu. Falta comparar com o preço do começo."
                         },
                         {
-                          "value": 450,
-                          "feedback": "Você tirou 25% de 600. Falta o aumento de antes."
+                          "value": 96,
+                          "feedback": "96 é o preço no fim. Quanto falta para 100?"
                         },
                         {
-                          "value": 180,
-                          "feedback": "180 é o tamanho da redução. Qual é o resultado?"
+                          "value": 40,
+                          "feedback": "Uma mudança foi para cima e a outra para baixo. Não some."
                         },
                         {
-                          "value": 695,
-                          "feedback": "Você tirou 25 unidades. A redução é de 25%."
+                          "value": 20,
+                          "feedback": "20% foi só a segunda mudança."
                         }
                       ],
-                      "explanation": "600 + 20% = 720. 25% de 720 são 180: 720 − 180 = 540."
+                      "explanation": "Sobe para 120. Cai 20% de 120, que são 24, e fica 96. São 4% a menos."
                     },
                     "representationTools": "math-board"
                   }
@@ -6649,7 +6685,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 08",
-        "description": "Resolver, conferir e explicar uma relação de porcentagem.",
+        "description": "Resolver, conferir e explicar: dois descontos num só.",
         "objectives": [
           {
             "key": "objetivo",
@@ -6717,10 +6753,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma quantidade de 200 aumenta 20% e depois diminui 25% do novo valor. Qual é o resultado?",
+                    "prompt": "Uma loja dá 20% de desconto e depois mais 10% sobre o preço já reduzido. Um desconto só, igual aos dois juntos, seria de quantos por cento?",
                     "hints": [
-                      "Aumente 200 primeiro. A redução é sobre o valor novo.",
-                      "200 + 20% = 240. Agora tire 25% de 240, que é um quarto."
+                      "Use um preço fácil: R$ 100. Quanto fica depois do primeiro desconto?",
+                      "Fica R$ 80. O segundo desconto é 10% de 80, e não de 100."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -6728,31 +6764,31 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 180,
+                      "value": 28,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 190,
-                          "feedback": "Você juntou +20% com −25% sobre 200. Os 25% são do valor novo."
+                          "value": 30,
+                          "feedback": "30 somou as duas taxas. A segunda é sobre um preço menor."
                         },
                         {
-                          "value": 240,
-                          "feedback": "240 é o valor depois do aumento. Falta a redução."
+                          "value": 72,
+                          "feedback": "72 é quanto ainda se paga. A pergunta é o desconto."
                         },
                         {
-                          "value": 150,
-                          "feedback": "Você tirou 25% de 200. Falta o aumento de antes."
+                          "value": 18,
+                          "feedback": "Faça com R$ 100: tire 20 e depois 8."
                         },
                         {
-                          "value": 60,
-                          "feedback": "60 é o tamanho da redução. Qual é o resultado?"
+                          "value": 8,
+                          "feedback": "8 reais é só o segundo desconto. Junte o primeiro."
                         },
                         {
-                          "value": 215,
-                          "feedback": "Você tirou 25 unidades. A redução é de 25%."
+                          "value": 2,
+                          "feedback": "Os descontos se juntam. Faça com R$ 100."
                         }
                       ],
-                      "explanation": "200 + 20% = 240. 25% de 240 são 60: 240 − 60 = 180."
+                      "explanation": "Com R$ 100: tira 20 e fica 80. Depois tira 8 e fica 72. O desconto foi de 28%."
                     },
                     "representationTools": "math-board"
                   }
@@ -6823,7 +6859,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 09",
-        "description": "Resolver, conferir e explicar uma relação de proporcao.",
+        "description": "Resolver, conferir e explicar uma relação de proporção.",
         "objectives": [
           {
             "key": "objetivo",
@@ -6956,7 +6992,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Proporcao",
+              "topic": "Proporção",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -6993,7 +7029,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 10",
-        "description": "Resolver, conferir e explicar uma relação de proporcao.",
+        "description": "Resolver, conferir e explicar: da distância real para o mapa.",
         "objectives": [
           {
             "key": "objetivo",
@@ -7061,10 +7097,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um mapa tem escala 1:5000. Um segmento de 3 cm representa quantos metros?",
+                    "prompt": "Num mapa de escala 1:5000, cada 1 cm vale 5000 cm de verdade. Duas casas ficam a 200 m uma da outra. Quantos centímetros são no mapa?",
                     "hints": [
-                      "1 cm no mapa vale 5000 cm de verdade. Quantos metros são?",
-                      "5000 cm são 50 metros. São 3 cm no mapa: 3 × 50 = ?"
+                      "Passe os 200 m para centímetros.",
+                      "200 m são 20 000 cm. Quantas vezes 5000 cabe em 20 000?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -7072,27 +7108,31 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 150,
+                      "value": 4,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 15000,
-                          "feedback": "Isso está em centímetros. Passe para metros: divida por 100."
+                          "value": 0.04,
+                          "feedback": "Passe 200 m para centímetros: são 20 000 cm."
                         },
                         {
-                          "value": 50,
-                          "feedback": "50 metros é 1 cm no mapa. São 3 cm."
+                          "value": 40,
+                          "feedback": "40 cm valeriam 2 km. Confira os zeros."
                         },
                         {
-                          "value": 1500,
-                          "feedback": "Um metro tem 100 centímetros, não 10."
+                          "value": 25,
+                          "feedback": "25 é 5000 ÷ 200. Os 200 são metros, e os 5000 são centímetros."
                         },
                         {
-                          "value": 15,
-                          "feedback": "Um metro tem 100 centímetros, não 1.000."
+                          "value": 1000000,
+                          "feedback": "No mapa a distância fica menor. Divida em vez de multiplicar."
+                        },
+                        {
+                          "value": 2,
+                          "feedback": "2 cm valem 10 000 cm, que são 100 m."
                         }
                       ],
-                      "explanation": "1 cm no mapa vale 5000 cm, ou 50 m. 3 × 50 = 150 metros."
+                      "explanation": "200 m são 20 000 cm. No mapa, 20 000 ÷ 5000 = 4 cm."
                     },
                     "representationTools": "math-board"
                   }
@@ -7126,7 +7166,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Proporcao",
+              "topic": "Proporção",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -7163,7 +7203,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 11",
-        "description": "Resolver, conferir e explicar uma relação de proporcao.",
+        "description": "Resolver, conferir e explicar: proporção inversa.",
         "objectives": [
           {
             "key": "objetivo",
@@ -7231,10 +7271,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um mapa tem escala 1:6000. Um segmento de 3 cm representa quantos metros?",
+                    "prompt": "Um saco de ração dá para 6 cães por 10 dias. Chegaram mais 4 cães. Todos comem igual. Para quantos dias a ração dá agora?",
                     "hints": [
-                      "1 cm no mapa vale 6000 cm de verdade. Quantos metros são?",
-                      "6000 cm são 60 metros. São 3 cm no mapa: 3 × 60 = ?"
+                      "Com mais cães, a ração dura mais ou menos? Conte as porções do saco.",
+                      "São 6 × 10 = 60 porções. Agora são 10 cães por dia."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -7242,27 +7282,31 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 180,
+                      "value": 6,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 18000,
-                          "feedback": "Isso está em centímetros. Passe para metros: divida por 100."
+                          "value": 15,
+                          "feedback": "15 dias seria para 4 cães. Agora são 6 + 4 = 10."
                         },
                         {
-                          "value": 60,
-                          "feedback": "60 metros é 1 cm no mapa. São 3 cm."
+                          "value": 14,
+                          "feedback": "Com mais cães, a ração acaba antes."
                         },
                         {
-                          "value": 1800,
-                          "feedback": "Um metro tem 100 centímetros, não 10."
+                          "value": 4,
+                          "feedback": "4 é quantos cães chegaram."
                         },
                         {
-                          "value": 18,
-                          "feedback": "Um metro tem 100 centímetros, não 1.000."
+                          "value": 16.666666666666668,
+                          "feedback": "Com mais cães, a ração dura menos de 10 dias."
+                        },
+                        {
+                          "value": 8,
+                          "feedback": "Conte as porções do saco: 60. Reparta entre 10 cães."
                         }
                       ],
-                      "explanation": "1 cm no mapa vale 6000 cm, ou 60 m. 3 × 60 = 180 metros."
+                      "explanation": "O saco tem 6 × 10 = 60 porções. Para 10 cães, dá 60 ÷ 10 = 6 dias."
                     },
                     "representationTools": "math-board"
                   }
@@ -7296,7 +7340,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Proporcao",
+              "topic": "Proporção",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -7333,7 +7377,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 12",
-        "description": "Resolver, conferir e explicar uma relação de proporcao.",
+        "description": "Resolver, conferir e explicar: repartir em partes desiguais.",
         "objectives": [
           {
             "key": "objetivo",
@@ -7401,10 +7445,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um mapa tem escala 1:2000. Um segmento de 3 cm representa quantos metros?",
+                    "prompt": "Para fazer tinta laranja, Dedé mistura 3 partes de amarelo com 2 de vermelho. Ele quer 20 litros de tinta. Quantos litros de amarelo ele usa?",
                     "hints": [
-                      "1 cm no mapa vale 2000 cm de verdade. Quantos metros são?",
-                      "2000 cm são 20 metros. São 3 cm no mapa: 3 × 20 = ?"
+                      "Quantas partes a mistura tem ao todo?",
+                      "São 5 partes para 20 litros. Quanto vale cada parte?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -7412,27 +7456,31 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 60,
+                      "value": 12,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 6000,
-                          "feedback": "Isso está em centímetros. Passe para metros: divida por 100."
+                          "value": 8,
+                          "feedback": "8 litros são de vermelho."
                         },
                         {
-                          "value": 20,
-                          "feedback": "20 metros é 1 cm no mapa. São 3 cm."
+                          "value": 4,
+                          "feedback": "4 litros é uma parte só. O amarelo tem 3."
                         },
                         {
-                          "value": 600,
-                          "feedback": "Um metro tem 100 centímetros, não 10."
+                          "value": 10,
+                          "feedback": "O amarelo não é metade: são 3 partes contra 2."
                         },
                         {
-                          "value": 6,
-                          "feedback": "Um metro tem 100 centímetros, não 1.000."
+                          "value": 15,
+                          "feedback": "15 vem de 5 litros por parte. Mas 5 partes de 5 litros dão 25."
+                        },
+                        {
+                          "value": 60,
+                          "feedback": "60 passa dos 20 litros. Ache primeiro o valor de uma parte."
                         }
                       ],
-                      "explanation": "1 cm no mapa vale 2000 cm, ou 20 m. 3 × 20 = 60 metros."
+                      "explanation": "São 5 partes: 20 ÷ 5 = 4 litros cada. O amarelo usa 3 × 4 = 12 litros."
                     },
                     "representationTools": "math-board"
                   }
@@ -7466,7 +7514,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Proporcao",
+              "topic": "Proporção",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -7503,7 +7551,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 13",
-        "description": "Resolver, conferir e explicar uma relação de perimetro.",
+        "description": "Resolver, conferir e explicar: da área para o lado, a raiz quadrada.",
         "objectives": [
           {
             "key": "objetivo",
@@ -7571,10 +7619,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Dois quadrados de lado 4 cm são unidos por um lado inteiro. Quantos centímetros tem a volta da figura?",
+                    "prompt": "Um terreno quadrado tem 144 m² de área. Quantos metros de cerca são necessários para dar a volta nele?",
                     "hints": [
-                      "O lado que encosta fica por dentro. Conte só a beira.",
-                      "A figura é um retângulo de 8 por 4. Some os quatro lados."
+                      "Primeiro descubra o lado. Que número vezes ele mesmo dá 144?",
+                      "O lado mede 12 m, porque 12 × 12 = 144. E a volta toda?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -7582,27 +7630,31 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 24,
+                      "value": 48,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 32,
-                          "feedback": "Você contou o lado encostado, que ficou por dentro dos dois quadrados."
-                        },
-                        {
-                          "value": 28,
-                          "feedback": "O lado encostado sai duas vezes, uma de cada quadrado."
-                        },
-                        {
-                          "value": 16,
-                          "feedback": "Essa é a volta de um quadrado só."
-                        },
-                        {
                           "value": 12,
-                          "feedback": "Você somou só dois lados. Faltam os outros dois."
+                          "feedback": "12 é o lado. A cerca passa pelos 4 lados."
+                        },
+                        {
+                          "value": 36,
+                          "feedback": "36 é 144 ÷ 4. A área não se divide pelos lados."
+                        },
+                        {
+                          "value": 576,
+                          "feedback": "576 é 144 × 4. A área não é a medida do lado."
+                        },
+                        {
+                          "value": 24,
+                          "feedback": "24 são só 2 lados."
+                        },
+                        {
+                          "value": 72,
+                          "feedback": "72 é metade de 144. Procure um número que vezes ele mesmo dá 144."
                         }
                       ],
-                      "explanation": "A figura é um retângulo de 8 por 4: 8 + 4 + 8 + 4 = 24 cm."
+                      "explanation": "O lado mede 12 m, porque 12 × 12 = 144. A volta tem 4 × 12 = 48 m."
                     },
                     "representationTools": "math-board"
                   }
@@ -7636,7 +7688,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Perimetro",
+              "topic": "Perímetro",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -7673,7 +7725,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 14",
-        "description": "Resolver, conferir e explicar uma relação de perimetro.",
+        "description": "Resolver, conferir e explicar: mesma área, outra forma.",
         "objectives": [
           {
             "key": "objetivo",
@@ -7741,10 +7793,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Dois quadrados de lado 5 cm são unidos por um lado inteiro. Quantos centímetros tem a volta da figura?",
+                    "prompt": "Um quadrado tem a mesma área de um retângulo de 9 cm por 4 cm. Quantos centímetros mede o lado do quadrado?",
                     "hints": [
-                      "O lado que encosta fica por dentro. Conte só a beira.",
-                      "A figura é um retângulo de 10 por 5. Some os quatro lados."
+                      "Ache a área do retângulo primeiro.",
+                      "A área é 9 × 4 = 36 cm². Que número vezes ele mesmo dá 36?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -7752,31 +7804,31 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 30,
+                      "value": 6,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 50,
-                          "feedback": "Essa é a área da figura. O perímetro é a volta."
+                          "value": 36,
+                          "feedback": "36 é a área. Procure o lado."
                         },
                         {
-                          "value": 40,
-                          "feedback": "Você contou o lado encostado, que ficou por dentro dos dois quadrados."
+                          "value": 9,
+                          "feedback": "9 × 9 = 81. Passou de 36."
                         },
                         {
-                          "value": 35,
-                          "feedback": "O lado encostado sai duas vezes, uma de cada quadrado."
+                          "value": 6.5,
+                          "feedback": "6,5 deixa o mesmo contorno. Aqui a área é que fica igual."
                         },
                         {
-                          "value": 20,
-                          "feedback": "Essa é a volta de um quadrado só."
+                          "value": 18,
+                          "feedback": "18 é metade de 36. Procure um número que vezes ele mesmo dá 36."
                         },
                         {
-                          "value": 15,
-                          "feedback": "Você somou só dois lados. Faltam os outros dois."
+                          "value": 26,
+                          "feedback": "26 é o contorno do retângulo."
                         }
                       ],
-                      "explanation": "A figura é um retângulo de 10 por 5: 10 + 5 + 10 + 5 = 30 cm."
+                      "explanation": "A área é 9 × 4 = 36 cm². Como 6 × 6 = 36, o lado mede 6 cm."
                     },
                     "representationTools": "math-board"
                   }
@@ -7810,7 +7862,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Perimetro",
+              "topic": "Perímetro",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -7847,7 +7899,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 15",
-        "description": "Resolver, conferir e explicar uma relação de perimetro.",
+        "description": "Resolver, conferir e explicar: contorno de trás para a frente.",
         "objectives": [
           {
             "key": "objetivo",
@@ -7915,10 +7967,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Dois quadrados de lado 6 cm são unidos por um lado inteiro. Quantos centímetros tem a volta da figura?",
+                    "prompt": "Dois quadrados iguais foram unidos por um lado inteiro. A volta da figura mede 30 cm. Quantos centímetros mede o lado de cada quadrado?",
                     "hints": [
-                      "O lado que encosta fica por dentro. Conte só a beira.",
-                      "A figura é um retângulo de 12 por 6. Some os quatro lados."
+                      "O lado do meio não aparece na volta. Quantos lados aparecem?",
+                      "A volta tem 6 lados iguais. Reparta 30 entre eles."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -7926,31 +7978,31 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 36,
+                      "value": 5,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 72,
-                          "feedback": "Essa é a área da figura. O perímetro é a volta."
+                          "value": 3.75,
+                          "feedback": "30 ÷ 8 conta os lados do meio. Eles ficaram escondidos."
                         },
                         {
-                          "value": 48,
-                          "feedback": "Você contou o lado encostado, que ficou por dentro dos dois quadrados."
+                          "value": 4.285714285714286,
+                          "feedback": "A volta tem 6 lados: 2 em cima, 2 embaixo e 1 em cada ponta."
                         },
                         {
-                          "value": 42,
-                          "feedback": "O lado encostado sai duas vezes, uma de cada quadrado."
+                          "value": 7.5,
+                          "feedback": "30 ÷ 4 serve para um quadrado só."
                         },
                         {
-                          "value": 24,
-                          "feedback": "Essa é a volta de um quadrado só."
+                          "value": 6,
+                          "feedback": "6 é a quantidade de lados da volta."
                         },
                         {
-                          "value": 18,
-                          "feedback": "Você somou só dois lados. Faltam os outros dois."
+                          "value": 15,
+                          "feedback": "15 dividiu entre os 2 quadrados. Conte os lados da volta."
                         }
                       ],
-                      "explanation": "A figura é um retângulo de 12 por 6: 12 + 6 + 12 + 6 = 36 cm."
+                      "explanation": "A volta tem 6 lados iguais: 30 ÷ 6 = 5 cm."
                     },
                     "representationTools": "math-board"
                   }
@@ -7984,7 +8036,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Perimetro",
+              "topic": "Perímetro",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -8021,7 +8073,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 16",
-        "description": "Resolver, conferir e explicar uma relação de perimetro.",
+        "description": "Resolver, conferir e explicar: do contorno para a área.",
         "objectives": [
           {
             "key": "objetivo",
@@ -8089,10 +8141,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Dois quadrados de lado 2 cm são unidos por um lado inteiro. Quantos centímetros tem a volta da figura?",
+                    "prompt": "A volta de um canteiro retangular mede 26 m. O comprimento tem 3 m a mais que a largura. Qual é a área dele, em metros quadrados?",
                     "hints": [
-                      "O lado que encosta fica por dentro. Conte só a beira.",
-                      "A figura é um retângulo de 4 por 2. Some os quatro lados."
+                      "Largura e comprimento juntos são metade da volta. Quanto dá?",
+                      "Somam 13 m, e um tem 3 m a mais que o outro. Quais são os dois números?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -8100,27 +8152,31 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 12,
+                      "value": 40,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 8,
-                          "feedback": "Essa é a volta de um quadrado só."
+                          "value": 13,
+                          "feedback": "13 é largura mais comprimento. Falta achar cada um e multiplicar."
                         },
                         {
-                          "value": 16,
-                          "feedback": "Você contou o lado encostado, que ficou por dentro dos dois quadrados."
+                          "value": 30,
+                          "feedback": "10 e 3 somam 13, mas a diferença é 7."
                         },
                         {
-                          "value": 14,
-                          "feedback": "O lado encostado sai duas vezes, uma de cada quadrado."
+                          "value": 42,
+                          "feedback": "6 e 7 somam 13, mas a diferença é 1."
                         },
                         {
-                          "value": 6,
-                          "feedback": "Você somou só dois lados. Faltam os outros dois."
+                          "value": 36,
+                          "feedback": "9 e 4 somam 13, mas a diferença é 5."
+                        },
+                        {
+                          "value": 130,
+                          "feedback": "As medidas são 5 e 8."
                         }
                       ],
-                      "explanation": "A figura é um retângulo de 4 por 2: 4 + 2 + 4 + 2 = 12 cm."
+                      "explanation": "Largura e comprimento somam 13 e diferem em 3: são 5 m e 8 m. A área é 5 × 8 = 40 m²."
                     },
                     "representationTools": "math-board"
                   }
@@ -8154,7 +8210,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Perimetro",
+              "topic": "Perímetro",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -8191,7 +8247,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 17",
-        "description": "Resolver, conferir e explicar uma relação de area.",
+        "description": "Resolver, conferir e explicar uma relação de área.",
         "objectives": [
           {
             "key": "objetivo",
@@ -8328,7 +8384,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Area",
+              "topic": "Área",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -8365,7 +8421,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 18",
-        "description": "Resolver, conferir e explicar uma relação de area.",
+        "description": "Resolver, conferir e explicar: contorno com corte no meio.",
         "objectives": [
           {
             "key": "objetivo",
@@ -8433,10 +8489,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "De uma placa de 8 por 8 quadradinhos foi cortado um pedaço de 3 por 2. Quantos quadradinhos sobraram?",
+                    "prompt": "De um retângulo de 8 cm por 6 cm foi cortado um pedaço de 3 cm por 2 cm, no meio do lado de cima. Quantos centímetros tem a volta da figura?",
                     "hints": [
-                      "Calcule a placa inteira e o pedaço cortado.",
-                      "8 × 8 = 64 e 3 × 2 = 6. Agora tire."
+                      "O corte tira 3 cm do lado de cima. O fundo do corte põe esses 3 cm de volta?",
+                      "A volta do retângulo era 28 cm. O corte põe duas paredes de 2 cm."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -8444,31 +8500,31 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 58,
+                      "value": 32,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 64,
-                          "feedback": "64 é a placa inteira. Falta tirar o pedaço cortado."
+                          "value": 28,
+                          "feedback": "28 é a volta do retângulo inteiro. O corte tem duas paredes novas."
                         },
                         {
-                          "value": 6,
-                          "feedback": "6 é o pedaço cortado. A pergunta quer o que sobrou."
+                          "value": 30,
+                          "feedback": "30 contou uma parede só do corte."
                         },
                         {
-                          "value": 70,
-                          "feedback": "Você somou o pedaço. Ele saiu da placa."
+                          "value": 42,
+                          "feedback": "42 é a área que sobrou."
                         },
                         {
-                          "value": 59,
-                          "feedback": "Você tirou 3 + 2. O pedaço tem 3 × 2 quadradinhos."
+                          "value": 26,
+                          "feedback": "O corte no meio do lado deixa a volta maior, e não menor."
                         },
                         {
-                          "value": 32,
-                          "feedback": "Essa é a volta da placa. A área é o que está dentro."
+                          "value": 25,
+                          "feedback": "O fundo do corte também faz parte da volta."
                         }
                       ],
-                      "explanation": "8 × 8 = 64 e 3 × 2 = 6. 64 − 6 = 58."
+                      "explanation": "A volta era 28 cm. O fundo do corte compensa o lado, e as duas paredes de 2 cm se somam: 28 + 4 = 32 cm."
                     },
                     "representationTools": "math-board"
                   }
@@ -8502,7 +8558,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Area",
+              "topic": "Área",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -8539,7 +8595,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 19",
-        "description": "Resolver, conferir e explicar uma relação de area.",
+        "description": "Resolver, conferir e explicar: área de uma borda.",
         "objectives": [
           {
             "key": "objetivo",
@@ -8607,10 +8663,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "De uma placa de 9 por 5 quadradinhos foi cortado um pedaço de 3 por 2. Quantos quadradinhos sobraram?",
+                    "prompt": "Um quadro de 9 por 7 quadradinhos tem uma borda de 1 quadradinho em volta, por dentro. Quantos quadradinhos tem a borda?",
                     "hints": [
-                      "Calcule a placa inteira e o pedaço cortado.",
-                      "9 × 5 = 45 e 3 × 2 = 6. Agora tire."
+                      "Tire a borda e veja quanto mede o meio.",
+                      "A borda tira 1 de cada lado: o meio mede 7 por 5."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -8618,31 +8674,31 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 39,
+                      "value": 28,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 45,
-                          "feedback": "45 é a placa inteira. Falta tirar o pedaço cortado."
+                          "value": 32,
+                          "feedback": "32 contou os quatro cantos duas vezes."
                         },
                         {
-                          "value": 6,
-                          "feedback": "6 é o pedaço cortado. A pergunta quer o que sobrou."
+                          "value": 35,
+                          "feedback": "35 é a área do meio."
                         },
                         {
-                          "value": 51,
-                          "feedback": "Você somou o pedaço. Ele saiu da placa."
+                          "value": 63,
+                          "feedback": "63 é o quadro inteiro."
                         },
                         {
-                          "value": 40,
-                          "feedback": "Você tirou 3 + 2. O pedaço tem 3 × 2 quadradinhos."
+                          "value": 15,
+                          "feedback": "O meio perde 1 de cada lado. São 2 a menos no comprimento e 2 na altura."
                         },
                         {
-                          "value": 28,
-                          "feedback": "Essa é a volta da placa. A área é o que está dentro."
+                          "value": 24,
+                          "feedback": "24 deixou os quatro cantos de fora."
                         }
                       ],
-                      "explanation": "9 × 5 = 45 e 3 × 2 = 6. 45 − 6 = 39."
+                      "explanation": "O quadro tem 9 × 7 = 63, e o meio tem 7 × 5 = 35. A borda tem 63 − 35 = 28."
                     },
                     "representationTools": "math-board"
                   }
@@ -8676,7 +8732,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Area",
+              "topic": "Área",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"

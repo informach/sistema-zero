@@ -14,30 +14,40 @@ export const OBMEP_1_FASE_1: ProvaDoInventor = {
     {
       tema: 'Comparar frações de um mesmo inteiro',
       aula: 2,
+      treino: { nivel: 'basico', jogo: 1, caso: 'mo.inventor.fracoes.basic.1' },
       enunciado:
-        'Ana comeu ⅔ de uma barra de 12 quadradinhos. Beto comeu ¾ de outra barra igual. Quantos quadradinhos Beto comeu a mais que Ana?',
+        'Dedé pintou ⅔ de um painel de 12 quadradinhos. Debinha pintou ¾ de outro painel igual. Quantos quadradinhos Debinha pintou a mais que Dedé?',
       figura: {
-        desenho: 'in-barras',
-        titulo: 'As duas barras de chocolate',
+        desenho: 'coe-murais',
+        titulo: 'Os dois painéis',
         descricao:
-          'Duas barras iguais de 12 quadradinhos. A de cima está dividida em 3 partes iguais, a de baixo em 4.',
-        valores: {},
+          'Dois painéis do mesmo tamanho, cada um com 12 quadradinhos. O de Dedé está dividido em 3 partes iguais, com 2 pintadas. O de Debinha está dividido em 4 partes iguais, com 3 pintadas.',
+        valores: {
+          grades: [
+            [3, 1],
+            [4, 1],
+          ],
+          pintadas: [2, 3],
+          nomes: ['Dedé', 'Debinha'],
+          legenda: 'cada painel tem 12 quadradinhos',
+        },
       },
       alternativas: ['8', '9', '1', '17', '3'],
       certa: 2,
       porques: {
-        0: '8 são os quadradinhos da Ana.',
-        1: '9 são os quadradinhos do Beto. A pergunta é quantos a mais.',
+        0: '8 são os quadradinhos de Dedé.',
+        1: '9 são os quadradinhos de Debinha. A pergunta é quantos a mais.',
         3: 'Somou os dois. A pergunta é a diferença.',
-        4: '3 é o que sobrou da barra do Beto.',
+        4: '3 é o que falta pintar no painel de Debinha.',
       },
       comoPensar:
-        'Um terço de 12 é 4, então ⅔ são 8. Um quarto de 12 é 3, então ¾ são 9. Beto comeu 9 − 8 = 1 a mais.',
-      simbolos: '¾ − ⅔ = 9/12 − 8/12 = 1/12 da barra: 1 quadradinho.',
+        'Um terço de 12 é 4, então ⅔ são 8. Um quarto de 12 é 3, então ¾ são 9. Debinha pintou 9 − 8 = 1 a mais.',
+      simbolos: '¾ − ⅔ = 9/12 − 8/12 = 1/12 do painel: 1 quadradinho.',
     },
     {
       tema: 'Desconto em porcentagem',
       aula: 3,
+      treino: { nivel: 'basico', jogo: 4, caso: 'mo.inventor.porcentagem.basic.3' },
       enunciado:
         'Uma camiseta custa 80 reais. Na promoção, ela tem 15% de desconto. Quanto custa a camiseta na promoção?',
       figura: {
@@ -61,6 +71,7 @@ export const OBMEP_1_FASE_1: ProvaDoInventor = {
     {
       tema: 'Números negativos no termômetro',
       aula: 21,
+      treino: { nivel: 'basico', jogo: 3, caso: 'mo.inventor.medidas-unidades.basic.1' },
       enunciado:
         'De manhã o termômetro marcava −3 °C. À tarde a temperatura subiu 8 graus e, à noite, caiu 6 graus. Que temperatura marcava à noite?',
       figura: {
@@ -84,6 +95,7 @@ export const OBMEP_1_FASE_1: ProvaDoInventor = {
     {
       tema: 'Coordenadas no plano',
       aula: 10,
+      treino: { nivel: 'basico', jogo: 15, caso: 'mo.inventor.coordenadas.basic.2' },
       enunciado:
         'Três cantos de um retângulo estão em A = (1, 1), B = (6, 1) e C = (6, 4). Onde fica o quarto canto, D?',
       figura: {
@@ -106,6 +118,7 @@ export const OBMEP_1_FASE_1: ProvaDoInventor = {
     {
       tema: 'Padrão que cresce',
       aula: 9,
+      treino: { nivel: 'basico', jogo: 11, caso: 'padroes-1#6' },
       enunciado:
         'A 1ª figura tem 3 bolinhas, a 2ª tem 5 e a 3ª tem 7. Seguindo o padrão, qual figura terá 41 bolinhas?',
       figura: {
@@ -129,6 +142,7 @@ export const OBMEP_1_FASE_1: ProvaDoInventor = {
     {
       tema: 'Escala de um mapa',
       aula: 4,
+      treino: { nivel: 'basico', jogo: 4, caso: 'mo.inventor.proporcao.basic.2' },
       enunciado:
         'Num mapa, 2 cm valem 5 km. A trilha mede 7 cm no mapa. Quantos quilômetros a trilha tem de verdade?',
       figura: {
@@ -153,6 +167,7 @@ export const OBMEP_1_FASE_1: ProvaDoInventor = {
     {
       tema: 'Ciclos do calendário',
       aula: 31,
+      treino: { nivel: 'basico', jogo: 10, caso: 'mo.inventor.calendario.basic.1' },
       enunciado: 'Hoje é segunda-feira. Que dia da semana será daqui a 100 dias?',
       figura: {
         desenho: 'in-semana',
@@ -175,6 +190,7 @@ export const OBMEP_1_FASE_1: ProvaDoInventor = {
     {
       tema: 'Ângulos do triângulo',
       aula: 11,
+      treino: { nivel: 'basico', jogo: 18, caso: 'mo.inventor.angulos.basic.1' },
       enunciado:
         'Num triângulo, um ângulo é reto e outro mede o dobro do terceiro. Quanto mede o maior dos dois ângulos que não são retos?',
       figura: {
@@ -198,14 +214,20 @@ export const OBMEP_1_FASE_1: ProvaDoInventor = {
     {
       tema: 'Média e o valor que falta',
       aula: 20,
+      treino: { nivel: 'basico', jogo: 23, caso: 'mo.inventor.dados.basic.4' },
       enunciado:
-        'Lia tirou 6, 8, 7 e 9 nas quatro primeiras provas. Que nota ela precisa na 5ª prova para a média das cinco ser 8?',
+        'Dedé tirou 6, 8, 7 e 9 nas quatro primeiras provas. Que nota ele precisa tirar na 5ª prova para a média das cinco ser 8?',
       figura: {
-        desenho: 'in-notas',
-        titulo: 'As notas de Lia',
+        desenho: 'inb-colunas',
+        titulo: 'As notas de Dedé',
         descricao:
-          'Gráfico de colunas com as notas 6, 8, 7 e 9, a quinta nota em branco e uma linha na média 8.',
-        valores: {},
+          'Gráfico de colunas com as notas 6, 8, 7 e 9. O lugar da 5ª nota está vazio, com um ponto de interrogação.',
+        valores: {
+          titulo: 'Notas de Dedé',
+          numeros: [6, 8, 7, 9, 0],
+          rotulos: ['1ª', '2ª', '3ª', '4ª', '5ª: ?'],
+          legenda: 'média das cinco provas: 8',
+        },
       },
       alternativas: ['8', '7,5', '9', '10', '40'],
       certa: 3,
@@ -221,6 +243,7 @@ export const OBMEP_1_FASE_1: ProvaDoInventor = {
     {
       tema: 'Área de um triângulo na malha',
       aula: 12,
+      treino: { nivel: 'basico', jogo: 17, caso: 'mo.inventor.perimetro.basic.4' },
       enunciado: 'Na malha, cada quadradinho tem 1 cm². Qual é a área do triângulo azul?',
       figura: {
         desenho: 'in-triangulo-malha',
@@ -244,6 +267,7 @@ export const OBMEP_1_FASE_1: ProvaDoInventor = {
     {
       tema: 'Trocar para comparar',
       aula: 8,
+      treino: { nivel: 'basico', jogo: 12, caso: 'mo.inventor.equacao.basic.4' },
       enunciado:
         'Duas maçãs pesam o mesmo que três laranjas. Uma maçã e uma laranja juntas pesam 250 g. Quanto pesa uma maçã?',
       figura: {
@@ -267,6 +291,7 @@ export const OBMEP_1_FASE_1: ProvaDoInventor = {
     {
       tema: 'Contar com uma restrição',
       aula: 14,
+      treino: { nivel: 'basico', jogo: 5, caso: 'mo.inventor.operacoes.basic.3' },
       enunciado:
         'Há 2 pães, 3 recheios e 4 sucos. Um lanche leva um de cada, mas pão integral não combina com atum. Quantos lanches diferentes dá para montar?',
       figura: {
@@ -290,6 +315,7 @@ export const OBMEP_1_FASE_1: ProvaDoInventor = {
     {
       tema: 'Chance como fração',
       aula: 16,
+      treino: { nivel: 'basico', jogo: 22, caso: 'mo.inventor.probabilidade.basic.2' },
       enunciado:
         'Numa urna há 3 bolas azuis e 5 vermelhas. Quantas bolas azuis é preciso acrescentar para a chance de sair azul ficar igual à de sair vermelha?',
       figura: {
@@ -312,6 +338,7 @@ export const OBMEP_1_FASE_1: ProvaDoInventor = {
     {
       tema: 'Garantir no pior caso',
       aula: 15,
+      treino: { nivel: 'basico', jogo: 9, caso: 'mo.inventor.gavetas.basic.3' },
       enunciado:
         'Quantos alunos, no mínimo, garantem que pelo menos 3 deles nasceram no mesmo dia da semana?',
       figura: {
@@ -335,6 +362,7 @@ export const OBMEP_1_FASE_1: ProvaDoInventor = {
     {
       tema: 'O que não muda',
       aula: 6,
+      treino: { nivel: 'basico', jogo: 8, caso: 'mo.inventor.paridade.basic.2' },
       enunciado:
         'Há 25 cartas, todas com a face para cima. Em cada jogada, você vira exatamente 2 cartas, quaisquer. Depois de várias jogadas, quantas podem estar com a face para cima?',
       figura: {
@@ -358,6 +386,7 @@ export const OBMEP_1_FASE_1: ProvaDoInventor = {
     {
       tema: 'Restos que se repetem',
       aula: 5,
+      treino: { nivel: 'basico', jogo: 7, caso: 'mo.inventor.multiplicar-decompor.basic.3' },
       enunciado: 'Quantos números de 1 a 100 deixam resto 2 quando divididos por 7?',
       figura: {
         desenho: 'in-restos',
@@ -380,28 +409,33 @@ export const OBMEP_1_FASE_1: ProvaDoInventor = {
     {
       tema: 'Testar cada caso',
       aula: 17,
+      treino: { nivel: 'basico', jogo: 14, caso: 'mo.inventor.fila.basic.3' },
       enunciado:
-        'Sobre quem quebrou o vaso, Ana diz: “Foi a Bia”. Bia diz: “Foi o Caio”. Caio diz: “Não fui eu”. Só uma fala é mentira. Quem quebrou?',
+        'Sobre quem quebrou o vaso, Debinha diz: “Foi a Helena”. Helena diz: “Foi o Dedé”. Dedé diz: “Não fui eu”. Só uma fala é mentira. Quem quebrou?',
       figura: {
-        desenho: 'in-falas',
+        desenho: 'ine-ilha',
         titulo: 'O que cada um disse',
-        descricao: 'Ana diz: foi a Bia. Bia diz: foi o Caio. Caio diz: não fui eu.',
-        valores: {},
+        descricao: 'Debinha diz: foi a Helena. Helena diz: foi o Dedé. Dedé diz: não fui eu.',
+        valores: {
+          nomes: ['Debinha', 'Helena', 'Dedé'],
+          falas: ['Foi a Helena.', 'Foi o Dedé.', 'Não fui eu.'],
+        },
       },
-      alternativas: ['Ana', 'Caio', 'Bia', 'Ana ou Caio', 'Não dá para saber'],
+      alternativas: ['Debinha', 'Dedé', 'Helena', 'Debinha ou Dedé', 'Não dá para saber'],
       certa: 2,
       porques: {
-        0: 'Se foi a Ana, as falas de Ana e de Bia seriam mentira: duas.',
-        1: 'Se foi o Caio, as falas de Ana e de Caio seriam mentira: duas.',
+        0: 'Se foi a Debinha, as falas de Debinha e de Helena seriam mentira: duas.',
+        1: 'Se foi o Dedé, as falas de Debinha e de Dedé seriam mentira: duas.',
         3: 'Nos dois casos sobram duas mentiras. Teste cada um.',
         4: 'Dá: teste cada suspeito e conte as mentiras. Só um caso deixa uma.',
       },
       comoPensar:
-        'Teste os três. Se foi a Ana: Ana mente, Bia mente, Caio diz a verdade (duas mentiras). Se foi a Bia: só a Bia mente. Se foi o Caio: Ana e Caio mentem. Foi a Bia.',
+        'Teste os três. Se foi a Debinha: Debinha mente, Helena mente, Dedé diz a verdade (duas mentiras). Se foi a Helena: só a Helena mente. Se foi o Dedé: Debinha e Dedé mentem. Foi a Helena.',
     },
     {
       tema: 'Montagem a partir de duas vistas',
       aula: 13,
+      treino: { nivel: 'avancado', jogo: 20, caso: 'mo.inventor.circulo.advanced.1' },
       enunciado:
         'A figura mostra a vista de frente e a vista de cima de uma montagem de cubos iguais. No máximo, quantos cubos a montagem pode ter?',
       figura: {
@@ -425,6 +459,7 @@ export const OBMEP_1_FASE_1: ProvaDoInventor = {
     {
       tema: 'Contar organizando',
       aula: 7,
+      treino: { nivel: 'basico', jogo: 5, caso: 'mo.inventor.contagem.basic.4' },
       enunciado: 'Quantos números de três algarismos têm a soma dos algarismos igual a 5?',
       figura: {
         desenho: 'in-algarismos',
@@ -446,8 +481,9 @@ export const OBMEP_1_FASE_1: ProvaDoInventor = {
     {
       tema: 'Procurar o maior',
       aula: 32,
+      treino: { nivel: 'basico', jogo: 17, caso: 'medidas-recuperacao-2#2' },
       enunciado:
-        'Bia tem 24 metros de cerca para um canteiro retangular. Cada lado mede um número inteiro de metros. Qual é a maior área que o canteiro pode ter?',
+        'Helena tem 24 metros de cerca para um canteiro retangular. Cada lado mede um número inteiro de metros. Qual é a maior área que o canteiro pode ter?',
       figura: {
         desenho: 'in-cerca',
         titulo: 'O canteiro cercado',

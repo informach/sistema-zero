@@ -257,7 +257,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Ana comeu ⅔ de uma barra de 12 quadradinhos. Beto comeu ¾ de outra barra igual. Quantos quadradinhos Beto comeu a mais que Ana?",
+                    "prompt": "Dedé pintou ⅔ de um painel de 12 quadradinhos. Debinha pintou ¾ de outro painel igual. Quantos quadradinhos Debinha pintou a mais que Dedé?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
@@ -292,25 +292,30 @@
                       "answerId": "c",
                       "feedbackByChoiceId": {
                         "blank": "Ficou em branco.",
-                        "a": "8 são os quadradinhos da Ana.",
-                        "b": "9 são os quadradinhos do Beto. A pergunta é quantos a mais.",
+                        "a": "8 são os quadradinhos de Dedé.",
+                        "b": "9 são os quadradinhos de Debinha. A pergunta é quantos a mais.",
                         "d": "Somou os dois. A pergunta é a diferença.",
-                        "e": "3 é o que sobrou da barra do Beto."
+                        "e": "3 é o que falta pintar no painel de Debinha."
                       },
-                      "explanation": "Um terço de 12 é 4, então ⅔ são 8. Um quarto de 12 é 3, então ¾ são 9. Beto comeu 9 − 8 = 1 a mais.\n\nEm símbolos: ¾ − ⅔ = 9/12 − 8/12 = 1/12 da barra: 1 quadradinho."
+                      "explanation": "Um terço de 12 é 4, então ⅔ são 8. Um quarto de 12 é 3, então ¾ são 9. Debinha pintou 9 − 8 = 1 a mais.\n\nEm símbolos: ¾ − ⅔ = 9/12 − 8/12 = 1/12 do painel: 1 quadradinho."
                     },
                     "figure": {
                       "kind": "explorador",
-                      "title": "As duas barras de chocolate",
-                      "description": "Duas barras iguais de 12 quadradinhos. A de cima está dividida em 3 partes iguais, a de baixo em 4.",
-                      "desenho": "in-barras",
-                      "valores": {}
+                      "title": "Os dois painéis",
+                      "description": "Dois painéis do mesmo tamanho, cada um com 12 quadradinhos. O de Dedé está dividido em 3 partes iguais, com 2 pintadas. O de Debinha está dividido em 4 partes iguais, com 3 pintadas.",
+                      "desenho": "coe-murais",
+                      "valores": {
+                        "grades": [[3, 1], [4, 1]],
+                        "pintadas": [2, 3],
+                        "nomes": ["Dedé", "Debinha"],
+                        "legenda": "cada painel tem 12 quadradinhos"
+                      }
                     }
                   }
                 },
                 "learning": {
                   "skillKey": "inventor-aula-02",
-                  "problemFamilyKey": "simulado-inventor:obmep-1-fase-1",
+                  "problemFamilyKey": "simulado-inventor:obmep-1-fase-1:treino-basico-01",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.obmep-1-fase-1.v2.1"
@@ -379,7 +384,7 @@
                 },
                 "learning": {
                   "skillKey": "inventor-aula-03",
-                  "problemFamilyKey": "simulado-inventor:obmep-1-fase-1",
+                  "problemFamilyKey": "simulado-inventor:obmep-1-fase-1:treino-basico-04",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.obmep-1-fase-1.v2.2"
@@ -448,7 +453,7 @@
                 },
                 "learning": {
                   "skillKey": "inventor-aula-21",
-                  "problemFamilyKey": "simulado-inventor:obmep-1-fase-1",
+                  "problemFamilyKey": "simulado-inventor:obmep-1-fase-1:treino-basico-03",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.obmep-1-fase-1.v2.3"
@@ -517,7 +522,7 @@
                 },
                 "learning": {
                   "skillKey": "inventor-aula-10",
-                  "problemFamilyKey": "simulado-inventor:obmep-1-fase-1",
+                  "problemFamilyKey": "simulado-inventor:obmep-1-fase-1:treino-basico-15",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.obmep-1-fase-1.v2.4"
@@ -586,7 +591,7 @@
                 },
                 "learning": {
                   "skillKey": "inventor-aula-09",
-                  "problemFamilyKey": "simulado-inventor:obmep-1-fase-1",
+                  "problemFamilyKey": "simulado-inventor:obmep-1-fase-1:treino-basico-11",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.obmep-1-fase-1.v2.5"
@@ -655,7 +660,7 @@
                 },
                 "learning": {
                   "skillKey": "inventor-aula-04",
-                  "problemFamilyKey": "simulado-inventor:obmep-1-fase-1",
+                  "problemFamilyKey": "simulado-inventor:obmep-1-fase-1:treino-basico-04",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.obmep-1-fase-1.v2.6"
@@ -724,7 +729,7 @@
                 },
                 "learning": {
                   "skillKey": "inventor-aula-31",
-                  "problemFamilyKey": "simulado-inventor:obmep-1-fase-1",
+                  "problemFamilyKey": "simulado-inventor:obmep-1-fase-1:treino-basico-10",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.obmep-1-fase-1.v2.7"
@@ -793,7 +798,7 @@
                 },
                 "learning": {
                   "skillKey": "inventor-aula-11",
-                  "problemFamilyKey": "simulado-inventor:obmep-1-fase-1",
+                  "problemFamilyKey": "simulado-inventor:obmep-1-fase-1:treino-basico-18",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.obmep-1-fase-1.v2.8"
@@ -809,7 +814,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Lia tirou 6, 8, 7 e 9 nas quatro primeiras provas. Que nota ela precisa na 5ª prova para a média das cinco ser 8?",
+                    "prompt": "Dedé tirou 6, 8, 7 e 9 nas quatro primeiras provas. Que nota ele precisa tirar na 5ª prova para a média das cinco ser 8?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
@@ -853,16 +858,21 @@
                     },
                     "figure": {
                       "kind": "explorador",
-                      "title": "As notas de Lia",
-                      "description": "Gráfico de colunas com as notas 6, 8, 7 e 9, a quinta nota em branco e uma linha na média 8.",
-                      "desenho": "in-notas",
-                      "valores": {}
+                      "title": "As notas de Dedé",
+                      "description": "Gráfico de colunas com as notas 6, 8, 7 e 9. O lugar da 5ª nota está vazio, com um ponto de interrogação.",
+                      "desenho": "inb-colunas",
+                      "valores": {
+                        "titulo": "Notas de Dedé",
+                        "numeros": [6, 8, 7, 9, 0],
+                        "rotulos": ["1ª", "2ª", "3ª", "4ª", "5ª: ?"],
+                        "legenda": "média das cinco provas: 8"
+                      }
                     }
                   }
                 },
                 "learning": {
                   "skillKey": "inventor-aula-20",
-                  "problemFamilyKey": "simulado-inventor:obmep-1-fase-1",
+                  "problemFamilyKey": "simulado-inventor:obmep-1-fase-1:treino-basico-23",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.obmep-1-fase-1.v2.9"
@@ -931,7 +941,7 @@
                 },
                 "learning": {
                   "skillKey": "inventor-aula-12",
-                  "problemFamilyKey": "simulado-inventor:obmep-1-fase-1",
+                  "problemFamilyKey": "simulado-inventor:obmep-1-fase-1:treino-basico-17",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.obmep-1-fase-1.v2.10"
@@ -1000,7 +1010,7 @@
                 },
                 "learning": {
                   "skillKey": "inventor-aula-08",
-                  "problemFamilyKey": "simulado-inventor:obmep-1-fase-1",
+                  "problemFamilyKey": "simulado-inventor:obmep-1-fase-1:treino-basico-12",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.obmep-1-fase-1.v2.11"
@@ -1069,7 +1079,7 @@
                 },
                 "learning": {
                   "skillKey": "inventor-aula-14",
-                  "problemFamilyKey": "simulado-inventor:obmep-1-fase-1",
+                  "problemFamilyKey": "simulado-inventor:obmep-1-fase-1:treino-basico-05",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.obmep-1-fase-1.v2.12"
@@ -1138,7 +1148,7 @@
                 },
                 "learning": {
                   "skillKey": "inventor-aula-16",
-                  "problemFamilyKey": "simulado-inventor:obmep-1-fase-1",
+                  "problemFamilyKey": "simulado-inventor:obmep-1-fase-1:treino-basico-22",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.obmep-1-fase-1.v2.13"
@@ -1207,7 +1217,7 @@
                 },
                 "learning": {
                   "skillKey": "inventor-aula-15",
-                  "problemFamilyKey": "simulado-inventor:obmep-1-fase-1",
+                  "problemFamilyKey": "simulado-inventor:obmep-1-fase-1:treino-basico-09",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.obmep-1-fase-1.v2.14"
@@ -1276,7 +1286,7 @@
                 },
                 "learning": {
                   "skillKey": "inventor-aula-06",
-                  "problemFamilyKey": "simulado-inventor:obmep-1-fase-1",
+                  "problemFamilyKey": "simulado-inventor:obmep-1-fase-1:treino-basico-08",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.obmep-1-fase-1.v2.15"
@@ -1345,7 +1355,7 @@
                 },
                 "learning": {
                   "skillKey": "inventor-aula-05",
-                  "problemFamilyKey": "simulado-inventor:obmep-1-fase-1",
+                  "problemFamilyKey": "simulado-inventor:obmep-1-fase-1:treino-basico-07",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.obmep-1-fase-1.v2.16"
@@ -1361,26 +1371,26 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Sobre quem quebrou o vaso, Ana diz: “Foi a Bia”. Bia diz: “Foi o Caio”. Caio diz: “Não fui eu”. Só uma fala é mentira. Quem quebrou?",
+                    "prompt": "Sobre quem quebrou o vaso, Debinha diz: “Foi a Helena”. Helena diz: “Foi o Dedé”. Dedé diz: “Não fui eu”. Só uma fala é mentira. Quem quebrou?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "a",
-                          "label": "Ana"
+                          "label": "Debinha"
                         },
                         {
                           "id": "b",
-                          "label": "Caio"
+                          "label": "Dedé"
                         },
                         {
                           "id": "c",
-                          "label": "Bia"
+                          "label": "Helena"
                         },
                         {
                           "id": "d",
-                          "label": "Ana ou Caio"
+                          "label": "Debinha ou Dedé"
                         },
                         {
                           "id": "e",
@@ -1396,25 +1406,28 @@
                       "answerId": "c",
                       "feedbackByChoiceId": {
                         "blank": "Ficou em branco.",
-                        "a": "Se foi a Ana, as falas de Ana e de Bia seriam mentira: duas.",
-                        "b": "Se foi o Caio, as falas de Ana e de Caio seriam mentira: duas.",
+                        "a": "Se foi a Debinha, as falas de Debinha e de Helena seriam mentira: duas.",
+                        "b": "Se foi o Dedé, as falas de Debinha e de Dedé seriam mentira: duas.",
                         "d": "Nos dois casos sobram duas mentiras. Teste cada um.",
                         "e": "Dá: teste cada suspeito e conte as mentiras. Só um caso deixa uma."
                       },
-                      "explanation": "Teste os três. Se foi a Ana: Ana mente, Bia mente, Caio diz a verdade (duas mentiras). Se foi a Bia: só a Bia mente. Se foi o Caio: Ana e Caio mentem. Foi a Bia."
+                      "explanation": "Teste os três. Se foi a Debinha: Debinha mente, Helena mente, Dedé diz a verdade (duas mentiras). Se foi a Helena: só a Helena mente. Se foi o Dedé: Debinha e Dedé mentem. Foi a Helena."
                     },
                     "figure": {
                       "kind": "explorador",
                       "title": "O que cada um disse",
-                      "description": "Ana diz: foi a Bia. Bia diz: foi o Caio. Caio diz: não fui eu.",
-                      "desenho": "in-falas",
-                      "valores": {}
+                      "description": "Debinha diz: foi a Helena. Helena diz: foi o Dedé. Dedé diz: não fui eu.",
+                      "desenho": "ine-ilha",
+                      "valores": {
+                        "nomes": ["Debinha", "Helena", "Dedé"],
+                        "falas": ["Foi a Helena.", "Foi o Dedé.", "Não fui eu."]
+                      }
                     }
                   }
                 },
                 "learning": {
                   "skillKey": "inventor-aula-17",
-                  "problemFamilyKey": "simulado-inventor:obmep-1-fase-1",
+                  "problemFamilyKey": "simulado-inventor:obmep-1-fase-1:treino-basico-14",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.obmep-1-fase-1.v2.17"
@@ -1483,7 +1496,7 @@
                 },
                 "learning": {
                   "skillKey": "inventor-aula-13",
-                  "problemFamilyKey": "simulado-inventor:obmep-1-fase-1",
+                  "problemFamilyKey": "simulado-inventor:obmep-1-fase-1:treino-avancado-20",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.obmep-1-fase-1.v2.18"
@@ -1552,7 +1565,7 @@
                 },
                 "learning": {
                   "skillKey": "inventor-aula-07",
-                  "problemFamilyKey": "simulado-inventor:obmep-1-fase-1",
+                  "problemFamilyKey": "simulado-inventor:obmep-1-fase-1:treino-basico-05",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.obmep-1-fase-1.v2.19"
@@ -1568,7 +1581,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Bia tem 24 metros de cerca para um canteiro retangular. Cada lado mede um número inteiro de metros. Qual é a maior área que o canteiro pode ter?",
+                    "prompt": "Helena tem 24 metros de cerca para um canteiro retangular. Cada lado mede um número inteiro de metros. Qual é a maior área que o canteiro pode ter?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
@@ -1621,7 +1634,7 @@
                 },
                 "learning": {
                   "skillKey": "inventor-aula-32",
-                  "problemFamilyKey": "simulado-inventor:obmep-1-fase-1",
+                  "problemFamilyKey": "simulado-inventor:obmep-1-fase-1:treino-basico-17",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.obmep-1-fase-1.v2.20"

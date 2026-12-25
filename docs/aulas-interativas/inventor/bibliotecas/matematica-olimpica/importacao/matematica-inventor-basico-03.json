@@ -17,7 +17,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 50",
-        "description": "Resolver, conferir e explicar uma relação de angulos.",
+        "description": "Resolver, conferir e explicar: triângulo com lados iguais.",
         "objectives": [
           {
             "key": "objetivo",
@@ -85,10 +85,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um triângulo tem ângulos de 48° e 95°. Quanto mede o terceiro?",
+                    "prompt": "Um triângulo tem dois lados iguais. O ângulo entre esses dois lados mede 50°. Quanto mede cada um dos outros dois ângulos?",
                     "hints": [
-                      "Os três ângulos de um triângulo somam 180°. Some os dois que você já tem.",
-                      "48 + 95 = 143. Agora 180 − 143 = ?"
+                      "Os três ângulos somam 180°. Quanto sobra para os outros dois juntos?",
+                      "Sobram 180 − 50 = 130. Com lados iguais, os dois ângulos também são iguais."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -96,31 +96,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 37,
+                      "value": 65,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 143,
-                          "feedback": "143° é a soma dos dois ângulos. Quanto falta para 180°?"
+                          "value": 130,
+                          "feedback": "130 é a soma dos dois. Falta repartir entre eles."
                         },
                         {
-                          "value": 217,
-                          "feedback": "Você usou 360°. Os ângulos do triângulo somam 180°."
+                          "value": 50,
+                          "feedback": "50 é o ângulo que já está escrito. Os outros dois é que são iguais."
                         },
                         {
-                          "value": 132,
-                          "feedback": "Falta tirar também o ângulo de 95°."
+                          "value": 75,
+                          "feedback": "Confira: 75 + 75 + 50 = 200. Passa de 180."
                         },
                         {
-                          "value": 85,
-                          "feedback": "Falta tirar também o ângulo de 48°."
-                        },
-                        {
-                          "value": 90,
-                          "feedback": "90° é um ângulo reto. Faça a conta com os 180°."
+                          "value": 60,
+                          "feedback": "60° cada um só quando os três lados são iguais."
                         }
                       ],
-                      "explanation": "48 + 95 = 143 e 180 − 143 = 37. O terceiro ângulo mede 37°."
+                      "explanation": "Sobram 180 − 50 = 130 para dois ângulos iguais: 130 ÷ 2 = 65."
                     },
                     "representationTools": "math-board"
                   }
@@ -154,7 +150,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Angulos",
+              "topic": "Ângulos",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -191,7 +187,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 51",
-        "description": "Resolver, conferir e explicar uma relação de angulos.",
+        "description": "Resolver, conferir e explicar: tipos de triângulo.",
         "objectives": [
           {
             "key": "objetivo",
@@ -259,38 +255,35 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um triângulo tem ângulos de 25° e 25°. Quanto mede o terceiro?",
+                    "prompt": "Um triângulo tem lados de 5 cm, 5 cm e 8 cm. Que tipo de triângulo ele é?",
                     "hints": [
-                      "Os três ângulos de um triângulo somam 180°. Some os dois que você já tem.",
-                      "25 + 25 = 50. Agora 180 − 50 = ?"
+                      "O nome depende de quantos lados são iguais. Quantos são iguais aqui?",
+                      "Três iguais é equilátero, dois é isósceles, e nenhum é escaleno."
                     ],
-                    "kind": "numeric",
+                    "kind": "choice",
                     "config": {
-                      "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"]
+                      "choices": [
+                        {
+                          "id": "opcao-9fe476ef3501ee4602898eab",
+                          "label": "Equilátero"
+                        },
+                        {
+                          "id": "opcao-d340f94c369c0f583a07c48b",
+                          "label": "Isósceles"
+                        },
+                        {
+                          "id": "opcao-a5161b56186f918c9e783115",
+                          "label": "Escaleno"
+                        }
+                      ]
                     },
                     "solution": {
-                      "value": 130,
-                      "tolerance": 0,
-                      "misreads": [
-                        {
-                          "value": 50,
-                          "feedback": "50° é a soma dos dois ângulos. Quanto falta para 180°?"
-                        },
-                        {
-                          "value": 310,
-                          "feedback": "Você usou 360°. Os ângulos do triângulo somam 180°."
-                        },
-                        {
-                          "value": 155,
-                          "feedback": "Falta tirar também o ângulo de 25°."
-                        },
-                        {
-                          "value": 90,
-                          "feedback": "90° é um ângulo reto. Faça a conta com os 180°."
-                        }
-                      ],
-                      "explanation": "25 + 25 = 50 e 180 − 50 = 130. O terceiro ângulo mede 130°."
+                      "answerId": "opcao-d340f94c369c0f583a07c48b",
+                      "explanation": "Dois lados medem 5 cm. Com dois lados iguais, o triângulo é isósceles.",
+                      "feedbackByChoiceId": {
+                        "opcao-9fe476ef3501ee4602898eab": "Equilátero tem os três lados iguais. Aqui um lado mede 8.",
+                        "opcao-a5161b56186f918c9e783115": "Escaleno tem os três lados diferentes. Aqui dois lados medem 5."
+                      }
                     },
                     "representationTools": "math-board"
                   }
@@ -324,7 +317,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Angulos",
+              "topic": "Ângulos",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -361,7 +354,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 52",
-        "description": "Resolver, conferir e explicar uma relação de angulos.",
+        "description": "Resolver, conferir e explicar: ângulos com retas paralelas.",
         "objectives": [
           {
             "key": "objetivo",
@@ -429,10 +422,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um triângulo tem um ângulo reto, de 90°, e outro de 28°. Quanto mede o terceiro?",
+                    "prompt": "Duas ruas paralelas são cortadas por uma avenida. O ângulo amarelo mede 70°. Quanto mede o ângulo azul?",
                     "hints": [
-                      "O ângulo reto mede 90°. Os três ângulos do triângulo somam 180°.",
-                      "90 + 28 = 118. Agora 180 − 118 = ?"
+                      "As duas ruas têm a mesma direção. Copie o ângulo amarelo na outra rua e compare.",
+                      "O azul está na mesma posição do amarelo, só que na outra rua."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -440,27 +433,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 62,
+                      "value": 70,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 118,
-                          "feedback": "118° é a soma dos dois ângulos. Quanto falta para 180°?"
+                          "value": 110,
+                          "feedback": "110 é o vizinho do amarelo, do outro lado da avenida."
                         },
                         {
-                          "value": 152,
-                          "feedback": "152 é 180 − 28. Falta tirar também o ângulo reto, de 90°."
+                          "value": 20,
+                          "feedback": "20 é 90 − 70. Aqui não há ângulo reto."
                         },
                         {
-                          "value": 90,
-                          "feedback": "90° é o ângulo reto. A pergunta quer o terceiro ângulo."
+                          "value": 140,
+                          "feedback": "140 é o dobro. Copie o amarelo e veja onde ele encaixa."
                         },
                         {
-                          "value": 242,
-                          "feedback": "Você usou 360°. Os ângulos do triângulo somam 180°."
+                          "value": 35,
+                          "feedback": "35 é a metade. Copie o amarelo e veja onde ele encaixa."
                         }
                       ],
-                      "explanation": "90 + 28 = 118 e 180 − 118 = 62. O terceiro ângulo mede 62°."
+                      "explanation": "As ruas são paralelas, então a avenida faz o mesmo ângulo com as duas: 70°."
                     },
                     "representationTools": "math-board"
                   }
@@ -494,7 +487,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Angulos",
+              "topic": "Ângulos",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -531,7 +524,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 53",
-        "description": "Resolver, conferir e explicar uma relação de circulo.",
+        "description": "Resolver, conferir e explicar: raio e diâmetro.",
         "objectives": [
           {
             "key": "objetivo",
@@ -599,10 +592,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é a área dividida por π de um círculo de raio 4?",
+                    "prompt": "O raio de um círculo mede 4 cm. Quantos centímetros mede o diâmetro?",
                     "hints": [
-                      "A área do círculo é π × raio × raio. Tirando o π, o que sobra?",
-                      "Raio × raio: 4 × 4 = ?"
+                      "O raio vai do centro até a borda. O diâmetro vai de uma borda à outra, passando pelo centro.",
+                      "O diâmetro tem dois raios: 4 + 4."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -610,23 +603,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 16,
+                      "value": 8,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 8,
-                          "feedback": "8 é o dobro do raio, o diâmetro. Aqui é raio × raio."
-                        },
-                        {
                           "value": 4,
-                          "feedback": "4 é o raio. Falta multiplicar por ele mesmo."
+                          "feedback": "4 é o raio, que para no centro. O diâmetro atravessa o círculo."
                         },
                         {
-                          "value": 64,
-                          "feedback": "64 usa o diâmetro. Use o raio, 4."
+                          "value": 12,
+                          "feedback": "12 é a volta com π ≈ 3 vezes o raio. O diâmetro é uma linha reta."
+                        },
+                        {
+                          "value": 2,
+                          "feedback": "2 é a metade do raio. O diâmetro é maior que o raio."
+                        },
+                        {
+                          "value": 16,
+                          "feedback": "16 é 4 × 4. O diâmetro é 4 + 4."
                         }
                       ],
-                      "explanation": "A área é π × 4 × 4. Dividindo por π, sobra 4 × 4 = 16."
+                      "explanation": "O diâmetro tem dois raios: 4 + 4 = 8 cm."
                     },
                     "representationTools": "math-board"
                   }
@@ -660,7 +657,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Circulo",
+              "topic": "Círculo",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -697,7 +694,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 54",
-        "description": "Resolver, conferir e explicar uma relação de circulo.",
+        "description": "Resolver, conferir e explicar: o número π.",
         "objectives": [
           {
             "key": "objetivo",
@@ -765,34 +762,35 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é a área dividida por π de um círculo de raio 5?",
+                    "prompt": "Meça a volta da roda usando o diâmetro dela. Quantas vezes o diâmetro cabe na volta?",
                     "hints": [
-                      "A área do círculo é π × raio × raio. Tirando o π, o que sobra?",
-                      "Raio × raio: 5 × 5 = ?"
+                      "A linha azul é a volta da roda aberta. Ponha diâmetros embaixo dela.",
+                      "Cabem 3 diâmetros e ainda falta um pedacinho."
                     ],
-                    "kind": "numeric",
+                    "kind": "choice",
                     "config": {
-                      "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"]
+                      "choices": [
+                        {
+                          "id": "opcao-1bbe0475ef1623fd2108ea4a",
+                          "label": "Duas vezes certinhas"
+                        },
+                        {
+                          "id": "opcao-aafbce909b3eb8b2f31006c6",
+                          "label": "Um pouco mais de 3 vezes"
+                        },
+                        {
+                          "id": "opcao-f355adff08a905d6c5ff0d1e",
+                          "label": "Cinco vezes certinhas"
+                        }
+                      ]
                     },
                     "solution": {
-                      "value": 25,
-                      "tolerance": 0,
-                      "misreads": [
-                        {
-                          "value": 10,
-                          "feedback": "10 é o dobro do raio, o diâmetro. Aqui é raio × raio."
-                        },
-                        {
-                          "value": 5,
-                          "feedback": "5 é o raio. Falta multiplicar por ele mesmo."
-                        },
-                        {
-                          "value": 100,
-                          "feedback": "100 usa o diâmetro. Use o raio, 5."
-                        }
-                      ],
-                      "explanation": "A área é π × 5 × 5. Dividindo por π, sobra 5 × 5 = 25."
+                      "answerId": "opcao-aafbce909b3eb8b2f31006c6",
+                      "explanation": "Cabem 3 diâmetros e sobra um pedacinho. Esse número, 3,14..., se chama pi (π) e vale para qualquer roda.",
+                      "feedbackByChoiceId": {
+                        "opcao-1bbe0475ef1623fd2108ea4a": "Com 2 diâmetros ainda falta um bom pedaço da volta.",
+                        "opcao-f355adff08a905d6c5ff0d1e": "O terceiro diâmetro já chega quase ao fim da volta."
+                      }
                     },
                     "representationTools": "math-board"
                   }
@@ -826,7 +824,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Circulo",
+              "topic": "Círculo",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -863,7 +861,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 55",
-        "description": "Resolver, conferir e explicar uma relação de circulo.",
+        "description": "Resolver, conferir e explicar: pontos à mesma distância.",
         "objectives": [
           {
             "key": "objetivo",
@@ -931,34 +929,35 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é a área dividida por π de um círculo de raio 6?",
+                    "prompt": "Marque todos os pontos que ficam a 5 cm do ponto C. Que figura eles formam?",
                     "hints": [
-                      "A área do círculo é π × raio × raio. Tirando o π, o que sobra?",
-                      "Raio × raio: 6 × 6 = ?"
+                      "Ponha mais pontos. Todos ficam à mesma distância de C.",
+                      "Com muitos pontos, a figura fica redonda, com C no centro."
                     ],
-                    "kind": "numeric",
+                    "kind": "choice",
                     "config": {
-                      "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"]
+                      "choices": [
+                        {
+                          "id": "opcao-7e078eda0d0a21d90c8f8ef6",
+                          "label": "Um quadrado"
+                        },
+                        {
+                          "id": "opcao-9f2dddfffdbb071e9b9c6cf3",
+                          "label": "Uma circunferência"
+                        },
+                        {
+                          "id": "opcao-ab8058dac5fd1bc49ce213ae",
+                          "label": "Uma linha reta"
+                        }
+                      ]
                     },
                     "solution": {
-                      "value": 36,
-                      "tolerance": 0,
-                      "misreads": [
-                        {
-                          "value": 12,
-                          "feedback": "12 é o dobro do raio, o diâmetro. Aqui é raio × raio."
-                        },
-                        {
-                          "value": 6,
-                          "feedback": "6 é o raio. Falta multiplicar por ele mesmo."
-                        },
-                        {
-                          "value": 144,
-                          "feedback": "144 usa o diâmetro. Use o raio, 6."
-                        }
-                      ],
-                      "explanation": "A área é π × 6 × 6. Dividindo por π, sobra 6 × 6 = 36."
+                      "answerId": "opcao-9f2dddfffdbb071e9b9c6cf3",
+                      "explanation": "Os pontos à mesma distância de C formam uma circunferência. A distância é o raio.",
+                      "feedbackByChoiceId": {
+                        "opcao-7e078eda0d0a21d90c8f8ef6": "O canto do quadrado fica mais longe do centro que o meio do lado.",
+                        "opcao-ab8058dac5fd1bc49ce213ae": "Numa reta, os pontos se afastam de C. Aqui a distância é sempre 5 cm."
+                      }
                     },
                     "representationTools": "math-board"
                   }
@@ -992,7 +991,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Circulo",
+              "topic": "Círculo",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -1029,7 +1028,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 56",
-        "description": "Resolver, conferir e explicar uma relação de circulo.",
+        "description": "Resolver, conferir e explicar: volta da roda com π.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1097,10 +1096,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é a área dividida por π de um círculo de raio 2?",
+                    "prompt": "Uma roda tem 50 cm de diâmetro. Use π ≈ 3. Quantos centímetros ela anda em 1 volta?",
                     "hints": [
-                      "A área do círculo é π × raio × raio. Tirando o π, o que sobra?",
-                      "Raio × raio: 2 × 2 = ?"
+                      "Em uma volta, a roda anda o tamanho do contorno dela. Quantos diâmetros são?",
+                      "O contorno mede mais ou menos 3 diâmetros: 3 × 50 = ?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1108,19 +1107,31 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 4,
+                      "value": 150,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 2,
-                          "feedback": "2 é o raio. Falta multiplicar por ele mesmo."
+                          "value": 50,
+                          "feedback": "50 é a roda de um lado ao outro. O contorno é maior."
                         },
                         {
-                          "value": 16,
-                          "feedback": "16 usa o diâmetro. Use o raio, 2."
+                          "value": 75,
+                          "feedback": "75 é 3 × 25, com o raio. Use o diâmetro, 50."
+                        },
+                        {
+                          "value": 100,
+                          "feedback": "100 são 2 diâmetros. A volta tem 3."
+                        },
+                        {
+                          "value": 53,
+                          "feedback": "53 somou 3. π multiplica o diâmetro."
+                        },
+                        {
+                          "value": 300,
+                          "feedback": "300 dobrou. O diâmetro já é a roda inteira."
                         }
                       ],
-                      "explanation": "A área é π × 2 × 2. Dividindo por π, sobra 2 × 2 = 4."
+                      "explanation": "A volta mede 3 × 50 = 150 cm. É isso que a roda anda."
                     },
                     "representationTools": "math-board"
                   }
@@ -1154,7 +1165,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Circulo",
+              "topic": "Círculo",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -1361,7 +1372,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 58",
-        "description": "Resolver, conferir e explicar uma relação de coordenadas.",
+        "description": "Resolver, conferir e explicar: coordenadas do retângulo.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1429,38 +1440,40 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O ponto (5,6) anda três unidades para a direita. Qual fica sendo sua coordenada horizontal?",
+                    "prompt": "Três cantos de um retângulo estão em (2, 1), (7, 1) e (7, 5). Onde fica o quarto canto?",
                     "hints": [
-                      "Andar para a direita muda só o primeiro número, a posição horizontal.",
-                      "5 + 3 = ?"
+                      "O quarto canto fica em cima do primeiro e na mesma altura do terceiro.",
+                      "Para o lado, a posição do (2, 1). Para cima, a altura do (7, 5)."
                     ],
-                    "kind": "numeric",
+                    "kind": "choice",
                     "config": {
-                      "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"]
+                      "choices": [
+                        {
+                          "id": "opcao-f7441550a0ca5274581d0234",
+                          "label": "(5, 2)"
+                        },
+                        {
+                          "id": "opcao-450dc9085bfb48ed0c90f9c7",
+                          "label": "(2, 5)"
+                        },
+                        {
+                          "id": "opcao-391ea3f048a6dca45cbad447",
+                          "label": "(2, 7)"
+                        },
+                        {
+                          "id": "opcao-713d383ce3c59476f9380a29",
+                          "label": "(7, 2)"
+                        }
+                      ]
                     },
                     "solution": {
-                      "value": 8,
-                      "tolerance": 0,
-                      "misreads": [
-                        {
-                          "value": 6,
-                          "feedback": "6 é a posição vertical, a altura. Ela não mudou."
-                        },
-                        {
-                          "value": 9,
-                          "feedback": "9 aumentou a altura. O ponto andou para a direita."
-                        },
-                        {
-                          "value": 2,
-                          "feedback": "2 é andar para a esquerda."
-                        },
-                        {
-                          "value": 5,
-                          "feedback": "5 é a posição horizontal de antes de andar."
-                        }
-                      ],
-                      "explanation": "5 + 3 = 8. O ponto foi de (5, 6) para (8, 6)."
+                      "answerId": "opcao-450dc9085bfb48ed0c90f9c7",
+                      "explanation": "Ele está na mesma coluna do (2, 1) e na mesma altura do (7, 5): (2, 5).",
+                      "feedbackByChoiceId": {
+                        "opcao-f7441550a0ca5274581d0234": "Os números estão trocados. O primeiro é para o lado, e o segundo, para cima.",
+                        "opcao-391ea3f048a6dca45cbad447": "7 é a posição para o lado. A altura do canto de cima é 5.",
+                        "opcao-713d383ce3c59476f9380a29": "Esse ponto fica no lado direito, que já tem os dois cantos."
+                      }
                     },
                     "representationTools": "math-board"
                   }
@@ -1531,7 +1544,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 59",
-        "description": "Resolver, conferir e explicar uma relação de coordenadas.",
+        "description": "Resolver, conferir e explicar: ponto do meio.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1599,30 +1612,40 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O ponto (6,3) anda três unidades para a direita. Qual fica sendo sua coordenada horizontal?",
+                    "prompt": "Um banco fica bem no meio do caminho reto entre (2, 1) e (8, 5). Onde fica o banco?",
                     "hints": [
-                      "Andar para a direita muda só o primeiro número, a posição horizontal.",
-                      "6 + 3 = ?"
+                      "Ache o meio para o lado: entre 2 e 8. Depois o meio da altura: entre 1 e 5.",
+                      "Entre 2 e 8, o meio é 5. Entre 1 e 5, qual é o meio?"
                     ],
-                    "kind": "numeric",
+                    "kind": "choice",
                     "config": {
-                      "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"]
-                    },
-                    "solution": {
-                      "value": 9,
-                      "tolerance": 0,
-                      "misreads": [
+                      "choices": [
                         {
-                          "value": 3,
-                          "feedback": "3 é andar para a esquerda."
+                          "id": "opcao-266624d018da6517e224d107",
+                          "label": "(5, 3)"
                         },
                         {
-                          "value": 6,
-                          "feedback": "6 é a posição horizontal de antes de andar."
+                          "id": "opcao-a0a40d9909f1fdc241184e96",
+                          "label": "(10, 6)"
+                        },
+                        {
+                          "id": "opcao-3475b33df87ced8ad5aa2c0b",
+                          "label": "(6, 4)"
+                        },
+                        {
+                          "id": "opcao-837731ea8471ee2a03de3264",
+                          "label": "(3, 5)"
                         }
-                      ],
-                      "explanation": "6 + 3 = 9. O ponto foi de (6, 3) para (9, 3)."
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "opcao-266624d018da6517e224d107",
+                      "explanation": "O meio entre 2 e 8 é 5, e o meio entre 1 e 5 é 3. O banco fica em (5, 3).",
+                      "feedbackByChoiceId": {
+                        "opcao-a0a40d9909f1fdc241184e96": "(10, 6) soma os dois pontos. O meio é a metade disso.",
+                        "opcao-3475b33df87ced8ad5aa2c0b": "(6, 4) é quanto se anda de um ponto ao outro. O meio conta desde o primeiro.",
+                        "opcao-837731ea8471ee2a03de3264": "Os números estão trocados. Comece pela posição para o lado."
+                      }
                     },
                     "representationTools": "math-board"
                   }
@@ -1693,7 +1716,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 60",
-        "description": "Resolver, conferir e explicar uma relação de coordenadas.",
+        "description": "Resolver, conferir e explicar: reflexo no plano.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1761,38 +1784,40 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O ponto (2,4) anda três unidades para a direita. Qual fica sendo sua coordenada horizontal?",
+                    "prompt": "O espelho é a reta em pé que passa pelo 4. Um ponto está em (1, 3). Onde fica o reflexo dele?",
                     "hints": [
-                      "Andar para a direita muda só o primeiro número, a posição horizontal.",
-                      "2 + 3 = ?"
+                      "Conte quantos passos o ponto está do espelho.",
+                      "São 3 passos, de 1 até 4. Ande mais 3 do outro lado, na mesma altura."
                     ],
-                    "kind": "numeric",
+                    "kind": "choice",
                     "config": {
-                      "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"]
+                      "choices": [
+                        {
+                          "id": "opcao-266624d018da6517e224d107",
+                          "label": "(5, 3)"
+                        },
+                        {
+                          "id": "opcao-2676b917a3c56342283d4e7d",
+                          "label": "(7, 3)"
+                        },
+                        {
+                          "id": "opcao-70689ba7ab21f6de6ed47c33",
+                          "label": "(1, 5)"
+                        },
+                        {
+                          "id": "opcao-d9be5fa3adc725a6919a36c4",
+                          "label": "(4, 3)"
+                        }
+                      ]
                     },
                     "solution": {
-                      "value": 5,
-                      "tolerance": 0,
-                      "misreads": [
-                        {
-                          "value": 4,
-                          "feedback": "4 é a posição vertical, a altura. Ela não mudou."
-                        },
-                        {
-                          "value": 7,
-                          "feedback": "7 aumentou a altura. O ponto andou para a direita."
-                        },
-                        {
-                          "value": -1,
-                          "feedback": "-1 é andar para a esquerda."
-                        },
-                        {
-                          "value": 2,
-                          "feedback": "2 é a posição horizontal de antes de andar."
-                        }
-                      ],
-                      "explanation": "2 + 3 = 5. O ponto foi de (2, 4) para (5, 4)."
+                      "answerId": "opcao-2676b917a3c56342283d4e7d",
+                      "explanation": "O ponto está a 3 passos do espelho. Do outro lado, 4 + 3 = 7. A altura continua 3: (7, 3).",
+                      "feedbackByChoiceId": {
+                        "opcao-266624d018da6517e224d107": "De 1 até 5 o espelho não fica no meio. O ponto está a 3 passos dele.",
+                        "opcao-70689ba7ab21f6de6ed47c33": "O espelho está em pé: a altura não muda.",
+                        "opcao-d9be5fa3adc725a6919a36c4": "(4, 3) fica em cima do espelho. O reflexo fica do outro lado."
+                      }
                     },
                     "representationTools": "math-board"
                   }
@@ -1863,7 +1888,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 61",
-        "description": "Resolver, conferir e explicar uma relação de contagem.",
+        "description": "Resolver, conferir e explicar: contagem com restrição.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1931,10 +1956,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Há 4 símbolos e 5 molduras. Cada símbolo pode usar qualquer moldura. Quantos pares diferentes existem?",
+                    "prompt": "Uma bandeira tem 3 listras. Cada listra é azul, verde ou amarela, e listras vizinhas têm cores diferentes. Quantas bandeiras existem?",
                     "hints": [
-                      "Escolha um símbolo. Com quantas molduras ele combina? Repita para cada símbolo.",
-                      "Cada símbolo combina com 5 molduras: 4 × 5 = ?"
+                      "A 1ª listra tem 3 cores para escolher. E a 2ª, que é vizinha dela?",
+                      "A 2ª tem 2 opções. A 3ª só precisa ser diferente da 2ª: mais 2 opções."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1942,23 +1967,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 20,
+                      "value": 12,
                       "tolerance": 0,
                       "misreads": [
                         {
+                          "value": 27,
+                          "feedback": "27 deixou vizinhas com a mesma cor."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "6 usou três cores diferentes. A 1ª e a 3ª não são vizinhas e podem repetir."
+                        },
+                        {
                           "value": 9,
-                          "feedback": "9 é 4 + 5. Mas cada símbolo combina com todas as 5 molduras."
+                          "feedback": "9 é 3 × 3. São três listras: escolha uma de cada vez."
                         },
                         {
-                          "value": 5,
-                          "feedback": "5 são os pares de um símbolo só. São 4 símbolos."
-                        },
-                        {
-                          "value": 40,
-                          "feedback": "40 conta cada par duas vezes. Símbolo com moldura e moldura com símbolo são o mesmo par."
+                          "value": 7,
+                          "feedback": "7 soma as opções. Cada escolha combina com todas as outras."
                         }
                       ],
-                      "explanation": "Cada um dos 4 símbolos combina com 5 molduras: 4 × 5 = 20 pares."
+                      "explanation": "A 1ª listra tem 3 opções, e cada uma das outras tem 2: 3 × 2 × 2 = 12."
                     },
                     "representationTools": "math-board"
                   }
@@ -2029,7 +2058,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 62",
-        "description": "Resolver, conferir e explicar uma relação de contagem.",
+        "description": "Resolver, conferir e explicar: contar códigos pela soma.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2097,10 +2126,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Há 5 símbolos e 6 molduras. Cada símbolo pode usar qualquer moldura. Quantos pares diferentes existem?",
+                    "prompt": "Um cadeado tem 2 rodas, com números de 0 a 5. Quantas senhas têm soma 5?",
                     "hints": [
-                      "Escolha um símbolo. Com quantas molduras ele combina? Repita para cada símbolo.",
-                      "Cada símbolo combina com 6 molduras: 5 × 6 = ?"
+                      "Se a 1ª roda marca 0, a 2ª precisa marcar 5. Continue com a 1ª em 1.",
+                      "Vá em ordem: 0 e 5, 1 e 4, 2 e 3... Pare quando a 1ª roda chegar a 5."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2108,23 +2137,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 30,
+                      "value": 6,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 11,
-                          "feedback": "11 é 5 + 6. Mas cada símbolo combina com todas as 6 molduras."
+                          "value": 3,
+                          "feedback": "3 contou 0 e 5 junto com 5 e 0. São senhas diferentes."
                         },
                         {
-                          "value": 6,
-                          "feedback": "6 são os pares de um símbolo só. São 5 símbolos."
+                          "value": 5,
+                          "feedback": "A 1ª roda também pode marcar 0. Conte desde ela."
                         },
                         {
-                          "value": 60,
-                          "feedback": "60 conta cada par duas vezes. Símbolo com moldura e moldura com símbolo são o mesmo par."
+                          "value": 36,
+                          "feedback": "36 são todas as senhas. Só servem as de soma 5."
                         }
                       ],
-                      "explanation": "Cada um dos 5 símbolos combina com 6 molduras: 5 × 6 = 30 pares."
+                      "explanation": "Para cada número da 1ª roda, de 0 a 5, só um serve na 2ª. São 6 senhas."
                     },
                     "representationTools": "math-board"
                   }
@@ -2195,7 +2224,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 63",
-        "description": "Resolver, conferir e explicar uma relação de contagem.",
+        "description": "Resolver, conferir e explicar: código com pistas.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2263,10 +2292,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Há 6 símbolos e 3 molduras. Cada símbolo pode usar qualquer moldura. Quantos pares diferentes existem?",
+                    "prompt": "Uma senha de dois algarismos fica entre 60 e 80. Ela é par, e a soma dos algarismos é 9. Qual é a senha?",
                     "hints": [
-                      "Escolha um símbolo. Com quantas molduras ele combina? Repita para cada símbolo.",
-                      "Cada símbolo combina com 3 molduras: 6 × 3 = ?"
+                      "Use uma pista de cada vez. Comece pelos números com soma 9.",
+                      "Entre 60 e 80, têm soma 9 o 63 e o 72. Qual deles é par?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2274,23 +2303,31 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 18,
+                      "value": 72,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 9,
-                          "feedback": "9 é 6 + 3. Mas cada símbolo combina com todas as 3 molduras."
+                          "value": 63,
+                          "feedback": "63 tem soma 9, mas é ímpar."
                         },
                         {
-                          "value": 3,
-                          "feedback": "3 são os pares de um símbolo só. São 6 símbolos."
+                          "value": 90,
+                          "feedback": "90 é par e soma 9, mas passa de 80."
                         },
                         {
-                          "value": 36,
-                          "feedback": "36 conta cada par duas vezes. Símbolo com moldura e moldura com símbolo são o mesmo par."
+                          "value": 54,
+                          "feedback": "54 é par e soma 9, mas fica antes de 60."
+                        },
+                        {
+                          "value": 81,
+                          "feedback": "81 passa de 80 e é ímpar."
+                        },
+                        {
+                          "value": 78,
+                          "feedback": "78 é par, mas soma 15."
                         }
                       ],
-                      "explanation": "Cada um dos 6 símbolos combina com 3 molduras: 6 × 3 = 18 pares."
+                      "explanation": "Entre 60 e 80, têm soma 9 o 63 e o 72. Só o 72 é par."
                     },
                     "representationTools": "math-board"
                   }
@@ -2361,7 +2398,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 64",
-        "description": "Resolver, conferir e explicar uma relação de contagem.",
+        "description": "Resolver, conferir e explicar: contar códigos pela soma.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2429,10 +2466,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Há 2 símbolos e 4 molduras. Cada símbolo pode usar qualquer moldura. Quantos pares diferentes existem?",
+                    "prompt": "Um código tem 3 rodas, cada uma de 0 a 3. Quantos códigos têm soma 3?",
                     "hints": [
-                      "Escolha um símbolo. Com quantas molduras ele combina? Repita para cada símbolo.",
-                      "Cada símbolo combina com 4 molduras: 2 × 4 = ?"
+                      "Guarde 3 pontos nas 3 rodas. Comece com os 3 pontos numa roda só.",
+                      "3, 0 e 0 dá 3 códigos. 2, 1 e 0 dá 6 códigos. Falta algum jeito?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2440,23 +2477,31 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 8,
+                      "value": 10,
                       "tolerance": 0,
                       "misreads": [
                         {
+                          "value": 3,
+                          "feedback": "3 contou só os códigos com 3, 0 e 0. Tente repartir os pontos."
+                        },
+                        {
+                          "value": 9,
+                          "feedback": "9 esqueceu o código 1, 1, 1."
+                        },
+                        {
                           "value": 6,
-                          "feedback": "6 é 2 + 4. Mas cada símbolo combina com todas as 4 molduras."
+                          "feedback": "6 são os códigos com 2, 1 e 0. Faltam os outros."
                         },
                         {
-                          "value": 4,
-                          "feedback": "4 são os pares de um símbolo só. São 2 símbolos."
+                          "value": 7,
+                          "feedback": "Confira os códigos com 2, 1 e 0. Trocando a ordem, são 6."
                         },
                         {
-                          "value": 16,
-                          "feedback": "16 conta cada par duas vezes. Símbolo com moldura e moldura com símbolo são o mesmo par."
+                          "value": 64,
+                          "feedback": "64 são todos os códigos. Só servem os de soma 3."
                         }
                       ],
-                      "explanation": "Cada um dos 2 símbolos combina com 4 molduras: 2 × 4 = 8 pares."
+                      "explanation": "Com 3, 0 e 0 são 3 códigos. Com 2, 1 e 0 são 6. Com 1, 1 e 1 é 1. Ao todo, 10."
                     },
                     "representationTools": "math-board"
                   }
@@ -2527,7 +2572,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 65",
-        "description": "Resolver, conferir e explicar uma relação de caminhos.",
+        "description": "Resolver, conferir e explicar: contar caminhos.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2595,31 +2640,34 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um trajeto tem 3 passos para a direita e 2 para cima, sem voltas. Quantos passos tem?",
-                    "hints": ["Cada passo conta 1, para o lado ou para cima.", "3 + 2 = ?"],
+                    "prompt": "Vá de A até B andando 2 passos para a direita e 1 para cima, em qualquer ordem. Quantos caminhos diferentes existem?",
+                    "hints": [
+                      "O passo para cima pode ser o primeiro. Em que outros lugares ele cabe?",
+                      "O passo para cima pode vir primeiro. Pode vir no meio? E no fim?"
+                    ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 5,
+                      "value": 3,
                       "tolerance": 0,
                       "misreads": [
                         {
+                          "value": 2,
+                          "feedback": "Falta um. Teste o passo para cima no começo, no meio e no fim."
+                        },
+                        {
+                          "value": 4,
+                          "feedback": "Algum caminho foi contado duas vezes. Olhe a ordem das setas."
+                        },
+                        {
                           "value": 6,
-                          "feedback": "6 é 3 × 2. Os passos são dados um depois do outro: some."
-                        },
-                        {
-                          "value": 3,
-                          "feedback": "3 são só os passos para a direita."
-                        },
-                        {
-                          "value": 10,
-                          "feedback": "10 conta a ida e a volta. O trajeto não volta."
+                          "feedback": "Trocar um passo para a direita pelo outro não muda o caminho."
                         }
                       ],
-                      "explanation": "3 para a direita e 2 para cima: 3 + 2 = 5 passos."
+                      "explanation": "O passo para cima pode ser o 1º, o 2º ou o 3º. São 3 caminhos."
                     },
                     "representationTools": "math-board"
                   }
@@ -2690,7 +2738,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 66",
-        "description": "Resolver, conferir e explicar uma relação de caminhos.",
+        "description": "Resolver, conferir e explicar: contar caminhos.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2758,8 +2806,11 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um trajeto tem 4 passos para a direita e 2 para cima, sem voltas. Quantos passos tem?",
-                    "hints": ["Cada passo conta 1, para o lado ou para cima.", "4 + 2 = ?"],
+                    "prompt": "Vá de A até B andando 2 passos para a direita e 2 para cima, em qualquer ordem. Quantos caminhos diferentes existem?",
+                    "hints": [
+                      "Separe pelo primeiro passo: para a direita ou para cima. Quantos começam de cada jeito?",
+                      "Começando para a direita há 3 caminhos. Começando para cima, outros 3."
+                    ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
@@ -2770,19 +2821,23 @@
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 8,
-                          "feedback": "8 é 4 × 2. Os passos são dados um depois do outro: some."
-                        },
-                        {
                           "value": 4,
-                          "feedback": "4 são só os passos para a direita."
+                          "feedback": "4 é a quantidade de passos. Conte os caminhos."
                         },
                         {
-                          "value": 12,
-                          "feedback": "12 conta a ida e a volta. O trajeto não volta."
+                          "value": 3,
+                          "feedback": "3 são os que começam para um lado só. Faltam os outros."
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "Falta um. Confira os que começam para cima."
+                        },
+                        {
+                          "value": 24,
+                          "feedback": "Trocar um passo para a direita pelo outro não muda o caminho."
                         }
                       ],
-                      "explanation": "4 para a direita e 2 para cima: 4 + 2 = 6 passos."
+                      "explanation": "Começando para a direita são 3, e começando para cima são 3: 6 caminhos."
                     },
                     "representationTools": "math-board"
                   }
@@ -2853,7 +2908,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 67",
-        "description": "Resolver, conferir e explicar uma relação de caminhos.",
+        "description": "Resolver, conferir e explicar: caminhos com restrição.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2921,8 +2976,11 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um trajeto tem 2 passos para a direita e 2 para cima, sem voltas. Quantos passos tem?",
-                    "hints": ["Cada passo conta 1, para o lado ou para cima.", "2 + 2 = ?"],
+                    "prompt": "De A até B são 3 passos para a direita e 2 para cima. A esquina com × está fechada. Quantos caminhos ainda dá para fazer?",
+                    "hints": [
+                      "Faça caminhos que passem longe do ×. Dá para ir por cima e por baixo dele?",
+                      "Por baixo do × só há 1 caminho. Conte agora os que passam por cima."
+                    ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
@@ -2933,15 +2991,23 @@
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 2,
-                          "feedback": "2 são só os passos para a direita."
+                          "value": 10,
+                          "feedback": "10 são todos os caminhos com a esquina aberta."
                         },
                         {
-                          "value": 8,
-                          "feedback": "8 conta a ida e a volta. O trajeto não volta."
+                          "value": 6,
+                          "feedback": "6 são os caminhos que passam pela esquina fechada. Eles não valem."
+                        },
+                        {
+                          "value": 1,
+                          "feedback": "1 é o que passa por baixo. Faltam os que passam por cima."
+                        },
+                        {
+                          "value": 3,
+                          "feedback": "Faltou um. Confira o que passa por baixo do ×."
                         }
                       ],
-                      "explanation": "2 para a direita e 2 para cima: 2 + 2 = 4 passos."
+                      "explanation": "Por baixo do × há 1 caminho e por cima há 3. São 4."
                     },
                     "representationTools": "math-board"
                   }
@@ -3012,7 +3078,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 68",
-        "description": "Resolver, conferir e explicar uma relação de probabilidade.",
+        "description": "Resolver, conferir e explicar: chance como fração.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3080,10 +3146,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma urna tem 4 peças A e 5 peças B, todas com igual chance de retirada. Qual é a chance de A, como fração?",
+                    "prompt": "Uma urna tem 4 bolas azuis e 5 amarelas, iguais ao toque. Qual é a chance de sair uma azul, como fração?",
                     "hints": [
-                      "Embaixo da fração vai o total de peças da urna: A e B juntas.",
-                      "No total são 4 + 5 = 9 peças. 4 delas são A. Escreva a fração."
+                      "Conte todas as bolas da urna. Esse número vai embaixo.",
+                      "São 4 + 5 = 9 bolas ao todo, e 4 são azuis."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3092,26 +3158,26 @@
                     },
                     "solution": {
                       "value": 0.4444444444444444,
-                      "tolerance": 1e-9,
+                      "tolerance": 0,
                       "misreads": [
                         {
                           "value": 0.8,
-                          "feedback": "4/5 compara A com B. Embaixo vai o total de peças."
+                          "feedback": "4/5 compara azuis com amarelas. Embaixo vão todas as bolas."
                         },
                         {
                           "value": 0.5555555555555556,
-                          "feedback": "5/9 é a chance de sair B."
+                          "feedback": "5/9 é a chance de sair amarela."
                         },
                         {
                           "value": 0.1111111111111111,
-                          "feedback": "1/9 seria com uma peça A só. São 4."
+                          "feedback": "1/9 é a chance de uma bola escolhida. São 4 azuis."
                         },
                         {
                           "value": 0.25,
-                          "feedback": "São 4 peças A entre 9."
+                          "feedback": "Embaixo vai o total de bolas, e não só as azuis."
                         }
                       ],
-                      "explanation": "São 4 peças A em 9 peças: a chance é 4/9."
+                      "explanation": "São 4 azuis em 9 bolas: a chance é 4/9."
                     },
                     "representationTools": "math-board"
                   }
@@ -3182,7 +3248,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 69",
-        "description": "Resolver, conferir e explicar uma relação de probabilidade.",
+        "description": "Resolver, conferir e explicar: igualar as chances.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3250,10 +3316,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma urna tem 5 peças A e 6 peças B, todas com igual chance de retirada. Qual é a chance de A, como fração?",
+                    "prompt": "Uma urna tem 2 bolas azuis e 7 amarelas. Quantas azuis é preciso acrescentar para as duas cores terem a mesma chance de sair?",
                     "hints": [
-                      "Embaixo da fração vai o total de peças da urna: A e B juntas.",
-                      "No total são 5 + 6 = 11 peças. 5 delas são A. Escreva a fração."
+                      "Para a chance ser igual, quantas bolas de cada cor precisa haver?",
+                      "Precisa haver 7 azuis, como as amarelas. Já há 2."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3261,27 +3327,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 0.45454545454545453,
-                      "tolerance": 1e-9,
+                      "value": 5,
+                      "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 0.8333333333333334,
-                          "feedback": "5/6 compara A com B. Embaixo vai o total de peças."
+                          "value": 7,
+                          "feedback": "7 é quantas azuis precisa haver ao todo. Já há 2."
                         },
                         {
-                          "value": 0.5454545454545454,
-                          "feedback": "6/11 é a chance de sair B."
+                          "value": 9,
+                          "feedback": "9 é o total de bolas agora."
                         },
                         {
-                          "value": 0.09090909090909091,
-                          "feedback": "1/11 seria com uma peça A só. São 5."
+                          "value": 2,
+                          "feedback": "Com mais 2, ficam 4 azuis e 7 amarelas."
                         },
                         {
-                          "value": 0.2,
-                          "feedback": "São 5 peças A entre 11."
+                          "value": 4,
+                          "feedback": "Com mais 4, ficam 6 azuis. Falta uma."
                         }
                       ],
-                      "explanation": "São 5 peças A em 11 peças: a chance é 5/11."
+                      "explanation": "Para igualar, precisa haver 7 azuis: 7 − 2 = 5."
                     },
                     "representationTools": "math-board"
                   }
@@ -3352,7 +3418,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 70",
-        "description": "Resolver, conferir e explicar uma relação de probabilidade.",
+        "description": "Resolver, conferir e explicar: chance com dois dados.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3420,10 +3486,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma urna tem 6 peças A e 3 peças B, todas com igual chance de retirada. Qual é a chance de A, como fração?",
+                    "prompt": "Você lança dois dados comuns e soma os pontos. Qual é a chance de a soma dar 5, como fração?",
                     "hints": [
-                      "Embaixo da fração vai o total de peças da urna: A e B juntas.",
-                      "No total são 6 + 3 = 9 peças. 6 delas são A. Escreva a fração."
+                      "O quadro tem todas as somas possíveis. Quantas casas ele tem?",
+                      "São 6 × 6 = 36 casas. Quantas delas têm soma 5?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3431,27 +3497,31 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 0.6666666666666666,
-                      "tolerance": 1e-9,
+                      "value": 0.1111111111111111,
+                      "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 2,
-                          "feedback": "6/3 compara A com B. Embaixo vai o total de peças."
+                          "value": 0.09090909090909091,
+                          "feedback": "São 11 somas diferentes, mas umas saem mais que outras. Conte as 36 casas."
                         },
                         {
-                          "value": 0.3333333333333333,
-                          "feedback": "3/9 é a chance de sair B."
+                          "value": 0.05555555555555555,
+                          "feedback": "2/36 contou 1 e 4 junto com 4 e 1. São duas casas diferentes."
                         },
                         {
-                          "value": 0.1111111111111111,
-                          "feedback": "1/9 seria com uma peça A só. São 6."
+                          "value": 0.1388888888888889,
+                          "feedback": "5 é a soma. Quantas casas têm soma 5?"
                         },
                         {
-                          "value": 0.16666666666666666,
-                          "feedback": "São 6 peças A entre 9."
+                          "value": 0.08333333333333333,
+                          "feedback": "Falta uma casa. Procure 1 e 4, 2 e 3, 3 e 2, 4 e 1."
+                        },
+                        {
+                          "value": 0.6666666666666666,
+                          "feedback": "Embaixo vão todas as casas do quadro: 36."
                         }
                       ],
-                      "explanation": "São 6 peças A em 9 peças: a chance é 6/9, ou 2/3."
+                      "explanation": "Dão soma 5: 1 e 4, 2 e 3, 3 e 2, 4 e 1. São 4 em 36, ou 1/9."
                     },
                     "representationTools": "math-board"
                   }
@@ -3522,7 +3592,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 71",
-        "description": "Resolver, conferir e explicar uma relação de probabilidade.",
+        "description": "Resolver, conferir e explicar: frequência em porcentagem.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3590,10 +3660,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma urna tem 2 peças A e 4 peças B, todas com igual chance de retirada. Qual é a chance de A, como fração?",
+                    "prompt": "Debinha girou uma roleta 50 vezes. O vermelho saiu 15 vezes. Qual foi a porcentagem de vezes em que saiu vermelho?",
                     "hints": [
-                      "Embaixo da fração vai o total de peças da urna: A e B juntas.",
-                      "No total são 2 + 4 = 6 peças. 2 delas são A. Escreva a fração."
+                      "Porcentagem conta de 100 em 100. O que acontece se dobrar as 50 vezes?",
+                      "100 vezes são o dobro de 50. Qual é o dobro de 15?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3601,23 +3671,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 0.3333333333333333,
-                      "tolerance": 1e-9,
+                      "value": 30,
+                      "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 0.5,
-                          "feedback": "São 2 peças A entre 6."
+                          "value": 15,
+                          "feedback": "15 é em 50 vezes. Em 100 seriam mais."
                         },
                         {
-                          "value": 0.6666666666666666,
-                          "feedback": "4/6 é a chance de sair B."
+                          "value": 35,
+                          "feedback": "35 é quantas vezes não saiu vermelho."
                         },
                         {
-                          "value": 0.16666666666666666,
-                          "feedback": "1/6 seria com uma peça A só. São 2."
+                          "value": 70,
+                          "feedback": "70% é a parte em que não saiu vermelho."
+                        },
+                        {
+                          "value": 0.3,
+                          "feedback": "3/10 é a fração. Escreva quantos por cento ela vale."
                         }
                       ],
-                      "explanation": "São 2 peças A em 6 peças: a chance é 2/6, ou 1/3."
+                      "explanation": "15 em 50 é o mesmo que 30 em 100: 30%."
                     },
                     "representationTools": "math-board"
                   }
@@ -3843,7 +3917,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 73",
-        "description": "Resolver, conferir e explicar uma relação de logica.",
+        "description": "Resolver, conferir e explicar uma relação de lógica.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3961,7 +4035,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Logica",
+              "topic": "Lógica",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -3998,7 +4072,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 74",
-        "description": "Resolver, conferir e explicar uma relação de dados.",
+        "description": "Resolver, conferir e explicar: gráfico de colunas com escala.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4066,10 +4140,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Cada pessoa votou uma vez: 4 em futebol, 5 em vôlei e 3 em natação. Quantas pessoas votaram?",
+                    "prompt": "O gráfico mostra os livros lidos por quatro turmas. Quantos livros a turma B leu a mais que a turma C?",
                     "hints": [
-                      "Cada pessoa votou uma vez. Junte os votos das três colunas.",
-                      "4 + 5 = 9. Agora some 3."
+                      "Veja quanto vale cada linha do gráfico. Depois leia a altura da B e da C.",
+                      "A turma B leu 35, e a turma C, 10. Quanto a mais?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4077,31 +4151,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 12,
+                      "value": 25,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 9,
-                          "feedback": "Faltam os 3 votos em natação."
-                        },
-                        {
-                          "value": 8,
-                          "feedback": "Faltam os 4 votos em futebol."
-                        },
-                        {
-                          "value": 7,
-                          "feedback": "Faltam os 5 votos em vôlei."
-                        },
-                        {
                           "value": 5,
-                          "feedback": "5 é só a coluna mais alta. Some as três."
+                          "feedback": "5 é a diferença em linhas. Cada linha vale 5 livros."
                         },
                         {
-                          "value": 3,
-                          "feedback": "3 é a quantidade de colunas. Some os votos."
+                          "value": 35,
+                          "feedback": "35 é o que a turma B leu. Falta tirar o que a C leu."
+                        },
+                        {
+                          "value": 45,
+                          "feedback": "45 é a soma das duas. A pergunta é a diferença."
+                        },
+                        {
+                          "value": 10,
+                          "feedback": "10 é o que a turma C leu."
                         }
                       ],
-                      "explanation": "4 + 5 + 3 = 12 pessoas."
+                      "explanation": "A turma B leu 35, e a turma C, 10: 35 − 10 = 25."
                     },
                     "representationTools": "math-board"
                   }
@@ -4172,7 +4242,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 75",
-        "description": "Resolver, conferir e explicar uma relação de dados.",
+        "description": "Resolver, conferir e explicar: amplitude no gráfico.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4240,10 +4310,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Cada pessoa votou uma vez: 5 em ação, 6 em aventura e 3 em comédia. Quantas pessoas votaram?",
+                    "prompt": "O gráfico mostra a temperatura de cinco dias, em graus. Qual é a diferença entre o dia mais quente e o mais frio?",
                     "hints": [
-                      "Cada pessoa votou uma vez. Junte os votos das três colunas.",
-                      "5 + 6 = 11. Agora some 3."
+                      "Ache a coluna mais alta e a mais baixa. Leia as duas na escala.",
+                      "O mais quente tem 35 graus, e o mais frio, 15. Qual é a diferença?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4251,31 +4321,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 14,
+                      "value": 20,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 11,
-                          "feedback": "Faltam os 3 votos em comédia."
+                          "value": 35,
+                          "feedback": "35 é o dia mais quente. Falta tirar o mais frio."
                         },
                         {
-                          "value": 9,
-                          "feedback": "Faltam os 5 votos em ação."
+                          "value": 4,
+                          "feedback": "4 é a diferença em linhas. Cada linha vale 5 graus."
                         },
                         {
-                          "value": 8,
-                          "feedback": "Faltam os 6 votos em aventura."
+                          "value": 10,
+                          "feedback": "Confira as colunas: a mais alta é a de quinta, e a mais baixa, a de quarta."
                         },
                         {
-                          "value": 6,
-                          "feedback": "6 é só a coluna mais alta. Some as três."
-                        },
-                        {
-                          "value": 3,
-                          "feedback": "3 é a quantidade de colunas. Some os votos."
+                          "value": 50,
+                          "feedback": "50 é a soma. A pergunta é a diferença."
                         }
                       ],
-                      "explanation": "5 + 6 + 3 = 14 pessoas."
+                      "explanation": "O mais quente tem 35, e o mais frio, 15: 35 − 15 = 20. Essa diferença se chama amplitude."
                     },
                     "representationTools": "math-board"
                   }
@@ -4346,7 +4412,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 76",
-        "description": "Resolver, conferir e explicar uma relação de dados.",
+        "description": "Resolver, conferir e explicar: média.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4414,10 +4480,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Cada pessoa votou uma vez: 6 em banana, 3 em uva e 3 em manga. Quantas pessoas votaram?",
+                    "prompt": "Um time fez 3, 5, 4 e 8 gols em quatro jogos. Se todos os jogos tivessem o mesmo número de gols, quantos seriam em cada um?",
                     "hints": [
-                      "Cada pessoa votou uma vez. Junte os votos das três colunas.",
-                      "6 + 3 = 9. Agora some 3."
+                      "Junte todos os gols e reparta por igual entre os jogos.",
+                      "São 3 + 5 + 4 + 8 = 20 gols em 4 jogos."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4425,23 +4491,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 12,
+                      "value": 5,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 9,
-                          "feedback": "Faltam os 3 votos em uva."
+                          "value": 20,
+                          "feedback": "20 é o total de gols. Falta repartir entre os 4 jogos."
                         },
                         {
-                          "value": 6,
-                          "feedback": "6 é só a coluna mais alta. Some as três."
+                          "value": 4,
+                          "feedback": "4 é a quantidade de jogos. Reparta os 20 gols entre eles."
                         },
                         {
-                          "value": 3,
-                          "feedback": "3 é a quantidade de colunas. Some os votos."
+                          "value": 8,
+                          "feedback": "8 é o jogo com mais gols. Nivele as colunas."
+                        },
+                        {
+                          "value": 10,
+                          "feedback": "São 4 jogos, e não 2."
                         }
                       ],
-                      "explanation": "6 + 3 + 3 = 12 pessoas."
+                      "explanation": "São 20 gols em 4 jogos: 20 ÷ 4 = 5. Esse número se chama média."
                     },
                     "representationTools": "math-board"
                   }
@@ -4512,7 +4582,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 77",
-        "description": "Resolver, conferir e explicar uma relação de dados.",
+        "description": "Resolver, conferir e explicar: valor que falta para a média.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4580,10 +4650,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Cada pessoa votou uma vez: 2 em gato, 4 em cachorro e 3 em peixe. Quantas pessoas votaram?",
+                    "prompt": "Debinha fez 6, 9 e 8 pontos em três rodadas. Quantos pontos precisa fazer na quarta para a média das quatro ser 8?",
                     "hints": [
-                      "Cada pessoa votou uma vez. Junte os votos das três colunas.",
-                      "2 + 4 = 6. Agora some 3."
+                      "Se a média é 8 em 4 rodadas, qual precisa ser o total de pontos?",
+                      "4 × 8 = 32. Ela já tem 6 + 9 + 8 = 23. Quanto falta?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4595,27 +4665,23 @@
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 6,
-                          "feedback": "Faltam os 3 votos em peixe."
+                          "value": 8,
+                          "feedback": "8 é a média pedida. Ela ainda precisa compensar a rodada de 6 pontos."
                         },
                         {
-                          "value": 7,
-                          "feedback": "Faltam os 2 votos em gato."
+                          "value": 23,
+                          "feedback": "23 é o que ela já fez. Quanto falta para 32?"
                         },
                         {
-                          "value": 5,
-                          "feedback": "Faltam os 4 votos em cachorro."
+                          "value": 32,
+                          "feedback": "32 é o total das quatro rodadas. Ela já fez 23."
                         },
                         {
-                          "value": 4,
-                          "feedback": "4 é só a coluna mais alta. Some as três."
-                        },
-                        {
-                          "value": 3,
-                          "feedback": "3 é a quantidade de colunas. Some os votos."
+                          "value": 10,
+                          "feedback": "Confira: 6 + 9 + 8 + 10 = 33. Passa de 32."
                         }
                       ],
-                      "explanation": "2 + 4 + 3 = 9 pessoas."
+                      "explanation": "O total precisa ser 4 × 8 = 32. Ela já tem 23. Faltam 32 − 23 = 9."
                     },
                     "representationTools": "math-board"
                   }
@@ -4686,7 +4752,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 78",
-        "description": "Resolver, conferir e explicar uma relação de trocas posicionais.",
+        "description": "Resolver, conferir e explicar: somar decimais com trocas.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4754,10 +4820,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Calcule 1247+2358, mostrando as trocas entre ordens.",
+                    "prompt": "Debinha comprou um livro de R$ 12,47 e um jogo de R$ 23,58. Quanto ela gastou, em reais?",
                     "hints": [
-                      "Comece pelas unidades. Se passar de 9, troque 10 unidades por 1 dezena.",
-                      "Unidades: 7 + 8 = 15. Fica 5 e passa 1 dezena. Dezenas: 4 + 5 + 1 = ?"
+                      "Arme a conta com vírgula embaixo de vírgula. Comece pelos centésimos: 7 + 8.",
+                      "7 + 8 = 15: fica 5 e vai 1. Nos décimos: 4 + 5 + 1 = 10. Continue."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4765,23 +4831,31 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 3605,
+                      "value": 36.05,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 3595,
-                          "feedback": "Faltou a dezena que veio da soma das unidades."
+                          "value": 35.05,
+                          "feedback": "35,05 esqueceu o 1 que veio dos décimos."
                         },
                         {
-                          "value": 3705,
-                          "feedback": "Sobrou uma centena. Confira se as dezenas passaram de 10."
+                          "value": 35.95,
+                          "feedback": "Nos décimos, 4 + 5 + 1 = 10: fica 0 e vai 1 para a unidade."
                         },
                         {
-                          "value": 3505,
-                          "feedback": "Faltou a centena que veio da soma das dezenas."
+                          "value": 3605,
+                          "feedback": "Falta a vírgula: são reais e centavos."
+                        },
+                        {
+                          "value": 36.5,
+                          "feedback": "5 centavos se escrevem 0,05."
+                        },
+                        {
+                          "value": 11.11,
+                          "feedback": "11,11 é a diferença entre os preços."
                         }
                       ],
-                      "explanation": "Unidades: 7 + 8 = 15. Dezenas: 4 + 5 + 1 = 10. Com as trocas, 1247 + 2358 = 3605."
+                      "explanation": "Nos centavos, 47 + 58 = 105, ou 1 real e 5 centavos. O total é 12 + 23 + 1,05 = 36,05."
                     },
                     "representationTools": "math-board"
                   }
@@ -4852,7 +4926,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 79",
-        "description": "Resolver, conferir e explicar uma relação de trocas posicionais.",
+        "description": "Resolver, conferir e explicar: troco com centavos.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4920,10 +4994,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Calcule 1257+2368, mostrando as trocas entre ordens.",
+                    "prompt": "Dedé comprou um suco de R$ 8,40 e um pão de R$ 4,75. Ele pagou com R$ 20. Qual é o troco, em reais?",
                     "hints": [
-                      "Comece pelas unidades. Se passar de 9, troque 10 unidades por 1 dezena.",
-                      "Unidades: 7 + 8 = 15. Fica 5 e passa 1 dezena. Dezenas: 5 + 6 + 1 = ?"
+                      "Some a compra primeiro: 8,40 + 4,75.",
+                      "A compra deu R$ 13,15. Quanto falta de 13,15 até 20?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4931,27 +5005,31 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 3625,
+                      "value": 6.85,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 3515,
-                          "feedback": "Você somou cada coluna e deixou as trocas de fora. A cada 10 unidades, passa 1 para a esquerda."
+                          "value": 13.15,
+                          "feedback": "13,15 é o total da compra. Falta ver quanto volta."
                         },
                         {
-                          "value": 3615,
-                          "feedback": "Faltou a dezena que veio da soma das unidades."
+                          "value": 7.85,
+                          "feedback": "De 13,15 até 14 faltam 85 centavos. De 14 até 20 são 6 reais."
                         },
                         {
-                          "value": 3725,
-                          "feedback": "Sobrou uma centena. Confira se as dezenas passaram de 10."
+                          "value": 7.15,
+                          "feedback": "De 13,15 até 14 faltam 85 centavos, e não 15."
                         },
                         {
-                          "value": 3525,
-                          "feedback": "Faltou a centena que veio da soma das dezenas."
+                          "value": 11.6,
+                          "feedback": "11,60 tirou só o suco. Falta tirar o pão."
+                        },
+                        {
+                          "value": 15.25,
+                          "feedback": "15,25 tirou só o pão. Falta tirar o suco."
                         }
                       ],
-                      "explanation": "Unidades: 7 + 8 = 15. Dezenas: 5 + 6 + 1 = 12. Com as trocas, 1257 + 2368 = 3625."
+                      "explanation": "A compra deu 8,40 + 4,75 = 13,15. O troco é 20 − 13,15 = 6,85 reais."
                     },
                     "representationTools": "math-board"
                   }
@@ -5022,7 +5100,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 80",
-        "description": "Resolver, conferir e explicar uma relação de trocas posicionais.",
+        "description": "Resolver, conferir e explicar: dinheiro com decimais.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5090,10 +5168,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Calcule 1267+2338, mostrando as trocas entre ordens.",
+                    "prompt": "Cada lanche custa R$ 7,50. Com R$ 50, quantos lanches dá para comprar?",
                     "hints": [
-                      "Comece pelas unidades. Se passar de 9, troque 10 unidades por 1 dezena.",
-                      "Unidades: 7 + 8 = 15. Fica 5 e passa 1 dezena. Dezenas: 6 + 3 + 1 = ?"
+                      "Dois lanches custam R$ 15. Vá somando de 15 em 15.",
+                      "4 lanches custam R$ 30. Quantos ainda cabem sem passar de 50?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5101,23 +5179,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 3605,
+                      "value": 6,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 3595,
-                          "feedback": "Faltou a dezena que veio da soma das unidades."
+                          "value": 7,
+                          "feedback": "7 lanches custam R$ 52,50. Passa de 50."
                         },
                         {
-                          "value": 3705,
-                          "feedback": "Sobrou uma centena. Confira se as dezenas passaram de 10."
+                          "value": 5,
+                          "feedback": "5 lanches custam R$ 37,50. Ainda dá para mais. Se você pensou no troco, a pergunta é outra."
                         },
                         {
-                          "value": 3505,
-                          "feedback": "Faltou a centena que veio da soma das dezenas."
+                          "value": 375,
+                          "feedback": "375 é 7,50 × 50. A pergunta é quantas vezes 7,50 cabe em 50."
                         }
                       ],
-                      "explanation": "Unidades: 7 + 8 = 15. Dezenas: 6 + 3 + 1 = 10. Com as trocas, 1267 + 2338 = 3605."
+                      "explanation": "6 × 7,50 = 45. Com mais um passaria de 50. Dá para comprar 6, e sobram R$ 5."
                     },
                     "representationTools": "math-board"
                   }
@@ -5188,7 +5266,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 81",
-        "description": "Resolver, conferir e explicar uma relação de trocas posicionais.",
+        "description": "Resolver, conferir e explicar: embalagens e preço.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5256,10 +5334,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Calcule 1227+2348, mostrando as trocas entre ordens.",
+                    "prompt": "Um pacote de 5 figurinhas custa R$ 4, e um de 12 custa R$ 9. Qual é o menor preço para levar exatamente 29 figurinhas, em reais?",
                     "hints": [
-                      "Comece pelas unidades. Se passar de 9, troque 10 unidades por 1 dezena.",
-                      "Unidades: 7 + 8 = 15. Fica 5 e passa 1 dezena. Dezenas: 2 + 4 + 1 = ?"
+                      "Teste quantos pacotes de 12 cabem em 29. Depois complete com os de 5.",
+                      "2 pacotes de 12 são 24 figurinhas. Faltam 5, ou seja, 1 pacote pequeno."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5267,23 +5345,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 3575,
+                      "value": 22,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 3565,
-                          "feedback": "Faltou a dezena que veio da soma das unidades."
+                          "value": 13,
+                          "feedback": "13 é um pacote de cada: só 17 figurinhas."
                         },
                         {
-                          "value": 3675,
-                          "feedback": "Sobrou uma centena. Confira se as dezenas passaram de 10."
+                          "value": 18,
+                          "feedback": "18 são dois pacotes de 12. Faltam 5 figurinhas."
                         },
                         {
-                          "value": 3475,
-                          "feedback": "Faltou a centena que veio da soma das dezenas."
+                          "value": 24,
+                          "feedback": "Com 6 pacotes de 5 você leva 30, uma a mais. Misture os dois tamanhos."
+                        },
+                        {
+                          "value": 27,
+                          "feedback": "Três pacotes de 12 são 36 figurinhas. Passa de 29."
                         }
                       ],
-                      "explanation": "Unidades: 7 + 8 = 15. Dezenas: 2 + 4 + 1 = 7. Com as trocas, 1227 + 2348 = 3575."
+                      "explanation": "2 × 12 + 5 = 29 figurinhas. O preço é 2 × 9 + 4 = 22 reais."
                     },
                     "representationTools": "math-board"
                   }
@@ -5354,7 +5436,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 82",
-        "description": "Resolver, conferir e explicar uma relação de multiplicar decompor.",
+        "description": "Resolver, conferir e explicar: multiplicar por partes.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5422,10 +5504,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Calcule 24×15 decompondo o segundo fator em 10+5.",
+                    "prompt": "Calcule 24 × 15 separando o 15 em 10 + 5.",
                     "hints": [
-                      "Separe o 15 em 10 + 5. Multiplique 24 por cada parte e some.",
-                      "24 × 10 = 240 e 24 × 5 = 120. Agora some: 240 + 120 = ?"
+                      "Faça 24 × 10 e 24 × 5. Depois junte.",
+                      "24 × 10 = 240 e 24 × 5 = 120. Junte os dois."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5438,22 +5520,22 @@
                       "misreads": [
                         {
                           "value": 240,
-                          "feedback": "240 é só 24 × 10. Falta 24 × 5."
+                          "feedback": "240 é 24 × 10. Falta somar 24 × 5."
                         },
                         {
                           "value": 120,
-                          "feedback": "120 é só 24 × 5. Falta 24 × 10."
-                        },
-                        {
-                          "value": 245,
-                          "feedback": "245 soma 5. Mas é 24 × 5 que falta somar."
+                          "feedback": "120 é 24 × 5. Falta somar 24 × 10."
                         },
                         {
                           "value": 39,
-                          "feedback": "39 é 24 + 15. A conta é de multiplicar."
+                          "feedback": "39 é 24 + 15. Aqui a conta é de vezes."
+                        },
+                        {
+                          "value": 245,
+                          "feedback": "O 24 também multiplica o 5: 24 × 5 = 120."
                         }
                       ],
-                      "explanation": "24 × 10 = 240 e 24 × 5 = 120. 240 + 120 = 360."
+                      "explanation": "24 × 10 = 240 e 24 × 5 = 120. Juntos, 360."
                     },
                     "representationTools": "math-board"
                   }
@@ -5487,7 +5569,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Multiplicar decompor",
+              "topic": "Multiplicação por partes",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -5524,7 +5606,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 83",
-        "description": "Resolver, conferir e explicar uma relação de multiplicar decompor.",
+        "description": "Resolver, conferir e explicar: grupos que se repetem.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5592,10 +5674,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Calcule 25×16 decompondo o segundo fator em 10+6.",
+                    "prompt": "Um colar segue a ordem azul, verde, verde, amarela, e recomeça. Quantas contas verdes há entre as 30 primeiras?",
                     "hints": [
-                      "Separe o 16 em 10 + 6. Multiplique 25 por cada parte e some.",
-                      "25 × 10 = 250 e 25 × 6 = 150. Agora some: 250 + 150 = ?"
+                      "Cada grupo tem 4 contas. Quantos grupos inteiros cabem em 30?",
+                      "São 7 grupos, com 2 verdes em cada, e sobram 2 contas. De que cor elas são?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5603,27 +5685,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 400,
+                      "value": 15,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 250,
-                          "feedback": "250 é só 25 × 10. Falta 25 × 6."
+                          "value": 14,
+                          "feedback": "14 são as verdes dos 7 grupos inteiros. Veja as 2 contas que sobraram."
                         },
                         {
-                          "value": 150,
-                          "feedback": "150 é só 25 × 6. Falta 25 × 10."
+                          "value": 16,
+                          "feedback": "16 seriam 8 grupos inteiros. As 2 últimas contas são azul e verde."
                         },
                         {
-                          "value": 256,
-                          "feedback": "256 soma 6. Mas é 25 × 6 que falta somar."
+                          "value": 7,
+                          "feedback": "7 é a quantidade de grupos. Cada grupo tem 2 verdes."
                         },
                         {
-                          "value": 41,
-                          "feedback": "41 é 25 + 16. A conta é de multiplicar."
+                          "value": 8,
+                          "feedback": "As verdes são 2 em cada grupo de 4."
                         }
                       ],
-                      "explanation": "25 × 10 = 250 e 25 × 6 = 150. 250 + 150 = 400."
+                      "explanation": "7 grupos usam 28 contas e têm 14 verdes. As 2 que sobram são azul e verde: 14 + 1 = 15."
                     },
                     "representationTools": "math-board"
                   }
@@ -5657,7 +5739,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Multiplicar decompor",
+              "topic": "Multiplicação por partes",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -5694,7 +5776,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 84",
-        "description": "Resolver, conferir e explicar uma relação de multiplicar decompor.",
+        "description": "Resolver, conferir e explicar: restos.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5762,10 +5844,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Calcule 26×13 decompondo o segundo fator em 10+3.",
+                    "prompt": "Quantos números de 1 a 50 deixam resto 1 quando divididos por 6?",
                     "hints": [
-                      "Separe o 13 em 10 + 3. Multiplique 26 por cada parte e some.",
-                      "26 × 10 = 260 e 26 × 3 = 78. Agora some: 260 + 78 = ?"
+                      "O 7 deixa resto 1. Qual é o próximo? Eles aparecem de quanto em quanto?",
+                      "São 1, 7, 13, 19... de 6 em 6. Vá até passar de 50."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5773,27 +5855,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 338,
+                      "value": 9,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 260,
-                          "feedback": "260 é só 26 × 10. Falta 26 × 3."
+                          "value": 8,
+                          "feedback": "8 esqueceu o 1. Dividindo 1 por 6 dá 0 e sobra 1."
                         },
                         {
-                          "value": 78,
-                          "feedback": "78 é só 26 × 3. Falta 26 × 10."
+                          "value": 10,
+                          "feedback": "O próximo depois do 49 é 55, que passa de 50."
                         },
                         {
-                          "value": 263,
-                          "feedback": "263 soma 3. Mas é 26 × 3 que falta somar."
+                          "value": 7,
+                          "feedback": "Confira o 1 e o 49: os dois servem."
                         },
                         {
-                          "value": 39,
-                          "feedback": "39 é 26 + 13. A conta é de multiplicar."
+                          "value": 6,
+                          "feedback": "6 é por quanto se divide. A pergunta é quantos números servem."
                         }
                       ],
-                      "explanation": "26 × 10 = 260 e 26 × 3 = 78. 260 + 78 = 338."
+                      "explanation": "1, 7, 13, 19, 25, 31, 37, 43 e 49. São 9 números."
                     },
                     "representationTools": "math-board"
                   }
@@ -5827,7 +5909,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Multiplicar decompor",
+              "topic": "Multiplicação por partes",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"

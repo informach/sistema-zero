@@ -276,21 +276,21 @@
     "id": "315e3243-173d-5741-b55f-956468978906",
     "atividade": "Listar sem perder casos",
     "etapa": 1,
-    "tipo": "choice",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "315e3243-173d-5741-b55f-956468978906",
     "atividade": "Listar sem perder casos",
     "etapa": 2,
-    "tipo": "choice",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "315e3243-173d-5741-b55f-956468978906",
     "atividade": "Listar sem perder casos",
     "etapa": 3,
-    "tipo": "choice",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
@@ -304,7 +304,7 @@
     "id": "315e3243-173d-5741-b55f-956468978906",
     "atividade": "Listar sem perder casos",
     "etapa": 5,
-    "tipo": "choice",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
@@ -591,7 +591,7 @@
     "id": "cf387f4a-8ad7-53f9-9362-ef567f0e754b",
     "atividade": "O que as pistas permitem concluir",
     "etapa": 5,
-    "tipo": "choice",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
@@ -717,7 +717,7 @@
     "id": "4b29785e-dc37-59a1-844c-eac68beb87e3",
     "atividade": "Quatro jeitos de mostrar uma ideia",
     "etapa": 0,
-    "tipo": "choice",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
@@ -871,7 +871,7 @@
     "id": "01e8468a-3a2c-5d41-b6b9-94d5c61ea26d",
     "atividade": "Frações em várias etapas",
     "etapa": 0,
-    "tipo": "choice",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
@@ -885,28 +885,28 @@
     "id": "01e8468a-3a2c-5d41-b6b9-94d5c61ea26d",
     "atividade": "Frações em várias etapas",
     "etapa": 2,
-    "tipo": "choice",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "01e8468a-3a2c-5d41-b6b9-94d5c61ea26d",
     "atividade": "Frações em várias etapas",
     "etapa": 3,
-    "tipo": "choice",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "01e8468a-3a2c-5d41-b6b9-94d5c61ea26d",
     "atividade": "Frações em várias etapas",
     "etapa": 4,
-    "tipo": "choice",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "01e8468a-3a2c-5d41-b6b9-94d5c61ea26d",
     "atividade": "Frações em várias etapas",
     "etapa": 5,
-    "tipo": "choice",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
@@ -1333,14 +1333,14 @@
     "id": "daf3be87-0196-5b38-a564-ee8a05f56901",
     "atividade": "Intermediário · Desafio 106",
     "etapa": 0,
-    "tipo": "choice",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "c0fbac25-3cbf-564a-8024-29225c513602",
     "atividade": "Intermediário · Desafio 107",
     "etapa": 0,
-    "tipo": "choice",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
@@ -1613,7 +1613,7 @@
     "id": "33a78429-8456-58d9-ba88-e8cc80e149b6",
     "atividade": "Intermediário · Desafio 26",
     "etapa": 0,
-    "tipo": "numeric",
+    "tipo": "choice",
     "transferencia": false
   },
   {
@@ -1767,14 +1767,14 @@
     "id": "3203808f-812b-542e-8c77-f02279f8a7e2",
     "atividade": "Pistas e conclusões",
     "etapa": 6,
-    "tipo": "numeric",
+    "tipo": "choice",
     "transferencia": false
   },
   {
     "id": "3203808f-812b-542e-8c77-f02279f8a7e2",
     "atividade": "Pistas e conclusões",
     "etapa": 7,
-    "tipo": "numeric",
+    "tipo": "choice",
     "transferencia": false
   },
   {
@@ -2019,14 +2019,14 @@
     "id": "19a7d085-ee38-5e0b-b02a-b6d8bec4ad61",
     "atividade": "Contorno e cobertura",
     "etapa": 0,
-    "tipo": "choice",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "19a7d085-ee38-5e0b-b02a-b6d8bec4ad61",
     "atividade": "Contorno e cobertura",
     "etapa": 1,
-    "tipo": "choice",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
@@ -2089,42 +2089,42 @@
     "id": "22e7acd0-d128-5c4a-82c7-feb400990f54",
     "atividade": "Compor e recortar áreas",
     "etapa": 0,
-    "tipo": "choice",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "22e7acd0-d128-5c4a-82c7-feb400990f54",
     "atividade": "Compor e recortar áreas",
     "etapa": 1,
-    "tipo": "choice",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "22e7acd0-d128-5c4a-82c7-feb400990f54",
     "atividade": "Compor e recortar áreas",
     "etapa": 2,
-    "tipo": "choice",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "22e7acd0-d128-5c4a-82c7-feb400990f54",
     "atividade": "Compor e recortar áreas",
     "etapa": 3,
-    "tipo": "choice",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "22e7acd0-d128-5c4a-82c7-feb400990f54",
     "atividade": "Compor e recortar áreas",
     "etapa": 4,
-    "tipo": "choice",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "22e7acd0-d128-5c4a-82c7-feb400990f54",
     "atividade": "Compor e recortar áreas",
     "etapa": 5,
-    "tipo": "choice",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
@@ -2271,7 +2271,7 @@
     "id": "2eaa36b2-0d7c-59ce-83e8-c4c5cbc120fc",
     "atividade": "Refletir sem deformar",
     "etapa": 2,
-    "tipo": "choice",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
@@ -2439,7 +2439,7 @@
     "id": "e572f777-b384-5f8e-b0eb-0babf030d7c3",
     "atividade": "Intermediário · Desafio 43",
     "etapa": 0,
-    "tipo": "numeric",
+    "tipo": "choice",
     "transferencia": false
   },
   {
@@ -2586,7 +2586,7 @@
     "id": "64c165a5-2144-595d-82b3-ab0b09cbd9f3",
     "atividade": "Intermediário · Desafio 126",
     "etapa": 0,
-    "tipo": "numeric",
+    "tipo": "choice",
     "transferencia": false
   },
   {
@@ -2600,7 +2600,7 @@
     "id": "c294f277-d114-5e6a-948a-bf09ebee592d",
     "atividade": "Intermediário · Desafio 128",
     "etapa": 0,
-    "tipo": "numeric",
+    "tipo": "choice",
     "transferencia": false
   },
   {
@@ -2901,14 +2901,14 @@
     "id": "718cf3c8-b93f-5858-bf77-834ced7b1964",
     "atividade": "Intermediário · Desafio 74",
     "etapa": 0,
-    "tipo": "numeric",
+    "tipo": "choice",
     "transferencia": false
   },
   {
     "id": "37784dcb-b9a9-58c5-923c-84deacaf22ff",
     "atividade": "Intermediário · Desafio 75",
     "etapa": 0,
-    "tipo": "numeric",
+    "tipo": "choice",
     "transferencia": false
   },
   {

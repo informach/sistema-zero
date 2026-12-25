@@ -298,18 +298,48 @@ const exemplos = [
     ],
   },
   {
-    como: 230,
-    q: 'Dois sinais repetem a cada 6 e 8 segundos. Tocam juntos agora. Daqui a quantos segundos voltam a coincidir?',
-    r: '24',
+    como: 239,
+    q: 'Quatro peças iguais mais 3 unidades equilibram uma peça mais 15 unidades. Quanto vale cada peça?',
+    r: '4',
+    dados: {
+      fig: {
+        t: 'balanca',
+        cap: 'Depois de tirar uma peça de cada prato',
+        m: 3,
+        z: 3,
+        alvo: 15,
+        esq: '3 peças + 3',
+        reta: true,
+      },
+    },
     passos: [
-      { fala: 'O primeiro sinal toca de 6 em 6 segundos: 6, 12, 18, 24, 30…', tela: { v: 6 } },
       {
-        fala: 'O segundo toca de 8 em 8: 8, 16, 24, 32… Procure um número das duas listas.',
-        tela: { v: 16 },
+        fala: 'Tire uma peça de cada prato. O equilíbrio não muda: ficam 3 peças + 3 e, do outro lado, 15.',
+        tela: { fv: 0 },
       },
       {
-        fala: 'O primeiro que está nas duas é 24. Os sinais voltam a tocar juntos em 24 segundos.',
-        tela: { v: 24 },
+        fala: 'Tire 3 unidades de cada lado: 15 − 3 = 12. Agora 3 peças valem 12.',
+        tela: { fv: 0 },
+        desenho: () =>
+          figuras.balanca({
+            cap: 'Depois de tirar 3 unidades',
+            m: 3,
+            alvo: 12,
+            esq: '3 peças',
+            reta: true,
+          }),
+      },
+      {
+        fala: 'Reparta entre as 3 peças: 12 ÷ 3 = 4. Cada peça vale 4, e a balança fica reta.',
+        tela: { fv: 4 },
+        desenho: () =>
+          figuras.balanca({
+            cap: 'Cada peça vale 4',
+            m: 3,
+            alvo: 12,
+            esq: '3 peças',
+            nome: 'Peça',
+          }),
       },
     ],
   },
@@ -333,23 +363,49 @@ const exemplos = [
     ],
   },
   {
-    como: 283,
+    como: 285,
     q: 'Dois quadrados de lado 3 cm são unidos por um lado inteiro. Quantos centímetros tem a volta da figura?',
     r: '18',
-    passos: [
-      {
-        fala: 'Cada quadrado, sozinho, tem 4 lados de 3 cm: 4 × 3 = 12 cm de volta.',
-        tela: {},
+    dados: {
+      fig: {
+        t: 'figura',
+        cap: 'Dois quadrados de lado 3 cm',
+        lados: [8, 5],
+        pol: [
+          [
+            [
+              [1, 1],
+              [4, 1],
+              [4, 4],
+              [1, 4],
+            ],
+            'var(--edge)',
+          ],
+          [
+            [
+              [4, 1],
+              [7, 1],
+              [7, 4],
+              [4, 4],
+            ],
+            '#ffe39a',
+          ],
+        ],
+        cotas: [[2.5, 0.5, '3 cm']],
+        outra: { cap: 'O lado colado ficou por dentro', riscos: [[4, 1, 4, 4]] },
+        botao: ['Mostrar o lado colado', 'Voltar'],
       },
+    },
+    passos: [
+      { fala: 'Cada quadrado, sozinho, tem 4 lados de 3 cm: 4 × 3 = 12 cm de volta.', tela: {} },
       {
-        fala: 'Os dois somam 12 + 12 = 24 cm. Mas a linha dourada ficou por dentro da figura.',
-        tela: {},
-        desenho: () => tool() + big('12 + 12 = 24'),
+        fala: 'Os dois somam 12 + 12 = 24 cm. Mas o lado tracejado ficou por dentro da figura.',
+        tela: { fo: true },
       },
       {
         fala: 'Tire o lado colado dos dois quadrados: 24 − 3 − 3 = 18. A volta tem 18 cm.',
-        tela: { trace: true },
-        fim: true,
+        tela: { fo: true },
+        desenho: () => tool() + big('24 − 3 − 3 = 18'),
       },
     ],
   },
@@ -394,7 +450,7 @@ const exemplos = [
     ],
   },
   {
-    como: 348,
+    como: 356,
     q: 'Uma figura tem 10 lados. Quanto dá a soma de todos os ângulos de dentro dela, em graus?',
     r: '1440',
     passos: [
@@ -402,10 +458,7 @@ const exemplos = [
         fala: 'Escolha um canto e trace linhas até os cantos que não são vizinhos dele.',
         tela: { u: 1 },
       },
-      {
-        fala: 'Dá para traçar 7 linhas. Elas repartem a figura em 8 triângulos.',
-        tela: { u: 7 },
-      },
+      { fala: 'Dá para traçar 7 linhas. Elas repartem a figura em 8 triângulos.', tela: { u: 7 } },
       {
         fala: 'Os ângulos de cada triângulo somam 180 graus: 8 × 180 = 1440. A soma é 1440 graus.',
         tela: { u: 7 },
@@ -414,22 +467,28 @@ const exemplos = [
     ],
   },
   {
-    como: 360,
-    q: 'A está no ponto (0,0) e B está no ponto (9,12). Qual é a distância de A até B, em linha reta?',
-    r: '15',
+    como: 364,
+    q: 'Helena anda 14 km de bicicleta em 1 hora, sempre no mesmo ritmo. Quantos quilômetros ela anda em 3 horas e meia?',
+    r: '49',
+    dados: {
+      fig: {
+        t: 'razao',
+        cap: 'Horas e quilômetros',
+        nomes: ['Horas', 'Distância'],
+        a: 1,
+        b: 14,
+        ks: [1, 3, 0.5, 3.5],
+        alvo: 3.5,
+        unid: [' h', ' km'],
+      },
+    },
     passos: [
+      { fala: 'Em 1 hora são 14 km. Em 3 horas são 3 × 14 = 42 km.', tela: { fu: 2 } },
+      { fala: 'Meia hora é metade de 1 hora: 14 ÷ 2 = 7 km.', tela: { fu: 3 } },
       {
-        fala: 'De A até B são 9 casas para o lado e 12 para cima. Os dois lados formam um canto reto.',
-        tela: { u: 0 },
-      },
-      {
-        fala: 'Multiplique cada lado por ele mesmo e some: 9 × 9 + 12 × 12 = 225.',
-        tela: { u: 1 },
-      },
-      {
-        fala: 'Que número vezes ele mesmo dá 225? 15 × 15 = 225. A distância é 15.',
-        tela: { u: 1 },
-        desenho: () => tool() + big('15 × 15 = 225'),
+        fala: 'Junte as 3 horas com a meia hora: 42 + 7 = 49. Ela anda 49 km.',
+        tela: { fu: 4 },
+        fim: true,
       },
     ],
   },
@@ -489,19 +548,23 @@ const exemplos = [
     ],
   },
   {
-    como: 430,
-    q: 'Uma pirâmide tem base com área 30 e altura 5. Qual é o volume dela?',
-    r: '50',
+    como: 428,
+    dados: { fig: { t: 'camadas', cap: 'Cada cubo leva 1 litro', lados: [4, 3, 2] } },
+    q: 'Uma caixa mede 4 dm por 3 dm por 2 dm por dentro. Cada decímetro cúbico leva 1 litro. Quantos litros de água cabem?',
+    r: '24',
     passos: [
       {
-        fala: 'Pense no prisma, a caixa com a mesma base e a mesma altura: 30 × 5 = 150.',
-        tela: { v: 1 },
+        fala: 'Comece pela camada de baixo: 4 × 3 = 12 cubos. São 12 litros.',
+        tela: { fm: range(12) },
       },
-      { fala: 'Três pirâmides iguais a essa enchem o prisma.', tela: { v: 3 } },
       {
-        fala: 'Então cada pirâmide é um terço do prisma: 150 ÷ 3 = 50. O volume é 50.',
-        tela: { v: 1 },
-        desenho: () => tool() + big('150 ÷ 3 = 50'),
+        fala: 'A caixa tem 2 de altura. Então cabem 2 camadas iguais a essa.',
+        tela: { fm: range(24) },
+      },
+      {
+        fala: 'Junte as duas camadas: 12 × 2 = 24. Cabem 24 litros.',
+        tela: { fm: range(24) },
+        desenho: () => tool() + big('4 × 3 × 2 = 24'),
       },
     ],
   },

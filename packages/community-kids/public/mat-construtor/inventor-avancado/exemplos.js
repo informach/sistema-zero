@@ -127,27 +127,30 @@ const exemplos = [
     ],
   },
   {
-    como: 74,
+    como: 61,
     q: 'As fichas têm 7 símbolos. Qual é o menor número de fichas que garante três com o mesmo símbolo?',
     r: '15',
+    dados: {
+      fig: {
+        t: 'gavetas',
+        cap: 'O maior azar',
+        conta: 'Fichas tiradas',
+        caixas: 7,
+        nomes: ['★', '●', '▲', '■', '◆', '♥', '♣'],
+      },
+    },
     passos: [
       {
         fala: 'No pior caso, os símbolos demoram a repetir. Primeiro sai um de cada: 7 fichas.',
-        tela: { total: 7 },
-        fim: true,
-        desenho: () => tool().replace('caixas', 'símbolos').replace('Caixa mais', 'Coluna mais'),
+        tela: { ar: [1, 1, 1, 1, 1, 1, 1] },
       },
       {
         fala: 'Depois sai mais um de cada: 2 × 7 = 14 fichas. Ainda não há três iguais.',
-        tela: { total: 14 },
-        fim: true,
-        desenho: () => tool().replace('caixas', 'símbolos').replace('Caixa mais', 'Coluna mais'),
+        tela: { ar: [2, 2, 2, 2, 2, 2, 2] },
       },
       {
         fala: 'A próxima faz três iguais, seja qual for o símbolo. São 14 + 1 = 15 fichas.',
-        tela: { total: 15 },
-        fim: true,
-        desenho: () => tool().replace('caixas', 'símbolos').replace('Caixa mais', 'Coluna mais'),
+        tela: { ar: [3, 2, 2, 2, 2, 2, 2] },
       },
     ],
   },

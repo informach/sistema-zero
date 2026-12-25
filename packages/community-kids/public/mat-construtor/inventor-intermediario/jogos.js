@@ -599,17 +599,6 @@ function baseTool() {
       ),
       tally((S.pa || []).length, ' posições'),
     )
-  if (t === 'espacial')
-    return panel(
-      'Um prisma e pirâmides de mesma base e altura',
-      svg(
-        '<path d="M100 132L230 107L307 148L176 180Z" fill="var(--edge)" stroke="var(--dark)"/><path d="M100 132L200 10L307 148L176 180Z" fill="var(--berry)" fill-opacity=".35" stroke="var(--dark)" stroke-width="2"/>' +
-          line(200, 10, 200, 140) +
-          txt(225, 90, b) +
-          txt(172, 157, a),
-      ),
-      step('v', 'Pirâmides', v, 1, 3) + big('Volume do prisma · ' + a * b),
-    )
   if (t === 'conjuntos')
     return panel(
       'Mude quantos fazem os dois',
@@ -963,6 +952,7 @@ function tool() {
     v = S.v ?? 1,
     u = S.u ?? 0
   if (D.kind === 'ordering' || D.kind === 'pieces') return baseTool()
+  if (D.fig) return figuras[D.fig.t](D.fig)
   if (i >= 13 && i <= 16 && D.o.length) return logicDesk(i, j)
   if (i === 10 && j === 2 && S.boxes == null) S.boxes = 8
   if (i >= 5 && i <= 8) return fractionLab()
@@ -1201,10 +1191,6 @@ function tool() {
       bar(b + n, a * 1000) + big(b + ' g + ' + n + ' g') + readout('Limite', a + ' kg'),
       flex(field('n', 'Adicionar em g', n, 0, 5000) + readout('Total', b + n + ' g')),
     )
-  }
-  if (t === 'espacial') {
-    const r = baseTool()
-    return r.replace('Volume do prisma · ' + a * b, 'Volume do prisma · ' + a * b + bar(v, 3))
   }
   if (t === 'calendario') {
     const z = a * 60 + b + u

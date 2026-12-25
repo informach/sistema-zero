@@ -353,7 +353,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Avançado · Desafio 01",
-        "description": "Resolver, conferir e explicar uma relação de fracoes.",
+        "description": "Resolver, conferir e explicar uma relação de frações.",
         "objectives": [
           {
             "key": "objetivo",
@@ -482,7 +482,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Fracoes",
+              "topic": "Frações",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -519,7 +519,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Avançado · Desafio 02",
-        "description": "Resolver, conferir e explicar uma relação de fracoes.",
+        "description": "Resolver, conferir e explicar: desfazer um aumento.",
         "objectives": [
           {
             "key": "objetivo",
@@ -587,10 +587,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Debinha e Dedé têm 60 peças cada um. Debinha usa metade e depois um terço do que sobrou. Dedé usa um terço e depois metade do que sobrou. Com quantas peças cada um fica?",
+                    "prompt": "Um preço subiu 25%. Qual é a porcentagem de queda que leva o preço de volta ao valor de antes?",
                     "hints": [
-                      "Siga um dos dois de cada vez. O que sobra depois do primeiro uso?",
-                      "Debinha fica com 30 e ainda usa um terço disso. 30 ÷ 3 = 10. Quanto sobra?"
+                      "Comece com R$ 100. Com o aumento, ele vai a R$ 125. Quantos reais precisam sair?",
+                      "Precisam sair 25 dos 125 reais. Que parte de 125 é isso?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -602,19 +602,27 @@
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 30,
-                          "feedback": "30 é o que Debinha tem depois da primeira vez. Ela ainda usa um terço dessas 30."
+                          "value": 25,
+                          "feedback": "25% de 125 é mais que 25. O preço cairia demais."
                         },
                         {
-                          "value": 40,
-                          "feedback": "40 é o que Dedé tem depois da primeira vez. Ele ainda usa metade dessas 40."
+                          "value": 80,
+                          "feedback": "80% é o que fica. A pergunta é quanto cai."
                         },
                         {
-                          "value": 10,
-                          "feedback": "10 é o que Debinha usa na segunda vez. A pergunta quer o que sobra."
+                          "value": 125,
+                          "feedback": "125 é o preço novo, em reais."
+                        },
+                        {
+                          "value": 50,
+                          "feedback": "50% é a metade de 125."
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "5% de 125 são só R$ 6,25."
                         }
                       ],
-                      "explanation": "Debinha: metade de 60 são 30. Um terço de 30 são 10, e sobram 20. Dedé: um terço de 60 são 20, e sobram 40. Metade de 40 são 20, e sobram 20. Os dois ficam com 20."
+                      "explanation": "Saem 25 de 125 reais, que é um quinto: 20%."
                     },
                     "representationTools": "math-board"
                   }
@@ -648,7 +656,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Fracoes",
+              "topic": "Frações",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -685,7 +693,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Avançado · Desafio 03",
-        "description": "Resolver, conferir e explicar uma relação de fracoes.",
+        "description": "Resolver, conferir e explicar: mudar a mistura.",
         "objectives": [
           {
             "key": "objetivo",
@@ -753,10 +761,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Debinha e Dedé têm 72 peças cada um. Debinha usa metade e depois um terço do que sobrou. Dedé usa um terço e depois metade do que sobrou. Com quantas peças cada um fica?",
+                    "prompt": "Um copo tem 200 mL de mistura, e 10% é suco. Quantos mL de suco puro você põe para o suco passar a ser 20%?",
                     "hints": [
-                      "Siga um dos dois de cada vez. O que sobra depois do primeiro uso?",
-                      "Debinha fica com 36 e ainda usa um terço disso. 36 ÷ 3 = 12. Quanto sobra?"
+                      "A água não muda. Quantos mL de água há no copo?",
+                      "São 180 mL de água. No fim, ela é 80% da mistura."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -764,23 +772,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 24,
+                      "value": 25,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 36,
-                          "feedback": "36 é o que Debinha tem depois da primeira vez. Ela ainda usa um terço dessas 36."
+                          "value": 20,
+                          "feedback": "Com mais 20 são 40 mL de suco em 220. Dá menos que 20%."
                         },
                         {
-                          "value": 48,
-                          "feedback": "48 é o que Dedé tem depois da primeira vez. Ele ainda usa metade dessas 48."
+                          "value": 40,
+                          "feedback": "40 é 20% de 200. Mas a mistura cresce quando entra suco."
                         },
                         {
-                          "value": 12,
-                          "feedback": "12 é o que Debinha usa na segunda vez. A pergunta quer o que sobra."
+                          "value": 10,
+                          "feedback": "Com mais 10 são 30 mL de suco em 210."
+                        },
+                        {
+                          "value": 45,
+                          "feedback": "45 é todo o suco no fim. 20 já estavam no copo."
                         }
                       ],
-                      "explanation": "Debinha: metade de 72 são 36. Um terço de 36 são 12, e sobram 24. Dedé: um terço de 72 são 24, e sobram 48. Metade de 48 são 24, e sobram 24. Os dois ficam com 24."
+                      "explanation": "Os 180 mL de água são 80% de 225. A mistura vai de 200 a 225: entram 25 mL."
                     },
                     "representationTools": "math-board"
                   }
@@ -814,7 +826,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Fracoes",
+              "topic": "Frações",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -851,7 +863,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Avançado · Desafio 04",
-        "description": "Resolver, conferir e explicar uma relação de fracoes.",
+        "description": "Resolver, conferir e explicar: da parte para outra parte.",
         "objectives": [
           {
             "key": "objetivo",
@@ -919,34 +931,39 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Debinha e Dedé têm 24 peças cada um. Debinha usa metade e depois um terço do que sobrou. Dedé usa um terço e depois metade do que sobrou. Com quantas peças cada um fica?",
-                    "hints": [
-                      "Siga um dos dois de cada vez. O que sobra depois do primeiro uso?",
-                      "Debinha fica com 12 e ainda usa um terço disso. 12 ÷ 3 = 4. Quanto sobra?"
-                    ],
+                    "prompt": "25% de um número é 30. Quanto é 40% desse número?",
+                    "hints": ["Se 25% é 30, quanto é 5%?", "5% é 6. Quantas vezes 5% cabe em 40%?"],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 8,
+                      "value": 48,
                       "tolerance": 0,
                       "misreads": [
                         {
+                          "value": 120,
+                          "feedback": "120 é o número inteiro."
+                        },
+                        {
+                          "value": 45,
+                          "feedback": "45 somou 15. As partes crescem multiplicando."
+                        },
+                        {
                           "value": 12,
-                          "feedback": "12 é o que Debinha tem depois da primeira vez. Ela ainda usa um terço dessas 12."
+                          "feedback": "12 é 40% de 30. O 30 já é uma parte."
                         },
                         {
-                          "value": 16,
-                          "feedback": "16 é o que Dedé tem depois da primeira vez. Ele ainda usa metade dessas 16."
+                          "value": 75,
+                          "feedback": "75 dividiu 30 por 40%."
                         },
                         {
-                          "value": 4,
-                          "feedback": "4 é o que Debinha usa na segunda vez. A pergunta quer o que sobra."
+                          "value": 46,
+                          "feedback": "46 somou 16. As partes crescem multiplicando."
                         }
                       ],
-                      "explanation": "Debinha: metade de 24 são 12. Um terço de 12 são 4, e sobram 8. Dedé: um terço de 24 são 8, e sobram 16. Metade de 16 são 8, e sobram 8. Os dois ficam com 8."
+                      "explanation": "5% é 6, e 40% são 8 partes dessas: 8 × 6 = 48."
                     },
                     "representationTools": "math-board"
                   }
@@ -980,7 +997,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Fracoes",
+              "topic": "Frações",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -1187,7 +1204,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Avançado · Desafio 06",
-        "description": "Resolver, conferir e explicar uma relação de proporcao.",
+        "description": "Resolver, conferir e explicar uma relação de proporção.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1305,7 +1322,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Proporcao",
+              "topic": "Proporção",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -1342,7 +1359,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Avançado · Desafio 07",
-        "description": "Resolver, conferir e explicar uma relação de perimetro.",
+        "description": "Resolver, conferir e explicar uma relação de perímetro.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1475,7 +1492,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Perimetro",
+              "topic": "Perímetro",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -1512,7 +1529,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Avançado · Desafio 08",
-        "description": "Resolver, conferir e explicar uma relação de perimetro.",
+        "description": "Resolver, conferir e explicar: ampliar e contar quantos cabem.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1580,10 +1597,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Com 10 quadradinhos de lado 1 cm, dá para montar uma fila ou um retângulo de duas linhas. Quantos centímetros mede o contorno da fila?",
+                    "prompt": "Um retângulo de 3 cm por 2 cm teve todos os lados multiplicados por 3. Quantos retângulos iguais ao antigo cabem no novo?",
                     "hints": [
-                      "Conte os lados de cima, os de baixo e as duas pontas.",
-                      "Em cima são 10 e embaixo são 10. Cada ponta tem 1."
+                      "Quantos antigos cabem numa fileira do novo?",
+                      "Cabem 3 em cada fileira. Quantas fileiras são?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1591,27 +1608,31 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 22,
+                      "value": 9,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 14,
-                          "feedback": "14 cm é o contorno do retângulo de duas linhas. A pergunta quer a fila."
+                          "value": 3,
+                          "feedback": "3 cabem numa fileira só."
                         },
                         {
-                          "value": 10,
-                          "feedback": "10 é a quantidade de quadradinhos. O contorno é a volta por fora."
+                          "value": 6,
+                          "feedback": "6 é a área do antigo, em centímetros quadrados."
                         },
                         {
-                          "value": 20,
-                          "feedback": "Você contou em cima e embaixo. Faltaram as duas pontas."
+                          "value": 54,
+                          "feedback": "54 é a área do novo, em centímetros quadrados."
                         },
                         {
-                          "value": 40,
-                          "feedback": "Você contou também os lados encostados. Eles ficam por dentro."
+                          "value": 27,
+                          "feedback": "27 multiplicou por 3 uma vez a mais."
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "12 somou os lados. Conte as fileiras."
                         }
                       ],
-                      "explanation": "Na fila, são 10 cm em cima, 10 cm embaixo e 1 cm em cada ponta: 10 + 10 + 1 + 1 = 22 cm. No retângulo de duas linhas, o contorno mede 14 cm. A área é a mesma, mas ele esconde mais lados por dentro."
+                      "explanation": "O novo mede 9 por 6. Cabem 3 fileiras de 3: 3 × 3 = 9."
                     },
                     "representationTools": "math-board"
                   }
@@ -1645,7 +1666,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Perimetro",
+              "topic": "Perímetro",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -1682,7 +1703,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Avançado · Desafio 09",
-        "description": "Resolver, conferir e explicar uma relação de perimetro.",
+        "description": "Resolver, conferir e explicar: ampliar uma figura.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1750,10 +1771,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Com 12 quadradinhos de lado 1 cm, dá para montar uma fila ou um retângulo de duas linhas. Quantos centímetros mede o contorno da fila?",
+                    "prompt": "Numa foto ampliada, um lado de 4 cm passou a ter 10 cm. O outro lado tinha 6 cm. Quantos centímetros ele tem agora?",
                     "hints": [
-                      "Conte os lados de cima, os de baixo e as duas pontas.",
-                      "Em cima são 12 e embaixo são 12. Cada ponta tem 1."
+                      "Cada 2 cm da foto antiga viraram quantos na nova?",
+                      "Cada 2 cm viraram 5 cm. Quantos grupos de 2 há em 6?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1761,27 +1782,31 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 26,
+                      "value": 15,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 16,
-                          "feedback": "16 cm é o contorno do retângulo de duas linhas. A pergunta quer a fila."
+                          "value": 12,
+                          "feedback": "12 somou 6 nos dois lados. Ampliar multiplica os dois pelo mesmo número."
                         },
                         {
-                          "value": 12,
-                          "feedback": "12 é a quantidade de quadradinhos. O contorno é a volta por fora."
+                          "value": 60,
+                          "feedback": "60 é 10 × 6. Compare primeiro o 4 com o 10."
+                        },
+                        {
+                          "value": 20,
+                          "feedback": "20 é o dobro de 10. O outro lado não era o dobro."
                         },
                         {
                           "value": 24,
-                          "feedback": "Você contou em cima e embaixo. Faltaram as duas pontas."
+                          "feedback": "24 é a área da foto antiga."
                         },
                         {
-                          "value": 48,
-                          "feedback": "Você contou também os lados encostados. Eles ficam por dentro."
+                          "value": 5,
+                          "feedback": "5 é o que cada 2 cm viraram."
                         }
                       ],
-                      "explanation": "Na fila, são 12 cm em cima, 12 cm embaixo e 1 cm em cada ponta: 12 + 12 + 1 + 1 = 26 cm. No retângulo de duas linhas, o contorno mede 16 cm. A área é a mesma, mas ele esconde mais lados por dentro."
+                      "explanation": "Cada 2 cm viraram 5 cm. Em 6 há 3 grupos de 2: 3 × 5 = 15 cm."
                     },
                     "representationTools": "math-board"
                   }
@@ -1815,7 +1840,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Perimetro",
+              "topic": "Perímetro",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -1852,7 +1877,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Avançado · Desafio 10",
-        "description": "Resolver, conferir e explicar uma relação de perimetro.",
+        "description": "Resolver, conferir e explicar: porcentagem de aumento da área.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1920,10 +1945,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Com 4 quadradinhos de lado 1 cm, dá para montar uma fila ou um retângulo de duas linhas. Quantos centímetros mede o contorno da fila?",
+                    "prompt": "Todos os lados de um quadrado cresceram 50%. Quantos por cento a área cresceu?",
                     "hints": [
-                      "Conte os lados de cima, os de baixo e as duas pontas.",
-                      "Em cima são 4 e embaixo são 4. Cada ponta tem 1."
+                      "Escolha um quadrado de lado 2. Com mais 50%, quanto mede o lado?",
+                      "O lado foi de 2 para 3, e a área, de 4 para 9. Compare o aumento com o 4."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1931,23 +1956,31 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 10,
+                      "value": 125,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 8,
-                          "feedback": "8 cm é o contorno do retângulo de duas linhas. A pergunta quer a fila."
+                          "value": 50,
+                          "feedback": "O lado cresceu 50%. A área cresce mais, porque são duas medidas."
                         },
                         {
-                          "value": 4,
-                          "feedback": "4 é a quantidade de quadradinhos. O contorno é a volta por fora."
+                          "value": 100,
+                          "feedback": "100% seria o dobro da área. De 4 para 9 é mais que o dobro."
                         },
                         {
-                          "value": 16,
-                          "feedback": "Você contou também os lados encostados. Eles ficam por dentro."
+                          "value": 225,
+                          "feedback": "225% é a área nova. A pergunta é quanto ela cresceu."
+                        },
+                        {
+                          "value": 150,
+                          "feedback": "150% é o lado novo."
+                        },
+                        {
+                          "value": 25,
+                          "feedback": "25% é menos do que o lado cresceu."
                         }
                       ],
-                      "explanation": "Na fila, são 4 cm em cima, 4 cm embaixo e 1 cm em cada ponta: 4 + 4 + 1 + 1 = 10 cm. No retângulo de duas linhas, o contorno mede 8 cm. A área é a mesma, mas ele esconde mais lados por dentro."
+                      "explanation": "A área foi de 4 para 9: cresceu 5. E 5 é 125% de 4."
                     },
                     "representationTools": "math-board"
                   }
@@ -1981,7 +2014,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Perimetro",
+              "topic": "Perímetro",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -2018,7 +2051,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Avançado · Desafio 11",
-        "description": "Resolver, conferir e explicar uma relação de area.",
+        "description": "Resolver, conferir e explicar uma relação de área.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2151,7 +2184,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Area",
+              "topic": "Área",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -2513,7 +2546,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Avançado · Desafio 14",
-        "description": "Resolver, conferir e explicar uma relação de mdc.",
+        "description": "Resolver, conferir e explicar uma relação de máximo divisor comum.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2646,7 +2679,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Mdc",
+              "topic": "Máximo divisor comum",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -2683,7 +2716,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Avançado · Desafio 15",
-        "description": "Resolver, conferir e explicar uma relação de mdc.",
+        "description": "Resolver, conferir e explicar: maior quadrado que cabe.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2751,10 +2784,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma tira mede 30 cm e a outra mede 45 cm. Você vai cortar as duas em pedaços iguais, sem sobra. Quantos centímetros tem o maior pedaço que serve para as duas tiras?",
+                    "prompt": "Uma folha de 30 cm por 45 cm vai ser cortada em quadrados iguais, os maiores possíveis, sem sobra. Quantos quadrados saem?",
                     "hints": [
-                      "O pedaço precisa caber certinho nas duas tiras. Teste um tamanho no quadro.",
-                      "Alguns que servem: 3, 5. Procure um maior que caiba em 30 e em 45."
+                      "Primeiro ache o maior lado que divide 30 e 45 sem sobra.",
+                      "O lado mede 15 cm. Quantos cabem em 30? E em 45?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2762,23 +2795,31 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 15,
+                      "value": 6,
                       "tolerance": 0,
                       "misreads": [
                         {
+                          "value": 15,
+                          "feedback": "15 é o lado do quadrado, em centímetros."
+                        },
+                        {
                           "value": 5,
-                          "feedback": "Pedaços de 5 cm servem para as duas tiras. Mas existe um maior."
+                          "feedback": "5 somou 2 com 3. São 2 fileiras de 3."
+                        },
+                        {
+                          "value": 54,
+                          "feedback": "54 usa quadrados de 5 cm. Dá para usar maiores."
+                        },
+                        {
+                          "value": 2,
+                          "feedback": "2 é quantos cabem num lado só."
                         },
                         {
                           "value": 3,
-                          "feedback": "Pedaços de 3 cm servem para as duas tiras. Mas existe um maior."
-                        },
-                        {
-                          "value": 30,
-                          "feedback": "30 cm cabe na primeira tira. Na de 45 cm, sobra um pedaço."
+                          "feedback": "3 é quantos cabem num lado só."
                         }
                       ],
-                      "explanation": "Os pedaços que servem para 30 e para 45 são 1, 3, 5 e 15. O maior é 15 cm: 30 ÷ 15 = 2 e 45 ÷ 15 = 3."
+                      "explanation": "O lado é 15 cm. Cabem 2 em 30 e 3 em 45: 2 × 3 = 6 quadrados."
                     },
                     "representationTools": "math-board"
                   }
@@ -2812,7 +2853,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Mdc",
+              "topic": "Máximo divisor comum",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -2849,7 +2890,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Avançado · Desafio 16",
-        "description": "Resolver, conferir e explicar uma relação de mdc.",
+        "description": "Resolver, conferir e explicar: repartir sem sobra.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2917,10 +2958,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma tira mede 36 cm e a outra mede 54 cm. Você vai cortar as duas em pedaços iguais, sem sobra. Quantos centímetros tem o maior pedaço que serve para as duas tiras?",
+                    "prompt": "Dedé tem 36 balas de uva e 48 de coco. Ele monta sacolas iguais, com os dois sabores, sem sobrar bala. Quantas sacolas dá para montar, no máximo?",
                     "hints": [
-                      "O pedaço precisa caber certinho nas duas tiras. Teste um tamanho no quadro.",
-                      "Alguns que servem: 2, 3, 6, 9. Procure um maior que caiba em 36 e em 54."
+                      "A quantidade de sacolas precisa dividir 36 e 48 sem sobra.",
+                      "Teste 4, 6, 9, 12... Quais dividem os dois?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2928,27 +2969,31 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 18,
+                      "value": 12,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 9,
-                          "feedback": "Pedaços de 9 cm servem para as duas tiras. Mas existe um maior."
-                        },
-                        {
                           "value": 6,
-                          "feedback": "Pedaços de 6 cm servem para as duas tiras. Mas existe um maior."
+                          "feedback": "6 dá certo, mas dá para montar mais."
                         },
                         {
-                          "value": 3,
-                          "feedback": "Pedaços de 3 cm servem para as duas tiras. Mas existe um maior."
+                          "value": 4,
+                          "feedback": "4 dá certo, mas dá para montar mais."
                         },
                         {
                           "value": 36,
-                          "feedback": "36 cm cabe na primeira tira. Na de 54 cm, sobra um pedaço."
+                          "feedback": "48 balas de coco não se repartem em 36 sacolas iguais."
+                        },
+                        {
+                          "value": 7,
+                          "feedback": "7 são as balas de cada sacola."
+                        },
+                        {
+                          "value": 84,
+                          "feedback": "84 são todas as balas."
                         }
                       ],
-                      "explanation": "Os pedaços que servem para 36 e para 54 são 1, 2, 3, 6, 9 e 18. O maior é 18 cm: 36 ÷ 18 = 2 e 54 ÷ 18 = 3."
+                      "explanation": "O maior número que divide 36 e 48 é 12. Cada sacola leva 3 de uva e 4 de coco."
                     },
                     "representationTools": "math-board"
                   }
@@ -2982,7 +3027,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Mdc",
+              "topic": "Máximo divisor comum",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -3019,7 +3064,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Avançado · Desafio 17",
-        "description": "Resolver, conferir e explicar uma relação de mdc.",
+        "description": "Resolver, conferir e explicar: cortar três fitas.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3087,10 +3132,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma tira mede 12 cm e a outra mede 18 cm. Você vai cortar as duas em pedaços iguais, sem sobra. Quantos centímetros tem o maior pedaço que serve para as duas tiras?",
+                    "prompt": "Três fitas medem 12 cm, 18 cm e 30 cm. Você corta todas em pedaços iguais, os maiores possíveis, sem sobra. Quantos pedaços saem ao todo?",
                     "hints": [
-                      "O pedaço precisa caber certinho nas duas tiras. Teste um tamanho no quadro.",
-                      "Alguns que servem: 2, 3. Procure um maior que caiba em 12 e em 18."
+                      "Ache o maior tamanho que divide 12, 18 e 30 sem sobra.",
+                      "Cada pedaço mede 6 cm. Quantos saem de cada fita?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3098,23 +3143,31 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 6,
+                      "value": 10,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 3,
-                          "feedback": "Pedaços de 3 cm servem para as duas tiras. Mas existe um maior."
+                          "value": 6,
+                          "feedback": "6 é o tamanho de cada pedaço, em centímetros."
                         },
                         {
-                          "value": 2,
-                          "feedback": "Pedaços de 2 cm servem para as duas tiras. Mas existe um maior."
+                          "value": 20,
+                          "feedback": "20 usa pedaços de 3 cm. Dá para usar maiores."
                         },
                         {
-                          "value": 12,
-                          "feedback": "12 cm cabe na primeira tira. Na de 18 cm, sobra um pedaço."
+                          "value": 30,
+                          "feedback": "30 usa pedaços de 2 cm. Dá para usar maiores."
+                        },
+                        {
+                          "value": 60,
+                          "feedback": "60 é a soma das fitas, em centímetros."
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "5 saem só da maior fita."
                         }
                       ],
-                      "explanation": "Os pedaços que servem para 12 e para 18 são 1, 2, 3 e 6. O maior é 6 cm: 12 ÷ 6 = 2 e 18 ÷ 6 = 3."
+                      "explanation": "Pedaços de 6 cm: 2, 3 e 5. Ao todo, 2 + 3 + 5 = 10."
                     },
                     "representationTools": "math-board"
                   }
@@ -3148,7 +3201,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Mdc",
+              "topic": "Máximo divisor comum",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -3688,7 +3741,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Avançado · Desafio 21",
-        "description": "Resolver, conferir e explicar uma relação de gavetas.",
+        "description": "Resolver, conferir e explicar: restos como caixas.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3756,10 +3809,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é o menor número de peças que garante pelo menos 3 numa das 6 caixas?",
+                    "prompt": "Com 7 números inteiros quaisquer, dois deles têm sempre o mesmo resto na divisão por um certo número. Qual é o maior número que garante isso?",
                     "hints": [
-                      "Encha as caixas sem deixar nenhuma com 3 peças.",
-                      "2 em cada caixa são 6 × 2 = 12. E se vier mais uma?"
+                      "Na divisão por 3, há 3 restos possíveis. Cada resto é uma caixa.",
+                      "São 7 números. Quantos restos pode haver para algum se repetir com certeza?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3767,27 +3820,31 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 13,
+                      "value": 6,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 12,
-                          "feedback": "Com 12, dá para pôr 2 em cada caixa."
-                        },
-                        {
-                          "value": 18,
-                          "feedback": "Com 18 acontece, mas dá para garantir com menos."
+                          "value": 7,
+                          "feedback": "Na divisão por 7 há 7 restos. Os 7 números podem ter restos diferentes."
                         },
                         {
                           "value": 3,
-                          "feedback": "3 peças podem ir para caixas diferentes."
+                          "feedback": "3 garante, mas há um número maior."
                         },
                         {
-                          "value": 7,
-                          "feedback": "Com 7 você garante só 2 numa caixa."
+                          "value": 8,
+                          "feedback": "Na divisão por 8 há 8 restos. Dá para não repetir nenhum."
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "5 garante, mas há um número maior."
+                        },
+                        {
+                          "value": 2,
+                          "feedback": "2 garante, mas há um número maior."
                         }
                       ],
-                      "explanation": "O pior caso é 2 em cada caixa: 12 peças. A próxima deixa uma caixa com 3: 13."
+                      "explanation": "Na divisão por 6 há 6 restos. São 7 números, então um resto se repete. Por 7, já não é garantido."
                     },
                     "representationTools": "math-board"
                   }
@@ -3858,7 +3915,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Avançado · Desafio 22",
-        "description": "Resolver, conferir e explicar uma relação de gavetas.",
+        "description": "Resolver, conferir e explicar: garantia com dois pedidos.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3926,10 +3983,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é o menor número de peças que garante pelo menos 4 numa das 2 caixas?",
+                    "prompt": "Um saco tem 6 balas de uva, 5 de limão e 4 de coco. Quantas você tira, sem olhar, para garantir 2 de uva e 1 de limão?",
                     "hints": [
-                      "Encha as caixas sem deixar nenhuma com 4 peças.",
-                      "3 em cada caixa são 2 × 3 = 6. E se vier mais uma?"
+                      "Há dois azares para testar: faltar uva ou faltar limão.",
+                      "Sem limão, podem sair 6 de uva e 4 de coco. Com uma uva só, saem 5 de limão e 4 de coco."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3937,27 +3994,31 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 7,
+                      "value": 11,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 6,
-                          "feedback": "Com 6, dá para pôr 3 em cada caixa."
-                        },
-                        {
-                          "value": 8,
-                          "feedback": "Com 8 acontece, mas dá para garantir com menos."
-                        },
-                        {
-                          "value": 4,
-                          "feedback": "4 peças podem ir para caixas diferentes."
-                        },
-                        {
                           "value": 3,
-                          "feedback": "Com 3 você garante só 2 numa caixa."
+                          "feedback": "3 só com muita sorte."
+                        },
+                        {
+                          "value": 9,
+                          "feedback": "Com 9, podem sair 5 de limão e 4 de coco."
+                        },
+                        {
+                          "value": 10,
+                          "feedback": "Com 10, podem sair 6 de uva e 4 de coco, sem nenhuma de limão."
+                        },
+                        {
+                          "value": 15,
+                          "feedback": "15 são todas as balas."
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "12 garante, mas dá para tirar menos."
                         }
                       ],
-                      "explanation": "O pior caso é 3 em cada caixa: 6 peças. A próxima deixa uma caixa com 4: 7."
+                      "explanation": "O pior azar são 10 balas: 6 de uva e 4 de coco. A 11ª só pode ser de limão."
                     },
                     "representationTools": "math-board"
                   }
@@ -4028,7 +4089,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Avançado · Desafio 23",
-        "description": "Resolver, conferir e explicar uma relação de equacao.",
+        "description": "Resolver, conferir e explicar uma relação de equação.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4161,7 +4222,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Equacao",
+              "topic": "Equação",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -4198,7 +4259,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Avançado · Desafio 24",
-        "description": "Resolver, conferir e explicar uma relação de equacao.",
+        "description": "Resolver, conferir e explicar: raiz que não é exata.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4266,10 +4327,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um quadrado tem área de 25 cm². Quantos centímetros mede o lado dele?",
+                    "prompt": "Um quadrado tem área de 50 cm². O lado não é um número inteiro. Qual inteiro está mais perto dele?",
                     "hints": [
-                      "O lado, vezes ele mesmo, dá a área. Teste um número.",
-                      "4 × 4 = 16. Ainda é pouco. Tente o próximo lado."
+                      "Que número vezes ele mesmo chega perto de 50?",
+                      "6 × 6 = 36 e 8 × 8 = 64. Teste o que fica no meio."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4277,31 +4338,31 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 5,
+                      "value": 7,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 10,
-                          "feedback": "10 × 10 = 100. Você somou dois lados; procure um número vezes ele mesmo."
+                          "value": 8,
+                          "feedback": "8 × 8 = 64. Fica longe de 50."
                         },
                         {
                           "value": 25,
-                          "feedback": "25 é a área. A pergunta quer o lado."
+                          "feedback": "25 é metade de 50. O lado vezes ele mesmo é que dá a área."
                         },
                         {
-                          "value": 20,
-                          "feedback": "20 é o contorno do quadrado. A pergunta quer um lado."
+                          "value": 5,
+                          "feedback": "5 × 5 = 25. Falta muito."
+                        },
+                        {
+                          "value": 10,
+                          "feedback": "10 × 10 = 100. Passa muito."
                         },
                         {
                           "value": 6,
-                          "feedback": "6 × 6 = 36, que passa de 25."
-                        },
-                        {
-                          "value": 4,
-                          "feedback": "4 × 4 = 16, que é menos que 25."
+                          "feedback": "6 × 6 = 36. Há um número que chega mais perto."
                         }
                       ],
-                      "explanation": "5 × 5 = 25. Então o lado mede 5. O 5 é a raiz quadrada de 25."
+                      "explanation": "7 × 7 = 49, quase 50. O lado mede um pouco mais que 7 cm."
                     },
                     "representationTools": "math-board"
                   }
@@ -4335,7 +4396,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Equacao",
+              "topic": "Equação",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -4372,7 +4433,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Avançado · Desafio 25",
-        "description": "Resolver, conferir e explicar uma relação de equacao.",
+        "description": "Resolver, conferir e explicar: quadrados perfeitos.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4440,10 +4501,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um quadrado cheio usa 36 quadradinhos. Quantos quadradinhos tem cada lado?",
+                    "prompt": "Um quadrado perfeito é um número vezes ele mesmo, como 25, que é 5 × 5. Quantos há de 1 até 100?",
                     "hints": [
-                      "O lado, vezes ele mesmo, dá a área. Teste um número.",
-                      "5 × 5 = 25. Ainda é pouco. Tente o próximo lado."
+                      "Comece: 1 × 1, 2 × 2, 3 × 3. Até qual número dá para ir?",
+                      "O último é 100. Ele é qual número vezes ele mesmo?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4451,35 +4512,31 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 6,
+                      "value": 10,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 12,
-                          "feedback": "12 × 12 = 144. Você somou dois lados; procure um número vezes ele mesmo."
+                          "value": 9,
+                          "feedback": "Confira o último: 100 também é quadrado perfeito."
                         },
                         {
-                          "value": 36,
-                          "feedback": "36 é a área. A pergunta quer o lado."
+                          "value": 50,
+                          "feedback": "50 seria metade dos números. Eles são bem menos."
                         },
                         {
-                          "value": 24,
-                          "feedback": "24 é o contorno do quadrado. A pergunta quer um lado."
+                          "value": 11,
+                          "feedback": "11 × 11 = 121. Passa de 100."
                         },
                         {
-                          "value": 7,
-                          "feedback": "7 × 7 = 49, que passa de 36."
+                          "value": 25,
+                          "feedback": "25 é um deles. A pergunta quer quantos são."
                         },
                         {
                           "value": 5,
-                          "feedback": "5 × 5 = 25, que é menos que 36."
-                        },
-                        {
-                          "value": 18,
-                          "feedback": "18 é a metade de 36. O lado é o número que, vezes ele mesmo, dá 36."
+                          "feedback": "5 parou no 25. Continue."
                         }
                       ],
-                      "explanation": "6 × 6 = 36. Então o lado mede 6. O 6 é a raiz quadrada de 36."
+                      "explanation": "De 1 × 1 até 10 × 10: são 10 quadrados perfeitos."
                     },
                     "representationTools": "math-board"
                   }
@@ -4513,7 +4570,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Equacao",
+              "topic": "Equação",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -4550,7 +4607,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Avançado · Desafio 26",
-        "description": "Resolver, conferir e explicar uma relação de equacao.",
+        "description": "Resolver, conferir e explicar: chegar a um quadrado perfeito.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4618,10 +4675,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um quadrado tem área de 4 cm². Quantos centímetros mede o lado dele?",
+                    "prompt": "Qual é o menor número que você soma a 40 para chegar a um quadrado perfeito?",
                     "hints": [
-                      "O lado, vezes ele mesmo, dá a área. Teste um número.",
-                      "1 × 1 = 1. Ainda é pouco. Tente o próximo lado."
+                      "Quadrados perfeitos: 25, 36, 49, 64... Qual é o primeiro depois do 40?",
+                      "O primeiro depois do 40 é o 49. Quanto falta?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4629,27 +4686,31 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 2,
+                      "value": 9,
                       "tolerance": 0,
                       "misreads": [
                         {
                           "value": 4,
-                          "feedback": "4 é a área. A pergunta quer o lado."
+                          "feedback": "4 leva ao 36, mas tirando. Aqui você soma."
                         },
                         {
-                          "value": 8,
-                          "feedback": "8 é o contorno do quadrado. A pergunta quer um lado."
+                          "value": 7,
+                          "feedback": "7 é o lado: 7 × 7 = 49. Quanto falta do 40 até o 49?"
                         },
                         {
-                          "value": 3,
-                          "feedback": "3 × 3 = 9, que passa de 4."
+                          "value": 49,
+                          "feedback": "49 é o quadrado perfeito. Quanto falta do 40 até ele?"
                         },
                         {
-                          "value": 1,
-                          "feedback": "1 × 1 = 1, que é menos que 4."
+                          "value": 24,
+                          "feedback": "24 chega ao 64, mas há um quadrado perfeito antes."
+                        },
+                        {
+                          "value": 10,
+                          "feedback": "50 não é quadrado perfeito."
                         }
                       ],
-                      "explanation": "2 × 2 = 4. Então o lado mede 2. O 2 é a raiz quadrada de 4."
+                      "explanation": "O próximo quadrado perfeito é 49. Do 40 até o 49 faltam 9."
                     },
                     "representationTools": "math-board"
                   }
@@ -4683,7 +4744,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Equacao",
+              "topic": "Equação",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -4720,7 +4781,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Avançado · Desafio 27",
-        "description": "Resolver, conferir e explicar uma relação de potencias.",
+        "description": "Resolver, conferir e explicar uma relação de potências.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4853,7 +4914,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Potencias",
+              "topic": "Potências",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -4890,7 +4951,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Avançado · Desafio 28",
-        "description": "Resolver, conferir e explicar uma relação de potencias.",
+        "description": "Resolver, conferir e explicar uma relação de potências.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5023,7 +5084,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Potencias",
+              "topic": "Potências",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -5060,7 +5121,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Avançado · Desafio 29",
-        "description": "Resolver, conferir e explicar uma relação de potencias.",
+        "description": "Resolver, conferir e explicar uma relação de potências.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5193,7 +5254,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Potencias",
+              "topic": "Potências",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -5230,7 +5291,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Avançado · Desafio 30",
-        "description": "Resolver, conferir e explicar uma relação de potencias.",
+        "description": "Resolver, conferir e explicar uma relação de potências.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5348,7 +5409,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Potencias",
+              "topic": "Potências",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -5385,7 +5446,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Avançado · Desafio 31",
-        "description": "Resolver, conferir e explicar uma relação de angulos.",
+        "description": "Resolver, conferir e explicar uma relação de ângulos.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5522,7 +5583,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Angulos",
+              "topic": "Ângulos",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -5559,7 +5620,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Avançado · Desafio 32",
-        "description": "Resolver, conferir e explicar uma relação de circulo.",
+        "description": "Resolver, conferir e explicar: o máximo de cubos com as mesmas vistas.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5627,10 +5688,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O diâmetro de um círculo dobrou. A volta do círculo ficou quantas vezes a de antes?",
+                    "prompt": "Numa base de 2 por 2, a vista de frente mostra torres de 2 e 1. A vista de lado também mostra 2 e 1. Quantos cubos a construção pode ter, no máximo?",
                     "hints": [
-                      "A volta é o diâmetro vezes 3,14... O que muda quando o diâmetro dobra?",
-                      "Com diâmetro 2, a volta tem perto de 6,28. Com diâmetro 4, perto de 12,56. Compare."
+                      "Só uma casa da base pode ter torre de 2. Qual é ela?",
+                      "A torre de 2 fica onde as duas vistas mostram 2. Quanto cabe em cada uma das outras três casas?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5638,27 +5699,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 2,
+                      "value": 5,
                       "tolerance": 0,
                       "misreads": [
                         {
+                          "value": 3,
+                          "feedback": "3 é o menor número de cubos."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "6 põe duas torres de 2. Uma das vistas mudaria."
+                        },
+                        {
+                          "value": 8,
+                          "feedback": "8 é o bloco cheio. As vistas mostrariam 2 e 2."
+                        },
+                        {
                           "value": 4,
-                          "feedback": "4 vezes é o que acontece com a área. Aqui é só a volta."
-                        },
-                        {
-                          "value": 1,
-                          "feedback": "O círculo cresceu, e a volta cresceu junto."
-                        },
-                        {
-                          "value": 3.14,
-                          "feedback": "3,14 é quantas vezes o diâmetro cabe na volta."
-                        },
-                        {
-                          "value": 6.28,
-                          "feedback": "6,28 é perto da volta de antes. A pergunta quer quantas vezes ela cresceu."
+                          "feedback": "4 dá certo, mas cabe mais um cubo."
                         }
                       ],
-                      "explanation": "12,56 ÷ 6,28 = 2. A volta cresce igual ao diâmetro: se ele dobra, ela dobra."
+                      "explanation": "Uma torre de 2 e três torres de 1: 2 + 1 + 1 + 1 = 5 cubos."
                     },
                     "representationTools": "math-board"
                   }
@@ -5692,7 +5753,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Circulo",
+              "topic": "Círculo",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"

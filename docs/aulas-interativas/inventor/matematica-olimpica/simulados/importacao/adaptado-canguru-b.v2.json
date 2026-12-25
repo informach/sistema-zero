@@ -99,7 +99,7 @@
           },
           {
             "key": "questao-06",
-            "statement": "Questão 6: Coordenadas no 1º quadrante.",
+            "statement": "Questão 6: O cartão que gira meia volta.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -147,7 +147,7 @@
           },
           {
             "key": "questao-12",
-            "statement": "Questão 12: Proporção inversa.",
+            "statement": "Questão 12: As marcas da folha dobrada.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -179,7 +179,7 @@
           },
           {
             "key": "questao-16",
-            "statement": "Questão 16: Chance com dois dados.",
+            "statement": "Questão 16: Chance com dois cartões.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -195,7 +195,7 @@
           },
           {
             "key": "questao-18",
-            "statement": "Questão 18: Resto que se repete.",
+            "statement": "Questão 18: A conta do meio do colar.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -403,7 +403,7 @@
                 },
                 "learning": {
                   "skillKey": "inventor-aula-21",
-                  "problemFamilyKey": "simulado-inventor:adaptado-canguru-b:3pts",
+                  "problemFamilyKey": "simulado-inventor:adaptado-canguru-b:treino-basico-03:3pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.adaptado-canguru-b.v2.1"
@@ -477,7 +477,7 @@
                 },
                 "learning": {
                   "skillKey": "inventor-aula-03",
-                  "problemFamilyKey": "simulado-inventor:adaptado-canguru-b:3pts",
+                  "problemFamilyKey": "simulado-inventor:adaptado-canguru-b:treino-basico-04:3pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.adaptado-canguru-b.v2.2"
@@ -550,7 +550,7 @@
                 },
                 "learning": {
                   "skillKey": "inventor-aula-04",
-                  "problemFamilyKey": "simulado-inventor:adaptado-canguru-b:3pts",
+                  "problemFamilyKey": "simulado-inventor:adaptado-canguru-b:treino-basico-04:3pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.adaptado-canguru-b.v2.3"
@@ -566,7 +566,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na 1ª rodada, Lia manda um recado para 3 amigos. Em cada rodada seguinte, cada um que acabou de receber manda para 3 pessoas novas. Quantas recebem na 4ª rodada?",
+                    "prompt": "Na 1ª rodada, Debinha manda um recado para 3 amigos. Em cada rodada seguinte, cada um que acabou de receber manda para 3 pessoas novas. Quantas recebem na 4ª rodada?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
@@ -611,10 +611,10 @@
                     "figure": {
                       "kind": "explorador",
                       "title": "O recado em rodadas",
-                      "description": "Lia à esquerda, com setas para 3 amigos na 1ª rodada. Cada amigo manda para 3 pessoas na 2ª rodada. Depois, a 3ª rodada com reticências e a 4ª rodada com um ponto de interrogação.",
+                      "description": "Debinha à esquerda, com setas para 3 amigos na 1ª rodada. Cada amigo manda para 3 pessoas na 2ª rodada. Depois, a 3ª rodada com reticências e a 4ª rodada com um ponto de interrogação.",
                       "desenho": "inb-rodadas",
                       "valores": {
-                        "nome": "Lia",
+                        "nome": "Debinha",
                         "cada": 3
                       }
                     }
@@ -622,7 +622,7 @@
                 },
                 "learning": {
                   "skillKey": "inventor-aula-07",
-                  "problemFamilyKey": "simulado-inventor:adaptado-canguru-b:3pts",
+                  "problemFamilyKey": "simulado-inventor:adaptado-canguru-b:treino-basico-10:3pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.adaptado-canguru-b.v2.4"
@@ -693,7 +693,7 @@
                 },
                 "learning": {
                   "skillKey": "inventor-aula-11",
-                  "problemFamilyKey": "simulado-inventor:adaptado-canguru-b:3pts",
+                  "problemFamilyKey": "simulado-inventor:adaptado-canguru-b:treino-basico-18:3pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.adaptado-canguru-b.v2.5"
@@ -709,30 +709,30 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "No mapa do parque, a fonte fica em (1, 2) e o quiosque, em (7, 6). Um banco fica no meio do caminho reto entre eles. Onde fica o banco?",
+                    "prompt": "O cartão mostra 1698 com algarismos de relógio digital. Ele gira meia volta, sem virar para o outro lado. Que número aparece?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "a",
-                          "label": "(4, 4)"
+                          "label": "8691"
                         },
                         {
                           "id": "b",
-                          "label": "(3, 2)"
+                          "label": "8961"
                         },
                         {
                           "id": "c",
-                          "label": "(7, 2)"
+                          "label": "1968"
                         },
                         {
                           "id": "d",
-                          "label": "(8, 8)"
+                          "label": "1698"
                         },
                         {
                           "id": "e",
-                          "label": "(6, 4)"
+                          "label": "8619"
                         },
                         {
                           "id": "blank",
@@ -744,29 +744,28 @@
                       "answerId": "a",
                       "feedbackByChoiceId": {
                         "blank": "Ficou em branco.",
-                        "b": "Achou metade do caminho, mas esqueceu de partir da fonte, em (1, 2).",
-                        "c": "Pegou a horizontal do quiosque e a vertical da fonte. Esse é um canto, não o meio.",
-                        "d": "Somou as coordenadas e não dividiu por 2.",
-                        "e": "6 e 4 são quanto se anda da fonte até o quiosque."
+                        "b": "Só leu de trás para a frente. Ao girar, o 6 vira 9, e o 9 vira 6.",
+                        "c": "Trocou o 6 e o 9, mas não mudou a ordem. O último algarismo passa para a frente.",
+                        "d": "O cartão girou: o 8, que estava no fim, agora vem primeiro.",
+                        "e": "O 8 e o 6 estão certos. Depois vem o 6 do cartão, que vira 9, e só no fim o 1."
                       },
-                      "explanation": "Da fonte ao quiosque, anda-se 6 casas para a direita e 4 para cima. O meio é metade disso: 3 para a direita e 2 para cima, a partir da fonte. 1 + 3 = 4 e 2 + 2 = 4: o banco fica em (4, 4)."
+                      "explanation": "A meia volta faz duas coisas: põe o último algarismo na frente e deixa cada um de cabeça para baixo. De trás para a frente, o cartão tem 8, 9, 6 e 1. De cabeça para baixo, o 8 continua 8, o 9 vira 6, o 6 vira 9 e o 1 continua 1. Aparece 8691."
                     },
                     "figure": {
                       "kind": "explorador",
-                      "title": "O mapa do parque",
-                      "description": "Uma malha com eixos de 0 a 8 na horizontal e de 0 a 7 na vertical. A fonte está no ponto (1, 2) e o quiosque no ponto (7, 6), ligados por um caminho reto tracejado.",
-                      "desenho": "inb-plano",
+                      "title": "O cartão e a meia volta",
+                      "description": "Um cartão escuro com o número 1698 em algarismos de relógio digital. Uma seta curva indica meia volta. Ao lado, um cartão tracejado com quatro pontos de interrogação.",
+                      "desenho": "co2-cartao-girado",
                       "valores": {
-                        "ate": [8, 7],
-                        "pontos": [[1, 2], [7, 6]],
-                        "nomes": ["fonte", "quiosque"]
+                        "numero": "1698",
+                        "legenda": "depois de girar"
                       }
                     }
                   }
                 },
                 "learning": {
                   "skillKey": "inventor-aula-10",
-                  "problemFamilyKey": "simulado-inventor:adaptado-canguru-b:3pts",
+                  "problemFamilyKey": "simulado-inventor:adaptado-canguru-b:treino-basico-19:3pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.adaptado-canguru-b.v2.6"
@@ -839,7 +838,7 @@
                 },
                 "learning": {
                   "skillKey": "inventor-aula-20",
-                  "problemFamilyKey": "simulado-inventor:adaptado-canguru-b:3pts",
+                  "problemFamilyKey": "simulado-inventor:adaptado-canguru-b:treino-basico-23:3pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.adaptado-canguru-b.v2.7"
@@ -911,7 +910,7 @@
                 },
                 "learning": {
                   "skillKey": "inventor-aula-07",
-                  "problemFamilyKey": "simulado-inventor:adaptado-canguru-b:3pts",
+                  "problemFamilyKey": "simulado-inventor:adaptado-canguru-b:treino-basico-09:3pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.adaptado-canguru-b.v2.8"
@@ -984,7 +983,7 @@
                 },
                 "learning": {
                   "skillKey": "inventor-aula-08",
-                  "problemFamilyKey": "simulado-inventor:adaptado-canguru-b:3pts",
+                  "problemFamilyKey": "simulado-inventor:adaptado-canguru-b:treino-basico-12:3pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.adaptado-canguru-b.v2.9"
@@ -1057,7 +1056,7 @@
                 },
                 "learning": {
                   "skillKey": "inventor-aula-30",
-                  "problemFamilyKey": "simulado-inventor:adaptado-canguru-b:3pts",
+                  "problemFamilyKey": "simulado-inventor:adaptado-canguru-b:treino-basico-03:3pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.adaptado-canguru-b.v2.10"
@@ -1129,7 +1128,7 @@
                 },
                 "learning": {
                   "skillKey": "inventor-aula-08",
-                  "problemFamilyKey": "simulado-inventor:adaptado-canguru-b:4pts",
+                  "problemFamilyKey": "simulado-inventor:adaptado-canguru-b:treino-basico-12:4pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.adaptado-canguru-b.v2.11"
@@ -1145,30 +1144,30 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Com 4 torneiras iguais abertas, um tanque enche em 30 minutos. Com 6 torneiras iguais a essas, em quantos minutos o mesmo tanque enche?",
+                    "prompt": "Uma folha comprida é dobrada ao meio 5 vezes, sempre na mesma direção. Depois, ela é aberta. Quantas marcas de dobra aparecem?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "a",
-                          "label": "45 min"
+                          "label": "10"
                         },
                         {
                           "id": "b",
-                          "label": "20 min"
+                          "label": "31"
                         },
                         {
                           "id": "c",
-                          "label": "28 min"
+                          "label": "32"
                         },
                         {
                           "id": "d",
-                          "label": "120 min"
+                          "label": "16"
                         },
                         {
                           "id": "e",
-                          "label": "15 min"
+                          "label": "5"
                         },
                         {
                           "id": "blank",
@@ -1180,28 +1179,27 @@
                       "answerId": "b",
                       "feedbackByChoiceId": {
                         "blank": "Ficou em branco.",
-                        "a": "Achou que mais torneiras levam mais tempo. Com mais torneiras, enche mais depressa.",
-                        "c": "Tirou 1 minuto por torneira a mais. O tempo não cai assim.",
-                        "d": "120 minutos seria o tempo de uma torneira só.",
-                        "e": "Achou que o tempo cai pela metade. As torneiras não dobraram."
+                        "a": "Contou 2 marcas em cada dobra. A dobra marca todas as camadas, e elas aumentam.",
+                        "c": "32 são os pedaços entre as marcas. As marcas são uma a menos.",
+                        "d": "16 são só as marcas da 5ª dobra. Faltam as das outras quatro.",
+                        "e": "5 são as dobras. Da 2ª em diante, cada dobra marca mais de uma camada."
                       },
-                      "explanation": "Com 1 torneira só, o tanque levaria 4 vezes mais: 4 × 30 = 120 minutos. Com 6 torneiras, leva 6 vezes menos: 120 ÷ 6 = 20 minutos.\n\nEm símbolos: 4 × 30 = 6 × 20 = 120"
+                      "explanation": "Cada dobra marca todas as camadas que existem. A 1ª marca 1 camada. A folha fica com 2 camadas, e a 2ª dobra faz 2 marcas. Depois são 4, 8 e 16 marcas. Ao todo: 1 + 2 + 4 + 8 + 16 = 31. Confira: 5 dobras fazem 32 pedaços, e entre 32 pedaços há 31 marcas.\n\nEm símbolos: 2 × 2 × 2 × 2 × 2 − 1 = 31"
                     },
                     "figure": {
                       "kind": "explorador",
-                      "title": "Torneiras e tanques",
-                      "description": "À esquerda, 4 torneiras sobre um tanque: 30 minutos. À direita, 6 torneiras iguais sobre um tanque igual: um ponto de interrogação.",
-                      "desenho": "inb-torneiras",
+                      "title": "As camadas da folha dobrada",
+                      "description": "Três pilhas vistas de lado: a folha, com 1 camada; depois de 1 dobra, 2 camadas; depois de 2 dobras, 4 camadas. Reticências e a pergunta: 5 dobras, quantas marcas?",
+                      "desenho": "vcs-dobras",
                       "valores": {
-                        "torneiras": [4, 6],
-                        "tempos": ["30 min", "? min"]
+                        "pergunta": "5 dobras: ? marcas"
                       }
                     }
                   }
                 },
                 "learning": {
-                  "skillKey": "inventor-aula-04",
-                  "problemFamilyKey": "simulado-inventor:adaptado-canguru-b:4pts",
+                  "skillKey": "inventor-aula-31",
+                  "problemFamilyKey": "simulado-inventor:adaptado-canguru-b:treino-basico-10:4pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.adaptado-canguru-b.v2.12"
@@ -1274,7 +1272,7 @@
                 },
                 "learning": {
                   "skillKey": "inventor-aula-12",
-                  "problemFamilyKey": "simulado-inventor:adaptado-canguru-b:4pts",
+                  "problemFamilyKey": "simulado-inventor:adaptado-canguru-b:treino-basico-17:4pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.adaptado-canguru-b.v2.13"
@@ -1346,7 +1344,7 @@
                 },
                 "learning": {
                   "skillKey": "inventor-aula-12",
-                  "problemFamilyKey": "simulado-inventor:adaptado-canguru-b:4pts",
+                  "problemFamilyKey": "simulado-inventor:adaptado-canguru-b:treino-basico-17:4pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.adaptado-canguru-b.v2.14"
@@ -1418,7 +1416,7 @@
                 },
                 "learning": {
                   "skillKey": "inventor-aula-14",
-                  "problemFamilyKey": "simulado-inventor:adaptado-canguru-b:4pts",
+                  "problemFamilyKey": "simulado-inventor:adaptado-canguru-b:treino-basico-05:4pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.adaptado-canguru-b.v2.15"
@@ -1434,30 +1432,30 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Dois dados comuns são lançados e os pontos são somados. Qual é a chance de a soma ser 8?",
+                    "prompt": "Cinco cartões iguais têm os números de 1 a 5. Sem olhar, Júlio tira dois cartões de uma vez. Qual é a chance de a soma ser 7?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "a",
-                          "label": "1/11"
+                          "label": "1/10"
                         },
                         {
                           "id": "b",
-                          "label": "5/36"
+                          "label": "1/5"
                         },
                         {
                           "id": "c",
-                          "label": "3/36"
+                          "label": "1/7"
                         },
                         {
                           "id": "d",
-                          "label": "1/6"
+                          "label": "4/25"
                         },
                         {
                           "id": "e",
-                          "label": "8/36"
+                          "label": "2/5"
                         },
                         {
                           "id": "blank",
@@ -1469,28 +1467,29 @@
                       "answerId": "b",
                       "feedbackByChoiceId": {
                         "blank": "Ficou em branco.",
-                        "a": "Tratou as 11 somas, de 2 a 12, como igualmente prováveis. Elas não são.",
-                        "c": "Contou 2 + 6 e 6 + 2 como um caso só. São resultados diferentes.",
-                        "d": "1/6 é a chance de sair um número num dado só.",
-                        "e": "Usou o próprio 8 como número de casos."
+                        "a": "Contou um par só. A soma 7 sai de dois pares: 2 e 5, e 3 e 4.",
+                        "c": "Usou o 7 da soma como total. O total são todos os pares que podem sair: 10.",
+                        "d": "Contou como se o primeiro cartão voltasse para a mesa. Aqui os dois saem juntos.",
+                        "e": "Os 2 pares estão certos, mas o total não são os 5 cartões: são os 10 pares."
                       },
-                      "explanation": "Preencha a tabela: são 6 × 6 = 36 resultados, todos com a mesma chance. A soma 8 aparece em 2 + 6, 3 + 5, 4 + 4, 5 + 3 e 6 + 2: 5 casas. A chance é 5 em 36."
+                      "explanation": "Liste os pares: com o 1, são 4 (1 e 2, 1 e 3, 1 e 4, 1 e 5); com o 2, mais 3; com o 3, mais 2; com o 4, mais 1. São 10 pares, todos com a mesma chance. A soma 7 sai em 2: 2 e 5, 3 e 4. A chance é 2 em 10, que é 1 em 5: 1/5."
                     },
                     "figure": {
                       "kind": "explorador",
-                      "title": "A tabela dos dois dados",
-                      "description": "Uma tabela de 6 por 6, vazia: nas colunas, os pontos do dado azul, de 1 a 6; nas linhas, os pontos do dado vermelho, de 1 a 6.",
-                      "desenho": "inb-dados",
+                      "title": "Os cinco cartões",
+                      "description": "Cinco cartões com os números 1, 2, 3, 4 e 5. Embaixo, duas casas vazias para os cartões tirados. Legenda: a soma precisa ser 7.",
+                      "desenho": "cp-cartas",
                       "valores": {
-                        "dados": ["azul", "vermelho"],
-                        "pergunta": "soma 8: ?"
+                        "cartas": [1, 2, 3, 4, 5],
+                        "vazias": 2,
+                        "legenda": "a soma precisa ser 7"
                       }
                     }
                   }
                 },
                 "learning": {
                   "skillKey": "inventor-aula-16",
-                  "problemFamilyKey": "simulado-inventor:adaptado-canguru-b:4pts",
+                  "problemFamilyKey": "simulado-inventor:adaptado-canguru-b:treino-basico-22:4pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.adaptado-canguru-b.v2.16"
@@ -1564,7 +1563,7 @@
                 },
                 "learning": {
                   "skillKey": "inventor-aula-22",
-                  "problemFamilyKey": "simulado-inventor:adaptado-canguru-b:4pts",
+                  "problemFamilyKey": "simulado-inventor:adaptado-canguru-b:treino-basico-05:4pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.adaptado-canguru-b.v2.17"
@@ -1580,7 +1579,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "As contas de um colar seguem a ordem vermelha, laranja, amarela, verde, azul, roxa, e a ordem recomeça. Qual é a cor da 87ª conta?",
+                    "prompt": "Um colar tem 41 contas em fila. A ordem é vermelha, laranja, amarela, verde, azul, roxa, e recomeça. Qual é a cor da conta do meio?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
@@ -1595,7 +1594,7 @@
                         },
                         {
                           "id": "c",
-                          "label": "vermelha"
+                          "label": "azul"
                         },
                         {
                           "id": "d",
@@ -1615,29 +1614,29 @@
                       "answerId": "e",
                       "feedbackByChoiceId": {
                         "blank": "Ficou em branco.",
-                        "a": "Contou a 84ª como começo de volta. A 84ª é roxa: fecha a 14ª volta.",
-                        "b": "Achou que 87 fecha uma volta. 87 não é múltiplo de 6.",
-                        "c": "Olhou só o 7 do fim. A volta tem 6 contas, então conta-se o 87 inteiro.",
-                        "d": "Usou o 85 como fim de volta. 85 não é múltiplo de 6; o 84 é."
+                        "a": "Verde é a 22ª conta. Ela tem 21 contas antes e só 19 depois.",
+                        "b": "Roxa é a última da volta. A 18ª e a 24ª são roxas, mas nenhuma delas é a do meio.",
+                        "c": "Azul é a 41ª, a última do colar. A pergunta é a do meio.",
+                        "d": "Laranja é a 20ª conta. Ela tem 19 antes e 21 depois."
                       },
-                      "explanation": "A cada 6 contas a ordem recomeça: a 6ª, a 12ª, a 18ª… são roxas. 84 = 14 × 6, então a 84ª é roxa. Depois vêm a 85ª vermelha, a 86ª laranja e a 87ª amarela.\n\nEm símbolos: 87 = 14 × 6 + 3 → resto 3: a 3ª cor, amarela"
+                      "explanation": "Ache a posição do meio: tirando essa conta, sobram 40, 20 de cada lado. Então ela é a 21ª. A cada 6 contas a ordem recomeça, e a 18ª é roxa. Depois vêm a 19ª vermelha, a 20ª laranja e a 21ª amarela.\n\nEm símbolos: 41 = 20 + 1 + 20; 21 = 3 × 6 + 3 → resto 3: a 3ª cor, amarela"
                     },
                     "figure": {
                       "kind": "explorador",
                       "title": "O colar de contas",
-                      "description": "As 12 primeiras contas do colar, numeradas: vermelha, laranja, amarela, verde, azul, roxa, e de novo a mesma ordem. Depois, reticências e a 87ª conta com um ponto de interrogação.",
+                      "description": "As 12 primeiras contas do colar, numeradas: vermelha, laranja, amarela, verde, azul, roxa, e de novo a mesma ordem. Depois, reticências e a conta do meio com um ponto de interrogação.",
                       "desenho": "inb-colar",
                       "valores": {
                         "cores": ["vermelha", "laranja", "amarela", "verde", "azul", "roxa"],
                         "mostrar": 12,
-                        "pergunta": "87ª"
+                        "pergunta": "a do meio"
                       }
                     }
                   }
                 },
                 "learning": {
                   "skillKey": "inventor-aula-05",
-                  "problemFamilyKey": "simulado-inventor:adaptado-canguru-b:4pts",
+                  "problemFamilyKey": "simulado-inventor:adaptado-canguru-b:treino-basico-11:4pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.adaptado-canguru-b.v2.18"
@@ -1710,7 +1709,7 @@
                 },
                 "learning": {
                   "skillKey": "inventor-aula-05",
-                  "problemFamilyKey": "simulado-inventor:adaptado-canguru-b:4pts",
+                  "problemFamilyKey": "simulado-inventor:adaptado-canguru-b:treino-basico-07:4pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.adaptado-canguru-b.v2.19"
@@ -1784,7 +1783,7 @@
                 },
                 "learning": {
                   "skillKey": "inventor-aula-31",
-                  "problemFamilyKey": "simulado-inventor:adaptado-canguru-b:4pts",
+                  "problemFamilyKey": "simulado-inventor:adaptado-canguru-b:treino-basico-10:4pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.adaptado-canguru-b.v2.20"
@@ -1857,7 +1856,7 @@
                 },
                 "learning": {
                   "skillKey": "inventor-aula-15",
-                  "problemFamilyKey": "simulado-inventor:adaptado-canguru-b:5pts",
+                  "problemFamilyKey": "simulado-inventor:adaptado-canguru-b:treino-avancado-05:5pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.adaptado-canguru-b.v2.21"
@@ -1873,18 +1872,18 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Ana, Beto, Caio e Duda fazem, cada um, um esporte diferente: natação, judô, vôlei ou xadrez. Use as pistas do quadro. Quem faz judô?",
+                    "prompt": "Os times Azul, Verde, Rosa e Roxo treinam, cada um, um esporte diferente: natação, judô, vôlei ou xadrez. Use as pistas do quadro. Que time treina judô?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "a",
-                          "label": "Ana"
+                          "label": "Azul"
                         },
                         {
                           "id": "b",
-                          "label": "Beto"
+                          "label": "Verde"
                         },
                         {
                           "id": "c",
@@ -1892,11 +1891,11 @@
                         },
                         {
                           "id": "d",
-                          "label": "Caio"
+                          "label": "Rosa"
                         },
                         {
                           "id": "e",
-                          "label": "Duda"
+                          "label": "Roxo"
                         },
                         {
                           "id": "blank",
@@ -1908,26 +1907,26 @@
                       "answerId": "e",
                       "feedbackByChoiceId": {
                         "blank": "Ficou em branco.",
-                        "a": "A pista 1 tira o judô da Ana.",
-                        "b": "A pista 2 tira o judô do Beto.",
-                        "c": "Dá, sim. As pistas não falam da Duda, mas a tabela fecha cada esporte.",
-                        "d": "Caio faz o esporte da piscina: natação."
+                        "a": "A pista 1 tira o judô do time Azul.",
+                        "b": "A pista 2 tira o judô do time Verde.",
+                        "c": "Dá, sim. As pistas não falam do time Roxo, mas a tabela fecha cada esporte.",
+                        "d": "O time Rosa faz o esporte da piscina: natação."
                       },
-                      "explanation": "Pela pista 3, Caio faz natação. A Ana não faz judô nem xadrez, e a natação já é do Caio: ela joga vôlei. O Beto não faz judô: sobra o xadrez para ele. O judô fica com a Duda."
+                      "explanation": "Pela pista 3, o Rosa faz natação. O Azul não faz judô nem xadrez, e a natação já é do Rosa: ele joga vôlei. O Verde não faz judô: sobra o xadrez para ele. O judô fica com o time Roxo."
                     },
                     "figure": {
                       "kind": "explorador",
                       "title": "As pistas e a tabela",
-                      "description": "Uma tabela vazia com Ana, Beto, Caio e Duda nas linhas e natação, judô, vôlei e xadrez nas colunas. Pistas: 1. Ana não faz judô nem joga xadrez. 2. Beto não faz judô. 3. Caio faz um esporte na piscina.",
+                      "description": "Uma tabela vazia com os times Azul, Verde, Rosa e Roxo nas linhas e natação, judô, vôlei e xadrez nas colunas. Pistas: 1. Azul não faz judô nem joga xadrez. 2. Verde não faz judô. 3. Rosa faz um esporte na piscina.",
                       "desenho": "inb-tabela-logica",
                       "valores": {
-                        "nomes": ["Ana", "Beto", "Caio", "Duda"],
+                        "nomes": ["Azul", "Verde", "Rosa", "Roxo"],
                         "esportes": ["natação", "judô", "vôlei", "xadrez"],
                         "pistas": [
-                          "1. Ana não faz judô",
+                          "1. Azul não faz judô",
                           "nem joga xadrez.",
-                          "2. Beto não faz judô.",
-                          "3. Caio faz um esporte",
+                          "2. Verde não faz judô.",
+                          "3. Rosa faz um esporte",
                           "na piscina."
                         ]
                       }
@@ -1936,7 +1935,7 @@
                 },
                 "learning": {
                   "skillKey": "inventor-aula-17",
-                  "problemFamilyKey": "simulado-inventor:adaptado-canguru-b:5pts",
+                  "problemFamilyKey": "simulado-inventor:adaptado-canguru-b:treino-basico-14:5pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.adaptado-canguru-b.v2.22"
@@ -1952,7 +1951,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Rui faz quadrados em fila com palitos: 1 quadrado usa 4 palitos, 2 quadrados usam 7, e 3 usam 10. Quantos palitos são necessários para 25 quadrados em fila?",
+                    "prompt": "As bordas são feitas de quadradinhos: a 1ª figura usa 8, a 2ª usa 12 e a 3ª usa 16. Quantos quadradinhos usa a 25ª figura?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
@@ -1963,19 +1962,19 @@
                         },
                         {
                           "id": "b",
-                          "label": "76"
+                          "label": "104"
                         },
                         {
                           "id": "c",
-                          "label": "75"
+                          "label": "200"
                         },
                         {
                           "id": "d",
-                          "label": "79"
+                          "label": "108"
                         },
                         {
                           "id": "e",
-                          "label": "50"
+                          "label": "729"
                         },
                         {
                           "id": "blank",
@@ -1987,28 +1986,28 @@
                       "answerId": "b",
                       "feedbackByChoiceId": {
                         "blank": "Ficou em branco.",
-                        "a": "Contou 4 palitos para cada quadrado. Quadrados vizinhos dividem um palito.",
-                        "c": "Contou 3 palitos por quadrado, mas esqueceu o primeiro palito da esquerda.",
-                        "d": "Contou o primeiro quadrado duas vezes: 4 palitos e mais 3.",
-                        "e": "Contou só os palitos de cima e de baixo. Faltam os de pé."
+                        "a": "Fez 4 × 25. A 1ª figura já tem 8 quadradinhos, não 4.",
+                        "c": "Fez 8 × 25. Cada figura ganha 4 quadradinhos, não 8.",
+                        "d": "Fez 4 lados de 27 e contou cada canto duas vezes.",
+                        "e": "729 é o quadrado cheio, de 27 por 27. A figura é só a borda."
                       },
-                      "explanation": "Monte a tabela: 1 → 4, 2 → 7, 3 → 10. Cada quadrado novo usa 3 palitos. O primeiro precisa ainda do palito da esquerda: 1 + 3 × 25 = 76. Confira: 25 em cima, 25 embaixo e 26 de pé, 76.\n\nEm símbolos: quadrados n → 3 × n + 1 palitos; 3 × 25 + 1 = 76"
+                      "explanation": "A 1ª figura tem 3 quadradinhos de lado; a 2ª, 4; a 3ª, 5. A 25ª tem 27. Em cada lado, conte até antes do próximo canto: 26. São 4 lados: 4 × 26 = 104. Confira na 1ª: 4 × 2 = 8. Outro jeito: do 8 são mais 24 saltos de 4, e 8 + 96 = 104.\n\nEm símbolos: figura n → 4 × (n + 1) quadradinhos; 4 × 26 = 104"
                     },
                     "figure": {
                       "kind": "explorador",
-                      "title": "Quadrados de palitos",
-                      "description": "Três filas de quadrados de palitos: 1 quadrado com 4 palitos, 2 quadrados com 7 palitos e 3 quadrados com 10 palitos. Ao lado: 25 quadrados, ?.",
-                      "desenho": "inb-palitos",
+                      "title": "As bordas de quadradinhos",
+                      "description": "Três bordas de quadrado feitas de quadradinhos, vazias por dentro: a 1ª figura tem 3 quadradinhos de lado, a 2ª tem 4 e a 3ª tem 5. Depois, reticências e a pergunta: 25ª figura, quantos quadradinhos?",
+                      "desenho": "coe-bordas",
                       "valores": {
-                        "casos": [1, 2, 3],
-                        "pergunta": "25 quadrados: ?"
+                        "mostra": 3,
+                        "legenda": "25ª figura: quantos quadradinhos?"
                       }
                     }
                   }
                 },
                 "learning": {
                   "skillKey": "inventor-aula-09",
-                  "problemFamilyKey": "simulado-inventor:adaptado-canguru-b:5pts",
+                  "problemFamilyKey": "simulado-inventor:adaptado-canguru-b:treino-basico-11:5pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.adaptado-canguru-b.v2.23"
@@ -2081,7 +2080,7 @@
                 },
                 "learning": {
                   "skillKey": "inventor-aula-32",
-                  "problemFamilyKey": "simulado-inventor:adaptado-canguru-b:5pts",
+                  "problemFamilyKey": "simulado-inventor:adaptado-canguru-b:treino-basico-17:5pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.adaptado-canguru-b.v2.24"
@@ -2152,7 +2151,7 @@
                 },
                 "learning": {
                   "skillKey": "inventor-aula-13",
-                  "problemFamilyKey": "simulado-inventor:adaptado-canguru-b:5pts",
+                  "problemFamilyKey": "simulado-inventor:adaptado-canguru-b:treino-basico-25:5pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.adaptado-canguru-b.v2.25"
@@ -2230,7 +2229,7 @@
                 },
                 "learning": {
                   "skillKey": "inventor-aula-19",
-                  "problemFamilyKey": "simulado-inventor:adaptado-canguru-b:5pts",
+                  "problemFamilyKey": "simulado-inventor:adaptado-canguru-b:treino-basico-05:5pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.adaptado-canguru-b.v2.26"
@@ -2301,7 +2300,7 @@
                 },
                 "learning": {
                   "skillKey": "inventor-aula-26",
-                  "problemFamilyKey": "simulado-inventor:adaptado-canguru-b:5pts",
+                  "problemFamilyKey": "simulado-inventor:adaptado-canguru-b:treino-basico-18:5pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.adaptado-canguru-b.v2.27"
@@ -2378,7 +2377,7 @@
                 },
                 "learning": {
                   "skillKey": "inventor-aula-13",
-                  "problemFamilyKey": "simulado-inventor:adaptado-canguru-b:5pts",
+                  "problemFamilyKey": "simulado-inventor:adaptado-canguru-b:treino-basico-25:5pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.adaptado-canguru-b.v2.28"
@@ -2450,7 +2449,7 @@
                 },
                 "learning": {
                   "skillKey": "inventor-aula-06",
-                  "problemFamilyKey": "simulado-inventor:adaptado-canguru-b:5pts",
+                  "problemFamilyKey": "simulado-inventor:adaptado-canguru-b:treino-basico-08:5pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.adaptado-canguru-b.v2.29"
@@ -2522,7 +2521,7 @@
                 },
                 "learning": {
                   "skillKey": "inventor-aula-25",
-                  "problemFamilyKey": "simulado-inventor:adaptado-canguru-b:5pts",
+                  "problemFamilyKey": "simulado-inventor:adaptado-canguru-b:treino-basico-07:5pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.adaptado-canguru-b.v2.30"

@@ -15,6 +15,7 @@ export const CANGURU_E: ProvaDoInventor = {
     {
       tema: 'Frações na reta numérica',
       aula: 21,
+      treino: { nivel: 'basico', jogo: 3, caso: 'mo.inventor.medidas-unidades.basic.3' },
       pontos: 3,
       enunciado:
         'Na reta, cada inteiro está dividido em 4 partes iguais. O ponto P fica 3 marcas depois do 1. Que número P marca?',
@@ -39,9 +40,10 @@ export const CANGURU_E: ProvaDoInventor = {
     {
       tema: 'Troco com decimais',
       aula: 23,
+      treino: { nivel: 'basico', jogo: 6, caso: 'mo.inventor.trocas-posicionais.basic.2' },
       pontos: 3,
       enunciado:
-        'Léo comprou um caderno de R$ 12,75 e uma caneta de R$ 3,60. Pagou com uma nota de R$ 20. Quanto recebeu de troco?',
+        'Dedé comprou um caderno de R$ 12,75 e uma caneta de R$ 3,60. Pagou com uma nota de R$ 20. Quanto recebeu de troco?',
       figura: {
         desenho: 'ine-troco',
         titulo: 'A compra e a nota',
@@ -66,33 +68,34 @@ export const CANGURU_E: ProvaDoInventor = {
         'Some por partes: 12 + 3 = 15 reais e 75 + 60 = 135 centavos, que são 1 real e 35 centavos. A compra deu R$ 16,35. De 16,35 até 17 faltam 65 centavos; de 17 até 20, mais 3 reais. Troco: R$ 3,65.',
     },
     {
-      tema: 'Porcentagem de 10% em 10%',
-      aula: 3,
+      tema: 'Folha dobrada e furada',
+      aula: 10,
+      treino: { nivel: 'basico', jogo: 11, caso: 'padroes-1#5' },
       pontos: 3,
       enunciado:
-        'Uma escola tem 240 alunos, e 35% deles vão a pé para a aula. Quantos alunos vão a pé?',
+        'Uma folha foi dobrada ao meio duas vezes. Depois, a folha dobrada levou 2 furos. Quantos furos aparecem quando a folha é aberta?',
       figura: {
-        desenho: 'ine-porcentagem',
-        titulo: 'Os 240 alunos em 10 partes',
+        desenho: 'papel-dobrado',
+        titulo: 'Dobrar, dobrar e furar',
         descricao:
-          'Uma barra com os 240 alunos, dividida em 10 partes iguais. Três partes e meia estão pintadas: 35% vão a pé.',
-        valores: { total: 240, porcento: 35, pergunta: 'a pé: ?' },
+          'Uma folha quadrada, dobrada ao meio e depois ao meio de novo. Na folha dobrada, 2 furos. Depois, a pergunta: ao abrir, quantos?',
+        valores: { dobras: 2, furos: 2 },
       },
-      alternativas: ['72', '156', '35', '84', '96'],
+      alternativas: ['2', '4', '6', '8', '16'],
       certa: 3,
       porques: {
-        0: '72 são 30%. Faltam os 5%, que são a metade de 10%: 12 alunos.',
-        1: '156 são os alunos que não vão a pé.',
-        2: '35% não são 35 alunos: são 35 de cada 100.',
-        4: 'Usou 10% no lugar dos 5%. 5% é a metade de 10%: 12 alunos.',
+        0: 'Esses são os furos da folha dobrada. Embaixo dela há outras camadas, também furadas.',
+        1: 'Abriu uma dobra só. A folha tem 2 dobras.',
+        2: 'Somou 2 furos a cada dobra aberta. Ao abrir, os furos dobram: 2, 4, 8.',
+        4: '16 furos pedem 3 dobras. A folha tem 2.',
       },
       comoPensar:
-        '10% de 240 é 24. 30% é três vezes isso: 72. 5% é a metade de 10%: 12. Então 35% são 72 + 12 = 84 alunos.',
-      simbolos: '240 × 0,35 = 84',
+        'Abra uma dobra de cada vez. A dobra funciona como um espelho: cada furo aparece de novo do outro lado. Dobrada, a folha tem 2 furos. Aberta uma dobra, são 4. Aberta a outra, são 8. Confira pelas camadas: são 4 camadas com 2 furos cada, 4 × 2 = 8.',
     },
     {
       tema: 'Intervalo de dias no calendário',
       aula: 31,
+      treino: { nivel: 'basico', jogo: 10, caso: 'mo.inventor.calendario.basic.2' },
       pontos: 3,
       enunciado:
         'A feira de ciências vai de 27 de abril a 5 de maio, contando o primeiro e o último dia. Quantos dias dura a feira?',
@@ -121,6 +124,7 @@ export const CANGURU_E: ProvaDoInventor = {
     {
       tema: 'Simetria em relação a um eixo',
       aula: 10,
+      treino: { nivel: 'basico', jogo: 15, caso: 'mo.inventor.coordenadas.basic.4' },
       pontos: 3,
       enunciado:
         'Na malha, a casinha é simétrica em relação à reta vertical tracejada, que passa pelo 5. Seu canto P está em (2, 4). Onde fica o canto correspondente?',
@@ -155,6 +159,7 @@ export const CANGURU_E: ProvaDoInventor = {
     {
       tema: 'Da vista de cima à vista de frente',
       aula: 13,
+      treino: { nivel: 'basico', jogo: 24, caso: 'mo.inventor.cubos.basic.3' },
       pontos: 3,
       enunciado:
         'Na vista de cima, cada número diz quantos cubos há naquela pilha. Quantos quadrados aparecem na vista de frente da montagem?',
@@ -179,9 +184,10 @@ export const CANGURU_E: ProvaDoInventor = {
     {
       tema: 'Padrão de palitos',
       aula: 9,
+      treino: { nivel: 'basico', jogo: 11, caso: 'padroes-1#4' },
       pontos: 3,
       enunciado:
-        'Com palitos, Teo forma quadrados em fila: 1 quadrado usa 4 palitos, 2 usam 7, e 3 usam 10. Quantos palitos são necessários para 20 quadrados?',
+        'Com palitos, Dedé forma quadrados em fila: 1 quadrado usa 4 palitos, 2 usam 7, e 3 usam 10. Quantos palitos são necessários para 20 quadrados?',
       figura: {
         desenho: 'ine-palitos',
         titulo: 'Quadrados de palitos em fila',
@@ -204,6 +210,7 @@ export const CANGURU_E: ProvaDoInventor = {
     {
       tema: 'Ler um gráfico de colunas com escala',
       aula: 1,
+      treino: { nivel: 'basico', jogo: 23, caso: 'mo.inventor.dados.basic.1' },
       pontos: 3,
       enunciado:
         'O gráfico mostra os pontos de quatro times numa gincana. Quantos pontos o time Azul fez a mais que o time Verde?',
@@ -237,6 +244,7 @@ export const CANGURU_E: ProvaDoInventor = {
     {
       tema: 'Área por decomposição',
       aula: 26,
+      treino: { nivel: 'basico', jogo: 17, caso: 'mo.inventor.perimetro.basic.2' },
       pontos: 4,
       enunciado:
         'O piso é um retângulo de 10 m por 8 m sem um canto de 4 m por 3 m. Qual é a área do piso?',
@@ -259,32 +267,34 @@ export const CANGURU_E: ProvaDoInventor = {
         'Corte o piso em dois retângulos. O da esquerda tem 6 m por 8 m: 48 m². O da direita tem 4 m por 5 m: 20 m². Juntos: 68 m². Conferindo: o retângulo inteiro tem 80 m², e 80 − 12 = 68.',
     },
     {
-      tema: 'Ângulos do triângulo com dois lados iguais',
-      aula: 11,
+      tema: 'Encaixar duas peças iguais',
+      aula: 12,
+      treino: { nivel: 'basico', jogo: 17, caso: 'mo.inventor.perimetro.basic.2' },
       pontos: 4,
       enunciado:
-        'Um triângulo tem dois lados iguais. O ângulo entre esses dois lados mede 40°. Quanto mede cada um dos outros dois ângulos?',
+        'Duas peças iguais à da figura se encaixam, sem buraco e sem sobrepor, e formam um retângulo. Quantos quadradinhos medem os lados dele?',
       figura: {
-        desenho: 'ine-isosceles',
-        titulo: 'O triângulo com dois lados iguais',
+        desenho: 'cp-recorte',
+        titulo: 'A peça',
         descricao:
-          'Um triângulo com os dois lados de cima marcados como iguais. O ângulo de cima, entre eles, mede 40°. Os dois ângulos de baixo têm um ponto de interrogação.',
-        valores: { angulo: 40 },
+          'Uma peça de 6 quadradinhos de comprimento e 4 de altura, sem um canto de 2 por 2, em cima, à direita.',
+        valores: { colunas: 6, linhas: 4, corteColunas: 2, corteLinhas: 2 },
       },
-      alternativas: ['140°', '60°', '70°', '40°', '100°'],
+      alternativas: ['12 por 4', '6 por 8', '10 por 4', '8 por 4', '20 por 2'],
       certa: 2,
       porques: {
-        0: '140° é a soma dos dois. Eles são iguais: cada um tem a metade.',
-        1: '60° é o ângulo do triângulo com os três lados iguais. Aqui um ângulo tem 40°.',
-        3: 'O 40° fica entre os lados iguais. Os outros dois são iguais entre si, não a ele.',
-        4: 'Pôs 40° em mais um canto: 180 − 80 = 100. O 40° aparece uma vez só.',
+        0: 'Pôs as peças lado a lado sem encaixar. Sobram dois buracos nos cantos.',
+        1: 'Empilhou as peças sem encaixar. 6 por 8 tem 48 quadradinhos, e as duas peças têm 40.',
+        3: '8 por 4 tem 32 quadradinhos. As duas peças juntas têm 40.',
+        4: '20 por 2 tem 40 quadradinhos, mas a peça tem 4 de altura: não cabe.',
       },
       comoPensar:
-        'Os três ângulos somam 180°. Tirando os 40°, sobram 140° para os dois ângulos de baixo, que são iguais: 70° cada. Conferindo: 40 + 70 + 70 = 180.',
+        'Conte uma peça: 6 × 4 = 24, menos o canto de 2 × 2 = 4, são 20. As duas têm 40 quadradinhos. Gire uma delas meia volta: a parte mais comprida de uma entra no canto vazio da outra. A altura continua 4, e o comprimento é 6 + 4 = 10. Confira: 10 × 4 = 40.',
     },
     {
       tema: 'Restos e ciclos num colar',
       aula: 5,
+      treino: { nivel: 'basico', jogo: 7, caso: 'mo.inventor.multiplicar-decompor.basic.2' },
       pontos: 4,
       enunciado:
         'Um colar segue a ordem azul, azul, vermelha, amarela, verde, e repete. Quantas contas azuis há entre as 83 primeiras?',
@@ -314,6 +324,7 @@ export const CANGURU_E: ProvaDoInventor = {
     {
       tema: 'Árvore de escolhas',
       aula: 14,
+      treino: { nivel: 'basico', jogo: 5, caso: 'mo.inventor.contagem.basic.1' },
       pontos: 4,
       enunciado:
         'Uma bandeira tem 3 listras. Há 4 cores, e duas listras vizinhas não podem ter a mesma cor. Quantas bandeiras diferentes dá para pintar?',
@@ -338,6 +349,7 @@ export const CANGURU_E: ProvaDoInventor = {
     {
       tema: 'Duas balanças em equilíbrio',
       aula: 8,
+      treino: { nivel: 'basico', jogo: 12, caso: 'mo.inventor.equacao.basic.4' },
       pontos: 4,
       enunciado:
         'Na balança 1, duas bolas e um cubo equilibram 48 g. Na balança 2, uma bola equilibra um cubo e mais 6 g. Quanto pesa uma bola?',
@@ -360,37 +372,50 @@ export const CANGURU_E: ProvaDoInventor = {
         'Troque cada bola da balança 1 por um cubo e 6 g: ficam 3 cubos e 12 g, equilibrando 48 g. Então 3 cubos pesam 36 g, e cada cubo pesa 12 g. A bola pesa 12 + 6 = 18 g.',
     },
     {
-      tema: 'Média de dois grupos',
-      aula: 20,
+      tema: 'Robô que repete a lista de ordens',
+      aula: 28,
+      treino: { nivel: 'basico', jogo: 16, caso: 'laboratorio.l07.giros#1' },
       pontos: 4,
       enunciado:
-        'Na gincana, os 10 alunos do 6º A fizeram, em média, 6 pontos. Os 20 do 6º B fizeram, em média, 9. Qual é a média dos 30 alunos?',
+        'O robô segue as 3 ordens da lista e recomeça da primeira. Ele faz a lista inteira 7 vezes. Em que figura ele para?',
       figura: {
-        desenho: 'ine-turmas',
-        titulo: 'As duas turmas',
+        desenho: 'robo-malha',
+        titulo: 'O robô e a lista de ordens',
         descricao:
-          'Dois quadros. 6º A: 10 alunos, média de 6 pontos. 6º B: 20 alunos, média de 9 pontos.',
+          'Uma malha de 5 colunas e 3 fileiras. O robô está na 3ª coluna da fileira de cima e olha para a direita. O sol está na 2ª coluna da fileira de cima. Na fileira do meio, a estrela está na 2ª coluna e a lua, na 4ª. Na de baixo, a nuvem está na 2ª coluna e a bola, na 3ª. Ordens: 1, anda 1 casa; 2, vira à direita; 3, anda 1 casa.',
         valores: {
-          turmas: ['6º A', '6º B'],
-          alunos: [10, 20],
-          medias: [6, 9],
-          pergunta: 'média dos 30: ?',
+          colunas: 5,
+          linhas: 3,
+          robo: [2, 0],
+          olha: 'direita',
+          formas: ['sol', 'lua', 'bola', 'nuvem', 'estrela'],
+          casas: [
+            [1, 0],
+            [3, 1],
+            [2, 2],
+            [1, 2],
+            [1, 1],
+          ],
+          comandos: ['anda 1 casa', 'vira à direita', 'anda 1 casa'],
+          legenda: 'o robô olha para a direita',
         },
       },
-      alternativas: ['7,5', '15', '7', '240', '8'],
+      alternativas: ['sol', 'lua', 'bola', 'nuvem', 'estrela'],
       certa: 4,
       porques: {
-        0: '7,5 é a média das duas médias. O 6º B tem o dobro de alunos e pesa mais.',
-        1: 'Somou as duas médias. A média de todos fica entre 6 e 9.',
-        2: 'Trocou as turmas: são os 20 alunos que fizeram 9 em média.',
-        3: '240 é o total de pontos. Falta dividir pelos 30 alunos.',
+        0: 'O sol é uma casa por onde ele passa no meio da 8ª lista. Ele para antes, no fim da 7ª.',
+        1: 'Na lua ele está depois da 1ª lista, e de novo depois da 5ª. Faltam 2 listas.',
+        2: 'Na bola ele está depois da 2ª lista, e de novo depois da 6ª. Falta mais uma.',
+        3: 'Parou no meio da 7ª lista. Depois da nuvem, ele ainda vira e anda mais 1 casa.',
       },
       comoPensar:
-        'Ache os totais. 10 alunos com média 6 fazem 60 pontos; 20 alunos com média 9 fazem 180. Juntos: 240 pontos para 30 alunos. 240 ÷ 30 = 8.',
+        'Siga a lista e anote onde o robô para. Depois da 1ª vez, ele está na lua, olhando para baixo. Depois da 2ª, na bola, olhando para a esquerda. Depois da 3ª, na estrela, olhando para cima. Depois da 4ª, está de novo no começo, olhando para a direita. A cada 4 listas, tudo recomeça. 7 listas são 4 e mais 3: valem o mesmo que 3. Ele para na estrela.',
+      simbolos: '7 = 1 × 4 + 3',
     },
     {
       tema: 'Escala de uma planta',
       aula: 4,
+      treino: { nivel: 'intermediario', jogo: 17, caso: 'medidas-4#6' },
       pontos: 4,
       enunciado:
         'Na planta, cada 2 cm valem 1 m. O quarto mede 8 cm por 6 cm na planta. Qual é a área do quarto de verdade?',
@@ -412,31 +437,47 @@ export const CANGURU_E: ProvaDoInventor = {
       comoPensar: '8 cm na planta são 4 m; 6 cm são 3 m. O quarto tem 4 m por 3 m: 4 × 3 = 12 m².',
     },
     {
-      tema: 'Chance com dois dados',
-      aula: 16,
+      tema: 'O cubo que tomba',
+      aula: 13,
+      treino: { nivel: 'basico', jogo: 25, caso: 'mo.inventor.oficina-pecas.basic#1' },
       pontos: 4,
-      enunciado: 'Rafa lança dois dados comuns e soma os pontos. Qual é a chance de a soma dar 10?',
+      enunciado:
+        'A planificação vira um cubo, com a face A no chão. O cubo tomba 10 vezes, sempre para o mesmo lado. Que face fica no chão no fim?',
       figura: {
-        desenho: 'ine-dados',
-        titulo: 'Os dois dados',
-        descricao: 'Dois dados comuns, de 1 a 6, ainda sem resultado, e a soma pedida: 10.',
-        valores: { soma: 10, pergunta: 'chance: ?' },
+        desenho: 'cop-planificacao',
+        titulo: 'A planificação do cubo',
+        descricao:
+          'Seis quadrados em cruz. Na fileira do meio, da esquerda para a direita: A, B, C e D. O E está em cima do B, e o F está embaixo do B.',
+        valores: {
+          casas: [
+            [1, 0],
+            [0, 1],
+            [1, 1],
+            [2, 1],
+            [3, 1],
+            [1, 2],
+          ],
+          numeros: ['E', 'A', 'B', 'C', 'D', 'F'],
+          legenda: 'dobre nas linhas e feche o cubo',
+        },
       },
-      alternativas: ['1/12', '1/11', '1/18', '1/36', '3/11'],
+      alternativas: ['C', 'A', 'B', 'D', 'E'],
       certa: 0,
       porques: {
-        1: 'As somas de 2 a 12 não têm a mesma chance: o 7 sai de 6 jeitos, o 12 de um só.',
-        2: 'Contou 4 e 6 e 6 e 4 como um caso só. Com dois dados, são casos diferentes.',
-        3: 'Contou só o 5 e 5. A soma 10 sai de 3 jeitos.',
-        4: 'Os 3 jeitos estão certos, mas são 36 resultados, não 11 somas.',
+        1: 'A face A volta ao chão a cada 4 tombos: 4, 8, 12. O 10 não está nessa lista.',
+        2: 'B é vizinha da A no cubo. As vizinhas só vão ao chão com número ímpar de tombos.',
+        3: 'D encosta na A quando o cubo fecha. Ela só pode ir ao chão com 9 ou 11 tombos, não com 10.',
+        4: 'E também é vizinha da A quando o cubo fecha. Com 10 tombos, o chão não é uma vizinha.',
       },
       comoPensar:
-        'Monte a tabela 6 por 6: são 36 resultados, todos com a mesma chance. Soma 10: 4 e 6, 5 e 5, 6 e 4. São 3 casos em 36, e 3 em 36 é o mesmo que 1 em 12: 1/12.',
+        'Na fila A, B, C, D, a face oposta à A é a C: há uma face entre elas. Quando o cubo tomba para o mesmo lado, o chão é uma vizinha, depois a oposta, depois outra vizinha, e então a A de novo: um ciclo de 4. 10 tombos são 2 voltas de 4 e mais 2. Dois tombos depois da A, o chão é a C.',
+      simbolos: '10 = 2 × 4 + 2',
     },
     // 17–24 · 5 pontos
     {
       tema: 'Garantir no pior caso',
       aula: 15,
+      treino: { nivel: 'basico', jogo: 9, caso: 'mo.inventor.gavetas.basic.4' },
       pontos: 5,
       enunciado:
         'Numa caixa fechada há 5 lápis vermelhos, 7 azuis e 9 verdes. Sem olhar, quantos é preciso tirar, no mínimo, para garantir um de cada cor?',
@@ -465,36 +506,38 @@ export const CANGURU_E: ProvaDoInventor = {
     {
       tema: 'Verdade e mentira',
       aula: 17,
+      treino: { nivel: 'avancado', jogo: 7, caso: 'logica-5#5' },
       pontos: 5,
       enunciado:
-        'Na ilha, cada um sempre diz a verdade ou sempre mente. Duda diz: “Enzo mente”. Enzo diz: “Iara mente”. Iara diz: “Duda e Enzo mentem”. Quem diz a verdade?',
+        'Na ilha, cada um sempre diz a verdade ou sempre mente. Debinha diz: “Dedé mente”. Dedé diz: “Júlio mente”. Júlio diz: “Debinha e Dedé mentem”. Quem diz a verdade?',
       figura: {
         desenho: 'ine-ilha',
         titulo: 'O que cada um diz',
         descricao:
-          'Três moradores da ilha. Duda diz: Enzo mente. Enzo diz: Iara mente. Iara diz: Duda e Enzo mentem.',
+          'Três moradores da ilha. Debinha diz: Dedé mente. Dedé diz: Júlio mente. Júlio diz: Debinha e Dedé mentem.',
         valores: {
-          nomes: ['Duda', 'Enzo', 'Iara'],
-          falas: ['Enzo mente.', 'Iara mente.', 'Duda e Enzo mentem.'],
+          nomes: ['Debinha', 'Dedé', 'Júlio'],
+          falas: ['Dedé mente.', 'Júlio mente.', 'Debinha e Dedé mentem.'],
         },
       },
-      alternativas: ['Só a Duda', 'Só o Enzo', 'Só a Iara', 'A Duda e a Iara', 'Ninguém'],
+      alternativas: ['Só a Debinha', 'Só o Dedé', 'Só o Júlio', 'A Debinha e o Júlio', 'Ninguém'],
       certa: 1,
       porques: {
-        0: 'Se só a Duda dissesse a verdade, a Iara mentiria, e o Enzo, ao dizer “Iara mente”, diria a verdade.',
-        2: 'Se só a Iara dissesse a verdade, o Enzo mentiria, e a Duda, ao dizer “Enzo mente”, diria a verdade.',
-        3: 'A Iara diz que a Duda mente. As duas não podem dizer a verdade juntas.',
-        4: 'Se todos mentissem, “Enzo mente” seria verdade, e a Duda não mentiria.',
+        0: 'Se só a Debinha dissesse a verdade, o Júlio mentiria, e o Dedé, ao dizer “Júlio mente”, diria a verdade.',
+        2: 'Se só o Júlio dissesse a verdade, o Dedé mentiria, e a Debinha, ao dizer “Dedé mente”, diria a verdade.',
+        3: 'O Júlio diz que a Debinha mente. Os dois não podem dizer a verdade juntos.',
+        4: 'Se todos mentissem, “Dedé mente” seria verdade, e a Debinha não mentiria.',
       },
       comoPensar:
-        'Teste a Duda. Se ela diz a verdade, o Enzo mente; então a Iara diz a verdade, mas a Iara diz que a Duda mente: não dá. Então a Duda mente, o Enzo diz a verdade e a Iara mente. Confira a Iara: não é verdade que Duda e Enzo mentem, então ela mente mesmo. Só o Enzo.',
+        'Teste a Debinha. Se ela diz a verdade, o Dedé mente; então o Júlio diz a verdade, mas o Júlio diz que a Debinha mente: não dá. Então a Debinha mente, o Dedé diz a verdade e o Júlio mente. Confira o Júlio: não é verdade que Debinha e Dedé mentem, então ele mente mesmo. Só o Dedé.',
     },
     {
       tema: 'O que não muda: o resto por 3',
       aula: 18,
+      treino: { nivel: 'basico', jogo: 8, caso: 'mo.inventor.paridade.basic.4' },
       pontos: 5,
       enunciado:
-        'Gabi tem uma folha. A cada vez, ela pega um pedaço e o corta em 4. Depois de alguns cortes, quantos pedaços ela pode ter?',
+        'Debinha tem uma folha. A cada vez, ela pega um pedaço e o corta em 4. Depois de alguns cortes, quantos pedaços ela pode ter?',
       figura: {
         desenho: 'ine-cortes',
         titulo: 'A folha cortada em 4',
@@ -515,42 +558,38 @@ export const CANGURU_E: ProvaDoInventor = {
       simbolos: 'pedaços = 1 + 3 × cortes; 40 = 1 + 3 × 13',
     },
     {
-      tema: 'Quadrado mágico',
+      tema: 'Descobrir a regra da máquina e voltar',
       aula: 27,
+      treino: { nivel: 'intermediario', jogo: 12, caso: 'padroes-recuperacao-1#3' },
       pontos: 5,
       enunciado:
-        'No quadrado mágico, cada linha, coluna e diagonal tem a mesma soma. Que número vai na casa da estrela?',
+        'A máquina multiplica por um número e depois soma outro, sempre os mesmos. Veja a tabela. Que número entrou para sair 61?',
       figura: {
-        desenho: 'ine-magico',
-        titulo: 'O quadrado mágico',
+        desenho: 'arb-maquina',
+        titulo: 'A máquina e a tabela',
         descricao:
-          'Um quadrado 3 por 3. Na linha de cima: 17, uma casa vazia e 13. No centro: 11. No canto de baixo à direita: 5. A estrela está no meio da linha de baixo; as outras casas estão vazias.',
-        valores: {
-          casas: [
-            [17, 0, 13],
-            [0, 11, 0],
-            [0, 0, 5],
-          ],
-          estrela: [2, 1],
-        },
+          'Uma máquina com uma entrada e uma saída. A tabela: entra 2, sai 7; entra 5, sai 16; entra 9, sai 28; entra um número desconhecido, sai 61.',
+        valores: { entradas: [2, 5, 9, '?'], saidas: [7, 16, 28, 61] },
       },
-      alternativas: ['3', '9', '19', '1', '22'],
+      alternativas: ['184', '56', '20', '33', '42'],
       certa: 2,
       porques: {
-        0: '3 é a casa vazia do meio da linha de cima. A estrela fica embaixo dela.',
-        1: '9 é o canto de baixo à esquerda.',
-        3: 'Usou a soma 15, a do quadrado com os números de 1 a 9. Aqui a diagonal dá 33.',
-        4: 'Fez 33 − 11 e esqueceu a casa de cima da coluna.',
+        0: 'Pôs o 61 para entrar: 3 × 61 + 1. O 61 é o número que saiu.',
+        1: 'Viu o 2 virar 7 e achou que a máquina só soma 5. Com o 5 sairia 10, e saiu 16.',
+        3: '33 é quanto a saída subiu, de 28 para 61. Na entrada, isso vale 33 ÷ 3 = 11 a mais que 9.',
+        4: 'Viu o 9 virar 28 e achou que a máquina só soma 19. Com o 2 sairia 21, e saiu 7.',
       },
       comoPensar:
-        'A diagonal já está completa: 17 + 11 + 5 = 33. Na linha de cima, falta 33 − 17 − 13 = 3. Na coluna do meio, 3 + 11 + estrela = 33, então a estrela é 33 − 14 = 19.',
+        'Compare duas colunas: a entrada sobe de 2 para 5, 3 a mais; a saída sobe de 7 para 16, 9 a mais. Cada 1 na entrada vale 3 na saída: a máquina multiplica por 3. Com o 2, isso dá 6, e saiu 7: ela soma 1. Agora volte do 61: tire 1 e fica 60; divida por 3 e dá 20.',
+      simbolos: '3 × 20 + 1 = 61',
     },
     {
       tema: 'Contar códigos pela soma dos algarismos',
       aula: 19,
+      treino: { nivel: 'basico', jogo: 5, caso: 'mo.inventor.contagem.basic.4' },
       pontos: 5,
       enunciado:
-        'O cadeado tem 3 rodas, cada uma de 0 a 9. Lia só lembra que os três algarismos somam 6. Quantos códigos têm essa soma?',
+        'O cadeado tem 3 rodas, cada uma de 0 a 9. Debinha só lembra que os três algarismos somam 6. Quantos códigos têm essa soma?',
       figura: {
         desenho: 'ine-cadeado',
         titulo: 'O cadeado de três rodas',
@@ -572,6 +611,7 @@ export const CANGURU_E: ProvaDoInventor = {
     {
       tema: 'Montagem pelas três vistas (mínimo)',
       aula: 13,
+      treino: { nivel: 'avancado', jogo: 20, caso: 'mo.inventor.cubos.advanced.1' },
       pontos: 5,
       enunciado:
         'As três vistas mostram uma montagem de cubos iguais. A vista de cima tem 6 quadrados. No mínimo, quantos cubos a montagem tem?',
@@ -601,32 +641,38 @@ export const CANGURU_E: ProvaDoInventor = {
         'Cada uma das 6 casas tem pelo menos 1 cubo. A fileira de trás precisa chegar a 3, e as colunas das pontas também: ponha 3 cubos atrás, nas duas pontas. A coluna do meio pede 2, e a fileira da frente também: ponha 2 na frente, no meio. O resto fica com 1: 3 + 3 + 2 + 1 + 1 + 1 = 11.',
     },
     {
-      tema: 'Maior área com cerca fixa',
-      aula: 32,
+      tema: 'A menor diferença com cartões',
+      aula: 7,
+      treino: { nivel: 'basico', jogo: 6, caso: 'mo.inventor.extremos.basic.2' },
       pontos: 5,
       enunciado:
-        'Com 20 m de cerca, Bruno cerca um canteiro retangular encostado num muro, que fecha um dos lados. Os lados medem metros inteiros. Qual é a maior área possível?',
+        'Use quatro dos cinco cartões para formar dois números de dois algarismos. Qual é a menor diferença possível entre os dois números?',
       figura: {
-        desenho: 'ine-muro',
-        titulo: 'O canteiro junto ao muro',
+        desenho: 'cp-cartas',
+        titulo: 'Os cinco cartões',
         descricao:
-          'Um canteiro retangular encostado num muro. Os outros três lados têm cerca: 20 metros ao todo.',
-        valores: { cerca: 20, pergunta: 'maior área: ?' },
+          'Cinco cartões com os números 1, 3, 4, 6 e 8. Embaixo, quatro casas vazias. Legenda: dois números de dois algarismos.',
+        valores: {
+          cartas: [1, 3, 4, 6, 8],
+          vazias: 4,
+          legenda: 'dois números de dois algarismos',
+        },
       },
-      alternativas: ['48 m²', '50 m²', '25 m²', '100 m²', '42 m²'],
+      alternativas: ['5', '3', '13', '1', '8'],
       certa: 1,
       porques: {
-        0: '48 m² vem de 4 por 12 ou de 6 por 8, os vizinhos do maior na tabela.',
-        2: 'Pôs cerca nos 4 lados. O muro fecha um deles.',
-        3: 'Cercou só dois lados. A cerca faz três: os dois que saem do muro e o da frente.',
-        4: 'Fez os três lados quase iguais: 7, 6 e 7. Aqui o melhor não é o quadrado.',
+        0: '5 é 41 − 36. Com o 8 no lugar do 6, o número menor cresce e chega mais perto.',
+        2: '13 é 61 − 48. As dezenas 6 e 4 estão longe. Procure duas dezenas vizinhas.',
+        3: '1 é a diferença entre os cartões 3 e 4. Falta olhar também as unidades.',
+        4: '8 é 46 − 38. Troque a unidade do número maior por uma menor.',
       },
       comoPensar:
-        'Os dois lados que saem do muro são iguais; o da frente leva o resto da cerca. Tabela: 1 e 18 → 18; 2 e 16 → 32; 3 e 14 → 42; 4 e 12 → 48; 5 e 10 → 50; 6 e 8 → 48; 7 e 6 → 42. Depois do 5, a área só diminui. A maior é 50 m².',
+        'Dois números ficam perto quando as dezenas são vizinhas. Aqui, só o 3 e o 4 são vizinhos. O número maior começa com 4 e deve ser o menor possível: 41. O número menor começa com 3 e deve ser o maior possível: 38. A diferença é 41 − 38 = 3.',
     },
     {
       tema: 'Três caixas em barras',
       aula: 8,
+      treino: { nivel: 'basico', jogo: 12, caso: 'mo.inventor.equacao.basic.3' },
       pontos: 5,
       enunciado:
         'Três caixas têm juntas 75 figurinhas. A segunda tem o dobro da primeira, e a terceira tem 5 a mais que a segunda. Quantas há na terceira?',

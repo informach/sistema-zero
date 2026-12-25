@@ -1190,35 +1190,38 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma seta aponta para cima. Ela gira 90° no sentido dos ponteiros do relógio. Para onde passa a apontar?",
+                    "prompt": "Meça o ângulo azul com o transferidor. Quantos graus ele tem?",
                     "hints": [
-                      "Pense no ponteiro do relógio saindo do 12.",
-                      "90° leva o ponteiro do 12 para o 3. Para onde ele aponta?"
+                      "O ângulo não começa no zero. Leia os dois lados dele.",
+                      "Um lado passa no 20, e o outro, no 85. Quantos graus há de um até o outro?"
                     ],
-                    "kind": "choice",
+                    "kind": "numeric",
                     "config": {
-                      "choices": [
-                        {
-                          "id": "opcao-e548f812c0c51f1d2776c430",
-                          "label": "esquerda"
-                        },
-                        {
-                          "id": "opcao-0406b677ef76aa66770415d8",
-                          "label": "direita"
-                        },
-                        {
-                          "id": "opcao-13f9a23f526e784148fcceb0",
-                          "label": "baixo"
-                        }
-                      ]
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "answerId": "opcao-0406b677ef76aa66770415d8",
-                      "explanation": "Como o ponteiro que vai do 12 para o 3: a seta passa a apontar para a direita.",
-                      "feedbackByChoiceId": {
-                        "opcao-e548f812c0c51f1d2776c430": "Esquerda é o giro no outro sentido. Os ponteiros do relógio vão para que lado?",
-                        "opcao-13f9a23f526e784148fcceb0": "Para baixo seria meia-volta, 180°. Aqui são 90°."
-                      }
+                      "value": 65,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 85,
+                          "feedback": "85 é a leitura do segundo lado. O primeiro está no 20, e não no 0."
+                        },
+                        {
+                          "value": 20,
+                          "feedback": "20 é a leitura do primeiro lado."
+                        },
+                        {
+                          "value": 105,
+                          "feedback": "105 somou as duas leituras. O ângulo é o que há entre elas."
+                        },
+                        {
+                          "value": 95,
+                          "feedback": "95 é 180 − 85. Leia os dois lados e veja a diferença."
+                        }
+                      ],
+                      "explanation": "Os lados passam em 20° e em 85°. O ângulo tem 85 − 20 = 65°."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -1306,34 +1309,34 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um ponto é refletido duas vezes no mesmo eixo. Onde ele termina?",
+                    "prompt": "Uma peça girou 90° para a direita e depois mais 180° para a direita. Que giro só, para a esquerda, deixa a peça na mesma posição?",
                     "hints": [
-                      "Faça um reflexo de cada vez.",
-                      "O primeiro leva para o outro lado. E o segundo?"
+                      "Junte os dois giros para a direita. Quanto dá?",
+                      "São 270° para a direita. A volta inteira tem 360°."
                     ],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
-                          "id": "opcao-0a0343ea5c09a638ad4eb636",
-                          "label": "Ao dobro da distância do outro lado"
+                          "id": "opcao-882f8deed62ee76dd7996d01",
+                          "label": "90°"
                         },
                         {
-                          "id": "opcao-c6343c9585d7c7f03882f362",
-                          "label": "Sobre o eixo"
+                          "id": "opcao-ed9d69cda379bb5bd3b1eb51",
+                          "label": "180°"
                         },
                         {
-                          "id": "opcao-53aa1550e553cbd311fc88ce",
-                          "label": "Na posição inicial"
+                          "id": "opcao-bcc211fef1276562b46cf211",
+                          "label": "270°"
                         }
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-53aa1550e553cbd311fc88ce",
-                      "explanation": "O primeiro reflexo leva para o outro lado. O segundo traz de volta.",
+                      "answerId": "opcao-882f8deed62ee76dd7996d01",
+                      "explanation": "90 + 180 = 270° para a direita. Para completar 360° faltam 90°. É o mesmo que girar 90° para a esquerda.",
                       "feedbackByChoiceId": {
-                        "opcao-0a0343ea5c09a638ad4eb636": "A segunda reflexão começa do outro lado e volta. Faça uma de cada vez.",
-                        "opcao-c6343c9585d7c7f03882f362": "Só fica sobre o eixo o ponto que já estava nele."
+                        "opcao-ed9d69cda379bb5bd3b1eb51": "Ela já girou 270° para a direita. Quanto falta para a volta inteira?",
+                        "opcao-bcc211fef1276562b46cf211": "270° é o giro para a direita. Para a esquerda, falta só o que completa a volta."
                       }
                     },
                     "provenance": {
@@ -1800,35 +1803,38 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma seta aponta para cima. Ela gira 90° no sentido dos ponteiros do relógio. Para onde passa a apontar?",
+                    "prompt": "Meça o ângulo azul com o transferidor. Quantos graus ele tem?",
                     "hints": [
-                      "Pense no ponteiro do relógio saindo do 12.",
-                      "90° leva o ponteiro do 12 para o 3. Para onde ele aponta?"
+                      "O ângulo não começa no zero. Leia os dois lados dele.",
+                      "Um lado passa no 20, e o outro, no 85. Quantos graus há de um até o outro?"
                     ],
-                    "kind": "choice",
+                    "kind": "numeric",
                     "config": {
-                      "choices": [
-                        {
-                          "id": "opcao-e548f812c0c51f1d2776c430",
-                          "label": "esquerda"
-                        },
-                        {
-                          "id": "opcao-0406b677ef76aa66770415d8",
-                          "label": "direita"
-                        },
-                        {
-                          "id": "opcao-13f9a23f526e784148fcceb0",
-                          "label": "baixo"
-                        }
-                      ]
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "answerId": "opcao-0406b677ef76aa66770415d8",
-                      "explanation": "Como o ponteiro que vai do 12 para o 3: a seta passa a apontar para a direita.",
-                      "feedbackByChoiceId": {
-                        "opcao-e548f812c0c51f1d2776c430": "Esquerda é o giro no outro sentido. Os ponteiros do relógio vão para que lado?",
-                        "opcao-13f9a23f526e784148fcceb0": "Para baixo seria meia-volta, 180°. Aqui são 90°."
-                      }
+                      "value": 65,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 85,
+                          "feedback": "85 é a leitura do segundo lado. O primeiro está no 20, e não no 0."
+                        },
+                        {
+                          "value": 20,
+                          "feedback": "20 é a leitura do primeiro lado."
+                        },
+                        {
+                          "value": 105,
+                          "feedback": "105 somou as duas leituras. O ângulo é o que há entre elas."
+                        },
+                        {
+                          "value": 95,
+                          "feedback": "95 é 180 − 85. Leia os dois lados e veja a diferença."
+                        }
+                      ],
+                      "explanation": "Os lados passam em 20° e em 85°. O ângulo tem 85 − 20 = 65°."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -1916,34 +1922,34 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um ponto é refletido duas vezes no mesmo eixo. Onde ele termina?",
+                    "prompt": "Uma peça girou 90° para a direita e depois mais 180° para a direita. Que giro só, para a esquerda, deixa a peça na mesma posição?",
                     "hints": [
-                      "Faça um reflexo de cada vez.",
-                      "O primeiro leva para o outro lado. E o segundo?"
+                      "Junte os dois giros para a direita. Quanto dá?",
+                      "São 270° para a direita. A volta inteira tem 360°."
                     ],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
-                          "id": "opcao-0a0343ea5c09a638ad4eb636",
-                          "label": "Ao dobro da distância do outro lado"
+                          "id": "opcao-882f8deed62ee76dd7996d01",
+                          "label": "90°"
                         },
                         {
-                          "id": "opcao-c6343c9585d7c7f03882f362",
-                          "label": "Sobre o eixo"
+                          "id": "opcao-ed9d69cda379bb5bd3b1eb51",
+                          "label": "180°"
                         },
                         {
-                          "id": "opcao-53aa1550e553cbd311fc88ce",
-                          "label": "Na posição inicial"
+                          "id": "opcao-bcc211fef1276562b46cf211",
+                          "label": "270°"
                         }
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-53aa1550e553cbd311fc88ce",
-                      "explanation": "O primeiro reflexo leva para o outro lado. O segundo traz de volta.",
+                      "answerId": "opcao-882f8deed62ee76dd7996d01",
+                      "explanation": "90 + 180 = 270° para a direita. Para completar 360° faltam 90°. É o mesmo que girar 90° para a esquerda.",
                       "feedbackByChoiceId": {
-                        "opcao-0a0343ea5c09a638ad4eb636": "A segunda reflexão começa do outro lado e volta. Faça uma de cada vez.",
-                        "opcao-c6343c9585d7c7f03882f362": "Só fica sobre o eixo o ponto que já estava nele."
+                        "opcao-ed9d69cda379bb5bd3b1eb51": "Ela já girou 270° para a direita. Quanto falta para a volta inteira?",
+                        "opcao-bcc211fef1276562b46cf211": "270° é o giro para a direita. Para a esquerda, falta só o que completa a volta."
                       }
                     },
                     "provenance": {
@@ -3098,35 +3104,38 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um ponto sai de x = 12 e para em x = 5. Quantas casas ele andou para a esquerda?",
-                    "hints": ["Conte as casas de 12 até 5.", "12 − 5 = ?"],
+                    "prompt": "Um triângulo tem cantos em (1, 1), (4, 1) e (1, 3). Multiplique todas as coordenadas por 2. Qual é a área do triângulo novo?",
+                    "hints": [
+                      "Os cantos novos são (2, 2), (8, 2) e (2, 6). Quanto medem a base e a altura?",
+                      "A base mede 6 e a altura mede 4. O triângulo é metade do retângulo."
+                    ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 7,
+                      "value": 12,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 17,
-                          "feedback": "17 é 12 + 5. Conte as casas entre os dois."
-                        },
-                        {
-                          "value": -7,
-                          "feedback": "A pergunta já diz que é para a esquerda. Escreva só a quantidade."
+                          "value": 3,
+                          "feedback": "3 é a área do triângulo antigo."
                         },
                         {
                           "value": 6,
-                          "feedback": "Conte os passos, não os números do meio."
+                          "feedback": "6 dobrou a área. A base dobrou e a altura também dobrou."
                         },
                         {
-                          "value": 8,
-                          "feedback": "Você contou também a casa de partida."
+                          "value": 24,
+                          "feedback": "24 é o retângulo de 6 por 4. O triângulo é metade."
+                        },
+                        {
+                          "value": 10,
+                          "feedback": "10 somou a base com a altura."
                         }
                       ],
-                      "explanation": "12 − 5 = 7 casas para a esquerda."
+                      "explanation": "A base vai a 6 e a altura vai a 4: 6 × 4 ÷ 2 = 12. A área ficou 4 vezes maior."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -3309,35 +3318,38 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um ponto sai de x = 12 e para em x = 5. Quantas casas ele andou para a esquerda?",
-                    "hints": ["Conte as casas de 12 até 5.", "12 − 5 = ?"],
+                    "prompt": "Um triângulo tem cantos em (1, 1), (4, 1) e (1, 3). Multiplique todas as coordenadas por 2. Qual é a área do triângulo novo?",
+                    "hints": [
+                      "Os cantos novos são (2, 2), (8, 2) e (2, 6). Quanto medem a base e a altura?",
+                      "A base mede 6 e a altura mede 4. O triângulo é metade do retângulo."
+                    ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 7,
+                      "value": 12,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 17,
-                          "feedback": "17 é 12 + 5. Conte as casas entre os dois."
-                        },
-                        {
-                          "value": -7,
-                          "feedback": "A pergunta já diz que é para a esquerda. Escreva só a quantidade."
+                          "value": 3,
+                          "feedback": "3 é a área do triângulo antigo."
                         },
                         {
                           "value": 6,
-                          "feedback": "Conte os passos, não os números do meio."
+                          "feedback": "6 dobrou a área. A base dobrou e a altura também dobrou."
                         },
                         {
-                          "value": 8,
-                          "feedback": "Você contou também a casa de partida."
+                          "value": 24,
+                          "feedback": "24 é o retângulo de 6 por 4. O triângulo é metade."
+                        },
+                        {
+                          "value": 10,
+                          "feedback": "10 somou a base com a altura."
                         }
                       ],
-                      "explanation": "12 − 5 = 7 casas para a esquerda."
+                      "explanation": "A base vai a 6 e a altura vai a 4: 6 × 4 ÷ 2 = 12. A área ficou 4 vezes maior."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",

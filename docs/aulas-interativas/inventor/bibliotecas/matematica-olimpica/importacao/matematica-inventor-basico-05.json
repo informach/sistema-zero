@@ -17,7 +17,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 120",
-        "description": "Resolver, conferir e explicar uma relação de espacial.",
+        "description": "Resolver, conferir e explicar: volume em litros.",
         "objectives": [
           {
             "key": "objetivo",
@@ -85,10 +85,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um bloco retangular tem dimensões 6, 3 e 2. Qual é seu volume?",
+                    "prompt": "Um aquário tem 5 dm de comprimento, 4 dm de largura e 2 dm de altura. Em cada dm³ cabe 1 litro. Quantos litros cabem nele?",
                     "hints": [
-                      "O volume é comprimento × largura × altura. Comece pelos dois primeiros.",
-                      "6 × 3 = 18. Agora 18 × 2 = ?"
+                      "1 dm³ é um cubo com 1 dm de lado. Conte quantos cubos cabem no fundo.",
+                      "No fundo cabem 5 × 4 = 20 cubos. São 2 camadas."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -96,31 +96,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 36,
+                      "value": 40,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 18,
-                          "feedback": "18 é só o fundo do bloco. Falta multiplicar pela altura, 2."
+                          "value": 20,
+                          "feedback": "20 litros enchem só a primeira camada."
                         },
                         {
                           "value": 11,
-                          "feedback": "11 soma as medidas. O volume multiplica."
+                          "feedback": "11 soma as medidas. Para o volume, multiplique."
                         },
                         {
-                          "value": 72,
-                          "feedback": "Essa é a medida das faces de fora. O volume conta o que cabe dentro."
+                          "value": 400,
+                          "feedback": "Cada dm³ vale 1 litro, e não 10."
                         },
                         {
-                          "value": 6,
-                          "feedback": "Falta multiplicar por 6."
-                        },
-                        {
-                          "value": 12,
-                          "feedback": "Falta multiplicar por 3."
+                          "value": 76,
+                          "feedback": "76 é a medida das faces de fora."
                         }
                       ],
-                      "explanation": "6 × 3 × 2 = 36. Cabem 36 cubos de medida 1."
+                      "explanation": "5 × 4 × 2 = 40 dm³, e cada dm³ leva 1 litro: 40 litros."
                     },
                     "representationTools": "math-board"
                   }
@@ -154,7 +150,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Espacial",
+              "topic": "Figuras espaciais",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -191,7 +187,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 121",
-        "description": "Resolver, conferir e explicar uma relação de espacial.",
+        "description": "Resolver, conferir e explicar: dobrar a aresta.",
         "objectives": [
           {
             "key": "objetivo",
@@ -259,10 +255,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um bloco retangular tem dimensões 2, 4 e 2. Qual é seu volume?",
+                    "prompt": "A aresta de um cubo dobrou de tamanho. O volume ficou quantas vezes o de antes?",
                     "hints": [
-                      "O volume é comprimento × largura × altura. Comece pelos dois primeiros.",
-                      "2 × 4 = 8. Agora 8 × 2 = ?"
+                      "O cubo novo tem 2 cubos antigos em cada direção: comprimento, largura e altura.",
+                      "Cabem 2 × 2 = 4 em cada camada. Quantas camadas são?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -270,23 +266,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 16,
+                      "value": 8,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 8,
-                          "feedback": "Falta multiplicar por 2."
-                        },
-                        {
-                          "value": 40,
-                          "feedback": "Essa é a medida das faces de fora. O volume conta o que cabe dentro."
+                          "value": 2,
+                          "feedback": "2 é o que cresceu a aresta. O cubo cresce nas três direções."
                         },
                         {
                           "value": 4,
-                          "feedback": "Falta multiplicar por 4."
+                          "feedback": "4 é uma camada só. São 2 camadas."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "6 é 2 + 2 + 2. As três direções se multiplicam."
                         }
                       ],
-                      "explanation": "2 × 4 × 2 = 16. Cabem 16 cubos de medida 1."
+                      "explanation": "São 2 × 2 × 2 = 8 cubos antigos dentro do novo."
                     },
                     "representationTools": "math-board"
                   }
@@ -320,7 +316,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Espacial",
+              "topic": "Figuras espaciais",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -357,7 +353,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 122",
-        "description": "Resolver, conferir e explicar uma relação de conjuntos.",
+        "description": "Resolver, conferir e explicar: dois grupos no diagrama.",
         "objectives": [
           {
             "key": "objetivo",
@@ -425,31 +421,38 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Dedé chamou 9 amigos. 4 jogam xadrez e os outros jogam damas. Quantos jogam damas?",
-                    "hints": ["Tire do total quem está no primeiro grupo.", "9 − 4 = ?"],
+                    "prompt": "Na turma, 5 crianças jogam só xadrez, 4 jogam só damas e 3 jogam os dois. Quantas crianças jogam xadrez?",
+                    "hints": [
+                      "O círculo do xadrez tem duas partes. Quem está em cada uma?",
+                      "Quem joga os dois também joga xadrez: 5 + 3 = ?"
+                    ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 5,
+                      "value": 8,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 13,
-                          "feedback": "13 soma os 4 outra vez. Eles já estão dentro dos 9."
+                          "value": 5,
+                          "feedback": "5 são as que jogam só xadrez. As 3 do meio também jogam."
                         },
                         {
-                          "value": 4,
-                          "feedback": "4 é quem joga xadrez. A pergunta quer quem joga damas."
+                          "value": 12,
+                          "feedback": "12 é a turma toda. As 4 do outro lado não jogam xadrez."
+                        },
+                        {
+                          "value": 3,
+                          "feedback": "3 são as que jogam os dois."
                         },
                         {
                           "value": 9,
-                          "feedback": "9 são todos os amigos. Uma parte joga xadrez."
+                          "feedback": "Quem joga só damas não entra. Junte o 5 com o 3 do meio."
                         }
                       ],
-                      "explanation": "9 − 4 = 5. 5 amigos jogam damas."
+                      "explanation": "Jogam xadrez as 5 que só jogam xadrez e as 3 que jogam os dois: 5 + 3 = 8."
                     },
                     "representationTools": "math-board"
                   }
@@ -520,7 +523,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 123",
-        "description": "Resolver, conferir e explicar uma relação de conjuntos.",
+        "description": "Resolver, conferir e explicar: dois grupos no diagrama.",
         "objectives": [
           {
             "key": "objetivo",
@@ -588,31 +591,38 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Dedé chamou 11 amigos. 5 jogam basquete e os outros jogam vôlei. Quantos jogam vôlei?",
-                    "hints": ["Tire do total quem está no primeiro grupo.", "11 − 5 = ?"],
+                    "prompt": "Na turma, 10 crianças gostam de bola, 8 gostam de corda e 3 gostam dos dois. Quantas gostam de pelo menos um dos dois?",
+                    "hints": [
+                      "As 3 do meio já estão dentro das 10 e dentro das 8. Ache quem gosta só de bola.",
+                      "Só bola: 10 − 3 = 7. Só corda: 8 − 3 = 5. Junte com as 3 do meio."
+                    ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 6,
+                      "value": 15,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 16,
-                          "feedback": "16 soma os 5 outra vez. Eles já estão dentro dos 11."
+                          "value": 18,
+                          "feedback": "18 contou as 3 do meio duas vezes, uma em cada círculo."
                         },
                         {
-                          "value": 5,
-                          "feedback": "5 é quem joga basquete. A pergunta quer quem joga vôlei."
+                          "value": 12,
+                          "feedback": "12 deixou de fora as 3 que gostam dos dois."
                         },
                         {
-                          "value": 11,
-                          "feedback": "11 são todos os amigos. Uma parte joga basquete."
+                          "value": 21,
+                          "feedback": "21 somou as três contas. As 3 já estavam nas 10 e nas 8."
+                        },
+                        {
+                          "value": 7,
+                          "feedback": "7 são as que gostam só de bola."
                         }
                       ],
-                      "explanation": "11 − 5 = 6. 6 amigos jogam vôlei."
+                      "explanation": "Só bola são 7, só corda são 5 e os dois são 3: 7 + 5 + 3 = 15."
                     },
                     "representationTools": "math-board"
                   }
@@ -683,7 +693,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 124",
-        "description": "Resolver, conferir e explicar uma relação de conjuntos.",
+        "description": "Resolver, conferir e explicar: quem ficou fora dos grupos.",
         "objectives": [
           {
             "key": "objetivo",
@@ -751,31 +761,38 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Dedé chamou 9 amigos. 6 jogam dominó e os outros jogam memória. Quantos jogam memória?",
-                    "hints": ["Tire do total quem está no primeiro grupo.", "9 − 6 = ?"],
+                    "prompt": "A turma tem 20 crianças. 9 têm gato, 7 têm cachorro e 4 têm os dois. Quantas não têm nem gato nem cachorro?",
+                    "hints": [
+                      "Primeiro ache quantas têm pelo menos um bicho. Cuidado com as 4 que têm os dois.",
+                      "Só gato: 5. Só cachorro: 3. Com as 4 do meio, são 12. Quantas faltam para 20?"
+                    ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 3,
+                      "value": 8,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 15,
-                          "feedback": "15 soma os 6 outra vez. Eles já estão dentro dos 9."
+                          "value": 4,
+                          "feedback": "4 vem de 20 − 9 − 7. As que têm os dois foram tiradas duas vezes."
                         },
                         {
-                          "value": 6,
-                          "feedback": "6 é quem joga dominó. A pergunta quer quem joga memória."
+                          "value": 12,
+                          "feedback": "12 são as que têm algum bicho. Falta ver quem ficou de fora."
                         },
                         {
-                          "value": 9,
-                          "feedback": "9 são todos os amigos. Uma parte joga dominó."
+                          "value": 0,
+                          "feedback": "9 + 7 + 4 = 20 conta a mesma criança mais de uma vez."
+                        },
+                        {
+                          "value": 16,
+                          "feedback": "16 conta duas vezes as que têm os dois. E falta tirar de 20."
                         }
                       ],
-                      "explanation": "9 − 6 = 3. 3 amigos jogam memória."
+                      "explanation": "Têm algum bicho 5 + 4 + 3 = 12 crianças. Ficam de fora 20 − 12 = 8."
                     },
                     "representationTools": "math-board"
                   }
@@ -846,7 +863,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 125",
-        "description": "Resolver, conferir e explicar uma relação de conjuntos.",
+        "description": "Resolver, conferir e explicar: três grupos no diagrama.",
         "objectives": [
           {
             "key": "objetivo",
@@ -914,31 +931,38 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Dedé chamou 6 amigos. 2 jogam pingue-pongue e os outros jogam peteca. Quantos jogam peteca?",
-                    "hints": ["Tire do total quem está no primeiro grupo.", "6 − 2 = ?"],
+                    "prompt": "No desenho, cada número conta crianças. Quantas gostam de exatamente dois dos três esportes?",
+                    "hints": [
+                      "Procure as partes que ficam dentro de dois círculos só. A do meio fica dentro dos três.",
+                      "São três partes: futebol com vôlei, futebol com natação e vôlei com natação. Some as três."
+                    ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 4,
+                      "value": 6,
                       "tolerance": 0,
                       "misreads": [
                         {
                           "value": 8,
-                          "feedback": "8 soma os 2 outra vez. Eles já estão dentro dos 6."
+                          "feedback": "8 contou também as 2 do meio, que gostam dos três."
                         },
                         {
                           "value": 2,
-                          "feedback": "2 é quem joga pingue-pongue. A pergunta quer quem joga peteca."
+                          "feedback": "2 são as que gostam dos três esportes."
                         },
                         {
-                          "value": 6,
-                          "feedback": "6 são todos os amigos. Uma parte joga pingue-pongue."
+                          "value": 23,
+                          "feedback": "23 é todo mundo."
+                        },
+                        {
+                          "value": 15,
+                          "feedback": "15 são as que gostam de um esporte só."
                         }
                       ],
-                      "explanation": "6 − 2 = 4. 4 amigos jogam peteca."
+                      "explanation": "Gostam de dois esportes 3 + 2 + 1 = 6 crianças. As 2 do meio gostam dos três."
                     },
                     "representationTools": "math-board"
                   }
@@ -1009,7 +1033,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 126",
-        "description": "Resolver, conferir e explicar uma relação de operacoes.",
+        "description": "Resolver, conferir e explicar: três grupos no diagrama.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1077,10 +1101,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Há 4 caixas com 5 peças em cada. Quantas peças há ao todo?",
+                    "prompt": "Agora são outras crianças. Quantas gostam de futebol?",
                     "hints": [
-                      "São 4 caixas, e cada uma tem 5 peças. Repita o 5 uma vez para cada caixa.",
-                      "4 × 5 = ?"
+                      "O círculo do futebol tem quatro partes. Ache as quatro no desenho.",
+                      "Some a parte só do futebol com as três que ele divide com os outros."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1088,23 +1112,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 20,
+                      "value": 10,
                       "tolerance": 0,
                       "misreads": [
                         {
+                          "value": 4,
+                          "feedback": "4 são as que gostam só de futebol. O círculo dele tem mais três partes."
+                        },
+                        {
                           "value": 9,
-                          "feedback": "9 é 4 + 5. Cada uma das 4 caixas tem 5 peças."
+                          "feedback": "9 esqueceu a do meio, que está nos três círculos."
                         },
                         {
-                          "value": 16,
-                          "feedback": "16 conta 4 peças em cada caixa. São 5."
+                          "value": 20,
+                          "feedback": "20 é todo mundo."
                         },
                         {
-                          "value": 15,
-                          "feedback": "15 são as peças de 3 caixas. Falta uma caixa."
+                          "value": 6,
+                          "feedback": "6 são as que gostam de futebol e de mais algum. Faltam as que gostam só de futebol."
                         }
                       ],
-                      "explanation": "4 caixas com 5 peças: 4 × 5 = 20 peças."
+                      "explanation": "Dentro do círculo do futebol: 4 + 2 + 3 + 1 = 10 crianças."
                     },
                     "representationTools": "math-board"
                   }
@@ -1138,7 +1166,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Operacoes",
+              "topic": "Operações",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -1175,7 +1203,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 127",
-        "description": "Resolver, conferir e explicar uma relação de operacoes.",
+        "description": "Resolver, conferir e explicar: três grupos no diagrama.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1243,10 +1271,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Há 5 caixas com 6 peças em cada. Quantas peças há ao todo?",
+                    "prompt": "O desenho mostra 25 crianças. Falta escrever quantas gostam só de natação. Que número é?",
                     "hints": [
-                      "São 5 caixas, e cada uma tem 6 peças. Repita o 6 uma vez para cada caixa.",
-                      "5 × 6 = ?"
+                      "Some todos os números que aparecem no desenho.",
+                      "Os números que aparecem somam 19. Quanto falta para 25?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1254,23 +1282,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 30,
+                      "value": 6,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 11,
-                          "feedback": "11 é 5 + 6. Cada uma das 5 caixas tem 6 peças."
+                          "value": 19,
+                          "feedback": "19 é a soma das partes que já têm número. Falta chegar a 25."
                         },
                         {
                           "value": 25,
-                          "feedback": "25 conta 5 peças em cada caixa. São 6."
+                          "feedback": "25 é a turma toda."
                         },
                         {
-                          "value": 24,
-                          "feedback": "24 são as peças de 4 caixas. Falta uma caixa."
+                          "value": 5,
+                          "feedback": "5 já está escrito no futebol. Some tudo e compare com 25."
                         }
                       ],
-                      "explanation": "5 caixas com 6 peças: 5 × 6 = 30 peças."
+                      "explanation": "As partes escritas somam 5 + 6 + 3 + 2 + 1 + 2 = 19. Faltam 25 − 19 = 6."
                     },
                     "representationTools": "math-board"
                   }
@@ -1304,7 +1332,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Operacoes",
+              "topic": "Operações",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -1341,7 +1369,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 128",
-        "description": "Resolver, conferir e explicar uma relação de operacoes.",
+        "description": "Resolver, conferir e explicar: contagem com restrição.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1409,10 +1437,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Há 6 caixas com 3 peças em cada. Quantas peças há ao todo?",
+                    "prompt": "Um lanche tem 1 pão e 1 suco. Há 3 pães e 4 sucos, mas o pão doce não sai com suco de limão. Quantos lanches dá para montar?",
                     "hints": [
-                      "São 6 caixas, e cada uma tem 3 peças. Repita o 3 uma vez para cada caixa.",
-                      "6 × 3 = ?"
+                      "Conte primeiro todos os pares. Depois veja quais não podem.",
+                      "Todos os pares são 3 × 4 = 12. Quantos deles são proibidos?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1420,23 +1448,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 18,
+                      "value": 11,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 9,
-                          "feedback": "9 é 6 + 3. Cada uma das 6 caixas tem 3 peças."
-                        },
-                        {
                           "value": 12,
-                          "feedback": "12 conta 2 peças em cada caixa. São 3."
+                          "feedback": "12 inclui o pão doce com suco de limão, que não pode."
                         },
                         {
-                          "value": 15,
-                          "feedback": "15 são as peças de 5 caixas. Falta uma caixa."
+                          "value": 7,
+                          "feedback": "7 soma pães e sucos. Cada pão pode sair com vários sucos."
+                        },
+                        {
+                          "value": 8,
+                          "feedback": "8 tirou o pão doce de todos os sucos. Só com limão ele não sai."
+                        },
+                        {
+                          "value": 9,
+                          "feedback": "9 tirou o limão de todos os pães. Só com pão doce ele não sai."
                         }
                       ],
-                      "explanation": "6 caixas com 3 peças: 6 × 3 = 18 peças."
+                      "explanation": "São 3 × 4 = 12 pares, e só 1 é proibido: 12 − 1 = 11."
                     },
                     "representationTools": "math-board"
                   }
@@ -1470,7 +1502,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Operacoes",
+              "topic": "Operações",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -1507,7 +1539,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 129",
-        "description": "Resolver, conferir e explicar uma relação de operacoes.",
+        "description": "Resolver, conferir e explicar: contagem com restrição.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1575,10 +1607,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Há 2 caixas com 4 peças em cada. Quantas peças há ao todo?",
+                    "prompt": "Com os algarismos 0, 3, 6 e 9, quantos números de dois algarismos diferentes dá para formar?",
                     "hints": [
-                      "São 2 caixas, e cada uma tem 4 peças. Repita o 4 uma vez para cada caixa.",
-                      "2 × 4 = ?"
+                      "Escolha primeiro a dezena. O 0 pode ficar nela?",
+                      "A dezena tem 3 opções. Para cada uma, sobram 3 algarismos para a unidade."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1586,19 +1618,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 8,
+                      "value": 9,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 6,
-                          "feedback": "6 conta 3 peças em cada caixa. São 4."
+                          "value": 12,
+                          "feedback": "12 contou números como 03, que tem um algarismo só."
                         },
                         {
-                          "value": 4,
-                          "feedback": "4 são as peças de 1 caixa. Falta uma caixa."
+                          "value": 16,
+                          "feedback": "16 deixou repetir e começar com 0."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "6 esqueceu o 0 na unidade: 30, 60 e 90 também valem."
                         }
                       ],
-                      "explanation": "2 caixas com 4 peças: 2 × 4 = 8 peças."
+                      "explanation": "A dezena pode ser 3, 6 ou 9. Para cada uma há 3 unidades: 3 × 3 = 9 números."
                     },
                     "representationTools": "math-board"
                   }
@@ -1632,7 +1668,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Operacoes",
+              "topic": "Operações",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -1669,7 +1705,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 130",
-        "description": "Resolver, conferir e explicar uma relação de medidas unidades.",
+        "description": "Resolver, conferir e explicar: números negativos no termômetro.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1737,35 +1773,38 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "4 metros correspondem a quantos centímetros?",
-                    "hints": ["1 metro tem 100 centímetros. E 4 metros?", "4 × 100 = ?"],
+                    "prompt": "De manhã fazia −3 °C. A temperatura subiu 8 graus. Quanto o termômetro marca agora?",
+                    "hints": [
+                      "Comece no −3 e suba de 1 em 1. Para onde você vai depois do −1?",
+                      "Do −3 até o 0 são 3 graus. Quantos ainda faltam dos 8?"
+                    ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 400,
+                      "value": 5,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 40,
-                          "feedback": "40 é 4 × 10. Um metro tem 100 centímetros."
+                          "value": 11,
+                          "feedback": "11 esqueceu o sinal de menos. A temperatura começou abaixo de zero."
                         },
                         {
-                          "value": 4000,
-                          "feedback": "4000 é 4 × 1.000. Um metro tem 100 centímetros."
+                          "value": -11,
+                          "feedback": "Subir deixa mais quente. Ande para a direita, passando pelo 0."
                         },
                         {
-                          "value": 104,
-                          "feedback": "104 é 100 + 4. São 4 vezes 100."
+                          "value": -5,
+                          "feedback": "Depois do 0, os números perdem o sinal de menos."
                         },
                         {
                           "value": 4,
-                          "feedback": "Essa é a medida em metros. Troque cada metro por 100 centímetros."
+                          "feedback": "Conte os passos, não os números: do −3 para o −2 é 1 passo."
                         }
                       ],
-                      "explanation": "4 × 100 = 400. 4 metros são 400 centímetros."
+                      "explanation": "Do −3 até o 0 são 3 graus. Faltam 5, e a temperatura chega a 5 °C."
                     },
                     "representationTools": "math-board"
                   }
@@ -1799,7 +1838,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Medidas unidades",
+              "topic": "Medidas e unidades",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -1836,7 +1875,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 131",
-        "description": "Resolver, conferir e explicar uma relação de medidas unidades.",
+        "description": "Resolver, conferir e explicar: números negativos nos andares.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1904,35 +1943,38 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "5 metros correspondem a quantos centímetros?",
-                    "hints": ["1 metro tem 100 centímetros. E 5 metros?", "5 × 100 = ?"],
+                    "prompt": "O elevador está no andar −2. Ele desce 1 andar e depois sobe 5. Em que andar ele para?",
+                    "hints": [
+                      "Descer do −2 leva a um número menor. Qual vem antes do −2 na reta?",
+                      "Ele desce até o −3. Agora conte 5 andares para cima a partir do −3."
+                    ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 500,
+                      "value": 2,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 50,
-                          "feedback": "50 é 5 × 10. Um metro tem 100 centímetros."
+                          "value": 4,
+                          "feedback": "4 subiu 6. Primeiro o elevador desce até o −3."
                         },
                         {
-                          "value": 5000,
-                          "feedback": "5000 é 5 × 1.000. Um metro tem 100 centímetros."
+                          "value": 3,
+                          "feedback": "3 subiu 5 a partir do −2. Ele desceu 1 andar antes."
                         },
                         {
-                          "value": 105,
-                          "feedback": "105 é 100 + 5. São 5 vezes 100."
+                          "value": -8,
+                          "feedback": "Subir leva para números maiores. Do −3, suba 5."
                         },
                         {
-                          "value": 5,
-                          "feedback": "Essa é a medida em metros. Troque cada metro por 100 centímetros."
+                          "value": 1,
+                          "feedback": "Conte os andares que ele passa. Do −3 para o −2 já é 1."
                         }
                       ],
-                      "explanation": "5 × 100 = 500. 5 metros são 500 centímetros."
+                      "explanation": "Do −2, ele desce para o −3. Subindo 5: −2, −1, 0, 1, 2. Ele para no andar 2."
                     },
                     "representationTools": "math-board"
                   }
@@ -1966,7 +2008,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Medidas unidades",
+              "topic": "Medidas e unidades",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -2003,7 +2045,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 132",
-        "description": "Resolver, conferir e explicar uma relação de medidas unidades.",
+        "description": "Resolver, conferir e explicar: fração na reta numérica.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2071,35 +2113,38 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "6 metros correspondem a quantos centímetros?",
-                    "hints": ["1 metro tem 100 centímetros. E 6 metros?", "6 × 100 = ?"],
+                    "prompt": "Na reta, cada inteiro está dividido em 5 partes iguais. A marca laranja está 2 partes depois do 1. Que fração é essa?",
+                    "hints": [
+                      "Conte quantos quintos há do 0 até o 1. Depois continue contando.",
+                      "Do 0 ao 1 são 5 quintos. Mais 2 quintos: 5/5 + 2/5 = ?"
+                    ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 600,
+                      "value": 1.4,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 60,
-                          "feedback": "60 é 6 × 10. Um metro tem 100 centímetros."
+                          "value": 0.4,
+                          "feedback": "2/5 conta só depois do 1. Conte desde o 0."
                         },
                         {
-                          "value": 6000,
-                          "feedback": "6000 é 6 × 1.000. Um metro tem 100 centímetros."
+                          "value": 0.7,
+                          "feedback": "7/10 contou as 10 partes dos dois inteiros. Cada inteiro tem 5 partes."
                         },
                         {
-                          "value": 106,
-                          "feedback": "106 é 100 + 6. São 6 vezes 100."
+                          "value": 0.7142857142857143,
+                          "feedback": "Os números estão trocados. Embaixo vai em quantas partes está cada inteiro."
                         },
                         {
-                          "value": 6,
-                          "feedback": "Essa é a medida em metros. Troque cada metro por 100 centímetros."
+                          "value": 0.5,
+                          "feedback": "Conte os risquinhos: são 5 partes em cada inteiro."
                         }
                       ],
-                      "explanation": "6 × 100 = 600. 6 metros são 600 centímetros."
+                      "explanation": "Do 0 ao 1 são 5 quintos. Com mais 2, são 7 quintos: 7/5."
                     },
                     "representationTools": "math-board"
                   }
@@ -2133,7 +2178,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Medidas unidades",
+              "topic": "Medidas e unidades",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -2170,7 +2215,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 133",
-        "description": "Resolver, conferir e explicar uma relação de medidas unidades.",
+        "description": "Resolver, conferir e explicar: litros e mililitros.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2238,35 +2283,38 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "2 metros correspondem a quantos centímetros?",
-                    "hints": ["1 metro tem 100 centímetros. E 2 metros?", "2 × 100 = ?"],
+                    "prompt": "Uma garrafa tem 1,5 litro de suco. Cada copo leva 250 mL. Quantos copos ela enche?",
+                    "hints": [
+                      "Passe tudo para a mesma medida. Quantos mL tem 1,5 litro?",
+                      "1 litro são 1000 mL, então 1,5 litro são 1500 mL. Quantas vezes 250 cabe em 1500?"
+                    ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 200,
+                      "value": 6,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 20,
-                          "feedback": "20 é 2 × 10. Um metro tem 100 centímetros."
+                          "value": 4,
+                          "feedback": "4 copos usam 1 litro. Ainda falta meio litro."
                         },
                         {
-                          "value": 2000,
-                          "feedback": "2000 é 2 × 1.000. Um metro tem 100 centímetros."
+                          "value": 5,
+                          "feedback": "5 × 250 = 1250. Ainda sobra suco para mais um."
                         },
                         {
-                          "value": 102,
-                          "feedback": "102 é 100 + 2. São 2 vezes 100."
+                          "value": 15,
+                          "feedback": "Meio litro são 500 mL. Faça 1000 + 500."
                         },
                         {
-                          "value": 2,
-                          "feedback": "Essa é a medida em metros. Troque cada metro por 100 centímetros."
+                          "value": 60,
+                          "feedback": "60 copos usariam 15 000 mL. Confira os zeros: 1,5 litro são 1500 mL."
                         }
                       ],
-                      "explanation": "2 × 100 = 200. 2 metros são 200 centímetros."
+                      "explanation": "1,5 litro são 1500 mL, e 6 × 250 = 1500. A garrafa enche 6 copos."
                     },
                     "representationTools": "math-board"
                   }
@@ -2300,7 +2348,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Medidas unidades",
+              "topic": "Medidas e unidades",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -2337,7 +2385,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 134",
-        "description": "Resolver, conferir e explicar uma relação de calendario.",
+        "description": "Resolver, conferir e explicar uma relação de calendário.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2477,7 +2525,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Calendario",
+              "topic": "Calendário",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -2514,7 +2562,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 135",
-        "description": "Resolver, conferir e explicar uma relação de calendario.",
+        "description": "Resolver, conferir e explicar: intervalo de dias.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2582,45 +2630,38 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Hoje é segunda-feira. Que dia da semana será daqui a 40 dias?",
+                    "prompt": "Uma viagem vai de 25 de junho a 6 de julho, contando o primeiro e o último dia. Quantos dias ela dura?",
                     "hints": [
-                      "A cada 7 dias, o dia da semana se repete. Quantos dias sobram depois das semanas inteiras?",
-                      "40 = 7 × 5 + 5. Conte 5 dias a partir de hoje."
+                      "Junho tem 30 dias. Conte quantos dias da viagem caem em junho.",
+                      "De 25 a 30 de junho são 6 dias. Em julho são mais 6."
                     ],
-                    "kind": "choice",
+                    "kind": "numeric",
                     "config": {
-                      "choices": [
-                        {
-                          "id": "opcao-9ecc5bf22551d29639568f7c",
-                          "label": "Segunda-feira"
-                        },
-                        {
-                          "id": "opcao-c2596bce1e8ee635f5510a98",
-                          "label": "Quinta-feira"
-                        },
-                        {
-                          "id": "opcao-9409289c39a06755ff9bec1f",
-                          "label": "Sexta-feira"
-                        },
-                        {
-                          "id": "opcao-f7a8575b1a8fe0094d86318e",
-                          "label": "Sábado"
-                        },
-                        {
-                          "id": "opcao-424e93aa51340639238f61ec",
-                          "label": "Domingo"
-                        }
-                      ]
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "answerId": "opcao-f7a8575b1a8fe0094d86318e",
-                      "explanation": "40 dias são 5 semanas inteiras e mais 5 dias. Depois das semanas inteiras é segunda-feira de novo. Com mais 5 dias, é sábado.",
-                      "feedbackByChoiceId": {
-                        "opcao-9ecc5bf22551d29639568f7c": "Você contou só as 5 semanas inteiras, que são 35 dias. Ainda sobram dias até o dia 40.",
-                        "opcao-c2596bce1e8ee635f5510a98": "Depois das 5 semanas inteiras, sobram mais de 3 dias.",
-                        "opcao-9409289c39a06755ff9bec1f": "Você parou um dia antes. Hoje é o dia 0. O dia 1 já é terça-feira.",
-                        "opcao-424e93aa51340639238f61ec": "Você passou um dia. Conte só os dias que sobram depois das semanas inteiras."
-                      }
+                      "value": 12,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 11,
+                          "feedback": "11 esqueceu de contar o primeiro dia."
+                        },
+                        {
+                          "value": 19,
+                          "feedback": "19 é 25 − 6. Os meses são diferentes."
+                        },
+                        {
+                          "value": 13,
+                          "feedback": "Junho tem 30 dias, e não 31."
+                        },
+                        {
+                          "value": 10,
+                          "feedback": "Conte também o primeiro e o último dia."
+                        }
+                      ],
+                      "explanation": "Em junho, do dia 25 ao 30, são 6 dias. Em julho, mais 6. Ao todo, 12."
                     },
                     "representationTools": "math-board"
                   }
@@ -2654,7 +2695,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Calendario",
+              "topic": "Calendário",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -2691,7 +2732,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 136",
-        "description": "Resolver, conferir e explicar uma relação de calendario.",
+        "description": "Resolver, conferir e explicar: dia da semana para trás.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2759,29 +2800,25 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Hoje é segunda-feira. Que dia da semana será daqui a 45 dias?",
+                    "prompt": "Hoje é quinta-feira. Que dia da semana foi há 20 dias?",
                     "hints": [
-                      "A cada 7 dias, o dia da semana se repete. Quantos dias sobram depois das semanas inteiras?",
-                      "45 = 7 × 6 + 3. Conte 3 dias a partir de hoje."
+                      "A cada 7 dias, o dia da semana se repete. Quantas semanas inteiras cabem em 20 dias?",
+                      "20 são 2 semanas e 6 dias. Volte 6 dias a partir da quinta."
                     ],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
-                          "id": "opcao-9ecc5bf22551d29639568f7c",
-                          "label": "Segunda-feira"
-                        },
-                        {
                           "id": "opcao-e25be68289a50d04815c494d",
                           "label": "Quarta-feira"
                         },
                         {
-                          "id": "opcao-c2596bce1e8ee635f5510a98",
-                          "label": "Quinta-feira"
-                        },
-                        {
                           "id": "opcao-9409289c39a06755ff9bec1f",
                           "label": "Sexta-feira"
+                        },
+                        {
+                          "id": "opcao-f7a8575b1a8fe0094d86318e",
+                          "label": "Sábado"
                         },
                         {
                           "id": "opcao-424e93aa51340639238f61ec",
@@ -2790,13 +2827,12 @@
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-c2596bce1e8ee635f5510a98",
-                      "explanation": "45 dias são 6 semanas inteiras e mais 3 dias. Depois das semanas inteiras é segunda-feira de novo. Com mais 3 dias, é quinta-feira.",
+                      "answerId": "opcao-9409289c39a06755ff9bec1f",
+                      "explanation": "20 dias são 2 semanas e 6 dias. Voltando 6 dias da quinta-feira, chega-se à sexta-feira.",
                       "feedbackByChoiceId": {
-                        "opcao-9ecc5bf22551d29639568f7c": "Você contou só as 6 semanas inteiras, que são 42 dias. Ainda sobram dias até o dia 45.",
-                        "opcao-e25be68289a50d04815c494d": "Você parou um dia antes. Hoje é o dia 0. O dia 1 já é terça-feira.",
-                        "opcao-9409289c39a06755ff9bec1f": "Você passou um dia. Conte só os dias que sobram depois das semanas inteiras.",
-                        "opcao-424e93aa51340639238f61ec": "São 6 semanas inteiras. O número de semanas não é o número de dias que sobram."
+                        "opcao-e25be68289a50d04815c494d": "Quarta seria há 1 dia, 8, 15 ou 22. Tire as semanas de 20 e veja o que sobra.",
+                        "opcao-f7a8575b1a8fe0094d86318e": "Sábado seria há 5 dias, 12 ou 19. Falta voltar mais 1.",
+                        "opcao-424e93aa51340639238f61ec": "20 deixa resto 6 na divisão por 7. Volte 6 dias da quinta."
                       }
                     },
                     "representationTools": "math-board"
@@ -2831,7 +2867,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Calendario",
+              "topic": "Calendário",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -2868,7 +2904,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 137",
-        "description": "Resolver, conferir e explicar uma relação de calendario.",
+        "description": "Resolver, conferir e explicar: dia da semana mais longe.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2936,10 +2972,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Hoje é terça-feira. Que dia da semana será daqui a 38 dias?",
+                    "prompt": "Hoje é terça-feira. Que dia da semana será daqui a 60 dias?",
                     "hints": [
-                      "A cada 7 dias, o dia da semana se repete. Quantos dias sobram depois das semanas inteiras?",
-                      "38 = 7 × 5 + 3. Conte 3 dias a partir de hoje."
+                      "Tire as semanas inteiras de 60 dias. Quantos dias sobram?",
+                      "8 semanas são 56 dias. Sobram 4: ande 4 dias a partir da terça."
                     ],
                     "kind": "choice",
                     "config": {
@@ -2949,8 +2985,8 @@
                           "label": "Terça-feira"
                         },
                         {
-                          "id": "opcao-c2596bce1e8ee635f5510a98",
-                          "label": "Quinta-feira"
+                          "id": "opcao-e25be68289a50d04815c494d",
+                          "label": "Quarta-feira"
                         },
                         {
                           "id": "opcao-9409289c39a06755ff9bec1f",
@@ -2967,13 +3003,13 @@
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-9409289c39a06755ff9bec1f",
-                      "explanation": "38 dias são 5 semanas inteiras e mais 3 dias. Depois das semanas inteiras é terça-feira de novo. Com mais 3 dias, é sexta-feira.",
+                      "answerId": "opcao-f7a8575b1a8fe0094d86318e",
+                      "explanation": "60 = 8 × 7 + 4. Andando 4 dias da terça-feira, chega-se ao sábado.",
                       "feedbackByChoiceId": {
-                        "opcao-f36d81cc6decfa5ce0a1b79c": "Você contou só as 5 semanas inteiras, que são 35 dias. Ainda sobram dias até o dia 38.",
-                        "opcao-c2596bce1e8ee635f5510a98": "Você parou um dia antes. Hoje é o dia 0. O dia 1 já é quarta-feira.",
-                        "opcao-f7a8575b1a8fe0094d86318e": "Você passou um dia. Conte só os dias que sobram depois das semanas inteiras.",
-                        "opcao-424e93aa51340639238f61ec": "São 5 semanas inteiras. O número de semanas não é o número de dias que sobram."
+                        "opcao-f36d81cc6decfa5ce0a1b79c": "Terça seria daqui a 56 dias, 8 semanas certinhas. Faltam 4.",
+                        "opcao-e25be68289a50d04815c494d": "Quarta seria daqui a 57 dias. Faltam 3.",
+                        "opcao-9409289c39a06755ff9bec1f": "Sexta seria daqui a 59 dias. Falta mais 1.",
+                        "opcao-424e93aa51340639238f61ec": "Domingo seria daqui a 61 dias. Passou 1."
                       }
                     },
                     "representationTools": "math-board"
@@ -3008,7 +3044,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Calendario",
+              "topic": "Calendário",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -3045,7 +3081,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 138",
-        "description": "Resolver, conferir e explicar uma relação de extremos.",
+        "description": "Resolver, conferir e explicar: formar números com regra.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3113,10 +3149,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é o maior número de três algarismos formado usando 0, 4 e 5 uma única vez?",
+                    "prompt": "Com os cartões 0, 4, 5 e 7, sem repetir, qual é o maior número ímpar de quatro algarismos?",
                     "hints": [
-                      "A casa das centenas vale mais. Qual algarismo deve ir para lá?",
-                      "Centena: 5. Agora ponha o maior dos que sobraram na dezena."
+                      "Para ser grande, comece com o 7. Quem precisa ficar no fim para o número ser ímpar?",
+                      "O 7 vai na frente e o 5 vai no fim. No meio, ponha o maior primeiro."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3124,23 +3160,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 540,
+                      "value": 7405,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 450,
-                          "feedback": "450 pode crescer. Troque o algarismo das centenas."
+                          "value": 7540,
+                          "feedback": "7540 é o maior de todos, mas é par."
                         },
                         {
-                          "value": 504,
-                          "feedback": "504 pode crescer. O 0 vale menos na casa das unidades."
+                          "value": 7450,
+                          "feedback": "7450 é par. Ele termina em 0."
                         },
                         {
-                          "value": 45,
-                          "feedback": "0 na frente deixa o número com só dois algarismos."
+                          "value": 7045,
+                          "feedback": "Dá para ficar maior: o 4 vai antes do 0."
+                        },
+                        {
+                          "value": 5407,
+                          "feedback": "5407 é ímpar, mas começa com 5. Dá para começar com 7."
                         }
                       ],
-                      "explanation": "O maior algarismo vai nas centenas e o 0 fica nas unidades: 540."
+                      "explanation": "O número começa com 7 e termina com 5, que é ímpar. No meio, 4 e 0: 7405."
                     },
                     "representationTools": "math-board"
                   }
@@ -3211,7 +3251,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 139",
-        "description": "Resolver, conferir e explicar uma relação de extremos.",
+        "description": "Resolver, conferir e explicar: formar números com regra.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3279,10 +3319,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é o maior número de três algarismos formado usando 0, 5 e 6 uma única vez?",
+                    "prompt": "Com os cartões 0, 4, 5 e 7, sem repetir, qual é o menor número par de quatro algarismos?",
                     "hints": [
-                      "A casa das centenas vale mais. Qual algarismo deve ir para lá?",
-                      "Centena: 6. Agora ponha o maior dos que sobraram na dezena."
+                      "O número não pode começar com 0. Qual é o menor cartão que pode ir na frente?",
+                      "Com o 4 na frente, só o 0 no fim deixa o número par. Ponha o 5 e o 7 no meio."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3290,23 +3330,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 650,
+                      "value": 4570,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 560,
-                          "feedback": "560 pode crescer. Troque o algarismo das centenas."
+                          "value": 4057,
+                          "feedback": "4057 é o menor que começa com 4, mas é ímpar."
                         },
                         {
-                          "value": 605,
-                          "feedback": "605 pode crescer. O 0 vale menos na casa das unidades."
+                          "value": 457,
+                          "feedback": "Começando com 0, o número fica com três algarismos."
                         },
                         {
-                          "value": 56,
-                          "feedback": "0 na frente deixa o número com só dois algarismos."
+                          "value": 5074,
+                          "feedback": "5074 é par, mas dá para começar com 4."
+                        },
+                        {
+                          "value": 4750,
+                          "feedback": "4750 é par, mas o 5 pode vir antes do 7."
                         }
                       ],
-                      "explanation": "O maior algarismo vai nas centenas e o 0 fica nas unidades: 650."
+                      "explanation": "O número começa com 4. Para ser par, termina em 0. O menor é 4570."
                     },
                     "representationTools": "math-board"
                   }
@@ -3377,7 +3421,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 140",
-        "description": "Resolver, conferir e explicar uma relação de extremos.",
+        "description": "Resolver, conferir e explicar: outro sistema de numeração.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3445,10 +3489,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é o maior número de três algarismos formado usando 0, 6 e 7 uma única vez?",
+                    "prompt": "Os romanos escreviam números com letras: C vale 100, X vale 10, V vale 5 e I vale 1. Que número é CXXVII?",
                     "hints": [
-                      "A casa das centenas vale mais. Qual algarismo deve ir para lá?",
-                      "Centena: 7. Agora ponha o maior dos que sobraram na dezena."
+                      "Troque cada letra pelo valor dela e some.",
+                      "100 + 10 + 10 + 5 + 1 + 1 = ?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3456,23 +3500,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 760,
+                      "value": 127,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 670,
-                          "feedback": "670 pode crescer. Troque o algarismo das centenas."
+                          "value": 117,
+                          "feedback": "São duas letras X: 10 + 10."
                         },
                         {
-                          "value": 706,
-                          "feedback": "706 pode crescer. O 0 vale menos na casa das unidades."
+                          "value": 126,
+                          "feedback": "São duas letras I: 1 + 1."
                         },
                         {
-                          "value": 67,
-                          "feedback": "0 na frente deixa o número com só dois algarismos."
+                          "value": 122,
+                          "feedback": "O V vale 5. Some de novo."
+                        },
+                        {
+                          "value": 1101051,
+                          "feedback": "Cada letra vale um número. Some os valores, sem juntar os algarismos."
                         }
                       ],
-                      "explanation": "O maior algarismo vai nas centenas e o 0 fica nas unidades: 760."
+                      "explanation": "100 + 10 + 10 + 5 + 1 + 1 = 127."
                     },
                     "representationTools": "math-board"
                   }
@@ -3543,7 +3591,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 141",
-        "description": "Resolver, conferir e explicar uma relação de extremos.",
+        "description": "Resolver, conferir e explicar: formar números com regra.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3611,10 +3659,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é o maior número de três algarismos formado usando 0, 2 e 3 uma única vez?",
+                    "prompt": "Qual é o maior número de três algarismos diferentes com soma 10?",
                     "hints": [
-                      "A casa das centenas vale mais. Qual algarismo deve ir para lá?",
-                      "Centena: 3. Agora ponha o maior dos que sobraram na dezena."
+                      "Comece pela centena. Qual é o maior algarismo que cabe ali?",
+                      "Com 9 na centena, falta somar 1. Onde fica o 1 para o número ser maior?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3622,23 +3670,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 320,
+                      "value": 910,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 230,
-                          "feedback": "230 pode crescer. Troque o algarismo das centenas."
+                          "value": 901,
+                          "feedback": "901 soma 10, mas dá para ficar maior trocando o 1 de casa."
                         },
                         {
-                          "value": 302,
-                          "feedback": "302 pode crescer. O 0 vale menos na casa das unidades."
+                          "value": 811,
+                          "feedback": "811 repete o 1, e começa com 8."
                         },
                         {
-                          "value": 23,
-                          "feedback": "0 na frente deixa o número com só dois algarismos."
+                          "value": 987,
+                          "feedback": "987 soma 24."
+                        },
+                        {
+                          "value": 820,
+                          "feedback": "820 soma 10, mas a centena pode ser 9."
                         }
                       ],
-                      "explanation": "O maior algarismo vai nas centenas e o 0 fica nas unidades: 320."
+                      "explanation": "A centena é 9. Falta 1, que vale mais na dezena: 910."
                     },
                     "representationTools": "math-board"
                   }
@@ -3793,34 +3845,40 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "As três peças têm 5, 6 e 1 cubos. Quantos cubos elas têm ao todo?",
+                    "prompt": "Este cubo está aberto. Quando ele fechar, que número fica de frente para o 3?",
                     "hints": [
-                      "Some os cubos das três peças. Depois confira quantos cabem na caixa.",
-                      "5 + 6 + 1 = ?"
+                      "Duas faces vizinhas no desenho se encostam. A de frente fica pulando uma.",
+                      "Na fileira 2, 3, 4, 5, pule uma casa a partir do 3."
                     ],
-                    "kind": "numeric",
+                    "kind": "choice",
                     "config": {
-                      "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"]
+                      "choices": [
+                        {
+                          "id": "opcao-d4735e3a265e16eee03f5971",
+                          "label": "2"
+                        },
+                        {
+                          "id": "opcao-4b227777d4dd1fc61c6f884f",
+                          "label": "4"
+                        },
+                        {
+                          "id": "opcao-ef2d127de37b942baad06145",
+                          "label": "5"
+                        },
+                        {
+                          "id": "opcao-e7f6c011776e8db7cd330b54",
+                          "label": "6"
+                        }
+                      ]
                     },
                     "solution": {
-                      "value": 12,
-                      "tolerance": 0,
-                      "misreads": [
-                        {
-                          "value": 11,
-                          "feedback": "11 é 5 + 6. Falta a peça de 1 cubo."
-                        },
-                        {
-                          "value": 6,
-                          "feedback": "6 é só um andar da caixa, 3 × 2. São dois andares."
-                        },
-                        {
-                          "value": 30,
-                          "feedback": "30 é 5 × 6 × 1. Para juntar as peças, some."
-                        }
-                      ],
-                      "explanation": "5 + 6 + 1 = 12. Na caixa cabem 3 × 2 × 2 = 12 cubos, então as peças enchem a caixa sem sobrar."
+                      "answerId": "opcao-ef2d127de37b942baad06145",
+                      "explanation": "Na fileira, a face de frente fica pulando uma: 3 com 5 e 2 com 4. O 1 e o 6 sobram um para o outro.",
+                      "feedbackByChoiceId": {
+                        "opcao-d4735e3a265e16eee03f5971": "O 2 é vizinho do 3: os dois se encostam numa dobra.",
+                        "opcao-4b227777d4dd1fc61c6f884f": "O 4 é vizinho do 3: os dois se encostam numa dobra.",
+                        "opcao-e7f6c011776e8db7cd330b54": "O 6 fica de frente para o 1."
+                      }
                     },
                     "representationTools": "math-board"
                   }
@@ -3852,7 +3910,7 @@
                     "config": {
                       "challenge": {
                         "id": "mo-inventor-0",
-                        "nome": "Montagem 3×2×2",
+                        "nome": "Montagem 3 × 2 × 2",
                         "conhecidoComo": "Oficina de peças do Sistema Zero",
                         "faixa": "b",
                         "objetivo": "Cubra o alvo com todas as peças, sem sobreposição e sem espaços vazios.",
@@ -3970,23 +4028,42 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Duas construções diferentes podem ter a mesma vista de frente? Dê um exemplo e diga que outra vista mostra a diferença.",
+                    "prompt": "Um cubo de 3 por 3 por 3 foi pintado por fora, em todas as faces. Quantos cubinhos ficaram com exatamente 2 faces pintadas?",
                     "hints": [
-                      "Imagine uma fileira de dois cubos. Ponha outra igual atrás dela. O que muda de frente?",
-                      "De frente você vê 2 cubos nos dois casos. Olhe agora de cima."
+                      "Os cubinhos dos cantos têm 3 faces pintadas. Onde ficam os que têm 2?",
+                      "São os do meio de cada aresta do cubo. Quantas arestas ele tem?"
                     ],
-                    "kind": "justification",
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "sampleResponse": "Sim. Uma fileira de 2 cubos e duas fileiras de 2, uma atrás da outra, mostram 2 quadrados de frente. Olhando de cima, uma mostra 2 quadrados e a outra mostra 4.",
-                      "rubric": [
-                        "Dei um exemplo de duas construções.",
-                        "Disse que outra vista mostra a diferença."
+                      "value": 12,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 8,
+                          "feedback": "8 são os cantos, que têm 3 faces pintadas."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "6 são os do centro de cada face, com 1 face pintada."
+                        },
+                        {
+                          "value": 20,
+                          "feedback": "20 junta os cantos, que têm 3 faces pintadas."
+                        },
+                        {
+                          "value": 24,
+                          "feedback": "Você contou alguns duas vezes. Fica um só no meio de cada aresta."
+                        },
+                        {
+                          "value": 4,
+                          "feedback": "Você contou uma camada só. Veja as outras."
+                        }
                       ],
-                      "explanation": "Sim. Uma fileira de 2 cubos e duas fileiras de 2, uma atrás da outra, mostram 2 quadrados de frente. Olhando de cima, uma mostra 2 quadrados e a outra mostra 4."
+                      "explanation": "Fica um no meio de cada aresta, e o cubo tem 12 arestas: 12 cubinhos."
                     },
                     "representationTools": "math-board"
                   }

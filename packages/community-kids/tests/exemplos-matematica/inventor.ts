@@ -2,8 +2,8 @@
 const ate = (n: number) => Array.from({ length: n }, (_, k) => k + 1)
 
 export const contas: (() => number | string)[] = [
-  () => ate(42).find((parte) => parte + parte + parte + parte + parte + parte === 42) ?? 0,
-  // De cada 5 livros do carrinho, 3 são de aventura.
+  // Tira 1 de cada 4 centímetros.
+  () => ate(28).filter((cm) => cm % 4 !== 0).length,
   () => ate(40).filter((livro) => livro % 5 < 3).length,
   () => 25 / 100,
   () => {
@@ -11,8 +11,11 @@ export const contas: (() => number | string)[] = [
     while (claras < 9) [claras, escuras] = [claras + 3, escuras + 5]
     return escuras
   },
-  () => new Set(ate(3).flatMap((s) => ate(5).map((m) => `${s}-${m}`))).size,
-  () => 2378 - -1265,
+  () =>
+    ['coco', 'milho', 'cacau']
+      .flatMap((massa) => ['uva', 'mel', 'limão'].map((calda) => `${massa} com ${calda}`))
+      .filter((doce) => doce !== 'coco com uva').length,
+  () => ((1465 - -2178) / 100).toFixed(2).replace('.', ','),
   () => ate(952).filter((grupos) => grupos * 6 <= 952).length,
   () => {
     let sobra = 26
@@ -32,13 +35,29 @@ export const contas: (() => number | string)[] = [
   },
   () => ate(26).find((x) => x + x + x + 8 === 26) ?? 0,
   () => ate(27).find((x) => 12 + 5 + x === 27) ?? 0,
-  () => ate(13).indexOf(6),
+  () => {
+    const pessoas = ['Debinha', 'Dedé', 'Júlio']
+    const ordens = [
+      ['flauta', 'tambor', 'violão'],
+      ['flauta', 'violão', 'tambor'],
+      ['tambor', 'flauta', 'violão'],
+      ['tambor', 'violão', 'flauta'],
+      ['violão', 'flauta', 'tambor'],
+      ['violão', 'tambor', 'flauta'],
+    ]
+    const certas = ordens.filter(([debinha, dede]) => dede === 'violão' && debinha !== 'flauta')
+    return certas.length === 1 ? (pessoas[certas[0]?.indexOf('flauta') ?? -1] ?? '') : ''
+  },
   () => ate(4).reduce((x) => x + 1, 3),
   // Três passos para o lado e um para cima.
-  () => [5, 5, 5, 5].reduce((total, passo) => total + passo),
+  () => {
+    // Cada caminho é uma sequência de 4 passos com um só para a direita.
+    const todos = ate(4).reduce((lista) => lista.flatMap((c) => [`${c}D`, `${c}C`]), [''])
+    return todos.filter((c) => c.split('D').length === 2).length
+  },
   () => [3, 7, 3, 7].reduce((total, lado) => total + lado),
   () => ate(180).find((graus) => 50 + 72 + graus === 180) ?? 0,
-  () => ate(3).flatMap(() => ate(3)).length,
+  () => [20, 20, 20].reduce((volta, diametro) => volta + diametro),
   () => {
     const [x, y, espelho] = [4, 2, 0]
     return `(−${Math.abs(espelho - (x - espelho))}, ${y})`
@@ -50,12 +69,18 @@ export const contas: (() => number | string)[] = [
   () => `${'VVVAAAAA'.split('V').length - 1}/${'VVVAAAAA'.length}`,
   // As somas que o quadro mostra, na ordem em que aparecem.
   () => {
-    const somas = [
-      2, 10, 7, 12, 7, 8, 10, 8, 7, 10, 9, 8, 6, 6, 8, 3, 8, 11, 6, 9, 7, 9, 6, 8, 7, 4, 7, 5, 10,
-      6,
-    ]
-    return `1/${somas.length / somas.filter((soma) => soma === 6).length}`
+    // Passa um lápis da caixa mais cheia para a mais vazia até igualar.
+    const caixas = [2, 6, 4]
+    while (Math.max(...caixas) > Math.min(...caixas)) {
+      caixas[caixas.indexOf(Math.max(...caixas))]!--
+      caixas[caixas.indexOf(Math.min(...caixas))]!++
+    }
+    return caixas[0] ?? 0
   },
   () => ate(4).flatMap(() => ate(3).flatMap(() => ate(3))).length,
-  () => ate(4 + 5 + 3).filter((casa) => casa % 2 === 0).length,
+  () => {
+    // Numa fileira de quatro faces que dá a volta no cubo, a de frente está duas casas adiante.
+    const volta = [1, 3, 4, 6]
+    return volta[(volta.indexOf(1) + 2) % volta.length] ?? 0
+  },
 ]
