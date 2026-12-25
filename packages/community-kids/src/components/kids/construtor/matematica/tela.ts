@@ -15,11 +15,11 @@ export const levelNames = {
   'inventor-avancado': 'Avançado',
   avancado: 'Avançado',
 } as const
-/** O maior mapa: os 35 jogos do Intermediário do Visionário (os outros têm 25). */
-const MAIOR_MAPA = 35
+/** O maior mapa: as 48 missões de Educação financeira do Arquiteto em diante. */
+const MAIOR_MAPA = 48
 /**
  * O jogo pedido pelo endereço da biblioteca (`?jogo=NN`, o "Treinar: jogo NN" da correção do
- * simulado): de 1 a 35; qualquer outra coisa é nada, e o mapa abre como sempre. Número que o nível
+ * simulado): de 1 a 48; qualquer outra coisa é nada, e o mapa abre como sempre. Número que o nível
  * não tem também não abre jogo nenhum (quem confere é o próprio mapa).
  */
 export function jogoPedido(valor: string | string[] | null | undefined): number | null {

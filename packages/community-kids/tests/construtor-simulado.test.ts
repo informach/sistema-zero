@@ -3,6 +3,11 @@ import { readFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import { runInNewContext } from 'node:vm'
 import {
+  constructorGames,
+  constructorTitle,
+} from '@sistemazero/core/activity-games/construtor-financas'
+import { VILA_MISSOES, vilaTitle } from '@sistemazero/core/activity-games/vila'
+import {
   manifestoDoSimulado,
   PROVAS_DO_CONSTRUTOR,
   simuladoDoConstrutorDeTeste,
@@ -13,7 +18,7 @@ import casos from '../src/components/kids/construtor/matematica/casos.json'
 import { jogoPedido } from '../src/components/kids/construtor/matematica/tela'
 import { ehSimuladoDoConstrutor } from '../src/components/kids/construtor/simulado'
 import { ehSimuladoDoExplorador } from '../src/components/kids/explorador/simulado'
-import { jogosDoConstrutorBasico } from '../src/lib/simulado-treino'
+import { jogosDoConstrutorBasico, missoesDeFinancas } from '../src/lib/simulado-treino'
 
 const content = tentativaDoSimulado(simuladoDoConstrutorDeTeste()).view().content
 const doExplorador = tentativaDoSimulado(simuladoPublicado('mirim-1-fase-1')).view().content
@@ -71,11 +76,11 @@ test('avaliações sem opção de pular ou com formatos fora do teclado usam o p
   expect(ehSimuladoDoConstrutor(avaliacao)).toBe(false)
 })
 
-test('o jogo pedido pelo endereço do mapa vai de 1 a 35, o maior mapa', () => {
+test('o jogo pedido pelo endereço do mapa vai de 1 a 48, o maior mapa', () => {
   expect(jogoPedido('18')).toBe(18)
   expect(jogoPedido(['7', '9'])).toBe(7)
-  expect(jogoPedido('35')).toBe(35)
-  for (const ruim of [undefined, null, '', '0', '36', '1.5', 'x', '-3', '018'])
+  expect(jogoPedido('48')).toBe(48)
+  for (const ruim of [undefined, null, '', '0', '49', '1.5', 'x', '-3', '018'])
     expect(jogoPedido(ruim)).toBeNull()
 })
 
@@ -157,6 +162,22 @@ test('Treinar some sem a biblioteca do Básico: incompleta, misturada ou a rede 
   expect(outra.urls.filter((u) => u.includes('/acervo/'))).toHaveLength(1)
   const caiu = async () => new Response('{}', { status: 503 })
   await expect(jogosDoConstrutorBasico(caiu)).rejects.toThrow()
+})
+
+test('Treinar em Educação financeira acha as missões do Básico da faixa, na Vila e nos mapas maiores', async () => {
+  const { buscar } = rede({
+    'Educação financeira · Construtor · Começo': constructorGames
+      .slice(1)
+      .map((g) => constructorTitle(g.title)),
+    'Educação financeira · Construtor': constructorGames.map((g) => constructorTitle(g.title)),
+    'Vila das Moedas · Explorador': VILA_MISSOES.map((g) => vilaTitle(g.title, 'basico')),
+  })
+  const construtor = await missoesDeFinancas('construtor', buscar)
+  expect(Object.keys(construtor)).toHaveLength(44)
+  expect(construtor[44]).toBe(`/bibliotecas/${uuid('9d', 2)}?jogo=44`)
+  const vila = await missoesDeFinancas('explorador', buscar)
+  expect(vila[7]).toBe(`/bibliotecas/${uuid('9d', 3)}?jogo=7`)
+  expect(await missoesDeFinancas('realizador', buscar)).toEqual({})
 })
 
 test('o mapa do Básico abre direto no jogo pedido pela mensagem inicial (e só de 1 a 25)', async () => {

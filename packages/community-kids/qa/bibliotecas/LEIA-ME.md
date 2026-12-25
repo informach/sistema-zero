@@ -16,6 +16,8 @@ bun --no-env-file qa/bibliotecas/textos.ts <pasta> [<mapas>]            # enunci
 - Arrumou um texto no manifesto? `curl http://127.0.0.1:5311/qa/recarregar`. O que está em `public/`
   é lido a cada pedido. Mudança no Core ou nas telas pede outro servidor (outra porta), com
   `BANCADA=http://127.0.0.1:<porta>` nos scripts.
+- Cada servidor usa 1 GB (o `empacotar.ts` roda à parte, com pico de uns 2,5 GB). Com a memória cheia o
+  Chrome cai: desligue o servidor extra assim que terminar.
 - Pela trilha: `/bibliotecas/<id>?faixa=<faixa>&trilha=<uuid>` abre o mapa como a etapa da trilha abre.
 - `<mapas>`: os dados que cada jogo de Matemática (Construtor em diante) carrega no navegador
   (`globalThis.eval('data')`), um `<faixa>-<nivel>.json` por mapa. É opcional: traz a dica do jogo.

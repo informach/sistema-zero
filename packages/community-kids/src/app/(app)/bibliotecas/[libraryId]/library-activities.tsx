@@ -60,7 +60,7 @@ export function LibraryActivities({
   subjectKey: string
   /** As avaliações da biblioteca: embaixo do mapa ou antes da lista. */
   avaliacoes?: ReactNode
-  /** O mapa de Matemática do Construtor em diante abre direto neste jogo (`?jogo=NN`, o Treinar do simulado). */
+  /** O mapa abre direto neste jogo (`?jogo=NN`, o Treinar do simulado): Matemática do Construtor em diante e Educação financeira. */
   jogo?: number | null
   /** O mapa aberto por dentro de uma trilha: a saída é a trilha e cada jogo volta para o mapa. */
   trilhaId?: string
@@ -125,6 +125,7 @@ export function LibraryActivities({
         library={libraryId}
         items={items}
         extra={avaliacoes}
+        jogo={jogo}
         voltar={trilhaId ? voltar : undefined}
         origin={origem}
       />
@@ -154,6 +155,7 @@ export function LibraryActivities({
         library={libraryId}
         items={items}
         extra={avaliacoes}
+        jogo={jogo}
         voltar={trilhaId ? voltar : undefined}
         origin={origem}
       />

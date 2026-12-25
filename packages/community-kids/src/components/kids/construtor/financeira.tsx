@@ -160,6 +160,7 @@ export function FinanceMap({
   extra,
   voltar = '/bibliotecas',
   origin,
+  jogo = null,
 }: {
   subjectKey?: string
   library: string
@@ -169,6 +170,8 @@ export function FinanceMap({
   voltar?: string
   /** De onde o mapa abriu (`mapa-<trilha>`): cada missão volta para ele. */
   origin?: string
+  /** Abrir direto nesta missão, vindo do "Treinar" do simulado. */
+  jogo?: number | null
 }) {
   const router = useRouter()
   const [state, set] = useState<FinanceProgress | null>(null)
@@ -188,7 +191,18 @@ export function FinanceMap({
       })
     return () => request.abort()
   }, [library, items])
-  if (!state) return loading
+  // A missão pedida no endereço troca de lugar com o mapa: o "Voltar ao mapa" dela não a reabre.
+  const pedida = items.find((i) => financeNumber(i.title) === jogo)
+  const [direto, setDireto] = useState(!!pedida)
+  const abrindo = useRef(false)
+  useEffect(() => {
+    if (!pedida || abrindo.current) return
+    abrindo.current = true
+    void openGame(library, pedida, origin)
+      .then((endereco) => router.replace(endereco))
+      .catch(() => setDireto(false))
+  }, [pedida, library, origin, router])
+  if (!state || direto) return loading
   return (
     <FinanceScreen
       projectKey={subjectKey ? subjectKey + '.' + library : undefined}

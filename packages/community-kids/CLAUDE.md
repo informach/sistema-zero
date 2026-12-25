@@ -239,11 +239,12 @@ o caso Faísca de `tests/focus-mode.test.tsx` e o de `bandTabletBar` em `tests/f
   demanda) e devolve `aula → /bibliotecas/<biblioteca>?jogo=NN`. Falha ou nada achado: o
   "Treinar" some.
 - **`?jogo=NN` nos mapas de Matemática do Construtor em diante, em todos os níveis**: a página da
-  biblioteca lê o parâmetro (`jogoPedido`, de `construtor/matematica/tela.ts`: 1–35, o resto é nada)
+  biblioteca lê o parâmetro (`jogoPedido`, de `construtor/matematica/tela.ts`: 1–48, o resto é nada)
   e passa por `LibraryActivities` ao `ConstructorMap`, que manda `jogo` na mensagem inicial ao iframe.
   Nos Básicos o `jogos.js` chama `resumeGame(jogo - 1)`; nos outros quem abre é o
   `public/mat-construtor/comum.js`, que o `gameDocument` põe no fim dos 15 mapas. Número que o nível
-  não tem deixa a criança no mapa.
+  não tem deixa a criança no mapa. Em Educação financeira (`FinanceMap` e `VilaMap`) o endereço troca
+  o mapa pela missão; `missoesDeFinancas` (`lib/simulado-treino.ts`) acha as do Básico da faixa.
 - **A pergunta não sai do balão**: em `tela.html` ela mora no `#normal`; a dica e o retorno moram no
   `#reply` (`role="status"`), e o `comum.js` marca nele `data-resposta` = `dica`, `certa` ou `quase`
   (nunca "errada"). O visual lê esse atributo; não crie outra marca por nível.

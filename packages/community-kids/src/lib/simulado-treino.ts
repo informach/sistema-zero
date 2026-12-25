@@ -272,6 +272,51 @@ export async function jogosDoRealizadorBasico(
   })
 }
 
+/** Educação financeira tem de 44 a 48 missões por nível (3 páginas de 20); folga para mudanças. */
+const PAGINAS_DE_FINANCAS = 5
+/** O nome da faixa na biblioteca e a edição do Básico que o mapa reconhece. */
+const FINANCAS = {
+  explorador: { nome: /explorador/i, edicao: null },
+  construtor: { nome: /construtor/i, edicao: 'basico' },
+  inventor: { nome: /inventor/i, edicao: 'inventor' },
+  arquiteto: { nome: /arquiteto/i, edicao: 'arquiteto' },
+  visionario: { nome: /vision[aá]rio/i, edicao: 'visionario' },
+  realizador: { nome: /realizador/i, edicao: 'realizador' },
+} as const
+
+/**
+ * As missões do Básico de Educação financeira que a criança alcança, por MISSÃO (`jogo → mapa aberto
+ * na missão`), para o "Treinar" do simulado final da faixa. O reconhecimento é o dos próprios mapas:
+ * a Vila das Moedas no Explorador e o `financeLibrary` do Construtor em diante. Nada achado = `{}`.
+ */
+export async function missoesDeFinancas(
+  faixa: keyof typeof FINANCAS,
+  buscar: Buscar = sessionFetch,
+): Promise<Readonly<Record<number, string>>> {
+  const { nome, edicao } = FINANCAS[faixa]
+  if (edicao === null) {
+    const { vilaTier } = await import('@/components/kids/explorador/vila-progress')
+    return jogosDoBasicoPorJogo(buscar, {
+      nome,
+      paginas: PAGINAS_DE_FINANCAS,
+      jogos: 44,
+      ehItem: (item) => vilaTier([item]) === 'basico',
+      ehAcervo: (itens) => itens.length === 44 && vilaTier(itens) === 'basico',
+    })
+  }
+  const { financeLibrary, financeSize } = await import(
+    '@/components/kids/construtor/financeira-progress'
+  )
+  const jogos = financeSize(edicao)
+  return jogosDoBasicoPorJogo(buscar, {
+    nome,
+    paginas: PAGINAS_DE_FINANCAS,
+    jogos,
+    ehItem: (item) => financeLibrary([item]) === edicao,
+    ehAcervo: (itens) => itens.length === jogos && financeLibrary(itens) === edicao,
+  })
+}
+
 /**
  * A ficha de uma prova do Realizador (`/bibliotecas/atividade/<id>?revisao=…&biblioteca=…`): a
  * biblioteca da prova no catálogo da pessoa (pelo mapa único `PROVAS_DO_REALIZADOR`) e a atividade
@@ -307,6 +352,8 @@ async function jogosDoBasicoPorJogo(
     paginas: number
     ehItem: (item: { activityId: string; title: string }) => boolean
     ehAcervo: (itens: readonly { activityId: string; title: string }[]) => boolean
+    /** Quantos jogos o mapa tem; os de Matemática têm 25. */
+    jogos?: number
   }>,
 ): Promise<Readonly<Record<number, string>>> {
   const bibliotecas = await bibliotecasDaCrianca(buscar)
@@ -334,7 +381,7 @@ async function jogosDoBasicoPorJogo(
     }
     if (completo && faixa.ehAcervo(itens))
       return Object.fromEntries(
-        Array.from({ length: JOGOS_DO_ARQUITETO }, (_, i) => [
+        Array.from({ length: faixa.jogos ?? JOGOS_DO_ARQUITETO }, (_, i) => [
           i + 1,
           `/bibliotecas/${biblioteca.libraryId}?jogo=${i + 1}`,
         ]),

@@ -1,7 +1,6 @@
 import { randomUUID } from 'node:crypto'
-import { existsSync, readFileSync, statSync } from 'node:fs'
-import { createRequire } from 'node:module'
-import { dirname, extname, join, resolve, sep } from 'node:path'
+import { existsSync, statSync } from 'node:fs'
+import { extname, join, resolve, sep } from 'node:path'
 import { ActivityPlayerViewSchema } from '@sistemazero/core/activity-attempts'
 import type { ActivityInteractionDefinition } from '@sistemazero/core/activity-interactions'
 import { mergeActivityInteractionSupport } from '@sistemazero/core/activity-interactions'
@@ -359,31 +358,26 @@ async function api(request: Request, url: URL, sessao: Map<string, Tentativa>) {
 }
 
 // ── Página, estilo e arquivos ──────────────────────────────────────────────────────────────
-const daqui = createRequire(join(kids, 'package.json'))
-const postcss = createRequire(daqui.resolve('@tailwindcss/postcss'))('postcss')
-const cssPath = join(kids, 'src/app/globals.css')
-const [fontes, css, pacote] = await Promise.all([
-  loadKidsBrowserFonts(),
-  postcss([daqui('@tailwindcss/postcss')({ base: kids })])
-    .process(readFileSync(cssPath, 'utf8'), { from: cssPath })
-    .then((r: { css: string }) => r.css),
-  Bun.build({
-    entrypoints: [join(import.meta.dir, 'pagina.tsx')],
-    target: 'browser',
-    minify: true,
-    // Sem dividir, o Estúdio e o Molda vêm juntos (81 MB) e cada rodada os lê de novo.
-    splitting: true,
-    define: { 'process.env': '{"NODE_ENV":"production"}' },
-    naming: { entry: 'pagina.[ext]', asset: '[name]-[hash].[ext]', chunk: '[name]-[hash].[ext]' },
-  }),
-])
-if (!pacote.success) {
-  for (const log of pacote.logs) console.error(log)
-  process.exit(1)
+const pastaDoPacote = resolve(kids, `../../.cache/bancada-bibliotecas/${porta}`)
+const empacotador = Bun.spawn(
+  [process.execPath, '--no-env-file', join(import.meta.dir, 'empacotar.ts'), pastaDoPacote],
+  { stdout: 'inherit', stderr: 'inherit' },
+)
+const [fontes, saida] = await Promise.all([loadKidsBrowserFonts(), empacotador.exited])
+if (saida !== 0) process.exit(1)
+const gerado = (caminho: string) => {
+  const arquivo = resolve(pastaDoPacote, `.${caminho}`)
+  return arquivo.startsWith(pastaDoPacote + sep) &&
+    existsSync(arquivo) &&
+    statSync(arquivo).isFile()
+    ? Bun.file(arquivo)
+    : null
 }
-const gerados = new Map<string, Blob>()
-for (const saida of pacote.outputs) gerados.set(saida.path.replace(/^\.?\//, '/'), saida)
-const cssDoPacote = await gerados.get('/pagina.css')?.text()
+const css = (
+  await Promise.all(
+    ['/estilo-do-app.css', '/pagina.css'].map((caminho) => gerado(caminho)?.text() ?? ''),
+  )
+).join('')
 const TIPOS: Record<string, string> = {
   '.js': 'text/javascript',
   '.css': 'text/css',
@@ -453,12 +447,12 @@ Bun.serve({
         })
       }
       if (url.pathname === '/estilo.css')
-        return new Response(fontes.css + css + (cssDoPacote ?? ''), {
+        return new Response(fontes.css + css, {
           headers: { 'content-type': 'text/css', ...GUARDA },
         })
-      const gerado = gerados.get(url.pathname)
-      if (gerado)
-        return new Response(gerado, {
+      const pronto = gerado(url.pathname)
+      if (pronto)
+        return new Response(pronto, {
           headers: {
             'content-type': TIPOS[extname(url.pathname)] ?? 'application/octet-stream',
             ...GUARDA,
@@ -490,6 +484,4 @@ Bun.serve({
     }
   },
 })
-console.log(
-  `Bancada pronta: http://127.0.0.1:${porta} (${dirname(cssPath) ? bibliotecas.length : 0} bibliotecas)`,
-)
+console.log(`Bancada pronta: http://127.0.0.1:${porta} (${bibliotecas.length} bibliotecas)`)
