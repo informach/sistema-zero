@@ -1,17 +1,10 @@
 'use client'
 
-import {
-  Balao,
-  Botao,
-  Cartao,
-  Figura,
-  Recado,
-  TituloDaParte,
-  Zappy,
-} from '@sistemazero/member-shell/components/kids'
+import { Balao, Botao, Recado } from '@sistemazero/member-shell/components/kids'
 import { Image, Send } from 'lucide-react'
 import Link from 'next/link'
 import { useEnvioDireto } from '@/lib/use-envio-direto'
+import { CartaoDoZappy } from '../convivio/cartao-do-zappy'
 import { useFaixa } from '../moldura/faixa'
 import { Familia } from '../moldura/familia'
 import { conviteDeMostrar } from './enderecos'
@@ -49,25 +42,14 @@ export function Convite({ mostrar }: { mostrar: Mostrar }) {
           ? 'Um adulto da sua família olha antes de aparecer aqui.'
           : 'Um adulto da sua família libera antes de aparecer no Mural.'
   return (
-    <Cartao
-      como="section"
-      aria-labelledby="mural-mostrar"
-      className="flex flex-wrap items-center gap-(--fx-vao)"
+    <CartaoDoZappy
+      id="mural-mostrar"
+      titulo={titulo}
+      frase={frase}
+      ouvir={faixa === 'explorador' ? ['Mostre um jogo seu!', frase] : null}
     >
-      <Figura>
-        <Zappy pose="happy" />
-      </Figura>
-      <div className="flex min-w-0 flex-[1_1_16rem] flex-col gap-1">
-        <TituloDaParte
-          id="mural-mostrar"
-          ouvir={faixa === 'explorador' ? ['Mostre um jogo seu!', frase] : null}
-        >
-          {titulo}
-        </TituloDaParte>
-        <p className="kz-apoio m-0">{frase}</p>
-      </div>
       <BotaoDeMostrar mostrar={mostrar} />
-    </Cartao>
+    </CartaoDoZappy>
   )
 }
 

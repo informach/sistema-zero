@@ -348,6 +348,8 @@ design system. Entre as faixas muda só o tamanho, a frase (do Construtor em dia
 - **Números** (`numeros-da-pagina.tsx`): só do Explorador ao Inventor e só nas páginas principais. Do
   Arquiteto em diante eles moram no menu, e a Faísca não vê contagem. É componente de SERVIDOR: tela
   `'use client'` recebe pronto, em `numeros` ou `numerosDoAlto`.
+- **Onde o celular fica sem o menu** (aula, criação aberta, personagem, quarto e sala ao vivo), a tela
+  tem o Voltar também enquanto abre e quando dá erro (`VoltarDoCelular`, em `estados-do-app.tsx`).
 - **No celular** o Ouvir e os Apoios ficam só com o desenho, a frase e a ação descem e os números
   ficam na barra de cima. No tablet a ação, quando existe, toma o lugar dos números; com mais de uma,
   todas descem juntas para a linha de baixo.
@@ -5049,6 +5051,8 @@ elas dividem em `convivio/`. A faixa vem de `useFaixa()` dentro da tela.
   teto de 625 linhas (`component-boundaries`).
 - Texto escrito por pessoa (nome do jogo, recado) usa `OuvirTexto`, a voz do aparelho; nunca o `ouvir`.
 - As oito reações são desenhos na tela; o hub continua recebendo o emoji (`convivio/reacoes.tsx`).
+- O cartão do alto com o Zappy, no Mural e no Clube, é um só: `convivio/cartao-do-zappy.tsx`. No celular
+  o Zappy fica ao lado das palavras, e os botões ocupam a largura embaixo.
 - Espaço de outra criança fechado, apagado ou com endereço errado mostra a mesma tela, sem dizer de
   quem é. Até o Explorador ele não tem posição nem conquistas.
 - `?jogo=<playId>` e `?thread=<id>` abrem a publicação depois da primeira lista, uma vez por visita.
