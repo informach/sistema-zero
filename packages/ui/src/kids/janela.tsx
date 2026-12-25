@@ -29,6 +29,8 @@ export interface PropsDaJanela {
   alerta?: boolean
   /** Enquanto grava, a janela não fecha. */
   presa?: boolean
+  /** Fechar só pede: quem chama decide se a janela sai ou volta um passo. */
+  soPede?: boolean
   /** Um caminho só, sem o X: a versão nova, outra pessoa entrou, o prêmio que se confirma. */
   semX?: boolean
   className?: string
@@ -53,6 +55,7 @@ export function Janela({
   aEsquerda = largura !== 'comum',
   alerta = false,
   presa = false,
+  soPede = false,
   semX = false,
   className,
   children,
@@ -61,14 +64,19 @@ export function Janela({
   const id = useId()
   useDialogoAberto(ref)
   const fechar = () => {
-    if (!presa) ref.current?.close()
+    if (presa) return
+    if (soPede) onFechar()
+    else ref.current?.close()
   }
   return (
     <dialog
       ref={ref}
       aria-labelledby={id}
       onCancel={(evento) => {
-        if (presa) evento.preventDefault()
+        // O aviso da janela de cima sobe pela árvore do React até a de baixo.
+        if (evento.target !== evento.currentTarget) return
+        if (presa || soPede) evento.preventDefault()
+        if (soPede && !presa) onFechar()
       }}
       onClose={(evento) => {
         if (!evento.currentTarget.open) onFechar()
