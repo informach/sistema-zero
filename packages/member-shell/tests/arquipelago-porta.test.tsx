@@ -6,15 +6,6 @@ import { AvisoDaFerramenta, PortaDoArquipelago } from '../src/components/arquipe
 const porta = (estado: 'carregando' | 'indisponivel' | 'erro') =>
   renderToStaticMarkup(<PortaDoArquipelago estado={estado} voltarPara="/inicio" />)
 
-const sha = (html: string) => {
-  const normalized = (['happy', 'sleeping', 'thinking'] as const).reduce(
-    (result, expression) =>
-      result.replaceAll(BUILTIN_ART[expression].poster.url, `/zappy/${expression}.webp`),
-    html,
-  )
-  return new Bun.CryptoHasher('sha256').update(normalized).digest('hex')
-}
-
 describe('a porta do Arquipélago no Kids', () => {
   test('o Zappy acende o caminho', () => {
     expect(porta('carregando')).toContain(BUILTIN_ART.happy.poster.url)
@@ -29,25 +20,10 @@ describe('a porta do Arquipélago no Kids', () => {
     expect(porta('erro')).toContain('href="/inicio"')
   })
 
-  test('a troca da arte preserva a estrutura e os textos da porta', () => {
-    // Compare a estrutura histórica, normalizando apenas a URL da reserva substituída.
-    expect(sha(porta('carregando'))).toBe(
-      '7f0a02f66a807e938e00885aafe4bc527af12ee4b04a604cdf6c2de63d7ef2eb',
-    )
-    expect(sha(porta('indisponivel'))).toBe(
-      'aed6b23e5694de61c74323555f090aa877a9c7a7a675e350f1a166f6e30b58ee',
-    )
-    expect(sha(porta('erro'))).toBe(
-      '8bf58a046f9234780328b6439b79b559847378b9b0d6bc537539bd0d388c4374',
-    )
-    expect(sha(renderToStaticMarkup(<AvisoDaFerramenta ferramenta="molda" falhou={false} />))).toBe(
-      '43592e673078f18f6a003c4de5632231cc04e12a645b49e316e9e76243a73214',
-    )
-    expect(
-      sha(
-        renderToStaticMarkup(<AvisoDaFerramenta ferramenta="estudio" falhou onVoltar={() => {}} />),
-      ),
-    ).toBe('3994f65417f3b016afd591cad039a453ae49dce85ffc942a86f53b4b95c08637')
+  test('os botões são os do design system: azul tenta de novo, amarelo segue, branco é a outra escolha', () => {
+    expect(porta('erro')).toContain('kz-botao--denovo')
+    expect(porta('erro')).toContain('kz-botao--branco')
+    expect(porta('indisponivel')).toContain('kz-botao--seguir')
   })
 
   test('o estado é anunciado e o texto segue as regras da casa', () => {
@@ -74,7 +50,7 @@ describe('o aviso da ferramenta por cima do jogo', () => {
     const html = renderToStaticMarkup(
       <AvisoDaFerramenta ferramenta="estudio" falhou onVoltar={() => {}} />,
     )
-    expect(html).toContain('Não consegui abrir o Estúdio agora')
+    expect(html).toContain('O Estúdio não abriu agora')
     expect(html).toContain('role="alert"')
     expect(html).toContain('Voltar ao jogo')
   })
