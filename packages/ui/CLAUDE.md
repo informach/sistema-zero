@@ -399,3 +399,13 @@ os testes de contrato, sem substituir a compilação Tailwind e a conferência n
 - Módulos leves, com entrada própria: `/caixa` (`useCaixaDosTirados`, a caixa de 30 dias), `/host` (o que o app
   fornece: voz, links, cursos) e `/nomes` (sugestão, repetido e cópia). O resto da galeria entra por `lazy`.
 - Testes: `tests/kids/galeria.test.tsx` aqui; os que pedem DOM, em `community-kids/tests`.
+
+## O que falta e os objetivos (25/12/2026)
+
+- `src/kids/o-que-falta.tsx` (`OQueFalta`): o caminho no pé da aula, um desenho por passo, igual ao do bloco que o pede. A
+  porcentagem (`conta`) só entra do Inventor em diante; quem decide é a tela.
+- `src/kids/objetivos.tsx` (`ObjetivosDoProjeto`): a barra com uma parte por objetivo. `comFiguras` na Faísca e no
+  Explorador; `comSelo` ("Passou", "Ainda não") do Construtor em diante. A barra é só para os olhos: o leitor de tela lê a
+  conta e o estado em cada frase.
+- `AbasDaTela`: no celular, sem largura, o desenho sobe e nenhuma parte sai da tela.
+- Testes: `tests/kids/para-seguir.test.tsx`.

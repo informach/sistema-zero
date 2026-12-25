@@ -3222,3 +3222,14 @@ publicado.
 
 `parent-controls/guardian-studio-games`: a criança resolve a marca com `deleted`, `applied` ou `restored`
 (`STUDIO_GAME_MARK_CHILD_RESOLUTIONS`). `creations/content-fingerprint` ignora o `title` do Pinta, como ignora o nome.
+
+## O que falta para seguir, e os objetivos em figuras (25/12/2026)
+
+- **`SectionProgressView.sections[].steps`** (`learning/section-progression.ts`): tudo o que a parte pede, na ordem de
+  fazer, com `done` e o `blockId` de quem pede. Só vem na parte aberta que ainda não fechou. `pendingItems` continua
+  sendo só o que falta.
+- **`learning/objective-symbols.ts`** (`projectObjectiveSymbols`): o objetivo da Cena Viva em até cinco figuras, as mesmas
+  dos blocos. Repete o que a frase já diz; a seta certa, quantas casas e quantas vezes ficam na regra, que
+  o navegador não recebe. A aula recebe `lessonObjectiveView(check)`, nunca a regra. Bloco novo na Cena Viva entra em
+  `DO_BLOCO` ou `DA_ESCOLHA`; sem isso o objetivo dele aparece só com a frase.
+- Testes: `tests/objective-symbols.test.ts` e `tests/section-progression.test.ts`.
