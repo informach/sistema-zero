@@ -2,11 +2,13 @@ import { afterEach, describe, expect, mock, test } from 'bun:test'
 import {
   Ajuste,
   Ajustes,
+  CampoDeLista,
   CoresDaFerramenta,
   Instrumento,
   Instrumentos,
   LadoDaFerramenta,
   LugarDaFerramenta,
+  Pedaco,
   TelaDaFerramenta,
 } from '@sistemazero/ui/kids'
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react'
@@ -18,7 +20,7 @@ describe('a tela de uma ferramenta', () => {
   test('a barra, o trabalho, a coluna e o rodapé, com a janela fora do que para', () => {
     render(
       <TelaDaFerramenta
-        aria-label="Desenho"
+        nome="Desenho"
         barra={<header>Barra</header>}
         rodape={<footer>Rodapé</footer>}
         janelas={<div>Janela</div>}
@@ -35,6 +37,7 @@ describe('a tela de uma ferramenta', () => {
     )
     const tela = document.querySelector('.kz-ferramenta') as HTMLElement
     expect(tela.getAttribute('aria-label')).toBe('Desenho')
+    expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('Desenho')
     expect(tela.textContent).toContain('Rodapé')
     // A mesa parada não recebe toque; a barra e a janela aberta recebem.
     expect(screen.getByText('Coluna').closest('[inert]') !== null).toBe(true)
@@ -84,5 +87,61 @@ describe('a tela de uma ferramenta', () => {
     expect(cores.getByRole('button', { name: 'Verde' }).getAttribute('aria-pressed')).toBe('true')
     fireEvent.click(cores.getByRole('button', { name: 'Azul' }))
     expect(cor.mock.calls).toEqual([['azul']])
+  })
+
+  test('o pedaço que abre: começa fechado e abre sozinho quando a ferramenta dele é chamada', () => {
+    const tela = (chamado: string | null) => (
+      <Pedaco nome="Medir" abre chamado={chamado} selo={<i>nova</i>}>
+        <p>Régua</p>
+      </Pedaco>
+    )
+    const { rerender } = render(tela(null))
+    const dobra = screen.getByRole('region', { name: 'Medir' }).querySelector('details')
+    expect(dobra?.open).toBe(false)
+    rerender(tela('regua'))
+    expect(dobra?.open).toBe(true)
+  })
+
+  test('o pedaço sempre à vista diz o nome, também quando ele não está escrito', () => {
+    render(
+      <>
+        <Pedaco nome="Cores">
+          <p>Um</p>
+        </Pedaco>
+        <Pedaco nome="Vista" escrito={false}>
+          <p>Dois</p>
+        </Pedaco>
+      </>,
+    )
+    expect(screen.getByRole('region', { name: 'Cores' }).textContent).toBe('CoresUm')
+    expect(screen.getByRole('region', { name: 'Vista' }).textContent).toBe('Dois')
+  })
+
+  test('os ajustes juntos são uma escolha só; a lista comprida tem nome e ajuda', () => {
+    const trocar = mock((_: string) => {})
+    render(
+      <>
+        <Ajustes nome="Tarefa" juntos>
+          <Ajuste nome="Montar" escolhido />
+          <Ajuste nome="Pintar" escolhido={false} />
+        </Ajustes>
+        <CampoDeLista
+          rotulo="Peça"
+          ajuda="A que vai mudar"
+          onChange={(e) => trocar(e.target.value)}
+        >
+          <option value="a">Telhado</option>
+          <option value="b">Porta</option>
+        </CampoDeLista>
+      </>,
+    )
+    const tarefa = screen.getByRole('group', { name: 'Tarefa' })
+    expect(tarefa.hasAttribute('data-juntos')).toBe(true)
+    expect(tarefa.hasAttribute('data-colunas')).toBe(false)
+    const lista = screen.getByLabelText('Peça')
+    fireEvent.change(lista, { target: { value: 'b' } })
+    expect(trocar.mock.calls).toEqual([['b']])
+    const nota = document.getElementById(lista.getAttribute('aria-describedby') ?? '')
+    expect(nota?.textContent).toBe('A que vai mudar')
   })
 })

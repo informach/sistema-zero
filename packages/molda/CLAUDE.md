@@ -35,12 +35,40 @@ o Realizador. As galerias próprias da Faísca e do Explorador e os cartões e j
   `community-kids/tests/galerias-de-verdade-browser.mjs`. Nos e2e daqui, criar passa por
   `e2e/criar.ts` e o cartão se acha por "Abrir <nome>".
 
+## ⭐ O Molda por dentro com as peças do design system (25/12/2026)
+
+Da Faísca ao Visionário a tela é montada com `@sistemazero/ui/kids`. Esta seção manda nas de baixo
+quando elas falarem de aparência, de régua ou de classe.
+
+- **Casca:** `scene/TelaDoMolda.tsx` (`TelaDaFerramenta` + `VozDaFerramenta`; raiz `.mld-fx`, a faixa
+  em `data-mld-faixa` e em `.mld-fx--<faixa>`, cada uma somando à anterior; `h1` só para o leitor de
+  tela, alvo do foco do host) e `scene/BarraDoMolda.tsx` (`BarraDaFerramenta`: Voltar, miniatura, nome,
+  Guardado, Carinhas, os painéis da faixa, Apoios, ajuda, Desfazer, Refazer e "Pronto!"). O lápis do
+  nome abre a janela da galeria (`scene/MudarONome.tsx`).
+- **"Pronto!":** na Faísca, no Explorador e em toda aula abre a festa (`scene/FestaDoModelo.tsx`). Do
+  Construtor ao Visionário, fora da aula, guarda e volta para "Meus modelos" (`useSceneExit`).
+- **"Usar num jogo"** (Inventor em diante) termina na janela `ModeloNoJogo`: "Abrir o Estúdio" só
+  aparece fora da aula e para quem tem o Estúdio.
+- **Trilho, coluna e painéis:** `Instrumentos`/`Instrumento`, `LadoDaFerramenta`, `Ajustes`/`Ajuste`,
+  `CoresDaFerramenta`, `Pedaco` (abre e fecha do Arquiteto em diante), `Campo`, `CampoDeLista`, `Selo`
+  e `PainelDaFerramenta` (no lugar da coluna, com papel `complementary`). Do Molda são só
+  `scene/PecaDoModelo.tsx` (a peça escolhida, a medida de passo e a linha da parte) e
+  `scene/SeloDoEstado.tsx`.
+- **CSS:** um bloco só, "O Molda por dentro", no fim do `molda.css`, com os tokens da régua
+  (`--fx-*`, `--sz-*`). Nele fica o que é do Molda: a mesa e o que aparece por cima dela, a lista de
+  partes, as casas e as medidas. Botão, cartão, campo ou painel novo não ganha CSS aqui: muda a peça.
+- **Tela menor:** nada vira aba. No tablet em pé a coluna desce para baixo da mesa; no celular a tela
+  rola, a mesa tem altura própria e as peças ficam presas embaixo (na Faísca, em cima). As vistas
+  ficam numa linha própria, nunca por cima do modelo.
+- **Teste de `<dialog>` com `StrictMode`:** `testing/dialogoDoNavegador.ts` (o happy-dom avisa o
+  `close` na hora; o navegador, depois).
+
 ## ⭐ O Molda do Visionário (18/12/2026)
 
 Plano: `~/.claude/plans/implemmente-a-proposta-transient-spindle.md` §4; canvas "Pinta e Molda para o
 Visionário" (Molda.dc.html). O Visionário (15–17) é o Arquiteto com as partes dele por cima, como o
 Arquiteto é o Inventor: `FaiscaSceneWorkshop band="visionario"` (raiz
-`.mld-fx--inventor.mld-fx--arquiteto.mld-fx--visionario` + `data-mld-visionario`; `arquiteto` e
+`data-mld-faixa="visionario"`; `arquiteto` e
 `inventor` valem para ele dentro da oficina). O `useInventorScene` segue dono da escolha, das vistas,
 do Montar/Pintar/Animar/Conferir e do Versões; o `useArquitetoScene` do referencial, do Prever, das
 relações, das cores com nome, do ponto de giro, das poses, das ferramentas e das Decisões (com
@@ -193,8 +221,8 @@ os dois campos). Teste: `scene/visionarioFormat.test.ts`; os testes de "futuro" 
 
 Plano: `~/.claude/plans/cantinho-do-adulto-fica-quirky-peach.md` §5; prancha 4 do canvas "Pinta e
 Molda para o Arquiteto". O Arquiteto (13–14) é o Inventor com as partes dele por cima:
-`FaiscaSceneWorkshop band="arquiteto"` (raiz `.mld-fx--inventor.mld-fx--arquiteto` +
-`data-mld-arquiteto`). O `useInventorScene` segue dono da escolha, das vistas, do Montar/Pintar/
+`FaiscaSceneWorkshop band="arquiteto"` (raiz
+`data-mld-faixa="arquiteto"`). O `useInventorScene` segue dono da escolha, das vistas, do Montar/Pintar/
 Animar/Conferir, dos painéis e da frase (com `guideOwner: true` ele não chama `setReferenceGuide`
 e expõe `guia`). Partes só do Arquiteto: `faisca/useArquitetoScene.ts` (estado e ações),
 `faisca/ArquitetoSceneParts.tsx` (só desenha; reusa `InventorMontar/Pintar/Animar/Conferir/
@@ -297,7 +325,7 @@ Escolhida/StageLayer`), `faisca/arquitetoScene.ts` (PURO, a única API das conta
 
 Plano: `~/.claude/plans/cantinho-do-adulto-fica-quirky-peach.md` §0, §2 e §4. A MESMA oficina da
 Faísca, do Explorador e do Construtor: `FaiscaSceneWorkshop band="inventor"` (raiz
-`.mld-fx.mld-fx--explorador.mld-fx--construtor.mld-fx--inventor` + `data-mld-inventor`). Partes só
+`data-mld-faixa="inventor"`). Partes só
 do Inventor: `faisca/useInventorScene.ts` (estado e ações; cada ação no modelo = UM `run` = um
 desfazer), `faisca/InventorSceneParts.tsx` (só desenha), `faisca/inventorScene.ts` (puro) e
 `INVENTOR_SCENE_COPY` em `core/faiscaSceneCopy.ts` (frases do protótipo).
@@ -318,10 +346,8 @@ desfazer), `faisca/InventorSceneParts.tsx` (só desenha), `faisca/inventorScene.
   nenhuma marca o GLB é byte a byte o de antes (conferido contra a hierarquia da HEAD).
 - **Gate:** `SceneWorkshopHost`: `exitable && band === 'inventor' && INVENTOR_FORMATO.grava`.
   Passo A = oficina comum; o bloco de aula abre esta tela com `FAIXA_NA_AULA.liga` (seção acima).
-- **Régua (CSS no fim do `molda.css`):** toque 50 (grande 58), ladrilho 36, raio 15, itens 44,
-  barra 68, trilho 92, coluna 332, rodapé 44. Classes próprias `.mld-inv-*`.
 - **Barra:** Voltar, miniatura, nome e "Guardado", Desfazer/Refazer, Plano, Versões, Registro,
-  Arquivo, Apoios e "Como fazer" (`hostChrome.askHelp`); sem "Pronto!" (`finish={false}`).
+  Arquivo, Apoios, "Como fazer" (`hostChrome.askHelp`) e "Pronto!".
   **Rodapé:** o Zappy com a dica (`role="status"`); quando a dica contém texto da criança
   (`phrase.own`), o Zappy lê a orientação da tarefa. Os atalhos REAIS são lidos do
   `sceneCommandRegistry` (G mover, R girar, S tamanho → trocam o jeito no Montar) e 1 a 5 (vistas).
@@ -418,11 +444,9 @@ no fim do `tool-chrome.css`); o dado chega em `MoldaHostChrome.frame?: EditorFra
 ## ⭐ O Molda da Faísca (16/12/2026, prancha 3 do canvas)
 
 Plano: `~/.claude/plans/cantinho-do-adulto-fica-quirky-peach.md` §3. Oficina própria para 5–6 anos
-em `components/editor/scene/faisca/` (`FaiscaSceneWorkshop` + `FaiscaSceneBar`, `FaiscaSceneStage`,
-`FaiscaZappy`, `FaiscaFesta`, `FaiscaIcons`, `faiscaScene.ts`), copy em `core/faiscaSceneCopy.ts`
-(o `copy.ts` tem várias frentes). Medidas, cores e textos são os do canvas (1280 × 800); CSS
-`.mld-fx-*` no fim do `molda.css`, com a régua da faixa (`--fx-toque`, `--fx-toque-g`,
-`--fx-raio`, `--fx-relevo`) e os valores do canvas de reserva.
+em `components/editor/scene/faisca/` (`FaiscaSceneWorkshop`, `FaiscaSceneStage`,
+`FaiscaIcons`, `faiscaScene.ts`), copy em `core/faiscaSceneCopy.ts`
+(o `copy.ts` tem várias frentes).
 
 - **Gate:** o `SceneWorkshopHost` escolhe a oficina da Faísca com
   `useCreatorPresentation()?.band === 'faisca' && exitable`. NUNCA `creatorBandLayout` (inclui o
@@ -430,11 +454,8 @@ em `components/editor/scene/faisca/` (`FaiscaSceneWorkshop` + `FaiscaSceneBar`, 
   O `SceneWorkshop` montado direto (os testes de apresentação) não mudou.
 - **Mesmo motor:** `useSceneWorkshop(editor)` (um `run` = um desfazer) e `useSceneViewport`; só a
   casca é outra. A ferramenta fica sempre em `move`: tocar escolhe, arrastar a escolhida a leva.
-- **Barra:** Voltar (`SceneExitControl` ganhou `label`/`className`), miniatura, nome (h1, alvo do
-  foco do host) e o "Guardado" menta (`saveState`), Desfazer, divisória, Apoios (o `ApoiosMenu` da
-  ui direto, com a mesma regra de gravação do `CreatorPresentationControls`: o componente da ui
-  desenharia também o "Ouvir orientação", um segundo Ouvir), "Me ajuda" (`hostChrome.askHelp`,
-  some sem ele; clique simples → `onNavigate`) e "Pronto!". Saíram Trazer 3D, Salvar e exportar,
+- **Barra:** Voltar, miniatura, nome, "Guardado" (`saveState`), Carinhas, Apoios, "Me ajuda"
+  (`hostChrome.askHelp`, some sem ele; clique simples → `onNavigate`), Desfazer e "Pronto!". Saíram Trazer 3D, Salvar e exportar,
   Refazer, abas, vistas, Enquadrar, peças/grupos, pintar e animar.
 - **Trilho:** Bloco, Bola, Tubo, Cone e Telhado. `addScenePrimitiveStacked(doc, kind, name,
   selectedIds)` (`scene/placement.ts`, puro): pousa em cima da escolhida (centrada nos limites
@@ -469,7 +490,7 @@ em `components/editor/scene/faisca/` (`FaiscaSceneWorkshop` + `FaiscaSceneBar`, 
 - **Setas:** `turntableGroundAxes(stop)` = direita +X e trás −Z na parada 0, girados com a câmera
   (na diagonal os dois eixos empatam; a regra fixa faz a seta da direita andar para a direita na
   tela e a de trás subir). `faiscaArrowDelta` → `transformSceneNodes`.
-- **Coluna:** a peça (ladrilho #DDF1F2 com a cor dela e o nome em Baloo), Maior/Menor
+- **Coluna:** a peça (a cor dela e o nome), Maior/Menor
   (`scaleSceneNodesOnBase`, ×1,25/÷1,25 em volta do meio da base), Girar (`adjustScene` 90° em Y),
   Copiar (`duplicateSceneNodesSettled`), Tirar e as nove cores (`patchScenePieceAppearance` com
   `rgba` sRGB 0–1; `aria-pressed` pela cor exata).
@@ -509,10 +530,7 @@ mudou (o `band` padrão é `faisca`). Partes só do Explorador: `faisca/Explorad
 - **Gate:** `SceneWorkshopHost` compara a faixa uma a uma: `exitable && (band === 'faisca' ||
   band === 'explorador')`. No Explorador a tela nova SUBSTITUI a montagem simplificada de 16/12
   (d90500a318); o bloco de aula (`exitable === false`) segue na oficina comum (com a de 16/12).
-  NUNCA `creatorBandLayout`. Raiz: `.mld-fx.mld-fx--explorador` + `data-mld-explorador`.
-- **Régua (CSS, `.mld-fx--explorador` no fim do `molda.css`):** toque 58 (grande 70), raio 18,
-  barra 84, trilho 120 (peça 96 × 78, ladrilho 40), coluna 300; os tokens `--fx-toque/-g/-raio` do
-  host vencem (são os mesmos do Explorador). Paleta da plataforma, teal do Molda #0E7C86/#095A61.
+  NUNCA `creatorBandLayout`. Raiz: `data-mld-faixa="explorador"`.
 - **Barra:** a da Faísca com o Refazer (`onRedo`; Ctrl+Shift+Z/Ctrl+Y).
 - **Trilho:** as 5 da Faísca + Rampa (`wedge`) e Anel (`torus`), pelo `addScenePrimitiveStacked`
   (o arquivo já conhecia as duas formas). `faiscaPieceOf(doc, id, pieces)` só nomeia as peças da
@@ -559,8 +577,7 @@ mudou (o `band` padrão é `faisca`). Partes só do Explorador: `faisca/Explorad
 ## ⭐ O Molda do Construtor (17/12/2026, prancha 3 do canvas do Construtor)
 
 Plano: `~/.claude/plans/cantinho-do-adulto-fica-quirky-peach.md` §3. A MESMA oficina da Faísca e do
-Explorador: `FaiscaSceneWorkshop band="construtor"` (raiz `.mld-fx.mld-fx--explorador.mld-fx--construtor`
-+ `data-mld-construtor`; herda o desenho do Explorador). Sem Pintar nem Animar (ficam para o
+Explorador: `FaiscaSceneWorkshop band="construtor"` (raiz `data-mld-faixa="construtor"`). Sem Pintar nem Animar (ficam para o
 Inventor, que NÃO muda). Partes só do Construtor: `faisca/useConstrutorScene.ts` (estado e ações,
 cada ação = UM `run` = um desfazer), `faisca/ConstrutorSceneParts.tsx` (só desenha),
 `faisca/construtorScene.ts` (puro) e `CONSTRUTOR_SCENE_COPY` em `core/faiscaSceneCopy.ts`.
@@ -568,10 +585,7 @@ cada ação = UM `run` = um desfazer), `faisca/ConstrutorSceneParts.tsx` (só de
 - **Gate:** `SceneWorkshopHost`: `exitable && band === 'construtor' && CONSTRUTOR_FORMATO.grava`
   (`@sistemazero/core/creations/named-versions`, o passo B do formato: as versões moram no
   documento). Passo A ou bloco de aula = oficina comum. Testes ligam/restauram o `grava`.
-- **Régua (CSS no fim do `molda.css`):** toque 52, itens de lista 44 (`--mld-fx-item`), raio 16,
-  degrau 4, barra 76, trilho 104, coluna 332. Os tokens `--fx-*` do host vencem.
-- **Barra:** a da Faísca com `tools` (Plano, Versões, Apoios) e `finish` (Conferir no lugar do
-  "Pronto!"); Desfazer/Refazer; "Como fazer" = `hostChrome.askHelp`.
+- **Barra:** a da Faísca com Plano, Versões, Conferir e Apoios; Desfazer/Refazer; "Como fazer" = `hostChrome.askHelp`.
 - **Mesa:** as casas da mesa presa (`casasDaMesaPresa`, letra pela coluna x, número pela fileira
   z), alturas em blocos (`SCENE_STACK_STEP`). ⚠️ A mesa CRESCE uma volta quando uma peça encosta
   na borda (`turntableTable`, a mesma do Explorador): os nomes das casas mudam junto (tocar "A1" na

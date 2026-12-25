@@ -2772,6 +2772,14 @@
     font-weight: 900;
     font-size: var(--fx-letra);
   }
+  .kz-linha > .kz-campo {
+    flex: 1 1 0%;
+    min-width: 0;
+  }
+  .kz-linha > .kz-campo ~ :is(.kz-ajuste, .kz-botao) {
+    flex: none;
+    align-self: flex-end;
+  }
   /* O botão ao lado da caixa não encolhe; no celular ele desce. */
   .kz-campo > .kz-linha > .kz-botao {
     flex: none;
@@ -6115,6 +6123,62 @@
     opacity: 0.45;
     cursor: default;
   }
+  .kz-nome-do-pedaco,
+  .kz-pedaco > details > summary {
+    margin: 0;
+    color: var(--sz-ink);
+    font-weight: 900;
+    font-size: var(--fx-letra);
+    line-height: 1.25;
+  }
+  .kz-pedaco,
+  .kz-pedaco__dentro {
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--fx-vao) * 0.5);
+    min-width: 0;
+  }
+  .kz-pedaco--abre {
+    flex: none;
+    margin-inline: calc(var(--fx-vao) * -0.75);
+    padding-inline: calc(var(--fx-vao) * 0.75);
+    border-top: 2px solid var(--sz-line);
+  }
+  /* Um embaixo do outro, o risco de cima já separa. */
+  .kz-lado-da-ferramenta > .kz-pedaco--abre {
+    margin-top: calc(var(--fx-vao) * -0.5);
+  }
+  .kz-pedaco > details > summary {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    border-radius: var(--fx-raio);
+    list-style: none;
+    cursor: pointer;
+  }
+  .kz-pedaco > details > summary::-webkit-details-marker {
+    display: none;
+  }
+  .kz-pedaco > details > summary:focus-visible {
+    outline: 3px solid var(--sz-ink);
+    outline-offset: 2px;
+  }
+  .kz-pedaco > details > summary > b {
+    flex: 1;
+    min-width: 0;
+  }
+  .kz-pedaco > details > summary > svg {
+    width: var(--fx-icone);
+    height: var(--fx-icone);
+    flex: none;
+  }
+  .kz-pedaco > details[open] > summary > svg {
+    rotate: 180deg;
+  }
+  .kz-pedaco__dentro {
+    padding-bottom: calc(var(--fx-vao) * 0.5);
+  }
   .kz-ajustes {
     display: grid;
     gap: calc(var(--fx-relevo) + var(--fx-vao) * 0.25) 0.5rem;
@@ -6146,16 +6210,13 @@
     font-size: var(--fx-apoio);
     line-height: 1.3;
   }
-  .kz-ajustes--largo {
-    grid-column: 1 / -1;
-  }
   .kz-ajuste {
     display: inline-flex;
     flex: none;
     align-items: center;
     justify-content: center;
     gap: 0.45em;
-    min-width: 0;
+    min-width: max(2.75rem, var(--fx-ouvir));
     min-height: max(2.75rem, var(--fx-ouvir));
     padding: 0.25rem 0.7em;
     border: 0;
@@ -6210,6 +6271,28 @@
   .kz-ajuste:is(:disabled, [aria-disabled="true"]) {
     opacity: 0.45;
     cursor: default;
+  }
+  :is(.kz-lado-da-ferramenta, .kz-painel) .kz-ajustes[data-colunas="linha"] > .kz-ajuste {
+    flex: 1 1 auto;
+  }
+  .kz-ajustes[data-juntos] {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+    padding: 0.25rem;
+    border-radius: calc(var(--fx-raio) * 0.9 + 0.25rem);
+    background: var(--sz-card);
+    box-shadow:
+      0 0 0 var(--fx-contorno) var(--sz-line),
+      0 var(--fx-relevo) 0 var(--fx-contorno) var(--sz-card-step);
+  }
+  .kz-ajustes[data-juntos] > .kz-ajuste {
+    background: transparent;
+    box-shadow: none;
+  }
+  .kz-ajustes[data-juntos] > .kz-ajuste[aria-pressed="true"] {
+    background: var(--sz-action);
+    color: #fff;
   }
   /* Janela baixa (o tablet deitado): os instrumentos ficam mais juntos e continuam todos à vista. */
   @media (height < 46rem) {

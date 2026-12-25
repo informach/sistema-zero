@@ -147,10 +147,9 @@ const tarefas = () => within(screen.getByRole('group', { name: c.tarefas.group }
 const tarefa = (name: string) => fireEvent.click(tarefas().getByRole('button', { name }))
 const escolher = (f: Montada, name: string) =>
   act(() => f.probe.ports[0]!.callbacks.select(idOf(f.editor, name), false))
-const numeros = () =>
-  [...document.querySelectorAll('.mld-arq-numero dd')].map((dd) => dd.textContent)
+const numeros = () => [...document.querySelectorAll('.mld-numeros dd')].map((dd) => dd.textContent)
 const guia = (f: Montada) => f.probe.ports[0]!.referenceGuide
-const rodape = () => document.querySelector('.mld-inv-rodape__dica')?.textContent ?? ''
+const rodape = () => document.querySelector('.kz-rodape-da-ferramenta p')?.textContent ?? ''
 const undoCount = (editor: EditorStore<MoldaSceneDocument>) => {
   let count = 0
   while (editor.getState().canUndo) {
@@ -191,7 +190,7 @@ describe('Molda do Visionário: quem escolhe a oficina', () => {
       )
       try {
         await screen.findByRole('heading', { level: 1, name: source.name })
-        expect(document.querySelector('[data-mld-visionario]') !== null).toBe(esperado)
+        expect(document.querySelector('[data-mld-faixa="visionario"]') !== null).toBe(esperado)
         expect(
           document.querySelector('.mld-fx--inventor.mld-fx--arquiteto.mld-fx--visionario') !== null,
         ).toBe(esperado)
@@ -264,7 +263,7 @@ describe('Molda do Visionário: a tela', () => {
       // A porta tem 1 bloco = 0,80 m; a Guardiã, 1,60 m: não passa.
       expect(screen.getByText(c.escala.naoPassa('0,80 m'))).toBeTruthy()
       fireEvent.click(button('×2'))
-      const tabela = document.querySelector('.mld-vis-crescer')!
+      const tabela = screen.getByRole('table')
       expect(tabela.querySelector('[data-crescer="area"]')?.textContent).toContain('×4,00')
       expect(tabela.querySelector('[data-crescer="volume"]')?.textContent).toContain('×8,00')
       const tri = doc(f.editor).nodes.length
@@ -288,7 +287,7 @@ describe('Molda do Visionário: a tela', () => {
     try {
       await pronto(f)
       tarefa(c.tarefas.vistas)
-      const atual = () => document.querySelector('.mld-vis-vista[data-atual] b')?.textContent
+      const atual = () => document.querySelector('.mld-caixa[data-atual] b')?.textContent
       expect(atual()).toBe(c.vistas.cartao.iso.nome)
       expect(f.probe.ports[0]!.projection.at(-1)).toBe('orthographic')
       fireEvent.click(button(c.vistas.projecoes.conica))
@@ -315,7 +314,7 @@ describe('Molda do Visionário: a tela', () => {
       await pronto(f)
       escolher(f, 'porta')
       expect(screen.getByText(c.cotas.nova)).toBeTruthy()
-      fireEvent.keyDown(document.querySelector('[data-mld-visionario]')!, { key: 'k' })
+      fireEvent.keyDown(document.querySelector('[data-mld-faixa="visionario"]')!, { key: 'k' })
       expect(screen.getByRole('region', { name: c.cotas.nome })).toBeTruthy()
       fireEvent.click(button(c.cotas.usar))
       expect(screen.queryByText(c.cotas.nova)).toBeNull()
@@ -394,7 +393,7 @@ describe('Molda do Visionário: o Corte', () => {
     try {
       await pronto(f)
       const port = () => f.probe.ports[0]!
-      const raiz = document.querySelector('[data-mld-visionario]')!
+      const raiz = document.querySelector('[data-mld-faixa="visionario"]')!
       fireEvent.keyDown(raiz, { key: 'c', ctrlKey: true })
       expect(port().section.filter(Boolean)).toHaveLength(0)
       // Já usado: sem selo nem carta.
@@ -419,9 +418,9 @@ describe('Molda do Visionário: o Corte', () => {
       expect(port().section.at(-1)).toBeNull()
       expect(button(new RegExp(`^${c.corte.nome}`)).getAttribute('aria-pressed')).toBe('false')
       // O atalho no rodapé, como o das Cotas.
-      expect(document.querySelector('.mld-inv-atalhos')?.textContent ?? '').toContain(
-        `${c.corte.tecla}${c.rodape.atalhos.corte}`,
-      )
+      expect(
+        document.querySelector('.kz-rodape-da-ferramenta__teclas')?.textContent ?? '',
+      ).toContain(`${c.corte.tecla} ${c.rodape.atalhos.corte}`)
     } finally {
       f.close()
     }
@@ -434,7 +433,7 @@ describe('Molda do Visionário: o estudo das Cotas', () => {
     try {
       await pronto(f)
       escolher(f, 'porta')
-      fireEvent.keyDown(document.querySelector('[data-mld-visionario]')!, { key: 'k' })
+      fireEvent.keyDown(document.querySelector('[data-mld-faixa="visionario"]')!, { key: 'k' })
       const carta = screen.getByRole('region', { name: c.cotas.nome })
       fireEvent.click(within(carta).getByRole('button', { name: c.cotas.experimentar }))
       // O estudo abriu numa cópia, no Montar com as Cotas ligadas; a novidade ficou vista.
@@ -503,7 +502,7 @@ describe('Molda do Visionário: Testar', () => {
       expect(undoCount(f.editor)).toBe(1)
       // A barreira vira o começo de uma decisão no diário do Arquiteto.
       fireEvent.click(button(p.virar))
-      expect(screen.getByRole('dialog', { name: 'Decisões e pendências' })).toBeTruthy()
+      expect(screen.getByRole('complementary', { name: 'Decisões e pendências' })).toBeTruthy()
       expect(
         (screen.getByRole('textbox', { name: 'O que vi' }) as HTMLInputElement).value,
       ).toContain('a janela chama mais atenção')
@@ -530,7 +529,7 @@ describe('Molda do Visionário: Testar', () => {
       fireEvent.change(screen.getByRole('textbox', { name: p.tarefa }), {
         target: { value: 'Entre pela porta' },
       })
-      expect(document.querySelector('.mld-vis-aviso')?.textContent).toContain('porta')
+      expect(screen.queryByText(p.induz('"porta"')) !== null).toBe(true)
       fireEvent.click(screen.getByRole('switch', { name: p.topou }))
       fireEvent.click(screen.getByRole('switch', { name: p.podeParar }))
       fireEvent.change(screen.getByRole('textbox', { name: p.quem }), {
@@ -593,11 +592,11 @@ describe('Molda do Visionário: Testar', () => {
     try {
       await pronto(f)
       const testar = tarefas().getByRole('button', { name: /Testar/ })
-      expect(testar.querySelector('.mld-arq-alerta')?.textContent).toBe('1')
+      expect(testar.querySelector('.mld-conta')?.textContent).toBe('1')
       fireEvent.click(testar)
       fireEvent.click(button(c.testar.abas.coerencia))
       expect(screen.getByText(c.testar.coerencia.nota)).toBeTruthy()
-      expect(document.querySelector('.mld-arq-relacao:not([data-ok])')).not.toBeNull()
+      expect(screen.queryByText('Quebrou') !== null).toBe(true)
     } finally {
       f.close()
     }
@@ -627,7 +626,7 @@ describe('Molda do Visionário: painéis, dica e aula', () => {
       ])
       expect(undoCount(f.editor)).toBe(2)
       fireEvent.click(button('Decisões'))
-      expect(screen.queryByRole('dialog', { name: c.proposta.titulo })).toBeNull()
+      expect(screen.queryByRole('complementary', { name: c.proposta.titulo })).toBeNull()
       fireEvent.click(button('Guardar esta como A'))
       fireEvent.click(
         within(screen.getByRole('group', { name: 'Voto em Até 600 triângulos' })).getByRole(
@@ -654,10 +653,10 @@ describe('Molda do Visionário: painéis, dica e aula', () => {
       const lista = screen.getByRole('region', { name: c.proposta.criterios })
       expect(within(lista).getByText('Lê de longe')).toBeTruthy()
       fireEvent.click(button('Entrega'))
-      expect(screen.queryByRole('dialog', { name: c.proposta.titulo })).toBeNull()
-      expect(screen.getByRole('dialog', { name: c.entrega.titulo })).toBeTruthy()
-      fireEvent.keyDown(document.querySelector('[data-mld-visionario]')!, { key: 'Escape' })
-      expect(screen.queryByRole('dialog', { name: c.entrega.titulo })).toBeNull()
+      expect(screen.queryByRole('complementary', { name: c.proposta.titulo })).toBeNull()
+      expect(screen.getByRole('complementary', { name: c.entrega.titulo })).toBeTruthy()
+      fireEvent.keyDown(document.querySelector('[data-mld-faixa="visionario"]')!, { key: 'Escape' })
+      expect(screen.queryByRole('complementary', { name: c.entrega.titulo })).toBeNull()
     } finally {
       f.close()
     }
@@ -680,7 +679,7 @@ describe('Molda do Visionário: painéis, dica e aula', () => {
       const ref = doc(f.editor).arquiteto?.referencias?.[0]
       expect(ref).toMatchObject({ nome: 'Bandeira para trás', tipo: 'zappy' })
       expect(doc(f.editor).visionario?.mudei?.[ref!.id]).toBe('testei no Prever e não usei')
-      expect(screen.getByText(c.entrega.tipos.zappy, { selector: '.mld-inv-chip' })).toBeTruthy()
+      expect(screen.getByText(c.entrega.tipos.zappy, { selector: '.kz-selo' })).toBeTruthy()
       fireEvent.change(screen.getByRole('combobox', { name: c.entrega.licencaDe(ref!.nome) }), {
         target: { value: 'referencia' },
       })
@@ -832,7 +831,7 @@ describe('Molda do Visionário: painéis, dica e aula', () => {
     const f = mount({ listen })
     try {
       await pronto(f)
-      expect(document.querySelector('.mld-vis-rodape img')).toBeNull()
+      expect(document.querySelector('.kz-rodape-da-ferramenta .kz-figura')).toBeNull()
       escolher(f, 'porta')
       expect(rodape()).toContain('porta')
       expect(ouvidos.some((t) => t.includes('porta'))).toBe(false)
@@ -886,7 +885,7 @@ describe('Molda do Visionário: painéis, dica e aula', () => {
       fireEvent.click(button('Proposta'))
       expect(screen.getByRole('region', { name: c.marcos.titulo })).toBeTruthy()
       // A carta das Cotas sem o "Experimentar num estudo".
-      fireEvent.keyDown(document.querySelector('[data-mld-visionario]')!, { key: 'k' })
+      fireEvent.keyDown(document.querySelector('[data-mld-faixa="visionario"]')!, { key: 'k' })
       const carta = screen.getByRole('region', { name: c.cotas.nome })
       expect(within(carta).queryByRole('button', { name: c.cotas.experimentar })).toBeNull()
     } finally {

@@ -112,13 +112,12 @@ const idOf = (editor: EditorStore<MoldaSceneDocument>, name: string) =>
 const caixa = (editor: EditorStore<MoldaSceneDocument>, name: string) =>
   arquitetoBounds(doc(editor), [idOf(editor, name)])!
 const button = (name: string | RegExp) => screen.getByRole('button', { name })
-const dica = () => document.querySelector('.mld-inv-rodape__dica')?.textContent ?? ''
+const dica = () => document.querySelector('.kz-rodape-da-ferramenta p')?.textContent ?? ''
 const tarefas = () => within(screen.getByRole('group', { name: c.tarefas.group }))
 const tarefa = (name: string) => fireEvent.click(tarefas().getByRole('button', { name }))
 const escolher = (f: ReturnType<typeof mount>, name: string) =>
   act(() => f.probe.ports[0]!.callbacks.select(idOf(f.editor, name), false))
-const numeros = () =>
-  [...document.querySelectorAll('.mld-arq-numero dd')].map((dd) => dd.textContent)
+const numeros = () => [...document.querySelectorAll('.mld-numeros dd')].map((dd) => dd.textContent)
 const guia = (f: ReturnType<typeof mount>) => f.probe.ports[0]!.referenceGuide
 const undoCount = (editor: EditorStore<MoldaSceneDocument>) => {
   let count = 0
@@ -208,7 +207,7 @@ describe('Molda do Arquiteto: quem escolhe a oficina', () => {
       )
       try {
         await screen.findByRole('heading', { level: 1, name: source.name })
-        expect(document.querySelector('[data-mld-arquiteto]') !== null).toBe(esperado)
+        expect(document.querySelector('[data-mld-faixa="arquiteto"]') !== null).toBe(esperado)
         expect(screen.queryByRole('group', { name: c.tarefas.group }) !== null).toBe(esperado)
       } finally {
         view.unmount()
@@ -363,7 +362,7 @@ describe('Molda do Arquiteto: a tela da prancha 4', () => {
       expect(screen.getByText(c.relacoes.vazio)).toBeTruthy()
       fireEvent.click(button(c.relacoes.nova))
       const form = within(screen.getByRole('form', { name: c.relacoes.novaRotulo }))
-      fireEvent.change(form.getByLabelText(c.relacoes.tipo), { target: { value: 'mesmaAltura' } })
+      fireEvent.click(form.getByRole('button', { name: c.relacoes.tipos.mesmaAltura }))
       fireEvent.change(form.getByLabelText(c.relacoes.segunda), {
         target: { value: idOf(f.editor, 'torre direita') },
       })
@@ -382,10 +381,11 @@ describe('Molda do Arquiteto: a tela da prancha 4', () => {
       )
       await waitFor(() => expect(dica()).toBe(c.relacoes.say.quebrou(nome)))
       expect(tarefas().getByRole('button', { name: /Relações/ }).textContent).toContain('1')
-      expect(document.querySelector('.mld-arq-relacao:not([data-ok])') !== null).toBe(true)
+      const relacoes = within(screen.getByRole('region', { name: c.relacoes.rotulo }))
+      expect(relacoes.queryByText(c.relacoes.quebrada) !== null).toBe(true)
       fireEvent.click(button(c.relacoes.conserto.mesmaAltura('torre direita')))
       expect(caixa(f.editor, 'torre direita').min[1]).toBeCloseTo(0, 9)
-      expect(document.querySelector('.mld-arq-relacao[data-ok]') !== null).toBe(true)
+      expect(relacoes.queryByText(c.relacoes.ok) !== null).toBe(true)
       expect(dica()).toBe(c.relacoes.say.consertada)
       expect(undoCount(f.editor)).toBe(3)
       fireEvent.click(button(c.relacoes.tirar(nome)))
@@ -434,7 +434,7 @@ describe('Molda do Arquiteto: rodada 2 (18/12/2026)', () => {
   beforeEach(() => {
     localStorage.removeItem('sz:molda:arquiteto:usadas')
   })
-  const painel = () => within(screen.getByRole('dialog', { name: c.decisoes.titulo }))
+  const painel = () => within(screen.getByRole('complementary', { name: c.decisoes.titulo }))
 
   test('Decisões e pendências: diário e pendências no documento, cada ação um desfazer; Esc fecha', async () => {
     const f = mount()
@@ -475,12 +475,14 @@ describe('Molda do Arquiteto: rodada 2 (18/12/2026)', () => {
       )
       expect(work()?.pendencias?.[0]?.lado).toBe('depois')
       expect(undoCount(f.editor)).toBe(3)
-      fireEvent.keyDown(screen.getByRole('dialog', { name: c.decisoes.titulo }), { key: 'Escape' })
-      expect(screen.queryByRole('dialog', { name: c.decisoes.titulo })).toBeNull()
+      fireEvent.keyDown(screen.getByRole('complementary', { name: c.decisoes.titulo }), {
+        key: 'Escape',
+      })
+      expect(screen.queryByRole('complementary', { name: c.decisoes.titulo })).toBeNull()
       // Um painel por vez: abrir as Versões do Inventor fecha as Decisões.
       fireEvent.click(button(c.barra.decisoes))
       fireEvent.click(button(new RegExp(inv.bar.versions)))
-      expect(screen.queryByRole('dialog', { name: c.decisoes.titulo })).toBeNull()
+      expect(screen.queryByRole('complementary', { name: c.decisoes.titulo })).toBeNull()
     } finally {
       f.close()
     }
@@ -774,9 +776,10 @@ describe('Molda do Arquiteto no bloco de aula', () => {
       await waitFor(() => expect(f.probe.ports.length).toBe(1))
       escolher(f, 'porta')
       const bloco = within(screen.getByRole('region', { name: c.ferramentas.rotulo }))
-      expect(
-        bloco.getAllByRole('button').map((b) => b.textContent?.replace(c.ferramentas.nova, '')),
-      ).toEqual(['Pivô', 'Unir'])
+      expect(bloco.getAllByRole('button').map((b) => b.childNodes[1]?.textContent)).toEqual([
+        'Pivô',
+        'Unir',
+      ])
     } finally {
       f.close()
     }

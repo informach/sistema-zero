@@ -124,7 +124,7 @@ const idOf = (editor: EditorStore<MoldaSceneDocument>, name: string) =>
 const medidas = (editor: EditorStore<MoldaSceneDocument>, name: string) =>
   inventorMedidas(inventorBounds(doc(editor), [idOf(editor, name)])!)
 const button = (name: string | RegExp) => screen.getByRole('button', { name })
-const dica = () => document.querySelector('.mld-inv-rodape__dica')?.textContent ?? ''
+const dica = () => document.querySelector('.kz-rodape-da-ferramenta p')?.textContent ?? ''
 const tarefa = (name: string) =>
   fireEvent.click(
     within(screen.getByRole('group', { name: c.tarefas.group })).getByRole('button', { name }),
@@ -166,10 +166,10 @@ describe('Molda do Inventor: quem escolhe a oficina', () => {
       )
       try {
         await screen.findByRole('heading', { level: 1, name: source.name })
-        expect(document.querySelector('[data-mld-inventor]') !== null).toBe(
+        expect(document.querySelector('[data-mld-faixa="inventor"]') !== null).toBe(
           screenName === 'inventor',
         )
-        expect(document.querySelector('[data-mld-construtor]') !== null).toBe(
+        expect(document.querySelector('[data-mld-faixa="construtor"]') !== null).toBe(
           screenName === 'construtor',
         )
         expect(screen.queryByRole('button', { name: c.bar.log }) !== null).toBe(
@@ -190,7 +190,7 @@ describe('Molda do Inventor: a tela da prancha 3', () => {
       expect(document.querySelector('.mld-fx--construtor.mld-fx--inventor') !== null).toBe(true)
       for (const name of [c.bar.plan, c.bar.versions, c.bar.log, c.bar.file, c.bar.supports])
         expect(button(name) !== null).toBe(true)
-      expect(screen.queryByRole('button', { name: 'Pronto!' }) === null).toBe(true)
+      expect(button('Pronto!') !== null).toBe(true)
       const rail = screen.getByRole('navigation', { name: c.rail })
       expect(
         within(rail)
@@ -204,8 +204,8 @@ describe('Molda do Inventor: a tela da prancha 3', () => {
       tarefa(c.tarefas.animar)
       expect(screen.getByRole('complementary', { name: c.side.painel.animar }) !== null).toBe(true)
       // Os atalhos do rodapé são os do registro de comandos (G, R, S) e 1 a 5.
-      const atalhos = document.querySelector('.mld-inv-atalhos')?.textContent ?? ''
-      expect(atalhos).toBe('GmoverRgirarStamanho1–5vistas')
+      const atalhos = document.querySelector('.kz-rodape-da-ferramenta__teclas')?.textContent ?? ''
+      expect(atalhos).toBe('G moverR girarS tamanho1 a 5 vistas')
       // Trilho: a peça nova entra com nome de fábrica e um desfazer.
       const antes = undoCount(f.editor)
       fireEvent.click(within(rail).getByRole('button', { name: 'Tubo' }))
@@ -232,7 +232,7 @@ describe('Molda do Inventor: a tela da prancha 3', () => {
       expect(port.quadView.at(-1)).toBe(true)
       expect(document.querySelectorAll('.mld-inv-quatro__nome')).toHaveLength(4)
       // A tecla 1 volta para a Perspectiva e desliga as 4 vistas.
-      fireEvent.keyDown(document.querySelector('[data-mld-inventor]')!, { key: '1' })
+      fireEvent.keyDown(document.querySelector('[data-mld-faixa="inventor"]')!, { key: '1' })
       expect(port.quadView.at(-1)).toBe(false)
       tarefa(c.tarefas.conferir)
       const cameras = within(screen.getByRole('group', { name: c.cameras.rotulo }))
@@ -254,22 +254,26 @@ describe('Molda do Inventor: a tela da prancha 3', () => {
     try {
       await waitFor(() => expect(f.probe.ports.length).toBe(1))
       escolher(f, 'braço esquerdo')
-      expect(document.querySelector('.mld-inv-onde')?.textContent).toBe(
+      expect(document.querySelector('.mld-peca__onde')?.textContent).toBe(
         'nas casas A3 a B3, no chão',
       )
-      expect(document.querySelector('.mld-inv-relacao')?.textContent).toBe(
-        'Em relação ao braço direito: na mesma altura, à esquerda, a 3 casas de distância, no mesmo fundo.',
-      )
+      expect(
+        screen.queryByText(
+          'Em relação ao braço direito: na mesma altura, à esquerda, a 3 casas de distância, no mesmo fundo.',
+        ) !== null,
+      ).toBe(true)
       expect(f.probe.ports[0]!.referenceGuide?.eixos ?? null).toBeNull()
       fireEvent.click(button(c.bar.supports))
       fireEvent.click(screen.getByRole('switch', { name: /^Eixos e números/ }))
-      expect(document.querySelector('.mld-inv-onde')?.textContent).toBe(
+      expect(document.querySelector('.mld-peca__onde')?.textContent).toBe(
         'nas casas A3 a B3, no chão · x ½ y 0 z 2',
       )
       expect(f.probe.ports[0]!.referenceGuide?.eixos?.origin).toEqual([-5, 0, -5])
       // Esc fecha o painel.
-      fireEvent.keyDown(document.querySelector('[data-mld-inventor]')!, { key: 'Escape' })
-      expect(screen.queryByRole('dialog', { name: c.panels.apoios.titulo }) === null).toBe(true)
+      fireEvent.keyDown(document.querySelector('[data-mld-faixa="inventor"]')!, { key: 'Escape' })
+      expect(screen.queryByRole('complementary', { name: c.panels.apoios.titulo }) === null).toBe(
+        true,
+      )
     } finally {
       f.close()
     }
@@ -289,9 +293,11 @@ describe('Molda do Inventor: a tela da prancha 3', () => {
       const esq = inventorBounds(doc(f.editor), [idOf(f.editor, 'braço esquerdo')])!
       const dir = inventorBounds(doc(f.editor), [idOf(f.editor, 'braço direito')])!
       expect(dir.min[0]).toBeCloseTo(-esq.max[0], 9)
-      expect(document.querySelector('.mld-inv-comparar__texto')?.textContent).toBe(
-        'Antes: 1 × 1 × 1, nas casas A3 a B3. Agora: 1½ × 1 × 1, nas casas A3 a B3. Mudou: o tamanho e a proporção. Ficou igual: o lugar e a direção.',
-      )
+      expect(
+        screen.queryByText(
+          'Antes: 1 × 1 × 1, nas casas A3 a B3. Agora: 1½ × 1 × 1, nas casas A3 a B3. Mudou: o tamanho e a proporção. Ficou igual: o lugar e a direção.',
+        ) !== null,
+      ).toBe(true)
       // Desligado, só a escolhida muda.
       fireEvent.click(
         within(screen.getByRole('group', { name: c.side.jeitos })).getByRole('button', {
@@ -425,9 +431,13 @@ describe('Molda do Inventor: a tela da prancha 3', () => {
         'tamanho',
         'visivel',
       ])
-      expect(button(c.conferir.usar).getAttribute('aria-disabled')).toBe('false')
+      expect(button(c.conferir.usar).getAttribute('aria-disabled')).toBeNull()
       fireEvent.click(button(c.conferir.usar))
-      await waitFor(() => expect(dica()).toBe(c.say.usarGuardado))
+      // A janela "Usar num jogo": sem jogo aberto o modelo fica guardado para o Estúdio trazer.
+      const janela = await screen.findByRole('dialog', { name: c.conferir.guardou })
+      expect(within(janela).queryByRole('button', { name: 'Abrir o Estúdio' }) === null).toBe(true)
+      fireEvent.click(within(janela).getByRole('button', { name: c.conferir.ficar }))
+      await waitFor(() => expect(screen.queryByRole('dialog') === null).toBe(true))
       // Mudar o modelo depois: as três voltam a pedir conferência.
       tarefa(c.tarefas.montar)
       fireEvent.click(
@@ -436,9 +446,7 @@ describe('Molda do Inventor: a tela da prancha 3', () => {
         }),
       )
       fireEvent.click(button(c.side.mover.subir))
-      await waitFor(() =>
-        expect(document.querySelector('.mld-inv-afeta__texto')?.textContent).toBe(c.side.afeta(3)),
-      )
+      await waitFor(() => expect(screen.queryByText(c.side.afeta(3)) !== null).toBe(true))
       tarefa(c.tarefas.conferir)
       await waitFor(() => expect(screen.getAllByText(c.conferir.estados.mudou).length).toBe(3))
       expect(screen.getAllByRole('button', { name: c.conferir.botao.mudou })).toHaveLength(3)
@@ -459,7 +467,7 @@ describe('Molda do Inventor: os painéis', () => {
     try {
       await waitFor(() => expect(f.probe.ports.length).toBe(1))
       fireEvent.click(button(c.bar.plan))
-      const plano = within(screen.getByRole('dialog', { name: c.panels.plano.titulo }))
+      const plano = within(screen.getByRole('complementary', { name: c.panels.plano.titulo }))
       expect(plano.getByText(c.panels.plano.nota) !== null).toBe(true)
       expect(plano.getByText(c.panels.plano.espera('Corpo e cúpula')) !== null).toBe(true)
       fireEvent.click(
@@ -483,7 +491,9 @@ describe('Molda do Inventor: os painéis', () => {
         dependsOn: 'helices',
       })
       fireEvent.click(plano.getByRole('button', { name: c.panels.close }))
-      expect(screen.queryByRole('dialog', { name: c.panels.plano.titulo }) === null).toBe(true)
+      expect(screen.queryByRole('complementary', { name: c.panels.plano.titulo }) === null).toBe(
+        true,
+      )
     } finally {
       f.close()
     }
@@ -506,7 +516,7 @@ describe('Molda do Inventor: os painéis', () => {
       await waitFor(() => expect(f.probe.ports.length).toBe(1))
       tarefa(c.tarefas.conferir)
       fireEvent.click(button(c.bar.log))
-      const registro = within(screen.getByRole('dialog', { name: c.panels.registro.titulo }))
+      const registro = within(screen.getByRole('complementary', { name: c.panels.registro.titulo }))
       fireEvent.click(
         registro.getByRole('button', { name: c.panels.registro.inicios.conferir[0]![0] }),
       )
@@ -539,7 +549,7 @@ describe('Molda do Inventor: os painéis', () => {
     try {
       await waitFor(() => expect(f.probe.ports.length).toBe(1))
       fireEvent.click(button(c.bar.file))
-      const arquivo = within(screen.getByRole('dialog', { name: c.panels.arquivo.titulo }))
+      const arquivo = within(screen.getByRole('complementary', { name: c.panels.arquivo.titulo }))
       expect(arquivo.getByText(c.panels.arquivo.autoria('Aninha')) !== null).toBe(true)
       expect(arquivo.getByText('drone-patrulha.molda.json') !== null).toBe(true)
       fireEvent.click(arquivo.getByRole('button', { name: c.panels.arquivo.tipos.ajuda }))
@@ -561,7 +571,7 @@ describe('Molda do Inventor: os painéis', () => {
     try {
       await waitFor(() => expect(f.probe.ports.length).toBe(1))
       fireEvent.click(button(c.bar.versions))
-      const versoes = within(screen.getByRole('dialog', { name: c.panels.versoes.titulo }))
+      const versoes = within(screen.getByRole('complementary', { name: c.panels.versoes.titulo }))
       fireEvent.change(versoes.getByRole('textbox', { name: c.panels.versoes.nome }), {
         target: { value: 'Braços curtos' },
       })
@@ -630,7 +640,7 @@ test('downloads usam o nome exibido no Arquivo sem enviá-lo à narração', asy
   try {
     await waitFor(() => expect(f.probe.ports.length).toBe(1))
     fireEvent.click(button(c.bar.file))
-    const painel = within(screen.getByRole('dialog', { name: c.panels.arquivo.titulo }))
+    const painel = within(screen.getByRole('complementary', { name: c.panels.arquivo.titulo }))
     for (const nome of [c.panels.arquivo.baixar, c.panels.arquivo.glb]) {
       fireEvent.click(painel.getByText(nome, { exact: false, selector: 'button' }))
     }
@@ -692,7 +702,7 @@ describe('Molda do Inventor no bloco de aula (FAIXA_NA_AULA)', () => {
   test('interruptor desligado: o bloco segue na oficina comum', async () => {
     const f = await abrirNaAula({ band: 'inventor', liga: false })
     try {
-      expect(document.querySelector('[data-mld-inventor]')).toBeNull()
+      expect(document.querySelector('[data-mld-faixa="inventor"]')).toBeNull()
     } finally {
       f.close()
     }
@@ -701,10 +711,10 @@ describe('Molda do Inventor no bloco de aula (FAIXA_NA_AULA)', () => {
   test('ligado: a tela do Inventor sem Voltar e sem "Trazer de volta", com o "Pronto!"', async () => {
     const f = await abrirNaAula({ band: 'inventor', liga: true })
     try {
-      expect(document.querySelector('[data-mld-inventor]') !== null).toBe(true)
+      expect(document.querySelector('[data-mld-faixa="inventor"]') !== null).toBe(true)
       expect(screen.queryByRole('button', { name: FAISCA_SCENE_COPY.bar.back })).toBeNull()
       fireEvent.click(screen.getByRole('button', { name: c.bar.file }))
-      const arquivo = within(screen.getByRole('dialog', { name: c.panels.arquivo.titulo }))
+      const arquivo = within(screen.getByRole('complementary', { name: c.panels.arquivo.titulo }))
       expect(arquivo.queryByRole('button', { name: c.panels.arquivo.trazer })).toBeNull()
       fireEvent.click(screen.getByRole('button', { name: FAISCA_SCENE_COPY.bar.done }))
       await screen.findByRole('dialog', { name: FAISCA_SCENE_COPY.party.title })

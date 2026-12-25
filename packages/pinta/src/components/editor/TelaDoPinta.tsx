@@ -1,7 +1,9 @@
 import { TelaDaFerramenta } from '@sistemazero/ui/kids'
 import { VozDaFerramenta } from '@sistemazero/ui/kids/galeria'
 import type { CSSProperties, JSX, ReactNode } from 'react'
+import { drawingTitle } from '../../core/freeName'
 import { usePintaApp } from '../appContext'
+import { useEditor } from './editorContext'
 import type { FaixaDoEditor } from './faisca/faiscaEditor'
 
 // Cada faixa soma ao que a anterior já tem.
@@ -49,9 +51,11 @@ export function TelaDoPinta({
   children: ReactNode
 }): JSX.Element {
   const { adapter } = usePintaApp()
+  const nome = useEditor((state) => drawingTitle(state.asset))
   return (
     <VozDaFerramenta daAula={adapter.renderPlatformListen}>
       <TelaDaFerramenta
+        nome={nome}
         className={`pin-faisca ${FAIXA[faixa][pixel ? 'pixel' : 'vetor']}${pixel ? ' pin-pixel' : ''}`}
         data-pin-faisca=""
         data-pin-pixel={pixel ? '' : undefined}

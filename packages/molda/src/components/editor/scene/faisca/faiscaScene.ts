@@ -3,6 +3,7 @@
  * nove cores e as contas que não dependem de tela (a peça de um nó, o passo das setas). Puro. O
  * Explorador (17/12/2026) usa a mesma oficina com sete peças (mais Rampa e Anel) e oito cores.
  */
+import type { CorDeFuncao } from '@sistemazero/ui/kids'
 import type { FaiscaPieceId } from '../../../../core/faiscaSceneCopy'
 import { scenePaletteSwatches } from '../../../../core/sanitize'
 import type { MoldaSceneDocument } from '../../../../scene/document'
@@ -31,33 +32,29 @@ export interface FaiscaPiece {
   id: FaiscaPieceId
   label: string
   kind: SceneStackedKind
-  /** O ladrilho de 52 px do trilho. */
-  tile: string
-  /** A tinta do desenho do ladrilho (o telhado amarelo leva o desenho escuro). */
-  ink: string
+  /** A cor do ladrilho dela. */
+  cor: CorDeFuncao
   /** A cor com que a peça nasce, uma das nove da coluna. */
   color: string
 }
 
 /** O trilho, de cima para baixo. */
 export const FAISCA_PIECES: readonly FaiscaPiece[] = [
-  { id: 'bloco', label: 'Bloco', kind: 'box', tile: '#1B5CF3', ink: '#FFFFFF', color: '#1B5CF3' },
-  { id: 'bola', label: 'Bola', kind: 'sphere', tile: '#CF3F36', ink: '#FFFFFF', color: '#FF5A4E' },
+  { id: 'bloco', label: 'Bloco', kind: 'box', cor: 'azul', color: '#1B5CF3' },
+  { id: 'bola', label: 'Bola', kind: 'sphere', cor: 'vermelho', color: '#FF5A4E' },
   {
     id: 'tubo',
     label: 'Tubo',
     kind: 'cylinder',
-    tile: '#0B7A54',
-    ink: '#FFFFFF',
+    cor: 'verde',
     color: '#2FBF71',
   },
-  { id: 'cone', label: 'Cone', kind: 'cone', tile: '#C8246F', ink: '#FFFFFF', color: '#F368A6' },
+  { id: 'cone', label: 'Cone', kind: 'cone', cor: 'rosa', color: '#F368A6' },
   {
     id: 'telhado',
     label: 'Telhado',
     kind: 'roof',
-    tile: '#FFC02E',
-    ink: '#0F1A33',
+    cor: 'amarelo',
     color: '#FFC02E',
   },
 ]
@@ -80,8 +77,8 @@ export const EXPLORADOR_COLORS: readonly FaiscaColor[] = [
  */
 export const EXPLORADOR_PIECES: readonly FaiscaPiece[] = [
   ...FAISCA_PIECES,
-  { id: 'rampa', label: 'Rampa', kind: 'wedge', tile: '#0E7C86', ink: '#FFFFFF', color: '#2FB8C2' },
-  { id: 'anel', label: 'Anel', kind: 'torus', tile: '#6D3BF5', ink: '#FFFFFF', color: '#6D3BF5' },
+  { id: 'rampa', label: 'Rampa', kind: 'wedge', cor: 'teal', color: '#2FB8C2' },
+  { id: 'anel', label: 'Anel', kind: 'torus', cor: 'roxo', color: '#6D3BF5' },
 ]
 
 /** `#rrggbb` → a cor `rgba` do material (sRGB de 0 a 1, opaca). */

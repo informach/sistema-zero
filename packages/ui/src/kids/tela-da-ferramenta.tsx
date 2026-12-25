@@ -1,7 +1,15 @@
 'use client'
 
 import { clsx } from 'clsx'
-import type { ComponentPropsWithoutRef, CSSProperties, ReactNode } from 'react'
+import { ChevronDown } from 'lucide-react'
+import {
+  type ComponentPropsWithoutRef,
+  type CSSProperties,
+  type ReactNode,
+  useEffect,
+  useRef,
+} from 'react'
+import { Desenho } from './icone'
 import { LugarDaFerramenta, LugarDoFim, LugarDoPainel } from './lugar-do-painel'
 import type { CorDeFuncao } from './regua'
 import { tinta } from './tipos'
@@ -13,6 +21,7 @@ import { tinta } from './tipos'
  * trabalho; no celular a mesa rola, com os instrumentos sempre à vista.
  */
 export function TelaDaFerramenta({
+  nome,
   barra,
   avisos,
   rodape,
@@ -22,6 +31,8 @@ export function TelaDaFerramenta({
   children,
   ...resto
 }: Omit<ComponentPropsWithoutRef<'section'>, 'children'> & {
+  /** O nome da criação. */
+  nome: string
   barra: ReactNode
   /** O que não foi guardado, embaixo da barra. */
   avisos?: ReactNode
@@ -34,7 +45,11 @@ export function TelaDaFerramenta({
 }) {
   return (
     <LugarDaFerramenta>
-      <section {...resto} className={clsx('kz-ferramenta', className)}>
+      <section aria-label={nome} {...resto} className={clsx('kz-ferramenta', className)}>
+        {/* Quem chega pelo leitor de tela começa por aqui: a barra mostra o nome, sem ser um título. */}
+        <h1 tabIndex={-1} className="kz-so-leitor">
+          {nome}
+        </h1>
         {barra}
         {avisos}
         <div className="kz-ferramenta__mesa" inert={parada}>
@@ -130,6 +145,65 @@ export function LadoDaFerramenta({
   )
 }
 
+/** O nome de um pedaço da coluna ou do painel, em cima dele. */
+export function NomeDoPedaco({ children }: { children: ReactNode }) {
+  return <p className="kz-nome-do-pedaco">{children}</p>
+}
+
+/**
+ * Um pedaço da coluna ou do painel: o nome e o que se faz ali. Do Arquiteto em diante a coluna tem
+ * mais pedaços do que cabe na tela; com `abre`, cada um abre e fecha no lugar.
+ */
+export function Pedaco({
+  nome,
+  escrito = true,
+  abre = false,
+  aberto = false,
+  chamado = null,
+  selo,
+  className,
+  children,
+}: {
+  nome?: string
+  /** Sem ele, só o leitor de tela diz o nome. */
+  escrito?: boolean
+  abre?: boolean
+  /** Já começa aberto. */
+  aberto?: boolean
+  /** A ferramenta daqui que está em uso. Quando ela muda (também pelo teclado), o pedaço abre. */
+  chamado?: string | null
+  /** Ao lado do nome: "nova nesta faixa". */
+  selo?: ReactNode
+  className?: string
+  children: ReactNode
+}) {
+  const dobra = useRef<HTMLDetailsElement>(null)
+  const antes = useRef(chamado)
+  useEffect(() => {
+    if (chamado && chamado !== antes.current && dobra.current) dobra.current.open = true
+    antes.current = chamado
+  }, [chamado])
+  if (!abre)
+    return (
+      <section aria-label={nome} className={clsx('kz-pedaco', className)}>
+        {nome && escrito ? <NomeDoPedaco>{nome}</NomeDoPedaco> : null}
+        {children}
+      </section>
+    )
+  return (
+    <section aria-label={nome} className={clsx('kz-pedaco kz-pedaco--abre', className)}>
+      <details ref={dobra} open={aberto}>
+        <summary>
+          <b>{nome}</b>
+          {selo}
+          <Desenho icone={ChevronDown} traco={3} />
+        </summary>
+        <div className="kz-pedaco__dentro">{children}</div>
+      </details>
+    </section>
+  )
+}
+
 export interface CorDaCriacao {
   id: string
   /** O nome que a criança ouve: "azul claro". */
@@ -181,8 +255,8 @@ export function CoresDaFerramenta({
 }
 
 /**
- * Um ajuste do que se está fazendo: a grossura, a forma, girar, a vista, copiar. O desenho e a
- * palavra ao lado; `jeito` põe a palavra embaixo ou deixa só o desenho (o leitor de tela diz o nome).
+ * Um botão do trabalho: a grossura, a forma, girar, a vista, copiar, uma opção do painel. O desenho e
+ * a palavra ao lado; `jeito` põe a palavra embaixo ou deixa só o desenho (o leitor de tela diz o nome).
  */
 export function Ajuste({
   nome,
@@ -191,13 +265,16 @@ export function Ajuste({
   escolhido,
   tirar = false,
   className,
+  children,
   ...resto
-}: Omit<ComponentPropsWithoutRef<'button'>, 'children'> & {
-  nome: string
+}: ComponentPropsWithoutRef<'button'> & {
+  nome?: string
   desenho?: ReactNode
   jeito?: 'ao-lado' | 'embaixo' | 'so-desenho'
   escolhido?: boolean
   tirar?: boolean
+  /** No lugar de `nome` e `desenho`, quando o botão tem mais que uma palavra. */
+  children?: ReactNode
 }) {
   return (
     <button
@@ -213,7 +290,8 @@ export function Ajuste({
       )}
     >
       {desenho}
-      {jeito === 'so-desenho' ? null : <span>{nome}</span>}
+      {jeito === 'so-desenho' || !nome ? null : <span>{nome}</span>}
+      {children}
     </button>
   )
 }
@@ -223,20 +301,24 @@ export function Ajustes({
   nome,
   escrito,
   colunas = 1,
+  juntos = false,
   children,
   className,
   ...resto
 }: Omit<ComponentPropsWithoutRef<'fieldset'>, 'children'> & {
-  nome: string
+  nome?: string
   /** Escreve o nome em cima ("Como ela fica"). */
   escrito?: boolean
   colunas?: 1 | 2 | 3 | 4 | 'linha'
+  /** O que se faz agora na ferramenta (Montar, Pintar, Animar): encostados, num fundo só. */
+  juntos?: boolean
   children: ReactNode
 }) {
   return (
     <fieldset
       aria-label={nome}
-      data-colunas={colunas}
+      data-colunas={juntos ? undefined : colunas}
+      data-juntos={juntos || undefined}
       {...resto}
       className={clsx('kz-ajustes', className)}
     >

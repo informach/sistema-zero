@@ -1,12 +1,8 @@
 import { beforeEach, describe, expect, test } from 'bun:test'
-import type { AgeBand } from '@sistemazero/core/age-bands'
-import { creatorPedagogicalPresentation } from '@sistemazero/core/creator-tools'
-import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
+import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import { StrictMode } from 'react'
 import { COPY } from '../core/copy'
 import type { MoldaAsset } from '../core/model'
-import { galleryToJsonText } from '../export/projectJson'
-import { zipGallery } from '../export/zip'
 import { createMemoryPersistence } from '../state/memoryPersistence'
 import {
   isMoldaAssetOpen,
@@ -14,7 +10,7 @@ import {
   setMoldaGenerationStoreFactory,
 } from '../state/persistence'
 import { DOCUMENT_KEY_PREFIX } from '../state/storageKeys'
-import { makeModel, makeSky, makeTexture } from '../testing/fixtures'
+import { makeModel, makeSky } from '../testing/fixtures'
 import { nativeDatabase } from '../testing/nativeDatabase'
 import type { MoldaCompletionControl } from './completionControl'
 import { MoldaApp } from './MoldaApp'

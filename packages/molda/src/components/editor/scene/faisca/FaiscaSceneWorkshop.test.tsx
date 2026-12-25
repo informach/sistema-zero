@@ -80,7 +80,7 @@ const center = (editor: EditorStore<MoldaSceneDocument>, id: string) => {
   return [(b.min[0] + b.max[0]) / 2, b.min[1], (b.min[2] + b.max[2]) / 2]
 }
 const button = (name: string) => screen.getByRole('button', { name })
-const phrase = () => document.querySelector('.mld-fx-balao__fala')?.textContent ?? ''
+const phrase = () => document.querySelector('.kz-balao__texto > p')?.textContent ?? ''
 const undoCount = (editor: EditorStore<MoldaSceneDocument>) => {
   let count = 0
   // Conta desfazendo de verdade e refazendo tudo de volta.
@@ -105,10 +105,10 @@ describe('Molda da Faísca: a oficina da prancha 3', () => {
     try {
       await waitFor(() => expect(f.probe.ports.length).toBeGreaterThan(0))
       expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('Meu robô')
-      expect(button(copy.bar.backFaisca) !== null).toBe(true)
-      expect(button(copy.bar.undo) !== null).toBe(true)
+      expect(button(copy.bar.back) !== null).toBe(true)
+      expect(button('Desfazer') !== null).toBe(true)
       expect(button(copy.bar.done) !== null).toBe(true)
-      expect(document.querySelector('.mld-fx-saved')?.textContent).toBe(copy.bar.saved)
+      expect(screen.queryByText('Guardado') !== null).toBe(true)
       for (const gone of [
         'Trazer 3D',
         'Salvar e exportar',
@@ -258,7 +258,7 @@ describe('Molda da Faísca: a oficina da prancha 3', () => {
       fireEvent.click(button(copy.piece.down))
       expect(base()).toBeCloseTo(0)
       expect(phrase()).toBe(copy.say.resting)
-      fireEvent.click(button(copy.bar.undo))
+      fireEvent.click(button('Desfazer'))
       expect(base()).toBeCloseTo(height)
     } finally {
       f.close()
@@ -309,7 +309,7 @@ describe('Molda da Faísca: a oficina da prancha 3', () => {
       expect(phrase()).toBe(copy.say.hint)
       // A bola, Maior, Menor, Girar, Copiar e Tirar.
       expect(undoCount(f.editor)).toBe(6)
-      fireEvent.click(button(copy.bar.undo))
+      fireEvent.click(button('Desfazer'))
       await waitFor(() => expect(meshes(f.editor)).toHaveLength(2))
       expect(phrase()).toBe(copy.say.undone)
     } finally {
@@ -371,7 +371,7 @@ describe('Molda da Faísca: a oficina da prancha 3', () => {
       expect(calls.at(-1)).toEqual([copy.say.hint])
       fireEvent.click(button(copy.turn.right))
       await waitFor(() => expect(calls.at(-1)).toEqual([copy.say.turned]))
-      expect(document.querySelector('.mld-fx-balao [data-ouvir]') !== null).toBe(true)
+      expect(document.querySelector('.kz-balao [data-ouvir]') !== null).toBe(true)
     } finally {
       f.close()
     }
@@ -445,7 +445,7 @@ describe('Molda da Faísca: a oficina da prancha 3', () => {
       await addPiece('Bloco')
       fireEvent.click(button(copy.bar.done))
       const festa = await screen.findByRole('dialog', { name: copy.party.title })
-      expect(festa.textContent).toContain(copy.say.party)
+      expect(festa.textContent).toContain(copy.party.saved)
       expect(f.editor.getState().saveState).toBe('saved')
       fireEvent.click(within(festa).getByRole('button', { name: copy.party.keep }))
       await waitFor(() =>
@@ -453,7 +453,7 @@ describe('Molda da Faísca: a oficina da prancha 3', () => {
       )
       fireEvent.click(button(copy.bar.done))
       const again = await screen.findByRole('dialog', { name: copy.party.title })
-      fireEvent.click(within(again).getByRole('button', { name: copy.party.galleryFaisca }))
+      fireEvent.click(within(again).getByRole('button', { name: copy.party.gallery }))
       expect(exits).toEqual(['saved'])
     } finally {
       f.close()
@@ -492,8 +492,10 @@ describe('Molda da Faísca: quem escolhe a oficina é a faixa', () => {
       )
       try {
         await screen.findByRole('heading', { level: 1, name: source.name })
-        expect(document.querySelector('[data-mld-faisca]') !== null).toBe(screenName === 'faisca')
-        expect(document.querySelector('[data-mld-explorador]') !== null).toBe(
+        expect(document.querySelector('[data-mld-faixa="faisca"]') !== null).toBe(
+          screenName === 'faisca',
+        )
+        expect(document.querySelector('[data-mld-faixa="explorador"]') !== null).toBe(
           screenName === 'explorador',
         )
         expect(screen.queryByRole('navigation', { name: copy.rail }) !== null).toBe(
@@ -526,7 +528,7 @@ describe('o ladrilho da peça escolhida', () => {
         (entry) => first?.kind === 'mesh' && entry.id === first.materialId,
       )
       act(() => f.probe.ports[0]!.callbacks.select(first!.id, false))
-      const swatch = document.querySelector<HTMLElement>('.mld-fx-piece__swatch')
+      const swatch = document.querySelector<HTMLElement>('.mld-peca__cor')
       expect(swatch === null).toBe(false)
       const background = swatch!.style.background.toLowerCase()
       // A cor cinza de reserva só aparece para peça sem cor lisa.
@@ -580,7 +582,6 @@ describe('a tela da faixa no bloco de aula (FAIXA_NA_AULA)', () => {
         expect(screen.queryByText('Salvar e exportar') !== null).toBe(screenName === 'comum')
         // Na aula não há Voltar: o bloco mora na aula.
         expect(screen.queryByRole('button', { name: copy.bar.back })).toBeNull()
-        expect(screen.queryByRole('button', { name: copy.bar.backFaisca })).toBeNull()
       } finally {
         view.unmount()
         FAIXA_NA_AULA.liga = antes
@@ -636,12 +637,12 @@ describe('a tela da faixa no bloco de aula (FAIXA_NA_AULA)', () => {
       },
     })
     try {
-      expect(screen.queryByRole('button', { name: copy.bar.backFaisca })).toBeNull()
+      expect(screen.queryByRole('button', { name: copy.bar.back })).toBeNull()
       fireEvent.click(button(copy.bar.done))
       const festa = await screen.findByRole('dialog', { name: copy.party.title })
       expect(envios).toBe(1)
-      expect(festa.textContent).toContain(copy.say.submitted)
-      expect(within(festa).queryByRole('button', { name: copy.party.galleryFaisca })).toBeNull()
+      expect(festa.textContent).toContain(copy.party.sent)
+      expect(within(festa).queryByRole('button', { name: copy.party.gallery })).toBeNull()
       expect(f.exits).toEqual([])
     } finally {
       f.close()
