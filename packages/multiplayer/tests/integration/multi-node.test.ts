@@ -27,6 +27,7 @@ import { rawHandshake } from '../helpers/raw-handshake'
 import { createMultiplayerRig, type MultiplayerRig } from '../helpers/rig'
 import { key, publicationRequest, teamActor } from '../helpers/room-service'
 import { INTERNAL_TOKEN, untilAsync } from '../helpers/rooms-app'
+import { startSplitBalancer } from '../helpers/split-balancer'
 
 /**
  * 6.6 (MP-24) de ponta a ponta: dois nós do serviço de salas em processos próprios (como duas
@@ -176,7 +177,13 @@ describe.skipIf(!enabled)('6.6 (MP-24): várias réplicas, roteamento e drenagem
 
   async function startNode(
     name: string,
-    options: { release: string; redisUrl?: string; port?: number; waitReady?: boolean },
+    options: {
+      release: string
+      redisUrl?: string
+      port?: number
+      waitReady?: boolean
+      clockOffsetMs?: number
+    },
   ): Promise<NodeProcess> {
     const port = options.port ?? (await availablePort())
     const child = Bun.spawn([process.execPath, '--no-env-file', NODE_SCRIPT], {
@@ -196,6 +203,9 @@ describe.skipIf(!enabled)('6.6 (MP-24): várias réplicas, roteamento e drenagem
         MP_RELEASE: options.release,
         MP_DRAIN_GRACE_MS: '2000',
         MP_TEST_PUBLICATION_ID: publicationId,
+        ...(options.clockOffsetMs
+          ? { MP_TEST_CLOCK_OFFSET_MS: String(options.clockOffsetMs) }
+          : {}),
         PATH: process.env.PATH ?? '',
       },
       stdout: 'ignore',
@@ -280,9 +290,11 @@ describe.skipIf(!enabled)('6.6 (MP-24): várias réplicas, roteamento e drenagem
   beforeAll(async () => {
     rig = await createMultiplayerRig({ isolatedDatabase: true })
     checkpointDir = await mkdtemp(join(tmpdir(), 'mp-nos-'))
-    // Rollout N/N-1: os dois nós rodam releases diferentes com o mesmo kernel.
+    // Rollout N/N-1: os dois nós rodam releases diferentes com o mesmo kernel. O relógio do nó A
+    // fica 1,5 s atrás (réplicas em máquinas diferentes, como na staging de 25/12), dentro dos 2 s
+    // que cada nó tolera em relação ao banco.
     const [a, b] = await Promise.all([
-      startNode('a', { release: 'n' }),
+      startNode('a', { release: 'n', clockOffsetMs: -1_500 }),
       startNode('b', { release: 'n-1' }),
     ])
     gatewayA = await startGateway(a.url)
@@ -323,6 +335,38 @@ describe.skipIf(!enabled)('6.6 (MP-24): várias réplicas, roteamento e drenagem
     expect(closed.status).toBe(200)
     await untilAsync(async () => (await openCopies(room.roomId)) === 0, 'sala fechada no nó B')
     expect(await slots(room.roomId)).toBe(0)
+  }, 120_000)
+
+  test('balanceador que espalha as conexões: o socket vai ao IP do dono, nunca ao nome do serviço', async () => {
+    const a = nodes.get('a')
+    const b = nodes.get('b')
+    if (!a || !b) throw new Error('nós fora')
+    // Na staging o upstream da borda é o nome do serviço (`multiplayer.railway.internal`), que o
+    // Railway espalha entre as réplicas. O pior caso, fixo: todo HTTP cai no nó B (onde a sala nasce)
+    // e todo upgrade de WebSocket cai no nó A. Antes, o dono respondia `self` e a borda abria o túnel
+    // pelo balanceador: o socket caía no nó A e fechava com 4503 (staging, 25/12: nove vezes em 41 s).
+    const balancer = await startSplitBalancer({ http: b.port, upgrade: a.port })
+    const gateway = await startGateway(balancer.url)
+    try {
+      const host = new Player()
+      const room = await host.create(gateway, publicationId)
+      expect((await status(b)).rooms).toContain(room.roomId)
+      const joined = await host.join(gateway, room.roomId, room.generation)
+      expect(joined.claims.node).toBe(await bindingOf(b))
+      expect(host.closedWith).toBeNull()
+      // Nenhum socket passou pelo balanceador: o túnel foi direto ao IP que o dono anunciou.
+      expect(balancer.upgrades()).toBe(0)
+      expect(await openCopies(room.roomId)).toBe(1)
+      await host.room?.leave(true)
+      const closed = await host.post(gateway, `/multiplayer/v1/rooms/${room.roomId}/close`, {
+        generation: room.generation,
+      })
+      expect(closed.status).toBe(200)
+      await untilAsync(async () => (await openCopies(room.roomId)) === 0, 'sala fechada no nó B')
+    } finally {
+      await gateway.stop()
+      balancer.stop()
+    }
   }, 120_000)
 
   test('Redis indisponível: o nó não fica pronto, não abre sala e recusa rota com motivo', async () => {
@@ -383,9 +427,27 @@ describe.skipIf(!enabled)('6.6 (MP-24): várias réplicas, roteamento e drenagem
     expect(oldBinding).toBe(await bindingOf(b))
     expect(await slots(room.roomId)).toBe(1)
     // Release: o nó B (N-1) recebe SIGTERM e drena.
+    const nodeA = (await status(a)).node
     await stopNode('b', 'SIGTERM')
     const drained = await b.stderr
     expect(drained).toContain('"event":"test.drained"')
+    // O caminho planejado (staging, 25/12, falhou): a drenagem entrega a sala ao nó A pelo repasse,
+    // com o relógio dele 1,5 s atrás; sem repasse recusado e sem checkpoint depois da soltura.
+    const lines = drained
+      .split('\n')
+      .filter((line) => line.startsWith('{'))
+      .map((line) => JSON.parse(line) as { event: string; roomId?: string; report?: unknown })
+    expect(lines.find((line) => line.event === 'test.drained')?.report).toMatchObject({
+      transferred: [{ roomId: room.roomId, node: nodeA, generation: room.generation + 1 }],
+      released: [],
+      closed: [],
+    })
+    expect(
+      lines
+        .filter((line) => line.roomId === room.roomId)
+        .map((line) => line.event)
+        .filter((event) => /failed/.test(event)),
+    ).toEqual([])
     // O jogador sai com "posse perdida" (não é fim de sala) e a sala já está no nó A, geração nova.
     await untilAsync(async () => host.closedWith === ROOM_CLOSE_CODES.fenced, 'posse perdida')
     // A drenagem pediu a retomada ao nó A (ou a varredura dele chegou antes): a sala abre lá.

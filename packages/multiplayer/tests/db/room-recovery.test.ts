@@ -5,6 +5,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { MULTIPLAYER_LIMITS_V1 as limits } from '@sistemazero/core/multiplayer'
 import race2d from '../../../multiplayer-sim/tests/fixtures/2d-race.json'
+import { CLOCK_SKEW_LIMIT_MS } from '../../src/application/operations/clock-skew'
 import { RecoveryRefusal } from '../../src/application/recovery/checkpoint.service'
 import {
   CLOSED_ROOM_RETENTION_MS,
@@ -204,6 +205,34 @@ dbTest(
     expect(counts).toEqual({ rooms: 1, slots: 1, leases: 1, reconnecting: 1 })
     // A geração já mudou: quem esperava a 1 não se elege de novo.
     expect((await c.claimRecovery(roomId, 1)).kind).toBe('busy')
+  },
+  30_000,
+)
+
+dbTest(
+  'drenagem (MP-24): a posse solta já venceu para o par com o relógio atrás, dentro do desvio tolerado',
+  async () => {
+    const { rig, store, a, roomId } = await setup()
+    // Staging, 25/12: o dono soltou a posse e pediu a retomada a um nó novo, que recusou duas
+    // vezes (`node.drain_handoff_failed`): o relógio do par estava atrás do relógio de quem soltou.
+    // Cada nó pronto fica a até CLOCK_SKEW_LIMIT_MS do banco; dois nós, até o dobro.
+    expect(await a.release(roomId, 1)).toBe(true)
+    const behind = 2 * CLOCK_SKEW_LIMIT_MS - 1
+    const peer = new RoomRuntimeStore({
+      db: rig.db.orm,
+      clock: () => new Date(rig.clock.now().getTime() - behind),
+      processId: randomUUID(),
+    })
+    const claim = await peer.claimRecovery(roomId, 1)
+    expect(claim.kind).toBe('claimed')
+    if (claim.kind !== 'claimed') return
+    // O prazo da retomada continua de quase um minuto (a sala não fecha cedo por causa da margem).
+    expect(claim.deadline.getTime() - rig.clock.now().getTime()).toBeGreaterThanOrEqual(
+      RECOVERY_WINDOW_MS - limits.processLeaseMs - 2 * CLOCK_SKEW_LIMIT_MS,
+    )
+    expect(await room(rig, roomId)).toMatchObject({ status: 'recovering', generation: 2 })
+    // Quem soltou não se reelege, e a posse solta não volta a ele por renovação.
+    expect((await store(randomUUID()).claimRecovery(roomId, 1)).kind).toBe('busy')
   },
   30_000,
 )
