@@ -34,3 +34,19 @@ Conferir o mesmo erro nas outras faixas.
 ## Outros
 - As bibliotecas "Missão Saber · acervo" (prática com alternativas genéricas) não estão publicadas na staging.
 - A lista da staging (127 bibliotecas) está em `.cache/bib-staging-20261225.json`.
+
+## Observações dos agentes dos nomes (a conferir na tela)
+Visionário (`mo.visionario.`), 535 nomes OK:
+- `vistas.intermediate.3` começa com "Agora", solto quando aberto sozinho; `probabilidade.intermediate.4`: "se perde" vira "se perdem".
+- Quase iguais entre si: `extremos.advanced.1` e `.intermediate.1`; `espacial.basic.2` e `.intermediate.2`; `funcional.basic.4` e
+  `algoritmos.intermediate.1`; `programa.basic.6` e `recorrencia.intermediate.2`; `gavetas.basic.2` e `.intermediate.3`.
+
+Arquiteto (`mo.arquiteto.`), 472 nomes OK:
+- "Agora" solto: `mdc.advanced.1` (vem antes do jogo que apresenta as tiras) e `sistemas.advanced.1`.
+- `cubos.basic.3`: a explicação diz "De 6 vai para 48" e o enunciado não dá medida (ver se está na figura).
+- Quase iguais entre si: `ciclo.advanced.1` e `.intermediate.1`; `gavetas.advanced.1` e `.intermediate.1`;
+  `quadrados-magicos.advanced.1` e `gavetas.intermediate.4`; `combinatoria.advanced.1` a `.4`; `fracoes.advanced.3` e `.intermediate.1`.
+
+Realizador (`mo.realizador.`), 495 nomes OK:
+- Mesma pergunta em dois níveis: `extremos.basic.1` e `decimal.intermediate.1`; `divisao-euclidiana.basic.1` e `.intermediate.1`;
+  `algoritmos.basic.1` e `.intermediate.1`; `conjuntos.intermediate.1` e `.advanced.1`.
