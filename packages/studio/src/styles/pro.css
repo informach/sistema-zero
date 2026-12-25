@@ -238,6 +238,14 @@
   box-shadow: 0 0 0 3px var(--sz-action);
 }
 
+/* ── No celular: a cor do jogo, ao lado do nome da parte dele ── */
+.sz-pro-ponto {
+  width: 0.625rem;
+  height: 0.625rem;
+  border-radius: 999px;
+  box-shadow: 0 0 0 2px var(--sz-card);
+}
+
 /* ── A gaveta de baixo ── */
 [data-sz-kids] .sz-pro-dock {
   border-top: 2px solid var(--sz-line);

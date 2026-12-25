@@ -302,6 +302,21 @@ describe('As partes da ferramenta em tela menor', () => {
     const lista = /role="tablist".*?<\/div>/s.exec(abas)?.[0] ?? ''
     expect(lista.match(/<svg/g)).toHaveLength(2)
     expect(lista).not.toContain('Ouvir')
+    // Sem painel para apontar, são botões que dizem qual está ligado.
+    const botoes = html(
+      <AbasDaTela
+        rotulo="Partes da tela"
+        abas={[
+          { id: 'codigo', nome: 'Código' },
+          { id: 'jogo', nome: 'Jogo' },
+        ]}
+        aberta="jogo"
+        onAbrir={nada}
+      />,
+    )
+    expect(botoes).toContain('role="group"')
+    expect(botoes).not.toContain('role="tab"')
+    expect(botoes.match(/aria-pressed="true"/g)).toHaveLength(1)
   })
 })
 

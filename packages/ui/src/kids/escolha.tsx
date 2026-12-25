@@ -272,9 +272,10 @@ export function Abas<T extends string>({
 
 /**
  * Tela menor: as partes de uma ferramenta que no computador ficam lado a lado (Blocos e Jogo, no
- * Estúdio) viram abas da largura toda. Cada parte tem desenho e palavra; do Arquiteto em diante, só
- * a palavra. Na Faísca e no Explorador, `aoLado` leva o Ouvir, que diz onde fica cada parte pelo
- * desenho dela. `ids` liga cada aba ao seu painel.
+ * Estúdio) viram abas da largura toda. Cada parte tem desenho e palavra; do Arquiteto em diante a
+ * peça mostra só a palavra. Na Faísca e no Explorador, `aoLado` leva o Ouvir, que diz onde fica cada
+ * parte pelo desenho dela. `ids` liga cada aba ao seu painel; sem ele, quando a parte mora em mais de
+ * um lugar da tela, são botões que dizem qual está ligado.
  */
 export function AbasDaTela<T extends string>({
   rotulo,
@@ -293,16 +294,25 @@ export function AbasDaTela<T extends string>({
 }) {
   return (
     <div className="kz-abas-da-tela">
-      <div role="tablist" aria-label={rotulo} className="kz-abas" onKeyDown={andarComAsSetas}>
+      <div
+        role={ids ? 'tablist' : 'group'}
+        aria-label={rotulo}
+        className="kz-abas"
+        onKeyDown={ids ? andarComAsSetas : undefined}
+      >
         {abas.map(({ id, nome, icone }) => (
           <button
             key={id}
-            id={ids?.(id).aba}
             type="button"
-            role="tab"
-            aria-selected={id === aberta}
-            aria-controls={ids?.(id).painel}
-            tabIndex={id === aberta ? 0 : -1}
+            {...(ids
+              ? {
+                  id: ids(id).aba,
+                  role: 'tab',
+                  'aria-selected': id === aberta,
+                  'aria-controls': ids(id).painel,
+                  tabIndex: id === aberta ? 0 : -1,
+                }
+              : { 'aria-pressed': id === aberta })}
             onClick={() => onAbrir(id)}
           >
             {icone ? <Desenho icone={icone} /> : null}
