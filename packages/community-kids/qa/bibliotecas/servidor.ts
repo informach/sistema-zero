@@ -358,26 +358,41 @@ async function api(request: Request, url: URL, sessao: Map<string, Tentativa>) {
 }
 
 // ── Página, estilo e arquivos ──────────────────────────────────────────────────────────────
-const pastaDoPacote = resolve(kids, `../../.cache/bancada-bibliotecas/${porta}`)
-const empacotador = Bun.spawn(
-  [process.execPath, '--no-env-file', join(import.meta.dir, 'empacotar.ts'), pastaDoPacote],
-  { stdout: 'inherit', stderr: 'inherit' },
-)
-const [fontes, saida] = await Promise.all([loadKidsBrowserFonts(), empacotador.exited])
-if (saida !== 0) process.exit(1)
-const gerado = (caminho: string) => {
-  const arquivo = resolve(pastaDoPacote, `.${caminho}`)
-  return arquivo.startsWith(pastaDoPacote + sep) &&
-    existsSync(arquivo) &&
-    statSync(arquivo).isFile()
+const pastaDaPorta = resolve(kids, `../../.cache/bancada-bibliotecas/${porta}`)
+let pastaDoPacote = ''
+let css = ''
+let VERSAO = ''
+const gerado = (caminho: string, pasta = pastaDoPacote) => {
+  const arquivo = resolve(pasta, `.${caminho}`)
+  return arquivo.startsWith(pasta + sep) && existsSync(arquivo) && statSync(arquivo).isFile()
     ? Bun.file(arquivo)
     : null
 }
-const css = (
-  await Promise.all(
-    ['/estilo-do-app.css', '/pagina.css'].map((caminho) => gerado(caminho)?.text() ?? ''),
-  )
-).join('')
+let empacotando: Promise<boolean> | null = null
+/** Refaz a página e troca só no fim: quem está jogando não fica sem ela. Um pedido por vez. */
+const empacotarTelas = () => {
+  empacotando ??= (async () => {
+    // Duas pastas em rodízio: a que está no ar e a que está sendo feita.
+    const nova = join(pastaDaPorta, pastaDoPacote.endsWith('a') ? 'b' : 'a')
+    const processo = Bun.spawn(
+      [process.execPath, '--no-env-file', join(import.meta.dir, 'empacotar.ts'), nova],
+      { stdout: 'inherit', stderr: 'inherit' },
+    )
+    if ((await processo.exited) !== 0) return false
+    const partes = ['/estilo-do-app.css', '/pagina.css'].map(
+      (caminho) => gerado(caminho, nova)?.text() ?? '',
+    )
+    css = (await Promise.all(partes)).join('')
+    pastaDoPacote = nova
+    VERSAO = Date.now().toString(36)
+    return true
+  })().finally(() => {
+    empacotando = null
+  })
+  return empacotando
+}
+const [fontes, pronta] = await Promise.all([loadKidsBrowserFonts(), empacotarTelas()])
+if (!pronta) process.exit(1)
 const TIPOS: Record<string, string> = {
   '.js': 'text/javascript',
   '.css': 'text/css',
@@ -391,13 +406,13 @@ const TIPOS: Record<string, string> = {
   '.mp4': 'video/mp4',
   '.csv': 'text/csv',
 }
-const VERSAO = Date.now()
-const HTML = `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="sz-session" content="${PERFIL}"><link rel="stylesheet" href="/estilo.css?v=${VERSAO}"><title>Bancada das bibliotecas</title></head><body><div id="root"></div><script type="module" src="/pagina.js?v=${VERSAO}"></script></body></html>`
+const pagina = () =>
+  `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="sz-session" content="${PERFIL}"><link rel="stylesheet" href="/estilo.css?v=${VERSAO}"><title>Bancada das bibliotecas</title></head><body><div id="root"></div><script type="module" src="/pagina.js?v=${VERSAO}"></script></body></html>`
 
 Bun.serve({
   port: porta,
   hostname: '127.0.0.1',
-  idleTimeout: 60,
+  idleTimeout: 240,
   async fetch(request) {
     const url = new URL(request.url)
     const chave = /sz_qa=([\w-]+)/.exec(request.headers.get('cookie') ?? '')?.[1] ?? 'comum'
@@ -410,9 +425,11 @@ Bun.serve({
       if (url.pathname.startsWith('/api/bibliotecas')) return await api(request, url, sessao)
       if (url.pathname === '/qa/recarregar') {
         // Relê os manifestos do disco, depois de arrumar um texto. As tentativas abertas seguem na versão
-        // antiga; mudança no Core ou nas telas pede outro servidor.
+        // antiga. Com `?telas=1` refaz também a página (telas, tipos das etapas), em uns 30 segundos. O
+        // que o servidor confere (Core) pede outro servidor.
+        const telas = url.searchParams.has('telas') ? await empacotarTelas() : undefined
         ;({ bibliotecas, avisos } = carregarAcervo())
-        return json({ bibliotecas: bibliotecas.length, avisos })
+        return json({ bibliotecas: bibliotecas.length, avisos, telas })
       }
       if (url.pathname === '/qa/bibliotecas')
         return json(
@@ -477,7 +494,7 @@ Bun.serve({
           },
         })
       if (extname(url.pathname)) return new Response('', { status: 404 })
-      return new Response(HTML, { headers: { 'content-type': 'text/html' } })
+      return new Response(pagina(), { headers: { 'content-type': 'text/html' } })
     } catch (causa) {
       console.error(request.method, url.pathname, String(causa).slice(0, 600))
       return json({ error: { code: 'BANCADA', message: String(causa).slice(0, 300) } }, 500)

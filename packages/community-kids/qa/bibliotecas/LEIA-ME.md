@@ -14,7 +14,8 @@ bun --no-env-file qa/bibliotecas/textos.ts <pasta> [<mapas>]            # enunci
 - Nomes: `<faixa>/<matematica|financeira|computacao>/<basico|intermediario|avancado|desafio|prova-…>`.
 - Para jogar por script: `entrar()` de `jogar.mjs` (exemplo no próprio arquivo).
 - Arrumou um texto no manifesto? `curl http://127.0.0.1:5311/qa/recarregar`. O que está em `public/`
-  é lido a cada pedido. Mudança no Core ou nas telas pede outro servidor (outra porta), com
+  é lido a cada pedido. Mudou uma tela ou o `tipo` de uma etapa? `curl '…/qa/recarregar?telas=1'` refaz a
+  página sem desligar (uns 30 segundos). Mudou o que o Core confere? Outro servidor, em outra porta, com
   `BANCADA=http://127.0.0.1:<porta>` nos scripts.
 - Cada servidor usa 1 GB (o `empacotar.ts` roda à parte, com pico de uns 2,5 GB). Com a memória cheia o
   Chrome cai: desligue o servidor extra assim que terminar.
