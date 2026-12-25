@@ -4819,3 +4819,67 @@
   height: 100%;
   background: #def3f4;
 }
+
+/* ── A oficina original no Kids: a tela, a barra e os instrumentos são as peças da plataforma; aqui
+   fica só como a mesa dela se arruma em volta (as colunas, o palco e as vistas no pé). ── */
+[data-molda-theme] .mld-original > .kz-ferramenta__mesa {
+  display: flex;
+  overflow: hidden;
+}
+[data-molda-theme] .mld-original__mesa {
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+  flex: 1 1 0%;
+  flex-direction: column;
+}
+[data-molda-theme] .mld-original__linha,
+[data-molda-theme] .mld-original__pe {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(var(--fx-vao) * 0.5);
+  padding: calc(var(--fx-vao) * 0.5) calc(var(--fx-vao) * 0.6);
+  background: var(--sz-card);
+}
+[data-molda-theme] .mld-original__pe {
+  justify-content: center;
+  box-shadow: 0 -2px 0 var(--sz-line);
+}
+[data-molda-theme] .mld-original .mld-workshop-rail {
+  --mld-rail-width: 13rem;
+  --kz-lado: var(--fx-ladrilho);
+  gap: calc(var(--fx-vao) * 0.7);
+  padding-inline: 0.75rem;
+  background: var(--sz-card);
+}
+[data-molda-theme] .mld-original .mld-workshop-rail .mld-tool-tiles {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: calc(var(--fx-relevo) + 0.3rem) 0.6875rem;
+}
+[data-molda-theme] .mld-original .mld-workshop-rail .mld-kicker {
+  padding-inline: 0;
+  color: var(--sz-ink-muted);
+  font-size: max(0.875rem, var(--fx-apoio));
+  letter-spacing: 0;
+  text-transform: none;
+}
+[data-molda-theme] .mld-original .kz-ladrilho:has(> .mld-tile-dot) {
+  position: relative;
+}
+[data-molda-theme] .mld-original .kz-ladrilho > .mld-tile-dot {
+  top: -4px;
+  right: -4px;
+}
+[data-molda-theme] .mld-original .mld-workshop-stage {
+  background: var(--sz-ground);
+}
+@container kz-ferramenta (width < 68rem) {
+  [data-molda-theme] .mld-original .mld-workshop-rail {
+    --mld-rail-width: 7rem;
+  }
+  [data-molda-theme] .mld-original .mld-workshop-rail .mld-tool-tiles {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

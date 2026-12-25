@@ -28,7 +28,7 @@ import { Download, Sparkles } from '../../ui/icons'
 import { Panel } from '../../ui/Panel'
 import { useMediaQuery } from '../../ui/useMediaQuery'
 import { usePanelGroup } from '../../ui/usePanelGroup'
-import { EditorTopBar } from '../EditorTopBar'
+import { TelaDoEditor } from '../EditorTopBar'
 import { useEditorGesture } from '../useEditorGesture'
 import { useSkyDownload } from './useSkyDownload'
 
@@ -398,25 +398,20 @@ export function SkyEditor({
   )
 
   return (
-    <div className="flex h-full min-h-0 flex-col">
-      <EditorTopBar
-        editor={editor}
-        onBack={onBack}
-        actions={
-          <Button
-            variant="outline"
-            ref={downloadButton}
-            onClick={download.start}
-            disabled={download.progress !== null}
-            aria-label={copy.download.hdr}
-            title={copy.download.hdr}
-            className="min-h-11 px-3 text-sm"
-          >
-            <Download aria-hidden="true" className="size-4" />
-            <span className="hidden md:inline">{copy.download.hdr}</span>
-          </Button>
-        }
-      />
+    <TelaDoEditor
+      editor={editor}
+      onBack={onBack}
+      acoes={[
+        {
+          id: 'baixar',
+          nome: copy.download.hdr,
+          icone: Download,
+          ref: downloadButton,
+          parada: download.progress !== null,
+          onClick: download.start,
+        },
+      ]}
+    >
       <div aria-live="polite" aria-atomic="true">
         {download.progress ? (
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-mld-border bg-mld-surface px-3 py-2">
@@ -465,6 +460,6 @@ export function SkyEditor({
           </aside>
         ) : null}
       </div>
-    </div>
+    </TelaDoEditor>
   )
 }

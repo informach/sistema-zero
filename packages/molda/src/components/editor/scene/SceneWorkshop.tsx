@@ -1,6 +1,7 @@
 import { creatorBandLayout } from '@sistemazero/core/creator-tools'
 import { useCreatorPresentation } from '@sistemazero/ui/creator-presentation'
 import { EditorFrameFooter } from '@sistemazero/ui/editor-frame'
+import { TelaDaFerramenta, usePecasDoKids } from '@sistemazero/ui/kids'
 import { type CSSProperties, useId, useMemo, useRef, useState, useSyncExternalStore } from 'react'
 import { useStore } from 'zustand'
 import { COPY } from '../../../core/copy'
@@ -45,6 +46,7 @@ import { DeferredModule } from '../DeferredEditor'
 import { SceneFaceTool } from '../model/Carinhas3D'
 import { WorkspaceInspector } from '../model/WorkspaceInspector'
 import { type ResyncToStudio, useStudioResync } from '../useStudioResync'
+import { BarraDaOficina } from './BarraDaOficina'
 import type { SceneBooleanPreview } from './SceneBooleanPanel'
 import { SceneCanvas, type SceneCanvasSlots } from './SceneCanvas'
 import { SceneComponentTools } from './SceneComponentTools'
@@ -123,6 +125,7 @@ export function SceneWorkshop({
   // sem `onExit`, segue com a barra dele mesmo que um host mande a moldura).
   const hostFrame = useMoldaHostChrome()?.frame ?? null
   const frame = onExit ? hostFrame : null
+  const kids = usePecasDoKids() && !frame
   const sheetView = useScenePaintSheetView()
   const sheetOpen = workshop.area === 'sheet' || workshop.area === 'uv'
   const sheetStyle: CSSProperties & { '--mld-sheet-width': string } = {
@@ -130,6 +133,8 @@ export function SceneWorkshop({
   }
   // Resync the exact saved snapshot, retaining its profile and explicit loss review.
   const savedAsset = useStore(editor, (state) => state.savedAsset)
+  const canUndo = useStore(editor, (state) => state.canUndo)
+  const canRedo = useStore(editor, (state) => state.canRedo)
   const setWorkshopMessage = workshop.setMessage
   const studioSync = useStudioResync({
     savedAsset,
@@ -459,6 +464,7 @@ export function SceneWorkshop({
     workshop.setLooking(true)
     exportViewport?.frame(false)
   }
+  const verModelo = workshop.looking ? () => workshop.setLooking(false) : showModel
   // Slots estáveis para ferramentas, câmera e instrução contextual.
   const slots: SceneCanvasSlots = {
     ...(mode === 'paint' ? {} : { tools: toolsSlot, areaTools: areaToolsSlot }),
@@ -489,6 +495,679 @@ export function SceneWorkshop({
         />
       </div>
     </RequiresTool>
+  )
+  const carinhas = { disabled: !can('model.pieces'), model: document, selected, run }
+  const primeirosPassos = (
+    <SceneFirstSteps key={document.id} compact={!kids} inline context={mode} />
+  )
+  const modos = <SceneModeTabs mode={mode} onChange={changeMode} />
+  const beforeExit = () => studioSync.prepareExit(editor.getState().savedAsset)
+  const cancelPreview = () => {
+    workshop.cancelGesture()
+    workshop.releasePaintPreparation()
+    workshop.paint.close()
+    workshop.components.close()
+    workshop.flipbook.setImage(null)
+  }
+  const previewCanUndo =
+    !!workshop.knife.owner?.points.length || !!workshop.components.operation.kind
+  const barra = kids ? (
+    <BarraDaOficina
+      editor={editor}
+      carinhas={carinhas}
+      onExit={onExit}
+      beforeExit={beforeExit}
+      backup={backup}
+      cancelPreview={cancelPreview}
+      requestTransition={workshop.requestTransition}
+      porMarcar={pendingPose}
+      desfazer={{
+        pode: pendingPose ? poseHistory.canUndo : canUndo || previewCanUndo,
+        onClick: workshop.undo,
+      }}
+      refazer={{
+        pode: pendingPose || poseHistory.canRedo ? poseHistory.canRedo : canRedo,
+        onClick: workshop.redo,
+      }}
+      onImport={() => openFromBar(setImportOpen)}
+      onExport={() => openFromBar(setExportOpen)}
+      ver={{ olhando: workshop.looking, pode: !!exportViewport, trocar: verModelo }}
+    />
+  ) : (
+    <SceneWorkshopBar
+      frame={frame}
+      requestTransition={workshop.requestTransition}
+      help={
+        <>
+          <SceneFaceTool {...carinhas} />
+          {primeirosPassos}
+        </>
+      }
+      editor={editor}
+      name={document.name}
+      tabs={
+        faisca ? (
+          <span className="mld-montar-title mld-display">
+            <SceneShapeIcon kind="box" />
+            Molda
+          </span>
+        ) : (
+          modos
+        )
+      }
+      onExit={onExit}
+      beforeExit={beforeExit}
+      backup={backup}
+      cancelPreview={cancelPreview}
+      onUndo={workshop.undo}
+      onRedo={workshop.redo}
+      pendingPose={pendingPose}
+      draftCanUndo={poseHistory.canUndo}
+      previewCanUndo={previewCanUndo}
+      draftCanRedo={poseHistory.canRedo}
+      exportTrigger={exportTrigger}
+      importTrigger={importTrigger}
+      exportHintId={exportPoseHintId}
+      importHintId={importPoseHintId}
+      onExport={() => openFromBar(setExportOpen)}
+      onImport={() => openFromBar(setImportOpen)}
+    />
+  )
+  const avisos = (
+    <>
+      <SceneSaveProtection editor={editor} recovery={recovery} backup={backup} />
+      <Dialog
+        open={!!workshop.transition}
+        title="Esta pose ainda não foi marcada"
+        onClose={() => workshop.resolveTransition('continue')}
+      >
+        <p className="text-sm">Quer guardar os ajustes das peças antes de continuar?</p>
+        {poseHistory.error && (
+          <p role="alert" className="mt-2 text-sm text-mld-danger">
+            {poseHistory.error}
+          </p>
+        )}
+        <div className="mt-4 flex flex-wrap gap-2">
+          <Button variant="primary" onClick={() => workshop.resolveTransition('mark')}>
+            Marcar pose
+          </Button>
+          <Button onClick={() => workshop.resolveTransition('discard')}>Descartar ajustes</Button>
+          <Button onClick={() => workshop.resolveTransition('continue')}>
+            Continuar ajustando
+          </Button>
+        </div>
+      </Dialog>
+      {storage && <SceneStorageNotice observer={storage} />}
+      <Dialog
+        open={!!workshop.contextTransition.decision}
+        title={workshop.contextTransition.decision?.title ?? 'Prévia em andamento'}
+        onClose={() => workshop.contextTransition.resolve('continue')}
+      >
+        <p className="text-sm">Quer aplicar o resultado antes de continuar?</p>
+        {workshop.contextTransition.error && (
+          <p role="alert" className="mt-2 text-sm text-mld-danger">
+            {workshop.contextTransition.error}
+          </p>
+        )}
+        <div className="mt-4 flex flex-wrap gap-2">
+          <Button
+            variant="primary"
+            disabled={!workshop.contextTransition.canApply}
+            onClick={() => workshop.contextTransition.resolve('apply')}
+          >
+            {workshop.contextTransition.decision?.applyLabel ?? 'Aplicar'}
+          </Button>
+          <Button onClick={() => workshop.contextTransition.resolve('discard')}>
+            Descartar prévia
+          </Button>
+          <Button onClick={() => workshop.contextTransition.resolve('continue')}>
+            Continuar ajustando
+          </Button>
+        </div>
+      </Dialog>
+      {workshop.poseRecovery.available && (
+        <div
+          role="status"
+          className="flex flex-wrap items-center gap-2 border-b border-mld-border bg-mld-surface px-4 py-2 text-sm"
+        >
+          Há uma pose que ainda não foi marcada.
+          <Button onClick={workshop.restorePose}>Continuar a pose</Button>
+          <Button onClick={workshop.poseRecovery.discard}>Descartar rascunho</Button>
+        </div>
+      )}
+      {workshop.poseRecovery.error && (
+        <p role="status" className="px-4 py-2 text-sm text-mld-warn">
+          {workshop.poseRecovery.error}
+        </p>
+      )}
+      {/* O erro da pintura mora na coluna da aba Pintar, junto das ferramentas. */}
+      {workshop.message && (
+        <p
+          role="alert"
+          className="border-b border-mld-border bg-mld-surface px-4 py-2 text-sm text-mld-danger"
+        >
+          {workshop.message}
+        </p>
+      )}
+    </>
+  )
+  // As vistas de sempre (Olhar, Vista, grade, raio-X, Enquadrar e os ajustes do palco), pelos MESMOS
+  // portais: o palco segue dono do estado delas.
+  const vistasNoPe = kids || !!frame
+  const vistas = (
+    <fieldset aria-label={COPY.editor.model.viewControls} className="mld-frame-view">
+      <div ref={setViewSlot} className="contents" />
+      <div ref={setTogglesSlot} className="contents" />
+    </fieldset>
+  )
+  // O piso do palco: em tela baixa quem cede é a rolagem da oficina, nunca o palco.
+  const corpo = (
+    <div
+      data-activity={mode}
+      className="mld-workshop-body relative flex min-h-0 flex-1 overflow-hidden"
+    >
+      {mode === 'model' && (
+        <SceneModelColumn
+          workshop={workshop}
+          toolsSlot={setToolsSlot}
+          areaToolsSlot={setAreaToolsSlot}
+          canConvert={canConvert}
+        />
+      )}
+      {mode === 'paint' && (
+        <div className="mld-workshop-rail mld-bar">
+          <ScenePaintColumn workshop={workshop} />
+        </div>
+      )}
+      {mode === 'animation' && (
+        <section aria-label={SCENE_SHELL_COPY.animationTools} className="mld-workshop-rail mld-bar">
+          <p aria-hidden="true" className="mld-kicker">
+            {SCENE_SHELL_COPY.tools}
+          </p>
+          <div ref={setToolsSlot} className="flex flex-col gap-1.5" />
+          {can('model.pivot') && selected.length === 1 && (
+            <SceneTile
+              icon={Crosshair}
+              label="Pivô"
+              aria-keyshortcuts="P"
+              title="Onde gira (P)"
+              pressed={workshop.tool === 'pivot' && !workshop.looking}
+              onClick={() =>
+                workshop.requestTransition(() => {
+                  workshop.animation.pause()
+                  workshop.setTool('pivot')
+                })
+              }
+            />
+          )}
+        </section>
+      )}
+      {/*
+       * Palco e inspetor num contêiner só: abaixo de lg a gaveta "Peças e cores" (e o gatilho
+       * dela, em cima à direita) se posiciona por ele.
+       */}
+      <div className="relative flex min-h-0 min-w-0 flex-1 overflow-hidden max-[899px]:flex-col max-[899px]:overflow-y-auto">
+        <div
+          className={`mld-workshop-stage flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden max-[899px]:flex-none ${mode === 'animation' ? 'max-[899px]:h-[500px] max-[899px]:min-h-[500px]' : mode === 'paint' ? 'max-[899px]:h-[492px] max-[899px]:min-h-[492px]' : 'max-[899px]:h-[420px] max-[899px]:min-h-[420px]'}`}
+        >
+          <SceneWorkspaceAreas workshop={workshop} />
+          <div
+            className="mld-stage-workbench"
+            data-paint-sheet={sheetOpen}
+            data-sheet-expanded={sheetView.expanded}
+            data-sheet-model={sheetView.showModel}
+            style={sheetStyle}
+            data-specialized={
+              !!workshop.area &&
+              workshop.area !== 'curves' &&
+              workshop.area !== 'mesh' &&
+              workshop.area !== 'skin'
+            }
+          >
+            {sheetOpen && <SceneWorkspacePanel workshop={workshop} sheetView={sheetView} />}
+            <div className="mld-stage-viewport" data-mode={mode}>
+              {/* As ferramentas de OLHAR flutuam no alto do palco em dois cartões brancos. */}
+              <div className="mld-stage-toolbar">
+                {mode === 'model' &&
+                  !simpleLayout &&
+                  !workshop.rigDraft &&
+                  can('model.components') && <SceneSelectionModes workshop={workshop} />}
+                {mode === 'animation' && (
+                  <label
+                    className="mld-float mld-previous-pose mld-auto-key"
+                    data-enabled={workshop.showPreviousPose}
+                  >
+                    <Ghost aria-hidden="true" className="size-4 text-mld-muted" />
+                    Ver pose anterior
+                    <input
+                      type="checkbox"
+                      className="sr-only"
+                      checked={workshop.showPreviousPose}
+                      name="showPreviousPose"
+                      onChange={(event) => workshop.setShowPreviousPose(event.target.checked)}
+                    />
+                    <span aria-hidden="true" className="mld-auto-switch" />
+                  </label>
+                )}
+                {workshop.isolation !== null && (
+                  <button
+                    type="button"
+                    className="sz-tool-pill sz-tool-pill--outline text-[0.8125rem] shadow-(--mld-float-shadow)"
+                    onClick={() => workshop.setIsolation(null)}
+                  >
+                    <Focus aria-hidden="true" />
+                    Ver todas as peças
+                  </button>
+                )}
+                {/* No Kids e na moldura do Família a vista mora no pé (o palco continua dono). */}
+                {!vistasNoPe && (
+                  <div className="mld-float ml-auto">
+                    <div ref={setViewSlot} className="contents" />
+                    <div ref={setTogglesSlot} className="contents" />
+                  </div>
+                )}
+              </div>
+              <SceneCanvas
+                measurementStep={workshop.measurementStep}
+                onMeasurementStepChange={workshop.setMeasurementStep}
+                guideInput={
+                  workshop.characterRig.draft
+                    ? {
+                        rig: {
+                          nodeId: 'character-rig',
+                          enabled: !workshop.characterRig.draft.layout,
+                          plane: {
+                            origin: workshop.characterRig.draft.center,
+                            normal: [0, 0, 1],
+                          },
+                          mark: (point) =>
+                            workshop.characterRig.mark(point, workshop.measurementStep),
+                          hint: workshop.characterRig.draft.layout
+                            ? COPY.scene.characterRig.stagePreview
+                            : COPY.scene.characterRig.stageMark,
+                        },
+                      }
+                    : workshop.rigDraft
+                      ? {
+                          rig: {
+                            nodeId: workshop.rigDraft.nodeId,
+                            enabled: workshop.rigDraft.phase === 'mark',
+                            plane: {
+                              origin:
+                                workshop.rigDraft.editing === null
+                                  ? workshop.rigDraft.center
+                                  : workshop.rigDraft.points[workshop.rigDraft.editing]!,
+                              normal: SCENE_RIG_NORMALS[workshop.rigDraft.view],
+                            },
+                            mark: (point) => workshop.rig.mark(point, workshop.measurementStep),
+                          },
+                        }
+                      : workshop.tool === 'pivot' && workshop.primary
+                        ? {
+                            pivot: {
+                              nodeId: workshop.primary.id,
+                              vertical: workshop.pivotVertical,
+                              snapVertex: workshop.pivotSnap,
+                              markVertex: (_vertexId, point) => {
+                                if (
+                                  workshop.run((source) =>
+                                    setSceneAuthoringPivot(source, workshop.primary!.id, point),
+                                  )
+                                )
+                                  workshop.setPivotSnap(false)
+                              },
+                              begin: (world) =>
+                                workshop.pivotGesture.begin(workshop.primary!.id, world),
+                              preview: workshop.pivotGesture.preview,
+                              end: workshop.pivotGesture.end,
+                            },
+                          }
+                        : workshop.knife.owner
+                          ? {
+                              knife: {
+                                nodeId: workshop.knife.owner.nodeId,
+                                midpoint: workshop.knife.midpoint,
+                                edgesOnly: workshop.knife.mode === 'loop',
+                                closePoint: workshop.knife.closePoint,
+                                mark: workshop.knife.mark,
+                                hover: workshop.knife.hover,
+                              },
+                            }
+                          : workshop.solidCut.owner
+                            ? {
+                                cut: {
+                                  nodeId: workshop.solidCut.owner.nodeId,
+                                  midpoint: workshop.solidCut.midpoint,
+                                  mark: workshop.solidCut.point,
+                                  hover: workshop.solidCut.hover,
+                                },
+                              }
+                            : workshop.modelGuides.owner
+                              ? (workshop.modelGuides.input ?? {})
+                              : null
+                }
+                guidePoint={workshop.modelGuides.point}
+                previewGuide={
+                  rigGuide ??
+                  workshop.components.operation.guide ??
+                  workshop.knife.guide ??
+                  workshop.solidCut.guide ??
+                  pivotGuide ??
+                  workshop.modelGuides.guide ??
+                  previousPoseGuide
+                }
+                cameraRequest={
+                  workshop.characterRig.draft?.cameraRequest ??
+                  workshop.rigDraft?.cameraRequest ??
+                  workshop.modelGuides.cameraRequest
+                }
+                reveal={workshop.reveal}
+                onViewport={setExportViewport}
+                mode={workshop.area === 'uv' ? 'model' : mode}
+                showBones={
+                  workshop.area === 'skin' &&
+                  !workshop.characterRig.draft &&
+                  Boolean(document.skins?.length)
+                }
+                tool={workshop.tool}
+                onToolChange={workshop.setTool}
+                looking={workshop.looking}
+                onLookingChange={workshop.setLooking}
+                onHover={workshop.placing ? workshop.previewPlacement : undefined}
+                onSampleInk={workshop.paint.picker ? workshop.paint.sample : undefined}
+                document={
+                  activeBoolean?.result ??
+                  workshop.rigDraft?.preview ??
+                  workshop.placementPreview ??
+                  workshop.modelGuides.document ??
+                  workshop.animationPreviewDocument ??
+                  workshop.components.operation.document ??
+                  document
+                }
+                selection={activeBoolean ? [activeBoolean.ids[0]] : selected}
+                isolation={workshop.isolation}
+                onSelect={workshop.select}
+                onSelectMany={workshop.selectMany}
+                factory={viewportFactory}
+                onThumb={(thumb) => {
+                  if (
+                    !activeBoolean &&
+                    !workshop.paintPreparationPending() &&
+                    !workshop.rigDraft &&
+                    !workshop.placing &&
+                    !workshop.components.operation.kind &&
+                    !workshop.modelGuides.owner
+                  )
+                    workshop.editor.getState().setThumb(thumb)
+                }}
+                transform={
+                  mode === 'animation'
+                    ? workshop.animationPose.transformActions(selected)
+                    : workshop.transform
+                }
+                transformTools={activeBoolean ? [] : workshop.components.transformTools}
+                componentSelection={
+                  workshop.rigDraft
+                    ? null
+                    : (workshop.components.operation.selection ?? workshop.components.selection)
+                }
+                faceExtruding={
+                  workshop.components.preview.tool === 'extrude' ||
+                  (pullTool && workshop.components.selection?.mode === 'face')
+                }
+                directPull={
+                  pullTool ||
+                  workshop.components.preview.tool === 'extrude' ||
+                  (workshop.components.operation.kind === 'extrude' &&
+                    workshop.components.operation.owner?.selection.mode === 'edge')
+                }
+                facePreviewOpen={
+                  !!activeBoolean ||
+                  !!workshop.rigDraft ||
+                  workshop.area === 'uv' ||
+                  editingKnife ||
+                  (!!workshop.components.operation.kind &&
+                    workshop.components.transformTools.length === 0) ||
+                  !!workshop.modelGuides.owner ||
+                  workshop.placing ||
+                  (workshop.components.preview.tool !== null &&
+                    workshop.components.preview.tool !== 'extrude') ||
+                  workshop.components.check.busy ||
+                  !!workshop.components.check.preview
+                }
+                onSelectComponent={workshop.components.select}
+                onSelectComponents={workshop.components.selectMany}
+                onEndFaces={escapeFaces}
+                onInterrupt={workshop.cancelGesture}
+                skinPaint={workshop.skinPaint}
+                paintTarget={workshop.paint.session?.target ?? null}
+                paintScope={
+                  can('paint.brush') &&
+                  workshop.paint.surfaceMode &&
+                  !workshop.paint.shape &&
+                  !workshop.paint.closeupTool &&
+                  !workshop.paint.rotate
+                    ? { mode: workshop.paint.pieceScope, nodeId: workshop.primary?.id ?? null }
+                    : null
+                }
+                paintMirror={workshop.paint.mirror}
+                paintGuides={{
+                  grid: workshop.paint.grid,
+                  brush: workshop.paint.brush,
+                  ink: workshop.paint.ink,
+                  cursor:
+                    !workshop.paint.picker &&
+                    !workshop.paint.fill &&
+                    !workshop.paint.shape &&
+                    !workshop.paint.rotate &&
+                    !workshop.paint.closeupTool,
+                }}
+                onPaintGridChange={workshop.paint.setGrid}
+                onOrganizePaintMap={mode === 'paint' ? workshop.mapPaintUv : undefined}
+                canOrganizePaintMap={
+                  workshop.primary?.kind === 'mesh' &&
+                  workshop.components.canEdit &&
+                  !workshop.paint.drawing &&
+                  !workshop.paint.busy
+                }
+                detailPanel={
+                  mode === 'paint' && workshop.paint.data && workshop.paint.closeUp ? (
+                    <ScenePaintCloseUp
+                      key={`${workshop.paint.data.image.id}:${Object.values(workshop.paint.closeUp.region).join(',')}`}
+                      image={workshop.paint.data.image}
+                      palette={paintPalette}
+                      base={paintBase ?? [0, 0, 0, 0]}
+                      view={workshop.paint.closeUp}
+                      drawing={workshop.paint.drawing}
+                      brush={workshop.paint.brush}
+                      actions={workshop.paint.actions}
+                      onClose={workshop.paint.closeCloseUp}
+                    />
+                  ) : null
+                }
+                paint={workshop.paint.actions}
+                flipbook={workshop.flipbook}
+                animation={workshop.animation}
+                animationPose={workshop.animationPose}
+                onEndPaint={workshop.endPaint}
+                slots={slots}
+                viewExtras={isolate}
+              />
+              <div
+                data-essential={workshop.tool === 'pivot' || !!workshop.components.selection}
+                className={
+                  workshop.modelGuides.owner || workshop.tool === 'cut'
+                    ? 'hidden'
+                    : workshop.area === 'uv'
+                      ? 'hidden'
+                      : 'mld-stage-context'
+                }
+                ref={setContextSlot}
+              />
+              <SceneModelGuideBar workshop={workshop} />
+              <SceneSolidCutBar workshop={workshop} />
+              {workshop.placing && (
+                <div className="mld-placement-notice" role="status">
+                  Escolha o apoio para colocar a peça em cima.
+                  <Button className="text-sm" onClick={workshop.cancelPlacement}>
+                    Cancelar
+                  </Button>
+                </div>
+              )}
+            </div>
+            {workshop.area !== 'mesh' && !sheetOpen && (
+              <SceneWorkspacePanel workshop={workshop} sheetView={sheetView} />
+            )}
+          </div>
+          {/* A tinta mora no pé da área central: debaixo do 3D e da Folha de pintura. */}
+          {mode === 'paint' && <ScenePaintColorBar paint={workshop.paint} palette={document} />}
+          {mode === 'animation' && (
+            <DeferredModule
+              load={loadTimeline}
+              props={{ workshop }}
+              onBack={() => changeMode('model')}
+              backLabel={copy.glbExport.close}
+            />
+          )}
+        </div>
+        <WorkspaceInspector docked persistent flush onBeforeClose={() => {}}>
+          {editingKnife ? (
+            <SceneKnifePanel workshop={workshop} />
+          ) : editingComponents ? (
+            <SceneComponentTools
+              key={`${workshop.components.selection?.nodeId}:${workshop.components.panelSession}`}
+              {...workshop.components}
+              measurementStep={workshop.measurementStep}
+              close={closeFaces}
+              onKnife={() => workshop.setTool('knife')}
+              onSeparateLine={() => {
+                const selection = workshop.components.selection
+                if (selection?.mode === 'edge' && selection.ids.length > 0)
+                  workshop.setTool('cut', [...selection.ids])
+              }}
+              onMove={() => workshop.setTool('move')}
+              onAlignPivot={() => {
+                const selection = workshop.components.selection
+                if (selection?.mode !== 'face' || selection.ids.length !== 1) return
+                workshop.run((source) =>
+                  setScenePivotAxisFromFace(source, selection.nodeId, selection.ids[0]!),
+                )
+              }}
+              visualCut={<SceneDivisionChoices workshop={workshop} />}
+            />
+          ) : (
+            <SceneInspectorSections
+              activeTool={workshop.tool}
+              mode={mode}
+              overview={
+                mode === 'animation' ? (
+                  <DeferredModule
+                    load={loadClips}
+                    props={{ workshop }}
+                    onBack={() => changeMode('model')}
+                    backLabel={copy.glbExport.close}
+                  />
+                ) : mode === 'paint' ? (
+                  <ScenePaintPalette
+                    paint={workshop.paint}
+                    pieceName={
+                      workshop.primary?.kind === 'mesh' ? workshop.primary.name : undefined
+                    }
+                    palette={document}
+                    textures={<ScenePaintPieceTextures workshop={workshop} />}
+                    applyPalette={(next) => workshop.run((source) => setScenePalette(source, next))}
+                    prepared={workshop.paintPreparationPending()}
+                    plane={paintPlane}
+                    openSheet={
+                      can('paint.sheet') && !sheetOpen
+                        ? () => workshop.openArea('sheet')
+                        : undefined
+                    }
+                    interior={
+                      paintInteriorAvailable
+                        ? {
+                            apply: workshop.makePaintableInterior,
+                            disabled: !workshop.components.canEdit || workshop.paint.drawing,
+                          }
+                        : null
+                    }
+                    preparation={
+                      workshop.paintIssue && {
+                        faces: workshop.paintIssue.faces,
+                        apply: workshop.splitCrookedAndPaint,
+                      }
+                    }
+                  />
+                ) : null
+              }
+              pieces={
+                <>
+                  <SceneMoldeChecks document={workshop.document} />
+                  <SceneHierarchyPanel
+                    workshop={workshop}
+                    shapeOf={shapeOf}
+                    joinPieces={
+                      mode === 'model' && can('model.mesh') && joinReady ? joinPieces : undefined
+                    }
+                  />
+                </>
+              }
+            >
+              {mode === 'animation' ? (
+                <>
+                  <DeferredModule
+                    load={loadAnimationInspector}
+                    props={{ workshop }}
+                    onBack={() => changeMode('model')}
+                    backLabel={copy.glbExport.close}
+                  />
+                  {/* No painel, que rola: na barra de cima ela roubaria altura do palco. */}
+                  <SceneUpcomingTools tabs={['animate']} />
+                </>
+              ) : mode === 'paint' ? (
+                <>
+                  {/* No nível de entrada o painel ficaria vazio: nem baixa o módulo. */}
+                  {SCENE_PAINT_ADVANCED_FAMILIES.some((family) => can(family)) && (
+                    <DeferredModule
+                      load={loadPaint}
+                      props={{ workshop }}
+                      onBack={() => changeMode('model')}
+                      backLabel={copy.glbExport.close}
+                    />
+                  )}
+                </>
+              ) : workshop.area === 'skin' ? (
+                <SceneRigPanel
+                  key={`${workshop.document.id}:${workshop.primary?.id}`}
+                  workshop={workshop}
+                />
+              ) : workshop.components.selection ? (
+                <div className="p-3 text-sm text-mld-muted">
+                  <p>
+                    {workshop.components.selection.ids.length}{' '}
+                    {workshop.components.selection.mode === 'vertex' ? 'pontos' : 'faces'}{' '}
+                    escolhidos
+                  </p>
+                  <p className="mt-2">
+                    Escolha Mover, Girar ou Tamanho e puxe uma alça para ajustar.
+                  </p>
+                </div>
+              ) : (
+                <>
+                  {!simpleLayout && paletteLibrary}
+                  <SceneNodeProperties
+                    workshop={workshop}
+                    booleanTools={booleanTools}
+                    viewport={exportViewport}
+                  />
+                  {simpleLayout && paletteLibrary}
+                </>
+              )}
+            </SceneInspectorSections>
+          )}
+        </WorkspaceInspector>
+      </div>
+    </div>
   )
   return (
     <section
@@ -709,657 +1388,38 @@ export function SceneWorkshop({
       // piso, e sem a rolagem ele sumia (0px a 844×390, medido). Na altura normal nada rola.
       className="mld-workshop flex min-h-0 flex-1 flex-col overflow-hidden bg-mld-bg text-mld-text"
     >
-      <SceneWorkshopBar
-        frame={frame}
-        requestTransition={workshop.requestTransition}
-        help={
-          <>
-            <SceneFaceTool
-              disabled={!can('model.pieces')}
-              model={document}
-              selected={selected}
-              run={run}
-            />
-            <SceneFirstSteps key={document.id} compact inline context={mode} />
-          </>
-        }
-        editor={editor}
-        name={document.name}
-        tabs={
-          faisca ? (
-            <span className="mld-montar-title mld-display">
-              <SceneShapeIcon kind="box" />
-              Molda
-            </span>
-          ) : (
-            <SceneModeTabs mode={mode} onChange={changeMode} />
-          )
-        }
-        onExit={onExit}
-        beforeExit={() => studioSync.prepareExit(editor.getState().savedAsset)}
-        backup={backup}
-        cancelPreview={() => {
-          workshop.cancelGesture()
-          workshop.releasePaintPreparation()
-          workshop.paint.close()
-          workshop.components.close()
-          workshop.flipbook.setImage(null)
-        }}
-        onUndo={workshop.undo}
-        onRedo={workshop.redo}
-        pendingPose={pendingPose}
-        draftCanUndo={poseHistory.canUndo}
-        previewCanUndo={
-          !!workshop.knife.owner?.points.length || !!workshop.components.operation.kind
-        }
-        draftCanRedo={poseHistory.canRedo}
-        exportTrigger={exportTrigger}
-        importTrigger={importTrigger}
-        exportHintId={exportPoseHintId}
-        importHintId={importPoseHintId}
-        onExport={() => openFromBar(setExportOpen)}
-        onImport={() => openFromBar(setImportOpen)}
-      />
-      <SceneSaveProtection editor={editor} recovery={recovery} backup={backup} />
-      <Dialog
-        open={!!workshop.transition}
-        title="Esta pose ainda não foi marcada"
-        onClose={() => workshop.resolveTransition('continue')}
-      >
-        <p className="text-sm">Quer guardar os ajustes das peças antes de continuar?</p>
-        {poseHistory.error && (
-          <p role="alert" className="mt-2 text-sm text-mld-danger">
-            {poseHistory.error}
-          </p>
-        )}
-        <div className="mt-4 flex flex-wrap gap-2">
-          <Button variant="primary" onClick={() => workshop.resolveTransition('mark')}>
-            Marcar pose
-          </Button>
-          <Button onClick={() => workshop.resolveTransition('discard')}>Descartar ajustes</Button>
-          <Button onClick={() => workshop.resolveTransition('continue')}>
-            Continuar ajustando
-          </Button>
-        </div>
-      </Dialog>
-      {storage && <SceneStorageNotice observer={storage} />}
-      <Dialog
-        open={!!workshop.contextTransition.decision}
-        title={workshop.contextTransition.decision?.title ?? 'Prévia em andamento'}
-        onClose={() => workshop.contextTransition.resolve('continue')}
-      >
-        <p className="text-sm">Quer aplicar o resultado antes de continuar?</p>
-        {workshop.contextTransition.error && (
-          <p role="alert" className="mt-2 text-sm text-mld-danger">
-            {workshop.contextTransition.error}
-          </p>
-        )}
-        <div className="mt-4 flex flex-wrap gap-2">
-          <Button
-            variant="primary"
-            disabled={!workshop.contextTransition.canApply}
-            onClick={() => workshop.contextTransition.resolve('apply')}
-          >
-            {workshop.contextTransition.decision?.applyLabel ?? 'Aplicar'}
-          </Button>
-          <Button onClick={() => workshop.contextTransition.resolve('discard')}>
-            Descartar prévia
-          </Button>
-          <Button onClick={() => workshop.contextTransition.resolve('continue')}>
-            Continuar ajustando
-          </Button>
-        </div>
-      </Dialog>
-      {workshop.poseRecovery.available && (
-        <div
-          role="status"
-          className="flex flex-wrap items-center gap-2 border-b border-mld-border bg-mld-surface px-4 py-2 text-sm"
+      {kids ? (
+        <TelaDaFerramenta
+          nome={document.name}
+          className="mld-original"
+          barra={barra}
+          avisos={avisos}
+          rodape={<div className="mld-original__pe">{vistas}</div>}
         >
-          Há uma pose que ainda não foi marcada.
-          <Button onClick={workshop.restorePose}>Continuar a pose</Button>
-          <Button onClick={workshop.poseRecovery.discard}>Descartar rascunho</Button>
-        </div>
-      )}
-      {workshop.poseRecovery.error && (
-        <p role="status" className="px-4 py-2 text-sm text-mld-warn">
-          {workshop.poseRecovery.error}
-        </p>
-      )}
-      {/* O erro da pintura mora na coluna da aba Pintar, junto das ferramentas. */}
-      {workshop.message && (
-        <p
-          role="alert"
-          className="border-b border-mld-border bg-mld-surface px-4 py-2 text-sm text-mld-danger"
-        >
-          {workshop.message}
-        </p>
-      )}
-      {/* O piso do palco: em tela baixa quem cede é a rolagem da oficina, nunca o palco. */}
-      <div
-        data-activity={mode}
-        className="mld-workshop-body relative flex min-h-0 flex-1 overflow-hidden"
-      >
-        {mode === 'model' && (
-          <SceneModelColumn
-            workshop={workshop}
-            toolsSlot={setToolsSlot}
-            areaToolsSlot={setAreaToolsSlot}
-            canConvert={canConvert}
-          />
-        )}
-        {mode === 'paint' && (
-          <div className="mld-workshop-rail mld-bar">
-            <ScenePaintColumn workshop={workshop} />
-          </div>
-        )}
-        {mode === 'animation' && (
-          <section
-            aria-label={SCENE_SHELL_COPY.animationTools}
-            className="mld-workshop-rail mld-bar"
-          >
-            <p aria-hidden="true" className="mld-kicker">
-              {SCENE_SHELL_COPY.tools}
-            </p>
-            <div ref={setToolsSlot} className="flex flex-col gap-1.5" />
-            {can('model.pivot') && selected.length === 1 && (
-              <SceneTile
-                icon={Crosshair}
-                label="Pivô"
-                aria-keyshortcuts="P"
-                title="Onde gira (P)"
-                pressed={workshop.tool === 'pivot' && !workshop.looking}
-                onClick={() =>
-                  workshop.requestTransition(() => {
-                    workshop.animation.pause()
-                    workshop.setTool('pivot')
-                  })
-                }
-              />
-            )}
-          </section>
-        )}
-        {/*
-         * Palco e inspetor num contêiner só: abaixo de lg a gaveta "Peças e cores" (e o gatilho
-         * dela, em cima à direita) se posiciona por ele.
-         */}
-        <div className="relative flex min-h-0 min-w-0 flex-1 overflow-hidden max-[899px]:flex-col max-[899px]:overflow-y-auto">
-          <div
-            className={`mld-workshop-stage flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden max-[899px]:flex-none ${mode === 'animation' ? 'max-[899px]:h-[500px] max-[899px]:min-h-[500px]' : mode === 'paint' ? 'max-[899px]:h-[492px] max-[899px]:min-h-[492px]' : 'max-[899px]:h-[420px] max-[899px]:min-h-[420px]'}`}
-          >
-            <SceneWorkspaceAreas workshop={workshop} />
-            <div
-              className="mld-stage-workbench"
-              data-paint-sheet={sheetOpen}
-              data-sheet-expanded={sheetView.expanded}
-              data-sheet-model={sheetView.showModel}
-              style={sheetStyle}
-              data-specialized={
-                !!workshop.area &&
-                workshop.area !== 'curves' &&
-                workshop.area !== 'mesh' &&
-                workshop.area !== 'skin'
-              }
-            >
-              {sheetOpen && <SceneWorkspacePanel workshop={workshop} sheetView={sheetView} />}
-              <div className="mld-stage-viewport" data-mode={mode}>
-                {/* As ferramentas de OLHAR flutuam no alto do palco em dois cartões brancos. */}
-                <div className="mld-stage-toolbar">
-                  {mode === 'model' &&
-                    !simpleLayout &&
-                    !workshop.rigDraft &&
-                    can('model.components') && <SceneSelectionModes workshop={workshop} />}
-                  {mode === 'animation' && (
-                    <label
-                      className="mld-float mld-previous-pose mld-auto-key"
-                      data-enabled={workshop.showPreviousPose}
-                    >
-                      <Ghost aria-hidden="true" className="size-4 text-mld-muted" />
-                      Ver pose anterior
-                      <input
-                        type="checkbox"
-                        className="sr-only"
-                        checked={workshop.showPreviousPose}
-                        name="showPreviousPose"
-                        onChange={(event) => workshop.setShowPreviousPose(event.target.checked)}
-                      />
-                      <span aria-hidden="true" className="mld-auto-switch" />
-                    </label>
-                  )}
-                  {workshop.isolation !== null && (
-                    <button
-                      type="button"
-                      className="sz-tool-pill sz-tool-pill--outline text-[0.8125rem] shadow-(--mld-float-shadow)"
-                      onClick={() => workshop.setIsolation(null)}
-                    >
-                      <Focus aria-hidden="true" />
-                      Ver todas as peças
-                    </button>
-                  )}
-                  {/* Na moldura do Família a vista mora no rodapé (o palco continua dono). */}
-                  {!frame && (
-                    <div className="mld-float ml-auto">
-                      <div ref={setViewSlot} className="contents" />
-                      <div ref={setTogglesSlot} className="contents" />
-                    </div>
-                  )}
-                </div>
-                <SceneCanvas
-                  measurementStep={workshop.measurementStep}
-                  onMeasurementStepChange={workshop.setMeasurementStep}
-                  guideInput={
-                    workshop.characterRig.draft
-                      ? {
-                          rig: {
-                            nodeId: 'character-rig',
-                            enabled: !workshop.characterRig.draft.layout,
-                            plane: {
-                              origin: workshop.characterRig.draft.center,
-                              normal: [0, 0, 1],
-                            },
-                            mark: (point) =>
-                              workshop.characterRig.mark(point, workshop.measurementStep),
-                            hint: workshop.characterRig.draft.layout
-                              ? COPY.scene.characterRig.stagePreview
-                              : COPY.scene.characterRig.stageMark,
-                          },
-                        }
-                      : workshop.rigDraft
-                        ? {
-                            rig: {
-                              nodeId: workshop.rigDraft.nodeId,
-                              enabled: workshop.rigDraft.phase === 'mark',
-                              plane: {
-                                origin:
-                                  workshop.rigDraft.editing === null
-                                    ? workshop.rigDraft.center
-                                    : workshop.rigDraft.points[workshop.rigDraft.editing]!,
-                                normal: SCENE_RIG_NORMALS[workshop.rigDraft.view],
-                              },
-                              mark: (point) => workshop.rig.mark(point, workshop.measurementStep),
-                            },
-                          }
-                        : workshop.tool === 'pivot' && workshop.primary
-                          ? {
-                              pivot: {
-                                nodeId: workshop.primary.id,
-                                vertical: workshop.pivotVertical,
-                                snapVertex: workshop.pivotSnap,
-                                markVertex: (_vertexId, point) => {
-                                  if (
-                                    workshop.run((source) =>
-                                      setSceneAuthoringPivot(source, workshop.primary!.id, point),
-                                    )
-                                  )
-                                    workshop.setPivotSnap(false)
-                                },
-                                begin: (world) =>
-                                  workshop.pivotGesture.begin(workshop.primary!.id, world),
-                                preview: workshop.pivotGesture.preview,
-                                end: workshop.pivotGesture.end,
-                              },
-                            }
-                          : workshop.knife.owner
-                            ? {
-                                knife: {
-                                  nodeId: workshop.knife.owner.nodeId,
-                                  midpoint: workshop.knife.midpoint,
-                                  edgesOnly: workshop.knife.mode === 'loop',
-                                  closePoint: workshop.knife.closePoint,
-                                  mark: workshop.knife.mark,
-                                  hover: workshop.knife.hover,
-                                },
-                              }
-                            : workshop.solidCut.owner
-                              ? {
-                                  cut: {
-                                    nodeId: workshop.solidCut.owner.nodeId,
-                                    midpoint: workshop.solidCut.midpoint,
-                                    mark: workshop.solidCut.point,
-                                    hover: workshop.solidCut.hover,
-                                  },
-                                }
-                              : workshop.modelGuides.owner
-                                ? (workshop.modelGuides.input ?? {})
-                                : null
-                  }
-                  guidePoint={workshop.modelGuides.point}
-                  previewGuide={
-                    rigGuide ??
-                    workshop.components.operation.guide ??
-                    workshop.knife.guide ??
-                    workshop.solidCut.guide ??
-                    pivotGuide ??
-                    workshop.modelGuides.guide ??
-                    previousPoseGuide
-                  }
-                  cameraRequest={
-                    workshop.characterRig.draft?.cameraRequest ??
-                    workshop.rigDraft?.cameraRequest ??
-                    workshop.modelGuides.cameraRequest
-                  }
-                  reveal={workshop.reveal}
-                  onViewport={setExportViewport}
-                  mode={workshop.area === 'uv' ? 'model' : mode}
-                  showBones={
-                    workshop.area === 'skin' &&
-                    !workshop.characterRig.draft &&
-                    Boolean(document.skins?.length)
-                  }
-                  tool={workshop.tool}
-                  onToolChange={workshop.setTool}
-                  looking={workshop.looking}
-                  onLookingChange={workshop.setLooking}
-                  onHover={workshop.placing ? workshop.previewPlacement : undefined}
-                  onSampleInk={workshop.paint.picker ? workshop.paint.sample : undefined}
-                  document={
-                    activeBoolean?.result ??
-                    workshop.rigDraft?.preview ??
-                    workshop.placementPreview ??
-                    workshop.modelGuides.document ??
-                    workshop.animationPreviewDocument ??
-                    workshop.components.operation.document ??
-                    document
-                  }
-                  selection={activeBoolean ? [activeBoolean.ids[0]] : selected}
-                  isolation={workshop.isolation}
-                  onSelect={workshop.select}
-                  onSelectMany={workshop.selectMany}
-                  factory={viewportFactory}
-                  onThumb={(thumb) => {
-                    if (
-                      !activeBoolean &&
-                      !workshop.paintPreparationPending() &&
-                      !workshop.rigDraft &&
-                      !workshop.placing &&
-                      !workshop.components.operation.kind &&
-                      !workshop.modelGuides.owner
-                    )
-                      workshop.editor.getState().setThumb(thumb)
-                  }}
-                  transform={
-                    mode === 'animation'
-                      ? workshop.animationPose.transformActions(selected)
-                      : workshop.transform
-                  }
-                  transformTools={activeBoolean ? [] : workshop.components.transformTools}
-                  componentSelection={
-                    workshop.rigDraft
-                      ? null
-                      : (workshop.components.operation.selection ?? workshop.components.selection)
-                  }
-                  faceExtruding={
-                    workshop.components.preview.tool === 'extrude' ||
-                    (pullTool && workshop.components.selection?.mode === 'face')
-                  }
-                  directPull={
-                    pullTool ||
-                    workshop.components.preview.tool === 'extrude' ||
-                    (workshop.components.operation.kind === 'extrude' &&
-                      workshop.components.operation.owner?.selection.mode === 'edge')
-                  }
-                  facePreviewOpen={
-                    !!activeBoolean ||
-                    !!workshop.rigDraft ||
-                    workshop.area === 'uv' ||
-                    editingKnife ||
-                    (!!workshop.components.operation.kind &&
-                      workshop.components.transformTools.length === 0) ||
-                    !!workshop.modelGuides.owner ||
-                    workshop.placing ||
-                    (workshop.components.preview.tool !== null &&
-                      workshop.components.preview.tool !== 'extrude') ||
-                    workshop.components.check.busy ||
-                    !!workshop.components.check.preview
-                  }
-                  onSelectComponent={workshop.components.select}
-                  onSelectComponents={workshop.components.selectMany}
-                  onEndFaces={escapeFaces}
-                  onInterrupt={workshop.cancelGesture}
-                  skinPaint={workshop.skinPaint}
-                  paintTarget={workshop.paint.session?.target ?? null}
-                  paintScope={
-                    can('paint.brush') &&
-                    workshop.paint.surfaceMode &&
-                    !workshop.paint.shape &&
-                    !workshop.paint.closeupTool &&
-                    !workshop.paint.rotate
-                      ? { mode: workshop.paint.pieceScope, nodeId: workshop.primary?.id ?? null }
-                      : null
-                  }
-                  paintMirror={workshop.paint.mirror}
-                  paintGuides={{
-                    grid: workshop.paint.grid,
-                    brush: workshop.paint.brush,
-                    ink: workshop.paint.ink,
-                    cursor:
-                      !workshop.paint.picker &&
-                      !workshop.paint.fill &&
-                      !workshop.paint.shape &&
-                      !workshop.paint.rotate &&
-                      !workshop.paint.closeupTool,
-                  }}
-                  onPaintGridChange={workshop.paint.setGrid}
-                  onOrganizePaintMap={mode === 'paint' ? workshop.mapPaintUv : undefined}
-                  canOrganizePaintMap={
-                    workshop.primary?.kind === 'mesh' &&
-                    workshop.components.canEdit &&
-                    !workshop.paint.drawing &&
-                    !workshop.paint.busy
-                  }
-                  detailPanel={
-                    mode === 'paint' && workshop.paint.data && workshop.paint.closeUp ? (
-                      <ScenePaintCloseUp
-                        key={`${workshop.paint.data.image.id}:${Object.values(workshop.paint.closeUp.region).join(',')}`}
-                        image={workshop.paint.data.image}
-                        palette={paintPalette}
-                        base={paintBase ?? [0, 0, 0, 0]}
-                        view={workshop.paint.closeUp}
-                        drawing={workshop.paint.drawing}
-                        brush={workshop.paint.brush}
-                        actions={workshop.paint.actions}
-                        onClose={workshop.paint.closeCloseUp}
-                      />
-                    ) : null
-                  }
-                  paint={workshop.paint.actions}
-                  flipbook={workshop.flipbook}
-                  animation={workshop.animation}
-                  animationPose={workshop.animationPose}
-                  onEndPaint={workshop.endPaint}
-                  slots={slots}
-                  viewExtras={isolate}
-                />
-                <div
-                  data-essential={workshop.tool === 'pivot' || !!workshop.components.selection}
-                  className={
-                    workshop.modelGuides.owner || workshop.tool === 'cut'
-                      ? 'hidden'
-                      : workshop.area === 'uv'
-                        ? 'hidden'
-                        : 'mld-stage-context'
-                  }
-                  ref={setContextSlot}
-                />
-                <SceneModelGuideBar workshop={workshop} />
-                <SceneSolidCutBar workshop={workshop} />
-                {workshop.placing && (
-                  <div className="mld-placement-notice" role="status">
-                    Escolha o apoio para colocar a peça em cima.
-                    <Button className="text-sm" onClick={workshop.cancelPlacement}>
-                      Cancelar
-                    </Button>
-                  </div>
-                )}
-              </div>
-              {workshop.area !== 'mesh' && !sheetOpen && (
-                <SceneWorkspacePanel workshop={workshop} sheetView={sheetView} />
-              )}
+          <div className="mld-original__mesa">
+            <div className="mld-original__linha">
+              {modos}
+              {primeirosPassos}
             </div>
-            {/* A tinta mora no pé da área central: debaixo do 3D e da Folha de pintura. */}
-            {mode === 'paint' && <ScenePaintColorBar paint={workshop.paint} palette={document} />}
-            {mode === 'animation' && (
-              <DeferredModule
-                load={loadTimeline}
-                props={{ workshop }}
-                onBack={() => changeMode('model')}
-                backLabel={copy.glbExport.close}
-              />
-            )}
+            {corpo}
           </div>
-          <WorkspaceInspector docked persistent flush onBeforeClose={() => {}}>
-            {editingKnife ? (
-              <SceneKnifePanel workshop={workshop} />
-            ) : editingComponents ? (
-              <SceneComponentTools
-                key={`${workshop.components.selection?.nodeId}:${workshop.components.panelSession}`}
-                {...workshop.components}
-                measurementStep={workshop.measurementStep}
-                close={closeFaces}
-                onKnife={() => workshop.setTool('knife')}
-                onSeparateLine={() => {
-                  const selection = workshop.components.selection
-                  if (selection?.mode === 'edge' && selection.ids.length > 0)
-                    workshop.setTool('cut', [...selection.ids])
-                }}
-                onMove={() => workshop.setTool('move')}
-                onAlignPivot={() => {
-                  const selection = workshop.components.selection
-                  if (selection?.mode !== 'face' || selection.ids.length !== 1) return
-                  workshop.run((source) =>
-                    setScenePivotAxisFromFace(source, selection.nodeId, selection.ids[0]!),
-                  )
-                }}
-                visualCut={<SceneDivisionChoices workshop={workshop} />}
-              />
-            ) : (
-              <SceneInspectorSections
-                activeTool={workshop.tool}
-                mode={mode}
-                overview={
-                  mode === 'animation' ? (
-                    <DeferredModule
-                      load={loadClips}
-                      props={{ workshop }}
-                      onBack={() => changeMode('model')}
-                      backLabel={copy.glbExport.close}
-                    />
-                  ) : mode === 'paint' ? (
-                    <ScenePaintPalette
-                      paint={workshop.paint}
-                      pieceName={
-                        workshop.primary?.kind === 'mesh' ? workshop.primary.name : undefined
-                      }
-                      palette={document}
-                      textures={<ScenePaintPieceTextures workshop={workshop} />}
-                      applyPalette={(next) =>
-                        workshop.run((source) => setScenePalette(source, next))
-                      }
-                      prepared={workshop.paintPreparationPending()}
-                      plane={paintPlane}
-                      openSheet={
-                        can('paint.sheet') && !sheetOpen
-                          ? () => workshop.openArea('sheet')
-                          : undefined
-                      }
-                      interior={
-                        paintInteriorAvailable
-                          ? {
-                              apply: workshop.makePaintableInterior,
-                              disabled: !workshop.components.canEdit || workshop.paint.drawing,
-                            }
-                          : null
-                      }
-                      preparation={
-                        workshop.paintIssue && {
-                          faces: workshop.paintIssue.faces,
-                          apply: workshop.splitCrookedAndPaint,
-                        }
-                      }
-                    />
-                  ) : null
-                }
-                pieces={
-                  <>
-                    <SceneMoldeChecks document={workshop.document} />
-                    <SceneHierarchyPanel
-                      workshop={workshop}
-                      shapeOf={shapeOf}
-                      joinPieces={
-                        mode === 'model' && can('model.mesh') && joinReady ? joinPieces : undefined
-                      }
-                    />
-                  </>
-                }
-              >
-                {mode === 'animation' ? (
-                  <>
-                    <DeferredModule
-                      load={loadAnimationInspector}
-                      props={{ workshop }}
-                      onBack={() => changeMode('model')}
-                      backLabel={copy.glbExport.close}
-                    />
-                    {/* No painel, que rola: na barra de cima ela roubaria altura do palco. */}
-                    <SceneUpcomingTools tabs={['animate']} />
-                  </>
-                ) : mode === 'paint' ? (
-                  <>
-                    {/* No nível de entrada o painel ficaria vazio: nem baixa o módulo. */}
-                    {SCENE_PAINT_ADVANCED_FAMILIES.some((family) => can(family)) && (
-                      <DeferredModule
-                        load={loadPaint}
-                        props={{ workshop }}
-                        onBack={() => changeMode('model')}
-                        backLabel={copy.glbExport.close}
-                      />
-                    )}
-                  </>
-                ) : workshop.area === 'skin' ? (
-                  <SceneRigPanel
-                    key={`${workshop.document.id}:${workshop.primary?.id}`}
-                    workshop={workshop}
-                  />
-                ) : workshop.components.selection ? (
-                  <div className="p-3 text-sm text-mld-muted">
-                    <p>
-                      {workshop.components.selection.ids.length}{' '}
-                      {workshop.components.selection.mode === 'vertex' ? 'pontos' : 'faces'}{' '}
-                      escolhidos
-                    </p>
-                    <p className="mt-2">
-                      Escolha Mover, Girar ou Tamanho e puxe uma alça para ajustar.
-                    </p>
-                  </div>
-                ) : (
-                  <>
-                    {!simpleLayout && paletteLibrary}
-                    <SceneNodeProperties
-                      workshop={workshop}
-                      booleanTools={booleanTools}
-                      viewport={exportViewport}
-                    />
-                    {simpleLayout && paletteLibrary}
-                  </>
-                )}
-              </SceneInspectorSections>
-            )}
-          </WorkspaceInspector>
-        </div>
-      </div>
+        </TelaDaFerramenta>
+      ) : (
+        <>
+          {barra}
+          {avisos}
+          {corpo}
+        </>
+      )}
       {frame && (
         <EditorFrameFooter
           frame={frame}
-          onAction={workshop.looking ? () => workshop.setLooking(false) : showModel}
+          onAction={verModelo}
           actionLabel={workshop.looking ? FAMILIA_FRAME_COPY.backToEditing : undefined}
           actionIcon={workshop.looking ? 'pencil' : undefined}
           actionDisabled={!exportViewport}
         >
-          {/* As vistas de sempre (Olhar, Vista, grade, raio-X, Enquadrar e os ajustes do palco),
-              pelos MESMOS portais: o palco segue dono do estado delas. */}
-          <fieldset aria-label={COPY.editor.model.viewControls} className="mld-frame-view">
-            <div ref={setViewSlot} className="contents" />
-            <div ref={setTogglesSlot} className="contents" />
-          </fieldset>
+          {vistas}
         </EditorFrameFooter>
       )}
       <Dialog

@@ -1,3 +1,4 @@
+import { useCreatorPresentation } from '@sistemazero/ui/creator-presentation'
 import { CreatorPresentationControls } from '@sistemazero/ui/creator-presentation-controls'
 import { EditorFrameBar, EditorFrameHeader } from '@sistemazero/ui/editor-frame'
 /**
@@ -15,12 +16,20 @@ import { EditorFrameBar, EditorFrameHeader } from '@sistemazero/ui/editor-frame'
  * branca (abas e ações de antes; Desfazer e Refazer no fim). Sem rodapé: a prévia desses editores
  * já fica à mostra, e o "Ver modelo" da moldura é do modelo 3D.
  */
+import {
+  type AcaoDaBarra,
+  BarraDaFerramenta,
+  TelaDaFerramenta,
+  usePecasDoKids,
+} from '@sistemazero/ui/kids'
 import { clsx } from 'clsx'
-import type { JSX, ReactNode } from 'react'
+import type { JSX, ReactNode, Ref } from 'react'
 import { useStore } from 'zustand'
 import { COPY } from '../../core/copy'
+import { FAISCA_SCENE_COPY } from '../../core/faiscaSceneCopy'
 import { FAMILIA_FRAME_COPY } from '../../core/familiaFrameCopy'
 import type { EditorStore, SaveState } from '../../state/editorStore'
+import { ArteDoMolda } from '../gallery/figuras'
 import { KindChip } from '../gallery/kinds'
 import { HostCloudStatus, HostMenuButton, useMoldaHostChrome } from '../hostChrome'
 import { Button, IconButton } from '../ui/Button'
@@ -62,19 +71,77 @@ export function SaveBadge({
   )
 }
 
-export function EditorTopBar({
-  editor,
-  onBack,
-  center,
-  actions,
-}: {
+/** Um botão à direita, antes de desfazer/refazer: "Baixar". */
+export interface AcaoDoEditor extends AcaoDaBarra {
+  /** Fora do Kids, só o desenho. */
+  soDesenho?: boolean
+  ref?: Ref<HTMLButtonElement>
+}
+
+interface TopoDoEditor {
   editor: EditorStore
   onBack: () => void
   /** Abas de modo (Montar/Pintar), no meio. */
   center?: ReactNode
-  /** Botões à direita, antes de desfazer/refazer (Baixar). */
-  actions?: ReactNode
-}): JSX.Element {
+  acoes: readonly AcaoDoEditor[]
+}
+
+/** A tela do céu, da textura e do modelo antigo. No Kids, é a tela comum das ferramentas. */
+export function TelaDoEditor({
+  children,
+  ...topo
+}: TopoDoEditor & { children: ReactNode }): JSX.Element {
+  const kids = usePecasDoKids()
+  const nome = useStore(topo.editor, (state) => state.asset.name)
+  const naMoldura = useMoldaHostChrome()?.frame
+  if (!kids || naMoldura)
+    return (
+      <div className="flex h-full min-h-0 flex-col">
+        <EditorTopBar {...topo} />
+        {children}
+      </div>
+    )
+  return (
+    <TelaDaFerramenta nome={nome} className="mld-original" barra={<BarraNoKids {...topo} />}>
+      <div className="mld-original__mesa">
+        {topo.center ? <div className="mld-original__linha">{topo.center}</div> : null}
+        {children}
+      </div>
+    </TelaDaFerramenta>
+  )
+}
+
+function BarraNoKids({ editor, onBack, acoes }: TopoDoEditor): JSX.Element {
+  const faixa = useCreatorPresentation()?.band ?? 'realizador'
+  const host = useMoldaHostChrome()
+  const asset = useStore(editor, (state) => state.asset)
+  const saveState = useStore(editor, (state) => state.saveState)
+  const saveError = useStore(editor, (state) => state.saveError)
+  const canUndo = useStore(editor, (state) => state.canUndo)
+  const canRedo = useStore(editor, (state) => state.canRedo)
+  return (
+    <BarraDaFerramenta
+      faixa={faixa}
+      voltar={{ rotulo: COPY.editor.back, onClick: onBack }}
+      miniatura={asset.thumb ? <img src={asset.thumb} alt="" /> : <ArteDoMolda nome="m-mesa3d" />}
+      nome={asset.name}
+      estado={saveState === 'error' ? 'falhou' : saveState === 'saved' ? 'guardado' : 'guardando'}
+      conta={host?.status}
+      acoes={acoes}
+      apoios={<CreatorPresentationControls so="apoios" />}
+      ajuda={host?.askHelp}
+      desfazer={{ pode: canUndo, onClick: () => editor.getState().undo() }}
+      refazer={{ pode: canRedo, onClick: () => editor.getState().redo() }}
+      fim={{ rotulo: FAISCA_SCENE_COPY.bar.done, onClick: onBack }}
+      naoGuardou={{
+        frases: ['Ainda não guardei o seu modelo.', saveError ?? 'Ele continua aqui na tela.'],
+        tentar: () => void editor.getState().flush(),
+      }}
+    />
+  )
+}
+
+function EditorTopBar({ editor, onBack, center, acoes }: TopoDoEditor): JSX.Element {
   const asset = useStore(editor, (state) => state.asset)
   const saveState = useStore(editor, (state) => state.saveState)
   const saveError = useStore(editor, (state) => state.saveError)
@@ -101,6 +168,27 @@ export function EditorTopBar({
         <Redo2 aria-hidden="true" className="size-5" />
       </IconButton>
     </>
+  )
+  const actions = acoes.map(({ id, nome, icone: Icone, soDesenho, parada, onClick, ref }) =>
+    soDesenho ? (
+      <IconButton key={id} ref={ref} aria-label={nome} title={nome} onClick={onClick}>
+        <Icone aria-hidden="true" className="size-5" />
+      </IconButton>
+    ) : (
+      <Button
+        key={id}
+        ref={ref}
+        variant="outline"
+        onClick={onClick}
+        disabled={parada}
+        aria-label={nome}
+        title={nome}
+        className="min-h-11 px-3 text-sm"
+      >
+        <Icone aria-hidden="true" className="size-4" />
+        <span className="hidden md:inline">{nome}</span>
+      </Button>
+    ),
   )
   if (frame)
     return (
@@ -143,7 +231,7 @@ export function EditorTopBar({
       </div>
       <div className="col-span-2 flex min-w-0 flex-wrap items-center justify-center gap-1 sm:contents">
         {center ? <div className="flex shrink-0 items-center">{center}</div> : null}
-        {actions ? <div className="flex shrink-0 items-center gap-1">{actions}</div> : null}
+        {actions.length ? <div className="flex shrink-0 items-center gap-1">{actions}</div> : null}
         {history}
         <SaveBadge state={saveState} error={saveError} />
         {hostChrome?.status ? <HostCloudStatus status={hostChrome.status} /> : null}
