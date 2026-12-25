@@ -182,7 +182,7 @@ function Controls({
       extra={
         controller.error && controller.status === 'error' ? (
           <button type="button" className="sz-tool-pill" onClick={controller.reload}>
-            Tentar novamente
+            Tentar de novo
           </button>
         ) : null
       }

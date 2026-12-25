@@ -156,7 +156,7 @@ try {
   await page.getByRole('button', { name: 'Cartão de divulgação' }).click()
   await page.getByRole('alert').waitFor()
   assert.equal(await download.count(), 0)
-  await page.getByRole('button', { name: 'Tentar novamente' }).click()
+  await page.getByRole('button', { name: 'Tentar de novo' }).click()
   await download.waitFor()
   const validation = await page.evaluate(async (data) => {
     const invalid = []

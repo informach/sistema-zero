@@ -359,7 +359,7 @@ export function StudentEntry({
             className="fx-botao fx-botao--ex fx-botao--branco text-(--sz-ink)! max-sm:w-full"
           >
             <RefreshCw className="size-6" strokeWidth={2.75} aria-hidden />
-            Tentar novamente
+            Tentar de novo
           </button>
         ) : null}
       </div>
