@@ -174,6 +174,11 @@ interface Player {
   refused: number
   /** A reação: vai à sala e volta a todos sem passar pelo kernel nem pelo diário (transporte). */
   reactionAt: number | null
+  /** O estado confirmado de antes da última queda, para comparar com o primeiro depois da volta. */
+  beforeDrop: { tick: number; revision: number; at: number } | null
+  awaitingFirst: boolean
+  /** Estados confirmados com efeito ou resultado (o tick que espera o diário durável). */
+  minuteWithEffects: number
   reactionRtts: number[]
   minuteReactionRtts: number[]
 }
@@ -193,7 +198,12 @@ const created = await host.call(
 if (created.status !== 201) throw new Error(`criar sala: ${codeOf(created.data, created.status)}`)
 const roomId = String(created.data?.room?.roomId)
 let generation = Number(created.data?.room?.generation)
-log('sala-criada', { roomId, generation, status: created.data?.room?.status })
+log('sala-criada', {
+  roomId,
+  generation,
+  status: created.data?.room?.status,
+  authorSlot: created.data?.room?.authorSlot,
+})
 
 const join = createGatewayJoin({ headers: { origin: KIDS } })
 
@@ -249,6 +259,9 @@ function newPlayer(who: string, browser: KidsBrowser): Player {
     sent: 0,
     refused: 0,
     reactionAt: null,
+    beforeDrop: null,
+    awaitingFirst: false,
+    minuteWithEffects: 0,
     reactionRtts: [],
     minuteReactionRtts: [],
   }
@@ -277,6 +290,21 @@ async function connect(player: Player) {
         depois: snapshot.publicState.tick,
       })
     player.lastSnapshot = snapshot
+    if (snapshot.effects.length > 0 || snapshot.outcomes.length > 0) player.minuteWithEffects++
+    if (player.awaitingFirst && player.beforeDrop) {
+      player.awaitingFirst = false
+      log('primeiro-estado-depois', {
+        who: player.who,
+        tickAntes: player.beforeDrop.tick,
+        tickDepois: snapshot.publicState.tick,
+        revisaoAntes: player.beforeDrop.revision,
+        revisaoDepois: snapshot.publicState.revision,
+        msDesdeQueda: Date.now() - player.beforeDrop.at,
+        lugar: player.slot,
+        geracao: generation,
+        geracaoDoProcesso: snapshot.processGeneration,
+      })
+    }
     const seen = snapshot.privateState.lastInputSeq
     if (seen !== null)
       for (const [seq, at] of player.pending)
@@ -303,6 +331,9 @@ async function connect(player: Player) {
     const before = player.lastSnapshot
     if (status === 'reconnecting') {
       player.downSince = Date.now()
+      player.beforeDrop = before
+        ? { tick: before.publicState.tick, revision: before.publicState.revision, at: Date.now() }
+        : null
       log('queda', {
         who: player.who,
         tick: before?.publicState.tick ?? null,
@@ -317,6 +348,7 @@ async function connect(player: Player) {
       const lost = player.pending.size
       player.pending.clear()
       player.reactionAt = null
+      player.awaitingFirst = true
       log('voltou', { who: player.who, ms, generation, slot: player.slot, semConfirmar: lost })
     } else if (status === 'closed') {
       log('sessao-fechou', { who: player.who })
@@ -413,6 +445,9 @@ const minuteTimer = setInterval(() => {
       reacaoP50: percentile(player.minuteReactionRtts, 50),
       reacaoMax: player.minuteReactionRtts.length ? Math.max(...player.minuteReactionRtts) : null,
       reacoes: player.minuteReactionRtts.length,
+      comEfeito: player.minuteWithEffects,
+      geracaoDoProcesso: player.lastSnapshot?.processGeneration ?? null,
+      infoStatus: player.session?.info?.status ?? null,
       tick: player.lastSnapshot?.publicState.tick ?? null,
       revision: player.lastSnapshot?.publicState.revision ?? null,
       slot: player.slot,
@@ -422,6 +457,7 @@ const minuteTimer = setInterval(() => {
     player.minuteSnapshots = 0
     player.minuteRtts = []
     player.minuteReactionRtts = []
+    player.minuteWithEffects = 0
   }
 }, 60_000)
 
