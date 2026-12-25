@@ -13,6 +13,7 @@ import {
   Botao,
   BotaoComFigura,
   BotaoDePainel,
+  Caixinha,
   Campo,
   Cartao,
   Cartaz,
@@ -352,6 +353,20 @@ describe('Lista e liga e desliga', () => {
     expect(ligado).toContain('role="switch"')
     expect(ligado).toContain('aria-checked="true"')
     expect(ligado.match(/<button/g)).toHaveLength(1)
+  })
+})
+
+describe('A caixinha de marcar', () => {
+  test('a frase inteira marca, e a explicação faz parte do nome', () => {
+    const marcada = html(
+      <Caixinha checked ajuda="Só quem você convidar." onChange={nada}>
+        Quero que a turma jogue
+      </Caixinha>,
+    )
+    expect(marcada).toContain('type="checkbox"')
+    expect(marcada).toMatch(
+      /^<label[^>]*>.*Quero que a turma jogue.*Só quem você convidar.*<\/label>$/s,
+    )
   })
 })
 

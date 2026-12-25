@@ -43,6 +43,7 @@ import {
   BotaoDeDesenho,
   BotaoDePainel,
   Cabecalho,
+  Caixinha,
   Campo,
   Cartao,
   CartaoDeCriacao,
@@ -500,6 +501,16 @@ export const FICHAS: Record<string, (faixa: Faixa) => ReactNode> = {
       <Interruptor nome="Botões maiores" ligado onMudar={nada} />
       <Interruptor nome="Menos movimento" ligado={false} onMudar={nada} />
     </Lista>
+  ),
+  Caixinha: () => (
+    <div>
+      <Caixinha checked onChange={nada}>
+        Não coloquei meu nome nem minha escola
+      </Caixinha>
+      <Caixinha checked={false} onChange={nada}>
+        Quero que a turma jogue
+      </Caixinha>
+    </div>
   ),
   Lista: () => (
     <Lista>
