@@ -85,10 +85,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um número tem 5 centenas, 6 dezenas e 2 unidades. Qual é ele?",
+                    "prompt": "Uma loja vendeu 5 centenas, 6 dezenas e 2 unidades de parafusos. Quantos parafusos ela vendeu?",
                     "hints": [
-                      "Relacione cada algarismo ao valor da posição que ocupa.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Cada centena vale 100 e cada dezena vale 10. Quanto valem as 5 centenas?",
+                      "5 centenas valem 500. Acrescente as dezenas e as unidades."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -98,14 +98,27 @@
                     "solution": {
                       "value": 562.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "5×100+6×10+2=562."
+                      "misreads": [
+                        {
+                          "value": 13,
+                          "feedback": "Você somou 5 + 6 + 2. Cada centena vale 100 e cada dezena vale 10."
+                        },
+                        {
+                          "value": 508,
+                          "feedback": "Você contou as 6 dezenas como 6 unidades. Cada dezena vale 10."
+                        },
+                        {
+                          "value": 265,
+                          "feedback": "Os algarismos estão na ordem contrária. As centenas vêm primeiro, à esquerda."
+                        }
+                      ],
+                      "explanation": "5 × 100 + 6 × 10 + 2 = 562."
                     },
                     "representationTools": "math-board",
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe e mostre sua ideia",
-                      "description": "Um número tem 5 centenas, 6 dezenas e 2 unidades. Qual é ele?",
+                      "description": "Uma loja vendeu 5 centenas, 6 dezenas e 2 unidades de parafusos. Quantos parafusos ela vendeu?",
                       "width": 800,
                       "height": 440,
                       "elements": [
@@ -423,10 +436,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um número tem 6 centenas, 3 dezenas e 2 unidades. Qual é ele?",
+                    "prompt": "Uma loja vendeu 6 centenas, 3 dezenas e 2 unidades de parafusos. Quantos parafusos ela vendeu?",
                     "hints": [
-                      "Relacione cada algarismo ao valor da posição que ocupa.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Cada centena vale 100 e cada dezena vale 10. Quanto valem as 6 centenas?",
+                      "6 centenas valem 600. Acrescente as dezenas e as unidades."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -436,14 +449,27 @@
                     "solution": {
                       "value": 632.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "6×100+3×10+2=632."
+                      "misreads": [
+                        {
+                          "value": 11,
+                          "feedback": "Você somou 6 + 3 + 2. Cada centena vale 100 e cada dezena vale 10."
+                        },
+                        {
+                          "value": 605,
+                          "feedback": "Você contou as 3 dezenas como 3 unidades. Cada dezena vale 10."
+                        },
+                        {
+                          "value": 236,
+                          "feedback": "Os algarismos estão na ordem contrária. As centenas vêm primeiro, à esquerda."
+                        }
+                      ],
+                      "explanation": "6 × 100 + 3 × 10 + 2 = 632."
                     },
                     "representationTools": "math-board",
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe e mostre sua ideia",
-                      "description": "Um número tem 6 centenas, 3 dezenas e 2 unidades. Qual é ele?",
+                      "description": "Uma loja vendeu 6 centenas, 3 dezenas e 2 unidades de parafusos. Quantos parafusos ela vendeu?",
                       "width": 800,
                       "height": 440,
                       "elements": [
@@ -731,10 +757,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um número tem 2 centenas, 4 dezenas e 2 unidades. Qual é ele?",
+                    "prompt": "Uma loja vendeu 2 centenas, 4 dezenas e 2 unidades de parafusos. Quantos parafusos ela vendeu?",
                     "hints": [
-                      "Relacione cada algarismo ao valor da posição que ocupa.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Cada centena vale 100 e cada dezena vale 10. Quanto valem as 2 centenas?",
+                      "2 centenas valem 200. Acrescente as dezenas e as unidades."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -744,14 +770,23 @@
                     "solution": {
                       "value": 242.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "2×100+4×10+2=242."
+                      "misreads": [
+                        {
+                          "value": 8,
+                          "feedback": "Você somou 2 + 4 + 2. Cada centena vale 100 e cada dezena vale 10."
+                        },
+                        {
+                          "value": 206,
+                          "feedback": "Você contou as 4 dezenas como 4 unidades. Cada dezena vale 10."
+                        }
+                      ],
+                      "explanation": "2 × 100 + 4 × 10 + 2 = 242."
                     },
                     "representationTools": "math-board",
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe e mostre sua ideia",
-                      "description": "Um número tem 2 centenas, 4 dezenas e 2 unidades. Qual é ele?",
+                      "description": "Uma loja vendeu 2 centenas, 4 dezenas e 2 unidades de parafusos. Quantos parafusos ela vendeu?",
                       "width": 800,
                       "height": 440,
                       "elements": [
@@ -994,10 +1029,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um número tem 3 centenas, 5 dezenas e 2 unidades. Qual é ele?",
+                    "prompt": "Uma loja vendeu 3 centenas, 5 dezenas e 2 unidades de parafusos. Quantos parafusos ela vendeu?",
                     "hints": [
-                      "Relacione cada algarismo ao valor da posição que ocupa.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Cada centena vale 100 e cada dezena vale 10. Quanto valem as 3 centenas?",
+                      "3 centenas valem 300. Acrescente as dezenas e as unidades."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1007,14 +1042,27 @@
                     "solution": {
                       "value": 352.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "3×100+5×10+2=352."
+                      "misreads": [
+                        {
+                          "value": 10,
+                          "feedback": "Você somou 3 + 5 + 2. Cada centena vale 100 e cada dezena vale 10."
+                        },
+                        {
+                          "value": 307,
+                          "feedback": "Você contou as 5 dezenas como 5 unidades. Cada dezena vale 10."
+                        },
+                        {
+                          "value": 253,
+                          "feedback": "Os algarismos estão na ordem contrária. As centenas vêm primeiro, à esquerda."
+                        }
+                      ],
+                      "explanation": "3 × 100 + 5 × 10 + 2 = 352."
                     },
                     "representationTools": "math-board",
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe e mostre sua ideia",
-                      "description": "Um número tem 3 centenas, 5 dezenas e 2 unidades. Qual é ele?",
+                      "description": "Uma loja vendeu 3 centenas, 5 dezenas e 2 unidades de parafusos. Quantos parafusos ela vendeu?",
                       "width": 800,
                       "height": 440,
                       "elements": [
@@ -1289,8 +1337,8 @@
                     "version": 1,
                     "prompt": "5+□=11. Qual é o número escondido?",
                     "hints": [
-                      "Mostre o que os dois lados representam e preserve a equivalência.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Quanto falta para sair do 5 e chegar a 11?",
+                      "Parta de 11 e tire 5. O que sobra é o número escondido."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1300,7 +1348,20 @@
                     "solution": {
                       "value": 6.0,
                       "tolerance": 0,
-                      "misreads": [],
+                      "misreads": [
+                        {
+                          "value": 16,
+                          "feedback": "Você somou. O total já é 11: quanto falta para sair do 5 e chegar a 11?"
+                        },
+                        {
+                          "value": 11,
+                          "feedback": "11 é o total. O quadrado é só o que falta juntar ao 5."
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "O 5 já está na conta. Falta o outro número."
+                        }
+                      ],
                       "explanation": "11−5=6."
                     },
                     "representationTools": "math-board"
@@ -1439,8 +1500,8 @@
                     "version": 1,
                     "prompt": "6+□=9. Qual é o número escondido?",
                     "hints": [
-                      "Mostre o que os dois lados representam e preserve a equivalência.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Quanto falta para sair do 6 e chegar a 9?",
+                      "Parta de 9 e tire 6. O que sobra é o número escondido."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1450,7 +1511,20 @@
                     "solution": {
                       "value": 3.0,
                       "tolerance": 0,
-                      "misreads": [],
+                      "misreads": [
+                        {
+                          "value": 15,
+                          "feedback": "Você somou. O total já é 9: quanto falta para sair do 6 e chegar a 9?"
+                        },
+                        {
+                          "value": 9,
+                          "feedback": "9 é o total. O quadrado é só o que falta juntar ao 6."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "O 6 já está na conta. Falta o outro número."
+                        }
+                      ],
                       "explanation": "9−6=3."
                     },
                     "representationTools": "math-board"
@@ -1589,8 +1663,8 @@
                     "version": 1,
                     "prompt": "2+□=6. Qual é o número escondido?",
                     "hints": [
-                      "Mostre o que os dois lados representam e preserve a equivalência.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Quanto falta para sair do 2 e chegar a 6?",
+                      "Parta de 6 e tire 2. O que sobra é o número escondido."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1600,7 +1674,20 @@
                     "solution": {
                       "value": 4.0,
                       "tolerance": 0,
-                      "misreads": [],
+                      "misreads": [
+                        {
+                          "value": 8,
+                          "feedback": "Você somou. O total já é 6: quanto falta para sair do 2 e chegar a 6?"
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "6 é o total. O quadrado é só o que falta juntar ao 2."
+                        },
+                        {
+                          "value": 2,
+                          "feedback": "O 2 já está na conta. Falta o outro número."
+                        }
+                      ],
                       "explanation": "6−2=4."
                     },
                     "representationTools": "math-board"
@@ -1739,8 +1826,8 @@
                     "version": 1,
                     "prompt": "3+□=8. Qual é o número escondido?",
                     "hints": [
-                      "Mostre o que os dois lados representam e preserve a equivalência.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Quanto falta para sair do 3 e chegar a 8?",
+                      "Parta de 8 e tire 3. O que sobra é o número escondido."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1750,7 +1837,20 @@
                     "solution": {
                       "value": 5.0,
                       "tolerance": 0,
-                      "misreads": [],
+                      "misreads": [
+                        {
+                          "value": 11,
+                          "feedback": "Você somou. O total já é 8: quanto falta para sair do 3 e chegar a 8?"
+                        },
+                        {
+                          "value": 8,
+                          "feedback": "8 é o total. O quadrado é só o que falta juntar ao 3."
+                        },
+                        {
+                          "value": 3,
+                          "feedback": "O 3 já está na conta. Falta o outro número."
+                        }
+                      ],
                       "explanation": "8−3=5."
                     },
                     "representationTools": "math-board"
@@ -1889,8 +1989,8 @@
                     "version": 1,
                     "prompt": "A sequência começa em 5 e aumenta sempre de 3 em 3. Qual é o quarto termo?",
                     "hints": [
-                      "Marque o bloco declarado e relacione a posição ao lugar dentro dele.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "O primeiro termo é 5. Qual é o segundo?",
+                      "5, 8, 11... Qual vem depois?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1900,7 +2000,20 @@
                     "solution": {
                       "value": 14.0,
                       "tolerance": 0,
-                      "misreads": [],
+                      "misreads": [
+                        {
+                          "value": 17,
+                          "feedback": "Você somou 3 quatro vezes. O 5 já é o primeiro termo."
+                        },
+                        {
+                          "value": 11,
+                          "feedback": "11 é o terceiro termo. Falta mais um aumento."
+                        },
+                        {
+                          "value": 9,
+                          "feedback": "Você contou os três aumentos. Falta somar o 5 do começo."
+                        }
+                      ],
                       "explanation": "Existem três saltos: 5+3×3=14."
                     },
                     "representationTools": "math-board"
@@ -2039,8 +2152,8 @@
                     "version": 1,
                     "prompt": "A sequência começa em 6 e aumenta sempre de 3 em 3. Qual é o quarto termo?",
                     "hints": [
-                      "Marque o bloco declarado e relacione a posição ao lugar dentro dele.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "O primeiro termo é 6. Qual é o segundo?",
+                      "6, 9, 12... Qual vem depois?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2050,7 +2163,20 @@
                     "solution": {
                       "value": 15.0,
                       "tolerance": 0,
-                      "misreads": [],
+                      "misreads": [
+                        {
+                          "value": 18,
+                          "feedback": "Você somou 3 quatro vezes. O 6 já é o primeiro termo."
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "12 é o terceiro termo. Falta mais um aumento."
+                        },
+                        {
+                          "value": 9,
+                          "feedback": "Você contou os três aumentos. Falta somar o 6 do começo."
+                        }
+                      ],
                       "explanation": "Existem três saltos: 6+3×3=15."
                     },
                     "representationTools": "math-board"
@@ -2189,8 +2315,8 @@
                     "version": 1,
                     "prompt": "A sequência começa em 2 e aumenta sempre de 3 em 3. Qual é o quarto termo?",
                     "hints": [
-                      "Marque o bloco declarado e relacione a posição ao lugar dentro dele.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "O primeiro termo é 2. Qual é o segundo?",
+                      "2, 5, 8... Qual vem depois?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2200,7 +2326,20 @@
                     "solution": {
                       "value": 11.0,
                       "tolerance": 0,
-                      "misreads": [],
+                      "misreads": [
+                        {
+                          "value": 14,
+                          "feedback": "Você somou 3 quatro vezes. O 2 já é o primeiro termo."
+                        },
+                        {
+                          "value": 8,
+                          "feedback": "8 é o terceiro termo. Falta mais um aumento."
+                        },
+                        {
+                          "value": 9,
+                          "feedback": "Você contou os três aumentos. Falta somar o 2 do começo."
+                        }
+                      ],
                       "explanation": "Existem três saltos: 2+3×3=11."
                     },
                     "representationTools": "math-board"
@@ -2339,8 +2478,8 @@
                     "version": 1,
                     "prompt": "A sequência começa em 3 e aumenta sempre de 3 em 3. Qual é o quarto termo?",
                     "hints": [
-                      "Marque o bloco declarado e relacione a posição ao lugar dentro dele.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "O primeiro termo é 3. Qual é o segundo?",
+                      "3, 6, 9... Qual vem depois?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2350,7 +2489,16 @@
                     "solution": {
                       "value": 12.0,
                       "tolerance": 0,
-                      "misreads": [],
+                      "misreads": [
+                        {
+                          "value": 15,
+                          "feedback": "Você somou 3 quatro vezes. O 3 já é o primeiro termo."
+                        },
+                        {
+                          "value": 9,
+                          "feedback": "9 é o terceiro termo. Falta mais um aumento."
+                        }
+                      ],
                       "explanation": "Existem três saltos: 3+3×3=12."
                     },
                     "representationTools": "math-board"
@@ -2489,8 +2637,8 @@
                     "version": 1,
                     "prompt": "Há 15 pessoas em fila. Uma está em terceiro lugar da esquerda. Quantas estão antes dela?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "A contagem começa na esquerda: primeiro, segundo, terceiro. A pessoa está no terceiro lugar.",
+                      "Quem está antes ocupa o primeiro e o segundo lugar. Quantas pessoas são?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2500,7 +2648,16 @@
                     "solution": {
                       "value": 2.0,
                       "tolerance": 0,
-                      "misreads": [],
+                      "misreads": [
+                        {
+                          "value": 3,
+                          "feedback": "Terceiro é o lugar da pessoa. Ela não conta: conte só quem está antes."
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "12 pessoas estão depois dela. A pergunta é de quem está antes."
+                        }
+                      ],
                       "explanation": "Antes da terceira posição existem duas posições."
                     },
                     "representationTools": "math-board"
@@ -2639,8 +2796,8 @@
                     "version": 1,
                     "prompt": "Há 16 pessoas em fila. Uma está em terceiro lugar da esquerda. Quantas estão antes dela?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "A contagem começa na esquerda: primeiro, segundo, terceiro. A pessoa está no terceiro lugar.",
+                      "Quem está antes ocupa o primeiro e o segundo lugar. Quantas pessoas são?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2650,7 +2807,16 @@
                     "solution": {
                       "value": 2.0,
                       "tolerance": 0,
-                      "misreads": [],
+                      "misreads": [
+                        {
+                          "value": 3,
+                          "feedback": "Terceiro é o lugar da pessoa. Ela não conta: conte só quem está antes."
+                        },
+                        {
+                          "value": 13,
+                          "feedback": "13 pessoas estão depois dela. A pergunta é de quem está antes."
+                        }
+                      ],
                       "explanation": "Antes da terceira posição existem duas posições."
                     },
                     "representationTools": "math-board"
@@ -2789,8 +2955,8 @@
                     "version": 1,
                     "prompt": "Há 12 pessoas em fila. Uma está em terceiro lugar da esquerda. Quantas estão antes dela?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "A contagem começa na esquerda: primeiro, segundo, terceiro. A pessoa está no terceiro lugar.",
+                      "Quem está antes ocupa o primeiro e o segundo lugar. Quantas pessoas são?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2800,7 +2966,16 @@
                     "solution": {
                       "value": 2.0,
                       "tolerance": 0,
-                      "misreads": [],
+                      "misreads": [
+                        {
+                          "value": 3,
+                          "feedback": "Terceiro é o lugar da pessoa. Ela não conta: conte só quem está antes."
+                        },
+                        {
+                          "value": 9,
+                          "feedback": "9 pessoas estão depois dela. A pergunta é de quem está antes."
+                        }
+                      ],
                       "explanation": "Antes da terceira posição existem duas posições."
                     },
                     "representationTools": "math-board"
@@ -2939,8 +3114,8 @@
                     "version": 1,
                     "prompt": "Há 13 pessoas em fila. Uma está em terceiro lugar da esquerda. Quantas estão antes dela?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "A contagem começa na esquerda: primeiro, segundo, terceiro. A pessoa está no terceiro lugar.",
+                      "Quem está antes ocupa o primeiro e o segundo lugar. Quantas pessoas são?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2950,7 +3125,16 @@
                     "solution": {
                       "value": 2.0,
                       "tolerance": 0,
-                      "misreads": [],
+                      "misreads": [
+                        {
+                          "value": 3,
+                          "feedback": "Terceiro é o lugar da pessoa. Ela não conta: conte só quem está antes."
+                        },
+                        {
+                          "value": 10,
+                          "feedback": "10 pessoas estão depois dela. A pergunta é de quem está antes."
+                        }
+                      ],
                       "explanation": "Antes da terceira posição existem duas posições."
                     },
                     "representationTools": "math-board"
@@ -3087,10 +3271,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma tarefa começa às 9h e dura 35 minutos. Quantos minutos depois das 9h ela termina?",
+                    "prompt": "Um turno começa às 9h40 e a primeira tarefa dura 35 minutos. Quantos minutos depois das 10h ela termina?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Das 9h40 até as 10h são quantos minutos?",
+                      "Até as 10h passam 20 minutos. Tire esses minutos dos 35."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3098,10 +3282,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 35.0,
+                      "value": 15.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Termina às 9h35; o intervalo é 35 minutos."
+                      "misreads": [
+                        {
+                          "value": 35,
+                          "feedback": "35 minutos é a duração toda. Uma parte dela passa antes das 10h."
+                        },
+                        {
+                          "value": 20,
+                          "feedback": "Esse é o tempo das 9h40 às 10h. A pergunta é quanto passa das 10h."
+                        },
+                        {
+                          "value": 75,
+                          "feedback": "40 + 35 conta os minutos depois das 9h. A pergunta conta depois das 10h."
+                        }
+                      ],
+                      "explanation": "Das 9h40 às 10h são 20 minutos. Restam 35 − 20 = 15 minutos. A tarefa termina às 10h15."
                     },
                     "representationTools": "math-board"
                   }
@@ -3237,10 +3434,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma tarefa começa às 9h e dura 40 minutos. Quantos minutos depois das 9h ela termina?",
+                    "prompt": "Um turno começa às 9h45 e a primeira tarefa dura 40 minutos. Quantos minutos depois das 10h ela termina?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Das 9h45 até as 10h são quantos minutos?",
+                      "Até as 10h passam 15 minutos. Tire esses minutos dos 40."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3248,10 +3445,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 40.0,
+                      "value": 25.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Termina às 9h40; o intervalo é 40 minutos."
+                      "misreads": [
+                        {
+                          "value": 40,
+                          "feedback": "40 minutos é a duração toda. Uma parte dela passa antes das 10h."
+                        },
+                        {
+                          "value": 15,
+                          "feedback": "Esse é o tempo das 9h45 às 10h. A pergunta é quanto passa das 10h."
+                        },
+                        {
+                          "value": 85,
+                          "feedback": "45 + 40 conta os minutos depois das 9h. A pergunta conta depois das 10h."
+                        }
+                      ],
+                      "explanation": "Das 9h45 às 10h são 15 minutos. Restam 40 − 15 = 25 minutos. A tarefa termina às 10h25."
                     },
                     "representationTools": "math-board"
                   }
@@ -3387,10 +3597,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma tarefa começa às 9h e dura 20 minutos. Quantos minutos depois das 9h ela termina?",
+                    "prompt": "Um turno começa às 9h50 e a primeira tarefa dura 20 minutos. Quantos minutos depois das 10h ela termina?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Das 9h50 até as 10h são quantos minutos?",
+                      "Até as 10h passam 10 minutos. Tire esses minutos dos 20."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3398,10 +3608,19 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 20.0,
+                      "value": 10.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Termina às 9h20; o intervalo é 20 minutos."
+                      "misreads": [
+                        {
+                          "value": 20,
+                          "feedback": "20 minutos é a duração toda. Uma parte dela passa antes das 10h."
+                        },
+                        {
+                          "value": 70,
+                          "feedback": "50 + 20 conta os minutos depois das 9h. A pergunta conta depois das 10h."
+                        }
+                      ],
+                      "explanation": "Das 9h50 às 10h são 10 minutos. Restam 20 − 10 = 10 minutos. A tarefa termina às 10h10."
                     },
                     "representationTools": "math-board"
                   }
@@ -3537,10 +3756,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma tarefa começa às 9h e dura 25 minutos. Quantos minutos depois das 9h ela termina?",
+                    "prompt": "Um turno começa às 9h40 e a primeira tarefa dura 25 minutos. Quantos minutos depois das 10h ela termina?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Das 9h40 até as 10h são quantos minutos?",
+                      "Até as 10h passam 20 minutos. Tire esses minutos dos 25."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3548,10 +3767,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 25.0,
+                      "value": 5.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Termina às 9h25; o intervalo é 25 minutos."
+                      "misreads": [
+                        {
+                          "value": 25,
+                          "feedback": "25 minutos é a duração toda. Uma parte dela passa antes das 10h."
+                        },
+                        {
+                          "value": 20,
+                          "feedback": "Esse é o tempo das 9h40 às 10h. A pergunta é quanto passa das 10h."
+                        },
+                        {
+                          "value": 65,
+                          "feedback": "40 + 25 conta os minutos depois das 9h. A pergunta conta depois das 10h."
+                        }
+                      ],
+                      "explanation": "Das 9h40 às 10h são 20 minutos. Restam 25 − 20 = 5 minutos. A tarefa termina às 10h05."
                     },
                     "representationTools": "math-board"
                   }
@@ -3689,8 +3921,8 @@
                     "version": 1,
                     "prompt": "Uma fita começa na marca 5 e termina na marca 11 de uma régua em centímetros. Quanto mede?",
                     "hints": [
-                      "Use a mesma unidade e observe a diferença entre início e fim.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "A fita começa na marca 5. Conte os centímetros a partir dela.",
+                      "Faça a marca final menos a inicial: 11 − 5."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3703,7 +3935,20 @@
                     "solution": {
                       "value": 6.0,
                       "tolerance": 0,
-                      "misreads": [],
+                      "misreads": [
+                        {
+                          "value": 11,
+                          "feedback": "11 é a marca do fim. A fita não começa no zero, começa na marca 5."
+                        },
+                        {
+                          "value": 16,
+                          "feedback": "Você somou as marcas. O tamanho é a distância de uma até a outra."
+                        },
+                        {
+                          "value": 7,
+                          "feedback": "Você contou as marcas. Conte os espaços entre elas."
+                        }
+                      ],
                       "explanation": "11−5=6 cm."
                     },
                     "representationTools": "math-board",
@@ -4028,8 +4273,8 @@
                     "version": 1,
                     "prompt": "Uma fita começa na marca 6 e termina na marca 9 de uma régua em centímetros. Quanto mede?",
                     "hints": [
-                      "Use a mesma unidade e observe a diferença entre início e fim.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "A fita começa na marca 6. Conte os centímetros a partir dela.",
+                      "Faça a marca final menos a inicial: 9 − 6."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4042,7 +4287,20 @@
                     "solution": {
                       "value": 3.0,
                       "tolerance": 0,
-                      "misreads": [],
+                      "misreads": [
+                        {
+                          "value": 9,
+                          "feedback": "9 é a marca do fim. A fita não começa no zero, começa na marca 6."
+                        },
+                        {
+                          "value": 15,
+                          "feedback": "Você somou as marcas. O tamanho é a distância de uma até a outra."
+                        },
+                        {
+                          "value": 4,
+                          "feedback": "Você contou as marcas. Conte os espaços entre elas."
+                        }
+                      ],
                       "explanation": "9−6=3 cm."
                     },
                     "representationTools": "math-board",
@@ -4341,8 +4599,8 @@
                     "version": 1,
                     "prompt": "Uma fita começa na marca 2 e termina na marca 6 de uma régua em centímetros. Quanto mede?",
                     "hints": [
-                      "Use a mesma unidade e observe a diferença entre início e fim.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "A fita começa na marca 2. Conte os centímetros a partir dela.",
+                      "Faça a marca final menos a inicial: 6 − 2."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4355,7 +4613,20 @@
                     "solution": {
                       "value": 4.0,
                       "tolerance": 0,
-                      "misreads": [],
+                      "misreads": [
+                        {
+                          "value": 6,
+                          "feedback": "6 é a marca do fim. A fita não começa no zero, começa na marca 2."
+                        },
+                        {
+                          "value": 8,
+                          "feedback": "Você somou as marcas. O tamanho é a distância de uma até a outra."
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "Você contou as marcas. Conte os espaços entre elas."
+                        }
+                      ],
                       "explanation": "6−2=4 cm."
                     },
                     "representationTools": "math-board",
@@ -4615,8 +4886,8 @@
                     "version": 1,
                     "prompt": "Uma fita começa na marca 3 e termina na marca 8 de uma régua em centímetros. Quanto mede?",
                     "hints": [
-                      "Use a mesma unidade e observe a diferença entre início e fim.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "A fita começa na marca 3. Conte os centímetros a partir dela.",
+                      "Faça a marca final menos a inicial: 8 − 3."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4629,7 +4900,20 @@
                     "solution": {
                       "value": 5.0,
                       "tolerance": 0,
-                      "misreads": [],
+                      "misreads": [
+                        {
+                          "value": 8,
+                          "feedback": "8 é a marca do fim. A fita não começa no zero, começa na marca 3."
+                        },
+                        {
+                          "value": 11,
+                          "feedback": "Você somou as marcas. O tamanho é a distância de uma até a outra."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "Você contou as marcas. Conte os espaços entre elas."
+                        }
+                      ],
                       "explanation": "8−3=5 cm."
                     },
                     "representationTools": "math-board",
@@ -4913,10 +5197,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Há 5 símbolos e 6 molduras. Cada símbolo pode usar qualquer moldura. Quantos pares diferentes existem?",
+                    "prompt": "Cada camiseta tem um tecido e uma cor. Há 5 tecidos e 6 cores. Quantas camisetas diferentes dá para fazer?",
                     "hints": [
-                      "Defina o que distingue dois resultados e organize os casos sem repetição.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Com um só tecido dá para fazer 6 camisetas, uma de cada cor.",
+                      "São 5 tecidos, com 6 cores em cada um. Faça 5 × 6."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4926,14 +5210,27 @@
                     "solution": {
                       "value": 30.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Para cada símbolo há 6 molduras; 5×6=30."
+                      "misreads": [
+                        {
+                          "value": 11,
+                          "feedback": "Você somou. Cada tecido combina com todas as 6 cores."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "6 camisetas saem de um tecido só. São 5 tecidos."
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "5 camisetas saem com uma cor só. São 6 cores."
+                        }
+                      ],
+                      "explanation": "Cada tecido combina com 6 cores: 5 × 6 = 30."
                     },
                     "representationTools": "math-board",
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe e mostre sua ideia",
-                      "description": "Há 5 símbolos e 6 molduras. Cada símbolo pode usar qualquer moldura. Quantos pares diferentes existem?",
+                      "description": "Cada camiseta tem um tecido e uma cor. Há 5 tecidos e 6 cores. Quantas camisetas diferentes dá para fazer?",
                       "width": 800,
                       "height": 440,
                       "elements": [
@@ -5319,10 +5616,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Há 6 símbolos e 3 molduras. Cada símbolo pode usar qualquer moldura. Quantos pares diferentes existem?",
+                    "prompt": "Cada camiseta tem um tecido e uma cor. Há 6 tecidos e 3 cores. Quantas camisetas diferentes dá para fazer?",
                     "hints": [
-                      "Defina o que distingue dois resultados e organize os casos sem repetição.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Com um só tecido dá para fazer 3 camisetas, uma de cada cor.",
+                      "São 6 tecidos, com 3 cores em cada um. Faça 6 × 3."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5332,14 +5629,27 @@
                     "solution": {
                       "value": 18.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Para cada símbolo há 3 molduras; 6×3=18."
+                      "misreads": [
+                        {
+                          "value": 9,
+                          "feedback": "Você somou. Cada tecido combina com todas as 3 cores."
+                        },
+                        {
+                          "value": 3,
+                          "feedback": "3 camisetas saem de um tecido só. São 6 tecidos."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "6 camisetas saem com uma cor só. São 3 cores."
+                        }
+                      ],
+                      "explanation": "Cada tecido combina com 3 cores: 6 × 3 = 18."
                     },
                     "representationTools": "math-board",
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe e mostre sua ideia",
-                      "description": "Há 6 símbolos e 3 molduras. Cada símbolo pode usar qualquer moldura. Quantos pares diferentes existem?",
+                      "description": "Cada camiseta tem um tecido e uma cor. Há 6 tecidos e 3 cores. Quantas camisetas diferentes dá para fazer?",
                       "width": 800,
                       "height": 440,
                       "elements": [
@@ -5629,10 +5939,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Há 2 símbolos e 4 molduras. Cada símbolo pode usar qualquer moldura. Quantos pares diferentes existem?",
+                    "prompt": "Cada camiseta tem um tecido e uma cor. Há 2 tecidos e 4 cores. Quantas camisetas diferentes dá para fazer?",
                     "hints": [
-                      "Defina o que distingue dois resultados e organize os casos sem repetição.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Com um só tecido dá para fazer 4 camisetas, uma de cada cor.",
+                      "São 2 tecidos, com 4 cores em cada um. Faça 2 × 4."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5642,14 +5952,27 @@
                     "solution": {
                       "value": 8.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Para cada símbolo há 4 molduras; 2×4=8."
+                      "misreads": [
+                        {
+                          "value": 6,
+                          "feedback": "Você somou. Cada tecido combina com todas as 4 cores."
+                        },
+                        {
+                          "value": 4,
+                          "feedback": "4 camisetas saem de um tecido só. São 2 tecidos."
+                        },
+                        {
+                          "value": 2,
+                          "feedback": "2 camisetas saem com uma cor só. São 4 cores."
+                        }
+                      ],
+                      "explanation": "Cada tecido combina com 4 cores: 2 × 4 = 8."
                     },
                     "representationTools": "math-board",
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe e mostre sua ideia",
-                      "description": "Há 2 símbolos e 4 molduras. Cada símbolo pode usar qualquer moldura. Quantos pares diferentes existem?",
+                      "description": "Cada camiseta tem um tecido e uma cor. Há 2 tecidos e 4 cores. Quantas camisetas diferentes dá para fazer?",
                       "width": 800,
                       "height": 440,
                       "elements": [
@@ -5859,10 +6182,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Há 3 símbolos e 5 molduras. Cada símbolo pode usar qualquer moldura. Quantos pares diferentes existem?",
+                    "prompt": "Cada camiseta tem um tecido e uma cor. Há 3 tecidos e 5 cores. Quantas camisetas diferentes dá para fazer?",
                     "hints": [
-                      "Defina o que distingue dois resultados e organize os casos sem repetição.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Com um só tecido dá para fazer 5 camisetas, uma de cada cor.",
+                      "São 3 tecidos, com 5 cores em cada um. Faça 3 × 5."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5872,14 +6195,27 @@
                     "solution": {
                       "value": 15.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Para cada símbolo há 5 molduras; 3×5=15."
+                      "misreads": [
+                        {
+                          "value": 8,
+                          "feedback": "Você somou. Cada tecido combina com todas as 5 cores."
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "5 camisetas saem de um tecido só. São 3 tecidos."
+                        },
+                        {
+                          "value": 3,
+                          "feedback": "3 camisetas saem com uma cor só. São 5 cores."
+                        }
+                      ],
+                      "explanation": "Cada tecido combina com 5 cores: 3 × 5 = 15."
                     },
                     "representationTools": "math-board",
                     "figure": {
                       "kind": "illustration",
                       "title": "Observe e mostre sua ideia",
-                      "description": "Há 3 símbolos e 5 molduras. Cada símbolo pode usar qualquer moldura. Quantos pares diferentes existem?",
+                      "description": "Cada camiseta tem um tecido e uma cor. Há 3 tecidos e 5 cores. Quantas camisetas diferentes dá para fazer?",
                       "width": 800,
                       "height": 440,
                       "elements": [
@@ -6145,10 +6481,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um trajeto tem 3 passos para a direita e 2 para cima, sem voltas. Quantos passos tem?",
+                    "prompt": "Um trajeto tem 3 passos para a direita e 2 para cima, sem voltas. Quantos passos são ao todo?",
                     "hints": [
-                      "Marque partida, destino e movimentos permitidos antes de contar.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Conte os passos para a direita. Depois continue a contagem nos passos para cima.",
+                      "Some os dois trechos: 3 + 2."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -6158,7 +6494,16 @@
                     "solution": {
                       "value": 5.0,
                       "tolerance": 0,
-                      "misreads": [],
+                      "misreads": [
+                        {
+                          "value": 6,
+                          "feedback": "Você multiplicou. Cada passo é dado uma vez só: junte os dois trechos."
+                        },
+                        {
+                          "value": 3,
+                          "feedback": "Faltam os 2 passos para cima."
+                        }
+                      ],
                       "explanation": "3+2=5."
                     },
                     "representationTools": "math-board"
@@ -6295,10 +6640,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um trajeto tem 4 passos para a direita e 2 para cima, sem voltas. Quantos passos tem?",
+                    "prompt": "Um trajeto tem 4 passos para a direita e 2 para cima, sem voltas. Quantos passos são ao todo?",
                     "hints": [
-                      "Marque partida, destino e movimentos permitidos antes de contar.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Conte os passos para a direita. Depois continue a contagem nos passos para cima.",
+                      "Some os dois trechos: 4 + 2."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -6308,7 +6653,16 @@
                     "solution": {
                       "value": 6.0,
                       "tolerance": 0,
-                      "misreads": [],
+                      "misreads": [
+                        {
+                          "value": 8,
+                          "feedback": "Você multiplicou. Cada passo é dado uma vez só: junte os dois trechos."
+                        },
+                        {
+                          "value": 4,
+                          "feedback": "Faltam os 2 passos para cima."
+                        }
+                      ],
                       "explanation": "4+2=6."
                     },
                     "representationTools": "math-board"
@@ -6445,10 +6799,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um trajeto tem 2 passos para a direita e 2 para cima, sem voltas. Quantos passos tem?",
+                    "prompt": "Um trajeto tem 2 passos para a direita e 2 para cima, sem voltas. Quantos passos são ao todo?",
                     "hints": [
-                      "Marque partida, destino e movimentos permitidos antes de contar.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Conte os passos para a direita. Depois continue a contagem nos passos para cima.",
+                      "Some os dois trechos: 2 + 2."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -6458,7 +6812,12 @@
                     "solution": {
                       "value": 4.0,
                       "tolerance": 0,
-                      "misreads": [],
+                      "misreads": [
+                        {
+                          "value": 2,
+                          "feedback": "Faltam os 2 passos para cima."
+                        }
+                      ],
                       "explanation": "2+2=4."
                     },
                     "representationTools": "math-board"
@@ -6595,10 +6954,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma seta aponta para cima. Quantos quartos de volta no mesmo sentido a trazem à direção inicial?",
+                    "prompt": "Uma seta aponta para cima e gira um quarto de volta por vez, sempre para o mesmo lado. Depois de quantos giros ela volta a apontar para cima?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Uma volta inteira tem 360°. Um quarto de volta tem 90°.",
+                      "Some 90° até chegar a 360°. Quantas vezes você somou?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -6608,7 +6967,24 @@
                     "solution": {
                       "value": 4.0,
                       "tolerance": 0,
-                      "misreads": [],
+                      "misreads": [
+                        {
+                          "value": 2,
+                          "feedback": "Com 2 giros a seta aponta para baixo."
+                        },
+                        {
+                          "value": 3,
+                          "feedback": "Com 3 giros a seta aponta para o lado."
+                        },
+                        {
+                          "value": 1,
+                          "feedback": "Com 1 giro a seta aponta para o lado."
+                        },
+                        {
+                          "value": 360,
+                          "feedback": "360 são os graus da volta inteira. A pergunta é quantos giros."
+                        }
+                      ],
                       "explanation": "Quatro quartos de volta completam uma volta."
                     },
                     "representationTools": "math-board"
@@ -6747,8 +7123,8 @@
                     "version": 1,
                     "prompt": "Um bloco tem 5 cubinhos de comprimento, 2 de largura e 2 de altura, sem vazios. Quantos cubinhos há?",
                     "hints": [
-                      "Diferencie cubos, faces e vistas; confira o que pode ficar escondido.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Uma camada tem 5 × 2 cubinhos.",
+                      "Uma camada tem 10. São 2 camadas."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -6758,7 +7134,16 @@
                     "solution": {
                       "value": 20.0,
                       "tolerance": 0,
-                      "misreads": [],
+                      "misreads": [
+                        {
+                          "value": 10,
+                          "feedback": "Você contou uma camada. São 2 camadas."
+                        },
+                        {
+                          "value": 9,
+                          "feedback": "Você somou as três medidas. Para contar os cubinhos, multiplique."
+                        }
+                      ],
                       "explanation": "São duas camadas com 10 cubos: 20."
                     },
                     "representationTools": "math-board",
@@ -6945,8 +7330,8 @@
                     "version": 1,
                     "prompt": "Um bloco tem 6 cubinhos de comprimento, 2 de largura e 2 de altura, sem vazios. Quantos cubinhos há?",
                     "hints": [
-                      "Diferencie cubos, faces e vistas; confira o que pode ficar escondido.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Uma camada tem 6 × 2 cubinhos.",
+                      "Uma camada tem 12. São 2 camadas."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -6956,7 +7341,16 @@
                     "solution": {
                       "value": 24.0,
                       "tolerance": 0,
-                      "misreads": [],
+                      "misreads": [
+                        {
+                          "value": 12,
+                          "feedback": "Você contou uma camada. São 2 camadas."
+                        },
+                        {
+                          "value": 10,
+                          "feedback": "Você somou as três medidas. Para contar os cubinhos, multiplique."
+                        }
+                      ],
                       "explanation": "São duas camadas com 12 cubos: 24."
                     },
                     "representationTools": "math-board",
@@ -7142,10 +7536,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Um bloco tem 2 cubinhos de comprimento, 2 de largura e 2 de altura, sem vazios. Quantos cubinhos há?",
-                    "hints": [
-                      "Diferencie cubos, faces e vistas; confira o que pode ficar escondido.",
-                      "Procure a relação que permanece ou organize os casos."
-                    ],
+                    "hints": ["Uma camada tem 2 × 2 cubinhos.", "Uma camada tem 4. São 2 camadas."],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
@@ -7154,7 +7545,16 @@
                     "solution": {
                       "value": 8.0,
                       "tolerance": 0,
-                      "misreads": [],
+                      "misreads": [
+                        {
+                          "value": 4,
+                          "feedback": "Você contou uma camada. São 2 camadas."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "Você somou as três medidas. Para contar os cubinhos, multiplique."
+                        }
+                      ],
                       "explanation": "São duas camadas com 4 cubos: 8."
                     },
                     "representationTools": "math-board",

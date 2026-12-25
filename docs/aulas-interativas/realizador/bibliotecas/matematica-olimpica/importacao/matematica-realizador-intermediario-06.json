@@ -85,10 +85,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na reta (x,y,z)=(0,0,0)+t(1,2,3), qual t produz um ponto no plano x+y+z=30?",
+                    "prompt": "Um ponto anda t na direção x, 2t na direção y e 3t na direção z. Quando x + y + z = 30, quanto vale t?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Junte as três partes: t + 2t + 3t. Quantos t são ao todo?",
+                      "As três partes são t, 2t e 3t. Juntas, dão 6t. Que valor de t faz 6t chegar a 30?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -98,8 +98,21 @@
                     "solution": {
                       "value": 5.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "t+2t+3t=30; t=5."
+                      "misreads": [
+                        {
+                          "value": 10,
+                          "feedback": "Você dividiu por 3. Junte t, 2t e 3t antes de dividir."
+                        },
+                        {
+                          "value": 24,
+                          "feedback": "Você subtraiu 6. O 6 multiplica o t: divida."
+                        },
+                        {
+                          "value": 15,
+                          "feedback": "Esse é o valor de 3t. A pergunta pede t."
+                        }
+                      ],
+                      "explanation": "t + 2t + 3t = 6t. Se 6t = 30, então t = 5."
                     },
                     "representationTools": "math-board"
                   }
@@ -235,10 +248,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na reta (x,y,z)=(0,0,0)+t(1,2,3), qual t produz um ponto no plano x+y+z=36?",
+                    "prompt": "Um ponto anda t na direção x, 2t na direção y e 3t na direção z. Quando x + y + z = 36, quanto vale t?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Junte as três partes: t + 2t + 3t. Quantos t são ao todo?",
+                      "As três partes são t, 2t e 3t. Juntas, dão 6t. Que valor de t faz 6t chegar a 36?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -248,8 +261,21 @@
                     "solution": {
                       "value": 6.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "t+2t+3t=36; t=6."
+                      "misreads": [
+                        {
+                          "value": 12,
+                          "feedback": "Você dividiu por 3. Junte t, 2t e 3t antes de dividir."
+                        },
+                        {
+                          "value": 30,
+                          "feedback": "Você subtraiu 6. O 6 multiplica o t: divida."
+                        },
+                        {
+                          "value": 18,
+                          "feedback": "Esse é o valor de 3t. A pergunta pede t."
+                        }
+                      ],
+                      "explanation": "t + 2t + 3t = 6t. Se 6t = 36, então t = 6."
                     },
                     "representationTools": "math-board"
                   }
@@ -385,10 +411,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na reta (x,y,z)=(0,0,0)+t(1,2,3), qual t produz um ponto no plano x+y+z=12?",
+                    "prompt": "Um ponto anda t na direção x, 2t na direção y e 3t na direção z. Quando x + y + z = 12, quanto vale t?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Junte as três partes: t + 2t + 3t. Quantos t são ao todo?",
+                      "As três partes são t, 2t e 3t. Juntas, dão 6t. Que valor de t faz 6t chegar a 12?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -398,8 +424,17 @@
                     "solution": {
                       "value": 2.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "t+2t+3t=12; t=2."
+                      "misreads": [
+                        {
+                          "value": 4,
+                          "feedback": "Você dividiu por 3. Junte t, 2t e 3t antes de dividir."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "Você subtraiu 6. O 6 multiplica o t: divida."
+                        }
+                      ],
+                      "explanation": "t + 2t + 3t = 6t. Se 6t = 12, então t = 2."
                     },
                     "representationTools": "math-board"
                   }
@@ -535,10 +570,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na reta (x,y,z)=(0,0,0)+t(1,2,3), qual t produz um ponto no plano x+y+z=18?",
+                    "prompt": "Um ponto anda t na direção x, 2t na direção y e 3t na direção z. Quando x + y + z = 18, quanto vale t?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Junte as três partes: t + 2t + 3t. Quantos t são ao todo?",
+                      "As três partes são t, 2t e 3t. Juntas, dão 6t. Que valor de t faz 6t chegar a 18?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -548,8 +583,21 @@
                     "solution": {
                       "value": 3.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "t+2t+3t=18; t=3."
+                      "misreads": [
+                        {
+                          "value": 6,
+                          "feedback": "Você dividiu por 3. Junte t, 2t e 3t antes de dividir."
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "Você subtraiu 6. O 6 multiplica o t: divida."
+                        },
+                        {
+                          "value": 9,
+                          "feedback": "Esse é o valor de 3t. A pergunta pede t."
+                        }
+                      ],
+                      "explanation": "t + 2t + 3t = 6t. Se 6t = 18, então t = 3."
                     },
                     "representationTools": "math-board"
                   }
@@ -685,10 +733,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "f é definida nos inteiros, satisfaz f(x+y)=f(x)+f(y) e f(1)=5. Quanto vale f(6)?",
+                    "prompt": "Para números inteiros, vale f(x+y)=f(x)+f(y). Se f(1)=5, quanto vale f(6)?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Comece com f(2): o 2 é 1 + 1. Que soma a regra dá?",
+                      "f(2) = f(1) + f(1) = 5 + 5. Continue somando 5 até chegar a f(6). Quantas vezes o 5 entra na soma?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -698,8 +746,21 @@
                     "solution": {
                       "value": 30.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Somar 1 a si mesmo 6 vezes dá f(6)=6f(1)=30."
+                      "misreads": [
+                        {
+                          "value": 11,
+                          "feedback": "Você somou 5 e 6. Cada vez que x aumenta 1, f aumenta 5."
+                        },
+                        {
+                          "value": 25,
+                          "feedback": "Esse é o f(5). Falta somar 5 mais uma vez."
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "5 é o f(1). Falta chegar ao f(6)."
+                        }
+                      ],
+                      "explanation": "f(6) junta 6 vezes o f(1): 6 × 5 = 30."
                     },
                     "representationTools": "math-board"
                   }
@@ -835,10 +896,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "f é definida nos inteiros, satisfaz f(x+y)=f(x)+f(y) e f(1)=6. Quanto vale f(3)?",
+                    "prompt": "Para números inteiros, vale f(x+y)=f(x)+f(y). Se f(1)=6, quanto vale f(3)?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Comece com f(2): o 2 é 1 + 1. Que soma a regra dá?",
+                      "f(2) = f(1) + f(1) = 6 + 6. Continue somando 6 até chegar a f(3). Quantas vezes o 6 entra na soma?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -848,8 +909,21 @@
                     "solution": {
                       "value": 18.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Somar 1 a si mesmo 3 vezes dá f(3)=3f(1)=18."
+                      "misreads": [
+                        {
+                          "value": 9,
+                          "feedback": "Você somou 6 e 3. Cada vez que x aumenta 1, f aumenta 6."
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "Esse é o f(2). Falta somar 6 mais uma vez."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "6 é o f(1). Falta chegar ao f(3)."
+                        }
+                      ],
+                      "explanation": "f(3) junta 3 vezes o f(1): 3 × 6 = 18."
                     },
                     "representationTools": "math-board"
                   }
@@ -985,10 +1059,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "f é definida nos inteiros, satisfaz f(x+y)=f(x)+f(y) e f(1)=2. Quanto vale f(4)?",
+                    "prompt": "Para números inteiros, vale f(x+y)=f(x)+f(y). Se f(1)=2, quanto vale f(4)?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Comece com f(2): o 2 é 1 + 1. Que soma a regra dá?",
+                      "f(2) = f(1) + f(1) = 2 + 2. Continue somando 2 até chegar a f(4). Quantas vezes o 2 entra na soma?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -998,8 +1072,17 @@
                     "solution": {
                       "value": 8.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Somar 1 a si mesmo 4 vezes dá f(4)=4f(1)=8."
+                      "misreads": [
+                        {
+                          "value": 6,
+                          "feedback": "Você somou 2 e 4. Cada vez que x aumenta 1, f aumenta 2."
+                        },
+                        {
+                          "value": 2,
+                          "feedback": "2 é o f(1). Falta chegar ao f(4)."
+                        }
+                      ],
+                      "explanation": "f(4) junta 4 vezes o f(1): 4 × 2 = 8."
                     },
                     "representationTools": "math-board"
                   }
@@ -1135,10 +1218,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "f é definida nos inteiros, satisfaz f(x+y)=f(x)+f(y) e f(1)=3. Quanto vale f(5)?",
+                    "prompt": "Para números inteiros, vale f(x+y)=f(x)+f(y). Se f(1)=3, quanto vale f(5)?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Comece com f(2): o 2 é 1 + 1. Que soma a regra dá?",
+                      "f(2) = f(1) + f(1) = 3 + 3. Continue somando 3 até chegar a f(5). Quantas vezes o 3 entra na soma?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1148,8 +1231,21 @@
                     "solution": {
                       "value": 15.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Somar 1 a si mesmo 5 vezes dá f(5)=5f(1)=15."
+                      "misreads": [
+                        {
+                          "value": 8,
+                          "feedback": "Você somou 3 e 5. Cada vez que x aumenta 1, f aumenta 3."
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "Esse é o f(4). Falta somar 3 mais uma vez."
+                        },
+                        {
+                          "value": 3,
+                          "feedback": "3 é o f(1). Falta chegar ao f(5)."
+                        }
+                      ],
+                      "explanation": "f(5) junta 5 vezes o f(1): 5 × 3 = 15."
                     },
                     "representationTools": "math-board"
                   }
@@ -1285,10 +1381,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Distribua 5 peças idênticas em três caixas identificadas, permitindo caixas vazias. Quantas distribuições há?",
+                    "prompt": "Distribua 5 peças iguais entre as caixas A, B e C. Pode haver caixa vazia. De quantos jeitos dá para fazer?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Comece pela caixa A e veja quantas peças sobram para B e C.",
+                      "Separe pelo que sobra fora da caixa A. Sobra 0: 1 jeito de dividir entre B e C. Sobra 1: 2 jeitos. Siga até sobrarem as 5 peças e some tudo."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1298,8 +1394,21 @@
                     "solution": {
                       "value": 21.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Estrelas e duas barras: C(7,2)=21."
+                      "misreads": [
+                        {
+                          "value": 6,
+                          "feedback": "6 jeitos é o que há com duas caixas. São três."
+                        },
+                        {
+                          "value": 15,
+                          "feedback": "Você fez 3 × 5. Conte os jeitos pela quantidade em cada caixa."
+                        },
+                        {
+                          "value": 243,
+                          "feedback": "Você tratou as peças como diferentes. São iguais: só importa quantos ficam em cada caixa."
+                        }
+                      ],
+                      "explanation": "Com 5 peças em A há 1 jeito, com 4 há 2 jeitos, e assim até A ficar vazia. 1 + 2 + 3 + 4 + 5 + 6 = 21."
                     },
                     "representationTools": "math-board"
                   }
@@ -1435,10 +1544,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Distribua 6 peças idênticas em três caixas identificadas, permitindo caixas vazias. Quantas distribuições há?",
+                    "prompt": "Distribua 6 peças iguais entre as caixas A, B e C. Pode haver caixa vazia. De quantos jeitos dá para fazer?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Comece pela caixa A e veja quantas peças sobram para B e C.",
+                      "Separe pelo que sobra fora da caixa A. Sobra 0: 1 jeito de dividir entre B e C. Sobra 1: 2 jeitos. Siga até sobrarem as 6 peças e some tudo."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1448,8 +1557,25 @@
                     "solution": {
                       "value": 28.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Estrelas e duas barras: C(8,2)=28."
+                      "misreads": [
+                        {
+                          "value": 7,
+                          "feedback": "7 jeitos é o que há com duas caixas. São três."
+                        },
+                        {
+                          "value": 18,
+                          "feedback": "Você fez 3 × 6. Conte os jeitos pela quantidade em cada caixa."
+                        },
+                        {
+                          "value": 729,
+                          "feedback": "Você tratou as peças como diferentes. São iguais: só importa quantos ficam em cada caixa."
+                        },
+                        {
+                          "value": 10,
+                          "feedback": "Você deixou de fora os jeitos com caixa vazia. Eles também valem."
+                        }
+                      ],
+                      "explanation": "Com 6 peças em A há 1 jeito, com 5 há 2 jeitos, e assim até A ficar vazia. 1 + 2 + 3 + 4 + 5 + 6 + 7 = 28."
                     },
                     "representationTools": "math-board"
                   }
@@ -1585,10 +1711,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Distribua 2 peças idênticas em três caixas identificadas, permitindo caixas vazias. Quantas distribuições há?",
+                    "prompt": "Distribua 2 peças iguais entre as caixas A, B e C. Pode haver caixa vazia. De quantos jeitos dá para fazer?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Comece pela caixa A e veja quantas peças sobram para B e C.",
+                      "Separe pelo que sobra fora da caixa A. Sobra 0: 1 jeito de dividir entre B e C. Sobra 1: 2 jeitos. Siga até sobrarem as 2 peças e some tudo."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1598,8 +1724,17 @@
                     "solution": {
                       "value": 6.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Estrelas e duas barras: C(4,2)=6."
+                      "misreads": [
+                        {
+                          "value": 3,
+                          "feedback": "3 jeitos é o que há com duas caixas. São três."
+                        },
+                        {
+                          "value": 9,
+                          "feedback": "Você tratou as peças como diferentes. São iguais: só importa quantos ficam em cada caixa."
+                        }
+                      ],
+                      "explanation": "Com 2 peças em A há 1 jeito, com 1 há 2 jeitos, e assim até A ficar vazia. 1 + 2 + 3 = 6."
                     },
                     "representationTools": "math-board"
                   }
@@ -1735,10 +1870,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Distribua 3 peças idênticas em três caixas identificadas, permitindo caixas vazias. Quantas distribuições há?",
+                    "prompt": "Distribua 3 peças iguais entre as caixas A, B e C. Pode haver caixa vazia. De quantos jeitos dá para fazer?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Comece pela caixa A e veja quantas peças sobram para B e C.",
+                      "Separe pelo que sobra fora da caixa A. Sobra 0: 1 jeito de dividir entre B e C. Sobra 1: 2 jeitos. Siga até sobrarem as 3 peças e some tudo."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1748,8 +1883,25 @@
                     "solution": {
                       "value": 10.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Estrelas e duas barras: C(5,2)=10."
+                      "misreads": [
+                        {
+                          "value": 4,
+                          "feedback": "4 jeitos é o que há com duas caixas. São três."
+                        },
+                        {
+                          "value": 9,
+                          "feedback": "Você fez 3 × 3. Conte os jeitos pela quantidade em cada caixa."
+                        },
+                        {
+                          "value": 27,
+                          "feedback": "Você tratou as peças como diferentes. São iguais: só importa quantos ficam em cada caixa."
+                        },
+                        {
+                          "value": 1,
+                          "feedback": "Você deixou de fora os jeitos com caixa vazia. Eles também valem."
+                        }
+                      ],
+                      "explanation": "Com 3 peças em A há 1 jeito, com 2 há 2 jeitos, e assim até A ficar vazia. 1 + 2 + 3 + 4 = 10."
                     },
                     "representationTools": "math-board"
                   }
@@ -1885,10 +2037,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A raiz quadrada de 26 fica estritamente entre quais inteiros consecutivos? Informe o menor.",
+                    "prompt": "A raiz quadrada de 26 fica entre dois números inteiros seguidos. Qual é o menor deles?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Multiplique números inteiros por eles mesmos até passar do número dado.",
+                      "Calcule 4 × 4, 5 × 5 e 6 × 6. Entre quais dois resultados está o 26? Responda com o menor dos dois números que você multiplicou."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1898,8 +2050,25 @@
                     "solution": {
                       "value": 5.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "25<26<36, então a raiz fica entre 5 e 6."
+                      "misreads": [
+                        {
+                          "value": 6,
+                          "feedback": "6 × 6 já passa de 26. Esse é o maior dos dois."
+                        },
+                        {
+                          "value": 25,
+                          "feedback": "25 é o resultado da multiplicação. A pergunta pede o número que foi multiplicado."
+                        },
+                        {
+                          "value": 13,
+                          "feedback": "Você dividiu por 2. A raiz é o número que, vezes ele mesmo, dá 26."
+                        },
+                        {
+                          "value": 4,
+                          "feedback": "4 × 4 ainda está longe de 26. Teste o número seguinte."
+                        }
+                      ],
+                      "explanation": "5 × 5 = 25 e 6 × 6 = 36. O 26 está entre os dois, e a raiz fica entre 5 e 6."
                     },
                     "representationTools": "math-board"
                   }
@@ -2035,10 +2204,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A raiz quadrada de 37 fica estritamente entre quais inteiros consecutivos? Informe o menor.",
+                    "prompt": "A raiz quadrada de 37 fica entre dois números inteiros seguidos. Qual é o menor deles?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Multiplique números inteiros por eles mesmos até passar do número dado.",
+                      "Calcule 5 × 5, 6 × 6 e 7 × 7. Entre quais dois resultados está o 37? Responda com o menor dos dois números que você multiplicou."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2048,8 +2217,25 @@
                     "solution": {
                       "value": 6.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "36<37<49, então a raiz fica entre 6 e 7."
+                      "misreads": [
+                        {
+                          "value": 7,
+                          "feedback": "7 × 7 já passa de 37. Esse é o maior dos dois."
+                        },
+                        {
+                          "value": 36,
+                          "feedback": "36 é o resultado da multiplicação. A pergunta pede o número que foi multiplicado."
+                        },
+                        {
+                          "value": 18.5,
+                          "feedback": "Você dividiu por 2. A raiz é o número que, vezes ele mesmo, dá 37."
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "5 × 5 ainda está longe de 37. Teste o número seguinte."
+                        }
+                      ],
+                      "explanation": "6 × 6 = 36 e 7 × 7 = 49. O 37 está entre os dois, e a raiz fica entre 6 e 7."
                     },
                     "representationTools": "math-board"
                   }
@@ -2185,10 +2371,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A raiz quadrada de 5 fica estritamente entre quais inteiros consecutivos? Informe o menor.",
+                    "prompt": "A raiz quadrada de 5 fica entre dois números inteiros seguidos. Qual é o menor deles?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Multiplique números inteiros por eles mesmos até passar do número dado.",
+                      "Calcule 1 × 1, 2 × 2 e 3 × 3. Entre quais dois resultados está o 5? Responda com o menor dos dois números que você multiplicou."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2198,8 +2384,25 @@
                     "solution": {
                       "value": 2.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "4<5<9, então a raiz fica entre 2 e 3."
+                      "misreads": [
+                        {
+                          "value": 3,
+                          "feedback": "3 × 3 já passa de 5. Esse é o maior dos dois."
+                        },
+                        {
+                          "value": 4,
+                          "feedback": "4 é o resultado da multiplicação. A pergunta pede o número que foi multiplicado."
+                        },
+                        {
+                          "value": 2.5,
+                          "feedback": "Você dividiu por 2. A raiz é o número que, vezes ele mesmo, dá 5."
+                        },
+                        {
+                          "value": 1,
+                          "feedback": "1 × 1 ainda está longe de 5. Teste o número seguinte."
+                        }
+                      ],
+                      "explanation": "2 × 2 = 4 e 3 × 3 = 9. O 5 está entre os dois, e a raiz fica entre 2 e 3."
                     },
                     "representationTools": "math-board"
                   }
@@ -2335,10 +2538,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A raiz quadrada de 10 fica estritamente entre quais inteiros consecutivos? Informe o menor.",
+                    "prompt": "A raiz quadrada de 10 fica entre dois números inteiros seguidos. Qual é o menor deles?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Multiplique números inteiros por eles mesmos até passar do número dado.",
+                      "Calcule 2 × 2, 3 × 3 e 4 × 4. Entre quais dois resultados está o 10? Responda com o menor dos dois números que você multiplicou."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2348,8 +2551,25 @@
                     "solution": {
                       "value": 3.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "9<10<16, então a raiz fica entre 3 e 4."
+                      "misreads": [
+                        {
+                          "value": 4,
+                          "feedback": "4 × 4 já passa de 10. Esse é o maior dos dois."
+                        },
+                        {
+                          "value": 9,
+                          "feedback": "9 é o resultado da multiplicação. A pergunta pede o número que foi multiplicado."
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "Você dividiu por 2. A raiz é o número que, vezes ele mesmo, dá 10."
+                        },
+                        {
+                          "value": 2,
+                          "feedback": "2 × 2 ainda está longe de 10. Teste o número seguinte."
+                        }
+                      ],
+                      "explanation": "3 × 3 = 9 e 4 × 4 = 16. O 10 está entre os dois, e a raiz fica entre 3 e 4."
                     },
                     "representationTools": "math-board"
                   }
@@ -2501,10 +2721,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Antes de montar, as peças têm, respectivamente, 3, 3, 1, 5 unidades. Quantas unidades há ao todo? Conte todas as camadas.",
+                    "prompt": "As quatro peças têm 3, 3, 1 e 5 cubinhos. Quantos cubinhos são ao todo?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Some os cubinhos de todas as peças, uma de cada vez.",
+                      "Comece por 3 + 3. Some depois a peça de 1 e, por último, a de 5."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2514,8 +2734,25 @@
                     "solution": {
                       "value": 12.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Some as células de cada peça. O alvo completo tem 3×2×2=12 unidades."
+                      "misreads": [
+                        {
+                          "value": 4,
+                          "feedback": "4 é o número de peças. Some os cubinhos de cada uma."
+                        },
+                        {
+                          "value": 11,
+                          "feedback": "Faltou a peça de 1 cubinho."
+                        },
+                        {
+                          "value": 9,
+                          "feedback": "Você contou uma só das peças de 3 cubinhos. São duas."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "6 cubinhos formam uma camada. São duas."
+                        }
+                      ],
+                      "explanation": "3 + 3 + 1 + 5 = 12. É a mesma quantidade do bloco de 3 × 2 × 2."
                     },
                     "representationTools": "math-board",
                     "figure": {
@@ -2674,9 +2911,8 @@
                     "kind": "pieces",
                     "prompt": "Cubra o alvo com todas as peças, sem sobreposição e sem espaços vazios.",
                     "hints": [
-                      "Procure os cantos e as bordas do alvo.",
-                      "Compare a peça escolhida em outra orientação.",
-                      "Nos sólidos, confira também uma vista diferente antes de concluir."
+                      "Observe as duas camadas. A peça 4 ocupa cinco posições. Gire a base e compare as duas vistas antes de encaixar as demais.",
+                      "Experimente encaixar a peça 4 primeiro. Guarde a peça de um cubo para o espaço que sobrar."
                     ],
                     "config": {
                       "challenge": {
@@ -2812,8 +3048,8 @@
                     "version": 1,
                     "prompt": "Duas construções diferentes podem ter a mesma vista de frente? Mostre um exemplo e diga qual outra informação ajudaria a distingui-las.",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Mude a profundidade e observe de frente. Depois, confira de cima.",
+                      "Mantenha a largura e a altura e mude apenas a quantidade de fileiras."
                     ],
                     "kind": "justification",
                     "config": {

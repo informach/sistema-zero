@@ -87,8 +87,8 @@
                     "version": 1,
                     "prompt": "Uma pirâmide tem área da base 45 e altura 2. Qual é seu volume?",
                     "hints": [
-                      "Identifique base, altura perpendicular e a grandeza pedida.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Comece pelo bloco de mesma base e mesma altura. Qual é o volume dele?",
+                      "Um bloco com a mesma base e a mesma altura tem 45 × 2 de volume. A pirâmide ocupa um terço dele."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -98,8 +98,21 @@
                     "solution": {
                       "value": 30.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "V=Ab×h/3=45×2/3=30."
+                      "misreads": [
+                        {
+                          "value": 90,
+                          "feedback": "Esse é o volume do bloco inteiro. A pirâmide ocupa só uma parte dele."
+                        },
+                        {
+                          "value": 45,
+                          "feedback": "Você dividiu por 2. A pirâmide é um terço do bloco."
+                        },
+                        {
+                          "value": 15,
+                          "feedback": "Faltou multiplicar pela altura."
+                        }
+                      ],
+                      "explanation": "45 × 2 = 90. Um terço de 90 é 30."
                     },
                     "representationTools": "math-board"
                   }
@@ -237,8 +250,8 @@
                     "version": 1,
                     "prompt": "Um retângulo tem um lado 25 e diagonal 65. Qual é o outro lado?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "A diagonal corta o retângulo em dois triângulos com ângulo reto. Ela é o lado maior.",
+                      "Faça 65 × 65 e 25 × 25. Tire o menor resultado do maior. Que número, multiplicado por ele mesmo, dá essa diferença?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -248,8 +261,21 @@
                     "solution": {
                       "value": 60.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Outro lado²=(65)²−(25)²=3600; lado=60."
+                      "misreads": [
+                        {
+                          "value": 40,
+                          "feedback": "Você subtraiu os lados. Subtraia os quadrados deles e tire a raiz."
+                        },
+                        {
+                          "value": 3600,
+                          "feedback": "3600 é o quadrado do lado. Falta tirar a raiz."
+                        },
+                        {
+                          "value": 90,
+                          "feedback": "Você somou. A diagonal é a maior medida, então o outro lado é menor que 65."
+                        }
+                      ],
+                      "explanation": "65² − 25² = 3600. A raiz quadrada de 3600 é 60."
                     },
                     "representationTools": "math-board"
                   }
@@ -387,8 +413,8 @@
                     "version": 1,
                     "prompt": "Um retângulo tem um lado 30 e diagonal 78. Qual é o outro lado?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "A diagonal corta o retângulo em dois triângulos com ângulo reto. Ela é o lado maior.",
+                      "Faça 78 × 78 e 30 × 30. Tire o menor resultado do maior. Que número, multiplicado por ele mesmo, dá essa diferença?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -398,8 +424,21 @@
                     "solution": {
                       "value": 72.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Outro lado²=(78)²−(30)²=5184; lado=72."
+                      "misreads": [
+                        {
+                          "value": 48,
+                          "feedback": "Você subtraiu os lados. Subtraia os quadrados deles e tire a raiz."
+                        },
+                        {
+                          "value": 5184,
+                          "feedback": "5184 é o quadrado do lado. Falta tirar a raiz."
+                        },
+                        {
+                          "value": 108,
+                          "feedback": "Você somou. A diagonal é a maior medida, então o outro lado é menor que 78."
+                        }
+                      ],
+                      "explanation": "78² − 30² = 5184. A raiz quadrada de 5184 é 72."
                     },
                     "representationTools": "math-board"
                   }
@@ -537,8 +576,8 @@
                     "version": 1,
                     "prompt": "Um retângulo tem um lado 10 e diagonal 26. Qual é o outro lado?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "A diagonal corta o retângulo em dois triângulos com ângulo reto. Ela é o lado maior.",
+                      "Faça 26 × 26 e 10 × 10. Tire o menor resultado do maior. Que número, multiplicado por ele mesmo, dá essa diferença?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -548,8 +587,21 @@
                     "solution": {
                       "value": 24.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Outro lado²=(26)²−(10)²=576; lado=24."
+                      "misreads": [
+                        {
+                          "value": 16,
+                          "feedback": "Você subtraiu os lados. Subtraia os quadrados deles e tire a raiz."
+                        },
+                        {
+                          "value": 576,
+                          "feedback": "576 é o quadrado do lado. Falta tirar a raiz."
+                        },
+                        {
+                          "value": 36,
+                          "feedback": "Você somou. A diagonal é a maior medida, então o outro lado é menor que 26."
+                        }
+                      ],
+                      "explanation": "26² − 10² = 576. A raiz quadrada de 576 é 24."
                     },
                     "representationTools": "math-board"
                   }
@@ -687,8 +739,8 @@
                     "version": 1,
                     "prompt": "Um retângulo tem um lado 15 e diagonal 39. Qual é o outro lado?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "A diagonal corta o retângulo em dois triângulos com ângulo reto. Ela é o lado maior.",
+                      "Faça 39 × 39 e 15 × 15. Tire o menor resultado do maior. Que número, multiplicado por ele mesmo, dá essa diferença?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -698,8 +750,21 @@
                     "solution": {
                       "value": 36.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Outro lado²=(39)²−(15)²=1296; lado=36."
+                      "misreads": [
+                        {
+                          "value": 24,
+                          "feedback": "Você subtraiu os lados. Subtraia os quadrados deles e tire a raiz."
+                        },
+                        {
+                          "value": 1296,
+                          "feedback": "1296 é o quadrado do lado. Falta tirar a raiz."
+                        },
+                        {
+                          "value": 54,
+                          "feedback": "Você somou. A diagonal é a maior medida, então o outro lado é menor que 39."
+                        }
+                      ],
+                      "explanation": "39² − 15² = 1296. A raiz quadrada de 1296 é 36."
                     },
                     "representationTools": "math-board"
                   }
@@ -835,10 +900,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Dois triângulos semelhantes têm razão linear 2. O menor tem área 15. Qual é a área do maior?",
+                    "prompt": "Dois triângulos têm a mesma forma. Cada lado do maior mede 2 vezes o lado do menor. O menor tem área 15. Qual é a área do maior?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "A base dobra. E a altura?",
+                      "A base dobra e a altura também dobra. Então a área 15 dobra duas vezes. Quanto dá?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -848,8 +913,21 @@
                     "solution": {
                       "value": 60.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "A razão das áreas é 2²=4; área=60."
+                      "misreads": [
+                        {
+                          "value": 30,
+                          "feedback": "Você dobrou só uma medida. A base dobra, e a altura também."
+                        },
+                        {
+                          "value": 17,
+                          "feedback": "Você somou 2. As medidas são multiplicadas por 2."
+                        },
+                        {
+                          "value": 120,
+                          "feedback": "Você dobrou três vezes. A área usa duas medidas: base e altura."
+                        }
+                      ],
+                      "explanation": "A base dobra e a altura também dobra. A área fica 2 × 2 = 4 vezes maior: 15 × 4 = 60."
                     },
                     "representationTools": "math-board"
                   }
@@ -985,10 +1063,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Dois triângulos semelhantes têm razão linear 2. O menor tem área 18. Qual é a área do maior?",
+                    "prompt": "Dois triângulos têm a mesma forma. Cada lado do maior mede 2 vezes o lado do menor. O menor tem área 18. Qual é a área do maior?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "A base dobra. E a altura?",
+                      "A base dobra e a altura também dobra. Então a área 18 dobra duas vezes. Quanto dá?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -998,8 +1076,21 @@
                     "solution": {
                       "value": 72.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "A razão das áreas é 2²=4; área=72."
+                      "misreads": [
+                        {
+                          "value": 36,
+                          "feedback": "Você dobrou só uma medida. A base dobra, e a altura também."
+                        },
+                        {
+                          "value": 20,
+                          "feedback": "Você somou 2. As medidas são multiplicadas por 2."
+                        },
+                        {
+                          "value": 144,
+                          "feedback": "Você dobrou três vezes. A área usa duas medidas: base e altura."
+                        }
+                      ],
+                      "explanation": "A base dobra e a altura também dobra. A área fica 2 × 2 = 4 vezes maior: 18 × 4 = 72."
                     },
                     "representationTools": "math-board"
                   }
@@ -1135,10 +1226,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Dois triângulos semelhantes têm razão linear 2. O menor tem área 6. Qual é a área do maior?",
+                    "prompt": "Dois triângulos têm a mesma forma. Cada lado do maior mede 2 vezes o lado do menor. O menor tem área 6. Qual é a área do maior?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "A base dobra. E a altura?",
+                      "A base dobra e a altura também dobra. Então a área 6 dobra duas vezes. Quanto dá?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1148,8 +1239,21 @@
                     "solution": {
                       "value": 24.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "A razão das áreas é 2²=4; área=24."
+                      "misreads": [
+                        {
+                          "value": 12,
+                          "feedback": "Você dobrou só uma medida. A base dobra, e a altura também."
+                        },
+                        {
+                          "value": 8,
+                          "feedback": "Você somou 2. As medidas são multiplicadas por 2."
+                        },
+                        {
+                          "value": 48,
+                          "feedback": "Você dobrou três vezes. A área usa duas medidas: base e altura."
+                        }
+                      ],
+                      "explanation": "A base dobra e a altura também dobra. A área fica 2 × 2 = 4 vezes maior: 6 × 4 = 24."
                     },
                     "representationTools": "math-board"
                   }
@@ -1285,10 +1389,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Dois triângulos semelhantes têm razão linear 2. O menor tem área 9. Qual é a área do maior?",
+                    "prompt": "Dois triângulos têm a mesma forma. Cada lado do maior mede 2 vezes o lado do menor. O menor tem área 9. Qual é a área do maior?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "A base dobra. E a altura?",
+                      "A base dobra e a altura também dobra. Então a área 9 dobra duas vezes. Quanto dá?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1298,8 +1402,21 @@
                     "solution": {
                       "value": 36.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "A razão das áreas é 2²=4; área=36."
+                      "misreads": [
+                        {
+                          "value": 18,
+                          "feedback": "Você dobrou só uma medida. A base dobra, e a altura também."
+                        },
+                        {
+                          "value": 11,
+                          "feedback": "Você somou 2. As medidas são multiplicadas por 2."
+                        },
+                        {
+                          "value": 72,
+                          "feedback": "Você dobrou três vezes. A área usa duas medidas: base e altura."
+                        }
+                      ],
+                      "explanation": "A base dobra e a altura também dobra. A área fica 2 × 2 = 4 vezes maior: 9 × 4 = 36."
                     },
                     "representationTools": "math-board"
                   }
@@ -1435,10 +1552,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "As regras f(x)=2x+5 e g(x)=x+11 têm a mesma saída para qual x?",
+                    "prompt": "O plano A custa R$ 5 mais R$ 2 por uso. O B custa R$ 11 mais R$ 1 por uso. Com quantos usos os dois custam o mesmo?",
                     "hints": [
-                      "Relacione entrada, saída e domínio antes de interpretar a expressão.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Teste um número de usos nos dois planos. Qual fica mais barato?",
+                      "Com x usos, o plano A custa 5 + 2x e o B custa 11 + x. Tire um x de cada um. Quando os dois ficam iguais?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1448,8 +1565,25 @@
                     "solution": {
                       "value": 6.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "2x+5=x+11; x=6."
+                      "misreads": [
+                        {
+                          "value": 16,
+                          "feedback": "Você somou os valores fixos. Veja quanto um tem a mais que o outro."
+                        },
+                        {
+                          "value": 17,
+                          "feedback": "R$ 17 é o preço quando os dois empatam. A pergunta é com quantos usos."
+                        },
+                        {
+                          "value": 2,
+                          "feedback": "Você somou os preços por uso. A cada uso, a diferença entre os planos diminui R$ 1."
+                        },
+                        {
+                          "value": 3,
+                          "feedback": "O B também aumenta. A cada uso, a diferença diminui só R$ 1."
+                        }
+                      ],
+                      "explanation": "Com 6 usos, A custa 5 + 2 × 6 = 17 e B custa 11 + 6 = 17."
                     },
                     "representationTools": "math-board"
                   }
@@ -1585,10 +1719,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "As regras f(x)=2x+6 e g(x)=x+9 têm a mesma saída para qual x?",
+                    "prompt": "O plano A custa R$ 6 mais R$ 2 por uso. O B custa R$ 9 mais R$ 1 por uso. Com quantos usos os dois custam o mesmo?",
                     "hints": [
-                      "Relacione entrada, saída e domínio antes de interpretar a expressão.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Teste um número de usos nos dois planos. Qual fica mais barato?",
+                      "Com x usos, o plano A custa 6 + 2x e o B custa 9 + x. Tire um x de cada um. Quando os dois ficam iguais?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1598,8 +1732,25 @@
                     "solution": {
                       "value": 3.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "2x+6=x+9; x=3."
+                      "misreads": [
+                        {
+                          "value": 15,
+                          "feedback": "Você somou os valores fixos. Veja quanto um tem a mais que o outro."
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "R$ 12 é o preço quando os dois empatam. A pergunta é com quantos usos."
+                        },
+                        {
+                          "value": 1,
+                          "feedback": "Você somou os preços por uso. A cada uso, a diferença entre os planos diminui R$ 1."
+                        },
+                        {
+                          "value": 1.5,
+                          "feedback": "O B também aumenta. A cada uso, a diferença diminui só R$ 1."
+                        }
+                      ],
+                      "explanation": "Com 3 usos, A custa 6 + 2 × 3 = 12 e B custa 9 + 3 = 12."
                     },
                     "representationTools": "math-board"
                   }
@@ -1735,10 +1886,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "As regras f(x)=2x+2 e g(x)=x+6 têm a mesma saída para qual x?",
+                    "prompt": "O plano A custa R$ 2 mais R$ 2 por uso. O B custa R$ 6 mais R$ 1 por uso. Com quantos usos os dois custam o mesmo?",
                     "hints": [
-                      "Relacione entrada, saída e domínio antes de interpretar a expressão.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Teste um número de usos nos dois planos. Qual fica mais barato?",
+                      "Com x usos, o plano A custa 2 + 2x e o B custa 6 + x. Tire um x de cada um. Quando os dois ficam iguais?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1748,8 +1899,25 @@
                     "solution": {
                       "value": 4.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "2x+2=x+6; x=4."
+                      "misreads": [
+                        {
+                          "value": 8,
+                          "feedback": "Você somou os valores fixos. Veja quanto um tem a mais que o outro."
+                        },
+                        {
+                          "value": 10,
+                          "feedback": "R$ 10 é o preço quando os dois empatam. A pergunta é com quantos usos."
+                        },
+                        {
+                          "value": 1.3333333333333333,
+                          "feedback": "Você somou os preços por uso. A cada uso, a diferença entre os planos diminui R$ 1."
+                        },
+                        {
+                          "value": 2,
+                          "feedback": "O B também aumenta. A cada uso, a diferença diminui só R$ 1."
+                        }
+                      ],
+                      "explanation": "Com 4 usos, A custa 2 + 2 × 4 = 10 e B custa 6 + 4 = 10."
                     },
                     "representationTools": "math-board"
                   }
@@ -1885,10 +2053,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "As regras f(x)=2x+3 e g(x)=x+8 têm a mesma saída para qual x?",
+                    "prompt": "O plano A custa R$ 3 mais R$ 2 por uso. O B custa R$ 8 mais R$ 1 por uso. Com quantos usos os dois custam o mesmo?",
                     "hints": [
-                      "Relacione entrada, saída e domínio antes de interpretar a expressão.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Teste um número de usos nos dois planos. Qual fica mais barato?",
+                      "Com x usos, o plano A custa 3 + 2x e o B custa 8 + x. Tire um x de cada um. Quando os dois ficam iguais?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1898,8 +2066,25 @@
                     "solution": {
                       "value": 5.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "2x+3=x+8; x=5."
+                      "misreads": [
+                        {
+                          "value": 11,
+                          "feedback": "Você somou os valores fixos. Veja quanto um tem a mais que o outro."
+                        },
+                        {
+                          "value": 13,
+                          "feedback": "R$ 13 é o preço quando os dois empatam. A pergunta é com quantos usos."
+                        },
+                        {
+                          "value": 1.6666666666666667,
+                          "feedback": "Você somou os preços por uso. A cada uso, a diferença entre os planos diminui R$ 1."
+                        },
+                        {
+                          "value": 2.5,
+                          "feedback": "O B também aumenta. A cada uso, a diferença diminui só R$ 1."
+                        }
+                      ],
+                      "explanation": "Com 5 usos, A custa 3 + 2 × 5 = 13 e B custa 8 + 5 = 13."
                     },
                     "representationTools": "math-board"
                   }
@@ -2035,10 +2220,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é o resto de x³+5x+6 na divisão por x−2?",
+                    "prompt": "Quanto vale x³+5x+6 quando x é 2? Esse é o resto da divisão por x−2.",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Troque cada x pelo número que a pergunta dá.",
+                      "Troque x por 2. A conta fica 2 × 2 × 2 + 5 × 2 + 6."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2048,8 +2233,21 @@
                     "solution": {
                       "value": 24.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Pelo teorema do resto, P(2)=8+10+6=24."
+                      "misreads": [
+                        {
+                          "value": 22,
+                          "feedback": "2³ é 2 × 2 × 2, e não 2 × 3."
+                        },
+                        {
+                          "value": 19,
+                          "feedback": "O 5 também multiplica o x. Faça 5 × 2."
+                        },
+                        {
+                          "value": -12,
+                          "feedback": "Você usou −2. A conta é com x igual a 2."
+                        }
+                      ],
+                      "explanation": "2 × 2 × 2 + 5 × 2 + 6 = 8 + 10 + 6 = 24."
                     },
                     "representationTools": "math-board"
                   }
@@ -2185,10 +2383,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é o resto de x³+6x+3 na divisão por x−2?",
+                    "prompt": "Quanto vale x³+6x+3 quando x é 2? Esse é o resto da divisão por x−2.",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Troque cada x pelo número que a pergunta dá.",
+                      "Troque x por 2. A conta fica 2 × 2 × 2 + 6 × 2 + 3."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2198,8 +2396,21 @@
                     "solution": {
                       "value": 23.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Pelo teorema do resto, P(2)=8+12+3=23."
+                      "misreads": [
+                        {
+                          "value": 21,
+                          "feedback": "2³ é 2 × 2 × 2, e não 2 × 3."
+                        },
+                        {
+                          "value": 17,
+                          "feedback": "O 6 também multiplica o x. Faça 6 × 2."
+                        },
+                        {
+                          "value": -17,
+                          "feedback": "Você usou −2. A conta é com x igual a 2."
+                        }
+                      ],
+                      "explanation": "2 × 2 × 2 + 6 × 2 + 3 = 8 + 12 + 3 = 23."
                     },
                     "representationTools": "math-board"
                   }
@@ -2335,10 +2546,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é o resto de x³+2x+4 na divisão por x−2?",
+                    "prompt": "Quanto vale x³+2x+4 quando x é 2? Esse é o resto da divisão por x−2.",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Troque cada x pelo número que a pergunta dá.",
+                      "Troque x por 2. A conta fica 2 × 2 × 2 + 2 × 2 + 4."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2348,8 +2559,17 @@
                     "solution": {
                       "value": 16.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Pelo teorema do resto, P(2)=8+4+4=16."
+                      "misreads": [
+                        {
+                          "value": 14,
+                          "feedback": "2³ é 2 × 2 × 2, e não 2 × 3."
+                        },
+                        {
+                          "value": -8,
+                          "feedback": "Você usou −2. A conta é com x igual a 2."
+                        }
+                      ],
+                      "explanation": "2 × 2 × 2 + 2 × 2 + 4 = 8 + 4 + 4 = 16."
                     },
                     "representationTools": "math-board"
                   }
@@ -2485,10 +2705,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é o resto de x³+3x+5 na divisão por x−2?",
+                    "prompt": "Quanto vale x³+3x+5 quando x é 2? Esse é o resto da divisão por x−2.",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Troque cada x pelo número que a pergunta dá.",
+                      "Troque x por 2. A conta fica 2 × 2 × 2 + 3 × 2 + 5."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2498,8 +2718,21 @@
                     "solution": {
                       "value": 19.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Pelo teorema do resto, P(2)=8+6+5=19."
+                      "misreads": [
+                        {
+                          "value": 17,
+                          "feedback": "2³ é 2 × 2 × 2, e não 2 × 3."
+                        },
+                        {
+                          "value": 16,
+                          "feedback": "O 3 também multiplica o x. Faça 3 × 2."
+                        },
+                        {
+                          "value": -9,
+                          "feedback": "Você usou −2. A conta é com x igual a 2."
+                        }
+                      ],
+                      "explanation": "2 × 2 × 2 + 3 × 2 + 5 = 8 + 6 + 5 = 19."
                     },
                     "representationTools": "math-board"
                   }
@@ -2635,10 +2868,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Distribua 5 objetos idênticos entre três caixas identificadas, permitindo caixas vazias. Quantas distribuições existem?",
+                    "prompt": "Distribua 5 objetos iguais entre as caixas A, B e C. Pode haver caixa vazia. De quantos jeitos dá para fazer?",
                     "hints": [
-                      "Confira ordem, repetição e restrições antes de escolher uma contagem.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Comece pela caixa A e veja quantos objetos sobram para B e C.",
+                      "Comece pela caixa A. Com 5 objetos nela, há 1 jeito. Com 4, o outro objeto vai para B ou para C: são 2 jeitos. Siga até A ficar vazia e some."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2648,8 +2881,21 @@
                     "solution": {
                       "value": 21.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Objetos e dois separadores: escolher duas posições em 7, total 21."
+                      "misreads": [
+                        {
+                          "value": 6,
+                          "feedback": "6 jeitos é o que há com duas caixas. São três."
+                        },
+                        {
+                          "value": 15,
+                          "feedback": "Você fez 3 × 5. Conte os jeitos pela quantidade em cada caixa."
+                        },
+                        {
+                          "value": 243,
+                          "feedback": "Você tratou os objetos como diferentes. São iguais: só importa quantos ficam em cada caixa."
+                        }
+                      ],
+                      "explanation": "Com 5 objetos em A há 1 jeito, com 4 há 2 jeitos, e assim até A ficar vazia. 1 + 2 + 3 + 4 + 5 + 6 = 21."
                     },
                     "representationTools": "math-board"
                   }
@@ -2785,10 +3031,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Distribua 6 objetos idênticos entre três caixas identificadas, permitindo caixas vazias. Quantas distribuições existem?",
+                    "prompt": "Distribua 6 objetos iguais entre as caixas A, B e C. Pode haver caixa vazia. De quantos jeitos dá para fazer?",
                     "hints": [
-                      "Confira ordem, repetição e restrições antes de escolher uma contagem.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Comece pela caixa A e veja quantos objetos sobram para B e C.",
+                      "Comece pela caixa A. Com 6 objetos nela, há 1 jeito. Com 5, o outro objeto vai para B ou para C: são 2 jeitos. Siga até A ficar vazia e some."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2798,8 +3044,25 @@
                     "solution": {
                       "value": 28.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Objetos e dois separadores: escolher duas posições em 8, total 28."
+                      "misreads": [
+                        {
+                          "value": 7,
+                          "feedback": "7 jeitos é o que há com duas caixas. São três."
+                        },
+                        {
+                          "value": 18,
+                          "feedback": "Você fez 3 × 6. Conte os jeitos pela quantidade em cada caixa."
+                        },
+                        {
+                          "value": 729,
+                          "feedback": "Você tratou os objetos como diferentes. São iguais: só importa quantos ficam em cada caixa."
+                        },
+                        {
+                          "value": 10,
+                          "feedback": "Você deixou de fora os jeitos com caixa vazia. Eles também valem."
+                        }
+                      ],
+                      "explanation": "Com 6 objetos em A há 1 jeito, com 5 há 2 jeitos, e assim até A ficar vazia. 1 + 2 + 3 + 4 + 5 + 6 + 7 = 28."
                     },
                     "representationTools": "math-board"
                   }
@@ -2935,10 +3198,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Distribua 2 objetos idênticos entre três caixas identificadas, permitindo caixas vazias. Quantas distribuições existem?",
+                    "prompt": "Distribua 2 objetos iguais entre as caixas A, B e C. Pode haver caixa vazia. De quantos jeitos dá para fazer?",
                     "hints": [
-                      "Confira ordem, repetição e restrições antes de escolher uma contagem.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Comece pela caixa A e veja quantos objetos sobram para B e C.",
+                      "Comece pela caixa A. Com 2 objetos nela, há 1 jeito. Com 1, o outro objeto vai para B ou para C: são 2 jeitos. Siga até A ficar vazia e some."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2948,8 +3211,17 @@
                     "solution": {
                       "value": 6.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Objetos e dois separadores: escolher duas posições em 4, total 6."
+                      "misreads": [
+                        {
+                          "value": 3,
+                          "feedback": "3 jeitos é o que há com duas caixas. São três."
+                        },
+                        {
+                          "value": 9,
+                          "feedback": "Você tratou os objetos como diferentes. São iguais: só importa quantos ficam em cada caixa."
+                        }
+                      ],
+                      "explanation": "Com 2 objetos em A há 1 jeito, com 1 há 2 jeitos, e assim até A ficar vazia. 1 + 2 + 3 = 6."
                     },
                     "representationTools": "math-board"
                   }
@@ -3085,10 +3357,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Distribua 3 objetos idênticos entre três caixas identificadas, permitindo caixas vazias. Quantas distribuições existem?",
+                    "prompt": "Distribua 3 objetos iguais entre as caixas A, B e C. Pode haver caixa vazia. De quantos jeitos dá para fazer?",
                     "hints": [
-                      "Confira ordem, repetição e restrições antes de escolher uma contagem.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Comece pela caixa A e veja quantos objetos sobram para B e C.",
+                      "Comece pela caixa A. Com 3 objetos nela, há 1 jeito. Com 2, o outro objeto vai para B ou para C: são 2 jeitos. Siga até A ficar vazia e some."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3098,8 +3370,25 @@
                     "solution": {
                       "value": 10.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Objetos e dois separadores: escolher duas posições em 5, total 10."
+                      "misreads": [
+                        {
+                          "value": 4,
+                          "feedback": "4 jeitos é o que há com duas caixas. São três."
+                        },
+                        {
+                          "value": 9,
+                          "feedback": "Você fez 3 × 3. Conte os jeitos pela quantidade em cada caixa."
+                        },
+                        {
+                          "value": 27,
+                          "feedback": "Você tratou os objetos como diferentes. São iguais: só importa quantos ficam em cada caixa."
+                        },
+                        {
+                          "value": 1,
+                          "feedback": "Você deixou de fora os jeitos com caixa vazia. Eles também valem."
+                        }
+                      ],
+                      "explanation": "Com 3 objetos em A há 1 jeito, com 2 há 2 jeitos, e assim até A ficar vazia. 1 + 2 + 3 + 4 = 10."
                     },
                     "representationTools": "math-board"
                   }
@@ -3235,10 +3524,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Dois ingressos inteiros e um reduzido custam 27. Um inteiro e um reduzido custam 16. Quanto custa o inteiro?",
+                    "prompt": "Dois ingressos inteiros e um reduzido custam R$ 27. Um inteiro e um reduzido custam R$ 16. Quanto custa o inteiro?",
                     "hints": [
-                      "Confira o mesmo par de valores nas duas condições.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Compare os dois pedidos. O que um tem a mais que o outro?",
+                      "O primeiro pedido tem um ingresso inteiro a mais que o segundo. Quanto 27 tem a mais que 16?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3248,8 +3537,25 @@
                     "solution": {
                       "value": 11.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Subtraia as duas relações: resta um ingresso inteiro, de valor 11."
+                      "misreads": [
+                        {
+                          "value": 5,
+                          "feedback": "R$ 5 é o ingresso reduzido. A pergunta é o inteiro."
+                        },
+                        {
+                          "value": 8,
+                          "feedback": "Você dividiu por 2, mas o inteiro e o reduzido têm preços diferentes."
+                        },
+                        {
+                          "value": 9,
+                          "feedback": "Você dividiu por 3, mas os ingressos têm preços diferentes."
+                        },
+                        {
+                          "value": 43,
+                          "feedback": "Você somou os pedidos. Compare um com o outro."
+                        }
+                      ],
+                      "explanation": "A diferença entre os pedidos é um ingresso inteiro: 27 − 16 = 11 reais."
                     },
                     "representationTools": "math-board"
                   }
@@ -3385,10 +3691,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Dois ingressos inteiros e um reduzido custam 24. Um inteiro e um reduzido custam 15. Quanto custa o inteiro?",
+                    "prompt": "Dois ingressos inteiros e um reduzido custam R$ 24. Um inteiro e um reduzido custam R$ 15. Quanto custa o inteiro?",
                     "hints": [
-                      "Confira o mesmo par de valores nas duas condições.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Compare os dois pedidos. O que um tem a mais que o outro?",
+                      "O primeiro pedido tem um ingresso inteiro a mais que o segundo. Quanto 24 tem a mais que 15?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3398,8 +3704,25 @@
                     "solution": {
                       "value": 9.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Subtraia as duas relações: resta um ingresso inteiro, de valor 9."
+                      "misreads": [
+                        {
+                          "value": 6,
+                          "feedback": "R$ 6 é o ingresso reduzido. A pergunta é o inteiro."
+                        },
+                        {
+                          "value": 7.5,
+                          "feedback": "Você dividiu por 2, mas o inteiro e o reduzido têm preços diferentes."
+                        },
+                        {
+                          "value": 8,
+                          "feedback": "Você dividiu por 3, mas os ingressos têm preços diferentes."
+                        },
+                        {
+                          "value": 39,
+                          "feedback": "Você somou os pedidos. Compare um com o outro."
+                        }
+                      ],
+                      "explanation": "A diferença entre os pedidos é um ingresso inteiro: 24 − 15 = 9 reais."
                     },
                     "representationTools": "math-board"
                   }
@@ -3535,10 +3858,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Dois ingressos inteiros e um reduzido custam 14. Um inteiro e um reduzido custam 8. Quanto custa o inteiro?",
+                    "prompt": "Dois ingressos inteiros e um reduzido custam R$ 14. Um inteiro e um reduzido custam R$ 8. Quanto custa o inteiro?",
                     "hints": [
-                      "Confira o mesmo par de valores nas duas condições.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Compare os dois pedidos. O que um tem a mais que o outro?",
+                      "O primeiro pedido tem um ingresso inteiro a mais que o segundo. Quanto 14 tem a mais que 8?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3548,8 +3871,25 @@
                     "solution": {
                       "value": 6.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Subtraia as duas relações: resta um ingresso inteiro, de valor 6."
+                      "misreads": [
+                        {
+                          "value": 2,
+                          "feedback": "R$ 2 é o ingresso reduzido. A pergunta é o inteiro."
+                        },
+                        {
+                          "value": 4,
+                          "feedback": "Você dividiu por 2, mas o inteiro e o reduzido têm preços diferentes."
+                        },
+                        {
+                          "value": 4.666666666666667,
+                          "feedback": "Você dividiu por 3, mas os ingressos têm preços diferentes."
+                        },
+                        {
+                          "value": 22,
+                          "feedback": "Você somou os pedidos. Compare um com o outro."
+                        }
+                      ],
+                      "explanation": "A diferença entre os pedidos é um ingresso inteiro: 14 − 8 = 6 reais."
                     },
                     "representationTools": "math-board"
                   }
@@ -3685,10 +4025,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Dois ingressos inteiros e um reduzido custam 19. Um inteiro e um reduzido custam 11. Quanto custa o inteiro?",
+                    "prompt": "Dois ingressos inteiros e um reduzido custam R$ 19. Um inteiro e um reduzido custam R$ 11. Quanto custa o inteiro?",
                     "hints": [
-                      "Confira o mesmo par de valores nas duas condições.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Compare os dois pedidos. O que um tem a mais que o outro?",
+                      "O primeiro pedido tem um ingresso inteiro a mais que o segundo. Quanto 19 tem a mais que 11?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3698,8 +4038,25 @@
                     "solution": {
                       "value": 8.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Subtraia as duas relações: resta um ingresso inteiro, de valor 8."
+                      "misreads": [
+                        {
+                          "value": 3,
+                          "feedback": "R$ 3 é o ingresso reduzido. A pergunta é o inteiro."
+                        },
+                        {
+                          "value": 5.5,
+                          "feedback": "Você dividiu por 2, mas o inteiro e o reduzido têm preços diferentes."
+                        },
+                        {
+                          "value": 6.333333333333333,
+                          "feedback": "Você dividiu por 3, mas os ingressos têm preços diferentes."
+                        },
+                        {
+                          "value": 30,
+                          "feedback": "Você somou os pedidos. Compare um com o outro."
+                        }
+                      ],
+                      "explanation": "A diferença entre os pedidos é um ingresso inteiro: 19 − 11 = 8 reais."
                     },
                     "representationTools": "math-board"
                   }
@@ -3835,10 +4192,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma sequência tem a1=1, a2=5; depois cada termo é a soma dos dois anteriores. Qual é a5?",
+                    "prompt": "Uma sequência começa com 1 e 5. Cada termo seguinte é a soma dos dois anteriores. Qual é o quinto termo?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Some os dois primeiros termos para achar o terceiro.",
+                      "O terceiro termo é 1 + 5. O quarto é 5 mais o terceiro. Siga até o quinto."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3848,8 +4205,17 @@
                     "solution": {
                       "value": 17.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "a3=6; a4=11; a5=17."
+                      "misreads": [
+                        {
+                          "value": 11,
+                          "feedback": "11 é o quarto termo. Falta mais um."
+                        },
+                        {
+                          "value": 28,
+                          "feedback": "28 é o sexto termo. Você somou uma vez a mais."
+                        }
+                      ],
+                      "explanation": "Terceiro: 1 + 5 = 6. Quarto: 5 + 6 = 11. Quinto: 6 + 11 = 17."
                     },
                     "representationTools": "math-board"
                   }
@@ -3985,10 +4351,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma sequência tem a1=1, a2=6; depois cada termo é a soma dos dois anteriores. Qual é a5?",
+                    "prompt": "Uma sequência começa com 1 e 6. Cada termo seguinte é a soma dos dois anteriores. Qual é o quinto termo?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Some os dois primeiros termos para achar o terceiro.",
+                      "O terceiro termo é 1 + 6. O quarto é 6 mais o terceiro. Siga até o quinto."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3998,8 +4364,21 @@
                     "solution": {
                       "value": 20.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "a3=7; a4=13; a5=20."
+                      "misreads": [
+                        {
+                          "value": 13,
+                          "feedback": "13 é o quarto termo. Falta mais um."
+                        },
+                        {
+                          "value": 33,
+                          "feedback": "33 é o sexto termo. Você somou uma vez a mais."
+                        },
+                        {
+                          "value": 21,
+                          "feedback": "Você somou sempre 5. Aqui se somam os dois termos anteriores."
+                        }
+                      ],
+                      "explanation": "Terceiro: 1 + 6 = 7. Quarto: 6 + 7 = 13. Quinto: 7 + 13 = 20."
                     },
                     "representationTools": "math-board"
                   }
@@ -4135,10 +4514,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma sequência tem a1=1, a2=2; depois cada termo é a soma dos dois anteriores. Qual é a5?",
+                    "prompt": "Uma sequência começa com 1 e 2. Cada termo seguinte é a soma dos dois anteriores. Qual é o quinto termo?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Some os dois primeiros termos para achar o terceiro.",
+                      "O terceiro termo é 1 + 2. O quarto é 2 mais o terceiro. Siga até o quinto."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4148,8 +4527,17 @@
                     "solution": {
                       "value": 8.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "a3=3; a4=5; a5=8."
+                      "misreads": [
+                        {
+                          "value": 5,
+                          "feedback": "5 é o quarto termo. Falta mais um."
+                        },
+                        {
+                          "value": 13,
+                          "feedback": "13 é o sexto termo. Você somou uma vez a mais."
+                        }
+                      ],
+                      "explanation": "Terceiro: 1 + 2 = 3. Quarto: 2 + 3 = 5. Quinto: 3 + 5 = 8."
                     },
                     "representationTools": "math-board"
                   }
@@ -4285,10 +4673,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma sequência tem a1=1, a2=3; depois cada termo é a soma dos dois anteriores. Qual é a5?",
+                    "prompt": "Uma sequência começa com 1 e 3. Cada termo seguinte é a soma dos dois anteriores. Qual é o quinto termo?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Some os dois primeiros termos para achar o terceiro.",
+                      "O terceiro termo é 1 + 3. O quarto é 3 mais o terceiro. Siga até o quinto."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4298,8 +4686,21 @@
                     "solution": {
                       "value": 11.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "a3=4; a4=7; a5=11."
+                      "misreads": [
+                        {
+                          "value": 7,
+                          "feedback": "7 é o quarto termo. Falta mais um."
+                        },
+                        {
+                          "value": 18,
+                          "feedback": "18 é o sexto termo. Você somou uma vez a mais."
+                        },
+                        {
+                          "value": 9,
+                          "feedback": "Você somou sempre 2. Aqui se somam os dois termos anteriores."
+                        }
+                      ],
+                      "explanation": "Terceiro: 1 + 3 = 4. Quarto: 3 + 4 = 7. Quinto: 4 + 7 = 11."
                     },
                     "representationTools": "math-board"
                   }
@@ -4435,10 +4836,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Prove o passo de indução da soma dos primeiros n ímpares: suponha que a soma até k é k² e mostre a soma até k+1.",
+                    "prompt": "A soma dos k primeiros números ímpares é k × k. Mostre que, com o próximo ímpar, a soma vira (k + 1) × (k + 1).",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Descubra qual é o próximo número ímpar, depois dos k primeiros.",
+                      "O ímpar que vem depois de 2k − 1 é 2k + 1. Some 2k + 1 a k². Que número ao quadrado aparece?"
                     ],
                     "kind": "justification",
                     "config": {
@@ -4588,10 +4989,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Dois lançamentos independentes de uma moeda justa são feitos. Qual é a chance de pelo menos uma cara?",
+                    "prompt": "Uma moeda comum é lançada duas vezes. Qual é a chance de sair cara pelo menos uma vez?",
                     "hints": [
-                      "Atualize o conjunto de possibilidades pela informação recebida.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Liste tudo o que pode sair nos dois lançamentos.",
+                      "Os resultados possíveis são: cara e cara, cara e coroa, coroa e cara, coroa e coroa. Em quantos dos quatro aparece alguma cara?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4601,8 +5002,25 @@
                     "solution": {
                       "value": 0.75,
                       "tolerance": 1e-9,
-                      "misreads": [],
-                      "explanation": "O contrário é nenhuma cara, com chance 1/4. Logo, 1−1/4=3/4."
+                      "misreads": [
+                        {
+                          "value": 0.5,
+                          "feedback": "Você contou os casos com uma cara só. Duas caras também valem."
+                        },
+                        {
+                          "value": 0.25,
+                          "feedback": "Essa é a chance de um resultado só. Conte todos os que têm cara."
+                        },
+                        {
+                          "value": 0.6666666666666666,
+                          "feedback": "Cara e coroa é um resultado, e coroa e cara é outro. São quatro ao todo."
+                        },
+                        {
+                          "value": 1,
+                          "feedback": "Nem sempre sai cara. As duas podem dar coroa."
+                        }
+                      ],
+                      "explanation": "São quatro resultados possíveis, e só coroa e coroa não tem cara. A chance é 3/4."
                     },
                     "representationTools": "math-board"
                   }
@@ -4738,10 +5156,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um triângulo tem lados 10 e 12 formando ângulo de 30°. Qual é a área?",
+                    "prompt": "Um triângulo tem lados 10 e 12, com um ângulo de 30° entre eles. O seno de 30° é 0,5. Qual é a área?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "A área é metade desta conta: lado × lado × seno do ângulo.",
+                      "O seno de 30° é 0,5. Faça 10 × 12. Pegue a metade por causa do seno e mais uma metade por ser triângulo."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4751,8 +5169,21 @@
                     "solution": {
                       "value": 30.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "A=ab·senθ/2; aqui (10)×(12)×(1/2)/2=30."
+                      "misreads": [
+                        {
+                          "value": 60,
+                          "feedback": "Você tirou uma metade só. São duas: a do triângulo e a do seno."
+                        },
+                        {
+                          "value": 120,
+                          "feedback": "Faltaram as duas metades: a do triângulo e a do seno de 30°."
+                        },
+                        {
+                          "value": 1800,
+                          "feedback": "Você multiplicou por 30. O que entra na conta é o seno, 0,5."
+                        }
+                      ],
+                      "explanation": "10 × 12 = 120. Metade por causa do seno dá 60, e metade por ser triângulo dá 30."
                     },
                     "representationTools": "math-board"
                   }
@@ -4888,10 +5319,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um triângulo tem lados 12 e 6 formando ângulo de 30°. Qual é a área?",
+                    "prompt": "Um triângulo tem lados 12 e 6, com um ângulo de 30° entre eles. O seno de 30° é 0,5. Qual é a área?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "A área é metade desta conta: lado × lado × seno do ângulo.",
+                      "O seno de 30° é 0,5. Faça 12 × 6. Pegue a metade por causa do seno e mais uma metade por ser triângulo."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4901,8 +5332,21 @@
                     "solution": {
                       "value": 18.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "A=ab·senθ/2; aqui (12)×(6)×(1/2)/2=18."
+                      "misreads": [
+                        {
+                          "value": 36,
+                          "feedback": "Você tirou uma metade só. São duas: a do triângulo e a do seno."
+                        },
+                        {
+                          "value": 72,
+                          "feedback": "Faltaram as duas metades: a do triângulo e a do seno de 30°."
+                        },
+                        {
+                          "value": 1080,
+                          "feedback": "Você multiplicou por 30. O que entra na conta é o seno, 0,5."
+                        }
+                      ],
+                      "explanation": "12 × 6 = 72. Metade por causa do seno dá 36, e metade por ser triângulo dá 18."
                     },
                     "representationTools": "math-board"
                   }
@@ -5038,10 +5482,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um triângulo tem lados 4 e 8 formando ângulo de 30°. Qual é a área?",
+                    "prompt": "Um triângulo tem lados 4 e 8, com um ângulo de 30° entre eles. O seno de 30° é 0,5. Qual é a área?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "A área é metade desta conta: lado × lado × seno do ângulo.",
+                      "O seno de 30° é 0,5. Faça 4 × 8. Pegue a metade por causa do seno e mais uma metade por ser triângulo."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5051,8 +5495,21 @@
                     "solution": {
                       "value": 8.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "A=ab·senθ/2; aqui (4)×(8)×(1/2)/2=8."
+                      "misreads": [
+                        {
+                          "value": 16,
+                          "feedback": "Você tirou uma metade só. São duas: a do triângulo e a do seno."
+                        },
+                        {
+                          "value": 32,
+                          "feedback": "Faltaram as duas metades: a do triângulo e a do seno de 30°."
+                        },
+                        {
+                          "value": 480,
+                          "feedback": "Você multiplicou por 30. O que entra na conta é o seno, 0,5."
+                        }
+                      ],
+                      "explanation": "4 × 8 = 32. Metade por causa do seno dá 16, e metade por ser triângulo dá 8."
                     },
                     "representationTools": "math-board"
                   }
@@ -5188,10 +5645,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um triângulo tem lados 6 e 10 formando ângulo de 30°. Qual é a área?",
+                    "prompt": "Um triângulo tem lados 6 e 10, com um ângulo de 30° entre eles. O seno de 30° é 0,5. Qual é a área?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "A área é metade desta conta: lado × lado × seno do ângulo.",
+                      "O seno de 30° é 0,5. Faça 6 × 10. Pegue a metade por causa do seno e mais uma metade por ser triângulo."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5201,8 +5658,21 @@
                     "solution": {
                       "value": 15.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "A=ab·senθ/2; aqui (6)×(10)×(1/2)/2=15."
+                      "misreads": [
+                        {
+                          "value": 30,
+                          "feedback": "Você tirou uma metade só. São duas: a do triângulo e a do seno."
+                        },
+                        {
+                          "value": 60,
+                          "feedback": "Faltaram as duas metades: a do triângulo e a do seno de 30°."
+                        },
+                        {
+                          "value": 900,
+                          "feedback": "Você multiplicou por 30. O que entra na conta é o seno, 0,5."
+                        }
+                      ],
+                      "explanation": "6 × 10 = 60. Metade por causa do seno dá 30, e metade por ser triângulo dá 15."
                     },
                     "representationTools": "math-board"
                   }

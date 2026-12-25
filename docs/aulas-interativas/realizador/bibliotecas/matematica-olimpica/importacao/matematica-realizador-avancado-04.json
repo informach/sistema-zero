@@ -87,8 +87,8 @@
                     "version": 1,
                     "prompt": "Explique por que distribuir quatro peças idênticas em três caixas identificadas não equivale a escolher quatro vezes uma caixa e obter 3⁴ resultados.",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Compare duas ordens de guardar as peças que terminam com as mesmas caixas.",
+                      "Pôr as peças na ordem A, A, B, C ou na ordem C, B, A, A deixa as caixas iguais. Na contagem, as duas ordens valem como uma só."
                     ],
                     "kind": "justification",
                     "config": {
@@ -240,8 +240,8 @@
                     "version": 1,
                     "prompt": "A igualdade raiz de x²=x vale para todo número real x? Justifique e apresente a forma correta.",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Teste um número positivo e um negativo.",
+                      "Teste x = 3 e depois x = −3. A raiz de x² devolve o próprio x nos dois casos?"
                     ],
                     "kind": "justification",
                     "config": {
@@ -407,10 +407,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Antes de montar, as peças têm, respectivamente, 6, 2, 2, 1, 4, 3 unidades. Quantas unidades há ao todo? Conte todas as camadas.",
+                    "prompt": "As seis peças têm 6, 2, 2, 1, 4 e 3 cubinhos. Quantos cubinhos são ao todo?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Some os cubinhos das peças, uma de cada vez.",
+                      "Junte primeiro 6 + 4. Some depois 3, 2, 2 e 1."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -420,8 +420,25 @@
                     "solution": {
                       "value": 18.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Some as células de cada peça. O alvo completo tem 3×3×2=18 unidades."
+                      "misreads": [
+                        {
+                          "value": 6,
+                          "feedback": "6 é o número de peças. Some os cubinhos de cada uma."
+                        },
+                        {
+                          "value": 9,
+                          "feedback": "9 cubinhos formam uma camada. São duas."
+                        },
+                        {
+                          "value": 16,
+                          "feedback": "Você contou uma só das peças de 2 cubinhos. São duas."
+                        },
+                        {
+                          "value": 17,
+                          "feedback": "Faltou a peça de 1 cubinho."
+                        }
+                      ],
+                      "explanation": "6 + 2 + 2 + 1 + 4 + 3 = 18. É a mesma quantidade do bloco de 3 × 3 × 2."
                     },
                     "representationTools": "math-board",
                     "figure": {
@@ -642,9 +659,8 @@
                     "kind": "pieces",
                     "prompt": "Cubra o alvo com todas as peças, sem sobreposição e sem espaços vazios.",
                     "hints": [
-                      "Procure os cantos e as bordas do alvo.",
-                      "Compare a peça escolhida em outra orientação.",
-                      "Nos sólidos, confira também uma vista diferente antes de concluir."
+                      "Comece pelas peças com mais cubos. Ao selecionar uma peça, o tracejado indica onde ela entraria nas duas camadas.",
+                      "A peça 1 ocupa seis posições. Confira o tracejado na base e no topo e experimente girar ou tombar a peça."
                     ],
                     "config": {
                       "challenge": {
@@ -829,8 +845,8 @@
                     "version": 1,
                     "prompt": "Duas construções diferentes podem ter a mesma vista de frente? Mostre um exemplo e diga qual outra informação ajudaria a distingui-las.",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Mude a profundidade e observe de frente. Depois, confira de cima.",
+                      "Mantenha a largura e a altura e mude apenas a quantidade de fileiras."
                     ],
                     "kind": "justification",
                     "config": {

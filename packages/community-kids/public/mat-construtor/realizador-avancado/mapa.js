@@ -1859,7 +1859,7 @@ const data = [
       j: 0,
       t: 'oficina-pecas',
       kind: 'numeric',
-      q: 'Antes de montar, as peças têm, respectivamente, 6, 2, 2, 1, 4, 3 unidades. Quantas unidades há ao todo? Conte todas as camadas.',
+      q: 'As seis peças têm 6, 2, 2, 1, 4 e 3 cubinhos. Quantos cubinhos são ao todo?',
       o: [],
       hint: 'Represente as quantidades e identifique a pergunta.',
     },
@@ -2315,8 +2315,6 @@ function msg(s, p = 0) {
   f.hidden = s === D.q
   f.textContent = f.hidden ? '' : s
   f.className = p === 2 ? 'good' : ''
-  if (f.hidden) delete f.dataset.resposta
-  else f.dataset.resposta = p === 2 ? 'certa' : p === 3 ? 'dica' : 'quase'
   updateSpeech()
 }
 function repeatQ() {
@@ -2505,7 +2503,6 @@ function draw() {
   tip = ''
   detail = (win && S.labFeedback) || D.e || ''
   let art = solutionPanel()
-  if (D.t === 'oficina-pecas' && D.j === 1 && !win) art += pieceButtons()
   if (
     (!win || showDraft) &&
     D.t === 'oficina-pecas' &&
@@ -2594,8 +2591,9 @@ function draw() {
                 '</button>',
             )
             .join('')
-        : ['pieces', 'ordering'].includes(D.kind)
-          ? ''
+        : D.kind === 'pieces'
+          ? // Com seis peças, Girar e Encaixar sumiam embaixo das camadas. Aqui ficam à vista.
+            pieceButtons()
           : '<input id="num" autocomplete="off" inputmode="text" placeholder="Número ou fração" aria-label="Resposta" value="' +
             esc(ans) +
             '" oninput="ans=this.value;save()" onkeydown="if(event.key===\'Enter\')verify()">'
@@ -2631,8 +2629,8 @@ function draw() {
 }
 
 function edit(o) {
-  const board = get('board'),
-    active = document.activeElement,
+  const active = document.activeElement,
+    board = get(get('answer').contains(active) ? 'answer' : 'board'),
     idx = Array.from(board.querySelectorAll('button')).indexOf(active),
     pos = document.querySelector('article').scrollTop
   Object.assign(S, o)
@@ -2646,7 +2644,9 @@ function edit(o) {
   repeatQ()
   draw()
   save()
-  board.querySelectorAll('button')[idx]?.focus({ preventScroll: true })
+  // Depois de Encaixar há menos botões: o foco fica no último, em vez de sumir.
+  const agora = Array.from(board.querySelectorAll('button'))
+  if (idx >= 0) (agora[idx] ?? agora.at(-1))?.focus({ preventScroll: true })
   document.querySelector('article').scrollTop = pos
 }
 function showHint() {
@@ -2694,22 +2694,22 @@ function verify() {
       return msg(
         options.length
           ? 'Escolha uma resposta antes de conferir.'
-          : 'Registre sua previsão antes de conferir.',
+          : 'Escreva sua resposta antes de conferir.',
       )
     }
 
     if (!options.length && String(ans).trim().length > 40)
-      return msg('Use uma forma mais curta para a resposta.')
+      return msg('Escreva só o número da resposta.')
     if (
       D.t === 'probabilidade' &&
       D.q.includes('fração') &&
       !/^[0-9]+\s*\/\s*[1-9]\d*$/.test(String(ans).trim())
     )
-      return msg('Registre a chance como fração. Use a barra para separar as duas quantidades.')
+      return msg('Escreva a chance em fração, com a barra. Por exemplo: 1/2.')
     if (!options.length && /\/\s*0+$/.test(String(ans)))
       return msg('O denominador não pode ser zero. Confira o número depois da barra.')
     if (!options.length && !Number.isFinite(number(ans)))
-      return msg('Use um número ou uma fração com denominador diferente de zero.')
+      return msg('Escreva só um número ou uma fração, como 3/4.')
   }
   const placement =
     D.kind === 'pieces'
@@ -2727,7 +2727,8 @@ function result({ error, passed: accepted, feedback }) {
   if (error || !accepted) {
     draw()
     if (error) return msg('Não foi possível salvar. Confira a conexão e tente novamente.')
-    return msg(responseTip() || feedback || firstHint())
+    // Sem engano previsto, o servidor só diz “acima” ou “abaixo”: aqui entra a dica da conta.
+    return msg(recado(/^Seu valor ficou/.test(feedback || '') ? '' : feedback))
   }
   if (!openQ()) S.labFeedback = feedback || 'Resposta conferida.'
   if (D.kind === 'pieces') S.preview = false

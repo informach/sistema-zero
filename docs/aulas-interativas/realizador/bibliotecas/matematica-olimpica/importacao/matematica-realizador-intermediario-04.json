@@ -87,8 +87,8 @@
                     "version": 1,
                     "prompt": "Dois sinais repetem a cada 12 e 18 segundos. Tocam juntos agora. Daqui a quantos segundos voltam a coincidir?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Escreva os tempos de cada sinal. Procure o primeiro que aparece nas duas listas.",
+                      "Escreva os tempos do sinal de 12 em 12 segundos e os do sinal de 18 em 18. Qual é o primeiro tempo que aparece nas duas listas?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -101,8 +101,29 @@
                     "solution": {
                       "value": 36.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "MMC(12,18)=36."
+                      "misreads": [
+                        {
+                          "value": 216,
+                          "feedback": "Em 216 segundos eles tocam juntos, mas não é a primeira vez."
+                        },
+                        {
+                          "value": 30,
+                          "feedback": "Você somou os tempos. Aos 30 segundos, nenhum dos dois toca."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "6 divide 12 e 18. A pergunta é um tempo em que os dois tocam."
+                        },
+                        {
+                          "value": 18,
+                          "feedback": "Aos 18 segundos só um dos sinais toca."
+                        },
+                        {
+                          "value": 72,
+                          "feedback": "Eles tocam juntos nesse tempo, mas já tocaram antes."
+                        }
+                      ],
+                      "explanation": "O sinal de 12 toca em 12, 24, 36. O de 18 toca em 18, 36. O primeiro tempo em comum é 36."
                     },
                     "representationTools": "math-board"
                   }
@@ -240,8 +261,8 @@
                     "version": 1,
                     "prompt": "É possível que a soma de três números ímpares seja par? Explique por pares ou por expressões.",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Cada ímpar tem uma unidade fora dos pares. Junte as três que sobram.",
+                      "Teste 1 + 3 + 5. Cada ímpar é feito de pares e mais uma unidade solta. Junte as três unidades soltas. Dá para formar pares sem sobrar nenhuma?"
                     ],
                     "kind": "justification",
                     "config": {
@@ -392,8 +413,8 @@
                     "version": 1,
                     "prompt": "Dois números somam 11; a diferença entre o maior e o menor é 1. Qual é o maior?",
                     "hints": [
-                      "Diga o domínio e substitua a resposta nas condições originais.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Escolha dois números com essa soma. A diferença entre eles é a pedida?",
+                      "Tire a diferença 1 da soma 11. O que sobra é o dobro do menor. Ache o menor e some 1 para chegar ao maior."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -403,8 +424,25 @@
                     "solution": {
                       "value": 6.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Somando as equações, duas vezes o maior é 12; maior=6."
+                      "misreads": [
+                        {
+                          "value": 5,
+                          "feedback": "5 é o menor dos dois. A pergunta pede o maior."
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "12 é o dobro do maior. Falta dividir por 2."
+                        },
+                        {
+                          "value": 10,
+                          "feedback": "10 é o dobro do menor. Falta achar o maior."
+                        },
+                        {
+                          "value": 5.5,
+                          "feedback": "Assim os dois seriam iguais. O maior tem 1 a mais."
+                        }
+                      ],
+                      "explanation": "11 + 1 = 12 é o dobro do maior. O maior é 6."
                     },
                     "representationTools": "math-board"
                   }
@@ -542,8 +580,8 @@
                     "version": 1,
                     "prompt": "Dois números somam 9; a diferença entre o maior e o menor é 3. Qual é o maior?",
                     "hints": [
-                      "Diga o domínio e substitua a resposta nas condições originais.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Escolha dois números com essa soma. A diferença entre eles é a pedida?",
+                      "Tire a diferença 3 da soma 9. O que sobra é o dobro do menor. Ache o menor e some 3 para chegar ao maior."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -553,8 +591,21 @@
                     "solution": {
                       "value": 6.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Somando as equações, duas vezes o maior é 12; maior=6."
+                      "misreads": [
+                        {
+                          "value": 3,
+                          "feedback": "3 é o menor dos dois. A pergunta pede o maior."
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "12 é o dobro do maior. Falta dividir por 2."
+                        },
+                        {
+                          "value": 4.5,
+                          "feedback": "Assim os dois seriam iguais. O maior tem 3 a mais."
+                        }
+                      ],
+                      "explanation": "9 + 3 = 12 é o dobro do maior. O maior é 6."
                     },
                     "representationTools": "math-board"
                   }
@@ -692,8 +743,8 @@
                     "version": 1,
                     "prompt": "Dois números somam 6; a diferença entre o maior e o menor é 2. Qual é o maior?",
                     "hints": [
-                      "Diga o domínio e substitua a resposta nas condições originais.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Escolha dois números com essa soma. A diferença entre eles é a pedida?",
+                      "Tire a diferença 2 da soma 6. O que sobra é o dobro do menor. Ache o menor e some 2 para chegar ao maior."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -703,8 +754,21 @@
                     "solution": {
                       "value": 4.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Somando as equações, duas vezes o maior é 8; maior=4."
+                      "misreads": [
+                        {
+                          "value": 2,
+                          "feedback": "2 é o menor dos dois. A pergunta pede o maior."
+                        },
+                        {
+                          "value": 8,
+                          "feedback": "8 é o dobro do maior. Falta dividir por 2."
+                        },
+                        {
+                          "value": 3,
+                          "feedback": "Assim os dois seriam iguais. O maior tem 2 a mais."
+                        }
+                      ],
+                      "explanation": "6 + 2 = 8 é o dobro do maior. O maior é 4."
                     },
                     "representationTools": "math-board"
                   }
@@ -842,8 +906,8 @@
                     "version": 1,
                     "prompt": "Dois números somam 8; a diferença entre o maior e o menor é 2. Qual é o maior?",
                     "hints": [
-                      "Diga o domínio e substitua a resposta nas condições originais.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Escolha dois números com essa soma. A diferença entre eles é a pedida?",
+                      "Tire a diferença 2 da soma 8. O que sobra é o dobro do menor. Ache o menor e some 2 para chegar ao maior."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -853,8 +917,25 @@
                     "solution": {
                       "value": 5.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Somando as equações, duas vezes o maior é 10; maior=5."
+                      "misreads": [
+                        {
+                          "value": 3,
+                          "feedback": "3 é o menor dos dois. A pergunta pede o maior."
+                        },
+                        {
+                          "value": 10,
+                          "feedback": "10 é o dobro do maior. Falta dividir por 2."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "6 é o dobro do menor. Falta achar o maior."
+                        },
+                        {
+                          "value": 4,
+                          "feedback": "Assim os dois seriam iguais. O maior tem 2 a mais."
+                        }
+                      ],
+                      "explanation": "8 + 2 = 10 é o dobro do maior. O maior é 5."
                     },
                     "representationTools": "math-board"
                   }
@@ -990,10 +1071,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Calcule a raiz quadrada principal de 100.",
+                    "prompt": "Qual é a raiz quadrada de 100? Ela é o número positivo que, multiplicado por ele mesmo, dá 100.",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Escolha um número e multiplique por ele mesmo. Deu mais ou deu menos?",
+                      "Procure um número que, multiplicado por ele mesmo, dê 100. Comece por 8 × 8. Se o resultado for menor que 100, aumente o número."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1003,8 +1084,21 @@
                     "solution": {
                       "value": 10.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "10²=100; a raiz principal é não negativa."
+                      "misreads": [
+                        {
+                          "value": 50,
+                          "feedback": "Você dividiu por 2. Procure um número que, vezes ele mesmo, dá 100."
+                        },
+                        {
+                          "value": 10000,
+                          "feedback": "Você fez 100 × 100. O caminho é o contrário."
+                        },
+                        {
+                          "value": -10,
+                          "feedback": "Multiplicado por ele mesmo também dá 100. A raiz quadrada é o número positivo."
+                        }
+                      ],
+                      "explanation": "10 × 10 = 100. A raiz quadrada de 100 é 10."
                     },
                     "representationTools": "math-board"
                   }
@@ -1140,10 +1234,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Calcule a raiz quadrada principal de 144.",
+                    "prompt": "Qual é a raiz quadrada de 144? Ela é o número positivo que, multiplicado por ele mesmo, dá 144.",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Escolha um número e multiplique por ele mesmo. Deu mais ou deu menos?",
+                      "Procure um número que, multiplicado por ele mesmo, dê 144. Comece por 10 × 10. Se o resultado for menor que 144, aumente o número."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1153,8 +1247,21 @@
                     "solution": {
                       "value": 12.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "12²=144; a raiz principal é não negativa."
+                      "misreads": [
+                        {
+                          "value": 72,
+                          "feedback": "Você dividiu por 2. Procure um número que, vezes ele mesmo, dá 144."
+                        },
+                        {
+                          "value": 20736,
+                          "feedback": "Você fez 144 × 144. O caminho é o contrário."
+                        },
+                        {
+                          "value": -12,
+                          "feedback": "Multiplicado por ele mesmo também dá 144. A raiz quadrada é o número positivo."
+                        }
+                      ],
+                      "explanation": "12 × 12 = 144. A raiz quadrada de 144 é 12."
                     },
                     "representationTools": "math-board"
                   }
@@ -1290,10 +1397,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Calcule a raiz quadrada principal de 16.",
+                    "prompt": "Qual é a raiz quadrada de 16? Ela é o número positivo que, multiplicado por ele mesmo, dá 16.",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Escolha um número e multiplique por ele mesmo. Deu mais ou deu menos?",
+                      "Procure um número que, multiplicado por ele mesmo, dê 16. Comece por 2 × 2. Se o resultado for menor que 16, aumente o número."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1303,8 +1410,21 @@
                     "solution": {
                       "value": 4.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "4²=16; a raiz principal é não negativa."
+                      "misreads": [
+                        {
+                          "value": 8,
+                          "feedback": "Você dividiu por 2. Procure um número que, vezes ele mesmo, dá 16."
+                        },
+                        {
+                          "value": 256,
+                          "feedback": "Você fez 16 × 16. O caminho é o contrário."
+                        },
+                        {
+                          "value": -4,
+                          "feedback": "Multiplicado por ele mesmo também dá 16. A raiz quadrada é o número positivo."
+                        }
+                      ],
+                      "explanation": "4 × 4 = 16. A raiz quadrada de 16 é 4."
                     },
                     "representationTools": "math-board"
                   }
@@ -1440,10 +1560,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Calcule a raiz quadrada principal de 36.",
+                    "prompt": "Qual é a raiz quadrada de 36? Ela é o número positivo que, multiplicado por ele mesmo, dá 36.",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Escolha um número e multiplique por ele mesmo. Deu mais ou deu menos?",
+                      "Procure um número que, multiplicado por ele mesmo, dê 36. Comece por 4 × 4. Se o resultado for menor que 36, aumente o número."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1453,8 +1573,21 @@
                     "solution": {
                       "value": 6.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "6²=36; a raiz principal é não negativa."
+                      "misreads": [
+                        {
+                          "value": 18,
+                          "feedback": "Você dividiu por 2. Procure um número que, vezes ele mesmo, dá 36."
+                        },
+                        {
+                          "value": 1296,
+                          "feedback": "Você fez 36 × 36. O caminho é o contrário."
+                        },
+                        {
+                          "value": -6,
+                          "feedback": "Multiplicado por ele mesmo também dá 36. A raiz quadrada é o número positivo."
+                        }
+                      ],
+                      "explanation": "6 × 6 = 36. A raiz quadrada de 36 é 6."
                     },
                     "representationTools": "math-board"
                   }
@@ -1592,8 +1725,8 @@
                     "version": 1,
                     "prompt": "Um polígono regular tem 7 lados. Quanto mede a soma dos ângulos internos?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "A pergunta pede a soma de todos os ângulos, e não o valor de um só.",
+                      "Ter lados iguais não muda a soma. Tire 2 dos 7 lados e multiplique o resultado por 180°."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1606,8 +1739,21 @@
                     "solution": {
                       "value": 900.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "De um vértice, dividimos em 5 triângulos: 900°."
+                      "misreads": [
+                        {
+                          "value": 1260,
+                          "feedback": "Você contou 7 triângulos. De um canto só saem menos que isso."
+                        },
+                        {
+                          "value": 360,
+                          "feedback": "360° é a soma em uma figura de 4 lados."
+                        },
+                        {
+                          "value": 1080,
+                          "feedback": "Você contou 6 triângulos. Trace as diagonais de um canto e conte de novo."
+                        }
+                      ],
+                      "explanation": "De um canto saem 5 triângulos. 5 × 180° = 900°."
                     },
                     "representationTools": "math-board"
                   }
@@ -1745,8 +1891,8 @@
                     "version": 1,
                     "prompt": "Um polígono regular tem 8 lados. Quanto mede a soma dos ângulos internos?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "A pergunta pede a soma de todos os ângulos, e não o valor de um só.",
+                      "Ter lados iguais não muda a soma. Tire 2 dos 8 lados e multiplique o resultado por 180°."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1759,8 +1905,25 @@
                     "solution": {
                       "value": 1080.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "De um vértice, dividimos em 6 triângulos: 1080°."
+                      "misreads": [
+                        {
+                          "value": 1440,
+                          "feedback": "Você contou 8 triângulos. De um canto só saem menos que isso."
+                        },
+                        {
+                          "value": 135,
+                          "feedback": "Essa é a medida de um ângulo só. A pergunta é a soma de todos."
+                        },
+                        {
+                          "value": 360,
+                          "feedback": "360° é a soma em uma figura de 4 lados."
+                        },
+                        {
+                          "value": 1260,
+                          "feedback": "Você contou 7 triângulos. Trace as diagonais de um canto e conte de novo."
+                        }
+                      ],
+                      "explanation": "De um canto saem 6 triângulos. 6 × 180° = 1080°."
                     },
                     "representationTools": "math-board"
                   }
@@ -1898,8 +2061,8 @@
                     "version": 1,
                     "prompt": "Um polígono regular tem 4 lados. Quanto mede a soma dos ângulos internos?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "A pergunta pede a soma de todos os ângulos, e não o valor de um só.",
+                      "Ter lados iguais não muda a soma. Tire 2 dos 4 lados e multiplique o resultado por 180°."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1912,8 +2075,21 @@
                     "solution": {
                       "value": 360.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "De um vértice, dividimos em 2 triângulos: 360°."
+                      "misreads": [
+                        {
+                          "value": 720,
+                          "feedback": "Você contou 4 triângulos. De um canto só saem menos que isso."
+                        },
+                        {
+                          "value": 90,
+                          "feedback": "Essa é a medida de um ângulo só. A pergunta é a soma de todos."
+                        },
+                        {
+                          "value": 540,
+                          "feedback": "Você contou 3 triângulos. Trace as diagonais de um canto e conte de novo."
+                        }
+                      ],
+                      "explanation": "De um canto saem 2 triângulos. 2 × 180° = 360°."
                     },
                     "representationTools": "math-board"
                   }
@@ -2051,8 +2227,8 @@
                     "version": 1,
                     "prompt": "Um polígono regular tem 5 lados. Quanto mede a soma dos ângulos internos?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "A pergunta pede a soma de todos os ângulos, e não o valor de um só.",
+                      "Ter lados iguais não muda a soma. Tire 2 dos 5 lados e multiplique o resultado por 180°."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2065,8 +2241,25 @@
                     "solution": {
                       "value": 540.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "De um vértice, dividimos em 3 triângulos: 540°."
+                      "misreads": [
+                        {
+                          "value": 900,
+                          "feedback": "Você contou 5 triângulos. De um canto só saem menos que isso."
+                        },
+                        {
+                          "value": 108,
+                          "feedback": "Essa é a medida de um ângulo só. A pergunta é a soma de todos."
+                        },
+                        {
+                          "value": 360,
+                          "feedback": "360° é a soma em uma figura de 4 lados."
+                        },
+                        {
+                          "value": 720,
+                          "feedback": "Você contou 4 triângulos. Trace as diagonais de um canto e conte de novo."
+                        }
+                      ],
+                      "explanation": "De um canto saem 3 triângulos. 3 × 180° = 540°."
                     },
                     "representationTools": "math-board"
                   }
@@ -2202,10 +2395,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um setor circular tem raio 10 e ângulo de 90°. Qual é sua área dividida por π?",
+                    "prompt": "Uma fatia de círculo tem raio 10 e ângulo de 90°. A área é um número vezes π. Qual é esse número?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Ache primeiro a área do círculo inteiro, sem o π: raio × raio.",
+                      "90° é um quarto da volta de 360°. Faça 10 × 10 e pegue um quarto. O π fica de fora, como a pergunta pede."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2215,8 +2408,25 @@
                     "solution": {
                       "value": 25.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "É um quarto do círculo: π×100/4=25π."
+                      "misreads": [
+                        {
+                          "value": 100,
+                          "feedback": "100 vale para o círculo inteiro. A fatia de 90° é só uma parte."
+                        },
+                        {
+                          "value": 50,
+                          "feedback": "Você pegou a metade do círculo. A metade tem 180°."
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "Você usou o raio uma vez só. A conta começa com raio × raio."
+                        },
+                        {
+                          "value": 78.5,
+                          "feedback": "Você já multiplicou por π. A pergunta pede só o número que vai com ele."
+                        }
+                      ],
+                      "explanation": "10 × 10 = 100. Um quarto de 100 é 25: a área é 25π."
                     },
                     "representationTools": "math-board"
                   }
@@ -2352,10 +2562,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um setor circular tem raio 12 e ângulo de 90°. Qual é sua área dividida por π?",
+                    "prompt": "Uma fatia de círculo tem raio 12 e ângulo de 90°. A área é um número vezes π. Qual é esse número?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Ache primeiro a área do círculo inteiro, sem o π: raio × raio.",
+                      "90° é um quarto da volta de 360°. Faça 12 × 12 e pegue um quarto. O π fica de fora, como a pergunta pede."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2365,8 +2575,25 @@
                     "solution": {
                       "value": 36.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "É um quarto do círculo: π×144/4=36π."
+                      "misreads": [
+                        {
+                          "value": 144,
+                          "feedback": "144 vale para o círculo inteiro. A fatia de 90° é só uma parte."
+                        },
+                        {
+                          "value": 72,
+                          "feedback": "Você pegou a metade do círculo. A metade tem 180°."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "Você usou o raio uma vez só. A conta começa com raio × raio."
+                        },
+                        {
+                          "value": 113.04,
+                          "feedback": "Você já multiplicou por π. A pergunta pede só o número que vai com ele."
+                        }
+                      ],
+                      "explanation": "12 × 12 = 144. Um quarto de 144 é 36: a área é 36π."
                     },
                     "representationTools": "math-board"
                   }
@@ -2502,10 +2729,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um setor circular tem raio 4 e ângulo de 90°. Qual é sua área dividida por π?",
+                    "prompt": "Uma fatia de círculo tem raio 4 e ângulo de 90°. A área é um número vezes π. Qual é esse número?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Ache primeiro a área do círculo inteiro, sem o π: raio × raio.",
+                      "90° é um quarto da volta de 360°. Faça 4 × 4 e pegue um quarto. O π fica de fora, como a pergunta pede."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2515,8 +2742,25 @@
                     "solution": {
                       "value": 4.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "É um quarto do círculo: π×16/4=4π."
+                      "misreads": [
+                        {
+                          "value": 16,
+                          "feedback": "16 vale para o círculo inteiro. A fatia de 90° é só uma parte."
+                        },
+                        {
+                          "value": 8,
+                          "feedback": "Você pegou a metade do círculo. A metade tem 180°."
+                        },
+                        {
+                          "value": 2,
+                          "feedback": "Você usou o raio uma vez só. A conta começa com raio × raio."
+                        },
+                        {
+                          "value": 12.56,
+                          "feedback": "Você já multiplicou por π. A pergunta pede só o número que vai com ele."
+                        }
+                      ],
+                      "explanation": "4 × 4 = 16. Um quarto de 16 é 4: a área é 4π."
                     },
                     "representationTools": "math-board"
                   }
@@ -2652,10 +2896,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um setor circular tem raio 6 e ângulo de 90°. Qual é sua área dividida por π?",
+                    "prompt": "Uma fatia de círculo tem raio 6 e ângulo de 90°. A área é um número vezes π. Qual é esse número?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Ache primeiro a área do círculo inteiro, sem o π: raio × raio.",
+                      "90° é um quarto da volta de 360°. Faça 6 × 6 e pegue um quarto. O π fica de fora, como a pergunta pede."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2665,8 +2909,25 @@
                     "solution": {
                       "value": 9.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "É um quarto do círculo: π×36/4=9π."
+                      "misreads": [
+                        {
+                          "value": 36,
+                          "feedback": "36 vale para o círculo inteiro. A fatia de 90° é só uma parte."
+                        },
+                        {
+                          "value": 18,
+                          "feedback": "Você pegou a metade do círculo. A metade tem 180°."
+                        },
+                        {
+                          "value": 3,
+                          "feedback": "Você usou o raio uma vez só. A conta começa com raio × raio."
+                        },
+                        {
+                          "value": 28.26,
+                          "feedback": "Você já multiplicou por π. A pergunta pede só o número que vai com ele."
+                        }
+                      ],
+                      "explanation": "6 × 6 = 36. Um quarto de 36 é 9: a área é 9π."
                     },
                     "representationTools": "math-board"
                   }
@@ -2804,8 +3065,8 @@
                     "version": 1,
                     "prompt": "A=(0,0) e B=(30,40). Qual é a distância AB?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Veja quanto se anda na horizontal e quanto se anda na vertical.",
+                      "Faça 30 × 30 e 40 × 40. Some os dois. Que número, multiplicado por ele mesmo, dá essa soma?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2815,7 +3076,20 @@
                     "solution": {
                       "value": 50.0,
                       "tolerance": 0,
-                      "misreads": [],
+                      "misreads": [
+                        {
+                          "value": 70,
+                          "feedback": "Você andou pelos dois eixos. A linha reta é mais curta."
+                        },
+                        {
+                          "value": 2500,
+                          "feedback": "2500 é o quadrado da distância. Falta tirar a raiz."
+                        },
+                        {
+                          "value": 10,
+                          "feedback": "Você subtraiu as medidas. Some os quadrados delas."
+                        }
+                      ],
                       "explanation": "Pitágoras: raiz de 900+1600=50."
                     },
                     "representationTools": "math-board"
@@ -2954,8 +3228,8 @@
                     "version": 1,
                     "prompt": "A=(0,0) e B=(36,48). Qual é a distância AB?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Veja quanto se anda na horizontal e quanto se anda na vertical.",
+                      "Faça 36 × 36 e 48 × 48. Some os dois. Que número, multiplicado por ele mesmo, dá essa soma?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2965,7 +3239,20 @@
                     "solution": {
                       "value": 60.0,
                       "tolerance": 0,
-                      "misreads": [],
+                      "misreads": [
+                        {
+                          "value": 84,
+                          "feedback": "Você andou pelos dois eixos. A linha reta é mais curta."
+                        },
+                        {
+                          "value": 3600,
+                          "feedback": "3600 é o quadrado da distância. Falta tirar a raiz."
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "Você subtraiu as medidas. Some os quadrados delas."
+                        }
+                      ],
                       "explanation": "Pitágoras: raiz de 1296+2304=60."
                     },
                     "representationTools": "math-board"
@@ -3104,8 +3391,8 @@
                     "version": 1,
                     "prompt": "A=(0,0) e B=(12,16). Qual é a distância AB?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Veja quanto se anda na horizontal e quanto se anda na vertical.",
+                      "Faça 12 × 12 e 16 × 16. Some os dois. Que número, multiplicado por ele mesmo, dá essa soma?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3115,7 +3402,20 @@
                     "solution": {
                       "value": 20.0,
                       "tolerance": 0,
-                      "misreads": [],
+                      "misreads": [
+                        {
+                          "value": 28,
+                          "feedback": "Você andou pelos dois eixos. A linha reta é mais curta."
+                        },
+                        {
+                          "value": 400,
+                          "feedback": "400 é o quadrado da distância. Falta tirar a raiz."
+                        },
+                        {
+                          "value": 4,
+                          "feedback": "Você subtraiu as medidas. Some os quadrados delas."
+                        }
+                      ],
                       "explanation": "Pitágoras: raiz de 144+256=20."
                     },
                     "representationTools": "math-board"
@@ -3254,8 +3554,8 @@
                     "version": 1,
                     "prompt": "A=(0,0) e B=(18,24). Qual é a distância AB?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Veja quanto se anda na horizontal e quanto se anda na vertical.",
+                      "Faça 18 × 18 e 24 × 24. Some os dois. Que número, multiplicado por ele mesmo, dá essa soma?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3265,7 +3565,20 @@
                     "solution": {
                       "value": 30.0,
                       "tolerance": 0,
-                      "misreads": [],
+                      "misreads": [
+                        {
+                          "value": 42,
+                          "feedback": "Você andou pelos dois eixos. A linha reta é mais curta."
+                        },
+                        {
+                          "value": 900,
+                          "feedback": "900 é o quadrado da distância. Falta tirar a raiz."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "Você subtraiu as medidas. Some os quadrados delas."
+                        }
+                      ],
                       "explanation": "Pitágoras: raiz de 324+576=30."
                     },
                     "representationTools": "math-board"
@@ -3402,10 +3715,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma urna tem 5 peças A e 6 peças B. Retiram-se duas sem reposição. Qual é a chance de ambas serem A?",
+                    "prompt": "Um sorteio tem 5 cupons com prêmio e 6 sem prêmio. Saem dois cupons, sem devolver o primeiro. Qual é a chance de os dois terem prêmio?",
                     "hints": [
-                      "Defina os resultados possíveis e confira se têm a mesma chance.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Ache a chance do primeiro cupom. Depois conte de novo o que sobrou.",
+                      "No primeiro sorteio, 5 dos 11 cupons têm prêmio. Depois de sair um deles, quantos com prêmio ficam? E quantos cupons ao todo? Multiplique as duas chances."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3415,8 +3728,29 @@
                     "solution": {
                       "value": 0.18181818181818182,
                       "tolerance": 1e-9,
-                      "misreads": [],
-                      "explanation": "Primeira A: 5/11. Segunda A, após A: 4/10. Multiplique."
+                      "misreads": [
+                        {
+                          "value": 0.20661157024793386,
+                          "feedback": "Você repetiu a primeira chance. Depois de sair um com prêmio, há um cupom a menos."
+                        },
+                        {
+                          "value": 0.45454545454545453,
+                          "feedback": "Essa é a chance do primeiro cupom. Falta o segundo."
+                        },
+                        {
+                          "value": 0.4,
+                          "feedback": "Essa é a chance do segundo cupom. Falta multiplicar pela do primeiro."
+                        },
+                        {
+                          "value": 0.18,
+                          "feedback": "Está perto, mas arredondado. Escreva em fração, com a barra."
+                        },
+                        {
+                          "value": 0.182,
+                          "feedback": "Está perto, mas arredondado. Escreva em fração, com a barra."
+                        }
+                      ],
+                      "explanation": "Primeiro cupom: 5/11. Segundo cupom: 4/10. Multiplicando, a chance é 2/11."
                     },
                     "representationTools": "math-board"
                   }
@@ -3552,10 +3886,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma urna tem 6 peças A e 3 peças B. Retiram-se duas sem reposição. Qual é a chance de ambas serem A?",
+                    "prompt": "Um sorteio tem 6 cupons com prêmio e 3 sem prêmio. Saem dois cupons, sem devolver o primeiro. Qual é a chance de os dois terem prêmio?",
                     "hints": [
-                      "Defina os resultados possíveis e confira se têm a mesma chance.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Ache a chance do primeiro cupom. Depois conte de novo o que sobrou.",
+                      "No primeiro sorteio, 6 dos 9 cupons têm prêmio. Depois de sair um deles, quantos com prêmio ficam? E quantos cupons ao todo? Multiplique as duas chances."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3565,8 +3899,29 @@
                     "solution": {
                       "value": 0.4166666666666667,
                       "tolerance": 1e-9,
-                      "misreads": [],
-                      "explanation": "Primeira A: 6/9. Segunda A, após A: 5/8. Multiplique."
+                      "misreads": [
+                        {
+                          "value": 0.4444444444444444,
+                          "feedback": "Você repetiu a primeira chance. Depois de sair um com prêmio, há um cupom a menos."
+                        },
+                        {
+                          "value": 0.6666666666666666,
+                          "feedback": "Essa é a chance do primeiro cupom. Falta o segundo."
+                        },
+                        {
+                          "value": 0.625,
+                          "feedback": "Essa é a chance do segundo cupom. Falta multiplicar pela do primeiro."
+                        },
+                        {
+                          "value": 0.42,
+                          "feedback": "Está perto, mas arredondado. Escreva em fração, com a barra."
+                        },
+                        {
+                          "value": 0.417,
+                          "feedback": "Está perto, mas arredondado. Escreva em fração, com a barra."
+                        }
+                      ],
+                      "explanation": "Primeiro cupom: 6/9. Segundo cupom: 5/8. Multiplicando, a chance é 5/12."
                     },
                     "representationTools": "math-board"
                   }
@@ -3702,10 +4057,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma urna tem 2 peças A e 4 peças B. Retiram-se duas sem reposição. Qual é a chance de ambas serem A?",
+                    "prompt": "Um sorteio tem 2 cupons com prêmio e 4 sem prêmio. Saem dois cupons, sem devolver o primeiro. Qual é a chance de os dois terem prêmio?",
                     "hints": [
-                      "Defina os resultados possíveis e confira se têm a mesma chance.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Ache a chance do primeiro cupom. Depois conte de novo o que sobrou.",
+                      "No primeiro sorteio, 2 dos 6 cupons têm prêmio. Depois de sair um deles, quantos com prêmio ficam? E quantos cupons ao todo? Multiplique as duas chances."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3715,8 +4070,29 @@
                     "solution": {
                       "value": 0.06666666666666667,
                       "tolerance": 1e-9,
-                      "misreads": [],
-                      "explanation": "Primeira A: 2/6. Segunda A, após A: 1/5. Multiplique."
+                      "misreads": [
+                        {
+                          "value": 0.1111111111111111,
+                          "feedback": "Você repetiu a primeira chance. Depois de sair um com prêmio, há um cupom a menos."
+                        },
+                        {
+                          "value": 0.3333333333333333,
+                          "feedback": "Essa é a chance do primeiro cupom. Falta o segundo."
+                        },
+                        {
+                          "value": 0.2,
+                          "feedback": "Essa é a chance do segundo cupom. Falta multiplicar pela do primeiro."
+                        },
+                        {
+                          "value": 0.07,
+                          "feedback": "Está perto, mas arredondado. Escreva em fração, com a barra."
+                        },
+                        {
+                          "value": 0.067,
+                          "feedback": "Está perto, mas arredondado. Escreva em fração, com a barra."
+                        }
+                      ],
+                      "explanation": "Primeiro cupom: 2/6. Segundo cupom: 1/5. Multiplicando, a chance é 1/15."
                     },
                     "representationTools": "math-board"
                   }
@@ -3852,10 +4228,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma urna tem 3 peças A e 5 peças B. Retiram-se duas sem reposição. Qual é a chance de ambas serem A?",
+                    "prompt": "Um sorteio tem 3 cupons com prêmio e 5 sem prêmio. Saem dois cupons, sem devolver o primeiro. Qual é a chance de os dois terem prêmio?",
                     "hints": [
-                      "Defina os resultados possíveis e confira se têm a mesma chance.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Ache a chance do primeiro cupom. Depois conte de novo o que sobrou.",
+                      "No primeiro sorteio, 3 dos 8 cupons têm prêmio. Depois de sair um deles, quantos com prêmio ficam? E quantos cupons ao todo? Multiplique as duas chances."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3865,8 +4241,29 @@
                     "solution": {
                       "value": 0.10714285714285714,
                       "tolerance": 1e-9,
-                      "misreads": [],
-                      "explanation": "Primeira A: 3/8. Segunda A, após A: 2/7. Multiplique."
+                      "misreads": [
+                        {
+                          "value": 0.140625,
+                          "feedback": "Você repetiu a primeira chance. Depois de sair um com prêmio, há um cupom a menos."
+                        },
+                        {
+                          "value": 0.375,
+                          "feedback": "Essa é a chance do primeiro cupom. Falta o segundo."
+                        },
+                        {
+                          "value": 0.2857142857142857,
+                          "feedback": "Essa é a chance do segundo cupom. Falta multiplicar pela do primeiro."
+                        },
+                        {
+                          "value": 0.11,
+                          "feedback": "Está perto, mas arredondado. Escreva em fração, com a barra."
+                        },
+                        {
+                          "value": 0.107,
+                          "feedback": "Está perto, mas arredondado. Escreva em fração, com a barra."
+                        }
+                      ],
+                      "explanation": "Primeiro cupom: 3/8. Segundo cupom: 2/7. Multiplicando, a chance é 3/28."
                     },
                     "representationTools": "math-board"
                   }
@@ -4004,8 +4401,8 @@
                     "version": 1,
                     "prompt": "Você começa com 5 peças e cada jogada acrescenta ou retira duas. Pode chegar a 12? Justifique.",
                     "hints": [
-                      "Compare uma operação com a propriedade que ela pode preservar.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Veja se o número do começo é par ou ímpar. Somar ou tirar 2 muda isso?",
+                      "Faça algumas jogadas a partir do 5: 7, 9, 3… Esses números são pares ou ímpares? E o 12?"
                     ],
                     "kind": "justification",
                     "config": {
@@ -4155,10 +4552,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Usando os números de 1 a 9 uma vez em um quadrado mágico 3×3, qual é a soma de cada linha?",
+                    "prompt": "Um quadrado mágico 3×3 usa os números de 1 a 9, uma vez cada. Todas as linhas têm a mesma soma. Qual é ela?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "As três linhas juntas usam os nove números. Quanto eles somam?",
+                      "Some 1 + 2 + 3 + 4 + 5 + 6 + 7 + 8 + 9. As três linhas juntas usam esse total e são iguais. Quanto fica para cada uma?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4168,8 +4565,21 @@
                     "solution": {
                       "value": 15.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "A soma de todos é 45; as três linhas têm a mesma soma: 45/3=15."
+                      "misreads": [
+                        {
+                          "value": 45,
+                          "feedback": "45 é a soma dos nove números. Ela se reparte entre as linhas."
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "Você dividiu 45 pelos nove números. Divida pelas linhas."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "6 é a soma de 1, 2 e 3. Com esses três juntos, as outras linhas ficam maiores."
+                        }
+                      ],
+                      "explanation": "De 1 a 9, a soma é 45. São três linhas iguais: 45 ÷ 3 = 15."
                     },
                     "representationTools": "math-board"
                   }
@@ -4305,10 +4715,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma máquina dobra e depois soma 6. Sua saída foi 16. Qual era a entrada?",
+                    "prompt": "Uma máquina dobra o número e depois soma 6. Saiu 16. Que número entrou?",
                     "hints": [
-                      "Registre o estado a cada ação e respeite a ordem e a parada.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Faça o caminho de volta: comece pelo número que saiu.",
+                      "A máquina terminou em 16. Que número ela tinha antes de somar 6? Ele é o dobro da entrada."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4318,8 +4728,25 @@
                     "solution": {
                       "value": 5.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Desfaça na ordem inversa: (16−6)/2=5."
+                      "misreads": [
+                        {
+                          "value": 10,
+                          "feedback": "10 é o número antes de somar 6. Ele ainda é o dobro do que entrou."
+                        },
+                        {
+                          "value": 38,
+                          "feedback": "Você passou o 16 pela máquina. O 16 é o que saiu."
+                        },
+                        {
+                          "value": 8,
+                          "feedback": "Você dividiu antes de tirar o 6. Desfaça primeiro a soma."
+                        },
+                        {
+                          "value": 11,
+                          "feedback": "Você somou 6. Para desfazer a soma, tire 6."
+                        }
+                      ],
+                      "explanation": "Antes de somar 6, a máquina tinha 16 − 6 = 10. A metade de 10 é 5."
                     },
                     "representationTools": "math-board"
                   }
@@ -4455,10 +4882,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma máquina dobra e depois soma 3. Sua saída foi 15. Qual era a entrada?",
+                    "prompt": "Uma máquina dobra o número e depois soma 3. Saiu 15. Que número entrou?",
                     "hints": [
-                      "Registre o estado a cada ação e respeite a ordem e a parada.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Faça o caminho de volta: comece pelo número que saiu.",
+                      "A máquina terminou em 15. Que número ela tinha antes de somar 3? Ele é o dobro da entrada."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4468,8 +4895,25 @@
                     "solution": {
                       "value": 6.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Desfaça na ordem inversa: (15−3)/2=6."
+                      "misreads": [
+                        {
+                          "value": 12,
+                          "feedback": "12 é o número antes de somar 3. Ele ainda é o dobro do que entrou."
+                        },
+                        {
+                          "value": 33,
+                          "feedback": "Você passou o 15 pela máquina. O 15 é o que saiu."
+                        },
+                        {
+                          "value": 7.5,
+                          "feedback": "Você dividiu antes de tirar o 3. Desfaça primeiro a soma."
+                        },
+                        {
+                          "value": 9,
+                          "feedback": "Você somou 3. Para desfazer a soma, tire 3."
+                        }
+                      ],
+                      "explanation": "Antes de somar 3, a máquina tinha 15 − 3 = 12. A metade de 12 é 6."
                     },
                     "representationTools": "math-board"
                   }
@@ -4605,10 +5049,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma máquina dobra e depois soma 4. Sua saída foi 8. Qual era a entrada?",
+                    "prompt": "Uma máquina dobra o número e depois soma 4. Saiu 8. Que número entrou?",
                     "hints": [
-                      "Registre o estado a cada ação e respeite a ordem e a parada.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Faça o caminho de volta: comece pelo número que saiu.",
+                      "A máquina terminou em 8. Que número ela tinha antes de somar 4? Ele é o dobro da entrada."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4618,8 +5062,21 @@
                     "solution": {
                       "value": 2.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Desfaça na ordem inversa: (8−4)/2=2."
+                      "misreads": [
+                        {
+                          "value": 4,
+                          "feedback": "4 é o número antes de somar 4. Ele ainda é o dobro do que entrou."
+                        },
+                        {
+                          "value": 20,
+                          "feedback": "Você passou o 8 pela máquina. O 8 é o que saiu."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "Você somou 4. Para desfazer a soma, tire 4."
+                        }
+                      ],
+                      "explanation": "Antes de somar 4, a máquina tinha 8 − 4 = 4. A metade de 4 é 2."
                     },
                     "representationTools": "math-board"
                   }
@@ -4755,10 +5212,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma máquina dobra e depois soma 5. Sua saída foi 11. Qual era a entrada?",
+                    "prompt": "Uma máquina dobra o número e depois soma 5. Saiu 11. Que número entrou?",
                     "hints": [
-                      "Registre o estado a cada ação e respeite a ordem e a parada.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Faça o caminho de volta: comece pelo número que saiu.",
+                      "A máquina terminou em 11. Que número ela tinha antes de somar 5? Ele é o dobro da entrada."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4768,8 +5225,25 @@
                     "solution": {
                       "value": 3.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Desfaça na ordem inversa: (11−5)/2=3."
+                      "misreads": [
+                        {
+                          "value": 6,
+                          "feedback": "6 é o número antes de somar 5. Ele ainda é o dobro do que entrou."
+                        },
+                        {
+                          "value": 27,
+                          "feedback": "Você passou o 11 pela máquina. O 11 é o que saiu."
+                        },
+                        {
+                          "value": 5.5,
+                          "feedback": "Você dividiu antes de tirar o 5. Desfaça primeiro a soma."
+                        },
+                        {
+                          "value": 8,
+                          "feedback": "Você somou 5. Para desfazer a soma, tire 5."
+                        }
+                      ],
+                      "explanation": "Antes de somar 5, a máquina tinha 11 − 5 = 6. A metade de 6 é 3."
                     },
                     "representationTools": "math-board"
                   }
@@ -4907,8 +5381,8 @@
                     "version": 1,
                     "prompt": "Uma pirâmide tem área da base 90 e altura 2. Qual é seu volume?",
                     "hints": [
-                      "Identifique base, altura perpendicular e a grandeza pedida.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Comece pelo bloco de mesma base e mesma altura. Qual é o volume dele?",
+                      "Um bloco com a mesma base e a mesma altura tem 90 × 2 de volume. A pirâmide ocupa um terço dele."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4918,8 +5392,21 @@
                     "solution": {
                       "value": 60.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "V=Ab×h/3=90×2/3=60."
+                      "misreads": [
+                        {
+                          "value": 180,
+                          "feedback": "Esse é o volume do bloco inteiro. A pirâmide ocupa só uma parte dele."
+                        },
+                        {
+                          "value": 90,
+                          "feedback": "Você dividiu por 2. A pirâmide é um terço do bloco."
+                        },
+                        {
+                          "value": 30,
+                          "feedback": "Faltou multiplicar pela altura."
+                        }
+                      ],
+                      "explanation": "90 × 2 = 180. Um terço de 180 é 60."
                     },
                     "representationTools": "math-board"
                   }
@@ -5057,8 +5544,8 @@
                     "version": 1,
                     "prompt": "Uma pirâmide tem área da base 54 e altura 2. Qual é seu volume?",
                     "hints": [
-                      "Identifique base, altura perpendicular e a grandeza pedida.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Comece pelo bloco de mesma base e mesma altura. Qual é o volume dele?",
+                      "Um bloco com a mesma base e a mesma altura tem 54 × 2 de volume. A pirâmide ocupa um terço dele."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5068,8 +5555,21 @@
                     "solution": {
                       "value": 36.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "V=Ab×h/3=54×2/3=36."
+                      "misreads": [
+                        {
+                          "value": 108,
+                          "feedback": "Esse é o volume do bloco inteiro. A pirâmide ocupa só uma parte dele."
+                        },
+                        {
+                          "value": 54,
+                          "feedback": "Você dividiu por 2. A pirâmide é um terço do bloco."
+                        },
+                        {
+                          "value": 18,
+                          "feedback": "Faltou multiplicar pela altura."
+                        }
+                      ],
+                      "explanation": "54 × 2 = 108. Um terço de 108 é 36."
                     },
                     "representationTools": "math-board"
                   }
@@ -5207,8 +5707,8 @@
                     "version": 1,
                     "prompt": "Uma pirâmide tem área da base 24 e altura 2. Qual é seu volume?",
                     "hints": [
-                      "Identifique base, altura perpendicular e a grandeza pedida.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Comece pelo bloco de mesma base e mesma altura. Qual é o volume dele?",
+                      "Um bloco com a mesma base e a mesma altura tem 24 × 2 de volume. A pirâmide ocupa um terço dele."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5218,8 +5718,21 @@
                     "solution": {
                       "value": 16.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "V=Ab×h/3=24×2/3=16."
+                      "misreads": [
+                        {
+                          "value": 48,
+                          "feedback": "Esse é o volume do bloco inteiro. A pirâmide ocupa só uma parte dele."
+                        },
+                        {
+                          "value": 24,
+                          "feedback": "Você dividiu por 2. A pirâmide é um terço do bloco."
+                        },
+                        {
+                          "value": 8,
+                          "feedback": "Faltou multiplicar pela altura."
+                        }
+                      ],
+                      "explanation": "24 × 2 = 48. Um terço de 48 é 16."
                     },
                     "representationTools": "math-board"
                   }

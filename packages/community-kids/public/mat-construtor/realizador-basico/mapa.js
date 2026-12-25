@@ -40,7 +40,7 @@ const data = [
       j: 0,
       t: 'decimal',
       kind: 'numeric',
-      q: 'Um número tem 5 centenas, 6 dezenas e 2 unidades. Qual é ele?',
+      q: 'Uma loja vendeu 5 centenas, 6 dezenas e 2 unidades de parafusos. Quantos parafusos ela vendeu?',
       o: [],
       hint: 'Relacione cada algarismo ao valor da posição que ocupa.',
     },
@@ -49,7 +49,7 @@ const data = [
       j: 0,
       t: 'decimal',
       kind: 'numeric',
-      q: 'Um número tem 6 centenas, 3 dezenas e 2 unidades. Qual é ele?',
+      q: 'Uma loja vendeu 6 centenas, 3 dezenas e 2 unidades de parafusos. Quantos parafusos ela vendeu?',
       o: [],
       hint: 'Relacione cada algarismo ao valor da posição que ocupa.',
     },
@@ -58,7 +58,7 @@ const data = [
       j: 0,
       t: 'decimal',
       kind: 'numeric',
-      q: 'Um número tem 2 centenas, 4 dezenas e 2 unidades. Qual é ele?',
+      q: 'Uma loja vendeu 2 centenas, 4 dezenas e 2 unidades de parafusos. Quantos parafusos ela vendeu?',
       o: [],
       hint: 'Relacione cada algarismo ao valor da posição que ocupa.',
     },
@@ -67,7 +67,7 @@ const data = [
       j: 0,
       t: 'decimal',
       kind: 'numeric',
-      q: 'Um número tem 3 centenas, 5 dezenas e 2 unidades. Qual é ele?',
+      q: 'Uma loja vendeu 3 centenas, 5 dezenas e 2 unidades de parafusos. Quantos parafusos ela vendeu?',
       o: [],
       hint: 'Relacione cada algarismo ao valor da posição que ocupa.',
     },
@@ -76,7 +76,7 @@ const data = [
       j: 0,
       t: 'extremos',
       kind: 'numeric',
-      q: 'Qual é o maior número de três algarismos formado usando 0, 5 e 6 uma única vez?',
+      q: 'Qual é o maior número de três algarismos que se forma com 0, 5 e 6, sem repetir?',
       o: [],
       hint: 'Represente as quantidades e identifique a pergunta.',
     },
@@ -85,7 +85,7 @@ const data = [
       j: 0,
       t: 'extremos',
       kind: 'numeric',
-      q: 'Qual é o maior número de três algarismos formado usando 0, 6 e 7 uma única vez?',
+      q: 'Qual é o maior número de três algarismos que se forma com 0, 6 e 7, sem repetir?',
       o: [],
       hint: 'Represente as quantidades e identifique a pergunta.',
     },
@@ -94,7 +94,7 @@ const data = [
       j: 0,
       t: 'extremos',
       kind: 'numeric',
-      q: 'Qual é o maior número de três algarismos formado usando 0, 2 e 3 uma única vez?',
+      q: 'Qual é o maior número de três algarismos que se forma com 0, 2 e 3, sem repetir?',
       o: [],
       hint: 'Represente as quantidades e identifique a pergunta.',
     },
@@ -103,7 +103,7 @@ const data = [
       j: 0,
       t: 'extremos',
       kind: 'numeric',
-      q: 'Qual é o maior número de três algarismos formado usando 0, 3 e 4 uma única vez?',
+      q: 'Qual é o maior número de três algarismos que se forma com 0, 3 e 4, sem repetir?',
       o: [],
       hint: 'Represente as quantidades e identifique a pergunta.',
     },
@@ -184,7 +184,7 @@ const data = [
       j: 0,
       t: 'trocas-posicionais',
       kind: 'numeric',
-      q: 'Calcule 1257+2368, mostrando as trocas entre ordens.',
+      q: 'Calcule 1257+2368. Comece pelas unidades.',
       o: [],
       hint: 'Represente as quantidades e identifique a pergunta.',
     },
@@ -193,7 +193,7 @@ const data = [
       j: 0,
       t: 'trocas-posicionais',
       kind: 'numeric',
-      q: 'Calcule 1267+2338, mostrando as trocas entre ordens.',
+      q: 'Calcule 1267+2338. Comece pelas unidades.',
       o: [],
       hint: 'Represente as quantidades e identifique a pergunta.',
     },
@@ -202,7 +202,7 @@ const data = [
       j: 0,
       t: 'trocas-posicionais',
       kind: 'numeric',
-      q: 'Calcule 1227+2348, mostrando as trocas entre ordens.',
+      q: 'Calcule 1227+2348. Comece pelas unidades.',
       o: [],
       hint: 'Represente as quantidades e identifique a pergunta.',
     },
@@ -211,7 +211,7 @@ const data = [
       j: 0,
       t: 'trocas-posicionais',
       kind: 'numeric',
-      q: 'Calcule 1237+2358, mostrando as trocas entre ordens.',
+      q: 'Calcule 1237+2358. Comece pelas unidades.',
       o: [],
       hint: 'Represente as quantidades e identifique a pergunta.',
     },
@@ -220,7 +220,7 @@ const data = [
       j: 0,
       t: 'quadrados-magicos',
       kind: 'numeric',
-      q: 'Um quadrado mágico tem soma 20. Uma linha contém 8 e 1. Qual é o terceiro número?',
+      q: 'Uma compra de três itens deu R$ 20. Dois deles custaram R$ 8 e R$ 1. Quanto custou o terceiro?',
       o: [],
       hint: 'Represente as quantidades e identifique a pergunta.',
     },
@@ -229,7 +229,7 @@ const data = [
       j: 0,
       t: 'quadrados-magicos',
       kind: 'numeric',
-      q: 'Um quadrado mágico tem soma 21. Uma linha contém 8 e 1. Qual é o terceiro número?',
+      q: 'Uma compra de três itens deu R$ 21. Dois deles custaram R$ 8 e R$ 1. Quanto custou o terceiro?',
       o: [],
       hint: 'Represente as quantidades e identifique a pergunta.',
     },
@@ -238,7 +238,7 @@ const data = [
       j: 0,
       t: 'quadrados-magicos',
       kind: 'numeric',
-      q: 'Um quadrado mágico tem soma 17. Uma linha contém 8 e 1. Qual é o terceiro número?',
+      q: 'Uma compra de três itens deu R$ 17. Dois deles custaram R$ 8 e R$ 1. Quanto custou o terceiro?',
       o: [],
       hint: 'Represente as quantidades e identifique a pergunta.',
     },
@@ -247,7 +247,7 @@ const data = [
       j: 0,
       t: 'quadrados-magicos',
       kind: 'numeric',
-      q: 'Um quadrado mágico tem soma 18. Uma linha contém 8 e 1. Qual é o terceiro número?',
+      q: 'Uma compra de três itens deu R$ 18. Dois deles custaram R$ 8 e R$ 1. Quanto custou o terceiro?',
       o: [],
       hint: 'Represente as quantidades e identifique a pergunta.',
     },
@@ -292,7 +292,7 @@ const data = [
       j: 0,
       t: 'multiplicar-decompor',
       kind: 'numeric',
-      q: 'Calcule 25×16 decompondo o segundo fator em 10+6.',
+      q: 'Calcule 25×16. Separe o 16 em 10+6.',
       o: [],
       hint: 'Represente as quantidades e identifique a pergunta.',
     },
@@ -301,7 +301,7 @@ const data = [
       j: 0,
       t: 'multiplicar-decompor',
       kind: 'numeric',
-      q: 'Calcule 26×13 decompondo o segundo fator em 10+3.',
+      q: 'Calcule 26×13. Separe o 13 em 10+3.',
       o: [],
       hint: 'Represente as quantidades e identifique a pergunta.',
     },
@@ -310,7 +310,7 @@ const data = [
       j: 0,
       t: 'multiplicar-decompor',
       kind: 'numeric',
-      q: 'Calcule 22×14 decompondo o segundo fator em 10+4.',
+      q: 'Calcule 22×14. Separe o 14 em 10+4.',
       o: [],
       hint: 'Represente as quantidades e identifique a pergunta.',
     },
@@ -319,7 +319,7 @@ const data = [
       j: 0,
       t: 'multiplicar-decompor',
       kind: 'numeric',
-      q: 'Calcule 23×15 decompondo o segundo fator em 10+5.',
+      q: 'Calcule 23×15. Separe o 15 em 10+5.',
       o: [],
       hint: 'Represente as quantidades e identifique a pergunta.',
     },
@@ -328,7 +328,7 @@ const data = [
       j: 0,
       t: 'divisao-euclidiana',
       kind: 'numeric',
-      q: 'Qual é o quociente inteiro de 1106 dividido por 7?',
+      q: '1106 peças vão para caixas de 7. Quantas caixas ficam cheias?',
       o: [],
       hint: 'Represente as quantidades e identifique a pergunta.',
     },
@@ -337,7 +337,7 @@ const data = [
       j: 0,
       t: 'divisao-euclidiana',
       kind: 'numeric',
-      q: 'Qual é o quociente inteiro de 1123 dividido por 7?',
+      q: '1123 peças vão para caixas de 7. Quantas caixas ficam cheias?',
       o: [],
       hint: 'Represente as quantidades e identifique a pergunta.',
     },
@@ -346,7 +346,7 @@ const data = [
       j: 0,
       t: 'divisao-euclidiana',
       kind: 'numeric',
-      q: 'Qual é o quociente inteiro de 1044 dividido por 7?',
+      q: '1044 peças vão para caixas de 7. Quantas caixas ficam cheias?',
       o: [],
       hint: 'Represente as quantidades e identifique a pergunta.',
     },
@@ -355,7 +355,7 @@ const data = [
       j: 0,
       t: 'divisao-euclidiana',
       kind: 'numeric',
-      q: 'Qual é o quociente inteiro de 1065 dividido por 7?',
+      q: '1065 peças vão para caixas de 7. Quantas caixas ficam cheias?',
       o: [],
       hint: 'Represente as quantidades e identifique a pergunta.',
     },
@@ -418,7 +418,7 @@ const data = [
       j: 0,
       t: 'relogio',
       kind: 'numeric',
-      q: 'Uma tarefa começa às 9h e dura 35 minutos. Quantos minutos depois das 9h ela termina?',
+      q: 'Um turno começa às 9h40 e a primeira tarefa dura 35 minutos. Quantos minutos depois das 10h ela termina?',
       o: [],
       hint: 'Represente as quantidades e identifique a pergunta.',
     },
@@ -427,7 +427,7 @@ const data = [
       j: 0,
       t: 'relogio',
       kind: 'numeric',
-      q: 'Uma tarefa começa às 9h e dura 40 minutos. Quantos minutos depois das 9h ela termina?',
+      q: 'Um turno começa às 9h45 e a primeira tarefa dura 40 minutos. Quantos minutos depois das 10h ela termina?',
       o: [],
       hint: 'Represente as quantidades e identifique a pergunta.',
     },
@@ -436,7 +436,7 @@ const data = [
       j: 0,
       t: 'relogio',
       kind: 'numeric',
-      q: 'Uma tarefa começa às 9h e dura 20 minutos. Quantos minutos depois das 9h ela termina?',
+      q: 'Um turno começa às 9h50 e a primeira tarefa dura 20 minutos. Quantos minutos depois das 10h ela termina?',
       o: [],
       hint: 'Represente as quantidades e identifique a pergunta.',
     },
@@ -445,7 +445,7 @@ const data = [
       j: 0,
       t: 'relogio',
       kind: 'numeric',
-      q: 'Uma tarefa começa às 9h e dura 25 minutos. Quantos minutos depois das 9h ela termina?',
+      q: 'Um turno começa às 9h40 e a primeira tarefa dura 25 minutos. Quantos minutos depois das 10h ela termina?',
       o: [],
       hint: 'Represente as quantidades e identifique a pergunta.',
     },
@@ -598,7 +598,7 @@ const data = [
       j: 0,
       t: 'mdc',
       kind: 'numeric',
-      q: 'Qual é o máximo divisor comum de 30 e 45?',
+      q: 'Qual é o maior número que divide 30 e 45 sem deixar resto? Ele é o máximo divisor comum (MDC).',
       o: [],
       hint: 'Represente as quantidades e identifique a pergunta.',
     },
@@ -607,7 +607,7 @@ const data = [
       j: 0,
       t: 'mdc',
       kind: 'numeric',
-      q: 'Qual é o máximo divisor comum de 36 e 54?',
+      q: 'Qual é o maior número que divide 36 e 54 sem deixar resto? Ele é o máximo divisor comum (MDC).',
       o: [],
       hint: 'Represente as quantidades e identifique a pergunta.',
     },
@@ -616,7 +616,7 @@ const data = [
       j: 0,
       t: 'mdc',
       kind: 'numeric',
-      q: 'Qual é o máximo divisor comum de 12 e 18?',
+      q: 'Qual é o maior número que divide 12 e 18 sem deixar resto? Ele é o máximo divisor comum (MDC).',
       o: [],
       hint: 'Represente as quantidades e identifique a pergunta.',
     },
@@ -625,7 +625,7 @@ const data = [
       j: 0,
       t: 'mdc',
       kind: 'numeric',
-      q: 'Qual é o máximo divisor comum de 18 e 27?',
+      q: 'Qual é o maior número que divide 18 e 27 sem deixar resto? Ele é o máximo divisor comum (MDC).',
       o: [],
       hint: 'Represente as quantidades e identifique a pergunta.',
     },
@@ -634,7 +634,7 @@ const data = [
       j: 0,
       t: 'fracoes',
       kind: 'numeric',
-      q: 'Uma fita de 30 cm é repartida em seis partes iguais. Quanto mede cada parte?',
+      q: 'Uma conta de R$ 30 foi dividida igualmente entre seis pessoas. Quantos reais cada uma paga?',
       o: [],
       hint: 'Marque qual é o todo antes e depois de cada ação.',
     },
@@ -643,7 +643,7 @@ const data = [
       j: 0,
       t: 'fracoes',
       kind: 'numeric',
-      q: 'Uma fita de 36 cm é repartida em seis partes iguais. Quanto mede cada parte?',
+      q: 'Uma conta de R$ 36 foi dividida igualmente entre seis pessoas. Quantos reais cada uma paga?',
       o: [],
       hint: 'Marque qual é o todo antes e depois de cada ação.',
     },
@@ -652,7 +652,7 @@ const data = [
       j: 0,
       t: 'fracoes',
       kind: 'numeric',
-      q: 'Uma fita de 12 cm é repartida em seis partes iguais. Quanto mede cada parte?',
+      q: 'Uma conta de R$ 12 foi dividida igualmente entre seis pessoas. Quantos reais cada uma paga?',
       o: [],
       hint: 'Marque qual é o todo antes e depois de cada ação.',
     },
@@ -661,7 +661,7 @@ const data = [
       j: 0,
       t: 'fracoes',
       kind: 'numeric',
-      q: 'Uma fita de 18 cm é repartida em seis partes iguais. Quanto mede cada parte?',
+      q: 'Uma conta de R$ 18 foi dividida igualmente entre seis pessoas. Quantos reais cada uma paga?',
       o: [],
       hint: 'Marque qual é o todo antes e depois de cada ação.',
     },
@@ -670,7 +670,7 @@ const data = [
       j: 0,
       t: 'porcentagem',
       kind: 'numeric',
-      q: 'Quanto é 25% de 100?',
+      q: 'Uma loja dá 25% de desconto em uma compra de R$ 100. De quantos reais é o desconto?',
       o: [],
       hint: 'Diga a qual quantidade a porcentagem se refere em cada etapa.',
     },
@@ -679,7 +679,7 @@ const data = [
       j: 0,
       t: 'porcentagem',
       kind: 'numeric',
-      q: 'Quanto é 25% de 120?',
+      q: 'Uma loja dá 25% de desconto em uma compra de R$ 120. De quantos reais é o desconto?',
       o: [],
       hint: 'Diga a qual quantidade a porcentagem se refere em cada etapa.',
     },
@@ -688,7 +688,7 @@ const data = [
       j: 0,
       t: 'porcentagem',
       kind: 'numeric',
-      q: 'Quanto é 25% de 40?',
+      q: 'Uma loja dá 25% de desconto em uma compra de R$ 40. De quantos reais é o desconto?',
       o: [],
       hint: 'Diga a qual quantidade a porcentagem se refere em cada etapa.',
     },
@@ -697,7 +697,7 @@ const data = [
       j: 0,
       t: 'porcentagem',
       kind: 'numeric',
-      q: 'Quanto é 25% de 60?',
+      q: 'Uma loja dá 25% de desconto em uma compra de R$ 60. De quantos reais é o desconto?',
       o: [],
       hint: 'Diga a qual quantidade a porcentagem se refere em cada etapa.',
     },
@@ -706,7 +706,7 @@ const data = [
       j: 0,
       t: 'proporcao',
       kind: 'numeric',
-      q: 'Para cada 5 peças claras há 6 escuras. Se há 10 claras, quantas escuras mantêm a razão?',
+      q: 'Um piso usa 5 peças claras para cada 6 escuras. Com 10 claras, quantas escuras são?',
       o: [],
       hint: 'Mantenha as grandezas e a unidade identificadas ao comparar a razão.',
     },
@@ -715,7 +715,7 @@ const data = [
       j: 0,
       t: 'proporcao',
       kind: 'numeric',
-      q: 'Para cada 6 peças claras há 3 escuras. Se há 12 claras, quantas escuras mantêm a razão?',
+      q: 'Um piso usa 6 peças claras para cada 3 escuras. Com 12 claras, quantas escuras são?',
       o: [],
       hint: 'Mantenha as grandezas e a unidade identificadas ao comparar a razão.',
     },
@@ -724,7 +724,7 @@ const data = [
       j: 0,
       t: 'proporcao',
       kind: 'numeric',
-      q: 'Para cada 2 peças claras há 4 escuras. Se há 4 claras, quantas escuras mantêm a razão?',
+      q: 'Um piso usa 2 peças claras para cada 4 escuras. Com 4 claras, quantas escuras são?',
       o: [],
       hint: 'Mantenha as grandezas e a unidade identificadas ao comparar a razão.',
     },
@@ -733,7 +733,7 @@ const data = [
       j: 0,
       t: 'proporcao',
       kind: 'numeric',
-      q: 'Para cada 3 peças claras há 5 escuras. Se há 6 claras, quantas escuras mantêm a razão?',
+      q: 'Um piso usa 3 peças claras para cada 5 escuras. Com 6 claras, quantas escuras são?',
       o: [],
       hint: 'Mantenha as grandezas e a unidade identificadas ao comparar a razão.',
     },
@@ -850,7 +850,7 @@ const data = [
       j: 0,
       t: 'dados',
       kind: 'numeric',
-      q: 'Uma tabela tem frequências 5, 6 e 3 em categorias exclusivas. Qual é o total?',
+      q: 'Uma pesquisa teve 5 votos para A, 6 para B e 3 para C. Quantos votos ao todo?',
       o: [],
       hint: 'Leia categorias, unidade e escala antes de comparar números.',
     },
@@ -859,7 +859,7 @@ const data = [
       j: 0,
       t: 'dados',
       kind: 'numeric',
-      q: 'Uma tabela tem frequências 6, 3 e 3 em categorias exclusivas. Qual é o total?',
+      q: 'Uma pesquisa teve 6 votos para A, 3 para B e 3 para C. Quantos votos ao todo?',
       o: [],
       hint: 'Leia categorias, unidade e escala antes de comparar números.',
     },
@@ -868,7 +868,7 @@ const data = [
       j: 0,
       t: 'dados',
       kind: 'numeric',
-      q: 'Uma tabela tem frequências 2, 4 e 3 em categorias exclusivas. Qual é o total?',
+      q: 'Uma pesquisa teve 2 votos para A, 4 para B e 3 para C. Quantos votos ao todo?',
       o: [],
       hint: 'Leia categorias, unidade e escala antes de comparar números.',
     },
@@ -877,7 +877,7 @@ const data = [
       j: 0,
       t: 'dados',
       kind: 'numeric',
-      q: 'Uma tabela tem frequências 3, 5 e 3 em categorias exclusivas. Qual é o total?',
+      q: 'Uma pesquisa teve 3 votos para A, 5 para B e 3 para C. Quantos votos ao todo?',
       o: [],
       hint: 'Leia categorias, unidade e escala antes de comparar números.',
     },
@@ -886,7 +886,7 @@ const data = [
       j: 0,
       t: 'conjuntos',
       kind: 'numeric',
-      q: 'Um grupo tem 11 participantes; 5 usam somente A e os demais somente B. Quantos usam B?',
+      q: 'De 11 colegas, 5 usam o aplicativo A e os outros usam o B. Quantos usam o B?',
       o: [],
       hint: 'Represente as quantidades e identifique a pergunta.',
     },
@@ -895,7 +895,7 @@ const data = [
       j: 0,
       t: 'conjuntos',
       kind: 'numeric',
-      q: 'Um grupo tem 9 participantes; 6 usam somente A e os demais somente B. Quantos usam B?',
+      q: 'De 9 colegas, 6 usam o aplicativo A e os outros usam o B. Quantos usam o B?',
       o: [],
       hint: 'Represente as quantidades e identifique a pergunta.',
     },
@@ -904,7 +904,7 @@ const data = [
       j: 0,
       t: 'conjuntos',
       kind: 'numeric',
-      q: 'Um grupo tem 6 participantes; 2 usam somente A e os demais somente B. Quantos usam B?',
+      q: 'De 6 colegas, 2 usam o aplicativo A e os outros usam o B. Quantos usam o B?',
       o: [],
       hint: 'Represente as quantidades e identifique a pergunta.',
     },
@@ -913,7 +913,7 @@ const data = [
       j: 0,
       t: 'conjuntos',
       kind: 'numeric',
-      q: 'Um grupo tem 8 participantes; 3 usam somente A e os demais somente B. Quantos usam B?',
+      q: 'De 8 colegas, 3 usam o aplicativo A e os outros usam o B. Quantos usam o B?',
       o: [],
       hint: 'Represente as quantidades e identifique a pergunta.',
     },
@@ -922,7 +922,7 @@ const data = [
       j: 0,
       t: 'contagem',
       kind: 'numeric',
-      q: 'Há 5 símbolos e 6 molduras. Cada símbolo pode usar qualquer moldura. Quantos pares diferentes existem?',
+      q: 'Cada camiseta tem um tecido e uma cor. Há 5 tecidos e 6 cores. Quantas camisetas diferentes dá para fazer?',
       o: [],
       hint: 'Defina o que distingue dois resultados e organize os casos sem repetição.',
     },
@@ -931,7 +931,7 @@ const data = [
       j: 0,
       t: 'contagem',
       kind: 'numeric',
-      q: 'Há 6 símbolos e 3 molduras. Cada símbolo pode usar qualquer moldura. Quantos pares diferentes existem?',
+      q: 'Cada camiseta tem um tecido e uma cor. Há 6 tecidos e 3 cores. Quantas camisetas diferentes dá para fazer?',
       o: [],
       hint: 'Defina o que distingue dois resultados e organize os casos sem repetição.',
     },
@@ -940,7 +940,7 @@ const data = [
       j: 0,
       t: 'contagem',
       kind: 'numeric',
-      q: 'Há 2 símbolos e 4 molduras. Cada símbolo pode usar qualquer moldura. Quantos pares diferentes existem?',
+      q: 'Cada camiseta tem um tecido e uma cor. Há 2 tecidos e 4 cores. Quantas camisetas diferentes dá para fazer?',
       o: [],
       hint: 'Defina o que distingue dois resultados e organize os casos sem repetição.',
     },
@@ -949,7 +949,7 @@ const data = [
       j: 0,
       t: 'contagem',
       kind: 'numeric',
-      q: 'Há 3 símbolos e 5 molduras. Cada símbolo pode usar qualquer moldura. Quantos pares diferentes existem?',
+      q: 'Cada camiseta tem um tecido e uma cor. Há 3 tecidos e 5 cores. Quantas camisetas diferentes dá para fazer?',
       o: [],
       hint: 'Defina o que distingue dois resultados e organize os casos sem repetição.',
     },
@@ -958,7 +958,7 @@ const data = [
       j: 0,
       t: 'combinatoria',
       kind: 'numeric',
-      q: 'Entre 7 pessoas, quantos pares diferentes podem ser escolhidos, sem cargos?',
+      q: 'Quantas duplas diferentes dá para formar com 7 pessoas?',
       o: [],
       hint: 'Confira ordem, repetição e restrições antes de escolher uma contagem.',
     },
@@ -967,7 +967,7 @@ const data = [
       j: 0,
       t: 'combinatoria',
       kind: 'numeric',
-      q: 'Entre 8 pessoas, quantos pares diferentes podem ser escolhidos, sem cargos?',
+      q: 'Quantas duplas diferentes dá para formar com 8 pessoas?',
       o: [],
       hint: 'Confira ordem, repetição e restrições antes de escolher uma contagem.',
     },
@@ -976,7 +976,7 @@ const data = [
       j: 0,
       t: 'combinatoria',
       kind: 'numeric',
-      q: 'Entre 4 pessoas, quantos pares diferentes podem ser escolhidos, sem cargos?',
+      q: 'Quantas duplas diferentes dá para formar com 4 pessoas?',
       o: [],
       hint: 'Confira ordem, repetição e restrições antes de escolher uma contagem.',
     },
@@ -985,7 +985,7 @@ const data = [
       j: 0,
       t: 'combinatoria',
       kind: 'numeric',
-      q: 'Entre 5 pessoas, quantos pares diferentes podem ser escolhidos, sem cargos?',
+      q: 'Quantas duplas diferentes dá para formar com 5 pessoas?',
       o: [],
       hint: 'Confira ordem, repetição e restrições antes de escolher uma contagem.',
     },
@@ -1003,7 +1003,7 @@ const data = [
       j: 0,
       t: 'gavetas',
       kind: 'numeric',
-      q: 'Você distribui 6 peças em 5 caixas. Qual é a menor quantidade que alguma caixa certamente terá, ou mais?',
+      q: 'Você guarda 6 peças em 5 caixas. Em pelo menos uma caixa ficam quantas peças, no mínimo?',
       o: [],
       hint: 'Represente as quantidades e identifique a pergunta.',
     },
@@ -1012,7 +1012,7 @@ const data = [
       j: 0,
       t: 'gavetas',
       kind: 'numeric',
-      q: 'Você distribui 7 peças em 6 caixas. Qual é a menor quantidade que alguma caixa certamente terá, ou mais?',
+      q: 'Você guarda 7 peças em 6 caixas. Em pelo menos uma caixa ficam quantas peças, no mínimo?',
       o: [],
       hint: 'Represente as quantidades e identifique a pergunta.',
     },
@@ -1021,7 +1021,7 @@ const data = [
       j: 0,
       t: 'gavetas',
       kind: 'numeric',
-      q: 'Você distribui 3 peças em 2 caixas. Qual é a menor quantidade que alguma caixa certamente terá, ou mais?',
+      q: 'Você guarda 3 peças em 2 caixas. Em pelo menos uma caixa ficam quantas peças, no mínimo?',
       o: [],
       hint: 'Represente as quantidades e identifique a pergunta.',
     },
@@ -1030,7 +1030,7 @@ const data = [
       j: 0,
       t: 'gavetas',
       kind: 'numeric',
-      q: 'Você distribui 4 peças em 3 caixas. Qual é a menor quantidade que alguma caixa certamente terá, ou mais?',
+      q: 'Você guarda 4 peças em 3 caixas. Em pelo menos uma caixa ficam quantas peças, no mínimo?',
       o: [],
       hint: 'Represente as quantidades e identifique a pergunta.',
     },
@@ -1057,7 +1057,7 @@ const data = [
       j: 0,
       t: 'probabilidade',
       kind: 'numeric',
-      q: 'Uma urna tem 5 peças A e 6 peças B, todas com igual chance de retirada. Qual é a chance de A, como fração?',
+      q: 'Um sorteio tem 5 cupons com prêmio e 6 sem prêmio. Todos têm a mesma chance. Qual é a chance de sair um com prêmio? Responda em fração.',
       o: [],
       hint: 'Defina os resultados possíveis e confira se têm a mesma chance.',
     },
@@ -1066,7 +1066,7 @@ const data = [
       j: 0,
       t: 'probabilidade',
       kind: 'numeric',
-      q: 'Uma urna tem 6 peças A e 3 peças B, todas com igual chance de retirada. Qual é a chance de A, como fração?',
+      q: 'Um sorteio tem 6 cupons com prêmio e 3 sem prêmio. Todos têm a mesma chance. Qual é a chance de sair um com prêmio? Responda em fração.',
       o: [],
       hint: 'Defina os resultados possíveis e confira se têm a mesma chance.',
     },
@@ -1075,7 +1075,7 @@ const data = [
       j: 0,
       t: 'probabilidade',
       kind: 'numeric',
-      q: 'Uma urna tem 2 peças A e 4 peças B, todas com igual chance de retirada. Qual é a chance de A, como fração?',
+      q: 'Um sorteio tem 2 cupons com prêmio e 4 sem prêmio. Todos têm a mesma chance. Qual é a chance de sair um com prêmio? Responda em fração.',
       o: [],
       hint: 'Defina os resultados possíveis e confira se têm a mesma chance.',
     },
@@ -1084,7 +1084,7 @@ const data = [
       j: 0,
       t: 'probabilidade',
       kind: 'numeric',
-      q: 'Uma urna tem 3 peças A e 5 peças B, todas com igual chance de retirada. Qual é a chance de A, como fração?',
+      q: 'Um sorteio tem 3 cupons com prêmio e 5 sem prêmio. Todos têm a mesma chance. Qual é a chance de sair um com prêmio? Responda em fração.',
       o: [],
       hint: 'Defina os resultados possíveis e confira se têm a mesma chance.',
     },
@@ -1093,7 +1093,7 @@ const data = [
       j: 0,
       t: 'condicional',
       kind: 'numeric',
-      q: 'Um dado justo foi lançado e sabemos que saiu número par. Qual é a probabilidade de ter saído 6?',
+      q: 'Um dado comum foi lançado e saiu um número par. Qual é a chance de ter saído o 6?',
       o: [],
       hint: 'Atualize o conjunto de possibilidades pela informação recebida.',
     },
@@ -1115,9 +1115,9 @@ const data = [
       t: 'invariante',
       kind: 'justification',
       rubric: ['Relaciona a operação à paridade.'],
-      q: 'Uma operação retira duas peças de uma coleção. A paridade da quantidade muda?',
+      q: 'De uma coleção são retiradas duas peças. A quantidade muda de par para ímpar, ou de ímpar para par?',
       o: [],
-      e: 'Não. Subtrair dois conserva o resto na divisão por dois.',
+      e: 'Não. Saem duas peças, que são um par inteiro. O que estava sem par continua sem par.',
       hint: 'Compare uma operação com a propriedade que ela pode preservar.',
       limit: 4000,
     },
@@ -1126,7 +1126,7 @@ const data = [
       j: 0,
       t: 'algoritmos',
       kind: 'numeric',
-      q: 'Uma máquina dobra a entrada e soma 6. Qual saída produz a entrada 5?',
+      q: 'Uma máquina dobra o número e depois soma 6. Entra o 5. Que número sai?',
       o: [],
       hint: 'Registre o estado a cada ação e respeite a ordem e a parada.',
     },
@@ -1135,7 +1135,7 @@ const data = [
       j: 0,
       t: 'algoritmos',
       kind: 'numeric',
-      q: 'Uma máquina dobra a entrada e soma 3. Qual saída produz a entrada 6?',
+      q: 'Uma máquina dobra o número e depois soma 3. Entra o 6. Que número sai?',
       o: [],
       hint: 'Registre o estado a cada ação e respeite a ordem e a parada.',
     },
@@ -1144,7 +1144,7 @@ const data = [
       j: 0,
       t: 'algoritmos',
       kind: 'numeric',
-      q: 'Uma máquina dobra a entrada e soma 4. Qual saída produz a entrada 2?',
+      q: 'Uma máquina dobra o número e depois soma 4. Entra o 2. Que número sai?',
       o: [],
       hint: 'Registre o estado a cada ação e respeite a ordem e a parada.',
     },
@@ -1153,7 +1153,7 @@ const data = [
       j: 0,
       t: 'algoritmos',
       kind: 'numeric',
-      q: 'Uma máquina dobra a entrada e soma 5. Qual saída produz a entrada 3?',
+      q: 'Uma máquina dobra o número e depois soma 5. Entra o 3. Que número sai?',
       o: [],
       hint: 'Registre o estado a cada ação e respeite a ordem e a parada.',
     },
@@ -1162,7 +1162,7 @@ const data = [
       j: 0,
       t: 'caminhos',
       kind: 'numeric',
-      q: 'Um trajeto tem 3 passos para a direita e 2 para cima, sem voltas. Quantos passos tem?',
+      q: 'Um trajeto tem 3 passos para a direita e 2 para cima, sem voltas. Quantos passos são ao todo?',
       o: [],
       hint: 'Marque partida, destino e movimentos permitidos antes de contar.',
     },
@@ -1171,7 +1171,7 @@ const data = [
       j: 0,
       t: 'caminhos',
       kind: 'numeric',
-      q: 'Um trajeto tem 4 passos para a direita e 2 para cima, sem voltas. Quantos passos tem?',
+      q: 'Um trajeto tem 4 passos para a direita e 2 para cima, sem voltas. Quantos passos são ao todo?',
       o: [],
       hint: 'Marque partida, destino e movimentos permitidos antes de contar.',
     },
@@ -1180,7 +1180,7 @@ const data = [
       j: 0,
       t: 'caminhos',
       kind: 'numeric',
-      q: 'Um trajeto tem 2 passos para a direita e 2 para cima, sem voltas. Quantos passos tem?',
+      q: 'Um trajeto tem 2 passos para a direita e 2 para cima, sem voltas. Quantos passos são ao todo?',
       o: [],
       hint: 'Marque partida, destino e movimentos permitidos antes de contar.',
     },
@@ -1189,7 +1189,7 @@ const data = [
       j: 0,
       t: 'coordenadas',
       kind: 'numeric',
-      q: 'O ponto (5,6) anda três unidades para a direita. Qual fica sendo sua coordenada horizontal?',
+      q: 'O ponto (5,6) anda três casas para a direita. Qual é a nova coordenada horizontal (x)?',
       o: [],
       hint: 'Represente as quantidades e identifique a pergunta.',
     },
@@ -1198,7 +1198,7 @@ const data = [
       j: 0,
       t: 'coordenadas',
       kind: 'numeric',
-      q: 'O ponto (6,3) anda três unidades para a direita. Qual fica sendo sua coordenada horizontal?',
+      q: 'O ponto (6,3) anda três casas para a direita. Qual é a nova coordenada horizontal (x)?',
       o: [],
       hint: 'Represente as quantidades e identifique a pergunta.',
     },
@@ -1207,7 +1207,7 @@ const data = [
       j: 0,
       t: 'coordenadas',
       kind: 'numeric',
-      q: 'O ponto (2,4) anda três unidades para a direita. Qual fica sendo sua coordenada horizontal?',
+      q: 'O ponto (2,4) anda três casas para a direita. Qual é a nova coordenada horizontal (x)?',
       o: [],
       hint: 'Represente as quantidades e identifique a pergunta.',
     },
@@ -1216,7 +1216,7 @@ const data = [
       j: 0,
       t: 'coordenadas',
       kind: 'numeric',
-      q: 'O ponto (3,5) anda três unidades para a direita. Qual fica sendo sua coordenada horizontal?',
+      q: 'O ponto (3,5) anda três casas para a direita. Qual é a nova coordenada horizontal (x)?',
       o: [],
       hint: 'Represente as quantidades e identifique a pergunta.',
     },
@@ -1225,7 +1225,7 @@ const data = [
       j: 0,
       t: 'transformacoes',
       kind: 'numeric',
-      q: 'Uma seta aponta para cima. Quantos quartos de volta no mesmo sentido a trazem à direção inicial?',
+      q: 'Uma seta aponta para cima e gira um quarto de volta por vez, sempre para o mesmo lado. Depois de quantos giros ela volta a apontar para cima?',
       o: [],
       hint: 'Represente as quantidades e identifique a pergunta.',
     },
@@ -1234,7 +1234,7 @@ const data = [
       j: 0,
       t: 'funcional',
       kind: 'numeric',
-      q: 'f(x)=3x é definida nos reais. Quanto vale f(5)?',
+      q: 'O preço de x cópias, em reais, é f(x)=3x. Quanto custam 5 cópias, ou seja, quanto vale f(5)?',
       o: [],
       hint: 'Represente as quantidades e identifique a pergunta.',
     },
@@ -1243,7 +1243,7 @@ const data = [
       j: 0,
       t: 'funcional',
       kind: 'numeric',
-      q: 'f(x)=3x é definida nos reais. Quanto vale f(6)?',
+      q: 'O preço de x cópias, em reais, é f(x)=3x. Quanto custam 6 cópias, ou seja, quanto vale f(6)?',
       o: [],
       hint: 'Represente as quantidades e identifique a pergunta.',
     },
@@ -1252,7 +1252,7 @@ const data = [
       j: 0,
       t: 'funcional',
       kind: 'numeric',
-      q: 'f(x)=3x é definida nos reais. Quanto vale f(2)?',
+      q: 'O preço de x cópias, em reais, é f(x)=3x. Quanto custam 2 cópias, ou seja, quanto vale f(2)?',
       o: [],
       hint: 'Represente as quantidades e identifique a pergunta.',
     },
@@ -1261,7 +1261,7 @@ const data = [
       j: 0,
       t: 'funcional',
       kind: 'numeric',
-      q: 'f(x)=3x é definida nos reais. Quanto vale f(3)?',
+      q: 'O preço de x cópias, em reais, é f(x)=3x. Quanto custam 3 cópias, ou seja, quanto vale f(3)?',
       o: [],
       hint: 'Represente as quantidades e identifique a pergunta.',
     },
@@ -1270,7 +1270,7 @@ const data = [
       j: 0,
       t: 'funcao',
       kind: 'numeric',
-      q: 'Se f(x)=2x+5, quanto vale f(6)?',
+      q: 'Uma entrega de x quilômetros custa f(x)=2x+5 reais. Quanto custa a de 6 km, ou seja, quanto vale f(6)?',
       o: [],
       hint: 'Relacione entrada, saída e domínio antes de interpretar a expressão.',
     },
@@ -1279,7 +1279,7 @@ const data = [
       j: 0,
       t: 'funcao',
       kind: 'numeric',
-      q: 'Se f(x)=2x+6, quanto vale f(3)?',
+      q: 'Uma entrega de x quilômetros custa f(x)=2x+6 reais. Quanto custa a de 3 km, ou seja, quanto vale f(3)?',
       o: [],
       hint: 'Relacione entrada, saída e domínio antes de interpretar a expressão.',
     },
@@ -1288,7 +1288,7 @@ const data = [
       j: 0,
       t: 'funcao',
       kind: 'numeric',
-      q: 'Se f(x)=2x+2, quanto vale f(4)?',
+      q: 'Uma entrega de x quilômetros custa f(x)=2x+2 reais. Quanto custa a de 4 km, ou seja, quanto vale f(4)?',
       o: [],
       hint: 'Relacione entrada, saída e domínio antes de interpretar a expressão.',
     },
@@ -1297,7 +1297,7 @@ const data = [
       j: 0,
       t: 'funcao',
       kind: 'numeric',
-      q: 'Se f(x)=2x+3, quanto vale f(5)?',
+      q: 'Uma entrega de x quilômetros custa f(x)=2x+3 reais. Quanto custa a de 5 km, ou seja, quanto vale f(5)?',
       o: [],
       hint: 'Relacione entrada, saída e domínio antes de interpretar a expressão.',
     },
@@ -1306,7 +1306,7 @@ const data = [
       j: 0,
       t: 'equacao',
       kind: 'numeric',
-      q: 'Resolva 3x+5=23.',
+      q: 'Resolva 3x+5=23. Quanto vale x?',
       o: [],
       hint: 'Diga o domínio e substitua a resposta nas condições originais.',
     },
@@ -1315,7 +1315,7 @@ const data = [
       j: 0,
       t: 'equacao',
       kind: 'numeric',
-      q: 'Resolva 3x+6=15.',
+      q: 'Resolva 3x+6=15. Quanto vale x?',
       o: [],
       hint: 'Diga o domínio e substitua a resposta nas condições originais.',
     },
@@ -1324,7 +1324,7 @@ const data = [
       j: 0,
       t: 'equacao',
       kind: 'numeric',
-      q: 'Resolva 3x+2=14.',
+      q: 'Resolva 3x+2=14. Quanto vale x?',
       o: [],
       hint: 'Diga o domínio e substitua a resposta nas condições originais.',
     },
@@ -1333,7 +1333,7 @@ const data = [
       j: 0,
       t: 'equacao',
       kind: 'numeric',
-      q: 'Resolva 3x+3=18.',
+      q: 'Resolva 3x+3=18. Quanto vale x?',
       o: [],
       hint: 'Diga o domínio e substitua a resposta nas condições originais.',
     },
@@ -1414,7 +1414,7 @@ const data = [
       j: 0,
       t: 'radicais',
       kind: 'numeric',
-      q: 'Qual é a raiz quadrada não negativa de 25?',
+      q: 'Qual número positivo, multiplicado por ele mesmo, dá 25? Ele é a raiz quadrada de 25.',
       o: [],
       hint: 'Represente as quantidades e identifique a pergunta.',
     },
@@ -1423,7 +1423,7 @@ const data = [
       j: 0,
       t: 'radicais',
       kind: 'numeric',
-      q: 'Qual é a raiz quadrada não negativa de 36?',
+      q: 'Qual número positivo, multiplicado por ele mesmo, dá 36? Ele é a raiz quadrada de 36.',
       o: [],
       hint: 'Represente as quantidades e identifique a pergunta.',
     },
@@ -1432,7 +1432,7 @@ const data = [
       j: 0,
       t: 'radicais',
       kind: 'numeric',
-      q: 'Qual é a raiz quadrada não negativa de 4?',
+      q: 'Qual número positivo, multiplicado por ele mesmo, dá 4? Ele é a raiz quadrada de 4.',
       o: [],
       hint: 'Represente as quantidades e identifique a pergunta.',
     },
@@ -1441,7 +1441,7 @@ const data = [
       j: 0,
       t: 'radicais',
       kind: 'numeric',
-      q: 'Qual é a raiz quadrada não negativa de 9?',
+      q: 'Qual número positivo, multiplicado por ele mesmo, dá 9? Ele é a raiz quadrada de 9.',
       o: [],
       hint: 'Represente as quantidades e identifique a pergunta.',
     },
@@ -1450,7 +1450,7 @@ const data = [
       j: 0,
       t: 'polinomio',
       kind: 'numeric',
-      q: 'P(x)=x²−5x+6. Calcule P(1).',
+      q: 'P(x)=x²−5x+6. Quanto vale P(1), ou seja, a conta com x igual a 1?',
       o: [],
       hint: 'Represente as quantidades e identifique a pergunta.',
     },
@@ -1459,7 +1459,7 @@ const data = [
       j: 0,
       t: 'polinomio',
       kind: 'numeric',
-      q: 'P(x)=x²−6x+3. Calcule P(1).',
+      q: 'P(x)=x²−6x+3. Quanto vale P(1), ou seja, a conta com x igual a 1?',
       o: [],
       hint: 'Represente as quantidades e identifique a pergunta.',
     },
@@ -1468,7 +1468,7 @@ const data = [
       j: 0,
       t: 'polinomio',
       kind: 'numeric',
-      q: 'P(x)=x²−2x+4. Calcule P(1).',
+      q: 'P(x)=x²−2x+4. Quanto vale P(1), ou seja, a conta com x igual a 1?',
       o: [],
       hint: 'Represente as quantidades e identifique a pergunta.',
     },
@@ -1477,7 +1477,7 @@ const data = [
       j: 0,
       t: 'polinomio',
       kind: 'numeric',
-      q: 'P(x)=x²−3x+5. Calcule P(1).',
+      q: 'P(x)=x²−3x+5. Quanto vale P(1), ou seja, a conta com x igual a 1?',
       o: [],
       hint: 'Represente as quantidades e identifique a pergunta.',
     },
@@ -1486,7 +1486,7 @@ const data = [
       j: 0,
       t: 'recorrencia',
       kind: 'numeric',
-      q: 'Uma PA começa em 5 e tem razão 3. Qual é o décimo termo?',
+      q: 'Uma progressão aritmética (PA) começa em 5 e soma sempre 3. Qual é o décimo termo?',
       o: [],
       hint: 'Represente as quantidades e identifique a pergunta.',
     },
@@ -1495,7 +1495,7 @@ const data = [
       j: 0,
       t: 'recorrencia',
       kind: 'numeric',
-      q: 'Uma PA começa em 6 e tem razão 3. Qual é o décimo termo?',
+      q: 'Uma progressão aritmética (PA) começa em 6 e soma sempre 3. Qual é o décimo termo?',
       o: [],
       hint: 'Represente as quantidades e identifique a pergunta.',
     },
@@ -1504,7 +1504,7 @@ const data = [
       j: 0,
       t: 'recorrencia',
       kind: 'numeric',
-      q: 'Uma PA começa em 2 e tem razão 3. Qual é o décimo termo?',
+      q: 'Uma progressão aritmética (PA) começa em 2 e soma sempre 3. Qual é o décimo termo?',
       o: [],
       hint: 'Represente as quantidades e identifique a pergunta.',
     },
@@ -1513,7 +1513,7 @@ const data = [
       j: 0,
       t: 'recorrencia',
       kind: 'numeric',
-      q: 'Uma PA começa em 3 e tem razão 3. Qual é o décimo termo?',
+      q: 'Uma progressão aritmética (PA) começa em 3 e soma sempre 3. Qual é o décimo termo?',
       o: [],
       hint: 'Represente as quantidades e identifique a pergunta.',
     },
@@ -1522,7 +1522,7 @@ const data = [
       j: 0,
       t: 'inducao',
       kind: 'numeric',
-      q: 'Calcule a soma dos primeiros 7 números ímpares, sabendo que ela é n².',
+      q: 'Some os 7 primeiros números ímpares: 1 + 3 + 5 + ... A soma de n ímpares dá n × n. Quanto dá aqui?',
       o: [],
       hint: 'Represente as quantidades e identifique a pergunta.',
     },
@@ -1531,7 +1531,7 @@ const data = [
       j: 0,
       t: 'inducao',
       kind: 'numeric',
-      q: 'Calcule a soma dos primeiros 8 números ímpares, sabendo que ela é n².',
+      q: 'Some os 8 primeiros números ímpares: 1 + 3 + 5 + ... A soma de n ímpares dá n × n. Quanto dá aqui?',
       o: [],
       hint: 'Represente as quantidades e identifique a pergunta.',
     },
@@ -1540,7 +1540,7 @@ const data = [
       j: 0,
       t: 'inducao',
       kind: 'numeric',
-      q: 'Calcule a soma dos primeiros 4 números ímpares, sabendo que ela é n².',
+      q: 'Some os 4 primeiros números ímpares: 1 + 3 + 5 + ... A soma de n ímpares dá n × n. Quanto dá aqui?',
       o: [],
       hint: 'Represente as quantidades e identifique a pergunta.',
     },
@@ -1549,7 +1549,7 @@ const data = [
       j: 0,
       t: 'inducao',
       kind: 'numeric',
-      q: 'Calcule a soma dos primeiros 5 números ímpares, sabendo que ela é n².',
+      q: 'Some os 5 primeiros números ímpares: 1 + 3 + 5 + ... A soma de n ímpares dá n × n. Quanto dá aqui?',
       o: [],
       hint: 'Represente as quantidades e identifique a pergunta.',
     },
@@ -1594,7 +1594,7 @@ const data = [
       j: 0,
       t: 'poligonos',
       kind: 'numeric',
-      q: 'Um polígono convexo tem 8 lados. Em quantos triângulos ele se divide ao traçar todas as diagonais a partir de um vértice?',
+      q: 'Um polígono convexo tem 8 lados. De um canto só, trace uma reta até cada um dos outros cantos. Em quantos triângulos ele fica dividido?',
       o: [],
       hint: 'Represente as quantidades e identifique a pergunta.',
     },
@@ -1603,7 +1603,7 @@ const data = [
       j: 0,
       t: 'poligonos',
       kind: 'numeric',
-      q: 'Um polígono convexo tem 9 lados. Em quantos triângulos ele se divide ao traçar todas as diagonais a partir de um vértice?',
+      q: 'Um polígono convexo tem 9 lados. De um canto só, trace uma reta até cada um dos outros cantos. Em quantos triângulos ele fica dividido?',
       o: [],
       hint: 'Represente as quantidades e identifique a pergunta.',
     },
@@ -1612,7 +1612,7 @@ const data = [
       j: 0,
       t: 'poligonos',
       kind: 'numeric',
-      q: 'Um polígono convexo tem 5 lados. Em quantos triângulos ele se divide ao traçar todas as diagonais a partir de um vértice?',
+      q: 'Um polígono convexo tem 5 lados. De um canto só, trace uma reta até cada um dos outros cantos. Em quantos triângulos ele fica dividido?',
       o: [],
       hint: 'Represente as quantidades e identifique a pergunta.',
     },
@@ -1621,7 +1621,7 @@ const data = [
       j: 0,
       t: 'poligonos',
       kind: 'numeric',
-      q: 'Um polígono convexo tem 6 lados. Em quantos triângulos ele se divide ao traçar todas as diagonais a partir de um vértice?',
+      q: 'Um polígono convexo tem 6 lados. De um canto só, trace uma reta até cada um dos outros cantos. Em quantos triângulos ele fica dividido?',
       o: [],
       hint: 'Represente as quantidades e identifique a pergunta.',
     },
@@ -1630,7 +1630,7 @@ const data = [
       j: 0,
       t: 'circulo',
       kind: 'numeric',
-      q: 'Qual é a área dividida por π de um círculo de raio 5?',
+      q: 'A área de um círculo é π × raio × raio. Com raio 5, que número fica multiplicando o π?',
       o: [],
       hint: 'Represente as quantidades e identifique a pergunta.',
     },
@@ -1639,7 +1639,7 @@ const data = [
       j: 0,
       t: 'circulo',
       kind: 'numeric',
-      q: 'Qual é a área dividida por π de um círculo de raio 6?',
+      q: 'A área de um círculo é π × raio × raio. Com raio 6, que número fica multiplicando o π?',
       o: [],
       hint: 'Represente as quantidades e identifique a pergunta.',
     },
@@ -1648,7 +1648,7 @@ const data = [
       j: 0,
       t: 'circulo',
       kind: 'numeric',
-      q: 'Qual é a área dividida por π de um círculo de raio 2?',
+      q: 'A área de um círculo é π × raio × raio. Com raio 2, que número fica multiplicando o π?',
       o: [],
       hint: 'Represente as quantidades e identifique a pergunta.',
     },
@@ -1657,7 +1657,7 @@ const data = [
       j: 0,
       t: 'circulo',
       kind: 'numeric',
-      q: 'Qual é a área dividida por π de um círculo de raio 3?',
+      q: 'A área de um círculo é π × raio × raio. Com raio 3, que número fica multiplicando o π?',
       o: [],
       hint: 'Represente as quantidades e identifique a pergunta.',
     },
@@ -1666,7 +1666,7 @@ const data = [
       j: 0,
       t: 'pitagoras',
       kind: 'numeric',
-      q: 'Um triângulo retângulo tem catetos 15 e 20 cm. Qual é a hipotenusa?',
+      q: 'Um cabo vai do alto de um poste de 15 m até o chão, a 20 m do pé do poste. Quantos metros mede o cabo esticado?',
       o: [],
       hint: 'Represente as quantidades e identifique a pergunta.',
     },
@@ -1675,7 +1675,7 @@ const data = [
       j: 0,
       t: 'pitagoras',
       kind: 'numeric',
-      q: 'Um triângulo retângulo tem catetos 18 e 24 cm. Qual é a hipotenusa?',
+      q: 'Um cabo vai do alto de um poste de 18 m até o chão, a 24 m do pé do poste. Quantos metros mede o cabo esticado?',
       o: [],
       hint: 'Represente as quantidades e identifique a pergunta.',
     },
@@ -1684,7 +1684,7 @@ const data = [
       j: 0,
       t: 'pitagoras',
       kind: 'numeric',
-      q: 'Um triângulo retângulo tem catetos 6 e 8 cm. Qual é a hipotenusa?',
+      q: 'Um cabo vai do alto de um poste de 6 m até o chão, a 8 m do pé do poste. Quantos metros mede o cabo esticado?',
       o: [],
       hint: 'Represente as quantidades e identifique a pergunta.',
     },
@@ -1693,7 +1693,7 @@ const data = [
       j: 0,
       t: 'pitagoras',
       kind: 'numeric',
-      q: 'Um triângulo retângulo tem catetos 9 e 12 cm. Qual é a hipotenusa?',
+      q: 'Um cabo vai do alto de um poste de 9 m até o chão, a 12 m do pé do poste. Quantos metros mede o cabo esticado?',
       o: [],
       hint: 'Represente as quantidades e identifique a pergunta.',
     },
@@ -1810,7 +1810,7 @@ const data = [
       j: 0,
       t: 'analitica3d',
       kind: 'numeric',
-      q: 'Qual é a distância da origem ao ponto (2,3,6)?',
+      q: 'Saindo do ponto (0,0,0), qual é a distância em linha reta até o ponto (2,3,6)?',
       o: [],
       hint: 'Represente as quantidades e identifique a pergunta.',
     },
@@ -1819,7 +1819,7 @@ const data = [
       j: 0,
       t: 'oficina-pecas',
       kind: 'numeric',
-      q: 'Antes de montar, as peças têm, respectivamente, 3, 4, 5 unidades. Quantas unidades há ao todo? Conte todas as camadas.',
+      q: 'As três peças têm 3, 4 e 5 cubinhos. Quantos cubinhos são ao todo?',
       o: [],
       hint: 'Represente as quantidades e identifique a pergunta.',
     },
@@ -2184,7 +2184,6 @@ let book = { last: {}, done: {}, notes: {}, draft: {} },
   S,
   ans,
   ready,
-  tip,
   detail,
   options,
   win = false,
@@ -2225,8 +2224,6 @@ function msg(s, p = 0) {
   f.hidden = s === D.q
   f.textContent = f.hidden ? '' : s
   f.className = p === 2 ? 'good' : ''
-  if (f.hidden) delete f.dataset.resposta
-  else f.dataset.resposta = p === 2 ? 'certa' : p === 3 ? 'dica' : 'quase'
   updateSpeech()
 }
 function repeatQ() {
@@ -2305,7 +2302,7 @@ function enter(k, reset = false) {
   if (!draft) delete S.reviewed
   ans = draft?.ans ?? ''
   win = false
-  review = !!draft?.review && openQ()
+  review = !!draft?.review && openQ() && !itemAtual()
   book.last[game] = { id }
   book.recent = [game]
   save()
@@ -2399,7 +2396,6 @@ function diary(end = false) {
 function draw() {
   options = D.o
   ready = ''
-  tip = ''
   detail = (win && S.labFeedback) || D.e || ''
   let art = solutionPanel()
   if (D.i === 193 && D.j === 1 && !win) art += pieceButtons()
@@ -2446,23 +2442,35 @@ function draw() {
   get('instruction').textContent = win
     ? detail
     : review
-      ? 'Revise sua explicação.'
+      ? ans === 'Expliquei em voz alta'
+        ? 'Compare com o que você falou'
+        : String(ans).trim()
+          ? 'Compare com a sua explicação'
+          : 'Veja uma resposta possível'
       : D.label ||
         {
           ordering: 'Toque nos passos em ordem. Toque de novo para retirar.',
           pieces: 'Use todas as peças. Confira as duas camadas.',
-          justification: 'Justifique sua conclusão.',
+          justification: openQ() ? perguntaAtual() : '',
         }[D.kind] ||
         (options.length ? 'Escolha sua resposta.' : 'Qual é sua resposta?')
+  const item = itemAtual()
+  // As perguntas já respondidas ficam acima da atual, na ordem a, b.
+  if (!win && S.feitas && openQ())
+    get('instruction').innerHTML = feitosAcima() + esc(get('instruction').textContent)
   get('answer').innerHTML = win
-    ? '<strong class="ok">✓ ' +
-      esc(openQ() ? 'Revisão registrada' : ans || 'Montagem conferida') +
-      '</strong>'
+    ? (openQ() && listaFeitos()) ||
+      '<strong class="ok">✓ ' +
+        esc(openQ() ? 'Revisão registrada' : ans || 'Montagem conferida') +
+        '</strong>'
     : openQ()
-      ? '<textarea id="written" placeholder="Minha ideia…" aria-label="Minha explicação" oninput="ans=this.value;save()">' +
-        esc(ans) +
-        '</textarea>' +
-        (review ? sample() : '')
+      ? item
+        ? campoItem(item)
+        : (review && !String(ans).trim()
+            ? ''
+            : '<textarea id="written" placeholder="Minha ideia…" aria-label="Minha explicação" oninput="ans=this.value;save()">' +
+              esc(ans) +
+              '</textarea>') + (review ? sample() : '')
       : options.length
         ? options
             .map(
@@ -2484,7 +2492,10 @@ function draw() {
   get('play').classList.toggle('reviewMode', review && !win)
   get('play').classList.toggle('assembling', D.kind === 'pieces')
   get('tray').innerHTML = '<button class="purple" onclick="diary()">✎ Diário de testes</button>'
-  get('answer').classList.toggle('long', !win && options.some((x) => x.length > 17))
+  get('answer').classList.toggle(
+    'long',
+    !win && (item?.o || options).some((x) => x.length > (item?.o?.length === 3 ? 6 : 17)),
+  )
   enhance()
   enrich()
   addLiveTools()
@@ -2500,7 +2511,7 @@ function draw() {
       : 'Continuar →'
     : review
       ? 'Revisei'
-      : openQ()
+      : openQ() && !item
         ? 'Comparar'
         : 'Conferir'
   get('check').setAttribute('aria-label', get('check').textContent.replace(' →', ''))
@@ -2549,52 +2560,57 @@ function verify() {
   if (win) return proceed()
   if (ready) return msg(ready)
   if (openQ()) {
-    if (!String(ans).trim()) {
-      get('answer').scrollIntoView({ block: 'nearest' })
-      return msg('Escreva sua ideia ou escolha “Expliquei em voz alta”.')
-    }
-    if (review && !S.reviewed?.length) {
+    const item = !review && itemAtual()
+    if (item) return conferirItem(item)
+    // Aqui a explicação é opcional: a resposta curta já foi conferida.
+    const texto = String(ans).trim()
+    if (review && texto && !S.reviewed?.length) {
       get('answer').querySelector('.self input')?.focus()
       return msg('Marque o que sua explicação já inclui ou volte para completar sua ideia.')
     }
     if (!review) {
-      S.firstTry ??= String(ans)
+      if (texto) S.firstTry ??= texto
       review = true
       save()
       draw()
-      msg('Compare sua ideia com os critérios. Você pode ajustá-la.')
+      msg(
+        texto
+          ? 'Compare a sua explicação com a resposta possível.'
+          : 'Leia a resposta possível. Se quiser, escreva a sua.',
+      )
       get('answer').scrollIntoView({ block: 'start' })
       return
     }
-    detail = S.labFeedback = 'Autoavaliação registrada. ' + D.e
+    detail = S.labFeedback = D.e
   } else if (D.kind === 'numeric' || D.kind === 'choice') {
     if (!String(ans).trim()) {
       get('answer').scrollIntoView({ block: 'nearest' })
       return msg(
         options.length
           ? 'Escolha uma resposta antes de conferir.'
-          : 'Registre sua previsão antes de conferir.',
+          : 'Escreva sua resposta antes de conferir.',
       )
     }
 
     if (!options.length && String(ans).trim().length > 40)
-      return msg('Use uma forma mais curta para a resposta.')
+      return msg('Escreva só o número da resposta.')
     if (
       D.t === 'probabilidade' &&
       D.q.includes('fração') &&
       !/^[0-9]+\s*\/\s*[1-9]\d*$/.test(String(ans).trim())
     )
-      return msg('Registre a chance como fração. Use a barra para separar as duas quantidades.')
+      return msg('Escreva a chance em fração, com a barra. Por exemplo: 1/2.')
     if (!options.length && /\/\s*0+$/.test(String(ans)))
       return msg('O denominador não pode ser zero. Confira o número depois da barra.')
     if (!options.length && !Number.isFinite(number(ans)))
-      return msg('Use um número ou uma fração com denominador diferente de zero.')
+      return msg('Escreva só um número ou uma fração, como 3/4.')
   }
   const placement =
     D.kind === 'pieces'
       ? pieces.map((_, j) => S.ar.flatMap((v, i) => (v === j + 1 ? [i] : [])))
       : []
-  const answer = D.kind === 'numeric' ? normalizedAnswer() : String(ans).trim()
+  const answer =
+    D.kind === 'numeric' ? normalizedAnswer() : openQ() ? textoEnviado() : String(ans).trim()
   get('play').inert = true
   get('check').textContent = 'Conferindo…'
   send({ type: 'submit', id, answer, pieces: placement, helped: !!book.aid?.[id] })
@@ -2605,7 +2621,8 @@ function result({ error, passed: accepted, feedback }) {
   if (error || !accepted) {
     draw()
     if (error) return msg('Não foi possível salvar. Confira a conexão e tente novamente.')
-    return msg(responseTip() || feedback || firstHint())
+    // Sem engano previsto, o servidor só diz “acima” ou “abaixo”: aqui entra a dica da conta.
+    return msg(recado(/^Seu valor ficou/.test(feedback || '') ? '' : feedback))
   }
   if (!openQ()) S.labFeedback = feedback || 'Resposta conferida.'
   showDraft = false

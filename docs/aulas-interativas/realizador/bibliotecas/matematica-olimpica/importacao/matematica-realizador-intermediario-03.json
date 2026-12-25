@@ -85,10 +85,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma quantidade de 600 aumenta 20% e depois diminui 25% do novo valor. Qual é o resultado?",
+                    "prompt": "Um serviço de R$ 600 sobe 20%. Depois tem 25% de desconto sobre o novo preço. Quantos reais ele custa agora?",
                     "hints": [
-                      "Diga a qual quantidade a porcentagem se refere em cada etapa.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Ache o preço depois do aumento. O desconto é sobre esse preço novo.",
+                      "Quanto é 20% de 600? Some ao 600 para achar o novo valor. Os 25% são tirados desse valor novo."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -98,8 +98,25 @@
                     "solution": {
                       "value": 540.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "600×1,2×0,75=540."
+                      "misreads": [
+                        {
+                          "value": 570,
+                          "feedback": "Você juntou 20% e 25%. O desconto é sobre o preço que já subiu."
+                        },
+                        {
+                          "value": 720,
+                          "feedback": "R$ 720 é o preço depois do aumento. Falta o desconto."
+                        },
+                        {
+                          "value": 180,
+                          "feedback": "R$ 180 é o desconto. A pergunta é quanto o serviço custa agora."
+                        },
+                        {
+                          "value": 450,
+                          "feedback": "Você deu o desconto sem o aumento de 20%."
+                        }
+                      ],
+                      "explanation": "20% de 600 é 120: o preço vai a 720. 25% de 720 é 180: 720 − 180 = 540."
                     },
                     "representationTools": "math-board"
                   }
@@ -235,10 +252,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma quantidade de 200 aumenta 20% e depois diminui 25% do novo valor. Qual é o resultado?",
+                    "prompt": "Um serviço de R$ 200 sobe 20%. Depois tem 25% de desconto sobre o novo preço. Quantos reais ele custa agora?",
                     "hints": [
-                      "Diga a qual quantidade a porcentagem se refere em cada etapa.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Ache o preço depois do aumento. O desconto é sobre esse preço novo.",
+                      "Quanto é 20% de 200? Some ao 200 para achar o novo valor. Os 25% são tirados desse valor novo."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -248,8 +265,25 @@
                     "solution": {
                       "value": 180.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "200×1,2×0,75=180."
+                      "misreads": [
+                        {
+                          "value": 190,
+                          "feedback": "Você juntou 20% e 25%. O desconto é sobre o preço que já subiu."
+                        },
+                        {
+                          "value": 240,
+                          "feedback": "R$ 240 é o preço depois do aumento. Falta o desconto."
+                        },
+                        {
+                          "value": 60,
+                          "feedback": "R$ 60 é o desconto. A pergunta é quanto o serviço custa agora."
+                        },
+                        {
+                          "value": 150,
+                          "feedback": "Você deu o desconto sem o aumento de 20%."
+                        }
+                      ],
+                      "explanation": "20% de 200 é 40: o preço vai a 240. 25% de 240 é 60: 240 − 60 = 180."
                     },
                     "representationTools": "math-board"
                   }
@@ -385,10 +419,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma quantidade de 300 aumenta 20% e depois diminui 25% do novo valor. Qual é o resultado?",
+                    "prompt": "Um serviço de R$ 300 sobe 20%. Depois tem 25% de desconto sobre o novo preço. Quantos reais ele custa agora?",
                     "hints": [
-                      "Diga a qual quantidade a porcentagem se refere em cada etapa.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Ache o preço depois do aumento. O desconto é sobre esse preço novo.",
+                      "Quanto é 20% de 300? Some ao 300 para achar o novo valor. Os 25% são tirados desse valor novo."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -398,8 +432,25 @@
                     "solution": {
                       "value": 270.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "300×1,2×0,75=270."
+                      "misreads": [
+                        {
+                          "value": 285,
+                          "feedback": "Você juntou 20% e 25%. O desconto é sobre o preço que já subiu."
+                        },
+                        {
+                          "value": 360,
+                          "feedback": "R$ 360 é o preço depois do aumento. Falta o desconto."
+                        },
+                        {
+                          "value": 90,
+                          "feedback": "R$ 90 é o desconto. A pergunta é quanto o serviço custa agora."
+                        },
+                        {
+                          "value": 225,
+                          "feedback": "Você deu o desconto sem o aumento de 20%."
+                        }
+                      ],
+                      "explanation": "20% de 300 é 60: o preço vai a 360. 25% de 360 é 90: 360 − 90 = 270."
                     },
                     "representationTools": "math-board"
                   }
@@ -537,8 +588,8 @@
                     "version": 1,
                     "prompt": "Um mapa tem escala 1:5000. Um segmento de 3 cm representa quantos metros?",
                     "hints": [
-                      "Mantenha as grandezas e a unidade identificadas ao comparar a razão.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Cada centímetro do mapa vale muitos centímetros de verdade. A escala diz quantos.",
+                      "No mapa, 1 cm vale 5000 cm de verdade. Quanto valem 3 cm? Divida por 100 para passar a metros."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -551,7 +602,24 @@
                     "solution": {
                       "value": 150.0,
                       "tolerance": 0,
-                      "misreads": [],
+                      "misreads": [
+                        {
+                          "value": 15000,
+                          "feedback": "15000 está em centímetros. Falta passar para metros."
+                        },
+                        {
+                          "value": 1500,
+                          "feedback": "Para passar de centímetros para metros, divida por 100, e não por 10."
+                        },
+                        {
+                          "value": 15,
+                          "feedback": "Para passar de centímetros para metros, divida por 100, e não por 1000."
+                        },
+                        {
+                          "value": 50,
+                          "feedback": "50 metros é o que vale 1 cm no mapa. O segmento tem 3 cm."
+                        }
+                      ],
                       "explanation": "3×5000 cm=15000 cm=150 m."
                     },
                     "representationTools": "math-board"
@@ -690,8 +758,8 @@
                     "version": 1,
                     "prompt": "Um mapa tem escala 1:6000. Um segmento de 3 cm representa quantos metros?",
                     "hints": [
-                      "Mantenha as grandezas e a unidade identificadas ao comparar a razão.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Cada centímetro do mapa vale muitos centímetros de verdade. A escala diz quantos.",
+                      "No mapa, 1 cm vale 6000 cm de verdade. Quanto valem 3 cm? Divida por 100 para passar a metros."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -704,7 +772,24 @@
                     "solution": {
                       "value": 180.0,
                       "tolerance": 0,
-                      "misreads": [],
+                      "misreads": [
+                        {
+                          "value": 18000,
+                          "feedback": "18000 está em centímetros. Falta passar para metros."
+                        },
+                        {
+                          "value": 1800,
+                          "feedback": "Para passar de centímetros para metros, divida por 100, e não por 10."
+                        },
+                        {
+                          "value": 18,
+                          "feedback": "Para passar de centímetros para metros, divida por 100, e não por 1000."
+                        },
+                        {
+                          "value": 60,
+                          "feedback": "60 metros é o que vale 1 cm no mapa. O segmento tem 3 cm."
+                        }
+                      ],
                       "explanation": "3×6000 cm=18000 cm=180 m."
                     },
                     "representationTools": "math-board"
@@ -843,8 +928,8 @@
                     "version": 1,
                     "prompt": "Um mapa tem escala 1:2000. Um segmento de 3 cm representa quantos metros?",
                     "hints": [
-                      "Mantenha as grandezas e a unidade identificadas ao comparar a razão.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Cada centímetro do mapa vale muitos centímetros de verdade. A escala diz quantos.",
+                      "No mapa, 1 cm vale 2000 cm de verdade. Quanto valem 3 cm? Divida por 100 para passar a metros."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -857,7 +942,24 @@
                     "solution": {
                       "value": 60.0,
                       "tolerance": 0,
-                      "misreads": [],
+                      "misreads": [
+                        {
+                          "value": 6000,
+                          "feedback": "6000 está em centímetros. Falta passar para metros."
+                        },
+                        {
+                          "value": 600,
+                          "feedback": "Para passar de centímetros para metros, divida por 100, e não por 10."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "Para passar de centímetros para metros, divida por 100, e não por 1000."
+                        },
+                        {
+                          "value": 20,
+                          "feedback": "20 metros é o que vale 1 cm no mapa. O segmento tem 3 cm."
+                        }
+                      ],
                       "explanation": "3×2000 cm=6000 cm=60 m."
                     },
                     "representationTools": "math-board"
@@ -996,8 +1098,8 @@
                     "version": 1,
                     "prompt": "Um mapa tem escala 1:3000. Um segmento de 3 cm representa quantos metros?",
                     "hints": [
-                      "Mantenha as grandezas e a unidade identificadas ao comparar a razão.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Cada centímetro do mapa vale muitos centímetros de verdade. A escala diz quantos.",
+                      "No mapa, 1 cm vale 3000 cm de verdade. Quanto valem 3 cm? Divida por 100 para passar a metros."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1010,7 +1112,24 @@
                     "solution": {
                       "value": 90.0,
                       "tolerance": 0,
-                      "misreads": [],
+                      "misreads": [
+                        {
+                          "value": 9000,
+                          "feedback": "9000 está em centímetros. Falta passar para metros."
+                        },
+                        {
+                          "value": 900,
+                          "feedback": "Para passar de centímetros para metros, divida por 100, e não por 10."
+                        },
+                        {
+                          "value": 9,
+                          "feedback": "Para passar de centímetros para metros, divida por 100, e não por 1000."
+                        },
+                        {
+                          "value": 30,
+                          "feedback": "30 metros é o que vale 1 cm no mapa. O segmento tem 3 cm."
+                        }
+                      ],
                       "explanation": "3×3000 cm=9000 cm=90 m."
                     },
                     "representationTools": "math-board"
@@ -1149,8 +1268,8 @@
                     "version": 1,
                     "prompt": "Dois quadrados de lado 5 cm são unidos por um lado inteiro. Qual é o perímetro externo?",
                     "hints": [
-                      "Acompanhe somente o contorno externo; observe bordas compartilhadas.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Conte só os lados que ficam por fora. O lado colado não entra.",
+                      "Cada quadrado tem 4 lados de 5 cm. O lado colado some nos dois quadrados. Quantos lados de 5 cm continuam por fora?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1163,7 +1282,20 @@
                     "solution": {
                       "value": 30.0,
                       "tolerance": 0,
-                      "misreads": [],
+                      "misreads": [
+                        {
+                          "value": 40,
+                          "feedback": "Você somou os quatro lados dos dois quadrados. O lado colado não fica por fora."
+                        },
+                        {
+                          "value": 35,
+                          "feedback": "O lado colado some nos dois quadrados. Você descontou só um."
+                        },
+                        {
+                          "value": 50,
+                          "feedback": "Essa é a área. O perímetro é o contorno por fora."
+                        }
+                      ],
                       "explanation": "A soma dos perímetros é 40; o lado compartilhado foi contado duas vezes: 40−10=30."
                     },
                     "representationTools": "math-board"
@@ -1302,8 +1434,8 @@
                     "version": 1,
                     "prompt": "Dois quadrados de lado 6 cm são unidos por um lado inteiro. Qual é o perímetro externo?",
                     "hints": [
-                      "Acompanhe somente o contorno externo; observe bordas compartilhadas.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Conte só os lados que ficam por fora. O lado colado não entra.",
+                      "Cada quadrado tem 4 lados de 6 cm. O lado colado some nos dois quadrados. Quantos lados de 6 cm continuam por fora?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1316,7 +1448,20 @@
                     "solution": {
                       "value": 36.0,
                       "tolerance": 0,
-                      "misreads": [],
+                      "misreads": [
+                        {
+                          "value": 48,
+                          "feedback": "Você somou os quatro lados dos dois quadrados. O lado colado não fica por fora."
+                        },
+                        {
+                          "value": 42,
+                          "feedback": "O lado colado some nos dois quadrados. Você descontou só um."
+                        },
+                        {
+                          "value": 72,
+                          "feedback": "Essa é a área. O perímetro é o contorno por fora."
+                        }
+                      ],
                       "explanation": "A soma dos perímetros é 48; o lado compartilhado foi contado duas vezes: 48−12=36."
                     },
                     "representationTools": "math-board"
@@ -1455,8 +1600,8 @@
                     "version": 1,
                     "prompt": "Dois quadrados de lado 2 cm são unidos por um lado inteiro. Qual é o perímetro externo?",
                     "hints": [
-                      "Acompanhe somente o contorno externo; observe bordas compartilhadas.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Conte só os lados que ficam por fora. O lado colado não entra.",
+                      "Cada quadrado tem 4 lados de 2 cm. O lado colado some nos dois quadrados. Quantos lados de 2 cm continuam por fora?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1469,7 +1614,20 @@
                     "solution": {
                       "value": 12.0,
                       "tolerance": 0,
-                      "misreads": [],
+                      "misreads": [
+                        {
+                          "value": 16,
+                          "feedback": "Você somou os quatro lados dos dois quadrados. O lado colado não fica por fora."
+                        },
+                        {
+                          "value": 14,
+                          "feedback": "O lado colado some nos dois quadrados. Você descontou só um."
+                        },
+                        {
+                          "value": 8,
+                          "feedback": "Essa é a área. O perímetro é o contorno por fora."
+                        }
+                      ],
                       "explanation": "A soma dos perímetros é 16; o lado compartilhado foi contado duas vezes: 16−4=12."
                     },
                     "representationTools": "math-board"
@@ -1608,8 +1766,8 @@
                     "version": 1,
                     "prompt": "Dois quadrados de lado 3 cm são unidos por um lado inteiro. Qual é o perímetro externo?",
                     "hints": [
-                      "Acompanhe somente o contorno externo; observe bordas compartilhadas.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Conte só os lados que ficam por fora. O lado colado não entra.",
+                      "Cada quadrado tem 4 lados de 3 cm. O lado colado some nos dois quadrados. Quantos lados de 3 cm continuam por fora?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1622,7 +1780,16 @@
                     "solution": {
                       "value": 18.0,
                       "tolerance": 0,
-                      "misreads": [],
+                      "misreads": [
+                        {
+                          "value": 24,
+                          "feedback": "Você somou os quatro lados dos dois quadrados. O lado colado não fica por fora."
+                        },
+                        {
+                          "value": 21,
+                          "feedback": "O lado colado some nos dois quadrados. Você descontou só um."
+                        }
+                      ],
                       "explanation": "A soma dos perímetros é 24; o lado compartilhado foi contado duas vezes: 24−6=18."
                     },
                     "representationTools": "math-board"
@@ -1759,10 +1926,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "12 pessoas usam A, 12 usam B e 3 usam ambos. Quantas usam pelo menos um?",
+                    "prompt": "12 pessoas usam A, 12 usam B e 3 usam os dois. Quantas pessoas usam pelo menos um?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Quem usa os dois aparece nas duas contagens.",
+                      "Some 12 e 12. As 3 pessoas que usam os dois entraram duas vezes nessa soma. Quantas vezes elas devem contar?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1772,8 +1939,21 @@
                     "solution": {
                       "value": 21.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Some e retire a interseção: 12+12−3=21."
+                      "misreads": [
+                        {
+                          "value": 24,
+                          "feedback": "As 3 pessoas que usam os dois foram contadas duas vezes."
+                        },
+                        {
+                          "value": 27,
+                          "feedback": "Não some as 3 de novo. Elas já estão nos dois grupos."
+                        },
+                        {
+                          "value": 18,
+                          "feedback": "Você descontou as 3 duas vezes. Elas contam uma vez."
+                        }
+                      ],
+                      "explanation": "12 + 12 = 24 conta duas vezes as 3 que usam os dois. 24 − 3 = 21."
                     },
                     "representationTools": "math-board"
                   }
@@ -1909,10 +2089,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "13 pessoas usam A, 9 usam B e 3 usam ambos. Quantas usam pelo menos um?",
+                    "prompt": "13 pessoas usam A, 9 usam B e 3 usam os dois. Quantas pessoas usam pelo menos um?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Quem usa os dois aparece nas duas contagens.",
+                      "Some 13 e 9. As 3 pessoas que usam os dois entraram duas vezes nessa soma. Quantas vezes elas devem contar?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1922,8 +2102,21 @@
                     "solution": {
                       "value": 19.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Some e retire a interseção: 13+9−3=19."
+                      "misreads": [
+                        {
+                          "value": 22,
+                          "feedback": "As 3 pessoas que usam os dois foram contadas duas vezes."
+                        },
+                        {
+                          "value": 25,
+                          "feedback": "Não some as 3 de novo. Elas já estão nos dois grupos."
+                        },
+                        {
+                          "value": 16,
+                          "feedback": "Você descontou as 3 duas vezes. Elas contam uma vez."
+                        }
+                      ],
+                      "explanation": "13 + 9 = 22 conta duas vezes as 3 que usam os dois. 22 − 3 = 19."
                     },
                     "representationTools": "math-board"
                   }
@@ -2059,10 +2252,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "9 pessoas usam A, 10 usam B e 3 usam ambos. Quantas usam pelo menos um?",
+                    "prompt": "9 pessoas usam A, 10 usam B e 3 usam os dois. Quantas pessoas usam pelo menos um?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Quem usa os dois aparece nas duas contagens.",
+                      "Some 9 e 10. As 3 pessoas que usam os dois entraram duas vezes nessa soma. Quantas vezes elas devem contar?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2072,8 +2265,21 @@
                     "solution": {
                       "value": 16.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Some e retire a interseção: 9+10−3=16."
+                      "misreads": [
+                        {
+                          "value": 19,
+                          "feedback": "As 3 pessoas que usam os dois foram contadas duas vezes."
+                        },
+                        {
+                          "value": 22,
+                          "feedback": "Não some as 3 de novo. Elas já estão nos dois grupos."
+                        },
+                        {
+                          "value": 13,
+                          "feedback": "Você descontou as 3 duas vezes. Elas contam uma vez."
+                        }
+                      ],
+                      "explanation": "9 + 10 = 19 conta duas vezes as 3 que usam os dois. 19 − 3 = 16."
                     },
                     "representationTools": "math-board"
                   }
@@ -2209,10 +2415,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "10 pessoas usam A, 11 usam B e 3 usam ambos. Quantas usam pelo menos um?",
+                    "prompt": "10 pessoas usam A, 11 usam B e 3 usam os dois. Quantas pessoas usam pelo menos um?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Quem usa os dois aparece nas duas contagens.",
+                      "Some 10 e 11. As 3 pessoas que usam os dois entraram duas vezes nessa soma. Quantas vezes elas devem contar?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2222,8 +2428,21 @@
                     "solution": {
                       "value": 18.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Some e retire a interseção: 10+11−3=18."
+                      "misreads": [
+                        {
+                          "value": 21,
+                          "feedback": "As 3 pessoas que usam os dois foram contadas duas vezes."
+                        },
+                        {
+                          "value": 24,
+                          "feedback": "Não some as 3 de novo. Elas já estão nos dois grupos."
+                        },
+                        {
+                          "value": 15,
+                          "feedback": "Você descontou as 3 duas vezes. Elas contam uma vez."
+                        }
+                      ],
+                      "explanation": "10 + 11 = 21 conta duas vezes as 3 que usam os dois. 21 − 3 = 18."
                     },
                     "representationTools": "math-board"
                   }
@@ -2359,10 +2578,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Calcule 4005−1766 e confira pela operação inversa.",
+                    "prompt": "Calcule 4005−1766. Confira somando de volta.",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "As dezenas e as centenas do primeiro número são zero. Troque 1 milhar para ter de onde tirar.",
+                      "Troque um milhar: 4005 é o mesmo que 3 milhares, 9 centenas, 9 dezenas e 15 unidades. Agora tire 1766, uma ordem de cada vez."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2372,8 +2591,25 @@
                     "solution": {
                       "value": 2239.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Reagrupe pelas ordens e subtraia. O resultado é 2239; somando o que foi retirado, reconstrói 4005."
+                      "misreads": [
+                        {
+                          "value": 3761,
+                          "feedback": "Em cada coluna você tirou o menor do maior. Quando não dá para tirar, troque uma ordem maior."
+                        },
+                        {
+                          "value": 3239,
+                          "feedback": "Você trocou 1 milhar, mas não descontou ele. Ficam 3 milhares."
+                        },
+                        {
+                          "value": 2249,
+                          "feedback": "Uma dezena foi trocada por 10 unidades. Ficam 9 dezenas, e não 10."
+                        },
+                        {
+                          "value": 5771,
+                          "feedback": "Você somou. A conta é de menos."
+                        }
+                      ],
+                      "explanation": "4005 − 1766 = 2239. Confira: 2239 + 1766 = 4005."
                     },
                     "representationTools": "math-board"
                   }
@@ -2509,10 +2745,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Calcule 4006−1736 e confira pela operação inversa.",
+                    "prompt": "Calcule 4006−1736. Confira somando de volta.",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "As dezenas e as centenas do primeiro número são zero. Troque 1 milhar para ter de onde tirar.",
+                      "Troque um milhar: 4006 é o mesmo que 3 milhares, 9 centenas, 9 dezenas e 16 unidades. Agora tire 1736, uma ordem de cada vez."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2522,8 +2758,25 @@
                     "solution": {
                       "value": 2270.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Reagrupe pelas ordens e subtraia. O resultado é 2270; somando o que foi retirado, reconstrói 4006."
+                      "misreads": [
+                        {
+                          "value": 3730,
+                          "feedback": "Em cada coluna você tirou o menor do maior. Quando não dá para tirar, troque uma ordem maior."
+                        },
+                        {
+                          "value": 3270,
+                          "feedback": "Você trocou 1 milhar, mas não descontou ele. Ficam 3 milhares."
+                        },
+                        {
+                          "value": 2370,
+                          "feedback": "Uma centena foi trocada por 10 dezenas. Ficam 9 centenas, e não 10."
+                        },
+                        {
+                          "value": 5742,
+                          "feedback": "Você somou. A conta é de menos."
+                        }
+                      ],
+                      "explanation": "4006 − 1736 = 2270. Confira: 2270 + 1736 = 4006."
                     },
                     "representationTools": "math-board"
                   }
@@ -2659,10 +2912,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Calcule 4002−1746 e confira pela operação inversa.",
+                    "prompt": "Calcule 4002−1746. Confira somando de volta.",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "As dezenas e as centenas do primeiro número são zero. Troque 1 milhar para ter de onde tirar.",
+                      "Troque um milhar: 4002 é o mesmo que 3 milhares, 9 centenas, 9 dezenas e 12 unidades. Agora tire 1746, uma ordem de cada vez."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2672,8 +2925,25 @@
                     "solution": {
                       "value": 2256.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Reagrupe pelas ordens e subtraia. O resultado é 2256; somando o que foi retirado, reconstrói 4002."
+                      "misreads": [
+                        {
+                          "value": 3744,
+                          "feedback": "Em cada coluna você tirou o menor do maior. Quando não dá para tirar, troque uma ordem maior."
+                        },
+                        {
+                          "value": 3256,
+                          "feedback": "Você trocou 1 milhar, mas não descontou ele. Ficam 3 milhares."
+                        },
+                        {
+                          "value": 2266,
+                          "feedback": "Uma dezena foi trocada por 10 unidades. Ficam 9 dezenas, e não 10."
+                        },
+                        {
+                          "value": 5748,
+                          "feedback": "Você somou. A conta é de menos."
+                        }
+                      ],
+                      "explanation": "4002 − 1746 = 2256. Confira: 2256 + 1746 = 4002."
                     },
                     "representationTools": "math-board"
                   }
@@ -2809,10 +3079,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Calcule 4003−1756 e confira pela operação inversa.",
+                    "prompt": "Calcule 4003−1756. Confira somando de volta.",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "As dezenas e as centenas do primeiro número são zero. Troque 1 milhar para ter de onde tirar.",
+                      "Troque um milhar: 4003 é o mesmo que 3 milhares, 9 centenas, 9 dezenas e 13 unidades. Agora tire 1756, uma ordem de cada vez."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2822,8 +3092,25 @@
                     "solution": {
                       "value": 2247.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Reagrupe pelas ordens e subtraia. O resultado é 2247; somando o que foi retirado, reconstrói 4003."
+                      "misreads": [
+                        {
+                          "value": 3753,
+                          "feedback": "Em cada coluna você tirou o menor do maior. Quando não dá para tirar, troque uma ordem maior."
+                        },
+                        {
+                          "value": 3247,
+                          "feedback": "Você trocou 1 milhar, mas não descontou ele. Ficam 3 milhares."
+                        },
+                        {
+                          "value": 2257,
+                          "feedback": "Uma dezena foi trocada por 10 unidades. Ficam 9 dezenas, e não 10."
+                        },
+                        {
+                          "value": 5759,
+                          "feedback": "Você somou. A conta é de menos."
+                        }
+                      ],
+                      "explanation": "4003 − 1756 = 2247. Confira: 2247 + 1756 = 4003."
                     },
                     "representationTools": "math-board"
                   }
@@ -2961,8 +3248,8 @@
                     "version": 1,
                     "prompt": "Um retângulo mede 25 por 16. Divida os dois lados em dezenas e unidades. Qual é a soma das quatro áreas?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Separe dezenas e unidades em cada lado. São quatro contas de vezes.",
+                      "Corte o 25 em 20 e 5. Corte o 16 em 10 e 6. São quatro contas: 20 × 10, 20 × 6, 5 × 10 e 5 × 6. Some os resultados."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2972,7 +3259,20 @@
                     "solution": {
                       "value": 400.0,
                       "tolerance": 0,
-                      "misreads": [],
+                      "misreads": [
+                        {
+                          "value": 230,
+                          "feedback": "Faltaram duas áreas: 20 × 6 e 5 × 10."
+                        },
+                        {
+                          "value": 250,
+                          "feedback": "Você fez só a parte do 10. Falta a parte do 6."
+                        },
+                        {
+                          "value": 82,
+                          "feedback": "Você somou os lados, que é o contorno. A pergunta é a soma das áreas."
+                        }
+                      ],
                       "explanation": "As parcelas são 200, 120, 50 e 30; a soma é 400."
                     },
                     "representationTools": "math-board"
@@ -3111,8 +3411,8 @@
                     "version": 1,
                     "prompt": "Um retângulo mede 26 por 13. Divida os dois lados em dezenas e unidades. Qual é a soma das quatro áreas?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Separe dezenas e unidades em cada lado. São quatro contas de vezes.",
+                      "Corte o 26 em 20 e 6. Corte o 13 em 10 e 3. São quatro contas: 20 × 10, 20 × 3, 6 × 10 e 6 × 3. Some os resultados."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3122,7 +3422,20 @@
                     "solution": {
                       "value": 338.0,
                       "tolerance": 0,
-                      "misreads": [],
+                      "misreads": [
+                        {
+                          "value": 218,
+                          "feedback": "Faltaram duas áreas: 20 × 3 e 6 × 10."
+                        },
+                        {
+                          "value": 260,
+                          "feedback": "Você fez só a parte do 10. Falta a parte do 3."
+                        },
+                        {
+                          "value": 78,
+                          "feedback": "Você somou os lados, que é o contorno. A pergunta é a soma das áreas."
+                        }
+                      ],
                       "explanation": "As parcelas são 200, 60, 60 e 18; a soma é 338."
                     },
                     "representationTools": "math-board"
@@ -3261,8 +3574,8 @@
                     "version": 1,
                     "prompt": "Um retângulo mede 22 por 14. Divida os dois lados em dezenas e unidades. Qual é a soma das quatro áreas?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Separe dezenas e unidades em cada lado. São quatro contas de vezes.",
+                      "Corte o 22 em 20 e 2. Corte o 14 em 10 e 4. São quatro contas: 20 × 10, 20 × 4, 2 × 10 e 2 × 4. Some os resultados."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3272,7 +3585,20 @@
                     "solution": {
                       "value": 308.0,
                       "tolerance": 0,
-                      "misreads": [],
+                      "misreads": [
+                        {
+                          "value": 208,
+                          "feedback": "Faltaram duas áreas: 20 × 4 e 2 × 10."
+                        },
+                        {
+                          "value": 220,
+                          "feedback": "Você fez só a parte do 10. Falta a parte do 4."
+                        },
+                        {
+                          "value": 72,
+                          "feedback": "Você somou os lados, que é o contorno. A pergunta é a soma das áreas."
+                        }
+                      ],
                       "explanation": "As parcelas são 200, 80, 20 e 8; a soma é 308."
                     },
                     "representationTools": "math-board"
@@ -3411,8 +3737,8 @@
                     "version": 1,
                     "prompt": "Um retângulo mede 23 por 15. Divida os dois lados em dezenas e unidades. Qual é a soma das quatro áreas?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Separe dezenas e unidades em cada lado. São quatro contas de vezes.",
+                      "Corte o 23 em 20 e 3. Corte o 15 em 10 e 5. São quatro contas: 20 × 10, 20 × 5, 3 × 10 e 3 × 5. Some os resultados."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3422,7 +3748,20 @@
                     "solution": {
                       "value": 345.0,
                       "tolerance": 0,
-                      "misreads": [],
+                      "misreads": [
+                        {
+                          "value": 215,
+                          "feedback": "Faltaram duas áreas: 20 × 5 e 3 × 10."
+                        },
+                        {
+                          "value": 230,
+                          "feedback": "Você fez só a parte do 10. Falta a parte do 5."
+                        },
+                        {
+                          "value": 76,
+                          "feedback": "Você somou os lados, que é o contorno. A pergunta é a soma das áreas."
+                        }
+                      ],
                       "explanation": "As parcelas são 200, 100, 30 e 15; a soma é 345."
                     },
                     "representationTools": "math-board"
@@ -3561,8 +3900,8 @@
                     "version": 1,
                     "prompt": "Qual é o resto de 1106 dividido por 7?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Procure o maior número da tabuada do 7 que cabe no total.",
+                      "7 × 150 dá 1050. Tire 1050 de 1106. Divida só o que ficou por 7 e veja o que sobra."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3572,8 +3911,17 @@
                     "solution": {
                       "value": 0.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "1106=7×158+0."
+                      "misreads": [
+                        {
+                          "value": 158,
+                          "feedback": "158 é quantas vezes o 7 cabe. A pergunta é o que sobra."
+                        },
+                        {
+                          "value": 7,
+                          "feedback": "O resto é sempre menor que 7. Se sobram 7, cabe mais um grupo."
+                        }
+                      ],
+                      "explanation": "1106 = 7 × 158 + 0. O resto é 0."
                     },
                     "representationTools": "math-board"
                   }
@@ -3711,8 +4059,8 @@
                     "version": 1,
                     "prompt": "Qual é o resto de 1123 dividido por 7?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Procure o maior número da tabuada do 7 que cabe no total.",
+                      "7 × 150 dá 1050. Tire 1050 de 1123. Divida só o que ficou por 7 e veja o que sobra."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3722,8 +4070,21 @@
                     "solution": {
                       "value": 3.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "1123=7×160+3."
+                      "misreads": [
+                        {
+                          "value": 160,
+                          "feedback": "160 é quantas vezes o 7 cabe. A pergunta é o que sobra."
+                        },
+                        {
+                          "value": 7,
+                          "feedback": "O resto é sempre menor que 7. Se sobram 7, cabe mais um grupo."
+                        },
+                        {
+                          "value": 0,
+                          "feedback": "7 × 160 dá 1120. Compare com 1123."
+                        }
+                      ],
+                      "explanation": "1123 = 7 × 160 + 3. O resto é 3."
                     },
                     "representationTools": "math-board"
                   }
@@ -3861,8 +4222,8 @@
                     "version": 1,
                     "prompt": "Qual é o resto de 1044 dividido por 7?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Procure o maior número da tabuada do 7 que cabe no total.",
+                      "7 × 140 dá 980. Tire 980 de 1044. Divida só o que ficou por 7 e veja o que sobra."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3872,8 +4233,21 @@
                     "solution": {
                       "value": 1.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "1044=7×149+1."
+                      "misreads": [
+                        {
+                          "value": 149,
+                          "feedback": "149 é quantas vezes o 7 cabe. A pergunta é o que sobra."
+                        },
+                        {
+                          "value": 7,
+                          "feedback": "O resto é sempre menor que 7. Se sobram 7, cabe mais um grupo."
+                        },
+                        {
+                          "value": 0,
+                          "feedback": "7 × 149 dá 1043. Compare com 1044."
+                        }
+                      ],
+                      "explanation": "1044 = 7 × 149 + 1. O resto é 1."
                     },
                     "representationTools": "math-board"
                   }
@@ -4011,8 +4385,8 @@
                     "version": 1,
                     "prompt": "Qual é o resto de 1065 dividido por 7?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Procure o maior número da tabuada do 7 que cabe no total.",
+                      "7 × 150 dá 1050. Tire 1050 de 1065. Divida só o que ficou por 7 e veja o que sobra."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4022,8 +4396,21 @@
                     "solution": {
                       "value": 1.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "1065=7×152+1."
+                      "misreads": [
+                        {
+                          "value": 152,
+                          "feedback": "152 é quantas vezes o 7 cabe. A pergunta é o que sobra."
+                        },
+                        {
+                          "value": 7,
+                          "feedback": "O resto é sempre menor que 7. Se sobram 7, cabe mais um grupo."
+                        },
+                        {
+                          "value": 0,
+                          "feedback": "7 × 152 dá 1064. Compare com 1065."
+                        }
+                      ],
+                      "explanation": "1065 = 7 × 152 + 1. O resto é 1."
                     },
                     "representationTools": "math-board"
                   }
@@ -4161,8 +4548,8 @@
                     "version": 1,
                     "prompt": "Qual é a soma dos ângulos internos de um polígono convexo com 8 lados?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "De um canto só, trace retas até os outros cantos. Conte os triângulos.",
+                      "Ligue um só vértice aos outros. O número de triângulos é 2 a menos que os 8 lados. Cada triângulo vale 180°."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4172,7 +4559,24 @@
                     "solution": {
                       "value": 1080.0,
                       "tolerance": 0,
-                      "misreads": [],
+                      "misreads": [
+                        {
+                          "value": 1440,
+                          "feedback": "Você contou 8 triângulos. De um canto só saem menos que isso."
+                        },
+                        {
+                          "value": 135,
+                          "feedback": "Essa é a medida de um ângulo só. A pergunta é a soma de todos."
+                        },
+                        {
+                          "value": 360,
+                          "feedback": "360° é a soma em uma figura de 4 lados."
+                        },
+                        {
+                          "value": 1260,
+                          "feedback": "Você contou 7 triângulos. Trace as diagonais de um canto e conte de novo."
+                        }
+                      ],
                       "explanation": "São 6 triângulos de 180°: 1080°."
                     },
                     "representationTools": "math-board"
@@ -4311,8 +4715,8 @@
                     "version": 1,
                     "prompt": "Qual é a soma dos ângulos internos de um polígono convexo com 9 lados?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "De um canto só, trace retas até os outros cantos. Conte os triângulos.",
+                      "Ligue um só vértice aos outros. O número de triângulos é 2 a menos que os 9 lados. Cada triângulo vale 180°."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4322,7 +4726,24 @@
                     "solution": {
                       "value": 1260.0,
                       "tolerance": 0,
-                      "misreads": [],
+                      "misreads": [
+                        {
+                          "value": 1620,
+                          "feedback": "Você contou 9 triângulos. De um canto só saem menos que isso."
+                        },
+                        {
+                          "value": 140,
+                          "feedback": "Essa é a medida de um ângulo só. A pergunta é a soma de todos."
+                        },
+                        {
+                          "value": 360,
+                          "feedback": "360° é a soma em uma figura de 4 lados."
+                        },
+                        {
+                          "value": 1440,
+                          "feedback": "Você contou 8 triângulos. Trace as diagonais de um canto e conte de novo."
+                        }
+                      ],
                       "explanation": "São 7 triângulos de 180°: 1260°."
                     },
                     "representationTools": "math-board"
@@ -4461,8 +4882,8 @@
                     "version": 1,
                     "prompt": "Qual é a soma dos ângulos internos de um polígono convexo com 5 lados?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "De um canto só, trace retas até os outros cantos. Conte os triângulos.",
+                      "Ligue um só vértice aos outros. O número de triângulos é 2 a menos que os 5 lados. Cada triângulo vale 180°."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4472,7 +4893,24 @@
                     "solution": {
                       "value": 540.0,
                       "tolerance": 0,
-                      "misreads": [],
+                      "misreads": [
+                        {
+                          "value": 900,
+                          "feedback": "Você contou 5 triângulos. De um canto só saem menos que isso."
+                        },
+                        {
+                          "value": 108,
+                          "feedback": "Essa é a medida de um ângulo só. A pergunta é a soma de todos."
+                        },
+                        {
+                          "value": 360,
+                          "feedback": "360° é a soma em uma figura de 4 lados."
+                        },
+                        {
+                          "value": 720,
+                          "feedback": "Você contou 4 triângulos. Trace as diagonais de um canto e conte de novo."
+                        }
+                      ],
                       "explanation": "São 3 triângulos de 180°: 540°."
                     },
                     "representationTools": "math-board"
@@ -4611,8 +5049,8 @@
                     "version": 1,
                     "prompt": "Qual é a soma dos ângulos internos de um polígono convexo com 6 lados?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "De um canto só, trace retas até os outros cantos. Conte os triângulos.",
+                      "Ligue um só vértice aos outros. O número de triângulos é 2 a menos que os 6 lados. Cada triângulo vale 180°."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4622,7 +5060,24 @@
                     "solution": {
                       "value": 720.0,
                       "tolerance": 0,
-                      "misreads": [],
+                      "misreads": [
+                        {
+                          "value": 1080,
+                          "feedback": "Você contou 6 triângulos. De um canto só saem menos que isso."
+                        },
+                        {
+                          "value": 120,
+                          "feedback": "Essa é a medida de um ângulo só. A pergunta é a soma de todos."
+                        },
+                        {
+                          "value": 360,
+                          "feedback": "360° é a soma em uma figura de 4 lados."
+                        },
+                        {
+                          "value": 900,
+                          "feedback": "Você contou 5 triângulos. Trace as diagonais de um canto e conte de novo."
+                        }
+                      ],
                       "explanation": "São 4 triângulos de 180°: 720°."
                     },
                     "representationTools": "math-board"
@@ -4761,8 +5216,8 @@
                     "version": 1,
                     "prompt": "Um número deixa resto 2 na divisão por 5. Qual resto seu triplo mais 1 deixa por 5?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Escolha um número que deixa resto 2 na divisão por 5 e faça a conta com ele.",
+                      "Escolha um número que deixa resto 2 na divisão por 5, como o 12. Faça o triplo dele e some 1. Divida por 5. O que sobra?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4772,7 +5227,16 @@
                     "solution": {
                       "value": 2.0,
                       "tolerance": 0,
-                      "misreads": [],
+                      "misreads": [
+                        {
+                          "value": 7,
+                          "feedback": "7 é o triplo de 2 mais 1. Falta dividir por 5 e ver o resto."
+                        },
+                        {
+                          "value": 1,
+                          "feedback": "Esse é o resto do triplo. Faltou somar 1."
+                        }
+                      ],
                       "explanation": "3×2+1=7, cujo resto por 5 é 2."
                     },
                     "representationTools": "math-board"
@@ -4911,8 +5375,8 @@
                     "version": 1,
                     "prompt": "Dois sinais repetem a cada 20 e 30 segundos. Tocam juntos agora. Daqui a quantos segundos voltam a coincidir?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Escreva os tempos de cada sinal. Procure o primeiro que aparece nas duas listas.",
+                      "Escreva os tempos do sinal de 20 em 20 segundos e os do sinal de 30 em 30. Qual é o primeiro tempo que aparece nas duas listas?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4925,8 +5389,29 @@
                     "solution": {
                       "value": 60.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "MMC(20,30)=60."
+                      "misreads": [
+                        {
+                          "value": 600,
+                          "feedback": "Em 600 segundos eles tocam juntos, mas não é a primeira vez."
+                        },
+                        {
+                          "value": 50,
+                          "feedback": "Você somou os tempos. Aos 50 segundos, nenhum dos dois toca."
+                        },
+                        {
+                          "value": 10,
+                          "feedback": "10 divide 20 e 30. A pergunta é um tempo em que os dois tocam."
+                        },
+                        {
+                          "value": 30,
+                          "feedback": "Aos 30 segundos só um dos sinais toca."
+                        },
+                        {
+                          "value": 120,
+                          "feedback": "Eles tocam juntos nesse tempo, mas já tocaram antes."
+                        }
+                      ],
+                      "explanation": "O sinal de 20 toca em 20, 40, 60. O de 30 toca em 30, 60. O primeiro tempo em comum é 60."
                     },
                     "representationTools": "math-board"
                   }
@@ -5064,8 +5549,8 @@
                     "version": 1,
                     "prompt": "Dois sinais repetem a cada 24 e 36 segundos. Tocam juntos agora. Daqui a quantos segundos voltam a coincidir?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Escreva os tempos de cada sinal. Procure o primeiro que aparece nas duas listas.",
+                      "Escreva os tempos do sinal de 24 em 24 segundos e os do sinal de 36 em 36. Qual é o primeiro tempo que aparece nas duas listas?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5078,8 +5563,29 @@
                     "solution": {
                       "value": 72.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "MMC(24,36)=72."
+                      "misreads": [
+                        {
+                          "value": 864,
+                          "feedback": "Em 864 segundos eles tocam juntos, mas não é a primeira vez."
+                        },
+                        {
+                          "value": 60,
+                          "feedback": "Você somou os tempos. Aos 60 segundos, nenhum dos dois toca."
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "12 divide 24 e 36. A pergunta é um tempo em que os dois tocam."
+                        },
+                        {
+                          "value": 36,
+                          "feedback": "Aos 36 segundos só um dos sinais toca."
+                        },
+                        {
+                          "value": 144,
+                          "feedback": "Eles tocam juntos nesse tempo, mas já tocaram antes."
+                        }
+                      ],
+                      "explanation": "O sinal de 24 toca em 24, 48, 72. O de 36 toca em 36, 72. O primeiro tempo em comum é 72."
                     },
                     "representationTools": "math-board"
                   }
@@ -5217,8 +5723,8 @@
                     "version": 1,
                     "prompt": "Dois sinais repetem a cada 8 e 12 segundos. Tocam juntos agora. Daqui a quantos segundos voltam a coincidir?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Escreva os tempos de cada sinal. Procure o primeiro que aparece nas duas listas.",
+                      "Escreva os tempos do sinal de 8 em 8 segundos e os do sinal de 12 em 12. Qual é o primeiro tempo que aparece nas duas listas?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5231,8 +5737,29 @@
                     "solution": {
                       "value": 24.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "MMC(8,12)=24."
+                      "misreads": [
+                        {
+                          "value": 96,
+                          "feedback": "Em 96 segundos eles tocam juntos, mas não é a primeira vez."
+                        },
+                        {
+                          "value": 20,
+                          "feedback": "Você somou os tempos. Aos 20 segundos, nenhum dos dois toca."
+                        },
+                        {
+                          "value": 4,
+                          "feedback": "4 divide 8 e 12. A pergunta é um tempo em que os dois tocam."
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "Aos 12 segundos só um dos sinais toca."
+                        },
+                        {
+                          "value": 48,
+                          "feedback": "Eles tocam juntos nesse tempo, mas já tocaram antes."
+                        }
+                      ],
+                      "explanation": "O sinal de 8 toca em 8, 16, 24. O de 12 toca em 12, 24. O primeiro tempo em comum é 24."
                     },
                     "representationTools": "math-board"
                   }

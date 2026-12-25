@@ -87,8 +87,8 @@
                     "version": 1,
                     "prompt": "Uma pessoa escreve x²=4 e conclui que x=2. A conclusão contém todas as soluções reais? Justifique e depois explique o que muda se x for uma medida de comprimento positiva.",
                     "hints": [
-                      "Diga o domínio e substitua a resposta nas condições originais.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Teste também um número negativo.",
+                      "Um número negativo vezes ele mesmo dá um resultado positivo. Existe outro número que ao quadrado dá 4? Ele serve como comprimento?"
                     ],
                     "kind": "justification",
                     "config": {
@@ -240,8 +240,8 @@
                     "version": 1,
                     "prompt": "Uma pessoa escreve x²=9 e conclui que x=3. A conclusão contém todas as soluções reais? Justifique e depois explique o que muda se x for uma medida de comprimento positiva.",
                     "hints": [
-                      "Diga o domínio e substitua a resposta nas condições originais.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Teste também um número negativo.",
+                      "Um número negativo vezes ele mesmo dá um resultado positivo. Existe outro número que ao quadrado dá 9? Ele serve como comprimento?"
                     ],
                     "kind": "justification",
                     "config": {
@@ -393,8 +393,8 @@
                     "version": 1,
                     "prompt": "Uma pessoa afirma que a raiz quadrada de (25+36) é sempre 11. Dê uma conta que teste a afirmação e explique o erro geral.",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Multiplique a resposta do colega por ela mesma.",
+                      "Some 25 + 36. Depois faça 11 × 11. Os dois resultados são iguais?"
                     ],
                     "kind": "justification",
                     "config": {
@@ -546,8 +546,8 @@
                     "version": 1,
                     "prompt": "Uma pessoa afirma que a raiz quadrada de (36+9) é sempre 9. Dê uma conta que teste a afirmação e explique o erro geral.",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Multiplique a resposta do colega por ela mesma.",
+                      "Some 36 + 9. Depois faça 9 × 9. Os dois resultados são iguais?"
                     ],
                     "kind": "justification",
                     "config": {
@@ -699,8 +699,8 @@
                     "version": 1,
                     "prompt": "Uma pessoa afirma que a raiz quadrada de (4+16) é sempre 6. Dê uma conta que teste a afirmação e explique o erro geral.",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Multiplique a resposta do colega por ela mesma.",
+                      "Some 4 + 16. Depois faça 6 × 6. Os dois resultados são iguais?"
                     ],
                     "kind": "justification",
                     "config": {
@@ -852,8 +852,8 @@
                     "version": 1,
                     "prompt": "Uma pessoa afirma que a raiz quadrada de (9+25) é sempre 8. Dê uma conta que teste a afirmação e explique o erro geral.",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Multiplique a resposta do colega por ela mesma.",
+                      "Some 9 + 25. Depois faça 8 × 8. Os dois resultados são iguais?"
                     ],
                     "kind": "justification",
                     "config": {
@@ -1005,8 +1005,8 @@
                     "version": 1,
                     "prompt": "Em um triângulo, o ângulo externo num vértice é igual à soma dos dois internos não adjacentes. Prove essa relação.",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Escreva uma soma que dá 180° com o ângulo de fora. Depois escreva outra com os três de dentro.",
+                      "O ângulo de fora e o vizinho de dentro somam 180°. Os três de dentro também somam 180°. O que as duas somas têm em comum?"
                     ],
                     "kind": "justification",
                     "config": {
@@ -1158,8 +1158,8 @@
                     "version": 1,
                     "prompt": "O raio de um círculo dobra. Compare o comprimento da circunferência e a área e explique por que os fatores são diferentes.",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Teste com raio 1 e depois com raio 2.",
+                      "Troque r por 2r nas duas contas: 2 × π × r e π × r × r. Quantas vezes o 2 novo aparece em cada uma?"
                     ],
                     "kind": "justification",
                     "config": {
@@ -1311,8 +1311,8 @@
                     "version": 1,
                     "prompt": "Os pontos A=(0,0), B=(4,0), C=(4,3) formam um triângulo. Encontre o ponto médio de AC e explique por que ele equidista dos três vértices.",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "O ponto do meio fica na metade do caminho nas duas direções.",
+                      "Ache o meio entre 0 e 4 e o meio entre 0 e 3. Depois meça a distância desse ponto até A, até B e até C."
                     ],
                     "kind": "justification",
                     "config": {
@@ -1464,8 +1464,8 @@
                     "version": 1,
                     "prompt": "Dois dados justos são lançados. Um colega diz que as somas 2 a 12 têm a mesma chance. Refute calculando as chances de soma 2 e soma 7.",
                     "hints": [
-                      "Defina os resultados possíveis e confira se têm a mesma chance.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Escreva os pares de faces que dão cada soma.",
+                      "Liste os pares que somam 2. Depois liste os que somam 7: comece com 1 e 6, passe para 2 e 5 e siga até o primeiro dado dar 6."
                     ],
                     "kind": "justification",
                     "config": {
@@ -1617,8 +1617,8 @@
                     "version": 1,
                     "prompt": "Numa operação, dois inteiros a e b são trocados por a+1 e b−1. Partindo de (3,9), é possível chegar a (5,8)? Justifique. Depois descreva um objetivo alcançável.",
                     "hints": [
-                      "Compare uma operação com a propriedade que ela pode preservar.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Faça um passo a partir do começo. O que acontece com a soma dos dois números?",
+                      "Some os dois números no começo e no alvo. A troca muda essa soma?"
                     ],
                     "kind": "justification",
                     "config": {
@@ -1770,8 +1770,8 @@
                     "version": 1,
                     "prompt": "No quadrado mágico 3×3 com 1 a 9, prove que o centro vale 5.",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Ache primeiro a soma de cada linha: some os números de 1 a 9 e divida por 3.",
+                      "Some a linha do meio, a coluna do meio e as duas diagonais. Quantas vezes o número do centro entra nessa soma?"
                     ],
                     "kind": "justification",
                     "config": {
@@ -1923,8 +1923,8 @@
                     "version": 1,
                     "prompt": "Por que o algoritmo de Euclides preserva o MDC ao trocar o par (a,b) por (b,r), com a=qb+r e b positivo?",
                     "hints": [
-                      "Registre o estado a cada ação e respeite a ordem e a parada.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Faça a divisão de a por b e veja o resto. Quem divide os dois divide também o que sobra?",
+                      "Teste com a = 45 e b = 18. Liste os divisores comuns dos dois. Depois faça o mesmo com 18 e o resto da divisão."
                     ],
                     "kind": "justification",
                     "config": {
@@ -2076,8 +2076,8 @@
                     "version": 1,
                     "prompt": "Um recipiente cilíndrico tem raio dobrado e altura reduzida à metade. Compare os volumes e explique.",
                     "hints": [
-                      "Identifique base, altura perpendicular e a grandeza pedida.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Faça uma mudança de cada vez: primeiro o raio, depois a altura.",
+                      "O raio entra duas vezes na área da base. A altura entra uma vez só no volume. Faça as duas mudanças juntas."
                     ],
                     "kind": "justification",
                     "config": {
@@ -2229,8 +2229,8 @@
                     "version": 1,
                     "prompt": "Um colega afirma que qualquer triângulo de lados 6, 8 e 10 é retângulo. Justifique a conclusão sem depender do desenho.",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Separe o maior lado. Os outros dois entram na soma.",
+                      "Faça 6 × 6 + 8 × 8. Depois faça 10 × 10. Os dois resultados são iguais?"
                     ],
                     "kind": "justification",
                     "config": {
@@ -2382,8 +2382,8 @@
                     "version": 1,
                     "prompt": "Em um triângulo, um segmento une os pontos médios de dois lados. Explique por que o triângulo menor tem um quarto da área do maior.",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Compare a base e a altura do triângulo menor com as do maior.",
+                      "Marque também o ponto do meio do terceiro lado e ligue os três pontos. Em quantos triângulos iguais o maior ficou dividido?"
                     ],
                     "kind": "justification",
                     "config": {
@@ -2535,8 +2535,8 @@
                     "version": 1,
                     "prompt": "Para x real, qual é o menor valor de (x−5)²+6? Justifique e diga quando ocorre.",
                     "hints": [
-                      "Relacione entrada, saída e domínio antes de interpretar a expressão.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Teste três valores de x e veja quando o quadrado fica menor.",
+                      "Um quadrado nunca fica abaixo de zero. Qual x deixa (x − 5)² igual a zero? Some 6 a esse zero."
                     ],
                     "kind": "justification",
                     "config": {
@@ -2688,8 +2688,8 @@
                     "version": 1,
                     "prompt": "Para x real, qual é o menor valor de (x−6)²+3? Justifique e diga quando ocorre.",
                     "hints": [
-                      "Relacione entrada, saída e domínio antes de interpretar a expressão.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Teste três valores de x e veja quando o quadrado fica menor.",
+                      "Um quadrado nunca fica abaixo de zero. Qual x deixa (x − 6)² igual a zero? Some 3 a esse zero."
                     ],
                     "kind": "justification",
                     "config": {
@@ -2841,8 +2841,8 @@
                     "version": 1,
                     "prompt": "Para x real, qual é o menor valor de (x−2)²+4? Justifique e diga quando ocorre.",
                     "hints": [
-                      "Relacione entrada, saída e domínio antes de interpretar a expressão.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Teste três valores de x e veja quando o quadrado fica menor.",
+                      "Um quadrado nunca fica abaixo de zero. Qual x deixa (x − 2)² igual a zero? Some 4 a esse zero."
                     ],
                     "kind": "justification",
                     "config": {
@@ -2994,8 +2994,8 @@
                     "version": 1,
                     "prompt": "Para x real, qual é o menor valor de (x−3)²+5? Justifique e diga quando ocorre.",
                     "hints": [
-                      "Relacione entrada, saída e domínio antes de interpretar a expressão.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Teste três valores de x e veja quando o quadrado fica menor.",
+                      "Um quadrado nunca fica abaixo de zero. Qual x deixa (x − 3)² igual a zero? Some 5 a esse zero."
                     ],
                     "kind": "justification",
                     "config": {
@@ -3147,8 +3147,8 @@
                     "version": 1,
                     "prompt": "P(x)=x²−11x+30. Fatore, encontre as raízes e explique como soma e produto confirmam a fatoração.",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Teste números pequenos no lugar do x. Quais deixam P(x) igual a zero?",
+                      "Procure dois números que multiplicados dão 30 e somados dão 11."
                     ],
                     "kind": "justification",
                     "config": {
@@ -3300,8 +3300,8 @@
                     "version": 1,
                     "prompt": "P(x)=x²−9x+18. Fatore, encontre as raízes e explique como soma e produto confirmam a fatoração.",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Teste números pequenos no lugar do x. Quais deixam P(x) igual a zero?",
+                      "Procure dois números que multiplicados dão 18 e somados dão 9."
                     ],
                     "kind": "justification",
                     "config": {
@@ -3453,8 +3453,8 @@
                     "version": 1,
                     "prompt": "P(x)=x²−6x+8. Fatore, encontre as raízes e explique como soma e produto confirmam a fatoração.",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Teste números pequenos no lugar do x. Quais deixam P(x) igual a zero?",
+                      "Procure dois números que multiplicados dão 8 e somados dão 6."
                     ],
                     "kind": "justification",
                     "config": {
@@ -3606,8 +3606,8 @@
                     "version": 1,
                     "prompt": "P(x)=x²−8x+15. Fatore, encontre as raízes e explique como soma e produto confirmam a fatoração.",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Teste números pequenos no lugar do x. Quais deixam P(x) igual a zero?",
+                      "Procure dois números que multiplicados dão 15 e somados dão 8."
                     ],
                     "kind": "justification",
                     "config": {
@@ -3759,8 +3759,8 @@
                     "version": 1,
                     "prompt": "Quantos grupos de três podem ser escolhidos entre 9 pessoas se duas pessoas específicas não podem ficar juntas? Justifique pelo complementar.",
                     "hints": [
-                      "Confira ordem, repetição e restrições antes de escolher uma contagem.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Conte primeiro como se todos pudessem ficar juntos.",
+                      "Conte todos os grupos de três: 9 × 8 × 7 ÷ 6. Depois tire os grupos em que as duas pessoas estão juntas."
                     ],
                     "kind": "justification",
                     "config": {
@@ -3912,8 +3912,8 @@
                     "version": 1,
                     "prompt": "Quantos grupos de três podem ser escolhidos entre 10 pessoas se duas pessoas específicas não podem ficar juntas? Justifique pelo complementar.",
                     "hints": [
-                      "Confira ordem, repetição e restrições antes de escolher uma contagem.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Conte primeiro como se todos pudessem ficar juntos.",
+                      "Conte todos os grupos de três: 10 × 9 × 8 ÷ 6. Depois tire os grupos em que as duas pessoas estão juntas."
                     ],
                     "kind": "justification",
                     "config": {
@@ -4065,8 +4065,8 @@
                     "version": 1,
                     "prompt": "Quantos grupos de três podem ser escolhidos entre 6 pessoas se duas pessoas específicas não podem ficar juntas? Justifique pelo complementar.",
                     "hints": [
-                      "Confira ordem, repetição e restrições antes de escolher uma contagem.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Conte primeiro como se todos pudessem ficar juntos.",
+                      "Conte todos os grupos de três: 6 × 5 × 4 ÷ 6. Depois tire os grupos em que as duas pessoas estão juntas."
                     ],
                     "kind": "justification",
                     "config": {
@@ -4218,8 +4218,8 @@
                     "version": 1,
                     "prompt": "Quantos grupos de três podem ser escolhidos entre 7 pessoas se duas pessoas específicas não podem ficar juntas? Justifique pelo complementar.",
                     "hints": [
-                      "Confira ordem, repetição e restrições antes de escolher uma contagem.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Conte primeiro como se todos pudessem ficar juntos.",
+                      "Conte todos os grupos de três: 7 × 6 × 5 ÷ 6. Depois tire os grupos em que as duas pessoas estão juntas."
                     ],
                     "kind": "justification",
                     "config": {
@@ -4371,8 +4371,8 @@
                     "version": 1,
                     "prompt": "O sistema x+y=4 e 2x+2y=8 tem uma única solução real? E x+y=4 junto de 2x+2y=9? Justifique.",
                     "hints": [
-                      "Confira o mesmo par de valores nas duas condições.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Escolha um par que some 4 e ponha na segunda equação.",
+                      "Dobre x + y = 4 dos dois lados. Compare o que aparece com 2x + 2y = 8 e depois com 2x + 2y = 9."
                     ],
                     "kind": "justification",
                     "config": {
@@ -4524,8 +4524,8 @@
                     "version": 1,
                     "prompt": "Uma sequência começa em 1 e 2. Cada novo termo é o resto da soma dos dois anteriores na divisão por 3. Encontre um ciclo e explique por que a repetição de um par determina o futuro.",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Some 1 e 2 e divida por 3. O resto é o próximo termo.",
+                      "Some os dois últimos termos e fique com o resto da divisão por 3. Siga até aparecer de novo o 1 seguido do 2."
                     ],
                     "kind": "justification",
                     "config": {
@@ -4677,8 +4677,8 @@
                     "version": 1,
                     "prompt": "Prove por indução que 1+2+...+n=n(n+1)/2 para todo inteiro n≥1. Explicite base, hipótese e passo.",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Comece pelo caso mais simples: n = 1.",
+                      "Confira o começo: com n = 1, a conta 1 × 2 ÷ 2 dá 1. Depois some k + 1 ao total até k e junte as duas parcelas."
                     ],
                     "kind": "justification",
                     "config": {
@@ -4830,8 +4830,8 @@
                     "version": 1,
                     "prompt": "Num lançamento de dado justo, A é sair par e B é sair múltiplo de três. Eles são independentes? E são disjuntos? Justifique.",
                     "hints": [
-                      "Atualize o conjunto de possibilidades pela informação recebida.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Liste as faces de A e as faces de B. Alguma aparece nas duas listas?",
+                      "Quais faces são pares e também múltiplas de três? Se existe alguma, os dois eventos podem acontecer juntos."
                     ],
                     "kind": "justification",
                     "config": {
@@ -4983,8 +4983,8 @@
                     "version": 1,
                     "prompt": "Dois lados de um triângulo medem 5 e 7. Qual é a maior área possível? Justifique e diga quando ocorre.",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Abra e feche os dois lados no painel. O que acontece com a altura?",
+                      "Use o lado de 7 como base. A altura muda com a abertura. Qual é a maior altura que o lado de 5 alcança?"
                     ],
                     "kind": "justification",
                     "config": {
@@ -5136,8 +5136,8 @@
                     "version": 1,
                     "prompt": "Uma reta é (x,y,z)=(1,0,0)+t(1,1,0). Ela encontra o plano z=2? Justifique e explique o que aconteceria com o plano z=0.",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Olhe só para o terceiro número dos pontos da reta.",
+                      "Veja o terceiro número dos pontos com t = 0, t = 1 e t = 2. Ele muda? Compare com 2 e com 0."
                     ],
                     "kind": "justification",
                     "config": {
@@ -5289,8 +5289,8 @@
                     "version": 1,
                     "prompt": "Nos racionais, f(x+y)=f(x)+f(y) e f(1)=3. Determine f(p/q), com p inteiro e q inteiro positivo, e justifique.",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Escreva o 1 como 1/2 + 1/2 e use a regra.",
+                      "Some f(1/2) com f(1/2): dá f(1), que vale 3. Faça o mesmo com q parcelas iguais a f(1/q)."
                     ],
                     "kind": "justification",
                     "config": {

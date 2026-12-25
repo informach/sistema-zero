@@ -87,8 +87,8 @@
                     "version": 1,
                     "prompt": "Uma construção tem três colunas de alturas 5, 6 e 7, todas apoiadas na mesa e completas. Quantos cubinhos há?",
                     "hints": [
-                      "Diferencie cubos, faces e vistas; confira o que pode ficar escondido.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Cada coluna tem tantos cubinhos quanto a sua altura.",
+                      "A coluna de altura 5 tem 5 cubinhos. Quantos há na de altura 6? E na de altura 7? Junte as três."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -98,7 +98,20 @@
                     "solution": {
                       "value": 18.0,
                       "tolerance": 0,
-                      "misreads": [],
+                      "misreads": [
+                        {
+                          "value": 210,
+                          "feedback": "Você multiplicou. São três colunas separadas: junte os cubinhos."
+                        },
+                        {
+                          "value": 11,
+                          "feedback": "Faltou a coluna de altura 7."
+                        },
+                        {
+                          "value": 21,
+                          "feedback": "Você contou as três colunas com a altura da maior."
+                        }
+                      ],
                       "explanation": "Somando as alturas: 5+6+7=18."
                     },
                     "representationTools": "math-board",
@@ -411,8 +424,8 @@
                     "version": 1,
                     "prompt": "Uma construção tem três colunas de alturas 6, 7 e 8, todas apoiadas na mesa e completas. Quantos cubinhos há?",
                     "hints": [
-                      "Diferencie cubos, faces e vistas; confira o que pode ficar escondido.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Cada coluna tem tantos cubinhos quanto a sua altura.",
+                      "A coluna de altura 6 tem 6 cubinhos. Quantos há na de altura 7? E na de altura 8? Junte as três."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -422,7 +435,20 @@
                     "solution": {
                       "value": 21.0,
                       "tolerance": 0,
-                      "misreads": [],
+                      "misreads": [
+                        {
+                          "value": 336,
+                          "feedback": "Você multiplicou. São três colunas separadas: junte os cubinhos."
+                        },
+                        {
+                          "value": 13,
+                          "feedback": "Faltou a coluna de altura 8."
+                        },
+                        {
+                          "value": 24,
+                          "feedback": "Você contou as três colunas com a altura da maior."
+                        }
+                      ],
                       "explanation": "Somando as alturas: 6+7+8=21."
                     },
                     "representationTools": "math-board",
@@ -759,8 +785,8 @@
                     "version": 1,
                     "prompt": "Uma construção tem três colunas de alturas 2, 3 e 4, todas apoiadas na mesa e completas. Quantos cubinhos há?",
                     "hints": [
-                      "Diferencie cubos, faces e vistas; confira o que pode ficar escondido.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Cada coluna tem tantos cubinhos quanto a sua altura.",
+                      "A coluna de altura 2 tem 2 cubinhos. Quantos há na de altura 3? E na de altura 4? Junte as três."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -770,7 +796,20 @@
                     "solution": {
                       "value": 9.0,
                       "tolerance": 0,
-                      "misreads": [],
+                      "misreads": [
+                        {
+                          "value": 24,
+                          "feedback": "Você multiplicou. São três colunas separadas: junte os cubinhos."
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "Faltou a coluna de altura 4."
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "Você contou as três colunas com a altura da maior."
+                        }
+                      ],
                       "explanation": "Somando as alturas: 2+3+4=9."
                     },
                     "representationTools": "math-board",
@@ -1011,8 +1050,8 @@
                     "version": 1,
                     "prompt": "Uma construção tem três colunas de alturas 3, 4 e 5, todas apoiadas na mesa e completas. Quantos cubinhos há?",
                     "hints": [
-                      "Diferencie cubos, faces e vistas; confira o que pode ficar escondido.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Cada coluna tem tantos cubinhos quanto a sua altura.",
+                      "A coluna de altura 3 tem 3 cubinhos. Quantos há na de altura 4? E na de altura 5? Junte as três."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1022,7 +1061,20 @@
                     "solution": {
                       "value": 12.0,
                       "tolerance": 0,
-                      "misreads": [],
+                      "misreads": [
+                        {
+                          "value": 60,
+                          "feedback": "Você multiplicou. São três colunas separadas: junte os cubinhos."
+                        },
+                        {
+                          "value": 7,
+                          "feedback": "Faltou a coluna de altura 5."
+                        },
+                        {
+                          "value": 15,
+                          "feedback": "Você contou as três colunas com a altura da maior."
+                        }
+                      ],
                       "explanation": "Somando as alturas: 3+4+5=12."
                     },
                     "representationTools": "math-board",
@@ -1287,8 +1339,8 @@
                     "version": 1,
                     "prompt": "Todos os cartões triangulares são listrados. Um cartão é listrado. Ele precisa ser triangular? Dê uma justificativa.",
                     "hints": [
-                      "Confira cada pista sem trocar possível por necessário.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Imagine um cartão quadrado com listras. A regra proíbe esse cartão?",
+                      "A regra diz como são os cartões triangulares. Ela diz alguma coisa sobre um cartão quadrado? Um quadrado pode ter listras?"
                     ],
                     "kind": "justification",
                     "config": {
@@ -1437,10 +1489,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "As medidas são 5, 7 e 12. Qual é a mediana?",
+                    "prompt": "As medidas são 12, 5 e 7. Qual é a mediana, isto é, a do meio quando elas estão em ordem?",
                     "hints": [
-                      "Leia categorias, unidade e escala antes de comparar números.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Primeiro ponha as três medidas em ordem, da menor para a maior.",
+                      "Em ordem, as medidas ficam 5, 7 e 12. Qual delas tem uma menor e uma maior ao lado?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1450,8 +1502,21 @@
                     "solution": {
                       "value": 7.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Os valores estão em ordem; a mediana é o central."
+                      "misreads": [
+                        {
+                          "value": 5,
+                          "feedback": "5 está no meio da frase. Ponha as medidas em ordem primeiro."
+                        },
+                        {
+                          "value": 8,
+                          "feedback": "8 é a média. A mediana é a medida do meio."
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "12 é a maior das três."
+                        }
+                      ],
+                      "explanation": "Em ordem, fica 5, 7 e 12. A do meio é 7."
                     },
                     "representationTools": "math-board"
                   }
@@ -1587,10 +1652,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "As medidas são 6, 8 e 13. Qual é a mediana?",
+                    "prompt": "As medidas são 13, 6 e 8. Qual é a mediana, isto é, a do meio quando elas estão em ordem?",
                     "hints": [
-                      "Leia categorias, unidade e escala antes de comparar números.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Primeiro ponha as três medidas em ordem, da menor para a maior.",
+                      "Em ordem, as medidas ficam 6, 8 e 13. Qual delas tem uma menor e uma maior ao lado?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1600,8 +1665,21 @@
                     "solution": {
                       "value": 8.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Os valores estão em ordem; a mediana é o central."
+                      "misreads": [
+                        {
+                          "value": 6,
+                          "feedback": "6 está no meio da frase. Ponha as medidas em ordem primeiro."
+                        },
+                        {
+                          "value": 9,
+                          "feedback": "9 é a média. A mediana é a medida do meio."
+                        },
+                        {
+                          "value": 13,
+                          "feedback": "13 é a maior das três."
+                        }
+                      ],
+                      "explanation": "Em ordem, fica 6, 8 e 13. A do meio é 8."
                     },
                     "representationTools": "math-board"
                   }
@@ -1737,10 +1815,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "As medidas são 2, 4 e 9. Qual é a mediana?",
+                    "prompt": "As medidas são 9, 2 e 4. Qual é a mediana, isto é, a do meio quando elas estão em ordem?",
                     "hints": [
-                      "Leia categorias, unidade e escala antes de comparar números.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Primeiro ponha as três medidas em ordem, da menor para a maior.",
+                      "Em ordem, as medidas ficam 2, 4 e 9. Qual delas tem uma menor e uma maior ao lado?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1750,8 +1828,21 @@
                     "solution": {
                       "value": 4.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Os valores estão em ordem; a mediana é o central."
+                      "misreads": [
+                        {
+                          "value": 2,
+                          "feedback": "2 está no meio da frase. Ponha as medidas em ordem primeiro."
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "5 é a média. A mediana é a medida do meio."
+                        },
+                        {
+                          "value": 9,
+                          "feedback": "9 é a maior das três."
+                        }
+                      ],
+                      "explanation": "Em ordem, fica 2, 4 e 9. A do meio é 4."
                     },
                     "representationTools": "math-board"
                   }
@@ -1887,10 +1978,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "As medidas são 3, 5 e 10. Qual é a mediana?",
+                    "prompt": "As medidas são 5, 10 e 3. Qual é a mediana, isto é, a do meio quando elas estão em ordem?",
                     "hints": [
-                      "Leia categorias, unidade e escala antes de comparar números.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Primeiro ponha as três medidas em ordem, da menor para a maior.",
+                      "Em ordem, as medidas ficam 3, 5 e 10. Qual delas tem uma menor e uma maior ao lado?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1900,8 +1991,21 @@
                     "solution": {
                       "value": 5.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Os valores estão em ordem; a mediana é o central."
+                      "misreads": [
+                        {
+                          "value": 10,
+                          "feedback": "10 está no meio da frase. Ponha as medidas em ordem primeiro."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "6 é a média. A mediana é a medida do meio."
+                        },
+                        {
+                          "value": 3,
+                          "feedback": "3 é a menor das três."
+                        }
+                      ],
+                      "explanation": "Em ordem, fica 3, 5 e 10. A do meio é 5."
                     },
                     "representationTools": "math-board"
                   }
@@ -2039,8 +2143,8 @@
                     "version": 1,
                     "prompt": "Guarde 31 peças em caixas que comportam no máximo 6. Qual é a menor quantidade de caixas para guardar todas?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Encha uma caixa de cada vez. A última pode ficar incompleta, mas também conta.",
+                      "Quantas caixas de 6 ficam cheias com 31 peças? As peças que sobram também precisam de uma caixa."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2050,7 +2154,20 @@
                     "solution": {
                       "value": 6.0,
                       "tolerance": 0,
-                      "misreads": [],
+                      "misreads": [
+                        {
+                          "value": 5,
+                          "feedback": "5 caixas guardam 30 peças. Ainda sobra peça sem caixa."
+                        },
+                        {
+                          "value": 7,
+                          "feedback": "As peças cabem, mas uma caixa fica vazia. Teste com uma a menos."
+                        },
+                        {
+                          "value": 25,
+                          "feedback": "Você subtraiu. Veja quantos grupos de 6 cabem em 31."
+                        }
+                      ],
                       "explanation": "5 caixas guardam 30, mas sobra uma peça. É necessária a caixa 6."
                     },
                     "representationTools": "math-board"
@@ -2189,8 +2306,8 @@
                     "version": 1,
                     "prompt": "Guarde 19 peças em caixas que comportam no máximo 3. Qual é a menor quantidade de caixas para guardar todas?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Encha uma caixa de cada vez. A última pode ficar incompleta, mas também conta.",
+                      "Quantas caixas de 3 ficam cheias com 19 peças? As peças que sobram também precisam de uma caixa."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2200,7 +2317,20 @@
                     "solution": {
                       "value": 7.0,
                       "tolerance": 0,
-                      "misreads": [],
+                      "misreads": [
+                        {
+                          "value": 6,
+                          "feedback": "6 caixas guardam 18 peças. Ainda sobra peça sem caixa."
+                        },
+                        {
+                          "value": 8,
+                          "feedback": "As peças cabem, mas uma caixa fica vazia. Teste com uma a menos."
+                        },
+                        {
+                          "value": 16,
+                          "feedback": "Você subtraiu. Veja quantos grupos de 3 cabem em 19."
+                        }
+                      ],
                       "explanation": "6 caixas guardam 18, mas sobra uma peça. É necessária a caixa 7."
                     },
                     "representationTools": "math-board"
@@ -2339,8 +2469,8 @@
                     "version": 1,
                     "prompt": "Guarde 9 peças em caixas que comportam no máximo 4. Qual é a menor quantidade de caixas para guardar todas?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Encha uma caixa de cada vez. A última pode ficar incompleta, mas também conta.",
+                      "Quantas caixas de 4 ficam cheias com 9 peças? As peças que sobram também precisam de uma caixa."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2350,7 +2480,20 @@
                     "solution": {
                       "value": 3.0,
                       "tolerance": 0,
-                      "misreads": [],
+                      "misreads": [
+                        {
+                          "value": 2,
+                          "feedback": "2 caixas guardam 8 peças. Ainda sobra peça sem caixa."
+                        },
+                        {
+                          "value": 4,
+                          "feedback": "As peças cabem, mas uma caixa fica vazia. Teste com uma a menos."
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "Você subtraiu. Veja quantos grupos de 4 cabem em 9."
+                        }
+                      ],
                       "explanation": "2 caixas guardam 8, mas sobra uma peça. É necessária a caixa 3."
                     },
                     "representationTools": "math-board"
@@ -2489,8 +2632,8 @@
                     "version": 1,
                     "prompt": "Guarde 16 peças em caixas que comportam no máximo 5. Qual é a menor quantidade de caixas para guardar todas?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Encha uma caixa de cada vez. A última pode ficar incompleta, mas também conta.",
+                      "Quantas caixas de 5 ficam cheias com 16 peças? As peças que sobram também precisam de uma caixa."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2500,7 +2643,20 @@
                     "solution": {
                       "value": 4.0,
                       "tolerance": 0,
-                      "misreads": [],
+                      "misreads": [
+                        {
+                          "value": 3,
+                          "feedback": "3 caixas guardam 15 peças. Ainda sobra peça sem caixa."
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "As peças cabem, mas uma caixa fica vazia. Teste com uma a menos."
+                        },
+                        {
+                          "value": 11,
+                          "feedback": "Você subtraiu. Veja quantos grupos de 5 cabem em 16."
+                        }
+                      ],
                       "explanation": "3 caixas guardam 15, mas sobra uma peça. É necessária a caixa 4."
                     },
                     "representationTools": "math-board"
@@ -2639,8 +2795,8 @@
                     "version": 1,
                     "prompt": "Uma caixa suporta 5 kg. Já contém 4650 g. Quantos gramas ainda pode receber?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Passe os quilos para gramas. Cada quilo tem 1000.",
+                      "Quantos gramas há em 5 kg? Tire os 4650 g que já estão na caixa."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2653,7 +2809,20 @@
                     "solution": {
                       "value": 350.0,
                       "tolerance": 0,
-                      "misreads": [],
+                      "misreads": [
+                        {
+                          "value": 5000,
+                          "feedback": "5000 g é o limite da caixa. Falta descontar o que já está nela."
+                        },
+                        {
+                          "value": 9650,
+                          "feedback": "Você somou. Os 4650 g já ocupam uma parte do limite."
+                        },
+                        {
+                          "value": 4150,
+                          "feedback": "Um quilo tem 1000 gramas, e não 100."
+                        }
+                      ],
                       "explanation": "O limite é 5000 g; subtraindo a massa presente, sobram 350 g."
                     },
                     "representationTools": "math-board"
@@ -2792,8 +2961,8 @@
                     "version": 1,
                     "prompt": "Uma caixa suporta 6 kg. Já contém 5650 g. Quantos gramas ainda pode receber?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Passe os quilos para gramas. Cada quilo tem 1000.",
+                      "Quantos gramas há em 6 kg? Tire os 5650 g que já estão na caixa."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2806,7 +2975,20 @@
                     "solution": {
                       "value": 350.0,
                       "tolerance": 0,
-                      "misreads": [],
+                      "misreads": [
+                        {
+                          "value": 6000,
+                          "feedback": "6000 g é o limite da caixa. Falta descontar o que já está nela."
+                        },
+                        {
+                          "value": 11650,
+                          "feedback": "Você somou. Os 5650 g já ocupam uma parte do limite."
+                        },
+                        {
+                          "value": 5050,
+                          "feedback": "Um quilo tem 1000 gramas, e não 100."
+                        }
+                      ],
                       "explanation": "O limite é 6000 g; subtraindo a massa presente, sobram 350 g."
                     },
                     "representationTools": "math-board"
@@ -2945,8 +3127,8 @@
                     "version": 1,
                     "prompt": "Uma caixa suporta 2 kg. Já contém 1650 g. Quantos gramas ainda pode receber?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Passe os quilos para gramas. Cada quilo tem 1000.",
+                      "Quantos gramas há em 2 kg? Tire os 1650 g que já estão na caixa."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2959,7 +3141,20 @@
                     "solution": {
                       "value": 350.0,
                       "tolerance": 0,
-                      "misreads": [],
+                      "misreads": [
+                        {
+                          "value": 2000,
+                          "feedback": "2000 g é o limite da caixa. Falta descontar o que já está nela."
+                        },
+                        {
+                          "value": 3650,
+                          "feedback": "Você somou. Os 1650 g já ocupam uma parte do limite."
+                        },
+                        {
+                          "value": 1450,
+                          "feedback": "Um quilo tem 1000 gramas, e não 100."
+                        }
+                      ],
                       "explanation": "O limite é 2000 g; subtraindo a massa presente, sobram 350 g."
                     },
                     "representationTools": "math-board"
@@ -3098,8 +3293,8 @@
                     "version": 1,
                     "prompt": "Uma caixa suporta 3 kg. Já contém 2650 g. Quantos gramas ainda pode receber?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Passe os quilos para gramas. Cada quilo tem 1000.",
+                      "Quantos gramas há em 3 kg? Tire os 2650 g que já estão na caixa."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3112,7 +3307,20 @@
                     "solution": {
                       "value": 350.0,
                       "tolerance": 0,
-                      "misreads": [],
+                      "misreads": [
+                        {
+                          "value": 3000,
+                          "feedback": "3000 g é o limite da caixa. Falta descontar o que já está nela."
+                        },
+                        {
+                          "value": 5650,
+                          "feedback": "Você somou. Os 2650 g já ocupam uma parte do limite."
+                        },
+                        {
+                          "value": 2350,
+                          "feedback": "Um quilo tem 1000 gramas, e não 100."
+                        }
+                      ],
                       "explanation": "O limite é 3000 g; subtraindo a massa presente, sobram 350 g."
                     },
                     "representationTools": "math-board"
@@ -3249,10 +3457,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um evento começa às 9h45 e dura 85 minutos. Em quantos minutos passa das 10h?",
+                    "prompt": "Um evento começa às 9h45 e dura 85 minutos. Quantos minutos depois das 10h ele termina?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Veja quantos minutos faltam do começo até a hora cheia.",
+                      "Quantos minutos vão das 9h45 às 10h? Tire esses minutos dos 85 do evento. O que sobra passa das 10h."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3265,7 +3473,24 @@
                     "solution": {
                       "value": 70.0,
                       "tolerance": 0,
-                      "misreads": [],
+                      "misreads": [
+                        {
+                          "value": 85,
+                          "feedback": "85 minutos é a duração toda. Uma parte dela passa antes das 10h."
+                        },
+                        {
+                          "value": 15,
+                          "feedback": "Esse é o tempo que falta para as 10h. A pergunta é o que passa delas."
+                        },
+                        {
+                          "value": 100,
+                          "feedback": "Você somou os 15 minutos. Eles passam antes das 10h."
+                        },
+                        {
+                          "value": 130,
+                          "feedback": "45 + 85 conta os minutos depois das 9h. A pergunta conta depois das 10h."
+                        }
+                      ],
                       "explanation": "Faltam 15 minutos para as dez. Restam 85−15=70 minutos."
                     },
                     "representationTools": "math-board"
@@ -3402,10 +3627,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um evento começa às 9h45 e dura 90 minutos. Em quantos minutos passa das 10h?",
+                    "prompt": "Um evento começa às 9h45 e dura 90 minutos. Quantos minutos depois das 10h ele termina?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Veja quantos minutos faltam do começo até a hora cheia.",
+                      "Quantos minutos vão das 9h45 às 10h? Tire esses minutos dos 90 do evento. O que sobra passa das 10h."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3418,7 +3643,24 @@
                     "solution": {
                       "value": 75.0,
                       "tolerance": 0,
-                      "misreads": [],
+                      "misreads": [
+                        {
+                          "value": 90,
+                          "feedback": "90 minutos é a duração toda. Uma parte dela passa antes das 10h."
+                        },
+                        {
+                          "value": 15,
+                          "feedback": "Esse é o tempo que falta para as 10h. A pergunta é o que passa delas."
+                        },
+                        {
+                          "value": 105,
+                          "feedback": "Você somou os 15 minutos. Eles passam antes das 10h."
+                        },
+                        {
+                          "value": 135,
+                          "feedback": "45 + 90 conta os minutos depois das 9h. A pergunta conta depois das 10h."
+                        }
+                      ],
                       "explanation": "Faltam 15 minutos para as dez. Restam 90−15=75 minutos."
                     },
                     "representationTools": "math-board"
@@ -3555,10 +3797,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um evento começa às 9h45 e dura 70 minutos. Em quantos minutos passa das 10h?",
+                    "prompt": "Um evento começa às 9h45 e dura 70 minutos. Quantos minutos depois das 10h ele termina?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Veja quantos minutos faltam do começo até a hora cheia.",
+                      "Quantos minutos vão das 9h45 às 10h? Tire esses minutos dos 70 do evento. O que sobra passa das 10h."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3571,7 +3813,24 @@
                     "solution": {
                       "value": 55.0,
                       "tolerance": 0,
-                      "misreads": [],
+                      "misreads": [
+                        {
+                          "value": 70,
+                          "feedback": "70 minutos é a duração toda. Uma parte dela passa antes das 10h."
+                        },
+                        {
+                          "value": 15,
+                          "feedback": "Esse é o tempo que falta para as 10h. A pergunta é o que passa delas."
+                        },
+                        {
+                          "value": 85,
+                          "feedback": "Você somou os 15 minutos. Eles passam antes das 10h."
+                        },
+                        {
+                          "value": 115,
+                          "feedback": "45 + 70 conta os minutos depois das 9h. A pergunta conta depois das 10h."
+                        }
+                      ],
                       "explanation": "Faltam 15 minutos para as dez. Restam 70−15=55 minutos."
                     },
                     "representationTools": "math-board"
@@ -3708,10 +3967,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um evento começa às 9h45 e dura 75 minutos. Em quantos minutos passa das 10h?",
+                    "prompt": "Um evento começa às 9h45 e dura 75 minutos. Quantos minutos depois das 10h ele termina?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Veja quantos minutos faltam do começo até a hora cheia.",
+                      "Quantos minutos vão das 9h45 às 10h? Tire esses minutos dos 75 do evento. O que sobra passa das 10h."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3724,7 +3983,24 @@
                     "solution": {
                       "value": 60.0,
                       "tolerance": 0,
-                      "misreads": [],
+                      "misreads": [
+                        {
+                          "value": 75,
+                          "feedback": "75 minutos é a duração toda. Uma parte dela passa antes das 10h."
+                        },
+                        {
+                          "value": 15,
+                          "feedback": "Esse é o tempo que falta para as 10h. A pergunta é o que passa delas."
+                        },
+                        {
+                          "value": 90,
+                          "feedback": "Você somou os 15 minutos. Eles passam antes das 10h."
+                        },
+                        {
+                          "value": 120,
+                          "feedback": "45 + 75 conta os minutos depois das 9h. A pergunta conta depois das 10h."
+                        }
+                      ],
                       "explanation": "Faltam 15 minutos para as dez. Restam 75−15=60 minutos."
                     },
                     "representationTools": "math-board"
@@ -3863,8 +4139,8 @@
                     "version": 1,
                     "prompt": "Com 12 quadradinhos, forme um retângulo com lados inteiros. Qual é o menor perímetro?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Que pares de números, multiplicados, dão 12?",
+                      "Os lados podem ser 1 e 12, 2 e 6 ou 3 e 4. Em qual par a soma é menor? O perímetro é o dobro dessa soma."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3874,7 +4150,24 @@
                     "solution": {
                       "value": 14.0,
                       "tolerance": 0,
-                      "misreads": [],
+                      "misreads": [
+                        {
+                          "value": 26,
+                          "feedback": "Esse é o contorno do retângulo de lados 1 e 12. Teste lados mais parecidos."
+                        },
+                        {
+                          "value": 16,
+                          "feedback": "Esse é o contorno do retângulo de lados 2 e 6. Existe um menor."
+                        },
+                        {
+                          "value": 7,
+                          "feedback": "Você somou só dois lados. O contorno tem quatro."
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "12 é a quantidade de quadradinhos. A pergunta é o contorno."
+                        }
+                      ],
                       "explanation": "Os pares de lados são 1×12, 2×6 e 3×4, com perímetros 26, 16 e 14."
                     },
                     "representationTools": "math-board"
@@ -4011,10 +4304,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "De um retângulo 8 por 8, retira-se um retângulo 3 por 2, sem sobreposição adicional. Qual área sobra?",
+                    "prompt": "De um retângulo de 8 por 8 foi recortado um pedaço de 3 por 2. Que área sobrou?",
                     "hints": [
-                      "Marque a superfície contada e explique a unidade quadrada.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Ache a área do retângulo inteiro, como se nada tivesse saído.",
+                      "Quanto é 8 × 8? E 3 × 2? Tire o pedaço recortado do retângulo inteiro."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4024,7 +4317,24 @@
                     "solution": {
                       "value": 58.0,
                       "tolerance": 0,
-                      "misreads": [],
+                      "misreads": [
+                        {
+                          "value": 64,
+                          "feedback": "64 é a área do retângulo inteiro. Falta descontar o recorte."
+                        },
+                        {
+                          "value": 70,
+                          "feedback": "Você somou o recorte. Ele foi retirado."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "6 é a área do pedaço que saiu. A pergunta é o que sobrou."
+                        },
+                        {
+                          "value": 30,
+                          "feedback": "Você encurtou os dois lados inteiros. Sai só um canto de 3 por 2."
+                        }
+                      ],
                       "explanation": "Área total 64, menos 6: 58."
                     },
                     "representationTools": "math-board"
@@ -4161,10 +4471,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "De um retângulo 9 por 5, retira-se um retângulo 3 por 2, sem sobreposição adicional. Qual área sobra?",
+                    "prompt": "De um retângulo de 9 por 5 foi recortado um pedaço de 3 por 2. Que área sobrou?",
                     "hints": [
-                      "Marque a superfície contada e explique a unidade quadrada.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Ache a área do retângulo inteiro, como se nada tivesse saído.",
+                      "Quanto é 9 × 5? E 3 × 2? Tire o pedaço recortado do retângulo inteiro."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4174,7 +4484,24 @@
                     "solution": {
                       "value": 39.0,
                       "tolerance": 0,
-                      "misreads": [],
+                      "misreads": [
+                        {
+                          "value": 45,
+                          "feedback": "45 é a área do retângulo inteiro. Falta descontar o recorte."
+                        },
+                        {
+                          "value": 51,
+                          "feedback": "Você somou o recorte. Ele foi retirado."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "6 é a área do pedaço que saiu. A pergunta é o que sobrou."
+                        },
+                        {
+                          "value": 18,
+                          "feedback": "Você encurtou os dois lados inteiros. Sai só um canto de 3 por 2."
+                        }
+                      ],
                       "explanation": "Área total 45, menos 6: 39."
                     },
                     "representationTools": "math-board"
@@ -4311,10 +4638,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "De um retângulo 5 por 6, retira-se um retângulo 3 por 2, sem sobreposição adicional. Qual área sobra?",
+                    "prompt": "De um retângulo de 5 por 6 foi recortado um pedaço de 3 por 2. Que área sobrou?",
                     "hints": [
-                      "Marque a superfície contada e explique a unidade quadrada.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Ache a área do retângulo inteiro, como se nada tivesse saído.",
+                      "Quanto é 5 × 6? E 3 × 2? Tire o pedaço recortado do retângulo inteiro."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4324,7 +4651,24 @@
                     "solution": {
                       "value": 24.0,
                       "tolerance": 0,
-                      "misreads": [],
+                      "misreads": [
+                        {
+                          "value": 30,
+                          "feedback": "30 é a área do retângulo inteiro. Falta descontar o recorte."
+                        },
+                        {
+                          "value": 36,
+                          "feedback": "Você somou o recorte. Ele foi retirado."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "6 é a área do pedaço que saiu. A pergunta é o que sobrou."
+                        },
+                        {
+                          "value": 8,
+                          "feedback": "Você encurtou os dois lados inteiros. Sai só um canto de 3 por 2."
+                        }
+                      ],
                       "explanation": "Área total 30, menos 6: 24."
                     },
                     "representationTools": "math-board"
@@ -4461,10 +4805,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "De um retângulo 6 por 7, retira-se um retângulo 3 por 2, sem sobreposição adicional. Qual área sobra?",
+                    "prompt": "De um retângulo de 6 por 7 foi recortado um pedaço de 3 por 2. Que área sobrou?",
                     "hints": [
-                      "Marque a superfície contada e explique a unidade quadrada.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Ache a área do retângulo inteiro, como se nada tivesse saído.",
+                      "Quanto é 6 × 7? E 3 × 2? Tire o pedaço recortado do retângulo inteiro."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4474,7 +4818,24 @@
                     "solution": {
                       "value": 36.0,
                       "tolerance": 0,
-                      "misreads": [],
+                      "misreads": [
+                        {
+                          "value": 42,
+                          "feedback": "42 é a área do retângulo inteiro. Falta descontar o recorte."
+                        },
+                        {
+                          "value": 48,
+                          "feedback": "Você somou o recorte. Ele foi retirado."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "6 é a área do pedaço que saiu. A pergunta é o que sobrou."
+                        },
+                        {
+                          "value": 15,
+                          "feedback": "Você encurtou os dois lados inteiros. Sai só um canto de 3 por 2."
+                        }
+                      ],
                       "explanation": "Área total 42, menos 6: 36."
                     },
                     "representationTools": "math-board"
@@ -4611,10 +4972,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é a menor quantidade de peças que garante pelo menos quatro numa mesma caixa, usando 5 caixas?",
+                    "prompt": "Um armário tem 5 gavetas. Quantas pastas é preciso guardar, no mínimo, para ter certeza de que alguma gaveta fica com quatro ou mais?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Encha as gavetas sem deixar nenhuma chegar a quatro pastas.",
+                      "Ponha 3 pastas em cada uma das 5 gavetas. Nenhuma chegou a quatro. Quantas pastas são? O que acontece com mais uma?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4624,8 +4985,21 @@
                     "solution": {
                       "value": 16.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Sem quatro, cabem no máximo três por caixa: 15; mais uma garante quatro."
+                      "misreads": [
+                        {
+                          "value": 15,
+                          "feedback": "Com 15 pastas ainda dá para pôr 3 em cada gaveta."
+                        },
+                        {
+                          "value": 20,
+                          "feedback": "20 pastas garantem, mas não é o mínimo. Comece com 3 em cada gaveta."
+                        },
+                        {
+                          "value": 4,
+                          "feedback": "As 4 pastas podem ir para gavetas diferentes. Não há certeza."
+                        }
+                      ],
+                      "explanation": "Com 3 pastas em cada gaveta são 15, e nenhuma tem quatro. Mais uma pasta garante: 16."
                     },
                     "representationTools": "math-board"
                   }
@@ -4761,10 +5135,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é a menor quantidade de peças que garante pelo menos quatro numa mesma caixa, usando 6 caixas?",
+                    "prompt": "Um armário tem 6 gavetas. Quantas pastas é preciso guardar, no mínimo, para ter certeza de que alguma gaveta fica com quatro ou mais?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Encha as gavetas sem deixar nenhuma chegar a quatro pastas.",
+                      "Ponha 3 pastas em cada uma das 6 gavetas. Nenhuma chegou a quatro. Quantas pastas são? O que acontece com mais uma?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4774,8 +5148,21 @@
                     "solution": {
                       "value": 19.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Sem quatro, cabem no máximo três por caixa: 18; mais uma garante quatro."
+                      "misreads": [
+                        {
+                          "value": 18,
+                          "feedback": "Com 18 pastas ainda dá para pôr 3 em cada gaveta."
+                        },
+                        {
+                          "value": 24,
+                          "feedback": "24 pastas garantem, mas não é o mínimo. Comece com 3 em cada gaveta."
+                        },
+                        {
+                          "value": 4,
+                          "feedback": "As 4 pastas podem ir para gavetas diferentes. Não há certeza."
+                        }
+                      ],
+                      "explanation": "Com 3 pastas em cada gaveta são 18, e nenhuma tem quatro. Mais uma pasta garante: 19."
                     },
                     "representationTools": "math-board"
                   }
@@ -4911,10 +5298,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é a menor quantidade de peças que garante pelo menos quatro numa mesma caixa, usando 2 caixas?",
+                    "prompt": "Um armário tem 2 gavetas. Quantas pastas é preciso guardar, no mínimo, para ter certeza de que alguma gaveta fica com quatro ou mais?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Encha as gavetas sem deixar nenhuma chegar a quatro pastas.",
+                      "Ponha 3 pastas em cada uma das 2 gavetas. Nenhuma chegou a quatro. Quantas pastas são? O que acontece com mais uma?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4924,8 +5311,21 @@
                     "solution": {
                       "value": 7.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Sem quatro, cabem no máximo três por caixa: 6; mais uma garante quatro."
+                      "misreads": [
+                        {
+                          "value": 6,
+                          "feedback": "Com 6 pastas ainda dá para pôr 3 em cada gaveta."
+                        },
+                        {
+                          "value": 8,
+                          "feedback": "8 pastas garantem, mas não é o mínimo. Comece com 3 em cada gaveta."
+                        },
+                        {
+                          "value": 4,
+                          "feedback": "As 4 pastas podem ir para gavetas diferentes. Não há certeza."
+                        }
+                      ],
+                      "explanation": "Com 3 pastas em cada gaveta são 6, e nenhuma tem quatro. Mais uma pasta garante: 7."
                     },
                     "representationTools": "math-board"
                   }
@@ -5061,10 +5461,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é a menor quantidade de peças que garante pelo menos quatro numa mesma caixa, usando 3 caixas?",
+                    "prompt": "Um armário tem 3 gavetas. Quantas pastas é preciso guardar, no mínimo, para ter certeza de que alguma gaveta fica com quatro ou mais?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Encha as gavetas sem deixar nenhuma chegar a quatro pastas.",
+                      "Ponha 3 pastas em cada uma das 3 gavetas. Nenhuma chegou a quatro. Quantas pastas são? O que acontece com mais uma?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5074,8 +5474,21 @@
                     "solution": {
                       "value": 10.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Sem quatro, cabem no máximo três por caixa: 9; mais uma garante quatro."
+                      "misreads": [
+                        {
+                          "value": 9,
+                          "feedback": "Com 9 pastas ainda dá para pôr 3 em cada gaveta."
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "12 pastas garantem, mas não é o mínimo. Comece com 3 em cada gaveta."
+                        },
+                        {
+                          "value": 4,
+                          "feedback": "As 4 pastas podem ir para gavetas diferentes. Não há certeza."
+                        }
+                      ],
+                      "explanation": "Com 3 pastas em cada gaveta são 9, e nenhuma tem quatro. Mais uma pasta garante: 10."
                     },
                     "representationTools": "math-board"
                   }
@@ -5213,8 +5626,8 @@
                     "version": 1,
                     "prompt": "Uma coleção tem 30 peças. Usa-se metade dela e depois um terço do que restou. Quantas peças sobram?",
                     "hints": [
-                      "Marque qual é o todo antes e depois de cada ação.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Tire primeiro a metade. O um terço sai só do que restou.",
+                      "Metade das 30 peças já foi usada. Quantas ficaram? Tire um terço dessas, e não das 30."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5224,7 +5637,20 @@
                     "solution": {
                       "value": 10.0,
                       "tolerance": 0,
-                      "misreads": [],
+                      "misreads": [
+                        {
+                          "value": 15,
+                          "feedback": "15 é o que resta depois da metade. Falta tirar um terço delas."
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "5 é o terço que foi usado. A pergunta é quanto sobra."
+                        },
+                        {
+                          "value": 20,
+                          "feedback": "20 é o que foi usado nas duas vezes. A pergunta é quanto sobra."
+                        }
+                      ],
                       "explanation": "Após usar metade, restam 15. Um terço dessas é 5; sobram 10."
                     },
                     "representationTools": "math-board"
@@ -5363,8 +5789,8 @@
                     "version": 1,
                     "prompt": "Uma coleção tem 36 peças. Usa-se metade dela e depois um terço do que restou. Quantas peças sobram?",
                     "hints": [
-                      "Marque qual é o todo antes e depois de cada ação.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Tire primeiro a metade. O um terço sai só do que restou.",
+                      "Metade das 36 peças já foi usada. Quantas ficaram? Tire um terço dessas, e não das 36."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5374,7 +5800,20 @@
                     "solution": {
                       "value": 12.0,
                       "tolerance": 0,
-                      "misreads": [],
+                      "misreads": [
+                        {
+                          "value": 18,
+                          "feedback": "18 é o que resta depois da metade. Falta tirar um terço delas."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "6 é o terço que foi usado. A pergunta é quanto sobra."
+                        },
+                        {
+                          "value": 24,
+                          "feedback": "24 é o que foi usado nas duas vezes. A pergunta é quanto sobra."
+                        }
+                      ],
                       "explanation": "Após usar metade, restam 18. Um terço dessas é 6; sobram 12."
                     },
                     "representationTools": "math-board"
@@ -5513,8 +5952,8 @@
                     "version": 1,
                     "prompt": "Uma coleção tem 12 peças. Usa-se metade dela e depois um terço do que restou. Quantas peças sobram?",
                     "hints": [
-                      "Marque qual é o todo antes e depois de cada ação.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Tire primeiro a metade. O um terço sai só do que restou.",
+                      "Metade das 12 peças já foi usada. Quantas ficaram? Tire um terço dessas, e não das 12."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5524,7 +5963,20 @@
                     "solution": {
                       "value": 4.0,
                       "tolerance": 0,
-                      "misreads": [],
+                      "misreads": [
+                        {
+                          "value": 6,
+                          "feedback": "6 é o que resta depois da metade. Falta tirar um terço delas."
+                        },
+                        {
+                          "value": 2,
+                          "feedback": "2 é o terço que foi usado. A pergunta é quanto sobra."
+                        },
+                        {
+                          "value": 8,
+                          "feedback": "8 é o que foi usado nas duas vezes. A pergunta é quanto sobra."
+                        }
+                      ],
                       "explanation": "Após usar metade, restam 6. Um terço dessas é 2; sobram 4."
                     },
                     "representationTools": "math-board"
@@ -5663,8 +6115,8 @@
                     "version": 1,
                     "prompt": "Uma coleção tem 18 peças. Usa-se metade dela e depois um terço do que restou. Quantas peças sobram?",
                     "hints": [
-                      "Marque qual é o todo antes e depois de cada ação.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Tire primeiro a metade. O um terço sai só do que restou.",
+                      "Metade das 18 peças já foi usada. Quantas ficaram? Tire um terço dessas, e não das 18."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5674,7 +6126,20 @@
                     "solution": {
                       "value": 6.0,
                       "tolerance": 0,
-                      "misreads": [],
+                      "misreads": [
+                        {
+                          "value": 9,
+                          "feedback": "9 é o que resta depois da metade. Falta tirar um terço delas."
+                        },
+                        {
+                          "value": 3,
+                          "feedback": "3 é o terço que foi usado. A pergunta é quanto sobra."
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "12 é o que foi usado nas duas vezes. A pergunta é quanto sobra."
+                        }
+                      ],
                       "explanation": "Após usar metade, restam 9. Um terço dessas é 3; sobram 6."
                     },
                     "representationTools": "math-board"
@@ -5811,10 +6276,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma quantidade de 500 aumenta 20% e depois diminui 25% do novo valor. Qual é o resultado?",
+                    "prompt": "Um serviço de R$ 500 sobe 20%. Depois tem 25% de desconto sobre o novo preço. Quantos reais ele custa agora?",
                     "hints": [
-                      "Diga a qual quantidade a porcentagem se refere em cada etapa.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Ache o preço depois do aumento. O desconto é sobre esse preço novo.",
+                      "Quanto é 20% de 500? Some ao 500 para achar o novo valor. Os 25% são tirados desse valor novo."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5824,8 +6289,25 @@
                     "solution": {
                       "value": 450.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "500×1,2×0,75=450."
+                      "misreads": [
+                        {
+                          "value": 475,
+                          "feedback": "Você juntou 20% e 25%. O desconto é sobre o preço que já subiu."
+                        },
+                        {
+                          "value": 600,
+                          "feedback": "R$ 600 é o preço depois do aumento. Falta o desconto."
+                        },
+                        {
+                          "value": 150,
+                          "feedback": "R$ 150 é o desconto. A pergunta é quanto o serviço custa agora."
+                        },
+                        {
+                          "value": 375,
+                          "feedback": "Você deu o desconto sem o aumento de 20%."
+                        }
+                      ],
+                      "explanation": "20% de 500 é 100: o preço vai a 600. 25% de 600 é 150: 600 − 150 = 450."
                     },
                     "representationTools": "math-board"
                   }

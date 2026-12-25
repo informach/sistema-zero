@@ -49,8 +49,6 @@ function matches(cells, target) {
   return false
 }
 function workshop(j) {
-  tip =
-    'Observe as duas camadas. A peça 3 ocupa cinco posições. Gire a base e compare as duas vistas antes de encaixar as demais.'
   if (!j)
     return panel(
       'Previsão · três peças',
@@ -127,7 +125,6 @@ function workshop(j) {
   )
 }
 function compareBlocks() {
-  tip = 'Mude a profundidade e observe de frente. Depois, confira de cima.'
   const v = S.face || 0,
     u = S.u || 1
   return panel(
@@ -261,14 +258,14 @@ function enhance() {
         .join('') +
       '</div>',
   )
-  if (openQ() && !win && !review)
+  if (openQ() && !win && !review && !itemAtual())
     get('answer').insertAdjacentHTML(
       'beforeend',
       '<button class="oral" onclick="oralExplain()">Expliquei em voz alta</button>',
     )
   const input = get('num')
   if (input) {
-    const frac = /fração|chance|probabilidade|litro|metros|razão/i.test(D.q)
+    const frac = !openQ() && /fração|chance|probabilidade|litro|metros|razão/i.test(D.q)
     input.placeholder = frac ? 'Número ou fração' : 'Digite sua resposta'
     input.inputMode = 'text'
   }
@@ -316,9 +313,17 @@ const fmt = (x) => Number(x.toFixed(3)).toLocaleString('pt-BR'),
   gold = '#ffbc28',
   teal = '#138875'
 function sample() {
-  const oral = ans === 'Expliquei em voz alta'
+  const oral = ans === 'Expliquei em voz alta',
+    modelo =
+      '<details class="example" open><summary>Uma resposta possível</summary><p>' +
+      esc(D.e) +
+      '</p></details>'
+  if (!String(ans).trim())
+    return '<div class="self">' + modelo + flex(btn('Escrever a minha', 'backToIdea()')) + '</div>'
   return (
-    '<div class="self"><b>O que já expliquei?</b>' +
+    '<div class="self">' +
+    modelo +
+    '<b>O que a sua explicação já diz?</b><small>Marque só o que você escreveu ou falou.</small>' +
     stepCriteria()
       .map(
         (t, i) =>
@@ -333,15 +338,11 @@ function sample() {
           '</span></label>',
       )
       .join('') +
-    '<details class="example"><summary>Ver uma resposta possível</summary><p>' +
-    esc(D.e) +
-    '</p></details>' +
     (S.firstTry && S.firstTry !== String(ans) && S.firstTry !== 'Expliquei em voz alta'
       ? '<details class="example"><summary>Comparar com minha primeira ideia</summary><p>' +
         esc(S.firstTry) +
         '</p></details>'
       : '') +
-    '' +
     flex(btn(oral ? 'Explicar de novo' : 'Editar minha ideia', 'backToIdea()')) +
     '</div>'
   )
@@ -459,8 +460,8 @@ function fitControls() {
     ) +
     (model
       ? spots.length
-        ? 'O tracejado indica o encaixe. Toque nas células para editar a peça.'
-        : 'Sem espaço nessa posição. Tente outra orientação.'
+        ? 'O tracejado mostra onde a peça entra. Toque nas casas para pôr ou tirar um cubinho.'
+        : 'Assim a peça não cabe. Gire ou tombe de novo.'
       : '')
   )
 }
@@ -578,33 +579,34 @@ const chip = (s, c = 'var(--paper)') =>
 const num = (k, l, v, m = 0, M = 1000, inc = 1) => field(k, l, v, m, M, inc)
 const swapView = (a, b) => toggleRow('view', [a, b], S.view || 0)
 function resetTest() {
-  if (!win && (S.touched || String(ans).trim())) {
+  if (!win && (S.touched || S.feitas || String(ans).trim())) {
     book.notes[game] ??= {}
     book.notes[game].backup = structuredClone({ id, S, ans, review })
     enter(id, true)
     msg('Etapa reiniciada. Abra o diário para recuperar a tentativa anterior.')
   } else enter(id, true)
 }
+// Lê sempre a pergunta, a parte de agora, as alternativas e o recado que estiver na tela.
 function readQuestion(one) {
-  const board = get('board')
-  const labs = speakBoard()
   const spoken = [
     D.q,
-    labs,
+    get('instruction').innerText.replaceAll('✓', ''),
+    win ? '' : ((!review && itemAtual()?.o) || options).join('. '),
     get('feedback').textContent,
-    one || win ? '' : get('instruction').innerText,
-    one ? '' : options.join('. '),
+    one || (win && !showDraft) ? '' : speakBoard(),
     review ? stepCriteria().join('. ') : '',
     review && get('answer').querySelector('details.example[open]') ? D.e : '',
   ]
     .filter(Boolean)
     .join('. ')
+    .replace(/([.?!…])\.(?= |$)/g, '$1')
   say(
     spoken
       .replaceAll('×', ' vezes ')
       .replaceAll('÷', ' dividido por ')
       .replaceAll('−', ' menos ')
       .replaceAll('²', ' ao quadrado ')
+      .replaceAll('³', ' ao cubo ')
       .replaceAll('π', ' pi ')
       .replaceAll('=', ' igual a '),
   )
@@ -690,13 +692,13 @@ function addLiveTools() {
 function stepCriteria() {
   if (D.i === 91)
     return [
-      'Comparei um total par e um ímpar antes e depois da retirada.',
-      'Expliquei por que retirar um par preserva o resto na divisão por dois.',
+      'Comparei uma quantidade par e uma ímpar, antes e depois.',
+      'Expliquei que sai um par inteiro.',
     ]
   if (D.i === 92)
     return [
-      'Usei a regra a partir do formato do cartão.',
-      'Distingui a regra original da afirmação inversa.',
+      'Disse que a regra vale para todos os triangulares.',
+      'Disse que este cartão é um deles.',
     ]
   return D.rubric.length
     ? D.rubric
@@ -713,25 +715,19 @@ function traceDisplay(r) {
 function normalizedAnswer() {
   return String(ans).trim().replaceAll('−', '-')
 }
-function clue() {
-  if (tip) return tip
-
-  return D.hint?.startsWith('Represente as quantidades') ? prompts[game] : D.hint || prompts[game]
-}
+// As duas dicas na ordem. A que já apareceu num recado de erro não volta primeiro.
 function learnHint() {
   book.aid ??= {}
   book.aid[id] = true
-  save()
-  let a = firstHint() || clue(),
-    b = nextHint() || D.hint || prompts[game]
-  if (b === a || b.startsWith('Teste um caso pequeno')) b = prompts[game]
-  msg(get('feedback').textContent === a ? b : a, 3)
+  const [a, b] = guidance()
+  msg(anotar(dito(a) && !get('feedback').textContent.includes(b) ? b : a))
 }
 
 function finishStage() {
   const { i, j } = D
   const active = get('board')
-  if (!win && !review && openQ()) get('written').placeholder = 'Minha ideia e como testei…'
+  if (!win && !review && openQ() && !itemAtual())
+    get('written').placeholder = 'Minha ideia e como testei…'
   for (const b of active.querySelectorAll('button')) {
     if (b.classList.contains('on')) b.setAttribute('aria-pressed', 'true')
     if (b.closest('.lattice') && b.textContent === '·')
@@ -864,7 +860,7 @@ function mobileCheck() {
   const jump =
     !win &&
     !review &&
-    !String(ans).trim() &&
+    !String((itemAtual() ? S.item : ans) ?? '').trim() &&
     a.children.length &&
     r.top + Math.min(r.height, 55) > sr.bottom + 2 &&
     stage.scrollTop + stage.clientHeight < stage.scrollHeight - 3
@@ -876,45 +872,25 @@ function mobileCheck() {
         : 'Continuar →'
       : review
         ? 'Revisei'
-        : openQ()
+        : openQ() && !itemAtual()
           ? 'Comparar'
           : 'Conferir'
   c.classList.toggle('jumpTo', !!jump)
   if (c.textContent !== label) c.textContent = label
   c.setAttribute('aria-label', jump ? 'Ir para a resposta' : label.replace(' →', ''))
 }
+// A pergunta fica na primeira linha do começo ao fim, e o recado entra embaixo dela. Se os dois não
+// couberem, o balão rola até o recado, e “Ler tudo” abre os dois.
 function updateSpeech() {
-  const s = get('speech'),
-    f = get('feedback'),
-    n = get('normal')
+  const s = get('speech')
   s.classList.remove('trim')
   get('expandQ').hidden = true
-  n.textContent = D.q
-  const short = ''
-  const long = s.scrollHeight > s.clientHeight + 3
-  if (long) {
-    if (f.hidden) {
-      const split = D.q.split('\n\n')
-      if (short) n.textContent = short
-    } else n.textContent = ''
-  }
-  get('expandQ').hidden = !long
-  if (long) {
+  get('normal').textContent = D.q
+  if (s.scrollHeight > s.clientHeight + 3) {
+    get('expandQ').hidden = false
     s.classList.add('trim')
-    s.scrollTop = 0
-    if (f.hidden && s.scrollHeight > s.clientHeight + 3) {
-      let words = n.textContent.split(' '),
-        l = 0,
-        h = words.length
-      while (l < h) {
-        const m = Math.ceil((h + l) / 2)
-        n.textContent = words.slice(0, m).join(' ') + '…'
-        if (s.scrollHeight > s.clientHeight + 2) h = m - 1
-        else l = m
-      }
-      n.textContent = words.slice(0, l).join(' ') + '…'
-    }
-  } else s.scrollTop = 0
+  }
+  s.scrollTop = get('feedback').hidden ? 0 : s.scrollHeight
 }
 function fullQuestion() {
   const f = get('feedback')

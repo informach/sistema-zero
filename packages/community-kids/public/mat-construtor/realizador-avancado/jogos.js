@@ -5,8 +5,23 @@ function initialBoard() {
 function firstHint() {
   return guidance()[0]
 }
-function nextHint() {
-  return guidance()[1]
+const exemploPronto = 'Toque em “Ver exemplo”. Ele resolve um caso parecido, com outros números.'
+// As frases já ditas nesta etapa: nem a dica nem o recado de erro repetem o que está na tela.
+function dito(x) {
+  return (S.ditos || []).some((y) => y.includes(x))
+}
+function anotar(x) {
+  S.ditos = [...(S.ditos || []), x].slice(-9)
+  save()
+  return x
+}
+// Primeiro erro: só o engano, com os números da tela. Depois, o próximo passo e o exemplo resolvido.
+function recado(engano) {
+  const [a, b] = guidance(),
+    frase =
+      [engano || a, b, exemploPronto].find((x) => !dito(x)) ??
+      (S.ditos.at(-1).includes(b) ? exemploPronto : b)
+  return anotar(engano || frase === exemploPronto ? frase : 'Ainda não deu certo. ' + frase)
 }
 function fillAnswer(x) {
   ans = x
@@ -194,389 +209,389 @@ function reportV(n) {
 
 const walkR = {
   decimal: [
-    'Primeiro algarismo',
-    'Que números de dois algarismos diferentes saem de 0, 1 e 8?',
+    'Todos os números, sem faltar nenhum',
+    'Que números de dois algarismos diferentes se formam com 0, 1 e 8?',
     '10 · 18 · 80 · 81',
-    'Separe os casos pelo primeiro algarismo. Liste os finais possíveis para cada início válido.',
-    'Teste começar por zero. Quantas casas tem o valor que aparece?',
+    'Separe pelo primeiro algarismo. Com 1 na frente são dois números, e com 8 também. O 0 não pode vir na frente.',
+    'Tente começar por zero. Quantos algarismos tem o número que aparece?',
   ],
   igualdade: [
-    'Transferência',
-    'Uma caixa tem o dobro da outra. Transferir 3 unidades iguala as duas.',
+    'Passar de uma para outra',
+    'Uma caixa tem o dobro da outra. Ao passar 3 peças da maior para a menor, elas ficam iguais. Quantas havia em cada uma?',
     '2x − 3 = x + 3 → x = 6',
-    'Antes havia 12 e 6. Depois há 9 em cada. A soma se conserva.',
-    'Escreva os dois saldos após a transferência usando a menor quantidade como x.',
+    'Havia 6 e 12. Depois da troca, ficam 9 em cada uma. O total continua 18.',
+    'A maior perde e a menor ganha a mesma quantidade. Que diferença havia entre as duas?',
   ],
   invariante: [
-    'Quantidade conservada',
-    'Posso ir de (2, 5) a (4, 3) somando um ao primeiro e tirando um do segundo?',
+    'O que não muda',
+    'De (2, 5) dá para chegar a (4, 3), somando 1 ao primeiro número e tirando 1 do segundo?',
     '(2, 5) → (3, 4) → (4, 3)',
-    'Cada passo soma zero ao total. Aqui dois passos bastam para atingir o alvo.',
-    'Compare a soma inicial com a soma no alvo antes de fazer os movimentos.',
+    'Dá, em dois passos. A soma dos dois números é sempre 7, do começo ao fim.',
+    'Faça um passo a partir do começo. O que acontece com a soma dos dois números?',
   ],
   'trocas-posicionais': [
-    'Valor de posição',
-    'Como escrever 43 usando uma dezena a menos?',
-    '4 × 10 + 3 = 3 × 10 + 13',
-    'Uma dezena vale dez unidades. Contar em unidades permite conferir a troca.',
-    'Expresse a centena e as dezenas na mesma unidade.',
+    'Trocar uma dezena',
+    'Ao trocar uma dezena por dez unidades, o 43 muda de valor?',
+    '40 + 3 = 43 → 30 + 13 = 43',
+    'Não muda. Uma dezena vale dez unidades: só mudou o jeito de escrever.',
+    'Escreva a centena e as dezenas em unidades.',
   ],
   'multiplicar-decompor': [
-    'Propriedade distributiva',
-    'Como calcular 15 grupos de 12?',
-    '15 × (10 + 2) = 150 + 30',
-    'Separar cada grupo em duas partes preserva a quantidade total.',
-    'Localize as duas partes na figura e confira se cobrem o retângulo.',
+    'Separar em duas partes',
+    'Por que 15 × 12 pode ser calculado como 15 × 10 + 15 × 2?',
+    '15 × 10 = 150 e 15 × 2 = 30 → 150 + 30 = 180',
+    'São 12 grupos de 15. Primeiro contam-se 10 grupos, depois os 2 que faltam. Nenhum fica de fora.',
+    'Veja as duas partes na figura. Elas cobrem o retângulo inteiro?',
   ],
   'divisao-euclidiana': [
-    'Capacidade',
-    'Cada caixa comporta 6 garrafas. Quantas caixas levam 20?',
-    '20 = 3 × 6 + 2',
-    'Três caixas ficam cheias. As duas garrafas restantes precisam de uma quarta caixa.',
-    'Multiplique a capacidade pelo número de veículos e compare com a demanda.',
+    'Quem sobra também conta',
+    'Cada caixa leva 6 garrafas. Quantas caixas levam 20?',
+    '20 = 3 × 6 + 2 → 4 caixas',
+    'Três caixas ficam cheias. As 2 garrafas que sobram precisam de mais uma.',
+    'Encha todos os veículos que der. Alguém ficou de fora?',
   ],
   operacoes: [
-    'Divisão completa',
-    'Alguém organizou 4 lotes de 5 com 7 unidades soltas. Pode melhorar?',
-    '4 × 5 + 7 = 5 × 5 + 2',
-    'Retire outro lote do resto. A conta só termina quando o resto é menor que o divisor.',
+    'A divisão terminou?',
+    'Uma divisão por 5 deu quociente 4 e resto 7. Ela terminou?',
+    '4 × 5 + 7 = 27 → 5 × 5 + 2 = 27',
+    'Não. No resto 7 ainda cabia um grupo de 5. A divisão termina quando o resto é menor que 5.',
     'Tente formar mais um grupo com o que sobrou.',
   ],
   fila: [
-    'Contagem em duas direções',
-    'Quem está em terceiro de uma ponta e segundo da outra ocupa que lugar em qual fila?',
-    '3 + 2 − 1 = 4',
-    'Uma pessoa aparece nas duas contagens. São quatro pessoas na fila, com a pessoa indicada em terceiro de um dos lados.',
-    'Marque a pessoa em comum e conte quem fica de cada lado.',
+    'Contar dos dois lados',
+    'Uma pessoa é a terceira da esquerda e a segunda da direita. Quantas pessoas há na fila?',
+    '3 + 2 = 5 → 5 − 1 = 4',
+    'Ela foi contada dos dois lados. Tire uma dessas contagens: são 4 pessoas.',
+    'Marque a pessoa e conte quem fica de cada lado.',
   ],
   relogio: [
-    'Intervalos',
-    'Há três avisos separados por 4 minutos. Quando soa o último em relação ao primeiro?',
-    '0 → 4 → 8 min',
-    'Entre três instantes há dois espaços de tempo.',
-    'Coloque o primeiro sinal no instante zero.',
+    'Toques e intervalos',
+    'Um aviso toca 3 vezes, com 4 minutos entre um toque e outro. Quanto tempo passa do primeiro ao último?',
+    '0 → 4 → 8 minutos',
+    'Entre 3 toques há 2 intervalos: 2 × 4 = 8.',
+    'Desenhe os toques em uma linha. Conte os espaços entre eles.',
   ],
   calendario: [
-    'Datas e duração',
-    'Quantas noites há de segunda à quinta da mesma semana?',
+    'Datas e dias que passam',
+    'De segunda a quinta da mesma semana, quantas noites passam?',
     'Seg → Ter → Qua → Qui',
-    'Quatro datas delimitam três noites. Cada seta representa uma passagem.',
-    'Observe o que muda quando você inclui a data de partida.',
+    'São 4 datas e 3 noites. Cada seta é a passagem de um dia para o outro.',
+    'Veja o que muda quando a data de partida também é contada.',
   ],
   regua: [
-    'Medições',
-    'Seis réguas de 5 cm cobrem o mesmo que três de 10 cm?',
-    '6 × 5 = 3 × 10 = 30 cm',
-    'Compare os comprimentos na mesma unidade e confira as condições da medição.',
-    'Multiplique o tamanho de cada peça pelo número de repetições.',
+    'Duas medidas da mesma mesa',
+    'Uma peça de 5 cm coube 6 vezes. Uma de 10 cm coube 3 vezes. As duas medidas combinam?',
+    '6 × 5 = 30 → 3 × 10 = 30',
+    'Combinam. As duas dão 30 cm. A peça maior cabe menos vezes.',
+    'Multiplique o tamanho de cada peça pelo número de vezes que ela coube.',
   ],
   'medidas-unidades': [
-    'Unidade de medida',
-    'Uma parede mede 15 módulos curtos ou 5 longos.',
+    'Blocos pequenos e grandes',
+    'Uma parede mede 15 blocos curtos ou 5 blocos longos. Quantos curtos cabem em um longo?',
     '15 ÷ 5 = 3',
-    'Cada módulo longo substitui três curtos porque a parede continua a mesma.',
-    'Agrupe as unidades pequenas até coincidir com as grandes.',
+    'Cada bloco longo ocupa o lugar de 3 curtos. A parede é a mesma.',
+    'Junte blocos pequenos até ficarem do tamanho de um grande.',
   ],
   mdc: [
-    'Máximo divisor comum',
-    'Como cortar 16 e 24 cm em trechos iguais sem sobras?',
-    'Divisores comuns · 1, 2, 4 e 8',
-    'O maior dos comprimentos comuns é 8 cm. Verificar a lista completa prova o máximo.',
-    'Um corte sem sobra precisa dividir as duas tiras e também a diferença entre elas.',
+    'Maior corte sem sobra',
+    'Tiras de 16 cm e 24 cm serão cortadas em pedaços iguais, sem sobra. Qual é o maior pedaço?',
+    'Dividem 16 e 24: 1, 2, 4 e 8',
+    'O maior é 8 cm. A lista está completa, então nenhum pedaço maior serve.',
+    'Um pedaço que serve precisa caber certinho nas duas tiras.',
   ],
   algoritmos: [
-    'Algoritmo de Euclides',
+    'Os mesmos divisores',
     'Por que 26 e 10 têm os mesmos divisores comuns que 10 e 6?',
-    '26 − 2 × 10 = 6 ↔ 2 × 10 + 6 = 26',
-    'Um divisor comum divide cada combinação inteira dos dois valores. A operação inversa garante a volta.',
-    'Expresse r em função de a e b. Depois reconstrua a a partir de b e r.',
+    '26 − 2 × 10 = 6 → 2 × 10 + 6 = 26',
+    'Quem divide 26 e 10 divide também a diferença, que é 6. Quem divide 10 e 6 divide também a soma, que é 26.',
+    'Faça a divisão de a por b e veja o resto. Quem divide os dois divide também o que sobra?',
   ],
   fracoes: [
-    'Partes do restante',
-    'De 80 itens, retiro um quarto e depois metade do que ficou.',
-    '80 × 3/4 × 1/2 = 30',
-    'Ficam 60 após a primeira retirada e 30 ao final. Multiplique pelas frações que permanecem.',
-    'Identifique a base de cada retirada e compare as frações que sobram.',
+    'Partes do que restou',
+    'De 80 itens sai um quarto. Depois sai metade do que ficou. Quantos sobram?',
+    '80 − 20 = 60 → 60 ÷ 2 = 30',
+    'A metade é tirada dos 60 que ficaram, e não dos 80.',
+    'Faça uma retirada de cada vez. A segunda sai do que restou.',
   ],
   porcentagem: [
-    'Variação sucessiva',
-    'O que acontece ao subir e depois baixar 10% a partir de 200?',
-    '200 × 1,10 × 0,90 = 198',
-    'O aumento foi de 20 e a queda foi de 22. Compare sempre com a base da etapa.',
-    'Represente cada taxa por um fator e multiplique os dois.',
+    'Subir e descer',
+    'Um valor de R$ 200 sobe 10% e depois cai 10%. Volta a R$ 200?',
+    '200 + 20 = 220 → 220 − 22 = 198',
+    'Não volta. O aumento foi de R$ 20 e a queda foi de R$ 22, porque foi tirada de um valor maior.',
+    'Escolha um valor para começar e faça primeiro só o aumento.',
   ],
   perimetro: [
-    'Bordas externas',
-    'Compare retângulos de 8 peças com uma e duas linhas.',
-    '2 × (8 + 1) = 18 · 2 × (4 + 2) = 12',
-    'As bordas entre duas peças ficam no interior. Com mais contatos sobra menos contorno.',
-    'Conte só os lados expostos e confira se a área se manteve.',
+    'Borda de fora',
+    'Com 8 quadradinhos, qual tem a borda maior: uma fila ou duas linhas de 4?',
+    'Fila: 8 + 1 + 8 + 1 = 18 · Duas linhas: 4 + 2 + 4 + 2 = 12',
+    'Em duas linhas, mais lados ficam encostados uns nos outros. Sobra menos borda.',
+    'Conte só os lados que ficam por fora em cada montagem.',
   ],
   extremos: [
-    'Mínimo global',
-    'Qual é o menor perímetro retangular com 18 quadrados e lados inteiros?',
-    '1 × 18 → 38 · 2 × 9 → 22 · 3 × 6 → 18',
-    'A lista termina quando inverter os lados apenas repete uma opção já vista.',
-    'Liste os divisores até os lados trocarem de ordem.',
+    'O menor de todos',
+    'Qual é o menor perímetro de um retângulo com 18 quadradinhos?',
+    '1 × 18: 38 · 2 × 9: 22 · 3 × 6: 18',
+    'O menor é 18. Dá para ter certeza porque não existe outro retângulo para testar.',
+    'Um exemplo mostra que dá para chegar ali. Existem outros retângulos para comparar?',
   ],
   dados: [
-    'Sensibilidade a extremos',
-    'Os tempos 2, 3 e 4 recebem mais uma observação de 31.',
-    'Média 3 → 10 · Mediana 3 → 3,5',
-    'A média usa toda a soma. Com quatro dados, a mediana é a média dos dois termos centrais da lista ordenada.',
-    'Calcule as duas medidas antes e depois. Compare a distância entre cada par.',
+    'Média e mediana',
+    'Os tempos eram 2, 3 e 4. Entrou mais um, de 31. O que mudou mais, a média ou a mediana?',
+    'Média: 3 → 10 · Mediana: 3 → 3,5',
+    'A média mudou mais, porque soma todos os valores. A mediana só olha os do meio.',
+    'Ache a média e a mediana antes da nova medida. Depois refaça com ela.',
   ],
   conjuntos: [
-    'Regiões exclusivas',
-    'De 18 pessoas, 8 têm A, 7 têm B e 2 têm ambos.',
-    'Só A 6 · Ambos 2 · Só B 5 · Fora 5',
-    'Separe a interseção antes de somar. As quatro regiões precisam recompor o grupo.',
-    'Retire quem está em ambos de cada grupo antes de somar as regiões.',
+    'Quatro partes do grupo',
+    'De 18 pessoas, 8 usam A, 7 usam B e 2 usam os dois. Quantas não usam nenhum?',
+    'Só A 6 · Os dois 2 · Só B 5 → 18 − 13 = 5',
+    'São 13 pessoas que usam pelo menos um. Sobram 5. Confira: 6 + 2 + 5 + 5 = 18.',
+    'Separe quem usa os dois antes de somar.',
   ],
   contagem: [
-    'Pares ordenados',
-    'Quantos pares distintos saem de A, B e C sem repetir letras?',
+    'Com ordem e sem ordem',
+    'Quantos códigos de duas letras diferentes se formam com A, B e C?',
     'AB, AC, BA, BC, CA, CB',
-    'Se a ordem não importa, AB e BA contam juntos. Seis códigos formam três pares.',
-    'Compare um código e seu inverso. Conte quantas vezes o mesmo par aparece.',
+    'São 6 códigos. Se a ordem não importar, AB e BA valem como um só: ficam 3.',
+    'Escolha a primeira letra. Quantas sobram para a segunda?',
   ],
   'repeticao-combinatoria': [
-    'Objetos idênticos',
-    'Duas peças iguais são colocadas em duas caixas identificadas.',
-    '(2, 0) · (1, 1) · (0, 2)',
-    'Escolher A depois B ou B depois A deixa a mesma distribuição. Conte estados finais.',
-    'Compare duas sequências de depósitos que terminam com o mesmo conteúdo.',
+    'Peças iguais',
+    'De quantos jeitos 2 peças iguais ficam em 2 caixas, A e B?',
+    '2 e 0 · 1 e 1 · 0 e 2',
+    'São 3 jeitos. Pôr em A e depois em B dá o mesmo que pôr em B e depois em A.',
+    'Compare duas ordens de guardar as peças que terminam com as mesmas caixas.',
   ],
   gavetas: [
-    'Garantia mínima',
-    'Quantas cartas em três caixas garantem três na mesma?',
-    '3 × 2 + 1 = 7',
-    'Seis podem ficar duas a duas. A sétima obriga alguma caixa a chegar a três.',
-    'Tente evitar o limite em todas as caixas. Depois acrescente uma peça.',
+    'Quantidade que dá certeza',
+    'Quantas cartas em 3 caixas dão a certeza de que alguma tem pelo menos três?',
+    '3 × 2 = 6 → 6 + 1 = 7',
+    'Seis cartas ainda podem ficar duas a duas. A sétima faz alguma caixa chegar a três.',
+    'Tente guardar o máximo sem que nenhuma caixa chegue à quantidade pedida.',
   ],
   combinatoria: [
-    'Contagem pelo complemento',
-    'Com cinco pessoas e um par incompatível, quantas duplas são válidas?',
-    '5 × 4 ÷ 2 − 1 = 9',
-    'Retire das dez duplas a única proibida. Em grupos maiores, conte todos os modos de completar o par proibido.',
-    'Conte os trios sem ordem e depois fixe o par proibido. Quem pode ocupar a vaga restante?',
+    'Tirar os que não podem',
+    'Entre 5 pessoas, duas não podem trabalhar juntas. Quantas duplas dá para formar?',
+    '5 × 4 ÷ 2 = 10 → 10 − 1 = 9',
+    'Conte todas as duplas. Depois tire a única que é proibida.',
+    'Conte primeiro como se todos pudessem ficar juntos.',
   ],
   logica: [
-    'Negação',
-    'Como negar que todos os pedidos foram entregues?',
-    'Existe ao menos um pedido pendente.',
-    'Um pedido entregue e outro pendente derrubam a frase original e também a ideia de que nenhum foi entregue.',
-    'Monte um conjunto misto. Verifique as palavras “todo”, “algum” e “nenhum”.',
+    'Dizer o contrário',
+    'Qual frase nega “todos os pedidos foram entregues”?',
+    'Existe pelo menos um pedido que não foi entregue.',
+    'Basta um pedido pendente para a primeira frase falhar. Os outros podem ter sido entregues.',
+    'Procure o menor número de cartões que faz a frase com “todo” falhar.',
   ],
   probabilidade: [
-    'Resultados equiprováveis',
-    'Ao lançar duas moedas justas e independentes, uma cara é tão provável quanto duas?',
-    'Uma cara · 2/4. Duas caras · 1/4.',
-    'Há duas ordens para uma cara e uma coroa. Agrupar resultados muda a frequência.',
-    'Conte pares ordenados de faces para cada soma.',
+    'Resultados com a mesma chance',
+    'Duas moedas são lançadas. Sair uma cara é tão provável quanto sair duas?',
+    'Uma cara: 2 de 4 · Duas caras: 1 de 4',
+    'Não. Uma cara sai de dois jeitos: cara e coroa ou coroa e cara. Duas caras saem de um jeito só.',
+    'Escreva os pares de faces que dão cada soma.',
   ],
   condicional: [
-    'Independência',
-    'Num dado justo, A é sair 1 e B é sair 2. Os eventos são independentes?',
-    'P(A e B) = 0 ≠ 1/6 × 1/6',
-    'Aqui os eventos são disjuntos. Para verificar independência, compare a interseção com o produto.',
-    'Liste os resultados de cada evento, inclusive os que aparecem nas duas listas.',
+    'Juntos ou separados',
+    'No lançamento de um dado, A é sair 1 e B é sair 2. São disjuntos? São independentes?',
+    'Os dois juntos: 0 de 6 · 1/6 × 1/6 = 1/36',
+    'São disjuntos, porque nunca saem juntos. Não são independentes, porque 0 é diferente de 1/36.',
+    'Liste as faces de A e as faces de B. Alguma aparece nas duas listas?',
   ],
   caminhos: [
-    'Rotas pela malha',
-    'Para ir de (0,0) a (2,1) com passos à direita ou para cima, quantas rotas passam por (1,0)?',
-    '→ → ↑ ou → ↑ →',
-    'Fixar o primeiro passo deixa duas opções. A terceira rota começa para cima e evita o ponto.',
-    'Divida o trajeto no ponto indicado. Combine os trechos e confira pelo total.',
+    'Passar por um ponto',
+    'De (0,0) a (2,1), só para a direita ou para cima, quantos caminhos passam por (1,0)?',
+    '→→↑ · →↑→',
+    'São 2. O terceiro caminho começa para cima e não passa por ali.',
+    'Corte o caminho no ponto indicado e conte cada pedaço.',
   ],
   ciclo: [
-    'Período',
-    'Uma escala repete A, B, C, D. A posição 14 tem a mesma letra que a 22?',
+    'Bloco que se repete',
+    'As letras A, B, C, D se repetem. As posições 14 e 22 têm a mesma letra?',
     '22 − 14 = 8 = 2 × 4',
-    'A diferença representa dois blocos completos. As posições têm a mesma letra.',
-    'Compare a diferença entre posições com o comprimento do bloco.',
+    'Têm. Entre elas cabem 2 blocos inteiros de 4 letras.',
+    'Conte quantos símbolos o bloco tem antes de recomeçar.',
   ],
   recorrencia: [
-    'Estado de uma sequência',
-    'Comece em 0 e 1 e use o resto da soma por 2.',
-    '0, 1, 1, 0, 1, 1, …',
-    'A dupla 0 e 1 retorna após três passos. Como a regra só usa a dupla, o ciclo recomeça.',
-    'Marque o retorno de dois termos consecutivos na mesma ordem.',
+    'Quando a sequência volta',
+    'Uma sequência começa em 0 e 1. Cada novo termo é o resto da soma dos dois anteriores por 2. Ela se repete?',
+    '0, 1, 1, 0, 1, 1…',
+    'O par 0 e 1 volta depois de 3 termos. Como a regra só usa os dois últimos, tudo se repete.',
+    'Some 1 e 2 e divida por 3. O resto é o próximo termo.',
   ],
   'quadrados-magicos': [
-    'Contagem repetida',
-    'Duas listas somam 17 e 20. Juntas, sem repetições, somam 30. Um número aparece nas duas.',
-    '17 + 20 − 30 = 7',
-    'O excesso corresponde à cópia adicional do termo comum.',
-    'Compare a soma de todas as casas com a das quatro linhas que passam pelo centro.',
+    'Número contado mais de uma vez',
+    'Duas listas somam 17 e 20. Juntas, sem repetir, somam 30. Que número está nas duas?',
+    '17 + 20 = 37 → 37 − 30 = 7',
+    'O 7 foi contado duas vezes. Por isso o total passou em 7.',
+    'Ache primeiro a soma de cada linha: some os números de 1 a 9 e divida por 3.',
   ],
   equacao: [
-    'Domínio das soluções',
-    'Uma medida satisfaz x² = 49. O que muda se x é uma distância?',
-    '7² = 49 e (−7)² = 49',
-    'Os dois valores resolvem a equação nos reais. Uma distância descarta o negativo.',
-    'Teste também o oposto do valor encontrado e depois aplique a restrição.',
+    'Duas soluções',
+    'Quais números, ao quadrado, dão 49? E se for uma distância?',
+    '7 × 7 = 49 e (−7) × (−7) = 49',
+    'Os dois servem na equação. Uma distância não pode ser negativa, então fica só o 7.',
+    'Teste também um número negativo.',
   ],
   sistemas: [
-    'Equações equivalentes',
-    'As equações x + y = 2 e 3x + 3y = 6 representam a mesma condição?',
-    '3 × (x + y) = 3 × 2',
-    'Todo par da primeira satisfaz a segunda. Se só um lado mudar, as condições entram em conflito.',
-    'Dobre os dois lados da primeira equação e compare com cada segunda equação.',
+    'A mesma equação ou outra',
+    'x + y = 2 e 3x + 3y = 6 dizem a mesma coisa?',
+    '3 × (x + y) = 3 × 2 = 6',
+    'Dizem. Todo par que soma 2 serve nas duas. Com 3x + 3y = 7, nenhum par serviria.',
+    'Escolha um par que some 4 e ponha na segunda equação.',
   ],
   potencias: [
-    'Teste pelo quadrado',
-    'A raiz de 16 + 1 vale 4 + 1?',
-    '5² = 25 ≠ 17',
-    'O quadrado da soma tem uma parcela extra, duas vezes o produto das parcelas.',
-    'Eleve a resposta sugerida ao quadrado e compare com o radicando.',
+    'Testar a raiz',
+    'A raiz quadrada de 16 + 1 é 4 + 1?',
+    '5 × 5 = 25 → 16 + 1 = 17',
+    'Não é. O quadrado de 5 dá 25, que passa de 17.',
+    'Multiplique a resposta do colega por ela mesma.',
   ],
   radicais: [
-    'Raiz principal',
-    'Quanto vale √((−8)²)?',
-    '√64 = 8',
-    'O resultado da raiz quadrada principal é sempre não negativo.',
-    'Teste um valor positivo, o oposto e zero. Que operação produz os mesmos resultados?',
+    'Raiz de um quadrado',
+    'Quanto vale a raiz quadrada de (−8)²?',
+    '(−8) × (−8) = 64 → √64 = 8',
+    'A raiz quadrada nunca dá número negativo. O −8 voltou como 8.',
+    'Teste um número positivo e um negativo.',
   ],
   funcao: [
-    'Mínimo de uma função',
-    'Quanto vale o mínimo de (x − 1)² + 9?',
-    'x = 1 → 0 + 9',
-    'Todo quadrado real é não negativo. Além de achar um limite inferior, mostre que ele pode ser atingido.',
-    'Procure a entrada que zera o quadrado.',
+    'Menor valor',
+    'Qual é o menor valor de (x − 1)² + 9?',
+    'x = 1 → 0 + 9 = 9',
+    'Um quadrado nunca é negativo. O menor que ele pode dar é 0, e isso acontece em x = 1.',
+    'Teste três valores de x e veja quando o quadrado fica menor.',
   ],
   funcional: [
-    'Função aditiva',
-    'Se g é aditiva e g(1) = 8, quanto vale g(3/4)?',
-    '4g(3/4) = g(3) = 24',
-    'Some a fração quatro vezes e use a regra para inteiros. Divida por quatro ao final.',
-    'Some p/q consigo mesmo q vezes. Justifique a regra também para zero e negativos.',
+    'Somar partes iguais',
+    'A regra é g(x + y) = g(x) + g(y), e g(1) = 8. Quanto vale g(3/4)?',
+    '4 × g(3/4) = g(3) = 24 → 24 ÷ 4 = 6',
+    'Quatro partes de 3/4 formam 3. E g(3) é 8 + 8 + 8.',
+    'Escreva o 1 como 1/2 + 1/2 e use a regra.',
   ],
   polinomio: [
-    'Fatoração',
-    'Como fatorar x² − 7x + 12?',
-    '(x − 3)(x − 4)',
-    'Os números somam 7 e multiplicam 12. Cada fator se anula em uma das raízes.',
-    'Escolha fatores do termo constante e confira o coeficiente de x ao expandir.',
+    'Escrever como multiplicação',
+    'Quais são as raízes de x² − 7x + 12?',
+    '3 + 4 = 7 e 3 × 4 = 12 → (x − 3) × (x − 4)',
+    'As raízes são 3 e 4: cada uma deixa um dos fatores igual a zero.',
+    'Teste números pequenos no lugar do x. Quais deixam P(x) igual a zero?',
   ],
   paridade: [
-    'Coloração',
-    'Um dominó pode cobrir duas casas da mesma cor num tabuleiro alternado?',
-    'Cada peça cobre 1 clara e 1 escura.',
-    'Uma cobertura completa usaria quantidades iguais das duas cores.',
+    'Contar as cores',
+    'Um tabuleiro 3 × 3 alterna duas cores. Dá para cobrir tudo com dominós?',
+    '5 casas de uma cor e 4 da outra',
+    'Não dá. Cada dominó cobre uma casa de cada cor, e as quantidades são diferentes.',
     'Conte quantas casas de cada cor precisam ser cobertas.',
   ],
   divisibilidade: [
-    'Consecutivos',
-    'Por que o produto de dois inteiros consecutivos é par?',
-    'n e n + 1 têm restos 0 e 1 em alguma ordem.',
-    'Um dos fatores é par. Para a soma é preciso um argumento próprio.',
-    'Escreva o trio em torno do número central e veja também os restos por três.',
+    'Números seguidos',
+    'Por que o produto de dois números inteiros seguidos é sempre par?',
+    '4 × 5 = 20 · 7 × 8 = 56',
+    'De dois números seguidos, um é sempre par. Qualquer número vezes um par dá par.',
+    'Escreva três números seguidos e olhe para o do meio.',
   ],
   inducao: [
-    'Prova por indução',
-    'Como provar que a soma dos n primeiros ímpares vale n²?',
-    '1 = 1² · k² + (2k + 1) = (k + 1)²',
-    'Confira o início. Suponha a regra para k e some o próximo termo para demonstrar a passagem.',
-    'Adicione k + 1 aos dois lados da hipótese e coloque o fator comum em evidência.',
+    'Provar para todos',
+    'Como provar que a soma dos n primeiros ímpares é n × n?',
+    '1 = 1 × 1 → k × k + (2k + 1) = (k + 1) × (k + 1)',
+    'Confira o primeiro caso. Depois suponha que vale até k e some o próximo ímpar: continua valendo.',
+    'Comece pelo caso mais simples: n = 1.',
   ],
   area: [
-    'Decomposição',
-    'Um retângulo 6 por 4 é dividido por uma diagonal. Qual a área de cada parte?',
-    '6 × 4 ÷ 2 = 12',
-    'As duas partes coincidem após um giro de meia volta.',
-    'Tente completar uma figura com outra cópia do triângulo.',
+    'Metade do retângulo',
+    'Um retângulo 6 por 4 é cortado por uma diagonal. Qual é a área de cada parte?',
+    '6 × 4 = 24 → 24 ÷ 2 = 12',
+    'Gire uma parte meia volta e ela cobre a outra. As duas têm a mesma área.',
+    'Junte outra cópia do triângulo e veja que figura aparece.',
   ],
   proporcao: [
-    'Fator de área',
-    'Uma foto 4 por 6 é ampliada pelo fator 3.',
-    '24 → 12 × 18 = 216',
-    'O fator aparece uma vez na largura e outra na altura.',
-    'Conte quantas cópias da figura original cabem em cada direção.',
+    'Ampliar os lados',
+    'Uma foto de 4 por 6 tem os lados multiplicados por 3. O que acontece com a área?',
+    '4 × 6 = 24 → 12 × 18 = 216 → 216 ÷ 24 = 9',
+    'O 3 entra uma vez na largura e outra na altura. A área fica 9 vezes maior.',
+    'Veja quantas cópias da figura menor cabem na maior.',
   ],
   semelhanca: [
-    'Razão de áreas',
-    'Dois triângulos semelhantes têm lados na razão 1 para 3.',
-    'Área menor ÷ maior = 1/3 × 1/3',
-    'A base e a altura correspondentes mudam pela mesma razão.',
-    'Verifique o paralelismo do segmento e compare a altura e a base dos dois triângulos.',
+    'Área do menor',
+    'Um triângulo tem lados 3 vezes menores que os de outro, com a mesma forma. Que parte da área ele tem?',
+    '1/3 × 1/3 = 1/9',
+    'A base é um terço da outra, e a altura também. A área fica um nono.',
+    'Compare a base e a altura do triângulo menor com as do maior.',
   ],
   poligonos: [
-    'Ângulos e média',
-    'Um quadrilátero com soma interna de 360° precisa ser um retângulo?',
+    'Mesma soma, ângulos diferentes',
+    'Os ângulos de uma figura de 4 lados somam 360°. Ela precisa ser um retângulo?',
     '70° + 110° + 70° + 110° = 360°',
-    'Um paralelogramo inclinado mantém a soma e tem ângulos diferentes.',
-    'Experimente alterar um ângulo e compensar em outro.',
+    'Não precisa. A soma é a mesma, e nenhum ângulo mede 90°.',
+    'Procure seis ângulos diferentes que somem 720°.',
   ],
   angulos: [
-    'Ângulo suplementar',
-    'Um ângulo de 65° está junto de outro sobre uma reta. Qual é a outra abertura?',
+    'Ângulos lado a lado',
+    'Um ângulo de 65° está ao lado de outro, sobre uma reta. Quanto mede o outro?',
     '180° − 65° = 115°',
-    'A soma dos dois forma um ângulo raso.',
-    'Escreva duas somas iguais a 180° que incluam o mesmo ângulo interno.',
+    'Juntos, os dois formam meia volta, que tem 180°.',
+    'Escreva uma soma que dá 180° com o ângulo de fora. Depois escreva outra com os três de dentro.',
   ],
   trigonometria: [
-    'Altura máxima',
-    'Uma base de 6 e um lado de 4 limitam a altura de um triângulo.',
-    'Área ≤ 6 × 4 ÷ 2 = 12',
-    'A projeção vertical atinge o comprimento do lado quando ele fica perpendicular à base.',
-    'Teste a abertura entre os lados e identifique o limite do seno.',
+    'Maior altura',
+    'Dois lados de um triângulo medem 6 e 4. Qual é a maior área possível?',
+    '6 × 4 ÷ 2 = 12',
+    'Com o 6 na base, a altura não passa de 4. Ela chega a 4 quando os lados formam 90°.',
+    'Abra e feche os dois lados no painel. O que acontece com a altura?',
   ],
   coordenadas: [
-    'Ponto médio',
-    'Qual o meio de um segmento de (2, 2) a (6, 8)?',
-    '((2 + 6)/2, (2 + 8)/2) = (4, 5)',
-    'Faça a média de cada coordenada. Confira as distâncias com os deslocamentos horizontal e vertical.',
-    'Calcule o meio da diagonal e compare as distâncias aos três pontos.',
+    'Ponto do meio',
+    'Qual é o ponto do meio entre (2, 2) e (6, 8)?',
+    '(2 + 6) ÷ 2 = 4 e (2 + 8) ÷ 2 = 5 → (4, 5)',
+    'Ache o meio na horizontal e depois o meio na vertical.',
+    'O ponto do meio fica na metade do caminho nas duas direções.',
   ],
   pitagoras: [
-    'Recíproca de Pitágoras',
-    'Um triângulo de lados 5, 12 e 13 é retângulo?',
-    '25 + 144 = 169 = 13²',
-    'A igualdade entre os quadrados garante o ângulo reto oposto ao maior lado.',
-    'Identifique o maior lado e teste a condição da recíproca.',
+    'Conferir o ângulo reto',
+    'Um triângulo de lados 5, 12 e 13 tem ângulo reto?',
+    '5 × 5 + 12 × 12 = 169 → 13 × 13 = 169',
+    'Tem. Quando os dois resultados são iguais, o ângulo na frente do maior lado é reto.',
+    'Separe o maior lado. Os outros dois entram na soma.',
   ],
   analitica3d: [
     'Reta e plano',
-    'Uma reta tem z = 1 + t. Em qual ponto do parâmetro cruza z = 4?',
+    'Uma reta tem z = 1 + t. Para qual t ela encontra o plano z = 4?',
     '1 + t = 4 → t = 3',
-    'Resolva a condição do plano. Uma coordenada constante pode satisfazê-la sempre ou nunca.',
-    'Observe o valor da terceira coordenada para todo t.',
+    'Só o z importa para esse plano. Quando t é 3, o z chega a 4.',
+    'Olhe só para o terceiro número dos pontos da reta.',
   ],
   circulo: [
-    'Medidas circulares',
-    'Se o raio triplica, como variam as medidas?',
-    '2π(3r) = 3 × 2πr · π(3r)² = 9πr²',
-    'A potência do raio determina o efeito da escala.',
-    'Substitua o novo raio nas fórmulas de comprimento e área.',
+    'Aumentar o raio',
+    'O raio de um círculo triplica. O que acontece com a volta e com a área?',
+    'Volta: × 3 · Área: 3 × 3 = × 9',
+    'O raio entra uma vez na conta da volta e duas vezes na conta da área.',
+    'Teste com raio 1 e depois com raio 2.',
   ],
   espacial: [
-    'Volume cilíndrico',
-    'O que ocorre se só a altura de um cilindro triplica?',
-    'πr² × 3h = 3V',
-    'O volume é o produto da área da base pela altura. Considere cada fator separadamente.',
-    'Aplique o fator do raio duas vezes e depois o da altura.',
+    'Volume do cilindro',
+    'Só a altura de um cilindro triplica. O que acontece com o volume?',
+    'área da base × altura → × 3',
+    'A base continua igual. Com 3 vezes a altura, o volume fica 3 vezes maior.',
+    'Faça uma mudança de cada vez: primeiro o raio, depois a altura.',
   ],
   transformacoes: [
-    'Ordem das operações',
-    'Andar dois passos para a frente e então girar 90° dá no mesmo que girar e depois andar?',
-    'Deslocamento para norte ou para leste',
-    'Mantenha o mesmo ponto de partida e compare os destinos de cada sequência.',
-    'Fixe um espelho vertical e acompanhe a ponta e a marca da mesma seta.',
+    'A ordem importa',
+    'Andar 2 passos para a frente e depois girar 90° dá no mesmo que girar e depois andar?',
+    'Andar e girar: 2 passos ao norte · Girar e andar: 2 passos ao leste',
+    'Não dá no mesmo. Os dois caminhos terminam em lugares diferentes.',
+    'Acompanhe a ponta da seta em cada movimento.',
   ],
   cubos: [
-    'Perfis de altura',
-    'Duas pilhas alinhadas em profundidade têm alturas 3 e 1. O que aparece de frente?',
-    'Altura visível = máximo(3, 1) = 3',
-    'A pilha menor fica oculta. Uma projeção mostra o máximo em cada alinhamento.',
-    'Mantenha uma pilha alta em cada linha e coluna. Mude as outras.',
+    'O que fica escondido',
+    'Duas pilhas estão uma atrás da outra, com alturas 3 e 1. O que aparece de frente?',
+    'De frente aparece só a altura 3',
+    'A pilha maior esconde a menor. A mesma vista serve para mais de uma montagem.',
+    'Tire um cubo de uma pilha e olhe de frente e de lado. A vista mudou?',
   ],
   'oficina-pecas': [
-    'Total de cubos',
-    'Uma peça ocupa três células embaixo e duas em cima. Quantos cubos há?',
+    'Total de cubinhos',
+    'Uma peça tem 3 cubinhos embaixo e 2 em cima. Quantos cubinhos são?',
     '3 + 2 = 5',
-    'Conte cada camada uma vez. Gire a peça para conferir os cubos ocultos.',
-    'Separe os subtotais por peça e confira o total pela capacidade do alvo.',
+    'Conte uma camada de cada vez. Gire a peça para ver os cubinhos escondidos.',
+    'Some os cubinhos das peças, uma de cada vez.',
   ],
 }
 const heroArt = `<svg class="blueprint" viewBox="0 0 510 176" aria-hidden="true" fill="none">
@@ -919,14 +934,11 @@ function worked() {
   book.examples[id] = true
   save()
   const [name, q, math, ex] = workedData()
-  openBox(`<div class="workedR"><div class="labelR">${ui['book-open']} Exemplo resolvido</div><h2>${name}</h2><p>${q}</p><div class="calcExample">${math}</div><p>${ex}</p>
+  openBox(`<div class="workedR"><div class="labelR">${ui['book-open']} Exemplo resolvido</div><h2>${name}</h2><p><strong>1. Leia.</strong> ${q}</p><p><strong>2. Resolva.</strong></p><div class="calcExample">${math}</div><p><strong>3. Entenda.</strong> ${ex}</p>
  <div class="taskR"><strong>Agora, na sua atividade</strong><p>${esc(D.q)}</p>${firstHint() || D.hint}</div><div class="flex"><button class="voiceR" onclick="say(this.closest('.workedR').innerText.split('Ouvir exemplo')[0])">${ui['volume-2']} Ouvir exemplo</button><button class="primary" onclick="library.close()">Voltar à atividade</button></div></div>`)
 }
 function addSupports() {
   const side = get('question').parentElement
-  side.querySelectorAll('.aboutR,.learnR').forEach((el) => {
-    el.remove()
-  })
   if (!win && !review) {
     const label = walkR[D.t][0]
     const n = get('num')
@@ -954,15 +966,11 @@ function addSupports() {
         )
       n.addEventListener('input', mobileCheck)
     }
-    get('tray').insertAdjacentHTML(
-      'afterend',
-      '<button type="button" class="learnR" onclick="worked()">' +
-        ui['book-open'] +
-        'Ver exemplo resolvido' +
-        ui['chevron-right'] +
-        '</button>',
-    )
   }
+  // “Ver exemplo” fica no pé, ao lado da Dica, até a etapa terminar.
+  const exemplo = get('exampleButton')
+  exemplo.hidden = win || review
+  exemplo.onclick = worked
   const icon = get('tray').querySelector('.purple')
   if (icon)
     icon.innerHTML =
@@ -1040,17 +1048,17 @@ let proposed
 function workedData() {
   if (D.t === 'oficina-pecas' && D.j === 1)
     return [
-      'Orientação das peças',
-      'Uma peça em L ocupa duas casas da base e uma no topo. Como inverter as camadas?',
-      'Tombe duas vezes na mesma direção.',
-      'Meia volta troca a posição das camadas. Confira o modelo antes de encaixar.',
+      'Virar uma peça',
+      'Uma peça em L tem dois cubinhos embaixo e um em cima. Como deixar dois em cima e um embaixo?',
+      'Tombe duas vezes para o mesmo lado',
+      'Duas tombadas dão meia volta: o que estava embaixo vai para cima. Confira o tracejado antes de encaixar.',
     ]
   if (D.t === 'oficina-pecas' && D.j === 2)
     return [
-      'Vistas de um sólido',
-      'Um bloco tem 4 de largura, 3 de altura e 2 de profundidade.',
-      'Frente 4 × 3 • Topo 4 × 2',
-      'A largura aparece nas duas vistas. A altura só aparece na frente e a profundidade aparece de cima.',
+      'O que cada vista mostra',
+      'Um bloco tem 4 cubinhos de largura, 3 de altura e 2 de profundidade. O que se vê de frente e de cima?',
+      'De frente: 4 × 3 • De cima: 4 × 2',
+      'A largura aparece nas duas vistas. A altura só aparece de frente, e a profundidade só aparece de cima.',
     ]
   return walkR[D.t]
 }
@@ -1136,14 +1144,11 @@ function conferirItem(item) {
   if (!item.o && !Number.isFinite(valor))
     return msg('Escreva só o número. Pode usar vírgula ou fração, como 3/2.')
   if (item.o ? valor !== item.r : Math.abs(valor - item.r) > 1e-9) {
-    S.erros = (S.erros || 0) + 1
-    save()
-    return msg(S.erros > 1 ? item.n : item.v?.[valor] || item.g)
+    return msg(recado(item.v?.[valor]))
   }
   S.valores = [...(S.valores || []), dito]
   S.feitas = item.k + 1
   S.item = ''
-  S.erros = 0
   save()
   draw()
   msg('Certo! ' + item.c, 2)
@@ -2760,10 +2765,6 @@ function guidance() {
   if (D.kind === 'pieces') return [fitAdviceA(), tip]
   return [D.t === 'oficina-pecas' && D.j ? tip : walkR[D.t][4], segundaDica()]
 }
-function responseTip() {
-  if (D.kind !== 'numeric') return ''
-  return 'Some os cubos das seis peças. Verifique as duas camadas do bloco.'
-}
 function boardText() {
   const b = get('board')
   if (D.kind === 'pieces') {
@@ -4049,12 +4050,6 @@ function describeA() {
 function concisePrompt() {
   return D.q
 }
-get('retry').insertAdjacentHTML(
-  'beforebegin',
-  '<button id="shortExample" onclick="worked()" aria-label="Ver exemplo resolvido" title="Ver exemplo resolvido">' +
-    ui['book-open'] +
-    '</button>',
-)
 function mapHighlight() {
   const rows = [...document.querySelectorAll('.stop')],
     visible = rows.flatMap((b, i) => (b.hidden ? [] : [i])),

@@ -438,8 +438,8 @@ function fitControls() {
     ) +
     (model
       ? spots.length
-        ? 'O tracejado indica o encaixe. Toque nas células para editar a peça.'
-        : 'Sem espaço nessa posição. Tente outra orientação.'
+        ? 'O tracejado mostra onde a peça entra. Toque nas casas para pôr ou tirar um cubinho.'
+        : 'Assim a peça não cabe. Gire ou tombe de novo.'
       : '')
   )
 }
@@ -555,26 +555,27 @@ function resetTest() {
     msg('Etapa reiniciada. Abra o diário para recuperar a tentativa anterior.')
   } else enter(id, true)
 }
+// Lê sempre a pergunta, a parte de agora, as alternativas e o recado que estiver na tela.
 function readQuestion(one) {
-  const board = get('board')
-  const labs = speakBoard()
   const spoken = [
     D.q,
-    labs,
+    get('instruction').innerText.replaceAll('✓', ''),
+    win ? '' : ((!review && itemAtual()?.o) || options).join('. '),
     get('feedback').textContent,
-    one || win ? '' : get('instruction').innerText,
-    one ? '' : ((!review && itemAtual()?.o) || options).join('. '),
+    one || (win && !showDraft) ? '' : speakBoard(),
     review ? stepCriteria().join('. ') : '',
     review && get('answer').querySelector('details.example[open]') ? D.e : '',
   ]
     .filter(Boolean)
     .join('. ')
+    .replace(/([.?!…])\.(?= |$)/g, '$1')
   say(
     spoken
       .replaceAll('×', ' vezes ')
       .replaceAll('÷', ' dividido por ')
       .replaceAll('−', ' menos ')
       .replaceAll('²', ' ao quadrado ')
+      .replaceAll('³', ' ao cubo ')
       .replaceAll('π', ' pi ')
       .replaceAll('=', ' igual a '),
   )
@@ -698,19 +699,12 @@ function traceDisplay(r) {
 function normalizedAnswer() {
   return plainI(ans)
 }
-function clue() {
-  if (tip) return tip
-
-  return D.hint?.startsWith('Represente as quantidades') ? prompts[game] : D.hint || prompts[game]
-}
+// As duas dicas na ordem. A que já apareceu num recado de erro não volta primeiro.
 function learnHint() {
   book.aid ??= {}
   book.aid[id] = true
-  save()
-  let a = firstHint() || clue(),
-    b = nextHint() || D.hint || prompts[game]
-  if (b === a || b.startsWith('Teste um caso pequeno')) b = prompts[game]
-  msg(get('feedback').textContent === a ? b : a, 3)
+  const [a, b] = guidance()
+  msg(anotar(dito(a) && !get('feedback').textContent.includes(b) ? b : a))
 }
 
 function finishStage() {
@@ -829,38 +823,18 @@ function mobileCheck() {
   if (c.textContent !== label) c.textContent = label
   c.setAttribute('aria-label', jump ? 'Ir para a resposta' : label.replace(' →', ''))
 }
+// A pergunta fica na primeira linha do começo ao fim, e o recado entra embaixo dela. Se os dois não
+// couberem, o balão rola até o recado, e “Ler tudo” abre os dois.
 function updateSpeech() {
-  const s = get('speech'),
-    f = get('feedback'),
-    n = get('normal')
+  const s = get('speech')
   s.classList.remove('trim')
   get('expandQ').hidden = true
-  n.textContent = D.q
-  const short = ''
-  const long = s.scrollHeight > s.clientHeight + 3
-  if (long) {
-    if (f.hidden) {
-      const split = D.q.split('\n\n')
-      if (short) n.textContent = short
-    } else n.textContent = ''
-  }
-  get('expandQ').hidden = !long
-  if (long) {
+  get('normal').textContent = D.q
+  if (s.scrollHeight > s.clientHeight + 3) {
+    get('expandQ').hidden = false
     s.classList.add('trim')
-    s.scrollTop = 0
-    if (f.hidden && s.scrollHeight > s.clientHeight + 3) {
-      let words = n.textContent.split(' '),
-        l = 0,
-        h = words.length
-      while (l < h) {
-        const m = Math.ceil((h + l) / 2)
-        n.textContent = words.slice(0, m).join(' ') + '…'
-        if (s.scrollHeight > s.clientHeight + 2) h = m - 1
-        else l = m
-      }
-      n.textContent = words.slice(0, l).join(' ') + '…'
-    }
-  } else s.scrollTop = 0
+  }
+  s.scrollTop = get('feedback').hidden ? 0 : s.scrollHeight
 }
 function fullQuestion() {
   const f = get('feedback')

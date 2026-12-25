@@ -86,10 +86,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Um bloco tem 3 cubinhos de comprimento, 2 de largura e 2 de altura, sem vazios. Quantos cubinhos há?",
-                    "hints": [
-                      "Diferencie cubos, faces e vistas; confira o que pode ficar escondido.",
-                      "Procure a relação que permanece ou organize os casos."
-                    ],
+                    "hints": ["Uma camada tem 3 × 2 cubinhos.", "Uma camada tem 6. São 2 camadas."],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
@@ -98,7 +95,16 @@
                     "solution": {
                       "value": 12.0,
                       "tolerance": 0,
-                      "misreads": [],
+                      "misreads": [
+                        {
+                          "value": 6,
+                          "feedback": "Você contou uma camada. São 2 camadas."
+                        },
+                        {
+                          "value": 7,
+                          "feedback": "Você somou as três medidas. Para contar os cubinhos, multiplique."
+                        }
+                      ],
                       "explanation": "São duas camadas com 6 cubos: 12."
                     },
                     "representationTools": "math-board",
@@ -285,8 +291,8 @@
                     "version": 1,
                     "prompt": "Todos os cartões triangulares são listrados. Um cartão é triangular. O que se pode concluir?",
                     "hints": [
-                      "Confira cada pista sem trocar possível por necessário.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Procure na regra o que ela diz dos cartões triangulares.",
+                      "A regra vale para todos os triangulares. Este cartão é um deles."
                     ],
                     "kind": "justification",
                     "config": {
@@ -432,10 +438,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma tabela tem frequências 5, 6 e 3 em categorias exclusivas. Qual é o total?",
+                    "prompt": "Uma pesquisa teve 5 votos para A, 6 para B e 3 para C. Quantos votos ao todo?",
                     "hints": [
-                      "Leia categorias, unidade e escala antes de comparar números.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Cada voto aparece em uma opção só. Junte os votos das três.",
+                      "Comece por 5 + 6. Depois some os 3 de C."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -445,8 +451,21 @@
                     "solution": {
                       "value": 14.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Somando as três frequências: 14."
+                      "misreads": [
+                        {
+                          "value": 11,
+                          "feedback": "Você somou só A e B. Faltam os 3 votos de C."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "6 são os votos da opção mais votada. A pergunta é o total."
+                        },
+                        {
+                          "value": 9,
+                          "feedback": "Você somou só B e C. Faltam os 5 votos de A."
+                        }
+                      ],
+                      "explanation": "5 + 6 + 3 = 14 votos."
                     },
                     "representationTools": "math-board"
                   }
@@ -582,10 +601,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma tabela tem frequências 6, 3 e 3 em categorias exclusivas. Qual é o total?",
+                    "prompt": "Uma pesquisa teve 6 votos para A, 3 para B e 3 para C. Quantos votos ao todo?",
                     "hints": [
-                      "Leia categorias, unidade e escala antes de comparar números.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Cada voto aparece em uma opção só. Junte os votos das três.",
+                      "Comece por 6 + 3. Depois some os 3 de C."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -595,8 +614,17 @@
                     "solution": {
                       "value": 12.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Somando as três frequências: 12."
+                      "misreads": [
+                        {
+                          "value": 9,
+                          "feedback": "Você somou só A e B. Faltam os 3 votos de C."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "6 são os votos da opção mais votada. A pergunta é o total."
+                        }
+                      ],
+                      "explanation": "6 + 3 + 3 = 12 votos."
                     },
                     "representationTools": "math-board"
                   }
@@ -732,10 +760,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma tabela tem frequências 2, 4 e 3 em categorias exclusivas. Qual é o total?",
+                    "prompt": "Uma pesquisa teve 2 votos para A, 4 para B e 3 para C. Quantos votos ao todo?",
                     "hints": [
-                      "Leia categorias, unidade e escala antes de comparar números.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Cada voto aparece em uma opção só. Junte os votos das três.",
+                      "Comece por 2 + 4. Depois some os 3 de C."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -745,8 +773,21 @@
                     "solution": {
                       "value": 9.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Somando as três frequências: 9."
+                      "misreads": [
+                        {
+                          "value": 6,
+                          "feedback": "Você somou só A e B. Faltam os 3 votos de C."
+                        },
+                        {
+                          "value": 4,
+                          "feedback": "4 são os votos da opção mais votada. A pergunta é o total."
+                        },
+                        {
+                          "value": 7,
+                          "feedback": "Você somou só B e C. Faltam os 2 votos de A."
+                        }
+                      ],
+                      "explanation": "2 + 4 + 3 = 9 votos."
                     },
                     "representationTools": "math-board"
                   }
@@ -882,10 +923,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma tabela tem frequências 3, 5 e 3 em categorias exclusivas. Qual é o total?",
+                    "prompt": "Uma pesquisa teve 3 votos para A, 5 para B e 3 para C. Quantos votos ao todo?",
                     "hints": [
-                      "Leia categorias, unidade e escala antes de comparar números.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Cada voto aparece em uma opção só. Junte os votos das três.",
+                      "Comece por 3 + 5. Depois some os 3 de C."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -895,8 +936,17 @@
                     "solution": {
                       "value": 11.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Somando as três frequências: 11."
+                      "misreads": [
+                        {
+                          "value": 8,
+                          "feedback": "Você somou só A e B. Faltam os 3 votos de C."
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "5 são os votos da opção mais votada. A pergunta é o total."
+                        }
+                      ],
+                      "explanation": "3 + 5 + 3 = 11 votos."
                     },
                     "representationTools": "math-board"
                   }
@@ -1034,8 +1084,8 @@
                     "version": 1,
                     "prompt": "Há 5 caixas com 6 peças em cada. Quantas peças há ao todo?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Cada caixa tem 6 peças, e são 5 caixas iguais. Que conta junta grupos iguais?",
+                      "Some 6 uma vez por caixa: 6 + 6 + 6 + 6 + 6."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1045,7 +1095,20 @@
                     "solution": {
                       "value": 30.0,
                       "tolerance": 0,
-                      "misreads": [],
+                      "misreads": [
+                        {
+                          "value": 11,
+                          "feedback": "Você somou 5 e 6. São 5 caixas, e cada uma tem 6 peças."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "6 peças é o que tem em uma caixa só. São 5 caixas."
+                        },
+                        {
+                          "value": 24,
+                          "feedback": "Faltou uma caixa. São 5 caixas de 6 peças."
+                        }
+                      ],
                       "explanation": "5 grupos de 6: 5×6=30."
                     },
                     "representationTools": "math-board"
@@ -1184,8 +1247,8 @@
                     "version": 1,
                     "prompt": "Há 6 caixas com 3 peças em cada. Quantas peças há ao todo?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Cada caixa tem 3 peças, e são 6 caixas iguais. Que conta junta grupos iguais?",
+                      "Some 3 uma vez por caixa: 3 + 3 + 3 + 3 + 3 + 3."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1195,7 +1258,20 @@
                     "solution": {
                       "value": 18.0,
                       "tolerance": 0,
-                      "misreads": [],
+                      "misreads": [
+                        {
+                          "value": 9,
+                          "feedback": "Você somou 6 e 3. São 6 caixas, e cada uma tem 3 peças."
+                        },
+                        {
+                          "value": 3,
+                          "feedback": "3 peças é o que tem em uma caixa só. São 6 caixas."
+                        },
+                        {
+                          "value": 15,
+                          "feedback": "Faltou uma caixa. São 6 caixas de 3 peças."
+                        }
+                      ],
                       "explanation": "6 grupos de 3: 6×3=18."
                     },
                     "representationTools": "math-board"
@@ -1334,8 +1410,8 @@
                     "version": 1,
                     "prompt": "Há 2 caixas com 4 peças em cada. Quantas peças há ao todo?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Cada caixa tem 4 peças, e são 2 caixas iguais. Que conta junta grupos iguais?",
+                      "Some 4 uma vez por caixa: 4 + 4."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1345,7 +1421,16 @@
                     "solution": {
                       "value": 8.0,
                       "tolerance": 0,
-                      "misreads": [],
+                      "misreads": [
+                        {
+                          "value": 6,
+                          "feedback": "Você somou 2 e 4. São 2 caixas, e cada uma tem 4 peças."
+                        },
+                        {
+                          "value": 4,
+                          "feedback": "4 peças é o que tem em uma caixa só. São 2 caixas."
+                        }
+                      ],
                       "explanation": "2 grupos de 4: 2×4=8."
                     },
                     "representationTools": "math-board"
@@ -1484,8 +1569,8 @@
                     "version": 1,
                     "prompt": "Há 3 caixas com 5 peças em cada. Quantas peças há ao todo?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Cada caixa tem 5 peças, e são 3 caixas iguais. Que conta junta grupos iguais?",
+                      "Some 5 uma vez por caixa: 5 + 5 + 5."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1495,7 +1580,20 @@
                     "solution": {
                       "value": 15.0,
                       "tolerance": 0,
-                      "misreads": [],
+                      "misreads": [
+                        {
+                          "value": 8,
+                          "feedback": "Você somou 3 e 5. São 3 caixas, e cada uma tem 5 peças."
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "5 peças é o que tem em uma caixa só. São 3 caixas."
+                        },
+                        {
+                          "value": 10,
+                          "feedback": "Faltou uma caixa. São 3 caixas de 5 peças."
+                        }
+                      ],
                       "explanation": "3 grupos de 5: 3×5=15."
                     },
                     "representationTools": "math-board"
@@ -1633,10 +1731,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "5 metros correspondem a quantos centímetros?",
-                    "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
-                    ],
+                    "hints": ["Um metro tem 100 centímetros. Aqui são 5 metros.", "Faça 5 × 100."],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
@@ -1648,7 +1743,20 @@
                     "solution": {
                       "value": 500.0,
                       "tolerance": 0,
-                      "misreads": [],
+                      "misreads": [
+                        {
+                          "value": 50,
+                          "feedback": "Você multiplicou por 10. Um metro tem 100 centímetros."
+                        },
+                        {
+                          "value": 5000,
+                          "feedback": "Você multiplicou por 1000. Um metro tem 100 centímetros."
+                        },
+                        {
+                          "value": 0.05,
+                          "feedback": "Você dividiu. O centímetro é menor que o metro, então cabem mais centímetros."
+                        }
+                      ],
                       "explanation": "Cada metro tem 100 cm: 5×100=500."
                     },
                     "representationTools": "math-board"
@@ -1786,10 +1894,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "6 metros correspondem a quantos centímetros?",
-                    "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
-                    ],
+                    "hints": ["Um metro tem 100 centímetros. Aqui são 6 metros.", "Faça 6 × 100."],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
@@ -1801,7 +1906,20 @@
                     "solution": {
                       "value": 600.0,
                       "tolerance": 0,
-                      "misreads": [],
+                      "misreads": [
+                        {
+                          "value": 60,
+                          "feedback": "Você multiplicou por 10. Um metro tem 100 centímetros."
+                        },
+                        {
+                          "value": 6000,
+                          "feedback": "Você multiplicou por 1000. Um metro tem 100 centímetros."
+                        },
+                        {
+                          "value": 0.06,
+                          "feedback": "Você dividiu. O centímetro é menor que o metro, então cabem mais centímetros."
+                        }
+                      ],
                       "explanation": "Cada metro tem 100 cm: 6×100=600."
                     },
                     "representationTools": "math-board"
@@ -1939,10 +2057,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "2 metros correspondem a quantos centímetros?",
-                    "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
-                    ],
+                    "hints": ["Um metro tem 100 centímetros. Aqui são 2 metros.", "Faça 2 × 100."],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
@@ -1954,7 +2069,20 @@
                     "solution": {
                       "value": 200.0,
                       "tolerance": 0,
-                      "misreads": [],
+                      "misreads": [
+                        {
+                          "value": 20,
+                          "feedback": "Você multiplicou por 10. Um metro tem 100 centímetros."
+                        },
+                        {
+                          "value": 2000,
+                          "feedback": "Você multiplicou por 1000. Um metro tem 100 centímetros."
+                        },
+                        {
+                          "value": 0.02,
+                          "feedback": "Você dividiu. O centímetro é menor que o metro, então cabem mais centímetros."
+                        }
+                      ],
                       "explanation": "Cada metro tem 100 cm: 2×100=200."
                     },
                     "representationTools": "math-board"
@@ -2092,10 +2220,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "3 metros correspondem a quantos centímetros?",
-                    "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
-                    ],
+                    "hints": ["Um metro tem 100 centímetros. Aqui são 3 metros.", "Faça 3 × 100."],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
@@ -2107,7 +2232,20 @@
                     "solution": {
                       "value": 300.0,
                       "tolerance": 0,
-                      "misreads": [],
+                      "misreads": [
+                        {
+                          "value": 30,
+                          "feedback": "Você multiplicou por 10. Um metro tem 100 centímetros."
+                        },
+                        {
+                          "value": 3000,
+                          "feedback": "Você multiplicou por 1000. Um metro tem 100 centímetros."
+                        },
+                        {
+                          "value": 0.03,
+                          "feedback": "Você dividiu. O centímetro é menor que o metro, então cabem mais centímetros."
+                        }
+                      ],
                       "explanation": "Cada metro tem 100 cm: 3×100=300."
                     },
                     "representationTools": "math-board"
@@ -2940,10 +3078,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é o maior número de três algarismos formado usando 0, 5 e 6 uma única vez?",
+                    "prompt": "Qual é o maior número de três algarismos que se forma com 0, 5 e 6, sem repetir?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "A centena é a posição que mais vale. Qual dos três algarismos é o maior?",
+                      "Ponha 6 na centena. Qual deve ficar na dezena: 0 ou 5?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2953,8 +3091,21 @@
                     "solution": {
                       "value": 650.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "A centena recebe 6, a dezena 5 e a unidade zero."
+                      "misreads": [
+                        {
+                          "value": 605,
+                          "feedback": "A centena está certa. Na dezena, 5 vale mais que 0."
+                        },
+                        {
+                          "value": 560,
+                          "feedback": "Você começou com 5. Existe um algarismo maior para a centena."
+                        },
+                        {
+                          "value": 65,
+                          "feedback": "Faltou usar o 0. O número precisa ter três algarismos."
+                        }
+                      ],
+                      "explanation": "O 6 vai na centena, o 5 na dezena e o 0 na unidade: 650."
                     },
                     "representationTools": "math-board"
                   }
@@ -3090,10 +3241,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é o maior número de três algarismos formado usando 0, 6 e 7 uma única vez?",
+                    "prompt": "Qual é o maior número de três algarismos que se forma com 0, 6 e 7, sem repetir?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "A centena é a posição que mais vale. Qual dos três algarismos é o maior?",
+                      "Ponha 7 na centena. Qual deve ficar na dezena: 0 ou 6?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3103,8 +3254,21 @@
                     "solution": {
                       "value": 760.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "A centena recebe 7, a dezena 6 e a unidade zero."
+                      "misreads": [
+                        {
+                          "value": 706,
+                          "feedback": "A centena está certa. Na dezena, 6 vale mais que 0."
+                        },
+                        {
+                          "value": 670,
+                          "feedback": "Você começou com 6. Existe um algarismo maior para a centena."
+                        },
+                        {
+                          "value": 76,
+                          "feedback": "Faltou usar o 0. O número precisa ter três algarismos."
+                        }
+                      ],
+                      "explanation": "O 7 vai na centena, o 6 na dezena e o 0 na unidade: 760."
                     },
                     "representationTools": "math-board"
                   }
@@ -3240,10 +3404,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é o maior número de três algarismos formado usando 0, 2 e 3 uma única vez?",
+                    "prompt": "Qual é o maior número de três algarismos que se forma com 0, 2 e 3, sem repetir?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "A centena é a posição que mais vale. Qual dos três algarismos é o maior?",
+                      "Ponha 3 na centena. Qual deve ficar na dezena: 0 ou 2?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3253,8 +3417,21 @@
                     "solution": {
                       "value": 320.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "A centena recebe 3, a dezena 2 e a unidade zero."
+                      "misreads": [
+                        {
+                          "value": 302,
+                          "feedback": "A centena está certa. Na dezena, 2 vale mais que 0."
+                        },
+                        {
+                          "value": 230,
+                          "feedback": "Você começou com 2. Existe um algarismo maior para a centena."
+                        },
+                        {
+                          "value": 32,
+                          "feedback": "Faltou usar o 0. O número precisa ter três algarismos."
+                        }
+                      ],
+                      "explanation": "O 3 vai na centena, o 2 na dezena e o 0 na unidade: 320."
                     },
                     "representationTools": "math-board"
                   }
@@ -3390,10 +3567,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é o maior número de três algarismos formado usando 0, 3 e 4 uma única vez?",
+                    "prompt": "Qual é o maior número de três algarismos que se forma com 0, 3 e 4, sem repetir?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "A centena é a posição que mais vale. Qual dos três algarismos é o maior?",
+                      "Ponha 4 na centena. Qual deve ficar na dezena: 0 ou 3?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3403,8 +3580,21 @@
                     "solution": {
                       "value": 430.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "A centena recebe 4, a dezena 3 e a unidade zero."
+                      "misreads": [
+                        {
+                          "value": 403,
+                          "feedback": "A centena está certa. Na dezena, 3 vale mais que 0."
+                        },
+                        {
+                          "value": 340,
+                          "feedback": "Você começou com 3. Existe um algarismo maior para a centena."
+                        },
+                        {
+                          "value": 43,
+                          "feedback": "Faltou usar o 0. O número precisa ter três algarismos."
+                        }
+                      ],
+                      "explanation": "O 4 vai na centena, o 3 na dezena e o 0 na unidade: 430."
                     },
                     "representationTools": "math-board"
                   }
@@ -3542,8 +3732,8 @@
                     "version": 1,
                     "prompt": "Um retângulo tem 5 linhas e 6 colunas de quadradinhos unitários. Qual é a área?",
                     "hints": [
-                      "Marque a superfície contada e explique a unidade quadrada.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Quantos quadradinhos há em uma linha?",
+                      "São 5 linhas de 6 quadradinhos. Faça 5 × 6."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3553,7 +3743,20 @@
                     "solution": {
                       "value": 30.0,
                       "tolerance": 0,
-                      "misreads": [],
+                      "misreads": [
+                        {
+                          "value": 22,
+                          "feedback": "Você somou os lados, que é o contorno. A área é a quantidade de quadradinhos dentro."
+                        },
+                        {
+                          "value": 11,
+                          "feedback": "Você somou 5 e 6. São 5 linhas com 6 quadradinhos em cada uma."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "6 quadradinhos é uma linha só. São 5 linhas."
+                        }
+                      ],
                       "explanation": "5×6=30 unidades quadradas."
                     },
                     "representationTools": "math-board",
@@ -3941,8 +4144,8 @@
                     "version": 1,
                     "prompt": "Um retângulo tem 6 linhas e 3 colunas de quadradinhos unitários. Qual é a área?",
                     "hints": [
-                      "Marque a superfície contada e explique a unidade quadrada.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Quantos quadradinhos há em uma linha?",
+                      "São 6 linhas de 3 quadradinhos. Faça 6 × 3."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3952,7 +4155,16 @@
                     "solution": {
                       "value": 18.0,
                       "tolerance": 0,
-                      "misreads": [],
+                      "misreads": [
+                        {
+                          "value": 9,
+                          "feedback": "Você somou 6 e 3. São 6 linhas com 3 quadradinhos em cada uma."
+                        },
+                        {
+                          "value": 3,
+                          "feedback": "3 quadradinhos é uma linha só. São 6 linhas."
+                        }
+                      ],
                       "explanation": "6×3=18 unidades quadradas."
                     },
                     "representationTools": "math-board",
@@ -4244,8 +4456,8 @@
                     "version": 1,
                     "prompt": "Um retângulo tem 2 linhas e 4 colunas de quadradinhos unitários. Qual é a área?",
                     "hints": [
-                      "Marque a superfície contada e explique a unidade quadrada.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Quantos quadradinhos há em uma linha?",
+                      "São 2 linhas de 4 quadradinhos. Faça 2 × 4."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4255,7 +4467,20 @@
                     "solution": {
                       "value": 8.0,
                       "tolerance": 0,
-                      "misreads": [],
+                      "misreads": [
+                        {
+                          "value": 12,
+                          "feedback": "Você somou os lados, que é o contorno. A área é a quantidade de quadradinhos dentro."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "Você somou 2 e 4. São 2 linhas com 4 quadradinhos em cada uma."
+                        },
+                        {
+                          "value": 4,
+                          "feedback": "4 quadradinhos é uma linha só. São 2 linhas."
+                        }
+                      ],
                       "explanation": "2×4=8 unidades quadradas."
                     },
                     "representationTools": "math-board",
@@ -4467,8 +4692,8 @@
                     "version": 1,
                     "prompt": "Um retângulo tem 3 linhas e 5 colunas de quadradinhos unitários. Qual é a área?",
                     "hints": [
-                      "Marque a superfície contada e explique a unidade quadrada.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Quantos quadradinhos há em uma linha?",
+                      "São 3 linhas de 5 quadradinhos. Faça 3 × 5."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4478,7 +4703,20 @@
                     "solution": {
                       "value": 15.0,
                       "tolerance": 0,
-                      "misreads": [],
+                      "misreads": [
+                        {
+                          "value": 16,
+                          "feedback": "Você somou os lados, que é o contorno. A área é a quantidade de quadradinhos dentro."
+                        },
+                        {
+                          "value": 8,
+                          "feedback": "Você somou 3 e 5. São 3 linhas com 5 quadradinhos em cada uma."
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "5 quadradinhos é uma linha só. São 3 linhas."
+                        }
+                      ],
                       "explanation": "3×5=15 unidades quadradas."
                     },
                     "representationTools": "math-board",
@@ -4744,10 +4982,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Você distribui 6 peças em 5 caixas. Qual é a menor quantidade que alguma caixa certamente terá, ou mais?",
+                    "prompt": "Você guarda 6 peças em 5 caixas. Em pelo menos uma caixa ficam quantas peças, no mínimo?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Ponha 1 peça em cada uma das 5 caixas. Quantas peças sobram?",
+                      "Sobra 1 peça, e toda caixa já tem uma. Com quantas fica a caixa que receber essa peça?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4757,8 +4995,21 @@
                     "solution": {
                       "value": 2.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Se cada caixa tivesse no máximo uma, só caberiam 5 peças."
+                      "misreads": [
+                        {
+                          "value": 1,
+                          "feedback": "Com 1 peça em cada caixa você guarda 5. São 6 peças."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "Pôr tudo em uma caixa é possível, mas não é obrigatório. Espalhe as peças."
+                        },
+                        {
+                          "value": 1.2,
+                          "feedback": "A peça que sobra da divisão também vai para uma caixa, inteira."
+                        }
+                      ],
+                      "explanation": "Com 1 peça em cada caixa, só cabem 5. A outra peça faz alguma caixa ficar com 2."
                     },
                     "representationTools": "math-board"
                   }
@@ -4894,10 +5145,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Você distribui 7 peças em 6 caixas. Qual é a menor quantidade que alguma caixa certamente terá, ou mais?",
+                    "prompt": "Você guarda 7 peças em 6 caixas. Em pelo menos uma caixa ficam quantas peças, no mínimo?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Ponha 1 peça em cada uma das 6 caixas. Quantas peças sobram?",
+                      "Sobra 1 peça, e toda caixa já tem uma. Com quantas fica a caixa que receber essa peça?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4907,8 +5158,17 @@
                     "solution": {
                       "value": 2.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Se cada caixa tivesse no máximo uma, só caberiam 6 peças."
+                      "misreads": [
+                        {
+                          "value": 1,
+                          "feedback": "Com 1 peça em cada caixa você guarda 6. São 7 peças."
+                        },
+                        {
+                          "value": 7,
+                          "feedback": "Pôr tudo em uma caixa é possível, mas não é obrigatório. Espalhe as peças."
+                        }
+                      ],
+                      "explanation": "Com 1 peça em cada caixa, só cabem 6. A outra peça faz alguma caixa ficar com 2."
                     },
                     "representationTools": "math-board"
                   }
@@ -5044,10 +5304,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Você distribui 3 peças em 2 caixas. Qual é a menor quantidade que alguma caixa certamente terá, ou mais?",
+                    "prompt": "Você guarda 3 peças em 2 caixas. Em pelo menos uma caixa ficam quantas peças, no mínimo?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Ponha 1 peça em cada uma das 2 caixas. Quantas peças sobram?",
+                      "Sobra 1 peça, e toda caixa já tem uma. Com quantas fica a caixa que receber essa peça?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5057,8 +5317,21 @@
                     "solution": {
                       "value": 2.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Se cada caixa tivesse no máximo uma, só caberiam 2 peças."
+                      "misreads": [
+                        {
+                          "value": 1,
+                          "feedback": "Com 1 peça em cada caixa você guarda 2. São 3 peças."
+                        },
+                        {
+                          "value": 3,
+                          "feedback": "Pôr tudo em uma caixa é possível, mas não é obrigatório. Espalhe as peças."
+                        },
+                        {
+                          "value": 1.5,
+                          "feedback": "A peça que sobra da divisão também vai para uma caixa, inteira."
+                        }
+                      ],
+                      "explanation": "Com 1 peça em cada caixa, só cabem 2. A outra peça faz alguma caixa ficar com 2."
                     },
                     "representationTools": "math-board"
                   }
@@ -5194,10 +5467,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Você distribui 4 peças em 3 caixas. Qual é a menor quantidade que alguma caixa certamente terá, ou mais?",
+                    "prompt": "Você guarda 4 peças em 3 caixas. Em pelo menos uma caixa ficam quantas peças, no mínimo?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Ponha 1 peça em cada uma das 3 caixas. Quantas peças sobram?",
+                      "Sobra 1 peça, e toda caixa já tem uma. Com quantas fica a caixa que receber essa peça?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5207,8 +5480,17 @@
                     "solution": {
                       "value": 2.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Se cada caixa tivesse no máximo uma, só caberiam 3 peças."
+                      "misreads": [
+                        {
+                          "value": 1,
+                          "feedback": "Com 1 peça em cada caixa você guarda 3. São 4 peças."
+                        },
+                        {
+                          "value": 4,
+                          "feedback": "Pôr tudo em uma caixa é possível, mas não é obrigatório. Espalhe as peças."
+                        }
+                      ],
+                      "explanation": "Com 1 peça em cada caixa, só cabem 3. A outra peça faz alguma caixa ficar com 2."
                     },
                     "representationTools": "math-board"
                   }
@@ -5344,24 +5626,34 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma fita de 30 cm é repartida em seis partes iguais. Quanto mede cada parte?",
-                    "hints": [
-                      "Marque qual é o todo antes e depois de cada ação.",
-                      "Procure a relação que permanece ou organize os casos."
-                    ],
+                    "prompt": "Uma conta de R$ 30 foi dividida igualmente entre seis pessoas. Quantos reais cada uma paga?",
+                    "hints": ["Que número, multiplicado por 6, dá 30?", "Faça 30 ÷ 6."],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
                       "acceptedForms": ["integer", "decimal", "fraction"],
                       "unit": {
-                        "symbol": "cm"
+                        "symbol": "reais"
                       }
                     },
                     "solution": {
                       "value": 5.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "30÷6=5 cm."
+                      "misreads": [
+                        {
+                          "value": 24,
+                          "feedback": "Você subtraiu. Repartir em 6 partes iguais pede divisão."
+                        },
+                        {
+                          "value": 180,
+                          "feedback": "Você multiplicou. Cada pessoa paga menos que a conta inteira."
+                        },
+                        {
+                          "value": 15,
+                          "feedback": "Você dividiu por 2. São seis pessoas."
+                        }
+                      ],
+                      "explanation": "30 ÷ 6 = 5. Cada pessoa paga R$ 5."
                     },
                     "representationTools": "math-board"
                   }
@@ -5497,24 +5789,34 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma fita de 36 cm é repartida em seis partes iguais. Quanto mede cada parte?",
-                    "hints": [
-                      "Marque qual é o todo antes e depois de cada ação.",
-                      "Procure a relação que permanece ou organize os casos."
-                    ],
+                    "prompt": "Uma conta de R$ 36 foi dividida igualmente entre seis pessoas. Quantos reais cada uma paga?",
+                    "hints": ["Que número, multiplicado por 6, dá 36?", "Faça 36 ÷ 6."],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
                       "acceptedForms": ["integer", "decimal", "fraction"],
                       "unit": {
-                        "symbol": "cm"
+                        "symbol": "reais"
                       }
                     },
                     "solution": {
                       "value": 6.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "36÷6=6 cm."
+                      "misreads": [
+                        {
+                          "value": 30,
+                          "feedback": "Você subtraiu. Repartir em 6 partes iguais pede divisão."
+                        },
+                        {
+                          "value": 216,
+                          "feedback": "Você multiplicou. Cada pessoa paga menos que a conta inteira."
+                        },
+                        {
+                          "value": 18,
+                          "feedback": "Você dividiu por 2. São seis pessoas."
+                        }
+                      ],
+                      "explanation": "36 ÷ 6 = 6. Cada pessoa paga R$ 6."
                     },
                     "representationTools": "math-board"
                   }
@@ -5650,24 +5952,30 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma fita de 12 cm é repartida em seis partes iguais. Quanto mede cada parte?",
-                    "hints": [
-                      "Marque qual é o todo antes e depois de cada ação.",
-                      "Procure a relação que permanece ou organize os casos."
-                    ],
+                    "prompt": "Uma conta de R$ 12 foi dividida igualmente entre seis pessoas. Quantos reais cada uma paga?",
+                    "hints": ["Que número, multiplicado por 6, dá 12?", "Faça 12 ÷ 6."],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
                       "acceptedForms": ["integer", "decimal", "fraction"],
                       "unit": {
-                        "symbol": "cm"
+                        "symbol": "reais"
                       }
                     },
                     "solution": {
                       "value": 2.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "12÷6=2 cm."
+                      "misreads": [
+                        {
+                          "value": 6,
+                          "feedback": "Você subtraiu. Repartir em 6 partes iguais pede divisão."
+                        },
+                        {
+                          "value": 72,
+                          "feedback": "Você multiplicou. Cada pessoa paga menos que a conta inteira."
+                        }
+                      ],
+                      "explanation": "12 ÷ 6 = 2. Cada pessoa paga R$ 2."
                     },
                     "representationTools": "math-board"
                   }
@@ -5803,24 +6111,34 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma fita de 18 cm é repartida em seis partes iguais. Quanto mede cada parte?",
-                    "hints": [
-                      "Marque qual é o todo antes e depois de cada ação.",
-                      "Procure a relação que permanece ou organize os casos."
-                    ],
+                    "prompt": "Uma conta de R$ 18 foi dividida igualmente entre seis pessoas. Quantos reais cada uma paga?",
+                    "hints": ["Que número, multiplicado por 6, dá 18?", "Faça 18 ÷ 6."],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
                       "acceptedForms": ["integer", "decimal", "fraction"],
                       "unit": {
-                        "symbol": "cm"
+                        "symbol": "reais"
                       }
                     },
                     "solution": {
                       "value": 3.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "18÷6=3 cm."
+                      "misreads": [
+                        {
+                          "value": 12,
+                          "feedback": "Você subtraiu. Repartir em 6 partes iguais pede divisão."
+                        },
+                        {
+                          "value": 108,
+                          "feedback": "Você multiplicou. Cada pessoa paga menos que a conta inteira."
+                        },
+                        {
+                          "value": 9,
+                          "feedback": "Você dividiu por 2. São seis pessoas."
+                        }
+                      ],
+                      "explanation": "18 ÷ 6 = 3. Cada pessoa paga R$ 3."
                     },
                     "representationTools": "math-board"
                   }
@@ -5956,11 +6274,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Quanto é 25% de 100?",
-                    "hints": [
-                      "Diga a qual quantidade a porcentagem se refere em cada etapa.",
-                      "Procure a relação que permanece ou organize os casos."
-                    ],
+                    "prompt": "Uma loja dá 25% de desconto em uma compra de R$ 100. De quantos reais é o desconto?",
+                    "hints": ["25% é o mesmo que um quarto do total.", "Divida 100 por 4."],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
@@ -5969,8 +6284,17 @@
                     "solution": {
                       "value": 25.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "25% é um quarto: 100÷4=25."
+                      "misreads": [
+                        {
+                          "value": 75,
+                          "feedback": "R$ 75 é o que sobra para pagar. A pergunta é só o desconto."
+                        },
+                        {
+                          "value": 50,
+                          "feedback": "Você tirou a metade, que é 50%. 25% é a metade disso."
+                        }
+                      ],
+                      "explanation": "25% é um quarto: 100 ÷ 4 = 25. O desconto é de R$ 25."
                     },
                     "representationTools": "math-board"
                   }

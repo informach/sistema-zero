@@ -1052,6 +1052,7 @@ test('Realizador Avançado verifica o painel da explicação e os encaixes da of
 })
 
 for (const [slug, label, opened, total] of [
+  ['basico', 'Básico', 3, 5],
   ['intermediario', 'Intermediário', 9, 11],
   ['avancado', 'Avançado', 108, 231],
 ] as const) {

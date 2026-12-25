@@ -87,8 +87,8 @@
                     "version": 1,
                     "prompt": "Com 0, 5 e 6, forme todos os números de três algarismos sem repetição. Quantos existem? Explique por que não falta nenhum.",
                     "hints": [
-                      "Relacione cada algarismo ao valor da posição que ocupa.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Tente começar por zero. Quantos algarismos tem o número que aparece?",
+                      "Escreva os números que começam com 5. Depois escreva os que começam com 6. Em cada começo, os outros dois algarismos podem trocar de lugar."
                     ],
                     "kind": "justification",
                     "config": {
@@ -240,8 +240,8 @@
                     "version": 1,
                     "prompt": "Com 0, 6 e 7, forme todos os números de três algarismos sem repetição. Quantos existem? Explique por que não falta nenhum.",
                     "hints": [
-                      "Relacione cada algarismo ao valor da posição que ocupa.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Tente começar por zero. Quantos algarismos tem o número que aparece?",
+                      "Escreva os números que começam com 6. Depois escreva os que começam com 7. Em cada começo, os outros dois algarismos podem trocar de lugar."
                     ],
                     "kind": "justification",
                     "config": {
@@ -393,8 +393,8 @@
                     "version": 1,
                     "prompt": "Com 0, 2 e 3, forme todos os números de três algarismos sem repetição. Quantos existem? Explique por que não falta nenhum.",
                     "hints": [
-                      "Relacione cada algarismo ao valor da posição que ocupa.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Tente começar por zero. Quantos algarismos tem o número que aparece?",
+                      "Escreva os números que começam com 2. Depois escreva os que começam com 3. Em cada começo, os outros dois algarismos podem trocar de lugar."
                     ],
                     "kind": "justification",
                     "config": {
@@ -546,8 +546,8 @@
                     "version": 1,
                     "prompt": "Com 0, 3 e 4, forme todos os números de três algarismos sem repetição. Quantos existem? Explique por que não falta nenhum.",
                     "hints": [
-                      "Relacione cada algarismo ao valor da posição que ocupa.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Tente começar por zero. Quantos algarismos tem o número que aparece?",
+                      "Escreva os números que começam com 3. Depois escreva os que começam com 4. Em cada começo, os outros dois algarismos podem trocar de lugar."
                     ],
                     "kind": "justification",
                     "config": {
@@ -699,8 +699,8 @@
                     "version": 1,
                     "prompt": "Uma coleção tem o triplo de outra. Ao transferir 5 peças da maior para a menor, elas ficam iguais. Quantas havia em cada uma? Justifique.",
                     "hints": [
-                      "Mostre o que os dois lados representam e preserve a equivalência.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "A maior perde e a menor ganha a mesma quantidade. Que diferença havia entre as duas?",
+                      "Chame a menor de x. A maior tem 3x. Depois da troca, uma fica com 3x − 5 e a outra com x + 5. Quando as duas são iguais?"
                     ],
                     "kind": "justification",
                     "config": {
@@ -852,8 +852,8 @@
                     "version": 1,
                     "prompt": "Uma coleção tem o triplo de outra. Ao transferir 6 peças da maior para a menor, elas ficam iguais. Quantas havia em cada uma? Justifique.",
                     "hints": [
-                      "Mostre o que os dois lados representam e preserve a equivalência.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "A maior perde e a menor ganha a mesma quantidade. Que diferença havia entre as duas?",
+                      "Chame a menor de x. A maior tem 3x. Depois da troca, uma fica com 3x − 6 e a outra com x + 6. Quando as duas são iguais?"
                     ],
                     "kind": "justification",
                     "config": {
@@ -1005,8 +1005,8 @@
                     "version": 1,
                     "prompt": "Uma coleção tem o triplo de outra. Ao transferir 2 peças da maior para a menor, elas ficam iguais. Quantas havia em cada uma? Justifique.",
                     "hints": [
-                      "Mostre o que os dois lados representam e preserve a equivalência.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "A maior perde e a menor ganha a mesma quantidade. Que diferença havia entre as duas?",
+                      "Chame a menor de x. A maior tem 3x. Depois da troca, uma fica com 3x − 2 e a outra com x + 2. Quando as duas são iguais?"
                     ],
                     "kind": "justification",
                     "config": {
@@ -1158,8 +1158,8 @@
                     "version": 1,
                     "prompt": "Uma coleção tem o triplo de outra. Ao transferir 3 peças da maior para a menor, elas ficam iguais. Quantas havia em cada uma? Justifique.",
                     "hints": [
-                      "Mostre o que os dois lados representam e preserve a equivalência.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "A maior perde e a menor ganha a mesma quantidade. Que diferença havia entre as duas?",
+                      "Chame a menor de x. A maior tem 3x. Depois da troca, uma fica com 3x − 3 e a outra com x + 3. Quando as duas são iguais?"
                     ],
                     "kind": "justification",
                     "config": {
@@ -1311,8 +1311,8 @@
                     "version": 1,
                     "prompt": "A posição 56 de um padrão está no símbolo círculo. O bloco declarado é estrela, círculo, quadrado. Em quais das posições 56, 57, 58, 59, 60, 61 aparece o mesmo símbolo? Justifique sem desenhar tudo.",
                     "hints": [
-                      "Marque o bloco declarado e relacione a posição ao lugar dentro dele.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Conte quantos símbolos o bloco tem antes de recomeçar.",
+                      "O mesmo símbolo volta depois de um bloco inteiro, que tem 3 posições. Quais números da lista ficam a 3, 6 ou 9 posições da 56?"
                     ],
                     "kind": "justification",
                     "config": {
@@ -1464,8 +1464,8 @@
                     "version": 1,
                     "prompt": "A posição 57 de um padrão está no símbolo quadrado. O bloco declarado é estrela, círculo, quadrado. Em quais das posições 57, 58, 59, 60, 61, 62 aparece o mesmo símbolo? Justifique sem desenhar tudo.",
                     "hints": [
-                      "Marque o bloco declarado e relacione a posição ao lugar dentro dele.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Conte quantos símbolos o bloco tem antes de recomeçar.",
+                      "O mesmo símbolo volta depois de um bloco inteiro, que tem 3 posições. Quais números da lista ficam a 3, 6 ou 9 posições da 57?"
                     ],
                     "kind": "justification",
                     "config": {
@@ -1617,8 +1617,8 @@
                     "version": 1,
                     "prompt": "A posição 58 de um padrão está no símbolo estrela. O bloco declarado é estrela, círculo, quadrado. Em quais das posições 58, 59, 60, 61, 62, 63 aparece o mesmo símbolo? Justifique sem desenhar tudo.",
                     "hints": [
-                      "Marque o bloco declarado e relacione a posição ao lugar dentro dele.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Conte quantos símbolos o bloco tem antes de recomeçar.",
+                      "O mesmo símbolo volta depois de um bloco inteiro, que tem 3 posições. Quais números da lista ficam a 3, 6 ou 9 posições da 58?"
                     ],
                     "kind": "justification",
                     "config": {
@@ -1770,8 +1770,8 @@
                     "version": 1,
                     "prompt": "A posição 59 de um padrão está no símbolo círculo. O bloco declarado é estrela, círculo, quadrado. Em quais das posições 59, 60, 61, 62, 63, 64 aparece o mesmo símbolo? Justifique sem desenhar tudo.",
                     "hints": [
-                      "Marque o bloco declarado e relacione a posição ao lugar dentro dele.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Conte quantos símbolos o bloco tem antes de recomeçar.",
+                      "O mesmo símbolo volta depois de um bloco inteiro, que tem 3 posições. Quais números da lista ficam a 3, 6 ou 9 posições da 59?"
                     ],
                     "kind": "justification",
                     "config": {
@@ -1923,8 +1923,8 @@
                     "version": 1,
                     "prompt": "Uma pessoa é a quinta da esquerda e a sétima da direita na mesma fila. Quantas pessoas há? Explique por que não se somam simplesmente as duas posições.",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Marque a pessoa e conte quem fica de cada lado.",
+                      "Essa pessoa foi contada nas duas posições. Quantas vezes ela deve contar no total?"
                     ],
                     "kind": "justification",
                     "config": {
@@ -2076,8 +2076,8 @@
                     "version": 1,
                     "prompt": "Um sinal toca 7 vezes, com intervalos iguais de 6 segundos. Quanto tempo passa do primeiro ao último toque? Justifique.",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Desenhe os toques em uma linha. Conte os espaços entre eles.",
+                      "O primeiro toque acontece no segundo 0. O próximo acontece no segundo 6. Avance 6 segundos por vez até o último dos 7 toques."
                     ],
                     "kind": "justification",
                     "config": {
@@ -2229,8 +2229,8 @@
                     "version": 1,
                     "prompt": "Um sinal toca 8 vezes, com intervalos iguais de 3 segundos. Quanto tempo passa do primeiro ao último toque? Justifique.",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Desenhe os toques em uma linha. Conte os espaços entre eles.",
+                      "O primeiro toque acontece no segundo 0. O próximo acontece no segundo 3. Avance 3 segundos por vez até o último dos 8 toques."
                     ],
                     "kind": "justification",
                     "config": {
@@ -2382,8 +2382,8 @@
                     "version": 1,
                     "prompt": "Um sinal toca 4 vezes, com intervalos iguais de 4 segundos. Quanto tempo passa do primeiro ao último toque? Justifique.",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Desenhe os toques em uma linha. Conte os espaços entre eles.",
+                      "O primeiro toque acontece no segundo 0. O próximo acontece no segundo 4. Avance 4 segundos por vez até o último dos 4 toques."
                     ],
                     "kind": "justification",
                     "config": {
@@ -2535,8 +2535,8 @@
                     "version": 1,
                     "prompt": "Um sinal toca 5 vezes, com intervalos iguais de 5 segundos. Quanto tempo passa do primeiro ao último toque? Justifique.",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Desenhe os toques em uma linha. Conte os espaços entre eles.",
+                      "O primeiro toque acontece no segundo 0. O próximo acontece no segundo 5. Avance 5 segundos por vez até o último dos 5 toques."
                     ],
                     "kind": "justification",
                     "config": {
@@ -2688,8 +2688,8 @@
                     "version": 1,
                     "prompt": "Dois colegas medem a mesma mesa. Um usa uma peça de 10 cm e conta 12; outro usa uma de 15 cm e conta 8. Sem espaços nem sobreposição, as duas medidas podem estar corretas?",
                     "hints": [
-                      "Use a mesma unidade e observe a diferença entre início e fim.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Multiplique o tamanho de cada peça pelo número de vezes que ela coube.",
+                      "12 peças de 10 cm medem quantos centímetros? E 8 peças de 15 cm?"
                     ],
                     "kind": "justification",
                     "config": {
@@ -2841,8 +2841,8 @@
                     "version": 1,
                     "prompt": "Forme códigos de duas letras distintas usando 7 letras. Trocar a ordem muda o código. Quantos códigos existem? Depois explique como a resposta muda se a ordem deixar de importar.",
                     "hints": [
-                      "Defina o que distingue dois resultados e organize os casos sem repetição.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Escolha a primeira letra. Quantas sobram para a segunda?",
+                      "A primeira letra tem 7 opções. A segunda tem uma a menos. Depois junte cada código com o seu inverso, como AB e BA."
                     ],
                     "kind": "justification",
                     "config": {
@@ -2994,8 +2994,8 @@
                     "version": 1,
                     "prompt": "Forme códigos de duas letras distintas usando 8 letras. Trocar a ordem muda o código. Quantos códigos existem? Depois explique como a resposta muda se a ordem deixar de importar.",
                     "hints": [
-                      "Defina o que distingue dois resultados e organize os casos sem repetição.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Escolha a primeira letra. Quantas sobram para a segunda?",
+                      "A primeira letra tem 8 opções. A segunda tem uma a menos. Depois junte cada código com o seu inverso, como AB e BA."
                     ],
                     "kind": "justification",
                     "config": {
@@ -3147,8 +3147,8 @@
                     "version": 1,
                     "prompt": "Forme códigos de duas letras distintas usando 4 letras. Trocar a ordem muda o código. Quantos códigos existem? Depois explique como a resposta muda se a ordem deixar de importar.",
                     "hints": [
-                      "Defina o que distingue dois resultados e organize os casos sem repetição.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Escolha a primeira letra. Quantas sobram para a segunda?",
+                      "A primeira letra tem 4 opções. A segunda tem uma a menos. Depois junte cada código com o seu inverso, como AB e BA."
                     ],
                     "kind": "justification",
                     "config": {
@@ -3300,8 +3300,8 @@
                     "version": 1,
                     "prompt": "Forme códigos de duas letras distintas usando 5 letras. Trocar a ordem muda o código. Quantos códigos existem? Depois explique como a resposta muda se a ordem deixar de importar.",
                     "hints": [
-                      "Defina o que distingue dois resultados e organize os casos sem repetição.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Escolha a primeira letra. Quantas sobram para a segunda?",
+                      "A primeira letra tem 5 opções. A segunda tem uma a menos. Depois junte cada código com o seu inverso, como AB e BA."
                     ],
                     "kind": "justification",
                     "config": {
@@ -3453,8 +3453,8 @@
                     "version": 1,
                     "prompt": "Na malha sem obstáculos, parta de (0,0) e chegue a (3,2), só para a direita ou para cima. Quantos caminhos passam por (2,1)? Quantos evitam esse ponto? Justifique.",
                     "hints": [
-                      "Marque partida, destino e movimentos permitidos antes de contar.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Corte o caminho no ponto indicado e conte cada pedaço.",
+                      "Conte os caminhos de (0, 0) até (2, 1). Depois conte os que vão de (2, 1) até (3, 2). Cada começo combina com cada final."
                     ],
                     "kind": "justification",
                     "config": {
@@ -3606,8 +3606,8 @@
                     "version": 1,
                     "prompt": "Na malha sem obstáculos, parta de (0,0) e chegue a (4,2), só para a direita ou para cima. Quantos caminhos passam por (3,1)? Quantos evitam esse ponto? Justifique.",
                     "hints": [
-                      "Marque partida, destino e movimentos permitidos antes de contar.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Corte o caminho no ponto indicado e conte cada pedaço.",
+                      "Conte os caminhos de (0, 0) até (3, 1). Depois conte os que vão de (3, 1) até (4, 2). Cada começo combina com cada final."
                     ],
                     "kind": "justification",
                     "config": {
@@ -3759,8 +3759,8 @@
                     "version": 1,
                     "prompt": "Na malha sem obstáculos, parta de (0,0) e chegue a (2,2), só para a direita ou para cima. Quantos caminhos passam por (1,1)? Quantos evitam esse ponto? Justifique.",
                     "hints": [
-                      "Marque partida, destino e movimentos permitidos antes de contar.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Corte o caminho no ponto indicado e conte cada pedaço.",
+                      "Conte os caminhos de (0, 0) até (1, 1). Depois conte os que vão de (1, 1) até (2, 2). Cada começo combina com cada final."
                     ],
                     "kind": "justification",
                     "config": {
@@ -3912,8 +3912,8 @@
                     "version": 1,
                     "prompt": "Girar uma peça e depois refleti-la no mesmo espelho sempre dá o mesmo resultado que refletir primeiro e depois girar? Mostre um contraexemplo com uma marca assimétrica.",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Acompanhe a ponta da seta em cada movimento.",
+                      "Comece com uma seta para a direita. Gire e depois espelhe. Volte ao começo, espelhe e depois gire. Compare as pontas."
                     ],
                     "kind": "justification",
                     "config": {
@@ -4065,8 +4065,8 @@
                     "version": 1,
                     "prompt": "Uma vista de frente mostra alturas 2 e 2; uma vista de lado também mostra 2 e 2. O alvo é uma base 2×2, sem cubos suspensos. As vistas obrigam a existência de oito cubos? Dê duas montagens e justifique.",
                     "hints": [
-                      "Diferencie cubos, faces e vistas; confira o que pode ficar escondido.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Tire um cubo de uma pilha e olhe de frente e de lado. A vista mudou?",
+                      "Comece com quatro pilhas de altura 2. Tire os cubos de uma pilha por vez. Quando a vista de frente ou a de lado muda?"
                     ],
                     "kind": "justification",
                     "config": {
@@ -4218,8 +4218,8 @@
                     "version": 1,
                     "prompt": "Neste conjunto há cartões triangulares. Negue corretamente: todo cartão triangular é listrado. Depois explique por que nenhum cartão triangular é listrado é uma afirmação mais forte que a negação.",
                     "hints": [
-                      "Confira cada pista sem trocar possível por necessário.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Procure o menor número de cartões que faz a frase com “todo” falhar.",
+                      "Pense em quatro cartões triangulares: três com listras e um liso. A frase com “todo” falhou. A frase com “nenhum” vale?"
                     ],
                     "kind": "justification",
                     "config": {
@@ -4371,8 +4371,8 @@
                     "version": 1,
                     "prompt": "As medidas são 5, 7 e 12. Acrescenta-se 105. Qual medida de centro, média ou mediana, muda mais? Mostre os cálculos e explique.",
                     "hints": [
-                      "Leia categorias, unidade e escala antes de comparar números.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Ache a média e a mediana antes da nova medida. Depois refaça com ela.",
+                      "Some 5 + 7 + 12 + 105 e divida por 4. Para a mediana, use as duas medidas do meio: 7 e 12."
                     ],
                     "kind": "justification",
                     "config": {
@@ -4524,8 +4524,8 @@
                     "version": 1,
                     "prompt": "As medidas são 6, 8 e 13. Acrescenta-se 106. Qual medida de centro, média ou mediana, muda mais? Mostre os cálculos e explique.",
                     "hints": [
-                      "Leia categorias, unidade e escala antes de comparar números.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Ache a média e a mediana antes da nova medida. Depois refaça com ela.",
+                      "Some 6 + 8 + 13 + 106 e divida por 4. Para a mediana, use as duas medidas do meio: 8 e 13."
                     ],
                     "kind": "justification",
                     "config": {
@@ -4677,8 +4677,8 @@
                     "version": 1,
                     "prompt": "As medidas são 2, 4 e 9. Acrescenta-se 102. Qual medida de centro, média ou mediana, muda mais? Mostre os cálculos e explique.",
                     "hints": [
-                      "Leia categorias, unidade e escala antes de comparar números.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Ache a média e a mediana antes da nova medida. Depois refaça com ela.",
+                      "Some 2 + 4 + 9 + 102 e divida por 4. Para a mediana, use as duas medidas do meio: 4 e 9."
                     ],
                     "kind": "justification",
                     "config": {
@@ -4830,8 +4830,8 @@
                     "version": 1,
                     "prompt": "As medidas são 3, 5 e 10. Acrescenta-se 103. Qual medida de centro, média ou mediana, muda mais? Mostre os cálculos e explique.",
                     "hints": [
-                      "Leia categorias, unidade e escala antes de comparar números.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Ache a média e a mediana antes da nova medida. Depois refaça com ela.",
+                      "Some 3 + 5 + 10 + 103 e divida por 4. Para a mediana, use as duas medidas do meio: 5 e 10."
                     ],
                     "kind": "justification",
                     "config": {
@@ -4983,8 +4983,8 @@
                     "version": 1,
                     "prompt": "Uma divisão de um número natural por 6 deixou resto 6. Essa divisão terminou? Explique e corrija sem conhecer o dividendo.",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Tente formar mais um grupo com o que sobrou.",
+                      "O resto é 6 e cada grupo tem 6. Dá para formar mais um grupo? O que muda no quociente?"
                     ],
                     "kind": "justification",
                     "config": {
@@ -5136,8 +5136,8 @@
                     "version": 1,
                     "prompt": "Uma divisão de um número natural por 3 deixou resto 3. Essa divisão terminou? Explique e corrija sem conhecer o dividendo.",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Tente formar mais um grupo com o que sobrou.",
+                      "O resto é 3 e cada grupo tem 3. Dá para formar mais um grupo? O que muda no quociente?"
                     ],
                     "kind": "justification",
                     "config": {
@@ -5289,8 +5289,8 @@
                     "version": 1,
                     "prompt": "Uma divisão de um número natural por 4 deixou resto 4. Essa divisão terminou? Explique e corrija sem conhecer o dividendo.",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Tente formar mais um grupo com o que sobrou.",
+                      "O resto é 4 e cada grupo tem 4. Dá para formar mais um grupo? O que muda no quociente?"
                     ],
                     "kind": "justification",
                     "config": {

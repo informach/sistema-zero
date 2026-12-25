@@ -85,11 +85,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Quanto é 25% de 120?",
-                    "hints": [
-                      "Diga a qual quantidade a porcentagem se refere em cada etapa.",
-                      "Procure a relação que permanece ou organize os casos."
-                    ],
+                    "prompt": "Uma loja dá 25% de desconto em uma compra de R$ 120. De quantos reais é o desconto?",
+                    "hints": ["25% é o mesmo que um quarto do total.", "Divida 120 por 4."],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
@@ -98,8 +95,25 @@
                     "solution": {
                       "value": 30.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "25% é um quarto: 120÷4=30."
+                      "misreads": [
+                        {
+                          "value": 90,
+                          "feedback": "R$ 90 é o que sobra para pagar. A pergunta é só o desconto."
+                        },
+                        {
+                          "value": 60,
+                          "feedback": "Você tirou a metade, que é 50%. 25% é a metade disso."
+                        },
+                        {
+                          "value": 25,
+                          "feedback": "Seriam R$ 25 em uma compra de R$ 100. Esta é de R$ 120."
+                        },
+                        {
+                          "value": 95,
+                          "feedback": "Você tirou R$ 25. O desconto é 25% de R$ 120."
+                        }
+                      ],
+                      "explanation": "25% é um quarto: 120 ÷ 4 = 30. O desconto é de R$ 30."
                     },
                     "representationTools": "math-board"
                   }
@@ -235,11 +249,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Quanto é 25% de 40?",
-                    "hints": [
-                      "Diga a qual quantidade a porcentagem se refere em cada etapa.",
-                      "Procure a relação que permanece ou organize os casos."
-                    ],
+                    "prompt": "Uma loja dá 25% de desconto em uma compra de R$ 40. De quantos reais é o desconto?",
+                    "hints": ["25% é o mesmo que um quarto do total.", "Divida 40 por 4."],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
@@ -248,8 +259,25 @@
                     "solution": {
                       "value": 10.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "25% é um quarto: 40÷4=10."
+                      "misreads": [
+                        {
+                          "value": 30,
+                          "feedback": "R$ 30 é o que sobra para pagar. A pergunta é só o desconto."
+                        },
+                        {
+                          "value": 20,
+                          "feedback": "Você tirou a metade, que é 50%. 25% é a metade disso."
+                        },
+                        {
+                          "value": 25,
+                          "feedback": "Seriam R$ 25 em uma compra de R$ 100. Esta é de R$ 40."
+                        },
+                        {
+                          "value": 15,
+                          "feedback": "Você tirou R$ 25. O desconto é 25% de R$ 40."
+                        }
+                      ],
+                      "explanation": "25% é um quarto: 40 ÷ 4 = 10. O desconto é de R$ 10."
                     },
                     "representationTools": "math-board"
                   }
@@ -385,11 +413,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Quanto é 25% de 60?",
-                    "hints": [
-                      "Diga a qual quantidade a porcentagem se refere em cada etapa.",
-                      "Procure a relação que permanece ou organize os casos."
-                    ],
+                    "prompt": "Uma loja dá 25% de desconto em uma compra de R$ 60. De quantos reais é o desconto?",
+                    "hints": ["25% é o mesmo que um quarto do total.", "Divida 60 por 4."],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
@@ -398,8 +423,25 @@
                     "solution": {
                       "value": 15.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "25% é um quarto: 60÷4=15."
+                      "misreads": [
+                        {
+                          "value": 45,
+                          "feedback": "R$ 45 é o que sobra para pagar. A pergunta é só o desconto."
+                        },
+                        {
+                          "value": 30,
+                          "feedback": "Você tirou a metade, que é 50%. 25% é a metade disso."
+                        },
+                        {
+                          "value": 25,
+                          "feedback": "Seriam R$ 25 em uma compra de R$ 100. Esta é de R$ 60."
+                        },
+                        {
+                          "value": 35,
+                          "feedback": "Você tirou R$ 25. O desconto é 25% de R$ 60."
+                        }
+                      ],
+                      "explanation": "25% é um quarto: 60 ÷ 4 = 15. O desconto é de R$ 15."
                     },
                     "representationTools": "math-board"
                   }
@@ -535,10 +577,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Para cada 5 peças claras há 6 escuras. Se há 10 claras, quantas escuras mantêm a razão?",
+                    "prompt": "Um piso usa 5 peças claras para cada 6 escuras. Com 10 claras, quantas escuras são?",
                     "hints": [
-                      "Mantenha as grandezas e a unidade identificadas ao comparar a razão.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "De 5 para 10 claras, por quanto a quantidade foi multiplicada?",
+                      "Faça a mesma multiplicação com as 6 escuras."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -548,8 +590,17 @@
                     "solution": {
                       "value": 12.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Dobrar uma quantidade exige dobrar a outra para conservar a razão."
+                      "misreads": [
+                        {
+                          "value": 11,
+                          "feedback": "Você somou 5 às duas cores. De 5 para 10, a quantidade foi multiplicada."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "6 escuras servem para 5 claras. Agora são 10 claras."
+                        }
+                      ],
+                      "explanation": "De 5 para 10 claras é o dobro. O dobro de 6 é 12."
                     },
                     "representationTools": "math-board"
                   }
@@ -685,10 +736,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Para cada 6 peças claras há 3 escuras. Se há 12 claras, quantas escuras mantêm a razão?",
+                    "prompt": "Um piso usa 6 peças claras para cada 3 escuras. Com 12 claras, quantas escuras são?",
                     "hints": [
-                      "Mantenha as grandezas e a unidade identificadas ao comparar a razão.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "De 6 para 12 claras, por quanto a quantidade foi multiplicada?",
+                      "Faça a mesma multiplicação com as 3 escuras."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -698,8 +749,17 @@
                     "solution": {
                       "value": 6.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Dobrar uma quantidade exige dobrar a outra para conservar a razão."
+                      "misreads": [
+                        {
+                          "value": 9,
+                          "feedback": "Você somou 6 às duas cores. De 6 para 12, a quantidade foi multiplicada."
+                        },
+                        {
+                          "value": 3,
+                          "feedback": "3 escuras servem para 6 claras. Agora são 12 claras."
+                        }
+                      ],
+                      "explanation": "De 6 para 12 claras é o dobro. O dobro de 3 é 6."
                     },
                     "representationTools": "math-board"
                   }
@@ -835,10 +895,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Para cada 2 peças claras há 4 escuras. Se há 4 claras, quantas escuras mantêm a razão?",
+                    "prompt": "Um piso usa 2 peças claras para cada 4 escuras. Com 4 claras, quantas escuras são?",
                     "hints": [
-                      "Mantenha as grandezas e a unidade identificadas ao comparar a razão.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "De 2 para 4 claras, por quanto a quantidade foi multiplicada?",
+                      "Faça a mesma multiplicação com as 4 escuras."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -848,8 +908,17 @@
                     "solution": {
                       "value": 8.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Dobrar uma quantidade exige dobrar a outra para conservar a razão."
+                      "misreads": [
+                        {
+                          "value": 6,
+                          "feedback": "Você somou 2 às duas cores. De 2 para 4, a quantidade foi multiplicada."
+                        },
+                        {
+                          "value": 4,
+                          "feedback": "4 escuras servem para 2 claras. Agora são 4 claras."
+                        }
+                      ],
+                      "explanation": "De 2 para 4 claras é o dobro. O dobro de 4 é 8."
                     },
                     "representationTools": "math-board"
                   }
@@ -985,10 +1054,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Para cada 3 peças claras há 5 escuras. Se há 6 claras, quantas escuras mantêm a razão?",
+                    "prompt": "Um piso usa 3 peças claras para cada 5 escuras. Com 6 claras, quantas escuras são?",
                     "hints": [
-                      "Mantenha as grandezas e a unidade identificadas ao comparar a razão.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "De 3 para 6 claras, por quanto a quantidade foi multiplicada?",
+                      "Faça a mesma multiplicação com as 5 escuras."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -998,8 +1067,17 @@
                     "solution": {
                       "value": 10.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Dobrar uma quantidade exige dobrar a outra para conservar a razão."
+                      "misreads": [
+                        {
+                          "value": 8,
+                          "feedback": "Você somou 3 às duas cores. De 3 para 6, a quantidade foi multiplicada."
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "5 escuras servem para 3 claras. Agora são 6 claras."
+                        }
+                      ],
+                      "explanation": "De 3 para 6 claras é o dobro. O dobro de 5 é 10."
                     },
                     "representationTools": "math-board"
                   }
@@ -1137,8 +1215,8 @@
                     "version": 1,
                     "prompt": "Um retângulo tem lados 5 cm e 6 cm. Qual é o perímetro?",
                     "hints": [
-                      "Acompanhe somente o contorno externo; observe bordas compartilhadas.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "O retângulo tem quatro lados: dois de 5 cm e dois de 6 cm.",
+                      "Some os quatro: 5 + 6 + 5 + 6."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1151,7 +1229,24 @@
                     "solution": {
                       "value": 22.0,
                       "tolerance": 0,
-                      "misreads": [],
+                      "misreads": [
+                        {
+                          "value": 11,
+                          "feedback": "Você somou dois lados. Faltam os outros dois."
+                        },
+                        {
+                          "value": 30,
+                          "feedback": "Você calculou a área, que é a parte de dentro. O perímetro é a soma dos quatro lados."
+                        },
+                        {
+                          "value": 16,
+                          "feedback": "Faltou um lado de 6 cm."
+                        },
+                        {
+                          "value": 17,
+                          "feedback": "Faltou um lado de 5 cm."
+                        }
+                      ],
                       "explanation": "5+6+5+6=22 cm."
                     },
                     "representationTools": "math-board",
@@ -1321,8 +1416,8 @@
                     "version": 1,
                     "prompt": "Um retângulo tem lados 6 cm e 3 cm. Qual é o perímetro?",
                     "hints": [
-                      "Acompanhe somente o contorno externo; observe bordas compartilhadas.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "O retângulo tem quatro lados: dois de 6 cm e dois de 3 cm.",
+                      "Some os quatro: 6 + 3 + 6 + 3."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1335,7 +1430,20 @@
                     "solution": {
                       "value": 18.0,
                       "tolerance": 0,
-                      "misreads": [],
+                      "misreads": [
+                        {
+                          "value": 9,
+                          "feedback": "Você somou dois lados. Faltam os outros dois."
+                        },
+                        {
+                          "value": 15,
+                          "feedback": "Faltou um lado de 3 cm."
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "Faltou um lado de 6 cm."
+                        }
+                      ],
                       "explanation": "6+3+6+3=18 cm."
                     },
                     "representationTools": "math-board",
@@ -1505,8 +1613,8 @@
                     "version": 1,
                     "prompt": "Um retângulo tem lados 2 cm e 4 cm. Qual é o perímetro?",
                     "hints": [
-                      "Acompanhe somente o contorno externo; observe bordas compartilhadas.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "O retângulo tem quatro lados: dois de 2 cm e dois de 4 cm.",
+                      "Some os quatro: 2 + 4 + 2 + 4."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1519,7 +1627,20 @@
                     "solution": {
                       "value": 12.0,
                       "tolerance": 0,
-                      "misreads": [],
+                      "misreads": [
+                        {
+                          "value": 6,
+                          "feedback": "Você somou dois lados. Faltam os outros dois."
+                        },
+                        {
+                          "value": 8,
+                          "feedback": "Você calculou a área, que é a parte de dentro. O perímetro é a soma dos quatro lados."
+                        },
+                        {
+                          "value": 10,
+                          "feedback": "Faltou um lado de 2 cm."
+                        }
+                      ],
                       "explanation": "2+4+2+4=12 cm."
                     },
                     "representationTools": "math-board",
@@ -1689,8 +1810,8 @@
                     "version": 1,
                     "prompt": "Um retângulo tem lados 3 cm e 5 cm. Qual é o perímetro?",
                     "hints": [
-                      "Acompanhe somente o contorno externo; observe bordas compartilhadas.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "O retângulo tem quatro lados: dois de 3 cm e dois de 5 cm.",
+                      "Some os quatro: 3 + 5 + 3 + 5."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1703,7 +1824,24 @@
                     "solution": {
                       "value": 16.0,
                       "tolerance": 0,
-                      "misreads": [],
+                      "misreads": [
+                        {
+                          "value": 8,
+                          "feedback": "Você somou dois lados. Faltam os outros dois."
+                        },
+                        {
+                          "value": 15,
+                          "feedback": "Você calculou a área, que é a parte de dentro. O perímetro é a soma dos quatro lados."
+                        },
+                        {
+                          "value": 11,
+                          "feedback": "Faltou um lado de 5 cm."
+                        },
+                        {
+                          "value": 13,
+                          "feedback": "Faltou um lado de 3 cm."
+                        }
+                      ],
                       "explanation": "3+5+3+5=16 cm."
                     },
                     "representationTools": "math-board",
@@ -1871,10 +2009,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um grupo tem 11 participantes; 5 usam somente A e os demais somente B. Quantos usam B?",
+                    "prompt": "De 11 colegas, 5 usam o aplicativo A e os outros usam o B. Quantos usam o B?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Os 5 do aplicativo A já fazem parte dos 11 colegas.",
+                      "Tire dos 11 colegas os 5 que usam o A."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1884,7 +2022,16 @@
                     "solution": {
                       "value": 6.0,
                       "tolerance": 0,
-                      "misreads": [],
+                      "misreads": [
+                        {
+                          "value": 16,
+                          "feedback": "Você somou. Os 5 já fazem parte dos 11 colegas."
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "5 colegas usam o A. A pergunta é sobre o B."
+                        }
+                      ],
                       "explanation": "11−5=6."
                     },
                     "representationTools": "math-board"
@@ -2021,10 +2168,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um grupo tem 9 participantes; 6 usam somente A e os demais somente B. Quantos usam B?",
+                    "prompt": "De 9 colegas, 6 usam o aplicativo A e os outros usam o B. Quantos usam o B?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Os 6 do aplicativo A já fazem parte dos 9 colegas.",
+                      "Tire dos 9 colegas os 6 que usam o A."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2034,7 +2181,16 @@
                     "solution": {
                       "value": 3.0,
                       "tolerance": 0,
-                      "misreads": [],
+                      "misreads": [
+                        {
+                          "value": 15,
+                          "feedback": "Você somou. Os 6 já fazem parte dos 9 colegas."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "6 colegas usam o A. A pergunta é sobre o B."
+                        }
+                      ],
                       "explanation": "9−6=3."
                     },
                     "representationTools": "math-board"
@@ -2171,10 +2327,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um grupo tem 6 participantes; 2 usam somente A e os demais somente B. Quantos usam B?",
+                    "prompt": "De 6 colegas, 2 usam o aplicativo A e os outros usam o B. Quantos usam o B?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Os 2 do aplicativo A já fazem parte dos 6 colegas.",
+                      "Tire dos 6 colegas os 2 que usam o A."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2184,7 +2340,16 @@
                     "solution": {
                       "value": 4.0,
                       "tolerance": 0,
-                      "misreads": [],
+                      "misreads": [
+                        {
+                          "value": 8,
+                          "feedback": "Você somou. Os 2 já fazem parte dos 6 colegas."
+                        },
+                        {
+                          "value": 2,
+                          "feedback": "2 colegas usam o A. A pergunta é sobre o B."
+                        }
+                      ],
                       "explanation": "6−2=4."
                     },
                     "representationTools": "math-board"
@@ -2321,10 +2486,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um grupo tem 8 participantes; 3 usam somente A e os demais somente B. Quantos usam B?",
+                    "prompt": "De 8 colegas, 3 usam o aplicativo A e os outros usam o B. Quantos usam o B?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Os 3 do aplicativo A já fazem parte dos 8 colegas.",
+                      "Tire dos 8 colegas os 3 que usam o A."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2334,7 +2499,16 @@
                     "solution": {
                       "value": 5.0,
                       "tolerance": 0,
-                      "misreads": [],
+                      "misreads": [
+                        {
+                          "value": 11,
+                          "feedback": "Você somou. Os 3 já fazem parte dos 8 colegas."
+                        },
+                        {
+                          "value": 3,
+                          "feedback": "3 colegas usam o A. A pergunta é sobre o B."
+                        }
+                      ],
                       "explanation": "8−3=5."
                     },
                     "representationTools": "math-board"
@@ -2471,10 +2645,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Calcule 1257+2368, mostrando as trocas entre ordens.",
+                    "prompt": "Calcule 1257+2368. Comece pelas unidades.",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Comece pelas unidades: 7 + 8. Escreva só o último algarismo e leve 1 para as dezenas.",
+                      "Nas dezenas, some 5 + 6 e mais o 1 que veio das unidades. Siga para as centenas e os milhares."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2484,8 +2658,21 @@
                     "solution": {
                       "value": 3625.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Unidades: 7+8=15, que se trocam por uma dezena e cinco unidades. Somando as ordens, o total é 3625."
+                      "misreads": [
+                        {
+                          "value": 3615,
+                          "feedback": "Nas dezenas, faltou somar o 1 que veio das unidades."
+                        },
+                        {
+                          "value": 3525,
+                          "feedback": "Nas centenas, faltou somar o 1 que veio das dezenas."
+                        },
+                        {
+                          "value": 3515,
+                          "feedback": "Você somou cada coluna sozinha. Quando passa de 9, vai 1 para a coluna seguinte."
+                        }
+                      ],
+                      "explanation": "Nas unidades, 7 + 8 = 15: fica 5 e vai 1 para as dezenas. O total é 3625."
                     },
                     "representationTools": "math-board"
                   }
@@ -2621,10 +2808,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Calcule 1267+2338, mostrando as trocas entre ordens.",
+                    "prompt": "Calcule 1267+2338. Comece pelas unidades.",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Comece pelas unidades: 7 + 8. Escreva só o último algarismo e leve 1 para as dezenas.",
+                      "Nas dezenas, some 6 + 3 e mais o 1 que veio das unidades. Siga para as centenas e os milhares."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2634,8 +2821,17 @@
                     "solution": {
                       "value": 3605.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Unidades: 7+8=15, que se trocam por uma dezena e cinco unidades. Somando as ordens, o total é 3605."
+                      "misreads": [
+                        {
+                          "value": 3595,
+                          "feedback": "Nas dezenas, faltou somar o 1 que veio das unidades."
+                        },
+                        {
+                          "value": 3505,
+                          "feedback": "Nas centenas, faltou somar o 1 que veio das dezenas."
+                        }
+                      ],
+                      "explanation": "Nas unidades, 7 + 8 = 15: fica 5 e vai 1 para as dezenas. O total é 3605."
                     },
                     "representationTools": "math-board"
                   }
@@ -2771,10 +2967,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Calcule 1227+2348, mostrando as trocas entre ordens.",
+                    "prompt": "Calcule 1227+2348. Comece pelas unidades.",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Comece pelas unidades: 7 + 8. Escreva só o último algarismo e leve 1 para as dezenas.",
+                      "Nas dezenas, some 2 + 4 e mais o 1 que veio das unidades. Siga para as centenas e os milhares."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2784,8 +2980,13 @@
                     "solution": {
                       "value": 3575.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Unidades: 7+8=15, que se trocam por uma dezena e cinco unidades. Somando as ordens, o total é 3575."
+                      "misreads": [
+                        {
+                          "value": 3565,
+                          "feedback": "Nas dezenas, faltou somar o 1 que veio das unidades."
+                        }
+                      ],
+                      "explanation": "Nas unidades, 7 + 8 = 15: fica 5 e vai 1 para as dezenas. O total é 3575."
                     },
                     "representationTools": "math-board"
                   }
@@ -2921,10 +3122,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Calcule 1237+2358, mostrando as trocas entre ordens.",
+                    "prompt": "Calcule 1237+2358. Comece pelas unidades.",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Comece pelas unidades: 7 + 8. Escreva só o último algarismo e leve 1 para as dezenas.",
+                      "Nas dezenas, some 3 + 5 e mais o 1 que veio das unidades. Siga para as centenas e os milhares."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2934,8 +3135,13 @@
                     "solution": {
                       "value": 3595.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Unidades: 7+8=15, que se trocam por uma dezena e cinco unidades. Somando as ordens, o total é 3595."
+                      "misreads": [
+                        {
+                          "value": 3585,
+                          "feedback": "Nas dezenas, faltou somar o 1 que veio das unidades."
+                        }
+                      ],
+                      "explanation": "Nas unidades, 7 + 8 = 15: fica 5 e vai 1 para as dezenas. O total é 3595."
                     },
                     "representationTools": "math-board"
                   }
@@ -3071,10 +3277,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Calcule 25×16 decompondo o segundo fator em 10+6.",
+                    "prompt": "Calcule 25×16. Separe o 16 em 10+6.",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Faça primeiro 25 × 10.",
+                      "25 × 10 dá 250. Agora faça 25 × 6 e some os dois resultados."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3084,8 +3290,21 @@
                     "solution": {
                       "value": 400.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "25×10=250 e 25×6=150; total 400."
+                      "misreads": [
+                        {
+                          "value": 250,
+                          "feedback": "Você fez só 25 × 10. Falta 25 × 6."
+                        },
+                        {
+                          "value": 256,
+                          "feedback": "A segunda parte também multiplica: é 25 × 6, e não só 6."
+                        },
+                        {
+                          "value": 150,
+                          "feedback": "Você fez só 25 × 6. Falta 25 × 10."
+                        }
+                      ],
+                      "explanation": "25 × 10 = 250 e 25 × 6 = 150; total 400."
                     },
                     "representationTools": "math-board"
                   }
@@ -3221,10 +3440,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Calcule 26×13 decompondo o segundo fator em 10+3.",
+                    "prompt": "Calcule 26×13. Separe o 13 em 10+3.",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Faça primeiro 26 × 10.",
+                      "26 × 10 dá 260. Agora faça 26 × 3 e some os dois resultados."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3234,8 +3453,21 @@
                     "solution": {
                       "value": 338.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "26×10=260 e 26×3=78; total 338."
+                      "misreads": [
+                        {
+                          "value": 260,
+                          "feedback": "Você fez só 26 × 10. Falta 26 × 3."
+                        },
+                        {
+                          "value": 263,
+                          "feedback": "A segunda parte também multiplica: é 26 × 3, e não só 3."
+                        },
+                        {
+                          "value": 78,
+                          "feedback": "Você fez só 26 × 3. Falta 26 × 10."
+                        }
+                      ],
+                      "explanation": "26 × 10 = 260 e 26 × 3 = 78; total 338."
                     },
                     "representationTools": "math-board"
                   }
@@ -3371,10 +3603,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Calcule 22×14 decompondo o segundo fator em 10+4.",
+                    "prompt": "Calcule 22×14. Separe o 14 em 10+4.",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Faça primeiro 22 × 10.",
+                      "22 × 10 dá 220. Agora faça 22 × 4 e some os dois resultados."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3384,8 +3616,21 @@
                     "solution": {
                       "value": 308.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "22×10=220 e 22×4=88; total 308."
+                      "misreads": [
+                        {
+                          "value": 220,
+                          "feedback": "Você fez só 22 × 10. Falta 22 × 4."
+                        },
+                        {
+                          "value": 224,
+                          "feedback": "A segunda parte também multiplica: é 22 × 4, e não só 4."
+                        },
+                        {
+                          "value": 88,
+                          "feedback": "Você fez só 22 × 4. Falta 22 × 10."
+                        }
+                      ],
+                      "explanation": "22 × 10 = 220 e 22 × 4 = 88; total 308."
                     },
                     "representationTools": "math-board"
                   }
@@ -3521,10 +3766,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Calcule 23×15 decompondo o segundo fator em 10+5.",
+                    "prompt": "Calcule 23×15. Separe o 15 em 10+5.",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Faça primeiro 23 × 10.",
+                      "23 × 10 dá 230. Agora faça 23 × 5 e some os dois resultados."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3534,8 +3779,21 @@
                     "solution": {
                       "value": 345.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "23×10=230 e 23×5=115; total 345."
+                      "misreads": [
+                        {
+                          "value": 230,
+                          "feedback": "Você fez só 23 × 10. Falta 23 × 5."
+                        },
+                        {
+                          "value": 235,
+                          "feedback": "A segunda parte também multiplica: é 23 × 5, e não só 5."
+                        },
+                        {
+                          "value": 115,
+                          "feedback": "Você fez só 23 × 5. Falta 23 × 10."
+                        }
+                      ],
+                      "explanation": "23 × 10 = 230 e 23 × 5 = 115; total 345."
                     },
                     "representationTools": "math-board"
                   }
@@ -3671,10 +3929,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é o quociente inteiro de 1106 dividido por 7?",
+                    "prompt": "1106 peças vão para caixas de 7. Quantas caixas ficam cheias?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "100 caixas levam 700 peças. Quantas sobram das 1106?",
+                      "140 caixas levam 980 peças. Restam 126. Quantas caixas de 7 elas ainda enchem?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3684,8 +3942,21 @@
                     "solution": {
                       "value": 158.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "1106=7×158+0; o resto é menor que sete."
+                      "misreads": [
+                        {
+                          "value": 0,
+                          "feedback": "Essas são as peças que sobram. A pergunta é quantas caixas ficam cheias."
+                        },
+                        {
+                          "value": 159,
+                          "feedback": "Com 159 caixas seriam 1113 peças. Passa de 1106."
+                        },
+                        {
+                          "value": 157,
+                          "feedback": "Ainda há peças para encher mais uma caixa."
+                        }
+                      ],
+                      "explanation": "1106 = 7 × 158 + 0. Ficam 158 caixas cheias, sem sobra."
                     },
                     "representationTools": "math-board"
                   }
@@ -3821,10 +4092,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é o quociente inteiro de 1123 dividido por 7?",
+                    "prompt": "1123 peças vão para caixas de 7. Quantas caixas ficam cheias?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "100 caixas levam 700 peças. Quantas sobram das 1123?",
+                      "140 caixas levam 980 peças. Restam 143. Quantas caixas de 7 elas ainda enchem?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3834,8 +4105,25 @@
                     "solution": {
                       "value": 160.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "1123=7×160+3; o resto é menor que sete."
+                      "misreads": [
+                        {
+                          "value": 3,
+                          "feedback": "Essas são as peças que sobram. A pergunta é quantas caixas ficam cheias."
+                        },
+                        {
+                          "value": 161,
+                          "feedback": "Com 161 caixas seriam 1127 peças. Passa de 1123."
+                        },
+                        {
+                          "value": 159,
+                          "feedback": "Ainda há peças para encher mais uma caixa."
+                        },
+                        {
+                          "value": 16,
+                          "feedback": "16 caixas guardam só 112 peças. Confira os algarismos da conta."
+                        }
+                      ],
+                      "explanation": "1123 = 7 × 160 + 3. Ficam 160 caixas cheias e sobram 3 peças."
                     },
                     "representationTools": "math-board"
                   }
@@ -3971,10 +4259,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é o quociente inteiro de 1044 dividido por 7?",
+                    "prompt": "1044 peças vão para caixas de 7. Quantas caixas ficam cheias?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "100 caixas levam 700 peças. Quantas sobram das 1044?",
+                      "140 caixas levam 980 peças. Restam 64. Quantas caixas de 7 elas ainda enchem?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3984,8 +4272,21 @@
                     "solution": {
                       "value": 149.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "1044=7×149+1; o resto é menor que sete."
+                      "misreads": [
+                        {
+                          "value": 1,
+                          "feedback": "Essas são as peças que sobram. A pergunta é quantas caixas ficam cheias."
+                        },
+                        {
+                          "value": 150,
+                          "feedback": "Com 150 caixas seriam 1050 peças. Passa de 1044."
+                        },
+                        {
+                          "value": 148,
+                          "feedback": "Ainda há peças para encher mais uma caixa."
+                        }
+                      ],
+                      "explanation": "1044 = 7 × 149 + 1. Ficam 149 caixas cheias e sobra 1 peça."
                     },
                     "representationTools": "math-board"
                   }
@@ -4121,10 +4422,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é o quociente inteiro de 1065 dividido por 7?",
+                    "prompt": "1065 peças vão para caixas de 7. Quantas caixas ficam cheias?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "100 caixas levam 700 peças. Quantas sobram das 1065?",
+                      "140 caixas levam 980 peças. Restam 85. Quantas caixas de 7 elas ainda enchem?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4134,8 +4435,21 @@
                     "solution": {
                       "value": 152.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "1065=7×152+1; o resto é menor que sete."
+                      "misreads": [
+                        {
+                          "value": 1,
+                          "feedback": "Essas são as peças que sobram. A pergunta é quantas caixas ficam cheias."
+                        },
+                        {
+                          "value": 153,
+                          "feedback": "Com 153 caixas seriam 1071 peças. Passa de 1065."
+                        },
+                        {
+                          "value": 151,
+                          "feedback": "Ainda há peças para encher mais uma caixa."
+                        }
+                      ],
+                      "explanation": "1065 = 7 × 152 + 1. Ficam 152 caixas cheias e sobra 1 peça."
                     },
                     "representationTools": "math-board"
                   }
@@ -4271,10 +4585,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um polígono convexo tem 8 lados. Em quantos triângulos ele se divide ao traçar todas as diagonais a partir de um vértice?",
+                    "prompt": "Um polígono convexo tem 8 lados. De um canto só, trace uma reta até cada um dos outros cantos. Em quantos triângulos ele fica dividido?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Do canto escolhido, as retas até os dois vizinhos já são lados. Elas não cortam a figura.",
+                      "São 5 cortes. O primeiro faz 2 partes, e cada novo corte faz mais uma."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4284,8 +4598,21 @@
                     "solution": {
                       "value": 6.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "De um vértice, a divisão produz n−2: 8−2=6."
+                      "misreads": [
+                        {
+                          "value": 5,
+                          "feedback": "5 é o número de retas por dentro. Conte as partes que elas formam."
+                        },
+                        {
+                          "value": 7,
+                          "feedback": "Dos 7 outros cantos, dois são vizinhos. Ali a reta já é um lado."
+                        },
+                        {
+                          "value": 8,
+                          "feedback": "8 é o número de lados. Conte as partes de dentro."
+                        }
+                      ],
+                      "explanation": "Do canto escolhido saem 5 retas por dentro. Elas formam 6 triângulos: 8 − 2 = 6."
                     },
                     "representationTools": "math-board"
                   }
@@ -4421,10 +4748,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um polígono convexo tem 9 lados. Em quantos triângulos ele se divide ao traçar todas as diagonais a partir de um vértice?",
+                    "prompt": "Um polígono convexo tem 9 lados. De um canto só, trace uma reta até cada um dos outros cantos. Em quantos triângulos ele fica dividido?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Do canto escolhido, as retas até os dois vizinhos já são lados. Elas não cortam a figura.",
+                      "São 6 cortes. O primeiro faz 2 partes, e cada novo corte faz mais uma."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4434,8 +4761,21 @@
                     "solution": {
                       "value": 7.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "De um vértice, a divisão produz n−2: 9−2=7."
+                      "misreads": [
+                        {
+                          "value": 6,
+                          "feedback": "6 é o número de retas por dentro. Conte as partes que elas formam."
+                        },
+                        {
+                          "value": 8,
+                          "feedback": "Dos 8 outros cantos, dois são vizinhos. Ali a reta já é um lado."
+                        },
+                        {
+                          "value": 9,
+                          "feedback": "9 é o número de lados. Conte as partes de dentro."
+                        }
+                      ],
+                      "explanation": "Do canto escolhido saem 6 retas por dentro. Elas formam 7 triângulos: 9 − 2 = 7."
                     },
                     "representationTools": "math-board"
                   }
@@ -4571,10 +4911,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um polígono convexo tem 5 lados. Em quantos triângulos ele se divide ao traçar todas as diagonais a partir de um vértice?",
+                    "prompt": "Um polígono convexo tem 5 lados. De um canto só, trace uma reta até cada um dos outros cantos. Em quantos triângulos ele fica dividido?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Do canto escolhido, as retas até os dois vizinhos já são lados. Elas não cortam a figura.",
+                      "São 2 cortes. O primeiro faz 2 partes, e cada novo corte faz mais uma."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4584,8 +4924,21 @@
                     "solution": {
                       "value": 3.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "De um vértice, a divisão produz n−2: 5−2=3."
+                      "misreads": [
+                        {
+                          "value": 2,
+                          "feedback": "2 é o número de retas por dentro. Conte as partes que elas formam."
+                        },
+                        {
+                          "value": 4,
+                          "feedback": "Dos 4 outros cantos, dois são vizinhos. Ali a reta já é um lado."
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "5 é o número de lados. Conte as partes de dentro."
+                        }
+                      ],
+                      "explanation": "Do canto escolhido saem 2 retas por dentro. Elas formam 3 triângulos: 5 − 2 = 3."
                     },
                     "representationTools": "math-board"
                   }
@@ -4721,10 +5074,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um polígono convexo tem 6 lados. Em quantos triângulos ele se divide ao traçar todas as diagonais a partir de um vértice?",
+                    "prompt": "Um polígono convexo tem 6 lados. De um canto só, trace uma reta até cada um dos outros cantos. Em quantos triângulos ele fica dividido?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Do canto escolhido, as retas até os dois vizinhos já são lados. Elas não cortam a figura.",
+                      "São 3 cortes. O primeiro faz 2 partes, e cada novo corte faz mais uma."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4734,8 +5087,21 @@
                     "solution": {
                       "value": 4.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "De um vértice, a divisão produz n−2: 6−2=4."
+                      "misreads": [
+                        {
+                          "value": 3,
+                          "feedback": "3 é o número de retas por dentro. Conte as partes que elas formam."
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "Dos 5 outros cantos, dois são vizinhos. Ali a reta já é um lado."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "6 é o número de lados. Conte as partes de dentro."
+                        }
+                      ],
+                      "explanation": "Do canto escolhido saem 3 retas por dentro. Elas formam 4 triângulos: 6 − 2 = 4."
                     },
                     "representationTools": "math-board"
                   }
@@ -4873,8 +5239,8 @@
                     "version": 1,
                     "prompt": "Dividindo 31 por 6, qual é o resto?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Quantos grupos de 6 cabem em 31?",
+                      "5 grupos de 6 usam 30. Quanto falta para 31?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4884,7 +5250,20 @@
                     "solution": {
                       "value": 1.0,
                       "tolerance": 0,
-                      "misreads": [],
+                      "misreads": [
+                        {
+                          "value": 5,
+                          "feedback": "5 é o número de grupos completos. O resto é o que fica fora deles."
+                        },
+                        {
+                          "value": 25,
+                          "feedback": "Você tirou um grupo de 6. Continue tirando enquanto couber mais um."
+                        },
+                        {
+                          "value": 0,
+                          "feedback": "5 grupos de 6 usam 30. Compare com 31."
+                        }
+                      ],
                       "explanation": "31=6×5+1; 1 é menor que 6."
                     },
                     "representationTools": "math-board"
@@ -5023,8 +5402,8 @@
                     "version": 1,
                     "prompt": "Dividindo 19 por 3, qual é o resto?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Quantos grupos de 3 cabem em 19?",
+                      "6 grupos de 3 usam 18. Quanto falta para 19?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5034,7 +5413,20 @@
                     "solution": {
                       "value": 1.0,
                       "tolerance": 0,
-                      "misreads": [],
+                      "misreads": [
+                        {
+                          "value": 6,
+                          "feedback": "6 é o número de grupos completos. O resto é o que fica fora deles."
+                        },
+                        {
+                          "value": 16,
+                          "feedback": "Você tirou um grupo de 3. Continue tirando enquanto couber mais um."
+                        },
+                        {
+                          "value": 0,
+                          "feedback": "6 grupos de 3 usam 18. Compare com 19."
+                        }
+                      ],
                       "explanation": "19=3×6+1; 1 é menor que 3."
                     },
                     "representationTools": "math-board"
@@ -5173,8 +5565,8 @@
                     "version": 1,
                     "prompt": "Dividindo 9 por 4, qual é o resto?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Quantos grupos de 4 cabem em 9?",
+                      "2 grupos de 4 usam 8. Quanto falta para 9?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5184,7 +5576,20 @@
                     "solution": {
                       "value": 1.0,
                       "tolerance": 0,
-                      "misreads": [],
+                      "misreads": [
+                        {
+                          "value": 2,
+                          "feedback": "2 é o número de grupos completos. O resto é o que fica fora deles."
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "Você tirou um grupo de 4. Continue tirando enquanto couber mais um."
+                        },
+                        {
+                          "value": 0,
+                          "feedback": "2 grupos de 4 usam 8. Compare com 9."
+                        }
+                      ],
                       "explanation": "9=4×2+1; 1 é menor que 4."
                     },
                     "representationTools": "math-board"
@@ -5323,8 +5728,8 @@
                     "version": 1,
                     "prompt": "Dividindo 16 por 5, qual é o resto?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Quantos grupos de 5 cabem em 16?",
+                      "3 grupos de 5 usam 15. Quanto falta para 16?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5334,7 +5739,20 @@
                     "solution": {
                       "value": 1.0,
                       "tolerance": 0,
-                      "misreads": [],
+                      "misreads": [
+                        {
+                          "value": 3,
+                          "feedback": "3 é o número de grupos completos. O resto é o que fica fora deles."
+                        },
+                        {
+                          "value": 11,
+                          "feedback": "Você tirou um grupo de 5. Continue tirando enquanto couber mais um."
+                        },
+                        {
+                          "value": 0,
+                          "feedback": "3 grupos de 5 usam 15. Compare com 16."
+                        }
+                      ],
                       "explanation": "16=5×3+1; 1 é menor que 5."
                     },
                     "representationTools": "math-board"

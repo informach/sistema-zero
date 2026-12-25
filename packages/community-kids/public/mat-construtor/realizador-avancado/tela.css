@@ -541,3 +541,6 @@
 body.noVoice .voiceR {
   display: none !important;
 }
+body #play .bottom #exampleButton {
+  border: 1px solid #dbe2ee;
+}
