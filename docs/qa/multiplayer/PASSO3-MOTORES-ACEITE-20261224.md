@@ -100,8 +100,11 @@ estado real do kernel contém somente o privado da própria vaga`, `members-host
 | --- | --- | --- |
 | Plataforma móvel, salto, coleta; três modos e híbrido | `mp35-integration-review.test.ts`; `adapters/game2dAdvanced.test.ts` | a |
 | Parâmetros da campanha; hash muda com a física; respawn e perigos | `game2dAdvancedPhysics.test.ts`; `game2dAdvanced.test.ts::espinhos e respawn…` | a |
-| `controller-parity` (trajetória contra a campanha) e compilação dos blocos de campanha para o kernel | não existe (recibo MP-35 §48) | c |
-| Estágios da campanha (`goToStage`/`nextStage`) durante a partida | nada | c |
+| Compilação dos blocos de campanha para o kernel (chão, herói, moeda, espinhos, queda, ponto de retorno, plataforma, saída, tempo), com recusa do que não cabe | `adapters/game2dAdvancedCampaign.test.ts`; `compiler/campaign.test.ts`; `editorHost/labCompile.test.ts::a aventura que não cabe…` ([lote C](PASSO3-FISICA-LOTE-C-20261225.md)) | a |
+| `controller-parity` (trajetória contra a campanha) | `tests/multiplayer/controller-parity.test.ts`; `mp35-integration-review.test.ts::o adapter avançado conserva o resultado do replay canônico`: controle a 1 px nos três modos ([lote C](PASSO3-FISICA-LOTE-C-20261225.md)) | a (controle) |
+| Contato a 1 px (pouso andando, borda, quina) | medido e relatado: até 4,1 px em x e 18,7 px em y (zona morta e quina do resolvedor da campanha, CCD do kernel) | d (decisão: mudar a campanha ou o CCD do kernel) |
+| Estágios da campanha durante a partida (a saída troca a fase em todas as telas) | `game2dAdvancedCampaign.test.ts`; `game2dAdvancedCampaignPresentation.test.ts`; `multiplayerHost.test.ts::a aventura na partida…` ([lote C](PASSO3-FISICA-LOTE-C-20261225.md)) | a |
+| Água, escada, plataforma de passar por baixo, bloco de prêmio, inimigos, guardião, poder e gatilhos na partida | recusados com a fase, o lugar e o que fazer | c |
 | Online cooperação nos três navegadores | `multiplayer-editor-online.spec.ts` (`ENGINES`) | a |
 | Online em turnos/ação, reconexão online, fim de direito | sem teste | b |
 | Toque no navegador | só unidade | b |
@@ -233,6 +236,14 @@ nos três motores 3D na partida (MP-36 a 38) e a sugestão na recusa do mundo gr
 O motor individual já tinha toque (editor, Mural, atividades, kits e o joystick do Mundo 3D); o que
 faltava era o toque da partida. Essas linhas saíram da tabela abaixo.
 
+## Lote C (25/12/2026)
+
+O [lote C](PASSO3-FISICA-LOTE-C-20261225.md) compilou a aventura do Jogo 2D Avançado para o kernel
+(com recusa clara do que não cabe), ligou a `controller-parity` ao harness comum (controle a 1 px;
+o contato fica relatado com as causas) e fez as fases da aventura trocarem durante a partida em
+todas as telas. Essas linhas saíram da tabela abaixo; ficaram o contato a 1 px (decisão) e as
+peças e personagens recusados.
+
 ## O que falta (passo 3)
 
 | MP | Item | Classe | Estimativa |
@@ -249,7 +260,9 @@ faltava era o toque da partida. Essas linhas saíram da tabela abaixo.
 | MP-33 | `adapter-support.json` por SHA e catálogo só com o homologado | c | 12–16 h |
 | MP-33 | Valores `choice` e `entity-ref` nos cenários | b | 4 h |
 | MP-34 a 38 | Online em turnos e em ação, reconexão online e fim de direito com a tela aberta | b | 12–16 h |
-| MP-35 | Física de campanha compilada para o kernel e `controller-parity`; estágios durante a partida | c | 22–34 h |
+| MP-35 | Contato a 1 px na `controller-parity` (zona morta e quina do resolvedor da campanha, ou o CCD do herói no kernel) | d (decisão), depois c | 8–16 h |
+| MP-35 | Água, escada, plataforma de passar por baixo, bloco de prêmio, inimigos, guardião, poder e gatilhos na aventura da partida | c | 24 h+ |
+| MP-35 | Dica própria da aventura recusada na sala online (como `world-budget`) | c | 3 h, depois do lote B |
 | MP-36, 38 | Cenário do Molda, água e precisão do terreno no kernel | c | 24 h+ |
 | MP-38 | Deploy do Worker com a foto do mundo | d | deploy |
 | MP-39 a 43 | Reconexão, turnos, replay, resolução, WebKit e perda do WebGL nos motores Python | b | 15–20 h |
