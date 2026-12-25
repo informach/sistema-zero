@@ -31,7 +31,7 @@
     "id": "52635abf-09c4-5423-9274-0e86d2a0bac0",
     "atividade": "Básico · Desafio 146",
     "etapa": 0,
-    "tipo": "numeric",
+    "tipo": "choice",
     "transferencia": false
   },
   {
@@ -227,7 +227,7 @@
     "id": "10c9c48f-b1af-5ad3-99b9-4ba73f21c9b4",
     "atividade": "Básico · Desafio 158",
     "etapa": 0,
-    "tipo": "numeric",
+    "tipo": "choice",
     "transferencia": false
   },
   {
@@ -696,7 +696,7 @@
     "id": "70f4a0ff-0620-55a5-8585-db4c48f05654",
     "atividade": "Básico · Desafio 82",
     "etapa": 0,
-    "tipo": "numeric",
+    "tipo": "choice",
     "transferencia": false
   },
   {
@@ -724,7 +724,7 @@
     "id": "44d65058-914a-5e1c-adf2-73915a442087",
     "atividade": "Básico · Desafio 74",
     "etapa": 0,
-    "tipo": "numeric",
+    "tipo": "choice",
     "transferencia": false
   },
   {
@@ -787,14 +787,14 @@
     "id": "5bca07f9-5f60-5967-8b64-c9cd1fe5e5cb",
     "atividade": "Básico · Desafio 144",
     "etapa": 0,
-    "tipo": "choice",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "565ff3c5-8234-569d-8c54-5a0dc5847632",
     "atividade": "Básico · Desafio 145",
     "etapa": 0,
-    "tipo": "choice",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
@@ -843,7 +843,7 @@
     "id": "1f5c945a-90f9-5911-b46a-8d49231ab7b5",
     "atividade": "Básico · Desafio 47",
     "etapa": 0,
-    "tipo": "numeric",
+    "tipo": "choice",
     "transferencia": false
   },
   {
@@ -920,21 +920,21 @@
     "id": "48c5b8ee-58c1-57c6-ba9e-2f9b75cec589",
     "atividade": "Básico · Desafio 10",
     "etapa": 0,
-    "tipo": "numeric",
+    "tipo": "choice",
     "transferencia": false
   },
   {
     "id": "a9309665-e206-5c93-a588-b4a2952bff0e",
     "atividade": "Básico · Desafio 11",
     "etapa": 0,
-    "tipo": "numeric",
+    "tipo": "choice",
     "transferencia": false
   },
   {
     "id": "1a422b02-a625-5c79-a4a4-06bd0b184459",
     "atividade": "Básico · Desafio 12",
     "etapa": 0,
-    "tipo": "numeric",
+    "tipo": "choice",
     "transferencia": false
   },
   {
@@ -1550,7 +1550,7 @@
     "id": "1ed5a201-395e-50dd-bfef-cdc153ccce8f",
     "atividade": "Básico · Desafio 126",
     "etapa": 0,
-    "tipo": "numeric",
+    "tipo": "choice",
     "transferencia": false
   },
   {

@@ -16,6 +16,7 @@ export const CANGURU_C: ProvaDoArquiteto = {
     {
       tema: 'Notação científica',
       aula: 23,
+      treino: { nivel: 'basico', jogo: 1, caso: 'mo.arquiteto.extremos.basic.4' },
       pontos: 3,
       enunciado:
         'Uma bactéria mede 2 × 10⁻⁶ m de comprimento. Quantas bactérias, enfileiradas uma depois da outra, cobrem 1 mm?',
@@ -49,6 +50,7 @@ export const CANGURU_C: ProvaDoArquiteto = {
     {
       tema: 'Raízes quadradas',
       aula: 23,
+      treino: { nivel: 'basico', jogo: 22, caso: 'mo.arquiteto.pitagoras.basic.4' },
       pontos: 3,
       enunciado:
         'Dois quadrados, de áreas 50 cm² e 18 cm², estão lado a lado, com as bases na mesma reta. Quanto mede a base da figura toda?',
@@ -81,45 +83,47 @@ export const CANGURU_C: ProvaDoArquiteto = {
       },
     },
     {
-      tema: 'Porcentagens sucessivas',
+      tema: 'Aumento e queda seguidos',
       aula: 11,
+      treino: { nivel: 'intermediario', jogo: 12, caso: 'mo.arquiteto.porcentagem.intermediate.1' },
       pontos: 3,
       enunciado:
-        'Uma loja dá 30% de desconto numa jaqueta. No caixa, ainda tira mais 10% do novo preço. Qual foi o desconto total sobre o preço inicial?',
+        'O preço de um jogo aumentou 50% e, um mês depois, caiu 40%. O preço de agora é quantos por cento do preço do começo?',
       figura: {
         desenho: 'arc-etapas',
-        titulo: 'Dois descontos seguidos',
+        titulo: 'Um aumento e uma queda',
         descricao:
-          'O preço inicial da jaqueta, depois um desconto de 30% e, no caixa, mais 10% do novo preço. Embaixo, o desconto total com um ponto de interrogação.',
+          'O preço do começo, depois um aumento de 50% e uma queda de 40% do novo preço. Embaixo, o preço de agora com um ponto de interrogação.',
         valores: {
-          inicio: 'preço inicial',
-          passos: ['− 30%', '− 10% do novo preço'],
-          fim: 'desconto total: ?',
+          inicio: 'preço do começo',
+          passos: ['+ 50%', '− 40% do novo preço'],
+          fim: 'agora: ?% do começo',
         },
       },
-      alternativas: ['40%', '63%', '3%', '33%', '37%'],
+      alternativas: ['110%', '10%', '190%', '60%', '90%'],
       certa: 4,
       porques: {
-        0: 'Somou os descontos. Os 10% são do preço já baixado, não do inicial.',
-        1: '63% é o que se paga, não o desconto.',
-        2: 'Multiplicou 30% por 10%. Quem se multiplica são os fatores 0,7 e 0,9.',
-        3: 'Tirou 10% do desconto. Os 10% são do preço novo.',
+        0: 'Juntou os dois: + 50% e − 40%. Os 40% são tirados do preço já aumentado, não do preço do começo.',
+        1: '10% é quanto o preço caiu no fim. A pergunta é quanto ele é do preço do começo.',
+        2: 'Somou os dois ao 100%. O segundo é queda: ele tira.',
+        3: 'Usou só a queda. Antes dela, o preço subiu para 150% do começo.',
       },
-      tipos: { 0: 'relacao', 1: 'pergunta', 2: 'relacao', 3: 'relacao' },
+      tipos: { 0: 'relacao', 1: 'pergunta', 2: 'relacao', 3: 'pergunta' },
       comoPensar:
-        'Teste com um preço fácil: R$ 100. Com 30% de desconto, fica R$ 70. Mais 10% de 70 são R$ 7: fica R$ 63. Saíram R$ 37 de R$ 100: 37%.',
+        'Teste com um preço fácil: R$ 100. Com 50% a mais, vai a R$ 150. 40% de 150 são R$ 60: fica R$ 90. De R$ 100 para R$ 90: o preço de agora é 90% do preço do começo.',
       outroCaminho: {
         rotulo: 'em símbolos',
-        texto: '0,7 × 0,9 = 0,63 → o desconto é 1 − 0,63 = 0,37 = 37%',
+        texto: '1,5 × 0,6 = 0,90 → 90% do preço do começo',
       },
       eSe: {
-        pergunta: 'E se, no caixa, tirasse mais 20% em vez de 10%?',
-        resposta: '44%: 0,7 × 0,8 = 0,56, e sobram 56% do preço.',
+        pergunta: 'E se a queda de 40% viesse antes do aumento de 50%?',
+        resposta: 'Também 90%: 0,6 × 1,5 dá o mesmo que 1,5 × 0,6.',
       },
     },
     {
       tema: 'Escala e área',
       aula: 15,
+      treino: { nivel: 'intermediario', jogo: 14, caso: 'mo.arquiteto.proporcao.intermediate.4' },
       pontos: 3,
       enunciado:
         'Num mapa na escala 1 : 50 000, um parque ocupa 6 cm². Qual é a área real do parque?',
@@ -154,6 +158,7 @@ export const CANGURU_C: ProvaDoArquiteto = {
     {
       tema: 'Ângulo inscrito na circunferência',
       aula: 31,
+      treino: { nivel: 'intermediario', jogo: 24, caso: 'mo.arquiteto.poligonos.intermediate.2' },
       pontos: 3,
       enunciado:
         'A, B e C estão numa circunferência de centro O. O ângulo AOB mede 110°, e C está no arco maior. Quanto mede o ângulo ACB?',
@@ -188,6 +193,7 @@ export const CANGURU_C: ProvaDoArquiteto = {
     {
       tema: 'Ponto médio',
       aula: 14,
+      treino: { nivel: 'intermediario', jogo: 18, caso: 'coordenadas-recuperacao-2#2' },
       pontos: 3,
       enunciado:
         'No plano cartesiano, M = (2, −1) é o ponto médio do segmento AB, e A = (−3, 4). Quais são as coordenadas de B?',
@@ -231,6 +237,7 @@ export const CANGURU_C: ProvaDoArquiteto = {
     {
       tema: 'Mediana',
       aula: 25,
+      treino: { nivel: 'intermediario', jogo: 3, caso: 'mo.arquiteto.conjuntos.intermediate.2' },
       pontos: 3,
       enunciado:
         'O gráfico mostra quantos gols um time fez em cada um dos seus 10 jogos do campeonato. Qual é a mediana dos gols por jogo?',
@@ -272,6 +279,7 @@ export const CANGURU_C: ProvaDoArquiteto = {
     {
       tema: 'Máximo divisor comum',
       aula: 7,
+      treino: { nivel: 'avancado', jogo: 12, caso: 'mo.arquiteto.mdc.advanced.3' },
       pontos: 3,
       enunciado:
         'Uma marceneira quer cortar uma tábua de 84 cm e outra de 126 cm em pedaços iguais, o maior possível, sem sobra. Quanto mede cada pedaço?',
@@ -309,14 +317,15 @@ export const CANGURU_C: ProvaDoArquiteto = {
     {
       tema: 'Equação com frações',
       aula: 9,
+      treino: { nivel: 'intermediario', jogo: 16, caso: 'equacoes-recuperacao-2#3' },
       pontos: 3,
       enunciado:
-        'Lia gastou 1/3 da mesada num livro e 1/4 do que sobrou num lanche. Ficou com 30 reais. Qual era a mesada?',
+        'Debinha gastou 1/3 da mesada num livro e 1/4 do que sobrou num lanche. Ficou com 30 reais. Qual era a mesada?',
       figura: {
         desenho: 'arc-etapas',
-        titulo: 'A mesada de Lia',
+        titulo: 'A mesada de Debinha',
         descricao:
-          'A mesada de Lia, com um ponto de interrogação. Primeiro, menos 1/3 da mesada no livro; depois, menos 1/4 do que sobrou no lanche. No fim, sobram 30 reais.',
+          'A mesada de Debinha, com um ponto de interrogação. Primeiro, menos 1/3 da mesada no livro; depois, menos 1/4 do que sobrou no lanche. No fim, sobram 30 reais.',
         valores: {
           inicio: 'mesada: ?',
           passos: ['− 1/3 da mesada: livro', '− 1/4 do resto: lanche'],
@@ -346,6 +355,7 @@ export const CANGURU_C: ProvaDoArquiteto = {
     {
       tema: 'Densidade',
       aula: 33,
+      treino: { nivel: 'intermediario', jogo: 14, caso: 'proporcao-3#4' },
       pontos: 3,
       enunciado:
         'Um bloco de madeira de 20 cm × 10 cm × 5 cm tem massa de 0,6 kg. Qual é a densidade da madeira, em g/cm³?',
@@ -387,6 +397,11 @@ export const CANGURU_C: ProvaDoArquiteto = {
     {
       tema: 'Produtos notáveis pela figura',
       aula: 37,
+      treino: {
+        nivel: 'intermediario',
+        jogo: 8,
+        caso: 'mo.arquiteto.multiplicar-decompor.intermediate.3',
+      },
       pontos: 4,
       enunciado:
         'Um quadrado de lado x + 4 foi dividido em quatro partes, como na figura. Qual expressão dá a área do quadrado inteiro?',
@@ -420,6 +435,7 @@ export const CANGURU_C: ProvaDoArquiteto = {
     {
       tema: 'Equação do 2º grau',
       aula: 9,
+      treino: { nivel: 'avancado', jogo: 16, caso: 'mo.arquiteto.polinomio.advanced.1' },
       pontos: 4,
       enunciado:
         'Um terreno retangular tem 105 m² de área, e o comprimento tem 8 m a mais que a largura. Quanto mede a largura?',
@@ -454,6 +470,7 @@ export const CANGURU_C: ProvaDoArquiteto = {
     {
       tema: 'Semelhança de triângulos',
       aula: 15,
+      treino: { nivel: 'avancado', jogo: 21, caso: 'semelhanca-3#4' },
       pontos: 4,
       enunciado:
         'No triângulo ABC, DE é paralelo a BC (D em AB, E em AC). AD = 4 cm, DB = 6 cm e DE = 6 cm. Quanto mede BC?',
@@ -482,46 +499,48 @@ export const CANGURU_C: ProvaDoArquiteto = {
       },
     },
     {
-      tema: 'Teorema de Pitágoras',
+      tema: 'Diagonal da caixa',
       aula: 16,
+      treino: { nivel: 'intermediario', jogo: 22, caso: 'pitagoras-5#3' },
       pontos: 4,
       enunciado:
-        'Uma caixa tem fundo de 3 cm por 4 cm e altura de 12 cm. Qual é o comprimento do maior palito reto que cabe dentro dela, fechada?',
+        'Uma caixa tem fundo de 2 cm por 3 cm e altura de 6 cm. Qual é o comprimento do maior palito reto que cabe dentro dela, fechada?',
       figura: {
         desenho: 'arc-caixa',
         titulo: 'O palito na caixa',
         descricao:
-          'Uma caixa fechada com fundo de 3 cm por 4 cm e altura de 12 cm, fora de escala. Um palito tracejado vai de um canto de baixo ao canto oposto de cima, com um ponto de interrogação.',
+          'Uma caixa fechada com fundo de 2 cm por 3 cm e altura de 6 cm. Um palito tracejado vai de um canto de baixo ao canto oposto de cima, com um ponto de interrogação.',
         valores: {
-          medidas: [4, 3, 12],
+          medidas: [3, 2, 6],
           unidade: 'cm',
           diagonal: true,
           linhas: ['palito: ?', 'fora de escala'],
         },
       },
-      alternativas: ['5 cm', '19 cm', '169 cm', 'cerca de 12,6 cm', '13 cm'],
+      alternativas: ['6 cm', '11 cm', '49 cm', 'cerca de 6,7 cm', '7 cm'],
       certa: 4,
       porques: {
-        0: '5 cm é a diagonal do fundo. Falta subir os 12 cm.',
+        0: 'O palito em pé mede 6 cm. Inclinado, de canto a canto, cabe um maior.',
         1: 'Somou as três medidas. Na diagonal, quem se soma são os quadrados.',
-        2: '169 é o quadrado do comprimento. Falta a raiz.',
-        3: 'Usou só 4 e 12 e esqueceu o 3: essa é a diagonal de uma lateral.',
+        2: '49 é o quadrado do comprimento. Falta a raiz.',
+        3: 'Usou só 3 e 6 e esqueceu o 2: essa é a diagonal de uma lateral.',
       },
-      tipos: { 0: 'pergunta', 1: 'relacao', 2: 'pergunta', 3: 'casos' },
+      tipos: { 0: 'testar', 1: 'relacao', 2: 'pergunta', 3: 'casos' },
       comoPensar:
-        'Faça em duas etapas. No fundo, a diagonal fecha um triângulo retângulo de lados 3 e 4: mede 5 cm. Agora suba: a diagonal do fundo, 5, e a altura, 12, formam outro triângulo retângulo, de hipotenusa 13 (5, 12, 13).',
+        'Faça em duas etapas. No fundo, a diagonal fecha um triângulo retângulo de lados 2 e 3: o quadrado dela é 4 + 9 = 13. Agora suba: essa diagonal e a altura, 6, formam outro triângulo retângulo. O quadrado do palito é 13 + 36 = 49. Como 7 × 7 = 49, o palito mede 7 cm.',
       outroCaminho: {
         rotulo: 'em símbolos',
-        texto: 'd² = 3² + 4² + 12² = 9 + 16 + 144 = 169 → d = 13',
+        texto: 'd² = 2² + 3² + 6² = 4 + 9 + 36 = 49 → d = 7',
       },
       eSe: {
-        pergunta: 'E se a altura fosse 5 cm?',
-        resposta: '5√2 cm, cerca de 7,1 cm: d² = 9 + 16 + 25 = 50.',
+        pergunta: 'E se a caixa ficasse deitada, com fundo de 2 cm por 6 cm e altura de 3 cm?',
+        resposta: '7 cm também: as três medidas são as mesmas, só mudaram de lugar.',
       },
     },
     {
       tema: 'Probabilidade sem reposição',
       aula: 20,
+      treino: { nivel: 'avancado', jogo: 3, caso: 'contagem-casos-5#6' },
       pontos: 4,
       enunciado:
         'Cinco cartões, numerados de 1 a 5, estão virados para baixo. Sorteiam-se dois, sem devolver. Qual é a chance de a soma dos dois ser par?',
@@ -556,6 +575,7 @@ export const CANGURU_C: ProvaDoArquiteto = {
     {
       tema: 'Contagem por casos',
       aula: 4,
+      treino: { nivel: 'avancado', jogo: 4, caso: 'mo.arquiteto.caminhos.advanced.3' },
       pontos: 4,
       enunciado:
         'Na malha, anda-se só para a direita ou para cima, pelas linhas, de A até B, sem passar pelo ponto fechado X. Quantos caminhos há?',
@@ -596,6 +616,7 @@ export const CANGURU_C: ProvaDoArquiteto = {
     {
       tema: 'Função afim',
       aula: 13,
+      treino: { nivel: 'intermediario', jogo: 10, caso: 'mo.arquiteto.igualdade.intermediate.2' },
       pontos: 4,
       enunciado:
         'Uma corrida de 4 km custa R$ 22, e uma de 10 km, R$ 40. O preço é uma taxa fixa mais um tanto por km. Quanto custam 15 km?',
@@ -631,6 +652,7 @@ export const CANGURU_C: ProvaDoArquiteto = {
     {
       tema: 'Sequência recursiva',
       aula: 3,
+      treino: { nivel: 'basico', jogo: 13, caso: 'mo.arquiteto.ciclo.basic.3' },
       pontos: 4,
       enunciado:
         'Uma sequência começa com 5 e 8. Cada termo seguinte é o anterior menos o que vem antes dele: 5, 8, 3, … Qual é o 100º termo?',
@@ -669,6 +691,7 @@ export const CANGURU_C: ProvaDoArquiteto = {
     {
       tema: 'Área de coroa circular',
       aula: 17,
+      treino: { nivel: 'avancado', jogo: 23, caso: 'mo.arquiteto.area.advanced.1' },
       pontos: 4,
       enunciado:
         'Um disco de 10 cm de diâmetro tem um furo redondo de 6 cm de diâmetro bem no meio. Qual é a área da parte que sobrou?',
@@ -699,6 +722,7 @@ export const CANGURU_C: ProvaDoArquiteto = {
     {
       tema: 'Sistema de equações',
       aula: 28,
+      treino: { nivel: 'intermediario', jogo: 17, caso: 'mo.arquiteto.sistemas.intermediate.1' },
       pontos: 4,
       enunciado:
         'Na cantina, 2 sucos e 3 pastéis custam R$ 35. Já 3 sucos e 2 pastéis custam R$ 30. Quanto custa um pastel?',
@@ -740,6 +764,7 @@ export const CANGURU_C: ProvaDoArquiteto = {
     {
       tema: 'Pior caso com duas condições',
       aula: 5,
+      treino: { nivel: 'intermediario', jogo: 5, caso: 'mo.arquiteto.gavetas.intermediate.3' },
       pontos: 5,
       enunciado:
         'Um saco tem 9 balas de morango, 6 de uva e 4 de limão. Sem olhar, quantas é preciso tirar para garantir 2 de uva e 2 de limão?',
@@ -779,50 +804,52 @@ export const CANGURU_C: ProvaDoArquiteto = {
     {
       tema: 'Dedução em cadeia',
       aula: 21,
+      treino: { nivel: 'intermediario', jogo: 4, caso: 'logica-n2-2#3' },
       pontos: 5,
       enunciado:
-        'Cinco amigos correram. Gil chegou logo depois de Eva; Hana, logo antes de Fábio; Davi chegou antes de Hana, em 3º ou 4º. Quem chegou em 2º?',
+        'Cinco amigos correram. Júlio chegou logo depois de Helena; Debinha, logo antes de Dedé; Zappy chegou antes de Debinha, em 3º ou 4º. Quem chegou em 2º?',
       figura: {
         desenho: 'arc-corrida',
         titulo: 'A chegada da corrida',
         descricao:
-          'Os lugares de 1º a 5º, vazios, com o 2º marcado com um ponto de interrogação. Ao lado, as pistas: Gil logo depois de Eva; Hana logo antes de Fábio; Davi antes de Hana; Davi em 3º ou 4º.',
+          'Os lugares de 1º a 5º, vazios, com o 2º marcado com um ponto de interrogação. Ao lado, as pistas: Júlio logo depois de Helena; Debinha logo antes de Dedé; Zappy antes de Debinha; Zappy em 3º ou 4º.',
         valores: {
           pistas: [
-            'Gil: logo depois de Eva',
-            'Hana: logo antes de Fábio',
-            'Davi: antes de Hana',
-            'Davi: 3º ou 4º',
+            'Júlio: logo depois de Helena',
+            'Debinha: logo antes de Dedé',
+            'Zappy: antes de Debinha',
+            'Zappy: 3º ou 4º',
           ],
           lugares: 5,
           marcado: 2,
         },
       },
-      alternativas: ['Eva', 'Davi', 'Gil', 'Hana', 'Fábio'],
+      alternativas: ['Helena', 'Zappy', 'Júlio', 'Debinha', 'Dedé'],
       certa: 2,
       porques: {
-        0: 'Eva chegou em 1º, logo antes de Gil.',
-        1: 'Davi só pode ser o 3º ou o 4º.',
-        3: 'Com Hana em 2º, Davi teria de ser o 1º. Ele é 3º ou 4º.',
-        4: 'Fábio vem logo depois de Hana, que vem depois de Davi: não cabe em 2º.',
+        0: 'Helena chegou em 1º, logo antes de Júlio.',
+        1: 'Zappy só pode ser o 3º ou o 4º.',
+        3: 'Com Debinha em 2º, Zappy teria de ser o 1º. Ele é 3º ou 4º.',
+        4: 'Dedé vem logo depois de Debinha, que vem depois de Zappy: não cabe em 2º.',
       },
       tipos: { 0: 'pergunta', 1: 'testar', 3: 'testar', 4: 'testar' },
       comoPensar:
-        'Comece por Davi: 3º ou 4º. Depois dele vêm Hana e, logo depois dela, Fábio. Se Davi fosse 4º, não caberiam os dois. Então Davi é 3º, Hana é 4ª e Fábio, 5º. Sobram o 1º e o 2º para Eva e Gil, nessa ordem: Gil é o 2º.',
+        'Comece por Zappy: 3º ou 4º. Depois dele vêm Debinha e, logo depois dela, Dedé. Se Zappy fosse 4º, não caberiam os dois. Então Zappy é 3º, Debinha é 4ª e Dedé, 5º. Sobram o 1º e o 2º para Helena e Júlio, nessa ordem: Júlio é o 2º.',
       outroCaminho: {
         rotulo: 'testando cada um em 2º',
         texto:
-          'Davi não pode (é 3º ou 4º). Hana ou Fábio em 2º deixam Davi sem lugar antes de Hana. Eva em 2º põe Gil em 3º, e Davi, Hana e Fábio não cabem depois. Só sobra Gil.',
+          'Zappy não pode (é 3º ou 4º). Debinha ou Dedé em 2º deixam Zappy sem lugar antes de Debinha. Helena em 2º põe Júlio em 3º, e Zappy, Debinha e Dedé não cabem depois. Só sobra Júlio.',
       },
       eSe: {
-        pergunta: 'E se não se soubesse que Davi foi 3º ou 4º?',
+        pergunta: 'E se não se soubesse que Zappy foi 3º ou 4º?',
         resposta:
-          'Não daria para saber: Eva, Gil ou Hana poderiam ser o 2º. Por exemplo, Davi, Eva, Gil, Hana e Fábio.',
+          'Não daria para saber: Helena, Júlio ou Debinha poderiam ser o 2º. Por exemplo, Zappy, Helena, Júlio, Debinha e Dedé.',
       },
     },
     {
       tema: 'Mínimo pelo quadrado completo',
       aula: 35,
+      treino: { nivel: 'avancado', jogo: 16, caso: 'mo.arquiteto.funcao.advanced.2' },
       pontos: 5,
       enunciado: 'Qual é o menor valor que a expressão x² − 30x + 227 pode ter, para x real?',
       figura: {
@@ -856,6 +883,7 @@ export const CANGURU_C: ProvaDoArquiteto = {
     {
       tema: 'Planificação do cubo',
       aula: 18,
+      treino: { nivel: 'basico', jogo: 25, caso: 'mo.arquiteto.cubos.basic.1' },
       pontos: 5,
       enunciado:
         'A planificação da figura é dobrada para formar um cubo. Qual destes pares de números fica em faces opostas?',
@@ -899,6 +927,7 @@ export const CANGURU_C: ProvaDoArquiteto = {
     {
       tema: 'Dízimas periódicas e frações',
       aula: 26,
+      treino: { nivel: 'intermediario', jogo: 8, caso: 'mo.arquiteto.decimal.intermediate.3' },
       pontos: 5,
       enunciado:
         'Qual é o menor número inteiro positivo que, multiplicado pela dízima 0,2777…, dá um número inteiro?',
@@ -932,6 +961,7 @@ export const CANGURU_C: ProvaDoArquiteto = {
     {
       tema: 'Contagem com simetria',
       aula: 19,
+      treino: { nivel: 'avancado', jogo: 1, caso: 'contagem-casos-5#4' },
       pontos: 5,
       enunciado:
         'Cada casa de um quadrado 2 × 2 é pintada de preto ou de branco. Desenhos que ficam iguais girando o quadrado contam como um só. Quantos desenhos diferentes há?',
@@ -966,6 +996,7 @@ export const CANGURU_C: ProvaDoArquiteto = {
     {
       tema: 'Quadrado mágico',
       aula: 30,
+      treino: { nivel: 'basico', jogo: 12, caso: 'mo.arquiteto.quadrados-magicos.basic.1' },
       pontos: 5,
       enunciado:
         'Num quadrado mágico 3 × 3, linhas, colunas e diagonais têm a mesma soma. Três cantos têm 13, 7 e 9, como na figura. Qual número vai no quarto canto?',
@@ -1003,6 +1034,7 @@ export const CANGURU_C: ProvaDoArquiteto = {
     {
       tema: 'Paridade',
       aula: 8,
+      treino: { nivel: 'basico', jogo: 16, caso: 'mo.arquiteto.paridade.basic.2' },
       pontos: 5,
       enunciado:
         'Os números de 1 a 9 são escritos em volta de um círculo, em alguma ordem. Somam-se cada dois vizinhos, dando 9 somas. Quantas delas podem ser ímpares, no máximo?',
@@ -1041,6 +1073,7 @@ export const CANGURU_C: ProvaDoArquiteto = {
     {
       tema: 'Gráficos enganosos',
       aula: 25,
+      treino: { nivel: 'intermediario', jogo: 3, caso: 'mo.arquiteto.conjuntos.intermediate.3' },
       pontos: 5,
       enunciado:
         'No gráfico, a barra de março parece o triplo da de janeiro. As vendas foram 200 em janeiro e 220 em março. Em quantos por cento março superou janeiro?',
@@ -1079,16 +1112,17 @@ export const CANGURU_C: ProvaDoArquiteto = {
     {
       tema: 'Contraexemplo',
       aula: 21,
+      treino: { nivel: 'intermediario', jogo: 6, caso: 'restos-2#5' },
       pontos: 5,
       enunciado:
-        'Rui diz: “Se a soma dos algarismos de um número é múltipla de 6, o número é múltiplo de 6.” Qual destes números mostra que Rui está errado?',
+        'Júlio diz: “Se a soma dos algarismos de um número é múltipla de 6, o número é múltiplo de 6.” Qual destes números mostra que Júlio está errado?',
       figura: {
         desenho: 'arc-frase',
-        titulo: 'A frase de Rui',
+        titulo: 'A frase de Júlio',
         descricao:
-          'Rui e um balão com a frase: se a soma dos algarismos de um número é múltipla de 6, o número é múltiplo de 6. Embaixo: qual número mostra que ele está errado?',
+          'Um balão com a frase de Júlio: se a soma dos algarismos de um número é múltipla de 6, o número é múltiplo de 6. Embaixo: qual número mostra que ele está errado?',
         valores: {
-          nome: 'Rui',
+          nome: 'Júlio',
           linhas: [
             'Se a soma dos algarismos',
             'de um número é múltipla de 6,',
@@ -1100,8 +1134,8 @@ export const CANGURU_C: ProvaDoArquiteto = {
       alternativas: ['24', '15', '12', '16', 'Nenhum: a frase é verdadeira'],
       certa: 1,
       porques: {
-        0: '24 concorda com Rui: soma 6 e é múltiplo de 6. Um exemplo não derruba a frase.',
-        2: '12 é múltiplo de 6 com soma 3: derruba a frase ao contrário, não a de Rui.',
+        0: '24 concorda com Júlio: soma 6 e é múltiplo de 6. Um exemplo não derruba a frase.',
+        2: '12 é múltiplo de 6 com soma 3: derruba a frase ao contrário, não a de Júlio.',
         3: '16 tem soma 7: a frase nem fala dele.',
         4: 'Testou só números pares. 15 tem soma 6 e é ímpar.',
       },
@@ -1114,7 +1148,7 @@ export const CANGURU_C: ProvaDoArquiteto = {
           'Soma dos algarismos múltipla de 6 garante que o número é múltiplo de 3, mas não diz se ele é par. Basta um ímpar com soma 6, 12, 18…: 15, 33, 51, 105.',
       },
       eSe: {
-        pergunta: 'E se Rui dissesse “múltiplo de 9” nas duas partes?',
+        pergunta: 'E se Júlio dissesse “múltiplo de 9” nas duas partes?',
         resposta:
           'Aí ele estaria certo: soma dos algarismos múltipla de 9 garante que o número é múltiplo de 9.',
       },

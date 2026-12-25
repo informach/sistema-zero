@@ -5,6 +5,7 @@ function tool() {
     p = S.pa || [],
     u = S.u ?? 1
   if (D.lab) return lab(i)
+  if (D.vis) return scenes[D.vis.t](D.vis)
   if (i === 178) return workshop(j)
   if (i === 0 || (i >= 53 && i <= 56)) return plane(i, a, b)
   if (i === 1 || (i >= 33 && i <= 36)) return equation(i, j, a, b, c)
@@ -1037,8 +1038,17 @@ function readQuestion(one) {
       .replaceAll('×', ' vezes ')
       .replaceAll('÷', ' dividido por ')
       .replaceAll('−', ' menos ')
-      .replaceAll('²', ' ao quadrado ')
-      .replaceAll('³', ' ao cubo ')
+      .replace(/[⁻⁰¹²³⁴⁵⁶⁷⁸⁹]+/g, (e) =>
+        e === '²'
+          ? ' ao quadrado '
+          : e === '³'
+            ? ' ao cubo '
+            : ' elevado a ' +
+              [...e]
+                .map((c) => '⁰¹²³⁴⁵⁶⁷⁸⁹'.indexOf(c))
+                .join('')
+                .replace('-1', 'menos '),
+      )
       .replaceAll('√', ' raiz de ')
       .replaceAll('π', ' pi ')
       .replaceAll('=', ' igual a ')
@@ -1046,12 +1056,12 @@ function readQuestion(one) {
   )
 }
 const explainFinal = [
-  'Quanto o 7 valia antes? E quanto vale agora?',
-  'Mostre o que fica nas unidades depois da troca.',
-  'Mostre as duas partes da conta e o total.',
+  'Escreva os dois números por inteiro e conte os zeros.',
+  'Mostre as duas contas na reta.',
+  'Teste a igualdade com x = 2.',
   'Quantos lugares ficam livres em 7 vans?',
   'O que acontece com grupos de 12?',
-  'Junte as 5 partes. Volta aos 2 m?',
+  'Quantos cubos de 10 cm cabem em meio metro cúbico?',
   'Mostre quanto são os 100% e quanto são os 50%.',
   'Invente outra taxa e compare os dois preços.',
   'Quantos quilômetros por litro um carro faz a mais que o outro?',

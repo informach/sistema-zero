@@ -1018,7 +1018,7 @@
     "id": "b9d25410-2421-5d9e-b6ff-3d4ce56fec81",
     "atividade": "Avançado · Desafio 80",
     "etapa": 0,
-    "tipo": "choice",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
@@ -1116,7 +1116,7 @@
     "id": "10122d82-f14e-531c-9256-d515ddb483a5",
     "atividade": "Avançado · Desafio 88",
     "etapa": 0,
-    "tipo": "choice",
+    "tipo": "numeric",
     "transferencia": false
   },
   {

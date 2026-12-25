@@ -177,7 +177,7 @@
           },
           {
             "key": "questao-17",
-            "statement": "Questão 17: Dedução em cadeia.",
+            "statement": "Questão 17: Só uma fala verdadeira.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -294,7 +294,7 @@
                         "blank": "Ficou em branco.",
                         "b": "O aumento e o desconto não se anulam: os 20% de desconto são de 600, não de 500.",
                         "c": "120 é o desconto, 20% de 600. Falta tirar do preço.",
-                        "d": "Deu o desconto duas vezes: 600 × 0,8 × 0,8.",
+                        "d": "Deu o desconto duas vezes: 600 × 0,8 × 0,8. Olhe quantos descontos o enunciado dá.",
                         "e": "0,96 é o fator 1,2 × 0,8. Falta multiplicar por 500."
                       },
                       "explanation": "Subiu 20%: 500 + 100 = 600. O desconto é 20% de 600, que é 120: 600 − 120 = 480. Ficou 4% abaixo do começo.",
@@ -324,7 +324,7 @@
                 },
                 "learning": {
                   "skillKey": "arquiteto-aula-11",
-                  "problemFamilyKey": "simulado-arquiteto:obmep-2-fase-1",
+                  "problemFamilyKey": "simulado-arquiteto:obmep-2-fase-1:treino-intermediario-12",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.obmep-2-fase-1.v2.1"
@@ -376,7 +376,7 @@
                       "feedbackByChoiceId": {
                         "blank": "Ficou em branco.",
                         "a": "Comparou com a água (21 × 2 ÷ 5). A razão é com o total de 7 partes.",
-                        "b": "15 litros é a água.",
+                        "b": "15 litros é a água. A pergunta é sobre a outra parte da mistura.",
                         "d": "Dividiu 21 por 5. O suco tem 2 + 5 = 7 partes.",
                         "e": "3 litros é uma parte. O concentrado tem duas."
                       },
@@ -407,7 +407,7 @@
                 },
                 "learning": {
                   "skillKey": "arquiteto-aula-12",
-                  "problemFamilyKey": "simulado-arquiteto:obmep-2-fase-1",
+                  "problemFamilyKey": "simulado-arquiteto:obmep-2-fase-1:treino-intermediario-15",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.obmep-2-fase-1.v2.2"
@@ -423,7 +423,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Hoje a mãe de Rui tem o triplo da idade dele. Daqui a 12 anos, ela terá o dobro da idade dele. Quantos anos Rui tem hoje?",
+                    "prompt": "Hoje Helena tem o triplo da idade de Dedé. Daqui a 12 anos, ela terá o dobro da idade dele. Quantos anos Dedé tem hoje?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
@@ -458,12 +458,12 @@
                       "answerId": "b",
                       "feedbackByChoiceId": {
                         "blank": "Ficou em branco.",
-                        "a": "24 é a idade de Rui daqui a 12 anos.",
-                        "c": "36 é a idade da mãe hoje.",
+                        "a": "24 é a idade de Dedé daqui a 12 anos.",
+                        "c": "36 é a idade de Helena hoje.",
                         "d": "Com 8, daqui a 12 anos seriam 20 e 36: 36 não é o dobro de 20.",
                         "e": "Com 18, daqui a 12 anos seriam 30 e 66: passa do dobro."
                       },
-                      "explanation": "Teste numa tabela: com 10, daqui a 12 anos seriam 22 e 42, quase o dobro; com 12, seriam 24 e 48, o dobro. Rui tem 12.",
+                      "explanation": "Teste numa tabela: com 10, daqui a 12 anos seriam 22 e 42, quase o dobro; com 12, seriam 24 e 48, o dobro. Dedé tem 12.",
                       "errorKindByChoiceId": {
                         "a": "question",
                         "c": "question",
@@ -472,25 +472,28 @@
                       },
                       "alternatePath": {
                         "label": "em símbolos",
-                        "text": "3r + 12 = 2(r + 12) → r = 12"
+                        "text": "3d + 12 = 2(d + 12) → d = 12"
                       },
                       "variation": {
-                        "prompt": "E se hoje a mãe tivesse o quádruplo, e daqui a 12 anos o dobro?",
+                        "prompt": "E se hoje Helena tivesse o quádruplo, e daqui a 12 anos o dobro?",
                         "answer": "6 anos: hoje 6 e 24; daqui a 12, 18 e 36."
                       }
                     },
                     "figure": {
                       "kind": "explorador",
                       "title": "Idades numa equação",
-                      "description": "Uma tabela com Rui e a mãe, hoje e daqui a 12 anos: hoje a mãe tem o triplo; depois, o dobro.",
-                      "desenho": "arf-idades",
-                      "valores": {}
+                      "description": "Uma tabela com a idade de Dedé e a de Helena, hoje e daqui a 12 anos. Hoje, Helena tem o triplo; daqui a 12 anos, o dobro.",
+                      "desenho": "arb-tabela",
+                      "valores": {
+                        "colunas": ["idade", "hoje", "em 12 anos"],
+                        "celulas": ["Dedé", "?", "? + 12", "Helena", "o triplo", "o dobro"]
+                      }
                     }
                   }
                 },
                 "learning": {
                   "skillKey": "arquiteto-aula-09",
-                  "problemFamilyKey": "simulado-arquiteto:obmep-2-fase-1",
+                  "problemFamilyKey": "simulado-arquiteto:obmep-2-fase-1:treino-intermediario-17",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.obmep-2-fase-1.v2.3"
@@ -544,7 +547,7 @@
                         "a": "O último algarismo muda: 7, 9, 3, 1 e repete.",
                         "b": "Termina em 1 quando o expoente é múltiplo de 4. 2026 deixa resto 2.",
                         "c": "Contou o ciclo a partir do 9: a 1ª potência termina em 7.",
-                        "e": "Multiplicou 7 por 2026 em vez de elevar."
+                        "e": "Multiplicou 7 por 2026. Elevar é multiplicar 7 por ele mesmo, 2026 vezes."
                       },
                       "explanation": "Olhe só o último algarismo: 7, 9, 3, 1, e repete de 4 em 4. 2026 = 4 × 506 + 2: é o 2º do ciclo, o 9.",
                       "errorKindByChoiceId": {
@@ -573,7 +576,7 @@
                 },
                 "learning": {
                   "skillKey": "arquiteto-aula-23",
-                  "problemFamilyKey": "simulado-arquiteto:obmep-2-fase-1",
+                  "problemFamilyKey": "simulado-arquiteto:obmep-2-fase-1:treino-intermediario-06",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.obmep-2-fase-1.v2.4"
@@ -626,8 +629,8 @@
                         "blank": "Ficou em branco.",
                         "a": "Somou 6 e 8: esse é o caminho pelas ruas, não a linha reta.",
                         "b": "100 é o quadrado da distância. Falta a raiz.",
-                        "c": "Multiplicou 6 por 8.",
-                        "d": "8 é só a distância na vertical."
+                        "c": "Multiplicou 6 por 8. Na linha reta, quem se soma são os quadrados de 6 e de 8.",
+                        "d": "8 é só o quanto subiu. A linha reta também anda 6 para o lado."
                       },
                       "explanation": "Ande 6 para a direita (de 1 a 7) e 8 para cima (de 2 a 10). A linha reta fecha um triângulo retângulo de catetos 6 e 8: é o 3, 4, 5 dobrado, então 10.",
                       "errorKindByChoiceId": {
@@ -656,7 +659,7 @@
                 },
                 "learning": {
                   "skillKey": "arquiteto-aula-16",
-                  "problemFamilyKey": "simulado-arquiteto:obmep-2-fase-1",
+                  "problemFamilyKey": "simulado-arquiteto:obmep-2-fase-1:treino-intermediario-19",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.obmep-2-fase-1.v2.5"
@@ -708,8 +711,8 @@
                       "feedbackByChoiceId": {
                         "blank": "Ficou em branco.",
                         "a": "Somou 2 à sombra. A relação entre altura e sombra é de vezes.",
-                        "b": "Inverteu a razão: 18 × 4 ÷ 6.",
-                        "c": "Multiplicou 6 por 18 sem dividir por 4.",
+                        "b": "Inverteu a razão: 18 × 4 ÷ 6. Quem tem a sombra maior também é mais alto.",
+                        "c": "Multiplicou 6 por 18 e parou. Falta dividir por 4, a outra sombra.",
                         "e": "Tirou 2 da sombra: usou a diferença ao contrário."
                       },
                       "explanation": "A sombra do prédio é 18 ÷ 4 = 4,5 vezes a do poste. A altura também: 6 × 4,5 = 27 m.",
@@ -739,7 +742,7 @@
                 },
                 "learning": {
                   "skillKey": "arquiteto-aula-15",
-                  "problemFamilyKey": "simulado-arquiteto:obmep-2-fase-1",
+                  "problemFamilyKey": "simulado-arquiteto:obmep-2-fase-1:treino-avancado-20",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.obmep-2-fase-1.v2.6"
@@ -822,7 +825,7 @@
                 },
                 "learning": {
                   "skillKey": "arquiteto-aula-31",
-                  "problemFamilyKey": "simulado-arquiteto:obmep-2-fase-1",
+                  "problemFamilyKey": "simulado-arquiteto:obmep-2-fase-1:treino-intermediario-24",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.obmep-2-fase-1.v2.7"
@@ -874,9 +877,9 @@
                       "feedbackByChoiceId": {
                         "blank": "Ficou em branco.",
                         "a": "A diferença das médias não é o número que saiu.",
-                        "b": "Somou as duas médias.",
+                        "b": "Somou as duas médias. Para somar, use os totais: média vezes quantos números.",
                         "c": "28 é a soma dos quatro que sobraram.",
-                        "d": "Fez 5 × 8 ÷ 4."
+                        "d": "Fez 5 × 8 ÷ 4. O total dos cinco é 40; dele, tire o total dos quatro."
                       },
                       "explanation": "Cinco números de média 8 somam 40. Quatro de média 7 somam 28. O que saiu é 40 − 28 = 12.",
                       "errorKindByChoiceId": {
@@ -905,7 +908,7 @@
                 },
                 "learning": {
                   "skillKey": "arquiteto-aula-25",
-                  "problemFamilyKey": "simulado-arquiteto:obmep-2-fase-1",
+                  "problemFamilyKey": "simulado-arquiteto:obmep-2-fase-1:treino-avancado-05",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.obmep-2-fase-1.v2.8"
@@ -959,7 +962,7 @@
                         "a": "Deixou o zero começar o número quando ele termina em 2 ou 4.",
                         "c": "48 são todos os números de três algarismos, pares ou não.",
                         "d": "Contou 5 × 4 × 3: todos, até os ímpares e os que começam com 0.",
-                        "e": "Esqueceu os que terminam em 0."
+                        "e": "Esqueceu os que terminam em 0. Eles também são pares, e são 12."
                       },
                       "explanation": "Separe pelo último algarismo. Terminando em 0: 4 escolhas para o primeiro e 3 para o do meio, 12. Terminando em 2 ou em 4: o primeiro não pode ser 0 nem o último, 3 escolhas, e o do meio, 3: 9 cada, 18. Total 30.",
                       "errorKindByChoiceId": {
@@ -988,7 +991,7 @@
                 },
                 "learning": {
                   "skillKey": "arquiteto-aula-04",
-                  "problemFamilyKey": "simulado-arquiteto:obmep-2-fase-1",
+                  "problemFamilyKey": "simulado-arquiteto:obmep-2-fase-1:treino-avancado-02",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.obmep-2-fase-1.v2.9"
@@ -1040,7 +1043,7 @@
                       "feedbackByChoiceId": {
                         "blank": "Ficou em branco.",
                         "a": "Fez como se devolvesse a bola: 3/5 × 3/5.",
-                        "b": "3/5 é a chance só da primeira.",
+                        "b": "3/5 é a chance só da primeira bola. Falta a segunda, com uma bola a menos.",
                         "d": "Tratou VV, VA e AA como se tivessem a mesma chance.",
                         "e": "Supôs meio a meio. As cores não estão em igual número."
                       },
@@ -1071,7 +1074,7 @@
                 },
                 "learning": {
                   "skillKey": "arquiteto-aula-20",
-                  "problemFamilyKey": "simulado-arquiteto:obmep-2-fase-1",
+                  "problemFamilyKey": "simulado-arquiteto:obmep-2-fase-1:treino-intermediario-03",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.obmep-2-fase-1.v2.10"
@@ -1122,10 +1125,10 @@
                       "answerId": "c",
                       "feedbackByChoiceId": {
                         "blank": "Ficou em branco.",
-                        "a": "20 são os carros.",
+                        "a": "20 são os carros. A pergunta é sobre as motos.",
                         "b": "Dividiu os veículos ao meio sem olhar as rodas.",
-                        "d": "Fez 100 ÷ 4: contou todos como carros.",
-                        "e": "Fez 100 ÷ 2: contou todos como motos."
+                        "d": "Fez 100 ÷ 4: contou só carros. Eles seriam 25, e os veículos são 30.",
+                        "e": "Fez 100 ÷ 2: contou só motos. Elas seriam 50, e os veículos são 30."
                       },
                       "explanation": "Se todos fossem motos, seriam 60 rodas. Faltam 40, e cada carro põe 2 rodas a mais: 20 carros. Motos: 30 − 20 = 10. Confira: 80 + 20 = 100.",
                       "errorKindByChoiceId": {
@@ -1154,7 +1157,7 @@
                 },
                 "learning": {
                   "skillKey": "arquiteto-aula-28",
-                  "problemFamilyKey": "simulado-arquiteto:obmep-2-fase-1",
+                  "problemFamilyKey": "simulado-arquiteto:obmep-2-fase-1:treino-intermediario-17",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.obmep-2-fase-1.v2.11"
@@ -1206,9 +1209,9 @@
                       "feedbackByChoiceId": {
                         "blank": "Ficou em branco.",
                         "a": "Supôs que o de dentro tem lado 4. O lado dele é a diagonal de um quadradinho de lado 4.",
-                        "b": "64 é o quadrado grande inteiro.",
+                        "b": "64 é o quadrado grande inteiro. Falta tirar os quatro cantos.",
                         "c": "Tirou 16: os quatro cantos juntos somam 32.",
-                        "d": "8 é um só triângulo de canto."
+                        "d": "8 é um só triângulo de canto. A pergunta é sobre o quadrado do meio."
                       },
                       "explanation": "Os quatro cantos que sobram são triângulos de catetos 4 e 4: cada um tem 8 cm², juntos 32. O de dentro tem 64 − 32 = 32 cm², metade do grande.",
                       "errorKindByChoiceId": {
@@ -1237,7 +1240,7 @@
                 },
                 "learning": {
                   "skillKey": "arquiteto-aula-17",
-                  "problemFamilyKey": "simulado-arquiteto:obmep-2-fase-1",
+                  "problemFamilyKey": "simulado-arquiteto:obmep-2-fase-1:treino-intermediario-23",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.obmep-2-fase-1.v2.12"
@@ -1320,7 +1323,7 @@
                 },
                 "learning": {
                   "skillKey": "arquiteto-aula-05",
-                  "problemFamilyKey": "simulado-arquiteto:obmep-2-fase-1",
+                  "problemFamilyKey": "simulado-arquiteto:obmep-2-fase-1:treino-intermediario-05",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.obmep-2-fase-1.v2.13"
@@ -1403,7 +1406,7 @@
                 },
                 "learning": {
                   "skillKey": "arquiteto-aula-07",
-                  "problemFamilyKey": "simulado-arquiteto:obmep-2-fase-1",
+                  "problemFamilyKey": "simulado-arquiteto:obmep-2-fase-1:treino-avancado-12",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.obmep-2-fase-1.v2.14"
@@ -1486,7 +1489,7 @@
                 },
                 "learning": {
                   "skillKey": "arquiteto-aula-22",
-                  "problemFamilyKey": "simulado-arquiteto:obmep-2-fase-1",
+                  "problemFamilyKey": "simulado-arquiteto:obmep-2-fase-1:treino-avancado-10",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.obmep-2-fase-1.v2.15"
@@ -1540,7 +1543,7 @@
                         "a": "400 é 20 × 20. Falta somar 1.",
                         "b": "362 é o 19º termo.",
                         "c": "Somou 3 a cada termo, mas os saltos crescem: 3, 5, 7, 9…",
-                        "e": "Usou 21 × 21."
+                        "e": "Usou 21 × 21. O 20º termo usa o 20: 20 × 20 + 1."
                       },
                       "explanation": "Os saltos são 3, 5, 7, 9…, e os termos são 1 + 1, 4 + 1, 9 + 1, 16 + 1, 25 + 1: um quadrado mais 1. O 20º é 20 × 20 + 1 = 401.",
                       "errorKindByChoiceId": {
@@ -1569,7 +1572,7 @@
                 },
                 "learning": {
                   "skillKey": "arquiteto-aula-13",
-                  "problemFamilyKey": "simulado-arquiteto:obmep-2-fase-1",
+                  "problemFamilyKey": "simulado-arquiteto:obmep-2-fase-1:treino-intermediario-09",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.obmep-2-fase-1.v2.16"
@@ -1585,30 +1588,30 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Numa ilha, cada pessoa sempre diz a verdade ou sempre mente. Ana diz: “Bruno mente”. Bruno: “Caio mente”. Caio: “Ana e Bruno mentem”. Quem mente?",
+                    "prompt": "Um dos quatro guardou a bola. Das quatro falas do cartão, só uma é verdadeira. Quem guardou a bola?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "a",
-                          "label": "Só a Ana"
+                          "label": "Debinha"
                         },
                         {
                           "id": "b",
-                          "label": "Só o Caio"
+                          "label": "Helena"
                         },
                         {
                           "id": "c",
-                          "label": "Ana e Caio"
+                          "label": "Dedé"
                         },
                         {
                           "id": "d",
-                          "label": "Bruno e Caio"
+                          "label": "Júlio"
                         },
                         {
                           "id": "e",
-                          "label": "Ninguém"
+                          "label": "Não dá para saber"
                         },
                         {
                           "id": "blank",
@@ -1620,39 +1623,47 @@
                       "answerId": "c",
                       "feedbackByChoiceId": {
                         "blank": "Ficou em branco.",
-                        "a": "Se só a Ana mentisse, Caio diria a verdade, mas ele acusa o Bruno também.",
-                        "b": "Se só o Caio mentisse, a Ana diria a verdade e o Bruno mentiria.",
-                        "d": "Se o Bruno mentisse, o Caio diria a verdade. Os dois não podem mentir juntos.",
-                        "e": "Ana e Bruno não podem dizer a verdade juntos: Ana diz que Bruno mente."
+                        "a": "Com a Debinha, três falas seriam verdadeiras: a do Dedé, a da Helena e a do Júlio.",
+                        "b": "Com a Helena, três falas seriam verdadeiras. Só a do Dedé seria falsa.",
+                        "d": "Com o Júlio, duas falas seriam verdadeiras: a da Debinha e a dele mesmo.",
+                        "e": "Dá para saber: teste os quatro nomes. Com um deles, sobra uma só fala verdadeira."
                       },
-                      "explanation": "Teste a Ana. Se ela dissesse a verdade, o Bruno mentiria, então o Caio diria a verdade; mas o Caio diz que a Ana mente: contradição. Logo a Ana mente, o Bruno diz a verdade e o Caio mente. A frase do Caio é mesmo falsa, porque o Bruno não mente.",
+                      "explanation": "Teste um nome de cada vez e conte as falas verdadeiras. Com a Debinha, são 3. Com a Helena, 3. Com o Júlio, 2. Com o Dedé, só a fala da Helena é verdadeira: 1. Foi o Dedé.",
                       "errorKindByChoiceId": {
                         "a": "test",
                         "b": "test",
                         "d": "test",
-                        "e": "test"
+                        "e": "cases"
                       },
                       "alternatePath": {
-                        "label": "começando pelo Caio",
-                        "text": "Se o Caio dissesse a verdade, a Ana e o Bruno mentiriam. Mas, se o Bruno mente, o Caio mente: contradição. Logo o Caio mente, o Bruno diz a verdade e a Ana mente."
+                        "label": "olhando duas falas juntas",
+                        "text": "As falas da Helena e do Júlio não podem ser falsas ao mesmo tempo: a bola estaria com o Júlio e com o Dedé. Então uma das duas é a verdadeira, e as da Debinha e do Dedé são falsas. Não foi a Helena, nem o Júlio, nem a Debinha. Sobra o Dedé."
                       },
                       "variation": {
-                        "prompt": "E se o Caio dissesse só: “Ana diz a verdade”?",
-                        "answer": "Não dá para saber: tanto “Ana e Caio mentem” quanto “só o Bruno mente” fecham."
+                        "prompt": "E se o cartão dissesse que só uma das falas é falsa?",
+                        "answer": "Haveria duas respostas, Debinha ou Helena: com cada uma, três falas são verdadeiras."
                       }
                     },
                     "figure": {
                       "kind": "explorador",
-                      "title": "Dedução em cadeia",
-                      "description": "Ana diz: Bruno mente. Bruno diz: Caio mente. Caio diz: Ana e Bruno mentem.",
-                      "desenho": "arf-ilha",
-                      "valores": {}
+                      "title": "As quatro falas",
+                      "description": "Um cartão com quatro falas. Debinha: “Foi a Helena ou o Júlio.” Dedé: “Foi a Debinha.” Helena: “Não foi o Júlio.” Júlio: “Não foi o Dedé.”",
+                      "desenho": "arb-cartao",
+                      "valores": {
+                        "titulo": "só uma fala é verdadeira",
+                        "linhas": [
+                          "Debinha: “Foi a Helena ou o Júlio.”",
+                          "Dedé: “Foi a Debinha.”",
+                          "Helena: “Não foi o Júlio.”",
+                          "Júlio: “Não foi o Dedé.”"
+                        ]
+                      }
                     }
                   }
                 },
                 "learning": {
                   "skillKey": "arquiteto-aula-21",
-                  "problemFamilyKey": "simulado-arquiteto:obmep-2-fase-1",
+                  "problemFamilyKey": "simulado-arquiteto:obmep-2-fase-1:treino-intermediario-04",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.obmep-2-fase-1.v2.17"
@@ -1735,7 +1746,7 @@
                 },
                 "learning": {
                   "skillKey": "arquiteto-aula-18",
-                  "problemFamilyKey": "simulado-arquiteto:obmep-2-fase-1",
+                  "problemFamilyKey": "simulado-arquiteto:obmep-2-fase-1:treino-intermediario-25",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.obmep-2-fase-1.v2.18"
@@ -1787,8 +1798,8 @@
                       "feedbackByChoiceId": {
                         "blank": "Ficou em branco.",
                         "b": "Contou casos com um algarismo 10, que não existe.",
-                        "c": "Contou só os de três algarismos.",
-                        "d": "Contou só os de dois algarismos.",
+                        "c": "Contou só os de três algarismos. Faltam os de dois, como 19 e 28.",
+                        "d": "Contou só os de dois algarismos. Faltam os de três, como 109 e 118.",
                         "e": "Contou os de dois algarismos duas vezes, como 019 e 19."
                       },
                       "explanation": "Organize pela centena. Com 0 (dois algarismos), 9 jeitos: 19 a 91. Com 1, 10 jeitos. Com 2, 9. E assim até o 9, com 2 jeitos. Soma: 9 + 10 + 9 + 8 + 7 + 6 + 5 + 4 + 3 + 2 = 63.",
@@ -1818,7 +1829,7 @@
                 },
                 "learning": {
                   "skillKey": "arquiteto-aula-24",
-                  "problemFamilyKey": "simulado-arquiteto:obmep-2-fase-1",
+                  "problemFamilyKey": "simulado-arquiteto:obmep-2-fase-1:treino-intermediario-03",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.obmep-2-fase-1.v2.19"
@@ -1901,7 +1912,7 @@
                 },
                 "learning": {
                   "skillKey": "arquiteto-aula-35",
-                  "problemFamilyKey": "simulado-arquiteto:obmep-2-fase-1",
+                  "problemFamilyKey": "simulado-arquiteto:obmep-2-fase-1:treino-intermediario-19",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.obmep-2-fase-1.v2.20"

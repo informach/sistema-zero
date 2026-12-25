@@ -14417,7 +14417,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um preço de R$ 200 sobe 20% e depois cai 20%. Troque cada mudança por um fator, o número que multiplica. Qual é o preço no fim?",
+                    "prompt": "Um preço de R$ 400 sobe 50% e depois cai 10%. Troque cada mudança por um fator, o número que multiplica. Qual é o preço no fim?",
                     "hints": [],
                     "kind": "lab",
                     "config": {
@@ -14429,7 +14429,7 @@
                       },
                       "activity": {
                         "title": "Multiplicar fatores",
-                        "prompt": "Um preço de R$ 200 sobe 20% e depois cai 20%. Troque cada mudança por um fator, o número que multiplica. Qual é o preço no fim?",
+                        "prompt": "Um preço de R$ 400 sobe 50% e depois cai 10%. Troque cada mudança por um fator, o número que multiplica. Qual é o preço no fim?",
                         "prediction": "Antes de mexer, o que você acha que vai acontecer? Pode escolher uma ideia ou fazer uma montagem.",
                         "observation": "Mude uma coisa de cada vez. O que mudou e o que ficou igual?",
                         "explanationPrompt": "Use sua montagem para explicar como você chegou à resposta.",
@@ -14438,12 +14438,12 @@
                         "inputSymbols": ["decimal", "fraction"]
                       },
                       "initialState": {
-                        "base": 200,
+                        "base": 400,
                         "percent": 25,
                         "otherPercent": 60,
                         "otherBase": 240,
-                        "change": 20,
-                        "secondChange": -20,
+                        "change": 50,
+                        "secondChange": -10,
                         "partA": 2,
                         "partB": 3,
                         "factor": 2,
@@ -14554,7 +14554,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um preço de R$ 200 sobe 20% e depois cai 20%. Troque cada mudança por um fator, o número que multiplica. Qual é o preço no fim?",
+                    "prompt": "Um preço de R$ 400 sobe 50% e depois cai 10%. Troque cada mudança por um fator, o número que multiplica. Qual é o preço no fim?",
                     "hints": [],
                     "kind": "lab",
                     "config": {
@@ -14566,7 +14566,7 @@
                       },
                       "activity": {
                         "title": "Multiplicar fatores",
-                        "prompt": "Um preço de R$ 200 sobe 20% e depois cai 20%. Troque cada mudança por um fator, o número que multiplica. Qual é o preço no fim?",
+                        "prompt": "Um preço de R$ 400 sobe 50% e depois cai 10%. Troque cada mudança por um fator, o número que multiplica. Qual é o preço no fim?",
                         "prediction": "Antes de mexer, o que você acha que vai acontecer? Pode escolher uma ideia ou fazer uma montagem.",
                         "observation": "Mude uma coisa de cada vez. O que mudou e o que ficou igual?",
                         "explanationPrompt": "Use sua montagem para explicar como você chegou à resposta.",
@@ -14575,12 +14575,12 @@
                         "inputSymbols": ["decimal", "fraction"]
                       },
                       "initialState": {
-                        "base": 200,
+                        "base": 400,
                         "percent": 25,
                         "otherPercent": 60,
                         "otherBase": 240,
-                        "change": 20,
-                        "secondChange": -20,
+                        "change": 50,
+                        "secondChange": -10,
                         "partA": 2,
                         "partB": 3,
                         "factor": 2,
@@ -16313,7 +16313,7 @@
                         "prediction": "Antes de mexer, o que você acha que vai acontecer? Pode escolher uma ideia ou fazer uma montagem.",
                         "observation": "Mude uma coisa de cada vez. O que mudou e o que ficou igual?",
                         "explanationPrompt": "Use sua montagem para explicar como você chegou à resposta.",
-                        "answerLabel": "Preço no fim, em reais",
+                        "answerLabel": "Quanto se paga, em reais",
                         "answerHint": "Use decimal ou fração. Se houver muitas casas, arredonde para 4 casas decimais.",
                         "inputSymbols": ["decimal", "fraction"]
                       },
@@ -16344,7 +16344,7 @@
                           "prediction": "Antes de mexer, o que você acha que vai acontecer? Pode escolher uma ideia ou fazer uma montagem.",
                           "observation": "Mude uma coisa de cada vez. O que mudou e o que ficou igual?",
                           "explanationPrompt": "Use sua montagem para explicar como você chegou à resposta.",
-                          "answerLabel": "Preço no fim, em reais",
+                          "answerLabel": "Quanto se paga, em reais",
                           "answerHint": "Use decimal ou fração. Se houver muitas casas, arredonde para 4 casas decimais.",
                           "inputSymbols": ["decimal", "fraction"]
                         },
@@ -16450,7 +16450,7 @@
                         "prediction": "Antes de mexer, o que você acha que vai acontecer? Pode escolher uma ideia ou fazer uma montagem.",
                         "observation": "Mude uma coisa de cada vez. O que mudou e o que ficou igual?",
                         "explanationPrompt": "Use sua montagem para explicar como você chegou à resposta.",
-                        "answerLabel": "Preço no fim, em reais",
+                        "answerLabel": "Quanto se paga, em reais",
                         "answerHint": "Use decimal ou fração. Se houver muitas casas, arredonde para 4 casas decimais.",
                         "inputSymbols": ["decimal", "fraction"]
                       },
@@ -16481,7 +16481,7 @@
                           "prediction": "Antes de mexer, o que você acha que vai acontecer? Pode escolher uma ideia ou fazer uma montagem.",
                           "observation": "Mude uma coisa de cada vez. O que mudou e o que ficou igual?",
                           "explanationPrompt": "Use sua montagem para explicar como você chegou à resposta.",
-                          "answerLabel": "Preço no fim, em reais",
+                          "answerLabel": "Quanto se paga, em reais",
                           "answerHint": "Use decimal ou fração. Se houver muitas casas, arredonde para 4 casas decimais.",
                           "inputSymbols": ["decimal", "fraction"]
                         },
@@ -17071,7 +17071,7 @@
                         "prediction": "Antes de mexer, o que você acha que vai acontecer? Pode escolher uma ideia ou fazer uma montagem.",
                         "observation": "Mude uma coisa de cada vez. O que mudou e o que ficou igual?",
                         "explanationPrompt": "Use sua montagem para explicar como você chegou à resposta.",
-                        "answerLabel": "Preço de antes, em reais",
+                        "answerLabel": "Quanto custava antes, em reais",
                         "answerHint": "Use decimal ou fração. Se houver muitas casas, arredonde para 4 casas decimais.",
                         "inputSymbols": ["decimal", "fraction"]
                       },
@@ -17102,7 +17102,7 @@
                           "prediction": "Antes de mexer, o que você acha que vai acontecer? Pode escolher uma ideia ou fazer uma montagem.",
                           "observation": "Mude uma coisa de cada vez. O que mudou e o que ficou igual?",
                           "explanationPrompt": "Use sua montagem para explicar como você chegou à resposta.",
-                          "answerLabel": "Preço de antes, em reais",
+                          "answerLabel": "Quanto custava antes, em reais",
                           "answerHint": "Use decimal ou fração. Se houver muitas casas, arredonde para 4 casas decimais.",
                           "inputSymbols": ["decimal", "fraction"]
                         },
@@ -17208,7 +17208,7 @@
                         "prediction": "Antes de mexer, o que você acha que vai acontecer? Pode escolher uma ideia ou fazer uma montagem.",
                         "observation": "Mude uma coisa de cada vez. O que mudou e o que ficou igual?",
                         "explanationPrompt": "Use sua montagem para explicar como você chegou à resposta.",
-                        "answerLabel": "Preço de antes, em reais",
+                        "answerLabel": "Quanto custava antes, em reais",
                         "answerHint": "Use decimal ou fração. Se houver muitas casas, arredonde para 4 casas decimais.",
                         "inputSymbols": ["decimal", "fraction"]
                       },
@@ -17239,7 +17239,7 @@
                           "prediction": "Antes de mexer, o que você acha que vai acontecer? Pode escolher uma ideia ou fazer uma montagem.",
                           "observation": "Mude uma coisa de cada vez. O que mudou e o que ficou igual?",
                           "explanationPrompt": "Use sua montagem para explicar como você chegou à resposta.",
-                          "answerLabel": "Preço de antes, em reais",
+                          "answerLabel": "Quanto custava antes, em reais",
                           "answerHint": "Use decimal ou fração. Se houver muitas casas, arredonde para 4 casas decimais.",
                           "inputSymbols": ["decimal", "fraction"]
                         },
@@ -20315,7 +20315,7 @@
                         "prediction": "O que você acha que vai acontecer? Faça uma previsão antes de mexer.",
                         "observation": "Mude uma coisa de cada vez. O que mudou? O que permaneceu igual?",
                         "explanationPrompt": "Como a representação ajuda a explicar sua resposta?",
-                        "answerLabel": "x; y",
+                        "answerLabel": "Quanto valem x e y?",
                         "answerHint": "Use ponto e vírgula entre valores; cada valor pode ser uma fração ou decimal com vírgula.",
                         "inputSymbols": ["decimal", "fraction"]
                       },
@@ -20346,7 +20346,7 @@
                           "prediction": "O que você acha que vai acontecer? Faça uma previsão antes de mexer.",
                           "observation": "Mude uma coisa de cada vez. O que mudou? O que permaneceu igual?",
                           "explanationPrompt": "Como a representação ajuda a explicar sua resposta?",
-                          "answerLabel": "x; y",
+                          "answerLabel": "Quanto valem x e y?",
                           "answerHint": "Use ponto e vírgula entre valores; cada valor pode ser uma fração ou decimal com vírgula.",
                           "inputSymbols": ["decimal", "fraction"]
                         },
@@ -20452,7 +20452,7 @@
                         "prediction": "O que você acha que vai acontecer? Faça uma previsão antes de mexer.",
                         "observation": "Mude uma coisa de cada vez. O que mudou? O que permaneceu igual?",
                         "explanationPrompt": "Como a representação ajuda a explicar sua resposta?",
-                        "answerLabel": "x; y",
+                        "answerLabel": "Quanto valem x e y?",
                         "answerHint": "Use ponto e vírgula entre valores; cada valor pode ser uma fração ou decimal com vírgula.",
                         "inputSymbols": ["decimal", "fraction"]
                       },
@@ -20483,7 +20483,7 @@
                           "prediction": "O que você acha que vai acontecer? Faça uma previsão antes de mexer.",
                           "observation": "Mude uma coisa de cada vez. O que mudou? O que permaneceu igual?",
                           "explanationPrompt": "Como a representação ajuda a explicar sua resposta?",
-                          "answerLabel": "x; y",
+                          "answerLabel": "Quanto valem x e y?",
                           "answerHint": "Use ponto e vírgula entre valores; cada valor pode ser uma fração ou decimal com vírgula.",
                           "inputSymbols": ["decimal", "fraction"]
                         },
@@ -20691,7 +20691,7 @@
                         "prediction": "O que você acha que vai acontecer? Faça uma previsão antes de mexer.",
                         "observation": "Mude uma coisa de cada vez. O que mudou? O que permaneceu igual?",
                         "explanationPrompt": "Como a representação ajuda a explicar sua resposta?",
-                        "answerLabel": "Quanto vale x?",
+                        "answerLabel": "Quantas bolas?",
                         "inputSymbols": ["decimal", "fraction"]
                       },
                       "initialState": {
@@ -20721,7 +20721,7 @@
                           "prediction": "O que você acha que vai acontecer? Faça uma previsão antes de mexer.",
                           "observation": "Mude uma coisa de cada vez. O que mudou? O que permaneceu igual?",
                           "explanationPrompt": "Como a representação ajuda a explicar sua resposta?",
-                          "answerLabel": "Quanto vale x?",
+                          "answerLabel": "Quantas bolas?",
                           "inputSymbols": ["decimal", "fraction"]
                         },
                         "initialState": {
@@ -20826,7 +20826,7 @@
                         "prediction": "O que você acha que vai acontecer? Faça uma previsão antes de mexer.",
                         "observation": "Mude uma coisa de cada vez. O que mudou? O que permaneceu igual?",
                         "explanationPrompt": "Como a representação ajuda a explicar sua resposta?",
-                        "answerLabel": "Quanto vale x?",
+                        "answerLabel": "Quantas bolas?",
                         "inputSymbols": ["decimal", "fraction"]
                       },
                       "initialState": {
@@ -20856,7 +20856,7 @@
                           "prediction": "O que você acha que vai acontecer? Faça uma previsão antes de mexer.",
                           "observation": "Mude uma coisa de cada vez. O que mudou? O que permaneceu igual?",
                           "explanationPrompt": "Como a representação ajuda a explicar sua resposta?",
-                          "answerLabel": "Quanto vale x?",
+                          "answerLabel": "Quantas bolas?",
                           "inputSymbols": ["decimal", "fraction"]
                         },
                         "initialState": {
@@ -21047,7 +21047,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Se o número é par, divida por 2. Se é ímpar, multiplique por 3 e some 1. Comece em 6. Que número aparece depois de 4 passos?",
+                    "prompt": "Se o número é par, divida por 2. Se é ímpar, multiplique por 3 e some 1. Comece em 7. Que número aparece depois de 5 passos?",
                     "hints": [],
                     "kind": "lab",
                     "config": {
@@ -21059,7 +21059,7 @@
                       },
                       "activity": {
                         "title": "A regra depende da entrada",
-                        "prompt": "Se o número é par, divida por 2. Se é ímpar, multiplique por 3 e some 1. Comece em 6. Que número aparece depois de 4 passos?",
+                        "prompt": "Se o número é par, divida por 2. Se é ímpar, multiplique por 3 e some 1. Comece em 7. Que número aparece depois de 5 passos?",
                         "prediction": "O que você acha que vai acontecer? Faça uma previsão antes de mexer.",
                         "observation": "Mude uma coisa de cada vez. O que mudou? O que permaneceu igual?",
                         "explanationPrompt": "Como a representação ajuda a explicar sua resposta?",
@@ -21069,8 +21069,8 @@
                       },
                       "initialState": {
                         "kind": "machine",
-                        "start": 6,
-                        "steps": 4,
+                        "start": 7,
+                        "steps": 5,
                         "rule": "collatz"
                       },
                       "transfer": {
@@ -21082,7 +21082,7 @@
                         },
                         "activity": {
                           "title": "A regra depende da entrada",
-                          "prompt": "Agora a regra é outra: a cada passo, some os algarismos do número. Comece em 9.876. Que número aparece depois de 3 passos?",
+                          "prompt": "Agora a regra é outra: a cada passo, some os algarismos do número. Comece em 7.989. Que número aparece depois de 2 passos?",
                           "prediction": "O que você acha que vai acontecer? Faça uma previsão antes de mexer.",
                           "observation": "Mude uma coisa de cada vez. O que mudou? O que permaneceu igual?",
                           "explanationPrompt": "Como a representação ajuda a explicar sua resposta?",
@@ -21092,8 +21092,8 @@
                         },
                         "initialState": {
                           "kind": "machine",
-                          "start": 9876,
-                          "steps": 3,
+                          "start": 7989,
+                          "steps": 2,
                           "rule": "digit-sum"
                         }
                       }
@@ -21168,7 +21168,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Se o número é par, divida por 2. Se é ímpar, multiplique por 3 e some 1. Comece em 6. Que número aparece depois de 4 passos?",
+                    "prompt": "Se o número é par, divida por 2. Se é ímpar, multiplique por 3 e some 1. Comece em 7. Que número aparece depois de 5 passos?",
                     "hints": [],
                     "kind": "lab",
                     "config": {
@@ -21180,7 +21180,7 @@
                       },
                       "activity": {
                         "title": "A regra depende da entrada",
-                        "prompt": "Se o número é par, divida por 2. Se é ímpar, multiplique por 3 e some 1. Comece em 6. Que número aparece depois de 4 passos?",
+                        "prompt": "Se o número é par, divida por 2. Se é ímpar, multiplique por 3 e some 1. Comece em 7. Que número aparece depois de 5 passos?",
                         "prediction": "O que você acha que vai acontecer? Faça uma previsão antes de mexer.",
                         "observation": "Mude uma coisa de cada vez. O que mudou? O que permaneceu igual?",
                         "explanationPrompt": "Como a representação ajuda a explicar sua resposta?",
@@ -21190,8 +21190,8 @@
                       },
                       "initialState": {
                         "kind": "machine",
-                        "start": 6,
-                        "steps": 4,
+                        "start": 7,
+                        "steps": 5,
                         "rule": "collatz"
                       },
                       "transfer": {
@@ -21203,7 +21203,7 @@
                         },
                         "activity": {
                           "title": "A regra depende da entrada",
-                          "prompt": "Agora a regra é outra: a cada passo, some os algarismos do número. Comece em 9.876. Que número aparece depois de 3 passos?",
+                          "prompt": "Agora a regra é outra: a cada passo, some os algarismos do número. Comece em 7.989. Que número aparece depois de 2 passos?",
                           "prediction": "O que você acha que vai acontecer? Faça uma previsão antes de mexer.",
                           "observation": "Mude uma coisa de cada vez. O que mudou? O que permaneceu igual?",
                           "explanationPrompt": "Como a representação ajuda a explicar sua resposta?",
@@ -21213,8 +21213,8 @@
                         },
                         "initialState": {
                           "kind": "machine",
-                          "start": 9876,
-                          "steps": 3,
+                          "start": 7989,
+                          "steps": 2,
                           "rule": "digit-sum"
                         }
                       }

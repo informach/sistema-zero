@@ -7,7 +7,7 @@
   "library": {
     "slug": "avaliacao-obmep-2-fase-2",
     "title": "Avaliação reservada · OBMEP 2 · 2ª fase",
-    "description": "Simulado autoral no formato da prova OBMEP 2 · 2ª fase: 6 questões com figura, cada uma com os itens a e b (resposta em número) e c (um argumento em três partes, escrito, desenhado ou falado, revisado com os critérios; o adulto dá a nota pela rubrica). Até 20 pontos por questão. Não é prova oficial nem tem nota de corte.",
+    "description": "Simulado autoral no formato da prova OBMEP 2 · 2ª fase: 6 questões com figura, cada uma com os itens a e b (resposta em número) e c (um argumento em três partes, escrito, desenhado ou falado, conferido por quem fez a prova, pela rubrica e com o modelo à vista). Até 20 pontos por questão. Não é prova oficial nem tem nota de corte.",
     "curriculumFramework": null
   },
   "activities": [
@@ -17,7 +17,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Simulado · OBMEP 2 · 2ª fase",
-        "description": "Simulado autoral no formato da prova OBMEP 2 · 2ª fase: 6 questões com figura, cada uma com os itens a e b (resposta em número) e c (um argumento em três partes, escrito, desenhado ou falado, revisado com os critérios; o adulto dá a nota pela rubrica). Até 20 pontos por questão. Não é prova oficial nem tem nota de corte.",
+        "description": "Simulado autoral no formato da prova OBMEP 2 · 2ª fase: 6 questões com figura, cada uma com os itens a e b (resposta em número) e c (um argumento em três partes, escrito, desenhado ou falado, conferido por quem fez a prova, pela rubrica e com o modelo à vista). Até 20 pontos por questão. Não é prova oficial nem tem nota de corte.",
         "objectives": [
           {
             "key": "objetivo",
@@ -47,7 +47,7 @@
         "criteria": [
           {
             "key": "questao-01-a",
-            "statement": "Questão 1: Dois descontos seguidos não se somam (item a).",
+            "statement": "Questão 1: Dois descontos seguidos (item a).",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -55,7 +55,7 @@
           },
           {
             "key": "questao-01-b",
-            "statement": "Questão 1: Dois descontos seguidos não se somam (item b).",
+            "statement": "Questão 1: Dois descontos seguidos (item b).",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -63,7 +63,7 @@
           },
           {
             "key": "questao-01-c",
-            "statement": "Questão 1: Dois descontos seguidos não se somam (item c).",
+            "statement": "Questão 1: Dois descontos seguidos (item c).",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -71,7 +71,7 @@
           },
           {
             "key": "questao-02-a",
-            "statement": "Questão 2: Dois tipos de ingresso: o sistema e a conta que não fecha (item a).",
+            "statement": "Questão 2: Dois tipos de ingresso (item a).",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -79,7 +79,7 @@
           },
           {
             "key": "questao-02-b",
-            "statement": "Questão 2: Dois tipos de ingresso: o sistema e a conta que não fecha (item b).",
+            "statement": "Questão 2: Dois tipos de ingresso (item b).",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -87,7 +87,7 @@
           },
           {
             "key": "questao-02-c",
-            "statement": "Questão 2: Dois tipos de ingresso: o sistema e a conta que não fecha (item c).",
+            "statement": "Questão 2: Dois tipos de ingresso (item c).",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -95,7 +95,7 @@
           },
           {
             "key": "questao-03-a",
-            "statement": "Questão 3: Apertos de mão: a regra e o número que nunca aparece (item a).",
+            "statement": "Questão 3: Apertos de mão (item a).",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -103,7 +103,7 @@
           },
           {
             "key": "questao-03-b",
-            "statement": "Questão 3: Apertos de mão: a regra e o número que nunca aparece (item b).",
+            "statement": "Questão 3: Apertos de mão (item b).",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -111,7 +111,7 @@
           },
           {
             "key": "questao-03-c",
-            "statement": "Questão 3: Apertos de mão: a regra e o número que nunca aparece (item c).",
+            "statement": "Questão 3: Apertos de mão (item c).",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -119,7 +119,7 @@
           },
           {
             "key": "questao-04-a",
-            "statement": "Questão 4: Ampliar uma figura: o contorno e a área crescem diferente (item a).",
+            "statement": "Questão 4: Contorno e área na ampliação (item a).",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -127,7 +127,7 @@
           },
           {
             "key": "questao-04-b",
-            "statement": "Questão 4: Ampliar uma figura: o contorno e a área crescem diferente (item b).",
+            "statement": "Questão 4: Contorno e área na ampliação (item b).",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -135,7 +135,7 @@
           },
           {
             "key": "questao-04-c",
-            "statement": "Questão 4: Ampliar uma figura: o contorno e a área crescem diferente (item c).",
+            "statement": "Questão 4: Contorno e área na ampliação (item c).",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -143,7 +143,7 @@
           },
           {
             "key": "questao-05-a",
-            "statement": "Questão 5: Pitágoras em escada: a diagonal da caixa e a rota pelas paredes (item a).",
+            "statement": "Questão 5: Diagonal da caixa e rota pelas paredes (item a).",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -151,7 +151,7 @@
           },
           {
             "key": "questao-05-b",
-            "statement": "Questão 5: Pitágoras em escada: a diagonal da caixa e a rota pelas paredes (item b).",
+            "statement": "Questão 5: Diagonal da caixa e rota pelas paredes (item b).",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -159,7 +159,7 @@
           },
           {
             "key": "questao-05-c",
-            "statement": "Questão 5: Pitágoras em escada: a diagonal da caixa e a rota pelas paredes (item c).",
+            "statement": "Questão 5: Diagonal da caixa e rota pelas paredes (item c).",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -167,7 +167,7 @@
           },
           {
             "key": "questao-06-a",
-            "statement": "Questão 6: Fichas que viram de duas em duas: o que nunca muda (item a).",
+            "statement": "Questão 6: Fichas que viram: o que não muda (item a).",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -175,7 +175,7 @@
           },
           {
             "key": "questao-06-b",
-            "statement": "Questão 6: Fichas que viram de duas em duas: o que nunca muda (item b).",
+            "statement": "Questão 6: Fichas que viram: o que não muda (item b).",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -183,7 +183,7 @@
           },
           {
             "key": "questao-06-c",
-            "statement": "Questão 6: Fichas que viram de duas em duas: o que nunca muda (item c).",
+            "statement": "Questão 6: Fichas que viram: o que não muda (item c).",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -192,7 +192,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "São 6 questões, cada uma com os itens a, b e c, em trechos com pausa. Nos itens a e b a resposta é um número, no teclado da tela. No item c, monte o argumento em três partes (o que vou mostrar, por quê, como conferi), do seu jeito: escrevendo, desenhando ou falando, e revise com os critérios antes de guardar. O Zappy lê cada item. A correção aparece depois de entregar. A prova de verdade tem 3 horas.",
+        "startingInstructions": "São 6 questões, cada uma com os itens a, b e c, em trechos com pausa. Nos itens a e b a resposta é um número, no teclado da tela. No item c, monte o argumento em três partes (o que vou mostrar, por quê, como conferi), do seu jeito: escrevendo, desenhando ou falando, e revise com os critérios antes de guardar. O Zappy lê cada item. A correção aparece depois de entregar: nela, você vê um jeito de resolver e dá a sua nota ao item c. A prova de verdade tem 3 horas.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -282,7 +282,7 @@
                 },
                 "learning": {
                   "skillKey": "arquiteto-aula-11",
-                  "problemFamilyKey": "simulado-arquiteto:obmep-2-fase-2:q1:a",
+                  "problemFamilyKey": "simulado-arquiteto:obmep-2-fase-2:treino-intermediario-12:q1:a",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.obmep-2-fase-2.v2.1a"
@@ -345,7 +345,7 @@
                 },
                 "learning": {
                   "skillKey": "arquiteto-aula-11",
-                  "problemFamilyKey": "simulado-arquiteto:obmep-2-fase-2:q1:b",
+                  "problemFamilyKey": "simulado-arquiteto:obmep-2-fase-2:treino-intermediario-12:q1:b",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.obmep-2-fase-2.v2.1b"
@@ -410,7 +410,7 @@
                 },
                 "learning": {
                   "skillKey": "arquiteto-aula-11",
-                  "problemFamilyKey": "simulado-arquiteto:obmep-2-fase-2:q1:c",
+                  "problemFamilyKey": "simulado-arquiteto:obmep-2-fase-2:treino-intermediario-12:q1:c",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.obmep-2-fase-2.v2.1c"
@@ -469,7 +469,7 @@
                 },
                 "learning": {
                   "skillKey": "arquiteto-aula-28",
-                  "problemFamilyKey": "simulado-arquiteto:obmep-2-fase-2:q2:a",
+                  "problemFamilyKey": "simulado-arquiteto:obmep-2-fase-2:treino-intermediario-16:q2:a",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.obmep-2-fase-2.v2.2a"
@@ -537,7 +537,7 @@
                 },
                 "learning": {
                   "skillKey": "arquiteto-aula-28",
-                  "problemFamilyKey": "simulado-arquiteto:obmep-2-fase-2:q2:b",
+                  "problemFamilyKey": "simulado-arquiteto:obmep-2-fase-2:treino-intermediario-16:q2:b",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.obmep-2-fase-2.v2.2b"
@@ -602,7 +602,7 @@
                 },
                 "learning": {
                   "skillKey": "arquiteto-aula-28",
-                  "problemFamilyKey": "simulado-arquiteto:obmep-2-fase-2:q2:c",
+                  "problemFamilyKey": "simulado-arquiteto:obmep-2-fase-2:treino-intermediario-16:q2:c",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.obmep-2-fase-2.v2.2c"
@@ -662,7 +662,7 @@
                 },
                 "learning": {
                   "skillKey": "arquiteto-aula-03",
-                  "problemFamilyKey": "simulado-arquiteto:obmep-2-fase-2:q3:a",
+                  "problemFamilyKey": "simulado-arquiteto:obmep-2-fase-2:treino-intermediario-02:q3:a",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.obmep-2-fase-2.v2.3a"
@@ -722,7 +722,7 @@
                 },
                 "learning": {
                   "skillKey": "arquiteto-aula-03",
-                  "problemFamilyKey": "simulado-arquiteto:obmep-2-fase-2:q3:b",
+                  "problemFamilyKey": "simulado-arquiteto:obmep-2-fase-2:treino-intermediario-02:q3:b",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.obmep-2-fase-2.v2.3b"
@@ -784,7 +784,7 @@
                 },
                 "learning": {
                   "skillKey": "arquiteto-aula-03",
-                  "problemFamilyKey": "simulado-arquiteto:obmep-2-fase-2:q3:c",
+                  "problemFamilyKey": "simulado-arquiteto:obmep-2-fase-2:treino-intermediario-02:q3:c",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.obmep-2-fase-2.v2.3c"
@@ -848,7 +848,7 @@
                 },
                 "learning": {
                   "skillKey": "arquiteto-aula-15",
-                  "problemFamilyKey": "simulado-arquiteto:obmep-2-fase-2:q4:a",
+                  "problemFamilyKey": "simulado-arquiteto:obmep-2-fase-2:treino-avancado-23:q4:a",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.obmep-2-fase-2.v2.4a"
@@ -906,7 +906,7 @@
                 },
                 "learning": {
                   "skillKey": "arquiteto-aula-15",
-                  "problemFamilyKey": "simulado-arquiteto:obmep-2-fase-2:q4:b",
+                  "problemFamilyKey": "simulado-arquiteto:obmep-2-fase-2:treino-avancado-23:q4:b",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.obmep-2-fase-2.v2.4b"
@@ -971,7 +971,7 @@
                 },
                 "learning": {
                   "skillKey": "arquiteto-aula-15",
-                  "problemFamilyKey": "simulado-arquiteto:obmep-2-fase-2:q4:c",
+                  "problemFamilyKey": "simulado-arquiteto:obmep-2-fase-2:treino-avancado-23:q4:c",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.obmep-2-fase-2.v2.4c"
@@ -1029,7 +1029,7 @@
                 },
                 "learning": {
                   "skillKey": "arquiteto-aula-16",
-                  "problemFamilyKey": "simulado-arquiteto:obmep-2-fase-2:q5:a",
+                  "problemFamilyKey": "simulado-arquiteto:obmep-2-fase-2:treino-intermediario-22:q5:a",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.obmep-2-fase-2.v2.5a"
@@ -1096,7 +1096,7 @@
                 },
                 "learning": {
                   "skillKey": "arquiteto-aula-16",
-                  "problemFamilyKey": "simulado-arquiteto:obmep-2-fase-2:q5:b",
+                  "problemFamilyKey": "simulado-arquiteto:obmep-2-fase-2:treino-intermediario-22:q5:b",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.obmep-2-fase-2.v2.5b"
@@ -1160,7 +1160,7 @@
                 },
                 "learning": {
                   "skillKey": "arquiteto-aula-16",
-                  "problemFamilyKey": "simulado-arquiteto:obmep-2-fase-2:q5:c",
+                  "problemFamilyKey": "simulado-arquiteto:obmep-2-fase-2:treino-intermediario-22:q5:c",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.obmep-2-fase-2.v2.5c"
@@ -1217,7 +1217,7 @@
                 },
                 "learning": {
                   "skillKey": "arquiteto-aula-22",
-                  "problemFamilyKey": "simulado-arquiteto:obmep-2-fase-2:q6:a",
+                  "problemFamilyKey": "simulado-arquiteto:obmep-2-fase-2:treino-avancado-09:q6:a",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.obmep-2-fase-2.v2.6a"
@@ -1276,7 +1276,7 @@
                 },
                 "learning": {
                   "skillKey": "arquiteto-aula-22",
-                  "problemFamilyKey": "simulado-arquiteto:obmep-2-fase-2:q6:b",
+                  "problemFamilyKey": "simulado-arquiteto:obmep-2-fase-2:treino-avancado-09:q6:b",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.obmep-2-fase-2.v2.6b"
@@ -1339,7 +1339,7 @@
                 },
                 "learning": {
                   "skillKey": "arquiteto-aula-22",
-                  "problemFamilyKey": "simulado-arquiteto:obmep-2-fase-2:q6:c",
+                  "problemFamilyKey": "simulado-arquiteto:obmep-2-fase-2:treino-avancado-09:q6:c",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.obmep-2-fase-2.v2.6c"

@@ -1577,7 +1577,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Troque as letras de ARARA de lugar. Quantas palavras diferentes aparecem? Trocar um A por outro A não muda nada.",
+                    "prompt": "Troque as letras de CASA de lugar. Quantas palavras diferentes aparecem? Trocar um A pelo outro A não muda nada.",
                     "hints": [],
                     "kind": "lab",
                     "config": {
@@ -1589,7 +1589,7 @@
                       },
                       "activity": {
                         "title": "Letras iguais não criam novas palavras",
-                        "prompt": "Troque as letras de ARARA de lugar. Quantas palavras diferentes aparecem? Trocar um A por outro A não muda nada.",
+                        "prompt": "Troque as letras de CASA de lugar. Quantas palavras diferentes aparecem? Trocar um A pelo outro A não muda nada.",
                         "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                         "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                         "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
@@ -1597,18 +1597,20 @@
                       },
                       "initialState": {
                         "kind": "word",
-                        "word": "ARARA",
+                        "word": "CASA",
                         "selected": [
-                          "AAARR",
-                          "AARAR",
-                          "AARRA",
-                          "ARAAR",
-                          "ARARA",
-                          "ARRAA",
-                          "RAAAR",
-                          "RAARA",
-                          "RARAA",
-                          "RRAAA"
+                          "AACS",
+                          "AASC",
+                          "ACAS",
+                          "ACSA",
+                          "ASAC",
+                          "ASCA",
+                          "CAAS",
+                          "CASA",
+                          "CSAA",
+                          "SAAC",
+                          "SACA",
+                          "SCAA"
                         ]
                       },
                       "transfer": {
@@ -1764,7 +1766,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Troque as letras de ARARA de lugar. Quantas palavras diferentes aparecem? Trocar um A por outro A não muda nada.",
+                    "prompt": "Troque as letras de CASA de lugar. Quantas palavras diferentes aparecem? Trocar um A pelo outro A não muda nada.",
                     "hints": [],
                     "kind": "lab",
                     "config": {
@@ -1776,7 +1778,7 @@
                       },
                       "activity": {
                         "title": "Letras iguais não criam novas palavras",
-                        "prompt": "Troque as letras de ARARA de lugar. Quantas palavras diferentes aparecem? Trocar um A por outro A não muda nada.",
+                        "prompt": "Troque as letras de CASA de lugar. Quantas palavras diferentes aparecem? Trocar um A pelo outro A não muda nada.",
                         "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                         "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                         "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
@@ -1784,18 +1786,20 @@
                       },
                       "initialState": {
                         "kind": "word",
-                        "word": "ARARA",
+                        "word": "CASA",
                         "selected": [
-                          "AAARR",
-                          "AARAR",
-                          "AARRA",
-                          "ARAAR",
-                          "ARARA",
-                          "ARRAA",
-                          "RAAAR",
-                          "RAARA",
-                          "RARAA",
-                          "RRAAA"
+                          "AACS",
+                          "AASC",
+                          "ACAS",
+                          "ACSA",
+                          "ASAC",
+                          "ASCA",
+                          "CAAS",
+                          "CASA",
+                          "CSAA",
+                          "SAAC",
+                          "SACA",
+                          "SCAA"
                         ]
                       },
                       "transfer": {
@@ -4545,7 +4549,7 @@
                         "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                         "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                         "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
-                        "answerLabel": "Preço de cada um, em reais",
+                        "answerLabel": "Quanto sai cada suco, em reais",
                         "answerHint": "Arredonde apenas a resposta final aos centavos. Não é preciso escrever R$.",
                         "inputSymbols": ["decimal", "fraction"]
                       },
@@ -4571,7 +4575,7 @@
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
-                          "answerLabel": "Preço de cada um, em reais",
+                          "answerLabel": "Quanto sai cada suco, em reais",
                           "answerHint": "Arredonde apenas a resposta final aos centavos. Não é preciso escrever R$.",
                           "inputSymbols": ["decimal", "fraction"]
                         },
@@ -4672,7 +4676,7 @@
                         "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                         "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                         "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
-                        "answerLabel": "Preço de cada um, em reais",
+                        "answerLabel": "Quanto sai cada suco, em reais",
                         "answerHint": "Arredonde apenas a resposta final aos centavos. Não é preciso escrever R$.",
                         "inputSymbols": ["decimal", "fraction"]
                       },
@@ -4698,7 +4702,7 @@
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
-                          "answerLabel": "Preço de cada um, em reais",
+                          "answerLabel": "Quanto sai cada suco, em reais",
                           "answerHint": "Arredonde apenas a resposta final aos centavos. Não é preciso escrever R$.",
                           "inputSymbols": ["decimal", "fraction"]
                         },
@@ -5292,7 +5296,7 @@
                           "prediction": "O que você acha que vai acontecer? Faça uma previsão antes de mexer.",
                           "observation": "Mude uma coisa de cada vez. O que mudou? O que permaneceu igual?",
                           "explanationPrompt": "Como a representação ajuda a explicar sua resposta?",
-                          "answerLabel": "Lado esquerdo",
+                          "answerLabel": "Quanto mede o lado esquerdo?",
                           "answerHint": "Comprimentos e áreas usam as unidades indicadas; não escreva a unidade. Use 3 casas decimais se precisar.",
                           "inputSymbols": ["decimal", "fraction"]
                         },
@@ -5413,7 +5417,7 @@
                           "prediction": "O que você acha que vai acontecer? Faça uma previsão antes de mexer.",
                           "observation": "Mude uma coisa de cada vez. O que mudou? O que permaneceu igual?",
                           "explanationPrompt": "Como a representação ajuda a explicar sua resposta?",
-                          "answerLabel": "Lado esquerdo",
+                          "answerLabel": "Quanto mede o lado esquerdo?",
                           "answerHint": "Comprimentos e áreas usam as unidades indicadas; não escreva a unidade. Use 3 casas decimais se precisar.",
                           "inputSymbols": ["decimal", "fraction"]
                         },
@@ -5611,7 +5615,7 @@
                         "prediction": "O que você acha que vai acontecer? Faça uma previsão antes de mexer.",
                         "observation": "Mude uma coisa de cada vez. O que mudou? O que permaneceu igual?",
                         "explanationPrompt": "Como a representação ajuda a explicar sua resposta?",
-                        "answerLabel": "Outro cateto",
+                        "answerLabel": "Quanto mede o outro cateto?",
                         "answerHint": "A unidade do campo já está incluída. Use decimal com vírgula ou uma fração; tolerância de 0,001 para aproximações.",
                         "inputSymbols": ["decimal", "fraction"]
                       },
@@ -5639,7 +5643,7 @@
                           "prediction": "O que você acha que vai acontecer? Faça uma previsão antes de mexer.",
                           "observation": "Mude uma coisa de cada vez. O que mudou? O que permaneceu igual?",
                           "explanationPrompt": "Como a representação ajuda a explicar sua resposta?",
-                          "answerLabel": "Outro cateto",
+                          "answerLabel": "Quanto mede o outro cateto?",
                           "answerHint": "A unidade do campo já está incluída. Use decimal com vírgula ou uma fração; tolerância de 0,001 para aproximações.",
                           "inputSymbols": ["decimal", "fraction"]
                         },
@@ -5742,7 +5746,7 @@
                         "prediction": "O que você acha que vai acontecer? Faça uma previsão antes de mexer.",
                         "observation": "Mude uma coisa de cada vez. O que mudou? O que permaneceu igual?",
                         "explanationPrompt": "Como a representação ajuda a explicar sua resposta?",
-                        "answerLabel": "Outro cateto",
+                        "answerLabel": "Quanto mede o outro cateto?",
                         "answerHint": "A unidade do campo já está incluída. Use decimal com vírgula ou uma fração; tolerância de 0,001 para aproximações.",
                         "inputSymbols": ["decimal", "fraction"]
                       },
@@ -5770,7 +5774,7 @@
                           "prediction": "O que você acha que vai acontecer? Faça uma previsão antes de mexer.",
                           "observation": "Mude uma coisa de cada vez. O que mudou? O que permaneceu igual?",
                           "explanationPrompt": "Como a representação ajuda a explicar sua resposta?",
-                          "answerLabel": "Outro cateto",
+                          "answerLabel": "Quanto mede o outro cateto?",
                           "answerHint": "A unidade do campo já está incluída. Use decimal com vírgula ou uma fração; tolerância de 0,001 para aproximações.",
                           "inputSymbols": ["decimal", "fraction"]
                         },
@@ -5979,7 +5983,7 @@
                         "prediction": "O que você acha que vai acontecer? Faça uma previsão antes de mexer.",
                         "observation": "Mude uma coisa de cada vez. O que mudou? O que permaneceu igual?",
                         "explanationPrompt": "Como a representação ajuda a explicar sua resposta?",
-                        "answerLabel": "Hipotenusa",
+                        "answerLabel": "Quanto mede a hipotenusa?",
                         "answerHint": "A unidade do campo já está incluída. Use decimal com vírgula ou uma fração; tolerância de 0,001 para aproximações.",
                         "inputSymbols": ["decimal", "fraction"]
                       },
@@ -6007,7 +6011,7 @@
                           "prediction": "O que você acha que vai acontecer? Faça uma previsão antes de mexer.",
                           "observation": "Mude uma coisa de cada vez. O que mudou? O que permaneceu igual?",
                           "explanationPrompt": "Como a representação ajuda a explicar sua resposta?",
-                          "answerLabel": "Hipotenusa",
+                          "answerLabel": "Quanto mede a hipotenusa?",
                           "answerHint": "A unidade do campo já está incluída. Use decimal com vírgula ou uma fração; tolerância de 0,001 para aproximações.",
                           "inputSymbols": ["decimal", "fraction"]
                         },
@@ -6110,7 +6114,7 @@
                         "prediction": "O que você acha que vai acontecer? Faça uma previsão antes de mexer.",
                         "observation": "Mude uma coisa de cada vez. O que mudou? O que permaneceu igual?",
                         "explanationPrompt": "Como a representação ajuda a explicar sua resposta?",
-                        "answerLabel": "Hipotenusa",
+                        "answerLabel": "Quanto mede a hipotenusa?",
                         "answerHint": "A unidade do campo já está incluída. Use decimal com vírgula ou uma fração; tolerância de 0,001 para aproximações.",
                         "inputSymbols": ["decimal", "fraction"]
                       },
@@ -6138,7 +6142,7 @@
                           "prediction": "O que você acha que vai acontecer? Faça uma previsão antes de mexer.",
                           "observation": "Mude uma coisa de cada vez. O que mudou? O que permaneceu igual?",
                           "explanationPrompt": "Como a representação ajuda a explicar sua resposta?",
-                          "answerLabel": "Hipotenusa",
+                          "answerLabel": "Quanto mede a hipotenusa?",
                           "answerHint": "A unidade do campo já está incluída. Use decimal com vírgula ou uma fração; tolerância de 0,001 para aproximações.",
                           "inputSymbols": ["decimal", "fraction"]
                         },
@@ -7945,11 +7949,11 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 02",
-        "description": "Resolver, conferir e explicar uma relação de mdc.",
+        "description": "Usar MMC e MDC em encontros, engrenagens e pisos.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Usar MMC e MDC em encontros, engrenagens e pisos.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -8013,10 +8017,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Duas luzes piscam juntas agora. Uma pisca a cada 24 segundos e a outra a cada 36. Daqui a quantos segundos elas piscam juntas de novo?",
+                    "prompt": "Duas luzes piscam juntas agora. Uma pisca a cada 8 segundos e a outra a cada 12. Daqui a quantos segundos elas piscam juntas de novo?",
                     "hints": [
-                      "Escreva os tempos da luz de 36: 36, 72… Algum está na lista da outra?",
-                      "A luz de 24 pisca em 24, 48, 72… Procure o primeiro número das duas listas."
+                      "Quando a primeira pisca? 8, 16, 24… E a segunda?",
+                      "A segunda pisca em 12, 24, 36… Qual número está nas duas filas?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -8027,31 +8031,27 @@
                       }
                     },
                     "solution": {
-                      "value": 72.0,
+                      "value": 24,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 864,
-                          "feedback": "864 é 24 × 36. Elas também piscam juntas aí, mas há um tempo antes."
+                          "value": 20,
+                          "feedback": "Você somou 8 + 12. Procure um número que esteja nas duas filas."
                         },
                         {
-                          "value": 12,
-                          "feedback": "12 divide os dois números. Mas nenhuma luz pisca aos 12 segundos."
+                          "value": 96,
+                          "feedback": "Em 96 elas piscam juntas, mas não é a primeira vez."
                         },
                         {
-                          "value": 60,
-                          "feedback": "Você somou 24 + 36. Procure um tempo que esteja nas duas listas."
+                          "value": 4,
+                          "feedback": "4 divide os dois. A pergunta é o contrário: um múltiplo dos dois."
                         },
                         {
-                          "value": 36,
-                          "feedback": "Aos 36 segundos só uma pisca. O 36 não está na lista da outra."
-                        },
-                        {
-                          "value": 144,
-                          "feedback": "Aos 144 segundos elas piscam juntas pela segunda vez. Procure a primeira."
+                          "value": 48,
+                          "feedback": "Em 48 elas piscam juntas, mas não é a primeira vez."
                         }
                       ],
-                      "explanation": "A de 24: 24, 48, 72. A de 36: 36, 72. O primeiro tempo igual é 72 segundos. É o mínimo múltiplo comum."
+                      "explanation": "8, 16, 24 e 12, 24. O primeiro número nas duas filas é 24."
                     },
                     "representationTools": "math-board"
                   }
@@ -8122,11 +8122,11 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 03",
-        "description": "Resolver, conferir e explicar uma relação de mdc.",
+        "description": "Usar MMC e MDC em encontros, engrenagens e pisos.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Usar MMC e MDC em encontros, engrenagens e pisos.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -8190,10 +8190,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Duas luzes piscam juntas agora. Uma pisca a cada 8 segundos e a outra a cada 12. Daqui a quantos segundos elas piscam juntas de novo?",
+                    "prompt": "Duas luzes piscam juntas agora. Uma pisca a cada 8 segundos e a outra a cada 12. Nos próximos 2 minutos, quantas vezes elas piscam juntas, sem contar agora?",
                     "hints": [
-                      "Escreva os tempos da luz de 12: 12, 24… Algum está na lista da outra?",
-                      "A luz de 8 pisca em 8, 16, 24… Procure o primeiro número das duas listas."
+                      "De quantos em quantos segundos elas piscam juntas?",
+                      "É de 24 em 24 segundos. 2 minutos têm 120 segundos."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -8204,31 +8204,31 @@
                       }
                     },
                     "solution": {
-                      "value": 24.0,
+                      "value": 5,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 96,
-                          "feedback": "96 é 8 × 12. Elas também piscam juntas aí, mas há um tempo antes."
+                          "value": 6,
+                          "feedback": "Você contou a piscada de agora."
                         },
                         {
-                          "value": 4,
-                          "feedback": "4 divide os dois números. Mas nenhuma luz pisca aos 4 segundos."
+                          "value": 24,
+                          "feedback": "24 é o tempo entre dois encontros."
                         },
                         {
-                          "value": 20,
-                          "feedback": "Você somou 8 + 12. Procure um tempo que esteja nas duas listas."
+                          "value": 25,
+                          "feedback": "Você somou as piscadas das duas. Conte só as juntas."
                         },
                         {
-                          "value": 12,
-                          "feedback": "Aos 12 segundos só uma pisca. O 12 não está na lista da outra."
+                          "value": 15,
+                          "feedback": "Você contou só a primeira luz."
                         },
                         {
-                          "value": 48,
-                          "feedback": "Aos 48 segundos elas piscam juntas pela segunda vez. Procure a primeira."
+                          "value": 10,
+                          "feedback": "Você contou só a segunda luz."
                         }
                       ],
-                      "explanation": "A de 8: 8, 16, 24. A de 12: 12, 24. O primeiro tempo igual é 24 segundos. É o mínimo múltiplo comum."
+                      "explanation": "Elas se encontram a cada 24 segundos. 120 ÷ 24 = 5 vezes."
                     },
                     "representationTools": "math-board"
                   }
@@ -8299,11 +8299,11 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 04",
-        "description": "Resolver, conferir e explicar uma relação de mdc.",
+        "description": "Usar MMC e MDC em encontros, engrenagens e pisos.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Usar MMC e MDC em encontros, engrenagens e pisos.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -8367,10 +8367,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Duas luzes piscam juntas agora. Uma pisca a cada 12 segundos e a outra a cada 18. Daqui a quantos segundos elas piscam juntas de novo?",
+                    "prompt": "Três ônibus saem juntos agora. Um sai a cada 4 minutos, outro a cada 6 e outro a cada 10. Daqui a quantos minutos os três saem juntos de novo?",
                     "hints": [
-                      "Escreva os tempos da luz de 18: 18, 36… Algum está na lista da outra?",
-                      "A luz de 12 pisca em 12, 24, 36… Procure o primeiro número das duas listas."
+                      "Primeiro junte 4 e 6. Quando esses dois saem juntos?",
+                      "Eles saem juntos a cada 12 minutos. Agora encontre com o 10."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -8381,31 +8381,31 @@
                       }
                     },
                     "solution": {
-                      "value": 36.0,
+                      "value": 60,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 216,
-                          "feedback": "216 é 12 × 18. Elas também piscam juntas aí, mas há um tempo antes."
+                          "value": 20,
+                          "feedback": "20 é múltiplo de 4 e de 10, mas não de 6. E você somou os três."
                         },
                         {
-                          "value": 6,
-                          "feedback": "6 divide os dois números. Mas nenhuma luz pisca aos 6 segundos."
+                          "value": 240,
+                          "feedback": "240 serve, mas não é a primeira vez."
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "12 não é múltiplo de 10."
                         },
                         {
                           "value": 30,
-                          "feedback": "Você somou 12 + 18. Procure um tempo que esteja nas duas listas."
+                          "feedback": "30 não é múltiplo de 4."
                         },
                         {
-                          "value": 18,
-                          "feedback": "Aos 18 segundos só uma pisca. O 18 não está na lista da outra."
-                        },
-                        {
-                          "value": 72,
-                          "feedback": "Aos 72 segundos elas piscam juntas pela segunda vez. Procure a primeira."
+                          "value": 120,
+                          "feedback": "120 serve, mas não é a primeira vez."
                         }
                       ],
-                      "explanation": "A de 12: 12, 24, 36. A de 18: 18, 36. O primeiro tempo igual é 36 segundos. É o mínimo múltiplo comum."
+                      "explanation": "4 e 6 se encontram a cada 12. 12 e 10 se encontram em 60."
                     },
                     "representationTools": "math-board"
                   }
@@ -8476,11 +8476,11 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 05",
-        "description": "Resolver, conferir e explicar uma relação de mdc.",
+        "description": "Usar MMC e MDC em encontros, engrenagens e pisos.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Usar MMC e MDC em encontros, engrenagens e pisos.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -8544,10 +8544,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Duas luzes piscam juntas agora. Uma pisca a cada 16 segundos e a outra a cada 24. Daqui a quantos segundos elas piscam juntas de novo?",
+                    "prompt": "Duas engrenagens giram juntas. A pequena tem 24 dentes e a grande, 36. Quantas voltas a pequena dá até as duas voltarem à posição do começo?",
                     "hints": [
-                      "Escreva os tempos da luz de 24: 24, 48… Algum está na lista da outra?",
-                      "A luz de 16 pisca em 16, 32, 48… Procure o primeiro número das duas listas."
+                      "Depois de quantos dentes as duas completam voltas inteiras?",
+                      "São 72 dentes. Quantas voltas de 24 são?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -8558,31 +8558,27 @@
                       }
                     },
                     "solution": {
-                      "value": 48.0,
+                      "value": 3,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 384,
-                          "feedback": "384 é 16 × 24. Elas também piscam juntas aí, mas há um tempo antes."
+                          "value": 2,
+                          "feedback": "2 são as voltas da grande."
                         },
                         {
-                          "value": 8,
-                          "feedback": "8 divide os dois números. Mas nenhuma luz pisca aos 8 segundos."
+                          "value": 72,
+                          "feedback": "72 são os dentes que passaram. Falta dividir por 24."
                         },
                         {
-                          "value": 40,
-                          "feedback": "Você somou 16 + 24. Procure um tempo que esteja nas duas listas."
+                          "value": 12,
+                          "feedback": "12 divide 24 e 36. Aqui você precisa de um múltiplo dos dois."
                         },
                         {
-                          "value": 24,
-                          "feedback": "Aos 24 segundos só uma pisca. O 24 não está na lista da outra."
-                        },
-                        {
-                          "value": 96,
-                          "feedback": "Aos 96 segundos elas piscam juntas pela segunda vez. Procure a primeira."
+                          "value": 36,
+                          "feedback": "Com 36 voltas também volta, mas existe um número menor."
                         }
                       ],
-                      "explanation": "A de 16: 16, 32, 48. A de 24: 24, 48. O primeiro tempo igual é 48 segundos. É o mínimo múltiplo comum."
+                      "explanation": "72 é o menor múltiplo de 24 e de 36. 72 ÷ 24 = 3 voltas da pequena."
                     },
                     "representationTools": "math-board"
                   }
@@ -8982,11 +8978,11 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 08",
-        "description": "Resolver, conferir e explicar uma relação de gavetas.",
+        "description": "Garantir um resultado pensando no pior caso.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Garantir um resultado pensando no pior caso.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -9050,10 +9046,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Você guarda bolinhas em 2 caixas. Quantas bolinhas, no mínimo, garantem que alguma caixa tenha pelo menos 4?",
+                    "prompt": "Num grupo, com certeza 3 pessoas fazem aniversário no mesmo mês. Quantas pessoas, no mínimo, tem esse grupo?",
                     "hints": [
-                      "Tente evitar: quantas bolinhas cabem em cada caixa sem chegar a 4?",
-                      "Com 3 em cada uma das 2 caixas, nenhuma tem 4. Quantas são? E com mais uma?"
+                      "Quantas pessoas cabem sem nenhum mês chegar a 3?",
+                      "Com 2 em cada um dos 12 meses, são 24. E mais uma?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -9061,31 +9057,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 7.0,
+                      "value": 25,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 6,
-                          "feedback": "Com 6, dá para pôr 3 em cada caixa. Nenhuma tem 4. Falta uma."
+                          "value": 24,
+                          "feedback": "Com 24, ainda dá para pôr 2 em cada mês."
                         },
                         {
-                          "value": 8,
-                          "feedback": "Com 8 você garante, mas dá com menos. Quantas cabem com 3 em cada caixa?"
-                        },
-                        {
-                          "value": 4,
-                          "feedback": "Quatro bolinhas podem ficar em caixas diferentes."
-                        },
-                        {
-                          "value": 9,
-                          "feedback": "Você encheu cada caixa com 4. O pior caso é 3 em cada uma."
+                          "value": 36,
+                          "feedback": "36 é mais do que precisa. Pense em 2 em cada mês."
                         },
                         {
                           "value": 3,
-                          "feedback": "Com 3 você garante 2 numa caixa. Aqui são 4."
+                          "feedback": "As 3 podem ser de meses diferentes."
+                        },
+                        {
+                          "value": 13,
+                          "feedback": "Com 13 há certeza de 2 no mesmo mês, e não de 3."
                         }
                       ],
-                      "explanation": "Com 3 em cada caixa são 2 × 3 = 6, e nenhuma tem 4. Mais uma bolinha garante: 6 + 1 = 7."
+                      "explanation": "Com 24 pessoas, dá para pôr 2 em cada mês. A 25ª faz algum mês chegar a 3."
                     },
                     "representationTools": "math-board"
                   }
@@ -9156,11 +9148,11 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 09",
-        "description": "Resolver, conferir e explicar uma relação de gavetas.",
+        "description": "Garantir um resultado pensando no pior caso.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Garantir um resultado pensando no pior caso.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -9224,10 +9216,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Você guarda bolinhas em 3 caixas. Quantas bolinhas, no mínimo, garantem que alguma caixa tenha pelo menos 4?",
+                    "prompt": "Um saco tem 8 fichas azuis, 5 verdes e 2 rosas. Sem olhar, quantas você tira para ter certeza de ter uma de cada cor?",
                     "hints": [
-                      "Tente evitar: quantas bolinhas cabem em cada caixa sem chegar a 4?",
-                      "Com 3 em cada uma das 3 caixas, nenhuma tem 4. Quantas são? E com mais uma?"
+                      "Qual é o pior caso: que cor demora mais a aparecer?",
+                      "No pior caso saem todas as azuis e todas as verdes antes: 8 + 5."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -9235,27 +9227,31 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 10.0,
+                      "value": 14,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 9,
-                          "feedback": "Com 9, dá para pôr 3 em cada caixa. Nenhuma tem 4. Falta uma."
-                        },
-                        {
-                          "value": 12,
-                          "feedback": "Com 12 você garante, mas dá com menos. Quantas cabem com 3 em cada caixa?"
-                        },
-                        {
-                          "value": 4,
-                          "feedback": "Quatro bolinhas podem ficar em caixas diferentes."
+                          "value": 3,
+                          "feedback": "As 3 podem ser da mesma cor."
                         },
                         {
                           "value": 13,
-                          "feedback": "Você encheu cada caixa com 4. O pior caso é 3 em cada uma."
+                          "feedback": "Com 13, podem ter saído só azuis e verdes."
+                        },
+                        {
+                          "value": 15,
+                          "feedback": "15 são todas as fichas. Não precisa tirar todas."
+                        },
+                        {
+                          "value": 4,
+                          "feedback": "As 4 podem ser todas azuis."
+                        },
+                        {
+                          "value": 11,
+                          "feedback": "Você deixou a verde por último. A rosa demora mais, porque são só 2."
                         }
                       ],
-                      "explanation": "Com 3 em cada caixa são 3 × 3 = 9, e nenhuma tem 4. Mais uma bolinha garante: 9 + 1 = 10."
+                      "explanation": "No pior caso saem as 8 azuis e as 5 verdes: 13 fichas. A 14ª é rosa."
                     },
                     "representationTools": "math-board"
                   }
@@ -9326,11 +9322,11 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 10",
-        "description": "Resolver, conferir e explicar uma relação de gavetas.",
+        "description": "Garantir um resultado pensando no pior caso.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Garantir um resultado pensando no pior caso.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -9394,10 +9390,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Você guarda bolinhas em 4 caixas. Quantas bolinhas, no mínimo, garantem que alguma caixa tenha pelo menos 4?",
+                    "prompt": "Num quadrado mágico 3 × 3, você usa os números de 1 a 9, um em cada casa. As linhas têm todas a mesma soma. Qual é a soma de cada linha?",
                     "hints": [
-                      "Tente evitar: quantas bolinhas cabem em cada caixa sem chegar a 4?",
-                      "Com 3 em cada uma das 4 caixas, nenhuma tem 4. Quantas são? E com mais uma?"
+                      "Quanto dá a soma de 1 até 9?",
+                      "A soma de todos é 45. Ela se divide em 3 linhas iguais."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -9405,31 +9401,31 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 13.0,
+                      "value": 15,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 12,
-                          "feedback": "Com 12, dá para pôr 3 em cada caixa. Nenhuma tem 4. Falta uma."
-                        },
-                        {
-                          "value": 16,
-                          "feedback": "Com 16 você garante, mas dá com menos. Quantas cabem com 3 em cada caixa?"
-                        },
-                        {
-                          "value": 4,
-                          "feedback": "Quatro bolinhas podem ficar em caixas diferentes."
-                        },
-                        {
-                          "value": 17,
-                          "feedback": "Você encheu cada caixa com 4. O pior caso é 3 em cada uma."
+                          "value": 45,
+                          "feedback": "45 é a soma dos nove números. Divida pelas 3 linhas."
                         },
                         {
                           "value": 5,
-                          "feedback": "Com 5 você garante 2 numa caixa. Aqui são 4."
+                          "feedback": "Você dividiu 45 por 9. São 3 linhas, e não 9."
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "Confira a soma de 1 a 9. Ela dá 45."
+                        },
+                        {
+                          "value": 18,
+                          "feedback": "Confira a soma de 1 a 9. Ela dá 45."
+                        },
+                        {
+                          "value": 10,
+                          "feedback": "Cada linha tem 3 números, e não 2."
                         }
                       ],
-                      "explanation": "Com 3 em cada caixa são 4 × 3 = 12, e nenhuma tem 4. Mais uma bolinha garante: 12 + 1 = 13."
+                      "explanation": "1 + 2 + … + 9 = 45. São 3 linhas com a mesma soma: 45 ÷ 3 = 15."
                     },
                     "representationTools": "math-board"
                   }
@@ -9674,11 +9670,11 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 12",
-        "description": "Resolver, conferir e explicar uma relação de equacao.",
+        "description": "Escrever e resolver um sistema de duas equações.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Escrever e resolver um sistema de duas equações.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -9693,7 +9689,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF08MA08",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF08MA07",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Mapa do Arquiteto · 17 · Duas condições. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -9742,10 +9751,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Dois números somam 7. O maior tem 3 a mais que o menor. Qual é o maior?",
+                    "prompt": "x + y = 5 e x − y = 9. Quanto vale y?",
                     "hints": [
-                      "Tire 3 de 7. O que sobra são dois números iguais.",
-                      "7 − 3 = 4. O menor é 4 ÷ 2. E o maior?"
+                      "Some as duas equações. O y some?",
+                      "2x = 14, então x = 7. Agora ache o y em x + y = 5."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -9753,31 +9762,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 5.0,
+                      "value": -2,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 2,
-                          "feedback": "2 é o menor. A pergunta pede o maior."
+                          "value": 7,
+                          "feedback": "7 é o x. A pergunta é o y."
                         },
                         {
-                          "value": 3.5,
-                          "feedback": "Você dividiu 7 ao meio. Um tem 3 a mais."
+                          "value": 2,
+                          "feedback": "7 + 2 = 9, mas precisa dar 5. Falta o sinal."
+                        },
+                        {
+                          "value": -4,
+                          "feedback": "Some as duas equações: 2x = 14."
                         },
                         {
                           "value": 4,
-                          "feedback": "4 são os dois sem os 3 a mais. Falta dividir por 2."
-                        },
-                        {
-                          "value": 10,
-                          "feedback": "10 são dois números iguais ao maior. Falta dividir por 2."
-                        },
-                        {
-                          "value": 6.5,
-                          "feedback": "Você somou 3 na metade. A metade já tem uma parte dos 3."
+                          "feedback": "Falta dividir e olhar o sinal. Some as duas equações."
                         }
                       ],
-                      "explanation": "7 − 3 = 4, e 4 ÷ 2 = 2 é o menor. O maior é 2 + 3 = 5."
+                      "explanation": "Somando: 2x = 14, x = 7. Então 7 + y = 5, e y = −2."
                     },
                     "representationTools": "math-board"
                   }
@@ -9848,11 +9853,11 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 13",
-        "description": "Resolver, conferir e explicar uma relação de equacao.",
+        "description": "Escrever e resolver um sistema de duas equações.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Escrever e resolver um sistema de duas equações.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -9867,7 +9872,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF08MA08",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF08MA07",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Mapa do Arquiteto · 17 · Duas condições. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -9916,10 +9934,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Dois números somam 9. O maior tem 3 a mais que o menor. Qual é o maior?",
+                    "prompt": "Um número tem dois algarismos, que somam 12. O das dezenas é o dobro do das unidades. Que número é?",
                     "hints": [
-                      "Tire 3 de 9. O que sobra são dois números iguais.",
-                      "9 − 3 = 6. O menor é 6 ÷ 2. E o maior?"
+                      "Chame as unidades de u. Quanto valem as dezenas?",
+                      "As dezenas são 2u. 2u + u = 12."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -9927,27 +9945,31 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 6.0,
+                      "value": 84,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 3,
-                          "feedback": "3 é o menor. A pergunta pede o maior."
+                          "value": 48,
+                          "feedback": "No 48, o das unidades é que é o dobro. Troque a ordem."
                         },
                         {
-                          "value": 4.5,
-                          "feedback": "Você dividiu 9 ao meio. Um tem 3 a mais."
+                          "value": 4,
+                          "feedback": "4 é o algarismo das unidades. Escreva o número inteiro."
+                        },
+                        {
+                          "value": 93,
+                          "feedback": "9 + 3 = 12, mas 9 não é o dobro de 3."
+                        },
+                        {
+                          "value": 63,
+                          "feedback": "6 é o dobro de 3, mas 6 + 3 = 9."
                         },
                         {
                           "value": 12,
-                          "feedback": "12 são dois números iguais ao maior. Falta dividir por 2."
-                        },
-                        {
-                          "value": 7.5,
-                          "feedback": "Você somou 3 na metade. A metade já tem uma parte dos 3."
+                          "feedback": "12 é a soma dos algarismos."
                         }
                       ],
-                      "explanation": "9 − 3 = 6, e 6 ÷ 2 = 3 é o menor. O maior é 3 + 3 = 6."
+                      "explanation": "2u + u = 12, então u = 4. As dezenas são 8. O número é 84."
                     },
                     "representationTools": "math-board"
                   }
@@ -10018,11 +10040,11 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 14",
-        "description": "Resolver, conferir e explicar uma relação de equacao.",
+        "description": "Escrever e resolver um sistema de duas equações.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Escrever e resolver um sistema de duas equações.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -10037,7 +10059,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF08MA08",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF08MA07",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Mapa do Arquiteto · 17 · Duas condições. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -10086,10 +10121,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Dois números somam 7. O maior tem 1 a mais que o menor. Qual é o maior?",
+                    "prompt": "Um pai e um filho têm 50 anos juntos. Daqui a 5 anos, o pai terá o triplo da idade do filho. Quantos anos o filho tem hoje?",
                     "hints": [
-                      "Tire 1 de 7. O que sobra são dois números iguais.",
-                      "7 − 1 = 6. O menor é 6 ÷ 2. E o maior?"
+                      "Quantos anos terão juntos daqui a 5 anos?",
+                      "Terão 60. O pai fica com 3 partes e o filho, com 1."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -10097,31 +10132,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 4.0,
+                      "value": 10,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 3,
-                          "feedback": "3 é o menor. A pergunta pede o maior."
+                          "value": 15,
+                          "feedback": "15 é a idade dele daqui a 5 anos."
                         },
                         {
-                          "value": 3.5,
-                          "feedback": "Você dividiu 7 ao meio. Um tem 1 a mais."
+                          "value": 40,
+                          "feedback": "40 é a idade do pai hoje."
                         },
                         {
-                          "value": 6,
-                          "feedback": "6 são os dois sem os 1 a mais. Falta dividir por 2."
+                          "value": 12.5,
+                          "feedback": "O triplo é daqui a 5 anos, e não hoje."
                         },
                         {
-                          "value": 8,
-                          "feedback": "8 são dois números iguais ao maior. Falta dividir por 2."
-                        },
-                        {
-                          "value": 4.5,
-                          "feedback": "Você somou 1 na metade. A metade já tem uma parte dos 1."
+                          "value": 13.75,
+                          "feedback": "Cada um ganha 5 anos: a soma vira 60, e não 55."
                         }
                       ],
-                      "explanation": "7 − 1 = 6, e 6 ÷ 2 = 3 é o menor. O maior é 3 + 1 = 4."
+                      "explanation": "Daqui a 5 anos somam 60: são 4 partes de 15. O filho terá 15, então hoje tem 10."
                     },
                     "representationTools": "math-board"
                   }

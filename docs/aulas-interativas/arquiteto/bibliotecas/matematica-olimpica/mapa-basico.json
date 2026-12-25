@@ -19,12 +19,7 @@
             "caso": 1,
             "transferencia": false
           },
-          {
-            "chave": "mo.arquiteto.decimal.basic.3",
-            "etapa": 1,
-            "caso": 2,
-            "transferencia": false
-          }
+          { "chave": "mo.arquiteto.decimal.basic.3", "etapa": 1, "caso": 2, "transferencia": false }
         ],
         [
           {
@@ -61,7 +56,7 @@
           }
         ]
       ],
-      "ponte": "No número 274, o 2 e o 7 trocam de lugar e formam 724. Por que o número aumenta?"
+      "ponte": "Qual número é maior: 3 × 10⁵ ou 9 × 10⁴?"
     },
     {
       "numero": 2,
@@ -122,7 +117,7 @@
           }
         ]
       ],
-      "ponte": "Você somou as unidades e deu 16. Quanto vai para a casa das dezenas?"
+      "ponte": "Qual conta dá o mesmo que 5 − (−3)?"
     },
     {
       "numero": 3,
@@ -183,63 +178,23 @@
           }
         ]
       ],
-      "ponte": "Qual conta dá o mesmo que 32 × 17?"
+      "ponte": "Quanto é (x + 3)²?"
     },
     {
       "numero": 4,
       "titulo": "Divisão na prática",
       "rodadas": [
         [
-          {
-            "chave": "restos-1",
-            "etapa": 1,
-            "caso": 24,
-            "transferencia": false
-          },
-          {
-            "chave": "restos-1",
-            "etapa": 2,
-            "caso": 25,
-            "transferencia": false
-          },
-          {
-            "chave": "restos-1",
-            "etapa": 3,
-            "caso": 26,
-            "transferencia": false
-          },
-          {
-            "chave": "restos-1",
-            "etapa": 4,
-            "caso": 27,
-            "transferencia": false
-          }
+          { "chave": "restos-1", "etapa": 1, "caso": 24, "transferencia": false },
+          { "chave": "restos-1", "etapa": 2, "caso": 25, "transferencia": false },
+          { "chave": "restos-1", "etapa": 3, "caso": 26, "transferencia": false },
+          { "chave": "restos-1", "etapa": 4, "caso": 27, "transferencia": false }
         ],
         [
-          {
-            "chave": "restos-1",
-            "etapa": 5,
-            "caso": 28,
-            "transferencia": false
-          },
-          {
-            "chave": "restos-1",
-            "etapa": 6,
-            "caso": 29,
-            "transferencia": false
-          },
-          {
-            "chave": "restos-1",
-            "etapa": 7,
-            "caso": 30,
-            "transferencia": false
-          },
-          {
-            "chave": "restos-1",
-            "etapa": 8,
-            "caso": 31,
-            "transferencia": false
-          }
+          { "chave": "restos-1", "etapa": 5, "caso": 28, "transferencia": false },
+          { "chave": "restos-1", "etapa": 6, "caso": 29, "transferencia": false },
+          { "chave": "restos-1", "etapa": 7, "caso": 30, "transferencia": false },
+          { "chave": "restos-1", "etapa": 8, "caso": 31, "transferencia": false }
         ],
         [
           {
@@ -301,32 +256,12 @@
             "caso": 39,
             "transferencia": false
           },
-          {
-            "chave": "mo.arquiteto.mdc.basic.1",
-            "etapa": 1,
-            "caso": 40,
-            "transferencia": false
-          }
+          { "chave": "mo.arquiteto.mdc.basic.1", "etapa": 1, "caso": 40, "transferencia": false }
         ],
         [
-          {
-            "chave": "mo.arquiteto.mdc.basic.2",
-            "etapa": 1,
-            "caso": 41,
-            "transferencia": false
-          },
-          {
-            "chave": "mo.arquiteto.mdc.basic.3",
-            "etapa": 1,
-            "caso": 42,
-            "transferencia": false
-          },
-          {
-            "chave": "mo.arquiteto.mdc.basic.4",
-            "etapa": 1,
-            "caso": 43,
-            "transferencia": false
-          }
+          { "chave": "mo.arquiteto.mdc.basic.2", "etapa": 1, "caso": 41, "transferencia": false },
+          { "chave": "mo.arquiteto.mdc.basic.3", "etapa": 1, "caso": 42, "transferencia": false },
+          { "chave": "mo.arquiteto.mdc.basic.4", "etapa": 1, "caso": 43, "transferencia": false }
         ]
       ],
       "ponte": "Você vai dividir 18 e 24 em grupos do mesmo tamanho, sem sobrar nada. Qual é o maior tamanho possível?"
@@ -390,7 +325,7 @@
           }
         ]
       ],
-      "ponte": "Uma fita de 2 m é cortada em 5 partes iguais. Quanto mede cada parte?"
+      "ponte": "Uma caixa guarda meio metro cúbico de água. Quantos litros são?"
     },
     {
       "numero": 7,
@@ -458,58 +393,18 @@
       "titulo": "Razão constante",
       "rodadas": [
         [
-          {
-            "chave": "proporcao-2",
-            "etapa": 1,
-            "caso": 60,
-            "transferencia": false
-          },
-          {
-            "chave": "proporcao-2",
-            "etapa": 2,
-            "caso": 61,
-            "transferencia": false
-          },
-          {
-            "chave": "proporcao-2",
-            "etapa": 3,
-            "caso": 62,
-            "transferencia": false
-          }
+          { "chave": "proporcao-2", "etapa": 1, "caso": 60, "transferencia": false },
+          { "chave": "proporcao-2", "etapa": 2, "caso": 61, "transferencia": false },
+          { "chave": "proporcao-2", "etapa": 3, "caso": 62, "transferencia": false }
         ],
         [
-          {
-            "chave": "proporcao-2",
-            "etapa": 4,
-            "caso": 63,
-            "transferencia": false
-          },
-          {
-            "chave": "proporcao-2",
-            "etapa": 5,
-            "caso": 64,
-            "transferencia": false
-          }
+          { "chave": "proporcao-2", "etapa": 4, "caso": 63, "transferencia": false },
+          { "chave": "proporcao-2", "etapa": 5, "caso": 64, "transferencia": false }
         ],
         [
-          {
-            "chave": "proporcao-2",
-            "etapa": 6,
-            "caso": 65,
-            "transferencia": false
-          },
-          {
-            "chave": "proporcao-2",
-            "etapa": 7,
-            "caso": 66,
-            "transferencia": false
-          },
-          {
-            "chave": "proporcao-2",
-            "etapa": 8,
-            "caso": 67,
-            "transferencia": false
-          }
+          { "chave": "proporcao-2", "etapa": 6, "caso": 65, "transferencia": false },
+          { "chave": "proporcao-2", "etapa": 7, "caso": 66, "transferencia": false },
+          { "chave": "proporcao-2", "etapa": 8, "caso": 67, "transferencia": false }
         ]
       ],
       "ponte": "Uma gráfica cobra uma taxa fixa e mais um valor por folha. Se as folhas dobram, o preço total dobra?"
@@ -606,20 +501,10 @@
             "caso": 79,
             "transferencia": false
           },
-          {
-            "chave": "laboratorio.l06.escalas",
-            "etapa": 1,
-            "caso": 80,
-            "transferencia": false
-          }
+          { "chave": "laboratorio.l06.escalas", "etapa": 1, "caso": 80, "transferencia": false }
         ],
         [
-          {
-            "chave": "laboratorio.l06.escalas",
-            "etapa": 1,
-            "caso": 81,
-            "transferencia": true
-          },
+          { "chave": "laboratorio.l06.escalas", "etapa": 1, "caso": 81, "transferencia": true },
           {
             "chave": "laboratorio.l06.forma-e-razao",
             "etapa": 1,
@@ -641,56 +526,16 @@
       "titulo": "Equações em teste",
       "rodadas": [
         [
-          {
-            "chave": "equacoes-1",
-            "etapa": 1,
-            "caso": 84,
-            "transferencia": false
-          },
-          {
-            "chave": "equacoes-1",
-            "etapa": 2,
-            "caso": 85,
-            "transferencia": false
-          },
-          {
-            "chave": "equacoes-1",
-            "etapa": 3,
-            "caso": 86,
-            "transferencia": false
-          },
-          {
-            "chave": "equacoes-1",
-            "etapa": 4,
-            "caso": 87,
-            "transferencia": false
-          }
+          { "chave": "equacoes-1", "etapa": 1, "caso": 84, "transferencia": false },
+          { "chave": "equacoes-1", "etapa": 2, "caso": 85, "transferencia": false },
+          { "chave": "equacoes-1", "etapa": 3, "caso": 86, "transferencia": false },
+          { "chave": "equacoes-1", "etapa": 4, "caso": 87, "transferencia": false }
         ],
         [
-          {
-            "chave": "equacoes-1",
-            "etapa": 5,
-            "caso": 88,
-            "transferencia": false
-          },
-          {
-            "chave": "equacoes-1",
-            "etapa": 6,
-            "caso": 89,
-            "transferencia": false
-          },
-          {
-            "chave": "equacoes-1",
-            "etapa": 7,
-            "caso": 90,
-            "transferencia": false
-          },
-          {
-            "chave": "equacoes-1",
-            "etapa": 8,
-            "caso": 91,
-            "transferencia": false
-          }
+          { "chave": "equacoes-1", "etapa": 5, "caso": 88, "transferencia": false },
+          { "chave": "equacoes-1", "etapa": 6, "caso": 89, "transferencia": false },
+          { "chave": "equacoes-1", "etapa": 7, "caso": 90, "transferencia": false },
+          { "chave": "equacoes-1", "etapa": 8, "caso": 91, "transferencia": false }
         ],
         [
           {
@@ -799,12 +644,7 @@
             "caso": 105,
             "transferencia": false
           },
-          {
-            "chave": "mo.arquiteto.ciclo.basic.3",
-            "etapa": 1,
-            "caso": 106,
-            "transferencia": false
-          }
+          { "chave": "mo.arquiteto.ciclo.basic.3", "etapa": 1, "caso": 106, "transferencia": false }
         ],
         [
           {
@@ -813,18 +653,8 @@
             "caso": 107,
             "transferencia": false
           },
-          {
-            "chave": "laboratorio.l09.pa-termo",
-            "etapa": 1,
-            "caso": 108,
-            "transferencia": false
-          },
-          {
-            "chave": "laboratorio.l09.pa-termo",
-            "etapa": 1,
-            "caso": 109,
-            "transferencia": true
-          },
+          { "chave": "laboratorio.l09.pa-termo", "etapa": 1, "caso": 108, "transferencia": false },
+          { "chave": "laboratorio.l09.pa-termo", "etapa": 1, "caso": 109, "transferencia": true },
           {
             "chave": "mo.arquiteto.calendario.basic.1",
             "etapa": 1,
@@ -1008,20 +838,10 @@
             "caso": 133,
             "transferencia": false
           },
-          {
-            "chave": "laboratorio.l10.paridade",
-            "etapa": 1,
-            "caso": 134,
-            "transferencia": false
-          }
+          { "chave": "laboratorio.l10.paridade", "etapa": 1, "caso": 134, "transferencia": false }
         ],
         [
-          {
-            "chave": "laboratorio.l10.paridade",
-            "etapa": 1,
-            "caso": 135,
-            "transferencia": true
-          },
+          { "chave": "laboratorio.l10.paridade", "etapa": 1, "caso": 135, "transferencia": true },
           {
             "chave": "mo.arquiteto.invariante.basic.1",
             "etapa": 1,
@@ -1043,32 +863,12 @@
       "titulo": "Lugares e caixas",
       "rodadas": [
         [
-          {
-            "chave": "mo.arquiteto.fila.basic.1",
-            "etapa": 1,
-            "caso": 138,
-            "transferencia": false
-          },
-          {
-            "chave": "mo.arquiteto.fila.basic.2",
-            "etapa": 1,
-            "caso": 139,
-            "transferencia": false
-          },
-          {
-            "chave": "mo.arquiteto.fila.basic.3",
-            "etapa": 1,
-            "caso": 140,
-            "transferencia": false
-          }
+          { "chave": "mo.arquiteto.fila.basic.1", "etapa": 1, "caso": 138, "transferencia": false },
+          { "chave": "mo.arquiteto.fila.basic.2", "etapa": 1, "caso": 139, "transferencia": false },
+          { "chave": "mo.arquiteto.fila.basic.3", "etapa": 1, "caso": 140, "transferencia": false }
         ],
         [
-          {
-            "chave": "mo.arquiteto.fila.basic.4",
-            "etapa": 1,
-            "caso": 141,
-            "transferencia": false
-          },
+          { "chave": "mo.arquiteto.fila.basic.4", "etapa": 1, "caso": 141, "transferencia": false },
           {
             "chave": "mo.arquiteto.gavetas.basic.1",
             "etapa": 1,
@@ -1150,18 +950,8 @@
             "caso": 152,
             "transferencia": false
           },
-          {
-            "chave": "laboratorio.l12.produto",
-            "etapa": 1,
-            "caso": 153,
-            "transferencia": false
-          },
-          {
-            "chave": "laboratorio.l12.produto",
-            "etapa": 1,
-            "caso": 154,
-            "transferencia": true
-          }
+          { "chave": "laboratorio.l12.produto", "etapa": 1, "caso": 153, "transferencia": false },
+          { "chave": "laboratorio.l12.produto", "etapa": 1, "caso": 154, "transferencia": true }
         ]
       ],
       "ponte": "Cada crachá tem um símbolo e uma moldura. São 5 símbolos. Chega 1 moldura nova. Quantos crachás novos dá para montar?"
@@ -1244,12 +1034,7 @@
             "caso": 164,
             "transferencia": false
           },
-          {
-            "chave": "mo.arquiteto.dados.basic.3",
-            "etapa": 1,
-            "caso": 165,
-            "transferencia": false
-          }
+          { "chave": "mo.arquiteto.dados.basic.3", "etapa": 1, "caso": 165, "transferencia": false }
         ],
         [
           {
@@ -1317,58 +1102,18 @@
             "caso": 174,
             "transferencia": false
           },
-          {
-            "chave": "coordenadas-1",
-            "etapa": 1,
-            "caso": 175,
-            "transferencia": false
-          }
+          { "chave": "coordenadas-1", "etapa": 1, "caso": 175, "transferencia": false }
         ],
         [
-          {
-            "chave": "coordenadas-1",
-            "etapa": 2,
-            "caso": 176,
-            "transferencia": false
-          },
-          {
-            "chave": "coordenadas-1",
-            "etapa": 3,
-            "caso": 177,
-            "transferencia": false
-          },
-          {
-            "chave": "coordenadas-1",
-            "etapa": 4,
-            "caso": 178,
-            "transferencia": false
-          },
-          {
-            "chave": "coordenadas-1",
-            "etapa": 5,
-            "caso": 179,
-            "transferencia": false
-          }
+          { "chave": "coordenadas-1", "etapa": 2, "caso": 176, "transferencia": false },
+          { "chave": "coordenadas-1", "etapa": 3, "caso": 177, "transferencia": false },
+          { "chave": "coordenadas-1", "etapa": 4, "caso": 178, "transferencia": false },
+          { "chave": "coordenadas-1", "etapa": 5, "caso": 179, "transferencia": false }
         ],
         [
-          {
-            "chave": "coordenadas-1",
-            "etapa": 6,
-            "caso": 180,
-            "transferencia": false
-          },
-          {
-            "chave": "coordenadas-1",
-            "etapa": 7,
-            "caso": 181,
-            "transferencia": false
-          },
-          {
-            "chave": "coordenadas-1",
-            "etapa": 8,
-            "caso": 182,
-            "transferencia": false
-          },
+          { "chave": "coordenadas-1", "etapa": 6, "caso": 180, "transferencia": false },
+          { "chave": "coordenadas-1", "etapa": 7, "caso": 181, "transferencia": false },
+          { "chave": "coordenadas-1", "etapa": 8, "caso": 182, "transferencia": false },
           {
             "chave": "laboratorio.l07.pontos-quadrantes",
             "etapa": 1,
@@ -1390,56 +1135,16 @@
       "titulo": "Diagonais e lados",
       "rodadas": [
         [
-          {
-            "chave": "pitagoras-1",
-            "etapa": 1,
-            "caso": 185,
-            "transferencia": false
-          },
-          {
-            "chave": "pitagoras-1",
-            "etapa": 2,
-            "caso": 186,
-            "transferencia": false
-          },
-          {
-            "chave": "pitagoras-1",
-            "etapa": 3,
-            "caso": 187,
-            "transferencia": false
-          },
-          {
-            "chave": "pitagoras-1",
-            "etapa": 4,
-            "caso": 188,
-            "transferencia": false
-          },
-          {
-            "chave": "pitagoras-1",
-            "etapa": 5,
-            "caso": 189,
-            "transferencia": false
-          }
+          { "chave": "pitagoras-1", "etapa": 1, "caso": 185, "transferencia": false },
+          { "chave": "pitagoras-1", "etapa": 2, "caso": 186, "transferencia": false },
+          { "chave": "pitagoras-1", "etapa": 3, "caso": 187, "transferencia": false },
+          { "chave": "pitagoras-1", "etapa": 4, "caso": 188, "transferencia": false },
+          { "chave": "pitagoras-1", "etapa": 5, "caso": 189, "transferencia": false }
         ],
         [
-          {
-            "chave": "pitagoras-1",
-            "etapa": 6,
-            "caso": 190,
-            "transferencia": false
-          },
-          {
-            "chave": "pitagoras-1",
-            "etapa": 7,
-            "caso": 191,
-            "transferencia": false
-          },
-          {
-            "chave": "pitagoras-1",
-            "etapa": 8,
-            "caso": 192,
-            "transferencia": false
-          },
+          { "chave": "pitagoras-1", "etapa": 6, "caso": 190, "transferencia": false },
+          { "chave": "pitagoras-1", "etapa": 7, "caso": 191, "transferencia": false },
+          { "chave": "pitagoras-1", "etapa": 8, "caso": 192, "transferencia": false },
           {
             "chave": "mo.arquiteto.pitagoras.basic.1",
             "etapa": 1,
@@ -1548,32 +1253,12 @@
       "titulo": "Área em movimento",
       "rodadas": [
         [
-          {
-            "chave": "mo.arquiteto.area.basic.1",
-            "etapa": 1,
-            "caso": 207,
-            "transferencia": false
-          },
-          {
-            "chave": "mo.arquiteto.area.basic.2",
-            "etapa": 1,
-            "caso": 208,
-            "transferencia": false
-          },
-          {
-            "chave": "mo.arquiteto.area.basic.3",
-            "etapa": 1,
-            "caso": 209,
-            "transferencia": false
-          }
+          { "chave": "mo.arquiteto.area.basic.1", "etapa": 1, "caso": 207, "transferencia": false },
+          { "chave": "mo.arquiteto.area.basic.2", "etapa": 1, "caso": 208, "transferencia": false },
+          { "chave": "mo.arquiteto.area.basic.3", "etapa": 1, "caso": 209, "transferencia": false }
         ],
         [
-          {
-            "chave": "mo.arquiteto.area.basic.4",
-            "etapa": 1,
-            "caso": 210,
-            "transferencia": false
-          },
+          { "chave": "mo.arquiteto.area.basic.4", "etapa": 1, "caso": 210, "transferencia": false },
           {
             "chave": "laboratorio.l05.decompor-e-recortar",
             "etapa": 1,
@@ -1659,12 +1344,7 @@
             "caso": 222,
             "transferencia": false
           },
-          {
-            "chave": "mo.arquiteto.cubos.basic.3",
-            "etapa": 1,
-            "caso": 223,
-            "transferencia": false
-          }
+          { "chave": "mo.arquiteto.cubos.basic.3", "etapa": 1, "caso": 223, "transferencia": false }
         ],
         [
           {

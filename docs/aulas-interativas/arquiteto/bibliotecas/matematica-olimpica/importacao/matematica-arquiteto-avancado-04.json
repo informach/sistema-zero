@@ -2649,11 +2649,11 @@
       "contentVersion": 2,
       "content": {
         "title": "Avançado · Desafio 74",
-        "description": "Resolver, conferir e explicar uma relação de area.",
+        "description": "Achar a área de um anel tirando um círculo do outro.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Achar a área de um anel tirando um círculo do outro.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -2668,7 +2668,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF08MA19",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Mapa do Arquiteto · 23 · Áreas em escala. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -2717,10 +2724,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um retângulo tem base 8 e altura 6. Um triângulo tem a mesma base e a mesma altura. Qual é a área do triângulo?",
+                    "prompt": "Uma praça tem a forma de um anel. O raio de fora mede 5 m, e o de dentro, 3 m. A área do anel é quantas vezes π?",
                     "hints": [
-                      "Toque em “Juntar cópia” no quadro. Dois triângulos iguais formam que figura?",
-                      "Os dois juntos cobrem 8 × 6 = 48. E um só?"
+                      "Qual é a área do círculo de fora? E a do furo?",
+                      "O de fora tem 25π e o furo, 9π."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2728,27 +2735,31 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 24,
+                      "value": 16,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 48,
-                          "feedback": "48 é a área do retângulo. O triângulo ocupa a metade."
+                          "value": 4,
+                          "feedback": "Você fez (5 − 3)². Ache as duas áreas primeiro."
                         },
                         {
-                          "value": 14,
-                          "feedback": "Você somou 8 + 6. A área usa a conta de vezes."
+                          "value": 2,
+                          "feedback": "2 é a largura do anel. Falta a área."
                         },
                         {
-                          "value": 40,
-                          "feedback": "Você usou o lado inclinado, de 10. A altura é 6."
+                          "value": 34,
+                          "feedback": "Você somou as áreas. O furo sai."
                         },
                         {
-                          "value": 30,
-                          "feedback": "Você usou o lado inclinado, de 10. A base é 8."
+                          "value": 25,
+                          "feedback": "25π é o círculo de fora inteiro. Falta tirar o furo."
+                        },
+                        {
+                          "value": 9,
+                          "feedback": "9π é só o furo."
                         }
                       ],
-                      "explanation": "Dois triângulos iguais formam o retângulo de 8 por 6: 48. Um triângulo é a metade: 24."
+                      "explanation": "5 × 5 = 25 e 3 × 3 = 9. O anel tem 25π − 9π = 16π."
                     },
                     "representationTools": "math-board"
                   }
@@ -2819,11 +2830,11 @@
       "contentVersion": 2,
       "content": {
         "title": "Avançado · Desafio 75",
-        "description": "Resolver, conferir e explicar uma relação de cubos.",
+        "description": "Comparar o corte de um cilindro com o de um cone.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Comparar o corte de um cilindro com o de um cone.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -2887,10 +2898,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Há 4 pilhas de 2 cubos. Vista de frente e vista de lado, aparecem alturas 2 e 2. Tire cubos sem mudar as vistas. Qual é o menor número de cubos? Como você sabe?",
+                    "prompt": "Um corte paralelo à base sobe por um cilindro e por um cone de mesma base. O que acontece com a área do corte em cada um? Por quê?",
                     "hints": [
-                      "Toque em uma pilha para mudar a altura. As duas vistas ainda mostram 2 e 2?",
-                      "Cada coluna da frente precisa de uma pilha de altura 2. Quantas pilhas bastam para a frente e para o lado?"
+                      "Suba o corte no quadro. O raio muda em qual deles?",
+                      "No cone, na metade da altura, o raio é a metade. A área usa raio vezes raio."
                     ],
                     "kind": "justification",
                     "config": {
@@ -2898,12 +2909,12 @@
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "Bastam 4 cubos: duas pilhas de 2 em cantos opostos. Cada uma aparece em uma coluna da frente e em uma do lado. Com menos de duas pilhas de 2, alguma coluna mudaria.",
+                      "sampleResponse": "No cilindro o raio não muda: a área fica igual. No cone o raio diminui. Na metade da altura ele é 1/2 do raio da base, e a área é 1/2 × 1/2 = 1/4.",
                       "rubric": [
-                        "Mostrei quais pilhas ficam.",
-                        "Disse por que não dá para usar menos cubos."
+                        "Disse em qual deles o raio muda.",
+                        "Usei raio vezes raio para achar a fração."
                       ],
-                      "explanation": "Bastam 4 cubos: duas pilhas de 2 em cantos opostos. Cada uma aparece em uma coluna da frente e em uma do lado. Com menos de duas pilhas de 2, alguma coluna mudaria."
+                      "explanation": "No cilindro o raio não muda: a área fica igual. No cone o raio diminui. Na metade da altura ele é 1/2 do raio da base, e a área é 1/2 × 1/2 = 1/4."
                     },
                     "representationTools": "math-board"
                   }
@@ -3639,11 +3650,11 @@
       "contentVersion": 2,
       "content": {
         "title": "Avançado · Desafio 80",
-        "description": "Resolver, conferir e explicar uma relação de operacoes.",
+        "description": "Fazer contas só com os restos e explicar por que a regra vale sempre.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Fazer contas só com os restos e explicar por que a regra vale sempre.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -3707,40 +3718,38 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Dedé dividiu balas em grupos de 4. No fim, sobraram 4. A divisão acabou?",
+                    "prompt": "O número A deixa resto 3 na divisão por 7. O número B deixa resto 5. Que resto deixa A × B?",
                     "hints": [
-                      "Se sobraram 4 e o grupo é de 4, cabe mais um grupo?",
-                      "Faça mais um grupo com as 4 balas que sobraram. O resto fica quanto?"
+                      "Escolha exemplos pequenos: A = 3 e B = 5.",
+                      "3 × 5 = 15. Que resto 15 deixa por 7?"
                     ],
-                    "kind": "choice",
+                    "kind": "numeric",
                     "config": {
-                      "choices": [
-                        {
-                          "id": "opcao-e41dedaec7a1b065bcee32cd",
-                          "label": "Sim: 4 é um resto possível"
-                        },
-                        {
-                          "id": "opcao-8186f9515b15d4435e3044e8",
-                          "label": "Sim: sobrou o mesmo que o grupo"
-                        },
-                        {
-                          "id": "opcao-e3f190a93a43700bebdb1b93",
-                          "label": "Não: cabe mais um grupo"
-                        },
-                        {
-                          "id": "opcao-4da80c1f747a5003b5ccaeaa",
-                          "label": "Não: falta repartir uma bala por vez"
-                        }
-                      ]
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "answerId": "opcao-e3f190a93a43700bebdb1b93",
-                      "feedbackByChoiceId": {
-                        "opcao-e41dedaec7a1b065bcee32cd": "O resto é o que não dá para formar grupo. Com 4 balas dá.",
-                        "opcao-8186f9515b15d4435e3044e8": "Se sobrou um grupo inteiro, ainda dá para dividir.",
-                        "opcao-4da80c1f747a5003b5ccaeaa": "Os grupos são de 4 balas. Com as 4 que sobraram dá para fazer um grupo."
-                      },
-                      "explanation": "As 4 que sobraram formam mais um grupo. O resto passa a ser 0. O resto precisa ser menor que 4."
+                      "value": 1,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 15,
+                          "feedback": "15 ainda tem grupos de 7. Tire esses grupos."
+                        },
+                        {
+                          "value": 8,
+                          "feedback": "Você somou 3 + 5. A conta é de vezes. E 8 passa de 7."
+                        },
+                        {
+                          "value": 2,
+                          "feedback": "2 é a quantidade de grupos de 7 em 15. O resto é o que sobra."
+                        },
+                        {
+                          "value": 0,
+                          "feedback": "15 não é múltiplo de 7."
+                        }
+                      ],
+                      "explanation": "Os grupos de 7 não mudam o resto. Basta 3 × 5 = 15, e 15 = 2 × 7 + 1. O resto é 1."
                     },
                     "representationTools": "math-board"
                   }
@@ -3811,11 +3820,11 @@
       "contentVersion": 2,
       "content": {
         "title": "Avançado · Desafio 81",
-        "description": "Resolver, conferir e explicar uma relação de operacoes.",
+        "description": "Fazer contas só com os restos e explicar por que a regra vale sempre.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Fazer contas só com os restos e explicar por que a regra vale sempre.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -3879,34 +3888,31 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Debinha dividiu 20 por 5 e achou 3, com resto 5. Qual é o resultado certo da divisão?",
-                    "hints": [
-                      "O resto é 5 e o grupo é de 5. Cabe mais um grupo?",
-                      "Junte um grupo aos 3 que ela já tem."
-                    ],
+                    "prompt": "Um número deixa resto 4 na divisão por 7. Que resto deixa o quadrado dele?",
+                    "hints": ["Teste com 4 e com 11.", "4 × 4 = 16. Que resto 16 deixa por 7?"],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 4,
+                      "value": 2,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 3,
-                          "feedback": "Com 3 grupos de 5 são só 15. Os outros 5 formam mais um grupo."
+                          "value": 16,
+                          "feedback": "16 ainda tem grupos de 7. Tire esses grupos."
                         },
                         {
-                          "value": 8,
-                          "feedback": "Você somou 3 + 5. O 5 que sobrou vale um grupo, e não cinco."
+                          "value": 4,
+                          "feedback": "O resto do quadrado muda: 4 × 4 = 16."
                         },
                         {
-                          "value": 5,
-                          "feedback": "5 é o tamanho do grupo. Quantos grupos há?"
+                          "value": 1,
+                          "feedback": "O quadrado é 4 × 4, e não 4 × 2."
                         }
                       ],
-                      "explanation": "O resto 5 forma mais um grupo: 3 + 1 = 4, com resto 0. Confira: 5 × 4 = 20."
+                      "explanation": "4 × 4 = 16, e 16 = 2 × 7 + 2. Com 11 também: 121 = 17 × 7 + 2. O resto é 2."
                     },
                     "representationTools": "math-board"
                   }
@@ -3977,11 +3983,11 @@
       "contentVersion": 2,
       "content": {
         "title": "Avançado · Desafio 82",
-        "description": "Resolver, conferir e explicar uma relação de operacoes.",
+        "description": "Fazer contas só com os restos e explicar por que a regra vale sempre.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Fazer contas só com os restos e explicar por que a regra vale sempre.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -4045,10 +4051,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é o maior resto possível em uma divisão por 6?",
+                    "prompt": "777 é múltiplo de 3. Qual é o número primo maior que 10 que também divide 777 sem sobra?",
                     "hints": [
-                      "Se sobrarem 6, dá para formar mais um grupo?",
-                      "O resto precisa ser menor que 6. Qual é o maior número antes do 6?"
+                      "Divida 777 por 3.",
+                      "777 ÷ 3 = 259, e 259 ainda divide por 7. O que sobra?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4056,23 +4062,31 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 5,
+                      "value": 37,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 6,
-                          "feedback": "Com 6 dá para formar mais um grupo. Aí o resto vira 0."
-                        },
-                        {
-                          "value": 0,
-                          "feedback": "0 é o menor resto. A pergunta é pelo maior."
-                        },
-                        {
                           "value": 7,
-                          "feedback": "Com 7 dá para formar um grupo e sobra 1."
+                          "feedback": "7 divide 777 e é primo, mas não passa de 10."
+                        },
+                        {
+                          "value": 259,
+                          "feedback": "259 divide 777, mas não é primo: 259 = 7 × 37."
+                        },
+                        {
+                          "value": 111,
+                          "feedback": "111 divide 777, mas não é primo: 111 = 3 × 37."
+                        },
+                        {
+                          "value": 21,
+                          "feedback": "21 divide 777, mas não é primo: 21 = 3 × 7."
+                        },
+                        {
+                          "value": 11,
+                          "feedback": "11 é primo, mas 777 ÷ 11 deixa resto 7."
                         }
                       ],
-                      "explanation": "Se sobrassem 6, daria para formar mais um grupo. O maior resto é 5."
+                      "explanation": "777 = 3 × 259 e 259 = 7 × 37. O 37 é primo e passa de 10."
                     },
                     "representationTools": "math-board"
                   }
@@ -4143,11 +4157,11 @@
       "contentVersion": 2,
       "content": {
         "title": "Avançado · Desafio 83",
-        "description": "Resolver, conferir e explicar uma relação de operacoes.",
+        "description": "Fazer contas só com os restos e explicar por que a regra vale sempre.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Fazer contas só com os restos e explicar por que a regra vale sempre.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -4211,10 +4225,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Júlio dividiu um número por 3 e achou 14, com resto 3. Que número ele dividiu? Qual é o resultado certo? Por que o resto não pode ser 3?",
+                    "prompt": "O número n deixa resto 3 na divisão por 4. Que resto deixam n + 1 e n × n? Por que isso vale para todo n assim?",
                     "hints": [
-                      "Monte de volta: 14 grupos de 3 e mais 3.",
-                      "O resto 3 forma mais um grupo de 3. Quantos grupos ficam?"
+                      "Escreva n como grupos de 4 mais 3.",
+                      "n + 1 completa um grupo. Em n × n, o que sobra vem de 3 × 3."
                     ],
                     "kind": "justification",
                     "config": {
@@ -4222,12 +4236,12 @@
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "O número é 14 × 3 + 3 = 45. O resto 3 forma mais um grupo: 15 grupos, com resto 0. Por isso o resto é sempre menor que o número que divide.",
+                      "sampleResponse": "n é formado por grupos de 4 e mais 3. Somando 1, fecha mais um grupo: resto 0. Em n × n, tudo tem grupos de 4, menos 3 × 3 = 9, que deixa resto 1.",
                       "rubric": [
-                        "Disse que o resto 3 forma mais um grupo.",
-                        "Conferi que 15 × 3 = 45."
+                        "Escrevi n como grupos de 4 mais 3.",
+                        "Mostrei que só 3 × 3 sobra em n × n."
                       ],
-                      "explanation": "O número é 14 × 3 + 3 = 45. O resto 3 forma mais um grupo: 15 grupos, com resto 0. Por isso o resto é sempre menor que o número que divide."
+                      "explanation": "n é formado por grupos de 4 e mais 3. Somando 1, fecha mais um grupo: resto 0. Em n × n, tudo tem grupos de 4, menos 3 × 3 = 9, que deixa resto 1."
                     },
                     "representationTools": "math-board"
                   }
@@ -4298,11 +4312,11 @@
       "contentVersion": 2,
       "content": {
         "title": "Avançado · Desafio 84",
-        "description": "Resolver, conferir e explicar uma relação de medidas unidades.",
+        "description": "Juntar dois restos e ligar o MDC ao MMC.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Juntar dois restos e ligar o MDC ao MMC.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -4366,10 +4380,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma fita mede 12 blocos pequenos. A mesma fita mede 6 blocos grandes. Um bloco grande vale quantos pequenos?",
+                    "prompt": "De 1 a 99, quantos números deixam resto 1 na divisão por 3 e também na divisão por 4?",
                     "hints": [
-                      "A fita é a mesma. 12 pequenos ocupam o mesmo lugar que quantos grandes?",
-                      "Reparta os 12 pequenos entre os 6 grandes."
+                      "O primeiro é o 1. Qual é o próximo?",
+                      "Eles andam de 12 em 12: 1, 13, 25…"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4377,23 +4391,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 2,
+                      "value": 9,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 6,
-                          "feedback": "Você fez 12 − 6. A pergunta é quantos pequenos cabem em cada grande."
+                          "value": 8,
+                          "feedback": "Faltou o 1: ele deixa resto 1 por 3 e por 4."
                         },
                         {
-                          "value": 0.5,
-                          "feedback": "Você fez a conta ao contrário. O bloco grande é maior que o pequeno."
+                          "value": 33,
+                          "feedback": "33 deixam resto 1 só por 3. Precisa valer para os dois."
                         },
                         {
-                          "value": 72,
-                          "feedback": "Você fez 12 × 6. Reparta os 12 pequenos entre os 6 grandes."
+                          "value": 25,
+                          "feedback": "25 deixam resto 1 só por 4. Precisa valer para os dois."
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "12 é o tamanho do salto. Quantos números aparecem?"
                         }
                       ],
-                      "explanation": "12 pequenos ocupam o mesmo que 6 grandes: 12 ÷ 6 = 2. Com um bloco maior, a mesma fita precisa de menos blocos."
+                      "explanation": "O número menos 1 é múltiplo de 12: 1, 13, 25, 37, 49, 61, 73, 85 e 97. São 9."
                     },
                     "representationTools": "math-board"
                   }
@@ -4464,11 +4482,11 @@
       "contentVersion": 2,
       "content": {
         "title": "Avançado · Desafio 85",
-        "description": "Resolver, conferir e explicar uma relação de calendario.",
+        "description": "Juntar dois restos e ligar o MDC ao MMC.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Juntar dois restos e ligar o MDC ao MMC.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -4532,10 +4550,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "De 28 de abril a 3 de maio, quantos dias se passaram? E quantas datas aparecem no calendário, contando a primeira e a última?",
+                    "prompt": "O MDC de dois números é 6 e o MMC é 72. Um deles é 18. Qual é o outro? Por que essa conta funciona?",
                     "hints": [
-                      "Abril tem 30 dias. Conte os avanços: de 28 para 29 já passou 1 dia.",
-                      "Escreva as datas: 28, 29 e 30 de abril, 1, 2 e 3 de maio."
+                      "MDC × MMC é igual ao produto dos dois números.",
+                      "6 × 72 = 432. Quanto vezes 18 dá 432?"
                     ],
                     "kind": "justification",
                     "config": {
@@ -4543,12 +4561,12 @@
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "Passaram 5 dias: 28 para 29, 29 para 30, 30 para 1, 1 para 2 e 2 para 3. As datas são 6, porque a primeira também aparece. São sempre uma a mais que os avanços.",
+                      "sampleResponse": "O MDC tem o que os dois têm em comum, e o MMC junta tudo sem repetir. Por isso MDC × MMC é o produto dos dois: 432 ÷ 18 = 24.",
                       "rubric": [
-                        "Contei os avanços de um dia para o outro.",
-                        "Disse por que há uma data a mais."
+                        "Disse que MDC × MMC é o produto dos dois números.",
+                        "Conferi que 18 e 24 têm MDC 6 e MMC 72."
                       ],
-                      "explanation": "Passaram 5 dias: 28 para 29, 29 para 30, 30 para 1, 1 para 2 e 2 para 3. As datas são 6, porque a primeira também aparece. São sempre uma a mais que os avanços."
+                      "explanation": "O MDC tem o que os dois têm em comum, e o MMC junta tudo sem repetir. Por isso MDC × MMC é o produto dos dois: 432 ÷ 18 = 24."
                     },
                     "representationTools": "math-board"
                   }
@@ -4774,11 +4792,11 @@
       "contentVersion": 2,
       "content": {
         "title": "Avançado · Desafio 87",
-        "description": "Resolver, conferir e explicar uma relação de trocas posicionais.",
+        "description": "Usar letras no lugar dos algarismos e provar uma regra.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Usar letras no lugar dos algarismos e provar uma regra.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -4793,7 +4811,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF08MA06",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Mapa do Arquiteto · 13 · Partes e trocas. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -4842,40 +4867,40 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Em uma conta de menos, você troca 1 centena por 10 dezenas. O número muda de valor?",
+                    "prompt": "Um número de dois algarismos tem a nas dezenas e b nas unidades. Como escrever o valor dele?",
                     "hints": [
-                      "Quanto vale 1 centena? E 10 dezenas?",
-                      "1 centena vale 100. Faça 10 × 10."
+                      "No 47, quanto vale o 4?",
+                      "47 = 4 × 10 + 7. Troque 4 por a e 7 por b."
                     ],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
-                          "id": "opcao-5938df86632cee1a8bbdbd40",
-                          "label": "Sim: 10 é maior que 1"
+                          "id": "opcao-64b1d1cc3ca00cf5e1571918",
+                          "label": "a + b"
                         },
                         {
-                          "id": "opcao-69af51c23ad7a2c755cb59e6",
-                          "label": "Sim: a casa das centenas diminui"
+                          "id": "opcao-c4b9b9963299db7863536586",
+                          "label": "a × b"
                         },
                         {
-                          "id": "opcao-40dba5f1260e01352b441870",
-                          "label": "Não: a conta é de menos"
+                          "id": "opcao-310e93d67778f4a742ebe72a",
+                          "label": "10a + b"
                         },
                         {
-                          "id": "opcao-6e1829fdc9db804ba9305e70",
-                          "label": "Não: as duas partes valem 100"
+                          "id": "opcao-d3355445d0ad9e7e6ebc8353",
+                          "label": "10b + a"
                         }
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-6e1829fdc9db804ba9305e70",
+                      "answerId": "opcao-310e93d67778f4a742ebe72a",
                       "feedbackByChoiceId": {
-                        "opcao-5938df86632cee1a8bbdbd40": "São 10 dezenas e 1 centena. Cada dezena vale 10, e a centena vale 100.",
-                        "opcao-69af51c23ad7a2c755cb59e6": "Ela diminui 1, mas as dezenas aumentam 10. Junte os dois.",
-                        "opcao-40dba5f1260e01352b441870": "Não depende da conta. Compare 1 × 100 com 10 × 10."
+                        "opcao-64b1d1cc3ca00cf5e1571918": "No 47, isso dá 11. O 4 vale 40.",
+                        "opcao-c4b9b9963299db7863536586": "No 47, isso dá 28. Os dois lugares se somam.",
+                        "opcao-d3355445d0ad9e7e6ebc8353": "No 47, isso dá 74. O a é que está nas dezenas."
                       },
-                      "explanation": "1 centena vale 100, e 10 dezenas também: 10 × 10 = 100. Muda o jeito de escrever, e não o valor."
+                      "explanation": "O a vale dezenas: a × 10. O b vale unidades. Juntos: 10a + b."
                     },
                     "representationTools": "math-board"
                   }
@@ -4946,11 +4971,11 @@
       "contentVersion": 2,
       "content": {
         "title": "Avançado · Desafio 88",
-        "description": "Resolver, conferir e explicar uma relação de multiplicar decompor.",
+        "description": "Usar letras no lugar dos algarismos e provar uma regra.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Usar letras no lugar dos algarismos e provar uma regra.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -4965,7 +4990,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF08MA06",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Mapa do Arquiteto · 13 · Partes e trocas. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -5014,40 +5046,38 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Que conta dá o mesmo resultado que 26 × 14?",
+                    "prompt": "Pegue um número de dois algarismos, troque a ordem e tire o menor do maior: 72 − 27, 83 − 38, 41 − 14. Qual é o maior número que divide todos esses resultados?",
                     "hints": [
-                      "O 14 é 10 + 4. O que acontece com os 26 em cada parte?",
-                      "São 14 grupos de 26. Separe em 10 grupos e mais 4 grupos."
+                      "Faça as três contas.",
+                      "Dá 45, 45 e 27. Que número divide os dois? Teste 3, 5 e 9."
                     ],
-                    "kind": "choice",
+                    "kind": "numeric",
                     "config": {
-                      "choices": [
-                        {
-                          "id": "opcao-2151f96af779fd708e9bcc00",
-                          "label": "20 × 10 + 6 × 4"
-                        },
-                        {
-                          "id": "opcao-244a3ecf8dd82193178f6615",
-                          "label": "26 × 10 + 26 × 4"
-                        },
-                        {
-                          "id": "opcao-1ba68168f70c0cf30ae684b2",
-                          "label": "26 × 10 + 4"
-                        },
-                        {
-                          "id": "opcao-4a6f1406bbfb3c048a9c2bb1",
-                          "label": "26 × 1 + 26 × 4"
-                        }
-                      ]
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "answerId": "opcao-244a3ecf8dd82193178f6615",
-                      "feedbackByChoiceId": {
-                        "opcao-2151f96af779fd708e9bcc00": "Faltam 20 × 4 e 6 × 10. Cada parte do 26 multiplica cada parte do 14.",
-                        "opcao-1ba68168f70c0cf30ae684b2": "O 4 também multiplica o 26. São 4 grupos de 26.",
-                        "opcao-4a6f1406bbfb3c048a9c2bb1": "O 1 do 14 vale 10."
-                      },
-                      "explanation": "14 grupos de 26 são 10 grupos mais 4 grupos: 26 × 10 + 26 × 4 = 260 + 104 = 364."
+                      "value": 9,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 3,
+                          "feedback": "3 divide os dois, mas há um número maior."
+                        },
+                        {
+                          "value": 45,
+                          "feedback": "45 não divide 27."
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "5 divide 45, mas não divide 27."
+                        },
+                        {
+                          "value": 27,
+                          "feedback": "27 não divide 45."
+                        }
+                      ],
+                      "explanation": "45 e 27 se dividem por 9. E vale sempre: (10a + b) − (10b + a) = 9a − 9b."
                     },
                     "representationTools": "math-board"
                   }
@@ -5118,11 +5148,11 @@
       "contentVersion": 2,
       "content": {
         "title": "Avançado · Desafio 89",
-        "description": "Resolver, conferir e explicar uma relação de divisao euclidiana.",
+        "description": "Fazer contas só com os restos e explicar por que a regra vale sempre.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Fazer contas só com os restos e explicar por que a regra vale sempre.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -5186,10 +5216,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Há 1.234 passageiros, e cada van leva 7. Quantas vans são precisas para ninguém ficar de fora?",
+                    "prompt": "Um número entre 100 e 130 deixa resto 1 na divisão por 4, por 5 e por 6. Que número é?",
                     "hints": [
-                      "1.234 ÷ 7 dá 176 e sobra resto. Quantos passageiros ficam de fora?",
-                      "Com 176 vans, 1.232 passageiros viajam. Os 2 que sobram precisam de quê?"
+                      "Tire 1 do número. Por quais números ele passa a dividir sem sobra?",
+                      "Sem o 1, ele é múltiplo de 4, 5 e 6. O menor assim é 60."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5197,23 +5227,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 177,
+                      "value": 121,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 176,
-                          "feedback": "Com 176 vans há 1.232 lugares. Ficam 2 passageiros de fora."
+                          "value": 120,
+                          "feedback": "120 não deixa resto. Falta somar 1."
                         },
                         {
-                          "value": 178,
-                          "feedback": "Você pôs uma van para cada passageiro que sobrou. Os 2 cabem na mesma van."
+                          "value": 61,
+                          "feedback": "61 deixa os restos certos, mas não está entre 100 e 130."
                         },
                         {
-                          "value": 2,
-                          "feedback": "2 são os passageiros que sobram. A pergunta é quantas vans."
+                          "value": 101,
+                          "feedback": "101 deixa resto 1 por 4 e por 5, mas resto 5 por 6."
+                        },
+                        {
+                          "value": 109,
+                          "feedback": "109 deixa resto 1 por 4 e por 6, mas resto 4 por 5."
                         }
                       ],
-                      "explanation": "7 × 176 = 1.232. Sobram 2 passageiros, que precisam de mais uma van: 177."
+                      "explanation": "O número menos 1 é múltiplo de 60. Entre 100 e 130, só 120. O número é 121."
                     },
                     "representationTools": "math-board"
                   }
@@ -5368,10 +5402,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "As seis peças têm 2, 3, 4, 3, 4 e 2 cubos. Quantos cubos há ao todo?",
+                    "prompt": "Uma construção tem 4 lugares, em 2 filas de 2. De frente, as alturas são 2 e 1. De lado, também 2 e 1. Qual é o maior número de cubos?",
                     "hints": [
-                      "Junte as peças iguais: 2 + 2, 3 + 3 e 4 + 4.",
-                      "São 4, 6 e 8. Some os três."
+                      "Cada pilha precisa caber na vista de frente e na de lado.",
+                      "Só um lugar pode ter 2 cubos. E os outros três?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5379,228 +5413,33 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 18.0,
+                      "value": 5,
                       "tolerance": 0,
                       "misreads": [
                         {
                           "value": 6,
-                          "feedback": "6 é o número de peças. Cada peça tem mais de um cubo."
+                          "feedback": "Com 6 cubos, dois lugares teriam 2, e uma das vistas mudaria."
+                        },
+                        {
+                          "value": 3,
+                          "feedback": "3 é o menor número de cubos. A pergunta é o maior."
+                        },
+                        {
+                          "value": 4,
+                          "feedback": "Cabe mais um cubo sem mudar as vistas."
+                        },
+                        {
+                          "value": 8,
+                          "feedback": "8 é o bloco cheio. As vistas têm um lado mais baixo."
                         },
                         {
                           "value": 9,
-                          "feedback": "9 são os cubos de uma camada só, ou de três peças. São seis peças."
-                        },
-                        {
-                          "value": 16,
-                          "feedback": "Faltou uma peça de 2."
-                        },
-                        {
-                          "value": 15,
-                          "feedback": "Faltou uma peça de 3."
-                        },
-                        {
-                          "value": 14,
-                          "feedback": "Faltou uma peça de 4."
+                          "feedback": "Você multiplicou 3 por 3. Conte pilha por pilha."
                         }
                       ],
-                      "explanation": "2 + 2 = 4, 3 + 3 = 6 e 4 + 4 = 8. Ao todo: 4 + 6 + 8 = 18 cubos."
+                      "explanation": "Só o lugar que tem 2 nas duas vistas pode ter 2 cubos. Os outros três têm 1 cada: 2 + 1 + 1 + 1 = 5."
                     },
-                    "representationTools": "math-board",
-                    "figure": {
-                      "kind": "illustration",
-                      "title": "As unidades de cada peça",
-                      "description": "Cada quadradinho desenhado representa uma unidade. As peças estão separadas para contar sem repetir nenhuma.",
-                      "width": 800,
-                      "height": 440,
-                      "elements": [
-                        {
-                          "shape": "text",
-                          "origin": [35, 65],
-                          "text": "Peça 1",
-                          "size": 22,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [35, 85],
-                          "width": 25,
-                          "height": 25,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [63, 85],
-                          "width": 25,
-                          "height": 25,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [290, 65],
-                          "text": "Peça 2",
-                          "size": 22,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [290, 85],
-                          "width": 25,
-                          "height": 25,
-                          "color": "amber",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [318, 85],
-                          "width": 25,
-                          "height": 25,
-                          "color": "amber",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [346, 85],
-                          "width": 25,
-                          "height": 25,
-                          "color": "amber",
-                          "outline": true
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [545, 65],
-                          "text": "Peça 3",
-                          "size": 22,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [545, 85],
-                          "width": 25,
-                          "height": 25,
-                          "color": "blue",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [573, 85],
-                          "width": 25,
-                          "height": 25,
-                          "color": "blue",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [601, 85],
-                          "width": 25,
-                          "height": 25,
-                          "color": "blue",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [629, 85],
-                          "width": 25,
-                          "height": 25,
-                          "color": "blue",
-                          "outline": true
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [35, 200],
-                          "text": "Peça 4",
-                          "size": 22,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [35, 220],
-                          "width": 25,
-                          "height": 25,
-                          "color": "violet",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [63, 220],
-                          "width": 25,
-                          "height": 25,
-                          "color": "violet",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [91, 220],
-                          "width": 25,
-                          "height": 25,
-                          "color": "violet",
-                          "outline": true
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [290, 200],
-                          "text": "Peça 5",
-                          "size": 22,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [290, 220],
-                          "width": 25,
-                          "height": 25,
-                          "color": "green",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [318, 220],
-                          "width": 25,
-                          "height": 25,
-                          "color": "green",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [346, 220],
-                          "width": 25,
-                          "height": 25,
-                          "color": "green",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [374, 220],
-                          "width": 25,
-                          "height": 25,
-                          "color": "green",
-                          "outline": true
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [545, 200],
-                          "text": "Peça 6",
-                          "size": 22,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [545, 220],
-                          "width": 25,
-                          "height": 25,
-                          "color": "red",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [573, 220],
-                          "width": 25,
-                          "height": 25,
-                          "color": "red",
-                          "outline": true
-                        }
-                      ]
-                    }
+                    "representationTools": "math-board"
                   }
                 },
                 "learning": {

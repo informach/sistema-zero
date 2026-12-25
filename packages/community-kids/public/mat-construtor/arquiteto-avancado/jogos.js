@@ -285,6 +285,26 @@ const round4 = (x) => x.toLocaleString('pt-BR', { maximumFractionDigits: 4 }),
     return 0
   }
 function addReadouts() {
+  if (D.keys && get('num')) {
+    get('num').insertAdjacentHTML(
+      'afterend',
+      flex(
+        D.keys
+          .map((x) =>
+            btn(
+              x,
+              "insertSymbol('" + x + "')",
+              false,
+              'aria-label="' + { '−': 'Menos', '/': 'Fração', ',': 'Vírgula' }[x] + '"',
+            ),
+          )
+          .join(''),
+      ),
+    )
+    get('num').nextElementSibling.classList.add('symbols')
+    if (review && get('written')) get('written').readOnly = true
+    return
+  }
   if (review && get('written')) get('written').readOnly = true
 }
 // A explicação de cada laboratório usa os números que estão no quadro.
@@ -841,7 +861,9 @@ function labs(i) {
         ) +
         (D.prova ? '' : note('Dá para pular para os dois lados.')),
       flex(btn('− ' + m, change('jump', t - 1)) + btn('+ ' + m, change('jump', t + 1))) +
-        (i === 37 ? '' : flex(num('step', 'Pulo', m, 1, 12) + num('other', 'Destino', h, 1, 120))),
+        (i === 37
+          ? ''
+          : flex(num('step', 'Pulo', m, 1, 12) + num('other', 'Chegar ao', h, 1, 120))),
     )
   }
   if (i === 23) {
@@ -1039,6 +1061,7 @@ function labs(i) {
 function revisedTool() {
   const { i, j, kind } = D
   if (kind === 'ordering') return tool()
+  if (D.vis) return scenes[D.vis.t](D.vis)
   if (i === 137) return workshop(j)
   if (D.lab || i === 48 || (i === 1 && j === 9)) return labs(i) + (D.prova ? proofCards() : '')
   return advanced(i, j, nums())
@@ -1306,7 +1329,7 @@ function count(i, j, n) {
     if (j === 4) return seats(4)
     if (j === 9) return codesPair(5)
     return arrange(
-      ['ABCDE', 'ABCDEF', 'LIVRO', 'BOLA', '', '01234', 'ARARA'][j],
+      ['ABCDE', 'ABCDE', 'LIVRO', 'BOLA', '', '01234', 'ARARA'][j],
       [5, 3, 5, 4, 4, 3, 5][j],
       [
         'Ordene os livros na prateleira',

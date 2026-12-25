@@ -6360,10 +6360,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é a distância em linha reta de (1, 1) até (4, 5)?",
+                    "prompt": "Neste triângulo de canto reto, os quadrados dos lados menores têm 9 e 16 quadradinhos. Quantos tem o quadrado do lado maior?",
                     "hints": [
-                      "Quanto o x muda de um ponto para o outro? E o y?",
-                      "O x muda 3 e o y muda 4. A linha reta é o lado maior de um triângulo retângulo: 3² + 4²."
+                      "Encha os dois quadrados menores e conte.",
+                      "O quadrado do lado maior tem a soma dos outros dois."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -6371,31 +6371,27 @@
                       "acceptedForms": ["integer", "decimal"]
                     },
                     "solution": {
-                      "value": 5,
+                      "value": 25,
                       "tolerance": 0,
                       "misreads": [
                         {
+                          "value": 5,
+                          "feedback": "5 é o lado. A pergunta é quantos quadradinhos."
+                        },
+                        {
                           "value": 7,
-                          "feedback": "Você somou 3 + 4. Em linha reta o caminho é mais curto."
+                          "feedback": "7 é a diferença. Some os dois."
                         },
                         {
-                          "value": 25,
-                          "feedback": "25 é a soma dos quadrados. Que número vezes ele mesmo dá 25?"
+                          "value": 144,
+                          "feedback": "Você multiplicou. Some os dois quadrados."
                         },
                         {
-                          "value": 12,
-                          "feedback": "Você multiplicou 3 × 4. Some os quadrados."
-                        },
-                        {
-                          "value": 4,
-                          "feedback": "4 é só uma das mudanças. Falta juntar a outra."
-                        },
-                        {
-                          "value": 1,
-                          "feedback": "Você tirou 3 de 4. Some os quadrados."
+                          "value": 49,
+                          "feedback": "Você fez (3 + 4)². Some 9 e 16."
                         }
                       ],
-                      "explanation": "O x muda 3 e o y muda 4. 3² + 4² = 9 + 16 = 25. 5 × 5 = 25. A distância é 5."
+                      "explanation": "9 + 16 = 25. É o Teorema de Pitágoras: 3² + 4² = 5²."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -6911,10 +6907,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O eixo x é um espelho deitado. O ponto (2, 3) olha para esse espelho. Onde fica a reflexão, a imagem dele? O que muda e o que não muda?",
+                    "prompt": "Dedé diz: “De (1, 1) até (4, 5) em linha reta são 7, porque 3 + 4 = 7.” Ache o engano. Qual é a distância?",
                     "hints": [
-                      "O ponto está 3 casas acima do espelho. Onde fica a imagem?",
-                      "A imagem fica 3 casas abaixo, na mesma coluna."
+                      "O 7 é o caminho pelas linhas da malha. Em linha reta é mais ou menos que 7?",
+                      "A linha reta é o lado maior de um triângulo de canto reto: 3² + 4²."
                     ],
                     "kind": "justification",
                     "config": {
@@ -6922,12 +6918,12 @@
                       "maxLength": 800
                     },
                     "solution": {
-                      "sampleResponse": "A imagem fica em (2, −3). O ponto está 3 acima do espelho e a imagem, 3 abaixo: o y troca de sinal. A coluna é a mesma: o x não muda.",
+                      "sampleResponse": "7 é o caminho pela malha: 3 para o lado e 4 para cima. Em linha reta, 3² + 4² = 25, e 5 × 5 = 25. A distância é 5.",
                       "rubric": [
-                        "Disse que a distância até o espelho é a mesma.",
-                        "Disse que o x não muda."
+                        "Disse que 7 é o caminho pela malha.",
+                        "Mostrei a conta com os quadrados."
                       ],
-                      "explanation": "A imagem fica em (2, −3). O ponto está 3 acima do espelho e a imagem, 3 abaixo: o y troca de sinal. A coluna é a mesma: o x não muda."
+                      "explanation": "7 é o caminho pela malha: 3 para o lado e 4 para cima. Em linha reta, 3² + 4² = 25, e 5 × 5 = 25. A distância é 5."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -6984,10 +6980,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é a distância em linha reta de (1, 1) até (4, 5)?",
+                    "prompt": "Neste triângulo de canto reto, os quadrados dos lados menores têm 9 e 16 quadradinhos. Quantos tem o quadrado do lado maior?",
                     "hints": [
-                      "Quanto o x muda de um ponto para o outro? E o y?",
-                      "O x muda 3 e o y muda 4. A linha reta é o lado maior de um triângulo retângulo: 3² + 4²."
+                      "Encha os dois quadrados menores e conte.",
+                      "O quadrado do lado maior tem a soma dos outros dois."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -6995,31 +6991,27 @@
                       "acceptedForms": ["integer", "decimal"]
                     },
                     "solution": {
-                      "value": 5,
+                      "value": 25,
                       "tolerance": 0,
                       "misreads": [
                         {
+                          "value": 5,
+                          "feedback": "5 é o lado. A pergunta é quantos quadradinhos."
+                        },
+                        {
                           "value": 7,
-                          "feedback": "Você somou 3 + 4. Em linha reta o caminho é mais curto."
+                          "feedback": "7 é a diferença. Some os dois."
                         },
                         {
-                          "value": 25,
-                          "feedback": "25 é a soma dos quadrados. Que número vezes ele mesmo dá 25?"
+                          "value": 144,
+                          "feedback": "Você multiplicou. Some os dois quadrados."
                         },
                         {
-                          "value": 12,
-                          "feedback": "Você multiplicou 3 × 4. Some os quadrados."
-                        },
-                        {
-                          "value": 4,
-                          "feedback": "4 é só uma das mudanças. Falta juntar a outra."
-                        },
-                        {
-                          "value": 1,
-                          "feedback": "Você tirou 3 de 4. Some os quadrados."
+                          "value": 49,
+                          "feedback": "Você fez (3 + 4)². Some 9 e 16."
                         }
                       ],
-                      "explanation": "O x muda 3 e o y muda 4. 3² + 4² = 9 + 16 = 25. 5 × 5 = 25. A distância é 5."
+                      "explanation": "9 + 16 = 25. É o Teorema de Pitágoras: 3² + 4² = 5²."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -7535,10 +7527,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O eixo x é um espelho deitado. O ponto (2, 3) olha para esse espelho. Onde fica a reflexão, a imagem dele? O que muda e o que não muda?",
+                    "prompt": "Dedé diz: “De (1, 1) até (4, 5) em linha reta são 7, porque 3 + 4 = 7.” Ache o engano. Qual é a distância?",
                     "hints": [
-                      "O ponto está 3 casas acima do espelho. Onde fica a imagem?",
-                      "A imagem fica 3 casas abaixo, na mesma coluna."
+                      "O 7 é o caminho pelas linhas da malha. Em linha reta é mais ou menos que 7?",
+                      "A linha reta é o lado maior de um triângulo de canto reto: 3² + 4²."
                     ],
                     "kind": "justification",
                     "config": {
@@ -7546,12 +7538,12 @@
                       "maxLength": 800
                     },
                     "solution": {
-                      "sampleResponse": "A imagem fica em (2, −3). O ponto está 3 acima do espelho e a imagem, 3 abaixo: o y troca de sinal. A coluna é a mesma: o x não muda.",
+                      "sampleResponse": "7 é o caminho pela malha: 3 para o lado e 4 para cima. Em linha reta, 3² + 4² = 25, e 5 × 5 = 25. A distância é 5.",
                       "rubric": [
-                        "Disse que a distância até o espelho é a mesma.",
-                        "Disse que o x não muda."
+                        "Disse que 7 é o caminho pela malha.",
+                        "Mostrei a conta com os quadrados."
                       ],
-                      "explanation": "A imagem fica em (2, −3). O ponto está 3 acima do espelho e a imagem, 3 abaixo: o y troca de sinal. A coluna é a mesma: o x não muda."
+                      "explanation": "7 é o caminho pela malha: 3 para o lado e 4 para cima. Em linha reta, 3² + 4² = 25, e 5 × 5 = 25. A distância é 5."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -8356,10 +8348,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Dedé diz: “De (1, 1) até (4, 5) em linha reta são 7, porque 3 + 4 = 7.” Ache o engano. Qual é a distância?",
+                    "prompt": "O eixo x é um espelho deitado. O ponto (2, 3) olha para esse espelho. Onde fica a reflexão, a imagem dele? O que muda e o que não muda?",
                     "hints": [
-                      "O 7 é o caminho pelas linhas da malha. Em linha reta é mais ou menos que 7?",
-                      "A linha reta é o lado maior de um triângulo de canto reto: 3² + 4²."
+                      "O ponto está 3 casas acima do espelho. Onde fica a imagem?",
+                      "A imagem fica 3 casas abaixo, na mesma coluna."
                     ],
                     "kind": "justification",
                     "config": {
@@ -8367,12 +8359,12 @@
                       "maxLength": 800
                     },
                     "solution": {
-                      "sampleResponse": "7 é o caminho pela malha: 3 para o lado e 4 para cima. Em linha reta, 3² + 4² = 25, e 5 × 5 = 25. A distância é 5.",
+                      "sampleResponse": "A imagem fica em (2, −3). O ponto está 3 acima do espelho e a imagem, 3 abaixo: o y troca de sinal. A coluna é a mesma: o x não muda.",
                       "rubric": [
-                        "Disse que 7 é o caminho pela malha.",
-                        "Mostrei a conta com os quadrados."
+                        "Disse que a distância até o espelho é a mesma.",
+                        "Disse que o x não muda."
                       ],
-                      "explanation": "7 é o caminho pela malha: 3 para o lado e 4 para cima. Em linha reta, 3² + 4² = 25, e 5 × 5 = 25. A distância é 5."
+                      "explanation": "A imagem fica em (2, −3). O ponto está 3 acima do espelho e a imagem, 3 abaixo: o y troca de sinal. A coluna é a mesma: o x não muda."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -8981,10 +8973,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Dedé diz: “De (1, 1) até (4, 5) em linha reta são 7, porque 3 + 4 = 7.” Ache o engano. Qual é a distância?",
+                    "prompt": "O eixo x é um espelho deitado. O ponto (2, 3) olha para esse espelho. Onde fica a reflexão, a imagem dele? O que muda e o que não muda?",
                     "hints": [
-                      "O 7 é o caminho pelas linhas da malha. Em linha reta é mais ou menos que 7?",
-                      "A linha reta é o lado maior de um triângulo de canto reto: 3² + 4²."
+                      "O ponto está 3 casas acima do espelho. Onde fica a imagem?",
+                      "A imagem fica 3 casas abaixo, na mesma coluna."
                     ],
                     "kind": "justification",
                     "config": {
@@ -8992,12 +8984,12 @@
                       "maxLength": 800
                     },
                     "solution": {
-                      "sampleResponse": "7 é o caminho pela malha: 3 para o lado e 4 para cima. Em linha reta, 3² + 4² = 25, e 5 × 5 = 25. A distância é 5.",
+                      "sampleResponse": "A imagem fica em (2, −3). O ponto está 3 acima do espelho e a imagem, 3 abaixo: o y troca de sinal. A coluna é a mesma: o x não muda.",
                       "rubric": [
-                        "Disse que 7 é o caminho pela malha.",
-                        "Mostrei a conta com os quadrados."
+                        "Disse que a distância até o espelho é a mesma.",
+                        "Disse que o x não muda."
                       ],
-                      "explanation": "7 é o caminho pela malha: 3 para o lado e 4 para cima. Em linha reta, 3² + 4² = 25, e 5 × 5 = 25. A distância é 5."
+                      "explanation": "A imagem fica em (2, −3). O ponto está 3 acima do espelho e a imagem, 3 abaixo: o y troca de sinal. A coluna é a mesma: o x não muda."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -17279,35 +17271,35 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Num tabuleiro 7 × 7 pintado como o de xadrez, o que um dominó sempre cobre?",
+                    "prompt": "Uma peça começa no 14. Cada passo soma ou tira 2. Ela pode chegar ao 37?",
                     "hints": [
-                      "O dominó cobre duas casas vizinhas. Olhe as cores delas.",
-                      "No xadrez, a casa ao lado tem sempre a outra cor."
+                      "Ande alguns passos: 14, 16, 18… O que esses números têm em comum?",
+                      "Somar ou tirar 2 de um número par dá sempre par. E o 37?"
                     ],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
-                          "id": "opcao-5880349f8576c8a68561f8d5",
-                          "label": "Duas pretas"
+                          "id": "opcao-6fd5ee8427732234351f3684",
+                          "label": "Sim, em 23 passos"
                         },
                         {
-                          "id": "opcao-7775ee8e5d745901135988a3",
-                          "label": "Depende do lugar"
+                          "id": "opcao-df88b324ea5270f52eb4c878",
+                          "label": "Não"
                         },
                         {
-                          "id": "opcao-0dc066053803c729b6feef5d",
-                          "label": "Uma preta e uma branca"
+                          "id": "opcao-9c1f8f6dafba228bd7deb1bf",
+                          "label": "Sim, em 12 passos"
                         }
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-0dc066053803c729b6feef5d",
+                      "answerId": "opcao-df88b324ea5270f52eb4c878",
                       "feedbackByChoiceId": {
-                        "opcao-5880349f8576c8a68561f8d5": "Duas casas vizinhas nunca são da mesma cor no xadrez.",
-                        "opcao-7775ee8e5d745901135988a3": "Mude o dominó de lugar. A casa ao lado tem sempre a outra cor."
+                        "opcao-6fd5ee8427732234351f3684": "23 é a distância de 14 a 37. Mas cada passo anda 2, e não 1.",
+                        "opcao-9c1f8f6dafba228bd7deb1bf": "12 passos de 2 levam ao 38. O 37 é ímpar: dá para chegar nele andando de 2 em 2 a partir do 14?"
                       },
-                      "explanation": "No xadrez, casas vizinhas têm cores diferentes. O dominó cobre sempre uma preta e uma branca."
+                      "explanation": "A peça começa no 14, que é par. Somar ou tirar 2 dá sempre um número par. O 37 é ímpar: ela não chega."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -17781,35 +17773,35 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Num tabuleiro 7 × 7 pintado como o de xadrez, o que um dominó sempre cobre?",
+                    "prompt": "Uma peça começa no 14. Cada passo soma ou tira 2. Ela pode chegar ao 37?",
                     "hints": [
-                      "O dominó cobre duas casas vizinhas. Olhe as cores delas.",
-                      "No xadrez, a casa ao lado tem sempre a outra cor."
+                      "Ande alguns passos: 14, 16, 18… O que esses números têm em comum?",
+                      "Somar ou tirar 2 de um número par dá sempre par. E o 37?"
                     ],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
-                          "id": "opcao-5880349f8576c8a68561f8d5",
-                          "label": "Duas pretas"
+                          "id": "opcao-6fd5ee8427732234351f3684",
+                          "label": "Sim, em 23 passos"
                         },
                         {
-                          "id": "opcao-7775ee8e5d745901135988a3",
-                          "label": "Depende do lugar"
+                          "id": "opcao-df88b324ea5270f52eb4c878",
+                          "label": "Não"
                         },
                         {
-                          "id": "opcao-0dc066053803c729b6feef5d",
-                          "label": "Uma preta e uma branca"
+                          "id": "opcao-9c1f8f6dafba228bd7deb1bf",
+                          "label": "Sim, em 12 passos"
                         }
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-0dc066053803c729b6feef5d",
+                      "answerId": "opcao-df88b324ea5270f52eb4c878",
                       "feedbackByChoiceId": {
-                        "opcao-5880349f8576c8a68561f8d5": "Duas casas vizinhas nunca são da mesma cor no xadrez.",
-                        "opcao-7775ee8e5d745901135988a3": "Mude o dominó de lugar. A casa ao lado tem sempre a outra cor."
+                        "opcao-6fd5ee8427732234351f3684": "23 é a distância de 14 a 37. Mas cada passo anda 2, e não 1.",
+                        "opcao-9c1f8f6dafba228bd7deb1bf": "12 passos de 2 levam ao 38. O 37 é ímpar: dá para chegar nele andando de 2 em 2 a partir do 14?"
                       },
-                      "explanation": "No xadrez, casas vizinhas têm cores diferentes. O dominó cobre sempre uma preta e uma branca."
+                      "explanation": "A peça começa no 14, que é par. Somar ou tirar 2 dá sempre um número par. O 37 é ímpar: ela não chega."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -18058,35 +18050,35 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma peça começa no 14. Cada passo soma ou tira 2. Ela pode chegar ao 37?",
+                    "prompt": "Num tabuleiro 7 × 7 pintado como o de xadrez, o que um dominó sempre cobre?",
                     "hints": [
-                      "Ande alguns passos: 14, 16, 18… O que esses números têm em comum?",
-                      "Somar ou tirar 2 de um número par dá sempre par. E o 37?"
+                      "O dominó cobre duas casas vizinhas. Olhe as cores delas.",
+                      "No xadrez, a casa ao lado tem sempre a outra cor."
                     ],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
-                          "id": "opcao-c11d2dd6bf4478dcad21d901",
-                          "label": "Sim, em 23 passos"
+                          "id": "opcao-8c56bb47733f5e72c464e7a8",
+                          "label": "Duas pretas"
                         },
                         {
-                          "id": "opcao-9bc947e58b62b2fef2954dc2",
-                          "label": "Não"
+                          "id": "opcao-1837b49264b1ff78c0efa464",
+                          "label": "Depende do lugar"
                         },
                         {
-                          "id": "opcao-c0f758f8560263207f990499",
-                          "label": "Sim, em 12 passos"
+                          "id": "opcao-9cd1130275992e6862038ba5",
+                          "label": "Uma preta e uma branca"
                         }
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-9bc947e58b62b2fef2954dc2",
+                      "answerId": "opcao-9cd1130275992e6862038ba5",
                       "feedbackByChoiceId": {
-                        "opcao-c11d2dd6bf4478dcad21d901": "23 é a distância de 14 a 37. Mas cada passo anda 2, e não 1.",
-                        "opcao-c0f758f8560263207f990499": "12 passos de 2 levam ao 38. O 37 é ímpar: dá para chegar nele andando de 2 em 2 a partir do 14?"
+                        "opcao-8c56bb47733f5e72c464e7a8": "Duas casas vizinhas nunca são da mesma cor no xadrez.",
+                        "opcao-1837b49264b1ff78c0efa464": "Mude o dominó de lugar. A casa ao lado tem sempre a outra cor."
                       },
-                      "explanation": "A peça começa no 14, que é par. Somar ou tirar 2 dá sempre um número par. O 37 é ímpar: ela não chega."
+                      "explanation": "No xadrez, casas vizinhas têm cores diferentes. O dominó cobre sempre uma preta e uma branca."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -18266,35 +18258,35 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma peça começa no 14. Cada passo soma ou tira 2. Ela pode chegar ao 37?",
+                    "prompt": "Num tabuleiro 7 × 7 pintado como o de xadrez, o que um dominó sempre cobre?",
                     "hints": [
-                      "Ande alguns passos: 14, 16, 18… O que esses números têm em comum?",
-                      "Somar ou tirar 2 de um número par dá sempre par. E o 37?"
+                      "O dominó cobre duas casas vizinhas. Olhe as cores delas.",
+                      "No xadrez, a casa ao lado tem sempre a outra cor."
                     ],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
-                          "id": "opcao-c11d2dd6bf4478dcad21d901",
-                          "label": "Sim, em 23 passos"
+                          "id": "opcao-8c56bb47733f5e72c464e7a8",
+                          "label": "Duas pretas"
                         },
                         {
-                          "id": "opcao-9bc947e58b62b2fef2954dc2",
-                          "label": "Não"
+                          "id": "opcao-1837b49264b1ff78c0efa464",
+                          "label": "Depende do lugar"
                         },
                         {
-                          "id": "opcao-c0f758f8560263207f990499",
-                          "label": "Sim, em 12 passos"
+                          "id": "opcao-9cd1130275992e6862038ba5",
+                          "label": "Uma preta e uma branca"
                         }
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-9bc947e58b62b2fef2954dc2",
+                      "answerId": "opcao-9cd1130275992e6862038ba5",
                       "feedbackByChoiceId": {
-                        "opcao-c11d2dd6bf4478dcad21d901": "23 é a distância de 14 a 37. Mas cada passo anda 2, e não 1.",
-                        "opcao-c0f758f8560263207f990499": "12 passos de 2 levam ao 38. O 37 é ímpar: dá para chegar nele andando de 2 em 2 a partir do 14?"
+                        "opcao-8c56bb47733f5e72c464e7a8": "Duas casas vizinhas nunca são da mesma cor no xadrez.",
+                        "opcao-1837b49264b1ff78c0efa464": "Mude o dominó de lugar. A casa ao lado tem sempre a outra cor."
                       },
-                      "explanation": "A peça começa no 14, que é par. Somar ou tirar 2 dá sempre um número par. O 37 é ímpar: ela não chega."
+                      "explanation": "No xadrez, casas vizinhas têm cores diferentes. O dominó cobre sempre uma preta e uma branca."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -22059,10 +22051,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "“Se chove, a calçada molha.” Júlio viu a calçada molhada e disse: “Então choveu.” Ele pode ter certeza? Dê um exemplo.",
+                    "prompt": "Comece com 5. Regra A: dobre e some 3. Regra B: some 3 e dobre. Quanto dá cada uma? Por que os resultados são diferentes?",
                     "hints": [
-                      "O que mais pode molhar uma calçada?",
-                      "A frase diz o que acontece quando chove. Ela diz que só a chuva molha?"
+                      "Faça uma conta de cada vez, na ordem da regra.",
+                      "Na regra B, o que é dobrado: só o 5 ou o 5 com o 3?"
                     ],
                     "kind": "justification",
                     "config": {
@@ -22070,12 +22062,12 @@
                       "maxLength": 800
                     },
                     "solution": {
-                      "sampleResponse": "Não. Alguém pode ter lavado a calçada com uma mangueira. A frase diz que a chuva molha, mas não diz que só a chuva molha.",
+                      "sampleResponse": "A: 2 × 5 = 10, e 10 + 3 = 13. B: 5 + 3 = 8, e 2 × 8 = 16. Na regra B, o 3 também dobra. Por isso ela dá 3 a mais.",
                       "rubric": [
-                        "Dei outro motivo para a calçada estar molhada.",
-                        "Disse que a frase não fala só da chuva."
+                        "Disse que na regra B o 3 também dobra.",
+                        "Comparei os dois resultados."
                       ],
-                      "explanation": "Não. Alguém pode ter lavado a calçada com uma mangueira. A frase diz que a chuva molha, mas não diz que só a chuva molha."
+                      "explanation": "A: 2 × 5 = 10, e 10 + 3 = 13. B: 5 + 3 = 8, e 2 × 8 = 16. Na regra B, o 3 também dobra. Por isso ela dá 3 a mais."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -22699,10 +22691,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "“Se chove, a calçada molha.” Júlio viu a calçada molhada e disse: “Então choveu.” Ele pode ter certeza? Dê um exemplo.",
+                    "prompt": "Comece com 5. Regra A: dobre e some 3. Regra B: some 3 e dobre. Quanto dá cada uma? Por que os resultados são diferentes?",
                     "hints": [
-                      "O que mais pode molhar uma calçada?",
-                      "A frase diz o que acontece quando chove. Ela diz que só a chuva molha?"
+                      "Faça uma conta de cada vez, na ordem da regra.",
+                      "Na regra B, o que é dobrado: só o 5 ou o 5 com o 3?"
                     ],
                     "kind": "justification",
                     "config": {
@@ -22710,12 +22702,12 @@
                       "maxLength": 800
                     },
                     "solution": {
-                      "sampleResponse": "Não. Alguém pode ter lavado a calçada com uma mangueira. A frase diz que a chuva molha, mas não diz que só a chuva molha.",
+                      "sampleResponse": "A: 2 × 5 = 10, e 10 + 3 = 13. B: 5 + 3 = 8, e 2 × 8 = 16. Na regra B, o 3 também dobra. Por isso ela dá 3 a mais.",
                       "rubric": [
-                        "Dei outro motivo para a calçada estar molhada.",
-                        "Disse que a frase não fala só da chuva."
+                        "Disse que na regra B o 3 também dobra.",
+                        "Comparei os dois resultados."
                       ],
-                      "explanation": "Não. Alguém pode ter lavado a calçada com uma mangueira. A frase diz que a chuva molha, mas não diz que só a chuva molha."
+                      "explanation": "A: 2 × 5 = 10, e 10 + 3 = 13. B: 5 + 3 = 8, e 2 × 8 = 16. Na regra B, o 3 também dobra. Por isso ela dá 3 a mais."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -28281,35 +28273,35 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma caixa mede 3 por 4 por 12. Quanto mede a vareta mais comprida que cabe nela, de um canto ao canto oposto?",
+                    "prompt": "Uma caixa mede 9 por 12 por 20. Quanto mede a vareta mais comprida que cabe nela, de um canto ao canto oposto?",
                     "hints": [
-                      "Ache primeiro a diagonal do fundo: 3² + 4².",
-                      "A diagonal do fundo mede 5. Ela faz canto reto com a altura: 5² + 12²."
+                      "Ache primeiro a diagonal do fundo: 9² + 12².",
+                      "A diagonal do fundo mede 15. Ela faz canto reto com a altura: 15² + 20²."
                     ],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
-                          "id": "opcao-422a4b66f50b45144bff948f",
-                          "label": "12,6"
+                          "id": "opcao-c2f92adc7fda79435da86f9c",
+                          "label": "23,3"
                         },
                         {
-                          "id": "opcao-3fdba35f04dc8c462986c992",
-                          "label": "13"
+                          "id": "opcao-36f6d46e5c1885b7d2860caa",
+                          "label": "25"
                         },
                         {
-                          "id": "opcao-9400f1b21cb527d7fa3d3eab",
-                          "label": "19"
+                          "id": "opcao-0eed339d764675fafb3ccf47",
+                          "label": "41"
                         }
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-3fdba35f04dc8c462986c992",
+                      "answerId": "opcao-36f6d46e5c1885b7d2860caa",
                       "feedbackByChoiceId": {
-                        "opcao-422a4b66f50b45144bff948f": "12,6 usa só 4 e 12. Falta o lado de 3: comece pela diagonal do fundo.",
-                        "opcao-9400f1b21cb527d7fa3d3eab": "19 é 3 + 4 + 12. Em linha reta é mais curto."
+                        "opcao-c2f92adc7fda79435da86f9c": "23,3 usa só 12 e 20. Falta o lado de 9: comece pela diagonal do fundo.",
+                        "opcao-0eed339d764675fafb3ccf47": "41 é 9 + 12 + 20. Em linha reta é mais curto."
                       },
-                      "explanation": "No fundo: 3² + 4² = 25, a diagonal mede 5. Com a altura: 5² + 12² = 169, e 13 × 13 = 169. A vareta mede 13."
+                      "explanation": "No fundo: 9² + 12² = 225, a diagonal mede 15. Com a altura: 15² + 20² = 625, e 25 × 25 = 625. A vareta mede 25."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -28903,35 +28895,35 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma caixa mede 3 por 4 por 12. Quanto mede a vareta mais comprida que cabe nela, de um canto ao canto oposto?",
+                    "prompt": "Uma caixa mede 9 por 12 por 20. Quanto mede a vareta mais comprida que cabe nela, de um canto ao canto oposto?",
                     "hints": [
-                      "Ache primeiro a diagonal do fundo: 3² + 4².",
-                      "A diagonal do fundo mede 5. Ela faz canto reto com a altura: 5² + 12²."
+                      "Ache primeiro a diagonal do fundo: 9² + 12².",
+                      "A diagonal do fundo mede 15. Ela faz canto reto com a altura: 15² + 20²."
                     ],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
-                          "id": "opcao-422a4b66f50b45144bff948f",
-                          "label": "12,6"
+                          "id": "opcao-c2f92adc7fda79435da86f9c",
+                          "label": "23,3"
                         },
                         {
-                          "id": "opcao-3fdba35f04dc8c462986c992",
-                          "label": "13"
+                          "id": "opcao-36f6d46e5c1885b7d2860caa",
+                          "label": "25"
                         },
                         {
-                          "id": "opcao-9400f1b21cb527d7fa3d3eab",
-                          "label": "19"
+                          "id": "opcao-0eed339d764675fafb3ccf47",
+                          "label": "41"
                         }
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-3fdba35f04dc8c462986c992",
+                      "answerId": "opcao-36f6d46e5c1885b7d2860caa",
                       "feedbackByChoiceId": {
-                        "opcao-422a4b66f50b45144bff948f": "12,6 usa só 4 e 12. Falta o lado de 3: comece pela diagonal do fundo.",
-                        "opcao-9400f1b21cb527d7fa3d3eab": "19 é 3 + 4 + 12. Em linha reta é mais curto."
+                        "opcao-c2f92adc7fda79435da86f9c": "23,3 usa só 12 e 20. Falta o lado de 9: comece pela diagonal do fundo.",
+                        "opcao-0eed339d764675fafb3ccf47": "41 é 9 + 12 + 20. Em linha reta é mais curto."
                       },
-                      "explanation": "No fundo: 3² + 4² = 25, a diagonal mede 5. Com a altura: 5² + 12² = 169, e 13 × 13 = 169. A vareta mede 13."
+                      "explanation": "No fundo: 9² + 12² = 225, a diagonal mede 15. Com a altura: 15² + 20² = 625, e 25 × 25 = 625. A vareta mede 25."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",

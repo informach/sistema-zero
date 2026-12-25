@@ -17,11 +17,11 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 159",
-        "description": "Resolver, conferir e explicar uma relação de divisao euclidiana.",
+        "description": "Ligar a divisão, a fração e o número decimal que termina ou se repete.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Ligar a divisão, a fração e o número decimal que termina ou se repete.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -36,7 +36,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF08MA05",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Mapa do Arquiteto · 4 · Divisão na prática. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -85,10 +92,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Quantos grupos inteiros de 7 cabem em 1.045? Esse número é o quociente de 1.045 ÷ 7.",
+                    "prompt": "x = 0,333…, com o 3 sem fim. Quanto é 10x − x?",
                     "hints": [
-                      "140 grupos de 7 são 980. Quanto falta para 1.045?",
-                      "Faltam 65. Quantos grupos de 7 cabem em 65?"
+                      "10x = 3,333… Compare com x = 0,333…",
+                      "Depois da vírgula, os dois são iguais. O que sobra quando você tira?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -96,23 +103,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 149.0,
+                      "value": 3,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 2,
-                          "feedback": "2 é o que sobra. A pergunta é quantos grupos de 7 cabem."
+                          "value": 9,
+                          "feedback": "9 é quantos x sobram: 10x − x = 9x. A pergunta é quanto isso vale."
                         },
                         {
-                          "value": 150,
-                          "feedback": "7 × 150 = 1.050, que passa de 1.045."
+                          "value": 3.3,
+                          "feedback": "A parte depois da vírgula é igual nos dois e some."
                         },
                         {
-                          "value": 148,
-                          "feedback": "7 × 148 = 1.036. Ainda sobram 9: cabe mais um grupo."
+                          "value": 10,
+                          "feedback": "Você tirou o x e deixou o 10. Use os valores: 3,333… − 0,333…"
+                        },
+                        {
+                          "value": 2.7,
+                          "feedback": "Você parou depois de uma casa. O 3 continua sem fim nos dois."
                         }
                       ],
-                      "explanation": "149 grupos de 7 são 1.043, e sobram 2. Com 2, não dá outro grupo de 7."
+                      "explanation": "3,333… − 0,333… = 3. Isso é 9x = 3, então x = 3/9 = 1/3."
                     },
                     "representationTools": "math-board"
                   }
@@ -183,11 +194,11 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 160",
-        "description": "Resolver, conferir e explicar uma relação de divisao euclidiana.",
+        "description": "Ligar a divisão, a fração e o número decimal que termina ou se repete.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Ligar a divisão, a fração e o número decimal que termina ou se repete.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -202,7 +213,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF08MA05",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Mapa do Arquiteto · 4 · Divisão na prática. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -251,10 +269,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Quantos grupos inteiros de 7 cabem em 1.066? Esse número é o quociente de 1.066 ÷ 7.",
+                    "prompt": "Escreva 0,777… como uma fração. O 7 se repete sem fim.",
                     "hints": [
-                      "150 grupos de 7 são 1.050. Quanto falta para 1.066?",
-                      "Faltam 16. Quantos grupos de 7 cabem em 16?"
+                      "Chame o número de x. Quanto é 10x − x?",
+                      "9x = 7. Falta dividir por 9."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -262,23 +280,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 152.0,
-                      "tolerance": 0,
+                      "value": 0.7777777777777778,
+                      "tolerance": 1e-9,
                       "misreads": [
                         {
-                          "value": 2,
-                          "feedback": "2 é o que sobra. A pergunta é quantos grupos de 7 cabem."
+                          "value": 0.7,
+                          "feedback": "7/10 é 0,7 e termina. Aqui o 7 não acaba."
                         },
                         {
-                          "value": 153,
-                          "feedback": "7 × 153 = 1.071, que passa de 1.066."
+                          "value": 0.77,
+                          "feedback": "77/100 é 0,77 e termina. Aqui o 7 não acaba."
                         },
                         {
-                          "value": 151,
-                          "feedback": "7 × 151 = 1.057. Ainda sobram 9: cabe mais um grupo."
+                          "value": 7,
+                          "feedback": "7 é quanto vale 9x. Falta dividir por 9."
+                        },
+                        {
+                          "value": 1.2857142857142858,
+                          "feedback": "Você trocou os lugares. O número é menor que 1."
                         }
                       ],
-                      "explanation": "152 grupos de 7 são 1.064, e sobram 2. Com 2, não dá outro grupo de 7."
+                      "explanation": "10x − x = 7,777… − 0,777… = 7. Então 9x = 7 e x = 7/9."
                     },
                     "representationTools": "math-board"
                   }
@@ -349,11 +371,11 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 161",
-        "description": "Resolver, conferir e explicar uma relação de divisao euclidiana.",
+        "description": "Ligar a divisão, a fração e o número decimal que termina ou se repete.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Ligar a divisão, a fração e o número decimal que termina ou se repete.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -368,7 +390,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF08MA05",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Mapa do Arquiteto · 4 · Divisão na prática. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -417,10 +446,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Quantos grupos inteiros de 7 cabem em 1.083? Esse número é o quociente de 1.083 ÷ 7.",
+                    "prompt": "5 ÷ 11 = 0,454545… Qual é o algarismo da 20ª casa depois da vírgula?",
                     "hints": [
-                      "150 grupos de 7 são 1.050. Quanto falta para 1.083?",
-                      "Faltam 33. Quantos grupos de 7 cabem em 33?"
+                      "O 4 e o 5 se revezam. Em que casas cai o 4: 1ª, 3ª…?",
+                      "O 4 fica nas casas ímpares, e o 5, nas pares. 20 é o quê?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -428,23 +457,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 154.0,
+                      "value": 5,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 5,
-                          "feedback": "5 é o que sobra. A pergunta é quantos grupos de 7 cabem."
+                          "value": 4,
+                          "feedback": "O 4 fica nas casas ímpares. 20 é par."
                         },
                         {
-                          "value": 155,
-                          "feedback": "7 × 155 = 1.085, que passa de 1.083."
+                          "value": 0,
+                          "feedback": "O 0 só aparece antes da vírgula."
                         },
                         {
-                          "value": 153,
-                          "feedback": "7 × 153 = 1.071. Ainda sobram 12: cabe mais um grupo."
+                          "value": 45,
+                          "feedback": "A pergunta quer um algarismo só."
                         }
                       ],
-                      "explanation": "154 grupos de 7 são 1.078, e sobram 5. Com 5, não dá outro grupo de 7."
+                      "explanation": "O 4 está nas casas 1, 3, 5… e o 5, nas casas 2, 4, 6… A 20ª casa é par: é o 5."
                     },
                     "representationTools": "math-board"
                   }
@@ -599,10 +628,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "As peças têm 4, 2, 7 e 5 cubinhos. Quantos cubinhos há ao todo?",
+                    "prompt": "Um bloco de 3 × 3 × 2 cubinhos é montado com 4 peças. Três delas têm 4, 2 e 7 cubinhos. Quantos tem a quarta?",
                     "hints": [
-                      "Some duas de cada vez: 4 + 2 e 7 + 5.",
-                      "6 de um lado e 12 do outro. Junte."
+                      "Quantos cubinhos tem o bloco inteiro?",
+                      "São 18. As três peças têm 4 + 2 + 7 = 13."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -610,214 +639,25 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 18.0,
+                      "value": 5,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 4,
-                          "feedback": "4 é o número de peças. Conte os cubinhos delas."
-                        },
-                        {
-                          "value": 9,
-                          "feedback": "9 cabem em uma camada do bloco. São 2 camadas."
-                        },
-                        {
                           "value": 13,
-                          "feedback": "Faltou uma peça. Some as quatro."
+                          "feedback": "13 são as três peças juntas. Falta completar 18."
                         },
                         {
-                          "value": 11,
-                          "feedback": "Faltou uma peça. Some as quatro."
+                          "value": 18,
+                          "feedback": "18 é o bloco inteiro."
                         },
                         {
-                          "value": 16,
-                          "feedback": "Faltou a peça de 2 cubinhos."
+                          "value": 8,
+                          "feedback": "3 + 3 + 2 = 8 não é o volume. Multiplique."
                         }
                       ],
-                      "explanation": "4 + 2 + 7 + 5 = 18. É o mesmo que o bloco de 3 × 3 × 2."
+                      "explanation": "3 × 3 × 2 = 18 e 18 − 13 = 5."
                     },
-                    "representationTools": "math-board",
-                    "figure": {
-                      "kind": "illustration",
-                      "title": "As unidades de cada peça",
-                      "description": "Cada quadradinho desenhado representa uma unidade. As peças estão separadas para contar sem repetir nenhuma.",
-                      "width": 800,
-                      "height": 440,
-                      "elements": [
-                        {
-                          "shape": "text",
-                          "origin": [35, 65],
-                          "text": "Peça 1",
-                          "size": 22,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [35, 85],
-                          "width": 25,
-                          "height": 25,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [63, 85],
-                          "width": 25,
-                          "height": 25,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [91, 85],
-                          "width": 25,
-                          "height": 25,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [119, 85],
-                          "width": 25,
-                          "height": 25,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [290, 65],
-                          "text": "Peça 2",
-                          "size": 22,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [290, 85],
-                          "width": 25,
-                          "height": 25,
-                          "color": "amber",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [318, 85],
-                          "width": 25,
-                          "height": 25,
-                          "color": "amber",
-                          "outline": true
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [545, 65],
-                          "text": "Peça 3",
-                          "size": 22,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [545, 85],
-                          "width": 25,
-                          "height": 25,
-                          "color": "blue",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [573, 85],
-                          "width": 25,
-                          "height": 25,
-                          "color": "blue",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [601, 85],
-                          "width": 25,
-                          "height": 25,
-                          "color": "blue",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [629, 85],
-                          "width": 25,
-                          "height": 25,
-                          "color": "blue",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [657, 85],
-                          "width": 25,
-                          "height": 25,
-                          "color": "blue",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [685, 85],
-                          "width": 25,
-                          "height": 25,
-                          "color": "blue",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [713, 85],
-                          "width": 25,
-                          "height": 25,
-                          "color": "blue",
-                          "outline": true
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [35, 200],
-                          "text": "Peça 4",
-                          "size": 22,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [35, 220],
-                          "width": 25,
-                          "height": 25,
-                          "color": "violet",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [63, 220],
-                          "width": 25,
-                          "height": 25,
-                          "color": "violet",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [91, 220],
-                          "width": 25,
-                          "height": 25,
-                          "color": "violet",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [119, 220],
-                          "width": 25,
-                          "height": 25,
-                          "color": "violet",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [147, 220],
-                          "width": 25,
-                          "height": 25,
-                          "color": "violet",
-                          "outline": true
-                        }
-                      ]
-                    }
+                    "representationTools": "math-board"
                   }
                 },
                 "learning": {

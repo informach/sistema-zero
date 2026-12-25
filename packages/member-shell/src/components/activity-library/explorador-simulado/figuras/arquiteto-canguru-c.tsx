@@ -1422,26 +1422,15 @@ function Roda({ v }: Readonly<{ v: Valores }>) {
   )
 }
 
-/** Q30: uma pessoa e o balão com a frase, e a pergunta do contraexemplo. */
+/** Q30: o balão com a frase e o nome de quem falou, e a pergunta do contraexemplo. */
 function Frase({ v }: Readonly<{ v: Valores }>) {
   const linhas = lista<string>(v, 'linhas', []).slice(0, 3)
   return (
     <>
-      <circle cx={58} cy={110} r={26} fill="#fcd9b6" stroke={TINTA} strokeWidth={3} />
-      <path
-        d="M22 186 Q58 128 94 186Z"
-        fill={AZUL}
-        stroke={TINTA}
-        strokeWidth={3}
-        strokeLinejoin="round"
-      />
-      <Txt x={58} y={214} size={20}>
-        {txt(v, 'nome', '')}
-      </Txt>
       <rect
-        x={114}
+        x={60}
         y={28}
-        width={386}
+        width={400}
         height={150}
         rx={20}
         fill="#fff"
@@ -1449,19 +1438,22 @@ function Frase({ v }: Readonly<{ v: Valores }>) {
         strokeWidth={3}
       />
       <path
-        d="M115 98 L92 116 L115 124"
+        d="M100 177 L92 204 L128 177"
         fill="#fff"
         stroke={TINTA}
         strokeWidth={3}
         strokeLinejoin="round"
       />
-      <path d="M116 101 V121" stroke="#fff" strokeWidth={5} />
+      <path d="M103 176 H125" stroke="#fff" strokeWidth={5} />
+      <Txt x={74} y={228} size={22} anchor="start">
+        {txt(v, 'nome', '')}
+      </Txt>
       {numerados(linhas).map(([l, k]) => (
-        <Txt key={`l${k}`} x={136} y={76 + k * 38} size={21} anchor="start">
+        <Txt key={`l${k}`} x={86} y={76 + k * 38} size={21} anchor="start">
           {l}
         </Txt>
       ))}
-      <Pergunta x={150} y={214} w={300} h={50} texto={txt(v, 'pergunta', '')} size={22} />
+      <Pergunta x={180} y={214} w={300} h={50} texto={txt(v, 'pergunta', '')} size={22} />
     </>
   )
 }

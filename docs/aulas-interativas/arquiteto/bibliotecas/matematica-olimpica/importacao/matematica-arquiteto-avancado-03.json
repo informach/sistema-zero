@@ -3969,11 +3969,11 @@
       "contentVersion": 2,
       "content": {
         "title": "Avançado · Desafio 47",
-        "description": "Resolver, conferir e explicar uma relação de poligonos.",
+        "description": "Provar propriedades do paralelogramo com triângulos iguais.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Provar propriedades do paralelogramo com triângulos iguais.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -3988,7 +3988,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF08MA14",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Mapa do Arquiteto · 22 · Critérios de semelhança. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -4037,20 +4044,23 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Os seis ângulos de um hexágono somam 720°. Cada um mede sempre 120°? Se cinco deles medem 110°, quanto mede o sexto?",
-                    "hints": ["Quanto dá 5 × 110?", "Os cinco somam 550°. Quanto falta para 720°?"],
+                    "prompt": "A diagonal separa o paralelogramo em dois triângulos. Eles são iguais? Se um canto mede 70°, quanto mede o canto vizinho? Explique.",
+                    "hints": [
+                      "Gire o triângulo rosa meia-volta. Ele cobre o outro?",
+                      "Os lados de cima e de baixo são paralelos. Quanto somam dois cantos vizinhos?"
+                    ],
                     "kind": "justification",
                     "config": {
                       "answerLabel": "Mostre ou explique sua ideia",
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "Nem sempre. Com cinco ângulos de 110°, a soma dá 550°, e o sexto mede 720 − 550 = 170°. Só são 120° quando os seis são iguais.",
+                      "sampleResponse": "São iguais: a diagonal é dos dois triângulos, e as paralelas fazem com ela os mesmos ângulos. Dois cantos vizinhos somam 180°: 180 − 70 = 110°.",
                       "rubric": [
-                        "Mostrei um hexágono com ângulos diferentes.",
-                        "Disse quando cada ângulo mede 120°."
+                        "Disse que a diagonal é lado dos dois triângulos.",
+                        "Usei os lados paralelos para comparar os ângulos."
                       ],
-                      "explanation": "Nem sempre. Com cinco ângulos de 110°, a soma dá 550°, e o sexto mede 720 − 550 = 170°. Só são 120° quando os seis são iguais."
+                      "explanation": "São iguais: a diagonal é dos dois triângulos, e as paralelas fazem com ela os mesmos ângulos. Dois cantos vizinhos somam 180°: 180 − 70 = 110°."
                     },
                     "representationTools": "math-board"
                   }
@@ -4933,11 +4943,11 @@
       "contentVersion": 2,
       "content": {
         "title": "Avançado · Desafio 53",
-        "description": "Resolver, conferir e explicar uma relação de igualdade.",
+        "description": "Usar letras no lugar dos algarismos e provar uma regra.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Usar letras no lugar dos algarismos e provar uma regra.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -4952,7 +4962,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF08MA06",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Mapa do Arquiteto · 13 · Partes e trocas. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -5001,34 +5018,35 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Debinha tem o triplo das figurinhas de Dedé. Se ela der 2 a ele, os dois ficam com a mesma quantidade. Quantas Dedé tem?",
-                    "hints": [
-                      "Mude a quantidade de Dedé no quadro. Quando os dois ficam iguais?",
-                      "Debinha tem 2 partes a mais que Dedé. Ao dar 2, a diferença cai 4."
-                    ],
+                    "prompt": "A e B são algarismos. O número AB mais o número BA dá 132. Quanto dá A + B?",
+                    "hints": ["Escreva AB como 10A + B. E BA?", "10A + B + 10B + A = 11A + 11B."],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 2,
+                      "value": 12,
                       "tolerance": 0,
                       "misreads": [
                         {
+                          "value": 132,
+                          "feedback": "132 é a soma dos números. A pergunta é a soma dos algarismos."
+                        },
+                        {
                           "value": 6,
-                          "feedback": "6 é o que Debinha tem. A pergunta é sobre Dedé."
+                          "feedback": "1 + 3 + 2 = 6 são os algarismos de 132. Some A e B."
                         },
                         {
-                          "value": 4,
-                          "feedback": "4 é quanto cada um tem depois da troca."
+                          "value": 11,
+                          "feedback": "11 é o número que multiplica A + B."
                         },
                         {
-                          "value": 1,
-                          "feedback": "Você fez a diferença ser 2. Ela perde 2 e ele ganha 2: a diferença cai 4."
+                          "value": 13.2,
+                          "feedback": "AB vale 10A + B. Juntando com BA, são 11, e não 10."
                         }
                       ],
-                      "explanation": "Debinha tem 2 partes a mais que Dedé. Quando ela dá 2, ela perde 2 e ele ganha 2: a diferença de 4 acaba. Cada parte vale 4 ÷ 2 = 2. Dedé tem 2 e Debinha tem 6."
+                      "explanation": "AB + BA = 11A + 11B = 11 × (A + B). 132 ÷ 11 = 12."
                     },
                     "representationTools": "math-board"
                   }
@@ -5099,11 +5117,11 @@
       "contentVersion": 2,
       "content": {
         "title": "Avançado · Desafio 54",
-        "description": "Resolver, conferir e explicar uma relação de igualdade.",
+        "description": "Usar letras no lugar dos algarismos e provar uma regra.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Usar letras no lugar dos algarismos e provar uma regra.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -5118,7 +5136,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF08MA06",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Mapa do Arquiteto · 13 · Partes e trocas. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -5167,10 +5192,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Debinha tem o triplo das figurinhas de Dedé. Se ela der 3 a ele, os dois ficam com a mesma quantidade. Quantas cada um tem?",
+                    "prompt": "Quanto é 83 − 38? E por que um número menos ele mesmo com os algarismos trocados é sempre múltiplo de 9?",
                     "hints": [
-                      "Mude a quantidade de Dedé no quadro. Quando os dois ficam iguais?",
-                      "Ao dar 3, a diferença entre eles cai 6. Essa diferença são 2 partes."
+                      "Escreva o número como 10a + b. Como fica o trocado?",
+                      "(10a + b) − (10b + a) = 9a − 9b."
                     ],
                     "kind": "justification",
                     "config": {
@@ -5178,12 +5203,12 @@
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "Debinha tem 2 partes a mais que Dedé. Quando ela dá 3, a diferença cai 6 e acaba. Cada parte vale 6 ÷ 2 = 3. Dedé tem 3 e Debinha tem 9. Confira: 3 + 3 = 6 e 9 − 3 = 6.",
+                      "sampleResponse": "83 − 38 = 45, que é 9 × 5. Com letras: (10a + b) − (10b + a) = 9a − 9b = 9 × (a − b). Tem sempre um 9 multiplicando.",
                       "rubric": [
-                        "Disse que a diferença cai 6 quando ela dá 3.",
-                        "Conferi que os dois ficam iguais."
+                        "Escrevi os dois números com 10a + b e 10b + a.",
+                        "Mostrei que sobra 9 vezes a diferença dos algarismos."
                       ],
-                      "explanation": "Debinha tem 2 partes a mais que Dedé. Quando ela dá 3, a diferença cai 6 e acaba. Cada parte vale 6 ÷ 2 = 3. Dedé tem 3 e Debinha tem 9. Confira: 3 + 3 = 6 e 9 − 3 = 6."
+                      "explanation": "83 − 38 = 45, que é 9 × 5. Com letras: (10a + b) − (10b + a) = 9a − 9b = 9 × (a − b). Tem sempre um 9 multiplicando."
                     },
                     "representationTools": "math-board"
                   }

@@ -16,6 +16,7 @@ export const OBMEP_2_FASE_1: ProvaDoArquiteto = {
     {
       tema: 'Porcentagens sucessivas',
       aula: 11,
+      treino: { nivel: 'intermediario', jogo: 12, caso: 'porcentagem-n2-2#1' },
       enunciado:
         'Uma bicicleta custava 500 reais. O preço subiu 20% e, depois, baixou 20%. Quanto ela custa agora?',
       figura: {
@@ -30,7 +31,7 @@ export const OBMEP_2_FASE_1: ProvaDoArquiteto = {
       porques: {
         1: 'O aumento e o desconto não se anulam: os 20% de desconto são de 600, não de 500.',
         2: '120 é o desconto, 20% de 600. Falta tirar do preço.',
-        3: 'Deu o desconto duas vezes: 600 × 0,8 × 0,8.',
+        3: 'Deu o desconto duas vezes: 600 × 0,8 × 0,8. Olhe quantos descontos o enunciado dá.',
         4: '0,96 é o fator 1,2 × 0,8. Falta multiplicar por 500.',
       },
       tipos: {
@@ -50,6 +51,7 @@ export const OBMEP_2_FASE_1: ProvaDoArquiteto = {
     {
       tema: 'Razão numa mistura',
       aula: 12,
+      treino: { nivel: 'intermediario', jogo: 15, caso: 'proporcao-recuperacao-2#3' },
       enunciado:
         'Um suco leva 2 partes de concentrado para 5 de água. Para fazer 21 litros de suco, quantos litros de concentrado são precisos?',
       figura: {
@@ -63,7 +65,7 @@ export const OBMEP_2_FASE_1: ProvaDoArquiteto = {
       certa: 2,
       porques: {
         0: 'Comparou com a água (21 × 2 ÷ 5). A razão é com o total de 7 partes.',
-        1: '15 litros é a água.',
+        1: '15 litros é a água. A pergunta é sobre a outra parte da mistura.',
         3: 'Dividiu 21 por 5. O suco tem 2 + 5 = 7 partes.',
         4: '3 litros é uma parte. O concentrado tem duas.',
       },
@@ -84,20 +86,24 @@ export const OBMEP_2_FASE_1: ProvaDoArquiteto = {
     {
       tema: 'Idades numa equação',
       aula: 9,
+      treino: { nivel: 'intermediario', jogo: 17, caso: 'mo.arquiteto.equacao.intermediate.4' },
       enunciado:
-        'Hoje a mãe de Rui tem o triplo da idade dele. Daqui a 12 anos, ela terá o dobro da idade dele. Quantos anos Rui tem hoje?',
+        'Hoje Helena tem o triplo da idade de Dedé. Daqui a 12 anos, ela terá o dobro da idade dele. Quantos anos Dedé tem hoje?',
       figura: {
-        desenho: 'arf-idades',
+        desenho: 'arb-tabela',
         titulo: 'Idades numa equação',
         descricao:
-          'Uma tabela com Rui e a mãe, hoje e daqui a 12 anos: hoje a mãe tem o triplo; depois, o dobro.',
-        valores: {},
+          'Uma tabela com a idade de Dedé e a de Helena, hoje e daqui a 12 anos. Hoje, Helena tem o triplo; daqui a 12 anos, o dobro.',
+        valores: {
+          colunas: ['idade', 'hoje', 'em 12 anos'],
+          celulas: ['Dedé', '?', '? + 12', 'Helena', 'o triplo', 'o dobro'],
+        },
       },
       alternativas: ['24', '12', '36', '8', '18'],
       certa: 1,
       porques: {
-        0: '24 é a idade de Rui daqui a 12 anos.',
-        2: '36 é a idade da mãe hoje.',
+        0: '24 é a idade de Dedé daqui a 12 anos.',
+        2: '36 é a idade de Helena hoje.',
         3: 'Com 8, daqui a 12 anos seriam 20 e 36: 36 não é o dobro de 20.',
         4: 'Com 18, daqui a 12 anos seriam 30 e 66: passa do dobro.',
       },
@@ -108,16 +114,21 @@ export const OBMEP_2_FASE_1: ProvaDoArquiteto = {
         4: 'testar',
       },
       comoPensar:
-        'Teste numa tabela: com 10, daqui a 12 anos seriam 22 e 42, quase o dobro; com 12, seriam 24 e 48, o dobro. Rui tem 12.',
-      outroCaminho: { rotulo: 'em símbolos', texto: '3r + 12 = 2(r + 12) → r = 12' },
+        'Teste numa tabela: com 10, daqui a 12 anos seriam 22 e 42, quase o dobro; com 12, seriam 24 e 48, o dobro. Dedé tem 12.',
+      outroCaminho: { rotulo: 'em símbolos', texto: '3d + 12 = 2(d + 12) → d = 12' },
       eSe: {
-        pergunta: 'E se hoje a mãe tivesse o quádruplo, e daqui a 12 anos o dobro?',
+        pergunta: 'E se hoje Helena tivesse o quádruplo, e daqui a 12 anos o dobro?',
         resposta: '6 anos: hoje 6 e 24; daqui a 12, 18 e 36.',
       },
     },
     {
       tema: 'O último algarismo de uma potência',
       aula: 23,
+      treino: {
+        nivel: 'intermediario',
+        jogo: 6,
+        caso: 'mo.arquiteto.divisao-euclidiana.intermediate.1',
+      },
       enunciado: 'Qual é o algarismo das unidades de 7 elevado a 2026?',
       figura: {
         desenho: 'arf-potencias',
@@ -132,7 +143,7 @@ export const OBMEP_2_FASE_1: ProvaDoArquiteto = {
         0: 'O último algarismo muda: 7, 9, 3, 1 e repete.',
         1: 'Termina em 1 quando o expoente é múltiplo de 4. 2026 deixa resto 2.',
         2: 'Contou o ciclo a partir do 9: a 1ª potência termina em 7.',
-        4: 'Multiplicou 7 por 2026 em vez de elevar.',
+        4: 'Multiplicou 7 por 2026. Elevar é multiplicar 7 por ele mesmo, 2026 vezes.',
       },
       tipos: {
         0: 'relacao',
@@ -151,6 +162,7 @@ export const OBMEP_2_FASE_1: ProvaDoArquiteto = {
     {
       tema: 'Distância no plano',
       aula: 16,
+      treino: { nivel: 'intermediario', jogo: 19, caso: 'coordenadas-3#3' },
       enunciado:
         'Num mapa quadriculado, a escola está no ponto (1, 2) e a praça no ponto (7, 10). Qual é a distância em linha reta entre elas?',
       figura: {
@@ -165,8 +177,8 @@ export const OBMEP_2_FASE_1: ProvaDoArquiteto = {
       porques: {
         0: 'Somou 6 e 8: esse é o caminho pelas ruas, não a linha reta.',
         1: '100 é o quadrado da distância. Falta a raiz.',
-        2: 'Multiplicou 6 por 8.',
-        3: '8 é só a distância na vertical.',
+        2: 'Multiplicou 6 por 8. Na linha reta, quem se soma são os quadrados de 6 e de 8.',
+        3: '8 é só o quanto subiu. A linha reta também anda 6 para o lado.',
       },
       tipos: {
         0: 'relacao',
@@ -186,6 +198,7 @@ export const OBMEP_2_FASE_1: ProvaDoArquiteto = {
     {
       tema: 'Semelhança com sombras',
       aula: 15,
+      treino: { nivel: 'avancado', jogo: 20, caso: 'investigacao.semelhanca#2' },
       enunciado:
         'Na mesma hora, um poste de 6 m faz uma sombra de 4 m, e um prédio faz uma sombra de 18 m. Qual é a altura do prédio?',
       figura: {
@@ -199,8 +212,8 @@ export const OBMEP_2_FASE_1: ProvaDoArquiteto = {
       certa: 3,
       porques: {
         0: 'Somou 2 à sombra. A relação entre altura e sombra é de vezes.',
-        1: 'Inverteu a razão: 18 × 4 ÷ 6.',
-        2: 'Multiplicou 6 por 18 sem dividir por 4.',
+        1: 'Inverteu a razão: 18 × 4 ÷ 6. Quem tem a sombra maior também é mais alto.',
+        2: 'Multiplicou 6 por 18 e parou. Falta dividir por 4, a outra sombra.',
         4: 'Tirou 2 da sombra: usou a diferença ao contrário.',
       },
       tipos: {
@@ -220,6 +233,7 @@ export const OBMEP_2_FASE_1: ProvaDoArquiteto = {
     {
       tema: 'Ângulos de um polígono regular',
       aula: 31,
+      treino: { nivel: 'intermediario', jogo: 24, caso: 'mo.arquiteto.angulos.intermediate.4' },
       enunciado: 'Cada ângulo interno de um polígono regular mede 140°. Quantos lados ele tem?',
       figura: {
         desenho: 'arf-poligono',
@@ -252,6 +266,7 @@ export const OBMEP_2_FASE_1: ProvaDoArquiteto = {
     {
       tema: 'Média e o valor que saiu',
       aula: 25,
+      treino: { nivel: 'avancado', jogo: 5, caso: 'mo.arquiteto.dados.advanced.2' },
       enunciado:
         'A média de cinco números é 8. Tirando um deles, a média dos quatro que sobram é 7. Que número foi tirado?',
       figura: {
@@ -265,9 +280,9 @@ export const OBMEP_2_FASE_1: ProvaDoArquiteto = {
       certa: 4,
       porques: {
         0: 'A diferença das médias não é o número que saiu.',
-        1: 'Somou as duas médias.',
+        1: 'Somou as duas médias. Para somar, use os totais: média vezes quantos números.',
         2: '28 é a soma dos quatro que sobraram.',
-        3: 'Fez 5 × 8 ÷ 4.',
+        3: 'Fez 5 × 8 ÷ 4. O total dos cinco é 40; dele, tire o total dos quatro.',
       },
       tipos: {
         0: 'relacao',
@@ -286,6 +301,7 @@ export const OBMEP_2_FASE_1: ProvaDoArquiteto = {
     {
       tema: 'Contar com restrição',
       aula: 4,
+      treino: { nivel: 'avancado', jogo: 2, caso: 'mo.arquiteto.decimal.advanced.3' },
       enunciado:
         'Com os algarismos 0, 1, 2, 3 e 4, sem repetir, quantos números pares de três algarismos dá para formar?',
       figura: {
@@ -300,7 +316,7 @@ export const OBMEP_2_FASE_1: ProvaDoArquiteto = {
         0: 'Deixou o zero começar o número quando ele termina em 2 ou 4.',
         2: '48 são todos os números de três algarismos, pares ou não.',
         3: 'Contou 5 × 4 × 3: todos, até os ímpares e os que começam com 0.',
-        4: 'Esqueceu os que terminam em 0.',
+        4: 'Esqueceu os que terminam em 0. Eles também são pares, e são 12.',
       },
       tipos: {
         0: 'casos',
@@ -319,6 +335,11 @@ export const OBMEP_2_FASE_1: ProvaDoArquiteto = {
     {
       tema: 'Chance sem devolver',
       aula: 20,
+      treino: {
+        nivel: 'intermediario',
+        jogo: 3,
+        caso: 'mo.arquiteto.probabilidade.intermediate.2',
+      },
       enunciado:
         'Numa caixa há 3 bolas vermelhas e 2 azuis. Sem olhar, tiram-se 2 bolas, uma depois da outra, sem devolver. Qual é a chance de as duas serem vermelhas?',
       figura: {
@@ -331,7 +352,7 @@ export const OBMEP_2_FASE_1: ProvaDoArquiteto = {
       certa: 2,
       porques: {
         0: 'Fez como se devolvesse a bola: 3/5 × 3/5.',
-        1: '3/5 é a chance só da primeira.',
+        1: '3/5 é a chance só da primeira bola. Falta a segunda, com uma bola a menos.',
         3: 'Tratou VV, VA e AA como se tivessem a mesma chance.',
         4: 'Supôs meio a meio. As cores não estão em igual número.',
       },
@@ -353,6 +374,7 @@ export const OBMEP_2_FASE_1: ProvaDoArquiteto = {
     {
       tema: 'Duas condições ao mesmo tempo',
       aula: 28,
+      treino: { nivel: 'intermediario', jogo: 17, caso: 'equacoes-4#3' },
       enunciado:
         'Num estacionamento há só carros e motos: 30 veículos e 100 rodas ao todo. Quantas motos há?',
       figura: {
@@ -364,10 +386,10 @@ export const OBMEP_2_FASE_1: ProvaDoArquiteto = {
       alternativas: ['20', '15', '10', '25', '50'],
       certa: 2,
       porques: {
-        0: '20 são os carros.',
+        0: '20 são os carros. A pergunta é sobre as motos.',
         1: 'Dividiu os veículos ao meio sem olhar as rodas.',
-        3: 'Fez 100 ÷ 4: contou todos como carros.',
-        4: 'Fez 100 ÷ 2: contou todos como motos.',
+        3: 'Fez 100 ÷ 4: contou só carros. Eles seriam 25, e os veículos são 30.',
+        4: 'Fez 100 ÷ 2: contou só motos. Elas seriam 50, e os veículos são 30.',
       },
       tipos: {
         0: 'pergunta',
@@ -386,6 +408,7 @@ export const OBMEP_2_FASE_1: ProvaDoArquiteto = {
     {
       tema: 'Área por recorte',
       aula: 17,
+      treino: { nivel: 'intermediario', jogo: 23, caso: 'pitagoras-4#4' },
       enunciado:
         'Num quadrado de lado 8 cm, ligam-se os pontos médios dos lados vizinhos, formando outro quadrado. Qual é a área do quadrado de dentro?',
       figura: {
@@ -399,9 +422,9 @@ export const OBMEP_2_FASE_1: ProvaDoArquiteto = {
       certa: 4,
       porques: {
         0: 'Supôs que o de dentro tem lado 4. O lado dele é a diagonal de um quadradinho de lado 4.',
-        1: '64 é o quadrado grande inteiro.',
+        1: '64 é o quadrado grande inteiro. Falta tirar os quatro cantos.',
         2: 'Tirou 16: os quatro cantos juntos somam 32.',
-        3: '8 é um só triângulo de canto.',
+        3: '8 é um só triângulo de canto. A pergunta é sobre o quadrado do meio.',
       },
       tipos: {
         0: 'relacao',
@@ -423,6 +446,7 @@ export const OBMEP_2_FASE_1: ProvaDoArquiteto = {
     {
       tema: 'Garantir no pior caso',
       aula: 5,
+      treino: { nivel: 'intermediario', jogo: 5, caso: 'mo.arquiteto.gavetas.intermediate.3' },
       enunciado:
         'Numa gaveta há 10 meias pretas, 8 brancas e 6 azuis. No escuro, quantas meias é preciso tirar para garantir um par de cada cor?',
       figura: {
@@ -460,6 +484,7 @@ export const OBMEP_2_FASE_1: ProvaDoArquiteto = {
     {
       tema: 'Restos que combinam',
       aula: 7,
+      treino: { nivel: 'avancado', jogo: 12, caso: 'mo.arquiteto.divisao-euclidiana.advanced.1' },
       enunciado:
         'Qual é o menor número que deixa resto 1 quando dividido por 2, 3, 4, 5 ou 6 e que é múltiplo de 7?',
       figura: {
@@ -494,6 +519,11 @@ export const OBMEP_2_FASE_1: ProvaDoArquiteto = {
     {
       tema: 'O que não muda',
       aula: 22,
+      treino: {
+        nivel: 'avancado',
+        jogo: 10,
+        caso: 'laboratorio.l15.processo-diferenca-absoluta#1',
+      },
       enunciado:
         'No quadro estão os números de 1 a 10. Em cada passo, apagam-se dois e escreve-se a diferença deles. No fim sobra um número. Qual pode ser?',
       figura: {
@@ -529,6 +559,11 @@ export const OBMEP_2_FASE_1: ProvaDoArquiteto = {
     {
       tema: 'A regra de uma sequência',
       aula: 13,
+      treino: {
+        nivel: 'intermediario',
+        jogo: 9,
+        caso: 'mo.arquiteto.quadrados-magicos.intermediate.1',
+      },
       enunciado: 'A sequência 2, 5, 10, 17, 26, … continua do mesmo jeito. Qual é o 20º termo?',
       figura: {
         desenho: 'arf-sequencia',
@@ -543,7 +578,7 @@ export const OBMEP_2_FASE_1: ProvaDoArquiteto = {
         0: '400 é 20 × 20. Falta somar 1.',
         1: '362 é o 19º termo.',
         2: 'Somou 3 a cada termo, mas os saltos crescem: 3, 5, 7, 9…',
-        4: 'Usou 21 × 21.',
+        4: 'Usou 21 × 21. O 20º termo usa o 20: 20 × 20 + 1.',
       },
       tipos: {
         0: 'testar',
@@ -560,45 +595,57 @@ export const OBMEP_2_FASE_1: ProvaDoArquiteto = {
       },
     },
     {
-      tema: 'Dedução em cadeia',
+      tema: 'Só uma fala verdadeira',
       aula: 21,
+      treino: { nivel: 'intermediario', jogo: 4, caso: 'logica-n2-1#3' },
       enunciado:
-        'Numa ilha, cada pessoa sempre diz a verdade ou sempre mente. Ana diz: “Bruno mente”. Bruno: “Caio mente”. Caio: “Ana e Bruno mentem”. Quem mente?',
+        'Um dos quatro guardou a bola. Das quatro falas do cartão, só uma é verdadeira. Quem guardou a bola?',
       figura: {
-        desenho: 'arf-ilha',
-        titulo: 'Dedução em cadeia',
-        descricao: 'Ana diz: Bruno mente. Bruno diz: Caio mente. Caio diz: Ana e Bruno mentem.',
-        valores: {},
+        desenho: 'arb-cartao',
+        titulo: 'As quatro falas',
+        descricao:
+          'Um cartão com quatro falas. Debinha: “Foi a Helena ou o Júlio.” Dedé: “Foi a Debinha.” Helena: “Não foi o Júlio.” Júlio: “Não foi o Dedé.”',
+        valores: {
+          titulo: 'só uma fala é verdadeira',
+          linhas: [
+            'Debinha: “Foi a Helena ou o Júlio.”',
+            'Dedé: “Foi a Debinha.”',
+            'Helena: “Não foi o Júlio.”',
+            'Júlio: “Não foi o Dedé.”',
+          ],
+        },
       },
-      alternativas: ['Só a Ana', 'Só o Caio', 'Ana e Caio', 'Bruno e Caio', 'Ninguém'],
+      alternativas: ['Debinha', 'Helena', 'Dedé', 'Júlio', 'Não dá para saber'],
       certa: 2,
       porques: {
-        0: 'Se só a Ana mentisse, Caio diria a verdade, mas ele acusa o Bruno também.',
-        1: 'Se só o Caio mentisse, a Ana diria a verdade e o Bruno mentiria.',
-        3: 'Se o Bruno mentisse, o Caio diria a verdade. Os dois não podem mentir juntos.',
-        4: 'Ana e Bruno não podem dizer a verdade juntos: Ana diz que Bruno mente.',
+        0: 'Com a Debinha, três falas seriam verdadeiras: a do Dedé, a da Helena e a do Júlio.',
+        1: 'Com a Helena, três falas seriam verdadeiras. Só a do Dedé seria falsa.',
+        3: 'Com o Júlio, duas falas seriam verdadeiras: a da Debinha e a dele mesmo.',
+        4: 'Dá para saber: teste os quatro nomes. Com um deles, sobra uma só fala verdadeira.',
       },
       tipos: {
         0: 'testar',
         1: 'testar',
         3: 'testar',
-        4: 'testar',
+        4: 'casos',
       },
       comoPensar:
-        'Teste a Ana. Se ela dissesse a verdade, o Bruno mentiria, então o Caio diria a verdade; mas o Caio diz que a Ana mente: contradição. Logo a Ana mente, o Bruno diz a verdade e o Caio mente. A frase do Caio é mesmo falsa, porque o Bruno não mente.',
+        'Teste um nome de cada vez e conte as falas verdadeiras. Com a Debinha, são 3. Com a Helena, 3. Com o Júlio, 2. Com o Dedé, só a fala da Helena é verdadeira: 1. Foi o Dedé.',
       outroCaminho: {
-        rotulo: 'começando pelo Caio',
+        rotulo: 'olhando duas falas juntas',
         texto:
-          'Se o Caio dissesse a verdade, a Ana e o Bruno mentiriam. Mas, se o Bruno mente, o Caio mente: contradição. Logo o Caio mente, o Bruno diz a verdade e a Ana mente.',
+          'As falas da Helena e do Júlio não podem ser falsas ao mesmo tempo: a bola estaria com o Júlio e com o Dedé. Então uma das duas é a verdadeira, e as da Debinha e do Dedé são falsas. Não foi a Helena, nem o Júlio, nem a Debinha. Sobra o Dedé.',
       },
       eSe: {
-        pergunta: 'E se o Caio dissesse só: “Ana diz a verdade”?',
-        resposta: 'Não dá para saber: tanto “Ana e Caio mentem” quanto “só o Bruno mente” fecham.',
+        pergunta: 'E se o cartão dissesse que só uma das falas é falsa?',
+        resposta:
+          'Haveria duas respostas, Debinha ou Helena: com cada uma, três falas são verdadeiras.',
       },
     },
     {
       tema: 'Cubo pintado',
       aula: 18,
+      treino: { nivel: 'intermediario', jogo: 25, caso: 'mo.arquiteto.cubos.intermediate.2' },
       enunciado:
         'Um cubo de madeira de aresta 4 cm é pintado por fora e cortado em 64 cubinhos de 1 cm. Quantos cubinhos têm exatamente duas faces pintadas?',
       figura: {
@@ -632,6 +679,7 @@ export const OBMEP_2_FASE_1: ProvaDoArquiteto = {
     {
       tema: 'Contar organizando',
       aula: 24,
+      treino: { nivel: 'intermediario', jogo: 3, caso: 'contagem-casos-2#2' },
       enunciado: 'Quantos números inteiros de 1 a 999 têm a soma dos algarismos igual a 10?',
       figura: {
         desenho: 'arf-soma-algarismos',
@@ -644,8 +692,8 @@ export const OBMEP_2_FASE_1: ProvaDoArquiteto = {
       certa: 0,
       porques: {
         1: 'Contou casos com um algarismo 10, que não existe.',
-        2: 'Contou só os de três algarismos.',
-        3: 'Contou só os de dois algarismos.',
+        2: 'Contou só os de três algarismos. Faltam os de dois, como 19 e 28.',
+        3: 'Contou só os de dois algarismos. Faltam os de três, como 109 e 118.',
         4: 'Contou os de dois algarismos duas vezes, como 019 e 19.',
       },
       tipos: {
@@ -669,6 +717,7 @@ export const OBMEP_2_FASE_1: ProvaDoArquiteto = {
     {
       tema: 'Procurar o maior',
       aula: 35,
+      treino: { nivel: 'intermediario', jogo: 19, caso: 'mo.arquiteto.area.intermediate.4' },
       enunciado:
         'Para inteiros positivos x e y com x + 2y = 20, qual é o maior valor possível do produto x · y?',
       figura: {

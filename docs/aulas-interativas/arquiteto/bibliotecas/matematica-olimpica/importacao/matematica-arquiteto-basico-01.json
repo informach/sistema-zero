@@ -6625,7 +6625,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um carro anda 200 km em 2 horas, sempre na mesma velocidade. Quantos quilômetros ele anda em cada hora?",
+                    "prompt": "Um carro anda 240 km em 2 horas, sempre na mesma velocidade. Quantos quilômetros ele anda em cada hora?",
                     "hints": [],
                     "kind": "lab",
                     "config": {
@@ -6637,7 +6637,7 @@
                       },
                       "activity": {
                         "title": "Velocidade e unidade",
-                        "prompt": "Um carro anda 200 km em 2 horas, sempre na mesma velocidade. Quantos quilômetros ele anda em cada hora?",
+                        "prompt": "Um carro anda 240 km em 2 horas, sempre na mesma velocidade. Quantos quilômetros ele anda em cada hora?",
                         "prediction": "Antes de mexer, o que você acha que vai acontecer? Pode escolher uma ideia ou fazer uma montagem.",
                         "observation": "Mude uma coisa de cada vez. O que mudou e o que ficou igual?",
                         "explanationPrompt": "Use sua montagem para explicar como você chegou à resposta.",
@@ -6646,7 +6646,7 @@
                         "inputSymbols": ["decimal", "fraction"]
                       },
                       "initialState": {
-                        "base": 200,
+                        "base": 240,
                         "percent": 25,
                         "otherPercent": 60,
                         "otherBase": 240,
@@ -6668,7 +6668,7 @@
                         },
                         "activity": {
                           "title": "Velocidade e unidade",
-                          "prompt": "Um carro anda 300 km em 3 horas, sempre na mesma velocidade. Quantos quilômetros ele anda em cada hora?",
+                          "prompt": "Um carro anda 270 km em 3 horas, sempre na mesma velocidade. Quantos quilômetros ele anda em cada hora?",
                           "prediction": "Antes de mexer, o que você acha que vai acontecer? Pode escolher uma ideia ou fazer uma montagem.",
                           "observation": "Mude uma coisa de cada vez. O que mudou e o que ficou igual?",
                           "explanationPrompt": "Use sua montagem para explicar como você chegou à resposta.",
@@ -6677,7 +6677,7 @@
                           "inputSymbols": ["decimal", "fraction"]
                         },
                         "initialState": {
-                          "base": 300,
+                          "base": 270,
                           "percent": 25,
                           "otherPercent": 40,
                           "otherBase": 360,
@@ -6762,7 +6762,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um carro anda 200 km em 2 horas, sempre na mesma velocidade. Quantos quilômetros ele anda em cada hora?",
+                    "prompt": "Um carro anda 240 km em 2 horas, sempre na mesma velocidade. Quantos quilômetros ele anda em cada hora?",
                     "hints": [],
                     "kind": "lab",
                     "config": {
@@ -6774,7 +6774,7 @@
                       },
                       "activity": {
                         "title": "Velocidade e unidade",
-                        "prompt": "Um carro anda 200 km em 2 horas, sempre na mesma velocidade. Quantos quilômetros ele anda em cada hora?",
+                        "prompt": "Um carro anda 240 km em 2 horas, sempre na mesma velocidade. Quantos quilômetros ele anda em cada hora?",
                         "prediction": "Antes de mexer, o que você acha que vai acontecer? Pode escolher uma ideia ou fazer uma montagem.",
                         "observation": "Mude uma coisa de cada vez. O que mudou e o que ficou igual?",
                         "explanationPrompt": "Use sua montagem para explicar como você chegou à resposta.",
@@ -6783,7 +6783,7 @@
                         "inputSymbols": ["decimal", "fraction"]
                       },
                       "initialState": {
-                        "base": 200,
+                        "base": 240,
                         "percent": 25,
                         "otherPercent": 60,
                         "otherBase": 240,
@@ -6805,7 +6805,7 @@
                         },
                         "activity": {
                           "title": "Velocidade e unidade",
-                          "prompt": "Um carro anda 300 km em 3 horas, sempre na mesma velocidade. Quantos quilômetros ele anda em cada hora?",
+                          "prompt": "Um carro anda 270 km em 3 horas, sempre na mesma velocidade. Quantos quilômetros ele anda em cada hora?",
                           "prediction": "Antes de mexer, o que você acha que vai acontecer? Pode escolher uma ideia ou fazer uma montagem.",
                           "observation": "Mude uma coisa de cada vez. O que mudou e o que ficou igual?",
                           "explanationPrompt": "Use sua montagem para explicar como você chegou à resposta.",
@@ -6814,7 +6814,7 @@
                           "inputSymbols": ["decimal", "fraction"]
                         },
                         "initialState": {
-                          "base": 300,
+                          "base": 270,
                           "percent": 25,
                           "otherPercent": 40,
                           "otherBase": 360,
@@ -7001,7 +7001,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um carro anda 200 km com 2 litros de combustível. Quantos quilômetros ele anda com 1 litro?",
+                    "prompt": "Um carro anda 28 km com 2 litros de combustível. Quantos quilômetros ele anda com 1 litro?",
                     "hints": [],
                     "kind": "lab",
                     "config": {
@@ -7013,7 +7013,7 @@
                       },
                       "activity": {
                         "title": "Quanto corresponde a um?",
-                        "prompt": "Um carro anda 200 km com 2 litros de combustível. Quantos quilômetros ele anda com 1 litro?",
+                        "prompt": "Um carro anda 28 km com 2 litros de combustível. Quantos quilômetros ele anda com 1 litro?",
                         "prediction": "Antes de mexer, o que você acha que vai acontecer? Pode escolher uma ideia ou fazer uma montagem.",
                         "observation": "Mude uma coisa de cada vez. O que mudou e o que ficou igual?",
                         "explanationPrompt": "Use sua montagem para explicar como você chegou à resposta.",
@@ -7022,7 +7022,7 @@
                         "inputSymbols": ["decimal", "fraction"]
                       },
                       "initialState": {
-                        "base": 200,
+                        "base": 28,
                         "percent": 25,
                         "otherPercent": 60,
                         "otherBase": 240,
@@ -7044,7 +7044,7 @@
                         },
                         "activity": {
                           "title": "Quanto corresponde a um?",
-                          "prompt": "Um carro anda 300 km com 3 litros de combustível. Quantos quilômetros ele anda com 1 litro?",
+                          "prompt": "Um carro anda 45 km com 3 litros de combustível. Quantos quilômetros ele anda com 1 litro?",
                           "prediction": "Antes de mexer, o que você acha que vai acontecer? Pode escolher uma ideia ou fazer uma montagem.",
                           "observation": "Mude uma coisa de cada vez. O que mudou e o que ficou igual?",
                           "explanationPrompt": "Use sua montagem para explicar como você chegou à resposta.",
@@ -7053,7 +7053,7 @@
                           "inputSymbols": ["decimal", "fraction"]
                         },
                         "initialState": {
-                          "base": 300,
+                          "base": 45,
                           "percent": 25,
                           "otherPercent": 40,
                           "otherBase": 360,
@@ -7138,7 +7138,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um carro anda 200 km com 2 litros de combustível. Quantos quilômetros ele anda com 1 litro?",
+                    "prompt": "Um carro anda 28 km com 2 litros de combustível. Quantos quilômetros ele anda com 1 litro?",
                     "hints": [],
                     "kind": "lab",
                     "config": {
@@ -7150,7 +7150,7 @@
                       },
                       "activity": {
                         "title": "Quanto corresponde a um?",
-                        "prompt": "Um carro anda 200 km com 2 litros de combustível. Quantos quilômetros ele anda com 1 litro?",
+                        "prompt": "Um carro anda 28 km com 2 litros de combustível. Quantos quilômetros ele anda com 1 litro?",
                         "prediction": "Antes de mexer, o que você acha que vai acontecer? Pode escolher uma ideia ou fazer uma montagem.",
                         "observation": "Mude uma coisa de cada vez. O que mudou e o que ficou igual?",
                         "explanationPrompt": "Use sua montagem para explicar como você chegou à resposta.",
@@ -7159,7 +7159,7 @@
                         "inputSymbols": ["decimal", "fraction"]
                       },
                       "initialState": {
-                        "base": 200,
+                        "base": 28,
                         "percent": 25,
                         "otherPercent": 60,
                         "otherBase": 240,
@@ -7181,7 +7181,7 @@
                         },
                         "activity": {
                           "title": "Quanto corresponde a um?",
-                          "prompt": "Um carro anda 300 km com 3 litros de combustível. Quantos quilômetros ele anda com 1 litro?",
+                          "prompt": "Um carro anda 45 km com 3 litros de combustível. Quantos quilômetros ele anda com 1 litro?",
                           "prediction": "Antes de mexer, o que você acha que vai acontecer? Pode escolher uma ideia ou fazer uma montagem.",
                           "observation": "Mude uma coisa de cada vez. O que mudou e o que ficou igual?",
                           "explanationPrompt": "Use sua montagem para explicar como você chegou à resposta.",
@@ -7190,7 +7190,7 @@
                           "inputSymbols": ["decimal", "fraction"]
                         },
                         "initialState": {
-                          "base": 300,
+                          "base": 45,
                           "percent": 25,
                           "otherPercent": 40,
                           "otherBase": 360,
@@ -7984,7 +7984,7 @@
                         },
                         "activity": {
                           "title": "Da planta à construção",
-                          "prompt": "Um retângulo mede 3 de largura e 2 de altura. Os dois lados são multiplicados por 3. Qual é a nova largura?",
+                          "prompt": "Um retângulo mede 4 de largura e 3 de altura. Os dois lados são multiplicados por 3. Qual é a nova largura?",
                           "prediction": "Antes de mexer, o que você acha que vai acontecer? Pode escolher uma ideia ou fazer uma montagem.",
                           "observation": "Mude uma coisa de cada vez. O que mudou e o que ficou igual?",
                           "explanationPrompt": "Use sua montagem para explicar como você chegou à resposta.",
@@ -8003,8 +8003,8 @@
                           "figure": "retangulo",
                           "axisAngle": 45,
                           "scale": 3,
-                          "sideA": 3,
-                          "sideB": 2,
+                          "sideA": 4,
+                          "sideB": 3,
                           "near": 2,
                           "far": 5
                         }
@@ -8125,7 +8125,7 @@
                         },
                         "activity": {
                           "title": "Da planta à construção",
-                          "prompt": "Um retângulo mede 3 de largura e 2 de altura. Os dois lados são multiplicados por 3. Qual é a nova largura?",
+                          "prompt": "Um retângulo mede 4 de largura e 3 de altura. Os dois lados são multiplicados por 3. Qual é a nova largura?",
                           "prediction": "Antes de mexer, o que você acha que vai acontecer? Pode escolher uma ideia ou fazer uma montagem.",
                           "observation": "Mude uma coisa de cada vez. O que mudou e o que ficou igual?",
                           "explanationPrompt": "Use sua montagem para explicar como você chegou à resposta.",
@@ -8144,8 +8144,8 @@
                           "figure": "retangulo",
                           "axisAngle": 45,
                           "scale": 3,
-                          "sideA": 3,
-                          "sideB": 2,
+                          "sideA": 4,
+                          "sideB": 3,
                           "near": 2,
                           "far": 5
                         }
@@ -8323,7 +8323,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O retângulo mede 3 por 2. A cópia usa o fator 2 nos dois lados. Qual é a largura da cópia?",
+                    "prompt": "O retângulo mede 5 por 4. A cópia usa o fator 2 nos dois lados. Qual é a largura da cópia?",
                     "hints": [],
                     "kind": "lab",
                     "config": {
@@ -8335,7 +8335,7 @@
                       },
                       "activity": {
                         "title": "Mudar o tamanho mantendo a forma",
-                        "prompt": "O retângulo mede 3 por 2. A cópia usa o fator 2 nos dois lados. Qual é a largura da cópia?",
+                        "prompt": "O retângulo mede 5 por 4. A cópia usa o fator 2 nos dois lados. Qual é a largura da cópia?",
                         "prediction": "Antes de mexer, o que você acha que vai acontecer? Pode escolher uma ideia ou fazer uma montagem.",
                         "observation": "Mude uma coisa de cada vez. O que mudou e o que ficou igual?",
                         "explanationPrompt": "Use sua montagem para explicar como você chegou à resposta.",
@@ -8354,8 +8354,8 @@
                         "figure": "quadrado",
                         "axisAngle": 45,
                         "scale": 2,
-                        "sideA": 3,
-                        "sideB": 2,
+                        "sideA": 5,
+                        "sideB": 4,
                         "near": 2,
                         "far": 4
                       },
@@ -8368,7 +8368,7 @@
                         },
                         "activity": {
                           "title": "Mudar o tamanho mantendo a forma",
-                          "prompt": "O retângulo mede 3 por 2. A cópia usa o fator 3 nos dois lados. Qual é a largura da cópia?",
+                          "prompt": "O retângulo mede 4 por 2. A cópia usa o fator 4 nos dois lados. Qual é a largura da cópia?",
                           "prediction": "Antes de mexer, o que você acha que vai acontecer? Pode escolher uma ideia ou fazer uma montagem.",
                           "observation": "Mude uma coisa de cada vez. O que mudou e o que ficou igual?",
                           "explanationPrompt": "Use sua montagem para explicar como você chegou à resposta.",
@@ -8386,8 +8386,8 @@
                           "secondReflection": false,
                           "figure": "retangulo",
                           "axisAngle": 45,
-                          "scale": 3,
-                          "sideA": 3,
+                          "scale": 4,
+                          "sideA": 4,
                           "sideB": 2,
                           "near": 2,
                           "far": 5
@@ -8464,7 +8464,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O retângulo mede 3 por 2. A cópia usa o fator 2 nos dois lados. Qual é a largura da cópia?",
+                    "prompt": "O retângulo mede 5 por 4. A cópia usa o fator 2 nos dois lados. Qual é a largura da cópia?",
                     "hints": [],
                     "kind": "lab",
                     "config": {
@@ -8476,7 +8476,7 @@
                       },
                       "activity": {
                         "title": "Mudar o tamanho mantendo a forma",
-                        "prompt": "O retângulo mede 3 por 2. A cópia usa o fator 2 nos dois lados. Qual é a largura da cópia?",
+                        "prompt": "O retângulo mede 5 por 4. A cópia usa o fator 2 nos dois lados. Qual é a largura da cópia?",
                         "prediction": "Antes de mexer, o que você acha que vai acontecer? Pode escolher uma ideia ou fazer uma montagem.",
                         "observation": "Mude uma coisa de cada vez. O que mudou e o que ficou igual?",
                         "explanationPrompt": "Use sua montagem para explicar como você chegou à resposta.",
@@ -8495,8 +8495,8 @@
                         "figure": "quadrado",
                         "axisAngle": 45,
                         "scale": 2,
-                        "sideA": 3,
-                        "sideB": 2,
+                        "sideA": 5,
+                        "sideB": 4,
                         "near": 2,
                         "far": 4
                       },
@@ -8509,7 +8509,7 @@
                         },
                         "activity": {
                           "title": "Mudar o tamanho mantendo a forma",
-                          "prompt": "O retângulo mede 3 por 2. A cópia usa o fator 3 nos dois lados. Qual é a largura da cópia?",
+                          "prompt": "O retângulo mede 4 por 2. A cópia usa o fator 4 nos dois lados. Qual é a largura da cópia?",
                           "prediction": "Antes de mexer, o que você acha que vai acontecer? Pode escolher uma ideia ou fazer uma montagem.",
                           "observation": "Mude uma coisa de cada vez. O que mudou e o que ficou igual?",
                           "explanationPrompt": "Use sua montagem para explicar como você chegou à resposta.",
@@ -8527,8 +8527,8 @@
                           "secondReflection": false,
                           "figure": "retangulo",
                           "axisAngle": 45,
-                          "scale": 3,
-                          "sideA": 3,
+                          "scale": 4,
+                          "sideA": 4,
                           "sideB": 2,
                           "near": 2,
                           "far": 5
@@ -8723,7 +8723,7 @@
                         "prediction": "Antes de mexer, o que você acha que vai acontecer? Pode escolher uma ideia ou fazer uma montagem.",
                         "observation": "Mude uma coisa de cada vez. O que mudou e o que ficou igual?",
                         "explanationPrompt": "Use sua montagem para explicar como você chegou à resposta.",
-                        "answerLabel": "Onde está o ponto?",
+                        "answerLabel": "Em que quadrante?",
                         "choices": ["I", "II", "III", "IV", "Eixo"]
                       },
                       "initialState": {
@@ -8751,17 +8751,17 @@
                         },
                         "activity": {
                           "title": "Sinais no plano",
-                          "prompt": "O ponto A está em (−3, 1). Em que quadrante ele está? Você pode mover o ponto.",
+                          "prompt": "O ponto A está em (3, −2). Em que quadrante ele está? Você pode mover o ponto.",
                           "prediction": "Antes de mexer, o que você acha que vai acontecer? Pode escolher uma ideia ou fazer uma montagem.",
                           "observation": "Mude uma coisa de cada vez. O que mudou e o que ficou igual?",
                           "explanationPrompt": "Use sua montagem para explicar como você chegou à resposta.",
-                          "answerLabel": "Onde está o ponto?",
+                          "answerLabel": "Em que quadrante?",
                           "choices": ["I", "II", "III", "IV", "Eixo"]
                         },
                         "initialState": {
                           "start": {
-                            "x": -3,
-                            "y": 1
+                            "x": 3,
+                            "y": -2
                           },
                           "target": {
                             "x": 3,
@@ -8862,7 +8862,7 @@
                         "prediction": "Antes de mexer, o que você acha que vai acontecer? Pode escolher uma ideia ou fazer uma montagem.",
                         "observation": "Mude uma coisa de cada vez. O que mudou e o que ficou igual?",
                         "explanationPrompt": "Use sua montagem para explicar como você chegou à resposta.",
-                        "answerLabel": "Onde está o ponto?",
+                        "answerLabel": "Em que quadrante?",
                         "choices": ["I", "II", "III", "IV", "Eixo"]
                       },
                       "initialState": {
@@ -8890,17 +8890,17 @@
                         },
                         "activity": {
                           "title": "Sinais no plano",
-                          "prompt": "O ponto A está em (−3, 1). Em que quadrante ele está? Você pode mover o ponto.",
+                          "prompt": "O ponto A está em (3, −2). Em que quadrante ele está? Você pode mover o ponto.",
                           "prediction": "Antes de mexer, o que você acha que vai acontecer? Pode escolher uma ideia ou fazer uma montagem.",
                           "observation": "Mude uma coisa de cada vez. O que mudou e o que ficou igual?",
                           "explanationPrompt": "Use sua montagem para explicar como você chegou à resposta.",
-                          "answerLabel": "Onde está o ponto?",
+                          "answerLabel": "Em que quadrante?",
                           "choices": ["I", "II", "III", "IV", "Eixo"]
                         },
                         "initialState": {
                           "start": {
-                            "x": -3,
-                            "y": 1
+                            "x": 3,
+                            "y": -2
                           },
                           "target": {
                             "x": 3,
@@ -9497,7 +9497,7 @@
                         },
                         "activity": {
                           "title": "Grupos e relógio de restos",
-                          "prompt": "Forme pares com as 35 peças. A quantidade 35 é par ou ímpar?",
+                          "prompt": "Forme pares com as 36 peças. A quantidade 36 é par ou ímpar?",
                           "prediction": "O que você acha que vai acontecer? Faça uma previsão antes de mexer.",
                           "observation": "Mude uma coisa de cada vez. O que mudou? O que permaneceu igual?",
                           "explanationPrompt": "Que propriedade explica o resultado para qualquer quantidade permitida, além dos exemplos observados?",
@@ -9506,7 +9506,7 @@
                           "choices": ["par", "ímpar"]
                         },
                         "initialState": {
-                          "n": 35,
+                          "n": 36,
                           "divisor": 6,
                           "modulus": 8,
                           "exponent": 5,
@@ -9632,7 +9632,7 @@
                         },
                         "activity": {
                           "title": "Grupos e relógio de restos",
-                          "prompt": "Forme pares com as 35 peças. A quantidade 35 é par ou ímpar?",
+                          "prompt": "Forme pares com as 36 peças. A quantidade 36 é par ou ímpar?",
                           "prediction": "O que você acha que vai acontecer? Faça uma previsão antes de mexer.",
                           "observation": "Mude uma coisa de cada vez. O que mudou? O que permaneceu igual?",
                           "explanationPrompt": "Que propriedade explica o resultado para qualquer quantidade permitida, além dos exemplos observados?",
@@ -9641,7 +9641,7 @@
                           "choices": ["par", "ímpar"]
                         },
                         "initialState": {
-                          "n": 35,
+                          "n": 36,
                           "divisor": 6,
                           "modulus": 8,
                           "exponent": 5,
@@ -10447,11 +10447,11 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 01",
-        "description": "Resolver, conferir e explicar uma relação de divisibilidade.",
+        "description": "Usar divisores, múltiplos, MDC, MMC e restos para resolver um problema.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Usar divisores, múltiplos, MDC, MMC e restos para resolver um problema.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -10515,10 +10515,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Dividindo 25 por 4, qual é o resto?",
+                    "prompt": "Dividindo 47 por 6, qual é o resto?",
                     "hints": [
-                      "Quantos grupos inteiros de 4 cabem em 25?",
-                      "6 grupos de 4 são 24. Quanto falta para 25?"
+                      "Qual é o maior múltiplo de 6 que não passa de 47?",
+                      "6 × 7 = 42. Quanto sobra até 47?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -10526,27 +10526,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 1.0,
+                      "value": 5,
                       "tolerance": 0,
                       "misreads": [
                         {
+                          "value": 7,
+                          "feedback": "7 é o quociente, quantas vezes o 6 cabe. O resto é o que sobra."
+                        },
+                        {
+                          "value": 1,
+                          "feedback": "48 passa de 47. Volte para 42."
+                        },
+                        {
+                          "value": 11,
+                          "feedback": "11 ainda tem um grupo de 6 dentro."
+                        },
+                        {
                           "value": 6,
-                          "feedback": "6 é a quantidade de grupos de 4. O resto é o que sobra."
-                        },
-                        {
-                          "value": 5,
-                          "feedback": "Com 5 de sobra, ainda dá mais um grupo de 4."
-                        },
-                        {
-                          "value": 0,
-                          "feedback": "Resto 0 seria divisão exata. 6 × 4 = 24, e não 25."
-                        },
-                        {
-                          "value": 24,
-                          "feedback": "24 é o que coube nos grupos. Quanto sobra de 25?"
+                          "feedback": "Se sobram 6, ainda cabe mais um grupo."
                         }
                       ],
-                      "explanation": "6 grupos de 4 são 24. 25 − 24 = 1."
+                      "explanation": "6 × 7 = 42 e 47 − 42 = 5. O resto é 5."
                     },
                     "representationTools": "math-board"
                   }
@@ -10617,11 +10617,11 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 02",
-        "description": "Resolver, conferir e explicar uma relação de divisibilidade.",
+        "description": "Usar divisores, múltiplos, MDC, MMC e restos para resolver um problema.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Usar divisores, múltiplos, MDC, MMC e restos para resolver um problema.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -10685,10 +10685,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Dividindo 11 por 5, qual é o resto?",
+                    "prompt": "Qual é o menor número que, somado a 100, dá um múltiplo de 7?",
                     "hints": [
-                      "Quantos grupos inteiros de 5 cabem em 11?",
-                      "2 grupos de 5 são 10. Quanto falta para 11?"
+                      "Divida 100 por 7. Qual é o resto?",
+                      "100 deixa resto 2. Quanto falta para completar mais um 7?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -10696,27 +10696,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 1.0,
+                      "value": 5,
                       "tolerance": 0,
                       "misreads": [
                         {
                           "value": 2,
-                          "feedback": "2 é a quantidade de grupos de 5. O resto é o que sobra."
+                          "feedback": "2 é o resto de 100 ÷ 7. Tirando 2 daria certo, mas aqui é para somar."
                         },
                         {
-                          "value": 6,
-                          "feedback": "Com 6 de sobra, ainda dá mais um grupo de 5."
+                          "value": 12,
+                          "feedback": "112 é múltiplo de 7, mas existe um número menor."
+                        },
+                        {
+                          "value": 7,
+                          "feedback": "107 deixa o mesmo resto que 100."
                         },
                         {
                           "value": 0,
-                          "feedback": "Resto 0 seria divisão exata. 2 × 5 = 10, e não 11."
-                        },
-                        {
-                          "value": 10,
-                          "feedback": "10 é o que coube nos grupos. Quanto sobra de 11?"
+                          "feedback": "100 ÷ 7 deixa resto 2."
                         }
                       ],
-                      "explanation": "2 grupos de 5 são 10. 11 − 10 = 1."
+                      "explanation": "100 = 7 × 14 + 2. Faltam 7 − 2 = 5: 105 = 7 × 15."
                     },
                     "representationTools": "math-board"
                   }
@@ -10787,11 +10787,11 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 03",
-        "description": "Resolver, conferir e explicar uma relação de divisibilidade.",
+        "description": "Usar divisores, múltiplos, MDC, MMC e restos para resolver um problema.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Usar divisores, múltiplos, MDC, MMC e restos para resolver um problema.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -10855,10 +10855,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Dividindo 19 por 6, qual é o resto?",
+                    "prompt": "O número 73□ divide por 3 e também por 4, sem sobra. Que algarismo vai no □?",
                     "hints": [
-                      "Quantos grupos inteiros de 6 cabem em 19?",
-                      "3 grupos de 6 são 18. Quanto falta para 19?"
+                      "Para dividir por 3, a soma 7 + 3 + □ precisa ser múltiplo de 3.",
+                      "Servem 2, 5 e 8. Para dividir por 4, olhe o fim: 32, 35 ou 38?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -10866,27 +10866,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 1.0,
+                      "value": 2,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 3,
-                          "feedback": "3 é a quantidade de grupos de 6. O resto é o que sobra."
+                          "value": 5,
+                          "feedback": "735 divide por 3, mas é ímpar. Não divide por 4."
                         },
                         {
-                          "value": 7,
-                          "feedback": "Com 7 de sobra, ainda dá mais um grupo de 6."
+                          "value": 8,
+                          "feedback": "738 divide por 3. Mas 38 não é múltiplo de 4."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "736 divide por 4. Mas 7 + 3 + 6 = 16 não é múltiplo de 3."
                         },
                         {
                           "value": 0,
-                          "feedback": "Resto 0 seria divisão exata. 3 × 6 = 18, e não 19."
-                        },
-                        {
-                          "value": 18,
-                          "feedback": "18 é o que coube nos grupos. Quanto sobra de 19?"
+                          "feedback": "730 não divide por 3 nem por 4."
                         }
                       ],
-                      "explanation": "3 grupos de 6 são 18. 19 − 18 = 1."
+                      "explanation": "7 + 3 + 2 = 12, que é múltiplo de 3. E 32 é múltiplo de 4. O número é 732."
                     },
                     "representationTools": "math-board"
                   }
@@ -10957,11 +10957,11 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 04",
-        "description": "Resolver, conferir e explicar uma relação de divisibilidade.",
+        "description": "Usar divisores, múltiplos, MDC, MMC e restos para resolver um problema.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Usar divisores, múltiplos, MDC, MMC e restos para resolver um problema.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -11025,10 +11025,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Dividindo 13 por 3, qual é o resto?",
+                    "prompt": "Quantos divisores tem o 36? Divisor é todo número que divide 36 sem sobra.",
                     "hints": [
-                      "Quantos grupos inteiros de 3 cabem em 13?",
-                      "4 grupos de 3 são 12. Quanto falta para 13?"
+                      "Procure em pares: 1 × 36, 2 × 18…",
+                      "Os pares são 1 e 36, 2 e 18, 3 e 12, 4 e 9. E o 6?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -11036,23 +11036,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 1.0,
+                      "value": 9,
                       "tolerance": 0,
                       "misreads": [
                         {
+                          "value": 10,
+                          "feedback": "O 6 faz par com ele mesmo. Ele conta uma vez só."
+                        },
+                        {
+                          "value": 8,
+                          "feedback": "Falta um. Você contou o 6? E o 1 e o 36?"
+                        },
+                        {
+                          "value": 7,
+                          "feedback": "O 1 e o 36 também são divisores."
+                        },
+                        {
                           "value": 4,
-                          "feedback": "4 é a quantidade de grupos de 3. O resto é o que sobra."
-                        },
-                        {
-                          "value": 0,
-                          "feedback": "Resto 0 seria divisão exata. 4 × 3 = 12, e não 13."
-                        },
-                        {
-                          "value": 12,
-                          "feedback": "12 é o que coube nos grupos. Quanto sobra de 13?"
+                          "feedback": "4 é a quantidade de pares diferentes. Conte os números."
                         }
                       ],
-                      "explanation": "4 grupos de 3 são 12. 13 − 12 = 1."
+                      "explanation": "Os divisores são 1, 2, 3, 4, 6, 9, 12, 18 e 36. O 6 faz par com ele mesmo. São 9."
                     },
                     "representationTools": "math-board"
                   }
@@ -11301,11 +11305,11 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 06",
-        "description": "Resolver, conferir e explicar uma relação de mdc.",
+        "description": "Usar divisores, múltiplos, MDC, MMC e restos para resolver um problema.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Usar divisores, múltiplos, MDC, MMC e restos para resolver um problema.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -11369,10 +11373,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é o maior número que divide 12 e 18 sem sobra? Ele se chama máximo divisor comum (MDC).",
+                    "prompt": "Há 48 canetas e 36 lápis. Você monta o maior número de kits iguais, sem sobrar nada. Quantos lápis vão em cada kit?",
                     "hints": [
-                      "2 divide os dois: 12 ÷ 2 = 6 e 18 ÷ 2 = 9. Que número ainda divide 6 e 9?",
-                      "O 3 ainda divide 6 e 9. Junte: 2 × 3."
+                      "Quantos kits? O número precisa dividir 48 e 36.",
+                      "O maior é 12 kits. Reparta os 36 lápis entre eles."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -11380,31 +11384,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 6.0,
+                      "value": 3,
                       "tolerance": 0,
                       "misreads": [
                         {
                           "value": 12,
-                          "feedback": "12 divide 12, mas 18 ÷ 12 deixa sobra 6."
+                          "feedback": "12 é o número de kits. A pergunta é sobre os lápis de cada um."
                         },
                         {
-                          "value": 36,
-                          "feedback": "36 é um múltiplo dos dois. O divisor não passa de 12."
+                          "value": 4,
+                          "feedback": "4 são as canetas de cada kit: 48 ÷ 12."
                         },
                         {
-                          "value": 3,
-                          "feedback": "3 divide os dois, certo. Mas existe um maior."
+                          "value": 6,
+                          "feedback": "Com 6 lápis são só 6 kits. Dá para fazer mais."
                         },
                         {
-                          "value": 2,
-                          "feedback": "2 divide os dois, certo. Mas existe um maior."
-                        },
-                        {
-                          "value": 1,
-                          "feedback": "1 divide os dois, certo. Mas existe um maior."
+                          "value": 9,
+                          "feedback": "Com 9 lápis são só 4 kits. Dá para fazer mais."
                         }
                       ],
-                      "explanation": "12 = 6 × 2 e 18 = 6 × 3. Nenhum número maior que 6 divide os dois."
+                      "explanation": "O maior número que divide 48 e 36 é 12. São 12 kits, e 36 ÷ 12 = 3 lápis em cada um."
                     },
                     "representationTools": "math-board"
                   }
@@ -11475,11 +11475,11 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 07",
-        "description": "Resolver, conferir e explicar uma relação de mdc.",
+        "description": "Usar divisores, múltiplos, MDC, MMC e restos para resolver um problema.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Usar divisores, múltiplos, MDC, MMC e restos para resolver um problema.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -11543,10 +11543,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é o maior número que divide 18 e 27 sem sobra? Ele se chama máximo divisor comum (MDC).",
+                    "prompt": "Qual é o menor número, maior que zero, que se divide por 2, 3, 4, 5 e 6 sem sobra?",
                     "hints": [
-                      "3 divide os dois: 18 ÷ 3 = 6 e 27 ÷ 3 = 9. Que número ainda divide 6 e 9?",
-                      "O 3 ainda divide 6 e 9. Junte: 3 × 3."
+                      "Se ele divide por 4 e por 3, já divide por 2 e por 6. Qual é o menor que serve para 3 e 4?",
+                      "É o 12. Agora ele também precisa se dividir por 5."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -11554,27 +11554,31 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 9.0,
+                      "value": 60,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 18,
-                          "feedback": "18 divide 18, mas 27 ÷ 18 deixa sobra 9."
+                          "value": 720,
+                          "feedback": "720 serve, mas não é o menor. Você multiplicou todos."
                         },
                         {
-                          "value": 54,
-                          "feedback": "54 é um múltiplo dos dois. O divisor não passa de 18."
+                          "value": 120,
+                          "feedback": "120 serve, mas a metade dele também serve."
                         },
                         {
-                          "value": 3,
-                          "feedback": "3 divide os dois, certo. Mas existe um maior."
+                          "value": 30,
+                          "feedback": "30 não se divide por 4."
                         },
                         {
-                          "value": 1,
-                          "feedback": "1 divide os dois, certo. Mas existe um maior."
+                          "value": 12,
+                          "feedback": "12 não se divide por 5."
+                        },
+                        {
+                          "value": 20,
+                          "feedback": "20 não se divide por 3."
                         }
                       ],
-                      "explanation": "18 = 9 × 2 e 27 = 9 × 3. Nenhum número maior que 9 divide os dois."
+                      "explanation": "12 serve para 2, 3, 4 e 6. Com o 5: 12 × 5 = 60."
                     },
                     "representationTools": "math-board"
                   }
@@ -11645,11 +11649,11 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 08",
-        "description": "Resolver, conferir e explicar uma relação de mdc.",
+        "description": "Usar divisores, múltiplos, MDC, MMC e restos para resolver um problema.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Usar divisores, múltiplos, MDC, MMC e restos para resolver um problema.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -11713,10 +11717,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é o maior número que divide 24 e 36 sem sobra? Ele se chama máximo divisor comum (MDC).",
+                    "prompt": "Um número dividido por 12 deixa resto 5. E dividido por 4, que resto esse número deixa?",
                     "hints": [
-                      "4 divide os dois: 24 ÷ 4 = 6 e 36 ÷ 4 = 9. Que número ainda divide 6 e 9?",
-                      "O 3 ainda divide 6 e 9. Junte: 4 × 3."
+                      "Pense em um número assim: 12 + 5 = 17. E outro: 24 + 5 = 29.",
+                      "O 12 se divide por 4 sem sobra. Então só o 5 deixa resto."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -11724,35 +11728,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 12.0,
+                      "value": 1,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 24,
-                          "feedback": "24 divide 24, mas 36 ÷ 24 deixa sobra 12."
+                          "value": 5,
+                          "feedback": "5 é o resto por 12. O resto por 4 é menor que 4."
                         },
                         {
-                          "value": 72,
-                          "feedback": "72 é um múltiplo dos dois. O divisor não passa de 24."
-                        },
-                        {
-                          "value": 6,
-                          "feedback": "6 divide os dois, certo. Mas existe um maior."
-                        },
-                        {
-                          "value": 4,
-                          "feedback": "4 divide os dois, certo. Mas existe um maior."
+                          "value": 0,
+                          "feedback": "O 12 some, mas o 5 ainda não se divide por 4."
                         },
                         {
                           "value": 3,
-                          "feedback": "3 divide os dois, certo. Mas existe um maior."
-                        },
-                        {
-                          "value": 2,
-                          "feedback": "2 divide os dois, certo. Mas existe um maior."
+                          "feedback": "Você fez 12 ÷ 4. Olhe o que sobra do 5."
                         }
                       ],
-                      "explanation": "24 = 12 × 2 e 36 = 12 × 3. Nenhum número maior que 12 divide os dois."
+                      "explanation": "A parte de 12 em 12 se divide por 4. Sobra o 5, e 5 ÷ 4 deixa resto 1."
                     },
                     "representationTools": "math-board"
                   }
@@ -11823,11 +11815,11 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 09",
-        "description": "Resolver, conferir e explicar uma relação de paridade.",
+        "description": "Provar com letras quando uma conta dá sempre par, ímpar ou múltiplo.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Provar com letras quando uma conta dá sempre par, ímpar ou múltiplo.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -11842,7 +11834,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF08MA06",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Mapa do Arquiteto · 16 · Paridade e lógica. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -11891,10 +11890,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Dividindo 17 por 2, qual é o resto?",
+                    "prompt": "Some dois números ímpares seguidos: 5 + 7, 7 + 9, 9 + 11… Qual é o maior número que divide todas essas somas?",
                     "hints": [
-                      "Forme pares com as 17 peças. Quantos pares inteiros dá?",
-                      "8 pares são 16 peças. Quantas ficam sozinhas?"
+                      "As somas são 12, 16, 20… De quanto em quanto elas andam?",
+                      "Elas andam de 4 em 4. O 4 divide 12, 16 e 20?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -11902,27 +11901,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 1.0,
+                      "value": 4,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 0,
-                          "feedback": "Resto 0 é de número par. Com 17 peças, todas formam par?"
+                          "value": 2,
+                          "feedback": "O 2 divide todas, mas existe um número maior."
                         },
                         {
                           "value": 8,
-                          "feedback": "8 é a quantidade de pares. O resto é o que sobra."
+                          "feedback": "8 divide 16, mas não divide 12."
                         },
                         {
-                          "value": 2,
-                          "feedback": "Se sobrassem 2, dava mais um par."
+                          "value": 12,
+                          "feedback": "12 não divide 16."
                         },
                         {
-                          "value": 3,
-                          "feedback": "Se sobrassem 3, dava mais um par."
+                          "value": 1,
+                          "feedback": "O 1 divide tudo, mas existe um número maior."
                         }
                       ],
-                      "explanation": "8 pares são 16 peças. Sobra 1. Por isso 17 é ímpar."
+                      "explanation": "Dois ímpares seguidos são 2n − 1 e 2n + 1. A soma é 4n, sempre múltiplo de 4."
                     },
                     "representationTools": "math-board"
                   }
@@ -11993,11 +11992,11 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 10",
-        "description": "Resolver, conferir e explicar uma relação de paridade.",
+        "description": "Provar com letras quando uma conta dá sempre par, ímpar ou múltiplo.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Provar com letras quando uma conta dá sempre par, ímpar ou múltiplo.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -12012,7 +12011,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF08MA06",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Mapa do Arquiteto · 16 · Paridade e lógica. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -12061,38 +12067,35 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Dividindo 9 por 2, qual é o resto?",
+                    "prompt": "Dedé somou 7 números ímpares. O resultado é par ou ímpar?",
                     "hints": [
-                      "Forme pares com as 9 peças. Quantos pares inteiros dá?",
-                      "4 pares são 8 peças. Quantas ficam sozinhas?"
+                      "Junte os ímpares em duplas. Ímpar + ímpar dá o quê?",
+                      "São 3 duplas, todas pares, e sobra 1 ímpar."
                     ],
-                    "kind": "numeric",
+                    "kind": "choice",
                     "config": {
-                      "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"]
+                      "choices": [
+                        {
+                          "id": "opcao-6dea6791c9c0cf9cb2532c22",
+                          "label": "Par"
+                        },
+                        {
+                          "id": "opcao-64ffb84f717f155c8f81f865",
+                          "label": "Ímpar"
+                        },
+                        {
+                          "id": "opcao-3d10948c858df0b45a8d6b61",
+                          "label": "Depende dos números"
+                        }
+                      ]
                     },
                     "solution": {
-                      "value": 1.0,
-                      "tolerance": 0,
-                      "misreads": [
-                        {
-                          "value": 0,
-                          "feedback": "Resto 0 é de número par. Com 9 peças, todas formam par?"
-                        },
-                        {
-                          "value": 4,
-                          "feedback": "4 é a quantidade de pares. O resto é o que sobra."
-                        },
-                        {
-                          "value": 2,
-                          "feedback": "Se sobrassem 2, dava mais um par."
-                        },
-                        {
-                          "value": 3,
-                          "feedback": "Se sobrassem 3, dava mais um par."
-                        }
-                      ],
-                      "explanation": "4 pares são 8 peças. Sobra 1. Por isso 9 é ímpar."
+                      "answerId": "opcao-64ffb84f717f155c8f81f865",
+                      "feedbackByChoiceId": {
+                        "opcao-6dea6791c9c0cf9cb2532c22": "Isso vale para uma quantidade par de ímpares. Aqui são 7, e sobra um.",
+                        "opcao-3d10948c858df0b45a8d6b61": "Teste com outros ímpares: o resultado não muda de tipo."
+                      },
+                      "explanation": "Cada dupla de ímpares dá par. São 3 duplas e sobra 1 ímpar: par + ímpar = ímpar."
                     },
                     "representationTools": "math-board"
                   }
@@ -12163,11 +12166,11 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 11",
-        "description": "Resolver, conferir e explicar uma relação de paridade.",
+        "description": "Provar com letras quando uma conta dá sempre par, ímpar ou múltiplo.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Provar com letras quando uma conta dá sempre par, ímpar ou múltiplo.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -12182,7 +12185,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF08MA06",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Mapa do Arquiteto · 16 · Paridade e lógica. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -12231,38 +12241,40 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Dividindo 11 por 2, qual é o resto?",
+                    "prompt": "a é par e b é ímpar. Qual conta dá sempre um número par?",
                     "hints": [
-                      "Forme pares com as 11 peças. Quantos pares inteiros dá?",
-                      "5 pares são 10 peças. Quantas ficam sozinhas?"
+                      "Teste com a = 4 e b = 3 em cada conta.",
+                      "Um número par vezes qualquer inteiro dá o quê?"
                     ],
-                    "kind": "numeric",
+                    "kind": "choice",
                     "config": {
-                      "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"]
+                      "choices": [
+                        {
+                          "id": "opcao-728ca105cba90e0c78f270eb",
+                          "label": "a + b"
+                        },
+                        {
+                          "id": "opcao-dbc90993d296dd8ece86fd6c",
+                          "label": "b × b"
+                        },
+                        {
+                          "id": "opcao-2fc1ef9c287033433be211ba",
+                          "label": "a × b"
+                        },
+                        {
+                          "id": "opcao-a17b060b2177e13276bc513d",
+                          "label": "a + 1"
+                        }
+                      ]
                     },
                     "solution": {
-                      "value": 1.0,
-                      "tolerance": 0,
-                      "misreads": [
-                        {
-                          "value": 0,
-                          "feedback": "Resto 0 é de número par. Com 11 peças, todas formam par?"
-                        },
-                        {
-                          "value": 5,
-                          "feedback": "5 é a quantidade de pares. O resto é o que sobra."
-                        },
-                        {
-                          "value": 2,
-                          "feedback": "Se sobrassem 2, dava mais um par."
-                        },
-                        {
-                          "value": 3,
-                          "feedback": "Se sobrassem 3, dava mais um par."
-                        }
-                      ],
-                      "explanation": "5 pares são 10 peças. Sobra 1. Por isso 11 é ímpar."
+                      "answerId": "opcao-2fc1ef9c287033433be211ba",
+                      "feedbackByChoiceId": {
+                        "opcao-728ca105cba90e0c78f270eb": "4 + 3 = 7, que é ímpar.",
+                        "opcao-dbc90993d296dd8ece86fd6c": "3 × 3 = 9, que é ímpar.",
+                        "opcao-a17b060b2177e13276bc513d": "4 + 1 = 5, que é ímpar."
+                      },
+                      "explanation": "a = 2 × alguma coisa, então a × b também é 2 × alguma coisa: sempre par."
                     },
                     "representationTools": "math-board"
                   }
@@ -12333,11 +12345,11 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 12",
-        "description": "Resolver, conferir e explicar uma relação de paridade.",
+        "description": "Provar com letras quando uma conta dá sempre par, ímpar ou múltiplo.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Provar com letras quando uma conta dá sempre par, ímpar ou múltiplo.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -12352,7 +12364,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF08MA06",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Mapa do Arquiteto · 16 · Paridade e lógica. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -12401,38 +12420,40 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Dividindo 13 por 2, qual é o resto?",
+                    "prompt": "n é um número inteiro qualquer. Qual conta dá sempre um número ímpar?",
                     "hints": [
-                      "Forme pares com as 13 peças. Quantos pares inteiros dá?",
-                      "6 pares são 12 peças. Quantas ficam sozinhas?"
+                      "2n é sempre par. O que acontece quando você soma 1?",
+                      "Teste cada conta com n = 1 e com n = 2."
                     ],
-                    "kind": "numeric",
+                    "kind": "choice",
                     "config": {
-                      "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"]
+                      "choices": [
+                        {
+                          "id": "opcao-e58f4a8587f667217d231d88",
+                          "label": "n + 1"
+                        },
+                        {
+                          "id": "opcao-4bab19e97b837bec9cd64b4f",
+                          "label": "2n + 1"
+                        },
+                        {
+                          "id": "opcao-c20eb3af8356bf663dd9caaf",
+                          "label": "3n"
+                        },
+                        {
+                          "id": "opcao-7c0dce9c14beb705b0ad6a60",
+                          "label": "2n + 2"
+                        }
+                      ]
                     },
                     "solution": {
-                      "value": 1.0,
-                      "tolerance": 0,
-                      "misreads": [
-                        {
-                          "value": 0,
-                          "feedback": "Resto 0 é de número par. Com 13 peças, todas formam par?"
-                        },
-                        {
-                          "value": 6,
-                          "feedback": "6 é a quantidade de pares. O resto é o que sobra."
-                        },
-                        {
-                          "value": 2,
-                          "feedback": "Se sobrassem 2, dava mais um par."
-                        },
-                        {
-                          "value": 3,
-                          "feedback": "Se sobrassem 3, dava mais um par."
-                        }
-                      ],
-                      "explanation": "6 pares são 12 peças. Sobra 1. Por isso 13 é ímpar."
+                      "answerId": "opcao-4bab19e97b837bec9cd64b4f",
+                      "feedbackByChoiceId": {
+                        "opcao-e58f4a8587f667217d231d88": "Com n = 1, dá 2, que é par.",
+                        "opcao-c20eb3af8356bf663dd9caaf": "Com n = 2, dá 6, que é par.",
+                        "opcao-7c0dce9c14beb705b0ad6a60": "Par mais 2 continua par."
+                      },
+                      "explanation": "2n é par para qualquer n. Somando 1, o resultado é sempre ímpar."
                     },
                     "representationTools": "math-board"
                   }
@@ -12503,11 +12524,11 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 13",
-        "description": "Resolver, conferir e explicar uma relação de gavetas.",
+        "description": "Contar posições sem esquecer as pontas e usar o pior caso para ter certeza.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Contar posições sem esquecer as pontas e usar o pior caso para ter certeza.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -12571,10 +12592,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Você guarda 7 peças em 6 caixas. Alguma caixa fica com pelo menos quantas peças?",
+                    "prompt": "São 25 bolinhas em 6 potes. De qualquer jeito, o pote mais cheio tem pelo menos quantas?",
                     "hints": [
-                      "Ponha 1 peça em cada uma das 6 caixas. Quantas sobram?",
-                      "Sobra 1 peça. Em que caixa ela pode ir?"
+                      "Reparta do jeito mais igual. Quantas ficam em cada pote?",
+                      "Ficam 4 em cada um e sobra 1."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -12582,31 +12603,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 2.0,
+                      "value": 5,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 1,
-                          "feedback": "Com 1 peça em cada caixa, você guarda só 6. E a que falta?"
+                          "value": 4,
+                          "feedback": "Com 4 em cada um, cabem só 24. Falta guardar a 25ª."
                         },
                         {
-                          "value": 7,
-                          "feedback": "Pode acontecer de todas irem para a mesma caixa, mas não é certo. O que acontece sempre?"
+                          "value": 25,
+                          "feedback": "Isso pode acontecer, mas não é obrigado."
                         },
                         {
                           "value": 6,
-                          "feedback": "6 é o número de caixas. A pergunta é sobre as peças."
+                          "feedback": "Repartindo por igual, nenhum precisa chegar a 6."
                         },
                         {
-                          "value": 3,
-                          "feedback": "Dá para guardar todas sem nenhuma caixa ter 3. Tente espalhar."
-                        },
-                        {
-                          "value": 0,
-                          "feedback": "Com todas as peças guardadas, alguma caixa tem peça."
+                          "value": 19,
+                          "feedback": "Isso pode acontecer, mas reparta do jeito mais igual."
                         }
                       ],
-                      "explanation": "Com 1 em cada caixa, só cabem 6. A peça que sobra vai para uma caixa que já tem 1. Essa fica com 2."
+                      "explanation": "6 × 4 = 24. A 25ª bolinha entra em algum pote, que fica com 5."
                     },
                     "representationTools": "math-board"
                   }
@@ -12677,11 +12694,11 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 14",
-        "description": "Resolver, conferir e explicar uma relação de gavetas.",
+        "description": "Contar posições sem esquecer as pontas e usar o pior caso para ter certeza.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Contar posições sem esquecer as pontas e usar o pior caso para ter certeza.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -12745,10 +12762,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Você guarda 3 peças em 2 caixas. Alguma caixa fica com pelo menos quantas peças?",
+                    "prompt": "Numa sala há 40 pessoas. Pelo menos quantas fazem aniversário no mesmo mês, com certeza?",
                     "hints": [
-                      "Ponha 1 peça em cada uma das 2 caixas. Quantas sobram?",
-                      "Sobra 1 peça. Em que caixa ela pode ir?"
+                      "Os meses são as caixas. Quantas são?",
+                      "São 12 meses. 40 ÷ 12 dá 3 em cada e sobram 4."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -12756,23 +12773,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 2.0,
+                      "value": 4,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 1,
-                          "feedback": "Com 1 peça em cada caixa, você guarda só 2. E a que falta?"
-                        },
-                        {
                           "value": 3,
-                          "feedback": "Pode acontecer de todas irem para a mesma caixa, mas não é certo. O que acontece sempre?"
+                          "feedback": "Com 3 por mês, são só 36 pessoas. Faltam 4."
                         },
                         {
-                          "value": 0,
-                          "feedback": "Com todas as peças guardadas, alguma caixa tem peça."
+                          "value": 12,
+                          "feedback": "12 é a quantidade de meses."
+                        },
+                        {
+                          "value": 28,
+                          "feedback": "Você fez 40 − 12. Reparta as pessoas pelos meses."
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "Repartindo por igual, nenhum mês precisa chegar a 5."
                         }
                       ],
-                      "explanation": "Com 1 em cada caixa, só cabem 2. A peça que sobra vai para uma caixa que já tem 1. Essa fica com 2."
+                      "explanation": "12 × 3 = 36. As outras 4 pessoas caem em algum mês: um deles tem pelo menos 4."
                     },
                     "representationTools": "math-board"
                   }
@@ -12843,11 +12864,11 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 15",
-        "description": "Resolver, conferir e explicar uma relação de gavetas.",
+        "description": "Contar posições sem esquecer as pontas e usar o pior caso para ter certeza.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Contar posições sem esquecer as pontas e usar o pior caso para ter certeza.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -12911,10 +12932,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Você guarda 4 peças em 3 caixas. Alguma caixa fica com pelo menos quantas peças?",
+                    "prompt": "Uma gaveta tem 10 meias azuis e 10 pretas, misturadas. No escuro, quantas meias você tira para ter certeza de um par da mesma cor?",
                     "hints": [
-                      "Ponha 1 peça em cada uma das 3 caixas. Quantas sobram?",
-                      "Sobra 1 peça. Em que caixa ela pode ir?"
+                      "Imagine o pior caso: as duas primeiras são de cores diferentes.",
+                      "Com uma de cada cor na mão, o que acontece na próxima?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -12922,27 +12943,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 2.0,
+                      "value": 3,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 1,
-                          "feedback": "Com 1 peça em cada caixa, você guarda só 3. E a que falta?"
+                          "value": 2,
+                          "feedback": "Podem sair uma azul e uma preta."
+                        },
+                        {
+                          "value": 11,
+                          "feedback": "11 seria para ter certeza das duas cores. Aqui basta um par igual."
                         },
                         {
                           "value": 4,
-                          "feedback": "Pode acontecer de todas irem para a mesma caixa, mas não é certo. O que acontece sempre?"
+                          "feedback": "Com 3 já há certeza."
                         },
                         {
-                          "value": 3,
-                          "feedback": "3 é o número de caixas. A pergunta é sobre as peças."
-                        },
-                        {
-                          "value": 0,
-                          "feedback": "Com todas as peças guardadas, alguma caixa tem peça."
+                          "value": 12,
+                          "feedback": "Você pensou em um par de uma cor escolhida. Serve qualquer cor."
                         }
                       ],
-                      "explanation": "Com 1 em cada caixa, só cabem 3. A peça que sobra vai para uma caixa que já tem 1. Essa fica com 2."
+                      "explanation": "No pior caso saem uma azul e uma preta. A 3ª repete uma das cores."
                     },
                     "representationTools": "math-board"
                   }
@@ -13013,11 +13034,11 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 16",
-        "description": "Resolver, conferir e explicar uma relação de gavetas.",
+        "description": "Contar posições sem esquecer as pontas e usar o pior caso para ter certeza.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Contar posições sem esquecer as pontas e usar o pior caso para ter certeza.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -13081,10 +13102,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Você guarda 5 peças em 4 caixas. Alguma caixa fica com pelo menos quantas peças?",
+                    "prompt": "Um saco tem muitas balas de 3 sabores. Sem olhar, quantas você tira para ter certeza de 3 do mesmo sabor?",
                     "hints": [
-                      "Ponha 1 peça em cada uma das 4 caixas. Quantas sobram?",
-                      "Sobra 1 peça. Em que caixa ela pode ir?"
+                      "Quantas balas você pode ter sem nenhum sabor chegar a 3?",
+                      "No pior caso são 2 de cada sabor: 6 balas."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -13092,31 +13113,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 2.0,
+                      "value": 7,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 1,
-                          "feedback": "Com 1 peça em cada caixa, você guarda só 4. E a que falta?"
+                          "value": 3,
+                          "feedback": "As 3 podem ser de sabores diferentes."
                         },
                         {
-                          "value": 5,
-                          "feedback": "Pode acontecer de todas irem para a mesma caixa, mas não é certo. O que acontece sempre?"
+                          "value": 6,
+                          "feedback": "Podem sair 2 de cada sabor."
+                        },
+                        {
+                          "value": 9,
+                          "feedback": "9 é mais do que precisa. Pense em 2 de cada."
                         },
                         {
                           "value": 4,
-                          "feedback": "4 é o número de caixas. A pergunta é sobre as peças."
-                        },
-                        {
-                          "value": 3,
-                          "feedback": "Dá para guardar todas sem nenhuma caixa ter 3. Tente espalhar."
-                        },
-                        {
-                          "value": 0,
-                          "feedback": "Com todas as peças guardadas, alguma caixa tem peça."
+                          "feedback": "Com 4, ainda podem ser 2, 1 e 1."
                         }
                       ],
-                      "explanation": "Com 1 em cada caixa, só cabem 4. A peça que sobra vai para uma caixa que já tem 1. Essa fica com 2."
+                      "explanation": "Com 2 de cada sabor são 6 balas, sem 3 iguais. A 7ª completa 3 de algum."
                     },
                     "representationTools": "math-board"
                   }
@@ -13187,11 +13204,11 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 17",
-        "description": "Resolver, conferir e explicar uma relação de equacao.",
+        "description": "Resolver equações com a letra dos dois lados ou ao quadrado.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Resolver equações com a letra dos dois lados ou ao quadrado.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -13206,7 +13223,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF08MA09",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF08MA06",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Mapa do Arquiteto · 11 · Equações em teste. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -13255,10 +13285,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "3x + 6 = 18. Quanto vale x?",
+                    "prompt": "5x − 8 = 2x + 7. Quanto vale x?",
                     "hints": [
-                      "Tire 6 dos dois lados. Quanto vale 3x?",
-                      "3x vale 12. Divida por 3."
+                      "Tire 2x dos dois lados. O que sobra?",
+                      "Sobra 3x − 8 = 7. Agora some 8 dos dois lados."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -13266,27 +13296,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 4.0,
+                      "value": 5,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 12,
-                          "feedback": "12 é o valor de 3x. Falta dividir por 3."
+                          "value": -5,
+                          "feedback": "O 8 passa para o outro lado somando: 7 + 8 = 15."
                         },
                         {
-                          "value": 8,
-                          "feedback": "Você somou 6 a 18. Ele já está somado do lado esquerdo: é para tirar."
+                          "value": 15,
+                          "feedback": "15 é 3x. Falta dividir por 3."
                         },
                         {
-                          "value": 24,
-                          "feedback": "Você somou 6 a 18. Ele já está somado do lado esquerdo: é para tirar."
+                          "value": 1,
+                          "feedback": "Você juntou 7 − 8. O −8 vira + 8 do outro lado."
                         },
                         {
-                          "value": 9,
-                          "feedback": "3x quer dizer 3 vezes x. No fim, divida por 3, em vez de tirar 3."
+                          "value": 3,
+                          "feedback": "3 é quantos x sobram."
                         }
                       ],
-                      "explanation": "Tirando 6: 3x = 12. Dividindo por 3: x = 4. Confira: 3 × 4 + 6 = 18."
+                      "explanation": "5x − 2x = 7 + 8, então 3x = 15 e x = 5."
                     },
                     "representationTools": "math-board"
                   }
@@ -13357,11 +13387,11 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 18",
-        "description": "Resolver, conferir e explicar uma relação de equacao.",
+        "description": "Resolver equações com a letra dos dois lados ou ao quadrado.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Resolver equações com a letra dos dois lados ou ao quadrado.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -13376,7 +13406,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF08MA09",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF08MA06",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Mapa do Arquiteto · 11 · Equações em teste. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -13425,10 +13468,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "3x + 2 = 17. Quanto vale x?",
+                    "prompt": "x² = 49, e x é positivo. Quanto vale x?",
                     "hints": [
-                      "Tire 2 dos dois lados. Quanto vale 3x?",
-                      "3x vale 15. Divida por 3."
+                      "Que número vezes ele mesmo dá 49?",
+                      "6 × 6 = 36 e 8 × 8 = 64. Qual fica no meio?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -13436,27 +13479,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 5.0,
+                      "value": 7,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 15,
-                          "feedback": "15 é o valor de 3x. Falta dividir por 3."
+                          "value": 24.5,
+                          "feedback": "Você dividiu por 2. O x² é x vezes x, e não 2 vezes x."
                         },
                         {
-                          "value": 6.333333333333333,
-                          "feedback": "Você somou 2 a 17. Ele já está somado do lado esquerdo: é para tirar."
+                          "value": -7,
+                          "feedback": "(−7)² também dá 49, mas a pergunta pede o positivo."
                         },
                         {
-                          "value": 19,
-                          "feedback": "Você somou 2 a 17. Ele já está somado do lado esquerdo: é para tirar."
-                        },
-                        {
-                          "value": 12,
-                          "feedback": "3x quer dizer 3 vezes x. No fim, divida por 3, em vez de tirar 3."
+                          "value": 9,
+                          "feedback": "9 × 9 = 81."
                         }
                       ],
-                      "explanation": "Tirando 2: 3x = 15. Dividindo por 3: x = 5. Confira: 3 × 5 + 2 = 17."
+                      "explanation": "7 × 7 = 49. O −7 também serviria, mas aqui x é positivo."
                     },
                     "representationTools": "math-board"
                   }

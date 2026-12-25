@@ -891,8 +891,17 @@ function readQuestion(one) {
       .replaceAll('×', ' vezes ')
       .replaceAll('÷', ' dividido por ')
       .replaceAll('−', ' menos ')
-      .replaceAll('²', ' ao quadrado ')
-      .replaceAll('³', ' ao cubo ')
+      .replace(/[⁻⁰¹²³⁴⁵⁶⁷⁸⁹]+/g, (e) =>
+        e === '²'
+          ? ' ao quadrado '
+          : e === '³'
+            ? ' ao cubo '
+            : ' elevado a ' +
+              [...e]
+                .map((c) => '⁰¹²³⁴⁵⁶⁷⁸⁹'.indexOf(c))
+                .join('')
+                .replace('-1', 'menos '),
+      )
       .replaceAll('√', ' raiz de ')
       .replaceAll('π', ' pi ')
       .replaceAll('=', ' igual a ')
@@ -1067,3 +1076,349 @@ function learnHint() {
   msg(S.tipped === 2 ? second : first)
 }
 const stepCriteria = () => D.rubric
+// ---- Cenas ----
+// Cenas dos assuntos do 8º e do 9º ano. Cada uma recebe os seus números em `vis` e testa a ideia da pergunta.
+function long(x) {
+  return Number(x.toFixed(9))
+    .toLocaleString('pt-BR', { maximumFractionDigits: 9 })
+    .replace('-', '−')
+}
+const signed = (x) => (x < 0 ? '(' + long(x) + ')' : long(x)),
+  limit = (x, a, b) => Math.max(a, Math.min(b, x))
+// O controle anda de `d` em `d`. Quando o caminho é comprido, `D` dá o passo maior.
+function dial(k, l, v, min, max, d = 1, leap = 0) {
+  const jump = (n, sign) =>
+      btn(
+        sign < 0 ? '−' + (leap ? long(n) : '') : '+' + (leap ? long(n) : ''),
+        'edit({' + k + ':' + Number(limit(v + sign * n, min, max).toFixed(6)) + '})',
+        false,
+        ((sign < 0 ? v <= min : v >= max) ? 'disabled ' : '') +
+          'aria-label="' +
+          (sign < 0 ? 'Diminuir ' : 'Aumentar ') +
+          l +
+          (leap ? ' ' + long(n) : '') +
+          '"',
+      ),
+    big = leap ? jump(leap, -1) : '',
+    more = leap ? jump(leap, 1) : ''
+  return flex(big + jump(d, -1) + '<b>' + l + ' ' + long(v) + '</b>' + jump(d, 1) + more)
+}
+const trace = (path, c, w = 3, fill = 'none', more = '') =>
+  '<path d="' +
+  path +
+  '" fill="' +
+  fill +
+  '" stroke="' +
+  c +
+  '" stroke-width="' +
+  w +
+  '" stroke-linejoin="round" stroke-linecap="round" ' +
+  more +
+  '/>'
+const dashed = 'stroke-dasharray="6 6"'
+const scenes = {
+  // Teste um valor: as contas da pergunta são refeitas com ele.
+  test({
+    cap = 'Teste um número',
+    l = 'x',
+    min = 0,
+    max = 20,
+    start = 0,
+    d = 1,
+    leap = 0,
+    rows,
+    art = '',
+  }) {
+    const v = S.v ?? start
+    return panel(
+      cap,
+      rows
+        .map(([text, sum, goal, tag], k) => {
+          const whole = calc(sum, { v }),
+            rest = typeof tag === 'number',
+            r = rest ? whole % tag : whole,
+            mood = tag === 'par' ? (r % 2 ? ' · ímpar' : ' · par') : '',
+            shown = text.replaceAll('{v}', signed(v))
+          if (rest)
+            return (
+              (text === rows[k - 1]?.[0]
+                ? ''
+                : big(shown + (text === '{v}' ? '' : ' = ' + long(whole)))) +
+              readout('Dividido por ' + tag + ', sobra', r)
+            )
+          return (
+            big(shown + ' = ' + long(whole) + mood) +
+            (goal == null ? '' : readout('Precisa dar', long(goal)))
+          )
+        })
+        .join('') + art,
+      dial('v', l, v, min, max, d, leap),
+    )
+  },
+  // A fila aparece um lugar de cada vez. A regra é que leva até os lugares de longe.
+  seq({ vals, names, cap = 'Abra os lugares da fila e ache a regra', first = 1 }) {
+    const v = S.v ?? 2
+    return panel(
+      cap,
+      flex(
+        vals
+          .slice(0, v)
+          .map((x, k) =>
+            chip(
+              '<span>' +
+                (typeof x === 'number' ? long(x) : x) +
+                '<br><small>' +
+                (names ? names[k] : k + first + 'º') +
+                '</small></span>',
+              k % 2 ? 'white' : '#dceefa',
+            ),
+          )
+          .join(''),
+      ) + readout('Abertos', v),
+      dial('v', 'Lugares', v, 1, vals.length),
+    )
+  },
+  // Reparta pelas caixas. Uma volta completa põe um em cada caixa.
+  bins({
+    n,
+    boxes,
+    name = 'peças',
+    box = 'Caixa',
+    cap = 'Reparta do jeito mais igual que der',
+    free,
+  }) {
+    const bins = S.bins || Array(boxes).fill(0),
+      left = n - sum(bins)
+    return panel(
+      cap,
+      flex(
+        bins
+          .map((x, k) =>
+            btn(
+              x,
+              'edit({bins:' + JSON.stringify(bins.map((b, j) => b + (j === k))) + '})',
+              x > 0,
+              (left ? '' : 'disabled ') + 'aria-label="' + box + ' ' + (k + 1) + ': ' + x + '"',
+            ),
+          )
+          .join(''),
+      ) +
+        big(
+          free ? 'Ao todo: ' + sum(bins) + ' ' + name : 'Faltam ' + left + ' de ' + n + ' ' + name,
+        ),
+      flex(
+        btn(
+          'Uma volta completa',
+          'edit({bins:' + JSON.stringify(bins.map((x) => x + 1)) + '})',
+          false,
+          left < boxes ? 'disabled' : '',
+        ) + btn('Esvaziar', 'edit({bins:null})'),
+      ),
+    )
+  },
+  // Cada lugar tem as suas opções. Você decide quantas.
+  slots({ names, max = 10, cap = 'Quantas opções cabem em cada lugar?' }) {
+    const v = names.map((_, k) => S['p' + k] ?? 1)
+    return panel(
+      cap,
+      big(v.join(' × ') + ' = ' + long(v.reduce((a, b) => a * b))),
+      names.map((l, k) => dial('p' + k, l, v[k], 1, Array.isArray(max) ? max[k] : max)).join(''),
+    )
+  },
+  // Dois grupos que se cruzam: quem está nos dois entra uma vez só.
+  sets({ a, b, na, nb, total }) {
+    const v = S.v ?? 0
+    return panel(
+      'Ponha no meio quem está nos dois',
+      svg(
+        '<circle cx="150" cy="95" r="80" fill="' +
+          blue +
+          '" opacity=".22"/><circle cx="250" cy="95" r="80" fill="' +
+          pink +
+          '" opacity=".22"/>' +
+          txt(112, 78, 'Só ' + a) +
+          txt(288, 78, 'Só ' + b) +
+          txt(200, 78, 'Os dois') +
+          txt(112, 112, na - v) +
+          txt(200, 112, v) +
+          txt(288, 112, nb - v),
+      ) +
+        readout('Total de ' + a, na) +
+        readout('Total de ' + b, nb) +
+        (total ? readout('Ao todo', total) : ''),
+      dial('v', 'Nos dois', v, 0, Math.min(na, nb)),
+    )
+  },
+  // Um círculo e o furo: a área que sobra é a diferença das duas.
+  ring({ R, r = 0, unit = '', square }) {
+    const s = 84 / R,
+      v = S.v ?? 0
+    return panel(
+      square
+        ? 'O círculo encosta nos quatro lados'
+        : r
+          ? 'Tire do círculo grande o furo do meio'
+          : 'Raio e contorno',
+      svg(
+        (square ? trace('M116 11h168v168h-168z', 'var(--berry)', 4) + txt(306, 100, square) : '') +
+          point(200, 95, 84, teal).replace('/>', ' opacity=".35"/>') +
+          (r
+            ? point(200, 95, r * s, 'white') +
+              line(200, 95, 200 - r * s, 95, pink, 3) +
+              txt(200 - (r * s) / 2, 88, r)
+            : '') +
+          line(200, 95, 200 + 84 * 0.7, 95 - 84 * 0.71, blue, 3) +
+          txt(200 + 84 * 0.42 + 10, 95 - 84 * 0.42 + 14, square ? 'raio' : R) +
+          point(200, 95, 4),
+      ) +
+        (square
+          ? ''
+          : big(
+              [
+                'Raio de fora: ' + R + unit,
+                'Área de fora: ' + R + ' × ' + R + ' × π',
+                r ? 'Área do furo: ' + r + ' × ' + r + ' × π' : 'Contorno: 2 × ' + R + ' × π',
+              ][v],
+            )),
+      square ? '' : dial('v', 'Passo', v, 0, 2),
+    )
+  },
+  // P anda e as duas distâncias aparecem.
+  locus({ kind, names = ['A', 'B'] }) {
+    const x = S.v ?? 1,
+      y = S.u ?? 1
+    let art, da, db
+    if (kind === 'mediatriz') {
+      const X = (t) => 60 + t * 35,
+        Y = (t) => 165 - t * 28
+      da = Math.hypot(x, y)
+      db = Math.hypot(x - 8, y)
+      art =
+        line(X(0), Y(0), X(8), Y(0), 'var(--edge)', 4) +
+        line(X(0), Y(0), X(x), Y(y), blue, 3) +
+        line(X(8), Y(0), X(x), Y(y), pink, 3) +
+        point(X(0), Y(0), 7, blue) +
+        point(X(8), Y(0), 7, pink) +
+        point(X(x), Y(y), 8) +
+        txt(X(0) - 18, Y(0) + 5, names[0]) +
+        txt(X(8) + 18, Y(0) + 5, names[1]) +
+        txt(X(x), Y(y) - 12, 'P')
+    } else {
+      const X = (t) => 60 + t * 34,
+        Y = (t) => 172 - t * 30,
+        a = (35 * Math.PI) / 180
+      da = y
+      db = Math.abs(x * Math.sin(2 * a) - y * Math.cos(2 * a))
+      const t = x * Math.cos(2 * a) + y * Math.sin(2 * a)
+      art =
+        line(X(0), Y(0), X(9), Y(0), blue, 4) +
+        line(X(0), Y(0), X(5.2 * Math.cos(2 * a)), Y(5.2 * Math.sin(2 * a)), pink, 4) +
+        trace('M' + X(x) + ' ' + Y(y) + 'V' + Y(0), blue, 3, 'none', dashed) +
+        trace(
+          'M' + X(x) + ' ' + Y(y) + 'L' + X(t * Math.cos(2 * a)) + ' ' + Y(t * Math.sin(2 * a)),
+          pink,
+          3,
+          'none',
+          dashed,
+        ) +
+        point(X(x), Y(y), 8) +
+        txt(X(x) + 14, Y(y) - 8, 'P')
+    }
+    const show = (n) => long(Math.round(n * 10) / 10)
+    return panel(
+      'Leve P até as duas distâncias ficarem iguais',
+      svg(art) + readout('Até ' + names[0], show(da)) + readout('Até ' + names[1], show(db)),
+      dial('v', 'Para o lado', x, 0, 8) + dial('u', 'Para cima', y, 0, 5),
+    )
+  },
+  // Quatro lugares com pilhas: toque para mudar a altura e compare as duas vistas.
+  views({ front, side, top = 2 }) {
+    const h = S.h || [0, 0, 0, 0],
+      sees = [Math.max(h[0], h[2]), Math.max(h[1], h[3])],
+      left = [Math.max(h[0], h[1]), Math.max(h[2], h[3])]
+    return panel(
+      'Toque nas pilhas para mudar a altura',
+      grid(2, 2, (k) =>
+        btn(
+          h[k],
+          'edit({h:' + JSON.stringify(h.map((x, j) => (j === k ? (x + 1) % (top + 1) : x))) + '})',
+          h[k] > 0,
+          'aria-label="Pilha ' + (k + 1) + ': ' + h[k] + '"',
+        ),
+      ) +
+        readout('De frente', sees.join(' e ') + ' · precisa ser ' + front.join(' e ')) +
+        readout('De lado', left.join(' e ') + ' · precisa ser ' + side.join(' e ')) +
+        readout('Cubos', sum(h)),
+      flex(btn('Esvaziar', 'edit({h:null})')),
+    )
+  },
+  // A diagonal separa o paralelogramo em dois triângulos. Gire um deles até cobrir o outro.
+  halves({ ang }) {
+    const v = S.v ?? 0,
+      pts = [
+        [105, 165],
+        [265, 165],
+        [295, 45],
+        [135, 45],
+      ].map((p) => p.join(' ')),
+      tri = 'M' + [pts[0], pts[1], pts[3]].join('L') + 'Z'
+    return panel(
+      'Gire o triângulo rosa em volta do meio',
+      svg(
+        trace('M' + pts.join('L') + 'Z', 'var(--berry)', 4, '#dceefa') +
+          trace('M' + pts[1] + 'L' + pts[3], 'var(--berry)', 3) +
+          trace(
+            tri,
+            pink,
+            3,
+            '#f7b8cf',
+            'fill-opacity=".7" transform="rotate(' + v + ' 200 105)"',
+          ) +
+          point(200, 105, 5) +
+          txt(84, 172, ang + '°') +
+          txt(288, 172, '?'),
+      ) + readout('Giro', v + '°'),
+      dial('v', 'Giro', v, 0, 180, 30),
+    )
+  },
+  // O mesmo corte, paralelo à base, num cilindro e num cone.
+  slice({ r }) {
+    const v = S.v ?? 0,
+      H = 130,
+      y = 160 - (v / 4) * H,
+      k = 1 - v / 4,
+      oval = (x, w, at, c, more = '') =>
+        '<ellipse cx="' +
+        x +
+        '" cy="' +
+        at +
+        '" rx="' +
+        w +
+        '" ry="' +
+        w / 4 +
+        '" fill="' +
+        c +
+        '" stroke="var(--berry)" stroke-width="3" ' +
+        more +
+        '/>'
+    return panel(
+      'Suba o corte e compare os dois círculos',
+      svg(
+        oval(110, 60, 160, 'none') +
+          line(50, 160, 50, 30, 'var(--berry)', 3) +
+          line(170, 160, 170, 30, 'var(--berry)', 3) +
+          oval(110, 60, 30, 'none') +
+          oval(110, 60, y, teal, 'fill-opacity=".7"') +
+          oval(290, 60, 160, 'none') +
+          line(230, 160, 290, 30, 'var(--berry)', 3) +
+          line(350, 160, 290, 30, 'var(--berry)', 3) +
+          (k ? oval(290, 60 * k, y, pink, 'fill-opacity=".7"') : point(290, 30, 4, pink)),
+      ) +
+        readout('Altura do corte', v ? v + '/4 da altura' : 'na base') +
+        readout('Raio no cilindro', r) +
+        readout('Raio no cone', long(r * k)),
+      dial('v', 'Corte', v, 0, 3),
+    )
+  },
+}
+// ---- Fim das cenas ----

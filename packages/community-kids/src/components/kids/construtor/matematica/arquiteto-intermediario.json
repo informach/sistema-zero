@@ -374,14 +374,14 @@
     "id": "b51c1c03-6bd7-563a-abea-8236a95aa2ed",
     "atividade": "Intermediário · Desafio 123",
     "etapa": 0,
-    "tipo": "numeric",
+    "tipo": "choice",
     "transferencia": false
   },
   {
     "id": "957ef08e-cfd0-5a7a-a897-9db6870fa2fd",
     "atividade": "Intermediário · Desafio 124",
     "etapa": 0,
-    "tipo": "numeric",
+    "tipo": "choice",
     "transferencia": false
   },
   {
@@ -472,7 +472,7 @@
     "id": "fe6f85e9-f4fe-5001-9e83-c712821255ce",
     "atividade": "Intermediário · Desafio 59",
     "etapa": 0,
-    "tipo": "numeric",
+    "tipo": "choice",
     "transferencia": false
   },
   {
@@ -682,7 +682,7 @@
     "id": "e6b26ac2-2697-5b69-9538-ffd8dbb6182a",
     "atividade": "Intermediário · Desafio 89",
     "etapa": 0,
-    "tipo": "numeric",
+    "tipo": "choice",
     "transferencia": false
   },
   {
@@ -1193,7 +1193,7 @@
     "id": "4109087c-29d2-57fa-bb73-33d08baf1ba4",
     "atividade": "Intermediário · Desafio 134",
     "etapa": 0,
-    "tipo": "numeric",
+    "tipo": "choice",
     "transferencia": false
   },
   {
@@ -1277,7 +1277,7 @@
     "id": "8f4d3377-8441-58d7-9c09-6c8652be89ca",
     "atividade": "Intermediário · Desafio 143",
     "etapa": 0,
-    "tipo": "numeric",
+    "tipo": "choice",
     "transferencia": false
   },
   {
@@ -1578,7 +1578,7 @@
     "id": "75f74543-f5a8-57a3-8302-b3fd5d381086",
     "atividade": "Intermediário · Desafio 42",
     "etapa": 0,
-    "tipo": "numeric",
+    "tipo": "choice",
     "transferencia": false
   },
   {
@@ -1592,7 +1592,7 @@
     "id": "566958e6-8402-573c-aad7-ba38b39194d6",
     "atividade": "Intermediário · Desafio 83",
     "etapa": 0,
-    "tipo": "numeric",
+    "tipo": "choice",
     "transferencia": false
   },
   {
@@ -1627,7 +1627,7 @@
     "id": "ee641acf-1945-547e-954a-95cadfee493c",
     "atividade": "Intermediário · Desafio 92",
     "etapa": 0,
-    "tipo": "numeric",
+    "tipo": "choice",
     "transferencia": false
   },
   {
@@ -2775,7 +2775,7 @@
     "id": "ba749d2a-ac78-5ec3-884a-54fa3b81af13",
     "atividade": "Intermediário · Desafio 67",
     "etapa": 0,
-    "tipo": "numeric",
+    "tipo": "choice",
     "transferencia": false
   },
   {

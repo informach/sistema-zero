@@ -195,11 +195,11 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 16",
-        "description": "Resolver, conferir e explicar uma relação de potencias.",
+        "description": "Resolver equações com x² usando a raiz quadrada.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Resolver equações com x² usando a raiz quadrada.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -214,7 +214,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF08MA09",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Mapa do Arquiteto · 10 · Potências e expressões. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -263,46 +270,31 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual número positivo, vezes ele mesmo, dá 16?",
-                    "hints": [
-                      "Teste 3 × 3 e suba.",
-                      "3 × 3 = 9. É pouco ou é muito? Teste o próximo número."
-                    ],
+                    "prompt": "Que número negativo, vezes ele mesmo, dá 49?",
+                    "hints": ["Que número positivo dá 49?", "7 × 7 = 49. Quanto é −7 × −7?"],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 4.0,
+                      "value": -7,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 8,
-                          "feedback": "Você dividiu 16 por 2. Procure um número que, vezes ele mesmo, dá 16."
+                          "value": 7,
+                          "feedback": "7 × 7 = 49, mas a pergunta pede o número negativo."
                         },
                         {
-                          "value": -4,
-                          "feedback": "−4 vezes −4 também dá 16, mas a pergunta pede o número positivo."
+                          "value": -49,
+                          "feedback": "−49 vezes ele mesmo dá 2.401."
                         },
                         {
-                          "value": 16,
-                          "feedback": "16 × 16 passa muito de 16. Procure um número menor."
-                        },
-                        {
-                          "value": 3,
-                          "feedback": "3 × 3 = 9. É pouco: suba um."
-                        },
-                        {
-                          "value": 5,
-                          "feedback": "5 × 5 = 25. É muito: desça um."
-                        },
-                        {
-                          "value": 256,
-                          "feedback": "Você fez 16 × 16. Aqui o 16 já é o resultado."
+                          "value": -24.5,
+                          "feedback": "Você dividiu por 2. Procure um número vezes ele mesmo."
                         }
                       ],
-                      "explanation": "4 × 4 = 16. Dizemos que 4 é a raiz quadrada de 16."
+                      "explanation": "−7 × −7 = 49, porque menos vezes menos dá mais. As duas soluções de x² = 49 são 7 e −7."
                     },
                     "representationTools": "math-board"
                   }
@@ -373,11 +365,11 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 17",
-        "description": "Resolver, conferir e explicar uma relação de potencias.",
+        "description": "Resolver equações com x² usando a raiz quadrada.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Resolver equações com x² usando a raiz quadrada.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -392,7 +384,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF08MA09",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Mapa do Arquiteto · 10 · Potências e expressões. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -441,10 +440,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual número positivo, vezes ele mesmo, dá 36?",
+                    "prompt": "3x² = 75. Quanto vale o x positivo?",
                     "hints": [
-                      "Teste 5 × 5 e suba.",
-                      "5 × 5 = 25. É pouco ou é muito? Teste o próximo número."
+                      "Primeiro descubra x². 3 vezes o quê dá 75?",
+                      "x² = 25. Que número vezes ele mesmo dá 25?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -452,35 +451,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 6.0,
+                      "value": 5,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 18,
-                          "feedback": "Você dividiu 36 por 2. Procure um número que, vezes ele mesmo, dá 36."
+                          "value": 25,
+                          "feedback": "25 é o x². Falta a raiz quadrada."
                         },
                         {
-                          "value": -6,
-                          "feedback": "−6 vezes −6 também dá 36, mas a pergunta pede o número positivo."
+                          "value": 12.5,
+                          "feedback": "x² é x vezes x, e não x vezes 2."
                         },
                         {
-                          "value": 36,
-                          "feedback": "36 × 36 passa muito de 36. Procure um número menor."
+                          "value": -5,
+                          "feedback": "−5 também resolve, mas a pergunta pede o positivo."
                         },
                         {
-                          "value": 5,
-                          "feedback": "5 × 5 = 25. É pouco: suba um."
-                        },
-                        {
-                          "value": 7,
-                          "feedback": "7 × 7 = 49. É muito: desça um."
-                        },
-                        {
-                          "value": 1296,
-                          "feedback": "Você fez 36 × 36. Aqui o 36 já é o resultado."
+                          "value": 15,
+                          "feedback": "Primeiro divida 75 por 3. Depois ache a raiz."
                         }
                       ],
-                      "explanation": "6 × 6 = 36. Dizemos que 6 é a raiz quadrada de 36."
+                      "explanation": "75 ÷ 3 = 25, e 5 × 5 = 25. O x positivo é 5."
                     },
                     "representationTools": "math-board"
                   }
@@ -551,11 +542,11 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 18",
-        "description": "Resolver, conferir e explicar uma relação de potencias.",
+        "description": "Resolver equações com x² usando a raiz quadrada.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Resolver equações com x² usando a raiz quadrada.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -570,7 +561,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF08MA09",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Mapa do Arquiteto · 10 · Potências e expressões. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -619,10 +617,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual número positivo, vezes ele mesmo, dá 64?",
+                    "prompt": "Um tapete quadrado tem 2,25 m² de área. Quantos metros mede o lado?",
                     "hints": [
-                      "Teste 7 × 7 e suba.",
-                      "7 × 7 = 49. É pouco ou é muito? Teste o próximo número."
+                      "Que número, vezes ele mesmo, dá 2,25?",
+                      "1 × 1 = 1 é pouco e 2 × 2 = 4 é muito. Teste no meio."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -630,35 +628,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 8.0,
+                      "value": 1.5,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 32,
-                          "feedback": "Você dividiu 64 por 2. Procure um número que, vezes ele mesmo, dá 64."
+                          "value": 1.125,
+                          "feedback": "Você dividiu por 2. O lado, vezes ele mesmo, dá a área."
                         },
                         {
-                          "value": -8,
-                          "feedback": "−8 vezes −8 também dá 64, mas a pergunta pede o número positivo."
+                          "value": 0.5625,
+                          "feedback": "Você dividiu por 4, como se 2,25 fosse o contorno."
                         },
                         {
-                          "value": 64,
-                          "feedback": "64 × 64 passa muito de 64. Procure um número menor."
-                        },
-                        {
-                          "value": 7,
-                          "feedback": "7 × 7 = 49. É pouco: suba um."
+                          "value": 15,
+                          "feedback": "Falta a vírgula. Um lado de 15 m daria 225 m²."
                         },
                         {
                           "value": 9,
-                          "feedback": "9 × 9 = 81. É muito: desça um."
-                        },
-                        {
-                          "value": 4096,
-                          "feedback": "Você fez 64 × 64. Aqui o 64 já é o resultado."
+                          "feedback": "O contorno de um quadrado é outra conta. Procure o lado."
                         }
                       ],
-                      "explanation": "8 × 8 = 64. Dizemos que 8 é a raiz quadrada de 64."
+                      "explanation": "1,5 × 1,5 = 2,25. O lado mede 1,5 m."
                     },
                     "representationTools": "math-board"
                   }
@@ -910,11 +900,11 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 20",
-        "description": "Resolver, conferir e explicar uma relação de angulos.",
+        "description": "Achar os ângulos de um polígono regular e descobrir quantos lados ele tem.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Achar os ângulos de um polígono regular e descobrir quantos lados ele tem.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -929,7 +919,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF08MA15",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF09MA15",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Mapa do Arquiteto · 24 · Ângulos e setores. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -978,10 +981,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um polígono regular, com lados e ângulos iguais, tem 4 lados. Quanto somam os ângulos de dentro dele?",
+                    "prompt": "Um hexágono regular tem 6 lados iguais e 6 ângulos iguais. Quanto mede cada ângulo de dentro?",
                     "hints": [
-                      "Escolha um canto e ligue ele aos outros. Quantos triângulos aparecem?",
-                      "Aparecem 2 triângulos. Os ângulos de cada um somam 180°."
+                      "Corte o hexágono em triângulos, saindo de um canto só. Quantos são?",
+                      "São 4 triângulos: 4 × 180° = 720°. Divida pelos 6 ângulos."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -992,27 +995,27 @@
                       }
                     },
                     "solution": {
-                      "value": 360.0,
+                      "value": 120,
                       "tolerance": 0,
                       "misreads": [
                         {
                           "value": 720,
-                          "feedback": "Você usou 4 triângulos. De um canto saem só 2."
+                          "feedback": "720° é a soma dos seis. A pergunta é cada um."
                         },
                         {
-                          "value": 540,
-                          "feedback": "Você usou 3 triângulos. De um canto saem só 2."
-                        },
-                        {
-                          "value": 2,
-                          "feedback": "2 é o número de triângulos. Cada um soma 180°."
+                          "value": 60,
+                          "feedback": "60° é o giro em cada canto, por fora."
                         },
                         {
                           "value": 180,
-                          "feedback": "180° é um triângulo só. Quantos há no desenho?"
+                          "feedback": "São 4 triângulos, e não 6: 720 ÷ 6."
+                        },
+                        {
+                          "value": 108,
+                          "feedback": "108° é do polígono de 5 lados."
                         }
                       ],
-                      "explanation": "De um canto saem linhas que formam 2 triângulos. Cada um soma 180°: 2 × 180° = 360°."
+                      "explanation": "4 triângulos dão 720°. 720 ÷ 6 = 120°."
                     },
                     "representationTools": "math-board"
                   }
@@ -1083,11 +1086,11 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 21",
-        "description": "Resolver, conferir e explicar uma relação de angulos.",
+        "description": "Achar os ângulos de um polígono regular e descobrir quantos lados ele tem.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Achar os ângulos de um polígono regular e descobrir quantos lados ele tem.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -1102,7 +1105,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF08MA15",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF09MA15",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Mapa do Arquiteto · 24 · Ângulos e setores. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -1151,10 +1167,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um polígono regular, com lados e ângulos iguais, tem 5 lados. Quanto somam os ângulos de dentro dele?",
+                    "prompt": "Num polígono, os ângulos de dentro somam 1.260°. Quantos lados ele tem?",
                     "hints": [
-                      "Escolha um canto e ligue ele aos outros. Quantos triângulos aparecem?",
-                      "Aparecem 3 triângulos. Os ângulos de cada um somam 180°."
+                      "Cada triângulo soma 180°. Quantos triângulos são?",
+                      "1.260 ÷ 180 = 7 triângulos. Os lados são 2 a mais."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1165,35 +1181,27 @@
                       }
                     },
                     "solution": {
-                      "value": 540.0,
+                      "value": 9,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 900,
-                          "feedback": "Você usou 5 triângulos. De um canto saem só 3."
+                          "value": 7,
+                          "feedback": "7 são os triângulos. Os lados são 2 a mais."
                         },
                         {
-                          "value": 720,
-                          "feedback": "Você usou 4 triângulos. De um canto saem só 3."
+                          "value": 5,
+                          "feedback": "Os lados são 2 a mais que os triângulos, e não 2 a menos."
                         },
                         {
-                          "value": 3,
-                          "feedback": "3 é o número de triângulos. Cada um soma 180°."
+                          "value": 8,
+                          "feedback": "Com 8 lados a soma é 1.080°."
                         },
                         {
-                          "value": 360,
-                          "feedback": "360° é a soma dos ângulos de fora, ou de 4 lados. Conte os triângulos."
-                        },
-                        {
-                          "value": 180,
-                          "feedback": "180° é um triângulo só. Quantos há no desenho?"
-                        },
-                        {
-                          "value": 1080,
-                          "feedback": "Cada triângulo soma 180°, e não 360°."
+                          "value": 10,
+                          "feedback": "Com 10 lados a soma é 1.440°."
                         }
                       ],
-                      "explanation": "De um canto saem linhas que formam 3 triângulos. Cada um soma 180°: 3 × 180° = 540°."
+                      "explanation": "1.260 ÷ 180 = 7 triângulos. Um polígono tem 2 lados a mais que triângulos: 9."
                     },
                     "representationTools": "math-board"
                   }
@@ -1264,11 +1272,11 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 22",
-        "description": "Resolver, conferir e explicar uma relação de angulos.",
+        "description": "Achar os ângulos de um polígono regular e descobrir quantos lados ele tem.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Achar os ângulos de um polígono regular e descobrir quantos lados ele tem.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -1283,7 +1291,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF08MA15",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF09MA15",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Mapa do Arquiteto · 24 · Ângulos e setores. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -1332,10 +1353,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um polígono regular, com lados e ângulos iguais, tem 6 lados. Quanto somam os ângulos de dentro dele?",
+                    "prompt": "Num polígono regular, cada ângulo de dentro mede 150°. Quantos lados ele tem?",
                     "hints": [
-                      "Escolha um canto e ligue ele aos outros. Quantos triângulos aparecem?",
-                      "Aparecem 4 triângulos. Os ângulos de cada um somam 180°."
+                      "Por fora, quanto você gira em cada canto?",
+                      "Gira 180° − 150° = 30°. Quantos giros de 30° fecham 360°?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1346,35 +1367,27 @@
                       }
                     },
                     "solution": {
-                      "value": 720.0,
+                      "value": 12,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 1080,
-                          "feedback": "Você usou 6 triângulos. De um canto saem só 4."
+                          "value": 30,
+                          "feedback": "30° é o giro em cada canto. Quantos deles fecham 360°?"
                         },
                         {
-                          "value": 900,
-                          "feedback": "Você usou 5 triângulos. De um canto saem só 4."
+                          "value": 6,
+                          "feedback": "Com 6 lados, cada ângulo mede 120°."
                         },
                         {
-                          "value": 4,
-                          "feedback": "4 é o número de triângulos. Cada um soma 180°."
+                          "value": 10,
+                          "feedback": "Com 10 lados, cada ângulo mede 144°."
                         },
                         {
-                          "value": 360,
-                          "feedback": "360° é a soma dos ângulos de fora, ou de 4 lados. Conte os triângulos."
-                        },
-                        {
-                          "value": 180,
-                          "feedback": "180° é um triângulo só. Quantos há no desenho?"
-                        },
-                        {
-                          "value": 1440,
-                          "feedback": "Cada triângulo soma 180°, e não 360°."
+                          "value": 2.4,
+                          "feedback": "Divida 360 pelo giro de fora, que é 30°."
                         }
                       ],
-                      "explanation": "De um canto saem linhas que formam 4 triângulos. Cada um soma 180°: 4 × 180° = 720°."
+                      "explanation": "Em cada canto o giro é 30°. 360 ÷ 30 = 12 lados."
                     },
                     "representationTools": "math-board"
                   }
@@ -1445,11 +1458,11 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 23",
-        "description": "Resolver, conferir e explicar uma relação de pitagoras.",
+        "description": "Usar o Teorema de Tales e a semelhança para achar medidas.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Usar o Teorema de Tales e a semelhança para achar medidas.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -1464,7 +1477,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF09MA12",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF09MA14",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Mapa do Arquiteto · 21 · Triângulos semelhantes. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -1513,10 +1539,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um retângulo tem um lado de 30 e a diagonal de 78. Quanto mede o outro lado?",
+                    "prompt": "O corte é paralelo à base do triângulo. De um lado, os pedaços medem 4 e 2. Do outro, o de cima mede 6. Quanto mede o de baixo?",
                     "hints": [
-                      "A diagonal corta o retângulo em dois triângulos retângulos. Qual é a hipotenusa deles?",
-                      "A hipotenusa mede 78. Faça 78² − 30² = 6.084 − 900. Que número vezes ele mesmo dá isso?"
+                      "De um lado, 4 é quantas vezes 2?",
+                      "O pedaço de cima é o dobro do de baixo. Do outro lado também."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1524,31 +1550,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 72.0,
+                      "value": 3,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 48,
-                          "feedback": "Você tirou 30 de 78. Tire os quadrados: 78² − 30²."
+                          "value": 4,
+                          "feedback": "De 4 para 6 soma 2, mas aqui os lados se multiplicam."
                         },
                         {
-                          "value": 5184,
-                          "feedback": "5.184 é o quadrado do lado. Que número vezes ele mesmo dá 5.184?"
+                          "value": 12,
+                          "feedback": "O de baixo é a metade do de cima, e não o dobro."
                         },
                         {
-                          "value": 2592,
-                          "feedback": "Você dividiu 5.184 por 2. Procure o número que, vezes ele mesmo, dá 5.184."
+                          "value": 2,
+                          "feedback": "2 é do outro lado. Os dois só seriam iguais com 4 e 4."
                         },
                         {
-                          "value": 108,
-                          "feedback": "Você somou os lados. A conta é 78² − 30²."
-                        },
-                        {
-                          "value": 83.5703,
-                          "feedback": "Você somou os quadrados. O 78 já é a hipotenusa: tire."
+                          "value": 8,
+                          "feedback": "8 é maior que o pedaço de cima. Do outro lado, o de baixo é menor."
                         }
                       ],
-                      "explanation": "A hipotenusa mede 78. 78² − 30² = 6.084 − 900 = 5.184. 72 × 72 = 5.184. O outro lado mede 72."
+                      "explanation": "4 é o dobro de 2. Do outro lado vale o mesmo: 6 é o dobro de 3."
                     },
                     "representationTools": "math-board"
                   }
@@ -1619,11 +1641,11 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 24",
-        "description": "Resolver, conferir e explicar uma relação de pitagoras.",
+        "description": "Usar o Teorema de Tales e a semelhança para achar medidas.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Usar o Teorema de Tales e a semelhança para achar medidas.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -1638,7 +1660,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF09MA12",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF09MA14",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Mapa do Arquiteto · 21 · Triângulos semelhantes. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -1687,10 +1722,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um retângulo tem um lado de 10 e a diagonal de 26. Quanto mede o outro lado?",
+                    "prompt": "Na mesma hora, um muro de 3 m faz sombra de 4 m, e um prédio faz sombra de 20 m. Qual é a altura do prédio, em metros?",
                     "hints": [
-                      "A diagonal corta o retângulo em dois triângulos retângulos. Qual é a hipotenusa deles?",
-                      "A hipotenusa mede 26. Faça 26² − 10² = 676 − 100. Que número vezes ele mesmo dá isso?"
+                      "A sombra do prédio é quantas vezes a do muro?",
+                      "20 ÷ 4 = 5. A altura também é 5 vezes."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1698,31 +1733,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 24.0,
+                      "value": 15,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 16,
-                          "feedback": "Você tirou 10 de 26. Tire os quadrados: 26² − 10²."
+                          "value": 19,
+                          "feedback": "Você somou 16. A sombra foi multiplicada por 5."
                         },
                         {
-                          "value": 576,
-                          "feedback": "576 é o quadrado do lado. Que número vezes ele mesmo dá 576?"
+                          "value": 26.666666666666668,
+                          "feedback": "Você trocou altura e sombra. O muro é menor que a sombra dele."
                         },
                         {
-                          "value": 288,
-                          "feedback": "Você dividiu 576 por 2. Procure o número que, vezes ele mesmo, dá 576."
+                          "value": 5,
+                          "feedback": "5 é quantas vezes cresceu. Falta vezes 3."
                         },
                         {
-                          "value": 36,
-                          "feedback": "Você somou os lados. A conta é 26² − 10²."
-                        },
-                        {
-                          "value": 27.8568,
-                          "feedback": "Você somou os quadrados. O 26 já é a hipotenusa: tire."
+                          "value": 60,
+                          "feedback": "60 é 3 × 20. Falta dividir por 4."
                         }
                       ],
-                      "explanation": "A hipotenusa mede 26. 26² − 10² = 676 − 100 = 576. 24 × 24 = 576. O outro lado mede 24."
+                      "explanation": "20 é 5 vezes 4. A altura é 5 vezes 3: 15 m."
                     },
                     "representationTools": "math-board"
                   }
@@ -1793,11 +1824,11 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 25",
-        "description": "Resolver, conferir e explicar uma relação de pitagoras.",
+        "description": "Usar o Teorema de Tales e a semelhança para achar medidas.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Usar o Teorema de Tales e a semelhança para achar medidas.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -1812,7 +1843,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF09MA12",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF09MA14",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Mapa do Arquiteto · 21 · Triângulos semelhantes. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -1861,10 +1905,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um retângulo tem um lado de 15 e a diagonal de 39. Quanto mede o outro lado?",
+                    "prompt": "Dois triângulos são semelhantes: têm a mesma forma. Um tem catetos 3 e 4. No outro, o cateto menor mede 9. Quanto mede o maior?",
                     "hints": [
-                      "A diagonal corta o retângulo em dois triângulos retângulos. Qual é a hipotenusa deles?",
-                      "A hipotenusa mede 39. Faça 39² − 15² = 1.521 − 225. Que número vezes ele mesmo dá isso?"
+                      "De 3 para 9, por quanto multiplicou?",
+                      "Foi vezes 3. Faça o mesmo com o 4."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1872,31 +1916,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 36.0,
+                      "value": 12,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 24,
-                          "feedback": "Você tirou 15 de 39. Tire os quadrados: 39² − 15²."
+                          "value": 10,
+                          "feedback": "Você somou 6. Os lados se multiplicam."
                         },
                         {
-                          "value": 1296,
-                          "feedback": "1.296 é o quadrado do lado. Que número vezes ele mesmo dá 1.296?"
+                          "value": 15,
+                          "feedback": "15 é a hipotenusa: 3 × 5."
                         },
                         {
-                          "value": 648,
-                          "feedback": "Você dividiu 1.296 por 2. Procure o número que, vezes ele mesmo, dá 1.296."
+                          "value": 36,
+                          "feedback": "Você fez 9 × 4. Falta dividir por 3."
                         },
                         {
-                          "value": 54,
-                          "feedback": "Você somou os lados. A conta é 39² − 15²."
-                        },
-                        {
-                          "value": 41.7852,
-                          "feedback": "Você somou os quadrados. O 39 já é a hipotenusa: tire."
+                          "value": 6.75,
+                          "feedback": "O 9 é o cateto menor. O maior passa dele."
                         }
                       ],
-                      "explanation": "A hipotenusa mede 39. 39² − 15² = 1.521 − 225 = 1.296. 36 × 36 = 1.296. O outro lado mede 36."
+                      "explanation": "9 é 3 vezes 3. O outro cateto é 3 vezes 4: 12."
                     },
                     "representationTools": "math-board"
                   }
@@ -1967,11 +2007,11 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 26",
-        "description": "Resolver, conferir e explicar uma relação de pitagoras.",
+        "description": "Usar o Teorema de Tales e a semelhança para achar medidas.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Usar o Teorema de Tales e a semelhança para achar medidas.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -1986,7 +2026,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF09MA12",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF09MA14",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Mapa do Arquiteto · 21 · Triângulos semelhantes. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -2035,10 +2088,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um retângulo tem um lado de 20 e a diagonal de 52. Quanto mede o outro lado?",
+                    "prompt": "Dois triângulos são semelhantes, e os lados estão na razão 2 : 5. O menor tem área 12. Qual é a área do maior?",
                     "hints": [
-                      "A diagonal corta o retângulo em dois triângulos retângulos. Qual é a hipotenusa deles?",
-                      "A hipotenusa mede 52. Faça 52² − 20² = 2.704 − 400. Que número vezes ele mesmo dá isso?"
+                      "De 2 para 5, por quanto multiplica?",
+                      "Vezes 2,5. A área é multiplicada duas vezes: 2,5 × 2,5."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2046,31 +2099,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 48.0,
+                      "value": 75,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 32,
-                          "feedback": "Você tirou 20 de 52. Tire os quadrados: 52² − 20²."
+                          "value": 30,
+                          "feedback": "30 é só uma vez 2,5. A área cresce nas duas direções."
                         },
                         {
-                          "value": 2304,
-                          "feedback": "2.304 é o quadrado do lado. Que número vezes ele mesmo dá 2.304?"
+                          "value": 60,
+                          "feedback": "2,5 + 2,5 são 5. Os dois se multiplicam."
                         },
                         {
-                          "value": 1152,
-                          "feedback": "Você dividiu 2.304 por 2. Procure o número que, vezes ele mesmo, dá 2.304."
+                          "value": 15,
+                          "feedback": "Você somou 3. Os lados se multiplicam."
                         },
                         {
-                          "value": 72,
-                          "feedback": "Você somou os lados. A conta é 52² − 20²."
-                        },
-                        {
-                          "value": 55.7136,
-                          "feedback": "Você somou os quadrados. O 52 já é a hipotenusa: tire."
+                          "value": 300,
+                          "feedback": "300 é 12 × 25. Falta dividir por 4."
                         }
                       ],
-                      "explanation": "A hipotenusa mede 52. 52² − 20² = 2.704 − 400 = 2.304. 48 × 48 = 2.304. O outro lado mede 48."
+                      "explanation": "Os lados são 2,5 vezes. A área é 2,5 × 2,5 = 6,25 vezes: 12 × 6,25 = 75."
                     },
                     "representationTools": "math-board"
                   }
@@ -2319,11 +2368,11 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 28",
-        "description": "Resolver, conferir e explicar uma relação de circulo.",
+        "description": "Achar a área e o arco de uma fatia do círculo.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Achar a área e o arco de uma fatia do círculo.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -2338,7 +2387,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF08MA19",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF09MA11",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Mapa do Arquiteto · 24 · Ângulos e setores. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -2387,10 +2449,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um setor é uma fatia do círculo. Este tem raio 4 e ângulo de 90°. A área dele é quantas vezes π?",
+                    "prompt": "Uma fatia de pizza tem raio 6 e ângulo de 60°. A área dela é quantas vezes π?",
                     "hints": [
-                      "90° é que parte da volta inteira, de 360°?",
-                      "É um quarto. O círculo inteiro tem π × 4 × 4. Divida por 4."
+                      "Que parte da volta de 360° são 60°?",
+                      "É 1/6. A pizza inteira tem área 36π."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2398,31 +2460,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 4.0,
+                      "value": 6,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 16,
-                          "feedback": "16 é o círculo inteiro. A fatia é um quarto."
-                        },
-                        {
-                          "value": 8,
-                          "feedback": "Você achou a metade. 90° é um quarto de 360°."
+                          "value": 36,
+                          "feedback": "36 é a pizza inteira. A fatia é 1/6."
                         },
                         {
                           "value": 2,
-                          "feedback": "2 vem da volta do círculo. A área usa 4 × 4."
+                          "feedback": "2π é o arco, a beirada da fatia. A pergunta é a área."
                         },
                         {
                           "value": 1,
-                          "feedback": "Você dividiu só o raio por 4. Faça antes 4 × 4."
+                          "feedback": "O raio entra duas vezes: 6 × 6."
                         },
                         {
-                          "value": 12.5664,
-                          "feedback": "Você já multiplicou por π. Escreva só quantas vezes π."
+                          "value": 12,
+                          "feedback": "60° é 1/6 da volta, e não 1/3."
                         }
                       ],
-                      "explanation": "O círculo inteiro tem π × 4 × 4 = 16π. 90° é um quarto da volta: 16 ÷ 4 = 4. A área é 4π."
+                      "explanation": "60 ÷ 360 = 1/6. A pizza inteira tem 6 × 6 = 36 vezes π. 36 ÷ 6 = 6."
                     },
                     "representationTools": "math-board"
                   }
@@ -2493,11 +2551,11 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 29",
-        "description": "Resolver, conferir e explicar uma relação de circulo.",
+        "description": "Achar a área e o arco de uma fatia do círculo.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Achar a área e o arco de uma fatia do círculo.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -2512,7 +2570,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF08MA19",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF09MA11",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Mapa do Arquiteto · 24 · Ângulos e setores. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -2561,10 +2632,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um setor é uma fatia do círculo. Este tem raio 6 e ângulo de 90°. A área dele é quantas vezes π?",
+                    "prompt": "Num círculo de raio 9, o arco é a beirada de uma fatia de 120°. Quantas vezes π mede esse arco?",
                     "hints": [
-                      "90° é que parte da volta inteira, de 360°?",
-                      "É um quarto. O círculo inteiro tem π × 6 × 6. Divida por 4."
+                      "A volta inteira do círculo mede 2 × π × raio.",
+                      "A volta inteira mede 18π. 120° é que parte dela?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2572,35 +2643,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 9.0,
+                      "value": 6,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 36,
-                          "feedback": "36 é o círculo inteiro. A fatia é um quarto."
+                          "value": 27,
+                          "feedback": "27π é a área da fatia. O arco é a beirada."
                         },
                         {
                           "value": 18,
-                          "feedback": "Você achou a metade. 90° é um quarto de 360°."
-                        },
-                        {
-                          "value": 12,
-                          "feedback": "Você fez 2 × 6, da volta do círculo. A área usa 6 × 6."
+                          "feedback": "18π é a volta inteira. A fatia tem 1/3."
                         },
                         {
                           "value": 3,
-                          "feedback": "3 vem da volta do círculo. A área usa 6 × 6."
+                          "feedback": "A volta é 2 × 9 vezes π. Você usou só o 9."
                         },
                         {
-                          "value": 1.5,
-                          "feedback": "Você dividiu só o raio por 4. Faça antes 6 × 6."
-                        },
-                        {
-                          "value": 28.2743,
-                          "feedback": "Você já multiplicou por π. Escreva só quantas vezes π."
+                          "value": 81,
+                          "feedback": "81π é a área do círculo todo."
                         }
                       ],
-                      "explanation": "O círculo inteiro tem π × 6 × 6 = 36π. 90° é um quarto da volta: 36 ÷ 4 = 9. A área é 9π."
+                      "explanation": "A volta inteira mede 2 × 9 = 18 vezes π. 120° é 1/3 da volta: 18 ÷ 3 = 6."
                     },
                     "representationTools": "math-board"
                   }
@@ -2671,11 +2734,11 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 30",
-        "description": "Resolver, conferir e explicar uma relação de circulo.",
+        "description": "Achar a área e o arco de uma fatia do círculo.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Achar a área e o arco de uma fatia do círculo.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -2690,7 +2753,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF08MA19",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF09MA11",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Mapa do Arquiteto · 24 · Ângulos e setores. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -2739,10 +2815,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um setor é uma fatia do círculo. Este tem raio 8 e ângulo de 90°. A área dele é quantas vezes π?",
+                    "prompt": "Num círculo de raio 10, uma fatia tem área 20π. Quantos graus tem o ângulo dela?",
                     "hints": [
-                      "90° é que parte da volta inteira, de 360°?",
-                      "É um quarto. O círculo inteiro tem π × 8 × 8. Divida por 4."
+                      "Quanto é a área do círculo inteiro?",
+                      "O círculo tem 100π. 20 em 100 é que parte da volta?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2750,31 +2826,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 16.0,
+                      "value": 72,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 64,
-                          "feedback": "64 é o círculo inteiro. A fatia é um quarto."
+                          "value": 20,
+                          "feedback": "20% da volta não são 20 graus. A volta tem 360°."
                         },
                         {
-                          "value": 32,
-                          "feedback": "Você achou a metade. 90° é um quarto de 360°."
+                          "value": 5,
+                          "feedback": "A fatia é 1/5 do círculo. Falta passar para graus."
                         },
                         {
-                          "value": 4,
-                          "feedback": "4 vem da volta do círculo. A área usa 8 × 8."
+                          "value": 36,
+                          "feedback": "36° é 1/10 da volta. A fatia é 1/5."
                         },
                         {
-                          "value": 2,
-                          "feedback": "Você dividiu só o raio por 4. Faça antes 8 × 8."
-                        },
-                        {
-                          "value": 50.2655,
-                          "feedback": "Você já multiplicou por π. Escreva só quantas vezes π."
+                          "value": 18,
+                          "feedback": "Você dividiu 360 por 20. A fatia é 20 em 100."
                         }
                       ],
-                      "explanation": "O círculo inteiro tem π × 8 × 8 = 64π. 90° é um quarto da volta: 64 ÷ 4 = 16. A área é 16π."
+                      "explanation": "O círculo inteiro tem 100π. 20 ÷ 100 = 1/5. Um quinto de 360° é 72°."
                     },
                     "representationTools": "math-board"
                   }
@@ -2845,11 +2917,11 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 31",
-        "description": "Resolver, conferir e explicar uma relação de coordenadas.",
+        "description": "Usar o Teorema de Pitágoras com desenhos e pontos do plano.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Usar o Teorema de Pitágoras com desenhos e pontos do plano.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -2864,7 +2936,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF09MA14",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF09MA16",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Mapa do Arquiteto · 19 · Distâncias e áreas. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -2913,10 +2998,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é a distância em linha reta de A (0, 0) até B (36, 48)?",
+                    "prompt": "Qual é a distância em linha reta de (0, 0) até (5, 12)?",
                     "hints": [
-                      "Quanto o x muda de um ponto para o outro? E o y?",
-                      "O x muda 36 e o y muda 48. A linha reta é o lado maior de um triângulo retângulo: 36² + 48²."
+                      "Quanto você anda para o lado? E para cima?",
+                      "5 para o lado e 12 para cima. Faça 5² + 12²."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2924,31 +3009,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 60.0,
+                      "value": 13,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 84,
-                          "feedback": "Você somou 36 + 48. Em linha reta o caminho é mais curto."
+                          "value": 17,
+                          "feedback": "17 é o caminho pela malha: 5 + 12."
                         },
                         {
-                          "value": 3600,
-                          "feedback": "3.600 é a soma dos quadrados. Que número vezes ele mesmo dá 3.600?"
+                          "value": 169,
+                          "feedback": "169 é a soma dos quadrados. Falta a raiz."
                         },
                         {
-                          "value": 1728,
-                          "feedback": "Você multiplicou 36 × 48. Some os quadrados."
+                          "value": 7,
+                          "feedback": "Você fez 12 − 5. Use os quadrados."
                         },
                         {
-                          "value": 48,
-                          "feedback": "48 é só uma das mudanças. Falta juntar a outra."
-                        },
-                        {
-                          "value": 12,
-                          "feedback": "Você tirou 36 de 48. Some os quadrados."
+                          "value": 60,
+                          "feedback": "Você fez 5 × 12. Use os quadrados."
                         }
                       ],
-                      "explanation": "O x muda 36 e o y muda 48. 36² + 48² = 1.296 + 2.304 = 3.600. 60 × 60 = 3.600. A distância é 60."
+                      "explanation": "5² + 12² = 25 + 144 = 169, e 13 × 13 = 169. A distância é 13."
                     },
                     "representationTools": "math-board"
                   }
@@ -3019,11 +3100,11 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 32",
-        "description": "Resolver, conferir e explicar uma relação de coordenadas.",
+        "description": "Achar distâncias, contornos e áreas no plano e em figuras recortadas.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Achar distâncias, contornos e áreas no plano e em figuras recortadas.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -3038,7 +3119,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF09MA16",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF08MA19",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Mapa do Arquiteto · 19 · Distâncias e áreas. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -3087,10 +3181,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é a distância em linha reta de A (0, 0) até B (12, 16)?",
+                    "prompt": "Qual é a distância em linha reta de (−3, 2) até (5, 8)?",
                     "hints": [
-                      "Quanto o x muda de um ponto para o outro? E o y?",
-                      "O x muda 12 e o y muda 16. A linha reta é o lado maior de um triângulo retângulo: 12² + 16²."
+                      "De −3 até 5, quantas casas são?",
+                      "8 para o lado e 6 para cima. Faça 8² + 6²."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3098,31 +3192,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 20.0,
+                      "value": 10,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 28,
-                          "feedback": "Você somou 12 + 16. Em linha reta o caminho é mais curto."
+                          "value": 14,
+                          "feedback": "14 é o caminho pela malha: 8 + 6."
                         },
                         {
-                          "value": 400,
-                          "feedback": "400 é a soma dos quadrados. Que número vezes ele mesmo dá 400?"
+                          "value": 100,
+                          "feedback": "100 é a soma dos quadrados. Falta a raiz."
                         },
                         {
-                          "value": 192,
-                          "feedback": "Você multiplicou 12 × 16. Some os quadrados."
+                          "value": 6,
+                          "feedback": "6 é só a subida. Falta juntar o lado."
                         },
                         {
-                          "value": 16,
-                          "feedback": "16 é só uma das mudanças. Falta juntar a outra."
-                        },
-                        {
-                          "value": 4,
-                          "feedback": "Você tirou 12 de 16. Some os quadrados."
+                          "value": 8,
+                          "feedback": "8 é só o lado. Falta juntar a subida."
                         }
                       ],
-                      "explanation": "O x muda 12 e o y muda 16. 12² + 16² = 144 + 256 = 400. 20 × 20 = 400. A distância é 20."
+                      "explanation": "De −3 a 5 são 8, e de 2 a 8 são 6. 64 + 36 = 100, e 10 × 10 = 100."
                     },
                     "representationTools": "math-board"
                   }
@@ -3193,11 +3283,11 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 33",
-        "description": "Resolver, conferir e explicar uma relação de coordenadas.",
+        "description": "Achar distâncias, contornos e áreas no plano e em figuras recortadas.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Achar distâncias, contornos e áreas no plano e em figuras recortadas.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -3212,7 +3302,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF09MA16",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF08MA19",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Mapa do Arquiteto · 19 · Distâncias e áreas. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -3261,10 +3364,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é a distância em linha reta de A (0, 0) até B (18, 24)?",
+                    "prompt": "Um ponto fica no eixo x, à direita do zero. Ele está a 5 de distância de (0, 4). Qual é o x dele?",
                     "hints": [
-                      "Quanto o x muda de um ponto para o outro? E o y?",
-                      "O x muda 18 e o y muda 24. A linha reta é o lado maior de um triângulo retângulo: 18² + 24²."
+                      "Forme um triângulo: ele sobe 4 e a linha reta mede 5. Quanto anda para o lado?",
+                      "x² + 4² = 5²."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3272,31 +3375,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 30.0,
+                      "value": 3,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 42,
-                          "feedback": "Você somou 18 + 24. Em linha reta o caminho é mais curto."
+                          "value": 1,
+                          "feedback": "Você fez 5 − 4. Use os quadrados."
                         },
                         {
-                          "value": 900,
-                          "feedback": "900 é a soma dos quadrados. Que número vezes ele mesmo dá 900?"
+                          "value": 9,
+                          "feedback": "9 é o x². Falta a raiz."
                         },
                         {
-                          "value": 432,
-                          "feedback": "Você multiplicou 18 × 24. Some os quadrados."
+                          "value": 5,
+                          "feedback": "5 é a linha reta. A pergunta é o quanto ele anda para o lado."
                         },
                         {
-                          "value": 24,
-                          "feedback": "24 é só uma das mudanças. Falta juntar a outra."
-                        },
-                        {
-                          "value": 6,
-                          "feedback": "Você tirou 18 de 24. Some os quadrados."
+                          "value": -3,
+                          "feedback": "−3 fica à esquerda do zero."
                         }
                       ],
-                      "explanation": "O x muda 18 e o y muda 24. 18² + 24² = 324 + 576 = 900. 30 × 30 = 900. A distância é 30."
+                      "explanation": "x² + 16 = 25, então x² = 9 e x = 3."
                     },
                     "representationTools": "math-board"
                   }
@@ -3367,11 +3466,11 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 34",
-        "description": "Resolver, conferir e explicar uma relação de coordenadas.",
+        "description": "Achar distâncias, contornos e áreas no plano e em figuras recortadas.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Achar distâncias, contornos e áreas no plano e em figuras recortadas.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -3386,7 +3485,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF09MA16",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF08MA19",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Mapa do Arquiteto · 19 · Distâncias e áreas. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -3435,10 +3547,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é a distância em linha reta de A (0, 0) até B (24, 32)?",
+                    "prompt": "Um triângulo tem cantos em (1, 1), (4, 1) e (4, 5). Qual é o perímetro, a volta inteira dele?",
                     "hints": [
-                      "Quanto o x muda de um ponto para o outro? E o y?",
-                      "O x muda 24 e o y muda 32. A linha reta é o lado maior de um triângulo retângulo: 24² + 32²."
+                      "Dois lados seguem a malha. Quanto mede cada um?",
+                      "3 e 4. O lado inclinado: 3² + 4²."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3446,31 +3558,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 40.0,
+                      "value": 12,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 56,
-                          "feedback": "Você somou 24 + 32. Em linha reta o caminho é mais curto."
+                          "value": 7,
+                          "feedback": "Falta o lado inclinado."
                         },
                         {
-                          "value": 1600,
-                          "feedback": "1.600 é a soma dos quadrados. Que número vezes ele mesmo dá 1.600?"
+                          "value": 14,
+                          "feedback": "O lado inclinado não mede 7. Use 3² + 4²."
                         },
                         {
-                          "value": 768,
-                          "feedback": "Você multiplicou 24 × 32. Some os quadrados."
+                          "value": 6,
+                          "feedback": "6 é a área. A pergunta é a volta."
                         },
                         {
                           "value": 32,
-                          "feedback": "32 é só uma das mudanças. Falta juntar a outra."
-                        },
-                        {
-                          "value": 8,
-                          "feedback": "Você tirou 24 de 32. Some os quadrados."
+                          "feedback": "25 é o quadrado do lado inclinado. O lado mede 5."
                         }
                       ],
-                      "explanation": "O x muda 24 e o y muda 32. 24² + 32² = 576 + 1.024 = 1.600. 40 × 40 = 1.600. A distância é 40."
+                      "explanation": "Os lados medem 3, 4 e 5, porque 3² + 4² = 5². A volta é 3 + 4 + 5 = 12."
                     },
                     "representationTools": "math-board"
                   }
@@ -3719,11 +3827,11 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 36",
-        "description": "Resolver, conferir e explicar uma relação de semelhanca.",
+        "description": "Descobrir o que acontece com a área quando todos os lados mudam.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Descobrir o que acontece com a área quando todos os lados mudam.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -3738,7 +3846,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF09MA12",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF08MA19",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Mapa do Arquiteto · 20 · Simetria e escala. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -3787,10 +3908,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Dois triângulos são semelhantes: têm a mesma forma. Os lados do maior são o dobro dos lados do menor. O menor tem área 6. Qual é a área do maior?",
+                    "prompt": "Uma figura tem área 5. Todos os lados dela triplicam. Qual é a nova área?",
                     "hints": [
-                      "Dobre a base e dobre a altura. Quantas vezes a área cresceu?",
-                      "A área cresce 2 × 2 = 4 vezes. Faça 4 × 6."
+                      "Pense num quadradinho. Se o lado triplica, quantos cabem no novo?",
+                      "Cabem 3 × 3 = 9 quadradinhos."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3798,35 +3919,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 24.0,
+                      "value": 45,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 12,
-                          "feedback": "Você dobrou a área. Dobrando os lados, quantos triângulos iguais cabem no maior?"
+                          "value": 15,
+                          "feedback": "A área cresce nas duas direções: 3 × 3."
                         },
                         {
-                          "value": 8,
-                          "feedback": "Você somou 2. Os lados crescem multiplicando."
+                          "value": 9,
+                          "feedback": "9 é quantas vezes ela cresce. A área era 5."
                         },
                         {
-                          "value": 48,
-                          "feedback": "Você multiplicou por 8. A base e a altura dobram: 2 × 2."
-                        },
-                        {
-                          "value": 36,
-                          "feedback": "Você fez 6 × 6. São 4 triângulos de área 6."
-                        },
-                        {
-                          "value": 18,
-                          "feedback": "Cabem 4 triângulos pequenos no grande, e não 3."
-                        },
-                        {
-                          "value": 6,
-                          "feedback": "6 é a área do menor."
+                          "value": 30,
+                          "feedback": "3 vezes para um lado e 3 vezes para o outro dão 9, e não 6."
                         }
                       ],
-                      "explanation": "A base e a altura dobram. A área cresce 2 × 2 = 4 vezes: 4 × 6 = 24."
+                      "explanation": "Cada quadradinho vira 3 × 3 = 9. A área fica 5 × 9 = 45."
                     },
                     "representationTools": "math-board"
                   }
@@ -3897,11 +4006,11 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 37",
-        "description": "Resolver, conferir e explicar uma relação de semelhanca.",
+        "description": "Descobrir o que acontece com a área quando todos os lados mudam.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Descobrir o que acontece com a área quando todos os lados mudam.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -3916,7 +4025,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF09MA12",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF08MA19",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Mapa do Arquiteto · 20 · Simetria e escala. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -3965,46 +4087,35 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Dois triângulos são semelhantes: têm a mesma forma. Os lados do maior são o dobro dos lados do menor. O menor tem área 9. Qual é a área do maior?",
-                    "hints": [
-                      "Dobre a base e dobre a altura. Quantas vezes a área cresceu?",
-                      "A área cresce 2 × 2 = 4 vezes. Faça 4 × 9."
-                    ],
+                    "prompt": "Dois quadrados têm áreas 9 e 36. O lado do maior é quantas vezes o lado do menor?",
+                    "hints": ["Quanto mede o lado de cada um?", "3 × 3 = 9 e 6 × 6 = 36."],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 36.0,
+                      "value": 2,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 18,
-                          "feedback": "Você dobrou a área. Dobrando os lados, quantos triângulos iguais cabem no maior?"
+                          "value": 4,
+                          "feedback": "4 vezes é a área. A pergunta é o lado."
                         },
                         {
-                          "value": 11,
-                          "feedback": "Você somou 2. Os lados crescem multiplicando."
+                          "value": 3,
+                          "feedback": "3 é o lado do menor, e também a diferença."
                         },
                         {
-                          "value": 72,
-                          "feedback": "Você multiplicou por 8. A base e a altura dobram: 2 × 2."
-                        },
-                        {
-                          "value": 81,
-                          "feedback": "Você fez 9 × 9. São 4 triângulos de área 9."
+                          "value": 6,
+                          "feedback": "6 é o lado do maior."
                         },
                         {
                           "value": 27,
-                          "feedback": "Cabem 4 triângulos pequenos no grande, e não 3."
-                        },
-                        {
-                          "value": 9,
-                          "feedback": "9 é a área do menor."
+                          "feedback": "27 é a diferença das áreas."
                         }
                       ],
-                      "explanation": "A base e a altura dobram. A área cresce 2 × 2 = 4 vezes: 4 × 9 = 36."
+                      "explanation": "Os lados medem 3 e 6. 6 ÷ 3 = 2. A área é 4 vezes, e o lado, 2 vezes."
                     },
                     "representationTools": "math-board"
                   }
@@ -4075,11 +4186,11 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 38",
-        "description": "Resolver, conferir e explicar uma relação de semelhanca.",
+        "description": "Descobrir o que acontece com a área quando todos os lados mudam.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Descobrir o que acontece com a área quando todos os lados mudam.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -4094,7 +4205,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF09MA12",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF08MA19",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Mapa do Arquiteto · 20 · Simetria e escala. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -4143,10 +4267,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Dois triângulos são semelhantes: têm a mesma forma. Os lados do maior são o dobro dos lados do menor. O menor tem área 12. Qual é a área do maior?",
+                    "prompt": "Uma figura tem área 8. Todos os lados ficam 1,5 vez maiores, ou seja, são multiplicados por 1,5. Qual é a nova área?",
                     "hints": [
-                      "Dobre a base e dobre a altura. Quantas vezes a área cresceu?",
-                      "A área cresce 2 × 2 = 4 vezes. Faça 4 × 12."
+                      "A área é multiplicada por 1,5 quantas vezes?",
+                      "Duas vezes: 1,5 × 1,5 = 2,25."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4154,35 +4278,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 48.0,
+                      "value": 18,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 24,
-                          "feedback": "Você dobrou a área. Dobrando os lados, quantos triângulos iguais cabem no maior?"
-                        },
-                        {
-                          "value": 14,
-                          "feedback": "Você somou 2. Os lados crescem multiplicando."
-                        },
-                        {
-                          "value": 96,
-                          "feedback": "Você multiplicou por 8. A base e a altura dobram: 2 × 2."
-                        },
-                        {
-                          "value": 144,
-                          "feedback": "Você fez 12 × 12. São 4 triângulos de área 12."
-                        },
-                        {
-                          "value": 36,
-                          "feedback": "Cabem 4 triângulos pequenos no grande, e não 3."
-                        },
-                        {
                           "value": 12,
-                          "feedback": "12 é a área do menor."
+                          "feedback": "12 é só uma vez 1,5. A área cresce nas duas direções."
+                        },
+                        {
+                          "value": 24,
+                          "feedback": "1,5 + 1,5 são 3. Os dois se multiplicam."
+                        },
+                        {
+                          "value": 9.5,
+                          "feedback": "Você somou 1,5. Os lados são multiplicados."
+                        },
+                        {
+                          "value": 2.25,
+                          "feedback": "2,25 é quantas vezes ela cresce. A área era 8."
                         }
                       ],
-                      "explanation": "A base e a altura dobram. A área cresce 2 × 2 = 4 vezes: 4 × 12 = 48."
+                      "explanation": "1,5 × 1,5 = 2,25. A nova área é 8 × 2,25 = 18."
                     },
                     "representationTools": "math-board"
                   }
@@ -4427,11 +4543,11 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 40",
-        "description": "Resolver, conferir e explicar uma relação de funcao.",
+        "description": "Trocar as letras por números, mesmo negativos.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Trocar as letras por números, mesmo negativos.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -4446,7 +4562,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF08MA06",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF09MA06",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Mapa do Arquiteto · 10 · Potências e expressões. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -4495,10 +4624,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Duas máquinas recebem o mesmo número x. A f faz 2x + 2. A g faz x + 7. Para qual x as duas dão o mesmo resultado?",
+                    "prompt": "Duas máquinas recebem o mesmo número x. A f faz 3x − 2. A g faz x + 8. Para qual x as duas dão o mesmo resultado?",
                     "hints": [
-                      "Teste x = 1: a f dá 4 e a g dá 8. Quem precisa crescer?",
-                      "Escreva 2x + 2 = x + 7. Tire x dos dois lados."
+                      "Escreva a igualdade: 3x − 2 = x + 8.",
+                      "Tire x dos dois lados: 2x − 2 = 8."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4506,31 +4635,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 5.0,
+                      "value": 5,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 12,
-                          "feedback": "12 é o resultado das máquinas. A pergunta pede o x."
+                          "value": 3,
+                          "feedback": "2x = 8 + 2, e não 8 − 2."
                         },
                         {
-                          "value": 9,
-                          "feedback": "Você somou 2 e 7. Para tirar o 2 de um lado, tire também do outro."
+                          "value": 10,
+                          "feedback": "10 é o valor de 2x. Falta dividir por 2."
                         },
                         {
-                          "value": 7,
-                          "feedback": "Falta tirar o 2 dos dois lados."
-                        },
-                        {
-                          "value": 1.6666666666666667,
-                          "feedback": "Você juntou 2x e x. Eles estão em lados diferentes: tire x dos dois."
+                          "value": 13,
+                          "feedback": "13 é o resultado das duas. A pergunta é o x."
                         },
                         {
                           "value": 2.5,
-                          "feedback": "Depois de tirar x dos dois lados, sobra um x só. Não divida por 2."
+                          "feedback": "Tire x de um lado: sobram 2x, e não 4x."
                         }
                       ],
-                      "explanation": "2x + 2 = x + 7. Tirando x dos dois lados: x + 2 = 7. Tirando 2: x = 5. As duas dão 12."
+                      "explanation": "3x − 2 = x + 8. Tirando x: 2x − 2 = 8. Então 2x = 10 e x = 5."
                     },
                     "representationTools": "math-board"
                   }
@@ -4601,11 +4726,11 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 41",
-        "description": "Resolver, conferir e explicar uma relação de funcao.",
+        "description": "Trocar as letras por números, mesmo negativos.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Trocar as letras por números, mesmo negativos.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -4620,7 +4745,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF08MA06",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF09MA06",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Mapa do Arquiteto · 10 · Potências e expressões. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -4669,10 +4807,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Duas máquinas recebem o mesmo número x. A f faz 2x + 3. A g faz x + 9. Para qual x as duas dão o mesmo resultado?",
+                    "prompt": "x² = 5x, e x não é 0. Quanto vale x?",
                     "hints": [
-                      "Teste x = 1: a f dá 5 e a g dá 10. Quem precisa crescer?",
-                      "Escreva 2x + 3 = x + 9. Tire x dos dois lados."
+                      "x² é x vezes x. E 5x é 5 vezes x. O que muda?",
+                      "x × x = 5 × x. Se x não é 0, os dois números que multiplicam o x são iguais."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4680,31 +4818,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 6.0,
+                      "value": 5,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 15,
-                          "feedback": "15 é o resultado das máquinas. A pergunta pede o x."
+                          "value": 0,
+                          "feedback": "0 também resolve, mas a pergunta diz que x não é 0."
                         },
                         {
-                          "value": 12,
-                          "feedback": "Você somou 3 e 9. Para tirar o 3 de um lado, tire também do outro."
+                          "value": 25,
+                          "feedback": "25 é o valor dos dois lados. A pergunta é o x."
                         },
                         {
-                          "value": 9,
-                          "feedback": "Falta tirar o 3 dos dois lados."
+                          "value": 2.5,
+                          "feedback": "x² é x vezes x, e não 2 vezes x."
                         },
                         {
-                          "value": 2,
-                          "feedback": "Você juntou 2x e x. Eles estão em lados diferentes: tire x dos dois."
-                        },
-                        {
-                          "value": 3,
-                          "feedback": "Depois de tirar x dos dois lados, sobra um x só. Não divida por 2."
+                          "value": -5,
+                          "feedback": "Com −5, x² é 25 e 5x é −25."
                         }
                       ],
-                      "explanation": "2x + 3 = x + 9. Tirando x dos dois lados: x + 3 = 9. Tirando 3: x = 6. As duas dão 15."
+                      "explanation": "x × x = 5 × x. Como x não é 0, x = 5. Confira: 25 = 25."
                     },
                     "representationTools": "math-board"
                   }
@@ -4775,11 +4909,11 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 42",
-        "description": "Resolver, conferir e explicar uma relação de funcao.",
+        "description": "Ligar a fórmula, os pontos e o gráfico de uma função.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Ligar a fórmula, os pontos e o gráfico de uma função.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -4794,7 +4928,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF08MA07",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF09MA06",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Mapa do Arquiteto · 10 · Potências e expressões. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -4843,42 +4990,40 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Duas máquinas recebem o mesmo número x. A f faz 2x + 4. A g faz x + 7. Para qual x as duas dão o mesmo resultado?",
+                    "prompt": "Qual destas retas passa pelo ponto (3, 7)?",
                     "hints": [
-                      "Teste x = 1: a f dá 6 e a g dá 8. Quem precisa crescer?",
-                      "Escreva 2x + 4 = x + 7. Tire x dos dois lados."
+                      "Troque x por 3 em cada uma. Qual dá 7?",
+                      "Teste y = 2x + 1: 2 × 3 + 1."
                     ],
-                    "kind": "numeric",
+                    "kind": "choice",
                     "config": {
-                      "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"]
+                      "choices": [
+                        {
+                          "id": "opcao-eeb891027b6a59c483f71334",
+                          "label": "y = x + 3"
+                        },
+                        {
+                          "id": "opcao-5559d21e206327fbfdba9be1",
+                          "label": "y = 2x + 1"
+                        },
+                        {
+                          "id": "opcao-a3431380ab548872fd06d92c",
+                          "label": "y = 3x"
+                        },
+                        {
+                          "id": "opcao-c947a82e1fe098d4e5abce70",
+                          "label": "y = 2x − 1"
+                        }
+                      ]
                     },
                     "solution": {
-                      "value": 3.0,
-                      "tolerance": 0,
-                      "misreads": [
-                        {
-                          "value": 10,
-                          "feedback": "10 é o resultado das máquinas. A pergunta pede o x."
-                        },
-                        {
-                          "value": 11,
-                          "feedback": "Você somou 4 e 7. Para tirar o 4 de um lado, tire também do outro."
-                        },
-                        {
-                          "value": 7,
-                          "feedback": "Falta tirar o 4 dos dois lados."
-                        },
-                        {
-                          "value": 1,
-                          "feedback": "Você juntou 2x e x. Eles estão em lados diferentes: tire x dos dois."
-                        },
-                        {
-                          "value": 1.5,
-                          "feedback": "Depois de tirar x dos dois lados, sobra um x só. Não divida por 2."
-                        }
-                      ],
-                      "explanation": "2x + 4 = x + 7. Tirando x dos dois lados: x + 4 = 7. Tirando 4: x = 3. As duas dão 10."
+                      "answerId": "opcao-5559d21e206327fbfdba9be1",
+                      "feedbackByChoiceId": {
+                        "opcao-eeb891027b6a59c483f71334": "Com x = 3, dá 6.",
+                        "opcao-a3431380ab548872fd06d92c": "Com x = 3, dá 9.",
+                        "opcao-c947a82e1fe098d4e5abce70": "Com x = 3, dá 5."
+                      },
+                      "explanation": "Com x = 3, y = 2 × 3 + 1 = 7. O ponto (3, 7) está nessa reta."
                     },
                     "representationTools": "math-board"
                   }
@@ -4949,11 +5094,11 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 43",
-        "description": "Resolver, conferir e explicar uma relação de polinomio.",
+        "description": "Resolver equações com x² usando a raiz quadrada.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Resolver equações com x² usando a raiz quadrada.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -4968,7 +5113,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF08MA09",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Mapa do Arquiteto · 10 · Potências e expressões. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -5017,10 +5169,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é o resto de x³ + 6x + 4 na divisão por x − 2?",
+                    "prompt": "2x² − 32 = 0. Quanto vale o x positivo?",
                     "hints": [
-                      "Dividindo por x − 2, o resto é o valor da expressão com x = 2.",
-                      "Com x = 2: x³ = 8 e 6x = 12. Some com o 4."
+                      "Passe o 32 para o outro lado: 2x² = 32.",
+                      "x² = 16. Que número vezes ele mesmo dá 16?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5028,35 +5180,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 24.0,
+                      "value": 4,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 22,
-                          "feedback": "2³ é 2 × 2 × 2 = 8. Você fez 2 × 3."
+                          "value": 16,
+                          "feedback": "16 é o x². Falta a raiz quadrada."
                         },
                         {
-                          "value": -16,
-                          "feedback": "Você usou x = −2. Em x − 2, o valor que zera é x = 2."
+                          "value": 8,
+                          "feedback": "x² é x vezes x, e não x vezes 2."
                         },
                         {
-                          "value": 4,
-                          "feedback": "4 é o valor com x = 0. Use x = 2."
+                          "value": -4,
+                          "feedback": "−4 também resolve, mas a pergunta pede o positivo."
                         },
                         {
-                          "value": 20,
-                          "feedback": "Falta somar o 4."
-                        },
-                        {
-                          "value": 18,
-                          "feedback": "6x é 6 vezes 2. Você somou só o 6."
-                        },
-                        {
-                          "value": 11,
-                          "feedback": "Esse é o valor com x = 1. Use x = 2."
+                          "value": 32,
+                          "feedback": "Falta dividir por 2 e achar a raiz."
                         }
                       ],
-                      "explanation": "O resto é o valor da expressão com x = 2: 2³ + 6 × 2 + 4 = 8 + 12 + 4 = 24."
+                      "explanation": "2x² = 32, então x² = 16. Como 4 × 4 = 16, o x positivo é 4."
                     },
                     "representationTools": "math-board"
                   }
@@ -5127,11 +5271,11 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 44",
-        "description": "Resolver, conferir e explicar uma relação de polinomio.",
+        "description": "Trocar as letras por números, mesmo negativos.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Trocar as letras por números, mesmo negativos.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -5146,7 +5290,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF08MA06",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF09MA06",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Mapa do Arquiteto · 10 · Potências e expressões. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -5195,10 +5352,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é o resto de x³ + 2x + 5 na divisão por x − 2?",
+                    "prompt": "Quanto vale x³ + 6x + 4 quando x = 2?",
                     "hints": [
-                      "Dividindo por x − 2, o resto é o valor da expressão com x = 2.",
-                      "Com x = 2: x³ = 8 e 2x = 4. Some com o 5."
+                      "Troque cada x por 2. Quanto é 2³?",
+                      "2³ = 8 e 6 × 2 = 12. Some com o 4."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5206,31 +5363,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 17.0,
+                      "value": 24,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 15,
-                          "feedback": "2³ é 2 × 2 × 2 = 8. Você fez 2 × 3."
+                          "value": 22,
+                          "feedback": "2³ é 2 × 2 × 2 = 8, e não 2 × 3."
                         },
                         {
-                          "value": -7,
-                          "feedback": "Você usou x = −2. Em x − 2, o valor que zera é x = 2."
+                          "value": 20,
+                          "feedback": "Falta somar o 4."
                         },
                         {
-                          "value": 5,
-                          "feedback": "5 é o valor com x = 0. Use x = 2."
+                          "value": 72,
+                          "feedback": "6x é 6 × 2 = 12, e não 62."
                         },
                         {
                           "value": 12,
-                          "feedback": "Falta somar o 5."
-                        },
-                        {
-                          "value": 8,
-                          "feedback": "Esse é o valor com x = 1. Use x = 2."
+                          "feedback": "Falta o 2³ e o 4."
                         }
                       ],
-                      "explanation": "O resto é o valor da expressão com x = 2: 2³ + 2 × 2 + 5 = 8 + 4 + 5 = 17."
+                      "explanation": "2³ = 2 × 2 × 2 = 8. 8 + 12 + 4 = 24."
                     },
                     "representationTools": "math-board"
                   }
@@ -5301,11 +5454,11 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 45",
-        "description": "Resolver, conferir e explicar uma relação de polinomio.",
+        "description": "Trocar as letras por números, mesmo negativos.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Trocar as letras por números, mesmo negativos.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -5320,7 +5473,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF08MA06",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF09MA06",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Mapa do Arquiteto · 10 · Potências e expressões. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -5369,10 +5535,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é o resto de x³ + 3x + 6 na divisão por x − 2?",
+                    "prompt": "Quanto vale a² + 2ab + b² quando a = 3 e b = −1?",
                     "hints": [
-                      "Dividindo por x − 2, o resto é o valor da expressão com x = 2.",
-                      "Com x = 2: x³ = 8 e 3x = 6. Some com o 6."
+                      "Faça uma parte por vez. Quanto é 2 × 3 × (−1)?",
+                      "3² = 9, 2ab = −6 e (−1)² = 1."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5380,35 +5546,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 20.0,
+                      "value": 4,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 18,
-                          "feedback": "2³ é 2 × 2 × 2 = 8. Você fez 2 × 3."
+                          "value": 16,
+                          "feedback": "2ab é −6, porque b é negativo."
                         },
                         {
-                          "value": -8,
-                          "feedback": "Você usou x = −2. Em x − 2, o valor que zera é x = 2."
-                        },
-                        {
-                          "value": 6,
-                          "feedback": "6 é o valor com x = 0. Use x = 2."
-                        },
-                        {
-                          "value": 14,
-                          "feedback": "Falta somar o 6."
-                        },
-                        {
-                          "value": 17,
-                          "feedback": "3x é 3 vezes 2. Você somou só o 3."
+                          "value": 2,
+                          "feedback": "(−1)² é 1, e não −1."
                         },
                         {
                           "value": 10,
-                          "feedback": "Esse é o valor com x = 1. Use x = 2."
+                          "feedback": "Faltou o pedaço 2ab."
+                        },
+                        {
+                          "value": 14,
+                          "feedback": "2ab é negativo e (−1)² é 1. Faça uma parte por vez."
                         }
                       ],
-                      "explanation": "O resto é o valor da expressão com x = 2: 2³ + 3 × 2 + 6 = 8 + 6 + 6 = 20."
+                      "explanation": "9 − 6 + 1 = 4. É o mesmo que (a + b)² = (3 − 1)² = 2² = 4."
                     },
                     "representationTools": "math-board"
                   }
@@ -5479,11 +5637,11 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 46",
-        "description": "Resolver, conferir e explicar uma relação de polinomio.",
+        "description": "Trocar as letras por números, mesmo negativos.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Trocar as letras por números, mesmo negativos.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -5498,7 +5656,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF08MA06",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF09MA06",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Mapa do Arquiteto · 10 · Potências e expressões. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -5547,46 +5718,35 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é o resto de x³ + 4x + 3 na divisão por x − 2?",
-                    "hints": [
-                      "Dividindo por x − 2, o resto é o valor da expressão com x = 2.",
-                      "Com x = 2: x³ = 8 e 4x = 8. Some com o 3."
-                    ],
+                    "prompt": "Quanto vale x² − 4x quando x = −3?",
+                    "hints": ["Quanto é (−3) × (−3)?", "(−3)² = 9. E −4 × (−3)?"],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 19.0,
+                      "value": 21,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 17,
-                          "feedback": "2³ é 2 × 2 × 2 = 8. Você fez 2 × 3."
-                        },
-                        {
-                          "value": -13,
-                          "feedback": "Você usou x = −2. Em x − 2, o valor que zera é x = 2."
+                          "value": -3,
+                          "feedback": "−4 × (−3) dá +12, e não −12."
                         },
                         {
                           "value": 3,
-                          "feedback": "3 é o valor com x = 0. Use x = 2."
+                          "feedback": "(−3)² é 9, e não −9."
                         },
                         {
-                          "value": 16,
-                          "feedback": "Falta somar o 3."
+                          "value": -21,
+                          "feedback": "(−3)² é 9, e −4 × (−3) é +12."
                         },
                         {
-                          "value": 15,
-                          "feedback": "4x é 4 vezes 2. Você somou só o 4."
-                        },
-                        {
-                          "value": 8,
-                          "feedback": "Esse é o valor com x = 1. Use x = 2."
+                          "value": 12,
+                          "feedback": "Falta somar (−3)² = 9."
                         }
                       ],
-                      "explanation": "O resto é o valor da expressão com x = 2: 2³ + 4 × 2 + 3 = 8 + 8 + 3 = 19."
+                      "explanation": "(−3)² = 9 e −4 × (−3) = +12. 9 + 12 = 21."
                     },
                     "representationTools": "math-board"
                   }
@@ -5657,11 +5817,11 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 47",
-        "description": "Resolver, conferir e explicar uma relação de combinatoria.",
+        "description": "Contar grupos e caminhos em que a ordem não faz diferença.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Contar grupos e caminhos em que a ordem não faz diferença.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -5676,7 +5836,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF08MA03",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Mapa do Arquiteto · 2 · Equipes e caminhos. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -5725,10 +5892,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Você vai guardar 6 bolas iguais em três caixas: A, B e C. Uma caixa pode ficar vazia. De quantas maneiras dá para guardar?",
+                    "prompt": "Você vai guardar 2 bolas iguais em três caixas: A, B e C. Uma caixa pode ficar vazia. De quantas maneiras dá para guardar?",
                     "hints": [
-                      "Deixe a caixa A vazia. De quantos jeitos as 6 bolas ficam em B e C?",
-                      "Com A = 0 são 7 jeitos. Com A = 1 são 6. Continue até A = 6 e some."
+                      "Deixe a caixa A vazia. De quantos jeitos as 2 bolas ficam em B e C?",
+                      "Com A = 0 são 3 jeitos. Com A = 1 são 2. Continue até A = 2 e some."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5736,31 +5903,19 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 28.0,
+                      "value": 6,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 10,
-                          "feedback": "Você não contou as caixas vazias. Comece com A = 0 e conte de novo."
-                        },
-                        {
-                          "value": 729,
+                          "value": 9,
                           "feedback": "Você tratou as bolas como diferentes. Elas são iguais: só importa quantas ficam em cada caixa."
                         },
                         {
-                          "value": 18,
-                          "feedback": "Você fez 3 × 6. Conte os jeitos com A = 0, depois A = 1, e some."
-                        },
-                        {
-                          "value": 7,
-                          "feedback": "7 são os jeitos com a caixa A vazia. Ela também pode ter bolas."
-                        },
-                        {
-                          "value": 21,
-                          "feedback": "Comece com A = 0: B pode ter de 0 a 6 bolas. São 7 jeitos, e não 6."
+                          "value": 3,
+                          "feedback": "3 são os jeitos com a caixa A vazia. Ela também pode ter bolas."
                         }
                       ],
-                      "explanation": "Com A vazia são 7 jeitos, com 1 bola em A são 6, e assim até 1 jeito. 7 + 6 + 5 + 4 + 3 + 2 + 1 = 28."
+                      "explanation": "Com A vazia são 3 jeitos, com 1 bola em A são 2, e assim até 1 jeito. 3 + 2 + 1 = 6."
                     },
                     "representationTools": "math-board"
                   }
@@ -5831,11 +5986,11 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 48",
-        "description": "Resolver, conferir e explicar uma relação de combinatoria.",
+        "description": "Contar grupos e caminhos em que a ordem não faz diferença.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Contar grupos e caminhos em que a ordem não faz diferença.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -5850,7 +6005,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF08MA03",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Mapa do Arquiteto · 2 · Equipes e caminhos. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -5899,10 +6061,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Você vai guardar 2 bolas iguais em três caixas: A, B e C. Uma caixa pode ficar vazia. De quantas maneiras dá para guardar?",
+                    "prompt": "Você vai guardar 3 bolas iguais em três caixas: A, B e C. Uma caixa pode ficar vazia. De quantas maneiras dá para guardar?",
                     "hints": [
-                      "Deixe a caixa A vazia. De quantos jeitos as 2 bolas ficam em B e C?",
-                      "Com A = 0 são 3 jeitos. Com A = 1 são 2. Continue até A = 2 e some."
+                      "Deixe a caixa A vazia. De quantos jeitos as 3 bolas ficam em B e C?",
+                      "Com A = 0 são 4 jeitos. Com A = 1 são 3. Continue até A = 3 e some."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5910,19 +6072,31 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 6.0,
+                      "value": 10,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 9,
+                          "value": 1,
+                          "feedback": "Você não contou as caixas vazias. Comece com A = 0 e conte de novo."
+                        },
+                        {
+                          "value": 27,
                           "feedback": "Você tratou as bolas como diferentes. Elas são iguais: só importa quantas ficam em cada caixa."
                         },
                         {
-                          "value": 3,
-                          "feedback": "3 são os jeitos com a caixa A vazia. Ela também pode ter bolas."
+                          "value": 9,
+                          "feedback": "Você fez 3 × 3. Conte os jeitos com A = 0, depois A = 1, e some."
+                        },
+                        {
+                          "value": 4,
+                          "feedback": "4 são os jeitos com a caixa A vazia. Ela também pode ter bolas."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "Comece com A = 0: B pode ter de 0 a 3 bolas. São 4 jeitos, e não 3."
                         }
                       ],
-                      "explanation": "Com A vazia são 3 jeitos, com 1 bola em A são 2, e assim até 1 jeito. 3 + 2 + 1 = 6."
+                      "explanation": "Com A vazia são 4 jeitos, com 1 bola em A são 3, e assim até 1 jeito. 4 + 3 + 2 + 1 = 10."
                     },
                     "representationTools": "math-board"
                   }
@@ -5993,11 +6167,11 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 49",
-        "description": "Resolver, conferir e explicar uma relação de combinatoria.",
+        "description": "Contar grupos e caminhos em que a ordem não faz diferença.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Contar grupos e caminhos em que a ordem não faz diferença.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -6012,7 +6186,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF08MA03",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Mapa do Arquiteto · 2 · Equipes e caminhos. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -6061,10 +6242,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Você vai guardar 3 bolas iguais em três caixas: A, B e C. Uma caixa pode ficar vazia. De quantas maneiras dá para guardar?",
+                    "prompt": "Você reparte 5 balas iguais entre 3 crianças. Cada uma ganha pelo menos 1. De quantos jeitos dá para repartir?",
                     "hints": [
-                      "Deixe a caixa A vazia. De quantos jeitos as 3 bolas ficam em B e C?",
-                      "Com A = 0 são 4 jeitos. Com A = 1 são 3. Continue até A = 3 e some."
+                      "Dê 1 bala para cada criança. Quantas sobram para repartir?",
+                      "Sobram 2 balas para 3 crianças. Elas vão juntas ou separadas?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -6072,31 +6253,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 10.0,
+                      "value": 6,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 1,
-                          "feedback": "Você não contou as caixas vazias. Comece com A = 0 e conte de novo."
+                          "value": 21,
+                          "feedback": "Você deixou alguma criança sem bala."
                         },
                         {
-                          "value": 27,
-                          "feedback": "Você tratou as bolas como diferentes. Elas são iguais: só importa quantas ficam em cada caixa."
+                          "value": 3,
+                          "feedback": "Você contou só um tipo. As 2 que sobram podem ir juntas ou separadas."
+                        },
+                        {
+                          "value": 10,
+                          "feedback": "Você repartiu 3 balas. Sobram só 2."
                         },
                         {
                           "value": 9,
-                          "feedback": "Você fez 3 × 3. Conte os jeitos com A = 0, depois A = 1, e some."
-                        },
-                        {
-                          "value": 4,
-                          "feedback": "4 são os jeitos com a caixa A vazia. Ela também pode ter bolas."
-                        },
-                        {
-                          "value": 6,
-                          "feedback": "Comece com A = 0: B pode ter de 0 a 3 bolas. São 4 jeitos, e não 3."
+                          "feedback": "As balas são iguais: a ordem não importa."
                         }
                       ],
-                      "explanation": "Com A vazia são 4 jeitos, com 1 bola em A são 3, e assim até 1 jeito. 4 + 3 + 2 + 1 = 10."
+                      "explanation": "Depois de dar 1 para cada, sobram 2. Juntas: 3 jeitos. Separadas: 3 jeitos. Total: 6."
                     },
                     "representationTools": "math-board"
                   }

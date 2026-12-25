@@ -1,6 +1,7 @@
 function tool() {
   const { i, j, kind } = D,
     n = nums()
+  if (D.vis) return scenes[D.vis.t](D.vis)
   if (kind === 'ordering') {
     const r = S.seq || []
     return panel(
@@ -493,7 +494,7 @@ function preserve(i, j) {
   const v = S.v || 0,
     a = S.pa || []
   if (i === 16 || (i === 17 && j === 2)) {
-    const w = i === 17 ? 6 : [8, 5, 5, 8, 6, 4, 3, 7][j],
+    const w = i === 17 ? 6 : j === 1 && D.n ? D.n[0] : [8, 5, 5, 8, 6, 4, 3][j],
       removed = i === 17 || j === 0 ? [0, w * w - 1] : j === 5 ? [0, 5] : [],
       c = (k) => ((k % w) + Math.floor(k / w)) % 2
     return panel(
@@ -586,7 +587,7 @@ function preserve(i, j) {
       chain(range(v + 1).map((k) => 1 + 3 * k)),
       step('v', 'Saltos', v, 0, 15),
     )
-  if ((i === 17 && j === 1) || (i === 18 && j === 1) || i === 145)
+  if ((i === 17 && j === 7) || (i === 18 && j === 1) || i === 145)
     return panel(
       i === 18 ? 'Tire 2 de cada vez' : 'Some ou tire 2 de cada vez',
       big((i === 145 ? 5 : i === 17 ? 14 : 23) + 2 * v),
@@ -1326,7 +1327,7 @@ function figures(i, j, n) {
     )
   }
   if (i === 27 && j === 1) return plane(i, j)
-  if (i === 27 && j === 2) return solid(3, 4, 12)
+  if (i === 27 && j === 2) return vareta(9, 12, 20)
   if (i === 27 && j === 6)
     return panel(
       'Teste uma altura',
@@ -1383,6 +1384,46 @@ function figures(i, j, n) {
     ],
   }[i][j]
   return right(...[t[0], t[1], t[2], t[1] ? 'c' : 'b'])
+}
+// Caixa vazada: primeiro a diagonal do fundo, depois a vareta por dentro.
+function vareta(l, c, h) {
+  const v = S.face || 0,
+    s = 150 / (h + l * 0.35),
+    w = c * s,
+    dx = l * s * 0.7,
+    dy = l * s * 0.35,
+    x = 200 - (w + dx) / 2,
+    y = 178,
+    r = x + w + dx,
+    f = y - dy,
+    alto = h * s
+  return panel(
+    'De um canto ao canto oposto',
+    svg(
+      [0, alto]
+        .map(
+          (k) =>
+            line(x, y - k, x + w, y - k) +
+            line(x + w, y - k, r, f - k) +
+            line(r, f - k, x + dx, f - k) +
+            line(x + dx, f - k, x, y - k),
+        )
+        .join('') +
+        line(x, y, x, y - alto) +
+        line(x + w, y, x + w, y - alto) +
+        line(x + dx, f, x + dx, f - alto) +
+        line(r, f, r, f - alto, v === 2 ? teal : undefined) +
+        (v ? line(x, y, r, f, blue) : '') +
+        (v === 2 ? line(x, y, r, f - alto, pink) : '') +
+        txt(x + w / 2, y + 17, c) +
+        txt((x + w + r) / 2 + 13, (y + f) / 2 + 10, l) +
+        txt(r + 16, f - alto / 2, h),
+    ) +
+      (v
+        ? big(v === 1 ? l + '² + ' + c + '²' : 'fundo² + ' + h + '²')
+        : big(l + ' por ' + c + ' por ' + h)),
+    toggleRow('face', ['Caixa', 'No fundo', 'Por dentro'], v),
+  )
 }
 function solid(w, d, h) {
   const v = S.face || 0
@@ -2312,7 +2353,7 @@ function areaScale(k, b) {
 
 function revisedTool() {
   const { i, j, q } = D
-  if (D.kind === 'ordering') return tool()
+  if (D.kind === 'ordering' || D.vis) return tool()
   if (i === 0 && j === 4) return banner()
   if (i === 0 && j === 1) return pin()
   if (i === 2 && j === 9) return distinctPairs()

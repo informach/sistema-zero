@@ -237,35 +237,35 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma corrida tem 6 participantes. De quantas maneiras pode sair o pódio, com 1º, 2º e 3º lugares?",
+                    "prompt": "Uma corrida tem 5 participantes. De quantas maneiras pode sair o pódio, com 1º, 2º e 3º lugares?",
                     "hints": [
-                      "Seis pessoas podem ficar em 1º. Quantas sobram para o 2º lugar?",
-                      "Multiplique as opções dos três lugares: 6 × 5 × 4."
+                      "Cinco pessoas podem ficar em 1º. Quantas sobram para o 2º lugar?",
+                      "Multiplique as opções dos três lugares: 5 × 4 × 3."
                     ],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
-                          "id": "opcao-f5ca38f748a1d6eaf726b8a4",
-                          "label": "20"
+                          "id": "opcao-558579eb05d9eafcefe3499f",
+                          "label": "10"
                         },
                         {
-                          "id": "opcao-0f4121d0ef1df4c86854c7eb",
-                          "label": "216"
+                          "id": "opcao-1fffb08a8c5acb0c6853b703",
+                          "label": "125"
                         },
                         {
-                          "id": "opcao-2abaca4911e68fa9bfbf3482",
-                          "label": "120"
+                          "id": "opcao-a217a8f4197e0ccda63bac4f",
+                          "label": "60"
                         }
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-2abaca4911e68fa9bfbf3482",
+                      "answerId": "opcao-a217a8f4197e0ccda63bac4f",
                       "feedbackByChoiceId": {
-                        "opcao-f5ca38f748a1d6eaf726b8a4": "20 conta só os grupos de 3 pessoas. No pódio, trocar o 1º com o 2º dá outro resultado.",
-                        "opcao-0f4121d0ef1df4c86854c7eb": "Você fez 6 × 6 × 6. Assim, a mesma pessoa poderia ficar em dois lugares."
+                        "opcao-558579eb05d9eafcefe3499f": "10 conta só os grupos de 3 pessoas. No pódio, trocar o 1º com o 2º dá outro resultado.",
+                        "opcao-1fffb08a8c5acb0c6853b703": "Você fez 5 × 5 × 5. Assim, a mesma pessoa poderia ficar em dois lugares."
                       },
-                      "explanation": "6 opções para o 1º lugar, 5 para o 2º e 4 para o 3º: 6 × 5 × 4 = 120."
+                      "explanation": "5 opções para o 1º lugar, 4 para o 2º e 3 para o 3º: 5 × 4 × 3 = 60."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -858,35 +858,35 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma corrida tem 6 participantes. De quantas maneiras pode sair o pódio, com 1º, 2º e 3º lugares?",
+                    "prompt": "Uma corrida tem 5 participantes. De quantas maneiras pode sair o pódio, com 1º, 2º e 3º lugares?",
                     "hints": [
-                      "Seis pessoas podem ficar em 1º. Quantas sobram para o 2º lugar?",
-                      "Multiplique as opções dos três lugares: 6 × 5 × 4."
+                      "Cinco pessoas podem ficar em 1º. Quantas sobram para o 2º lugar?",
+                      "Multiplique as opções dos três lugares: 5 × 4 × 3."
                     ],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
-                          "id": "opcao-f5ca38f748a1d6eaf726b8a4",
-                          "label": "20"
+                          "id": "opcao-558579eb05d9eafcefe3499f",
+                          "label": "10"
                         },
                         {
-                          "id": "opcao-0f4121d0ef1df4c86854c7eb",
-                          "label": "216"
+                          "id": "opcao-1fffb08a8c5acb0c6853b703",
+                          "label": "125"
                         },
                         {
-                          "id": "opcao-2abaca4911e68fa9bfbf3482",
-                          "label": "120"
+                          "id": "opcao-a217a8f4197e0ccda63bac4f",
+                          "label": "60"
                         }
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-2abaca4911e68fa9bfbf3482",
+                      "answerId": "opcao-a217a8f4197e0ccda63bac4f",
                       "feedbackByChoiceId": {
-                        "opcao-f5ca38f748a1d6eaf726b8a4": "20 conta só os grupos de 3 pessoas. No pódio, trocar o 1º com o 2º dá outro resultado.",
-                        "opcao-0f4121d0ef1df4c86854c7eb": "Você fez 6 × 6 × 6. Assim, a mesma pessoa poderia ficar em dois lugares."
+                        "opcao-558579eb05d9eafcefe3499f": "10 conta só os grupos de 3 pessoas. No pódio, trocar o 1º com o 2º dá outro resultado.",
+                        "opcao-1fffb08a8c5acb0c6853b703": "Você fez 5 × 5 × 5. Assim, a mesma pessoa poderia ficar em dois lugares."
                       },
-                      "explanation": "6 opções para o 1º lugar, 5 para o 2º e 4 para o 3º: 6 × 5 × 4 = 120."
+                      "explanation": "5 opções para o 1º lugar, 4 para o 2º e 3 para o 3º: 5 × 4 × 3 = 60."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -3554,40 +3554,40 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Os pontos (0, 1) e (2, 3) estão em uma reta. Qual destes pontos está na mesma reta?",
+                    "prompt": "A fica em (0, 0) e B fica em (8, 0). Onde estão todos os pontos à mesma distância de A e de B?",
                     "hints": [
-                      "De (0, 1) até (2, 3), quanto anda para a direita? E para cima?",
-                      "Anda 2 e sobe 2. O y é sempre 1 a mais que o x."
+                      "Leve P até as duas distâncias ficarem iguais. Ache mais de um lugar.",
+                      "(4, 0) serve. E (4, 3)? E (4, 5)?"
                     ],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
-                          "id": "opcao-24d35c6a078c4aa265ad5040",
-                          "label": "(4, 6)"
+                          "id": "opcao-c81b6ae3c3081e24f65a2f7f",
+                          "label": "Só no ponto (4, 0)"
                         },
                         {
-                          "id": "opcao-66435eae9825270ec7707bd6",
-                          "label": "(6, 5)"
+                          "id": "opcao-8cd98f64ff658d827ce4ec58",
+                          "label": "Na reta x = 4"
                         },
                         {
-                          "id": "opcao-3ba70dfc70c46f22f5dfefec",
-                          "label": "(5, 6)"
+                          "id": "opcao-96a120a97ffd34259211fc71",
+                          "label": "Na reta y = 4"
                         },
                         {
-                          "id": "opcao-b627317a2d14a58739ba689d",
-                          "label": "(3, 5)"
+                          "id": "opcao-0fc2ef7d27321443a479d17c",
+                          "label": "Num círculo em volta de A"
                         }
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-3ba70dfc70c46f22f5dfefec",
+                      "answerId": "opcao-8cd98f64ff658d827ce4ec58",
                       "feedbackByChoiceId": {
-                        "opcao-24d35c6a078c4aa265ad5040": "De (2, 3) até (4, 6), x anda 2 e y sobe 3. No primeiro trecho, y subiu 2.",
-                        "opcao-66435eae9825270ec7707bd6": "Aqui o y é menor que o x. Nos dois pontos da reta, o y é 1 a mais.",
-                        "opcao-b627317a2d14a58739ba689d": "De (2, 3) até (3, 5), x anda 1 e y sobe 2. No primeiro trecho, os dois andaram igual."
+                        "opcao-c81b6ae3c3081e24f65a2f7f": "(4, 3) também serve: a distância é 5 até os dois.",
+                        "opcao-96a120a97ffd34259211fc71": "De (0, 4) até A são 4, e até B é bem mais.",
+                        "opcao-0fc2ef7d27321443a479d17c": "No círculo, só a distância até A fica igual."
                       },
-                      "explanation": "De um ponto ao outro, x anda 2 e y sobe 2. Nessa reta, y é sempre 1 a mais que x: 5 + 1 = 6."
+                      "explanation": "Todo ponto com x = 4 está à mesma distância dos dois. Essa reta se chama mediatriz de AB: passa no meio e forma um canto reto."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -4176,40 +4176,40 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Os pontos (0, 1) e (2, 3) estão em uma reta. Qual destes pontos está na mesma reta?",
+                    "prompt": "A fica em (0, 0) e B fica em (8, 0). Onde estão todos os pontos à mesma distância de A e de B?",
                     "hints": [
-                      "De (0, 1) até (2, 3), quanto anda para a direita? E para cima?",
-                      "Anda 2 e sobe 2. O y é sempre 1 a mais que o x."
+                      "Leve P até as duas distâncias ficarem iguais. Ache mais de um lugar.",
+                      "(4, 0) serve. E (4, 3)? E (4, 5)?"
                     ],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
-                          "id": "opcao-24d35c6a078c4aa265ad5040",
-                          "label": "(4, 6)"
+                          "id": "opcao-c81b6ae3c3081e24f65a2f7f",
+                          "label": "Só no ponto (4, 0)"
                         },
                         {
-                          "id": "opcao-66435eae9825270ec7707bd6",
-                          "label": "(6, 5)"
+                          "id": "opcao-8cd98f64ff658d827ce4ec58",
+                          "label": "Na reta x = 4"
                         },
                         {
-                          "id": "opcao-3ba70dfc70c46f22f5dfefec",
-                          "label": "(5, 6)"
+                          "id": "opcao-96a120a97ffd34259211fc71",
+                          "label": "Na reta y = 4"
                         },
                         {
-                          "id": "opcao-b627317a2d14a58739ba689d",
-                          "label": "(3, 5)"
+                          "id": "opcao-0fc2ef7d27321443a479d17c",
+                          "label": "Num círculo em volta de A"
                         }
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-3ba70dfc70c46f22f5dfefec",
+                      "answerId": "opcao-8cd98f64ff658d827ce4ec58",
                       "feedbackByChoiceId": {
-                        "opcao-24d35c6a078c4aa265ad5040": "De (2, 3) até (4, 6), x anda 2 e y sobe 3. No primeiro trecho, y subiu 2.",
-                        "opcao-66435eae9825270ec7707bd6": "Aqui o y é menor que o x. Nos dois pontos da reta, o y é 1 a mais.",
-                        "opcao-b627317a2d14a58739ba689d": "De (2, 3) até (3, 5), x anda 1 e y sobe 2. No primeiro trecho, os dois andaram igual."
+                        "opcao-c81b6ae3c3081e24f65a2f7f": "(4, 3) também serve: a distância é 5 até os dois.",
+                        "opcao-96a120a97ffd34259211fc71": "De (0, 4) até A são 4, e até B é bem mais.",
+                        "opcao-0fc2ef7d27321443a479d17c": "No círculo, só a distância até A fica igual."
                       },
-                      "explanation": "De um ponto ao outro, x anda 2 e y sobe 2. Nessa reta, y é sempre 1 a mais que x: 5 + 1 = 6."
+                      "explanation": "Todo ponto com x = 4 está à mesma distância dos dois. Essa reta se chama mediatriz de AB: passa no meio e forma um canto reto."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -12506,7 +12506,7 @@
                       "acceptedForms": ["integer", "decimal"]
                     },
                     "solution": {
-                      "value": 40,
+                      "value": 16,
                       "tolerance": 0,
                       "misreads": [
                         {
@@ -13117,7 +13117,7 @@
                       "acceptedForms": ["integer", "decimal"]
                     },
                     "solution": {
-                      "value": 40,
+                      "value": 16,
                       "tolerance": 0,
                       "misreads": [
                         {
@@ -15569,35 +15569,35 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "No triângulo ABC, DE é paralelo a BC. D divide AB assim: AD vale 1 parte e DB vale 2. Quanto é DE comparado com BC?",
+                    "prompt": "Duas ruas saem da mesma esquina e formam um ângulo de 70°. Onde estão os pontos à mesma distância das duas ruas?",
                     "hints": [
-                      "Quantas partes tem o lado AB inteiro?",
-                      "AB tem 3 partes, e AD é 1 delas. DE e BC seguem a mesma comparação."
+                      "Leve P até as duas distâncias ficarem iguais. Ache mais de um lugar.",
+                      "Os pontos formam uma linha que sai da esquina. Em que ângulo?"
                     ],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
-                          "id": "opcao-01f78fed2e2a2a6d424827d6",
-                          "label": "2 : 3"
+                          "id": "opcao-1843e4736649775594d78fc4",
+                          "label": "Só na esquina"
                         },
                         {
-                          "id": "opcao-265f9510efa365ac3587b7e6",
-                          "label": "1 : 2"
+                          "id": "opcao-43a625e5fbc96d4f278de243",
+                          "label": "Numa linha paralela a uma das ruas"
                         },
                         {
-                          "id": "opcao-ffb06fe38256855ead1e0955",
-                          "label": "1 : 3"
+                          "id": "opcao-885786ecb6bb739925f60253",
+                          "label": "Na linha que divide o ângulo em dois de 35°"
                         }
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-ffb06fe38256855ead1e0955",
+                      "answerId": "opcao-885786ecb6bb739925f60253",
                       "feedbackByChoiceId": {
-                        "opcao-01f78fed2e2a2a6d424827d6": "2 de 3 é o pedaço DB. O triângulo menor usa AD.",
-                        "opcao-265f9510efa365ac3587b7e6": "1 para 2 compara AD com DB. O triângulo grande usa o lado AB inteiro, com 3 partes."
+                        "opcao-1843e4736649775594d78fc4": "Na esquina as duas distâncias são 0, mas há outros pontos.",
+                        "opcao-43a625e5fbc96d4f278de243": "Nela, a distância até uma rua não muda, mas a da outra muda."
                       },
-                      "explanation": "AB tem 1 + 2 = 3 partes. AD é 1 de 3, então DE também é 1 de 3: DE está para BC como 1 para 3."
+                      "explanation": "Eles ficam na bissetriz, a linha que corta o ângulo ao meio: 35° de cada lado."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -16181,35 +16181,35 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "No triângulo ABC, DE é paralelo a BC. D divide AB assim: AD vale 1 parte e DB vale 2. Quanto é DE comparado com BC?",
+                    "prompt": "Duas ruas saem da mesma esquina e formam um ângulo de 70°. Onde estão os pontos à mesma distância das duas ruas?",
                     "hints": [
-                      "Quantas partes tem o lado AB inteiro?",
-                      "AB tem 3 partes, e AD é 1 delas. DE e BC seguem a mesma comparação."
+                      "Leve P até as duas distâncias ficarem iguais. Ache mais de um lugar.",
+                      "Os pontos formam uma linha que sai da esquina. Em que ângulo?"
                     ],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
-                          "id": "opcao-01f78fed2e2a2a6d424827d6",
-                          "label": "2 : 3"
+                          "id": "opcao-1843e4736649775594d78fc4",
+                          "label": "Só na esquina"
                         },
                         {
-                          "id": "opcao-265f9510efa365ac3587b7e6",
-                          "label": "1 : 2"
+                          "id": "opcao-43a625e5fbc96d4f278de243",
+                          "label": "Numa linha paralela a uma das ruas"
                         },
                         {
-                          "id": "opcao-ffb06fe38256855ead1e0955",
-                          "label": "1 : 3"
+                          "id": "opcao-885786ecb6bb739925f60253",
+                          "label": "Na linha que divide o ângulo em dois de 35°"
                         }
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-ffb06fe38256855ead1e0955",
+                      "answerId": "opcao-885786ecb6bb739925f60253",
                       "feedbackByChoiceId": {
-                        "opcao-01f78fed2e2a2a6d424827d6": "2 de 3 é o pedaço DB. O triângulo menor usa AD.",
-                        "opcao-265f9510efa365ac3587b7e6": "1 para 2 compara AD com DB. O triângulo grande usa o lado AB inteiro, com 3 partes."
+                        "opcao-1843e4736649775594d78fc4": "Na esquina as duas distâncias são 0, mas há outros pontos.",
+                        "opcao-43a625e5fbc96d4f278de243": "Nela, a distância até uma rua não muda, mas a da outra muda."
                       },
-                      "explanation": "AB tem 1 + 2 = 3 partes. AD é 1 de 3, então DE também é 1 de 3: DE está para BC como 1 para 3."
+                      "explanation": "Eles ficam na bissetriz, a linha que corta o ângulo ao meio: 35° de cada lado."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",

@@ -17,11 +17,11 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 120",
-        "description": "Resolver, conferir e explicar uma relação de cubos.",
+        "description": "Imaginar um cubo pintado e contar os cubinhos sem ver todos.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Imaginar um cubo pintado e contar os cubinhos sem ver todos.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -36,7 +36,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF09MA17",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF08MA21",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Mapa do Arquiteto · 25 · Oficina espacial. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -85,10 +98,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma construção tem três colunas de cubinhos, com alturas 4, 5 e 6. Quantos cubinhos há ao todo?",
+                    "prompt": "Agora o cubo tem 4 × 4 × 4 cubinhos. Ele é pintado por fora e desmontado. Quantos cubinhos ficam sem nenhuma tinta?",
                     "hints": [
-                      "Cada coluna tem quantos cubinhos?",
-                      "As colunas têm 4, 5 e 6. Some as três."
+                      "Tire a casca de fora. Que cubo sobra por dentro?",
+                      "De cada lado sai uma camada: 4 − 2 = 2. Sobra um cubo de 2 × 2 × 2."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -96,187 +109,33 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 15.0,
+                      "value": 8,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 3,
-                          "feedback": "3 é o número de colunas. Conte os cubinhos."
+                          "value": 27,
+                          "feedback": "Você tirou uma camada só. Sai uma de cada lado."
                         },
                         {
-                          "value": 6,
-                          "feedback": "6 é só a coluna mais alta."
+                          "value": 56,
+                          "feedback": "56 são os que têm tinta."
                         },
                         {
-                          "value": 120,
-                          "feedback": "Você multiplicou as alturas. As colunas ficam lado a lado: some."
+                          "value": 64,
+                          "feedback": "64 são todos os cubinhos."
                         },
                         {
-                          "value": 14,
-                          "feedback": "Falta um cubinho. Conte de novo cada coluna."
+                          "value": 4,
+                          "feedback": "4 são os de uma camada de dentro. São duas camadas."
                         },
                         {
-                          "value": 18,
-                          "feedback": "Você fez 3 × 6. As colunas têm alturas diferentes."
-                        },
-                        {
-                          "value": 9,
-                          "feedback": "Falta a terceira coluna."
+                          "value": 24,
+                          "feedback": "24 são os que têm uma face pintada."
                         }
                       ],
-                      "explanation": "Cada coluna tem tantos cubinhos quanto a altura: 4 + 5 + 6 = 15."
+                      "explanation": "Sem a casca, sobra um cubo de 2 × 2 × 2 = 8 cubinhos."
                     },
-                    "representationTools": "math-board",
-                    "figure": {
-                      "kind": "illustration",
-                      "title": "Observe e mostre sua ideia",
-                      "description": "Uma construção tem três colunas de cubinhos, com alturas 4, 5 e 6. Quantos cubinhos há ao todo?",
-                      "width": 800,
-                      "height": 440,
-                      "elements": [
-                        {
-                          "shape": "rect",
-                          "origin": [140, 310],
-                          "width": 80,
-                          "height": 40,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [140, 270],
-                          "width": 80,
-                          "height": 40,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [140, 230],
-                          "width": 80,
-                          "height": 40,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [140, 190],
-                          "width": 80,
-                          "height": 40,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [165, 405],
-                          "text": "4",
-                          "size": 28,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [360, 310],
-                          "width": 80,
-                          "height": 40,
-                          "color": "blue",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [360, 270],
-                          "width": 80,
-                          "height": 40,
-                          "color": "blue",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [360, 230],
-                          "width": 80,
-                          "height": 40,
-                          "color": "blue",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [360, 190],
-                          "width": 80,
-                          "height": 40,
-                          "color": "blue",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [360, 150],
-                          "width": 80,
-                          "height": 40,
-                          "color": "blue",
-                          "outline": true
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [385, 405],
-                          "text": "5",
-                          "size": 28,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [580, 310],
-                          "width": 80,
-                          "height": 40,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [580, 270],
-                          "width": 80,
-                          "height": 40,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [580, 230],
-                          "width": 80,
-                          "height": 40,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [580, 190],
-                          "width": 80,
-                          "height": 40,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [580, 150],
-                          "width": 80,
-                          "height": 40,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [580, 110],
-                          "width": 80,
-                          "height": 40,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [605, 405],
-                          "text": "6",
-                          "size": 28,
-                          "color": "ink"
-                        }
-                      ]
-                    }
+                    "representationTools": "math-board"
                   }
                 },
                 "learning": {
@@ -515,11 +374,11 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 122",
-        "description": "Resolver, conferir e explicar uma relação de conjuntos.",
+        "description": "Resumir dados, ler um gráfico com cuidado e escolher uma amostra.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Resumir dados, ler um gráfico com cuidado e escolher uma amostra.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -534,7 +393,26 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF08MA25",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF09MA21",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF08MA26",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Mapa do Arquiteto · 3 · Grupos e chances. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -583,10 +461,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "9 pessoas usam o aplicativo A, 11 usam o B e 3 usam os dois. Quantas usam pelo menos um?",
+                    "prompt": "Em 7 jogos, um time fez 1, 3, 0, 1, 2, 5 e 2 gols. Qual é a mediana, ou seja, o número do meio com os gols em ordem?",
                     "hints": [
-                      "Some 9 + 11. Quem usa os dois entrou quantas vezes?",
-                      "As 3 pessoas entraram duas vezes. Tire 3 de 20."
+                      "Ponha os gols em ordem, do menor para o maior.",
+                      "0, 1, 1, 2, 2, 3, 5. Qual tem 3 de cada lado?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -594,27 +472,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 17.0,
+                      "value": 2,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 20,
-                          "feedback": "20 conta duas vezes as 3 pessoas que usam os dois."
+                          "value": 1,
+                          "feedback": "O 1 é o do meio da lista fora de ordem. Primeiro ponha em ordem."
                         },
                         {
-                          "value": 14,
-                          "feedback": "Você tirou as 3 pessoas duas vezes. Elas ainda contam uma vez."
-                        },
-                        {
-                          "value": 23,
-                          "feedback": "Você somou as 3 de novo. Elas já estão nas 9 e nas 11."
+                          "value": 5,
+                          "feedback": "5 é o maior número de gols, e também a amplitude."
                         },
                         {
                           "value": 3,
-                          "feedback": "3 são as que usam os dois. Quem usa só um também conta."
+                          "feedback": "Conte de novo: o 3 é o 6º da fila."
+                        },
+                        {
+                          "value": 14,
+                          "feedback": "14 é o total de gols."
                         }
                       ],
-                      "explanation": "9 + 11 = 20 conta duas vezes as 3 que usam os dois. 20 − 3 = 17."
+                      "explanation": "Em ordem: 0, 1, 1, 2, 2, 3, 5. O 4º de 7 é o do meio: 2."
                     },
                     "representationTools": "math-board"
                   }
@@ -685,11 +563,11 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 123",
-        "description": "Resolver, conferir e explicar uma relação de conjuntos.",
+        "description": "Resumir dados, ler um gráfico com cuidado e escolher uma amostra.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Resumir dados, ler um gráfico com cuidado e escolher uma amostra.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -704,7 +582,26 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF08MA25",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF09MA21",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF08MA26",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Mapa do Arquiteto · 3 · Grupos e chances. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -753,38 +650,40 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "10 pessoas usam o aplicativo A, 12 usam o B e 3 usam os dois. Quantas usam pelo menos um?",
+                    "prompt": "Um gráfico mostra 95 vendas em janeiro e 105 em fevereiro. O eixo começa em 90. Quanto as vendas aumentaram de verdade?",
                     "hints": [
-                      "Some 10 + 12. Quem usa os dois entrou quantas vezes?",
-                      "As 3 pessoas entraram duas vezes. Tire 3 de 22."
+                      "Compare os números, e não o tamanho das colunas.",
+                      "De 95 para 105 são 10 a mais. 10 é que parte de 95?"
                     ],
-                    "kind": "numeric",
+                    "kind": "choice",
                     "config": {
-                      "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"]
+                      "choices": [
+                        {
+                          "id": "opcao-8ac4bd3ae3f06d6dee042060",
+                          "label": "3 vezes"
+                        },
+                        {
+                          "id": "opcao-10e02b5d644c00f590e34bd2",
+                          "label": "O dobro"
+                        },
+                        {
+                          "id": "opcao-09d3c187d3a8d4e25b3d6e49",
+                          "label": "Cerca de 10%"
+                        },
+                        {
+                          "id": "opcao-e7827ac24fae87016b0407f1",
+                          "label": "90%"
+                        }
+                      ]
                     },
                     "solution": {
-                      "value": 19.0,
-                      "tolerance": 0,
-                      "misreads": [
-                        {
-                          "value": 22,
-                          "feedback": "22 conta duas vezes as 3 pessoas que usam os dois."
-                        },
-                        {
-                          "value": 16,
-                          "feedback": "Você tirou as 3 pessoas duas vezes. Elas ainda contam uma vez."
-                        },
-                        {
-                          "value": 25,
-                          "feedback": "Você somou as 3 de novo. Elas já estão nas 10 e nas 12."
-                        },
-                        {
-                          "value": 3,
-                          "feedback": "3 são as que usam os dois. Quem usa só um também conta."
-                        }
-                      ],
-                      "explanation": "10 + 12 = 22 conta duas vezes as 3 que usam os dois. 22 − 3 = 19."
+                      "answerId": "opcao-09d3c187d3a8d4e25b3d6e49",
+                      "feedbackByChoiceId": {
+                        "opcao-8ac4bd3ae3f06d6dee042060": "A coluna parece 3 vezes mais alta porque o eixo começa em 90.",
+                        "opcao-10e02b5d644c00f590e34bd2": "O dobro de 95 seria 190.",
+                        "opcao-e7827ac24fae87016b0407f1": "90 é onde o eixo começa. O aumento foi de 10 em 95."
+                      },
+                      "explanation": "O aumento foi de 10 em 95, cerca de 10%. A coluna parece 3 vezes mais alta porque o eixo não começa no 0."
                     },
                     "representationTools": "math-board"
                   }
@@ -855,11 +754,11 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 124",
-        "description": "Resolver, conferir e explicar uma relação de conjuntos.",
+        "description": "Resumir dados, ler um gráfico com cuidado e escolher uma amostra.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Resumir dados, ler um gráfico com cuidado e escolher uma amostra.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -874,7 +773,26 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF08MA25",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF09MA21",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF08MA26",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Mapa do Arquiteto · 3 · Grupos e chances. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -923,38 +841,40 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "11 pessoas usam o aplicativo A, 9 usam o B e 3 usam os dois. Quantas usam pelo menos um?",
+                    "prompt": "Uma escola tem 800 alunos e quer saber o jogo preferido no recreio. Não dá tempo de ouvir todos. Quem ela deve ouvir?",
                     "hints": [
-                      "Some 11 + 9. Quem usa os dois entrou quantas vezes?",
-                      "As 3 pessoas entraram duas vezes. Tire 3 de 20."
+                      "O grupo ouvido precisa parecer com a escola inteira.",
+                      "Olhe se todos os anos aparecem em cada grupo."
                     ],
-                    "kind": "numeric",
+                    "kind": "choice",
                     "config": {
-                      "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"]
+                      "choices": [
+                        {
+                          "id": "opcao-4e7b4f669252c8f9cac9ad40",
+                          "label": "Todos os alunos do 9º ano"
+                        },
+                        {
+                          "id": "opcao-31a0dd91d67cb92304e02314",
+                          "label": "10 alunos sorteados de cada ano"
+                        },
+                        {
+                          "id": "opcao-7b6f73030b3c6605bd9a2d21",
+                          "label": "O time de futebol da escola"
+                        },
+                        {
+                          "id": "opcao-e3ae99b72109f3e76f66fd40",
+                          "label": "Quem quiser responder"
+                        }
+                      ]
                     },
                     "solution": {
-                      "value": 17.0,
-                      "tolerance": 0,
-                      "misreads": [
-                        {
-                          "value": 20,
-                          "feedback": "20 conta duas vezes as 3 pessoas que usam os dois."
-                        },
-                        {
-                          "value": 14,
-                          "feedback": "Você tirou as 3 pessoas duas vezes. Elas ainda contam uma vez."
-                        },
-                        {
-                          "value": 23,
-                          "feedback": "Você somou as 3 de novo. Elas já estão nas 11 e nas 9."
-                        },
-                        {
-                          "value": 3,
-                          "feedback": "3 são as que usam os dois. Quem usa só um também conta."
-                        }
-                      ],
-                      "explanation": "11 + 9 = 20 conta duas vezes as 3 que usam os dois. 20 − 3 = 17."
+                      "answerId": "opcao-31a0dd91d67cb92304e02314",
+                      "feedbackByChoiceId": {
+                        "opcao-4e7b4f669252c8f9cac9ad40": "Só uma idade responde. Os outros anos ficam de fora.",
+                        "opcao-7b6f73030b3c6605bd9a2d21": "O time já tem um jogo preferido. O resultado sairia torto.",
+                        "opcao-e3ae99b72109f3e76f66fd40": "Quem gosta mais do assunto responde mais. Falta sortear."
+                      },
+                      "explanation": "Sorteando alguns de cada ano, todas as idades entram e ninguém escolhe quem responde."
                     },
                     "representationTools": "math-board"
                   }
@@ -1025,11 +945,11 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 125",
-        "description": "Resolver, conferir e explicar uma relação de operacoes.",
+        "description": "Usar os pedaços da área para multiplicar somas e fazer contas de cabeça.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Usar os pedaços da área para multiplicar somas e fazer contas de cabeça.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -1044,7 +964,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF08MA06",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF09MA09",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Mapa do Arquiteto · 8 · Cálculo por partes. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -1093,10 +1026,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Você tem 25 peças. Cada caixa guarda até 4. Quantas caixas são precisas, no mínimo, para guardar todas?",
+                    "prompt": "(x + 6)² − 36 = x² + □x. Que número vai no □?",
                     "hints": [
-                      "Quantas caixas cheias de 4 dá para fazer com 25 peças?",
-                      "6 caixas cheias guardam 24 peças. Falta guardar alguma?"
+                      "Corte o quadrado de lado x + 6. Qual pedaço vale 36?",
+                      "Tirando o 36, ficam x² e dois pedaços de 6x."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1104,31 +1037,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 7.0,
+                      "value": 12,
                       "tolerance": 0,
                       "misreads": [
                         {
                           "value": 6,
-                          "feedback": "6 caixas guardam 24 peças. Fica 1 de fora."
+                          "feedback": "São dois pedaços de 6x."
                         },
                         {
-                          "value": 6.25,
-                          "feedback": "Não existe pedaço de caixa. A peça que sobra precisa de uma caixa inteira."
+                          "value": 36,
+                          "feedback": "36 é o pedaço que saiu."
                         },
                         {
-                          "value": 8,
-                          "feedback": "Uma dessas caixas ficaria vazia. 7 caixas já guardam até 28."
-                        },
-                        {
-                          "value": 1,
-                          "feedback": "1 é a peça que sobra. Quantas caixas ao todo?"
-                        },
-                        {
-                          "value": 21,
-                          "feedback": "Você tirou 4 de 25 uma vez só. Continue tirando."
+                          "value": 0,
+                          "feedback": "Sem o 36, ainda há dois pedaços com x."
                         }
                       ],
-                      "explanation": "6 caixas guardam 24 peças. Sobra 1, e ela também precisa de caixa: 6 + 1 = 7."
+                      "explanation": "(x + 6)² = x² + 6x + 6x + 36. Tirando 36, sobra x² + 12x."
                     },
                     "representationTools": "math-board"
                   }
@@ -1199,11 +1124,11 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 126",
-        "description": "Resolver, conferir e explicar uma relação de operacoes.",
+        "description": "Fatorar: voltar do resultado para a multiplicação.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Fatorar: voltar do resultado para a multiplicação.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -1218,7 +1143,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF09MA09",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF08MA06",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Mapa do Arquiteto · 8 · Cálculo por partes. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -1267,10 +1205,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Você tem 11 peças. Cada caixa guarda até 5. Quantas caixas são precisas, no mínimo, para guardar todas?",
+                    "prompt": "Quanto é 45² − 35²? Dá para fazer sem calcular os quadrados.",
                     "hints": [
-                      "Quantas caixas cheias de 5 dá para fazer com 11 peças?",
-                      "2 caixas cheias guardam 10 peças. Falta guardar alguma?"
+                      "a² − b² é o mesmo que (a − b)(a + b). Quem são a e b?",
+                      "Faça (45 − 35) × (45 + 35)."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1278,31 +1216,31 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 3.0,
+                      "value": 800,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 2,
-                          "feedback": "2 caixas guardam 10 peças. Fica 1 de fora."
+                          "value": 100,
+                          "feedback": "Você fez (45 − 35)². Falta usar o 45 + 35."
                         },
                         {
-                          "value": 2.2,
-                          "feedback": "Não existe pedaço de caixa. A peça que sobra precisa de uma caixa inteira."
+                          "value": 80,
+                          "feedback": "80 é a soma. Falta vezes a diferença, 10."
                         },
                         {
-                          "value": 4,
-                          "feedback": "Uma dessas caixas ficaria vazia. 3 caixas já guardam até 15."
+                          "value": 20,
+                          "feedback": "O 2 do alto pede o número vezes ele mesmo, e não vezes 2."
                         },
                         {
-                          "value": 1,
-                          "feedback": "1 é a peça que sobra. Quantas caixas ao todo?"
+                          "value": 3250,
+                          "feedback": "Você somou os quadrados. O sinal é de menos."
                         },
                         {
-                          "value": 6,
-                          "feedback": "Você tirou 5 de 11 uma vez só. Continue tirando."
+                          "value": 90,
+                          "feedback": "Você somou 10 + 80. Eles se multiplicam."
                         }
                       ],
-                      "explanation": "2 caixas guardam 10 peças. Sobra 1, e ela também precisa de caixa: 2 + 1 = 3."
+                      "explanation": "45² − 35² = (45 − 35)(45 + 35) = 10 × 80 = 800."
                     },
                     "representationTools": "math-board"
                   }
@@ -1373,11 +1311,11 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 127",
-        "description": "Resolver, conferir e explicar uma relação de operacoes.",
+        "description": "Fatorar: voltar do resultado para a multiplicação.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Fatorar: voltar do resultado para a multiplicação.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -1392,7 +1330,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF09MA09",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF08MA06",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Mapa do Arquiteto · 8 · Cálculo por partes. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -1441,10 +1392,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Você tem 19 peças. Cada caixa guarda até 6. Quantas caixas são precisas, no mínimo, para guardar todas?",
+                    "prompt": "x² − 49 = (x + 7)(x − □). Que número vai no □?",
                     "hints": [
-                      "Quantas caixas cheias de 6 dá para fazer com 19 peças?",
-                      "3 caixas cheias guardam 18 peças. Falta guardar alguma?"
+                      "Que número, vezes ele mesmo, dá 49?",
+                      "Os pedaços do meio precisam se cortar: 7x de um lado e −7x do outro."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1452,31 +1403,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 4.0,
+                      "value": 7,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 3,
-                          "feedback": "3 caixas guardam 18 peças. Fica 1 de fora."
+                          "value": 49,
+                          "feedback": "7 × 49 passa de 49. O último pedaço precisa dar 49."
                         },
                         {
-                          "value": 3.1666666666666665,
-                          "feedback": "Não existe pedaço de caixa. A peça que sobra precisa de uma caixa inteira."
+                          "value": 42,
+                          "feedback": "Você tirou 7 de 49. Aqui 7 × □ precisa dar 49."
                         },
                         {
-                          "value": 5,
-                          "feedback": "Uma dessas caixas ficaria vazia. 4 caixas já guardam até 24."
+                          "value": -7,
+                          "feedback": "x − (−7) é x + 7. Aí os pedaços do meio não se cortam."
                         },
                         {
-                          "value": 1,
-                          "feedback": "1 é a peça que sobra. Quantas caixas ao todo?"
-                        },
-                        {
-                          "value": 13,
-                          "feedback": "Você tirou 6 de 19 uma vez só. Continue tirando."
+                          "value": 24.5,
+                          "feedback": "Você dividiu 49 por 2. Aqui 7 × □ precisa dar 49."
                         }
                       ],
-                      "explanation": "3 caixas guardam 18 peças. Sobra 1, e ela também precisa de caixa: 3 + 1 = 4."
+                      "explanation": "(x + 7)(x − 7) = x² + 7x − 7x − 49. Os do meio se cortam: x² − 49."
                     },
                     "representationTools": "math-board"
                   }
@@ -1547,11 +1494,11 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 128",
-        "description": "Resolver, conferir e explicar uma relação de operacoes.",
+        "description": "Fatorar: voltar do resultado para a multiplicação.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Fatorar: voltar do resultado para a multiplicação.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -1566,7 +1513,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF09MA09",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF08MA06",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Mapa do Arquiteto · 8 · Cálculo por partes. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -1615,10 +1575,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Você tem 13 peças. Cada caixa guarda até 3. Quantas caixas são precisas, no mínimo, para guardar todas?",
+                    "prompt": "x² + 9x + 20 = (x + a)(x + b), com a menor que b. Quanto vale b?",
                     "hints": [
-                      "Quantas caixas cheias de 3 dá para fazer com 13 peças?",
-                      "4 caixas cheias guardam 12 peças. Falta guardar alguma?"
+                      "a e b, multiplicados, dão 20. E somados?",
+                      "Somam 9. Quais pares dão 20: 1 e 20, 2 e 10, 4 e 5?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1626,31 +1586,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 5.0,
+                      "value": 5,
                       "tolerance": 0,
                       "misreads": [
                         {
                           "value": 4,
-                          "feedback": "4 caixas guardam 12 peças. Fica 1 de fora."
-                        },
-                        {
-                          "value": 4.333333333333333,
-                          "feedback": "Não existe pedaço de caixa. A peça que sobra precisa de uma caixa inteira."
-                        },
-                        {
-                          "value": 6,
-                          "feedback": "Uma dessas caixas ficaria vazia. 5 caixas já guardam até 15."
-                        },
-                        {
-                          "value": 1,
-                          "feedback": "1 é a peça que sobra. Quantas caixas ao todo?"
+                          "feedback": "4 é o menor dos dois. A pergunta é o maior."
                         },
                         {
                           "value": 10,
-                          "feedback": "Você tirou 3 de 13 uma vez só. Continue tirando."
+                          "feedback": "2 × 10 = 20, mas 2 + 10 = 12."
+                        },
+                        {
+                          "value": 20,
+                          "feedback": "1 × 20 = 20, mas 1 + 20 = 21."
+                        },
+                        {
+                          "value": 9,
+                          "feedback": "9 é a soma dos dois."
                         }
                       ],
-                      "explanation": "4 caixas guardam 12 peças. Sobra 1, e ela também precisa de caixa: 4 + 1 = 5."
+                      "explanation": "4 × 5 = 20 e 4 + 5 = 9. Então a = 4 e b = 5."
                     },
                     "representationTools": "math-board"
                   }
@@ -1721,11 +1677,11 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 129",
-        "description": "Resolver, conferir e explicar uma relação de medidas unidades.",
+        "description": "Fatorar: voltar do resultado para a multiplicação.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Fatorar: voltar do resultado para a multiplicação.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -1740,7 +1696,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF09MA09",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF08MA06",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Mapa do Arquiteto · 8 · Cálculo por partes. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -1789,10 +1758,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma caixa aguenta 6 kg. Já tem 5.650 g dentro. Quantos gramas ainda cabem?",
+                    "prompt": "x² + 5x = 0. Uma solução é x = 0. Qual é a outra?",
                     "hints": [
-                      "Troque 6 kg por gramas.",
-                      "6 kg são 6.000 g. Tire os 5.650 g que já estão na caixa."
+                      "Separe um x: x(x + 5) = 0. Quando uma multiplicação dá 0?",
+                      "x + 5 precisa ser 0."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1803,35 +1772,23 @@
                       }
                     },
                     "solution": {
-                      "value": 350.0,
+                      "value": -5,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 6000,
-                          "feedback": "6.000 g é tudo o que a caixa aguenta. Tire o que já está dentro."
+                          "value": 5,
+                          "feedback": "Com 5 dá 25 + 25 = 50. Falta o sinal."
                         },
                         {
-                          "value": 5644,
-                          "feedback": "Você tirou 6 de 5.650. Quilo e grama são medidas diferentes: troque 6 kg por gramas."
+                          "value": 0,
+                          "feedback": "0 é a solução que já está na pergunta."
                         },
                         {
-                          "value": 450,
-                          "feedback": "Confira a troca nas centenas. Some 450 ao que já está na caixa: passa do limite."
-                        },
-                        {
-                          "value": 0.35,
-                          "feedback": "0,35 está em quilos. A pergunta pede gramas."
-                        },
-                        {
-                          "value": 11650,
-                          "feedback": "Você somou. Tire o que já está na caixa."
-                        },
-                        {
-                          "value": 35,
-                          "feedback": "Confira os zeros: 1 kg são 1.000 g."
+                          "value": -25,
+                          "feedback": "Com −25 dá 625 − 125 = 500."
                         }
                       ],
-                      "explanation": "6 kg = 6.000 g. 6.000 − 5.650 = 350 g."
+                      "explanation": "x(x + 5) = 0: ou x = 0, ou x + 5 = 0. No segundo caso, x = −5."
                     },
                     "representationTools": "math-board"
                   }
@@ -1902,11 +1859,11 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 130",
-        "description": "Resolver, conferir e explicar uma relação de medidas unidades.",
+        "description": "Fatorar: voltar do resultado para a multiplicação.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Fatorar: voltar do resultado para a multiplicação.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -1921,7 +1878,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF09MA09",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF08MA06",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Mapa do Arquiteto · 8 · Cálculo por partes. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -1970,10 +1940,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma caixa aguenta 2 kg. Já tem 1.650 g dentro. Quantos gramas ainda cabem?",
+                    "prompt": "x² − 10x + 21 = 0 tem duas soluções. Qual é a maior?",
                     "hints": [
-                      "Troque 2 kg por gramas.",
-                      "2 kg são 2.000 g. Tire os 1.650 g que já estão na caixa."
+                      "Dois números somam 10 e, multiplicados, dão 21. Quais?",
+                      "Teste 3 e 7: 3 + 7 e 3 × 7."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1984,35 +1954,31 @@
                       }
                     },
                     "solution": {
-                      "value": 350.0,
+                      "value": 7,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 2000,
-                          "feedback": "2.000 g é tudo o que a caixa aguenta. Tire o que já está dentro."
+                          "value": 3,
+                          "feedback": "3 é a outra solução, a menor."
                         },
                         {
-                          "value": 1648,
-                          "feedback": "Você tirou 2 de 1.650. Quilo e grama são medidas diferentes: troque 2 kg por gramas."
+                          "value": 21,
+                          "feedback": "1 × 21 = 21, mas 1 + 21 = 22."
                         },
                         {
-                          "value": 450,
-                          "feedback": "Confira a troca nas centenas. Some 450 ao que já está na caixa: passa do limite."
+                          "value": 10,
+                          "feedback": "10 é a soma das duas soluções."
                         },
                         {
-                          "value": 0.35,
-                          "feedback": "0,35 está em quilos. A pergunta pede gramas."
+                          "value": -7,
+                          "feedback": "Com −7 dá 49 + 70 + 21 = 140."
                         },
                         {
-                          "value": 3650,
-                          "feedback": "Você somou. Tire o que já está na caixa."
-                        },
-                        {
-                          "value": 35,
-                          "feedback": "Confira os zeros: 1 kg são 1.000 g."
+                          "value": 4,
+                          "feedback": "4 é a diferença entre as duas soluções."
                         }
                       ],
-                      "explanation": "2 kg = 2.000 g. 2.000 − 1.650 = 350 g."
+                      "explanation": "3 + 7 = 10 e 3 × 7 = 21. Então (x − 3)(x − 7) = 0, e a maior solução é 7."
                     },
                     "representationTools": "math-board"
                   }
@@ -2083,11 +2049,11 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 131",
-        "description": "Resolver, conferir e explicar uma relação de medidas unidades.",
+        "description": "Fatorar: voltar do resultado para a multiplicação.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Fatorar: voltar do resultado para a multiplicação.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -2102,7 +2068,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF09MA09",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF08MA06",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Mapa do Arquiteto · 8 · Cálculo por partes. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -2151,10 +2130,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma caixa aguenta 3 kg. Já tem 2.650 g dentro. Quantos gramas ainda cabem?",
+                    "prompt": "Dois números somam 10. Multiplicados, dão 21. Quanto dá a soma dos quadrados deles?",
                     "hints": [
-                      "Troque 3 kg por gramas.",
-                      "3 kg são 3.000 g. Tire os 2.650 g que já estão na caixa."
+                      "(a + b)² tem quatro pedaços. Quais são?",
+                      "(a + b)² = 100 tem a², b² e duas vezes 21. Tire os dois 21."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2165,35 +2144,31 @@
                       }
                     },
                     "solution": {
-                      "value": 350.0,
+                      "value": 58,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 3000,
-                          "feedback": "3.000 g é tudo o que a caixa aguenta. Tire o que já está dentro."
+                          "value": 100,
+                          "feedback": "100 é (a + b)². Dentro dele há também dois pedaços de 21."
                         },
                         {
-                          "value": 2647,
-                          "feedback": "Você tirou 3 de 2.650. Quilo e grama são medidas diferentes: troque 3 kg por gramas."
+                          "value": 79,
+                          "feedback": "São dois pedaços de 21. Você tirou um só."
                         },
                         {
-                          "value": 450,
-                          "feedback": "Confira a troca nas centenas. Some 450 ao que já está na caixa: passa do limite."
+                          "value": 142,
+                          "feedback": "Os dois pedaços de 21 saem do 100."
                         },
                         {
-                          "value": 0.35,
-                          "feedback": "0,35 está em quilos. A pergunta pede gramas."
+                          "value": 42,
+                          "feedback": "42 são os dois pedaços de 21. Tire do 100."
                         },
                         {
-                          "value": 5650,
-                          "feedback": "Você somou. Tire o que já está na caixa."
-                        },
-                        {
-                          "value": 35,
-                          "feedback": "Confira os zeros: 1 kg são 1.000 g."
+                          "value": 441,
+                          "feedback": "Você fez 21². Use (a + b)²."
                         }
                       ],
-                      "explanation": "3 kg = 3.000 g. 3.000 − 2.650 = 350 g."
+                      "explanation": "(a + b)² = a² + 2ab + b². 100 = a² + b² + 42. Então a² + b² = 58. Confira: 3² + 7² = 9 + 49."
                     },
                     "representationTools": "math-board"
                   }
@@ -2264,11 +2239,11 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 132",
-        "description": "Resolver, conferir e explicar uma relação de medidas unidades.",
+        "description": "Fatorar: voltar do resultado para a multiplicação.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Fatorar: voltar do resultado para a multiplicação.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -2283,7 +2258,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF09MA09",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF08MA06",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Mapa do Arquiteto · 8 · Cálculo por partes. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -2332,10 +2320,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma caixa aguenta 4 kg. Já tem 3.650 g dentro. Quantos gramas ainda cabem?",
+                    "prompt": "Quanto é 2.025² − 2.024²? Dá para fazer sem calcular os quadrados.",
                     "hints": [
-                      "Troque 4 kg por gramas.",
-                      "4 kg são 4.000 g. Tire os 3.650 g que já estão na caixa."
+                      "Use (a − b)(a + b). Quanto é a − b?",
+                      "2.025 − 2.024 = 1. Agora some os dois números."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2346,35 +2334,27 @@
                       }
                     },
                     "solution": {
-                      "value": 350.0,
+                      "value": 4049,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 4000,
-                          "feedback": "4.000 g é tudo o que a caixa aguenta. Tire o que já está dentro."
+                          "value": 1,
+                          "feedback": "1 é a diferença. Falta vezes a soma dos dois."
                         },
                         {
-                          "value": 3646,
-                          "feedback": "Você tirou 4 de 3.650. Quilo e grama são medidas diferentes: troque 4 kg por gramas."
+                          "value": 2,
+                          "feedback": "O 2 do alto pede o número vezes ele mesmo, e não vezes 2."
                         },
                         {
-                          "value": 450,
-                          "feedback": "Confira a troca nas centenas. Some 450 ao que já está na caixa: passa do limite."
+                          "value": 4050,
+                          "feedback": "Some de novo: 2.025 + 2.024."
                         },
                         {
-                          "value": 0.35,
-                          "feedback": "0,35 está em quilos. A pergunta pede gramas."
-                        },
-                        {
-                          "value": 7650,
-                          "feedback": "Você somou. Tire o que já está na caixa."
-                        },
-                        {
-                          "value": 35,
-                          "feedback": "Confira os zeros: 1 kg são 1.000 g."
+                          "value": 4048,
+                          "feedback": "Some de novo: 2.025 + 2.024."
                         }
                       ],
-                      "explanation": "4 kg = 4.000 g. 4.000 − 3.650 = 350 g."
+                      "explanation": "(2.025 − 2.024)(2.025 + 2.024) = 1 × 4.049 = 4.049."
                     },
                     "representationTools": "math-board"
                   }
@@ -2445,11 +2425,11 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 133",
-        "description": "Resolver, conferir e explicar uma relação de calendario.",
+        "description": "Usar MMC e MDC em encontros, engrenagens e pisos.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Usar MMC e MDC em encontros, engrenagens e pisos.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -2513,10 +2493,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um filme começa às 9h45 e dura 90 minutos. Quantos minutos depois das 10h ele termina?",
+                    "prompt": "Dois sinos tocam juntos às 8h. Um toca a cada 24 minutos e o outro, a cada 36. Das 8h às 14h, quantas vezes eles tocam juntos, contando as 8h?",
                     "hints": [
-                      "Quantos minutos faltam de 9h45 até 10h?",
-                      "Até as 10h passam 15 minutos. Quantos sobram dos 90?"
+                      "De quantos em quantos minutos eles tocam juntos?",
+                      "É de 72 em 72 minutos. Das 8h às 14h são 360 minutos."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2527,31 +2507,27 @@
                       }
                     },
                     "solution": {
-                      "value": 75.0,
+                      "value": 6,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 90,
-                          "feedback": "90 minutos contam desde as 9h45. Conte só a parte depois das 10h."
+                          "value": 5,
+                          "feedback": "Faltou contar a vez das 8h."
                         },
                         {
-                          "value": 105,
-                          "feedback": "Você somou os 15 minutos. Eles já passaram antes das 10h."
+                          "value": 72,
+                          "feedback": "72 são os minutos entre dois encontros."
                         },
                         {
-                          "value": 45,
-                          "feedback": "Você tirou 45. De 9h45 até 10h são 15 minutos."
+                          "value": 16,
+                          "feedback": "Você contou só um dos sinos."
                         },
                         {
-                          "value": 15,
-                          "feedback": "15 são os minutos antes das 10h. E depois?"
-                        },
-                        {
-                          "value": 30,
-                          "feedback": "Você tirou 1 hora. De 9h45 até 10h são 15 minutos."
+                          "value": 11,
+                          "feedback": "Você contou só um dos sinos."
                         }
                       ],
-                      "explanation": "De 9h45 até 10h são 15 minutos. Sobram 90 − 15 = 75 minutos depois das 10h."
+                      "explanation": "Eles se encontram a cada 72 minutos. 360 ÷ 72 = 5, e mais a das 8h: 6 vezes."
                     },
                     "representationTools": "math-board"
                   }
@@ -2622,11 +2598,11 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 134",
-        "description": "Resolver, conferir e explicar uma relação de calendario.",
+        "description": "Usar MMC e MDC em encontros, engrenagens e pisos.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Usar MMC e MDC em encontros, engrenagens e pisos.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -2690,45 +2666,40 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um filme começa às 9h45 e dura 70 minutos. Quantos minutos depois das 10h ele termina?",
+                    "prompt": "Dois ônibus saem juntos às 9h45. Um sai a cada 12 minutos e o outro, a cada 18. A que horas eles saem juntos de novo?",
                     "hints": [
-                      "Quantos minutos faltam de 9h45 até 10h?",
-                      "Até as 10h passam 15 minutos. Quantos sobram dos 70?"
+                      "Depois de quantos minutos eles se encontram?",
+                      "São 36 minutos. Some às 9h45: 15 minutos chegam às 10h."
                     ],
-                    "kind": "numeric",
+                    "kind": "choice",
                     "config": {
-                      "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"],
-                      "unit": {
-                        "symbol": "min"
-                      }
+                      "choices": [
+                        {
+                          "id": "opcao-d002606a0574dc888d0a3df6",
+                          "label": "10h15"
+                        },
+                        {
+                          "id": "opcao-1f3f0be82c96875fec61ed50",
+                          "label": "9h51"
+                        },
+                        {
+                          "id": "opcao-eb72c02c420f66da8e783c56",
+                          "label": "10h21"
+                        },
+                        {
+                          "id": "opcao-84dc654dbb61f099892564ad",
+                          "label": "10h03"
+                        }
+                      ]
                     },
                     "solution": {
-                      "value": 55.0,
-                      "tolerance": 0,
-                      "misreads": [
-                        {
-                          "value": 70,
-                          "feedback": "70 minutos contam desde as 9h45. Conte só a parte depois das 10h."
-                        },
-                        {
-                          "value": 85,
-                          "feedback": "Você somou os 15 minutos. Eles já passaram antes das 10h."
-                        },
-                        {
-                          "value": 25,
-                          "feedback": "Você tirou 45. De 9h45 até 10h são 15 minutos."
-                        },
-                        {
-                          "value": 15,
-                          "feedback": "15 são os minutos antes das 10h. E depois?"
-                        },
-                        {
-                          "value": 10,
-                          "feedback": "Você tirou 1 hora. De 9h45 até 10h são 15 minutos."
-                        }
-                      ],
-                      "explanation": "De 9h45 até 10h são 15 minutos. Sobram 70 − 15 = 55 minutos depois das 10h."
+                      "answerId": "opcao-eb72c02c420f66da8e783c56",
+                      "feedbackByChoiceId": {
+                        "opcao-d002606a0574dc888d0a3df6": "Você somou 12 + 18 = 30. Procure um múltiplo dos dois.",
+                        "opcao-1f3f0be82c96875fec61ed50": "6 divide os dois. Procure um múltiplo dos dois.",
+                        "opcao-84dc654dbb61f099892564ad": "Em 18 minutos, só um dos ônibus sai."
+                      },
+                      "explanation": "12 e 18 se encontram em 36 minutos. 9h45 + 15 = 10h, e mais 21 minutos: 10h21."
                     },
                     "representationTools": "math-board"
                   }
@@ -2799,11 +2770,11 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 135",
-        "description": "Resolver, conferir e explicar uma relação de calendario.",
+        "description": "Usar MMC e MDC em encontros, engrenagens e pisos.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Usar MMC e MDC em encontros, engrenagens e pisos.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -2867,10 +2838,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um filme começa às 9h45 e dura 75 minutos. Quantos minutos depois das 10h ele termina?",
+                    "prompt": "Um piso mede 84 cm por 60 cm. Ele será coberto com quadrados iguais, sem cortar nenhum. Qual é o maior lado possível, em centímetros?",
                     "hints": [
-                      "Quantos minutos faltam de 9h45 até 10h?",
-                      "Até as 10h passam 15 minutos. Quantos sobram dos 75?"
+                      "O lado do quadrado precisa caber certinho nos 84 e nos 60.",
+                      "Os dois se dividem por 2, 3, 4, 6… Qual é o maior número assim?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2881,27 +2852,31 @@
                       }
                     },
                     "solution": {
-                      "value": 60.0,
+                      "value": 12,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 75,
-                          "feedback": "75 minutos contam desde as 9h45. Conte só a parte depois das 10h."
+                          "value": 6,
+                          "feedback": "6 cabe nos dois, mas existe um lado maior."
                         },
                         {
-                          "value": 90,
-                          "feedback": "Você somou os 15 minutos. Eles já passaram antes das 10h."
+                          "value": 4,
+                          "feedback": "4 cabe nos dois, mas existe um lado maior."
                         },
                         {
-                          "value": 30,
-                          "feedback": "Você tirou 45. De 9h45 até 10h são 15 minutos."
+                          "value": 24,
+                          "feedback": "24 não cabe certinho em 84 nem em 60."
                         },
                         {
-                          "value": 15,
-                          "feedback": "15 são os minutos antes das 10h. E depois?"
+                          "value": 420,
+                          "feedback": "420 é um múltiplo dos dois. O quadrado precisa caber no piso."
+                        },
+                        {
+                          "value": 35,
+                          "feedback": "35 é a quantidade de quadrados: 7 × 5."
                         }
                       ],
-                      "explanation": "De 9h45 até 10h são 15 minutos. Sobram 75 − 15 = 60 minutos depois das 10h."
+                      "explanation": "84 = 12 × 7 e 60 = 12 × 5. O maior número que divide os dois é 12."
                     },
                     "representationTools": "math-board"
                   }
@@ -2972,11 +2947,11 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 136",
-        "description": "Resolver, conferir e explicar uma relação de calendario.",
+        "description": "Usar MMC e MDC em encontros, engrenagens e pisos.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Usar MMC e MDC em encontros, engrenagens e pisos.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -3040,10 +3015,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um filme começa às 9h45 e dura 80 minutos. Quantos minutos depois das 10h ele termina?",
+                    "prompt": "Um número entre 100 e 150 é múltiplo de 8, de 10 e de 12. Qual é ele?",
                     "hints": [
-                      "Quantos minutos faltam de 9h45 até 10h?",
-                      "Até as 10h passam 15 minutos. Quantos sobram dos 80?"
+                      "O número termina em 0. Quais há entre 100 e 150?",
+                      "100, 110, 120, 130, 140 ou 150. Qual se divide por 8 e por 12?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3054,31 +3029,27 @@
                       }
                     },
                     "solution": {
-                      "value": 65.0,
+                      "value": 120,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 80,
-                          "feedback": "80 minutos contam desde as 9h45. Conte só a parte depois das 10h."
+                          "value": 140,
+                          "feedback": "140 não se divide por 8 nem por 12."
                         },
                         {
-                          "value": 95,
-                          "feedback": "Você somou os 15 minutos. Eles já passaram antes das 10h."
+                          "value": 144,
+                          "feedback": "144 se divide por 8 e por 12, mas não por 10."
                         },
                         {
-                          "value": 35,
-                          "feedback": "Você tirou 45. De 9h45 até 10h são 15 minutos."
+                          "value": 240,
+                          "feedback": "240 serve nas divisões, mas passa de 150."
                         },
                         {
-                          "value": 15,
-                          "feedback": "15 são os minutos antes das 10h. E depois?"
-                        },
-                        {
-                          "value": 20,
-                          "feedback": "Você tirou 1 hora. De 9h45 até 10h são 15 minutos."
+                          "value": 110,
+                          "feedback": "110 não se divide por 8 nem por 12."
                         }
                       ],
-                      "explanation": "De 9h45 até 10h são 15 minutos. Sobram 80 − 15 = 65 minutos depois das 10h."
+                      "explanation": "120 = 8 × 15 = 10 × 12 = 12 × 10. É o único entre 100 e 150."
                     },
                     "representationTools": "math-board"
                   }
@@ -3149,11 +3120,11 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 137",
-        "description": "Resolver, conferir e explicar uma relação de extremos.",
+        "description": "Usar a mesma área de dois jeitos para achar uma distância.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Usar a mesma área de dois jeitos para achar uma distância.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -3168,7 +3139,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF09MA13",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF09MA14",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Mapa do Arquiteto · 23 · Alturas e recortes. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -3217,10 +3201,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Você tem 12 quadradinhos e monta um retângulo com todos. Qual é o menor perímetro (a volta) que ele pode ter?",
+                    "prompt": "Um retângulo mede 8 por 6. Qual é a distância de um canto até a diagonal que não passa por ele?",
                     "hints": [
-                      "Quais retângulos dá para montar com 12 quadradinhos?",
-                      "São 1 por 12, 2 por 6 e 3 por 4. Ache a volta de cada um."
+                      "A diagonal corta o retângulo em dois triângulos. Qual é a área de um?",
+                      "A área é 24. A diagonal mede 10. Use 10 × altura ÷ 2 = 24."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3228,35 +3212,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 14.0,
+                      "value": 4.8,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 16,
-                          "feedback": "16 é a volta de 2 por 6. Há um retângulo com volta menor."
+                          "value": 5,
+                          "feedback": "5 é a metade da diagonal. A distância sai reta do canto até ela."
                         },
                         {
-                          "value": 26,
-                          "feedback": "26 é a volta de 1 por 12, a maior de todas."
+                          "value": 10,
+                          "feedback": "10 é a diagonal."
                         },
                         {
-                          "value": 12,
-                          "feedback": "12 é o número de quadradinhos. A pergunta é a volta."
+                          "value": 2.4,
+                          "feedback": "Falta dobrar: 10 × altura ÷ 2 = 24."
                         },
                         {
                           "value": 7,
-                          "feedback": "Você somou só dois lados. A volta tem quatro."
-                        },
-                        {
-                          "value": 13.8564,
-                          "feedback": "Os lados são inteiros. Teste 3 por 4."
-                        },
-                        {
-                          "value": 48,
-                          "feedback": "Você contou 4 lados para cada quadradinho. Conte só os de fora."
+                          "feedback": "7 fica entre 6 e 8, mas a distância é menor que os dois lados."
                         }
                       ],
-                      "explanation": "As voltas são 26 (1 por 12), 16 (2 por 6) e 14 (3 por 4). A menor é 14."
+                      "explanation": "A diagonal mede 10, porque 8² + 6² = 10². O triângulo tem área 24. 10 × altura ÷ 2 = 24, então a altura é 4,8."
                     },
                     "representationTools": "math-board"
                   }
@@ -3327,11 +3303,11 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 138",
-        "description": "Resolver, conferir e explicar uma relação de trocas posicionais.",
+        "description": "Ler números muito grandes e muito pequenos, dízimas, raízes e potências.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Ler números muito grandes e muito pequenos, dízimas, raízes e potências.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -3346,7 +3322,38 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF08MA01",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF08MA02",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF08MA05",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF09MA03",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF09MA04",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Mapa do Arquiteto · 8 · Cálculo por partes. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -3395,46 +3402,39 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Quanto é 4.006 − 1.746?",
-                    "hints": [
-                      "Tire por partes. Quanto é 4.006 − 1.000?",
-                      "4.006 − 1.000 = 3.006. Agora tire 700 e depois 46."
-                    ],
+                    "prompt": "√30 é o número que, vezes ele mesmo, dá 30. Ele fica entre dois inteiros seguidos. Qual é o menor dos dois?",
+                    "hints": ["Quanto é 5 × 5? E 6 × 6?", "25 e 36. O 30 fica entre os dois."],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 2260.0,
+                      "value": 5,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 3740,
-                          "feedback": "Em cada lugar você tirou o menor do maior. Quando falta, é preciso trocar 1 centena por 10 dezenas."
+                          "value": 6,
+                          "feedback": "6 é o maior dos dois."
                         },
                         {
-                          "value": 5752,
-                          "feedback": "Você somou. A conta é de tirar."
+                          "value": 15,
+                          "feedback": "15 é a metade de 30. Procure um número vezes ele mesmo."
                         },
                         {
-                          "value": 2360,
-                          "feedback": "Confira as centenas. Ficou 100 a mais: faltou uma troca."
+                          "value": 4,
+                          "feedback": "4 × 4 = 16 e 5 × 5 = 25. O 30 passa dos dois."
                         },
                         {
-                          "value": 3260,
-                          "feedback": "Confira o milhar. Ficou 1.000 a mais: um milhar foi trocado por centenas."
+                          "value": 25,
+                          "feedback": "25 é o quadrado. A pergunta é o número que foi multiplicado."
                         },
                         {
-                          "value": 2270,
-                          "feedback": "Confira as dezenas. Ficou 10 a mais."
-                        },
-                        {
-                          "value": 2160,
-                          "feedback": "Confira as centenas. Ficou 100 a menos."
+                          "value": 29,
+                          "feedback": "29 está perto de 30, mas a pergunta é sobre a raiz de 30."
                         }
                       ],
-                      "explanation": "4.006 − 1.000 = 3.006. 3.006 − 700 = 2.306. 2.306 − 46 = 2.260. Confere: 2.260 + 1.746 = 4.006."
+                      "explanation": "5 × 5 = 25 e 6 × 6 = 36. O 30 está no meio: √30 fica entre 5 e 6."
                     },
                     "representationTools": "math-board"
                   }
@@ -3505,11 +3505,11 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 139",
-        "description": "Resolver, conferir e explicar uma relação de trocas posicionais.",
+        "description": "Ler números muito grandes e muito pequenos, dízimas, raízes e potências.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Ler números muito grandes e muito pequenos, dízimas, raízes e potências.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -3524,7 +3524,38 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF08MA01",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF08MA02",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF08MA05",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF09MA03",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF09MA04",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Mapa do Arquiteto · 8 · Cálculo por partes. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -3573,10 +3604,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Quanto é 4.002 − 1.756?",
+                    "prompt": "(6 × 10⁸) ÷ (3 × 10⁵) = 2 × 10ⁿ. Quanto vale n?",
                     "hints": [
-                      "Tire por partes. Quanto é 4.002 − 1.000?",
-                      "4.002 − 1.000 = 3.002. Agora tire 700 e depois 56."
+                      "6 ÷ 3 = 2. Falta dividir 10⁸ por 10⁵.",
+                      "São oito 10 em cima e cinco 10 embaixo. Quantos sobram?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3584,35 +3615,31 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 2246.0,
+                      "value": 3,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 3754,
-                          "feedback": "Em cada lugar você tirou o menor do maior. Quando falta, é preciso trocar 1 centena por 10 dezenas."
+                          "value": 13,
+                          "feedback": "Você somou 8 + 5. Isso vale para a multiplicação."
                         },
                         {
-                          "value": 5758,
-                          "feedback": "Você somou. A conta é de tirar."
+                          "value": 40,
+                          "feedback": "Você multiplicou 8 × 5. Na divisão, tire um do outro."
                         },
                         {
-                          "value": 2346,
-                          "feedback": "Confira as centenas. Ficou 100 a mais: faltou uma troca."
+                          "value": 1.6,
+                          "feedback": "Você dividiu 8 por 5. Na divisão de potências, tire um do outro."
                         },
                         {
-                          "value": 3246,
-                          "feedback": "Confira o milhar. Ficou 1.000 a mais: um milhar foi trocado por centenas."
+                          "value": 2,
+                          "feedback": "O 2 já está na frente. Falta o número do alto."
                         },
                         {
-                          "value": 2256,
-                          "feedback": "Confira as dezenas. Ficou 10 a mais."
-                        },
-                        {
-                          "value": 2146,
-                          "feedback": "Confira as centenas. Ficou 100 a menos."
+                          "value": -3,
+                          "feedback": "O 10⁸ está em cima e é maior. O resultado passa de 1."
                         }
                       ],
-                      "explanation": "4.002 − 1.000 = 3.002. 3.002 − 700 = 2.302. 2.302 − 56 = 2.246. Confere: 2.246 + 1.756 = 4.002."
+                      "explanation": "6 ÷ 3 = 2 e 10⁸ ÷ 10⁵ = 10³, porque 8 − 5 = 3. O resultado é 2 × 10³ = 2.000."
                     },
                     "representationTools": "math-board"
                   }
@@ -3683,11 +3710,11 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 140",
-        "description": "Resolver, conferir e explicar uma relação de trocas posicionais.",
+        "description": "Ler números muito grandes e muito pequenos, dízimas, raízes e potências.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Ler números muito grandes e muito pequenos, dízimas, raízes e potências.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -3702,7 +3729,38 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF08MA01",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF08MA02",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF08MA05",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF09MA03",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF09MA04",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Mapa do Arquiteto · 8 · Cálculo por partes. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -3751,10 +3809,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Quanto é 4.003 − 1.766?",
+                    "prompt": "Quanto é 8 elevado a 2/3? O 3 de baixo pede a raiz cúbica, e o 2 de cima pede o quadrado.",
                     "hints": [
-                      "Tire por partes. Quanto é 4.003 − 1.000?",
-                      "4.003 − 1.000 = 3.003. Agora tire 700 e depois 66."
+                      "Raiz cúbica: que número, usado 3 vezes na multiplicação, dá 8?",
+                      "2 × 2 × 2 = 8, então a raiz cúbica é 2. Agora faça o quadrado."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3762,35 +3820,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 2237.0,
+                      "value": 4,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 3763,
-                          "feedback": "Em cada lugar você tirou o menor do maior. Quando falta, é preciso trocar 1 centena por 10 dezenas."
+                          "value": 5.333333333333333,
+                          "feedback": "Você fez 8 × 2/3. Aqui o 2/3 fica no alto."
                         },
                         {
-                          "value": 5769,
-                          "feedback": "Você somou. A conta é de tirar."
+                          "value": 2,
+                          "feedback": "2 é a raiz cúbica. Falta fazer o quadrado."
                         },
                         {
-                          "value": 2337,
-                          "feedback": "Confira as centenas. Ficou 100 a mais: faltou uma troca."
+                          "value": 64,
+                          "feedback": "64 é o quadrado de 8. Falta a raiz cúbica."
                         },
                         {
-                          "value": 3237,
-                          "feedback": "Confira o milhar. Ficou 1.000 a mais: um milhar foi trocado por centenas."
-                        },
-                        {
-                          "value": 2247,
-                          "feedback": "Confira as dezenas. Ficou 10 a mais."
-                        },
-                        {
-                          "value": 2137,
-                          "feedback": "Confira as centenas. Ficou 100 a menos."
+                          "value": 12,
+                          "feedback": "Aí você fez 8 × 3/2. Aqui o 2/3 fica no alto."
                         }
                       ],
-                      "explanation": "4.003 − 1.000 = 3.003. 3.003 − 700 = 2.303. 2.303 − 66 = 2.237. Confere: 2.237 + 1.766 = 4.003."
+                      "explanation": "A raiz cúbica de 8 é 2, porque 2 × 2 × 2 = 8. O quadrado de 2 é 4."
                     },
                     "representationTools": "math-board"
                   }
@@ -3861,11 +3911,11 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 141",
-        "description": "Resolver, conferir e explicar uma relação de trocas posicionais.",
+        "description": "Usar os pedaços da área para multiplicar somas e fazer contas de cabeça.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Usar os pedaços da área para multiplicar somas e fazer contas de cabeça.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -3880,7 +3930,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF08MA06",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF09MA09",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Mapa do Arquiteto · 8 · Cálculo por partes. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -3929,10 +3992,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Quanto é 4.004 − 1.736?",
+                    "prompt": "Quanto é 51²? Faça de cabeça, com 50 + 1.",
                     "hints": [
-                      "Tire por partes. Quanto é 4.004 − 1.000?",
-                      "4.004 − 1.000 = 3.004. Agora tire 700 e depois 36."
+                      "Corte o quadrado de lado 51 em 50 e 1. Quantos pedaços aparecem?",
+                      "50 × 50, duas vezes 50 × 1, e 1 × 1."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3940,35 +4003,31 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 2268.0,
+                      "value": 2601,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 3732,
-                          "feedback": "Em cada lugar você tirou o menor do maior. Quando falta, é preciso trocar 1 centena por 10 dezenas."
+                          "value": 2501,
+                          "feedback": "Faltaram os dois pedaços de 50 × 1."
                         },
                         {
-                          "value": 5740,
-                          "feedback": "Você somou. A conta é de tirar."
+                          "value": 102,
+                          "feedback": "51² é 51 × 51, e não 51 × 2."
                         },
                         {
-                          "value": 2368,
-                          "feedback": "Confira as centenas. Ficou 100 a mais: faltou uma troca."
+                          "value": 2551,
+                          "feedback": "São dois pedaços de 50. Você somou um só."
                         },
                         {
-                          "value": 3268,
-                          "feedback": "Confira o milhar. Ficou 1.000 a mais: um milhar foi trocado por centenas."
+                          "value": 2550,
+                          "feedback": "Isso é 50 × 51. Falta mais um 51."
                         },
                         {
-                          "value": 2278,
-                          "feedback": "Confira as dezenas. Ficou 10 a mais."
-                        },
-                        {
-                          "value": 2168,
-                          "feedback": "Confira as centenas. Ficou 100 a menos."
+                          "value": 2600,
+                          "feedback": "Falta o quadradinho de 1 × 1."
                         }
                       ],
-                      "explanation": "4.004 − 1.000 = 3.004. 3.004 − 700 = 2.304. 2.304 − 36 = 2.268. Confere: 2.268 + 1.736 = 4.004."
+                      "explanation": "(50 + 1)² = 2.500 + 50 + 50 + 1 = 2.601."
                     },
                     "representationTools": "math-board"
                   }
@@ -4039,11 +4098,11 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 142",
-        "description": "Resolver, conferir e explicar uma relação de multiplicar decompor.",
+        "description": "Usar os pedaços da área para multiplicar somas e fazer contas de cabeça.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Usar os pedaços da área para multiplicar somas e fazer contas de cabeça.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -4058,7 +4117,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF08MA06",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF09MA09",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Mapa do Arquiteto · 8 · Cálculo por partes. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -4107,10 +4179,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um retângulo mede 26 por 14. Corte cada lado em dezenas e unidades. Quanto somam as quatro áreas?",
+                    "prompt": "Quanto é 98 × 102? Faça de cabeça, com 100 − 2 e 100 + 2.",
                     "hints": [
-                      "26 = 20 + 6 e 14 = 10 + 4. Quais são as quatro contas de vezes?",
-                      "20 × 10 = 200 e 20 × 4 = 80. Faltam as duas partes do 6."
+                      "São quatro pedaços. Quais se cortam?",
+                      "100 × 100, +200, −200 e −2 × 2."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4118,35 +4190,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 364.0,
+                      "value": 9996,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 224,
-                          "feedback": "Você somou só 20 × 10 e 6 × 4. Faltam as duas partes cruzadas."
+                          "value": 10004,
+                          "feedback": "O último pedaço é −2 × 2 = −4."
                         },
                         {
-                          "value": 80,
-                          "feedback": "80 é a volta do retângulo. A área é a soma das quatro partes."
+                          "value": 10000,
+                          "feedback": "Os 200 se cortam, mas ainda há −4."
                         },
                         {
-                          "value": 340,
-                          "feedback": "Falta a menor parte: 6 × 4."
+                          "value": 200,
+                          "feedback": "200 é a soma. Aqui é uma multiplicação."
                         },
                         {
-                          "value": 40,
-                          "feedback": "Você somou os lados. A área sai das contas de vezes."
-                        },
-                        {
-                          "value": 284,
-                          "feedback": "Falta a parte 20 × 4."
-                        },
-                        {
-                          "value": 304,
-                          "feedback": "Falta a parte 6 × 10."
+                          "value": 9998,
+                          "feedback": "O último pedaço é −2 × 2, e não −2."
                         }
                       ],
-                      "explanation": "20 × 10 = 200, 20 × 4 = 80, 6 × 10 = 60 e 6 × 4 = 24. Somando: 364."
+                      "explanation": "10.000 + 200 − 200 − 4 = 9.996."
                     },
                     "representationTools": "math-board"
                   }
@@ -4217,11 +4281,11 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 143",
-        "description": "Resolver, conferir e explicar uma relação de multiplicar decompor.",
+        "description": "Usar os pedaços da área para multiplicar somas e fazer contas de cabeça.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Usar os pedaços da área para multiplicar somas e fazer contas de cabeça.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -4236,7 +4300,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF08MA06",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF09MA09",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Mapa do Arquiteto · 8 · Cálculo por partes. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -4285,46 +4362,40 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um retângulo mede 22 por 15. Corte cada lado em dezenas e unidades. Quanto somam as quatro áreas?",
+                    "prompt": "(x + 4)(x + 3) é igual a quê?",
                     "hints": [
-                      "22 = 20 + 2 e 15 = 10 + 5. Quais são as quatro contas de vezes?",
-                      "20 × 10 = 200 e 20 × 5 = 100. Faltam as duas partes do 2."
+                      "São quatro pedaços. O primeiro é x × x.",
+                      "x², 3x, 4x e 12. Junte os dois do meio."
                     ],
-                    "kind": "numeric",
+                    "kind": "choice",
                     "config": {
-                      "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"]
+                      "choices": [
+                        {
+                          "id": "opcao-7fcb3e301cb935940ff5adb0",
+                          "label": "x² + 12"
+                        },
+                        {
+                          "id": "opcao-ac1929a26f016440d1be7349",
+                          "label": "x² + 7x + 7"
+                        },
+                        {
+                          "id": "opcao-8cf1474dfddd58dc3063d757",
+                          "label": "x² + 7x + 12"
+                        },
+                        {
+                          "id": "opcao-9a569962d2e3e5c233e66f90",
+                          "label": "x² + 12x + 7"
+                        }
+                      ]
                     },
                     "solution": {
-                      "value": 330.0,
-                      "tolerance": 0,
-                      "misreads": [
-                        {
-                          "value": 210,
-                          "feedback": "Você somou só 20 × 10 e 2 × 5. Faltam as duas partes cruzadas."
-                        },
-                        {
-                          "value": 74,
-                          "feedback": "74 é a volta do retângulo. A área é a soma das quatro partes."
-                        },
-                        {
-                          "value": 320,
-                          "feedback": "Falta a menor parte: 2 × 5."
-                        },
-                        {
-                          "value": 37,
-                          "feedback": "Você somou os lados. A área sai das contas de vezes."
-                        },
-                        {
-                          "value": 230,
-                          "feedback": "Falta a parte 20 × 5."
-                        },
-                        {
-                          "value": 310,
-                          "feedback": "Falta a parte 2 × 10."
-                        }
-                      ],
-                      "explanation": "20 × 10 = 200, 20 × 5 = 100, 2 × 10 = 20 e 2 × 5 = 10. Somando: 330."
+                      "answerId": "opcao-8cf1474dfddd58dc3063d757",
+                      "feedbackByChoiceId": {
+                        "opcao-7fcb3e301cb935940ff5adb0": "Faltaram os pedaços 3x e 4x.",
+                        "opcao-ac1929a26f016440d1be7349": "O último pedaço é 4 × 3, e não 4 + 3.",
+                        "opcao-9a569962d2e3e5c233e66f90": "4x + 3x são 7x, e 4 × 3 são 12."
+                      },
+                      "explanation": "x × x = x², x × 3 = 3x, 4 × x = 4x e 4 × 3 = 12. Junto: x² + 7x + 12."
                     },
                     "representationTools": "math-board"
                   }
@@ -4395,11 +4466,11 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 144",
-        "description": "Resolver, conferir e explicar uma relação de multiplicar decompor.",
+        "description": "Usar os pedaços da área para multiplicar somas e fazer contas de cabeça.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Usar os pedaços da área para multiplicar somas e fazer contas de cabeça.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -4414,7 +4485,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF08MA06",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF09MA09",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Mapa do Arquiteto · 8 · Cálculo por partes. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -4463,10 +4547,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um retângulo mede 23 por 16. Corte cada lado em dezenas e unidades. Quanto somam as quatro áreas?",
+                    "prompt": "(x + 5)² = x² + □x + 25. Que número vai no □?",
                     "hints": [
-                      "23 = 20 + 3 e 16 = 10 + 6. Quais são as quatro contas de vezes?",
-                      "20 × 10 = 200 e 20 × 6 = 120. Faltam as duas partes do 3."
+                      "Corte o quadrado de lado x + 5. Quais são os pedaços do meio?",
+                      "São dois pedaços iguais de 5 × x."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4474,35 +4558,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 368.0,
+                      "value": 10,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 218,
-                          "feedback": "Você somou só 20 × 10 e 3 × 6. Faltam as duas partes cruzadas."
+                          "value": 5,
+                          "feedback": "São dois pedaços de 5x, e não um."
                         },
                         {
-                          "value": 78,
-                          "feedback": "78 é a volta do retângulo. A área é a soma das quatro partes."
+                          "value": 25,
+                          "feedback": "25 é o pedaço 5 × 5."
                         },
                         {
-                          "value": 350,
-                          "feedback": "Falta a menor parte: 3 × 6."
+                          "value": 0,
+                          "feedback": "Falta contar os dois pedaços de 5x."
                         },
                         {
-                          "value": 39,
-                          "feedback": "Você somou os lados. A área sai das contas de vezes."
-                        },
-                        {
-                          "value": 248,
-                          "feedback": "Falta a parte 20 × 6."
-                        },
-                        {
-                          "value": 338,
-                          "feedback": "Falta a parte 3 × 10."
+                          "value": 7,
+                          "feedback": "Você somou 5 + 2. São dois pedaços de 5x."
                         }
                       ],
-                      "explanation": "20 × 10 = 200, 20 × 6 = 120, 3 × 10 = 30 e 3 × 6 = 18. Somando: 368."
+                      "explanation": "Os dois pedaços do meio são 5x e 5x. Juntos, 10x."
                     },
                     "representationTools": "math-board"
                   }
@@ -4573,11 +4649,11 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 145",
-        "description": "Resolver, conferir e explicar uma relação de multiplicar decompor.",
+        "description": "Usar os pedaços da área para multiplicar somas e fazer contas de cabeça.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Usar os pedaços da área para multiplicar somas e fazer contas de cabeça.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -4592,7 +4668,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF08MA06",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF09MA09",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Mapa do Arquiteto · 8 · Cálculo por partes. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -4641,10 +4730,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um retângulo mede 24 por 13. Corte cada lado em dezenas e unidades. Quanto somam as quatro áreas?",
+                    "prompt": "Quanto é 99²? Faça de cabeça, com 100 − 1.",
                     "hints": [
-                      "24 = 20 + 4 e 13 = 10 + 3. Quais são as quatro contas de vezes?",
-                      "20 × 10 = 200 e 20 × 3 = 60. Faltam as duas partes do 4."
+                      "São quatro pedaços. O primeiro é 100 × 100.",
+                      "10.000, −100, −100 e −1 × −1."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4652,35 +4741,31 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 312.0,
+                      "value": 9801,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 212,
-                          "feedback": "Você somou só 20 × 10 e 4 × 3. Faltam as duas partes cruzadas."
+                          "value": 9999,
+                          "feedback": "Faltaram os dois pedaços de −100."
                         },
                         {
-                          "value": 74,
-                          "feedback": "74 é a volta do retângulo. A área é a soma das quatro partes."
+                          "value": 9800,
+                          "feedback": "Falta o último pedaço: −1 × −1 = 1."
                         },
                         {
-                          "value": 300,
-                          "feedback": "Falta a menor parte: 4 × 3."
+                          "value": 9799,
+                          "feedback": "−1 × −1 dá 1, e não −1."
                         },
                         {
-                          "value": 37,
-                          "feedback": "Você somou os lados. A área sai das contas de vezes."
+                          "value": 9900,
+                          "feedback": "Isso é 99 × 100. Falta tirar mais um 99."
                         },
                         {
-                          "value": 252,
-                          "feedback": "Falta a parte 20 × 3."
-                        },
-                        {
-                          "value": 272,
-                          "feedback": "Falta a parte 4 × 10."
+                          "value": 198,
+                          "feedback": "99² é 99 × 99, e não 99 × 2."
                         }
                       ],
-                      "explanation": "20 × 10 = 200, 20 × 3 = 60, 4 × 10 = 40 e 4 × 3 = 12. Somando: 312."
+                      "explanation": "10.000 − 100 − 100 + 1 = 9.801."
                     },
                     "representationTools": "math-board"
                   }
@@ -4751,11 +4836,11 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 146",
-        "description": "Resolver, conferir e explicar uma relação de divisao euclidiana.",
+        "description": "Usar o ciclo dos restos e o MMC para achar um número sem fazer a conta inteira.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Usar o ciclo dos restos e o MMC para achar um número sem fazer a conta inteira.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -4819,10 +4904,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Dividindo 1.124 por 7, quanto sobra?",
+                    "prompt": "Qual é o último algarismo de 3²⁰²⁵?",
                     "hints": [
-                      "Quantas vezes o 7 cabe em 1.124, sem passar?",
-                      "7 × 160 = 1.120. Quanto falta para 1.124?"
+                      "Olhe só os finais: 3, 9, 27, 81, 243… Eles se repetem?",
+                      "Os finais são 3, 9, 7, 1 e voltam de 4 em 4. 2.025 deixa que resto por 4?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4830,31 +4915,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 4.0,
+                      "value": 3,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 160,
-                          "feedback": "160 é o resultado da divisão. Quanto sobra?"
+                          "value": 9,
+                          "feedback": "9 é o 2º final. O resto de 2.025 por 4 é 1."
                         },
                         {
-                          "value": 3,
-                          "feedback": "3 é o que falta para o próximo múltiplo de 7."
+                          "value": 7,
+                          "feedback": "7 é o 3º final. O resto de 2.025 por 4 é 1."
                         },
                         {
-                          "value": 11,
-                          "feedback": "O resto precisa ser menor que 7. Ainda cabe mais um 7."
+                          "value": 1,
+                          "feedback": "1 aparece quando o número do alto é múltiplo de 4."
                         },
                         {
-                          "value": 0,
-                          "feedback": "1.124 não está na tabuada do 7. Sobra alguma coisa."
-                        },
-                        {
-                          "value": 1120,
-                          "feedback": "1.120 é o múltiplo de 7 logo antes. Quanto falta para 1.124?"
+                          "value": 5,
+                          "feedback": "5 é o final de 2.025. A pergunta é sobre a potência."
                         }
                       ],
-                      "explanation": "1.124 = 7 × 160 + 4. O resto é 4."
+                      "explanation": "Os finais se repetem de 4 em 4: 3, 9, 7, 1. 2.025 = 4 × 506 + 1, então vale o 1º final: 3."
                     },
                     "representationTools": "math-board"
                   }
@@ -4925,11 +5006,11 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 147",
-        "description": "Resolver, conferir e explicar uma relação de divisao euclidiana.",
+        "description": "Usar o ciclo dos restos e o MMC para achar um número sem fazer a conta inteira.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Usar o ciclo dos restos e o MMC para achar um número sem fazer a conta inteira.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -4993,10 +5074,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Dividindo 1.045 por 7, quanto sobra?",
+                    "prompt": "Um número maior que 3 deixa resto 3 por 5 e também por 8. Qual é o menor número assim?",
                     "hints": [
-                      "Quantas vezes o 7 cabe em 1.045, sem passar?",
-                      "7 × 149 = 1.043. Quanto falta para 1.045?"
+                      "Tire 3 do número. Por quais dois ele passa a dividir sem sobra?",
+                      "Sem o 3, ele divide por 5 e por 8. O menor assim é 40."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5004,31 +5085,31 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 2.0,
+                      "value": 43,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 149,
-                          "feedback": "149 é o resultado da divisão. Quanto sobra?"
+                          "value": 40,
+                          "feedback": "40 não deixa resto. Falta somar o 3."
                         },
                         {
-                          "value": 5,
-                          "feedback": "5 é o que falta para o próximo múltiplo de 7."
+                          "value": 3,
+                          "feedback": "3 serve, mas a pergunta pede um maior que 3."
                         },
                         {
-                          "value": 9,
-                          "feedback": "O resto precisa ser menor que 7. Ainda cabe mais um 7."
+                          "value": 13,
+                          "feedback": "13 deixa resto 3 por 5, mas resto 5 por 8."
                         },
                         {
-                          "value": 0,
-                          "feedback": "1.045 não está na tabuada do 7. Sobra alguma coisa."
+                          "value": 11,
+                          "feedback": "11 deixa resto 3 por 8, mas resto 1 por 5."
                         },
                         {
-                          "value": 1043,
-                          "feedback": "1.043 é o múltiplo de 7 logo antes. Quanto falta para 1.045?"
+                          "value": 83,
+                          "feedback": "83 serve, mas há um menor."
                         }
                       ],
-                      "explanation": "1.045 = 7 × 149 + 2. O resto é 2."
+                      "explanation": "O número menos 3 é múltiplo de 5 e de 8. O menor é 40, então o número é 43."
                     },
                     "representationTools": "math-board"
                   }
@@ -5099,11 +5180,11 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 148",
-        "description": "Resolver, conferir e explicar uma relação de divisao euclidiana.",
+        "description": "Usar o ciclo dos restos e o MMC para achar um número sem fazer a conta inteira.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Usar o ciclo dos restos e o MMC para achar um número sem fazer a conta inteira.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -5167,10 +5248,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Dividindo 1.066 por 7, quanto sobra?",
+                    "prompt": "De 1 a 100, quantos números deixam resto 2 na divisão por 7?",
                     "hints": [
-                      "Quantas vezes o 7 cabe em 1.066, sem passar?",
-                      "7 × 152 = 1.064. Quanto falta para 1.066?"
+                      "O primeiro é o 2. Qual é o próximo?",
+                      "Eles andam de 7 em 7: 2, 9, 16… O último é o 100."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5178,31 +5259,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 2.0,
+                      "value": 15,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 152,
-                          "feedback": "152 é o resultado da divisão. Quanto sobra?"
+                          "value": 14,
+                          "feedback": "14 são os passos. Falta contar o 2 do começo."
                         },
                         {
-                          "value": 5,
-                          "feedback": "5 é o que falta para o próximo múltiplo de 7."
+                          "value": 16,
+                          "feedback": "O próximo depois do 100 é o 107, que passa."
                         },
                         {
-                          "value": 9,
-                          "feedback": "O resto precisa ser menor que 7. Ainda cabe mais um 7."
+                          "value": 7,
+                          "feedback": "7 é o tamanho do passo."
                         },
                         {
-                          "value": 0,
-                          "feedback": "1.066 não está na tabuada do 7. Sobra alguma coisa."
-                        },
-                        {
-                          "value": 1064,
-                          "feedback": "1.064 é o múltiplo de 7 logo antes. Quanto falta para 1.066?"
+                          "value": 50,
+                          "feedback": "Só um em cada 7 números serve."
                         }
                       ],
-                      "explanation": "1.066 = 7 × 152 + 2. O resto é 2."
+                      "explanation": "Do 2 ao 100 são 98, que dá 14 passos de 7. Contando o 2, são 15 números."
                     },
                     "representationTools": "math-board"
                   }
@@ -5273,11 +5350,11 @@
       "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 149",
-        "description": "Resolver, conferir e explicar uma relação de divisao euclidiana.",
+        "description": "Usar o ciclo dos restos e o MMC para achar um número sem fazer a conta inteira.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Usar o ciclo dos restos e o MMC para achar um número sem fazer a conta inteira.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -5341,10 +5418,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Dividindo 1.083 por 7, quanto sobra?",
+                    "prompt": "Qual é o resto de 1 + 2 + 3 + … + 20 na divisão por 9?",
                     "hints": [
-                      "Quantas vezes o 7 cabe em 1.083, sem passar?",
-                      "7 × 154 = 1.078. Quanto falta para 1.083?"
+                      "Junte as pontas: 1 + 20, 2 + 19… Quanto dá cada dupla?",
+                      "São 10 duplas de 21: 210. Agora divida por 9."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5352,31 +5429,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 5.0,
+                      "value": 3,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 154,
-                          "feedback": "154 é o resultado da divisão. Quanto sobra?"
+                          "value": 210,
+                          "feedback": "210 é a soma. Falta dividir por 9."
                         },
                         {
-                          "value": 2,
-                          "feedback": "2 é o que falta para o próximo múltiplo de 7."
-                        },
-                        {
-                          "value": 12,
-                          "feedback": "O resto precisa ser menor que 7. Ainda cabe mais um 7."
+                          "value": 23,
+                          "feedback": "23 é o quociente. O resto é o que sobra."
                         },
                         {
                           "value": 0,
-                          "feedback": "1.083 não está na tabuada do 7. Sobra alguma coisa."
+                          "feedback": "210 não é múltiplo de 9: 2 + 1 + 0 = 3."
                         },
                         {
-                          "value": 1078,
-                          "feedback": "1.078 é o múltiplo de 7 logo antes. Quanto falta para 1.083?"
+                          "value": 2,
+                          "feedback": "Você dividiu 20 por 9. É a soma toda."
                         }
                       ],
-                      "explanation": "1.083 = 7 × 154 + 5. O resto é 5."
+                      "explanation": "10 × 21 = 210. 210 = 9 × 23 + 3. O resto é 3."
                     },
                     "representationTools": "math-board"
                   }
@@ -5531,10 +5604,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "As peças têm 3, 1, 2, 5 e 7 cubinhos. Quantos cubinhos há ao todo?",
+                    "prompt": "Um alvo tem 18 espaços. Quatro peças têm 3, 1, 2 e 5 cubinhos. Quantos cubinhos precisa ter a quinta para encher o alvo?",
                     "hints": [
-                      "Some duas peças que dão um número fácil. Quais?",
-                      "3 + 7 = 10. Agora junte 5, 2 e 1."
+                      "Quantos cubinhos as quatro peças têm juntas?",
+                      "3 + 1 + 2 + 5 = 11. Quanto falta para 18?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5542,225 +5615,29 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 18.0,
+                      "value": 7,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 5,
-                          "feedback": "5 é o número de peças. Conte os cubinhos."
-                        },
-                        {
-                          "value": 17,
-                          "feedback": "Falta um cubinho. Há uma peça com 1 só."
-                        },
-                        {
                           "value": 11,
-                          "feedback": "Falta a peça de 7 cubinhos."
+                          "feedback": "11 é o que as quatro têm. Quanto falta para 18?"
                         },
                         {
-                          "value": 13,
-                          "feedback": "Falta a peça de 5 cubinhos."
+                          "value": 18,
+                          "feedback": "18 é o alvo inteiro."
                         },
                         {
-                          "value": 9,
-                          "feedback": "Você contou só a camada de baixo. Há outra em cima."
+                          "value": 8,
+                          "feedback": "Some de novo as quatro: 3 + 1 + 2 + 5."
                         },
                         {
-                          "value": 210,
-                          "feedback": "Você multiplicou. As peças se juntam: some."
+                          "value": 6,
+                          "feedback": "Some de novo as quatro: 3 + 1 + 2 + 5."
                         }
                       ],
-                      "explanation": "3 + 7 = 10, 5 + 2 + 1 = 8. Ao todo, 10 + 8 = 18 cubinhos."
+                      "explanation": "3 + 1 + 2 + 5 = 11. 18 − 11 = 7 cubinhos."
                     },
-                    "representationTools": "math-board",
-                    "figure": {
-                      "kind": "illustration",
-                      "title": "As unidades de cada peça",
-                      "description": "Cada quadradinho desenhado representa uma unidade. As peças estão separadas para contar sem repetir nenhuma.",
-                      "width": 800,
-                      "height": 440,
-                      "elements": [
-                        {
-                          "shape": "text",
-                          "origin": [35, 65],
-                          "text": "Peça 1",
-                          "size": 22,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [35, 85],
-                          "width": 25,
-                          "height": 25,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [63, 85],
-                          "width": 25,
-                          "height": 25,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [91, 85],
-                          "width": 25,
-                          "height": 25,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [290, 65],
-                          "text": "Peça 2",
-                          "size": 22,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [290, 85],
-                          "width": 25,
-                          "height": 25,
-                          "color": "amber",
-                          "outline": true
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [545, 65],
-                          "text": "Peça 3",
-                          "size": 22,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [545, 85],
-                          "width": 25,
-                          "height": 25,
-                          "color": "blue",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [573, 85],
-                          "width": 25,
-                          "height": 25,
-                          "color": "blue",
-                          "outline": true
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [35, 200],
-                          "text": "Peça 4",
-                          "size": 22,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [35, 220],
-                          "width": 25,
-                          "height": 25,
-                          "color": "violet",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [63, 220],
-                          "width": 25,
-                          "height": 25,
-                          "color": "violet",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [91, 220],
-                          "width": 25,
-                          "height": 25,
-                          "color": "violet",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [119, 220],
-                          "width": 25,
-                          "height": 25,
-                          "color": "violet",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [147, 220],
-                          "width": 25,
-                          "height": 25,
-                          "color": "violet",
-                          "outline": true
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [290, 200],
-                          "text": "Peça 5",
-                          "size": 22,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [290, 220],
-                          "width": 25,
-                          "height": 25,
-                          "color": "green",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [318, 220],
-                          "width": 25,
-                          "height": 25,
-                          "color": "green",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [346, 220],
-                          "width": 25,
-                          "height": 25,
-                          "color": "green",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [374, 220],
-                          "width": 25,
-                          "height": 25,
-                          "color": "green",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [402, 220],
-                          "width": 25,
-                          "height": 25,
-                          "color": "green",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [430, 220],
-                          "width": 25,
-                          "height": 25,
-                          "color": "green",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [458, 220],
-                          "width": 25,
-                          "height": 25,
-                          "color": "green",
-                          "outline": true
-                        }
-                      ]
-                    }
+                    "representationTools": "math-board"
                   }
                 },
                 "learning": {
