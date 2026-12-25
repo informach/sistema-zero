@@ -1,5 +1,5 @@
 import { existsSync, writeFileSync } from 'node:fs'
-import { ARQUIVO, contar, lerTrava, passou } from '../tests/design-system/contagem'
+import { ARQUIVO, contar, lerTrava, passou } from './contagem'
 
 /** Grava a contagem menor do que ainda está fora do design system. Nunca aceita um número maior. */
 const agora = contar()
