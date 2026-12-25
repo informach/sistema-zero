@@ -1769,17 +1769,17 @@
   }
 
   /* ── As cores da plataforma: cada amostra pinta com a própria paleta ── */
-  .kz-cores {
+  .kz-paletas {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: calc(var(--fx-vao) * 0.5) calc(var(--fx-vao) * 0.4);
   }
   @media (width >= 40rem) {
-    .kz-cores {
+    .kz-paletas {
       grid-template-columns: repeat(3, minmax(0, 1fr));
     }
   }
-  .kz-cor {
+  .kz-paleta {
     position: relative;
     display: flex;
     flex-direction: column;
@@ -1796,7 +1796,7 @@
     font-size: var(--fx-apoio);
     cursor: pointer;
   }
-  .kz-cor__tinta {
+  .kz-paleta__tinta {
     display: grid;
     place-items: center;
     width: 100%;
@@ -1806,47 +1806,47 @@
     box-shadow: inset 0 calc(var(--fx-relevo) * -1) 0 var(--sz-action-step);
     color: #fff;
   }
-  .kz-cor__tinta > svg {
+  .kz-paleta__tinta > svg {
     width: calc(var(--fx-toque) * 0.5);
     height: calc(var(--fx-toque) * 0.5);
   }
-  .kz-cor:has(:checked) {
+  .kz-paleta:has(:checked) {
     background: var(--kz-acao-suave);
     box-shadow: 0 0 0 4px var(--sz-action);
   }
-  .kz-cor:has(:focus-visible) {
+  .kz-paleta:has(:focus-visible) {
     outline: 3px solid var(--sz-ink);
     outline-offset: 5px;
   }
-  .kz-cor:has(:disabled) {
+  .kz-paleta:has(:disabled) {
     opacity: 0.6;
     cursor: default;
   }
   /* Na Faísca, só a bola da cor. */
-  .kz-cores[data-bolas] {
+  .kz-paletas[data-bolas] {
     display: flex;
     flex-wrap: wrap;
     gap: calc(var(--fx-vao) * 0.6);
     padding: 7px;
   }
-  .kz-cores[data-bolas] > .kz-cor {
+  .kz-paletas[data-bolas] > .kz-paleta {
     padding: 0;
     border-radius: 50%;
     background: none;
     box-shadow: none;
   }
-  .kz-cores[data-bolas] .kz-cor__tinta {
+  .kz-paletas[data-bolas] .kz-paleta__tinta {
     width: calc(var(--fx-toque) * 1.2);
     height: calc(var(--fx-toque) * 1.2);
     border-radius: 50%;
     box-shadow: 0 var(--fx-relevo) 0 var(--sz-card-step);
   }
-  .kz-cores[data-bolas] > .kz-cor:has(:checked) .kz-cor__tinta {
+  .kz-paletas[data-bolas] > .kz-paleta:has(:checked) .kz-paleta__tinta {
     box-shadow:
       0 0 0 4px #fff,
       0 0 0 8px var(--sz-ink);
   }
-  .kz-cores[data-bolas] .kz-cor__nome {
+  .kz-paletas[data-bolas] .kz-paleta__nome {
     position: absolute;
     overflow: hidden;
     width: 1px;
