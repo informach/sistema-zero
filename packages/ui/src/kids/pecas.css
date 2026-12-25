@@ -5857,6 +5857,16 @@
   .kz-item__texto > * {
     display: block;
   }
+  /* No celular estreito, a palavra comprida fica inteira e a chave, ou o botão, desce. */
+  .kz-item:has(> :is(.kz-chave, .kz-botao)) {
+    flex-wrap: wrap;
+  }
+  .kz-item:has(> :is(.kz-chave, .kz-botao)) > .kz-item__texto {
+    flex-basis: min-content;
+  }
+  .kz-item > :is(.kz-chave, .kz-botao) {
+    margin-inline-start: auto;
+  }
   .kz-chave {
     position: relative;
     flex: none;
