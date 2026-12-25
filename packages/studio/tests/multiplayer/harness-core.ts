@@ -132,6 +132,12 @@ export interface HarnessPresentation {
   stage(): { width: number; height: number }
   restartProject(): void | Promise<void>
   release(): void
+  /**
+   * Espera o que a ponte já pediu chegar à tela do motor. Os motores JavaScript aplicam na hora; a
+   * camada da partida dos motores Python recebe os lotes numa microtarefa (`flush`), e o jogo da
+   * criança pinta o quadro dele aqui.
+   */
+  settle?(): Promise<void>
 }
 
 export interface HarnessEnvironment {
@@ -143,6 +149,11 @@ export interface HarnessEnvironment {
   readonly descriptor?: AdapterPresentationDescriptor
   createPresentation?(slot: PlayerSlot, rules: unknown): Promise<HarnessPresentation>
   readonly name: AdapterEvidence['environment']
+  /**
+   * `false` quando a tela do motor não mostra o giro das entidades (a camada do Raylib 3D é um
+   * marcador de frente para a câmera; o giro é do jogo da criança). A posição continua conferida.
+   */
+  readonly rotationPresented?: boolean
   readonly kernel: { bytes: Uint8Array; hash: string }
   /** Regras compiladas pelo compilador real, por variante. */
   readonly rules: Readonly<Record<RulesVariant, unknown>>
@@ -350,11 +361,11 @@ class Match {
         })
       }
       await this.room.step()
-      for (const seat of this.seats.values()) this.present(seat)
+      for (const seat of this.seats.values()) await this.present(seat)
     }
   }
 
-  present(seat: Seat) {
+  async present(seat: Seat) {
     if (!seat.adapter || !seat.view) return
     const state = seat.view.current()
     if (!state.confirmed) return
@@ -370,6 +381,7 @@ class Match {
       guarded(this.ledger, this.scenario, `vaga ${seat.slot} applyPredicted`, () =>
         seat.adapter!.applyPredicted(encodePredictionRender(state.render!)),
       )
+    await seat.presentation.settle?.()
     // Dois quadros do motor (60 Hz) por tick do kernel (30 Hz).
     seat.window.frame()
     seat.window.frame()
@@ -389,6 +401,7 @@ class Match {
         stage: seat.presentation.stage(),
         definitions: this.definitions,
         descriptor: this.request.environment.descriptor ?? GAME_2D_PRESENTATION,
+        rotationPresented: this.request.environment.rotationPresented !== false,
       },
       this.ledger,
       this.scenario,
@@ -409,9 +422,10 @@ class Match {
   }
 
   /** Solta o adaptador da vaga e confere que ele saiu limpo (`dispose`). */
-  detach(seat: Seat, reason: string) {
+  async detach(seat: Seat, reason: string) {
     if (!seat.adapter) return
     guarded(this.ledger, this.scenario, `vaga ${seat.slot} detach`, () => seat.adapter!.detach())
+    await seat.presentation.settle?.()
     const replicas = seat.observed.liveReplicas().length
     this.ledger.expect(
       'dispose',
@@ -429,7 +443,7 @@ class Match {
   async resetRoom() {
     await this.room.reset()
     for (const seat of this.seats.values()) {
-      this.detach(seat, 'recomeço')
+      await this.detach(seat, 'recomeço')
       seat.host.clear()
       seat.record.clearHandles()
       seat.record.resetEffects()
@@ -465,8 +479,9 @@ class Match {
           () => `vaga ${seat.slot}: a visão continuou respondendo depois do fim da sala`,
         )
       }
-      this.detach(seat, 'fim da sala')
+      await this.detach(seat, 'fim da sala')
       seat.host.dispose()
+      await seat.presentation.settle?.()
       const sprites = seat.observed.liveSprites().length
       const listeners = seat.window.listenerCount()
       this.ledger.expect(
@@ -637,6 +652,82 @@ const vez: ScenarioRun = async (match) => {
   )
 }
 
+/**
+ * Valores `choice` e `entity-ref` pelo canal de ações (MP-33). Quem age é quem está na vez (nos
+ * turnos) ou o jogador 1. Os inválidos são recusados e nada muda: a opção 7, que não existe, já na
+ * borda (o formato das regras, `INVALID_INPUT`); a moeda 10 numa geração que ela não tem e o herói
+ * no lugar de uma moeda, pelo kernel (`RULES_INVALID`). A cor válida chega ao kernel e a todas as
+ * telas pela ponte.
+ */
+const valores: ScenarioRun = async (match) => {
+  await match.advance(3)
+  const slot = (match.publicState()?.currentPlayer ?? 1) as PlayerSlot
+  const seat = match.seat(slot)
+  const own = heroOf(match, slot)
+  const choice = () =>
+    heroOf(match, slot)?.fields.find((field) => field.fieldId === 'escolha')?.value
+  const coin = () =>
+    match.publicState()?.entities.find((entity) => entity.entityId === COIN_10.entityId)
+  const coinTaken = () => coin()?.fields.find((field) => field.fieldId === 'taken')?.value
+  const answered = (operationId: string) => () => {
+    const state = actionState(match, slot, operationId)
+    return Boolean(state && state.state !== 'pending')
+  }
+  const before = { choice: JSON.stringify(choice()), taken: coinTaken() }
+  const refused: string[] = []
+  for (const [label, request, where] of [
+    ['opção que não existe', { action: 'escolher', values: [7] }, 'borda'],
+    ['moeda numa geração que ela não tem', { action: 'collect', values: [10, 0, 2, 0] }, 'kernel'],
+    [
+      'herói no lugar de uma moeda',
+      { action: 'collect', values: [own?.entityId ?? 1, 0, 1, 0] },
+      'kernel',
+    ],
+  ] as const) {
+    let operationId: string
+    try {
+      operationId = seat.view!.sendAction(request)
+    } catch (error) {
+      if (!(where === 'borda' && error instanceof LocalRoomError && error.code === 'INVALID_INPUT'))
+        refused.push(`${label}: a borda recusou com ${String(error)}`)
+      continue
+    }
+    if (where === 'borda') {
+      refused.push(`${label}: a borda deixou passar`)
+      continue
+    }
+    await match.until(`a ação inválida (${label}) responder`, answered(operationId))
+    const state = actionState(match, slot, operationId)
+    if (state?.state !== 'refused' || state.code !== 'RULES_INVALID')
+      refused.push(`${label}: ${state?.state}/${state?.code}`)
+  }
+  await match.advance(2)
+  const unchanged =
+    JSON.stringify(choice()) === before.choice && coinTaken() === before.taken && own !== undefined
+  const valid = seat.view!.sendAction({ action: 'escolher', values: [2] })
+  await match.until('a cor válida responder', answered(valid))
+  await match.advance(3)
+  const shown = SLOTS.map(
+    (viewer) =>
+      match.seat(viewer).record.views.get(own?.entityId ?? -1)?.presentation['field.escolha'],
+  )
+  const confirmed = choice() as { kind?: string; id?: number } | undefined
+  match.ledger.expect(
+    'action-values',
+    match.scenario,
+    refused.length === 0 &&
+      unchanged &&
+      actionState(match, slot, valid)?.state === 'accepted' &&
+      confirmed?.kind === 'choice' &&
+      confirmed.id === 2 &&
+      shown.every((value) => value === 2),
+    () =>
+      `inválidas não recusadas: ${refused.join('; ') || '-'}; estado igual: ${unchanged}; ` +
+      `cor válida ${actionState(match, slot, valid)?.state} com ${JSON.stringify(confirmed)}; ` +
+      `telas mostram ${JSON.stringify(shown)}`,
+  )
+}
+
 /** Faísca nasce e some; a próxima reaproveita o id com geração nova. */
 const nascerESumir: ScenarioRun = async (match) => {
   await match.advance(2)
@@ -678,7 +769,7 @@ const reconexao: ScenarioRun = async (match) => {
   const epoch = seat3.view!.current().seatEpoch
   const hero = heroOf(match, 3)
   await match.room.leave(3)
-  match.detach(seat3, 'saída')
+  await match.detach(seat3, 'saída')
   seat3.host.clear()
   seat3.record.clearHandles()
   seat3.state = null
@@ -744,7 +835,7 @@ const pausaReinicioRecomeco: ScenarioRun = async (match) => {
   } catch (error) {
     refused = error instanceof LocalRoomError && error.code === 'PAUSED'
   }
-  for (const seat of match.seats.values()) match.present(seat)
+  for (const seat of match.seats.values()) await match.present(seat)
   const unchanged =
     JSON.stringify(SLOTS.map((slot) => presentationPicture(match.seat(slot).record))) === frozen
   match.seat(1).window.key('ArrowDown', 'keyup')
@@ -869,6 +960,7 @@ export const SCENARIOS: readonly ScenarioDefinition[] = [
   { name: 'botoes', modes: MODES, variant: (mode) => mode, network: FLAKY, run: botoes },
   { name: 'coleta', modes: MODES, variant: (mode) => mode, run: coleta },
   { name: 'vez', modes: ['turn-based'], variant: (mode) => mode, run: vez },
+  { name: 'valores', modes: MODES, variant: (mode) => mode, run: valores },
   { name: 'nascer-e-sumir', modes: MODES, variant: (mode) => mode, run: nascerESumir },
   { name: 'reconexao', modes: MODES, variant: (mode) => mode, run: reconexao },
   {

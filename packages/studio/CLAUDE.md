@@ -1,5 +1,43 @@
 # @sistemazero/studio
 
+## Passo 3 Python do Multiplayer: harness comum, adapter-support.json e a criança põe o Multiplayer (24/12/2026)
+
+Recibo: `docs/qa/multiplayer/PASSO3-PYTHON-20261224.md`. O que não pode regredir:
+
+- **O harness comum roda os dez motores.** `tests/multiplayer/adapter-harness.ts` registra os cinco
+  adaptadores Python (`OFFICIAL_ADAPTERS`) e o ambiente deles mora em `pythonHarness.ts`: as regras da
+  família (as mesmas do JavaScript) em `sz.rules.*` no `main.py`, compiladas pelo compilador real com o
+  analisador em CPython 3.14.2 (`pythonFamily.ts`), e as telas de `pythonPresentation.ts`: o
+  renderizador REAL com a camada da partida (o do Pygame Zero hospeda pygame-ce e Raylib; o do Turtle,
+  o Turtle), a ponte real e o jogo da criança. O que a tela mostra é lido da camada
+  (`presentation.inspect()`), nunca do que o adaptador pediu. A camada recebe os lotes numa
+  microtarefa: o `Match` espera `settle()` antes de inspecionar (`present` e `detach` são assíncronos).
+  As vagas pares jogam numa janela maior (resolução, MP-42). O Turtle e o Raylib 3D não mostram o giro
+  do kernel (`rotationPresented: false`): o Turtle mostra o rumo do caminho; a camada do Raylib 3D é um
+  marcador de frente para a câmera. O canvas de prova do Pygame Zero e o do Turtle trocam o
+  `getContext` da janela: só um fica instalado (`installCanvas`), e os motores JavaScript rodam antes.
+- **Cenário `valores` e a checagem `action-values`.** A família ganhou a ação `escolher` (argumento
+  `choice`) e o campo público `escolha` do herói. A opção que não existe é recusada na borda
+  (`INVALID_INPUT`); a moeda numa geração que ela não tem e o herói no lugar de uma moeda, pelo kernel
+  (`RULES_INVALID`); a cor válida chega a todas as telas.
+- **`adapter-support.json` é GERADO** (`src/official-extensions/multiplayer/adapter-support.json`):
+  `bun run --cwd packages/studio gen:adapter-support` (com `STUDIO_MULTIPLAYER_PYTHON` no CPython
+  3.14.2) roda o harness nos dez motores × três modos e guarda o SHA-256 de cada evidência aprovada e os
+  hashes dos artefatos. Mudou adaptador, ponte, runtime/camada do motor, kernel, regras da família ou o
+  resultado de um cenário: regenere; `tests/multiplayer/adapter-support.test.ts` reprova no CI e a
+  mensagem traz a entrada calculada. O catálogo só expõe o homologado: `labSupport` (laboratório e sala)
+  só abre motor com os três modos no arquivo; um manifesto de outra versão falha fechado (nenhum motor
+  abre) e o gerador não o sobrescreve.
+- **A criança põe o Multiplayer no Python** pelo painel de extensões, com o MESMO portão do JavaScript
+  (`useStudioMultiplayerLab` ou `useStudioMultiplayerChild`); numa aula ou biblioteca, só com o
+  Multiplayer na lista de ferramentas da tarefa (`allowExtensions`). A aba "Jogar junto" aparece
+  depois de instalar. Blocos do Multiplayer ganhos num curso não abrem sozinhos a criação livre
+  (`opensPythonCreation` em `python/course-unlocks.ts` e `hasStudioLanguageAchievement`).
+- **Ensaios Python no CI** (job `multiplayer-python-browser`): autoria, laboratório do Turtle (três
+  navegadores), bancadas do Turtle e do Pygame Zero, `python-pygame-lab.spec.ts` (quatro telas, sem
+  rede e sem vaga, troca de motor sem quadros nem memória para trás; a bancada troca o motor por
+  `labBench.switchEngine`) e o Raylib no WebKit, com a perda do WebGL no laboratório.
+
 ## MP-52: o Zappy no jogo com Multiplayer (24/12/2026)
 
 Recibo: `docs/qa/multiplayer/MP-52-ZAPPY-20261224.md`. O que não pode regredir:

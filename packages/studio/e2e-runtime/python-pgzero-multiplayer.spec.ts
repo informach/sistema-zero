@@ -335,6 +335,20 @@ test('parar e rodar de novo reconstrói sem duplicar; o erro do Python solta só
   await open(page)
   await live(page)
   await press(page, 2, 'ArrowDown', 400)
+  // As intenções já enviadas ainda chegam ao kernel depois de soltar a tecla: a nave 2 só para
+  // alguns ticks depois. A posição de referência é a da nave parada (duas leituras iguais).
+  let settled = ''
+  await expect
+    .poll(
+      async () => {
+        const seen = JSON.stringify((await proof(page)).live?.ships['2'])
+        const stopped = seen === settled
+        settled = seen
+        return stopped
+      },
+      { timeout: 10_000, intervals: [500] },
+    )
+    .toBe(true)
   const before = (await proof(page)).live!
   // A tela 3 roda o programa de novo: execução nova, a partida volta inteira, uma vez só.
   await page.evaluate(() =>
