@@ -6,6 +6,7 @@ import { type Browser, expect, type Frame, type Page, test } from '@playwright/t
 import { build, type PreviewServer, preview } from 'vite'
 import { bridgeProbe } from '../e2e/fixtures/multiplayer-online-probe/bridgeProbe'
 import { probe as bridge, liveChannel } from '../e2e/fixtures/multiplayer-online-probe/probeClient'
+import { explained, watchDrop } from './fixtures/multiplayer-python-online/dropWatch'
 
 /**
  * A sala ONLINE do Turtle (MP-22) com o Python REAL (`playwright.python-turtle-online.config.ts`):
@@ -187,6 +188,7 @@ test('duas pessoas da equipe jogam a sala online do Turtle salvo, com o Python d
   const [host, guest] = pair
   const a = await openBench(browser, host)
   const b = await openBench(browser, guest)
+  const watches = [watchDrop(a.page, 'quem abriu'), watchDrop(b.page, 'quem entrou')]
 
   // Quem abre guarda o projeto aberto na conta (o salvamento do editor), e a sala nasce dele.
   const project = await a.page.evaluate(() =>
@@ -235,6 +237,41 @@ test('duas pessoas da equipe jogam a sala online do Turtle salvo, com o Python d
     .poll(async () => (await centroid(screenB, 1))?.x ?? 0, { timeout: 30_000 })
     .toBeGreaterThan(start.x + 5)
   await a.page.keyboard.up('ArrowRight')
+
+  // Queda no meio da partida (reconexão online, MP-39 a MP-43): a borda sai do ar por 15 s. As
+  // duas telas avisam que estão voltando, voltam à MESMA partida com as tartarugas de cada pessoa
+  // nas duas telas, e o teclado de quem abriu continua movendo o Jogador 1 na tela da outra.
+  for (const watch of watches) watch.mark('queda')
+  await explained(watches, async () => {
+    const drop = await fetch(`${stack}/ensaio/borda/cair?ms=15000`, { method: 'POST' })
+    expect(drop.status).toBe(200)
+    for (const person of [a, b])
+      await expect(status(person.page)).toHaveText('A conexão caiu. Voltando para a sala…', {
+        timeout: 15_000,
+      })
+    for (const person of [a, b])
+      await expect(status(person.page)).toHaveText('Jogando online', { timeout: 120_000 })
+    for (const person of [a, b]) await expectPhase(person, 'playing')
+    for (const watch of watches) watch.mark('de volta')
+    const backA = await screenOf(a)
+    const backB = await screenOf(b)
+    for (const frame of [backA, backB])
+      await expect
+        .poll(async () => [Boolean(await centroid(frame, 1)), Boolean(await centroid(frame, 2))], {
+          timeout: 120_000,
+        })
+        .toEqual([true, true])
+    const again = (await centroid(backB, 1))!
+    await backA
+      .locator('canvas')
+      .first()
+      .click({ position: { x: 5, y: 5 } })
+    await a.page.keyboard.down('ArrowRight')
+    await expect
+      .poll(async () => (await centroid(backB, 1))?.x ?? 0, { timeout: 30_000 })
+      .toBeGreaterThan(again.x + 5)
+    await a.page.keyboard.up('ArrowRight')
+  })
   for (const [name, person] of [
     ['turtle-online-quem-abriu', a],
     ['turtle-online-quem-entrou', b],
