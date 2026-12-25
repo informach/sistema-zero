@@ -48,10 +48,13 @@ export interface PgzeroScreen {
   dispose(): void
 }
 
-const header = (change: Record<string, unknown> = {}) =>
+const header = (
+  change: Record<string, unknown> = {},
+  size: { readonly width: number; readonly height: number } = SCREEN,
+) =>
   JSON.stringify({
-    w: SCREEN.width,
-    h: SCREEN.height,
+    w: size.width,
+    h: size.height,
     title: 'Minha nave',
     keep: false,
     images: [],
@@ -86,7 +89,11 @@ export function childFrame(x: number) {
 
 export function createPgzeroScreen(
   frames: () => void,
-  options: { scripted?: boolean } = {},
+  /**
+   * `size`: a janela do jogo da criança (padrão 640 × 480). Outra resolução numa tela prova que a
+   * resolução de cada pessoa não muda a partida (MP-42).
+   */
+  options: { scripted?: boolean; size?: { readonly width: number; readonly height: number } } = {},
 ): PgzeroScreen {
   const container = document.createElement('div')
   document.body.append(container)
@@ -133,7 +140,10 @@ export function createPgzeroScreen(
         childFrame(x),
         ...images.map(([id]) => ({ id, bytes: new Uint8Array([137, 80, 78, 71]) })),
       ]
-      const reply = renderer.exchange(header(images.length ? { images } : {}), attachments)
+      const reply = renderer.exchange(
+        header(images.length ? { images } : {}, options.size),
+        attachments,
+      )
       frames()
       const text = await reply
       frames()

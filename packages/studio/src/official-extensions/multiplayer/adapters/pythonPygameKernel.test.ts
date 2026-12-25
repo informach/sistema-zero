@@ -30,13 +30,17 @@ async function setup(variant: PgzeroRulesVariant) {
   return { kernel, ...(await compiled.get(variant)!) }
 }
 
-async function open(variant: PgzeroRulesVariant): Promise<PgzeroRoom> {
+async function open(
+  variant: PgzeroRulesVariant,
+  options: { simulationId?: string; childFrames?: (slot: PlayerSlot) => number } = {},
+): Promise<PgzeroRoom> {
   const { kernel, rules } = await setup(variant)
   const match = await openPgzeroRoom({
     rules,
     kernel,
     frames: () => canvasPort.frames(),
     engine: 'python-pygame',
+    ...options,
   })
   await match.step(2)
   return match
@@ -106,6 +110,32 @@ describe('pygame-ce · compilador real e kernel qualificado', () => {
       await match.close()
     }
   }, 120_000)
+
+  // MP-41: o `clock.tick` de cada criança só limita o desenho dela; o tempo da partida é do kernel.
+  test('o FPS do tick de cada tela (30, 60, 150 e parado) dá o mesmo estado do kernel', async () => {
+    const run = async (childFrames: (slot: PlayerSlot) => number) => {
+      const match = await open('cooperative', {
+        simulationId: 'a0000000-0000-4000-8000-0000000041f1',
+        childFrames,
+      })
+      try {
+        await hold(match, 1, 'ArrowRight', 9)
+        await hold(match, 3, 'ArrowUp', 7)
+        await steer(match, 2, [0, 6], 12)
+        const painted = SLOTS.map((slot) => match.seat(slot).screen.renderer.paintedFrames())
+        return { hash: await publicHash(match.state(1).publicState), painted }
+      } finally {
+        await match.close()
+      }
+    }
+    const even = await run(() => 2)
+    const mixed = await run((slot) => [1, 2, 5, 0][slot - 1]!)
+    expect(mixed.hash).toBe(even.hash)
+    // O jogo de cada criança pintou no próprio ritmo (a tela 4 só o quadro de abertura).
+    expect(mixed.painted[2]!).toBeGreaterThan(mixed.painted[1]!)
+    expect(mixed.painted[1]!).toBeGreaterThan(mixed.painted[0]!)
+    expect(mixed.painted[3]!).toBe(1)
+  }, 180_000)
 
   test('privado: a ficha de cada um aparece só na própria tela', async () => {
     const match = await open('cooperative')

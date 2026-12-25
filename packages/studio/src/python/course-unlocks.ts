@@ -26,6 +26,22 @@ export function isPythonCourseBlock(id: string): boolean {
   return blocks.has(id)
 }
 
+/**
+ * The Multiplayer companion (MP-30): earned Multiplayer blocks still grant the companion, like any
+ * extension (the blocks decide), but only next to an engine, behind the Multiplayer gate (the
+ * team's lab or the child's rooms) and the release. On their own they open nothing.
+ */
+const MULTIPLAYER_OWNER = 'multiplayer'
+
+/**
+ * Whether an earned block opens free Python creation: a programming or engine block. A Multiplayer
+ * block earned in a lesson or a library never does (adequação Família/Kids/Escola, MP-30).
+ */
+export function opensPythonCreation(id: string): boolean {
+  const block = blocks.get(id)
+  return block !== undefined && block.owner !== MULTIPLAYER_OWNER
+}
+
 /** An extension follows an earned block's declared owner, never its name or a JS equivalent. */
 export function pythonCourseExtensionsForBlocks(ids: readonly string[]): string[] {
   const extensions = new Set<string>()

@@ -2055,13 +2055,13 @@ jobs:
         working-directory: packages/studio
         env:
           STUDIO_MULTIPLAYER_PYTHON: ${{ steps.python-analisador.outputs.python-path }}
-        run: xvfb-run -a -s "-screen 0 1440x1900x24" bunx playwright test --config playwright.python-raylib-online.config.ts --headed
+        run: xvfb-run -a -s "-screen 0 1440x1900x24" bunx playwright test --config playwright.python-raylib-online.config.ts --headed --project=chromium --project=firefox
 
       # O simulador de quatro telas do editor com o Raylib 2D e o 3D (a aba "Quatro jogadores"):
       # quatro quadros protegidos com Pyodide e o WebGL do Raylib, a mesma release de QA.
       - name: Simulador de quatro telas do Raylib 2D e 3D com o Python de verdade
         working-directory: packages/studio
-        run: xvfb-run -a -s "-screen 0 1440x1900x24" bunx playwright test --config playwright.python-raylib-lab.config.ts --headed
+        run: xvfb-run -a -s "-screen 0 1440x1900x24" bunx playwright test --config playwright.python-raylib-lab.config.ts --headed --project=chromium --project=firefox
 
       - name: Publicar diagnóstico Playwright
         if: failure()
@@ -2079,6 +2079,135 @@ jobs:
             packages/studio/.cache/python-raylib-online-results
             packages/studio/.cache/python-raylib-lab-results
             packages/familia/.cache/multiplayer-supervisao-results
+          retention-days: 7
+          include-hidden-files: true
+
+  # Os ensaios Python do Multiplayer no navegador que ficavam fora do CI (Passo 3, MP-30/32/39 a 43):
+  # a autoria no editor real (quadro e Worker), o laboratório de quatro telas do Turtle nos três
+  # navegadores, a partida do Turtle e do Pygame Zero na bancada, o laboratório do pygame-ce (sem
+  # rede, sem vaga e a troca de motor) e o WebKit do Raylib 2D e 3D (laboratório, perda do WebGL e
+  # sala online). Fica à parte do `multiplayer-online-browser`, que já usa os 75 minutos dele.
+  multiplayer-python-browser:
+    name: multiplayer-python-browser
+    needs: [multiplayer-kernel]
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.3.11'
+
+      - name: Preparar fontes Ubuntu assinadas antes das instalações
+        run: sudo "$(command -v bun)" --no-env-file scripts/ci/configure-ubuntu-apt.mjs
+
+      - name: Instalar dependências (lockfile congelado)
+        run: bun install --frozen-lockfile
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Instalar Chromium, Firefox e WebKit do Playwright
+        working-directory: packages/studio
+        run: bunx playwright install --with-deps chromium firefox webkit
+
+      # O WebGL2 do Raylib no WebKit e no Firefox do runner sem placa de vídeo: com janela, no xvfb
+      # com o GL do Mesa (docs/qa/multiplayer/WEBKIT-ONLINE-20261223.md).
+      - name: GL por software e tela virtual para o WebGL do WebKit e do Firefox
+        run: sudo apt-get install -y --no-install-recommends libgl1 libegl1 libegl-mesa0 libglx-mesa0 libgl1-mesa-dri libgbm1 xvfb
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: multiplayer-kernel-${{ github.sha }}
+          path: .cache/multiplayer-sim
+      - name: Conferir o kernel recebido para os ensaios
+        run: bun --no-env-file scripts/multiplayer/qualified-kernel.ts
+
+      # O CPython exato do compilador das regras (analisador Python) e da sala do ensaio.
+      - uses: actions/setup-python@v5
+        id: python-analisador
+        with:
+          python-version: '3.14.2'
+
+      # A release de QA que declara o Multiplayer e as marcas dos cinco motores (só aprovação de
+      # qualificação, nunca o catálogo do produto); o servidor de provas confere o SHA explícito.
+      - name: Release de QA do Python com o Multiplayer
+        working-directory: packages/studio
+        run: |
+          out=$(bun --no-env-file e2e-runtime/fixtures/multiplayer-python-authoring/release.ts | tail -n 1)
+          node -e '
+            const r = JSON.parse(process.argv[1]); const path = require("node:path")
+            const lines = [
+              "PYTHON_PROBE_DISTRIBUTION_DIRECTORY=" + path.resolve(r.directory),
+              "PYTHON_PROBE_DISTRIBUTION_SHA256=" + r.hash,
+              "PYTHON_PROBE_RELEASE_FILE=" + path.resolve(r.release),
+              "PYTHON_PROBE_RELEASE_MANIFEST_SHA256=" + r.releaseHash,
+            ]
+            require("node:fs").appendFileSync(process.env.GITHUB_ENV, lines.join("\n") + "\n")
+          ' "$out"
+
+      # MP-30: a autoria Python no editor real, no quadro e no Worker.
+      - name: Autoria Python do Multiplayer no editor real
+        working-directory: packages/studio
+        env:
+          STUDIO_MULTIPLAYER_PYTHON: ${{ steps.python-analisador.outputs.python-path }}
+        run: bunx playwright test --config playwright.python-multiplayer-authoring.config.ts
+
+      # MP-32/MP-39: o laboratório de quatro telas do Turtle nos três navegadores, com cem
+      # recomeços (cinquenta no WebKit).
+      - name: Laboratório de quatro telas do Turtle nos três navegadores
+        working-directory: packages/studio
+        env:
+          STUDIO_MULTIPLAYER_PYTHON: ${{ steps.python-analisador.outputs.python-path }}
+        run: bunx playwright test --config playwright.python-multiplayer-lab.config.ts
+
+      # MP-39 e MP-40: a partida do Turtle e do Pygame Zero na bancada, com o Python de verdade.
+      - name: Partida do Turtle na bancada
+        working-directory: packages/studio
+        env:
+          STUDIO_MULTIPLAYER_PYTHON: ${{ steps.python-analisador.outputs.python-path }}
+        run: bunx playwright test --config playwright.python-turtle-multiplayer.config.ts
+
+      - name: Partida do Pygame Zero na bancada
+        working-directory: packages/studio
+        env:
+          STUDIO_MULTIPLAYER_PYTHON: ${{ steps.python-analisador.outputs.python-path }}
+        run: bunx playwright test --config playwright.python-pgzero-multiplayer.config.ts
+
+      # MP-32/MP-41: o laboratório do pygame-ce nos três navegadores, sem rede e sem vaga, e a troca
+      # de motor (pygame-ce, Turtle e Raylib 2D) sem quadros nem memória para trás. Com janela: a
+      # troca passa pelo WebGL2 do Raylib 2D no Firefox e no WebKit.
+      - name: Laboratório de quatro telas do pygame-ce e troca de motor
+        working-directory: packages/studio
+        run: xvfb-run -a -s "-screen 0 1440x1900x24" bunx playwright test --config playwright.python-pygame-lab.config.ts --headed
+
+      # MP-42/MP-43: o Raylib 2D e o 3D no WebKit (laboratório com a perda do WebGL e sala online).
+      - name: Laboratório do Raylib 2D e 3D no WebKit
+        working-directory: packages/studio
+        run: xvfb-run -a -s "-screen 0 1440x1900x24" bunx playwright test --config playwright.python-raylib-lab.config.ts --headed --project=webkit
+
+      - name: Sala online do Raylib 2D e 3D no WebKit
+        working-directory: packages/studio
+        env:
+          STUDIO_MULTIPLAYER_PYTHON: ${{ steps.python-analisador.outputs.python-path }}
+        run: xvfb-run -a -s "-screen 0 1440x1900x24" bunx playwright test --config playwright.python-raylib-online.config.ts --headed --project=webkit
+
+      - name: Publicar diagnóstico Playwright
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: multiplayer-python-browser
+          path: |
+            .cache/python-multiplayer-authoring-browser
+            .cache/python-multiplayer-lab-browser
+            .cache/multiplayer-turtle-browser
+            .cache/multiplayer-pgzero-browser
+            packages/studio/.cache/python-pygame-lab-results
+            packages/studio/.cache/python-raylib-lab-results
+            packages/studio/.cache/python-raylib-online-results
           retention-days: 7
           include-hidden-files: true
 

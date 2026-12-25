@@ -52,6 +52,14 @@ export default defineConfig({
         },
       },
     },
+    {
+      // O motor do iPad e do Safari: o WebGL2 do Raylib no WebKit com janela, sob o xvfb e o Mesa,
+      // como os motores 3D na sala online (WEBKIT-ONLINE-20261223). No CI roda no job
+      // `multiplayer-python-browser` (`--project=webkit`); Chromium e Firefox continuam no
+      // `multiplayer-online-browser`.
+      name: 'webkit',
+      use: { ...devices['Desktop Safari'], viewport: { width: 1280, height: 1400 } },
+    },
   ],
   webServer: [
     {
