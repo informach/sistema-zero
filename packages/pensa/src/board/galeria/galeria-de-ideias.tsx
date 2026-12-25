@@ -1,6 +1,4 @@
 import type { AgeBand } from '@sistemazero/core/age-bands'
-import { useExploradorHost } from '@sistemazero/ui/creator-gallery-band-host'
-import { nomeDaCopia, nomeLivre, sugestoesDeNome } from '@sistemazero/ui/creator-gallery-band-nomes'
 import { Botao, desde, Grade, Lembrete, Linha, Progresso } from '@sistemazero/ui/kids'
 import {
   type AvisoDaGaleria,
@@ -11,6 +9,8 @@ import {
   JanelaDoZappy,
   VersaoNova,
 } from '@sistemazero/ui/kids/galeria'
+import { useExploradorHost } from '@sistemazero/ui/kids/galeria/host'
+import { nomeDaCopia, nomeLivre, sugestoesDeNome } from '@sistemazero/ui/kids/galeria/nomes'
 import {
   Blocks,
   Copy,

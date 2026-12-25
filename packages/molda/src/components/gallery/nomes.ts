@@ -1,4 +1,4 @@
-import { nomeDaSugestao } from '@sistemazero/ui/creator-gallery-band-nomes'
+import { nomeDaSugestao } from '@sistemazero/ui/kids/galeria/nomes'
 import { COPY } from '../../core/copy'
 import { displayModelName } from '../../core/displayName'
 import { normalizeAssetName } from '../../core/names'

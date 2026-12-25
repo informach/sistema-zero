@@ -2,14 +2,6 @@
 
 import { ArrowLeft, Check, Sparkles } from 'lucide-react'
 import { type ReactNode, useMemo, useRef, useState } from 'react'
-import { useExploradorHost } from '../../components/ui/creator-gallery-band-host'
-import {
-  limparNome,
-  nomeEmUso,
-  nomesParecidos,
-  sugestoesDeNome,
-  type TemaDeNome,
-} from '../../components/ui/creator-gallery-band-nomes'
 import { AvisoDeFalha } from '../avisos'
 import { Botao } from '../botao'
 import { Campo } from '../campo'
@@ -17,6 +9,8 @@ import { Janela } from '../janela'
 import { QualPasso } from '../passos'
 import type { Icone } from '../tipos'
 import { type FerramentaDeCriar, frasesDaGaleria } from './assunto'
+import { useExploradorHost } from './host'
+import { limparNome, nomeEmUso, nomesParecidos, sugestoesDeNome, type TemaDeNome } from './nomes'
 import { Dizer } from './partes'
 
 export const NOME_EM_BRANCO = 'Escreva ou escolha um nome.'

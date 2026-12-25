@@ -267,8 +267,7 @@ paridade `pinta/src/core/pintaDrawingNameParity.test.ts`). Teste: o bloco novo d
 `pinta`, `molda` e `studio` na faixa `realizador` (o Pensa nunca). Decisão dela: o Realizador (e o
 Família, que é Realizador) usa o Pinta, o Molda e o Estúdio validados antes da personalização por
 faixa, sem "Mais ferramentas" recolhido, dicas rápidas nem galeria da faixa. Quem lê: o
-`useCreatorPresentationState` e o `studioPresentationForTier` do member-shell. O
-`creatorGalleryLook` NÃO mudou (o Pensa segue com a cara do Realizador). Teste: casos em
+`useCreatorPresentationState` e o `studioPresentationForTier` do member-shell. Teste: casos em
 `creator-tools/pedagogical-presentation.test.ts`.
 
 ## Os jogos do Estúdio na área do responsável (18/12/2026)

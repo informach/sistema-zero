@@ -1,6 +1,5 @@
 import type { AgeBand } from '@sistemazero/core/age-bands'
 import { CONSTRUTOR_FORMATO } from '@sistemazero/core/creations/named-versions'
-import { nomeDaCopia } from '@sistemazero/ui/creator-gallery-band-nomes'
 import {
   Botao,
   desde,
@@ -23,6 +22,7 @@ import {
   useEscolherArquivo,
   VersaoNova,
 } from '@sistemazero/ui/kids/galeria'
+import { nomeDaCopia } from '@sistemazero/ui/kids/galeria/nomes'
 import {
   ArrowRight,
   Blocks,

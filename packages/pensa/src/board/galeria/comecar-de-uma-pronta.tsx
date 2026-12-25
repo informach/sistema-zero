@@ -1,7 +1,7 @@
 import type { PensaBoardDocument } from '@sistemazero/core/pensa'
-import { nomeLivre } from '@sistemazero/ui/creator-gallery-band-nomes'
 import { Balao, Escolhas, Foto, ZappyDaCasa } from '@sistemazero/ui/kids'
 import { Dizer, JanelaDePasso } from '@sistemazero/ui/kids/galeria'
+import { nomeLivre } from '@sistemazero/ui/kids/galeria/nomes'
 import { Play } from 'lucide-react'
 import { useState } from 'react'
 import {

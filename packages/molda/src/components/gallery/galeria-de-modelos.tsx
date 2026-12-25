@@ -1,6 +1,4 @@
 import type { AgeBand } from '@sistemazero/core/age-bands'
-import { useExploradorHost } from '@sistemazero/ui/creator-gallery-band-host'
-import { nomeDaCopia, type TemaDeNome } from '@sistemazero/ui/creator-gallery-band-nomes'
 import {
   Botao,
   desde,
@@ -21,6 +19,8 @@ import {
   type ItemDaGaleria,
   JanelaDoZappy,
 } from '@sistemazero/ui/kids/galeria'
+import { useExploradorHost } from '@sistemazero/ui/kids/galeria/host'
+import { nomeDaCopia, type TemaDeNome } from '@sistemazero/ui/kids/galeria/nomes'
 import { Blocks, Copy, Download, Gift, Mountain, Palette, Plus, Upload } from 'lucide-react'
 import { type JSX, lazy, type ReactNode, Suspense, useEffect, useMemo, useState } from 'react'
 import type { MoldaAssetSummary } from '../../core/assetSummary'

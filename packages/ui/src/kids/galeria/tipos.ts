@@ -1,9 +1,9 @@
 import type { ReactNode } from 'react'
-import type { MarcaTirada } from '../../components/ui/creator-gallery-band-caixa'
-import type { TemaDeNome } from '../../components/ui/creator-gallery-band-nomes'
 import type { CorDeFuncao } from '../regua'
 import type { Icone } from '../tipos'
 import type { OrdemDaGaleria } from './assunto'
+import type { MarcaTirada } from './caixa'
+import type { TemaDeNome } from './nomes'
 
 /** Uma criação na galeria: só o que se mostra. Quem guarda é a ferramenta. */
 export interface ItemDaGaleria {

@@ -3,7 +3,7 @@
 import { createContext, type ReactNode, useContext } from 'react'
 
 /**
- * O que o Kids oferece às galerias do Explorador (24/12/2026): o "Ouvir" com a voz do Zappy, o
+ * O que o Kids oferece às galerias: o "Ouvir" com a voz do Zappy, o
  * falar (só com a permissão da família) e os caminhos que são da plataforma. Módulo leve de
  * propósito: o member-shell o importa na hora, e as galerias chegam sob demanda.
  */

@@ -388,10 +388,10 @@ e movimento reduzido. A saída gerada é conferida antes de dev/build. Não edit
 criar overrides adultos para partes da aula. `read-stylesheet.mjs` expande imports locais para
 os testes de contrato, sem substituir a compilação Tailwind e a conferência no navegador.
 
-## Peças das galerias do Explorador (24/12/2026)
+## A galeria das quatro ferramentas (25/12/2026)
 
-- `creator-gallery-band-explorador*`: galeria, janelas, nome e passos, comuns às quatro ferramentas.
-- `-caixa`: `useCaixaDosTirados`, a caixa de 30 dias. `-host`: o que o app fornece (voz, links, cursos).
-- `-nomes`: sugestões de nome. `-icones`: lucide para pacotes que não o têm.
-- Só por `lazy`: a exceção é `-caixa`, que entra na lista inicial do Estúdio.
-- Os testes de componente ficam em `community-kids/tests`, pois aqui não há happy-dom.
+- `src/kids/galeria/` (`@sistemazero/ui/kids/galeria`): alto, começos, cartões, tabela, opções, janelas e a
+  caixa "Tirei daqui". `assunto.ts` guarda o que muda por ferramenta e por faixa.
+- Módulos leves, com entrada própria: `/caixa` (`useCaixaDosTirados`, a caixa de 30 dias), `/host` (o que o app
+  fornece: voz, links, cursos) e `/nomes` (sugestão, repetido e cópia). O resto da galeria entra por `lazy`.
+- Testes: `tests/kids/galeria.test.tsx` aqui; os que pedem DOM, em `community-kids/tests`.

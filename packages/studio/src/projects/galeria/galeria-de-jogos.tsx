@@ -1,7 +1,5 @@
 import type { AgeBand } from '@sistemazero/core/age-bands'
 import { pensaIdeaBoardId } from '@sistemazero/core/pensa/faisca'
-import { useExploradorHost } from '@sistemazero/ui/kids/galeria/host'
-import { nomeDaCopia, type TemaDeNome } from '@sistemazero/ui/kids/galeria/nomes'
 import { Botao, desde, Foto, Linha, Lista, Recolhivel, Voltar } from '@sistemazero/ui/kids'
 import {
   AltoDaGaleria,
@@ -11,6 +9,8 @@ import {
   type ItemDaGaleria,
   type OpcaoDaCriacao,
 } from '@sistemazero/ui/kids/galeria'
+import { useExploradorHost } from '@sistemazero/ui/kids/galeria/host'
+import { nomeDaCopia, type TemaDeNome } from '@sistemazero/ui/kids/galeria/nomes'
 import {
   Archive,
   Blocks,

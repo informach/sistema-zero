@@ -1,6 +1,4 @@
 import { isStudioCreationRefusal } from '@sistemazero/core/studio/creation-refusal'
-import { useExploradorHost } from '@sistemazero/ui/kids/galeria/host'
-import type { TemaDeNome } from '@sistemazero/ui/kids/galeria/nomes'
 import {
   Balao,
   Botao,
@@ -14,6 +12,8 @@ import {
   ZappyDaCasa,
 } from '@sistemazero/ui/kids'
 import { Dizer, EsperaCheia, JanelaDoNome, JanelaDoZappy } from '@sistemazero/ui/kids/galeria'
+import { useExploradorHost } from '@sistemazero/ui/kids/galeria/host'
+import type { TemaDeNome } from '@sistemazero/ui/kids/galeria/nomes'
 import { ArrowLeft, ArrowRight, BookOpen, Check, Play, Plus, RefreshCw } from 'lucide-react'
 import { type JSX, lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react'
 import { ArteDoEstudio, arteDoEstudio } from './figuras'

@@ -1,8 +1,7 @@
 /**
- * Os nomes das criações no Explorador (24/12/2026): a criança toca numa sugestão, sorteia outra ou
- * escreve do jeito dela. Módulo puro (sem React), comum às quatro galerias.
+ * Os nomes das criações: a sugestão, o repetido e o da cópia. Módulo puro (sem React), comum às
+ * quatro galerias.
  */
-export type FerramentaDoExplorador = 'estudio' | 'pinta' | 'molda' | 'pensa'
 
 /** Os temas de nome: o que a criança acabou de escolher (o palco, o personagem, o céu). */
 export type TemaDeNome =

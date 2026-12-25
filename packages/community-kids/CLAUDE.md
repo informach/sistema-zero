@@ -5087,9 +5087,10 @@ elas dividem em `convivio/`. A faixa vem de `useFaixa()` dentro da tela.
 - "Pôr no Mural" sai do navegador (`lib/publicar-pedido.ts`); quem autoriza é o servidor.
 - Prova: `node tests/convivio-browser.mjs --fotos [--faixa=faisca] [--so=mural]`.
 
-## As galerias do Explorador (24/12/2026)
+## As galerias das ferramentas (25/12/2026)
 
-- CSS em `app/explorador-criar.css`, em `@layer components`; figuras em `public/ilustra/explorador/`.
+- Estúdio, Pinta, Molda e Pensa usam a mesma `Galeria` de `@sistemazero/ui/kids/galeria`, nas sete faixas. O
+  que muda por ferramenta e por faixa está em `ui/src/kids/galeria/assunto.ts`; o CSS, em `pecas.css`.
 - `server/voz-do-nome.ts`: o "Falar" do nome segue a escolha da família. Nome de criação só é lido pela voz do
   aparelho; a voz do Zappy, só em frases fixas.
-- Prova: `node tests/explorador-criar-browser.mjs [--fotos] [--so=pinta]`, em 1280, 768 e 390.
+- Prova: `node tests/galerias-de-verdade-browser.mjs [--fotos] [--so=pinta] [--faixa=faisca]`, em 1280, 768 e 390.

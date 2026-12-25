@@ -2,7 +2,6 @@
 
 import { Download, Square } from 'lucide-react'
 import type { ReactNode } from 'react'
-import { useExploradorHost } from '../../components/ui/creator-gallery-band-host'
 import { Botao } from '../botao'
 import { type JeitoDoZappy, ZappyDaCasa } from '../contexto'
 import { Janela, type PropsDaJanela } from '../janela'
@@ -10,6 +9,7 @@ import { Ladrilho } from '../ladrilho'
 import { Progresso } from '../progresso'
 import type { CorDeFuncao } from '../regua'
 import { type EstadoDoGuardado, Guardado } from '../selo'
+import { useExploradorHost } from './host'
 
 /** O Ouvir da plataforma. Sem ela (a Família, a Escola), não há o que tocar. */
 export function Dizer({

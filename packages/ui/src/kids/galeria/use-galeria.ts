@@ -1,12 +1,12 @@
 import type { AgeBand } from '@sistemazero/core/age-bands'
 import { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from 'react'
-import { diasNaCaixa } from '../../components/ui/creator-gallery-band-caixa'
 import {
   type FerramentaDeCriar,
   frasesDaGaleria,
   type OrdemDaGaleria,
   regrasDaGaleria,
 } from './assunto'
+import { diasNaCaixa } from './caixa'
 import type { AvisoDaGaleria, DadosDaGaleria, ItemDaGaleria, OpcaoDaCriacao } from './tipos'
 
 /** Quanto tempo o aviso com volta fica na tela depois do "Tirar daqui". */

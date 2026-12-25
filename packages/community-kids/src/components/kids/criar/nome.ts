@@ -1,5 +1,5 @@
 import type { AgeBand } from '@sistemazero/core/age-bands'
-import { nomeDaSugestao } from '@sistemazero/ui/creator-gallery-band-nomes'
+import { nomeDaSugestao } from '@sistemazero/ui/kids/galeria/nomes'
 import type { HomeCreation } from '@/lib/home-model'
 
 /**
