@@ -18,3 +18,22 @@ export function Vitoria({ cena }: { cena: CenaDaVitoria }) {
     </span>
   )
 }
+
+/** Dedé, Zappy e Debinha juntos, sem a taça: o começo e a pausa da prova. */
+export function Turma({
+  dede,
+  debinha,
+  zappy,
+}: {
+  dede: string
+  debinha: string
+  zappy: ReactNode
+}) {
+  return (
+    <span className="kz-vitoria kz-turma" aria-hidden>
+      <img src={dede} alt="" />
+      <span className="kz-vitoria__zappy">{zappy}</span>
+      <img src={debinha} alt="" />
+    </span>
+  )
+}
