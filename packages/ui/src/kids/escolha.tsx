@@ -292,34 +292,36 @@ export function AbasDaTela<T extends string>({
   ids?: (id: T) => { aba: string; painel: string }
   aoLado?: ReactNode
 }) {
+  const botoes = abas.map(({ id, nome, icone }) => (
+    <button
+      key={id}
+      type="button"
+      {...(ids
+        ? {
+            id: ids(id).aba,
+            role: 'tab',
+            'aria-selected': id === aberta,
+            'aria-controls': ids(id).painel,
+            tabIndex: id === aberta ? 0 : -1,
+          }
+        : { 'aria-pressed': id === aberta })}
+      onClick={() => onAbrir(id)}
+    >
+      {icone ? <Desenho icone={icone} /> : null}
+      {nome}
+    </button>
+  ))
   return (
     <div className="kz-abas-da-tela">
-      <div
-        role={ids ? 'tablist' : 'group'}
-        aria-label={rotulo}
-        className="kz-abas"
-        onKeyDown={ids ? andarComAsSetas : undefined}
-      >
-        {abas.map(({ id, nome, icone }) => (
-          <button
-            key={id}
-            type="button"
-            {...(ids
-              ? {
-                  id: ids(id).aba,
-                  role: 'tab',
-                  'aria-selected': id === aberta,
-                  'aria-controls': ids(id).painel,
-                  tabIndex: id === aberta ? 0 : -1,
-                }
-              : { 'aria-pressed': id === aberta })}
-            onClick={() => onAbrir(id)}
-          >
-            {icone ? <Desenho icone={icone} /> : null}
-            {nome}
-          </button>
-        ))}
-      </div>
+      {ids ? (
+        <div role="tablist" aria-label={rotulo} className="kz-abas" onKeyDown={andarComAsSetas}>
+          {botoes}
+        </div>
+      ) : (
+        <nav aria-label={rotulo} className="kz-abas">
+          {botoes}
+        </nav>
+      )}
       {aoLado}
     </div>
   )

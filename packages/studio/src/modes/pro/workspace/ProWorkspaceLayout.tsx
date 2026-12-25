@@ -1,3 +1,4 @@
+import { AbasDaTela } from '@sistemazero/ui/kids'
 import {
   type JSX,
   type ReactNode,
@@ -14,7 +15,6 @@ import {
   PanelGroup,
   PanelResizeHandle,
 } from 'react-resizable-panels'
-import { AbasDaTela } from '@sistemazero/ui/kids'
 import { useShallow } from 'zustand/react/shallow'
 import { cn, IconCode, IconFolder, IconMessageSquare, IconPlay, IconWindow } from '#ui'
 import { type ProLayoutTier, proLayoutTier } from '../../../components/layout/layoutBreakpoints'

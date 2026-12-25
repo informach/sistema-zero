@@ -314,7 +314,7 @@ describe('As partes da ferramenta em tela menor', () => {
         onAbrir={nada}
       />,
     )
-    expect(botoes).toContain('role="group"')
+    expect(botoes).toContain('<nav aria-label="Partes da tela"')
     expect(botoes).not.toContain('role="tab"')
     expect(botoes.match(/aria-pressed="true"/g)).toHaveLength(1)
   })
