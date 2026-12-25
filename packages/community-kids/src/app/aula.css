@@ -143,6 +143,78 @@ body:has(.kz-aula-resposta) .sz-lesson-nav-immersive {
   }
 }
 
+/* ── A lista de aulas ──
+   A coluna, a alça e o rodapé leem a MESMA largura (`--lesson-outline-width`). */
+.kids-shell-row:has(#kids-lesson-outline) {
+  --lesson-outline-width: min(23.75rem, 92vw);
+}
+@media (width >= 64rem) {
+  .kids-shell-row:has(:is([data-band="faisca"], [data-band="explorador"]) #kids-lesson-outline) {
+    --lesson-outline-width: 26.25rem;
+  }
+}
+.kz-lista-de-aulas {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: calc(var(--fx-vao) * 0.7);
+  min-height: 0;
+  padding: calc(var(--fx-vao) * 0.8);
+  overflow-y: auto;
+  color: var(--sz-ink);
+  font-weight: 800;
+  font-size: var(--fx-texto);
+}
+.kz-lista-de-aulas__alto,
+.kz-lista-de-aulas li {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+}
+.kz-lista-de-aulas :is(h2, h3) {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.kz-lista-de-aulas nav {
+  display: grid;
+  gap: calc(var(--fx-vao) * 0.8);
+}
+.kz-lista-de-aulas ol {
+  display: grid;
+  gap: 0.4em;
+  margin: 0.6em 0 0;
+  padding: 0;
+  list-style: none;
+}
+.kz-lista-de-aulas li > :is(a, div) {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 0.7em;
+  min-width: 0;
+  min-height: calc(var(--fx-toque) + 6px);
+  padding: 0.4em 0.6em;
+  border-radius: var(--fx-raio);
+  color: inherit;
+  line-height: 1.25;
+  text-decoration: none;
+}
+.kz-lista-de-aulas li > a:hover {
+  background: var(--sz-ground);
+}
+.kz-lista-de-aulas li > a[aria-current] {
+  background: var(--kz-acao-suave);
+  box-shadow: inset 0 0 0 3px var(--sz-action);
+}
+.kz-lista-de-aulas li > a:focus-visible {
+  outline: 3px solid var(--sz-ink);
+  outline-offset: 2px;
+}
+.kz-lista-de-aulas :is(.kz-nome, .kz-apoio) {
+  display: block;
+  overflow-wrap: anywhere;
+}
+
 /* ── O fim ── */
 .kz-fim[data-band="faisca"] {
   background: var(--sz-card);

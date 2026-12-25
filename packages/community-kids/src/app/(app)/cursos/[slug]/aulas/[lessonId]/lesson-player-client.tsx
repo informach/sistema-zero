@@ -16,7 +16,6 @@ import {
   LessonSections,
   useLessonLearning,
 } from '@sistemazero/member-shell/components/lesson-sections'
-import { LessonOutlineContent } from '@sistemazero/member-shell/components/lesson-ui/outline'
 import { badgeInfo, isStreakBadge } from '@sistemazero/member-shell/lib/badge-info'
 import {
   creationSourceFromServer,
@@ -28,13 +27,14 @@ import { schoolOriginLessonDraftCloudFor } from '@sistemazero/member-shell/lib/s
 import { createStudioShareWalls } from '@sistemazero/member-shell/lib/studio-publication-adapter'
 import { useLessonRefresh, useLessonReread } from '@sistemazero/member-shell/lib/use-lesson-refresh'
 import videoGateVoice from '@sistemazero/member-shell/lib/zappy-video-gate-voice.json'
-import { Check, X } from 'lucide-react'
+import { Check } from 'lucide-react'
 import { useRouter } from 'next/navigation'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { toast } from 'sonner'
 import { AltoDaAula } from '@/components/kids/aula/alto'
 import { Conte } from '@/components/kids/aula/conte'
 import { FimDaAula } from '@/components/kids/aula/fim'
+import { ListaDeAulas } from '@/components/kids/aula/lista'
 import { RespostaDoProjeto } from '@/components/kids/aula/resposta'
 import {
   ConstrutorListaDeCasos,
@@ -638,20 +638,13 @@ function ResumedLessonPlayer({
               outlineCollapsed ? 'pointer-events-none translate-x-full' : 'translate-x-0',
             )}
           >
-            <button
-              type="button"
-              onClick={toggleOutline}
-              aria-label="Fechar lista de aulas"
-              className="ml-auto flex size-11 items-center justify-center lg:hidden"
-            >
-              <X className="size-5" aria-hidden />
-            </button>
-            <LessonOutlineContent
-              course={course}
-              courseHref={courseHref}
-              currentLessonId={lesson.id}
-              shareUrl={shareUrl}
-              viewer={ratingViewer}
+            <ListaDeAulas
+              curso={course}
+              cursoHref={courseHref}
+              aulaId={lesson.id}
+              link={shareUrl}
+              quem={ratingViewer}
+              onFechar={toggleOutline}
             />
           </aside>
         </div>

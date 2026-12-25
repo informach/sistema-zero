@@ -8,6 +8,7 @@ import {
   Escolhas,
   Feitos,
   Ganhos,
+  NotaEmEstrelas,
   RotuloDaAtividade,
   TelaCheia,
 } from '../../src/kids'
@@ -105,4 +106,13 @@ test('a tela cheia é uma janela com nome, e o cartão é só de quem pede', () 
   expect(tela(false)).not.toContain('kz-carta')
   expect(tela(true)).toContain('kz-cheia__miolo kz-carta')
   expect(tela(true).indexOf('Aula concluída!')).toBeLessThan(tela(true).indexOf('Continuar'))
+})
+
+test('a nota em estrelas acende até a escolhida, e cada quadrado diz a palavra dele', () => {
+  const nota = html(<NotaEmEstrelas nota={2} palavras={['Ruim', 'Legal']} onEscolher={nada} />)
+  expect(nota.match(/data-cheia="true"/g)).toHaveLength(2)
+  expect(nota).toContain('aria-label="1 estrela: Ruim"')
+  expect(nota).toContain('aria-label="2 estrelas: Legal"')
+  expect(nota).toContain('aria-label="5 estrelas"')
+  expect(nota.match(/aria-pressed="true"/g)).toHaveLength(1)
 })

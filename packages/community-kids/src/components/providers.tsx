@@ -2,12 +2,14 @@
 
 import { Zappy } from '@sistemazero/member-shell/components/kids'
 import { StudioPreviewShellProvider } from '@sistemazero/studio/preview-shell'
-import { type JeitoDoZappy, PecasDoKids } from '@sistemazero/ui/kids'
+import { type CenaDaFamilia, type JeitoDoZappy, PecasDoKids } from '@sistemazero/ui/kids'
 import { Toaster } from 'sonner'
 import { ChamarAdulto } from './kids/moldura/chamar-adulto'
+import { FamiliaNaFaixa } from './kids/moldura/familia-na-faixa'
 
 const chamarAdulto = ({ cheio }: { cheio?: boolean }) => <ChamarAdulto cheio={cheio} />
 const zappy = (jeito: JeitoDoZappy) => <Zappy pose={jeito} />
+const familia = (cena: CenaDaFamilia) => <FamiliaNaFaixa cena={cena} />
 
 /**
  * A cor da plataforma NÃO passa mais por aqui.
@@ -28,7 +30,7 @@ export function Providers({
 }) {
   return (
     <StudioPreviewShellProvider value={previewShellUrl}>
-      <PecasDoKids chamarAdulto={chamarAdulto} zappy={zappy}>
+      <PecasDoKids chamarAdulto={chamarAdulto} zappy={zappy} familia={familia}>
         {children}
       </PecasDoKids>
       <Toaster position="top-right" richColors closeButton />
