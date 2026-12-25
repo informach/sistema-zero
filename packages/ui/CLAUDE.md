@@ -1,5 +1,32 @@
 # CLAUDE.md — @sistemazero/ui
 
+## As peças do Kids: o design system no código (24/12/2026)
+
+O design system "Sistema Zero Kids" (fonte: `docs/propostas/padrao-plataforma-2026-12-24/`) vive em
+`src/kids/`. Toda tela do Kids, da Faísca ao Realizador, é montada com estas peças.
+
+- **Régua** (`regua.ts`): as medidas das sete faixas, as cores com função e os estados. Gera
+  `regua.css` (`bun run regua:gen`; o teste reprova o arquivo desatualizado). O app põe `data-band`
+  no `<html>`, e cada peça lê `--fx-*`. O que muda de uma faixa para outra muda AQUI, nunca na tela.
+- **Peças** (`*.tsx` + `pecas.css`, classes `kz-*`): botão, ação com figura, ladrilho, voltar, fechar,
+  Ouvir, selo, guardado, estrelas, cartão, porta, criação, escolhas, abas, campo, figura, balão,
+  cabeçalho, janela, recado, espera, aviso curto, faixa de resposta, festa, tela do adulto, barra,
+  placa, parada e convite.
+- **De onde a tela importa:** `@sistemazero/member-shell/components/kids`, que já traz o Zappy
+  animado e a voz dele. O `@sistemazero/ui/kids` puro fica para os pacotes das ferramentas.
+- **A cor do botão vem do papel** (`seguir` amarelo, `terminar` verde, `denovo` e `projeto` azul,
+  `adulto` marinho, `tirar` vermelho, `outro` branco). A tela não passa cor, letra nem altura:
+  `className` só posiciona.
+- **Peças que o Kids divide com o Família e a Escola** (o Ouvir, os blocos da aula) olham
+  `usePecasDoKids()`: o `Providers` do Kids liga, e fora dele fica o desenho da casa.
+- **Falta uma peça ou uma variação?** Primeiro na proposta (`gen/pecas.mjs` e a ficha), depois aqui,
+  e só então na tela. Nunca um componente com nome de faixa.
+- **Conferir:** `bun run pecas:amostra` monta a página com tudo nas sete faixas (`.cache/pecas/`);
+  `--conferir [Peça]` fotografa e compara altura, letra, canto e cor com as fichas da proposta.
+- **A trava:** `community-kids/tests/design-system/trava.test.ts` conta o que ainda está fora do
+  design system e reprova quando aumenta. Trocou uma tela? `bun run ds:trava` no community-kids
+  grava o número menor.
+
 ## `EditorFrameNav`: só a seta e o menu (18/12/2026)
 
 `editor-frame.tsx` exporta `EditorFrameNav({frame, back})`: o cabeçalho azul-marinho
@@ -14,6 +41,7 @@ Pensa.
 os MESMOS nomes e regras que estavam no `faisca.css` do Kids, para a galeria do Estúdio da Faísca
 (pacote) usar as peças das páginas. Quem usa importa este arquivo antes do `faisca.css` do Kids e
 do `studio.css` (o Kids e o playground do Estúdio). Mudou aqui, muda nas páginas da Faísca também.
+⚠️ Estas primitivas estão saindo: tela nova usa as peças do Kids (seção acima).
 
 
 ## A moldura dos editores do Família: `editor-frame` (17/12/2026, Pensa do Família, lote D)
@@ -265,16 +293,7 @@ troca de público, erro/recuperação e download. Fontes são servidas localment
 
 ## Componentes
 
-badge (variant `success` usa tokens `--success/*`) · **heading-disclosure**
-(`@sistemazero/ui/heading-disclosure`, 26/10/2026 — uma seção que abre e fecha com o TÍTULO de
-verdade: `<hN><button aria-expanded aria-controls>` e o painel `role="region"` logo abaixo. Existe
-porque o `<summary>` vira botão para o leitor de tela e apaga o `<h2>` que mora dentro dele (some
-da lista de títulos no VoiceOver e no JAWS). Encaixes em ReactNode (`leading`, `kicker`, `status`,
-`title`, `details`, `trailing`, `children`), nunca função: quem chama é Server Component. O nome do
-botão é `kicker` + `title` e a descrição é `status` + `details`. O grupo ganha `data-open` (a seta
-gira com `group-data-open/<grupo>:rotate-180`) e o painel fechado fica no DOM com `hidden` (o
-formulário pela metade não se perde). Usam: os níveis das Maestrias no Kids e no adulto. Teste:
-`tests/heading-disclosure.test.tsx`) · **brand-logo**
+badge (variant `success` usa tokens `--success/*`) · **brand-logo**
 (`@sistemazero/ui/brand-logo` — `<BrandLogo fundo="escuro"|"claro" label className instancia?>`: a logo
 oficial em SVG EMBUTIDO. Era do community e virou compartilhada em 18/09/2026, quando os painéis
 internos e o /admin do funil trocaram o `<img>` dos SVGs de `public/` — que traziam o verde-lima

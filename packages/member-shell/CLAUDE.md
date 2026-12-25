@@ -3305,12 +3305,12 @@ acrescentar peças novas. Vale para o Kids e o adulto (a cena e as bandejas mora
   `RoomGlbModel` toca todas em laço quando o `RoomMotionContext` deixa. O `RoomCanvas3D` liga o
   contexto e o `frameloop="always"` com bichinho, festa ou peça com `animated` no
   `ROOM_ITEM_INFO`, e desliga com `prefers-reduced-motion` e no `staticView`.
-- **Miniaturas:** `RoomItemThumb` (`room-item-thumb.tsx`) mostra `roomThumbUrl(id)` nas bandejas
+- **Miniaturas:** as peças mostram `roomThumbUrl(id)` nas bandejas
   (Kids: loja, troféus, bichinhos; adulto: os mesmos, com `.sz-cos-tile-thumb` e
   `.sz-cos-trophy-thumb` no `cosmetics-adult.css` do community) e cai no emoji (Kids) ou no ícone
   de linha (adulto) sem a imagem. O troféu travado do Kids mostra a miniatura apagada com o cadeado.
 - **Catálogo:** 27 peças novas em `ROOM_ITEM_INFO` (espelho do members), nichos novos no
-  criado-mudo (0,64) e na cômoda (0,92), ícones novos no `room-item-icon.tsx`.
+  criado-mudo (0,64) e na cômoda (0,92).
 - Os arquivos ficam em `public/room3d/{items,thumbs}` de CADA app; scripts e contrato em
   `community-kids/scripts/room-blender/README.md`; teste em
   `community-kids/tests/room3d-catalog.test.ts`.

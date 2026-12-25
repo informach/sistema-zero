@@ -2,6 +2,15 @@
 
 > **Orientação de entrada em 19/12/2026.** O aviso montado no aplicativo é `PlatformRenovationNotice`. O componente `ChildGuide` descrito no histórico não está montado. Para alterar a experiência atual, confira também `/ajuda/entrar`, `/como-fazer` e os tutoriais de [Como fazer](../../docs/como-fazer/README.md). O conteúdo editorial precisa de publicação própria.
 
+## Toda tela é feita com as peças do design system (24/12/2026)
+
+As sete faixas usam as mesmas peças (`@sistemazero/member-shell/components/kids`); o que muda é a
+régua. Leia "As peças do Kids" em `packages/ui/CLAUDE.md` antes de mexer em qualquer tela. As pastas
+por faixa (`components/kids/faisca`, `explorador`…) e as classes `fx-*`/`aq-*` são o desenho antigo:
+saem conforme cada tela passa para as peças (`docs/implantacao/padrao-plataforma/README.md`), e
+`tests/design-system/trava.test.ts` não deixa aparecer mais nenhuma. O Ouvir do Arquiteto em diante só
+aparece com "Botão para ouvir" ligado; nos jogos das bibliotecas (`data-ouvir="sempre"`) fica sempre.
+
 ## A abertura dos jogos das bibliotecas: "Veja como joga" (24/12/2026)
 
 Pedido dela: a demonstração parecia o próprio jogo, e a criança tentava jogar ali.
@@ -801,8 +810,7 @@ O responsável usa só o Sistema Zero Família. ⚠️ Vence as seções mais ab
   (`parentAreaHref`, encerra a sessão da criança antes) e a Ajuda para entrar usam
   `familiaHref(...)`. A sessão parental antiga que cai na área da criança (`(app)/layout.tsx`) e
   `/perfis?manage=1` vão a `/minha-familia` do Família.
-- **Fica:** a entrada da criança (`/login/aluno`, `api/study/**`) e o `StudentAreaButton` (mesmo
-  sem uso). Na camada 3 da fase 2 (06/12/2026) saíram o tipo de sessão `parent` (member-shell, auth,
+- **Fica:** a entrada da criança (`/login/aluno`, `api/study/**`). Na camada 3 da fase 2 (06/12/2026) saíram o tipo de sessão `parent` (member-shell, auth,
   gateway), os cheques `kind === 'parent'` (layout, `/perfis`, hub e Arquipélago), o guia dos pais
   da telemetria (`PARENT_ACCESS_GUIDE_VERSION`, audiência `parent`) e o `api/study/forget`, que no
   Kids sempre recusava (esquecer o aparelho é do Família).
@@ -831,16 +839,6 @@ Jogar, Fechar; o "Ver o exemplo" é passo do Construir), a faixa do Zappy com o 
 ("Ouvir") e, no Contar com frases de autoria, os cartões. ⚠️ Botão de etapa com um passo só se chama
 "N. Etapa: título do passo"; com mais de um, os passos aparecem embaixo ("1 · Ver o exemplo").
 Teste: `tests/activity-player-stages.test.tsx`.
-
-## Atividades: o nível da ficha (Etapa 3, 05/12/2026)
-
-"Na tela da criança o nível aparece com número e cor" (estudo, seção 6): `ActivityLevelBadge`
-(`components/kids/activity-level-badge.tsx`, `ACTIVITY_LEVEL_COLORS` só com tokens do tema e texto
-branco) no cartão da atividade da biblioteca e na ficha (`activity-sheet.tsx`). Só o número escrito
-("Nível 2", "Níveis 0 a 1"), nunca a referência BNCC, a idade ou as áreas (a projeção da criança
-nem as tem). Revisão sem ficha (`levels: null`) não mostra nada. Teste:
-`tests/activity-level-badge.test.tsx`.
-
 
 ## Jogar a atividade: o Jogo de Treino conta a partida (05/12/2026)
 
@@ -898,8 +896,7 @@ em `familia/src/app/(app)/minha-familia/**` (seção do CLAUDE.md de lá), com `
 - **Casca enxuta:** `pais/_components/parent-shell.tsx` tem só Minha família (um `<a>` para
   `/pais`, navegação completa até o handoff), Cursos para pais, Conta e Ajuda; no celular, as
   mesmas quatro abas e "Mais". `pais/parent-routes.ts` perdeu as abas do filho e os links da
-  família (`childHref`, `NEW_CHILD_HREF`, `studentEntryFor`...). O `StudentAreaButton`
-  (`components/kids/student-area-button.tsx`, que sai do estudo antes de `/perfis`) continua.
+  família (`childHref`, `NEW_CHILD_HREF`, `studentEntryFor`...).
 - ⚠️ **Pendência:** `COMMUNITY_URL` precisa ser criada no serviço `community-kids` do Railway antes
   de entrar em `.railway/variables.ts`.
 
@@ -1243,12 +1240,7 @@ A página do filho ganhou a aba **Limites** (tela B12 da proposta), entre Aparel
 volta ao que era se não gravar. No lote 2 só a "Conversa com o Zappy"; a sequência entrou no lote 3, e
 o tempo entra no lote 4 (ranking e Clube nos lotes 12 e 17). Perfil não encontrado (404) mostra um recado sem "tente de novo".
 Com a chave desligada, o Estúdio esconde o Zappy e a descrição com ele (`studio-services.ts`
-recebe a gamificação e devolve `aiChatOff`) e o Pensa mostra `KidsPensaAiOff` ("A conversa com o
-Zappy está desligada"), nunca o recado de posto que falta. Teste: `tests/child-limits.test.tsx`.
-Revisão da E6 (Escola): a página do Pensa usa `aiChatAllowed` (pais E escola). Com a escola
-desligando, `KidsPensaAiOff schoolReason` mostra "Combinado da escola" e a frase de
-`SCHOOL_AI_CHAT_REASON_LABELS`; os pais vêm primeiro. Testes: `tests/kids-pensa-ai-off.test.tsx` e
-`tests/fixtures/pensa-page-support.tsx`.
+recebe a gamificação e devolve `aiChatOff`) e o Pensa abre sem ela. Teste: `tests/child-limits.test.tsx`.
 
 ## Área dos pais: os cursos para pais à venda (25/11/2026, Lote 6)
 
@@ -1510,9 +1502,9 @@ voltaram, nas peças da casa, em `components/kids/creator-journey/` (`parts`, `t
   Trilha ainda não alcançada: o recado "Esta parte do mapa ainda está bloqueada" (ver a trava
   abaixo); a que abriu só por um curso avulso mostra o desenho com "A trilha inteira abre quando
   você chegar a X".
-- **Maestrias**: `KidsMasteryHub` ("Escolha no que quer ficar craque") e `KidsMasteryArea`. Cada
-  nível é um `HeadingDisclosure` do `@sistemazero/ui` (o `<h2>` com o botão de abrir dentro): no
-  `<summary>` o título sumia da lista de títulos do leitor de tela. O nível atual nasce aberto.
+- **Maestrias**: `KidsMasteryHub` ("Escolha no que quer ficar craque") e `KidsMasteryArea`. O
+  título de um nível que abre e fecha é um `<h2>` com o botão dentro: no `<summary>` ele sumia da
+  lista de títulos do leitor de tela. O nível atual nasce aberto.
 - **Página do curso (31/10/2026):** o botão de voltar à trilha e o título precedem os módulos e
   as aulas. Sem cartão contextual e sem outro botão para ver a trilha. O aviso de publicação
   pendente continua aparecendo quando necessário.
@@ -4723,7 +4715,7 @@ acionáveis corrigidos; verde no typecheck/test/check dos 4 pacotes + `build:kid
   **member-shell** (`meAvatar.POST` → 403 `ACCOUNT_SESSION_REQUIRED` ANTES da escrita no R2;
   antes a criança deixava objeto R2 órfão) — **roda nos dois apps**.
 - **Missões via SSR:** a home busca `getMissionsReadonly()` no `Promise.all` e passa
-  `initial` ao `MissionsPanel` (era `useEffect` pós-hidratação = waterfall). A home também pede
+  `initial` ao painel de missões (era `useEffect` pós-hidratação = waterfall). A home também pede
   `getGamificationReadonly({ withRanking: true })` p/ casar a chave do `React.cache` com o
   layout (1 ida ao gateway, não 2).
 - **a11y/UX:** seta de promoção da liga usa `--success-foreground` (era invisível no dark);
@@ -4909,7 +4901,7 @@ Verde: typecheck + test (26) + biome + `build:kids`. Achados LOW corrigidos:
   item compra. A confirmação só desarma no SUCESSO (falha por saldo mantém a barra p/ desistir).
   `configurator.tsx` (`pendingBuy`/`cancelPendingBuy`) e `room-builder.tsx` (`confirmBuyId`/
   `resolvePendingBuy` + `PriceChip`). No MESMO lote UX: cooldown do quiz 5min→90s (members) com copy de
-  "hora de revisar"; ranks renomeados (ver Nível do aluno); StreakCard/MissionsPanel ganham placeholder
+  "hora de revisar"; ranks renomeados (ver Nível do aluno); StreakCard e as missões ganham placeholder
   gentil quando a gamificação está fora (não somem mais); copy do catálogo/vazios em tom kids.
 
 ## Full review (correções) — 28/06/2026 (2ª passada — refator do gate Clube/Mural)

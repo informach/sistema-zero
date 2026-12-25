@@ -1,0 +1,1137 @@
+{
+  "telas": {
+    "packages/community-kids/src/app/(app)/certificados/page.tsx": {
+      "classe": 3
+    },
+    "packages/community-kids/src/app/(app)/como-fazer/[slug]/page.tsx": {
+      "classe": 1
+    },
+    "packages/community-kids/src/app/(app)/como-fazer/page.tsx": {
+      "classe": 7,
+      "cor": 2
+    },
+    "packages/community-kids/src/app/(app)/comunidade/page.tsx": {
+      "classe": 3
+    },
+    "packages/community-kids/src/app/(app)/comunidade/turma/page.tsx": {
+      "classe": 6,
+      "cor": 1
+    },
+    "packages/community-kids/src/app/(app)/criar/page.tsx": {
+      "classe": 14,
+      "cor": 6
+    },
+    "packages/community-kids/src/app/(app)/cursos/[slug]/aulas/[lessonId]/lesson-player-client.tsx": {
+      "classe": 1
+    },
+    "packages/community-kids/src/app/(app)/cursos/[slug]/not-found.tsx": {
+      "classe": 4
+    },
+    "packages/community-kids/src/app/(app)/cursos/[slug]/page.tsx": {
+      "classe": 3,
+      "cor": 1
+    },
+    "packages/community-kids/src/app/(app)/error.tsx": {
+      "classe": 1
+    },
+    "packages/community-kids/src/app/(app)/not-found.tsx": {
+      "classe": 1
+    },
+    "packages/community-kids/src/app/(app)/oficinas/aulas/[id]/live-room-client.tsx": {
+      "classe": 1
+    },
+    "packages/community-kids/src/app/(app)/perfil/page.tsx": {
+      "classe": 4
+    },
+    "packages/community-kids/src/app/(app)/perfil/profile-client.tsx": {
+      "classe": 3
+    },
+    "packages/community-kids/src/app/(app)/quarto/loading.tsx": {
+      "cor": 1
+    },
+    "packages/community-kids/src/app/(app)/ranking/ranking-hub.tsx": {
+      "classe": 3
+    },
+    "packages/community-kids/src/app/(app)/recados/[threadId]/recado-thread-client.tsx": {
+      "classe": 9
+    },
+    "packages/community-kids/src/app/(app)/recados/help-center.tsx": {
+      "classe": 11
+    },
+    "packages/community-kids/src/app/(app)/recados/page.tsx": {
+      "classe": 2
+    },
+    "packages/community-kids/src/app/(app)/recados/recados-client.tsx": {
+      "classe": 12
+    },
+    "packages/community-kids/src/app/(app)/trilhas/[id]/page.tsx": {
+      "classe": 19,
+      "cor": 6
+    },
+    "packages/community-kids/src/app/(app)/trilhas/desafio/page.tsx": {
+      "classe": 3,
+      "cor": 6
+    },
+    "packages/community-kids/src/app/(app)/trilhas/page.tsx": {
+      "classe": 1
+    },
+    "packages/community-kids/src/app/jogar/[id]/error.tsx": {
+      "classe": 1
+    },
+    "packages/community-kids/src/app/not-found.tsx": {
+      "classe": 1
+    },
+    "packages/community-kids/src/app/validar/[id]/error.tsx": {
+      "classe": 1
+    },
+    "packages/community-kids/src/components/escola/school-class-rooms-view.tsx": {
+      "cor": 2
+    },
+    "packages/community-kids/src/components/escola/school-lesson-player.tsx": {
+      "classe": 1
+    },
+    "packages/community-kids/src/components/escola/school-tablet-watch.tsx": {
+      "janela": 1
+    },
+    "packages/community-kids/src/components/kids/age-continuation-notice.tsx": {
+      "classe": 1
+    },
+    "packages/community-kids/src/components/kids/apoios-da-pagina.tsx": {
+      "classe": 2
+    },
+    "packages/community-kids/src/components/kids/app-sidebar.tsx": {
+      "classe": 8
+    },
+    "packages/community-kids/src/components/kids/arquiteto/arquiteto-aula.tsx": {
+      "classe": 18,
+      "janela": 1,
+      "cor": 4
+    },
+    "packages/community-kids/src/components/kids/arquiteto/arquiteto-comunidade.tsx": {
+      "classe": 6,
+      "cor": 2
+    },
+    "packages/community-kids/src/components/kids/arquiteto/arquiteto-criacoes.tsx": {
+      "classe": 5
+    },
+    "packages/community-kids/src/components/kids/arquiteto/arquiteto-curso.tsx": {
+      "classe": 14,
+      "cor": 3
+    },
+    "packages/community-kids/src/components/kids/arquiteto/arquiteto-desafio.tsx": {
+      "classe": 15,
+      "cor": 2
+    },
+    "packages/community-kids/src/components/kids/arquiteto/arquiteto-home.tsx": {
+      "classe": 39,
+      "cor": 8
+    },
+    "packages/community-kids/src/components/kids/arquiteto/arquiteto-parts.tsx": {
+      "classe": 11
+    },
+    "packages/community-kids/src/components/kids/arquiteto/arquiteto-trilha.tsx": {
+      "classe": 15,
+      "cor": 2
+    },
+    "packages/community-kids/src/components/kids/arquiteto/arquiteto-vista-aulas.tsx": {
+      "classe": 3
+    },
+    "packages/community-kids/src/components/kids/arquiteto/ja-programou.tsx": {
+      "classe": 5
+    },
+    "packages/community-kids/src/components/kids/band-tracks/library-step.tsx": {
+      "classe": 3,
+      "cor": 12
+    },
+    "packages/community-kids/src/components/kids/band-tracks/track-chest.tsx": {
+      "classe": 8,
+      "janela": 1,
+      "cor": 10
+    },
+    "packages/community-kids/src/components/kids/band-tracks/track-explorer.tsx": {
+      "classe": 2
+    },
+    "packages/community-kids/src/components/kids/band-tracks/track-parts.tsx": {
+      "cor": 4
+    },
+    "packages/community-kids/src/components/kids/band-tracks/trail-step.tsx": {
+      "janela": 1,
+      "cor": 2
+    },
+    "packages/community-kids/src/components/kids/challenge-card.tsx": {
+      "classe": 2
+    },
+    "packages/community-kids/src/components/kids/chest-reward.tsx": {
+      "classe": 4,
+      "janela": 1,
+      "cor": 4
+    },
+    "packages/community-kids/src/components/kids/clube-combinados.tsx": {
+      "classe": 1
+    },
+    "packages/community-kids/src/components/kids/community-hero.tsx": {
+      "classe": 1
+    },
+    "packages/community-kids/src/components/kids/construtor/construtor-acervo.tsx": {
+      "classe": 5,
+      "cor": 6
+    },
+    "packages/community-kids/src/components/kids/construtor/construtor-aula.tsx": {
+      "classe": 11,
+      "cor": 22
+    },
+    "packages/community-kids/src/components/kids/continue-hero-link.tsx": {
+      "classe": 1
+    },
+    "packages/community-kids/src/components/kids/course-card.tsx": {
+      "classe": 1
+    },
+    "packages/community-kids/src/components/kids/course-list.tsx": {
+      "classe": 1
+    },
+    "packages/community-kids/src/components/kids/creator-gallery-card.tsx": {
+      "classe": 7
+    },
+    "packages/community-kids/src/components/kids/desenho-da-crianca.tsx": {
+      "classe": 6,
+      "cor": 1
+    },
+    "packages/community-kids/src/components/kids/entrada/ajuda.tsx": {
+      "classe": 3
+    },
+    "packages/community-kids/src/components/kids/entrada/casas.tsx": {
+      "cor": 4
+    },
+    "packages/community-kids/src/components/kids/entrada/porta.tsx": {
+      "cor": 2
+    },
+    "packages/community-kids/src/components/kids/explorador/ajuda-da-aula.tsx": {
+      "classe": 6,
+      "cor": 1
+    },
+    "packages/community-kids/src/components/kids/explorador/convivio-avisos.tsx": {
+      "classe": 19,
+      "cor": 1
+    },
+    "packages/community-kids/src/components/kids/explorador/convivio-clube.tsx": {
+      "classe": 44,
+      "cor": 12
+    },
+    "packages/community-kids/src/components/kids/explorador/convivio-fechado.tsx": {
+      "classe": 9
+    },
+    "packages/community-kids/src/components/kids/explorador/convivio-incomodo.tsx": {
+      "classe": 14,
+      "cor": 1
+    },
+    "packages/community-kids/src/components/kids/explorador/convivio-mural.tsx": {
+      "classe": 27,
+      "cor": 4
+    },
+    "packages/community-kids/src/components/kids/explorador/convivio-pecas.tsx": {
+      "classe": 10,
+      "janela": 2,
+      "cor": 9
+    },
+    "packages/community-kids/src/components/kids/explorador/convivio-recados.tsx": {
+      "classe": 46,
+      "cor": 5
+    },
+    "packages/community-kids/src/components/kids/explorador/criar.tsx": {
+      "classe": 23,
+      "cor": 1
+    },
+    "packages/community-kids/src/components/kids/explorador/curso-do-explorador.tsx": {
+      "classe": 6,
+      "cor": 11
+    },
+    "packages/community-kids/src/components/kids/explorador/espaco/acervo.tsx": {
+      "classe": 4,
+      "cor": 1
+    },
+    "packages/community-kids/src/components/kids/explorador/espaco/ajuda.tsx": {
+      "classe": 18,
+      "cor": 2
+    },
+    "packages/community-kids/src/components/kids/explorador/espaco/certificados.tsx": {
+      "classe": 6,
+      "cor": 4
+    },
+    "packages/community-kids/src/components/kids/explorador/espaco/conquistas.tsx": {
+      "classe": 4,
+      "cor": 6
+    },
+    "packages/community-kids/src/components/kids/explorador/espaco/dias-seguidos.tsx": {
+      "classe": 3,
+      "cor": 3
+    },
+    "packages/community-kids/src/components/kids/explorador/espaco/do-meu-jeito.tsx": {
+      "classe": 3
+    },
+    "packages/community-kids/src/components/kids/explorador/espaco/liga.tsx": {
+      "classe": 7,
+      "cor": 4
+    },
+    "packages/community-kids/src/components/kids/explorador/espaco/meu-espaco.tsx": {
+      "classe": 3,
+      "cor": 3
+    },
+    "packages/community-kids/src/components/kids/explorador/espaco/mudar-nome.tsx": {
+      "classe": 1,
+      "cor": 4
+    },
+    "packages/community-kids/src/components/kids/explorador/espaco/oficinas.tsx": {
+      "classe": 7,
+      "cor": 4
+    },
+    "packages/community-kids/src/components/kids/explorador/espaco/pecas.tsx": {
+      "classe": 1,
+      "cor": 3
+    },
+    "packages/community-kids/src/components/kids/explorador/espaco/perfil-publico.tsx": {
+      "classe": 5,
+      "cor": 4
+    },
+    "packages/community-kids/src/components/kids/explorador/esqueleto.tsx": {
+      "classe": 7,
+      "cor": 2
+    },
+    "packages/community-kids/src/components/kids/explorador/estados.tsx": {
+      "classe": 8,
+      "cor": 2
+    },
+    "packages/community-kids/src/components/kids/explorador/explorador-aprender.tsx": {
+      "classe": 6,
+      "cor": 2
+    },
+    "packages/community-kids/src/components/kids/explorador/explorador-aula.tsx": {
+      "classe": 19,
+      "janela": 1,
+      "cor": 8
+    },
+    "packages/community-kids/src/components/kids/explorador/explorador-curso.tsx": {
+      "classe": 10,
+      "cor": 10
+    },
+    "packages/community-kids/src/components/kids/explorador/explorador-desafios.tsx": {
+      "classe": 5,
+      "cor": 2
+    },
+    "packages/community-kids/src/components/kids/explorador/explorador-home.tsx": {
+      "classe": 12,
+      "cor": 2
+    },
+    "packages/community-kids/src/components/kids/explorador/explorador-inicio.tsx": {
+      "classe": 19,
+      "cor": 9
+    },
+    "packages/community-kids/src/components/kids/explorador/explorador-parts.tsx": {
+      "classe": 1,
+      "cor": 5
+    },
+    "packages/community-kids/src/components/kids/explorador/explorador-pedidos.tsx": {
+      "classe": 8,
+      "cor": 9
+    },
+    "packages/community-kids/src/components/kids/explorador/ferramenta-fechada.tsx": {
+      "classe": 16
+    },
+    "packages/community-kids/src/components/kids/explorador/ja-montou-blocos.tsx": {
+      "classe": 6
+    },
+    "packages/community-kids/src/components/kids/explorador/janela.tsx": {
+      "janela": 2,
+      "cor": 2
+    },
+    "packages/community-kids/src/components/kids/explorador/momentos.tsx": {
+      "classe": 9,
+      "janela": 2,
+      "cor": 3
+    },
+    "packages/community-kids/src/components/kids/explorador/mural-mostrar.tsx": {
+      "classe": 40,
+      "janela": 2,
+      "cor": 16
+    },
+    "packages/community-kids/src/components/kids/explorador/pagina.tsx": {
+      "classe": 3
+    },
+    "packages/community-kids/src/components/kids/explorador/tempo.tsx": {
+      "classe": 6,
+      "cor": 3
+    },
+    "packages/community-kids/src/components/kids/faisca/chame-um-adulto.tsx": {
+      "classe": 7,
+      "janela": 1
+    },
+    "packages/community-kids/src/components/kids/faisca/demonstracao-do-jogo.tsx": {
+      "cor": 3
+    },
+    "packages/community-kids/src/components/kids/faisca/faisca-aprender.tsx": {
+      "classe": 7,
+      "cor": 16
+    },
+    "packages/community-kids/src/components/kids/faisca/faisca-aula.tsx": {
+      "classe": 9,
+      "janela": 1,
+      "cor": 14
+    },
+    "packages/community-kids/src/components/kids/faisca/faisca-criar.tsx": {
+      "classe": 9,
+      "cor": 3
+    },
+    "packages/community-kids/src/components/kids/faisca/faisca-curso-heroi.tsx": {
+      "classe": 2
+    },
+    "packages/community-kids/src/components/kids/faisca/faisca-espaco.tsx": {
+      "classe": 2,
+      "cor": 6
+    },
+    "packages/community-kids/src/components/kids/faisca/faisca-esqueleto.tsx": {
+      "classe": 2,
+      "cor": 2
+    },
+    "packages/community-kids/src/components/kids/faisca/faisca-estados.tsx": {
+      "classe": 6
+    },
+    "packages/community-kids/src/components/kids/faisca/faisca-jogos.tsx": {
+      "classe": 1,
+      "cor": 35
+    },
+    "packages/community-kids/src/components/kids/faisca/faisca-mapa-expedicao.tsx": {
+      "cor": 21
+    },
+    "packages/community-kids/src/components/kids/faisca/faisca-mapa.tsx": {
+      "cor": 11
+    },
+    "packages/community-kids/src/components/kids/faisca/faisca-parts.tsx": {
+      "classe": 9
+    },
+    "packages/community-kids/src/components/kids/faisca/faisca-recados.tsx": {
+      "classe": 1,
+      "cor": 9
+    },
+    "packages/community-kids/src/components/kids/faisca/faisca-selo.tsx": {
+      "classe": 1,
+      "cor": 2
+    },
+    "packages/community-kids/src/components/kids/faisca/faisca-trilha.tsx": {
+      "classe": 4,
+      "cor": 2
+    },
+    "packages/community-kids/src/components/kids/faisca/mais-criacoes.tsx": {
+      "classe": 5
+    },
+    "packages/community-kids/src/components/kids/faixa/aprender-faixa.tsx": {
+      "classe": 23,
+      "cor": 12
+    },
+    "packages/community-kids/src/components/kids/faixa/curso-faixa.tsx": {
+      "classe": 3
+    },
+    "packages/community-kids/src/components/kids/faixa/esperas.tsx": {
+      "classe": 6
+    },
+    "packages/community-kids/src/components/kids/family-watch-notice.tsx": {
+      "cor": 1
+    },
+    "packages/community-kids/src/components/kids/guide-ui.tsx": {
+      "classe": 1
+    },
+    "packages/community-kids/src/components/kids/help-shortcut.tsx": {
+      "classe": 6
+    },
+    "packages/community-kids/src/components/kids/help/help-unavailable.tsx": {
+      "classe": 1
+    },
+    "packages/community-kids/src/components/kids/home/faisca-home.tsx": {
+      "classe": 13,
+      "cor": 3
+    },
+    "packages/community-kids/src/components/kids/home/faisca-porta.tsx": {
+      "classe": 1
+    },
+    "packages/community-kids/src/components/kids/home/home-entry.tsx": {
+      "classe": 2
+    },
+    "packages/community-kids/src/components/kids/home/seu-dia.tsx": {
+      "classe": 5,
+      "cor": 12
+    },
+    "packages/community-kids/src/components/kids/home/track-home-cards.tsx": {
+      "classe": 1,
+      "cor": 11
+    },
+    "packages/community-kids/src/components/kids/home/ultimos-lancamentos.tsx": {
+      "classe": 6
+    },
+    "packages/community-kids/src/components/kids/inventor/como-participar.tsx": {
+      "classe": 1,
+      "cor": 4
+    },
+    "packages/community-kids/src/components/kids/inventor/escolha-do-tema.tsx": {
+      "classe": 1,
+      "cor": 3
+    },
+    "packages/community-kids/src/components/kids/inventor/hipotese-em-aberto.tsx": {
+      "cor": 2
+    },
+    "packages/community-kids/src/components/kids/inventor/inventor-aula.tsx": {
+      "classe": 8,
+      "cor": 16
+    },
+    "packages/community-kids/src/components/kids/inventor/inventor-espaco.tsx": {
+      "classe": 2,
+      "cor": 11
+    },
+    "packages/community-kids/src/components/kids/inventor/inventor-inicio.tsx": {
+      "cor": 1
+    },
+    "packages/community-kids/src/components/kids/inventor/o-que-ja-fez.tsx": {
+      "cor": 3
+    },
+    "packages/community-kids/src/components/kids/kids-access-unavailable.tsx": {
+      "classe": 1
+    },
+    "packages/community-kids/src/components/kids/kids-band-locked-tool.tsx": {
+      "classe": 1
+    },
+    "packages/community-kids/src/components/kids/kids-clube-off.tsx": {
+      "classe": 1
+    },
+    "packages/community-kids/src/components/kids/kids-locked-lesson.tsx": {
+      "classe": 2
+    },
+    "packages/community-kids/src/components/kids/kids-locked-product.tsx": {
+      "classe": 1
+    },
+    "packages/community-kids/src/components/kids/kids-pensa-unavailable.tsx": {
+      "classe": 1
+    },
+    "packages/community-kids/src/components/kids/kids-space-content.tsx": {
+      "classe": 6
+    },
+    "packages/community-kids/src/components/kids/kids-space-detail.tsx": {
+      "classe": 8,
+      "cor": 2
+    },
+    "packages/community-kids/src/components/kids/kids-space-sections.tsx": {
+      "classe": 9,
+      "cor": 2
+    },
+    "packages/community-kids/src/components/kids/kids-studio-without-tools.tsx": {
+      "classe": 1
+    },
+    "packages/community-kids/src/components/kids/mobile-nav.tsx": {
+      "classe": 1,
+      "janela": 1
+    },
+    "packages/community-kids/src/components/kids/multiplayer/sala-de-jogo.tsx": {
+      "cor": 2
+    },
+    "packages/community-kids/src/components/kids/multiplayer/sala-pecas.tsx": {
+      "janela": 2,
+      "cor": 1
+    },
+    "packages/community-kids/src/components/kids/mural-mostrar-faixas.tsx": {
+      "classe": 12,
+      "cor": 6
+    },
+    "packages/community-kids/src/components/kids/my-tools.tsx": {
+      "classe": 1
+    },
+    "packages/community-kids/src/components/kids/para-fazer/para-fazer.tsx": {
+      "classe": 6,
+      "cor": 12
+    },
+    "packages/community-kids/src/components/kids/platform-preferences.tsx": {
+      "classe": 1
+    },
+    "packages/community-kids/src/components/kids/platform-renovation-notice.tsx": {
+      "classe": 3
+    },
+    "packages/community-kids/src/components/kids/profiles-unavailable.tsx": {
+      "classe": 3
+    },
+    "packages/community-kids/src/components/kids/public-portfolio.tsx": {
+      "classe": 2
+    },
+    "packages/community-kids/src/components/kids/recados-bell.tsx": {
+      "classe": 8
+    },
+    "packages/community-kids/src/components/kids/streak-protection.tsx": {
+      "classe": 7,
+      "cor": 2
+    },
+    "packages/community-kids/src/components/kids/student-entry.tsx": {
+      "classe": 15,
+      "cor": 1
+    },
+    "packages/community-kids/src/components/kids/texto-da-crianca.tsx": {
+      "classe": 7
+    },
+    "packages/community-kids/src/components/kids/tools-celebration.tsx": {
+      "classe": 1,
+      "janela": 1
+    },
+    "packages/community-kids/src/components/kids/track-celebrations.tsx": {
+      "classe": 7,
+      "janela": 1,
+      "cor": 7
+    },
+    "packages/community-kids/src/components/kids/usage-guard.tsx": {
+      "janela": 2,
+      "cor": 1
+    },
+    "packages/community-kids/src/components/kids/user-menu.tsx": {
+      "classe": 10,
+      "cor": 1
+    },
+    "packages/community-kids/src/components/kids/ver-meu-jogo.tsx": {
+      "classe": 4,
+      "cor": 2
+    },
+    "packages/member-shell/src/components/arquipelago-avatar-dialog.tsx": {
+      "janela": 1
+    },
+    "packages/member-shell/src/components/arquipelago-challenge-dialog.tsx": {
+      "janela": 1
+    },
+    "packages/member-shell/src/components/arquipelago-creation-dialog.tsx": {
+      "classe": 2,
+      "janela": 1
+    },
+    "packages/member-shell/src/components/arquipelago-minijogo-player.tsx": {
+      "classe": 1,
+      "janela": 1
+    },
+    "packages/member-shell/src/components/arquipelago-mural-player.tsx": {
+      "classe": 1,
+      "janela": 1
+    },
+    "packages/member-shell/src/components/arquipelago-porta.tsx": {
+      "classe": 2,
+      "cor": 5
+    },
+    "packages/member-shell/src/components/arquipelago-quarto-dialog.tsx": {
+      "janela": 1
+    },
+    "packages/member-shell/src/components/arquipelago-rotina/RotinaLumiEditor.tsx": {
+      "janela": 1
+    },
+    "packages/member-shell/src/components/cosmetics/avatar3d/configurator-explorador.tsx": {
+      "classe": 7,
+      "cor": 6
+    },
+    "packages/member-shell/src/components/cosmetics/avatar3d/configurator.tsx": {
+      "classe": 2,
+      "janela": 1
+    },
+    "packages/member-shell/src/components/cosmetics/explorador/pecas.tsx": {
+      "classe": 4,
+      "janela": 1,
+      "cor": 10
+    },
+    "packages/member-shell/src/components/cosmetics/room/room-builder-view-explorador.tsx": {
+      "classe": 7,
+      "cor": 8
+    },
+    "packages/member-shell/src/components/cosmetics/room/room-builder-view.tsx": {
+      "classe": 1
+    },
+    "packages/member-shell/src/components/creator/game-card-dialog.tsx": {
+      "janela": 1
+    },
+    "packages/member-shell/src/components/creator/zappy-platform-listen.tsx": {
+      "classe": 1
+    },
+    "packages/member-shell/src/components/ebook/ebook-book.impl.tsx": {
+      "cor": 1
+    },
+    "packages/member-shell/src/components/lesson-game-dialog.tsx": {
+      "janela": 1
+    },
+    "packages/member-shell/src/components/lesson-ui/avaliar-curso-explorador.tsx": {
+      "classe": 15,
+      "cor": 6
+    },
+    "packages/member-shell/src/components/lesson-ui/celebration.tsx": {
+      "classe": 1,
+      "janela": 1
+    },
+    "packages/member-shell/src/components/lesson-ui/duas-versoes-explorador.tsx": {
+      "classe": 1,
+      "cor": 1
+    },
+    "packages/member-shell/src/components/lesson-ui/mural-celebration.tsx": {
+      "classe": 1,
+      "janela": 1
+    },
+    "packages/member-shell/src/components/lesson-ui/quiz.tsx": {
+      "classe": 3
+    },
+    "packages/member-shell/src/components/live/live-annotation-stage.tsx": {
+      "janela": 1
+    },
+    "packages/member-shell/src/components/live/live-catalog.tsx": {
+      "cor": 3
+    },
+    "packages/member-shell/src/components/live/live-creation-list.tsx": {
+      "cor": 1
+    },
+    "packages/member-shell/src/components/live/live-explorador.tsx": {
+      "classe": 2,
+      "cor": 16
+    },
+    "packages/member-shell/src/components/live/live-journey.tsx": {
+      "cor": 3
+    },
+    "packages/member-shell/src/components/live/live-learner-room.tsx": {
+      "classe": 1,
+      "cor": 7
+    },
+    "packages/member-shell/src/components/live/live-workspace.tsx": {
+      "janela": 1
+    },
+    "packages/member-shell/src/components/molda/molda-block.tsx": {
+      "janela": 1
+    },
+    "packages/member-shell/src/components/multiplayer-pedido.tsx": {
+      "janela": 1,
+      "cor": 2
+    },
+    "packages/member-shell/src/components/own-certificates.tsx": {
+      "classe": 1
+    },
+    "packages/member-shell/src/components/pinta/pinta-block.tsx": {
+      "janela": 1
+    },
+    "packages/member-shell/src/components/pratica-financeira.tsx": {
+      "janela": 1
+    },
+    "packages/member-shell/src/components/prediction-quiz.tsx": {
+      "cor": 4
+    },
+    "packages/member-shell/src/components/quiz-cena-viva-scene.tsx": {
+      "cor": 3
+    },
+    "packages/member-shell/src/components/scene-found-counter.tsx": {
+      "cor": 3
+    },
+    "packages/member-shell/src/components/scene-stages.tsx": {
+      "cor": 17
+    },
+    "packages/member-shell/src/components/studio/studio-block.tsx": {
+      "classe": 1,
+      "janela": 1,
+      "cor": 2
+    },
+    "packages/molda/src/components/editor/scene/faisca/ConstrutorSceneParts.tsx": {
+      "janela": 1
+    },
+    "packages/molda/src/components/editor/scene/faisca/FaiscaFesta.tsx": {
+      "janela": 1
+    },
+    "packages/molda/src/components/editor/scene/faisca/InventorSceneParts.tsx": {
+      "janela": 1
+    },
+    "packages/molda/src/components/gallery/explorador/ExploradorModelsGallery.tsx": {
+      "classe": 1
+    },
+    "packages/molda/src/components/gallery/faisca/FaiscaModelosDialog.tsx": {
+      "classe": 2,
+      "janela": 1
+    },
+    "packages/molda/src/components/gallery/faisca/FaiscaModelsGallery.tsx": {
+      "classe": 25
+    },
+    "packages/molda/src/components/gallery/faisca/faiscaModelsGalleryUi.test.tsx": {
+      "classe": 2
+    },
+    "packages/molda/src/components/ui/Button.tsx": {
+      "classe": 1
+    },
+    "packages/molda/src/components/ui/Dialog.tsx": {
+      "janela": 1
+    },
+    "packages/pensa/src/board/adulto/AdultPanels.tsx": {
+      "janela": 1
+    },
+    "packages/pensa/src/board/explorador/ExploradorIdeasGallery.tsx": {
+      "classe": 4
+    },
+    "packages/pensa/src/board/faisca/FaiscaGallery.test.tsx": {
+      "classe": 1
+    },
+    "packages/pensa/src/board/faisca/FaiscaGallery.tsx": {
+      "classe": 24,
+      "janela": 1
+    },
+    "packages/pensa/src/board/faisca/FaiscaUi.tsx": {
+      "janela": 1
+    },
+    "packages/pensa/src/components/CareMenu.tsx": {
+      "janela": 1
+    },
+    "packages/pensa/src/components/ConfirmDialog.tsx": {
+      "janela": 2
+    },
+    "packages/pensa/src/components/MissionDialog.tsx": {
+      "janela": 1
+    },
+    "packages/pensa/src/components/PensaApp.tsx": {
+      "janela": 1
+    },
+    "packages/pensa/src/components/PensaTeamDialog.tsx": {
+      "janela": 1
+    },
+    "packages/pensa/src/components/dialogFocus.test.tsx": {
+      "janela": 1
+    },
+    "packages/pensa/src/components/explorador/ExploradorPlanos.tsx": {
+      "classe": 5
+    },
+    "packages/pinta/src/components/editor/Carinhas.tsx": {
+      "janela": 1
+    },
+    "packages/pinta/src/components/editor/faisca/ArquitetoTarefas.tsx": {
+      "janela": 1
+    },
+    "packages/pinta/src/components/editor/faisca/ConstrutorPaineis.tsx": {
+      "janela": 1
+    },
+    "packages/pinta/src/components/gallery/explorador/ExploradorDrawingsGallery.tsx": {
+      "classe": 3
+    },
+    "packages/pinta/src/components/gallery/explorador/MudancaGuardada.tsx": {
+      "classe": 4
+    },
+    "packages/pinta/src/components/gallery/faisca/FaiscaDrawingsGallery.tsx": {
+      "classe": 29,
+      "janela": 1
+    },
+    "packages/pinta/src/components/gallery/faisca/FaiscaModelosDialog.tsx": {
+      "classe": 2,
+      "janela": 1
+    },
+    "packages/pinta/src/components/ui/Button.tsx": {
+      "classe": 1
+    },
+    "packages/pinta/src/components/ui/Dialog.tsx": {
+      "janela": 1
+    },
+    "packages/studio/src/components/assets/PintaImportDialog.tsx": {
+      "janela": 1
+    },
+    "packages/studio/src/components/assets/TeamImportDialog.tsx": {
+      "janela": 1
+    },
+    "packages/studio/src/components/assets/tabs/common.tsx": {
+      "janela": 1
+    },
+    "packages/studio/src/components/blocks/PythonBlocksHeader.tsx": {
+      "janela": 1
+    },
+    "packages/studio/src/components/layout/FirstStepsTour.tsx": {
+      "janela": 1
+    },
+    "packages/studio/src/components/layout/NarrowPanels.tsx": {
+      "janela": 1
+    },
+    "packages/studio/src/components/projects/CenaVivaStartDialog.tsx": {
+      "classe": 6,
+      "janela": 1
+    },
+    "packages/studio/src/components/projects/NewProjectModal.test.tsx": {
+      "janela": 1
+    },
+    "packages/studio/src/modes/pro/workspace/ProWorkspaceLayout.tsx": {
+      "janela": 1
+    },
+    "packages/studio/src/official-extensions/cena-viva/CenaTrazer.tsx": {
+      "janela": 1
+    },
+    "packages/studio/src/projects/ProjectList.tsx": {
+      "classe": 1
+    },
+    "packages/studio/src/projects/__tests__/ProjectList.hostChrome.cases.tsx": {
+      "classe": 1
+    },
+    "packages/studio/src/projects/explorador/ExploradorPlay.tsx": {
+      "janela": 2
+    },
+    "packages/studio/src/projects/faisca/FaiscaGamesGallery.tsx": {
+      "classe": 24
+    },
+    "packages/studio/src/projects/faisca/FaiscaListen.tsx": {
+      "classe": 1
+    },
+    "packages/studio/src/projects/faisca/FaiscaModelsDialog.tsx": {
+      "classe": 3,
+      "janela": 1
+    },
+    "packages/studio/src/studio/portal-container.tsx": {
+      "janela": 1
+    },
+    "packages/studio/src/ui-internal/Modal.tsx": {
+      "janela": 2
+    },
+    "packages/ui/src/components/ui/apoios-menu.tsx": {
+      "janela": 1
+    },
+    "packages/ui/src/components/ui/creator-gallery-band-explorador-galeria.tsx": {
+      "classe": 6
+    },
+    "packages/ui/src/components/ui/creator-gallery-band-explorador-nome.tsx": {
+      "classe": 3
+    },
+    "packages/ui/src/components/ui/creator-gallery-band-explorador-passos.tsx": {
+      "classe": 2
+    },
+    "packages/ui/src/components/ui/creator-gallery-band-explorador.tsx": {
+      "classe": 13,
+      "janela": 1
+    },
+    "packages/ui/src/components/ui/dialog.tsx": {
+      "janela": 1
+    },
+    "packages/ui/src/components/ui/faisca-project-card.tsx": {
+      "classe": 8
+    },
+    "packages/ui/src/components/ui/use-modal-a11y.tsx": {
+      "janela": 1
+    }
+  },
+  "folhas": {
+    "packages/community-kids/src/app/arquiteto.css": 341,
+    "packages/community-kids/src/app/explorador-aula.css": 97,
+    "packages/community-kids/src/app/explorador-bibliotecas.css": 2,
+    "packages/community-kids/src/app/explorador-convivio.css": 194,
+    "packages/community-kids/src/app/explorador-criar.css": 1710,
+    "packages/community-kids/src/app/explorador-espaco.css": 2,
+    "packages/community-kids/src/app/faisca.css": 315,
+    "packages/community-kids/src/app/realizador.css": 155,
+    "packages/community-kids/src/app/visionario.css": 150,
+    "packages/member-shell/src/styles/construtor-aula-financas.css": 703,
+    "packages/member-shell/src/styles/explorador-aula-financas.css": 242,
+    "packages/member-shell/src/styles/faisca-aula-aq-computacao.css": 566,
+    "packages/member-shell/src/styles/faisca-aula-computacao.css": 645,
+    "packages/member-shell/src/styles/faisca-aula-ct-computacao.css": 649,
+    "packages/member-shell/src/styles/faisca-aula-exp-computacao.css": 1062,
+    "packages/member-shell/src/styles/faisca-aula-financas.css": 663,
+    "packages/member-shell/src/styles/faisca-aula-iv-computacao.css": 642,
+    "packages/member-shell/src/styles/faisca-aula-rl-computacao.css": 427,
+    "packages/member-shell/src/styles/faisca-aula-vs-computacao.css": 195,
+    "packages/member-shell/src/styles/faisca-decisoes.css": 1338,
+    "packages/member-shell/src/styles/faisca-games.css": 387,
+    "packages/member-shell/src/styles/faisca-planos.css": 1420,
+    "packages/ui/src/styles/faixa-faisca.css": 401
+  },
+  "porFaixa": {
+    "packages/community-kids/src/app/(app)/perfil/espaco-do-explorador.tsx": 1,
+    "packages/community-kids/src/app/(app)/simulados/realizador/page.tsx": 1,
+    "packages/community-kids/src/app/(app)/simulados/realizador/sondagem-cliente.tsx": 1,
+    "packages/community-kids/src/components/kids/arquiteto/arquiteto-aula.tsx": 1,
+    "packages/community-kids/src/components/kids/arquiteto/arquiteto-comunidade.tsx": 1,
+    "packages/community-kids/src/components/kids/arquiteto/arquiteto-criacoes.tsx": 1,
+    "packages/community-kids/src/components/kids/arquiteto/arquiteto-curso.tsx": 1,
+    "packages/community-kids/src/components/kids/arquiteto/arquiteto-desafio.tsx": 1,
+    "packages/community-kids/src/components/kids/arquiteto/arquiteto-home.tsx": 1,
+    "packages/community-kids/src/components/kids/arquiteto/arquiteto-parts.tsx": 1,
+    "packages/community-kids/src/components/kids/arquiteto/arquiteto-trilha.tsx": 1,
+    "packages/community-kids/src/components/kids/arquiteto/arquiteto-vista-aulas.tsx": 1,
+    "packages/community-kids/src/components/kids/arquiteto/ja-programou.tsx": 1,
+    "packages/community-kids/src/components/kids/arquiteto/simulado-tela.tsx": 1,
+    "packages/community-kids/src/components/kids/construtor/comunidade-abas.tsx": 1,
+    "packages/community-kids/src/components/kids/construtor/construtor-acervo.tsx": 1,
+    "packages/community-kids/src/components/kids/construtor/construtor-aula.tsx": 1,
+    "packages/community-kids/src/components/kids/construtor/financeira.tsx": 1,
+    "packages/community-kids/src/components/kids/construtor/matematica/mapa.tsx": 1,
+    "packages/community-kids/src/components/kids/construtor/simulado-tela.tsx": 1,
+    "packages/community-kids/src/components/kids/explorador/ajuda-da-aula.tsx": 1,
+    "packages/community-kids/src/components/kids/explorador/convivio-avisos.tsx": 1,
+    "packages/community-kids/src/components/kids/explorador/convivio-clube.tsx": 1,
+    "packages/community-kids/src/components/kids/explorador/convivio-espaco.tsx": 1,
+    "packages/community-kids/src/components/kids/explorador/convivio-fechado.tsx": 1,
+    "packages/community-kids/src/components/kids/explorador/convivio-incomodo.tsx": 1,
+    "packages/community-kids/src/components/kids/explorador/convivio-mural.tsx": 1,
+    "packages/community-kids/src/components/kids/explorador/convivio-pecas.tsx": 1,
+    "packages/community-kids/src/components/kids/explorador/convivio-recados.tsx": 1,
+    "packages/community-kids/src/components/kids/explorador/criar.tsx": 1,
+    "packages/community-kids/src/components/kids/explorador/curso-do-explorador.tsx": 1,
+    "packages/community-kids/src/components/kids/explorador/espaco/acervo.tsx": 1,
+    "packages/community-kids/src/components/kids/explorador/espaco/ajuda.tsx": 1,
+    "packages/community-kids/src/components/kids/explorador/espaco/certificados.tsx": 1,
+    "packages/community-kids/src/components/kids/explorador/espaco/conquistas.tsx": 1,
+    "packages/community-kids/src/components/kids/explorador/espaco/dias-seguidos.tsx": 1,
+    "packages/community-kids/src/components/kids/explorador/espaco/do-meu-jeito.tsx": 1,
+    "packages/community-kids/src/components/kids/explorador/espaco/liga.tsx": 1,
+    "packages/community-kids/src/components/kids/explorador/espaco/meu-espaco.tsx": 1,
+    "packages/community-kids/src/components/kids/explorador/espaco/mudar-nome.tsx": 1,
+    "packages/community-kids/src/components/kids/explorador/espaco/oficinas.tsx": 1,
+    "packages/community-kids/src/components/kids/explorador/espaco/parte-nao-veio.tsx": 1,
+    "packages/community-kids/src/components/kids/explorador/espaco/pecas.tsx": 1,
+    "packages/community-kids/src/components/kids/explorador/espaco/perfil-publico.tsx": 1,
+    "packages/community-kids/src/components/kids/explorador/espaco/so-no-explorador.tsx": 1,
+    "packages/community-kids/src/components/kids/explorador/esqueleto.tsx": 1,
+    "packages/community-kids/src/components/kids/explorador/estados.tsx": 1,
+    "packages/community-kids/src/components/kids/explorador/explorador-aprender.tsx": 1,
+    "packages/community-kids/src/components/kids/explorador/explorador-aula.tsx": 1,
+    "packages/community-kids/src/components/kids/explorador/explorador-curso.tsx": 1,
+    "packages/community-kids/src/components/kids/explorador/explorador-desafios.tsx": 1,
+    "packages/community-kids/src/components/kids/explorador/explorador-home.tsx": 1,
+    "packages/community-kids/src/components/kids/explorador/explorador-inicio.tsx": 1,
+    "packages/community-kids/src/components/kids/explorador/explorador-parts.tsx": 1,
+    "packages/community-kids/src/components/kids/explorador/explorador-pedidos.tsx": 1,
+    "packages/community-kids/src/components/kids/explorador/ferramenta-fechada.tsx": 1,
+    "packages/community-kids/src/components/kids/explorador/ja-montou-blocos.tsx": 1,
+    "packages/community-kids/src/components/kids/explorador/janela.tsx": 1,
+    "packages/community-kids/src/components/kids/explorador/momentos.tsx": 1,
+    "packages/community-kids/src/components/kids/explorador/mural-mostrar.tsx": 1,
+    "packages/community-kids/src/components/kids/explorador/pagina.tsx": 1,
+    "packages/community-kids/src/components/kids/explorador/simulado-tela.tsx": 1,
+    "packages/community-kids/src/components/kids/explorador/tempo.tsx": 1,
+    "packages/community-kids/src/components/kids/explorador/vila.tsx": 1,
+    "packages/community-kids/src/components/kids/faisca/chame-um-adulto.tsx": 1,
+    "packages/community-kids/src/components/kids/faisca/demonstracao-do-jogo.tsx": 1,
+    "packages/community-kids/src/components/kids/faisca/encaixe.tsx": 1,
+    "packages/community-kids/src/components/kids/faisca/faisca-apoios.tsx": 1,
+    "packages/community-kids/src/components/kids/faisca/faisca-aprender.tsx": 1,
+    "packages/community-kids/src/components/kids/faisca/faisca-aula.tsx": 1,
+    "packages/community-kids/src/components/kids/faisca/faisca-criar.tsx": 1,
+    "packages/community-kids/src/components/kids/faisca/faisca-curso-heroi.tsx": 1,
+    "packages/community-kids/src/components/kids/faisca/faisca-espaco.tsx": 1,
+    "packages/community-kids/src/components/kids/faisca/faisca-esqueleto.tsx": 1,
+    "packages/community-kids/src/components/kids/faisca/faisca-estados.tsx": 1,
+    "packages/community-kids/src/components/kids/faisca/faisca-jogos.tsx": 1,
+    "packages/community-kids/src/components/kids/faisca/faisca-mapa-expedicao.tsx": 1,
+    "packages/community-kids/src/components/kids/faisca/faisca-mapa.tsx": 1,
+    "packages/community-kids/src/components/kids/faisca/faisca-parts.tsx": 1,
+    "packages/community-kids/src/components/kids/faisca/faisca-recados.tsx": 1,
+    "packages/community-kids/src/components/kids/faisca/faisca-selo.tsx": 1,
+    "packages/community-kids/src/components/kids/faisca/faisca-trilha.tsx": 1,
+    "packages/community-kids/src/components/kids/faisca/mais-criacoes.tsx": 1,
+    "packages/community-kids/src/components/kids/faisca/mapa-dos-planos.tsx": 1,
+    "packages/community-kids/src/components/kids/home/faisca-home.tsx": 1,
+    "packages/community-kids/src/components/kids/home/faisca-porta.tsx": 1,
+    "packages/community-kids/src/components/kids/inventor/como-participar.tsx": 1,
+    "packages/community-kids/src/components/kids/inventor/escolha-do-tema.tsx": 1,
+    "packages/community-kids/src/components/kids/inventor/hipotese-em-aberto.tsx": 1,
+    "packages/community-kids/src/components/kids/inventor/inventor-aula.tsx": 1,
+    "packages/community-kids/src/components/kids/inventor/inventor-espaco.tsx": 1,
+    "packages/community-kids/src/components/kids/inventor/inventor-inicio.tsx": 1,
+    "packages/community-kids/src/components/kids/inventor/o-que-ja-fez.tsx": 1,
+    "packages/community-kids/src/components/kids/inventor/simulado-tela.tsx": 1,
+    "packages/community-kids/src/components/kids/realizador/simulado-tela.tsx": 1,
+    "packages/community-kids/src/components/kids/realizador/sondagem.tsx": 1,
+    "packages/community-kids/src/components/kids/visionario/simulado-tela.tsx": 1,
+    "packages/member-shell/src/components/cosmetics/avatar3d/configurator-explorador.tsx": 1,
+    "packages/member-shell/src/components/cosmetics/explorador/pecas.tsx": 1,
+    "packages/member-shell/src/components/cosmetics/room/room-builder-view-explorador.tsx": 1,
+    "packages/member-shell/src/components/creator/explorador-host.tsx": 1,
+    "packages/member-shell/src/components/creator/faisca-editor-help.tsx": 1,
+    "packages/member-shell/src/components/creator/inventor-host.tsx": 1,
+    "packages/member-shell/src/components/faisca-game-lesson.tsx": 1,
+    "packages/member-shell/src/components/lesson-ui/avaliar-curso-explorador.tsx": 1,
+    "packages/member-shell/src/components/lesson-ui/duas-versoes-explorador.tsx": 1,
+    "packages/member-shell/src/components/live/live-explorador.tsx": 1,
+    "packages/member-shell/src/components/scene-faisca-livre.tsx": 1,
+    "packages/molda/src/components/editor/scene/faisca/Acao.tsx": 1,
+    "packages/molda/src/components/editor/scene/faisca/ArquitetoPaineis.tsx": 1,
+    "packages/molda/src/components/editor/scene/faisca/ArquitetoSceneParts.tsx": 1,
+    "packages/molda/src/components/editor/scene/faisca/ArquitetoSceneWorkshop.test.tsx": 1,
+    "packages/molda/src/components/editor/scene/faisca/ConstrutorSceneParts.tsx": 1,
+    "packages/molda/src/components/editor/scene/faisca/ConstrutorSceneWorkshop.test.tsx": 1,
+    "packages/molda/src/components/editor/scene/faisca/ExploradorSceneParts.tsx": 1,
+    "packages/molda/src/components/editor/scene/faisca/ExploradorSceneWorkshop.test.tsx": 1,
+    "packages/molda/src/components/editor/scene/faisca/FaiscaApoios.tsx": 1,
+    "packages/molda/src/components/editor/scene/faisca/FaiscaFesta.tsx": 1,
+    "packages/molda/src/components/editor/scene/faisca/FaiscaIcons.tsx": 1,
+    "packages/molda/src/components/editor/scene/faisca/FaiscaSceneBar.tsx": 1,
+    "packages/molda/src/components/editor/scene/faisca/FaiscaSceneStage.tsx": 1,
+    "packages/molda/src/components/editor/scene/faisca/FaiscaSceneWorkshop.test.tsx": 1,
+    "packages/molda/src/components/editor/scene/faisca/FaiscaSceneWorkshop.tsx": 1,
+    "packages/molda/src/components/editor/scene/faisca/FaiscaZappy.tsx": 1,
+    "packages/molda/src/components/editor/scene/faisca/InventorSceneParts.tsx": 1,
+    "packages/molda/src/components/editor/scene/faisca/InventorSceneWorkshop.test.tsx": 1,
+    "packages/molda/src/components/editor/scene/faisca/VisionarioPaineis.tsx": 1,
+    "packages/molda/src/components/editor/scene/faisca/VisionarioSceneParts.tsx": 1,
+    "packages/molda/src/components/editor/scene/faisca/VisionarioSceneWorkshop.test.tsx": 1,
+    "packages/molda/src/components/editor/scene/faisca/VisionarioTestar.tsx": 1,
+    "packages/molda/src/components/editor/scene/faisca/VisionarioUi.tsx": 1,
+    "packages/molda/src/components/editor/scene/faisca/faixaNaAula.tsx": 1,
+    "packages/molda/src/components/gallery/explorador/ExploradorModelsGallery.tsx": 1,
+    "packages/molda/src/components/gallery/explorador/exploradorGalleryUi.test.tsx": 1,
+    "packages/molda/src/components/gallery/faisca/FaiscaModelosDialog.tsx": 1,
+    "packages/molda/src/components/gallery/faisca/FaiscaModelsGallery.tsx": 1,
+    "packages/molda/src/components/gallery/faisca/faiscaModelsGalleryUi.test.tsx": 1,
+    "packages/pensa/src/board/explorador/ExploradorIdeasGallery.tsx": 1,
+    "packages/pensa/src/board/explorador/FigurasDosQuadros.tsx": 1,
+    "packages/pensa/src/board/faisca/FaiscaArt.tsx": 1,
+    "packages/pensa/src/board/faisca/FaiscaBoard.test.tsx": 1,
+    "packages/pensa/src/board/faisca/FaiscaBoard.tsx": 1,
+    "packages/pensa/src/board/faisca/FaiscaGallery.test.tsx": 1,
+    "packages/pensa/src/board/faisca/FaiscaGallery.tsx": 1,
+    "packages/pensa/src/board/faisca/FaiscaPassagem.tsx": 1,
+    "packages/pensa/src/board/faisca/FaiscaSheets.tsx": 1,
+    "packages/pensa/src/board/faisca/FaiscaUi.tsx": 1,
+    "packages/pensa/src/board/faisca/StoryView.tsx": 1,
+    "packages/pensa/src/components/explorador/ExploradorPlanos.tsx": 1,
+    "packages/pinta/src/components/editor/faisca/ArquitetoEditor.tsx": 1,
+    "packages/pinta/src/components/editor/faisca/ArquitetoPaineis.tsx": 1,
+    "packages/pinta/src/components/editor/faisca/ArquitetoTarefas.tsx": 1,
+    "packages/pinta/src/components/editor/faisca/BarraVetorial.tsx": 1,
+    "packages/pinta/src/components/editor/faisca/ConstrutorCamadas.tsx": 1,
+    "packages/pinta/src/components/editor/faisca/ConstrutorEscolher.tsx": 1,
+    "packages/pinta/src/components/editor/faisca/ConstrutorPaineis.tsx": 1,
+    "packages/pinta/src/components/editor/faisca/ConstrutorQuadros.tsx": 1,
+    "packages/pinta/src/components/editor/faisca/ExploradorPartes.tsx": 1,
+    "packages/pinta/src/components/editor/faisca/ExploradorQuadros.tsx": 1,
+    "packages/pinta/src/components/editor/faisca/FaiscaVectorEditor.tsx": 1,
+    "packages/pinta/src/components/editor/faisca/FaiscaZappy.tsx": 1,
+    "packages/pinta/src/components/editor/faisca/InventorAnimar.tsx": 1,
+    "packages/pinta/src/components/editor/faisca/InventorCamadas.tsx": 1,
+    "packages/pinta/src/components/editor/faisca/InventorConferir.tsx": 1,
+    "packages/pinta/src/components/editor/faisca/InventorDesenhar.tsx": 1,
+    "packages/pinta/src/components/editor/faisca/InventorEditor.tsx": 1,
+    "packages/pinta/src/components/editor/faisca/InventorPaineis.tsx": 1,
+    "packages/pinta/src/components/editor/faisca/ProntoDaFaixa.tsx": 1,
+    "packages/pinta/src/components/editor/faisca/VisionarioEditor.tsx": 1,
+    "packages/pinta/src/components/editor/faisca/VisionarioPaineis.tsx": 1,
+    "packages/pinta/src/components/editor/faisca/VisionarioTarefas.tsx": 1,
+    "packages/pinta/src/components/editor/faisca/arquitetoEditorUi.test.tsx": 1,
+    "packages/pinta/src/components/editor/faisca/construtorEditorUi.test.tsx": 1,
+    "packages/pinta/src/components/editor/faisca/exploradorEditorUi.test.tsx": 1,
+    "packages/pinta/src/components/editor/faisca/faiscaEditorUi.test.tsx": 1,
+    "packages/pinta/src/components/editor/faisca/icones.tsx": 1,
+    "packages/pinta/src/components/editor/faisca/inventorEditorUi.test.tsx": 1,
+    "packages/pinta/src/components/editor/faisca/pixel/FaiscaPixelEditor.tsx": 1,
+    "packages/pinta/src/components/editor/faisca/pixel/PixelArquiteto.tsx": 1,
+    "packages/pinta/src/components/editor/faisca/pixel/PixelCamadas.tsx": 1,
+    "packages/pinta/src/components/editor/faisca/pixel/PixelComparar.tsx": 1,
+    "packages/pinta/src/components/editor/faisca/pixel/PixelImagem.tsx": 1,
+    "packages/pinta/src/components/editor/faisca/pixel/PixelPaineis.tsx": 1,
+    "packages/pinta/src/components/editor/faisca/pixel/PixelQuadros.tsx": 1,
+    "packages/pinta/src/components/editor/faisca/pixel/PixelVersoes.tsx": 1,
+    "packages/pinta/src/components/editor/faisca/pixel/PixelVisionario.tsx": 1,
+    "packages/pinta/src/components/editor/faisca/pixel/faiscaPixelEditorUi.test.tsx": 1,
+    "packages/pinta/src/components/editor/faisca/visionarioEditorUi.test.tsx": 1,
+    "packages/pinta/src/components/gallery/explorador/ExploradorDrawingsGallery.tsx": 1,
+    "packages/pinta/src/components/gallery/explorador/MudancaGuardada.tsx": 1,
+    "packages/pinta/src/components/gallery/explorador/exploradorGalleryUi.test.tsx": 1,
+    "packages/pinta/src/components/gallery/faisca/FaiscaDrawingsGallery.tsx": 1,
+    "packages/pinta/src/components/gallery/faisca/FaiscaModelosDialog.tsx": 1,
+    "packages/pinta/src/components/gallery/faisca/faiscaGalleryUi.test.tsx": 1,
+    "packages/studio/src/projects/explorador/ExploradorGamesGallery.tsx": 1,
+    "packages/studio/src/projects/explorador/ExploradorPad.tsx": 1,
+    "packages/studio/src/projects/explorador/ExploradorPlay.tsx": 1,
+    "packages/studio/src/projects/faisca/FaiscaGamesGallery.tsx": 1,
+    "packages/studio/src/projects/faisca/FaiscaListen.tsx": 1,
+    "packages/studio/src/projects/faisca/FaiscaModelsDialog.tsx": 1,
+    "packages/ui/src/components/ui/creator-gallery-band-explorador-galeria.tsx": 1,
+    "packages/ui/src/components/ui/creator-gallery-band-explorador-nome.tsx": 1,
+    "packages/ui/src/components/ui/creator-gallery-band-explorador-passos.tsx": 1,
+    "packages/ui/src/components/ui/creator-gallery-band-explorador.tsx": 1,
+    "packages/ui/src/components/ui/faisca-project-card.tsx": 1
+  }
+}

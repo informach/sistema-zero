@@ -1863,8 +1863,6 @@ que saiu da página da etapa). Nomes: **Cursos da trilha**, Missão, Poderes, Ex
   numa sessão de suporte o papel é o da pessoa, então a trava vale. Com a Lenda trancada,
   `AdultMasteriesOpen` ("Você já pode começar uma Maestria") é o caminho até `/maestrias` quando
   uma área já abriu. A jornada histórica (sem currículo) não usa o estado novo.
-- **Níveis das Maestrias**: `HeadingDisclosure` do `@sistemazero/ui` (título `<h2>` com o botão
-  dentro), no lugar de `<details>`/`<summary>`, que escondia o título do leitor de tela.
 - **Poder com 2D e 3D**: cada versão ganha o seu botão ("2D: Abrir de novo", "3D: Começar"; o
   cadeado diz o motivo por versão). As versões contam uma vez para a etapa, mas a pessoa pode
   fazer as duas. "Abrir de novo" só na versão que ela concluiu.

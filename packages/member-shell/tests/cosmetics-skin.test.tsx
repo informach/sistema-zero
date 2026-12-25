@@ -1,6 +1,5 @@
 import { describe, expect, test } from 'bun:test'
 import { AVATAR_CATALOG as C, equipPart, withEars } from '@sistemazero/core/avatar'
-import { Package } from 'lucide-react'
 import type { ComponentProps } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { AdultAvatarConfigurator } from '../src/components/cosmetics/avatar3d/configurator-adult'
@@ -8,7 +7,6 @@ import type { AvatarEditor } from '../src/components/cosmetics/avatar3d/use-avat
 import { moradaTrophyHint } from '../src/components/cosmetics/room/morada-trophy-hint'
 import { RoomBuilderView } from '../src/components/cosmetics/room/room-builder-view'
 import { AdultRoomBuilderView } from '../src/components/cosmetics/room/room-builder-view-adult'
-import { roomItemIcon } from '../src/components/cosmetics/room/room-item-icon'
 import {
   ADULT_AVATAR_COPY,
   ADULT_ROOM_COPY,
@@ -24,7 +22,7 @@ import {
   isAvatarItemOwned,
 } from '../src/lib/avatar-pack'
 import { PALAVRAS_DA_ESCOLA } from '../src/lib/lesson-copy-kids'
-import { ROOM_ITEM_INFO, TROPHY_HINT } from '../src/lib/room-catalog'
+import { TROPHY_HINT } from '../src/lib/room-catalog'
 
 /**
  * A pele ADULTA dos editores 3D (avatar e espaço). O que este arquivo protege:
@@ -125,11 +123,6 @@ describe('pele adulta — nada só na cor', () => {
       expect(C.parts[id]?.label).toMatch(/^Corpo \S/)
       expect(C.parts[id]?.swatch).toMatch(/^#[0-9a-f]{6}$/)
     }
-  })
-
-  test('todo item do espaço tem ícone de linha próprio', () => {
-    for (const id of Object.keys(ROOM_ITEM_INFO))
-      expect(roomItemIcon(id), `item ${id} sem ícone`).not.toBe(Package)
   })
 })
 
