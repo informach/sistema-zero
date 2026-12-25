@@ -1,3 +1,4 @@
+import { Caixinha } from '@sistemazero/ui/kids'
 import { GLTF_IMPORT_COPY as copy } from '../../../core/gltfImportCopy'
 import { GLTF_IMPORT_ISSUE_COPY } from '../../../core/gltfImportIssueCopy'
 import type { GltfConversionReport } from '../../../import/gltfConversionReport'
@@ -9,7 +10,6 @@ import { SceneImportPreview } from './SceneImportPreview'
 import { SceneImportReport } from './SceneImportReport'
 import type { SceneImportPanelProps } from './sceneImportPanelTypes'
 import {
-  importChoice as choice,
   importDisclosure as disclosure,
   importField as field,
   importFileLabel as fileLabel,
@@ -73,18 +73,16 @@ function CompatibilityOptions({
       <summary className={disclosure}>{copy.options}</summary>
       <p className="py-2 text-sm text-mld-muted">{copy.optionsHint}</p>
       {checks.map((check) => (
-        <label key={check.name} className={choice}>
-          <input
-            name={check.fieldName}
-            type="checkbox"
-            className="mt-0.5 size-5 shrink-0 accent-mld-accent"
-            checked={check.checked}
-            onChange={(event) =>
-              change({ ...options, animations: check.apply(event.target.checked) })
-            }
-          />
+        <Caixinha
+          key={check.name}
+          name={check.fieldName}
+          checked={check.checked}
+          onChange={(event) =>
+            change({ ...options, animations: check.apply(event.target.checked) })
+          }
+        >
           {check.name}
-        </label>
+        </Caixinha>
       ))}
       <p className="py-2 text-sm text-mld-muted">{copy.cubicHint}</p>
       <label className="block text-sm font-bold">
@@ -104,18 +102,15 @@ function CompatibilityOptions({
           ))}
         </select>
       </label>
-      <label className={choice}>
-        <input
-          name="gltfSkinWeights"
-          type="checkbox"
-          className="mt-0.5 size-5 shrink-0 accent-mld-accent"
-          checked={options.skinWeights === 'normalize'}
-          onChange={(event) =>
-            change({ ...options, skinWeights: event.target.checked ? 'normalize' : 'preserve' })
-          }
-        />
+      <Caixinha
+        name="gltfSkinWeights"
+        checked={options.skinWeights === 'normalize'}
+        onChange={(event) =>
+          change({ ...options, skinWeights: event.target.checked ? 'normalize' : 'preserve' })
+        }
+      >
         {copy.weights}
-      </label>
+      </Caixinha>
     </details>
   )
 }
@@ -314,16 +309,13 @@ export function SceneGltfImportPanel({
           <SceneImportPreview document={stage.result.document} factory={viewportFactory} />
           <ImportReport report={stage.result.report} />
           <p className="rounded-xl border border-mld-border p-3 text-sm font-bold">{copy.add}</p>
-          <label className={choice}>
-            <input
-              name="gltfAccept"
-              type="checkbox"
-              className="mt-0.5 size-5 shrink-0 accent-mld-accent"
-              checked={stage.accepted}
-              onChange={(event) => task.accept(event.target.checked)}
-            />
+          <Caixinha
+            name="gltfAccept"
+            checked={stage.accepted}
+            onChange={(event) => task.accept(event.target.checked)}
+          >
             {copy.accept}
-          </label>
+          </Caixinha>
           {(stage.error || blocked) && (
             <p role="alert" className="text-sm text-mld-danger">
               {stage.error ?? copy.pendingPose}

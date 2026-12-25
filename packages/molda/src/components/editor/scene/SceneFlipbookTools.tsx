@@ -1,3 +1,4 @@
+import { Caixinha } from '@sistemazero/ui/kids'
 import { useId } from 'react'
 import { COPY } from '../../../core/copy'
 import type { SceneRgba } from '../../../scene/composite'
@@ -110,15 +111,9 @@ export function SceneFlipbookTools({
                 defaultValue={image.flipbook?.fps ?? 8}
               />
             </label>
-            <label className="flex min-h-11 items-center gap-2 text-sm">
-              <input
-                name="frameLoop"
-                type="checkbox"
-                className="size-5 accent-mld-accent"
-                defaultChecked={image.flipbook?.loop ?? true}
-              />
+            <Caixinha name="frameLoop" defaultChecked={image.flipbook?.loop ?? true}>
               {copy.flipbookLoop}
-            </label>
+            </Caixinha>
             <Button type="submit" className="w-full text-sm">
               {copy.flipbookApply}
             </Button>

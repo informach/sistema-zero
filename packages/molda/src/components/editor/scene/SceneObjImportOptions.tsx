@@ -1,7 +1,8 @@
+import { Caixinha } from '@sistemazero/ui/kids'
 import { OBJ_IMPORT_COPY as copy } from '../../../core/objImportCopy'
 import type { ObjNativeOptions, readObjNativeOptions } from '../../../import/objNativeOptions'
 import { SceneImportSelect as Select } from './SceneImportSelect'
-import { importChoice as choice, importDisclosure as disclosure } from './sceneImportStyles'
+import { importDisclosure as disclosure } from './sceneImportStyles'
 
 type Options = ReturnType<typeof readObjNativeOptions>
 type Props = { options: Options; change(options: ObjNativeOptions): void }
@@ -231,36 +232,30 @@ export function SceneObjImportOptions({ options, change }: Props) {
     >
       <h3 className="font-bold">{copy.appearance}</h3>
       <p className="text-sm leading-relaxed text-mld-muted">{copy.appearanceHint}</p>
-      <label className={choice}>
-        <input
-          type="checkbox"
-          name="objDoubleSided"
-          className="mt-0.5 size-5 shrink-0 accent-mld-accent"
-          checked={options.images.doubleSided}
-          onChange={(event) =>
-            change({ ...options, images: { ...options.images, doubleSided: event.target.checked } })
-          }
-        />
+      <Caixinha
+        name="objDoubleSided"
+        checked={options.images.doubleSided}
+        onChange={(event) =>
+          change({ ...options, images: { ...options.images, doubleSided: event.target.checked } })
+        }
+      >
         {copy.doubleSided}
-      </label>
-      <label className={choice}>
-        <input
-          type="checkbox"
-          name="objColorAlpha"
-          className="mt-0.5 size-5 shrink-0 accent-mld-accent"
-          checked={options.images.colorAlpha === 'multiply'}
-          onChange={(event) =>
-            change({
-              ...options,
-              images: {
-                ...options.images,
-                colorAlpha: event.target.checked ? 'multiply' : 'ignore',
-              },
-            })
-          }
-        />
+      </Caixinha>
+      <Caixinha
+        name="objColorAlpha"
+        checked={options.images.colorAlpha === 'multiply'}
+        onChange={(event) =>
+          change({
+            ...options,
+            images: {
+              ...options.images,
+              colorAlpha: event.target.checked ? 'multiply' : 'ignore',
+            },
+          })
+        }
+      >
         {copy.colorAlpha}
-      </label>
+      </Caixinha>
       <Select
         label={copy.normalY}
         name="objNormalY"
