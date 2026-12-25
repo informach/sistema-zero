@@ -47,6 +47,11 @@ export class RoomRecoveryService {
       rights?: Pick<RoomRightsService, 'recheck'>
       /** O relógio de parede dos direitos (o mesmo da sala aberta). */
       wallClock?: () => number
+      /**
+       * MP-23: o relógio do serviço, o mesmo que grava o diário (`durableAt`): quanto tempo a sala
+       * ficou fora do ar é medido nele, para a vez em tempo real não parar durante a queda.
+       */
+      clock?: () => Date
       log?: (event: string, details?: Record<string, unknown>) => void
     },
   ) {}
@@ -78,20 +83,22 @@ export class RoomRecoveryService {
     const wall = (this.deps.wallClock ?? Date.now)()
     if (opened.accessEnd !== null && opened.accessEnd.getTime() <= wall)
       return closed('access-ended')
-    // Revogado durante a queda (aviso perdido com o processo): confere antes de reabrir.
+    // Revogado ou com a publicação retirada durante a queda (aviso perdido com o processo):
+    // confere antes de reabrir, e fecha pelo motivo do fim.
     if (this.deps.rights) {
       const rights = await this.deps.rights.recheck(opened)
-      if (rights.kind === 'denied') return closed('access-ended')
+      if (rights.kind === 'denied') return closed(rights.reason)
       if (rights.kind === 'allowed')
         opened = { ...opened, accessEnd: rights.accessEnd, recheckAt: rights.recheckAt }
     }
     let runtime: RoomRuntime
     try {
+      const rows = await this.deps.store.journalRows(opened.roomId)
       const journal = await loadJournal({
         roomId: opened.roomId,
         rulesHash: opened.rulesHash,
         kernelHash: opened.kernelHash,
-        rows: await this.deps.store.journalRows(opened.roomId),
+        rows,
         blobs: this.deps.blobs,
         cipher: this.deps.cipher,
       })
@@ -101,6 +108,19 @@ export class RoomRecoveryService {
         journal,
         durableSeq: claim.durableSeq,
       })
+      // A vez em tempo real não parou durante a queda (MP-23): anda o tempo fora do ar, antes de
+      // alguém voltar. Os quadros vão ao diário; a sala os grava assim que reabre.
+      const outageMs =
+        rows.durableAt === null
+          ? 0
+          : (this.deps.clock ?? (() => new Date()))().getTime() - rows.durableAt.getTime()
+      try {
+        for (const report of await runtime.authority.catchUpTurn(outageMs))
+          if (report.journal) runtime.durability.record(report.journal)
+      } catch (error) {
+        await runtime.authority.dispose()
+        throw error
+      }
     } catch (error) {
       log('room.recovery_failed', {
         roomId,

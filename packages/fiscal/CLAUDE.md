@@ -9,6 +9,16 @@
 > em `spike/docs/` (XSD v1.01, manual, specs OpenAPI capturados com mTLS) + os achados validados na
 > Produção Restrita em `spike/notes.md`. Consulte-os antes de mexer na DPS/eventos.
 
+## Webhook: o id da entrega é o do corpo assinado (decisão 5, 24/12/2026)
+
+`POST /webhooks/payments` deduplica pelo `id` do corpo (o HMAC cobre o corpo). O cabeçalho
+`x-delivery-id` não é assinado: diferente do corpo, a rota responde 400 `DELIVERY_ID_MISMATCH` sem
+processar nem marcar nada (antes só registrava o aviso e seguia). Id com mais de 200 caracteres é
+recusado (400), em vez de cortado (cortar juntaria entregas diferentes). O cabeçalho sozinho só
+serve quando o corpo não traz `id` (dev sem HMAC). O mesmo ajuste do funil na MP-56. O estorno
+total já cancelava a nota (`payment.refunded`: agendada → `SKIPPED`; emitida → `CANCEL_PENDING`
+dentro da janela). Teste: `tests/integration/server.test.ts`.
+
 ## O que é
 
 **Serviço fiscal**: emite **NFS-e (padrão nacional)** automaticamente **após o período de garantia**

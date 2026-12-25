@@ -361,6 +361,55 @@ export const LicenseEarlyEndReceiptSchema = z.discriminatedUnion('status', [
 export type LicenseEarlyEndReceipt = z.infer<typeof LicenseEarlyEndReceiptSchema>
 
 /**
+ * Estorno TOTAL de um pagamento do pedido (decisão 5, 24/12/2026): o Members revoga, na hora, só o
+ * que a entrega financiada por aquele pagamento concedeu. Um comando por entrega (componente e
+ * geração) que o pagamento financiou: a avulsa leva a fonte inteira; o ciclo de assinatura, só o
+ * período pago dele (`period`), sem tocar nos ciclos anteriores. Idempotente pela operação; o
+ * estorno que chega antes da entrega fica gravado e a entrega que vier depois não concede nada.
+ * `notifyAccountIds`: as contas que o Multiplayer deve reconferir (o aviso não decide direito).
+ */
+export const PurchaseRefundCommandSchema = z
+  .strictObject({
+    operationId: id,
+    orderId: id,
+    componentId: id,
+    /** A entrega (`ComponentFulfillmentCommand.operationId`) que o pagamento estornado financiou. */
+    fulfillmentOperationId: id,
+    /** O período pago daquela entrega (`endsAt` nulo: compra sem fim). */
+    period: z
+      .strictObject({ startsAt: InstantSchema, endsAt: InstantSchema.nullable() })
+      .refine(
+        (period) =>
+          period.endsAt === null || Date.parse(period.endsAt) > Date.parse(period.startsAt),
+        'Período estornado inválido.',
+      ),
+    notifyAccountIds: z.array(id).max(2),
+  })
+  .readonly()
+export type PurchaseRefundCommand = z.infer<typeof PurchaseRefundCommandSchema>
+export const PurchaseRefundReceiptSchema = z.discriminatedUnion('status', [
+  z.strictObject({
+    status: z.literal('completed'),
+    operationId: id,
+    /**
+     * `revoked`: nada sobrou da fonte (revogada); `cut`: a fonte segue com os ciclos anteriores;
+     * `unchanged`: o período já tinha terminado, não há o que cortar.
+     */
+    effect: z.enum(['revoked', 'cut', 'unchanged']),
+    source: z.strictObject({ kind: z.literal('purchase'), id, version: VersionSchema }),
+  }),
+  /** A entrega ainda não aconteceu: o estorno ficou gravado e ela não vai conceder nada. */
+  z.strictObject({ status: z.literal('not_delivered'), operationId: id }),
+  /** Não dá para revogar só este pagamento sem tocar em outro (ciclo pago depois dele). */
+  z.strictObject({
+    status: z.literal('needs_review'),
+    operationId: id,
+    reason: z.string().min(1).max(500),
+  }),
+])
+export type PurchaseRefundReceipt = z.infer<typeof PurchaseRefundReceiptSchema>
+
+/**
  * Funil → Payments: devolução parcial de um pagamento do pedido, uma por componente encerrado
  * (proposta Família, "devolver individualmente a parcela cabível"). A chave identifica o pedido
  * de devolução (repetir devolve o mesmo); o motivo leva a memória de cálculo resumida. Só Pix.

@@ -551,7 +551,14 @@ export class PaymentAggregate extends AggregateRoot<string> {
         ...(info.providerRefundId ? { providerRefundId: info.providerRefundId } : {}),
       }
     }
-    this.addEvent(new PaymentRefundedEvent(this.id, { consumerId: this.state.consumerId }))
+    this.addEvent(
+      new PaymentRefundedEvent(this.id, {
+        consumerId: this.state.consumerId,
+        subscriptionId: this.state.subscriptionId,
+        refundedAt: (info?.refundedAt ?? new Date()).toISOString(),
+        ...(this.state.cycleAccess ? { cycleAccess: structuredClone(this.state.cycleAccess) } : {}),
+      }),
+    )
   }
 
   get refundOperation(): RefundOperation | null {

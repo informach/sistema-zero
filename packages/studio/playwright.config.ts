@@ -44,6 +44,8 @@ export default defineConfig({
         // Kids (`playwright.multiplayer-online-kids.config.ts`); a sala da turma, também o Members das
         // aulas e o armazenamento S3 (`playwright.multiplayer-online-school.config.ts`).
         /multiplayer-editor-online(?:-kids|-school)?\.spec\.ts/,
+        // A ponte da sala online (MP-21), na mesma pilha do ensaio online.
+        /multiplayer-online-bridge\.spec\.ts/,
       ],
       use: {
         ...devices['Desktop Chrome'],

@@ -1,6 +1,7 @@
 import type { BillingPeriod } from '@sistemazero/core/billing'
+import { z } from 'zod'
 import type { FunnelRepo, Lead } from '../db/repo'
-import type { GatewayClient, GrantMembersInput } from '../lib/gateway-client'
+import type { GatewayClient, GrantMembersInput, RefundMembersInput } from '../lib/gateway-client'
 import { parsePurchasedOfferSnapshot } from './purchased-offer-snapshot'
 
 export interface GrantMembersDeps {
@@ -51,6 +52,39 @@ export function composeAfterGrant(
       }
     }
     if (failed) throw failure
+  }
+}
+
+/** O Members não respondeu ao estorno do fluxo antigo; o gateway reentrega (decisão 5). */
+export class RefundRetryError extends Error {
+  constructor(readonly httpStatus: number) {
+    super(`estorno no Members falhou (status ${httpStatus})`)
+    this.name = 'RefundRetryError'
+  }
+}
+
+const RefundMembersResultSchema = z.object({
+  ok: z.literal(true),
+  outcome: z.enum(['revoked', 'cut', 'unchanged', 'review', 'not_found']),
+  reason: z.string().nullable(),
+})
+
+/**
+ * Decisão 5: o estorno total de um pagamento do fluxo antigo no Members, que revoga só o que o
+ * pagamento concedeu e grava a marca. Qualquer resposta que não seja o desfecho válido → retry.
+ */
+export function makeRevokeLeadRefund(
+  gateway: Pick<GatewayClient, 'refundMembersPayment'>,
+  log?: (msg: string, meta?: Record<string, unknown>) => void,
+): (input: RefundMembersInput) => Promise<{ outcome: string; reason: string | null }> {
+  return async (input) => {
+    const { status, body } = await gateway.refundMembersPayment(input)
+    const parsed = RefundMembersResultSchema.safeParse(body)
+    if (status !== 200 || !parsed.success) {
+      log?.('refund.members_failed', { paymentId: input.paymentId, status })
+      throw new RefundRetryError(status === 200 ? 502 : status)
+    }
+    return { outcome: parsed.data.outcome, reason: parsed.data.reason }
   }
 }
 

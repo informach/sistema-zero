@@ -323,7 +323,7 @@ describe('reconferência de sala aberta', () => {
       allowed(NOW),
     ]) {
       const { rights, writes } = service(decision)
-      expect(await rights.recheck(opened)).toEqual({ kind: 'denied' })
+      expect(await rights.recheck(opened)).toEqual({ kind: 'denied', reason: 'access-ended' })
       expect(writes).toEqual([])
     }
   })

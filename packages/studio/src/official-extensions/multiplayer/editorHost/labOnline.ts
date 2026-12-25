@@ -5,7 +5,8 @@
  * execução online (a mesma interface da sala local), e o jogo é o que o servidor conferiu.
  *
  * Revoga ao trocar de projeto ou de fontes, ao entrar noutra sala, ao perder o direito (o servidor
- * acaba a sessão) e ao sair. Nada vai para o documento do projeto.
+ * acaba a sessão) e ao sair. A volta da sala ao lobby (Recomeçar) revoga só a tela da rodada que
+ * acabou: a pessoa continua na sala. Nada vai para o documento do projeto.
  */
 
 import type { RoomReaction, RoomReactionEvent } from '@sistemazero/core/multiplayer/reactions'
@@ -248,6 +249,9 @@ export function createOnlineLabSession(deps: OnlineLabDeps): OnlineLabSession {
     })
   }
 
+  /** A sala está no lobby (antes da rodada ou depois do Recomeçar): nenhuma tela de partida vale. */
+  const inLobby = (active: NonNullable<typeof current>) => active.session.info?.status === 'lobby'
+
   async function present(active: NonNullable<typeof current>, simulationId: string) {
     const previous = active.presentation
     active.presentation = null
@@ -259,15 +263,18 @@ export function createOnlineLabSession(deps: OnlineLabDeps): OnlineLabSession {
         signal: active.lifetime.signal,
       })
       const artifact = await active.artifact
-      if (current !== active || active.presentedSimulation !== simulationId) return
+      if (current !== active || active.presentedSimulation !== simulationId || inLobby(active))
+        return
       const presentation = await deps.present({
         roomId: active.room.roomId,
         session: active.session,
         artifact,
         signal: active.lifetime.signal,
       })
-      if (current !== active || active.presentedSimulation !== simulationId) {
+      if (current !== active || active.presentedSimulation !== simulationId || inLobby(active)) {
         await presentation.close('replaced')
+        // A sala voltou ao lobby enquanto a tela montava: a tela revogada não fica à vista.
+        if (current === active && !active.presentation && inLobby(active)) deps.unmount()
         return
       }
       active.presentation = presentation
@@ -300,18 +307,36 @@ export function createOnlineLabSession(deps: OnlineLabDeps): OnlineLabSession {
     return active.closing === 'ended'
   }
 
+  /**
+   * A rodada acabou e a sala voltou ao lobby (Recomeçar, ou a rodada que o servidor tirou do ar): a
+   * execução da tela é revogada já e a tela sai, sem sair da sala. A rodada seguinte monta a dela.
+   */
+  async function retire(active: NonNullable<typeof current>) {
+    const presentation = active.presentation
+    active.presentation = null
+    // A rodada nova da sala tem o MESMO `simulationId` (o servidor usa o id da sala em todas as
+    // rodadas): sem esquecer a apresentada, a rodada seguinte nunca montaria a tela dela.
+    active.presentedSimulation = null
+    await presentation?.close('replaced').catch((error) => console.error('[multiplayer]', error))
+    // Só tira a tela se nada novo foi montado nela enquanto a antiga fechava.
+    if (current === active && !active.presentation && inLobby(active)) deps.unmount()
+  }
+
   function observe(active: NonNullable<typeof current>) {
     const { session } = active
     const info = session.info
     const isHost = info ? info.hostSlot !== null && info.hostSlot === info.you.slot : false
+    const lobby = inLobby(active)
+    if (lobby && active.presentation) void retire(active)
     set({
       info,
       isHost,
       reconnecting: session.status === 'reconnecting',
       ...(active.presentation ? {} : { phase: 'lobby' as const }),
     })
+    // No lobby o último estado ainda é o da rodada que acabou: a tela nova espera a rodada começar.
     const latest = session.latest
-    if (latest && latest.simulationId !== active.presentedSimulation)
+    if (!lobby && latest && latest.simulationId !== active.presentedSimulation)
       void present(active, latest.simulationId)
   }
 

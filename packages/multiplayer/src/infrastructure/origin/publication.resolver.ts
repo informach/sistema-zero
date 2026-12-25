@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto'
-import type { MultiplayerErrorCode } from '@sistemazero/core/multiplayer'
+import type { MultiplayerErrorCode, PublicationBinding } from '@sistemazero/core/multiplayer'
 import {
   PUBLICATION_AUTHOR_PATH,
   type PublicationAuthorReply,
@@ -16,6 +16,10 @@ import {
 import type { PublicationRoomRequest } from '@sistemazero/multiplayer-client/room-protocol'
 import type { SavedProjectRules } from '@sistemazero/studio/multiplayer-saved-project'
 import type { MultiplayerActor } from '../../domain/actor'
+import type {
+  PublicationVisibility,
+  PublicationVisibilityVerdict,
+} from '../../domain/ports/publication-visibility.port'
 import type { RoomOriginResolution } from '../../domain/ports/room-origin-resolver.port'
 import {
   compiledRefusal,
@@ -85,7 +89,7 @@ function actorAudience(actor: MultiplayerActor): 'kids' | 'adult' {
  * As regras só ficam reservadas (`SavedProjectArtifacts`); a sala confirma quando nasce e grava o
  * lease do pin na mesma transação.
  */
-export class PublicationOriginSource {
+export class PublicationOriginSource implements PublicationVisibility {
   readonly #runtime: URL
   readonly #request: typeof fetch
   readonly #maxSourceBytes: number
@@ -213,6 +217,24 @@ export class PublicationOriginSource {
       return false
     }
     return !url.username && !url.password && !url.hash && url.origin === this.#runtime.origin
+  }
+
+  /**
+   * MP-25: a publicação da sala aberta continua no ar? A mesma pergunta da abertura (o Members
+   * pergunta ao Hub): o post tem de estar visível e ser ainda do autor e da conta da sala. Falha da
+   * pergunta é `unavailable`, nunca visível nem retirada.
+   */
+  async visibility(binding: PublicationBinding): Promise<PublicationVisibilityVerdict> {
+    const author = await this.#author(
+      { publicationId: binding.publicationId, audience: binding.audience },
+      AbortSignal.timeout(MEMBERS_TIMEOUT_MS),
+    )
+    if (!author) return 'unavailable'
+    if (!author.visible) return 'hidden'
+    return author.authorId.toLowerCase() === binding.profileId.toLowerCase() &&
+      author.accountId?.toLowerCase() === binding.accountId.toLowerCase()
+      ? 'visible'
+      : 'hidden'
   }
 
   async #author(

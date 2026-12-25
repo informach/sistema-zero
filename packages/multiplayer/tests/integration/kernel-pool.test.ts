@@ -226,13 +226,19 @@ describe('pool de processos do kernel', () => {
     expect(kernels.stats().rooms).toBe(0)
   }, 30_000)
 
-  test('processo travado é morto: a sala travada acaba por orçamento, a vizinha perde o processo', async () => {
+  test('processo travado é morto: a sala travada acaba por orçamento e é a culpada, a vizinha perde o processo e é avisada como vizinha', async () => {
     const events: KernelPoolEvent[] = []
     const kernels = await pool({ entry: fixture('hang'), events })
     const stuckFactory = kernels.forRoom({ roomId: crypto.randomUUID(), generation: 1 })
     const neighbourFactory = kernels.forRoom({ roomId: crypto.randomUUID(), generation: 1 })
     const lost: string[] = []
-    neighbourFactory.onLost((code) => lost.push(code))
+    // MP-18: o aviso diz quem estava em voo (a culpada) e quem só dividia o processo (a vizinha).
+    const verdicts: string[] = []
+    neighbourFactory.onLost((code, culprit) => {
+      lost.push(code)
+      verdicts.push(`vizinha:${code}:${culprit}`)
+    })
+    stuckFactory.onLost((code, culprit) => verdicts.push(`travada:${code}:${culprit}`))
     const stuck = await open(stuckFactory)
     const neighbour = await open(neighbourFactory)
     const started = performance.now()
@@ -246,6 +252,10 @@ describe('pool de processos do kernel', () => {
       { type: 'process-lost', process: 1, reason: 'hung' },
     ])
     expect(lost).toEqual(['SERVICE_UNAVAILABLE'])
+    expect(verdicts.sort()).toEqual([
+      'travada:RUNTIME_BUDGET_EXCEEDED:true',
+      'vizinha:SERVICE_UNAVAILABLE:false',
+    ])
     expect(kernels.stats().processes).toBe(0)
     // A próxima sala abre num processo novo.
     const next = await open(kernels.forRoom({ roomId: crypto.randomUUID(), generation: 1 }))

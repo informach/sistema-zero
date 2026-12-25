@@ -113,18 +113,28 @@ export class PaymentExpiredEvent extends DomainEvent {
   }
 }
 
+/**
+ * Estorno TOTAL confirmado pelo provedor. Decisão 5 (24/12/2026): leva a assinatura do ciclo e o
+ * período conferido dele (`cycleAccess`, só quando há) e o instante do estorno, para o consumidor
+ * revogar só o que AQUELE pagamento concedeu.
+ */
 export class PaymentRefundedEvent extends DomainEvent {
   readonly eventName = 'payment.refunded'
 
   constructor(
     aggregateId: string,
-    private readonly data: { consumerId: string },
+    private readonly data: {
+      consumerId: string
+      subscriptionId: string | null
+      refundedAt: string
+      cycleAccess?: SubscriptionCycleAccess
+    },
   ) {
     super(aggregateId)
   }
 
   toPayload(): Record<string, unknown> {
-    return { paymentId: this.aggregateId, ...this.data }
+    return { paymentId: this.aggregateId, ...structuredClone(this.data) }
   }
 }
 

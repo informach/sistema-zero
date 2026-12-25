@@ -156,6 +156,7 @@ import { AdultProfileService } from './application/profiles/adult-profile.servic
 import { GetPublicProfileService } from './application/profiles/get-public-profile.service'
 import { KidsPeerAccessService } from './application/profiles/kids-peer-access.service'
 import { GetProfilesOverviewService } from './application/profiles-overview/get-profiles-overview.service'
+import { RefundPaymentService } from './application/refund-payment/refund-payment.service'
 import { SendAccessEndedMessagesService } from './application/renewal-reminder/send-access-ended-messages.service'
 import { SendCourseRemindersService } from './application/renewal-reminder/send-course-reminders.service'
 import { SendRenewalRemindersService } from './application/renewal-reminder/send-renewal-reminders.service'
@@ -336,6 +337,7 @@ import { DrizzleLiveWorkspaceRepository } from './infrastructure/persistence/dri
 import { DrizzleMoradaHouseRepository } from './infrastructure/persistence/drizzle/morada-house.repository'
 import { DrizzleParentReportRepository } from './infrastructure/persistence/drizzle/parent-report.repository'
 import { DrizzleParentReportFactsReader } from './infrastructure/persistence/drizzle/parent-report-facts.reader'
+import { DrizzlePaymentRefundRepository } from './infrastructure/persistence/drizzle/payment-refund.repository'
 import { DrizzlePedidoMuralRepository } from './infrastructure/persistence/drizzle/pedido-mural.repository'
 import { DrizzlePensaBoardRepository } from './infrastructure/persistence/drizzle/pensa-board.repository'
 import { DrizzlePensaCheckpointsRepository } from './infrastructure/persistence/drizzle/pensa-checkpoints.repository'
@@ -1708,12 +1710,20 @@ export async function createApplication(env: Env): Promise<Application> {
   )
 
   // Motor de acesso (webhooks)
+  // Decisão 5: estorno total do fluxo antigo; a concessão confere a marca antes e depois.
+  const refundPayment = new RefundPaymentService({
+    refunds: new DrizzlePaymentRefundRepository(db),
+    graceDays: env.SUBSCRIPTION_GRACE_DAYS,
+    clock,
+    logger,
+  })
   const grant = new GrantEntitlementService({
     catalog,
     entitlements,
     graceDays: env.SUBSCRIPTION_GRACE_DAYS,
     newId: () => randomUUID(),
     logger,
+    refunds: refundPayment,
   })
   const revoke = new RevokeEntitlementService({ entitlements, clock, logger })
 
@@ -2714,6 +2724,7 @@ export async function createApplication(env: Env): Promise<Application> {
       grant,
       grantManual,
       revoke,
+      refund: refundPayment,
       processed,
       hub,
       award: awardGamification,

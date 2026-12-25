@@ -10,6 +10,7 @@ type Route = NonNullable<GatewayConfigInput['routes']>[number]
  * encerrada a pedido, o acesso volta a terminar no fim pago (proposta Família). `license-early-ends`:
  * saída antecipada do plano de 12 meses ou de uma extra anual (devolução por componente), cuja parte
  * não usada volta por `payments-partial-refunds` (Pix, uma devolução por componente).
+ * `purchase-refunds`: estorno total, revoga só o que o pagamento estornado concedeu (decisão 5).
  * `standalone-courses`:
  * cursos avulsos dos adultos da família, origem do crédito do curso.
  */
@@ -42,6 +43,8 @@ export function familyOrderGatewayRoutes(
         'profile-selections',
         'coverage',
         'subscription-ends',
+        // Estorno total do pagamento que financiou uma entrega (decisão 5, 24/12/2026).
+        'purchase-refunds',
         'license-early-ends',
         'standalone-courses',
         // Ingresso de oficina oficial (proposta Família, Etapa 4): a cotação reserva a vaga.

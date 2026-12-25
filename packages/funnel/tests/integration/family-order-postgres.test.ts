@@ -28,6 +28,7 @@ import {
   orderCharges,
   orderCycles,
   orderFundings,
+  paymentRefunds,
   purchasedComponents,
   recurringRiders,
   schema,
@@ -62,6 +63,7 @@ import {
 } from '../../src/server/family-order/recurring-riders'
 import { snapshotSha256 } from '../../src/server/family-order/snapshot'
 import { createFamilyOrderStore } from '../../src/server/family-order/store'
+import { createPaymentRefundStore } from '../../src/server/payment-refunds'
 import { handlePaymentWebhook } from '../../src/server/webhook'
 import { EARLY_EXIT_ADMIN, syntheticEarlyExitAuthority } from '../fixtures/early-exit-authority'
 import { syntheticFamilyAccountAuthority } from '../fixtures/family-account-authority'
@@ -250,6 +252,13 @@ describe.skipIf(!url)('P1-05: pedido familiar no PostgreSQL real', () => {
             internalToken: TOKEN,
             fulfill: async () => {},
             familyOrders: service,
+            refunds: {
+              store: createPaymentRefundStore(db),
+              revokeLead: async () => {
+                throw new Error('o fluxo antigo não entra neste teste')
+              },
+              clock: () => now,
+            },
           },
         )
         return response.status
@@ -1680,6 +1689,94 @@ describe.skipIf(!url)('P1-05: pedido familiar no PostgreSQL real', () => {
       })
       for (const component of view.components)
         expect(ctx.members.versionOf(order.orderId, component.componentId)).toBe(2)
+    }, 60_000)
+
+    test('decisão 5: estorno do avulso revoga a entrega que ele financiou; repetir não muda nada', async () => {
+      const ctx = setup([ANNUAL_LIBRARY])
+      const order = await ctx.create()
+      const paymentId = ctx.payments.oneTime()
+      expect(await ctx.webhook(paymentEvents.oneTimePaid(paymentId, PAID_AT))).toBe(200)
+      const [delivered] = await operationsOf(order.orderId)
+      if (!delivered?.period) throw new Error('Entrega do avulso ausente.')
+      const refund = { event: 'payment.refunded', data: { paymentId, subscriptionId: null } }
+      expect(await ctx.webhook(refund, 'estorno-1')).toBe(200)
+      expect(await ctx.webhook(refund, 'estorno-1')).toBe(200)
+      expect(await ctx.webhook(refund, 'estorno-2')).toBe(200)
+      expect(ctx.members.refunds).toHaveLength(2)
+      // As duas reentregas mandam o MESMO comando (idempotente no Members pela operação).
+      expect(new Set(ctx.members.refunds.map((item) => item.operationId)).size).toBe(1)
+      expect(ctx.members.refunds[0]).toMatchObject({
+        orderId: order.orderId,
+        componentId: delivered.componentId,
+        fulfillmentOperationId: delivered.id,
+        period: delivered.period,
+        notifyAccountIds: [ctx.accountId],
+      })
+      const [row] = await db.select().from(paymentRefunds).where(eq(paymentRefunds.id, paymentId))
+      expect(row).toMatchObject({ kind: 'full', flow: 'family_order', state: 'applied' })
+    }, 60_000)
+
+    test('decisão 5: estorno antes da confirmação; o pagamento atrasado não entrega nada', async () => {
+      const ctx = setup([ANNUAL_LIBRARY])
+      const order = await ctx.create()
+      const paymentId = ctx.payments.oneTime()
+      expect(
+        await ctx.webhook({ event: 'payment.refunded', data: { paymentId, subscriptionId: null } }),
+      ).toBe(200)
+      expect(await ctx.webhook(paymentEvents.oneTimePaid(paymentId, PAID_AT))).toBe(200)
+      expect(await operationsOf(order.orderId)).toHaveLength(0)
+      expect(ctx.members.commands).toHaveLength(0)
+      expect((await ctx.status(order.orderId)).state).toBe('awaiting_payment')
+    }, 60_000)
+
+    test('decisão 5: estorno do ciclo de renovação revoga só aquele ciclo, não o anterior', async () => {
+      const ctx = setup([MONTHLY_PLAN])
+      const order = await ctx.create()
+      const { subscriptionId } = ctx.payments.subscription()
+      await ctx.webhook(ctx.firstCycle())
+      const renewalId = randomUUID()
+      const renewalPeriod = { startsAt: FIRST_PERIOD.endsAt, endsAt: '2027-02-01T12:05:00.000Z' }
+      now = new Date('2027-01-01T12:06:00.000Z')
+      await ctx.webhook(
+        paymentEvents.renewalPaid(
+          renewalId,
+          subscriptionId,
+          '2027-01-01T12:05:00.000Z',
+          verifiedPeriod(renewalPeriod.startsAt, renewalPeriod.endsAt),
+        ),
+      )
+      expect(await generations(order.orderId)).toEqual(['1:completed', '2:completed'])
+      const second = (await operationsOf(order.orderId)).find((item) => item.generation === 2)
+      expect(
+        await ctx.webhook({
+          event: 'payment.refunded',
+          data: { paymentId: renewalId, subscriptionId },
+        }),
+      ).toBe(200)
+      expect(ctx.members.refunds).toHaveLength(1)
+      expect(ctx.members.refunds[0]).toMatchObject({
+        fulfillmentOperationId: second?.id,
+        period: renewalPeriod,
+      })
+    }, 60_000)
+
+    test('decisão 5: devolução parcial do pedido não revoga nada e fica para conferência', async () => {
+      const ctx = setup([ANNUAL_LIBRARY])
+      await ctx.create()
+      const paymentId = ctx.payments.oneTime()
+      await ctx.webhook(paymentEvents.oneTimePaid(paymentId, PAID_AT))
+      expect(
+        await ctx.webhook({
+          event: 'payment.partially_refunded',
+          data: { paymentId, partialRefundId: 'devolucao-1', amountInCents: '1000' },
+        }),
+      ).toBe(200)
+      expect(ctx.members.refunds).toHaveLength(0)
+      const [row] = await db
+        .select()
+        .from(paymentRefunds)
+        .where(eq(paymentRefunds.id, `${paymentId}:partial:devolucao-1`))
+      expect(row).toMatchObject({ kind: 'partial', state: 'review' })
     }, 60_000)
 
     test('renovação sem período conferido fica visível, não gasta geração e entrega quando for confirmada', async () => {

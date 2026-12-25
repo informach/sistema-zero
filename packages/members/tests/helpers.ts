@@ -113,6 +113,7 @@ import { AdultProfileService } from '../src/application/profiles/adult-profile.s
 import { GetPublicProfileService } from '../src/application/profiles/get-public-profile.service'
 import { KidsPeerAccessService } from '../src/application/profiles/kids-peer-access.service'
 import { GetProfilesOverviewService } from '../src/application/profiles-overview/get-profiles-overview.service'
+import { RefundPaymentService } from '../src/application/refund-payment/refund-payment.service'
 import { RevokeEntitlementService } from '../src/application/revoke-entitlement/revoke-entitlement.service'
 import { BuyRoomItemService } from '../src/application/room/buy-room-item.service'
 import { GetRoomService } from '../src/application/room/get-room.service'
@@ -187,6 +188,7 @@ import {
   InMemoryCourseRepository,
   InMemoryEntitlementRepository,
   InMemoryGamificationRepository,
+  InMemoryPaymentRefundRepository,
   InMemoryProcessedWebhookRepository,
   InMemoryProgressRepository,
   InMemoryQuizAttemptRepository,
@@ -531,12 +533,20 @@ export function buildApp(
   )
   const awardGamification = new AwardGamificationService(gamification, clock, silentLogger)
   const accessCheck = new AccessCheckService(entitlements, clock, parentControls)
+  // Decisão 5: o estorno do fluxo antigo sobre o mesmo falso das matrículas.
+  const refundPayment = new RefundPaymentService({
+    refunds: new InMemoryPaymentRefundRepository(entitlements),
+    graceDays: 3,
+    clock,
+    logger: silentLogger,
+  })
   const grant = new GrantEntitlementService({
     catalog,
     entitlements,
     graceDays: 3,
     newId: () => randomUUID(),
     logger: silentLogger,
+    refunds: refundPayment,
   })
   const revoke = new RevokeEntitlementService({ entitlements, clock, logger: silentLogger })
 
@@ -1567,6 +1577,7 @@ export function buildApp(
         logger: silentLogger,
       }),
       revoke,
+      refund: refundPayment,
       processed,
       hub,
       award: awardGamification,

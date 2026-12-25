@@ -9,15 +9,15 @@ import {
   RoomJournalWriter,
   VolatileDurability,
 } from '../../application/recovery/checkpoint.service'
-import type { LoadedJournal } from '../../application/recovery/replay-journal.service'
-import { RoomAuthority } from '../../application/rooms/room-authority'
+import { type LoadedJournal, loadJournal } from '../../application/recovery/replay-journal.service'
+import { RecoveryMismatch, RoomAuthority } from '../../application/rooms/room-authority'
 import type { OpenedRoom, RoomRuntimeStore } from '../../application/rooms/room-runtime.store'
 import type { RoomDurability } from '../../domain/ports/checkpoint.port'
 import type { CheckpointBlobStore } from '../../domain/ports/checkpoint-blob-store.port'
 import type { RoomArtifactSource } from '../../domain/ports/room-artifact-source.port'
 import { RoomRefusal } from '../../domain/room-refusal'
 import type { DurableRoomArtifacts } from '../origin/durable-room-artifacts'
-import type { KernelProcessPool } from '../simulation/process-pool'
+import type { KernelLostListener, KernelProcessPool } from '../simulation/process-pool'
 import type { JournalCipher } from '../storage/journal-cipher'
 
 export interface RoomRuntime {
@@ -29,7 +29,19 @@ export interface RoomRuntime {
   durability: RoomDurability
   /** A sala voltou por retomada (6.5): os jogadores reconectam com admissão nova. */
   recovered: boolean
-  onKernelLost(listener: (code: MultiplayerErrorCode) => void): () => void
+  /**
+   * O processo do kernel desta sala caiu. `culprit`: a rodada desta sala era a que estava em voo
+   * (travou ou derrubou o processo); senão, a sala é vizinha e pode retomar (`restoreKernel`).
+   */
+  onKernelLost(listener: KernelLostListener): () => void
+  /**
+   * MP-18: a sala vizinha de um processo do kernel que caiu volta a jogar NESTE processo e nesta
+   * geração: uma autoridade nova, com o kernel restaurado do último checkpoint num processo do pool
+   * que está de pé e o diário durável repetido conferindo cada hash (o mesmo caminho da retomada
+   * da 6.5, sem eleição: a posse no banco continua desta sala). Quem chama já gravou no diário
+   * tudo o que a autoridade antiga calculou. Sem armazenamento privado, não há de onde voltar.
+   */
+  restoreKernel(): Promise<RoomAuthority>
 }
 
 /** O armazenamento privado da retomada (6.5). Sem ele, nada é durável e a sala não volta. */
@@ -179,23 +191,48 @@ export class RoomRuntimeFactory {
           ...(this.deps.afterCheckpoint ? { afterCheckpoint: this.deps.afterCheckpoint } : {}),
         })
       : new VolatileDurability()
-    const authority = new RoomAuthority({
-      rules,
-      rulesHash: opened.rulesHash,
-      kernelHash: opened.kernelHash,
-      simulationId: opened.roomId,
-      minimumPlayers: opened.manifest.minimumPlayers,
-      processGeneration: opened.generation,
-      kernels,
-      seed: serverSeed,
-    })
+    const authorityFor = () =>
+      new RoomAuthority({
+        rules,
+        rulesHash: opened.rulesHash,
+        kernelHash: opened.kernelHash,
+        simulationId: opened.roomId,
+        minimumPlayers: opened.manifest.minimumPlayers,
+        processGeneration: opened.generation,
+        kernels,
+        seed: serverSeed,
+      })
+    const store = this.deps.store
     return {
       opened,
       openedAt,
-      authority,
+      authority: authorityFor(),
       durability,
       recovered,
       onKernelLost: (listener) => kernels.onLost(listener),
+      async restoreKernel() {
+        if (!recovery || !durability.durable) throw new RoomRefusal('RECOVERY_FAILED')
+        const journal = await loadJournal({
+          roomId: opened.roomId,
+          rulesHash: opened.rulesHash,
+          kernelHash: opened.kernelHash,
+          rows: await store.journalRows(opened.roomId),
+          blobs: recovery.blobs,
+          cipher: recovery.cipher,
+        })
+        const restored = authorityFor()
+        try {
+          restored.rememberConfirmed(journal.operations)
+          if (journal.snapshot)
+            await restored.restoreFrom(journal.snapshot, journal.kernel, journal.frames)
+          // A autoridade nova tem de chegar exatamente onde o diário durável desta sala está.
+          if (restored.seq !== durability.durableSeq) throw new RecoveryMismatch('kernel-restore')
+        } catch (error) {
+          await restored.dispose()
+          throw error
+        }
+        return restored
+      },
     }
   }
 }

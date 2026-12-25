@@ -9,6 +9,7 @@ import {
   LicenseEarlyEndReceiptSchema,
   PartialRefundReceiptSchema,
   ProfileSelectionReceiptSchema,
+  PurchaseRefundReceiptSchema,
   RecurringAmountReceiptSchema,
   SubscriptionEndReceiptSchema,
 } from '@sistemazero/core/commerce/family-order'
@@ -306,6 +307,25 @@ export function gatewayMembersDelivery(gateway: GatewayClient): MembersDelivery 
         await gateway.postSigned('/members/internal/commerce/subscription-ends', command),
         SubscriptionEndReceiptSchema,
       )
+    },
+    async refundPurchase(command) {
+      const result = await gateway.postSigned(
+        '/members/internal/commerce/purchase-refunds',
+        command,
+      )
+      // 409/422: o Members recusou revogar esta entrega (recibo divergente, oficina da P1-16);
+      // vira conferência. O resto (rede, 5xx, versões divergentes no deploy): reentregar.
+      if (result.status === 409 || result.status === 422)
+        throw new DeliveryRefusedError('Estorno recusado pelo Members.')
+      if (result.status >= 400 && result.status < 500)
+        throw new OrderDependencyUnavailableError(
+          'members',
+          `Estorno não aceito pelo Members (${result.status}).`,
+        )
+      const receipt = read('members', result, PurchaseRefundReceiptSchema)
+      if (receipt.operationId !== command.operationId)
+        throw new OrderDependencyUnavailableError('members', 'Recibo de estorno divergente.')
+      return receipt
     },
     async endLicenseEarly(command, acceptance) {
       const receipt = read(
