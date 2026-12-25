@@ -10,7 +10,64 @@ import type { Page } from '@playwright/test'
 export interface DropWatch {
   /** Marca o começo da queda: o resumo separa o antes do depois. */
   mark(label: string): void
-  summary(): string
+  summary(): Promise<string>
+}
+
+/**
+ * Na página de cima: guarda as últimas mensagens que chegam por `MessagePort` (os eventos da tela
+ * Python, como `failed`, e os pacotes da ponte que não são estado), com o instante.
+ */
+function recordPorts() {
+  const scope = globalThis as unknown as { __portas?: string[] }
+  if (scope.__portas) return
+  const seen: string[] = []
+  scope.__portas = seen
+  const started = performance.now()
+  const note = (data: unknown) => {
+    if (!data || typeof data !== 'object') return
+    let text: string
+    try {
+      text = JSON.stringify(data, (_key, value) =>
+        value instanceof ArrayBuffer || ArrayBuffer.isView(value) ? '[bytes]' : value,
+      )
+    } catch {
+      return
+    }
+    if (!text || /"type":"(state|state-ack|resource|input|ack)"/.test(text)) return
+    seen.push(`${Math.round(performance.now() - started)}ms ${text.slice(0, 400)}`)
+    if (seen.length > 60) seen.shift()
+  }
+  const descriptor = Object.getOwnPropertyDescriptor(MessagePort.prototype, 'onmessage')
+  if (descriptor?.set && descriptor.get) {
+    const set = descriptor.set
+    Object.defineProperty(MessagePort.prototype, 'onmessage', {
+      configurable: true,
+      enumerable: descriptor.enumerable,
+      get: descriptor.get,
+      set(handler: ((event: MessageEvent) => unknown) | null) {
+        set.call(
+          this,
+          handler
+            ? function (this: MessagePort, event: MessageEvent) {
+                note(event.data)
+                return handler.call(this, event)
+              }
+            : null,
+        )
+      },
+    })
+  }
+  const add = MessagePort.prototype.addEventListener
+  MessagePort.prototype.addEventListener = function (
+    this: MessagePort,
+    type: string,
+    listener: EventListenerOrEventListenerObject | null,
+    options?: boolean | AddEventListenerOptions,
+  ) {
+    if (type === 'message' && listener)
+      add.call(this, 'message', (event) => note((event as MessageEvent).data), options)
+    return add.call(this, type, listener, options)
+  } as typeof MessagePort.prototype.addEventListener
 }
 
 const encoder = new TextEncoder()
@@ -87,6 +144,9 @@ export function watchDrop(page: Page, person: string): DropWatch {
     }
   })
   page.on('pageerror', (error) => console.push(`${Date.now() - started}ms pageerror ${error}`))
+  const recording = page.evaluate(recordPorts).catch((error: unknown) => {
+    console.push(`sem o registro das portas: ${String(error)}`)
+  })
   page.on('websocket', (socket) => {
     events.push(`${Date.now() - started}ms abriu ${socket.url().replace(/\?.*$/, '')}`)
     socket.on('close', () => events.push(`${Date.now() - started}ms fechou`))
@@ -114,7 +174,7 @@ export function watchDrop(page: Page, person: string): DropWatch {
     mark(label) {
       marks.push({ at: Date.now() - started, label })
     },
-    summary() {
+    async summary() {
       const lines = [`== ${person}: marcas ${JSON.stringify(marks)}`]
       const drop = marks[0]?.at ?? 0
       const after = received.filter((item) => item.at >= drop)
@@ -128,7 +188,7 @@ export function watchDrop(page: Page, person: string): DropWatch {
       // As mudanças depois da queda: cada vez que o conjunto de donos ou de épocas muda, e o último.
       let previous = ''
       for (const item of after) {
-        const signature = `${item.owners.join(',')}|${item.epochs.join(',')}|${item.players.join(' ')}`
+        const signature = `${item.owners.join(',')}|${item.players.join(' ')}|${item.entities.join(',')}`
         if (signature !== previous) lines.push(`depois ${describe(item)}`)
         previous = signature
       }
@@ -136,6 +196,36 @@ export function watchDrop(page: Page, person: string): DropWatch {
       if (last) lines.push(`ultimo ${describe(last)}`)
       lines.push(`sockets: ${events.slice(-12).join(' | ')}`)
       lines.push(...console.slice(-20).map((line) => `console ${line}`))
+      await recording
+      const ports = await page
+        .evaluate(() => (globalThis as unknown as { __portas?: string[] }).__portas ?? [])
+        .catch((error: unknown) => [`sem leitura: ${String(error)}`])
+      lines.push(...ports.slice(-40).map((line) => `porta ${line}`))
+      // O que cada quadro da página desenha agora: as cores mais comuns de cada canvas.
+      for (const frame of page.frames()) {
+        const drawn = await frame
+          .evaluate(() =>
+            [...document.querySelectorAll('canvas')].map((canvas) => {
+              const context = canvas.getContext('2d')
+              if (!context || !canvas.width || !canvas.height)
+                return `${canvas.width}x${canvas.height} sem 2d`
+              const pixels = context.getImageData(0, 0, canvas.width, canvas.height).data
+              const counts = new Map<string, number>()
+              for (let index = 0; index < pixels.length; index += 4) {
+                if (pixels[index + 3] !== 255) continue
+                const key = `${pixels[index]},${pixels[index + 1]},${pixels[index + 2]}`
+                counts.set(key, (counts.get(key) ?? 0) + 1)
+              }
+              const top = [...counts]
+                .sort((a, b) => b[1] - a[1])
+                .slice(0, 8)
+                .map(([color, count]) => `${color}:${count}`)
+              return `${canvas.width}x${canvas.height} ${top.join(' ')}`
+            }),
+          )
+          .catch((error: unknown) => [`sem leitura: ${String(error).slice(0, 80)}`])
+        if (drawn.length) lines.push(`quadro ${frame.url().slice(0, 80)}: ${drawn.join(' | ')}`)
+      }
       return lines.join('\n')
     },
   }
@@ -149,6 +239,7 @@ export async function explained<T>(
   try {
     return await run()
   } catch (error) {
-    throw new Error(`${String(error)}\n${watches.map((watch) => watch.summary()).join('\n')}`)
+    const summaries = await Promise.all(watches.map((watch) => watch.summary()))
+    throw new Error(`${String(error)}\n${summaries.join('\n')}`)
   }
 }
