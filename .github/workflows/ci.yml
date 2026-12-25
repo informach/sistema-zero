@@ -1477,7 +1477,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        parte: [1, 2, 3]
+        parte: [1, 2, 3, 4, 5]
     steps:
       - uses: actions/checkout@v5
       - uses: oven-sh/setup-bun@v2
@@ -1503,7 +1503,7 @@ jobs:
           node packages/community-kids/tests/alto-browser.mjs
           node packages/community-kids/tests/kids-platform-browser.mjs
           node packages/community-kids/tests/esperas-browser.mjs
-      - name: Bibliotecas, criações, convívio, espaço, avisos e entrada
+      - name: Bibliotecas, criações, avisos e entrada
         if: matrix.parte == 3
         run: |
           node packages/community-kids/tests/explorador-bibliotecas-browser.mjs
@@ -1511,11 +1511,16 @@ jobs:
           node packages/community-kids/tests/galerias-browser.mjs
           node packages/community-kids/tests/ajuda-ao-lado-browser.mjs
           node packages/community-kids/tests/galerias-de-verdade-browser.mjs
-          node packages/community-kids/tests/convivio-browser.mjs
-          node packages/community-kids/tests/oficinas-browser.mjs
-          node packages/community-kids/tests/espaco-browser.mjs
           node packages/community-kids/tests/avisos-browser.mjs
           node packages/community-kids/tests/entrada-browser.mjs
+      - name: Convívio nas sete faixas
+        if: matrix.parte == 4
+        run: node packages/community-kids/tests/convivio-browser.mjs
+      - name: Oficinas e Meu espaço nas sete faixas
+        if: matrix.parte == 5
+        run: |
+          node packages/community-kids/tests/oficinas-browser.mjs
+          node packages/community-kids/tests/espaco-browser.mjs
       - name: Preservar matriz visual da plataforma Kids
         if: always()
         uses: actions/upload-artifact@v4

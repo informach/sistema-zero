@@ -31,6 +31,8 @@ export const productionCiJobs = Object.freeze([
   'community-kids-telas-1',
   'community-kids-telas-2',
   'community-kids-telas-3',
+  'community-kids-telas-4',
+  'community-kids-telas-5',
   'community-kids-scenes',
   'studio-e2e-chromium-1',
   'studio-e2e-chromium-2',
