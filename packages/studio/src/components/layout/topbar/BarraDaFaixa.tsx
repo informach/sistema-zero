@@ -175,8 +175,14 @@ export function BarraDaFaixa({
         nome={nome}
         onMudarNome={onMudarNome}
         campoDoNome="Nome do projeto"
-        guardado={<EstadoDoJogo erro={guardar.erro} pendente={guardar.pendente} conta={conta} />}
+        // Dentro da aula, com os botões dela fora daqui, quem diz é a linha desses botões.
+        guardado={
+          onSair || host?.actions ? (
+            <EstadoDoJogo erro={guardar.erro} pendente={guardar.pendente} conta={conta} />
+          ) : undefined
+        }
         meio={meio}
+        daAula={host?.actions}
         fim={
           compartilhar ? (
             <Botao

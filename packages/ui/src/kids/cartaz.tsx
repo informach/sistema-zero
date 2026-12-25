@@ -11,6 +11,7 @@ export function Cartaz<C extends ElementType = 'a'>({
   como,
   foto,
   selo,
+  marca,
   nivel: Nome = 'h3',
   nome,
   frase,
@@ -24,6 +25,8 @@ export function Cartaz<C extends ElementType = 'a'>({
   como?: C
   foto: ReactNode
   selo?: ReactNode
+  /** Antes do nome: o número da aula, o visto da que já foi feita. */
+  marca?: ReactNode
   nivel?: 'h2' | 'h3'
   nome: ReactNode
   frase?: ReactNode
@@ -35,13 +38,24 @@ export function Cartaz<C extends ElementType = 'a'>({
   children?: ReactNode
 } & Omit<
   ComponentPropsWithoutRef<C>,
-  'como' | 'foto' | 'selo' | 'nivel' | 'nome' | 'frase' | 'lado' | 'acao' | 'className' | 'children'
+  | 'como'
+  | 'foto'
+  | 'selo'
+  | 'marca'
+  | 'nivel'
+  | 'nome'
+  | 'frase'
+  | 'lado'
+  | 'acao'
+  | 'className'
+  | 'children'
 >) {
   const Abre = etiqueta(como, 'a')
   return (
     <article className={clsx('kz-carta kz-cartaz', className)}>
       {foto}
       <div className="kz-linha kz-cartaz__pe">
+        {marca}
         <div className="kz-cartaz__texto">
           {selo}
           <Nome className="kz-nome">

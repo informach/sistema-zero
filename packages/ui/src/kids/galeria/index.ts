@@ -1,0 +1,26 @@
+/**
+ * A galeria das quatro ferramentas (Estúdio, Pinta, Molda e Pensa). Fica fora do `./kids` porque as
+ * ferramentas a carregam sob demanda.
+ */
+
+export { useDialogoAberto } from '../dialogo'
+export {
+  ASSUNTO,
+  type FerramentaDeCriar,
+  frasesDaGaleria,
+  type OrdemDaGaleria,
+  regrasDaGaleria,
+} from './assunto'
+export { EsperaCheia } from './espera-cheia'
+export { AltoDaGaleria, EsperaDaGaleria, Galeria, type PropsDaGaleria } from './galeria'
+export { JanelaDoNome } from './janela-do-nome'
+export { type AltoDaPlataforma, Dizer, GuardadoDaPlataforma, JanelaDoZappy } from './partes'
+export type {
+  CaixaDaGaleria,
+  ComecoDaGaleria,
+  FiltroDaGaleria,
+  ItemDaGaleria,
+  OpcaoDaCriacao,
+} from './tipos'
+export { JanelaDeTrazer, useEscolherArquivo } from './trazer'
+export { DESFAZER_MS } from './use-galeria'

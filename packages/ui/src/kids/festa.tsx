@@ -30,29 +30,39 @@ export interface Ganho {
   readonly figura?: ReactNode
   /** "+100 XP", "Selo novo" */
   readonly texto: string
-  /** Do Arquiteto em diante, quando os ganhos ficam em quadros: a linha de baixo ("XP"). */
+  /** A linha de baixo ("XP", "moedas"), que aparece nos quadros e nas fichas. */
   readonly detalhe?: string
 }
 
 /**
  * O que entrou junto da festa ou do baú: XP, moedas, selo, conquista. São pílulas; com `emQuadros`,
- * do Arquiteto em diante viram quadros com o número em destaque.
+ * do Arquiteto em diante viram quadros com o número em destaque. Com `emFichas`, o desenho fica ao
+ * lado do número em todas as faixas: é o placar do fim da aula.
  */
 export function Ganhos({
   itens,
   mais,
   emQuadros = false,
+  emFichas = false,
   className,
 }: {
   itens: readonly Ganho[]
   /** Quando há mais do que cabe: "+6", com a frase inteira para o leitor de tela. */
   mais?: { readonly texto: string; readonly rotulo: string }
   emQuadros?: boolean
+  emFichas?: boolean
   className?: string
 }) {
   if (!itens.length) return null
   return (
-    <ul className={clsx('kz-ganhos', emQuadros && 'kz-ganhos--quadros', className)}>
+    <ul
+      className={clsx(
+        'kz-ganhos',
+        emQuadros && 'kz-ganhos--quadros',
+        emFichas && 'kz-ganhos--fichas',
+        className,
+      )}
+    >
       {itens.map(({ icone, cor, figura, texto, detalhe }) => (
         <li key={texto}>
           {figura ? (
@@ -62,7 +72,7 @@ export function Ganhos({
           ) : null}
           <Ladrilho icone={icone} cor={cor} />
           <b>{texto}</b>
-          {detalhe ? <span className="kz-apoio">{detalhe}</span> : null}
+          {detalhe ? <span className="kz-apoio"> {detalhe}</span> : null}
         </li>
       ))}
       {mais ? (

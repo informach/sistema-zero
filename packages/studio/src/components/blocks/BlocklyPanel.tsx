@@ -132,7 +132,6 @@ import {
 } from './faiscaEditor'
 import { InventorQuemMaisUsa } from './InventorQuemMaisUsa'
 import { openTutorCategory } from './tutorCategory'
-import { ZappyDicaDaFaixa } from './ZappyDicaDaFaixa'
 
 ensureBlocklyInitialized()
 
@@ -388,6 +387,9 @@ export interface BlocklyPanelProps {
 // Procurar no programa: só em projeto grande, baixado sob demanda (fora do pacote de abertura).
 const WorkspaceSearch = lazy(() => import('./WorkspaceSearch'))
 const BotoesDaMesa = lazy(() => import('./BotoesDaMesa').then((m) => ({ default: m.BotoesDaMesa })))
+const ZappyDicaDaFaixa = lazy(() =>
+  import('./ZappyDicaDaFaixa').then((m) => ({ default: m.ZappyDicaDaFaixa })),
+)
 
 export function BlocklyPanel({ className, onWorkspaceReady }: BlocklyPanelProps): JSX.Element {
   const presentation = useCreatorPresentation()
@@ -1957,10 +1959,10 @@ export function BlocklyPanel({ className, onWorkspaceReady }: BlocklyPanelProps)
       ) : (
         <div ref={blocklyRef} className="h-full w-full" />
       )}
-      <ZappyDicaDaFaixa workspace={workspace} />
       {studioConfig.explorador && workspace && !restoreFailed ? (
         <Suspense fallback={null}>
           <BotoesDaMesa workspace={workspace} />
+          <ZappyDicaDaFaixa workspace={workspace} />
         </Suspense>
       ) : null}
       {/* O Inventor vê as outras pilhas que usam o nome do bloco escolhido (prancha P5). */}

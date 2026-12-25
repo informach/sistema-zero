@@ -2,7 +2,7 @@
 
 import { clsx } from 'clsx'
 import { Check } from 'lucide-react'
-import type { ReactNode } from 'react'
+import type { KeyboardEvent, ReactNode } from 'react'
 import { Desenho } from './icone'
 import { Ladrilho } from './ladrilho'
 import type { CorDeFuncao } from './regua'
@@ -11,6 +11,8 @@ import type { Icone } from './tipos'
 export interface OpcaoDaEscolha<T extends string> {
   id: T
   texto: ReactNode
+  /** Embaixo do nome: o que é aquilo, em poucas palavras. */
+  frase?: ReactNode
   /** Figura colorida (até o Explorador e onde ajuda) ou a letra da alternativa. */
   figura?: { icone: Icone; cor: CorDeFuncao } | ReactNode
   letra?: string
@@ -19,6 +21,8 @@ export interface OpcaoDaEscolha<T extends string> {
   /** Depois de conferir. */
   resposta?: 'certa' | 'quase'
   desligada?: boolean
+  /** Um botão da própria opção, embaixo dela: "Ver rodando". */
+  acao?: ReactNode
 }
 
 function ehFigura(valor: unknown): valor is { icone: Icone; cor: CorDeFuncao } {
@@ -37,6 +41,7 @@ export function Escolhas<T extends string>({
   desligada = false,
   emLinha = false,
   ladoALado = false,
+  colunas = 3,
   className,
 }: {
   rotulo: string
@@ -48,6 +53,8 @@ export function Escolhas<T extends string>({
   emLinha?: boolean
   /** Perguntas de preferência: as opções na mesma linha, com a marca do escolhido. */
   ladoALado?: boolean
+  /** Com `foto`, quantas por linha quando cabe. */
+  colunas?: 2 | 3 | 4
   className?: string
 }) {
   const comFigura = opcoes.some((o) => o.figura)
@@ -55,6 +62,7 @@ export function Escolhas<T extends string>({
   return (
     <fieldset
       aria-label={rotulo}
+      data-colunas={comFoto ? colunas : undefined}
       className={clsx(
         'kz-escolhas',
         comFigura && 'kz-escolhas--figura',
@@ -64,35 +72,120 @@ export function Escolhas<T extends string>({
         className,
       )}
     >
-      {opcoes.map((opcao) => (
-        <button
-          key={opcao.id}
-          type="button"
-          aria-pressed={escolhidas.includes(opcao.id)}
-          disabled={desligada || opcao.desligada}
-          data-resposta={opcao.resposta}
-          onClick={() => onEscolher(opcao.id)}
-          className="kz-carta kz-escolha"
-        >
-          {ladoALado ? (
-            <span className="kz-escolha__marca" aria-hidden>
-              {escolhidas.includes(opcao.id) ? <Desenho icone={Check} traco={3.6} /> : null}
-            </span>
-          ) : null}
-          {ehFigura(opcao.figura) ? (
-            <Ladrilho icone={opcao.figura.icone} cor={opcao.figura.cor} />
-          ) : (
-            opcao.figura
-          )}
-          {opcao.foto}
-          {opcao.letra ? <b className="kz-nome kz-escolha__letra">{opcao.letra}</b> : null}
-          <span className={opcao.foto ? 'kz-nome' : undefined}>{opcao.texto}</span>
-          {opcao.foto && escolhidas.includes(opcao.id) ? (
-            <Ladrilho icone={Check} cor="azul" />
-          ) : null}
-        </button>
-      ))}
+      {opcoes.map((opcao) => {
+        const botao = (
+          <button
+            key={opcao.id}
+            type="button"
+            aria-pressed={escolhidas.includes(opcao.id)}
+            disabled={desligada || opcao.desligada}
+            data-resposta={opcao.resposta}
+            onClick={() => onEscolher(opcao.id)}
+            className="kz-carta kz-escolha"
+          >
+            {ladoALado ? (
+              <span className="kz-escolha__marca" aria-hidden>
+                {escolhidas.includes(opcao.id) ? <Desenho icone={Check} traco={3.6} /> : null}
+              </span>
+            ) : null}
+            {ehFigura(opcao.figura) ? (
+              <Ladrilho icone={opcao.figura.icone} cor={opcao.figura.cor} />
+            ) : (
+              opcao.figura
+            )}
+            {opcao.foto}
+            {opcao.letra ? <b className="kz-nome kz-escolha__letra">{opcao.letra}</b> : null}
+            {opcao.frase ? (
+              <span className="kz-escolha__texto">
+                <span className="kz-nome">{opcao.texto}</span>
+                <span className="kz-apoio">{opcao.frase}</span>
+              </span>
+            ) : (
+              <span className={opcao.foto ? 'kz-nome' : undefined}>{opcao.texto}</span>
+            )}
+            {opcao.foto && escolhidas.includes(opcao.id) ? (
+              <Ladrilho icone={Check} cor="azul" />
+            ) : null}
+          </button>
+        )
+        return opcao.acao ? (
+          <div key={opcao.id} className="kz-escolha-e-acao">
+            {botao}
+            {opcao.acao}
+          </div>
+        ) : (
+          botao
+        )
+      })}
     </fieldset>
+  )
+}
+
+/** Um pedaço de uma janela de criar: a pergunta e, embaixo, as opções dela. */
+export function Pergunta({ titulo, children }: { titulo: ReactNode; children: ReactNode }) {
+  return (
+    <section className="kz-pergunta">
+      <h3 className="kz-nome">{titulo}</h3>
+      {children}
+    </section>
+  )
+}
+
+/** Em um grupo de botões em linha, as setas do teclado levam para o vizinho e já escolhem. */
+function andarComAsSetas(evento: KeyboardEvent<HTMLElement>) {
+  const passo = evento.key === 'ArrowRight' ? 1 : evento.key === 'ArrowLeft' ? -1 : 0
+  if (!passo) return
+  evento.preventDefault()
+  const botoes = [...evento.currentTarget.querySelectorAll<HTMLButtonElement>('button:enabled')]
+  const atual = botoes.indexOf(evento.target as HTMLButtonElement)
+  const vizinho = botoes[(atual + passo + botoes.length) % botoes.length]
+  vizinho?.focus()
+  vizinho?.click()
+}
+
+/**
+ * Uma escolha de poucas palavras numa janela de criar: "Em que linguagem?", JavaScript ou Python. Tem
+ * o desenho das `Abas`, mas responde uma pergunta em vez de trocar a lista. Pode começar sem resposta.
+ */
+export function EscolhaCurta<T extends string>({
+  titulo,
+  opcoes,
+  escolhida,
+  onEscolher,
+  desligada = false,
+  children,
+}: {
+  titulo: string
+  opcoes: readonly { id: T; nome: string; icone?: Icone; desligada?: boolean }[]
+  escolhida: T | null
+  onEscolher: (id: T) => void
+  desligada?: boolean
+  /** Um aviso embaixo das opções: "Procurando o Python". */
+  children?: ReactNode
+}) {
+  const doTeclado = opcoes.some(({ id }) => id === escolhida)
+    ? escolhida
+    : opcoes.find((opcao) => !opcao.desligada)?.id
+  return (
+    <Pergunta titulo={titulo}>
+      <div role="radiogroup" aria-label={titulo} className="kz-abas" onKeyDown={andarComAsSetas}>
+        {opcoes.map(({ id, nome, icone, desligada: fechada }) => (
+          <button
+            key={id}
+            type="button"
+            role="radio"
+            aria-checked={id === escolhida}
+            tabIndex={id === doTeclado ? 0 : -1}
+            disabled={desligada || fechada}
+            onClick={() => onEscolher(id)}
+          >
+            {icone ? <Desenho icone={icone} /> : null}
+            {nome}
+          </button>
+        ))}
+      </div>
+      {children}
+    </Pergunta>
   )
 }
 
@@ -118,17 +211,7 @@ export function Abas<T extends string>({
       role="tablist"
       aria-label={rotulo}
       className={clsx('kz-abas', className)}
-      onKeyDown={(evento) => {
-        const passo = evento.key === 'ArrowRight' ? 1 : evento.key === 'ArrowLeft' ? -1 : 0
-        if (!passo) return
-        evento.preventDefault()
-        const atual = abas.findIndex((aba) => aba.id === aberta)
-        const seguinte = (atual + passo + abas.length) % abas.length
-        const alvo = abas[seguinte]
-        if (!alvo) return
-        onAbrir(alvo.id)
-        evento.currentTarget.querySelectorAll<HTMLElement>('[role="tab"]')[seguinte]?.focus()
-      }}
+      onKeyDown={andarComAsSetas}
     >
       {abas.map((aba) => (
         <button

@@ -134,6 +134,7 @@ export function ClassicStage({
       ref={card}
       // O painel aberto cobre o lado do jogo: ele continua rodando, sem receber toque nem foco.
       inert={coberto || undefined}
+      data-maior={(claro && stageLarge) || undefined}
       // A gaveta da Cena Viva (Trazer do Pinta e do Molda) sobe por cima do palco inteiro.
       className={cn(
         'sz-pro-stage flex h-full min-h-0 flex-col',

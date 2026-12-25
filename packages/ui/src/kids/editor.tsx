@@ -96,6 +96,7 @@ export function BarraDoEditor({
   meio,
   children,
   fim,
+  daAula,
   curto = false,
   aviso,
   className,
@@ -113,6 +114,11 @@ export function BarraDoEditor({
   children?: ReactNode
   /** O último botão: "Pronto!" no Pinta, no Molda e no Pensa, "Compartilhar" no Estúdio. */
   fim?: ReactNode
+  /**
+   * Dentro da aula, com a ferramenta na tela toda: Vídeo, Recomeçar, Reduzir e Enviar meu projeto.
+   * No computador entram na mesma linha; no tablet e no celular, na de baixo.
+   */
+  daAula?: ReactNode
   /** No tablet, os botões da direita ficam só com o desenho: "Compartilhar" é comprido. */
   curto?: boolean
   /** O `AvisoDaBarra`: fica embaixo da barra e empurra a tela, sem cobrir o trabalho. */
@@ -137,6 +143,7 @@ export function BarraDoEditor({
           {children}
           {fim}
         </div>
+        {daAula ? <div className="kz-editor__da-aula">{daAula}</div> : null}
       </div>
       {aviso}
     </header>

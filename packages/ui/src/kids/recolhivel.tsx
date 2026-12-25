@@ -9,12 +9,13 @@ import type { Icone } from './tipos'
 /**
  * O que ajuda sem precisar ficar à vista: abre e fecha no lugar. Com `icone`, é uma linha da
  * página ("Explorar outros percursos"); sem ele, um link dentro de um cartão ("Relembrar por onde
- * continuar").
+ * continuar"). Com `conta`, é uma linha de uma lista que mora num cartão, com quanto há dentro.
  */
 export function Recolhivel({
   titulo,
   icone,
   cor = 'verde',
+  conta,
   aberto = false,
   className,
   children,
@@ -22,19 +23,29 @@ export function Recolhivel({
   titulo: ReactNode
   icone?: Icone
   cor?: CorDeFuncao
+  /** "3 gavetas, 17 blocos". */
+  conta?: ReactNode
   aberto?: boolean
   className?: string
   children: ReactNode
 }) {
+  const linha = Boolean(icone || conta)
   return (
     <details
       open={aberto}
-      className={clsx('kz-recolhivel', icone && 'kz-carta kz-recolhivel--linha', className)}
+      className={clsx(
+        'kz-recolhivel',
+        icone && 'kz-carta kz-recolhivel--linha',
+        conta && 'kz-recolhivel--linha kz-recolhivel--conta',
+        className,
+      )}
     >
       <summary>
-        {icone ? <Ladrilho icone={icone} cor={cor} /> : <Desenho icone={ChevronDown} traco={3} />}
+        {icone ? <Ladrilho icone={icone} cor={cor} /> : null}
+        {linha ? null : <Desenho icone={ChevronDown} traco={3} />}
         <b className={icone ? 'kz-nome' : undefined}>{titulo}</b>
-        {icone ? <Desenho icone={ChevronDown} traco={3} /> : null}
+        {conta ? <span className="kz-apoio">{conta}</span> : null}
+        {linha ? <Desenho icone={ChevronDown} traco={3} /> : null}
       </summary>
       <div className="kz-recolhivel__dentro">{children}</div>
     </details>

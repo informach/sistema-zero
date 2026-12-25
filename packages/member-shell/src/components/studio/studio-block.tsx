@@ -31,7 +31,6 @@ import {
   creatorBandDeProjeto,
   creatorBandIsInventor,
 } from '@sistemazero/core/creator-tools'
-import { creatorBandVisual } from '@sistemazero/core/creator-tools/band-visual'
 import { hasRegionalPintaReference } from '@sistemazero/core/studio/pinta-regional-reference'
 import type {
   EditableStudioProject as Project,
@@ -48,27 +47,15 @@ import {
 } from '@sistemazero/studio'
 import type { LessonStudioStorageIdentity } from '@sistemazero/studio/lesson-storage'
 import { Button } from '@sistemazero/ui/button'
-import { Dialog } from '@sistemazero/ui/dialog'
+import { Ladrilho } from '@sistemazero/ui/kids'
 import { useBodyScrollLock } from '@sistemazero/ui/scroll-lock'
 import { Spinner } from '@sistemazero/ui/spinner'
-import { Textarea } from '@sistemazero/ui/textarea'
-import {
-  ArrowLeftRight,
-  ArrowRight,
-  CheckCheck,
-  CheckCircle2,
-  Gamepad2,
-  Lightbulb,
-  Maximize2,
-  Minimize2,
-  RotateCcw,
-  Send,
-  Undo2,
-} from 'lucide-react'
+import { ArrowLeftRight, Download, Gamepad2, RotateCcw } from 'lucide-react'
 import dynamic from 'next/dynamic'
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { type ReactNode, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { type ApiError, apiGet, apiSend } from '../../lib/api'
 import { cenaVivaEditorSetup } from '../../lib/cena-viva-band'
+import { cloudStatusView } from '../../lib/cloud-status'
 import { cn } from '../../lib/cn'
 import { dataUrlBase64ToBlob } from '../../lib/data-url'
 import { useLearningRequestInstance } from '../../lib/learning-request-instance'
@@ -106,6 +93,18 @@ import type {
   StudioStateView,
   StudioSubmissionResultView,
 } from '../../lib/types'
+import { AcoesDaAtividade } from '../atividade/acoes'
+import { BotaoDaAtividade } from '../atividade/botao'
+import {
+  EstadoDoEnvio,
+  type FalhaDoEnvio,
+  JanelaDeEnviado,
+  JanelaDeEnvio,
+  quandoFoiEnviado,
+} from '../atividade/enviar'
+import { useFaixaDaAtividade } from '../atividade/faixa'
+import { OutraVersao } from '../atividade/outra-versao'
+import { Pergunta } from '../atividade/pergunta'
 import { EsperaDaFaixa, NaoAbriuDaFaixa } from '../estados/estados-da-faixa'
 import { useLessonCopy } from '../lesson-copy-context'
 import {
@@ -115,10 +114,6 @@ import {
   useLessonDraftState,
 } from '../lesson-draft-status'
 import { type LessonGameSource, useLessonPlayer } from '../lesson-player-context'
-import { ZappyStill } from '../lesson-ui/mascot'
-import { EXPANDED_EXIT_ATTR, EXPANDED_EXIT_EDITOR, LessonVideoToggle } from '../lesson-video-float'
-import { VoiceInputButton } from '../voice-input/voice-input-button'
-import { ZappyOuvirButton } from '../zappy-ouvir-button'
 import type { LessonStorageRecoveryCopy } from './lesson-storage-recovery'
 import {
   diskFingerprint,
@@ -139,7 +134,6 @@ import { SectionProjectCheck } from './section-project-check'
 // página, que zera o Map: por isso o player ADIA as atualizações enquanto há atividade ampliada
 // (`useLessonRefresh`). Só "Reduzir" ou Esc tiram da tela cheia, nunca o envio.
 const expandedByProject = new Map<string, boolean>()
-const JOGO_FOI = 'A equipe vai ver o que você fez. A resposta chega nos Recados.'
 
 interface Props {
   blockId: string
@@ -168,6 +162,8 @@ interface Props {
    * vídeo). O pai precisa ser um flex column com altura definida.
    */
   fillHeight?: boolean
+  /** O rótulo da parte ("Crie"): no Kids, ele divide a linha com os botões. */
+  rotulo?: ReactNode
 }
 
 // O Estúdio da sala ao vivo só carrega na sala: as aulas gravadas não pagam por ele.
@@ -178,11 +174,6 @@ const LiveBlockWorkspace = dynamic(
 
 const LessonStorageRecovery = dynamic(
   () => import('./lesson-storage-recovery').then((module) => module.LessonStorageRecovery),
-  { ssr: false },
-)
-// Só o Explorador vê as duas versões lado a lado: as outras faixas não pagam por ela.
-const DuasVersoesDoExplorador = dynamic(
-  () => import('../lesson-ui/duas-versoes-explorador').then((m) => m.DuasVersoesDoExplorador),
   { ssr: false },
 )
 const PREVIEW_STORAGE = Object.freeze({ namespace: '' })
@@ -432,6 +423,7 @@ function LessonStudioBlockView({
   enableShare,
   onShared,
   fillHeight,
+  rotulo,
   resumeOffline = false,
   admission,
   onAdmissionRetry,
@@ -585,13 +577,13 @@ function LessonStudioBlockView({
   const [submittedAt, setSubmittedAt] = useState<string | null>(studioState?.submittedAt ?? null)
   // "O professor já conferiu": some ao reenviar (a versão nova ainda não foi vista).
   const [reviewed, setReviewed] = useState<boolean>(studioState?.reviewed ?? false)
-  const [error, setError] = useState<string | null>(null)
+  const [error, setError] = useState<FalhaDoEnvio | null>(null)
   const [expanded, setExpanded] = useState(() => expandedByProject.get(projectId) ?? false)
   // Confirmação antes de enviar: o envio destrava/regrava a entrega no professor —
   // um clique sem querer mandava um projeto vazio (relatado pela usuária).
   const [confirmOpen, setConfirmOpen] = useState(false)
   // O Explorador vê o "Seu jogo foi!" numa janela, com o Ouvir (24/12/2026).
-  const explorador = creatorBandVisual(player?.creatorBand) === 'explorador'
+  const { kids, explorador } = useFaixaDaAtividade()
   const [enviou, setEnviou] = useState(false)
   // O resumo dos casos de teste no envio (proposta visual do Arquiteto, prancha A3): o último
   // resultado guardado deste projeto. Best-effort: sem resposta, o diálogo fica como sempre.
@@ -1107,18 +1099,19 @@ function LessonStudioBlockView({
     if (!handle) return
     setSubmitting(true)
     setError(null)
+    let guardado = false
     try {
       // "Envio em dia": a impressão do que vai é a do DISCO, a mesma régua do rascunho guardado
       // na conta. Salva antes (o autosave é debounced). Se o disco falhar, o envio vai assim
       // mesmo com o que está na tela, sem impressão (o critério deixa passar).
-      const saved = await handle.save().then(
+      guardado = await handle.save().then(
         () => true,
         () => false,
       )
       const project = handle.getProject()
       if (!project) return
       const fingerprint =
-        saved && studioMod ? await diskFingerprint(studioMod, projectId, storage) : null
+        guardado && studioMod ? await diskFingerprint(studioMod, projectId, storage) : null
       // O rascunho sobe junto, em tentativa: a entrega à equipe nunca depende da nuvem dele.
       if (channel) {
         subirRef.current()
@@ -1152,7 +1145,7 @@ function LessonStudioBlockView({
       setReviewed(false) // entrega nova: o carimbo do professor não vale mais
       setMessage('') // recado é por envio: limpa após mandar
       setMessageSpoken(false)
-      if (creatorBandVisual(player?.creatorBand) === 'explorador') setEnviou(true)
+      if (explorador) setEnviou(true)
       // Destrava o "Concluir aula" (gate do backend) → re-render da página.
       player?.refreshAfterStudio?.()
     } catch (err) {
@@ -1160,10 +1153,13 @@ function LessonStudioBlockView({
       const apiErr = err as ApiError
       setError(
         apiErr?.code === 'IMPERSONATION_READONLY'
-          ? 'Ative o modo de edição no banner para reenviar esta atividade.'
+          ? {
+              frase: 'Ative o modo de edição no banner para reenviar esta atividade.',
+              guardado: false,
+            }
           : apiErr?.code === 'PAYLOAD_TOO_LARGE'
-            ? 'Seu projeto está muito grande para enviar.'
-            : 'Não foi possível enviar o projeto. Tente de novo.',
+            ? { frase: 'Seu projeto está muito grande para enviar.', guardado: false }
+            : { frase: 'Não foi possível enviar o projeto. Tente de novo.', guardado },
       )
     } finally {
       if (isCurrent()) setSubmitting(false)
@@ -1180,6 +1176,7 @@ function LessonStudioBlockView({
     projectId,
     channel,
     storage,
+    explorador,
   ])
 
   // Abre a confirmação de "Trazer o que eu enviei" (item do menu ⋯ do Estúdio).
@@ -1470,104 +1467,129 @@ function LessonStudioBlockView({
     submitted && compareContentFingerprints(sentFingerprint, currentFingerprint) === 'different',
   )
 
+  const HostDaBarra = studioMod?.StudioHostChromeProvider
+  const guardado = (
+    <LessonDraftStatus
+      state={draftState}
+      tool="studio"
+      onRetry={retryDraft}
+      onReload={async () => {
+        // A página nova traz o Estúdio novo, que lê a versão da conta; o projeto da tela vai
+        // ao disco antes (o autosave é debounced).
+        // Com prazo: um IndexedDB travado deixava o botão desligado para sempre.
+        await Promise.race([
+          handleRef.current?.save().catch(() => {}),
+          new Promise((resolve) => setTimeout(resolve, 3_000)),
+        ])
+        window.location.reload()
+      }}
+    />
+  )
+  const podeEnviar =
+    content.purpose !== 'experiment' &&
+    (!player?.submissionAllowedBlockIds || player.submissionAllowedBlockIds.includes(blockId))
+  const acoes = (
+    <AcoesDaAtividade
+      cheia={expanded}
+      outras={[
+        hasOther && {
+          rotulo: rascunho.outraVersao,
+          icone: ArrowLeftRight,
+          parada: !ready || swapping,
+          onClick: () => {
+            setOtherNote(null)
+            setOtherOpen(true)
+          },
+        },
+        {
+          rotulo: 'Recomeçar',
+          icone: RotateCcw,
+          parada: !ready || restarting,
+          onClick: () => {
+            setRestartNote(null)
+            setRestartOpen(true)
+          },
+        },
+      ]}
+      ampliar={{ parada: !ready, onClick: toggleExpanded }}
+      enviar={
+        podeEnviar
+          ? {
+              rotulo: submitted ? estudio.reenviar : estudio.enviar,
+              enviando: submitting,
+              parada: !ready,
+              onClick: () => {
+                setTemplateWarning(
+                  submitted &&
+                    isInitialTemplateProject(
+                      handleRef.current?.getProject(),
+                      content.initialProject,
+                    ),
+                )
+                setConfirmOpen(true)
+              },
+            }
+          : null
+      }
+    />
+  )
+  // Na barra do design system, o selo e os botões da aula moram nela: uma barra só na tela toda.
+  const comBarra = kids && cena.explorador
+  const naBarra = comBarra && expanded && ready
+  const naoGuardou = draftState?.outdated || draftState?.status === 'error'
+  const doHost = comBarra
+    ? {
+        menu: null,
+        back: null,
+        account: null,
+        status: cloudStatusView(
+          draftState && {
+            status: draftState.status,
+            pending: 0,
+            lastSavedAt: null,
+            lastError: draftState.message,
+            ...(draftState.migrating ? { migrating: true } : {}),
+          },
+        ),
+        actions: naBarra ? acoes : null,
+      }
+    : null
+
   return (
     <div
       // Só o avanço da aula para a edição (a comunidade adulta nunca chega aqui).
       inert={savingDrafts || trazendoDaConta || undefined}
       aria-busy={savingDrafts || trazendoDaConta || undefined}
       className={cn(
-        'flex flex-col gap-3 rounded-lg border border-border bg-card p-4',
+        'flex flex-col gap-3',
+        // No Kids o cartão é o da parte: aqui não entra outro por dentro.
+        kids ? expanded && 'bg-card' : 'rounded-lg border border-border bg-card p-4',
         // Expandido: vira overlay em tela cheia por CSS (cobre a página; navbar = z-40).
         // O cabeçalho com "Reduzir" fica DENTRO do overlay → sempre clicável; menus/
         // diálogos portalados (z-50, depois no DOM) seguem por cima.
         // A lista já tem rolagem própria. Deixe espaço para o palco após a verificação.
         expanded &&
           'fixed inset-0 z-50 overflow-y-auto rounded-none [&_.sz-lesson-objectives-details]:max-h-[clamp(5rem,100dvh-46rem,12rem)]',
+        expanded && kids && 'gap-0 overflow-hidden',
         // Modo guiada: o card cresce p/ preencher a coluna (pai = flex column com altura).
         fillHeight && !expanded && 'min-h-0 flex-1',
       )}
     >
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-          <h3 className="sz-display text-base">{estudio.titulo}</h3>
-          <LessonDraftStatus
-            state={draftState}
-            tool="studio"
-            onRetry={retryDraft}
-            onReload={async () => {
-              // A página nova traz o Estúdio novo, que lê a versão da conta; o projeto da tela vai
-              // ao disco antes (o autosave é debounced).
-              // Com prazo: um IndexedDB travado deixava o botão desligado para sempre.
-              await Promise.race([
-                handleRef.current?.save().catch(() => {}),
-                new Promise((resolve) => setTimeout(resolve, 3_000)),
-              ])
-              window.location.reload()
-            }}
-          />
+      {naBarra ? null : (
+        <div
+          className={cn(
+            'flex flex-wrap items-center justify-between gap-3',
+            kids && expanded && 'p-3',
+          )}
+        >
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+            {(kids && rotulo) || <h3 className="sz-display text-base">{estudio.titulo}</h3>}
+            {guardado}
+          </div>
+          <div className="flex flex-wrap items-center gap-2">{acoes}</div>
         </div>
-        <div className="flex flex-wrap items-center gap-2">
-          <LessonVideoToggle expanded={expanded} size="sm" />
-          {hasOther ? (
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={() => {
-                setOtherNote(null)
-                setOtherOpen(true)
-              }}
-              disabled={!ready || swapping}
-            >
-              <ArrowLeftRight className="size-4" />
-              {rascunho.outraVersao}
-            </Button>
-          ) : null}
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={() => {
-              setRestartNote(null)
-              setRestartOpen(true)
-            }}
-            disabled={!ready || restarting}
-          >
-            <RotateCcw className="size-4" />
-            Recomeçar
-          </Button>
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={toggleExpanded}
-            disabled={!ready}
-            // O vídeo flutuante da aula nunca cobre a saída; num editor ele nasce embaixo (a barra de ferramentas mora logo abaixo daqui).
-            {...(expanded ? { [EXPANDED_EXIT_ATTR]: EXPANDED_EXIT_EDITOR } : {})}
-          >
-            {expanded ? <Minimize2 className="size-4" /> : <Maximize2 className="size-4" />}
-            {expanded ? 'Reduzir' : 'Expandir'}
-          </Button>
-          {content.purpose !== 'experiment' &&
-            (!player?.submissionAllowedBlockIds ||
-              player.submissionAllowedBlockIds.includes(blockId)) && (
-              <Button
-                size="sm"
-                onClick={() => {
-                  setTemplateWarning(
-                    submitted &&
-                      isInitialTemplateProject(
-                        handleRef.current?.getProject(),
-                        content.initialProject,
-                      ),
-                  )
-                  setConfirmOpen(true)
-                }}
-                disabled={submitting || !ready}
-              >
-                {submitting ? <Spinner /> : <Send className="size-4" />}
-                {submitted ? estudio.reenviar : estudio.enviar}
-              </Button>
-            )}
-        </div>
-      </div>
+      )}
+      {naBarra && naoGuardou ? <div className="p-2">{guardado}</div> : null}
 
       {publicationUnavailable && content.showcase?.enabled ? (
         // C4: no tablet da escola o jogo vai ao mural DA ESCOLA (a professora aprova antes).
@@ -1600,9 +1622,9 @@ function LessonStudioBlockView({
             <EsperaDaFaixa ferramenta="jogo" lugar="linha" />
           )}
           {lessonRuntime.error ? (
-            <Button type="button" variant="outline" size="sm" onClick={lessonRuntime.retry}>
+            <BotaoDaAtividade papel="denovo" onClick={lessonRuntime.retry}>
               Tentar novamente
-            </Button>
+            </BotaoDaAtividade>
           ) : null}
         </div>
       ) : null}
@@ -1612,7 +1634,8 @@ function LessonStudioBlockView({
           // mais ALTURA). `isolate`: PRENDE os z-index internos do Blockly (toolbox/flyout
           // têm z-index alto e VAZAVAM por cima do overlay de modais — ex.: o "Enviar ao
           // professor?"); isolando o container, o overlay de modal (z-50) cobre tudo atrás.
-          'isolate overflow-hidden rounded-lg border border-border bg-muted',
+          'isolate overflow-hidden bg-muted',
+          !(kids && expanded) && 'rounded-lg border border-border',
           // Expandido: o editor cresce e ocupa todo o pai; normal: altura FIXA. ⚠️ Ela
           // era 44/60rem, de quando o editor pegava a LARGURA inteira da aula. Com as
           // seções, ele mora numa coluna de metade da tela, e 960px de altura ali viram
@@ -1626,60 +1649,62 @@ function LessonStudioBlockView({
               : 'h-[36rem] shrink-0 lg:h-[40rem]',
         )}
       >
-        {ready ? (
+        {ready && HostDaBarra ? (
           // StudioLesson já desliga terminal/IA/profissional/export; aqui o
           // aluno corta também as extensões (editor enxuto na aula).
-          <StudioLesson
-            pedagogicalPresentation={creatorPresentation.presentation}
-            presentationControls={creatorPresentation.controls}
-            // O resumo dos casos de teste (Arquiteto: o resumo no envio e o "Para retomar").
-            {...(reportTests ? { onStudentTestsRun: reportTests } : {})}
-            key={studioVersion}
-            ref={handleRef}
-            initialProject={seed as Project}
-            level={content.level}
-            allowBlocks={content.allowBlocks}
-            allowCategories={content.allowCategories}
-            allowedModes={cena.blocksOnly ? ['blocks'] : content.allowedModes}
-            // O Inventor que já escreveu código abre a parte na Ponte (prancha P2), quando ela deixa.
-            initialMode={modoInicialDaAula({
-              ponteAberta: player?.ponteAberta === true,
-              soBlocos: cena.blocksOnly,
-              pro: isProLesson,
-              allowedModes: content.allowedModes,
-            })}
-            allowLevelReveal={content.allowLevelReveal}
-            onChange={notifyProjectChange}
-            pythonLevel={content.pythonLevel}
-            features={{
-              extensions: false,
-              professional: isProLesson,
-              terminal: false,
-              faisca: cena.faisca,
-              blockWords: true,
-              explorador: cena.explorador,
-              construtor: creatorBandDeProjeto(player?.creatorBand),
-              inventor: creatorBandIsInventor(player?.creatorBand),
-              arquiteto: creatorBandArquitetoMais(player?.creatorBand),
-            }}
-            proRuntime={proRuntime}
-            projectMuted={jogoDaFestaAberto || undefined}
-            runtimeEnvironment={lessonRuntime.environment}
-            share={share}
-            // O gravador das falas da Cena Viva: só com a chave dos pais (o Kids decide no servidor).
-            recordedSpeechAllowed={player?.recordedSpeech === true}
-            // O "Compartilhar" da aula só habilita DEPOIS de enviar à equipe (publicar exige
-            // a entrega; o members também barra com SHOWCASE_NOT_ELIGIBLE). Depois dele,
-            // compartilhar de novo ATUALIZA o mesmo post (sem trava de uma vez só).
-            shareDisabledReason={share && !submitted ? estudio.compartilharDepois : undefined}
-            // Item ⋯ → "Trazer o que eu enviei" (só na aula; abre a confirmação).
-            onCloudSync={lessonId ? openSync : undefined}
-            persistence={persistence}
-            blockUnloadWhenDirty={false}
-            {...(schoolMultiplayer
-              ? { multiplayerRooms: 'school' as const, multiplayerOnline: schoolMultiplayer }
-              : {})}
-          />
+          <HostDaBarra value={doHost}>
+            <StudioLesson
+              pedagogicalPresentation={creatorPresentation.presentation}
+              presentationControls={creatorPresentation.controls}
+              // O resumo dos casos de teste (Arquiteto: o resumo no envio e o "Para retomar").
+              {...(reportTests ? { onStudentTestsRun: reportTests } : {})}
+              key={studioVersion}
+              ref={handleRef}
+              initialProject={seed as Project}
+              level={content.level}
+              allowBlocks={content.allowBlocks}
+              allowCategories={content.allowCategories}
+              allowedModes={cena.blocksOnly ? ['blocks'] : content.allowedModes}
+              // O Inventor que já escreveu código abre a parte na Ponte (prancha P2), quando ela deixa.
+              initialMode={modoInicialDaAula({
+                ponteAberta: player?.ponteAberta === true,
+                soBlocos: cena.blocksOnly,
+                pro: isProLesson,
+                allowedModes: content.allowedModes,
+              })}
+              allowLevelReveal={content.allowLevelReveal}
+              onChange={notifyProjectChange}
+              pythonLevel={content.pythonLevel}
+              features={{
+                extensions: false,
+                professional: isProLesson,
+                terminal: false,
+                faisca: cena.faisca,
+                blockWords: true,
+                explorador: cena.explorador,
+                construtor: creatorBandDeProjeto(player?.creatorBand),
+                inventor: creatorBandIsInventor(player?.creatorBand),
+                arquiteto: creatorBandArquitetoMais(player?.creatorBand),
+              }}
+              proRuntime={proRuntime}
+              projectMuted={jogoDaFestaAberto || undefined}
+              runtimeEnvironment={lessonRuntime.environment}
+              share={share}
+              // O gravador das falas da Cena Viva: só com a chave dos pais (o Kids decide no servidor).
+              recordedSpeechAllowed={player?.recordedSpeech === true}
+              // O "Compartilhar" da aula só habilita DEPOIS de enviar à equipe (publicar exige
+              // a entrega; o members também barra com SHOWCASE_NOT_ELIGIBLE). Depois dele,
+              // compartilhar de novo ATUALIZA o mesmo post (sem trava de uma vez só).
+              shareDisabledReason={share && !submitted ? estudio.compartilharDepois : undefined}
+              // Item ⋯ → "Trazer o que eu enviei" (só na aula; abre a confirmação).
+              onCloudSync={lessonId ? openSync : undefined}
+              persistence={persistence}
+              blockUnloadWhenDirty={false}
+              {...(schoolMultiplayer
+                ? { multiplayerRooms: 'school' as const, multiplayerOnline: schoolMultiplayer }
+                : {})}
+            />
+          </HostDaBarra>
         ) : seedLoadFailed && !seedLoadFailure?.storageRecovery && !seedLoadFailure?.recovery ? (
           // Sem cópia a recuperar: na Faísca, a peça "não abriu" (estados da Faísca, 16/12/2026).
           <NaoAbriuDaFaixa
@@ -1712,15 +1737,15 @@ function LessonStudioBlockView({
             <p role="alert" className="text-sm text-muted-foreground">
               {seedLoadFailure?.message ?? estudio.erroAoAbrir}
             </p>
-            <Button
-              variant="outline"
+            <BotaoDaAtividade
+              papel="denovo"
               onClick={() => {
                 if (admission && !admission.bound && onAdmissionRetry) onAdmissionRetry()
                 else setSeedLoadAttempt((attempt) => attempt + 1)
               }}
             >
               Tentar novamente
-            </Button>
+            </BotaoDaAtividade>
             {seedLoadFailure?.storageRecovery ? (
               <LessonStorageRecovery
                 identity={seedLoadFailure.storageRecovery.identity}
@@ -1733,21 +1758,24 @@ function LessonStudioBlockView({
               />
             ) : null}
             {seedLoadFailure?.recovery && studioMod ? (
-              <Button
-                variant="outline"
+              <BotaoDaAtividade
+                papel="outro"
+                icone={Download}
                 onClick={() => {
                   void studioMod
                     .validateCloudProjectSnapshot(seedLoadFailure.recovery)
                     .then(({ project }) => studioMod.downloadProjectAsJSON(project))
                     .catch(() =>
-                      setError(
-                        'Não foi possível baixar o projeto salvo. O original continua guardado.',
-                      ),
+                      setError({
+                        frase:
+                          'Não foi possível baixar o projeto salvo. O original continua guardado.',
+                        guardado: false,
+                      }),
                     )
                 }}
               >
                 Baixar projeto salvo
-              </Button>
+              </BotaoDaAtividade>
             ) : null}
           </div>
         ) : (
@@ -1767,8 +1795,8 @@ function LessonStudioBlockView({
         blockId={blockId}
         handleRef={handleRef}
         subscribeProjectChanges={subscribeProjectChanges}
+        cheia={expanded}
       />
-      {error ? <p className="text-sm text-destructive">{error}</p> : null}
       {artNote ? (
         <p role="status" className="text-sm text-muted-foreground">
           {estudio.desenhoNaoVeio}
@@ -1780,194 +1808,94 @@ function LessonStudioBlockView({
         </p>
       ) : null}
 
-      {submitted ? (
-        <div className="space-y-1">
-          <p className="inline-flex items-center gap-2 text-sm text-accent dark:text-primary">
-            <CheckCircle2 className="size-4" />
-            {estudio.enviado(submittedAt ? new Date(submittedAt).toLocaleString('pt-BR') : null)}
-          </p>
-          {mudouDepoisDoEnvio ? (
-            <p className="sz-lesson-draft-outdated text-sm font-medium">{rascunho.mudouProjeto}</p>
-          ) : null}
-          {contaNote ? <p className="text-sm text-muted-foreground">{contaNote}</p> : null}
-          {/* O professor carimbou "já conferi". Não é nota: é ele dizendo que viu. */}
-          {reviewed ? (
-            <p className="flex items-center gap-2 text-sm text-success">
-              <CheckCheck className="size-4" />
-              {estudio.conferido}
-            </p>
-          ) : null}
-        </div>
-      ) : (
-        <p className="text-xs text-muted-foreground">
-          {player?.submissionAllowedBlockIds && !player.submissionAllowedBlockIds.includes(blockId)
-            ? estudio.continueConstruindo
-            : estudio.paraConcluir}
-        </p>
-      )}
+      <div className={cn('contents', kids && expanded && 'order-2 block p-2 empty:hidden')}>
+        <EstadoDoEnvio
+          enviado={submitted}
+          frase={
+            submitted
+              ? estudio.enviado(quandoFoiEnviado(submittedAt, kids))
+              : player?.submissionAllowedBlockIds &&
+                  !player.submissionAllowedBlockIds.includes(blockId)
+                ? estudio.continueConstruindo
+                : estudio.paraConcluir
+          }
+          mudou={mudouDepoisDoEnvio ? rascunho.mudouProjeto : null}
+          conta={contaNote}
+          visto={reviewed ? estudio.conferido : null}
+          falha={error}
+          onTentar={() => void submit()}
+          cheia={expanded}
+        />
+      </div>
 
-      <Dialog
-        open={confirmOpen}
-        onClose={() => setConfirmOpen(false)}
-        title={submitted ? estudio.confirmarReenviar : estudio.confirmarEnviar}
-        footer={
-          <>
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={() => setConfirmOpen(false)}
-              disabled={submitting}
-            >
-              {explorador ? 'Agora não' : 'Cancelar'}
-            </Button>
-            <Button
-              size="sm"
-              onClick={() => {
-                setConfirmOpen(false)
-                void submit()
-              }}
-              disabled={submitting || voiceBusy}
-            >
-              <Send className="size-4" />
-              {submitted ? 'Reenviar' : 'Enviar'}
-            </Button>
-          </>
-        }
-      >
-        <p className="text-sm text-muted-foreground">
-          {submitted ? estudio.vaiReceberDeNovo : estudio.vaiReceber} Você pode continuar editando e
-          enviar de novo quando quiser.
-        </p>
-        {explorador ? (
-          // Quem ainda está aprendendo a ler ouve a janela antes de enviar.
-          <ZappyOuvirButton
-            className="mt-3"
-            textos={[
-              submitted ? estudio.confirmarReenviar : estudio.confirmarEnviar,
-              submitted ? estudio.vaiReceberDeNovo : estudio.vaiReceber,
-              'Você pode continuar editando e enviar de novo quando quiser.',
-              ...(templateWarning
-                ? ['Ele ainda está igual ao começo. Quer mudar uma coisa antes?']
-                : []),
-            ]}
-            rotulo="Ouvir antes de enviar"
-          />
-        ) : null}
-        {templateWarning ? (
-          explorador ? (
-            <div className="mt-3 flex flex-wrap items-center gap-3 rounded-2xl bg-[#fff3c4] px-4 py-3 text-[#5b3a00]">
-              <Lightbulb className="size-6 shrink-0" aria-hidden />
-              <p className="min-w-0 flex-[1_1_14rem] font-extrabold">
-                Ele ainda está igual ao começo. Quer mudar uma coisa antes?
-              </p>
-              <Button variant="outline" size="sm" onClick={() => setConfirmOpen(false)}>
-                <Undo2 className="size-4" />
-                Voltar e mudar
-              </Button>
-            </div>
-          ) : (
-            <p className="mt-3 text-sm font-medium text-destructive">
-              {estudio.avisoProjetoInicial}
-            </p>
-          )
-        ) : null}
-        {resumoTestes ? (
-          <p role="status" className="mt-3 rounded-lg bg-muted/60 px-3 py-2 text-sm">
-            <b>Casos de teste:</b> {resumoTestes.passed} de {resumoTestes.total}{' '}
-            {resumoTestes.passed === 1 ? 'passou' : 'passaram'}
-            {resumoTestes.firstFailed ? ` · falhou: ${resumoTestes.firstFailed}` : ''}.
-          </p>
-        ) : null}
-        <div className="mt-4 flex flex-col gap-1.5">
-          <div className="flex items-center gap-2">
-            <label
-              htmlFor="studio-teacher-message"
-              className={convite ? 'sz-display text-lg' : 'font-medium text-sm'}
-            >
-              {convite ?? estudio.recado}{' '}
-              <span className="font-normal text-sm text-muted-foreground">(opcional)</span>
-            </label>
-            {convite && !voiceBusy ? (
-              <ZappyOuvirButton compacto textos={[convite]} rotulo="Ouvir a pergunta" />
-            ) : null}
-          </div>
-          <Textarea
-            id="studio-teacher-message"
-            value={message}
-            onChange={(e) => {
-              setMessage(e.target.value.slice(0, MESSAGE_MAX))
-              if (!e.target.value.trim()) setMessageSpoken(false)
-            }}
-            maxLength={MESSAGE_MAX}
-            rows={3}
-            disabled={submitting}
-            placeholder={
-              convite ? 'Se quiser, conte o que achou da brincadeira.' : estudio.recadoExemplo
-            }
-          />
-          {player?.voiceInput ? (
-            <VoiceInputButton
-              teamMessage
-              viewerId={player.viewerId}
-              value={message}
-              maxLength={MESSAGE_MAX}
-              onChange={setMessage}
-              onSpoken={() => setMessageSpoken(true)}
-              onBusyChange={setVoiceBusy}
-              textareaId="studio-teacher-message"
-              destaque={cena.faisca}
-              disabled={submitting}
-            />
-          ) : null}
-        </div>
-      </Dialog>
+      {confirmOpen ? (
+        <JanelaDeEnvio
+          titulo={submitted ? estudio.confirmarReenviar : estudio.confirmarEnviar}
+          frases={[
+            submitted ? estudio.vaiReceberDeNovo : estudio.vaiReceber,
+            'Você pode continuar editando e enviar de novo quando quiser.',
+          ]}
+          rotulo={submitted ? 'Reenviar' : 'Enviar'}
+          capa={async () => (await studioMod?.loadProjectThumbForCloud(projectId, storage)) ?? null}
+          recado={{
+            id: 'studio-teacher-message',
+            pergunta: convite ?? estudio.recado,
+            exemplo: convite
+              ? 'Se quiser, conte o que achou da brincadeira.'
+              : estudio.recadoExemplo,
+            texto: message,
+            maximo: MESSAGE_MAX,
+            onMudar: setMessage,
+            onFalado: setMessageSpoken,
+            onOcupado: setVoiceBusy,
+            voz: player?.voiceInput ? { viewerId: player.viewerId, destaque: cena.faisca } : null,
+          }}
+          igualAoComeco={
+            templateWarning
+              ? explorador
+                ? {
+                    frase: 'Ele ainda está igual ao começo. Quer mudar uma coisa antes?',
+                    voltar: true,
+                  }
+                : { frase: estudio.avisoProjetoInicial, voltar: false }
+              : null
+          }
+          testes={
+            resumoTestes
+              ? `${resumoTestes.passed} de ${resumoTestes.total} ${resumoTestes.passed === 1 ? 'passou' : 'passaram'}${resumoTestes.firstFailed ? ` · falhou: ${resumoTestes.firstFailed}` : ''}`
+              : null
+          }
+          enviando={submitting}
+          parado={voiceBusy}
+          onEnviar={() => {
+            setConfirmOpen(false)
+            void submit()
+          }}
+          onFechar={() => setConfirmOpen(false)}
+        />
+      ) : null}
 
-      <Dialog
-        open={enviou}
-        onClose={() => setEnviou(false)}
-        title="Seu jogo foi!"
-        footer={
-          <Button size="sm" onClick={() => setEnviou(false)}>
-            <ArrowRight className="size-4" />
-            Continuar a aula
-          </Button>
-        }
-      >
-        <div className="flex items-center gap-4">
-          <ZappyStill expression="celebrating" className="size-20 shrink-0" />
-          <p className="min-w-0 flex-1 font-extrabold text-lg">{JOGO_FOI}</p>
-          <ZappyOuvirButton compacto textos={['Seu jogo foi!', JOGO_FOI]} className="fx-ouvir" />
-        </div>
-      </Dialog>
+      {enviou ? <JanelaDeEnviado titulo="Seu jogo foi!" onFechar={() => setEnviou(false)} /> : null}
 
-      <Dialog
-        open={syncOpen}
-        onClose={() => setSyncOpen(false)}
-        title="Trazer o que você enviou?"
-        footer={
-          <>
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={() => setSyncOpen(false)}
-              disabled={syncing}
-            >
-              Cancelar
-            </Button>
-            <Button size="sm" onClick={() => void doSync()} disabled={syncing}>
-              {syncing ? <Spinner /> : null}
-              Trazer
-            </Button>
-          </>
-        }
-      >
-        <p className="text-sm text-muted-foreground">{estudio.trazerExplica}</p>
-        {syncNote ? <p className="mt-2 text-sm text-destructive">{syncNote}</p> : null}
-      </Dialog>
+      {syncOpen ? (
+        <Pergunta
+          titulo="Trazer o que você enviou?"
+          frases={[estudio.trazerExplica]}
+          figura={<Ladrilho icone={Download} cor="verde" className="kz-ladrilho--grande" />}
+          falha={syncNote}
+          onFechar={() => setSyncOpen(false)}
+          acao={{
+            rotulo: 'Trazer',
+            icone: Download,
+            fazendo: syncing && 'Trazendo',
+            onClick: () => void doSync(),
+          }}
+        />
+      ) : null}
 
-      {explorador && otherOpen ? (
-        <DuasVersoesDoExplorador
-          titulo="Este jogo mudou em outro computador."
+      {otherOpen ? (
+        <OutraVersao
+          coisa="jogo"
           icone={Gamepad2}
           carregar={lerVersoes}
           trocando={swapping}
@@ -1976,55 +1904,23 @@ function LessonStudioBlockView({
           onFechar={() => setOtherOpen(false)}
         />
       ) : null}
-      <Dialog
-        open={otherOpen && !explorador}
-        onClose={() => setOtherOpen(false)}
-        title={rascunho.outraVersaoTitulo}
-        footer={
-          <>
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={() => setOtherOpen(false)}
-              disabled={swapping}
-            >
-              Cancelar
-            </Button>
-            <Button size="sm" onClick={() => void doSwap()} disabled={swapping}>
-              {swapping ? <Spinner /> : <ArrowLeftRight className="size-4" />}
-              {rascunho.trazer}
-            </Button>
-          </>
-        }
-      >
-        <p className="text-sm text-muted-foreground">{rascunho.outraVersaoExplica}</p>
-        {otherNote ? <p className="mt-2 text-sm text-destructive">{otherNote}</p> : null}
-      </Dialog>
 
-      <Dialog
-        open={restartOpen}
-        onClose={() => setRestartOpen(false)}
-        title="Recomeçar do projeto inicial?"
-        footer={
-          <>
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={() => setRestartOpen(false)}
-              disabled={restarting}
-            >
-              Cancelar
-            </Button>
-            <Button size="sm" onClick={() => void doRestart()} disabled={restarting}>
-              {restarting ? <Spinner /> : <RotateCcw className="size-4" />}
-              Recomeçar
-            </Button>
-          </>
-        }
-      >
-        <p className="text-sm text-muted-foreground">{estudio.recomecarExplica}</p>
-        {restartNote ? <p className="mt-2 text-sm text-destructive">{restartNote}</p> : null}
-      </Dialog>
+      {restartOpen ? (
+        <Pergunta
+          titulo="Recomeçar do projeto inicial?"
+          frases={[estudio.recomecarExplica]}
+          figura={<Ladrilho icone={RotateCcw} cor="azul" className="kz-ladrilho--grande" />}
+          falha={restartNote}
+          onFechar={() => setRestartOpen(false)}
+          acao={{
+            rotulo: 'Recomeçar',
+            icone: RotateCcw,
+            papel: 'denovo',
+            fazendo: restarting && 'Recomeçando',
+            onClick: () => void doRestart(),
+          }}
+        />
+      ) : null}
     </div>
   )
 }

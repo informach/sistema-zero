@@ -1,5 +1,5 @@
 import { clsx } from 'clsx'
-import { Check, Play, Star } from 'lucide-react'
+import { Check, Flame, Play, Star } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { Desenho } from './icone'
 import type { CorDeFuncao } from './regua'
@@ -109,6 +109,30 @@ export function Partes({
   )
 }
 
+/** O alto da aula: um pedaço por parte. A de agora tem contorno, e não só cor. */
+export function BarraDePartes({ estados }: { estados: readonly EstadoDaParte[] }) {
+  const agora = estados.indexOf('agora')
+  return (
+    <ol
+      className="kz-barra-partes"
+      aria-label={agora < 0 ? 'Partes da aula' : `Parte ${agora + 1} de ${estados.length}`}
+    >
+      {estados.map((estado, i) => (
+        <li
+          // biome-ignore lint/suspicious/noArrayIndexKey: a ordem das partes é fixa na aula
+          key={i}
+          data-estado={estado}
+          aria-current={estado === 'agora' ? 'step' : undefined}
+        >
+          <span className="kz-so-leitor">
+            Parte {i + 1}, {DITO[estado]}
+          </span>
+        </li>
+      ))}
+    </ol>
+  )
+}
+
 /** Quantas bolinhas cabem numa linha do celular. */
 const CABEM = 8
 
@@ -169,9 +193,19 @@ const DIAS = [
 ] as const
 
 /** A semana dos dias seguidos, de segunda a domingo. O dia de hoje fica contornado. */
-export function Semana({ feitos, hoje }: { feitos: readonly boolean[]; hoje: number }) {
+export function Semana({
+  feitos,
+  hoje,
+  fogo = false,
+}: {
+  feitos: readonly boolean[]
+  /** A posição do dia de hoje, a partir da segunda-feira. */
+  hoje?: number
+  /** Na página dos dias seguidos: o foguinho no lugar do desenho de certo, aceso ou apagado. */
+  fogo?: boolean
+}) {
   return (
-    <ol aria-label="Dias da semana" className="kz-semana">
+    <ol aria-label="Dias da semana" className={clsx('kz-semana', fogo && 'kz-semana--fogo')}>
       {DIAS.map(([letra, nome], i) => (
         <li
           key={nome}
@@ -180,7 +214,13 @@ export function Semana({ feitos, hoje }: { feitos: readonly boolean[]; hoje: num
           data-hoje={i === hoje || undefined}
         >
           <span aria-hidden>{letra}</span>
-          <i aria-hidden>{feitos[i] ? <Desenho icone={Check} traco={3.6} /> : null}</i>
+          <i aria-hidden>
+            {fogo ? (
+              <Desenho icone={Flame} />
+            ) : feitos[i] ? (
+              <Desenho icone={Check} traco={3.6} />
+            ) : null}
+          </i>
         </li>
       ))}
     </ol>

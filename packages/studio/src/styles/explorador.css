@@ -14,7 +14,7 @@
     --sz-jogo-figura: 3.625rem;
     /* A folga do documento do palco, para o contorno e o degrau dos botões (`palcoExplorador.ts`). */
     --sz-jogo-folga: 6px;
-    container: sz-jogo / inline-size;
+    container: sz-jogo / size;
     background: var(--sz-card);
     color: var(--sz-ink);
     font-family: var(--font-family-sans);
@@ -85,7 +85,13 @@
   /* ── O palco: a largura toda, na proporção da cena, com a linha dos botões em cima ── */
   .sz-jogo > .sz-cena-palco {
     margin-inline: calc(var(--sz-jogo-margem) - var(--sz-jogo-folga));
-    height: calc((100cqw - 2 * var(--sz-jogo-margem)) * 600 / 1180 + 76px);
+    --sz-jogo-inteiro: calc((100cqw - 2 * var(--sz-jogo-margem)) * 600 / 1180 + 76px);
+    height: var(--sz-jogo-inteiro);
+  }
+  /* Com pouca altura (a aula na tela toda), a cena diminui até os personagens e os cenários caberem
+     sem rolar: 426px é o que há em cima e embaixo dela. Em "Jogo maior" quem manda é a cena. */
+  .sz-jogo:not([data-maior]) > .sz-cena-palco {
+    height: clamp(min(var(--sz-jogo-inteiro), 280px), 100cqh - 426px, var(--sz-jogo-inteiro));
   }
 
   /* ── Personagens e Cenários ── */
@@ -487,7 +493,7 @@
   }
   .sz-mesa__botoes {
     position: absolute;
-    right: 30px;
+    right: 24px;
     bottom: 26px;
     display: grid;
     gap: 9px;
@@ -500,7 +506,8 @@
     box-shadow: 0 var(--fx-relevo) 0 var(--kz-vermelho-degrau);
     color: #fff;
   }
-  [data-sz-explorador] .blocklyTrash {
+  /* A mesa anda com o dedo ou com a roda, e "Achar os blocos" volta para eles. */
+  [data-sz-explorador] :is(.blocklyTrash, .blocklyMainWorkspaceScrollbar) {
     display: none;
   }
   /* No celular, por cima do Rodar que flutua no canto. Sem altura para os quatro, dois a dois. */
@@ -510,7 +517,8 @@
       bottom: 92px;
     }
   }
-  @container sz-mesa (height < 400px) {
+  /* No celular a paleta fica em cima e toma parte da altura. */
+  @container sz-mesa (height < 400px) or ((width < 480px) and (height < 560px)) {
     .sz-mesa__botoes {
       grid-template-columns: repeat(2, auto);
     }

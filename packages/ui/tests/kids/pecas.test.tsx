@@ -16,7 +16,10 @@ import {
   Campo,
   Cartao,
   Cartaz,
+  Conquista,
   Destaque,
+  Dias,
+  diaPorExtenso,
   Escolhas,
   Estrelas,
   FaixaDeResposta,
@@ -39,10 +42,12 @@ import {
   Passos,
   Porta,
   Progresso,
+  proximosDias,
   Recolhivel,
   Selo,
   Semana,
   Tabela,
+  tocarDia,
   VerMais,
   Voltar,
 } from '../../src/kids'
@@ -566,4 +571,56 @@ describe('as variações do Início', () => {
     expect(tela).toContain('kz-lugar-do-painel--preso')
     expect(html(<PainelDaPlataforma>Me ajuda</PainelDaPlataforma>)).toContain('--preso')
   })
+})
+
+describe('Dias seguidos', () => {
+  const semana = [true, true, false, false, false, false, false]
+
+  test('na página dos dias, todo dia tem o foguinho, e só o feito fica aceso', () => {
+    const fogo = html(<Semana feitos={semana} hoje={1} fogo />)
+    expect(fogo.match(/lucide-flame/g)).toHaveLength(7)
+    expect(fogo.match(/data-feito/g)).toHaveLength(2)
+    expect(html(<Semana feitos={semana} hoje={1} />)).not.toContain('lucide-flame')
+  })
+
+  test('o período é tocado no primeiro e no último dia, em qualquer ordem', () => {
+    const vazio = { inicio: null, fim: null }
+    const comeco = tocarDia(vazio, '2027-01-05')
+    expect(comeco).toEqual({ inicio: '2027-01-05', fim: null })
+    expect(tocarDia(comeco, '2027-01-01')).toEqual({ inicio: '2027-01-01', fim: '2027-01-05' })
+    const inteiro = tocarDia(comeco, '2027-01-08')
+    expect(inteiro).toEqual({ inicio: '2027-01-05', fim: '2027-01-08' })
+    expect(tocarDia(inteiro, '2027-01-02')).toEqual({ inicio: '2027-01-02', fim: null })
+  })
+
+  test('as duas semanas começam hoje, passam pela virada do ano e dizem cada dia por extenso', () => {
+    const hoje = new Date(2026, 11, 28)
+    expect(proximosDias(hoje, 14).at(-1)).toBe('2027-01-10')
+    expect(diaPorExtenso('2027-01-02')).toBe('sábado, 2 de janeiro')
+    const dias = html(
+      <Dias
+        rotulo="Dias da viagem"
+        hoje={hoje}
+        periodo={{ inicio: '2027-01-01', fim: '2027-01-05' }}
+        onMudar={nada}
+      />,
+    )
+    expect(dias.match(/<button/g)).toHaveLength(14)
+    expect(dias.match(/aria-pressed="true"/g)).toHaveLength(5)
+    expect(dias).toContain('aria-label="segunda-feira, 28 de dezembro"')
+  })
+})
+
+test('a conquista que falta fica sem cor, diz como ganhar e mostra a conta', () => {
+  const falta = html(
+    <Conquista icone={Lightbulb} cor="rosa" nome="Semana em chamas" frase="7 dias" falta>
+      <Progresso feito={5} total={7} rotulo="Semana em chamas" conta="5 de 7" />
+    </Conquista>,
+  )
+  expect(falta).toContain('Para ganhar: ')
+  expect(falta).toContain('5 de 7')
+  expect(falta).not.toContain('--kz-rosa')
+  const ganha = html(<Conquista icone={Lightbulb} cor="rosa" nome="Na mosca!" frase="Acertou" />)
+  expect(ganha).toContain('--kz-rosa')
+  expect(ganha).not.toContain('Para ganhar')
 })

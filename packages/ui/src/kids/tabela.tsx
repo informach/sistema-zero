@@ -43,6 +43,7 @@ export type ColunaDaTabela = string | { nome: string; fica: true }
  */
 export function Tabela({
   rotulo,
+  primeira = 'Nome',
   colunas,
   grupos,
   linhas,
@@ -52,6 +53,8 @@ export function Tabela({
 }: {
   /** O que a lista é, para o leitor de tela: "Minhas criações". */
   rotulo: string
+  /** O nome da primeira coluna, quando não é "Nome": "O que testei". */
+  primeira?: string
   colunas: readonly ColunaDaTabela[]
   palavraDeAbrir?: string
   estreita?: 'linha' | 'cartao'
@@ -72,7 +75,7 @@ export function Tabela({
     >
       <thead>
         <tr>
-          <th scope="col">Nome</th>
+          <th scope="col">{primeira}</th>
           {nomes.map((nome) => (
             <th key={nome} scope="col">
               {nome}

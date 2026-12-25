@@ -3,7 +3,8 @@ import { Check, Monitor, RefreshCw, Star, X } from 'lucide-react'
 import type { CSSProperties, ReactNode } from 'react'
 import { Botao } from './botao'
 import { Desenho } from './icone'
-import type { Icone } from './tipos'
+import type { CorDeFuncao } from './regua'
+import { type Icone, tinta } from './tipos'
 
 /**
  * `feito` verde, `agora` azul, `novo` amarelo, `premio` moedas e dias, `lembrete` azul claro, e
@@ -26,6 +27,27 @@ export function Selo({
   return (
     <span className={clsx('kz-selo', tipo !== 'neutro' && `kz-selo--${tipo}`, className)}>
       {icone ? <Desenho icone={icone} traco={3} /> : null}
+      {children}
+    </span>
+  )
+}
+
+/**
+ * O verbo de cada parte da aula, em maiúsculas: Assista e O Zappy fala azuis, Faça você verde, Crie
+ * roxo, Responda laranja. Sem cor, o cinza do que ainda está em preparo.
+ */
+export function RotuloDaAtividade({
+  icone,
+  cor,
+  children,
+}: {
+  icone: Icone
+  cor?: CorDeFuncao
+  children: ReactNode
+}) {
+  return (
+    <span className="kz-rotulo" style={cor && tinta(cor)}>
+      <Desenho icone={icone} />
       {children}
     </span>
   )

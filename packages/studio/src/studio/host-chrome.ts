@@ -103,6 +103,11 @@ export interface StudioHostChrome {
   frame?: EditorFrameInfo | null
   /** O "Ouvir" com a voz do Zappy (só o Kids manda). */
   listen?: StudioHostListen
+  /**
+   * Os botões da AULA no fim da barra (Vídeo, Recomeçar, Reduzir, Enviar meu projeto), quando a
+   * atividade ocupa a tela toda. Só a barra das faixas do design system os mostra.
+   */
+  actions?: ReactNode
 }
 
 const StudioHostChromeContext = createContext<StudioHostChrome | null>(null)

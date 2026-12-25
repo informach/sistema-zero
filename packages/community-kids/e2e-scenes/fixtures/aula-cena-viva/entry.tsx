@@ -1,5 +1,5 @@
 /** A parte de uma aula da Cena Viva no player de verdade. Quem serve é o `serve.ts` desta pasta. */
-import { PecasDoKids } from '@sistemazero/ui/kids'
+import { AgeBandSchema } from '@sistemazero/core/age-bands'
 import '../../../tests/e2e/fixtures/edisvg-process.js'
 import { FocusModeProvider } from '@sistemazero/member-shell/components/creator/focus-mode'
 import { createRoot } from 'react-dom/client'
@@ -9,14 +9,20 @@ import { LessonPlayer } from '../../../src/app/(app)/cursos/[slug]/aulas/[lesson
 import { KidsLessonCopy } from '../../../src/components/kids/kids-lesson-copy'
 import { LessonCompletionRefreshProvider } from '../../../src/components/kids/lesson-completion-refresh'
 import { EstadosDaFaixaKids } from '../../../src/components/kids/moldura/estados-da-faixa-kids'
+import { Providers } from '../../../src/components/providers'
 
 const PERFIL = '11111111-1111-4111-8111-111111111111'
 const aula = await (await fetch(`/aula.json${location.search}`)).json()
-document.documentElement.dataset.band = 'explorador'
+// `?faixa=construtor` mostra a mesma parte na roupa de outra faixa.
+const faixa = AgeBandSchema.catch('explorador').parse(
+  new URLSearchParams(location.search).get('faixa'),
+)
+const cenaViva = faixa === 'faisca' || faixa === 'explorador' ? faixa : undefined
+document.documentElement.dataset.band = faixa
 const raiz = document.getElementById('root')
 if (!raiz) throw new Error('Sem raiz')
 createRoot(raiz).render(
-  <PecasDoKids>
+  <Providers>
     <LessonParityPreview>
       <EstadosDaFaixaKids>
         <FocusModeProvider viewerId={PERFIL}>
@@ -31,8 +37,8 @@ createRoot(raiz).render(
                   viewerId={PERFIL}
                   ratingViewer={{ name: 'Raio Azul', age: null, avatarUrl: null }}
                   shareUrl={null}
-                  creatorBand="explorador"
-                  cenaViva="explorador"
+                  creatorBand={faixa}
+                  cenaViva={cenaViva}
                   moedas={12}
                   voiceInput
                 />
@@ -42,5 +48,5 @@ createRoot(raiz).render(
         </FocusModeProvider>
       </EstadosDaFaixaKids>
     </LessonParityPreview>
-  </PecasDoKids>,
+  </Providers>,
 )

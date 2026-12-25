@@ -818,8 +818,21 @@ Aula do Explorador (24/12/2026): o app pode desenhar o "Preciso de ajuda" pelo `
 player (`LessonHelpFormView`; o envio continua no `LessonSections`, que recebe o texto em `send`) e
 abrir de fora pelo `helpOpener`; sem ele, tudo como antes. `LessonSectionStatus` com `ouvir` mostra só
 o que falta. A avaliação do curso (`avaliar-curso-explorador.tsx`) grava passo a passo pela mesma rota.
-A "outra versão" vira duas cartas com a hora (`duas-versoes-explorador.tsx`, sob demanda) no Estúdio,
-no Pinta e no Molda da aula: "O daqui" só fecha e "O outro" chama a mesma troca das outras faixas.
+
+### Criar dentro da aula (25/12/2026)
+
+O Estúdio, o Pinta e o Molda da aula têm a mesma moldura, em `components/atividade/`: `AcoesDaAtividade`
+(os botões do alto), `JanelaDeEnvio` e `JanelaDeEnviado`, `EstadoDoEnvio` (o que aconteceu com o envio),
+`OutraVersao` (duas cartas com a hora) e `Pergunta` (Recomeçar, Trazer). Cada uma tem a versão do Kids,
+nas peças do design system (`usePecasDoKids()`), e a das outras comunidades. O bloco só diz o que
+acontece; botão ou janela nova entra nessa pasta, nunca dentro de um dos três blocos.
+
+- No Explorador, com o Estúdio na tela toda, os botões da aula entram na barra do próprio Estúdio
+  (`StudioHostChrome.actions`) e o selo "Guardado" vai junto. Fora da tela toda, ficam na linha do
+  "Crie", com o selo.
+- "Objetivos do projeto" usa `ObjetivosDoProjeto` no Kids. Na tela toda é uma barra no pé e a lista
+  sobe por cima do trabalho. As classes `sz-lesson-objectives-action` e `sz-lesson-objectives-feedback`
+  (com `data-tone`) não têm estilo no Kids: são os ganchos do palco de gravação (`palco-gravacao`).
 
 Parte 2 (16/12/2026): `SeloDeSalvarDaFaixa` (peça opcional `Selo` do provedor) embrulha a pílula do
 `lesson-draft-status.tsx` nos blocos do Pinta, Molda, Estúdio e Pensa. `estadoDoSelo` traduz o
@@ -4288,7 +4301,7 @@ Aventura) e o adulto dizia seção e professor; a unificação juntou os dois.
 - **`secoes.preparando`/`pronta`/`prontaUltima`** (a faixa "o que falta para seguir") e
   **`secoes.duvida`** (o rótulo do pedido de ajuda): os dois apps leem "parte".
 - **`estudio.enviado(quando)` e `pinta.enviado(quando)` são FUNÇÕES** (a data do envio ou `null`): "Projeto
-  enviado!" ou "Projeto enviado! Foi em <data>.", nos dois apps. Emendar a data num texto que já fecha com
+  enviado!" ou "Projeto enviado! Foi <quando>.", nos dois apps. Emendar a data num texto que já fecha com
   "!" saía "enviado! em…". O título da confirmação do Pinta também está no `LessonCopy`
   (`pinta.confirmarEnviar`/`confirmarReenviar`); o botão dela segue "Enviar". ⚠️ O rótulo do recado do
   Estúdio é só "Recado": o componente completa com "(opcional)". O da galeria já vem completo ("Recado

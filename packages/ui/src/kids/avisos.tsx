@@ -244,6 +244,46 @@ export function AvisoDeFalha({
 }
 
 /**
+ * O que a pessoa precisa saber do próprio trabalho, sem parar o que está fazendo: foi enviado, mudou
+ * depois de enviar, não guardou, está igual ao começo. Fica ali mesmo, com um ladrilho, a frase e no
+ * máximo dois botões.
+ */
+export function Lembrete({
+  icone,
+  tom = 'lembrar',
+  urgente = false,
+  ouvir,
+  acoes,
+  className,
+  children,
+}: {
+  icone: Icone
+  /** `lembrar` é amarelo, `feito` é verde e `mudou` é azul. */
+  tom?: 'lembrar' | 'feito' | 'mudou'
+  /** Não deu certo agora: o leitor de tela conta na hora. */
+  urgente?: boolean
+  ouvir?: ReactNode
+  acoes?: ReactNode
+  className?: string
+  children: ReactNode
+}) {
+  return (
+    <div
+      role={urgente ? 'alert' : 'status'}
+      data-tom={tom}
+      className={clsx('kz-lembrete', className)}
+    >
+      <Ladrilho icone={icone} cor={DO_LEMBRETE[tom]} />
+      <p>{children}</p>
+      {ouvir}
+      {acoes}
+    </div>
+  )
+}
+
+const DO_LEMBRETE = { lembrar: 'amarelo', feito: 'verde', mudou: 'azul' } as const
+
+/**
  * Diz se deu certo e qual é o próximo passo, no pé da tela. Muda a cor, o desenho e a palavra; a
  * que ainda não deu certo é amarela, nunca vermelha.
  */

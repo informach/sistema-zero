@@ -278,11 +278,11 @@ baixo), como o Criar; só a criação aberta recolhe. Quem diz é o `galleryNav`
 
 Canvas "Estados da Faísca, parte 2: o que ficou para depois" (artifact 1sR1FXtdXRfF9J5FXZQVXv).
 Só a Faísca muda; as outras faixas seguem com o de sempre.
-- **Selo de salvar da aula** (`faisca/faisca-selo.tsx`, `FaiscaSelo`): entra pelo `Selo` do
-  `EstadosDaFaixaKids` (o `SeloDeSalvarDaFaixa` do member-shell). "Guardado" e "Guardado aqui" em
-  pílula grande; "Guardando" só depois de 1 s; "Não guardou agora" (com o que fica na tela, por
-  ferramenta, e "Tentar de novo") e "Esta tela precisa atualizar" (com "Nada se perde.") num cartão
-  com o Zappy e o Ouvir. Só os dois problemas são anunciados.
+- **Selo de salvar da aula** (`moldura/selo-de-guardar.tsx`, `SeloDeGuardar`): uma peça nas sete
+  faixas desde 25/12/2026, pelo `Selo` do `EstadosDaFaixaKids`. "Guardado" e "Guardado aqui" na
+  pílula; "Guardando" só depois de 1 s; "Não guardou agora" (com o que fica na tela, por ferramenta,
+  e "Tentar de novo") e "Esta tela precisa atualizar" (com "Nada se perde.") no `Lembrete`. Só os
+  dois problemas são anunciados.
 - **Baú da trilha** (`TrackChest faisca`): a falha deixa o recado parado ao lado do baú ("O baú não
   abriu / O prêmio continua lá dentro.", Ouvir e "Tentar de novo"), no lugar do toast.
 - **Recados** (`faisca/faisca-recados.tsx`): na Faísca, o retorno do pedido de ajuda é o cartão
@@ -292,7 +292,7 @@ Só a Faísca muda; as outras faixas seguem com o de sempre.
 - **Passagem entre editores:** Pensa → Estúdio e "Meus desenhos" (CLAUDE.md do pensa), a faixa
   "Minha ideia" que não vem e a importação do Pinta e do Molda no Estúdio (CLAUDE.md do studio).
 - ⚠️ O Ouvir dessas peças lê só frases fixas; nunca o texto do pedido nem nome de criação.
-- Testes: `tests/faisca-selo.test.tsx`, os casos da Faísca de `support-routing.test.tsx` e de
+- Testes: `tests/selo-de-guardar.test.tsx`, os casos da Faísca de `support-routing.test.tsx` e de
   `track-chest.test.tsx`.
 
 ## Esperas e falhas: uma peça só nas sete faixas (25/12/2026)

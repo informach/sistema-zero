@@ -1,6 +1,5 @@
 'use client'
 
-import { creatorBandVisual } from '@sistemazero/core/creator-tools/band-visual'
 import { awaitWithSignal } from '@sistemazero/core/http'
 import type {
   ProjectObjectiveResult,
@@ -10,6 +9,7 @@ import type {
 } from '@sistemazero/core/learning'
 import type { StudioHandle } from '@sistemazero/studio'
 import { Button } from '@sistemazero/ui/button'
+import { Botao, type ObjetivoDoProjeto, ObjetivosDoProjeto } from '@sistemazero/ui/kids'
 import {
   CheckCircle2,
   ChevronDown,
@@ -25,6 +25,7 @@ import { apiSend } from '../../lib/api'
 import { falasDosObjetivos } from '../../lib/falas-dos-objetivos'
 import { codigoDoErro } from '../../lib/lesson-copy'
 import type { GamificationDelta } from '../../lib/types'
+import { useFaixaDaAtividade } from '../atividade/faixa'
 import { EsperaDaFaixa } from '../estados/estados-da-faixa'
 import { useLessonCopy } from '../lesson-copy-context'
 import { useLessonPlayer } from '../lesson-player-context'
@@ -45,11 +46,14 @@ export function SectionProjectCheck({
   handleRef,
   subscribeProjectChanges,
   live,
+  cheia = false,
 }: {
   blockId: string
   handleRef: RefObject<StudioHandle | null>
   subscribeProjectChanges?: ProjectChangeSubscriber
   live?: { key: string; prepare(signal: AbortSignal): Promise<SectionProjectLiveContext> }
+  /** O Estúdio está na tela toda: no Kids, os objetivos viram a barra do pé. */
+  cheia?: boolean
 }) {
   const player = useLessonPlayer()
   const check = player?.sectionProjectCheck
@@ -60,6 +64,7 @@ export function SectionProjectCheck({
       handleRef={handleRef}
       subscribeProjectChanges={subscribeProjectChanges}
       live={live}
+      cheia={cheia}
     />
   )
 }
@@ -73,6 +78,12 @@ type CheckResponse = {
 
 type Estado = 'passed' | 'failed' | 'unchecked'
 
+const NO_KIDS = {
+  passed: { estado: 'feito', lido: 'estadoCumprido' },
+  failed: { estado: 'quase', lido: 'estadoFalta' },
+  unchecked: { estado: 'falta', lido: 'estadoNaoVerificado' },
+} as const
+
 /** O contêiner da verificação dorme depois de 5 min parado; reaquecer a cada 3 min o mantém. */
 const AQUECER_A_CADA_MS = 3 * 60_000
 
@@ -80,12 +91,15 @@ function ObjectivesCard({
   handleRef,
   subscribeProjectChanges,
   live,
+  cheia,
 }: {
   handleRef: RefObject<StudioHandle | null>
   subscribeProjectChanges?: ProjectChangeSubscriber
   live?: { key: string; prepare(signal: AbortSignal): Promise<SectionProjectLiveContext> }
+  cheia: boolean
 }) {
   const player = useLessonPlayer()
+  const { kids, primeiras: ouvir } = useFaixaDaAtividade()
   const { verificacao, erroDoServidor } = useLessonCopy()
   const titleId = useId()
   const detailsId = useId()
@@ -141,8 +155,6 @@ function ObjectivesCard({
   const completed = progressItems.filter((o) => estadoDe(o.id) === 'passed').length
   // Na Faísca e no Explorador a criança ainda está aprendendo a ler: a faixa conta em voz alta o que
   // está na tela (23/12/2026, pedido dela: "manter o botão de ouvir em praticamente tudo").
-  const faixa = creatorBandVisual(player?.creatorBand)
-  const ouvir = faixa === 'faisca' || faixa === 'explorador'
   const falas = falasDosObjetivos({
     verificacao,
     objetivos: objectives,
@@ -329,6 +341,88 @@ function ObjectivesCard({
     }
   }
 
+  const botaoDeOuvir = ouvir ? (
+    // Uma fala por frase: a voz guardada do Zappy é procurada frase por frase.
+    <ZappyOuvirButton
+      key={falas.join('|')}
+      compacto
+      textos={falas}
+      rotulo="Ouvir os objetivos do projeto"
+    />
+  ) : null
+  const conferindo = busy ? (
+    // O projeto continua na tela enquanto o Zappy confere.
+    <EsperaDaFaixa
+      ferramenta="confere"
+      lugar="linha"
+      frase={runsGame ? 'Estou testando o seu jogo' : 'Estou conferindo o seu projeto'}
+      padrao={null}
+    />
+  ) : null
+
+  if (kids) {
+    const naLista = (itens: ProjectObjectiveView[]): ObjetivoDoProjeto[] =>
+      itens.map((objetivo) => {
+        const { estado, lido } = NO_KIDS[estadoDe(objetivo.id)]
+        return {
+          id: objetivo.id,
+          texto: objetivo.label,
+          estado,
+          lido: verificacao[lido],
+          antigo: stale && estado !== 'falta',
+          // A dica só aparece quando ajuda: depois de verificar, no que ainda não passou.
+          ...(estado === 'quase' && objetivo.hint
+            ? {
+                dica: (
+                  <>
+                    <b>{verificacao.dica}:</b> {objetivo.hint}
+                  </>
+                ),
+              }
+            : {}),
+        }
+      })
+    return (
+      <ObjetivosDoProjeto
+        titulo={verificacao.objetivos}
+        conta={`${required.length === 0 ? `${verificacao.extras}: ` : ''}${verificacao.progresso(completed, progressItems.length)}`}
+        aberta={detailsOpen}
+        onAbrir={() => setDetailsOpen((open) => !open)}
+        cheia={cheia}
+        comSelo={!ouvir}
+        objetivos={naLista(required)}
+        extras={naLista(extras)}
+        extraFrase={verificacao.extrasNota}
+        verificado={Boolean(shown)}
+        ouvir={botaoDeOuvir}
+        premio={xp ? verificacao.xp(xp) : null}
+        acao={
+          <Botao
+            papel="projeto"
+            icone={null}
+            className="sz-lesson-objectives-action"
+            ocupado={busy && (runsGame ? 'Testando' : 'Verificando')}
+            disabled={busy}
+            onClick={() => void verify()}
+          >
+            {verificacao.botao}
+          </Botao>
+        }
+      >
+        {conferindo}
+        {stale && shown ? <p className="kz-apoio">{verificacao.mudou}</p> : null}
+        {/* Sempre montada (região viva só anuncia o que muda dentro dela). */}
+        <p
+          role="status"
+          className="sz-lesson-objectives-feedback kz-objetivos__retorno"
+          data-tone={feedback?.tone}
+        >
+          {feedback?.text ?? ''}
+        </p>
+      </ObjetivosDoProjeto>
+    )
+  }
+
   return (
     <section
       className="sz-lesson-objectives flex shrink-0 flex-col gap-2 rounded-xl border bg-card px-3 py-2"
@@ -359,15 +453,7 @@ function ObjectivesCard({
           </button>
         </h3>
         <div className="flex flex-wrap items-center gap-3">
-          {ouvir ? (
-            // Uma fala por frase: a voz guardada do Zappy é procurada frase por frase.
-            <ZappyOuvirButton
-              key={falas.join('|')}
-              compacto
-              textos={falas}
-              rotulo="Ouvir os objetivos do projeto"
-            />
-          ) : null}
+          {botaoDeOuvir}
           <Button
             className="sz-lesson-objectives-action"
             variant={stale || !shown ? 'default' : 'outline'}
@@ -383,15 +469,7 @@ function ObjectivesCard({
           ) : null}
         </div>
       </div>
-      {busy ? (
-        // O projeto continua na tela enquanto o Zappy confere.
-        <EsperaDaFaixa
-          ferramenta="confere"
-          lugar="linha"
-          frase={runsGame ? 'Estou testando o seu jogo' : 'Estou conferindo o seu projeto'}
-          padrao={null}
-        />
-      ) : null}
+      {conferindo}
       <div
         id={detailsId}
         hidden={!detailsOpen}
