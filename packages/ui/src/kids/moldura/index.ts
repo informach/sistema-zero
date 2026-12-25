@@ -1,4 +1,7 @@
 export { iconeDeTexto } from '../icone-de-texto'
+export type { BotaoDoJogo, Liga } from './botao'
+export type { Bloco } from './conteudo'
 export { emTexto } from './em-texto'
 export { ICONES, type NomeDoIcone } from './icones'
-export { type BotaoDoJogo, type Jogo, TelaDeUmJogo, telaDoJogo } from './pecas'
+export { type JanelaDoJogo, janelaDoJogo, TITULO_DA_JANELA } from './janela'
+export { type FimDeUmJogo, type Jogo, TelaDeUmJogo, telaDoJogo } from './pecas'

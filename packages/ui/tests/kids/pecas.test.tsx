@@ -592,6 +592,7 @@ describe('pecas.css', () => {
       '--kz-papel',
       '--kz-marcado',
       '--kz-coluna',
+      '--kz-cena',
       '--kz-entre',
     ]
     const faltam = [...usadas].filter(

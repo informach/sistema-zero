@@ -1,6 +1,6 @@
 import { clsx } from 'clsx'
 import { Check, Cloud, RotateCcw } from 'lucide-react'
-import type { CSSProperties, ReactNode } from 'react'
+import type { ComponentPropsWithoutRef, CSSProperties, ReactNode } from 'react'
 import { Figura } from './fala'
 import { Desenho } from './icone'
 import { Ladrilho } from './ladrilho'
@@ -207,16 +207,17 @@ export function AvisoCurto({
   children: ReactNode
   icone?: Icone
   /** No máximo uma: "Trazer de volta". */
-  acao?: { nome: string; onClick: () => void }
+  acao?: { nome: string } & Omit<ComponentPropsWithoutRef<'button'>, 'children'>
   className?: string
 }) {
+  const { nome, ...liga } = acao ?? {}
   return (
     <span role="status" className={clsx('kz-aviso', className)}>
       <Desenho icone={icone} traco={3} />
       <span>{children}</span>
-      {acao ? (
-        <button type="button" onClick={acao.onClick}>
-          {acao.nome}
+      {nome ? (
+        <button type="button" {...liga}>
+          {nome}
         </button>
       ) : null}
     </span>

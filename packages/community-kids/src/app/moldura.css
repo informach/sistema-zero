@@ -252,34 +252,6 @@
   .kz-festa-quadro .kz-familia {
     height: calc(var(--fx-espera) * 0.85);
   }
-  .kz-vitoria {
-    display: flex;
-    align-items: flex-end;
-    justify-content: center;
-    gap: calc(var(--fx-espera) * 0.1);
-    width: auto;
-    max-width: 100%;
-    height: var(--fx-espera);
-    object-fit: contain;
-  }
-  .kz-vitoria > .kz-familia {
-    height: 90%;
-  }
-  .kz-vitoria__taca {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 2px;
-  }
-  .kz-vitoria__taca > span {
-    width: calc(var(--fx-espera) * 0.4);
-    height: calc(var(--fx-espera) * 0.4);
-  }
-  .kz-taca {
-    display: block;
-    width: auto;
-    height: calc(var(--fx-espera) * 0.54);
-  }
   .kz-festa-capa {
     width: calc(var(--fx-espera) * 1.4);
     max-width: 100%;

@@ -8,7 +8,6 @@ import {
 } from '@sistemazero/core/age-bands'
 import {
   Botao,
-  desde,
   Festa,
   type Ganho,
   Ganhos,
@@ -56,7 +55,7 @@ import { useFaixa, useJovem } from './faixa'
 import { Familia } from './familia'
 import { ganhosDoPremio } from './ganhos-do-premio'
 import { MedalhaDaFaixa, temMedalha } from './medalha-da-faixa'
-import { Taca } from './taca'
+import { VitoriaDaFaixa } from './vitoria-da-faixa'
 
 /**
  * As festas das sete faixas: faixa nova, trilha completa, desafio feito, ferramenta nova e curso
@@ -249,24 +248,6 @@ export function FestaDaFaixaNova({
   )
 }
 
-/** Até o Construtor, a cena com as crianças; do Inventor em diante, Dedé e Debinha na idade certa. */
-function Vitoria({ faixa }: { faixa: AgeBand | null }) {
-  if (!faixa || !desde(faixa, 'inventor'))
-    return <img src="/ilustra/vitoria.webp" alt="" className="kz-vitoria" />
-  return (
-    <span className="kz-vitoria" aria-hidden>
-      <Familia arte="corpo-dede" faixa={faixa} />
-      <span className="kz-vitoria__taca">
-        <span>
-          <Zappy pose="celebrating" />
-        </span>
-        <Taca />
-      </span>
-      <Familia arte="corpo-debinha" faixa={faixa} />
-    </span>
-  )
-}
-
 export function FestaDaTrilha({
   premio,
   trilha,
@@ -280,7 +261,7 @@ export function FestaDaTrilha({
   const comum = {
     titulo,
     cor: 'verde' as const,
-    figura: <Vitoria faixa={faixa} />,
+    figura: <VitoriaDaFaixa faixa={faixa} />,
     efeito: <KidsConfetti />,
     onFechar,
     foraFecha: jovem,

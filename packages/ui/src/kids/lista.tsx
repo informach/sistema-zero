@@ -82,27 +82,42 @@ export function Linha<C extends ElementType = 'div'>({
 
 /** Liga ou desliga uma preferência na hora. A linha inteira é o botão. */
 export function Interruptor({
-  ligado,
   onMudar,
-  desligado = false,
-  ...texto
+  ...resto
 }: TextoDaLinha & {
   ligado: boolean
   onMudar: (ligado: boolean) => void
   desligado?: boolean
 }) {
+  return (
+    <InterruptorComId {...resto} id={useId()} liga={{ onClick: () => onMudar(!resto.ligado) }} />
+  )
+}
+
+/** A mesma linha para quem já tem o nome dela: a moldura dos jogos, que não é React. */
+export function InterruptorComId({
+  id,
+  liga,
+  ligado,
+  desligado = false,
+  ...texto
+}: TextoDaLinha & {
+  id: string
+  liga: ComponentPropsWithoutRef<'button'>
+  ligado: boolean
+  desligado?: boolean
+}) {
   // O leitor de tela diz o nome e, à parte, a frase.
-  const id = useId()
   return (
     <li>
       <button
         type="button"
+        {...liga}
         role="switch"
         aria-labelledby={id}
         aria-describedby={texto.frase ? `${id}-frase` : undefined}
         aria-checked={ligado}
         disabled={desligado}
-        onClick={() => onMudar(!ligado)}
         className="kz-carta kz-item"
       >
         <Texto {...texto} id={id} />

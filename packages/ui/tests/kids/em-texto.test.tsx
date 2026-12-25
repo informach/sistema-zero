@@ -2,7 +2,15 @@ import { describe, expect, test } from 'bun:test'
 import { Lightbulb } from 'lucide-react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { Botao, BotaoComFigura } from '../../src/kids/botao'
-import { emTexto, iconeDeTexto, type Jogo, TelaDeUmJogo, telaDoJogo } from '../../src/kids/moldura'
+import {
+  emTexto,
+  iconeDeTexto,
+  type Jogo,
+  janelaDoJogo,
+  TelaDeUmJogo,
+  TITULO_DA_JANELA,
+  telaDoJogo,
+} from '../../src/kids/moldura'
 
 /** O que só muda na escrita: a barra no fim da etiqueta, o apóstrofo e a imagem que o React adianta. */
 const igual = (texto: string) =>
@@ -81,5 +89,59 @@ describe('em texto', () => {
     const semMiolo = (texto = '') =>
       texto.replace(/<svg[^>]*stroke-width="([^"]+)"[^>]*>.*<\/svg>/, 'svg $1')
     expect(semMiolo(jogo)).toBe(semMiolo(lucide))
+  })
+
+  test('o fim do jogo toma o lugar das peças, com a carta quando há pergunta', () => {
+    const fim = telaDoJogo({
+      ...JOGO,
+      fala: undefined,
+      palco: undefined,
+      fim: {
+        cena: { pronta: '/vitoria.webp' },
+        carta: [
+          { titulo: 'Desafio para explicar' },
+          { campo: { nome: 'resposta', rotulo: 'Minha explicação', valor: 'a < b' } },
+        ],
+      },
+    })
+    expect(fim).toContain('Você fez o jogo todo!')
+    expect(fim).toContain('<label for="resposta">Minha explicação</label>')
+    expect(fim).toContain('>a &lt; b</textarea>')
+    expect(fim).not.toContain('kz-balao')
+    expect(fim).not.toContain('class="arena"')
+  })
+
+  test('a janela tem nome, fechar e o que o jogo pediu', () => {
+    const { classe, html } = janelaDoJogo({
+      titulo: 'Diário de testes',
+      simbolo: { icone: 'diario', cor: 'laranja' },
+      fechar: { 'data-go': 'close' },
+      conteudo: [
+        {
+          lista: { nome: 'qual', rotulo: 'Atividade' },
+          opcoes: [
+            { valor: '0', nome: 'Primeira' },
+            { valor: '1', nome: 'Segunda', escolhida: true },
+          ],
+        },
+        {
+          chave: {
+            nome: 'narrar',
+            rotulo: 'Narrar as rodadas',
+            ligada: true,
+            liga: { 'data-go': 'auto' },
+          },
+        },
+        { recolhido: 'Conferência', dentro: [{ cru: '<table></table>' }] },
+      ],
+      acoes: [{ liga: { 'data-go': 'close' }, nome: 'Voltar ao jogo', papel: 'outro' }],
+    })
+    expect(classe).toBe('kz-janela kz-janela--gaveta')
+    expect(html).toContain(`<h2 id="${TITULO_DA_JANELA}"`)
+    expect(html).toContain('<option value="1" selected="">Segunda</option>')
+    expect(html).toContain('data-go="auto" role="switch"')
+    expect(html).toContain('aria-checked="true"')
+    expect(html).toContain('<table></table>')
+    expect(html.split('data-go="close"')).toHaveLength(3)
   })
 })

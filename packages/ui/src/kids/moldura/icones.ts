@@ -1,4 +1,5 @@
 import {
+  ArrowLeft,
   ArrowRight,
   BookOpen,
   Calculator,
@@ -7,12 +8,18 @@ import {
   Eye,
   FlaskConical,
   Folder,
+  HandHeart,
+  Map as Mapa,
+  MessageCircle,
   Music,
   NotebookPen,
   Pause,
   Play,
+  Plus,
   RefreshCw,
   RotateCcw,
+  RotateCw,
+  Target,
   Undo2,
   Users,
 } from 'lucide-react'
@@ -21,6 +28,8 @@ import type { Icone } from '../tipos'
 /** Os desenhos que a moldura usa. Os das peças de cada jogo vêm do próprio jogo. */
 export const ICONES = {
   adulto: Users,
+  ajudar: HandHeart,
+  aprender: Target,
   baixar: Download,
   calculadora: Calculator,
   caderno: BookOpen,
@@ -29,13 +38,18 @@ export const ICONES = {
   denovo: RefreshCw,
   desfazer: Undo2,
   diario: NotebookPen,
+  guardar: Plus,
   laboratorio: FlaskConical,
+  mapa: Mapa,
   pausar: Pause,
+  perguntar: MessageCircle,
   projeto: Folder,
   recomecar: RotateCcw,
+  repetir: RotateCw,
   seguir: ArrowRight,
   sons: Music,
   ver: Eye,
+  voltar: ArrowLeft,
 } as const satisfies Record<string, Icone>
 
 export type NomeDoIcone = keyof typeof ICONES

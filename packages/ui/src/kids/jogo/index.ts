@@ -1,3 +1,4 @@
+export { FimDoJogo, type LinhaDoAdulto, LinhasDoAdulto } from './fim'
 export type { LugarDoPalco } from './fundos'
 export {
   type ApoioDoJogo,
@@ -10,3 +11,4 @@ export {
   TelaDoJogo,
 } from './tela'
 export { ContaDoMapa, TelaDasParadas, TelaDoMapa } from './tela-do-mapa'
+export { type CenaDaVitoria, Vitoria } from './vitoria'

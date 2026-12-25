@@ -3321,6 +3321,13 @@
     border-radius: var(--fx-raio-janela) 0 0 var(--fx-raio-janela);
     box-shadow: none;
   }
+  /* O que fecha a gaveta mora no pé dela, com pouco ou muito conteúdo. */
+  .kz-janela--gaveta > .kz-janela__miolo {
+    min-height: 100%;
+  }
+  .kz-janela--gaveta > .kz-janela__miolo > .kz-acoes {
+    margin-top: auto;
+  }
   .kz-janela__miolo {
     display: flex;
     flex-direction: column;
@@ -8149,8 +8156,8 @@
     border-radius: 999px;
     background: #fff;
     box-shadow:
-      0 0 0 2px var(--sz-line),
-      0 4px 0 2px var(--sz-line-strong, #b9c6d9);
+      0 0 0 var(--fx-contorno) var(--sz-line),
+      0 var(--fx-relevo) 0 var(--fx-contorno) var(--sz-card-step);
   }
   .kz-conta-do-mapa__final {
     display: flex;
@@ -8386,6 +8393,144 @@
       flex: 1;
       order: 0;
     }
+  }
+
+  /* A comemoração: o desenho pronto, ou Dedé e Debinha em volta da taça. */
+  .kz-vitoria {
+    display: flex;
+    max-width: 100%;
+    height: var(--kz-cena, var(--fx-espera));
+    align-items: flex-end;
+    justify-content: center;
+    gap: calc(var(--kz-cena, var(--fx-espera)) * 0.1);
+    object-fit: contain;
+  }
+  .kz-vitoria > img {
+    width: auto;
+    height: 90%;
+  }
+  .kz-vitoria > span {
+    display: flex;
+    height: 100%;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 2px;
+  }
+  .kz-vitoria__zappy {
+    display: block;
+    height: 40%;
+    aspect-ratio: 1;
+  }
+  .kz-vitoria__zappy > * {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+  .kz-taca {
+    display: block;
+    width: auto;
+    height: 54%;
+  }
+
+  /* ── O fim do jogo: a festa dentro do palco, com ou sem a carta ao lado ── */
+  .kz-fim {
+    --kz-cena: min(24rem, 42dvh);
+    display: grid;
+    width: 100%;
+    max-width: 67.5rem;
+    margin: auto;
+    align-items: center;
+    gap: calc(var(--fx-vao) * 1.4);
+    color: #fff;
+  }
+  .kz-fim[data-com-carta] {
+    --kz-cena: min(20rem, 42dvh);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  }
+  .kz-fim__festa {
+    display: grid;
+    justify-items: center;
+    gap: calc(var(--fx-vao) * 0.5);
+    min-width: 0;
+    text-align: center;
+  }
+  .kz-fim__estrelas {
+    display: flex;
+    padding: 0.4em 0.9em;
+    border-radius: 999px;
+    background: #fff;
+    --kz-estrela-lado: var(--fx-ladrilho);
+  }
+  .kz-fim__carta {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: calc(var(--fx-vao) * 0.6);
+    min-width: 0;
+    padding: calc(var(--fx-vao) * 0.9);
+    color: var(--sz-ink);
+  }
+  .kz-fim__carta > .kz-botao,
+  .kz-fim__carta > .kz-ouvir {
+    align-self: flex-start;
+  }
+  @container kz-jogo (width < 56.25rem) {
+    .kz-fim[data-com-carta] {
+      --kz-cena: 15rem;
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  @container kz-jogo (width < 40rem) {
+    .kz-fim,
+    .kz-fim[data-com-carta] {
+      --kz-cena: 13.75rem;
+    }
+  }
+
+  /* O aviso curto por cima do palco: o passo do exemplo, a rodada que voltou ao começo. */
+  .kz-palco > .kz-aviso {
+    position: absolute;
+    top: calc(var(--fx-vao) * 0.6);
+    left: 50%;
+    z-index: 3;
+    width: max-content;
+    max-width: calc(100% - var(--fx-vao));
+    translate: -50% 0;
+  }
+
+  .kz-linhas-do-adulto {
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--fx-vao) * 0.5);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .kz-linhas-do-adulto > li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.875rem;
+    padding: 0.8em 0.9em;
+    border-radius: var(--fx-raio);
+    background: var(--sz-ground);
+  }
+  .kz-linhas-do-adulto .kz-nome {
+    display: block;
+    margin-bottom: 0.2em;
+  }
+  .kz-linhas-do-adulto > [data-com-botao] {
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .kz-linhas-do-adulto > [data-com-botao] > span {
+    flex: 1 1 9rem;
+  }
+  .kz-janela__rosto {
+    width: calc(var(--fx-ladrilho) * 1.4);
+    height: auto;
+    border-radius: 999px;
   }
 }
 

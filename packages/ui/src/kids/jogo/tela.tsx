@@ -159,12 +159,15 @@ export function Rodadas({
 export function Palco({
   lugar,
   solto = false,
+  aviso,
   className,
   style,
   children,
   ...resto
 }: {
   lugar?: LugarDoPalco
+  /** O `AvisoCurto` por cima das peças: o passo do exemplo, a rodada que voltou ao começo. */
+  aviso?: ReactNode
   /** As peças ocupam o palco inteiro, sem a margem de dentro. */
   solto?: boolean
   style?: CSSProperties
@@ -182,6 +185,7 @@ export function Palco({
       <div className="kz-palco__frente" data-solto={solto || undefined}>
         {children}
       </div>
+      {aviso}
     </div>
   )
 }
