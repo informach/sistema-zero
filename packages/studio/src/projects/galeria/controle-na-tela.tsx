@@ -7,20 +7,20 @@ import {
 import type { EditableStudioProject } from '../../core/editableProject'
 
 /** As setas na tela para quem joga no tablet: o mesmo controle e a mesma regra da prévia. */
-export function ExploradorPad({
-  project,
-  frame,
+export function ControleNaTela({
+  projeto,
+  quadro,
 }: {
-  project: EditableStudioProject
-  frame: RefObject<HTMLIFrameElement | null>
+  projeto: EditableStudioProject
+  quadro: RefObject<HTMLIFrameElement | null>
 }): JSX.Element | null {
   const touch = useTouchInput()
-  const ir = project.programmingLanguage === 'python' ? null : project.ir
+  const ir = projeto.programmingLanguage === 'python' ? null : projeto.ir
   if (!touch || !projectUsesKeyboardControls(ir)) return null
   return (
     <VirtualGamepad
       onInput={(input) =>
-        frame.current?.contentWindow?.postMessage({ type: 'sz:gamepad', ...input }, '*')
+        quadro.current?.contentWindow?.postMessage({ type: 'sz:gamepad', ...input }, '*')
       }
     />
   )

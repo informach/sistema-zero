@@ -203,46 +203,34 @@ o toque nele não faz nada. O `project-play-activity.tsx` do member-shell liga s
 ponto da tela (`page.mouse.click`). Prova: `community-kids/e2e-scenes/project-play.spec.ts` (os sete cursos
 da Faísca).
 
-## A galeria do Estúdio da Faísca (18/12/2026)
+## "Meus jogos": uma galeria só para as sete faixas (25/12/2026)
 
-Canvas "Galeria do Estúdio da Faísca (5–6 anos): proposta"
-(https://claude.ai/artifact/PwyWKV3JH8E9KFaq5tyPkD); ela aceitou as cinco recomendações. Só a
-Faísca muda; as outras faixas seguem com a lista de sempre (e os nomes dos e2e).
-- **Onde:** `ProjectList` com `bandVisual === 'faisca'` carrega `projects/faisca/FaiscaGamesGallery.tsx`
-  SOB DEMANDA (a lista está no teto do `initialBundleBudget`). A lógica fica na `ProjectList` (a
-  leitura, `refreshProject`, `openCreation`, a criação); a galeria só desenha. `reload` agora marca
-  `loadFailed` (o cartão "Seus jogos não vieram agora") e lança; quem chama engole.
-- **Peças:** as primitivas da Faísca (`fx-bloco`, `fx-peca`, `fx-balao`, `fx-botao`, `fx-ouvir`,
-  `fx-carta`, a espera) vêm de `@sistemazero/ui/faixa-faisca.css`, as MESMAS do Kids; o arranjo é
-  `.sz-fx-*` no fim do `studio.css`. ⚠️ No Kids o `studio.css` vem ANTES das primitivas: regra que
-  muda um `.fx-*` precisa de duas classes (`.fx-bloco.sz-fx-comeco--branco`).
-- **Tela:** título "Meus jogos" com Ouvir (lê a tela, nunca nome de jogo), o selo de guardar e os
-  Apoios; o Zappy; "Continuar" (o mais recente); "Criar um jogo" e "Começar de um modelo" (só com a
-  Cena Viva oferecida); "Todos os meus jogos" em ladrilhos 4:3, do mais novo ao mais antigo, "Ver
-  mais jogos" depois de 6. Saem Importar, Procurar, chips, ordem, faixa lilás, KitGallery, etiquetas,
-  data e o "Abrir" separado. Projeto preservado/migração pendente segue com o `ProjectCard` de sempre.
-- **Ladrilho:** a foto é o botão (`aria-label` = nome); sem foto, a figura do palco ou da mesa
-  (`StageFigure`/`TableFigure`, exportadas da janela de escolha); selo "No palco"/"Na mesa 3D"/"Outro
-  jogo" (`faiscaPlace.ts`: lê `szCenaViva.palco` da partição de blocos, inclusive no armazenamento
-  regional, sem campo novo no formato); "Minha ideia" para `ideia-<32 hex>`; nome com Ouvir
-  `textoLivre`; "⋯" de 56 px com "Fazer uma cópia" e "Tirar daqui" (segurar 550 ms diz o nome).
-- **Tirar daqui:** some na hora, aviso com "Desfazer" por 6 s (`FAISCA_UNDO_MS`); o `deleteProject`
-  só ao vencer, ao tirar outro, ao abrir um jogo, ao fechar o aviso ou ao desmontar. O apagado fica
-  escondido até a lista reler. "Fazer uma cópia": `duplicateProject(id, {name})` (opção nova da
-  store) com `faiscaCopyName` ("Nave 2", nunca "(cópia)").
-- **Nome que nasce** (`faiscaNames.ts`): Cena Viva 2D "Zappy na praia", 3D "Zappy na mesa", modelo =
-  o nome dele; número se repetir, sem diferença de maiúsculas. Só na Faísca (`createCenaViva`).
-- **Escolha do palco** (`CenaVivaStartDialog`, `mode === 'faisca'`): a caixa `sz-fx-janela` com
-  blocos `fx-bloco`, Ouvir em cada escolha e "Voltar" grande; nomes, falas e `data-sz-start` iguais.
-- **Modelos** (`faiscaModels.ts`, `FaiscaModelsDialog.tsx`): "Pula com a luz", "Dança dos sinos",
-  "Acende e apaga" e "Monte seu céu", achados PELO NOME nos exemplos da Cena Viva, com a fala de cada
-  um para a criança. Decisão dela: só aparecem os que cabem no repertório (`grantedBlockIds`);
-  com o pacote essencial, só os dois primeiros. Cria por `buildProjectFromIR` + `persistProject`
-  (`handleCreateFromModel`), com a oferta, o `authorizeJavaScript('classic')` e a conferência dos blocos.
-- **Voz:** `StudioHostChrome.listen` (novo): o host desenha o Ouvir (o Kids passa o
-  `renderZappyPlatformListen`, a voz do Zappy). Sem ele, a voz do aparelho (`FaiscaListen`).
-- Testes: `projects/__tests__/ProjectList.hostChrome.cases.tsx` ("ProjectList × faixa", os casos da
-  Faísca reescritos: peças, selo, ⋯, cópia, Tirar com Desfazer) e `projects/faisca/*.test.ts`.
+- **Onde:** `ProjectList` lê a lista, confere o direito de criar e grava; `projects/galeria/` diz o que
+  cada toque faz; o desenho é a `Galeria` de `@sistemazero/ui/kids/galeria`, a mesma do Pinta, do
+  Molda e do Pensa. Sem faixa (Família, Escola, playground) é a do Realizador, a original. O que muda
+  de uma faixa para a outra está em `regrasDaGaleria` (`ui/src/kids/galeria/assunto.ts`).
+- ⚠️ A galeria, o "Novo projeto" e os Apoios chegam por `lazy`: as peças e os ícones passariam do teto
+  do `initialBundleBudget`. `ProjectList` não importa `@sistemazero/ui/kids` nem `lucide-react`.
+- **Começar** (`comecar-um-jogo.tsx`, Faísca e Explorador): "Onde vai ser o seu jogo?" (no palco, na
+  mesa 3D ou outro jogo), "Começar de um modelo"/"Mudar um pronto" e "Outros tipos de jogo". Na
+  Faísca o jogo nasce com nome (`nomes.ts`); no Explorador a criança dá o nome. A pergunta da Faísca
+  sai DENTRO do toque (`perguntar-onde.ts`): o iOS só libera a voz assim. Os prontos são achados PELO
+  NOME nos exemplos da Cena Viva (`jogos-prontos.ts`) e só aparecem os que cabem no repertório.
+- **Novo projeto** (`components/projects/NewProjectModal.tsx`), do Construtor em diante e no "Outro
+  jogo": a linguagem, blocos ou código e o ponto de partida. A linguagem, o jeito e o palco são
+  `radio`; os pontos de partida são botões com `aria-pressed`.
+- **Trazer** (`trazer-um-jogo.tsx`): até o Explorador, uma janela com um adulto; depois, direto ao
+  arquivo. `importProjectFile.ts` lê sob demanda e devolve a recusa por chave (`importRefusal.ts`); a
+  frase de cada uma mora em `RECUSAS`. Teste que importa um arquivo carrega o módulo antes.
+- **Jogo antigo** (`jogo-antigo.ts`): "Este jogo é antigo e não abriu", com a cópia guardada e o baixar.
+- **No celular** (menos de 40rem, Explorador), tocar num jogo abre "Jogar" e o aviso de que os blocos se
+  mudam no computador ou no tablet. Python e Pro abrem direto. "Só jogar" e "Ver rodando" são `jogar.tsx`.
+- **O selo do lugar** (`lugares.ts`): lê `szCenaViva.palco` da partição de blocos, também no armazenamento
+  regional, sem campo novo no formato.
+- **Tirar daqui:** some na hora, com 6 s para trazer de volta (`DESFAZER_MS`); depois vira a marca do
+  servidor por 30 dias. Sem as marcas (Família, Escola), a pergunta vem antes e o jogo é apagado de vez.
+- **Voz:** quem hospeda dá o Ouvir (`PecasDoKids`); sem ele, a galeria sai sem o botão.
+- Testes: `projects/__tests__/ProjectList*.cases.tsx` e `projects/galeria/*.test.ts(x)`.
 - **Marcas do host** (lote 2, `projects/gameMarks.ts`, `ProjectListProps.gameMarks`, tipo
   `StudioGameMarksAdapter`): o host (Kids) lê as marcas UMA vez por lista montada, depois da
   primeira leitura. Os tirados somem da lista (todas as faixas; os nomes em uso seguem contando
@@ -1003,12 +991,9 @@ transporte canônico, com as mesmas marcas. Detalhes: `docs/implantacao/escola/R
   em `allowExtensions` (quem ganhou os blocos dela). Colar blocos `sz_cv_*` num projeto sem ela
   continua recusado (`blockClipboard.ts`).
 - **Nova criação** (`ProjectList.cenaVivaCreation?: 'faisca' | 'explorador'`, decidido pelo host):
-  com a Cena Viva em `allowedExtensions` e o JavaScript liberado, "Novo projeto" (cabeçalho e
-  cartão) abre `components/projects/CenaVivaStartDialog.tsx` (sob demanda): "No palco" ou "Na mesa
-  3D", pela figura (as artes prontas do palco) e com "Ouvir" (`core/deviceSpeech.ts`, a voz do
-  aparelho, a mesma do "segurar para ouvir"); na Faísca a pergunta é dita ao abrir e não há texto
-  de dica. O Explorador tem "Outro jogo", que abre o `NewProjectModal` de sempre. A escolha vira
-  `NewProjectCreateOptions { kind: 'cena-viva', palco }`: passa pelo `authorizeJavaScript('classic')`
+  com a Cena Viva em `allowedExtensions` e o JavaScript liberado, começar um jogo abre a escolha do
+  lugar (`projects/galeria/comecar-um-jogo.tsx`): "No palco" ou "Na mesa 3D" e, quando há outros,
+  "Outro jogo", que abre os outros tipos ou o `NewProjectModal`. A escolha do palco: passa pelo `authorizeJavaScript('classic')`
   do host e cria pelo `projectStore.createProjectFromIR` com `cena-viva/starter.ts`
   (`cenaVivaStarterIR`: o palco nos dados `szCenaViva`, o gato pronto em cena e escolhido, nenhum
   chapéu). O nome é o padrão da lista ("Meu projeto N").
@@ -6937,17 +6922,3 @@ Lumis do Arquipélago, que mora no member-shell (`components/arquipelago-rotina/
 morar aqui como `./lumi-editor` e saiu no mesmo dia: o Estúdio não depende de pacote de jogo
 (`@sistemazero/arquipelago-contracts` saiu das dependências). Ferramenta de jogo que precisar de
 Blockly fica na plataforma e pede só o visual por esta entrada.
-
-## "Meus jogos" do Explorador (24/12/2026)
-
-- Mora em `src/projects/explorador/` e chega por `lazy` no `ProjectList`; só com `bandVisual === 'explorador'`.
-- `ExploradorGamesGallery` monta a galeria comum de `@sistemazero/ui/creator-gallery-band-explorador-galeria`.
-- `ExploradorPlay` tem "Ver um pronto" e "Só jogar" (blocos e JavaScript clássico; Python e Pro não).
-- No celular (menos de 40rem), tocar num jogo mostra "Jogar" e o aviso de que os blocos se mudam no computador
-  ou no tablet; o editor segue a um toque. Python e Pro abrem direto.
-- "Tirar daqui" usa `gameMarks.ts`: a marca `removed` esconde por 30 dias; "Trazer de volta" resolve com `restored`.
-- A leitura do arquivo importado mora em `components/projects/importProjectFile.ts`, sob demanda, por causa do
-  `initialBundleBudget` (120.000 bytes gzip). Não a traga de volta para o `ImportButton`. Teste que importa
-  arquivo pré-carrega esse módulo, senão o `act` não o alcança.
-- Consumidor novo sob demanda pode partir pedaços dos modos (teto de 20 arquivos): ver os grupos em
-  `playground/vite.config.ts`.

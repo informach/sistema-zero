@@ -9,7 +9,7 @@
  */
 
 /** O nome de um jogo novo da Cena Viva pela escolha do palco. */
-export const FAISCA_STAGE_GAME_NAME: Readonly<Record<'2d' | '3d', string>> = {
+export const NOME_DO_JOGO_NOVO: Readonly<Record<'2d' | '3d', string>> = {
   '2d': 'Zappy na praia',
   '3d': 'Zappy na mesa',
 }
@@ -21,7 +21,7 @@ const NAME_MAX = 200
  * `base` se ninguém usa; senão `base 2`, `base 3`… o primeiro livre. Compara pelo nome inteiro e
  * sem diferença de maiúsculas (a criança não distingue "zappy" de "Zappy").
  */
-export function faiscaUniqueName(base: string, taken: Iterable<string>): string {
+export function nomeLivre(base: string, taken: Iterable<string>): string {
   const clean =
     base
       .trim()
@@ -41,7 +41,7 @@ export function faiscaUniqueName(base: string, taken: Iterable<string>): string 
  * do "(cópia)" das outras faixas. Um número no fim do nome de origem é trocado, não somado
  * ("Zappy na praia 2" copiado vira "Zappy na praia 3").
  */
-export function faiscaCopyName(name: string, taken: Iterable<string>): string {
+export function proximoNome(name: string, taken: Iterable<string>): string {
   const base = name.trim().replace(/\s+\d+$/, '')
-  return faiscaUniqueName(base || name, taken)
+  return nomeLivre(base || name, taken)
 }

@@ -100,20 +100,11 @@ export const ptBR: Record<string, string> = {
   'assets.processing': 'Processando…',
   'assets.uploadFromComputer': 'Enviar do computador',
   'assets.images.empty': 'Nenhuma imagem ainda. Traga um desenho do Pinta ou envie do computador.',
-  'projects.tag.blocks': 'Com blocos',
-  'projects.tag.code': 'Com código',
-  'projects.filterLanguage': 'Linguagem',
-  'projects.filterLanguageAll': 'Todas',
   'projects.newModal.shuffle': 'Sortear um nome',
   'projects.newModal.language': 'Em que linguagem?',
-  'projects.newModal.language.js': 'Blocos que viram JavaScript: jogos 2D, 3D e páginas.',
-  'projects.newModal.language.python': 'Blocos que viram Python: desenhos com a tartaruga e jogos.',
   'projects.newModal.way': 'Como você quer criar?',
   'projects.newModal.way.blocks': 'Com blocos',
-  'projects.newModal.way.blocks.hint': 'Monte com blocos e veja o código que eles viram.',
   'projects.newModal.way.code': 'Com código',
-  'projects.newModal.way.code.hint': 'Escreva o código, com arquivos, materiais e o Zappy.',
-  'projects.newModal.steps': 'Passos para criar',
   'projects.newModal.start': 'Ponto de partida',
   'pyblocks.header': 'Arquivo e partes do programa',
   'pyblocks.file': 'Arquivo Python',
@@ -242,94 +233,17 @@ export const ptBR: Record<string, string> = {
   'project.unsaved': 'Alterações não salvas',
   'project.saved': 'Salvo',
 
-  'projects.title': 'Meus projetos',
-  // Cabeçalho da home no padrão do Pinta ("Meus desenhos") — copy escolhida pela
-  // usuária na imagem-modelo; o ProjectList.test.tsx trava as duas strings.
-  'projects.heroTitle': 'Meus Jogos',
-  'projects.subtitle': 'Dê vida aos seus jogos...',
-  'projects.new': 'Novo projeto',
-  'projects.import': 'Importar',
-  'projects.export': 'Exportar',
-  'projects.preserved.restore': 'Restaurar uma cópia',
-  'projects.preserved.partial':
-    'A cópia é parcial. Algumas partes do projeto estão ausentes ou exigem outra versão.',
-  'projects.preserved.download': 'Baixar o que foi preservado',
-  'projects.preserved.restored': 'Cópia restaurada na lista',
-  'projects.preserved.restoredPartial': 'Cópia restaurada, mas com partes de fora',
-  'projects.preserved.noBackup': 'Não deu para montar uma cópia; baixe o que foi preservado',
-  'projects.preserved.failed': 'Não deu certo; nada foi apagado',
-  'projects.rename.failed': 'O nome não mudou. Atualize a página e tente de novo',
-  'projects.duplicate': 'Duplicar',
-  'projects.rename': 'Renomear',
-  'projects.delete': 'Excluir',
-  'projects.search': 'Buscar projeto…',
-  'projects.sort': 'Ordenar projetos',
-  'projects.sortRecent': 'Mais recentes',
-  'projects.sortName': 'Nome (A–Z)',
-  'projects.empty': 'Você ainda não tem projetos. Crie o primeiro!',
-  'projects.emptySearch': 'Nenhum projeto encontrado para essa busca.',
-  'projects.searchClear': 'Limpar busca',
-  'projects.searchClearAll': 'Limpar busca e filtros',
-  // Rodapé da lista (07/09/2026): permanente como frase, `role="status"` só quando filtra.
-  'projects.searchCount': 'Mostrando {shown} de {total} projetos',
-  'projects.searchCountOne': 'Mostrando 1 de {total} projetos',
-  'projects.help': 'Precisa de ajuda para começar?',
-  // Galeria no desenho das telas-modelo (11/09/2026): o cartão "Novo projeto" no começo da
-  // grade e o cartão da faixa lilás, que diz onde os projetos estão guardados.
-  'projects.newCard.hint': 'Comece do zero no Estúdio.',
-  'projects.saved.account': '{count} projetos guardados na sua conta',
-  'projects.saved.accountOne': '1 projeto guardado na sua conta',
-  'projects.saved.device': '{count} projetos guardados neste aparelho',
-  'projects.saved.deviceOne': '1 projeto guardado neste aparelho',
-  'projects.saved.hint':
-    'Tudo é guardado sozinho enquanto você cria. A foto da capa aparece quando você sai do editor.',
-  'projects.importCta': 'Importar um jogo',
-  'projects.filterMode': 'Modo',
-  'projects.filterAll': 'Todos',
-  'projects.filterBlocks': 'Blocos',
-  'projects.filterCode': 'Código',
-  'projects.card.madeFrom': 'Feito a partir de {name}',
-  'projects.confirmDelete': "Excluir o projeto '{name}'? Esta ação não pode ser desfeita.",
   'projects.newModal.title': 'Novo projeto',
   'projects.newModal.nameLabel': 'Nome do projeto',
   'projects.newModal.placeholder': 'Meu projeto',
   'projects.newModal.create': 'Criar e abrir',
-  'projects.newModal.cancel': 'Cancelar',
+  'projects.newModal.cancel': 'Agora não',
   'projects.newModal.duplicate': 'Já existe um projeto com esse nome. Escolha outro.',
-  'projects.importRefused.newer':
-    'Este projeto foi feito numa versão mais nova do Estúdio. Atualize a página e tente de novo. Nada mudou na sua lista.',
-  'projects.importRefused.blocks':
-    'Este projeto usa blocos que o Estúdio daqui ainda não conhece, então ele não foi importado. Nada mudou na sua lista.',
-  'projects.importRefused.parts':
-    'Este projeto tem partes que o Estúdio daqui ainda não sabe abrir, então ele não foi importado. Nada mudou na sua lista.',
-  'projects.importRefused.tooBig':
-    'Este arquivo é grande demais para importar. Nada mudou na sua lista.',
-  'projects.importRefused.generic':
-    'Não deu para importar este projeto agora. Nada mudou na sua lista. Tente de novo daqui a pouco.',
-  'projects.importNotJson':
-    'Esse arquivo não parece ser um projeto do Studio. Escolha um arquivo .json que você exportou aqui.',
-  'projects.importWarn.title': 'Projeto importado, mas fique atento:',
-  'projects.importWarn.dismiss': 'Entendi',
-  'projects.importWarn.assets':
-    '{count} imagem(ns) não couberam (limite de tamanho ou de quantidade).',
-  'projects.importWarn.extraFiles': '{count} arquivo(s) extra(s) não couberam.',
-  'projects.importWarn.extensions':
-    '{count} extensão(ões) foram ignoradas (pedem permissões não liberadas).',
-  'projects.importWarn.blocks':
-    'Os blocos deste projeto usam uma novidade que esta versão ainda não conhece, então eles não apareceram. O código continua guardado.',
-  'projects.importWarn.unknownBlocks':
-    'Este projeto usa blocos que ainda não existem aqui, por isso eles não apareceram. O código continua guardado.',
-  'projects.importWarn.program':
-    'Parte da programação salva não pôde ser lida e o projeto abriu vazio.',
-  'projects.importWarn.proDowngrade':
-    'Projeto profissional foi aberto como clássico (a estrutura de pastas não pôde ser lida).',
   'projects.importWarn.locked':
     'Este projeto usa ferramentas que você ainda vai ganhar nas aventuras: {names}. Ele ficou salvo e vai abrir quando você ganhar essas ferramentas.',
 
   'kits.title': 'Que jogo você quer criar?',
   'kits.subtitle': 'Escolha um jogo pronto para abrir, jogar e mexer do seu jeito.',
-  'kits.show': 'Ver os jogos prontos',
-  'kits.hide': 'Esconder os jogos prontos',
   'kits.creating': 'Criando…',
   'kits.error': 'Não consegui criar o projeto agora. Tente de novo.',
   'kits.loading': 'Carregando jogos prontos…',

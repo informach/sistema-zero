@@ -2,12 +2,37 @@ import { afterEach, describe, expect, it, mock, spyOn } from 'bun:test'
 import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { CURRENT_PROJECT_FORMAT_VERSION } from '../../core/projectDocument'
 import { MAX_PROJECT_IMPORT_CHARS } from '../../state/projectLimits'
-import { ImportButton } from './ImportButton'
 // A leitura do arquivo chega sob demanda: já carregada, o `act` de um teste a alcança.
-import './importProjectFile'
+import '../../components/projects/importProjectFile'
+import { type QuemPodeTrazer, useTrazerUmJogo } from './trazer-um-jogo'
 
-// happy-dom expõe File/Blob; `file.text()` resolve com o conteúdo cru — é o que
-// o ImportButton lê antes de tentar o JSON.parse.
+/** O botão da galeria e as janelas que ele abre. */
+function Trazer({
+  crianca = false,
+  aoChegar = () => undefined,
+  aoAbrir = () => undefined,
+  ...quemPode
+}: Partial<QuemPodeTrazer> & {
+  crianca?: boolean
+  aoChegar?: (id: string) => void
+  aoAbrir?: (id: string) => void
+}) {
+  const { trazer, janelas } = useTrazerUmJogo({
+    crianca,
+    quemPode: { javascriptAvailable: true, ...quemPode },
+    aoChegar,
+    aoAbrir,
+  })
+  return (
+    <>
+      <button type="button" onClick={trazer}>
+        Trazer
+      </button>
+      {janelas}
+    </>
+  )
+}
+
 function jsonFile(content: string, name = 'projeto.json'): File {
   return new File([content], name, { type: 'application/json' })
 }
@@ -27,7 +52,7 @@ async function chooseFile(input: HTMLInputElement, file: File): Promise<void> {
   })
 }
 
-describe('ImportButton', () => {
+describe('trazer um jogo de um arquivo', () => {
   afterEach(() => {
     cleanup()
   })
@@ -42,15 +67,15 @@ describe('ImportButton', () => {
       const authorize = mock(async () => {
         throw new Error('Python must not request JavaScript rights')
       })
-      const onImported = mock((_id: string) => {})
+      const aoChegar = mock((_id: string) => {})
       const warn = spyOn(console, 'warn').mockImplementation(() => {})
       useProjectStore.setState({
         importProjectFromJSON: importProject as unknown as typeof original,
       })
       try {
         const view = render(
-          <ImportButton
-            onImported={onImported}
+          <Trazer
+            aoChegar={aoChegar}
             javascriptAvailable={false}
             authorizeJavaScript={authorize}
           />,
@@ -58,7 +83,7 @@ describe('ImportButton', () => {
         await chooseFile(fileInput(view.container), jsonFile(JSON.stringify(project)))
         expect(importProject.mock.calls.length).toBe(1)
         expect(authorize).not.toHaveBeenCalled()
-        expect(onImported).toHaveBeenCalledWith(project.id)
+        expect(aoChegar).toHaveBeenCalledWith(project.id)
       } finally {
         useProjectStore.setState({ importProjectFromJSON: original })
         warn.mockRestore()
@@ -82,28 +107,28 @@ describe('ImportButton', () => {
       expect(snapshot).toEqual(project)
       if (!allowed) throw new Error('Conquista Python indisponível')
     })
-    const onImported = mock((_id: string) => {})
+    const aoChegar = mock((_id: string) => {})
     const warn = spyOn(console, 'warn').mockImplementation(() => {})
     try {
       const view = render(
-        <ImportButton
-          onImported={onImported}
+        <Trazer
+          aoChegar={aoChegar}
           javascriptAvailable={false}
           authorizePython={authorizePython}
         />,
       )
       await chooseFile(fileInput(view.container), file)
       expect(importProject).not.toHaveBeenCalled()
-      expect(onImported).not.toHaveBeenCalled()
+      expect(aoChegar).not.toHaveBeenCalled()
       expect(await file.text()).toBe(source)
       allowed = true
       await chooseFile(fileInput(view.container), file)
       expect(importProject).toHaveBeenCalledTimes(1)
-      expect(onImported).toHaveBeenCalledTimes(1)
+      expect(aoChegar).toHaveBeenCalledTimes(1)
       allowed = false
       await chooseFile(fileInput(view.container), file)
       expect(importProject).toHaveBeenCalledTimes(1)
-      expect(onImported).toHaveBeenCalledTimes(1)
+      expect(aoChegar).toHaveBeenCalledTimes(1)
       expect(await file.text()).toBe(source)
     } finally {
       useProjectStore.setState({ importProjectFromJSON: original })
@@ -123,15 +148,15 @@ describe('ImportButton', () => {
     try {
       const authorized: string[] = []
       let allow = false
-      const onImported = mock((_id: string) => {})
+      const aoChegar = mock((_id: string) => {})
       const props = {
-        onImported,
+        aoChegar,
         authorizeJavaScript: async (kind: 'classic' | 'pro') => {
           authorized.push(kind)
           if (!allow) throw new Error('Sem conquista JavaScript')
         },
       }
-      const view = render(<ImportButton {...props} />)
+      const view = render(<Trazer {...props} />)
       const project = {
         name: 'Arena',
         files: { 'index.html': '', 'style.css': '', 'script.js': '' },
@@ -140,12 +165,12 @@ describe('ImportButton', () => {
       await chooseFile(fileInput(view.container), jsonFile(JSON.stringify(project)))
       expect(authorized).toEqual(['pro'])
       expect(importProject).not.toHaveBeenCalled()
-      expect(onImported).not.toHaveBeenCalled()
+      expect(aoChegar).not.toHaveBeenCalled()
       allow = true
       await chooseFile(fileInput(view.container), jsonFile(JSON.stringify(project)))
       expect(importProject).toHaveBeenCalledTimes(1)
-      expect(onImported).toHaveBeenCalledWith('imported')
-      view.rerender(<ImportButton {...props} javascriptAvailable={false} />)
+      expect(aoChegar).toHaveBeenCalledWith('imported')
+      view.rerender(<Trazer {...props} javascriptAvailable={false} />)
       await chooseFile(
         fileInput(view.container),
         jsonFile(JSON.stringify({ ...project, programmingLanguage: 'python' })),
@@ -156,21 +181,6 @@ describe('ImportButton', () => {
       useProjectStore.setState({ importProjectFromJSON: original })
       warn.mockRestore()
     }
-  })
-
-  it('mostra mensagem amigável em PT quando o arquivo não é JSON válido', async () => {
-    const { container } = render(<ImportButton onImported={() => undefined} />)
-    // Conteúdo que não é JSON (ex.: uma imagem/txt) → JSON.parse lança SyntaxError.
-    await chooseFile(fileInput(container), jsonFile('isto não é json {{{'))
-
-    await waitFor(() => {
-      expect(
-        screen.getByText(/não parece ser um projeto do Studio/i, { exact: false }),
-      ).toBeTruthy()
-    })
-    // E NÃO vaza o texto técnico em inglês do SyntaxError.
-    expect(screen.queryByText(/Unexpected token/i)).toBeNull()
-    expect(screen.queryByText(/in JSON/i)).toBeNull()
   })
 
   it('ferramenta ainda não ganha aparece pelo NOME (Jogo 2D), nunca pelo id interno', async () => {
@@ -190,9 +200,7 @@ describe('ImportButton', () => {
       })) as unknown as typeof original,
     })
     try {
-      const { container } = render(
-        <ImportButton onImported={() => undefined} allowedExtensions={[]} />,
-      )
+      const { container } = render(<Trazer aoChegar={() => undefined} allowedExtensions={[]} />)
       await chooseFile(fileInput(container), jsonFile(JSON.stringify(projeto)))
 
       await waitFor(() => {
@@ -207,20 +215,63 @@ describe('ImportButton', () => {
     }
   })
 
-  it('JSON VÁLIDO sem a forma de projeto recebe a mesma frase do arquivo que não é projeto', async () => {
-    const { container } = render(<ImportButton onImported={() => undefined} />)
-    await chooseFile(fileInput(container), jsonFile('{"foo":123}'))
-
-    await waitFor(() => {
-      expect(screen.getByText(/não parece ser um projeto do Studio/i)).toBeTruthy()
+  for (const [arquivo, conteudo] of [
+    ['que nem é JSON', 'isto não é json {{{'],
+    ['JSON sem a forma de projeto', '{"foo":123}'],
+  ] as const)
+    it(`um arquivo ${arquivo} não é um jogo do Estúdio, e dá para escolher outro`, async () => {
+      const { container } = render(<Trazer />)
+      const campo = fileInput(container)
+      await chooseFile(campo, jsonFile(conteudo))
+      expect(await screen.findByText('Este arquivo não é um jogo do Estúdio')).toBeTruthy()
+      expect(document.body.textContent).not.toMatch(/Unexpected token|in JSON/i)
+      const abrir = mock(() => {})
+      campo.addEventListener('click', abrir)
+      fireEvent.click(screen.getByRole('button', { name: 'Escolher outro' }))
+      expect(abrir).toHaveBeenCalledTimes(1)
     })
+
+  it('sem nada de fora, abre direto; até o Explorador, conta que chegou e a criança abre', async () => {
+    const { useProjectStore } = await import('../../state/projectStore')
+    const original = useProjectStore.getState().importProjectFromJSON
+    useProjectStore.setState({
+      importProjectFromJSON: (async () => ({
+        project: { id: 'chegou', installedExtensions: [] },
+        warnings: [],
+      })) as unknown as typeof original,
+    })
+    const jogo = jsonFile(
+      JSON.stringify({
+        name: 'Arena',
+        files: { 'index.html': '', 'style.css': '', 'script.js': '' },
+      }),
+    )
+    try {
+      const aoAbrir = mock((_id: string) => {})
+      const jovem = render(<Trazer aoAbrir={aoAbrir} />)
+      await chooseFile(fileInput(jovem.container), jogo)
+      expect(aoAbrir).toHaveBeenCalledWith('chegou')
+      jovem.unmount()
+
+      aoAbrir.mockClear()
+      const { container } = render(<Trazer crianca aoAbrir={aoAbrir} />)
+      fireEvent.click(screen.getByRole('button', { name: 'Trazer' }))
+      expect(await screen.findByRole('dialog', { name: 'Trazer um jogo' })).toBeTruthy()
+      await chooseFile(fileInput(container), jogo)
+      expect(await screen.findByRole('dialog', { name: 'O jogo chegou!' })).toBeTruthy()
+      expect(aoAbrir).not.toHaveBeenCalled()
+      fireEvent.click(screen.getByRole('button', { name: 'Abrir o jogo' }))
+      expect(aoAbrir).toHaveBeenCalledWith('chegou')
+    } finally {
+      useProjectStore.setState({ importProjectFromJSON: original })
+    }
   })
 })
 
 // O que a criança lê quando a importação é recusada. As regras de recusa são as do documento
 // (validação e migrações); aqui se cobra só a FRASE: humana, sem o jargão que o validador
 // escreve para quem diagnostica, e com esse detalhe preservado no console.
-describe('ImportButton: recusa em linguagem de criança', () => {
+describe('trazer: a recusa em linguagem de criança', () => {
   const baseFiles = { 'index.html': '<h1>ok</h1>', 'style.css': '', 'script.js': '' }
   const JARGAO = [
     /allowlist/i,
@@ -238,15 +289,15 @@ describe('ImportButton: recusa em linguagem de criança', () => {
 
   async function recusar(file: File) {
     const warn = spyOn(console, 'warn').mockImplementation(() => undefined)
-    const onImported = mock(() => undefined)
-    const { container } = render(<ImportButton onImported={onImported} />)
+    const aoChegar = mock(() => undefined)
+    const { container } = render(<Trazer aoChegar={aoChegar} />)
     await chooseFile(fileInput(container), file)
     await waitFor(() => {
       expect(screen.getByText(/Nada mudou na sua lista/)).toBeTruthy()
     })
     const tela = document.body.textContent ?? ''
     for (const termo of JARGAO) expect(tela).not.toMatch(termo)
-    expect(onImported).not.toHaveBeenCalled()
+    expect(aoChegar).not.toHaveBeenCalled()
     return { tela, avisos: warn.mock.calls.map((call) => JSON.stringify(call)) }
   }
 
@@ -290,7 +341,7 @@ describe('ImportButton: recusa em linguagem de criança', () => {
   it('projeto feito numa versão mais nova do Estúdio', async () => {
     const projeto = { name: 'Novíssimo', files: baseFiles, formatVersion: 9999 }
     const { tela, avisos } = await recusar(jsonFile(JSON.stringify(projeto)))
-    expect(tela).toContain('foi feito numa versão mais nova do Estúdio')
+    expect(tela).toContain('Este jogo foi feito numa versão mais nova')
     expect(avisos.join(' ')).toContain('future-format')
   })
 
@@ -298,6 +349,6 @@ describe('ImportButton: recusa em linguagem de criança', () => {
     const file = jsonFile('{}')
     Object.defineProperty(file, 'size', { value: MAX_PROJECT_IMPORT_CHARS * 4 + 1 })
     const { tela } = await recusar(file)
-    expect(tela).toContain('grande demais para importar')
+    expect(tela).toContain('Este arquivo é grande demais')
   })
 })

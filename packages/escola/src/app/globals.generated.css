@@ -1,5 +1,5 @@
 /* Gerado por packages/ui/scripts/lesson-theme.mjs. Não editar.
- * Fontes SHA-256: 847aca5fae17e826ce04311b097abc0b570cf94830b083647e818543fb9fc767
+ * Fontes SHA-256: 5758e90abab2e9c5c072dc983cf93f1429aab3ead20e9005741ca4f06aad2414
  */
 @import "tailwindcss";
 /* A4: a aula da professora (Jornada do professor e trilhas da formação) usa as peças de aula do
@@ -12,6 +12,9 @@
 @import "../../../molda/src/styles/molda.css";
 @import "../../../molda-cenarios/src/oficina/oficina-regras.css";
 @import "@sistemazero/ui/tool-chrome.css";
+/* As peças do design system e a régua: as galerias e as janelas das quatro ferramentas. */
+@import "@sistemazero/ui/kids/regua.css";
+@import "@sistemazero/ui/kids/pecas.css";
 @import "../../../member-shell/src/styles/help.css";
 @import "../../../member-shell/src/styles/conheca.css";
 @import "../../../pensa/src/styles/pensa.css";
@@ -3125,7 +3128,7 @@
 }
 :where(body:has(.sz-lesson-ui)) .sz-lesson-sections
   .sz-lesson-nav
-  :is(.sz-lesson-nav-prev, .sz-lesson-nav-help, .sz-lesson-nav-next) {
+  :is(.sz-lesson-nav-prev, .sz-lesson-nav-help, .sz-lesson-nav-next):not(.kz-botao) {
   height: 2.75rem;
   gap: 0.5rem;
   border-radius: 9999px;
@@ -3133,23 +3136,23 @@
   font-size: 0.9375rem;
   font-weight: 800;
 }
-:where(body:has(.sz-lesson-ui)) .sz-lesson-sections .sz-lesson-nav .sz-lesson-nav-prev {
+:where(body:has(.sz-lesson-ui)) .sz-lesson-sections .sz-lesson-nav .sz-lesson-nav-prev:not(.kz-botao) {
   border: 0;
   background: var(--band-creme);
   color: var(--tinta);
 }
-:where(body:has(.sz-lesson-ui)) .sz-lesson-sections .sz-lesson-nav .sz-lesson-nav-prev:hover:not(:disabled) {
+:where(body:has(.sz-lesson-ui)) .sz-lesson-sections .sz-lesson-nav .sz-lesson-nav-prev:not(.kz-botao):hover:not(:disabled) {
   background: color-mix(in oklab, var(--band-creme) 90%, var(--foreground));
 }
 /* "Próxima parte" travada: o `disabled:opacity-50` do Button deixava branco sobre azul-claro
    (contraste perto de 2:1). Cinza com a tinta apagada, legível e claramente parado. Fora das
    faixas do Kids, que desenham o próprio botão (`faixa-aula.css`). */
-:where(body:has(.sz-lesson-ui)) .sz-lesson-sections:not([data-sz-faixa] *) .sz-lesson-nav .sz-lesson-nav-next:disabled {
+:where(body:has(.sz-lesson-ui)) .sz-lesson-sections .sz-lesson-nav .sz-lesson-nav-next:not(.kz-botao):disabled {
   opacity: 1;
   background: var(--muted);
   color: var(--muted-foreground);
 }
-:where(body:has(.sz-lesson-ui)) .sz-lesson-sections .sz-lesson-nav .sz-lesson-nav-help {
+:where(body:has(.sz-lesson-ui)) .sz-lesson-sections .sz-lesson-nav .sz-lesson-nav-help:not(.kz-botao) {
   color: var(--muted-foreground);
   font-weight: 700;
 }

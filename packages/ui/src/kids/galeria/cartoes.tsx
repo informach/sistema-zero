@@ -338,11 +338,11 @@ export function CriacoesEmTabela(props: PropsDasCriacoes) {
 }
 
 /**
- * As do mesmo grupo juntas, na ordem em que aparecem, depois das que não têm grupo. Procurando, vem
- * tudo numa lista só.
+ * As do mesmo grupo juntas, na ordem em que aparecem, depois das que não têm grupo. Procurando, e
+ * até o Explorador, vem tudo numa lista só.
  */
 function emGrupos(itens: readonly ItemDaGaleria[], g: Galeria) {
-  if (g.procurar.procurando || g.marcadas || !itens.some((item) => item.grupo))
+  if (!g.regras.jovem || g.procurar.procurando || g.marcadas || !itens.some((i) => i.grupo))
     return [{ grupo: undefined, itens }]
   const grupos = new Map<string, { grupo: ItemDaGaleria['grupo']; itens: ItemDaGaleria[] }>()
   for (const item of itens) {
@@ -357,7 +357,7 @@ function emGrupos(itens: readonly ItemDaGaleria[], g: Galeria) {
 /** Nas outras faixas: uma foto grande por cartão. */
 export function CriacoesEmCartoes(props: PropsDasCriacoes) {
   const { g, ferramenta, itens, comecar } = props
-  const { jovem, colunas } = g.regras
+  const { jovem, colunas, ouveCada } = g.regras
   const cartao = (item: ItemDaGaleria) => {
     const quando = <Quando de={item.updatedAt} />
     const detalhes = [
@@ -385,7 +385,7 @@ export function CriacoesEmCartoes(props: PropsDasCriacoes) {
               {g.marcadas ? <Marca ligada={g.marcadas.has(item.id)} /> : null}
             </>
           }
-          tipo={jovem ? undefined : item.selo}
+          tipo={ouveCada ? item.selo : undefined}
           corDoTipo={ASSUNTO[ferramenta].cor}
           abrir={(foto, classe) => (
             <button type="button" className={classe} {...propsDeAbrir(g, item)}>
@@ -393,7 +393,7 @@ export function CriacoesEmCartoes(props: PropsDasCriacoes) {
             </button>
           )}
           lado={
-            jovem ? null : <Dizer frases={[item.nome]} rotulo={`Ouvir ${item.nome}`} daCrianca />
+            ouveCada ? <Dizer frases={[item.nome]} rotulo={`Ouvir ${item.nome}`} daCrianca /> : null
           }
           opcoes={
             jovem || item.antiga

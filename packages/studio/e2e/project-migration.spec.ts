@@ -179,7 +179,7 @@ test('original local incompleto aparece preservado sem bloquear os demais projet
   await page.reload()
   await expect(page.getByText('Preservado — peça ajuda para abrir')).toBeVisible()
   await expect(
-    page.getByRole('button', { name: 'Abrir projeto Som da aventura', exact: true }),
+    page.getByRole('button', { name: 'Abrir Som da aventura', exact: true }),
   ).toBeVisible()
   const saved = await records(page)
   expect(saved['sz:project-assets:incompleto']).toEqual({ assets: [] })

@@ -255,6 +255,8 @@ export function regrasDaGaleria(ferramenta: FerramentaDeCriar, faixa: AgeBand) {
         : []
   return {
     jovem,
+    /** Quem ainda não lê ouve o nome de cada criação, que traz o selo do tipo. */
+    ouveCada: faixa === 'faisca',
     emTabela,
     ordens,
     colunas: passo<3 | 4>(faixa, { faisca: 3, arquiteto: 4, visionario: 3, realizador: 4 }) ?? 3,

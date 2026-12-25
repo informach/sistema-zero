@@ -1,7 +1,7 @@
 'use client'
 
 import { clsx } from 'clsx'
-import { useEffect, useLayoutEffect, useRef } from 'react'
+import { useEffect, useRef } from 'react'
 import { useDialogoAberto } from './dialogo'
 import { Desenho } from './icone'
 import type { Icone } from './tipos'
@@ -34,7 +34,8 @@ export function Suspenso({
 }) {
   const ref = useRef<HTMLDialogElement>(null)
   useDialogoAberto(ref)
-  useLayoutEffect(() => {
+  // Depois de aberto: fechado, o menu não tem tamanho.
+  useEffect(() => {
     const menu = ref.current
     if (!menu) return
     const botao = de.getBoundingClientRect()

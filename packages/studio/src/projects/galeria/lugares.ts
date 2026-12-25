@@ -5,16 +5,14 @@ import type { ProjectSummary } from '../../state/projectSummary'
 import { readRetainedManifest, readRetainedParts } from '../../state/retainedProjectStore'
 
 /**
- * Onde o jogo acontece, para o selo do ladrilho da Faísca (galeria do Estúdio da Faísca,
- * 18/12/2026): "No palco", "Na mesa 3D" ou "Outro jogo", as MESMAS palavras da escolha do palco
- * (`CENA_VIVA_START_CHOICES`). O palco mora nos dados da Cena Viva (`blocksState.szCenaViva.palco`,
- * a partição de blocos), que o resumo da lista não lê; este leitor busca só essa partição, só na
- * galeria da Faísca (pedaço sob demanda) e sem mudar o formato do projeto.
+ * Onde o jogo acontece, para a figura e o selo dos jogos sem capa até o Explorador: as mesmas palavras
+ * de "Onde vai ser o seu jogo?". O palco mora nos dados da Cena Viva (`blocksState.szCenaViva.palco`,
+ * a partição de blocos), que o resumo da lista não lê; este leitor busca só essa partição.
  */
-export type FaiscaGamePlace = 'palco' | 'mesa' | 'outro'
+export type LugarDoJogo = 'palco' | 'mesa' | 'outro'
 
 /** O palco guardado num registro da partição de blocos (`{ id, blocksState }`). */
-export function faiscaPlaceOfBlocksRecord(record: unknown): FaiscaGamePlace {
+export function lugarDoRegistro(record: unknown): LugarDoJogo {
   if (!record || typeof record !== 'object') return 'outro'
   const blocksState = (record as { blocksState?: unknown }).blocksState
   if (!blocksState || typeof blocksState !== 'object') return 'outro'
@@ -24,7 +22,7 @@ export function faiscaPlaceOfBlocksRecord(record: unknown): FaiscaGamePlace {
 }
 
 /** Só o JavaScript clássico pode ser da Cena Viva; o resto é "Outro jogo" sem ler nada. */
-export function faiscaPlaceNeedsRead(summary: ProjectSummary): boolean {
+export function temLugar(summary: ProjectSummary): boolean {
   return summary.programmingLanguage !== 'python' && summary.kind !== 'pro'
 }
 
@@ -32,13 +30,13 @@ export function faiscaPlaceNeedsRead(summary: ProjectSummary): boolean {
  * O lugar de cada jogo, numa leitura só do IndexedDB para os projetos de antes e uma por projeto no
  * armazenamento regional. Falha de leitura vira "Outro jogo" (o selo nunca impede de abrir).
  */
-export async function readFaiscaPlaces(
+export async function lerLugares(
   summaries: readonly ProjectSummary[],
   scope: ProjectStorageScope,
-): Promise<Map<string, FaiscaGamePlace>> {
-  const out = new Map<string, FaiscaGamePlace>()
+): Promise<Map<string, LugarDoJogo>> {
+  const out = new Map<string, LugarDoJogo>()
   const wanted = summaries.filter((summary) => {
-    if (faiscaPlaceNeedsRead(summary)) return true
+    if (temLugar(summary)) return true
     out.set(summary.id, 'outro')
     return false
   })
@@ -53,7 +51,7 @@ export async function readFaiscaPlaces(
         }
         if (manifest.deleted) continue
         const { blocks } = await readRetainedParts(scope, manifest, ['blocks'])
-        out.set(summary.id, faiscaPlaceOfBlocksRecord(blocks))
+        out.set(summary.id, lugarDoRegistro(blocks))
       } catch {
         out.set(summary.id, 'outro')
       }
@@ -68,7 +66,7 @@ export async function readFaiscaPlaces(
         legacy.map((id) => projectBlocksKey(id)),
       )
       legacy.forEach((id, index) => {
-        out.set(id, faiscaPlaceOfBlocksRecord(values[index]))
+        out.set(id, lugarDoRegistro(values[index]))
       })
     } catch {
       for (const id of legacy) out.set(id, 'outro')

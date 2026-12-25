@@ -59,7 +59,7 @@ mock.module('idb-keyval', () => ({
   },
 }))
 
-const { t, createEmptyProject } = await import('#core')
+const { createEmptyProject } = await import('#core')
 const { ProjectList } = await import('../ProjectList')
 const { persistProject, writeProjectThumb } = await import('../../state/persistence')
 
@@ -77,7 +77,7 @@ function log(label: string, ms: number, extra: Record<string, unknown> = {}): vo
 }
 
 const cardButtons = (container: HTMLElement) =>
-  container.querySelectorAll<HTMLButtonElement>('button[aria-label^="Abrir projeto "]')
+  container.querySelectorAll<HTMLButtonElement>('button[aria-label^="Abrir Jogo "]')
 
 describe('lista com centenas de projetos (medição)', () => {
   it(`${PROJECTS} projetos com capa: abre inteira e a busca acha um deles`, async () => {
@@ -108,7 +108,7 @@ describe('lista com centenas de projetos (medição)', () => {
     })
 
     const searchStart = performance.now()
-    fireEvent.change(screen.getByLabelText(t('projects.search')), {
+    fireEvent.change(screen.getByRole('searchbox'), {
       target: { value: 'Jogo 477' },
     })
     await waitFor(
