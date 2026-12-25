@@ -1,5 +1,15 @@
+import { ArrowLeft, Eye, FolderOpen, History, Undo2 } from 'lucide-react'
 import { lazy, Suspense, useEffect, useState } from 'react'
-import { Abrindo, Button, ConfirmDialog, ListaDaJanela, Modal, NotaDaJanela } from '#ui'
+import {
+  Abrindo,
+  Button,
+  ConfirmDialog,
+  LinhaDaJanela,
+  LinhasDaJanela,
+  ListaDaJanela,
+  Modal,
+  NotaDaJanela,
+} from '#ui'
 import type { ProjectTree } from '../../../core/proProject'
 import { useProjectStoreApi } from '../../../state/projectStore'
 import type { ProHistoryVersion } from '../../../state/proProjectHistory'
@@ -275,11 +285,17 @@ export function ProOperationReview({
               </>
             )}
             <div className="flex flex-wrap gap-2">
-              <Button size="sm" variant="ghost" onClick={() => setComparing(null)}>
+              <Button
+                size="sm"
+                variant="ghost"
+                icone={ArrowLeft}
+                onClick={() => setComparing(null)}
+              >
                 Voltar à lista
               </Button>
               <Button
                 size="sm"
+                icone={Undo2}
                 disabled={busy || comparing.paths.length === 0}
                 onClick={() => void restore(comparing.version)}
               >
@@ -290,48 +306,56 @@ export function ProOperationReview({
         ) : (
           <>
             {!rows.length && <p>Ainda não há versões guardadas neste computador.</p>}
-            {rows.map((row) =>
-              row.kind === 'version' ? (
-                <div
-                  key={`version:${row.version.id}`}
-                  className="flex flex-wrap items-center gap-2 border-b border-sz-border py-2"
-                >
-                  <span className="min-w-0 flex-1 break-words text-sm">
-                    <b>{when(row.version.createdAt)}</b> · {versionTitle(row.version)} ·{' '}
-                    {changedText(row.version)}
-                  </span>
-                  <Button
-                    size="sm"
-                    variant="ghost"
-                    disabled={busy}
-                    onClick={() => void compare(row.version)}
-                  >
-                    Ver mudanças
-                  </Button>
-                  <Button size="sm" disabled={busy} onClick={() => void restore(row.version)}>
-                    Voltar para esta versão
-                  </Button>
-                </div>
-              ) : (
-                <div
-                  key={`operation:${row.record.operationId}`}
-                  className="flex flex-wrap items-center gap-2 border-b border-sz-border py-2"
-                >
-                  <span className="min-w-0 flex-1 break-words text-sm">
-                    <b>{when(row.record.createdAt)}</b> ·{' '}
-                    {row.record.label ?? 'Organização dos arquivos'}
-                    {row.record.undoOf ? ' (recuperação)' : ''}
-                  </span>
-                  <Button
-                    size="sm"
-                    disabled={busy}
-                    onClick={() => void operations.recover(row.record.operationId)}
-                  >
-                    Recuperar
-                  </Button>
-                </div>
-              ),
-            )}
+            {rows.length ? (
+              <LinhasDaJanela>
+                {rows.map((row) =>
+                  row.kind === 'version' ? (
+                    <LinhaDaJanela
+                      key={`version:${row.version.id}`}
+                      icone={History}
+                      nome={when(row.version.createdAt)}
+                      frase={`${versionTitle(row.version)} · ${changedText(row.version)}`}
+                    >
+                      <Button
+                        size="sm"
+                        variant="ghost"
+                        icone={Eye}
+                        disabled={busy}
+                        onClick={() => void compare(row.version)}
+                      >
+                        Ver mudanças
+                      </Button>
+                      <Button
+                        size="sm"
+                        icone={Undo2}
+                        disabled={busy}
+                        onClick={() => void restore(row.version)}
+                      >
+                        Voltar para esta versão
+                      </Button>
+                    </LinhaDaJanela>
+                  ) : (
+                    <LinhaDaJanela
+                      key={`operation:${row.record.operationId}`}
+                      icone={FolderOpen}
+                      nome={when(row.record.createdAt)}
+                      frase={`${row.record.label ?? 'Organização dos arquivos'}${
+                        row.record.undoOf ? ' (recuperação)' : ''
+                      }`}
+                    >
+                      <Button
+                        size="sm"
+                        icone={Undo2}
+                        disabled={busy}
+                        onClick={() => void operations.recover(row.record.operationId)}
+                      >
+                        Recuperar
+                      </Button>
+                    </LinhaDaJanela>
+                  ),
+                )}
+              </LinhasDaJanela>
+            ) : null}
           </>
         )}
         {(historyError || operations.error) && (

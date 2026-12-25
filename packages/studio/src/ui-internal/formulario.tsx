@@ -1,4 +1,12 @@
-import { AvisoDeFalha, Caixinha, Campo, usePecasDoKids } from '@sistemazero/ui/kids'
+import {
+  AvisoDeFalha,
+  Caixinha,
+  Campo,
+  type Icone,
+  Linha,
+  Lista,
+  usePecasDoKids,
+} from '@sistemazero/ui/kids'
 import { type ComponentPropsWithRef, type JSX, type ReactNode, useId } from 'react'
 import { Button, type ButtonProps } from './Button'
 import { cn } from './cn'
@@ -143,6 +151,42 @@ export function NotaDaJanela({
     >
       {children}
     </p>
+  )
+}
+
+/** As coisas guardadas, uma por linha: o que é, quando foi e o que dá para fazer com ela. */
+export function LinhasDaJanela({ children }: { children: ReactNode }): JSX.Element {
+  return usePecasDoKids() ? <Lista>{children}</Lista> : <ul className="m-0 p-0">{children}</ul>
+}
+
+export function LinhaDaJanela({
+  icone,
+  nome,
+  frase,
+  children,
+}: {
+  icone: Icone
+  nome: string
+  frase: string
+  /** Os botões. */
+  children: ReactNode
+}): JSX.Element {
+  if (usePecasDoKids())
+    return (
+      <Linha
+        icone={icone}
+        nome={nome}
+        frase={frase}
+        lado={<span className="kz-acoes">{children}</span>}
+      />
+    )
+  return (
+    <li className="flex list-none flex-wrap items-center gap-2 border-b border-sz-border py-2">
+      <span className="min-w-0 flex-1 break-words text-sm">
+        <b>{nome}</b> · {frase}
+      </span>
+      {children}
+    </li>
   )
 }
 
