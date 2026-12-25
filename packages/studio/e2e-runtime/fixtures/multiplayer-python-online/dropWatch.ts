@@ -32,7 +32,7 @@ function recordPorts() {
     seen.push(`${Math.round(performance.now() - started)}ms ${line}`)
     if (seen.length > 400) seen.shift()
   }
-  const describe = (data: unknown): string | null => {
+  const describe = (data: unknown, direction: string): string | null => {
     const bytes =
       data instanceof Uint8Array ? data : data instanceof ArrayBuffer ? new Uint8Array(data) : null
     if (bytes) {
@@ -50,8 +50,20 @@ function recordPorts() {
         const pub = (body.publicState ?? {}) as {
           tick?: number
           players?: number[]
-          entities?: { entityId: number; generation: number; ownerSlot: number | null }[]
+          entities?: {
+            entityId: number
+            generation: number
+            ownerSlot: number | null
+            position?: number[]
+          }[]
         }
+        const poses = (pub.entities ?? [])
+          .filter((e) => e.ownerSlot !== null)
+          .map(
+            (e) =>
+              `${e.ownerSlot}@${(e.position ?? []).map((v) => Math.round(v * 10) / 10).join(':')}`,
+          )
+          .join(' ')
         const own = (body.privateState ?? {}) as { seatEpoch?: number }
         const signature = `players=${JSON.stringify(pub.players)} epoca=${own.seatEpoch} geracao=${String(body.processGeneration)} ents=${(
           pub.entities ?? []
@@ -59,6 +71,10 @@ function recordPorts() {
           .map((e) => `${e.entityId}/${e.generation}/${e.ownerSlot}`)
           .join(',')}`
         const key = nonce
+        const ticks = (scope as unknown as { __ultimos?: Record<string, string> }).__ultimos ?? {}
+        ;(scope as unknown as { __ultimos?: Record<string, string> }).__ultimos = ticks
+        ticks[`${direction} ${key}`] =
+          `tick=${pub.tick} em ${Math.round(performance.now() - started)}ms poses ${poses}`
         if (lastState.get(key) === signature) {
           repeated.set(key, (repeated.get(key) ?? 0) + 1)
           return null
@@ -94,7 +110,7 @@ function recordPorts() {
   const note = (direction: string, data: unknown) => {
     let line: string | null = null
     try {
-      line = describe(data)
+      line = describe(data, direction)
     } catch {
       line = null
     }
@@ -133,6 +149,24 @@ function recordPorts() {
     note('->', args[0])
     return post.apply(this, args)
   } as unknown as typeof MessagePort.prototype.postMessage
+  // Onde e quando cada rótulo "Jogador N" foi desenhado por último (no canvas, já transformado).
+  if (typeof CanvasRenderingContext2D === 'function') {
+    const labels: Record<string, string> = {}
+    ;(scope as unknown as { __rotulos?: Record<string, string> }).__rotulos = labels
+    const fillText = CanvasRenderingContext2D.prototype.fillText as unknown as Loose
+    CanvasRenderingContext2D.prototype.fillText = function (
+      this: CanvasRenderingContext2D,
+      ...args: unknown[]
+    ) {
+      const text = args[0]
+      if (typeof text === 'string' && text.startsWith('Jogador')) {
+        const at = this.getTransform().transformPoint({ x: Number(args[1]), y: Number(args[2]) })
+        labels[text] =
+          `${Math.round(at.x)},${Math.round(at.y)} em ${Math.round(performance.now() - started)}ms (canvas ${this.canvas.width}x${this.canvas.height})`
+      }
+      return fillText.apply(this, args)
+    } as unknown as typeof CanvasRenderingContext2D.prototype.fillText
+  }
   // O quadro do Python fala com o Worker pelo próprio Worker (eventos, fim da partida no Python).
   if (typeof Worker === 'function') {
     const workerPost = Worker.prototype.postMessage as unknown as Loose
@@ -305,6 +339,14 @@ export function watchDrop(page: Page, person: string): DropWatch {
           .evaluate(() => (globalThis as unknown as { __portas?: string[] }).__portas ?? [])
           .catch(() => [] as string[])
         const name = frame.url().slice(0, 60)
+        const last = await frame
+          .evaluate(() => (globalThis as unknown as { __ultimos?: unknown }).__ultimos ?? null)
+          .catch(() => null)
+        if (last) lines.push(`ultimos estados [${name}] ${JSON.stringify(last)}`)
+        const labels = await frame
+          .evaluate(() => (globalThis as unknown as { __rotulos?: unknown }).__rotulos ?? null)
+          .catch(() => null)
+        if (labels) lines.push(`rotulos [${name}] ${JSON.stringify(labels)}`)
         lines.push(...ports.slice(-200).map((line) => `porta [${name}] ${line}`))
       }
       // O que cada quadro da página desenha agora: as cores mais comuns de cada canvas.
