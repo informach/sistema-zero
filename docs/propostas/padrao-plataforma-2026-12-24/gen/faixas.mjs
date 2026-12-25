@@ -22,6 +22,7 @@ export const REGUA = {
   seloAgora: ['--fx-selo-agora', 'Selo da etapa de agora', [144, 112, 104, 98, 90, 88, 86]],
   linhaTrilha: ['--fx-trilha', 'Distância de uma etapa à outra no caminho', [260, 228, 210, 198, 184, 180, 176]],
   zappy: ['--fx-zappy', 'Zappy ao lado do balão', [118, 100, 84, 72, 60, 56, 52]],
+  espera: ['--fx-espera', 'Altura da cena de espera', [380, 340, 300, 270, 170, 170, 170]],
   raio: ['--fx-raio', 'Canto do botão (o botão grande soma 3)', [22, 18, 16, 15, 14, 14, 14], 1],
   raioCarta: ['--fx-raio-carta', 'Canto do cartão', [28, 26, 24, 22, 20, 20, 20]],
   raioJanela: ['--fx-raio-janela', 'Canto da janela', [36, 32, 28, 26, 22, 22, 22]],

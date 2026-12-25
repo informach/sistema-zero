@@ -80,6 +80,7 @@ Medidas em pixels. "Botões maiores", em Apoios, usa os tamanhos da faixa anteri
 | Selo da etapa de agora | 144 | 112 | 104 | 98 | 90 | 88 | 86 |
 | Distância de uma etapa à outra no caminho | 260 | 228 | 210 | 198 | 184 | 180 | 176 |
 | Zappy ao lado do balão | 118 | 100 | 84 | 72 | 60 | 56 | 52 |
+| Altura da cena de espera | 380 | 340 | 300 | 270 | 170 | 170 | 170 |
 | Canto do botão (o botão grande soma 3) | 22 | 18 | 16 | 15 | 14 | 14 | 14 |
 | Canto do cartão | 28 | 26 | 24 | 22 | 20 | 20 | 20 |
 | Canto da janela | 36 | 32 | 28 | 26 | 22 | 22 | 22 |
