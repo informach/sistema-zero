@@ -173,7 +173,13 @@ for (const [band, segunda, daFaixa] of provas) {
 const semPlural = (text: string) => text.replace(/[^\p{L}\s]/gu, '').replace(/s\b/g, '')
 
 /** As provas com uma questão para cada habilidade da faixa. */
-const COMPLETAS: readonly AgeBand[] = ['explorador', 'construtor', 'inventor', 'arquiteto']
+const COMPLETAS: readonly AgeBand[] = [
+  'explorador',
+  'construtor',
+  'inventor',
+  'arquiteto',
+  'visionario',
+]
 for (const [band, segunda, daFaixa] of provas) {
   if (!COMPLETAS.includes(band)) continue
   test('a prova cobre todas as habilidades · ' + nomeDa(band, segunda), () => {

@@ -1519,7 +1519,7 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "Crie uma sala fechada. Dê à Debinha, revisora simulada, apenas o acesso necessário para sugerir correções.",
+        "startingInstructions": "Crie uma sala fechada. Dê a Debinha, revisora simulada, apenas o acesso necessário para sugerir correções.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -1560,7 +1560,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Convite para a revisão Crie uma sala fechada. Dê à Debinha, revisora simulada, apenas o acesso necessário para sugerir correções.",
+                    "prompt": "Convite para a revisão Crie uma sala fechada. Dê a Debinha, revisora simulada, apenas o acesso necessário para sugerir correções.",
                     "hints": ["Ver não permite sugerir. Editar permite mais do que revisar."],
                     "kind": "choice",
                     "config": {
@@ -1600,7 +1600,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Acordo de uso Leia a sugestão da Debinha. A foto tem licença de atribuição, mas ninguém autorizou divulgar contatos. Monte a revisão.",
+                    "prompt": "Acordo de uso Leia a sugestão de Debinha. A foto tem licença de atribuição, mas ninguém autorizou divulgar contatos. Monte a revisão.",
                     "hints": [
                       "A licença permite reutilizar a foto se a autoria for mantida. Contatos exigem autorização própria."
                     ],
@@ -1642,7 +1642,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Fim da revisão A revisão terminou hoje. A Debinha só tinha acesso para comentar durante a revisão. O que mudar na sala do projeto?",
+                    "prompt": "Fim da revisão A revisão terminou hoje. Debinha só tinha acesso para comentar durante a revisão. O que mudar na sala do projeto?",
                     "hints": [
                       "Pense em quem ainda precisa entrar e no que a equipe vai consultar depois."
                     ],
@@ -2435,6 +2435,462 @@
               "status": "reviewed",
               "rationale": "Todas as falas são simuladas. Nenhuma ofensa é reproduzida e nenhuma denúncia é enviada. Observe a sequência de proteção e apoio.",
               "objective": "Acolher diferenças e simular uma denúncia com evidência mínima e oferta de apoio privado.",
+              "prerequisites": [
+                "Interpretar tabelas, comparar quantidades e acompanhar uma sequência de ações."
+              ],
+              "supports": ["Figuras, instruções faladas e dicas para testar outra vez."],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "computacao"
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.computacao",
+      "key": "computacao-visionario-intermediario-criterios",
+      "contentVersion": 1,
+      "content": {
+        "title": "Dois apps, os mesmos critérios",
+        "description": "Separar medida de opinião, dar peso aos critérios pela necessidade da escola e planejar uma comparação justa entre dois aplicativos.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Separar medida de opinião, dar peso aos critérios pela necessidade da escola e planejar uma comparação justa entre dois aplicativos.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Separa cinco comentários entre o que dá para conferir e o que é opinião.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Testa três pesos, escolhe o que atende quem usa só o teclado e calcula a diferença de 19 pontos.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Planeja medir os dois aplicativos na conexão fraca, com o mesmo celular e cinco vezes cada.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EM13CO06",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "A escola quer um aplicativo para mandar avisos. Cinco alunos testaram o app A e comentaram. O que dá para conferir com um teste? O que é só opinião?",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "O estudante compara dois aplicativos fictícios de avisos. Separa o que dá para conferir do que é opinião, vê a escolha mudar com o peso de cada critério e planeja o teste que falta. Pergunte por que ele escolheu os pesos antes de somar.",
+          "Que critério nunca poderia valer pouco na escolha de um aplicativo para a sua escola?"
+        ],
+        "professionalGuidance": [
+          "Separar medida de opinião, dar peso aos critérios pela necessidade da escola e planejar uma comparação justa entre dois aplicativos.",
+          "O estudante compara dois aplicativos fictícios de avisos. Separa o que dá para conferir do que é opinião, vê a escolha mudar com o peso de cada critério e planeja o teste que falta. Pergunte por que ele escolheu os pesos antes de somar.",
+          "Que critério nunca poderia valer pouco na escolha de um aplicativo para a sua escola?"
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Explorar a Cidade em Movimento",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Experimentar uma escolha, observar o efeito e revisar a solução.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 6,
+            "prerequisites": [],
+            "supports": ["Figuras e voz do Zappy."],
+            "alternatives": ["Usar o teclado e explicar a solução em voz alta."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Medida ou opinião?",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Medida ou opinião? A escola quer um aplicativo para mandar avisos. Cinco alunos testaram o app A e comentaram. O que dá para conferir com um teste? O que é só opinião?",
+                    "hints": [
+                      "Pense em repetir o que a pessoa fez. Outra pessoa chegaria ao mesmo resultado?"
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "outra",
+                          "label": "Trocar o lugar de uma ficha"
+                        },
+                        {
+                          "id": "certa",
+                          "label": "“Abriu em 2 segundos”: Dá para conferir. “É mais bonito que o outro”: É opinião. “Sem o mouse, não consegui enviar”: Dá para conferir. “Pediu a minha lista de contatos”: Dá para conferir. “Todo mundo vai preferir esse”: É opinião"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "certa",
+                      "feedbackByChoiceId": {
+                        "outra": "Pense em repetir o que a pessoa fez. Outra pessoa chegaria ao mesmo resultado?"
+                      },
+                      "explanation": "Três comentários viraram critérios: tempo, uso com teclado e dados pedidos. Agora dá para medir os dois apps do mesmo jeito."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "O peso muda a escolha",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "O peso muda a escolha Cada app recebeu nota de 0 a 10 em três critérios. Nesta escola, alguns alunos usam só o teclado. Teste cada critério valendo 3. Qual deles deve valer 3 aqui? E quem ganha assim?",
+                    "hints": ["Comece por quem ficaria de fora. Depois subtraia as duas somas."],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "outra",
+                          "label": "Outra combinação de respostas"
+                        },
+                        {
+                          "id": "certa",
+                          "label": "Teclado · App B, por 19 pontos"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "certa",
+                      "feedbackByChoiceId": {
+                        "outra": "Comece por quem ficaria de fora. Depois subtraia as duas somas."
+                      },
+                      "explanation": "Com peso 3 no teclado, o app B soma 40 e o A, 21. O peso vem do que a escola precisa e é combinado antes da soma."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "O teste que falta",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "O teste que falta Os dois apps foram medidos no laboratório, com internet rápida. Nas salas, a conexão é fraca. Que teste falta antes de decidir? E como deixar a comparação justa?",
+                    "hints": ["Mude só uma coisa, a conexão, e deixe o resto igual para os dois."],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "outra",
+                          "label": "Outra combinação de respostas"
+                        },
+                        {
+                          "id": "certa",
+                          "label": "Abrir os dois na conexão fraca · Mesmo celular, cinco vezes cada app"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "certa",
+                      "feedbackByChoiceId": {
+                        "outra": "Mude só uma coisa, a conexão, e deixe o resto igual para os dois."
+                      },
+                      "explanation": "Na conexão fraca, o app A levou 14 segundos e o B, 6. No laboratório, o A era o mais rápido. Uma medida vale para a condição em que foi feita."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 10,
+            "to": 12
+          },
+          "suggestedAges": {
+            "from": 15,
+            "to": 17
+          },
+          "primaryArea": "pc-logica-decisoes",
+          "secondaryAreas": [],
+          "ageBand": "visionario",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "visionario",
+              "topic": "Computação",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "O estudante compara dois aplicativos fictícios de avisos. Separa o que dá para conferir do que é opinião, vê a escolha mudar com o peso de cada critério e planeja o teste que falta. Pergunte por que ele escolheu os pesos antes de somar.",
+              "objective": "Separar medida de opinião, dar peso aos critérios pela necessidade da escola e planejar uma comparação justa entre dois aplicativos.",
+              "prerequisites": [
+                "Interpretar tabelas, comparar quantidades e acompanhar uma sequência de ações."
+              ],
+              "supports": ["Figuras, instruções faladas e dicas para testar outra vez."],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "computacao"
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.computacao",
+      "key": "computacao-visionario-intermediario-falhas",
+      "contentVersion": 1,
+      "content": {
+        "title": "Onde a IA falha",
+        "description": "Conferir as fontes de um texto escrito por IA, comparar os erros por grupo e decidir que tarefas precisam de uma pessoa.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Conferir as fontes de um texto escrito por IA, comparar os erros por grupo e decidir que tarefas precisam de uma pessoa.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Confere quatro frases com as fontes e separa o que publicar, o que corrigir e o que tirar.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Calcula 30 erros em cada 100 falas do interior e propõe juntar exemplos e testar de novo.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Distingue três tarefas que precisam de uma pessoa de duas em que a IA ajuda mais.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EM13CO10",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          }
+        ],
+        "startingInstructions": "Uma IA escreveu quatro frases sobre a ciclovia, e a equipe procurou as fontes. O que fazer com cada frase antes de pôr no boletim?",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "O estudante confere um texto escrito por uma IA, calcula para qual grupo um programa de voz erra mais e decide que parte do trabalho precisa de uma pessoa. Os textos, os testes e as fontes são fictícios. Nenhuma IA de verdade é usada.",
+          "Que decisão você nunca deixaria só com uma IA? O que uma pessoa sabe que ela não sabe?"
+        ],
+        "professionalGuidance": [
+          "Conferir as fontes de um texto escrito por IA, comparar os erros por grupo e decidir que tarefas precisam de uma pessoa.",
+          "O estudante confere um texto escrito por uma IA, calcula para qual grupo um programa de voz erra mais e decide que parte do trabalho precisa de uma pessoa. Os textos, os testes e as fontes são fictícios. Nenhuma IA de verdade é usada.",
+          "Que decisão você nunca deixaria só com uma IA? O que uma pessoa sabe que ela não sabe?"
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Explorar a Cidade em Movimento",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Experimentar uma escolha, observar o efeito e revisar a solução.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 6,
+            "prerequisites": [],
+            "supports": ["Figuras e voz do Zappy."],
+            "alternatives": ["Usar o teclado e explicar a solução em voz alta."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "A fonte existe?",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "A fonte existe? Uma IA escreveu quatro frases sobre a ciclovia, e a equipe procurou as fontes. O que fazer com cada frase antes de pôr no boletim?",
+                    "hints": [
+                      "Leia a frase e a fonte lado a lado. A fonte existe? Ela diz a mesma coisa?"
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "outra",
+                          "label": "Trocar o lugar de uma ficha"
+                        },
+                        {
+                          "id": "certa",
+                          "label": "A ciclovia tem 4 km: Publicar. A obra começou em maio: Corrigir. 9 em 10 pessoas aprovam a obra: Tirar. A obra termina em agosto: Tirar"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "certa",
+                      "feedbackByChoiceId": {
+                        "outra": "Leia a frase e a fonte lado a lado. A fonte existe? Ela diz a mesma coisa?"
+                      },
+                      "explanation": "Só uma das quatro frases podia sair como estava. A IA escreve o certo e o inventado com a mesma segurança."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Para quem o programa falha?",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Para quem o programa falha? Um programa escreve o que as pessoas falam. Ele foi testado com dois sotaques. Quantas falas do interior ele erra em cada 100? E o que fazer?",
+                    "hints": [
+                      "Ache os erros: testes menos acertos. Depois passe os 20 testes para 100."
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "outra",
+                          "label": "Outra combinação de respostas"
+                        },
+                        {
+                          "id": "certa",
+                          "label": "30 · Treinar com mais falas do interior e testar de novo"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "certa",
+                      "feedbackByChoiceId": {
+                        "outra": "Ache os erros: testes menos acertos. Depois passe os 20 testes para 100."
+                      },
+                      "explanation": "São 30 erros em cada 100 falas do interior e 10 em cada 100 da capital. O total de acertos escondia essa diferença."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "A IA ou uma pessoa?",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "A IA ou uma pessoa? A cidade recebe 5 mil avisos por dia. A IA aprendeu com os avisos do ano passado. Em quais tarefas ela ajuda mais? Quais precisam de uma pessoa?",
+                    "hints": [
+                      "A IA repete o que viu nos exemplos, muito rápido. O que não está nos exemplos?"
+                    ],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "outra",
+                          "label": "Trocar o lugar de uma ficha"
+                        },
+                        {
+                          "id": "certa",
+                          "label": "Separar 5 mil avisos por assunto: A IA ajuda mais. Entender um problema que nunca apareceu: Precisa de uma pessoa. Achar avisos repetidos: A IA ajuda mais. Contar como a rua ficou hoje cedo: Precisa de uma pessoa. Responder por uma decisão injusta: Precisa de uma pessoa"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "certa",
+                      "feedbackByChoiceId": {
+                        "outra": "A IA repete o que viu nos exemplos, muito rápido. O que não está nos exemplos?"
+                      },
+                      "explanation": "A IA é rápida com o que se repete. A pessoa entende o caso novo, sabe o que mudou hoje e responde pela decisão."
+                    }
+                  }
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 10,
+            "to": 12
+          },
+          "suggestedAges": {
+            "from": 15,
+            "to": 17
+          },
+          "primaryArea": "pc-dados-organizados",
+          "secondaryAreas": [],
+          "ageBand": "visionario",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "visionario",
+              "topic": "Computação",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "O estudante confere um texto escrito por uma IA, calcula para qual grupo um programa de voz erra mais e decide que parte do trabalho precisa de uma pessoa. Os textos, os testes e as fontes são fictícios. Nenhuma IA de verdade é usada.",
+              "objective": "Conferir as fontes de um texto escrito por IA, comparar os erros por grupo e decidir que tarefas precisam de uma pessoa.",
               "prerequisites": [
                 "Interpretar tabelas, comparar quantidades e acompanhar uma sequência de ações."
               ],

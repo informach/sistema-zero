@@ -14,6 +14,7 @@ import {
   ActivityManifestSchema,
   materializeActivityManifestContent,
 } from '../../../../../packages/core/src/activity-manifests'
+import { respostasDaRodada } from '../../../inventor/bibliotecas/computacao/rodadas'
 
 const key = 'computacao-visionario-intermediario'
 const sourceNamespace = 'informach.computacao'
@@ -68,6 +69,16 @@ const temas = [
     'apoio',
     'pc-logica-decisoes',
     'Acolher diferenças e simular uma denúncia com evidência mínima e oferta de apoio privado.',
+  ],
+  [
+    'criterios',
+    'pc-logica-decisoes',
+    'Separar medida de opinião, dar peso aos critérios pela necessidade da escola e planejar uma comparação justa entre dois aplicativos.',
+  ],
+  [
+    'falhas',
+    'pc-dados-organizados',
+    'Conferir as fontes de um texto escrito por IA, comparar os erros por grupo e decidir que tarefas precisam de uma pessoa.',
   ],
 ] as const
 
@@ -194,6 +205,8 @@ function interaction(i: number, j: number, row: string[]) {
       solution: { mode: 'exact', order: indices.map((n) => steps[n]!.id), explanation },
     }
   }
+  const nova = respostasDaRodada(games[i]!, j)
+  if (nova) return choice(nova.certa, nova.opcoes)
   const m = i * 3 + j
   const indices = answers[m]!
   const blocks = (sequences as Record<number, string[]>)[m]

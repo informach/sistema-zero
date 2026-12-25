@@ -121,6 +121,30 @@
         "Oculta o comentário e abre o canal de denúncia sem expor a mensagem.",
         "Conclui o relato com evidência mínima e oferece apoio em particular."
       ]
+    },
+    {
+      "numero": 11,
+      "atividade": "computacao-visionario-intermediario-criterios",
+      "titulo": "Dois apps, os mesmos critérios",
+      "bncc": ["EM13CO06"],
+      "rodadas": ["Medida ou opinião?", "O peso muda a escolha", "O teste que falta"],
+      "evidencias": [
+        "Separa cinco comentários entre o que dá para conferir e o que é opinião.",
+        "Testa três pesos, escolhe o que atende quem usa só o teclado e calcula a diferença de 19 pontos.",
+        "Planeja medir os dois aplicativos na conexão fraca, com o mesmo celular e cinco vezes cada."
+      ]
+    },
+    {
+      "numero": 12,
+      "atividade": "computacao-visionario-intermediario-falhas",
+      "titulo": "Onde a IA falha",
+      "bncc": ["EM13CO10"],
+      "rodadas": ["A fonte existe?", "Para quem o programa falha?", "A IA ou uma pessoa?"],
+      "evidencias": [
+        "Confere quatro frases com as fontes e separa o que publicar, o que corrigir e o que tirar.",
+        "Calcula 30 erros em cada 100 falas do interior e propõe juntar exemplos e testar de novo.",
+        "Distingue três tarefas que precisam de uma pessoa de duas em que a IA ajuda mais."
+      ]
     }
   ]
 }

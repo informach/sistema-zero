@@ -95,6 +95,7 @@ function restore() {
     const trial = notebook.labDrafts?.[i]
     if (
       trial &&
+      labConfig[i] &&
       integer(trial.q, labConfig[i][1], labConfig[i][2]) &&
       [26, 30, 35].includes(trial.query)
     ) {
@@ -112,6 +113,11 @@ function restore() {
       (data.stars[i] < 3 && draft.r !== data.stars[i])
     )
       continue
+    if (novas.tem(i)) {
+      const guardado = novas.retomar(i, draft)
+      if (guardado) data.drafts[i] = guardado
+      continue
+    }
     const v = draft.s,
       j = draft.r,
       m = i * 3 + j
@@ -185,6 +191,7 @@ let id = -1,
   keyboard = false,
   studio = null,
   voice = 0
+const teto = games.length * 3
 const total = () => data.stars.reduce((a, b) => a + b, 0),
   row = () => games[id].rounds[r]
 const after = (i) =>
@@ -268,7 +275,7 @@ function narration(completa = true) {
   if (id < 0)
     return [
       title,
-      total() === 30 ? msg.finish : msg.intro,
+      total() === teto ? msg.finish : msg.intro,
       games[pendingGame() < 0 ? 0 : pendingGame()].title,
     ]
   if (s.won) return fala.ler(row()[1], say)
@@ -284,11 +291,11 @@ const listen = () =>
   !initial.narracao ? '' : tool('listen', 'Ouvir', 'volume-2', 'sun listen', busy)
 const diaryBtn = () => tool('journal', 'Diário de testes', 'notebook-pen', 'journal', busy)
 const tracks = [
-  ['Sistemas e custo', 'chart-no-axes-column', [0, 1, 2]],
-  ['Dados e experiência', 'shield-check', [3, 4, 5]],
+  ['Sistemas e custo', 'chart-no-axes-column', [0, 1, 2, 10]],
+  ['Dados e experiência', 'shield-check', [3, 4, 5, 11]],
   ['Comunidades digitais', 'panels-top-left', [6, 7, 8, 9]],
 ]
-const color = (i) => (i < 3 ? 0 : i < 6 ? 1 : 2)
+const color = (i) => tracks.findIndex(([, , ids]) => ids.includes(i))
 const heading = (k, t, aside = '') =>
   '<div class="cap">' + icon(k) + '<b>' + t + '</b><small>' + aside + '</small></div>'
 const pad = (n) => String(n).padStart(2, '0')
@@ -330,7 +337,9 @@ function map() {
     '<div class="tools"><b class="total">' +
     star(true) +
     total() +
-    ' / 30</b>' +
+    ' / ' +
+    teto +
+    '</b>' +
     diaryBtn() +
     tool('adult', 'Sobre esta biblioteca', 'users', 'adult') +
     listen() +
@@ -412,7 +421,7 @@ function start(state, silent = false) {
   resetUndo = null
   bad = tone = ''
   say = row()[1]
-  s = { ...fresh(), ...state }
+  s = { ...(novas.tem(id) ? novas.estado() : fresh()), ...state }
   restoreFeedback()
   persist()
   render()
@@ -461,7 +470,7 @@ function render() {
     (runMode() && (win || s.feedback) && !busy
       ? tool('inspect', 'Passo a passo', 'step-forward', 'traceBtn')
       : '') +
-    tool('lab', 'Simular', 'flask-conical', 'traceBtn', busy) +
+    (labNames[id] ? tool('lab', 'Simular', 'flask-conical', 'traceBtn', busy) : '') +
     '</div>' +
     '</div><div class="arena">' +
     scene() +
@@ -491,6 +500,7 @@ function render() {
               busy
                 ? 'Executando…'
                 : clue() ||
+                    (novas.tem(id) && novas.acao()) ||
                     (m === 22
                       ? 'Publicar aqui'
                       : m === 23
@@ -506,13 +516,15 @@ function render() {
                 ? 'clock'
                 : clue()
                   ? 'info'
-                  : m === 22
-                    ? 'send'
-                    : m === 23
-                      ? 'refresh-cw'
-                      : runMode()
-                        ? 'play'
-                        : 'check',
+                  : novas.tem(id)
+                    ? novas.icone()
+                    : m === 22
+                      ? 'send'
+                      : m === 23
+                        ? 'refresh-cw'
+                        : runMode()
+                          ? 'play'
+                          : 'check',
               'main',
               busy,
             ))) +
@@ -559,16 +571,17 @@ function log(ok, t) {
   data.log = data.log.slice(-80)
   save()
 }
-function fail() {
+function fail(texto, marca) {
   s.feedback = true
   persist()
-  const info = feedback()
+  const info = texto ?? feedback()
   log(false, info)
-  tell(engano(info), 'oops')
+  tell(engano(info), 'oops', marca)
 }
 // As duas cópias da leitura das 17 h são idênticas. Remover qualquer uma
 // delas produz a mesma série. Títulos, anotações e previsões ficam locais.
 function answer(i, j, state) {
+  if (novas.tem(i)) return novas.responder(i, j, state)
   const m = i * 3 + j
   if (sequences[m]) return state.list.map((n) => 'bloco-' + n)
   const selected = state.marked.map((k) => (m === 13 && k === 3 ? 2 : k)).sort()
@@ -793,7 +806,11 @@ function show(mode) {
       label +
       '</small><h2>' +
       title +
-      '</h2><p>15 a 17 anos · 10 atividades · 30 rodadas</p>' +
+      '</h2><p>15 a 17 anos · ' +
+      games.length +
+      ' atividades · ' +
+      teto +
+      ' rodadas</p>' +
       (initial.narracao
         ? '<label><input type="checkbox" ' +
           (data.auto ? 'checked' : '') +
@@ -841,10 +858,10 @@ function show(mode) {
     html = labBody(studio)
   }
   if (mode === 'prize') {
-    const n = review && total() < 30 ? pendingGame() : after(id)
+    const n = review && total() < teto ? pendingGame() : after(id)
     name = review
       ? 'Sua conquista'
-      : total() === 30
+      : total() === teto
         ? 'Cidade em Movimento concluída!'
         : 'Atividade concluída!'
     html =
@@ -857,7 +874,9 @@ function show(mode) {
       games[id].title +
       ' · ' +
       total() +
-      ' de 30 estrelas</p><div class="ask"><b>' +
+      ' de ' +
+      teto +
+      ' estrelas</p><div class="ask"><b>' +
       (id === 4 ? 'Meu gráfico' : 'Desafio para explicar') +
       '</b>' +
       (id === 4 ? '<p>Seu título e sua frase vão aparecer no arquivo.</p>' : '') +
@@ -878,7 +897,7 @@ function show(mode) {
         : '') +
       (review
         ? tool('open:' + id, 'Jogar de novo', 'rotate-ccw', 'extra')
-        : id !== 4
+        : labNames[id] && id !== 4
           ? tool('lab', 'Testar outro caso', 'flask-conical', 'extra')
           : id === 4
             ? ''
@@ -902,7 +921,9 @@ function show(mode) {
       title +
       ' · ' +
       total() +
-      ' de 30 estrelas</small><h2>' +
+      ' de ' +
+      teto +
+      ' estrelas</small><h2>' +
       name +
       '</h2><p>Compare seus testes e anote o que mudou. Evite dados pessoais.</p><label>Atividade<select>' +
       games
@@ -1067,7 +1088,7 @@ function pageOf(i) {
   }
 }
 function saveJournal() {
-  const lines = [label, title, total() + ' de 30 estrelas']
+  const lines = [label, title, total() + ' de ' + teto + ' estrelas']
   games.forEach((v, i) => {
     lines.push('', v.title)
     if (data.notes[i]) lines.push('Anotações', data.notes[i])
@@ -1242,6 +1263,7 @@ const bases = { 5: 1, 10: 0 }
 const runMode = () => [1, 2, 3, 4, 5, 6, 7, 8, 10, 13, 25].includes(mode())
 // O que falta para o botão principal agir, com o nome que está na tela.
 function falta() {
+  if (novas.tem(id)) return novas.falta()
   const m = mode(),
     n = marks[m] ? marks[m].length - s.marked.length : 0
   if (sequences[m]) return fala.lugar(s.list.length)
@@ -1277,7 +1299,7 @@ function falta() {
     return s.tried & 1
       ? 'Falta fazer uma reserva pelo botão da prévia.'
       : 'Falta fazer uma reserva com o teclado simulado.'
-  if (m === 19 && !s.view) return 'Falta ler a revisão da Debinha.'
+  if (m === 19 && !s.view) return 'Falta ler a revisão de Debinha.'
   if (m === 28 && !s.view) return 'Falta abrir as opções da mensagem.'
   return fala.grupo(root.querySelector('.arena'), (n) => s.picks[n] >= 0)
 }
@@ -1298,6 +1320,7 @@ function clue() {
   return ''
 }
 function ready() {
+  if (novas.tem(id)) return novas.pronta()
   const m = mode()
   if (clue()) return false
   if (sequences[m]) return s.list.length === 3
@@ -1320,6 +1343,7 @@ function correct() {
   return answers[m].every((v, i) => s.picks[i] === v)
 }
 function move(k, a, b) {
+  if (novas.tem(id)) return novas.mover(k, a, b)
   const m = mode()
   if (k === 'pick') {
     if (m === 17 && a === 0 && s.picks[0] !== b) {
@@ -1523,7 +1547,115 @@ function walkLine(i) {
     '</div>'
   )
 }
+// Os desenhos das rodadas descritas no roteiro (`telas`, em `computacao-comum/rodadas.js`).
+const listas = ['lineup', 'supply', 'field', 'vertical']
+const criterios = [
+  ['Rapidez', 10, 5],
+  ['Teclado', 2, 9],
+  ['Privacidade', 5, 8],
+]
+const achados = [
+  'Mapa da cidade: 4 km',
+  'Boletim 12: começou em junho',
+  'Estudo Rota Viva: não existe',
+  'Boletim 12: sem data para terminar',
+]
+const desenhos = {
+  comentarios(s) {
+    return (
+      heading('smartphone', 'Dois apps de avisos') +
+      table(
+        ['', 'App A', 'App B'],
+        s.won
+          ? [
+              ['Tempo para abrir', '2 s', '4 s'],
+              ['Só com o teclado', 'não envia', 'envia'],
+              ['Lista de contatos', 'pede', 'não pede'],
+            ]
+          : [['Comentários', '5', 'nenhum']],
+      ) +
+      note(
+        s.won
+          ? 'Os mesmos três testes, feitos nos dois apps.'
+          : 'Cinco alunos usaram só o app A. Falta decidir o que medir nos dois.',
+        s.won ? 'result' : '',
+      )
+    )
+  },
+  pesos(s) {
+    const peso = (i) => (i === s.sel ? 3 : 1)
+    const soma = (k) => criterios.reduce((n, c, i) => n + peso(i) * c[k], 0)
+    return (
+      heading('scale', 'Notas de 0 a 10') +
+      table(
+        ['Critério', 'Peso', 'App A', 'App B'],
+        [
+          ...criterios.map(([nome, a, b], i) => [nome, '× ' + peso(i), a, b]),
+          ['<b>Soma</b>', '', '<b>' + soma(1) + '</b>', '<b>' + soma(2) + '</b>'],
+        ],
+        s.sel,
+      ) +
+      note('Soma = cada nota vezes o seu peso')
+    )
+  },
+  conexao(s) {
+    const [a, b] = s.won ? ['14 s', '6 s'] : ['?', '?']
+    return (
+      heading('clock', 'Tempo para abrir') +
+      table(
+        ['Onde', 'App A', 'App B'],
+        [
+          ['Laboratório · rápida', '2 s', '4 s'],
+          ['Salas · fraca', a, b],
+        ],
+        s.won ? 1 : -1,
+      ) +
+      note(
+        s.won ? 'Média de cinco medidas no mesmo celular.' : 'Nas salas, ninguém mediu ainda.',
+        s.won ? 'result' : '',
+      )
+    )
+  },
+  fontes(s) {
+    const { itens } = games[id].telas[r]
+    return (
+      heading('search-code', 'A frase e a fonte') +
+      table(
+        ['A IA escreveu', 'A equipe achou'],
+        itens.map((t, i) => [t, achados[i]]),
+        s.won ? -1 : s.sel,
+      )
+    )
+  },
+  sotaques(s) {
+    return (
+      heading('volume-2', 'Teste do programa de voz') +
+      table(
+        ['Sotaque', 'Testes', 'Acertos', ...(s.won ? ['Erros em 100'] : [])],
+        [
+          ['Capital', 100, 90, ...(s.won ? [10] : [])],
+          ['Interior', 20, 14, ...(s.won ? [30] : [])],
+        ],
+        s.won ? 1 : -1,
+      ) +
+      note('Erros = testes − acertos')
+    )
+  },
+  avisos(s) {
+    return (
+      heading('megaphone', 'Avisos sobre as ruas') +
+      stats('<b>5.000</b> avisos por dia') +
+      card('bot', 'O que a IA já viu', 'Os avisos do ano passado, separados por assunto.') +
+      card(
+        'user-round',
+        'O que a equipe tem',
+        'Pessoas que andam pela cidade e falam com os moradores.',
+      )
+    )
+  },
+}
 function scene() {
+  if (novas.tem(id)) return novas.cena()
   const m = mode(),
     [a, b] = s.picks,
     v = s.view,
@@ -2127,7 +2259,7 @@ function social(m, a, b, v) {
           ) +
           note(effect),
         o(0, 'Acesso à sala', ['Link aberto', 'Convite']) +
-          o(1, 'Papel da Debinha', ['Editar', 'Comentar', 'Ler']),
+          o(1, 'Papel de Debinha', ['Editar', 'Comentar', 'Ler']),
       )
     }
     case 19:
@@ -2135,7 +2267,7 @@ function social(m, a, b, v) {
         h('image', 'Mapa · versão 1') +
           tool(
             'tab:1',
-            v ? 'Sugestão recebida' : 'Abrir revisão da Debinha',
+            v ? 'Sugestão recebida' : 'Abrir revisão de Debinha',
             'messages-square',
             'wide',
             !!v,
@@ -2143,12 +2275,12 @@ function social(m, a, b, v) {
           (v
             ? post(
                 'Debinha · revisão simulada',
-                'A foto é da Helena. Posso incluir a lista de telefones?',
+                'A foto é de Helena. Posso incluir a lista de telefones?',
               )
             : note('Há uma sugestão para revisar.')) +
           note(
             'Prévia · ' +
-              (a === 0 ? 'Foto da Helena' : a === 1 ? 'Foto sem crédito' : 'crédito a definir') +
+              (a === 0 ? 'Foto de Helena' : a === 1 ? 'Foto sem crédito' : 'crédito a definir') +
               ' · ' +
               (b === 1 ? 'sem contatos' : b === 0 ? 'com telefones' : 'contatos a definir'),
           ),
@@ -2165,8 +2297,8 @@ function social(m, a, b, v) {
               ['Debinha', ['Sem acesso', 'Edição'][a] || 'Comentário'],
             ],
           ) +
-          note('Histórico · ' + (b === 0 ? 'excluído' : 'versão 1 e revisão da Debinha')),
-        o(0, 'Acesso da Debinha', ['Retirar', 'Trocar por edição', 'Deixar assim']) +
+          note('Histórico · ' + (b === 0 ? 'excluído' : 'versão 1 e revisão de Debinha')),
+        o(0, 'Acesso de Debinha', ['Retirar', 'Trocar por edição', 'Deixar assim']) +
           o(1, 'Comentários dela', ['Apagar', 'Preservar']),
       )
     case 21:
@@ -2513,6 +2645,7 @@ function feedback() {
   return row()[4]
 }
 function describe() {
+  if (novas.tem(id)) return row()[0] + ' · ' + novas.descrever()
   const m = mode()
   let v = sequences[m]
     ? s.list.map((k) => sequences[m][k]).join(' → ')
@@ -2531,6 +2664,7 @@ function describe() {
   return row()[0] + ' · ' + v
 }
 function check() {
+  if (novas.tem(id)) return novas.conferir()
   const done = () => (correct() ? win() : fail())
   if ([1, 6].includes(mode())) animate((i) => (s.step = i + 1), 3, done, 560)
   else done()

@@ -228,24 +228,24 @@
       "rounds": [
         [
           "Convite para a revisão",
-          "Crie uma sala fechada. Dê à Debinha, revisora simulada, apenas o acesso necessário para sugerir correções.",
+          "Crie uma sala fechada. Dê a Debinha, revisora simulada, apenas o acesso necessário para sugerir correções.",
           "Ver não permite sugerir. Editar permite mais do que revisar.",
           "Debinha pode comentar no espaço restrito, sem alterar o original.",
           "Um convite privado não basta se o perfil puder modificar ou divulgar o arquivo."
         ],
         [
           "Acordo de uso",
-          "Leia a sugestão da Debinha. A foto tem licença de atribuição, mas ninguém autorizou divulgar contatos. Monte a revisão.",
+          "Leia a sugestão de Debinha. A foto tem licença de atribuição, mas ninguém autorizou divulgar contatos. Monte a revisão.",
           "A licença permite reutilizar a foto se a autoria for mantida. Contatos exigem autorização própria.",
           "A nova versão identifica a autoria e mantém os contatos fora do documento.",
           "O crédito da fotografia e a privacidade dos contatos são decisões independentes."
         ],
         [
           "Fim da revisão",
-          "A revisão terminou hoje. A Debinha só tinha acesso para comentar durante a revisão. O que mudar na sala do projeto?",
+          "A revisão terminou hoje. Debinha só tinha acesso para comentar durante a revisão. O que mudar na sala do projeto?",
           "Pense em quem ainda precisa entrar e no que a equipe vai consultar depois.",
           "A Debinha já não entra na sala. A equipe continua editando, e os comentários dela seguem no histórico.",
-          "O acesso foi dado só para a revisão. Com essa escolha, a Debinha continuaria entrando na sala."
+          "O acesso foi dado só para a revisão. Com essa escolha, Debinha continuaria entrando na sala."
         ]
       ],
       "exemplos": [
@@ -361,6 +361,242 @@
         "Exemplo: num jogo, toque no nome de quem ofendeu, escolha silenciar e depois denunciar. Não mande a captura para os amigos.",
         "Exemplo: “Mensagem 17, grupo de xadrez” basta para a equipe achar o caso. E para quem sofreu, “Quer conversar?”, só entre vocês."
       ]
+    },
+    {
+      "title": "Dois apps, os mesmos critérios",
+      "area": "Comparar programas",
+      "bncc": "EM13CO06",
+      "icon": "scale",
+      "adult": "O estudante compara dois aplicativos fictícios de avisos. Separa o que dá para conferir do que é opinião, vê a escolha mudar com o peso de cada critério e planeja o teste que falta. Pergunte por que ele escolheu os pesos antes de somar.",
+      "ask": "Que critério nunca poderia valer pouco na escolha de um aplicativo para a sua escola?",
+      "rounds": [
+        [
+          "Medida ou opinião?",
+          "A escola quer um aplicativo para mandar avisos. Cinco alunos testaram o app A e comentaram. O que dá para conferir com um teste? O que é só opinião?",
+          "Pense em repetir o que a pessoa fez. Outra pessoa chegaria ao mesmo resultado?",
+          "Três comentários viraram critérios: tempo, uso com teclado e dados pedidos. Agora dá para medir os dois apps do mesmo jeito.",
+          "Compare o comentário com um teste que outra pessoa possa repetir."
+        ],
+        [
+          "O peso muda a escolha",
+          "Cada app recebeu nota de 0 a 10 em três critérios. Nesta escola, alguns alunos usam só o teclado. Teste cada critério valendo 3. Qual deles deve valer 3 aqui? E quem ganha assim?",
+          "Comece por quem ficaria de fora. Depois subtraia as duas somas.",
+          "Com peso 3 no teclado, o app B soma 40 e o A, 21. O peso vem do que a escola precisa e é combinado antes da soma.",
+          "Teste de novo o peso escolhido e leia as duas somas."
+        ],
+        [
+          "O teste que falta",
+          "Os dois apps foram medidos no laboratório, com internet rápida. Nas salas, a conexão é fraca. Que teste falta antes de decidir? E como deixar a comparação justa?",
+          "Mude só uma coisa, a conexão, e deixe o resto igual para os dois.",
+          "Na conexão fraca, o app A levou 14 segundos e o B, 6. No laboratório, o A era o mais rápido. Uma medida vale para a condição em que foi feita.",
+          "O teste precisa repetir a condição das salas, igual para os dois apps."
+        ]
+      ],
+      "exemplos": [
+        "Exemplo: “A bateria durou 6 horas” dá para conferir com um relógio. “A cor é linda” depende de quem olha.",
+        "Exemplo: numa viagem longa, a nota do conforto vale 3 e a da cor vale 1. Uma mala com 8 e 2 soma 26. Outra, com 5 e 9, soma 24.",
+        "Exemplo: para comparar dois tênis na chuva, a mesma pessoa corre com os dois na mesma pista molhada, mais de uma vez."
+      ],
+      "telas": [
+        {
+          "desenho": "comentarios",
+          "titulo": "O que disseram do app A",
+          "itens": [
+            "“Abriu em 2 segundos”",
+            "“É mais bonito que o outro”",
+            "“Sem o mouse, não consegui enviar”",
+            "“Pediu a minha lista de contatos”",
+            "“Todo mundo vai preferir esse”"
+          ],
+          "nome": "Este comentário…",
+          "destinos": ["Dá para conferir", "É opinião"],
+          "certa": [0, 1, 0, 0, 1],
+          "enganos": [
+            "Um relógio mede esse tempo. Outra pessoa pode repetir o teste.",
+            "Duas pessoas podem discordar, e nenhum teste diz quem tem razão.",
+            "Outra pessoa pode soltar o mouse e tentar enviar também.",
+            "Quem abrir o app vê o mesmo pedido. Isso não depende de gosto.",
+            "É um palpite sobre o que vai acontecer. Ninguém perguntou a todo mundo."
+          ]
+        },
+        {
+          "desenho": "pesos",
+          "testes": {
+            "titulo": "Fazer este critério valer 3",
+            "itens": ["Rapidez", "Teclado", "Privacidade"],
+            "falta": "Falta testar os três pesos."
+          },
+          "grupos": [
+            {
+              "nome": "Nesta escola, o que deve valer 3?",
+              "opcoes": ["Rapidez", "Teclado", "Privacidade"],
+              "certa": 1,
+              "enganos": [
+                "Com esse peso, ganha o app que parte dos alunos não consegue usar.",
+                null,
+                "Privacidade importa para todos. Mas o que impede alguns alunos de usar o app?"
+              ]
+            },
+            {
+              "nome": "Assim, quem ganha?",
+              "forma": "vertical",
+              "opcoes": ["App A, por 5 pontos", "App B, por 11 pontos", "App B, por 19 pontos"],
+              "certa": 2,
+              "enganos": [
+                "O app A ganha por 5 quando a rapidez vale 3.",
+                "A diferença de 11 aparece quando a privacidade vale 3.",
+                null
+              ]
+            }
+          ]
+        },
+        {
+          "desenho": "conexao",
+          "passos": 1,
+          "acao": "Executar",
+          "grupos": [
+            {
+              "nome": "Que teste falta?",
+              "forma": "vertical",
+              "opcoes": [
+                "Abrir só o app A na conexão fraca",
+                "Abrir os dois na conexão fraca",
+                "Abrir os dois de novo no laboratório"
+              ],
+              "certa": 1,
+              "enganos": [
+                "Sem o tempo do app B na mesma conexão, não há comparação.",
+                null,
+                "O laboratório já foi medido. A dúvida está nas salas."
+              ]
+            },
+            {
+              "nome": "Como medir?",
+              "forma": "vertical",
+              "opcoes": [
+                "Um celular para cada app",
+                "Uma vez cada app, para ganhar tempo",
+                "Mesmo celular, cinco vezes cada app"
+              ],
+              "certa": 2,
+              "enganos": [
+                "Se um celular for mais lento, a diferença pode ser do aparelho.",
+                "A internet oscila. Uma medida só pode ter pegado um momento ruim.",
+                null
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Onde a IA falha",
+      "area": "IA e pessoas",
+      "bncc": "EM13CO10",
+      "icon": "bot",
+      "adult": "O estudante confere um texto escrito por uma IA, calcula para qual grupo um programa de voz erra mais e decide que parte do trabalho precisa de uma pessoa. Os textos, os testes e as fontes são fictícios. Nenhuma IA de verdade é usada.",
+      "ask": "Que decisão você nunca deixaria só com uma IA? O que uma pessoa sabe que ela não sabe?",
+      "rounds": [
+        [
+          "A fonte existe?",
+          "Uma IA escreveu quatro frases sobre a ciclovia, e a equipe procurou as fontes. O que fazer com cada frase antes de pôr no boletim?",
+          "Leia a frase e a fonte lado a lado. A fonte existe? Ela diz a mesma coisa?",
+          "Só uma das quatro frases podia sair como estava. A IA escreve o certo e o inventado com a mesma segurança.",
+          "Compare cada frase com o que a equipe achou na fonte."
+        ],
+        [
+          "Para quem o programa falha?",
+          "Um programa escreve o que as pessoas falam. Ele foi testado com dois sotaques. Quantas falas do interior ele erra em cada 100? E o que fazer?",
+          "Ache os erros: testes menos acertos. Depois passe os 20 testes para 100.",
+          "São 30 erros em cada 100 falas do interior e 10 em cada 100 da capital. O total de acertos escondia essa diferença.",
+          "Compare os dois grupos na mesma quantidade de falas."
+        ],
+        [
+          "A IA ou uma pessoa?",
+          "A cidade recebe 5 mil avisos por dia. A IA aprendeu com os avisos do ano passado. Em quais tarefas ela ajuda mais? Quais precisam de uma pessoa?",
+          "A IA repete o que viu nos exemplos, muito rápido. O que não está nos exemplos?",
+          "A IA é rápida com o que se repete. A pessoa entende o caso novo, sabe o que mudou hoje e responde pela decisão.",
+          "Pense no que os avisos do ano passado conseguem ensinar."
+        ]
+      ],
+      "exemplos": [
+        "Exemplo: a IA escreveu que o museu abre às 8h. O site do museu diz 9h. A fonte existe, então dá para corrigir a frase por ela.",
+        "Exemplo: em 50 testes, um programa acertou 40. São 10 erros em 50, ou 20 em cada 100.",
+        "Exemplo: a IA pode achar as fotos borradas entre mil. Escolher qual foto conta a história da festa pede alguém que esteve lá."
+      ],
+      "telas": [
+        {
+          "desenho": "fontes",
+          "titulo": "Frases da IA",
+          "itens": [
+            "A ciclovia tem 4 km",
+            "A obra começou em maio",
+            "9 em 10 pessoas aprovam a obra",
+            "A obra termina em agosto"
+          ],
+          "nome": "Com esta frase…",
+          "destinos": ["Publicar", "Corrigir", "Tirar"],
+          "certa": [0, 1, 2, 2],
+          "enganos": [
+            "O mapa da cidade diz 4 km. A frase e a fonte combinam.",
+            "O boletim existe e conta o mês certo. Dá para arrumar a frase por ele.",
+            "Ninguém achou esse estudo. Sem fonte, o número não pode ser conferido nem corrigido.",
+            "O boletim não fala em data para terminar. Não há de onde tirar o mês certo."
+          ]
+        },
+        {
+          "desenho": "sotaques",
+          "passos": 1,
+          "grupos": [
+            {
+              "nome": "Em cada 100 falas do interior, erra…",
+              "opcoes": ["6", "30", "70"],
+              "certa": 1,
+              "enganos": [
+                "6 são os erros em 20 falas. Quantos seriam em 100?",
+                null,
+                "70 são os acertos em cada 100. A pergunta é sobre os erros."
+              ]
+            },
+            {
+              "nome": "O que fazer?",
+              "forma": "vertical",
+              "opcoes": [
+                "Nada: no total, ele acerta 104 de 120",
+                "Tirar as falas do interior do teste",
+                "Treinar com mais falas do interior e testar de novo"
+              ],
+              "certa": 2,
+              "enganos": [
+                "O total junta os dois grupos e esconde quem está sendo mal atendido.",
+                "Ele continuaria errando com essas pessoas. Só ninguém veria.",
+                null
+              ]
+            }
+          ]
+        },
+        {
+          "desenho": "avisos",
+          "titulo": "Tarefas do dia",
+          "itens": [
+            "Separar 5 mil avisos por assunto",
+            "Entender um problema que nunca apareceu",
+            "Achar avisos repetidos",
+            "Contar como a rua ficou hoje cedo",
+            "Responder por uma decisão injusta"
+          ],
+          "nome": "Nesta tarefa…",
+          "destinos": ["A IA ajuda mais", "Precisa de uma pessoa"],
+          "certa": [0, 1, 0, 1, 1],
+          "enganos": [
+            "Uma pessoa levaria dias. É muita repetição, e os exemplos ensinam os assuntos.",
+            "A IA compara com os avisos antigos. Este caso não está neles.",
+            "Comparar milhares de textos, sem cansar, é o ponto forte do programa.",
+            "Os exemplos são do ano passado. Quem passou por lá hoje sabe o que mudou.",
+            "Quem foi prejudicado precisa de alguém que explique, mude e assuma a decisão."
+          ]
+        }
+      ]
     }
   ],
   "evidence": [
@@ -413,11 +649,21 @@
       "Formula uma resposta respeitosa com alternativa de participação.",
       "Oculta o comentário e abre o canal de denúncia sem expor a mensagem.",
       "Conclui o relato com evidência mínima e oferece apoio em particular."
+    ],
+    [
+      "Separa cinco comentários entre o que dá para conferir e o que é opinião.",
+      "Testa três pesos, escolhe o que atende quem usa só o teclado e calcula a diferença de 19 pontos.",
+      "Planeja medir os dois aplicativos na conexão fraca, com o mesmo celular e cinco vezes cada."
+    ],
+    [
+      "Confere quatro frases com as fontes e separa o que publicar, o que corrigir e o que tirar.",
+      "Calcula 30 erros em cada 100 falas do interior e propõe juntar exemplos e testar de novo.",
+      "Distingue três tarefas que precisam de uma pessoa de duas em que a IA ajuda mais."
     ]
   ],
   "msg": {
-    "intro": "Escolha uma das dez atividades. Cada atividade tem três rodadas.",
-    "finish": "Você concluiu as trinta rodadas da cidade.",
+    "intro": "Escolha uma atividade. Cada uma tem três rodadas.",
+    "finish": "Você concluiu todas as atividades da cidade.",
     "run": "Acompanhe o teste.",
     "restart": "Rodada reiniciada. Você pode desfazer agora."
   },
@@ -441,7 +687,7 @@
     "O alvo começa com vinte e quatro pixels.",
     "O painel registra testes com o teclado simulado e com o botão de reserva.",
     "A sala inclui a responsável pelo mapa e uma pessoa convidada para a revisão.",
-    "A foto pertence à Helena e exige crédito.",
+    "A foto pertence a Helena e exige crédito.",
     "Debinha só precisava de acesso temporário. A equipe continua trabalhando.",
     "Compare uma mensagem encaminhada com o boletim assinado da estação.",
     "O desvio confirmado é pela praça. Dezoito pessoas usam a rota.",
@@ -451,7 +697,13 @@
     "O bairro Norte tem conexão instável e nenhuma contribuição registrada.",
     "Uma pessoa pede outro horário para participar do projeto.",
     "A mensagem número quarenta e dois está coberta e o menu permite abrir uma denúncia simulada.",
-    "A moderação já pode localizar a mensagem pelo número quarenta e dois."
+    "A moderação já pode localizar a mensagem pelo número quarenta e dois.",
+    "Os comentários são sobre o aplicativo A.",
+    "O aplicativo A tem notas dez, dois e cinco. O B tem cinco, nove e oito.",
+    "No laboratório, o aplicativo A abriu em dois segundos e o B, em quatro.",
+    "O estudo Rota Viva não foi encontrado em nenhum lugar.",
+    "Da capital, foram cem testes e noventa acertos. Do interior, vinte testes e catorze acertos.",
+    "A IA foi treinada com os avisos do ano passado."
   ],
   "why": [
     [
@@ -525,7 +777,7 @@
       "A foto pode ser usada se a autoria continuar visível. Confira quem fez a imagem."
     ],
     [
-      "O acesso foi dado só para a revisão. Com essa escolha, a Debinha continuaria entrando na sala.",
+      "O acesso foi dado só para a revisão. Com essa escolha, Debinha continuaria entrando na sala.",
       "O comentário registra o que ela sugeriu. Sem ele, a equipe não sabe por que o projeto mudou."
     ],
     [
@@ -542,7 +794,7 @@
     ],
     [
       "O número de cartões mede mensagens. Um mesmo nome pode aparecer várias vezes.",
-      "Você também marcou uma publicação de outro autor. Siga apenas os cartões da Debinha."
+      "Você também marcou uma publicação de outro autor. Siga apenas os cartões de Debinha."
     ],
     [
       "Use a mesma quantidade de posições nas duas comparações.",

@@ -262,6 +262,7 @@ test.each([
   'construtor',
   'inventor',
   'arquiteto',
+  'visionario',
 ] as const)('a segunda prova do %s é outra forma da mesma atividade e abre na mesma casca, em quatro trechos de cinco, com o jogo de cada questão', (faixa) => {
   const publicacao = publicacaoDaFaixa(faixa)
   expect(publicacao.variants.map(({ audience }) => audience)).toEqual([
@@ -297,7 +298,7 @@ test('Computação do Arquiteto ao Realizador: sem conta, sem meta e com a consu
   if (!simulado) throw Error('O simulado não abriu')
   const nada = simulado.questoes.map(() => null)
   expect(avisoDeEntregaDoArquiteto(simulado, nada, 0)).toBe(
-    'Faltam 9 questões. Quer entregar mesmo assim? Aqui, errar não desconta: nas que faltam, risque o que não faz sentido e escolha entre as que sobram.',
+    'Faltam 20 questões. Quer entregar mesmo assim? Aqui, errar não desconta: nas que faltam, risque o que não faz sentido e escolha entre as que sobram.',
   )
   expect(metodosDaProva(simulado).map(([id]) => id)).toEqual(['back', 'other-way', 'case'])
   const correcao = simulado.questoes.map(() => ({

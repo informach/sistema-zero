@@ -1,5 +1,5 @@
 // As rodadas descritas no roteiro (`telas`): ordenar, separar, testar e escolher. A `tela.ts` coloca
-// este arquivo antes do jogo de cada nível do Inventor e do Arquiteto. O que muda de um nível para outro, os
+// este arquivo antes do jogo dos níveis com `telas`. O que muda de um nível para outro, os
 // desenhos (`desenhos`), as classes das listas (`listas`) e as peças da tela (`btn`, `block`…), vem
 // do `jogos.js` do nível.
 const novas = (() => {
@@ -58,9 +58,10 @@ const novas = (() => {
   const caixa = (nome, forma, botoes) =>
     '<div role="group" aria-label="' +
     esc(nome) +
-    '" class="group ' +
-    // Os níveis têm a lista de uma coluna, com dois nomes de classe.
-    (forma ? 'wide vertical' : '') +
+    '" class="' +
+    // O grupo do nível e, na lista de uma coluna, a classe dela.
+    (listas[2] ?? 'group') +
+    (forma ? ' ' + (listas[3] ?? 'wide vertical') : '') +
     '"><b>' +
     nome +
     '</b><div>' +

@@ -27,7 +27,7 @@ const posicoes = {
   construtor: [0, 3, 1, 0, 2, 1, 3, 0, 2, 3, 1, 2, 0, 3, 2, 1, 0, 2, 3, 1],
   inventor: [3, 1, 0, 2, 1, 2, 3, 0, 1, 2, 0, 3, 1, 0, 3, 2, 0, 1, 2, 3],
   arquiteto: [1, 0, 2, 3, 2, 0, 1, 2, 3, 0, 3, 1, 0, 2, 1, 3, 0, 1, 3, 2],
-  visionario: [2, 3, 1, 0, 3, 1, 0, 3, 2],
+  visionario: [2, 3, 1, 0, 3, 1, 0, 3, 2, 1, 0, 2, 3, 1, 0, 2, 0, 3, 1, 2],
   realizador: [0, 2, 3, 1, 0, 3, 2, 1, 0],
 } as const
 
@@ -36,6 +36,7 @@ const posicoesDaSegunda: Readonly<Record<keyof typeof segundaProva, readonly num
   construtor: [2, 0, 3, 1, 0, 3, 1, 2, 1, 2, 3, 0, 2, 1, 3, 0, 1, 3, 2, 0],
   inventor: [1, 3, 2, 0, 3, 0, 1, 2, 0, 3, 2, 1, 3, 2, 1, 0, 3, 2, 0, 1],
   arquiteto: [3, 1, 0, 2, 0, 3, 2, 1, 0, 1, 2, 3, 0, 3, 1, 2, 0, 2, 3, 1],
+  visionario: [0, 1, 3, 2, 1, 0, 3, 2, 0, 3, 2, 1, 0, 2, 3, 1, 2, 1, 3, 0],
 }
 const temSegundaProva = (band: string): band is keyof typeof segundaProva => band in segundaProva
 
@@ -46,6 +47,7 @@ const quantidades = {
   construtor: 20,
   inventor: 20,
   arquiteto: 20,
+  visionario: 20,
 } as Readonly<Record<string, number>>
 const minutos = {
   faisca: 15,
@@ -53,6 +55,7 @@ const minutos = {
   construtor: 50,
   inventor: 50,
   arquiteto: 50,
+  visionario: 50,
 } as Readonly<Record<string, number>>
 
 /** As faixas com conteúdo revisto depois da primeira importação, que sobem de versão. */

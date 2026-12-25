@@ -1,28 +1,37 @@
 import {
   alturasDaPlanta,
+  caixaDagua,
+  caminhoDosPedidos,
   catraca,
+  chuvaNosBairros,
   contagemDoFoguete,
   contaMalas,
   contaTemperaturas,
   corridasDaSemana,
+  doisFormularios,
   duasEscadas,
   duasTabelas,
   escadaDeDobras,
   fichasDoCampeonato,
   fichasDoRobo,
   fotoNoComputador,
+  geradorDeTela,
   horasDosCasos,
   jeitosDeGuardar,
   licencaDaMusica,
   mapaDeCinco,
   mapaDoZoologico,
   pacotesDoAudio,
+  partesDoVideo,
   precosComDesconto,
+  programaDoPortao,
   recadoComChaveTres,
   redeComDesvio,
   reservasDaOficina,
+  roboDaDistancia,
   tarefasDoJornal,
   telaDoX,
+  temposDaLista,
   testesDaPalavra,
   trechosAteAEscola,
   tresConversores,
@@ -31,6 +40,7 @@ import {
   versoesDaMusica,
   versoesDoCenario,
   voltasComPalmas,
+  vozPorGrupo,
 } from './desenhos'
 import type { Questao } from './questoes'
 
@@ -772,7 +782,7 @@ export const segundaProva = {
       erradas: [
         [
           '“0 pontos”',
-          'Zero é a pontuação do Dedé, que está na lista. O código C9 nem aparece nela.',
+          'Zero é a pontuação de Dedé, que está na lista. O código C9 nem aparece nela.',
         ],
         ['“9 pontos”', 'Esses pontos são da ficha C7. O 9 de C9 faz parte do código.'],
         [
@@ -924,7 +934,7 @@ export const segundaProva = {
       codigo: 'EF08CO01',
       tema: 'Função que chama a si mesma',
       enunciado:
-        'A função dobra(n) segue duas regras. dobra(0) vale 1. Para os outros números, dobra(n) vale 2 vezes dobra(n − 1). Quanto vale dobra(4)?',
+        'A função dobra(n) segue duas regras. dobra(0) vale 1. Para os outros números, dobra(n) vale 2 vezes dobra(n\u00a0−\u00a01). Quanto vale dobra(4)?',
       certa: '16',
       erradas: [
         ['8', 'O 8 é o valor de dobra(3). Falta dobrar mais uma vez.'],
@@ -964,7 +974,7 @@ export const segundaProva = {
       codigo: 'EF09CO03',
       tema: 'Estados e eventos',
       enunciado:
-        'O desenho mostra como a catraca muda de estado. Ela começa travada. Aconteceu isto, nesta ordem: cartão, cartão, empurrar, empurrar. O que resultou?',
+        'O desenho mostra como a catraca muda de estado. Ela começa travada. Aconteceu isto, nesta ordem: cartão, cartão, empurrar, empurrar. O que aconteceu no fim?',
       certa: 'Entrou uma pessoa, e a catraca ficou travada',
       erradas: [
         [
@@ -1381,6 +1391,458 @@ export const segundaProva = {
       comoPensar:
         'Trajeto com hora mostra onde a pessoa mora e quando ela sai. Ela pode recusar a mudança ou fechar esse dado.',
       desenho: corridasDaSemana,
+    },
+  ],
+  visionario: [
+    {
+      codigo: 'EM13CO01',
+      tema: 'Reaproveitar uma função',
+      enunciado:
+        'A função media(notas) calcula a média de uma lista de notas e já foi testada. Agora, uma tela precisa da média só do 3º bimestre. O que fazer?',
+      certa: 'Separar as notas do 3º bimestre e chamar media com elas',
+      erradas: [
+        [
+          'Copiar a função media e mudar a cópia para o 3º bimestre',
+          'São duas contas iguais para cuidar. Um conserto teria de ser feito nas duas.',
+        ],
+        [
+          'Mudar a função media para usar sempre o 3º bimestre',
+          'As telas que pedem a média do ano passariam a mostrar outro número.',
+        ],
+        [
+          'Escrever outra conta de média, sem usar a função',
+          'Você teria de refazer e testar de novo o que já funciona.',
+        ],
+      ],
+      comoPensar: 'A função pronta fica como está. O que muda é a lista que ela recebe.',
+    },
+    {
+      codigo: 'EM13CO03',
+      tema: 'O custo de uma busca',
+      enunciado:
+        'Uma lista pode ficar em ordem ou não. A tabela mostra os tempos. A partir de quantas buscas vale a pena pôr a lista em ordem?',
+      certa: 'A partir de 6',
+      erradas: [
+        [
+          'A partir de 4',
+          'Com 4 buscas, a lista em ordem gasta 40 + 16 = 56 segundos. Sem ordem, são 48.',
+        ],
+        ['A partir de 5', 'Com 5 buscas dá empate: 40 + 20 = 60, e 5 × 12 = 60.'],
+        ['A partir de 10', 'Com 10 vale, mas já valia antes: com 6, são 64 segundos contra 72.'],
+      ],
+      comoPensar:
+        'Em cada busca, a ordem poupa 12 − 4 = 8 segundos. Para passar dos 40 gastos no começo, são precisas 6 buscas: 6 × 8 = 48.',
+      desenho: temposDaLista,
+    },
+    {
+      codigo: 'EM13CO06',
+      outras: ['EM13CO15'],
+      tema: 'Comparar aplicativos',
+      enunciado:
+        'Dois formulários de inscrição foram testados com 10 pessoas cada um. A escola não quer perder inscrições. Qual formulário escolher?',
+      certa: 'O B: demora mais, mas só 1 pessoa desistiu',
+      erradas: [
+        [
+          'O A: é 15 segundos mais rápido que o outro',
+          'O tempo é de quem terminou. No A, 3 em 10 pessoas ficaram sem se inscrever.',
+        ],
+        [
+          'O A: quem desistiu não queria se inscrever',
+          'O teste não mostra isso. Desistir no meio pode ser sinal de tela difícil.',
+        ],
+        [
+          'Tanto faz: os dois fazem a mesma inscrição',
+          'A tarefa é a mesma, mas um deles perde três vezes mais gente.',
+        ],
+      ],
+      comoPensar:
+        'Comece pelo que a escola precisa: não perder inscrições. No A desistiram 3 em 10 pessoas. No B, 1 em 10.',
+      desenho: doisFormularios,
+    },
+    {
+      codigo: 'EM13CO07',
+      tema: 'Por que a rede falha',
+      enunciado:
+        'Chegam 120 pedidos por segundo. Cada pedido passa pelas três partes do desenho, uma depois da outra. O que fazer para atender todos?',
+      certa: 'Pôr mais um servidor e mais um banco de dados iguais',
+      erradas: [
+        [
+          'Pôr mais um servidor igual e deixar o resto como está',
+          'Dois servidores atendem 160. Mas o banco de dados ainda para em 100.',
+        ],
+        [
+          'Trocar o roteador por um duas vezes mais rápido',
+          'O roteador já aguenta 200. O problema está depois dele.',
+        ],
+        [
+          'Pôr mais um banco de dados e deixar o resto como está',
+          'O servidor continua deixando passar só 80.',
+        ],
+      ],
+      comoPensar:
+        'A rede anda no ritmo da parte mais lenta. O servidor (80) e o banco de dados (100) ficam abaixo de 120. Com dois de cada, são 160 e 200.',
+      desenho: caminhoDosPedidos,
+    },
+    {
+      codigo: 'EM13CO08',
+      tema: 'Proteger dados pessoais',
+      enunciado:
+        'Um aplicativo de fotos ganhou uma novidade: reconhece os rostos e marca as pessoas sozinho. Debinha não quer ser encontrada pelo rosto. O que protege melhor?',
+      certa: 'Desligar a novidade e pedir para tirar as marcas já feitas',
+      erradas: [
+        [
+          'Desligar a novidade e deixar as marcas antigas como estão',
+          'Vale para as próximas fotos. Quem abrir as antigas ainda encontra Debinha.',
+        ],
+        [
+          'Trocar a foto do perfil e deixar a novidade ligada',
+          'O programa usa as outras fotos. Debinha continua sendo encontrada nelas.',
+        ],
+        [
+          'Criar uma senha mais forte e deixar a novidade ligada',
+          'A senha protege a entrada na conta. O rosto continua sendo reconhecido.',
+        ],
+      ],
+      comoPensar:
+        'Quando a tecnologia muda, reveja as configurações: o que ela vai fazer daqui para a frente e o que já ficou guardado.',
+    },
+    {
+      codigo: 'EM13CO10',
+      tema: 'Quando a IA erra',
+      enunciado:
+        'Um programa que escreve o que as pessoas falam foi testado com dois grupos. Em cada 100 falas, quantas ele erra em cada grupo?',
+      certa: '5 dos adultos e 20 dos adolescentes',
+      erradas: [
+        [
+          '10 dos adultos e 8 dos adolescentes',
+          'São os erros do teste: 10 em 200 e 8 em 40. Falta passar cada um para 100.',
+        ],
+        ['95 dos adultos e 80 dos adolescentes', 'Esses são os acertos em cada 100 falas.'],
+        [
+          '7 ou 8 em cada um dos dois grupos',
+          'É o erro do total, 18 em 240. Ele esconde a diferença entre os grupos.',
+        ],
+      ],
+      comoPensar:
+        '10 erros em 200 são 5 em 100. 8 erros em 40 são 20 em 100. O programa foi menos testado com adolescentes e erra mais com esse grupo.',
+      desenho: vozPorGrupo,
+    },
+    {
+      codigo: 'EM13CO14',
+      outras: ['EM13CO20'],
+      tema: 'Conferir antes de publicar',
+      enunciado:
+        'Uma postagem diz: “Estudo prova: este chá melhora a memória em 3 dias.” O link do estudo abre a loja que vende o chá. A turma quer pôr a notícia no jornal da escola. O que fazer?',
+      certa: 'Procurar o estudo e, se ele não aparecer, não publicar',
+      erradas: [
+        [
+          'Publicar com o link, para cada pessoa conferir sozinha',
+          'O link leva à loja, e não ao estudo. A turma espalharia uma propaganda.',
+        ],
+        [
+          'Publicar como opinião da turma, sem falar do estudo',
+          'A promessa continua sem prova, e agora sem dizer de onde veio.',
+        ],
+        [
+          'Perguntar para a loja se o estudo existe de verdade',
+          'A loja ganha com a venda. É preciso achar o estudo em outra fonte.',
+        ],
+      ],
+      comoPensar:
+        'Veja quem fala e o que essa pessoa ganha. Quem publica também responde pelo que espalha.',
+    },
+    {
+      codigo: 'EM13CO11',
+      tema: 'Simular e prever',
+      enunciado:
+        'Uma caixa-d’água começa com 100 litros. A tabela mostra quanto entra em cada hora. Saem sempre 45 litros por hora. Em que hora a água não vai dar?',
+      certa: 'Na 4ª hora',
+      erradas: [
+        ['Na 2ª hora', 'No fim da 2ª hora ainda há 70 litros: 85 + 30 − 45.'],
+        [
+          'Na 3ª hora',
+          'Isso seria sem a água que entra. Com ela, sobram 25 litros no fim da 3ª hora.',
+        ],
+        [
+          'Em nenhuma',
+          'Em quatro horas saem 180 litros. Com os 100 do começo e os 60 que entram, há só 160.',
+        ],
+      ],
+      comoPensar:
+        'Faça hora por hora. No fim da 1ª, 85. No fim da 2ª, 70. No fim da 3ª, 25. Na 4ª, são precisos 45.',
+      desenho: caixaDagua,
+    },
+    {
+      codigo: 'EM13CO26',
+      outras: ['EM13CO22'],
+      tema: 'Cumprir a licença',
+      enunciado:
+        'A turma fez um vídeo com uma foto e com a voz de Dedé. A tabela mostra o que cada parte permite. Onde publicar, e como?',
+      certa: 'Na tela da escola, com o crédito da foto',
+      erradas: [
+        [
+          'Em um site aberto, com o crédito da foto e da voz',
+          'A foto permite. Mas a voz de Dedé foi liberada só para a escola.',
+        ],
+        [
+          'Na tela da escola, sem crédito, porque é de graça',
+          'Ser de graça não basta: a licença da foto também pede o crédito.',
+        ],
+        [
+          'Em uma loja de vídeos, com o nome de todos',
+          'A foto não pode ser vendida, e a voz não pode sair da escola.',
+        ],
+      ],
+      comoPensar:
+        'Um vídeo segue a regra de cada parte que está nele. Procure o lugar que respeita as duas ao mesmo tempo.',
+      desenho: partesDoVideo,
+    },
+    {
+      codigo: 'EM13CO12',
+      outras: ['EM13CO13'],
+      tema: 'Dados com registro faltando',
+      enunciado:
+        'A tabela mostra a chuva de quatro dias, em milímetros. O sensor do Norte falhou na terça. Nos dias com medida nos dois bairros, quanto choveu a mais no Sul, em média?',
+      certa: '6 milímetros',
+      erradas: [
+        [
+          '9 milímetros',
+          'A média do Sul ficou com a terça, e a do Norte, sem. Os dias precisam ser os mesmos.',
+        ],
+        [
+          '12 milímetros',
+          'A falha entrou como chuva zero. Sem medida não é o mesmo que sem chuva.',
+        ],
+        ['18 milímetros', 'Essa é a soma das diferenças dos três dias. Falta dividir por 3.'],
+      ],
+      comoPensar:
+        'Use só segunda, quarta e quinta. As diferenças são 8, 4 e 6. A média é 18 ÷ 3 = 6.',
+      desenho: chuvaNosBairros,
+    },
+    {
+      codigo: 'EM13CO02',
+      tema: 'Do pedido ao programa',
+      enunciado:
+        'O pedido foi: “O portão abre para quem tem cartão, das 7h às 18h.” O programa do desenho ficou pronto. Que parte do pedido ficou de fora?',
+      certa: 'Ver se a hora está entre 7h e 18h',
+      erradas: [
+        ['Ver se o cartão está na lista', 'Está na segunda linha do programa.'],
+        ['Abrir para quem tem o cartão certo', 'Está na terceira linha, dentro do “se”.'],
+        [
+          'Funcionar de novo para a próxima pessoa',
+          'A primeira linha vale cada vez que alguém passa o cartão.',
+        ],
+      ],
+      comoPensar:
+        'Separe o pedido em partes: para quem abre e em que horário. Depois, procure cada parte no programa.',
+      desenho: programaDoPortao,
+    },
+    {
+      codigo: 'EM13CO04',
+      tema: 'Um programa que cria outros',
+      enunciado:
+        'O gerador do desenho escreveu uma tela com a lista “nome, apelido”. Depois, a lista virou “nome, telefone, cidade”, e ele rodou de novo. Como ficou a tela?',
+      certa: 'Com três linhas: nome, telefone e cidade',
+      erradas: [
+        [
+          'Com quatro linhas: nome, apelido, telefone e cidade',
+          'A tela é escrita de novo a partir da lista. O apelido saiu da lista.',
+        ],
+        [
+          'Com duas linhas: nome e apelido, como antes',
+          'Essa tela veio da lista antiga. Na segunda vez, o gerador leu a nova.',
+        ],
+        [
+          'Com três linhas: nome, apelido e uma vazia',
+          'O gerador escreve o que está na lista. Ele não deixa linha vazia.',
+        ],
+      ],
+      comoPensar:
+        'A tela é a saída do gerador. São três campos na lista nova, então são três linhas na tela.',
+      desenho: geradorDeTela,
+    },
+    {
+      codigo: 'EM13CO05',
+      tema: 'Os limites do computador',
+      enunciado:
+        'Qual destes pedidos não tem uma regra que o programa possa seguir para achar a resposta certa?',
+      certa: 'Escolher o mais bonito entre 40 desenhos',
+      erradas: [
+        [
+          'Achar o maior número em uma lista de 2 milhões',
+          'É uma lista longa, mas a regra é clara: comparar um por um.',
+        ],
+        [
+          'Pôr 5 mil nomes em ordem alfabética',
+          'A ordem das letras é uma regra que o programa segue.',
+        ],
+        ['Ver se uma senha tem 8 letras ou mais', 'Basta contar. A resposta é sim ou não.'],
+      ],
+      comoPensar:
+        'Demorado não é o mesmo que impossível. O problema é quando não há regra: cada pessoa acha bonito um desenho diferente.',
+    },
+    {
+      codigo: 'EM13CO16',
+      tema: 'Robô com sensor',
+      enunciado:
+        'O sensor do robô quebrou e manda sempre a distância 999. Com o programa do desenho, o que acontece? E o que falta no programa?',
+      certa: 'O robô segue andando. Falta parar quando a leitura não vale',
+      erradas: [
+        [
+          'O robô para na hora. Não falta nada no programa',
+          '999 não é menor que 20. O programa manda andar.',
+        ],
+        [
+          'O robô segue andando. Falta trocar o 20 por 1.000',
+          'Assim ele ficaria parado sempre, até com o sensor bom e o caminho livre.',
+        ],
+        [
+          'O robô anda e para. Falta ler a distância mais vezes',
+          'A leitura é sempre 999. Ler mais vezes traz o mesmo número.',
+        ],
+      ],
+      comoPensar:
+        'Siga o programa com 999: não é menor que 20, então ande. Um robô seguro para quando a leitura é impossível.',
+      desenho: roboDaDistancia,
+    },
+    {
+      codigo: 'EM13CO18',
+      outras: ['EM13CO17'],
+      tema: 'Projeto em equipe',
+      enunciado:
+        'Faltam 2 dias para abrir a exposição on-line. A revisão achou um erro no mapa, e o conserto leva 3 dias. A equipe usa um arquivo compartilhado. O que fazer?',
+      certa: 'Adiar, avisar o motivo e guardar a versão antiga do mapa',
+      erradas: [
+        [
+          'Abrir no dia marcado e consertar o mapa depois, sem avisar',
+          'Quem visitar vai usar um mapa errado sem saber.',
+        ],
+        [
+          'Adiar, apagar o mapa antigo e não avisar os visitantes',
+          'Sem aviso, as pessoas entram no dia errado. E, sem a versão antiga, não dá para comparar.',
+        ],
+        [
+          'Abrir no dia e pedir para cada pessoa consertar uma cópia',
+          'Ficam várias cópias diferentes, e 3 dias de trabalho não cabem em 2.',
+        ],
+      ],
+      comoPensar:
+        'O prazo: 3 dias não cabem em 2. A combinação: todos precisam saber. O arquivo: as versões mostram o que mudou.',
+    },
+    {
+      codigo: 'EM13CO19',
+      outras: ['EM13CO21'],
+      tema: 'Defender uma proposta',
+      enunciado:
+        'Pegar um livro emprestado tem três etapas: pedido, espera e entrega. A espera dura 2 dias. As outras duram minutos. Debinha quer convencer a escola a mudar isso. Que imagem ajuda mais?',
+      certa: 'As três etapas em ordem, com “2 dias” em destaque na espera',
+      erradas: [
+        [
+          'Uma pilha de livros, com a frase “Queremos mais rapidez”',
+          'Mostra o desejo, mas não onde o tempo se perde.',
+        ],
+        [
+          'As três etapas em ordem, todas do mesmo tamanho e sem tempo',
+          'A ordem aparece, mas quem olha não descobre qual etapa demora.',
+        ],
+        [
+          'Um texto longo, com a história de cada empréstimo do ano',
+          'A informação está lá, mas quem decide teria de procurar.',
+        ],
+      ],
+      comoPensar: 'Uma boa imagem mostra a ordem das etapas e o ponto que precisa mudar.',
+    },
+    {
+      codigo: 'EM13CO09',
+      tema: 'Tecnologia no trabalho',
+      enunciado:
+        'Um programa escolhe a rota dos caminhões com o mapa e o trânsito de ontem. Uma rua acabou de alagar. Como decidir a rota agora?',
+      certa: 'A pessoa avisa da rua e usa o programa para achar outra rota',
+      erradas: [
+        [
+          'O programa decide, porque calcula mais rápido que a pessoa',
+          'Ele calcula rápido, mas com os dados de ontem. Não sabe da água de hoje.',
+        ],
+        [
+          'A pessoa decide, porque o programa não serve mais para nada',
+          'O programa ainda compara muitos caminhos. Falta dar a ele a informação nova.',
+        ],
+        [
+          'Ninguém decide: os caminhões esperam o trânsito de amanhã',
+          'As entregas parariam sem precisar. A informação de hoje já existe.',
+        ],
+      ],
+      comoPensar:
+        'O programa compara muitas rotas depressa. Quem está na rua sabe o que mudou. Junte os dois.',
+    },
+    {
+      codigo: 'EM13CO24',
+      tema: 'Saúde e uso das redes',
+      enunciado:
+        'Depois de uma hora na rede social, Dedé sente dor no pescoço. E fica triste quando uma postagem tem poucas curtidas. Qual mudança cuida das duas coisas?',
+      certa: 'Esconder as curtidas, erguer a tela até os olhos e fazer pausas',
+      erradas: [
+        [
+          'Erguer a tela até os olhos, fazer pausas e conferir as curtidas',
+          'O pescoço melhora. A tristeza com a contagem continua.',
+        ],
+        [
+          'Esconder as curtidas e usar o celular na cama, sem pausas',
+          'A contagem para de incomodar. O pescoço continua dobrado.',
+        ],
+        [
+          'Trocar de aparelho e postar nos horários com mais gente',
+          'O pescoço continua dobrado, e o humor ainda depende das curtidas.',
+        ],
+      ],
+      comoPensar:
+        'São dois problemas: a posição do corpo e a contagem que mexe com o humor. A mudança precisa cuidar dos dois.',
+    },
+    {
+      codigo: 'EM13CO23',
+      tema: 'Quem aparece na comunidade',
+      enunciado:
+        'Um fórum mostra primeiro as postagens com mais respostas. Quem entrou hoje fez uma boa pergunta, mas ela ficou no fim da lista, e ninguém viu. O que mudar?',
+      certa: 'Reservar um lugar no começo da lista para as perguntas novas',
+      erradas: [
+        [
+          'Mostrar só as dez postagens que têm mais respostas',
+          'A pergunta nova tem zero respostas. Ela nem apareceria.',
+        ],
+        [
+          'Pedir para a pessoa repetir a pergunta várias vezes por dia',
+          'Cada repetição também começa com zero respostas e vai para o fim.',
+        ],
+        [
+          'Tirar a pergunta, porque ninguém quis responder',
+          'Ninguém respondeu porque ninguém viu. A pergunta era boa.',
+        ],
+      ],
+      comoPensar:
+        'Quem aparece primeiro ganha mais respostas e continua primeiro. A ordem da tela decide quem é ouvido.',
+    },
+    {
+      codigo: 'EM13CO25',
+      tema: 'Respeito na conversa',
+      enunciado:
+        'Você marcou a reunião on-line em um feriado religioso de uma pessoa da equipe. Ela explicou e pediu outra data. Qual resposta é respeitosa e resolve?',
+      certa: '“Que bom que avisou. Quinta ou sexta dá para você?”',
+      erradas: [
+        [
+          '“Aqui ninguém mais segue isso. Vamos manter o dia.”',
+          'A frase despreza o costume da pessoa, e o problema continua.',
+        ],
+        [
+          '“Tudo bem, pode faltar. Depois eu conto o que decidimos.”',
+          'Parece gentil, mas deixa a pessoa fora da decisão.',
+        ],
+        [
+          '“Por que você segue isso? Explique para toda a equipe.”',
+          'Ninguém precisa se explicar para ter o seu costume respeitado.',
+        ],
+      ],
+      comoPensar:
+        'Uma boa resposta acolhe o aviso e procura uma data em que todos possam participar.',
     },
   ],
 } as const satisfies Readonly<Record<string, readonly Questao[]>>

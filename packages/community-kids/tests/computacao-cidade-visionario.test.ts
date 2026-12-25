@@ -40,7 +40,7 @@ const items = games.map((g) => ({
   learningArea: 'computacao',
   publishedAt: new Date().toISOString(),
 }))
-test('a Cidade em Movimento exige as dez atividades, a área, a faixa e as variantes do intermediário', () => {
+test('a Cidade em Movimento exige as doze atividades, a área, a faixa e as variantes do intermediário', () => {
   expect(mapaDeComputacao(items)).toBe('visionario-intermediario')
   expect(ordemDosJogos([...items].reverse())).toEqual(items)
   expect(ordemDosJogos(items.slice(1))).toBeNull()
@@ -48,10 +48,10 @@ test('a Cidade em Movimento exige as dez atividades, a área, a faixa e as varia
   expect(ordemDosJogos(items.map((a) => ({ ...a, variants: [] })))).toBeNull()
   expect(ordemDosJogos(items.map((a) => ({ ...a, learningArea: 'matematica' })))).toBeNull()
 })
-test('as 30 rodadas e suas evidências correspondem ao roteiro e às onze habilidades do nível', () => {
+test('as 36 rodadas e suas evidências correspondem ao roteiro e às onze habilidades do nível', () => {
   const map = JSON.parse(readFileSync(resolve(dir, 'mapa-intermediario.json'), 'utf8'))
   expect(map.biblioteca).toBe('computacao-visionario-intermediario')
-  expect(map.paradas).toHaveLength(10)
+  expect(map.paradas).toHaveLength(12)
   expect(games.map((g) => g.title)).toEqual([...cidadeEmMovimento])
   for (const [i, g] of games.entries()) {
     const game = roteiro.games[i]!
@@ -87,9 +87,13 @@ const js = readFileSync(
   resolve(import.meta.dirname, '../public/computacao-visionario/intermediario/jogos.js'),
   'utf8',
 )
+const rodadas = readFileSync(
+  resolve(import.meta.dirname, '../public/computacao-comum/rodadas.js'),
+  'utf8',
+)
 const encode = runInNewContext(
-  js.slice(js.indexOf('function answer('), js.indexOf('let pending')) + ';answer',
-  { answers: roteiro.answers, sequences: roteiro.sequences },
+  rodadas + js.slice(js.indexOf('function answer('), js.indexOf('let pending')) + ';answer',
+  { answers: roteiro.answers, sequences: roteiro.sequences, games: roteiro.games },
 ) as (i: number, j: number, state: object) => string | string[]
 function verify(i: number, j: number, state: object) {
   const g = games[i]!,
@@ -103,7 +107,7 @@ function verify(i: number, j: number, state: object) {
   ).result
 }
 
-test('o avaliador aceita as 30 soluções sem receber anotações pessoais', () => {
+test('o avaliador aceita as 36 soluções sem receber anotações pessoais', () => {
   const rounds = [
     { marked: [2, 0] },
     { list: [2, 0, 1] },
@@ -135,6 +139,12 @@ test('o avaliador aceita as 30 soluções sem receber anotações pessoais', () 
     { picks: [1, 0] },
     { picks: [1, 1] },
     { picks: [0, 1] },
+    { itens: [0, 1, 0, 0, 1] },
+    { picks: [1, 2] },
+    { picks: [1, 2] },
+    { itens: [0, 1, 2, 2] },
+    { picks: [1, 2] },
+    { itens: [0, 1, 0, 1, 1] },
   ]
   expect(rounds).toHaveLength(games.length * 3)
   for (const [m, state] of rounds.entries()) {
@@ -162,6 +172,15 @@ test('aceita retirar qualquer cópia das 17 h e rejeita outra leitura ou conclus
   expect(csv.map((r) => r[2])).toEqual(['15:00', '16:00', '17:00', '18:00'])
   expect(csv.map((r) => Number(r[5]))).toEqual([152, 278, 563, 381])
   for (const row of csv) expect(Number(row[3]) + Number(row[4])).toBe(Number(row[5]))
+})
+test('as seis rodadas novas rejeitam o engano mais comum de cada uma', () => {
+  expect(verify(10, 0, { itens: [0, 0, 0, 1, 1] })).toBe('not_yet')
+  expect(verify(10, 1, { picks: [0, 0] })).toBe('not_yet')
+  expect(verify(10, 1, { picks: [1, 1] })).toBe('not_yet')
+  expect(verify(10, 2, { picks: [0, 2] })).toBe('not_yet')
+  expect(verify(11, 0, { itens: [0, 1, 1, 2] })).toBe('not_yet')
+  expect(verify(11, 1, { picks: [0, 2] })).toBe('not_yet')
+  expect(verify(11, 2, { itens: [0, 0, 0, 1, 1] })).toBe('not_yet')
 })
 test('rejeita baixa antes da verificação, custo incompleto e acesso aberto', () => {
   expect(verify(0, 1, { list: [2, 1, 0] })).toBe('not_yet')

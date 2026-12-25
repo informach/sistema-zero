@@ -63,21 +63,21 @@ function restore() {
     [2, 2, 2],
     [2, 2, 2],
     [2, 2],
-    [1, 1],
+    [2, 2],
     [40, 65],
-    [1, 1],
-    [],
-    [1, 1],
     [2, 1],
-    [60, 1],
-    [1, 1],
-    [3, 1, 1],
-    [1, 1],
-    [1, 1],
-    [1, 1],
-    [1, 1],
-    [1, 1],
-    [1],
+    [],
+    [2, 2],
+    [2, 2],
+    [60, 2],
+    [2, 1],
+    [3, 1, 2],
+    [2, 2],
+    [2, 2],
+    [2, 2],
+    [2, 2],
+    [2, 2],
+    [2],
   ]
   const ranges = {
     1: [[5]],
@@ -840,7 +840,7 @@ function show(mode) {
             '</p></details>',
         )
         .join('') +
-      '<p>Todo o percurso é individual. Os dados, os perfis e as autorizações são fictícios. A exposição fica neste navegador. A revisão da Debinha e o conselho simulam contribuições. Para observar colaboração real, registre essa evidência separadamente se houver oportunidade. A opção de download salva um arquivo no dispositivo.</p><p>' +
+      '<p>Todo o percurso é individual. Os dados, os perfis e as autorizações são fictícios. A exposição fica neste navegador. A revisão de Debinha e o conselho simulam contribuições. Para observar colaboração real, registre essa evidência separadamente se houver oportunidade. A opção de download salva um arquivo no dispositivo.</p><p>' +
       (persistent
         ? 'As estrelas ficam na conta. Rascunhos e diário ficam neste navegador.'
         : 'As estrelas ficam na conta. Baixe o diário antes de sair.') +
@@ -1159,7 +1159,7 @@ function falta() {
   if (m === 17 && s.seen !== 3)
     return 'Falta ler as duas permissões. Abra a que você ainda não leu.'
   if (m === 14 && !s.proposed && aberta(1)) return 'Falta apresentar a proposta ao conselho.'
-  if (m === 10 && !s.view) return 'Falta abrir a revisão da Debinha.'
+  if (m === 10 && !s.view) return 'Falta abrir a revisão de Debinha.'
   if (m === 13 && !s.view) return 'Falta desconectar a sonda e ver o que a bomba faz.'
   if (m === 19 && !s.view) return 'Falta conhecer o relato. Ouça ou leia.'
   if (m === 20 && s.seen !== 3) return 'Falta visitar a tela Dados.'
@@ -1478,7 +1478,11 @@ function budget(a, b) {
     adjust(0, 'Canteiros', 1, 3) +
       option(1, 'Vistoria · R$ 40', ['Sem vistoria', 'Incluir']) +
       (s.proposed && ok
-        ? option(2, 'Resposta ao conselho', ['Medir antes', 'Ampliar já'])
+        ? option(2, 'Resposta ao conselho', [
+            'Medir antes',
+            'Ampliar já',
+            'Ampliar se sobrar dinheiro',
+          ])
         : tool(
             'propose',
             s.proposed ? 'Revise os valores' : 'Apresentar proposta',
@@ -1567,9 +1571,13 @@ function scene() {
       return block(
         h('circuit-board', 'Circuito de irrigação') +
           garden(a === 0 && b === 1, 0, a === 0 ? 24 : null) +
-          pipe([['sonda', 'relógio'][a] || 'entrada', 'controle', ['luz', 'bomba'][b] || 'saída']),
-        o(0, 'Entrada · umidade', ['Sonda', 'Relógio']) +
-          o(1, 'Saída · irrigação', ['Lâmpada', 'Bomba']),
+          pipe([
+            ['sonda', 'relógio', 'termômetro'][a] || 'entrada',
+            'controle',
+            ['luz', 'bomba', 'rodas'][b] || 'saída',
+          ]),
+        o(0, 'Entrada · umidade', ['Sonda', 'Relógio', 'Termômetro']) +
+          o(1, 'Saída · irrigação', ['Lâmpada', 'Bomba', 'Rodas']),
       )
     case 7:
       return block(
@@ -1584,7 +1592,7 @@ function scene() {
           (a >= 0 && b >= 0
             ? robot()
             : garden(true, 0, 29) + note('29% → sem sinal → sem sinal → 60%')),
-        o(0, 'Ao perder o sinal', ['Manter estado', 'Desligar']) +
+        o(0, 'Ao perder o sinal', ['Manter estado', 'Desligar', 'Repetir a última leitura']) +
           o(1, 'Voltar a operar', ['Com leitura válida', 'Após 1 minuto']),
       )
     default:
@@ -1722,13 +1730,13 @@ function project(m, a, b, v) {
             : tool('preview', 'Abrir revisão', 'messages-square', 'wide')) +
           (v && a >= 0
             ? note(
-                (a ? 'Versão 2' : 'Substitui versão 1') +
-                  ' · 35% · ' +
-                  (['Debinha', 'você'][b] || 'autoria pendente'),
+                ['Substitui versão 1 · 35%', 'Versão 2 · 35%', 'Versão 2 · 44%'][a] +
+                  ' · ' +
+                  (['Debinha', 'você', 'Debinha e você'][b] || 'autoria pendente'),
               )
             : ''),
-        o(0, 'Atualizar ficha', ['Sobrescrever', 'Nova versão']) +
-          o(1, 'Autoria da medição', ['Debinha', 'Eu']),
+        o(0, 'Atualizar ficha', ['Sobrescrever', 'Nova versão', 'Média das duas']) +
+          o(1, 'Autoria da medição', ['Debinha', 'Eu', 'Debinha e eu']),
       )
     case 11:
       return block(
@@ -1740,14 +1748,16 @@ function project(m, a, b, v) {
           ) +
           (a >= 0 && b >= 0
             ? note(
-                b
+                b === 1
                   ? 'Resposta · A sonda atrasou. Vamos adiar ' +
                       ['o teste.', 'a análise.', 'a animação.'][a]
-                  : 'Resposta · Vamos entregar tudo em três dias.',
+                  : b
+                    ? 'Debinha ainda espera uma resposta.'
+                    : 'Resposta · Vamos entregar tudo em três dias.',
               )
             : ''),
         o(0, 'Adiar', ['Teste', 'Análise', 'Animação']) +
-          o(1, 'Resposta à revisão', ['Manter tudo', 'Explicar o corte']),
+          o(1, 'Resposta à revisão', ['Manter tudo', 'Explicar o corte', 'Não responder']),
       )
     case 12:
       return block(
@@ -1755,7 +1765,7 @@ function project(m, a, b, v) {
           volumes() +
           note('Dois períodos de sete dias no mesmo canteiro, com condições comparáveis.'),
         adjust(0, 'Economia no piloto', 0, 60, ' L', 10) +
-          o(1, 'Conclusão', ['Neste teste', 'Em toda estação']),
+          o(1, 'Conclusão', ['Neste teste', 'Em toda estação', 'Em qualquer horta']),
       )
     case 13:
       return block(
@@ -1792,13 +1802,16 @@ function project(m, a, b, v) {
           (a >= 0
             ? info(
                 'Crédito na peça',
-                (a ? 'Canteiro · Debinha · Acervo local · CC BY 4.0' : 'Debinha') +
+                ['Debinha', 'Canteiro · Debinha · Acervo local · CC BY 4.0', 'Canteiro · Debinha'][
+                  a
+                ] +
+                  ['', '', ' · seu nome na autoria'][b < 0 ? 0 : b] +
                   (b === 0 ? ' · cores adaptadas' : ''),
                 'stamp',
               )
             : ''),
-        o(0, 'Referência', ['Só autora', 'Obra, autora e licença']) +
-          o(1, 'Mudança de cor', ['Registrar', 'Omitir']),
+        o(0, 'Referência', ['Só autora', 'Obra, autora e licença', 'Obra e autora']) +
+          o(1, 'Mudança de cor', ['Registrar', 'Omitir', 'Pôr meu nome na autoria']),
       )
     case 16:
       return block(
@@ -1841,9 +1854,11 @@ function project(m, a, b, v) {
                 ? 'Alcance · qualquer visitante da internet.'
                 : a === 1
                   ? 'Alcance · acesso neste aparelho.'
-                  : 'Dois termos lidos.',
+                  : a === 2
+                    ? 'Alcance · quem tiver a senha, em qualquer aparelho.'
+                    : 'Dois termos lidos.',
           ),
-        o(0, 'Publicar a montagem', ['Site aberto', 'Sala local']) +
+        o(0, 'Publicar a montagem', ['Site aberto', 'Sala local', 'Site com senha']) +
           o(
             1,
             'Se pedirem a retirada da voz',
@@ -1859,8 +1874,8 @@ function project(m, a, b, v) {
           '<label class="author">Título opcional<input maxlength="40" id="caption" placeholder="O canteiro da mostra" value="' +
           esc(data.artTitle) +
           '"></label>',
-        o(0, 'Legenda', ['30 L a menos no piloto', 'Sempre poupa 30 L']) +
-          o(1, 'Crédito da ilustração', ['Sem crédito', 'Debinha e licença']) +
+        o(0, 'Legenda', ['30 L a menos no piloto', 'Sempre poupa 30 L', 'Um robô econômico']) +
+          o(1, 'Crédito da ilustração', ['Sem crédito', 'Debinha e licença', 'Só Debinha']) +
           note(b === 1 ? credit : 'Use um título sem dados pessoais.'),
       )
     case 19:
@@ -1872,13 +1887,20 @@ function project(m, a, b, v) {
           tool('preview', 'Ler roteiro', 'file-text') +
           '</div>' +
           (v ? note(transcript) : ''),
-        o(0, 'Transcrição', [
-          'Na semana do teste, o robô usou trinta litros no canteiro.',
-          transcript,
-        ]) +
+        o(
+          0,
+          'Transcrição',
+          [
+            'Na semana do teste, o robô usou trinta litros no canteiro.',
+            transcript,
+            'O robô gastou menos água.',
+          ],
+          'vertical',
+        ) +
           o(1, 'Descrição do gráfico', [
             'Manual 120 L, robô 90 L',
             'A barra verde é menor que a roxa',
+            'Um gráfico com duas barras',
           ]),
       )
     case 20:
@@ -1916,20 +1938,20 @@ function feedback() {
     a !== 0 ? 0 : b !== 2 ? 1 : 2,
     a !== 0 ? 0 : 1,
     a === 0 ? 0 : a === 2 ? 1 : b === 0 ? 2 : 3,
-    a !== 0 ? 0 : 1,
+    a === 1 ? 0 : a === 2 ? 2 : b === 0 ? 1 : 3,
     a > 35 ? 0 : a < 35 ? 1 : b < 55 ? 2 : 3,
-    a !== 1 ? 0 : 1,
+    a === 0 ? 0 : a === 2 ? 2 : 1,
     s.list[0] === 1 ? 0 : s.list[0] === 0 ? 1 : 2,
-    a !== 1 ? 0 : 1,
-    a === 0 ? 0 : a === 1 ? 1 : 2,
-    a !== 30 ? 0 : 1,
+    a === 0 ? 0 : a === 2 ? 2 : b === 1 ? 1 : 3,
+    a === 0 ? 0 : a === 1 ? 1 : b === 0 ? 2 : 3,
+    a !== 30 ? 0 : b === 1 ? 1 : 2,
     a === 0 ? 0 : a === 2 ? 1 : 2,
-    a * 120 + (b === 1 ? 40 : 0) > 180 ? 0 : b !== 1 ? 1 : 2,
-    a !== 1 ? 0 : 1,
+    a * 120 + (b === 1 ? 40 : 0) > 180 ? 0 : b !== 1 ? 1 : val(2) === 1 ? 2 : 3,
+    a === 0 ? 0 : a === 2 ? 2 : b === 1 ? 1 : 3,
     a !== 0 ? 0 : 1,
-    a !== 1 ? 0 : 1,
-    a !== 0 ? 0 : 1,
-    a !== 1 ? 0 : 1,
+    a === 0 ? 0 : a === 2 ? 2 : 1,
+    a === 1 ? 0 : a === 2 ? 2 : b === 0 ? 1 : 3,
+    a === 0 ? 0 : a === 2 ? 2 : b === 1 ? 1 : 3,
     0,
   ][m]
   return why[m][reason] || row()[4]
@@ -1962,7 +1984,7 @@ function describe() {
         .join(', '),
     )
   if (m === 9) chosen.push(s.list.map((x) => sequences[m][x]).join(' → '))
-  if (m === 10) chosen.push('53% → 35%')
+  if (m === 10) chosen.push('53% → ' + (a === 2 ? 44 : 35) + '%')
   if (m === 14) chosen.push('R$ ' + (a * 120 + (b === 1 ? 40 : 0)) + ' de R$ 180')
   if (m === 18)
     chosen.push(

@@ -15,17 +15,22 @@ import {
   duasMaquinas,
   duasRotinas,
   escadaDeSomas,
+  esperaNoPosto,
   fichaDoJogador,
   fichasDeLivros,
   filaPorTurno,
+  gastoDaSala,
+  geradorDeFormularios,
   graficoCortado,
   jeitosDeGuardar,
+  leiturasDaEstufa,
   lugaresDasSalas,
   mapaDaFeira,
   mapaDeLigacoes,
   mesaDaTurma,
   modelosDeTablet,
   mostraAteCinco,
+  noitesDeDede,
   pacotesDaFoto,
   plantaDaEscola,
   pontesDoBairro,
@@ -38,6 +43,7 @@ import {
   roboRepete,
   semSistema,
   tabletAberto,
+  tarefasDaPagina,
   tarefasDoTeatro,
   telaDeNoveQuadrados,
   termoDoJogo,
@@ -1276,7 +1282,7 @@ export const questoes = {
       codigo: 'EF08CO01',
       tema: 'Função que chama a si mesma',
       enunciado:
-        'A função soma(n) segue duas regras. soma(0) vale 0. Para os outros números, soma(n) vale n mais soma(n − 1). Quanto vale soma(4)?',
+        'A função soma(n) segue duas regras. soma(0) vale 0. Para os outros números, soma(n) vale n mais soma(n\u00a0−\u00a01). Quanto vale soma(4)?',
       certa: '10',
       erradas: [
         ['7', 'Aqui só entraram 4 e 3. A função continua descendo: faltam 2, 1 e 0.'],
@@ -1741,7 +1747,7 @@ export const questoes = {
     },
     {
       codigo: 'EM13CO03',
-      tema: 'Quanto a busca cresce',
+      tema: 'O custo de uma busca',
       enunciado:
         'Uma busca usa uma lista em ordem. A cada rodada, ela descarta metade dos itens que restam. Se a lista passar de 1.000 para 2.000 itens, quantas rodadas a mais ela pode precisar?',
       certa: 'No máximo 1',
@@ -1788,7 +1794,7 @@ export const questoes = {
     },
     {
       codigo: 'EM13CO07',
-      tema: 'Testar uma causa na rede',
+      tema: 'Por que a rede falha',
       enunciado:
         'A aula por vídeo trava quando muita gente envia arquivos grandes. A suspeita é que os envios lotam a rede. Qual teste confere essa suspeita?',
       certa: 'Repetir a mesma chamada com e sem os envios',
@@ -1811,7 +1817,7 @@ export const questoes = {
     },
     {
       codigo: 'EM13CO08',
-      tema: 'Guardar menos dados',
+      tema: 'Proteger dados pessoais',
       enunciado:
         'Um projeto precisa saber quantas pessoas abrem uma página por semana. O que guardar para responder e expor menos as pessoas?',
       certa: 'Só o total de acessos de cada semana',
@@ -1830,7 +1836,7 @@ export const questoes = {
     },
     {
       codigo: 'EM13CO10',
-      tema: 'Exemplos que treinam a IA',
+      tema: 'Quando a IA erra',
       enunciado:
         'Um programa aprendeu a reconhecer folhas só com fotos de folhas saudáveis, em luz forte. Por que ele pode errar com folhas doentes, na sombra?',
       certa: 'As fotos novas são diferentes das que ele viu',
@@ -1878,8 +1884,7 @@ export const questoes = {
     },
     {
       codigo: 'EM13CO11',
-      outras: ['EM13CO13'],
-      tema: 'Simular uma fila',
+      tema: 'Simular e prever',
       enunciado:
         'Uma fila começa com 3 pessoas. A equipe atende até 4 por turno. No turno 1 chegam 5 pessoas e no turno 2 chegam 2. Quantas ainda esperam no fim do turno 2?',
       certa: '2',
@@ -1911,6 +1916,259 @@ export const questoes = {
       ],
       comoPensar:
         'A licença deixa remixar com uma condição. Sem o crédito, a condição não foi cumprida.',
+    },
+    {
+      codigo: 'EM13CO12',
+      outras: ['EM13CO13'],
+      tema: 'Dados com registro faltando',
+      enunciado:
+        'A tabela mostra a espera no posto de saúde. Qual foi a média de espera da manhã, e como contar isso no relatório?',
+      certa: '6 minutos, com o aviso de que uma senha ficou sem registro',
+      erradas: [
+        [
+          '4,5 minutos, contando como 0 a senha que ficou sem registro',
+          'Sem registro não é espera zero. A senha 4 fica fora da conta, com um aviso.',
+        ],
+        [
+          '9,5 minutos, usando todas as senhas que têm registro',
+          'A pergunta é só sobre a manhã. A senha 3 é da tarde.',
+        ],
+        [
+          '6 minutos, sem falar nada sobre a senha 4',
+          'A conta está certa. Mas quem lê precisa saber que falta um registro.',
+        ],
+      ],
+      comoPensar:
+        'Separe só a manhã: 4, 6 e 8. A média é 18 ÷ 3 = 6. A senha sem registro não entra na conta, e o relatório avisa.',
+      desenho: esperaNoPosto,
+    },
+    {
+      codigo: 'EM13CO02',
+      tema: 'Do pedido ao programa',
+      enunciado:
+        'A biblioteca pediu: “Quero saber quem está atrasado.” Qual descrição já dá para virar programa?',
+      certa: 'Para cada livro emprestado: se passou do dia combinado, mostrar o nome',
+      erradas: [
+        [
+          'Olhar com atenção os livros emprestados e avisar quem estiver atrasado demais',
+          'O que é “atrasado demais”? O programa precisa de uma regra que dê para conferir.',
+        ],
+        [
+          'Fazer uma tela com os livros de um lado e os nomes das pessoas do outro',
+          'Diz como a tela fica, mas não como descobrir quem está atrasado.',
+        ],
+        [
+          'Escolher uma linguagem rápida e guardar todos os livros em uma tabela',
+          'Escolhe a ferramenta, mas falta a regra: o que comparar com o quê?',
+        ],
+      ],
+      comoPensar:
+        'Detalhe o pedido até sobrar só o que dá para conferir: quais livros, qual comparação e o que mostrar.',
+    },
+    {
+      codigo: 'EM13CO04',
+      tema: 'Um programa que cria outros',
+      enunciado:
+        'Um gerador lê a ficha e escreve o programa de 30 formulários, um para cada turma. A idade mínima vai mudar de 12 para 14 anos em todos. O que fazer?',
+      certa: 'Mudar a ficha e gerar os 30 de novo',
+      erradas: [
+        [
+          'Abrir os 30 formulários e trocar o número em cada um',
+          'Dura só até a próxima vez: o gerador lê a ficha antiga e volta para 12.',
+        ],
+        [
+          'Mudar o gerador e deixar a ficha como está',
+          'O gerador lê a idade na ficha. Com a ficha antiga, sai 12 de novo.',
+        ],
+        [
+          'Escrever outro gerador, só para a idade de 14 anos',
+          'Seriam dois geradores para cuidar. O que mudou foi um dado, e ele está na ficha.',
+        ],
+      ],
+      comoPensar:
+        'A ficha é a entrada do gerador, e os formulários são a saída. Mude a entrada e gere tudo outra vez.',
+      desenho: geradorDeFormularios,
+    },
+    {
+      codigo: 'EM13CO05',
+      tema: 'Os limites do computador',
+      enunciado:
+        'Um programa está rodando há 10 minutos e ainda não deu resposta. O que dá para afirmar com certeza?',
+      certa: 'Ele não terminou em 10 minutos',
+      erradas: [
+        [
+          'Ele entrou em uma repetição sem fim',
+          'Pode ser. Mas um programa demorado também passa 10 minutos sem responder.',
+        ],
+        [
+          'Ele vai terminar, é só esperar mais',
+          'Talvez. Se houver uma repetição sem saída, ele nunca termina.',
+        ],
+        [
+          'Outro programa pode sempre descobrir se ele termina',
+          'Não existe um programa que acerte isso para todos os programas.',
+        ],
+      ],
+      comoPensar:
+        'O tempo mostra só o que já aconteceu. Nenhum programa consegue prever, em todos os casos, se outro vai terminar.',
+    },
+    {
+      codigo: 'EM13CO16',
+      tema: 'Robô com sensor',
+      enunciado:
+        'O robô da estufa mede a temperatura e cuida do ventilador. As regras e as leituras estão no desenho. Em quais minutos o ventilador fica ligado?',
+      certa: 'Nos minutos 2 e 3',
+      erradas: [
+        ['Só no minuto 2', 'No minuto 3, 26 não é menos que 24. Então ele continua ligado.'],
+        ['Nos minutos 1, 2 e 3', 'No minuto 1, ele estava desligado, e 26 não passa de 28.'],
+        ['Nos minutos 2, 3 e 4', 'No minuto 4, 23 é menos que 24. Aí ele desliga.'],
+      ],
+      comoPensar:
+        'Entre 24 e 28, o ventilador fica como estava. Por isso o mesmo 26 dá desligado no minuto 1 e ligado no minuto 3.',
+      desenho: leiturasDaEstufa,
+    },
+    {
+      codigo: 'EM13CO18',
+      outras: ['EM13CO17'],
+      tema: 'Projeto em equipe',
+      enunciado:
+        'A equipe tem 5 dias para publicar uma página sobre a água da escola. Júlio só vai ler e apontar os erros. Que plano funciona e dá a Júlio o acesso certo?',
+      certa: 'Medir, fazer o gráfico, revisar e publicar. Júlio pode comentar',
+      erradas: [
+        [
+          'Medir, fazer o gráfico, revisar e publicar. Júlio pode editar tudo',
+          'A ordem está certa. Mas, para apontar erros, basta comentar. Editar tudo pode apagar trabalho sem querer.',
+        ],
+        [
+          'Fazer o gráfico, medir, revisar e publicar. Júlio pode comentar',
+          'O gráfico precisa das medidas, que ainda não existem.',
+        ],
+        [
+          'Medir, fazer o gráfico, publicar e revisar. Júlio pode comentar',
+          'Revisar depois de publicar deixa o erro no ar.',
+        ],
+      ],
+      comoPensar:
+        'Siga a coluna “precisa de” e some os dias: 2 + 1 + 1 + 1 = 5. Depois, dê a cada pessoa só o acesso que a tarefa pede.',
+      desenho: tarefasDaPagina,
+    },
+    {
+      codigo: 'EM13CO19',
+      outras: ['EM13CO21'],
+      tema: 'Defender uma proposta',
+      enunciado:
+        'A equipe trocou as lâmpadas de uma sala e mediu o gasto de energia. Qual quadro ajuda a direção a decidir sobre as outras salas?',
+      certa: 'Duas barras, 42 e 28, com a legenda “uma sala, 7 dias”',
+      erradas: [
+        [
+          'A frase “A escola inteira vai gastar um terço a menos”',
+          'Foi medida uma sala só. O quadro promete mais do que o teste mostrou.',
+        ],
+        [
+          'Uma foto da lâmpada nova, com a frase “Economia garantida”',
+          'A foto não mostra quanto nem em quanto tempo. Ninguém consegue conferir.',
+        ],
+        [
+          'Uma tabela com o gasto de cada hora dos 14 dias',
+          'Está tudo lá, mas a comparação que ajuda a decidir fica escondida.',
+        ],
+      ],
+      comoPensar:
+        '42 − 28 = 14 a menos, nessa sala e nesses dias. O quadro claro mostra a diferença e diz onde ela foi medida.',
+      desenho: gastoDaSala,
+    },
+    {
+      codigo: 'EM13CO09',
+      tema: 'Tecnologia no trabalho',
+      enunciado:
+        'Na estufa, sensores medem a terra e ligam a rega sozinhos. A previsão do tempo avisa que vem chuva forte. O que continua sendo trabalho de uma pessoa?',
+      certa: 'Usar a previsão para decidir se segura a rega',
+      erradas: [
+        [
+          'Ligar a água na mão sempre que a terra secar',
+          'Isso os sensores já fazem, e mais depressa.',
+        ],
+        [
+          'Só esperar, porque os sensores já sabem da chuva',
+          'Eles medem a terra de agora. Não sabem o que vem depois.',
+        ],
+        [
+          'Desligar os sensores e voltar a olhar a terra',
+          'A medida dos sensores funciona. O que falta é juntar a previsão.',
+        ],
+      ],
+      comoPensar:
+        'A máquina repete bem a mesma medida. A pessoa junta o que a máquina não mede e decide.',
+    },
+    {
+      codigo: 'EM13CO24',
+      tema: 'Saúde e uso das redes',
+      enunciado:
+        'Dedé anotou quatro noites. Ele dorme logo depois de largar o celular. Em quais noites dormiu menos de 8 horas, e o que elas têm em comum?',
+      certa: 'Terça e quinta: largou o celular mais tarde',
+      erradas: [
+        [
+          'Terça e quinta: acordou mais cedo para a aula',
+          'Ele acordou às 6h30 todos os dias. O que mudou foi a hora de largar o celular.',
+        ],
+        [
+          'Segunda e quarta: largou o celular mais cedo',
+          'Nessas noites, ele dormiu 9 horas e meia e 9 horas. É mais do que 8.',
+        ],
+        [
+          'Só quinta: a única com o celular depois das 23h',
+          'Terça também conta: das 23h às 6h30 são 7 horas e meia.',
+        ],
+      ],
+      comoPensar:
+        'Conte até as 6h30: 9 horas e meia, 7 horas e meia, 9 horas e 7 horas. As duas noites curtas são as do celular até tarde.',
+      desenho: noitesDeDede,
+    },
+    {
+      codigo: 'EM13CO23',
+      tema: 'Quem aparece na comunidade',
+      enunciado:
+        'Uma comunidade on-line tem 40 pessoas. Na votação da camiseta, 12 responderam, e 9 delas escolheram azul. O aviso diz: “A maioria da comunidade quer azul.” O que há de errado?',
+      certa: 'Falta saber o que pensam as 28 que não votaram',
+      erradas: [
+        [
+          'Nada: 9 de 12 é mais da metade, então é a maioria',
+          'É a maioria de quem votou. Em 40 pessoas, 9 são menos da metade.',
+        ],
+        [
+          'Só 3 das 40 pessoas não querem a camiseta azul',
+          '3 escolheram outra cor. De outras 28, ninguém sabe a opinião.',
+        ],
+        [
+          'Votação de camiseta não pode ser feita pela internet',
+          'Pode, sim. O problema é falar por quem não respondeu.',
+        ],
+      ],
+      comoPensar:
+        '40 − 12 = 28 não votaram. Na internet, quem aparece nem sempre representa quem ficou em silêncio.',
+    },
+    {
+      codigo: 'EM13CO25',
+      tema: 'Respeito na conversa',
+      enunciado:
+        'No chat de um jogo, duas pessoas zombam do sotaque de Debinha e chamam outras para zombar também. Debinha pediu para pararem, e elas continuaram. O que você faz?',
+      certa: 'Apoia Debinha, guarda as mensagens e denuncia no jogo',
+      erradas: [
+        [
+          'Zomba do sotaque das duas, para elas verem como é ruim',
+          'A zombaria só cresce, agora com mais gente fazendo.',
+        ],
+        [
+          'Diz para Debinha ficar sem falar até o fim da partida',
+          'Quem sofreu perde o espaço, e quem zombou continua.',
+        ],
+        [
+          'Deixa passar, porque brincar com sotaque não ofende',
+          'Debinha pediu para parar. Zombar do jeito de falar machuca, e o silêncio deixa continuar.',
+        ],
+      ],
+      comoPensar:
+        'São três cuidados: ficar do lado de quem sofreu, guardar a prova e usar a denúncia do jogo.',
     },
   ],
   realizador: [

@@ -1228,6 +1228,184 @@ export const graficoCortado = desenho(
   noMeio(355, 254, 'mês 2', 22),
   texto(150, 288, 'Fonte: não informada', 20, 'red'),
 )
+export const esperaNoPosto = desenho(
+  'A espera no posto de saúde',
+  'Senha 1, manhã, 4 minutos. Senha 2, manhã, 6 minutos. Senha 3, tarde, 20 minutos. Senha 4, manhã, sem registro. Senha 5, manhã, 8 minutos.',
+  tabela(40, 18, [110, 140, 190], 44, [
+    ['senha', 'turno', 'espera'],
+    ['1', 'manhã', '4 min'],
+    ['2', 'manhã', '6 min'],
+    ['3', 'tarde', '20 min'],
+    ['4', 'manhã', 'sem registro'],
+    ['5', 'manhã', '8 min'],
+  ]),
+)
+export const geradorDeFormularios = desenho(
+  'O gerador de formulários',
+  'A ficha diz: idade mínima, 12 anos. O gerador lê a ficha e escreve 30 formulários.',
+  noMeio(90, 78, 'Ficha', 24, 'blue'),
+  caixa(16, 100, 148, 100, 'blue'),
+  noMeio(90, 134, 'idade mínima', 20),
+  noMeio(90, 168, '12 anos', 22),
+  seta([172, 150], [206, 150]),
+  caixa(214, 116, 112, 68, 'violet', false),
+  noMeio(270, 150, 'Gerador', 22, 'paper'),
+  seta([334, 150], [368, 150]),
+  [0, 1, 2].map((i) => caixa(380 + i * 12, 96 + i * 12, 100, 84, 'teal')),
+  noMeio(454, 158, '30', 28),
+  noMeio(430, 232, 'formulários', 22),
+)
+export const leiturasDaEstufa = desenho(
+  'O ventilador da estufa',
+  'O ventilador começa desligado. Ele liga acima de 28 graus e desliga abaixo de 24. Minuto 1: 26 graus. Minuto 2: 29 graus. Minuto 3: 26 graus. Minuto 4: 23 graus.',
+  texto(30, 42, 'Começa desligado', 22),
+  texto(30, 76, 'Liga: acima de 28 graus', 22),
+  texto(30, 110, 'Desliga: abaixo de 24 graus', 22),
+  tabela(20, 150, [120, 90, 90, 90, 90], 56, [
+    ['minuto', '1', '2', '3', '4'],
+    ['graus', '26', '29', '26', '23'],
+  ]),
+)
+export const tarefasDaPagina = desenho(
+  'As tarefas da página',
+  'Medir leva 2 dias. Fazer o gráfico leva 1 dia e precisa das medidas. Revisar leva 1 dia e precisa do gráfico. Publicar leva 1 dia e precisa da revisão.',
+  tabela(20, 24, [170, 100, 210], 50, [
+    ['tarefa', 'dias', 'precisa de'],
+    ['medir', '2', 'nada'],
+    ['gráfico', '1', 'medidas'],
+    ['revisar', '1', 'gráfico'],
+    ['publicar', '1', 'revisão'],
+  ]),
+)
+export const gastoDaSala = desenho(
+  'O gasto de energia de uma sala',
+  'Com as lâmpadas antigas, em 7 dias: 42 quilowatts-hora. Com as lâmpadas novas, em 7 dias: 28 quilowatts-hora. É a medida de uma sala. O quilowatt-hora é a medida da conta de luz.',
+  texto(30, 50, 'Medida de uma sala', 24),
+  tabela(30, 80, [180, 100, 170], 56, [
+    ['lâmpadas', 'dias', 'gasto'],
+    ['antigas', '7', '42 kWh'],
+    ['novas', '7', '28 kWh'],
+  ]),
+  texto(30, 284, 'kWh é a medida da conta de luz', 20),
+)
+export const noitesDeDede = desenho(
+  'As noites de Dedé',
+  'Segunda: largou o celular às 21 horas e acordou às 6 e meia. Terça: às 23 horas e às 6 e meia. Quarta: às 21 e meia e às 6 e meia. Quinta: às 23 e meia e às 6 e meia.',
+  tabela(10, 24, [130, 230, 140], 50, [
+    ['noite', 'largou o celular', 'acordou'],
+    ['segunda', '21h', '6h30'],
+    ['terça', '23h', '6h30'],
+    ['quarta', '21h30', '6h30'],
+    ['quinta', '23h30', '6h30'],
+  ]),
+)
+export const temposDaLista = desenho(
+  'Os tempos da lista',
+  'Pôr a lista em ordem, uma vez só: 40 segundos. Cada busca na lista em ordem: 4 segundos. Cada busca na lista sem ordem: 12 segundos.',
+  tabela(10, 40, [370, 130], 54, [
+    ['tarefa', 'tempo'],
+    ['pôr em ordem (uma vez só)', '40 s'],
+    ['cada busca, em ordem', '4 s'],
+    ['cada busca, sem ordem', '12 s'],
+  ]),
+)
+export const doisFormularios = desenho(
+  'O teste dos dois formulários',
+  'Formulário A: 40 segundos para terminar, e 3 de 10 pessoas desistiram. Formulário B: 55 segundos para terminar, e 1 de 10 pessoas desistiu.',
+  tabela(10, 56, [280, 110, 110], 56, [
+    ['formulário', 'A', 'B'],
+    ['tempo de quem terminou', '40 s', '55 s'],
+    ['quantos desistiram', '3 de 10', '1 de 10'],
+  ]),
+)
+export const caminhoDosPedidos = desenho(
+  'O caminho dos pedidos',
+  'Chegam 120 pedidos por segundo. Primeiro passam pelo roteador, que aguenta 200 por segundo. Depois pelo servidor, que aguenta 80. Por último, pelo banco de dados, que aguenta 100.',
+  texto(20, 48, 'Chegam 120 pedidos por segundo', 24),
+  [
+    ['roteador', '200'],
+    ['servidor', '80'],
+    ['banco', '100'],
+  ].flatMap(([nome = '', quantos = ''], i) => [
+    caixa(16 + i * 174, 100, 140, 110, 'blue'),
+    noMeio(86 + i * 174, 134, nome, 24),
+    noMeio(86 + i * 174, 178, quantos, 30, 'blue'),
+    ...(i < 2 ? seta([160 + i * 174, 155], [186 + i * 174, 155]) : []),
+  ]),
+  texto(20, 256, 'O número diz quantos pedidos por', 20),
+  texto(20, 282, 'segundo cada parte aguenta', 20),
+)
+export const vozPorGrupo = desenho(
+  'O teste por grupo',
+  'Adultos: 200 falas testadas e 190 certas. Adolescentes: 40 falas testadas e 32 certas.',
+  tabela(20, 60, [200, 140, 140], 56, [
+    ['grupo', 'falas', 'certas'],
+    ['adultos', '200', '190'],
+    ['adolescentes', '40', '32'],
+  ]),
+)
+export const caixaDagua = desenho(
+  'A água da caixa',
+  'No começo há 100 litros. Entram 30 litros na 1ª hora, 30 na 2ª, 0 na 3ª e 0 na 4ª. Saem 45 litros em cada hora.',
+  texto(20, 46, 'Começo: 100 litros', 24),
+  texto(20, 84, 'Saem: 45 litros por hora', 24),
+  tabela(20, 124, [120, 90, 90, 90, 90], 56, [
+    ['hora', '1ª', '2ª', '3ª', '4ª'],
+    ['entram', '30', '30', '0', '0'],
+  ]),
+)
+export const partesDoVideo = desenho(
+  'O que cada parte permite',
+  'A foto pode ser usada com crédito e sem venda. A voz de Dedé pode ser usada só na escola.',
+  tabela(10, 60, [180, 320], 58, [
+    ['parte', 'pode usar'],
+    ['foto', 'com crédito, sem venda'],
+    ['voz de Dedé', 'só na escola'],
+  ]),
+)
+export const chuvaNosBairros = desenho(
+  'A chuva em dois bairros',
+  'Segunda: Norte 12, Sul 20. Terça: Norte sem medida, Sul 30. Quarta: Norte 18, Sul 22. Quinta: Norte 6, Sul 12. Tudo em milímetros.',
+  tabela(30, 24, [140, 190, 120], 50, [
+    ['dia', 'Norte', 'Sul'],
+    ['segunda', '12', '20'],
+    ['terça', 'sem medida', '30'],
+    ['quarta', '18', '22'],
+    ['quinta', '6', '12'],
+  ]),
+)
+export const programaDoPortao = desenho(
+  'O programa do portão',
+  'Quando alguém passar o cartão: se o cartão está na lista, abra o portão. Senão, acenda a luz vermelha.',
+  programa(26, [
+    [0, 'Quando alguém passar o cartão', 'violet'],
+    [1, 'Se o cartão está na lista', 'amber'],
+    [2, 'Abra o portão'],
+    [1, 'Senão', 'amber'],
+    [2, 'Acenda a luz vermelha'],
+  ]),
+)
+export const geradorDeTela = desenho(
+  'O gerador de tela',
+  'Leia a lista. Apague a tela. Para cada campo da lista: escreva uma linha com o nome do campo.',
+  programa(50, [
+    [0, 'Leia a LISTA'],
+    [0, 'Apague a tela'],
+    [0, 'Para cada CAMPO da LISTA', 'violet'],
+    [1, 'Escreva uma linha com o CAMPO'],
+  ]),
+)
+export const roboDaDistancia = desenho(
+  'O programa do robô',
+  'Repita sempre: leia a distância. Se a distância for menor que 20, pare. Senão, ande.',
+  programa(26, [
+    [0, 'Repita sempre', 'violet'],
+    [1, 'Leia DISTÂNCIA'],
+    [1, 'Se DISTÂNCIA for menor que 20', 'amber'],
+    [2, 'Pare'],
+    [1, 'Senão, ande', 'amber'],
+  ]),
+)
 
 // ── Realizador ──
 export const chegadasNoEvento = desenho(

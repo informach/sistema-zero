@@ -867,7 +867,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Versão com autoria Abra a revisão da Debinha. Incorpore a medição corrigida, preservando a autoria e a possibilidade de comparar versões.",
+                    "prompt": "Versão com autoria Abra a revisão de Debinha. Incorpore a medição corrigida, preservando a autoria e a possibilidade de comparar versões.",
                     "hints": ["Uma correção muda a leitura, não a pessoa que a registrou."],
                     "kind": "choice",
                     "config": {
@@ -878,11 +878,11 @@
                         },
                         {
                           "id": "plano-0-0",
-                          "label": "Sobrescrever, medição da Debinha"
+                          "label": "Sobrescrever, medição de Debinha"
                         },
                         {
                           "id": "plano-1-0",
-                          "label": "Nova versão, medição da Debinha"
+                          "label": "Nova versão, medição de Debinha"
                         }
                       ]
                     },
@@ -909,7 +909,7 @@
                     "version": 1,
                     "prompt": "Prazo revisto A sonda atrasou um dia. Restam três dias, sem tarefas paralelas. Ajuste o plano e responda à revisão simulada.",
                     "hints": [
-                      "Leia o pedido da Debinha. Ele tem duas partes. Qual tarefa não ajuda em nenhuma delas?"
+                      "Leia o pedido de Debinha. Ele tem duas partes. Qual tarefa não ajuda em nenhuma delas?"
                     ],
                     "kind": "choice",
                     "config": {
@@ -931,8 +931,8 @@
                     "solution": {
                       "answerId": "plano-2-1",
                       "feedbackByChoiceId": {
-                        "plano-2-0": "Leia o pedido da Debinha. Ele tem duas partes. Qual tarefa não ajuda em nenhuma delas?",
-                        "plano-0-1": "Leia o pedido da Debinha. Ele tem duas partes. Qual tarefa não ajuda em nenhuma delas?"
+                        "plano-2-0": "Leia o pedido de Debinha. Ele tem duas partes. Qual tarefa não ajuda em nenhuma delas?",
+                        "plano-0-1": "Leia o pedido de Debinha. Ele tem duas partes. Qual tarefa não ajuda em nenhuma delas?"
                       },
                       "explanation": "O plano cabe em três dias. O registro explica por que a animação foi adiada."
                     }

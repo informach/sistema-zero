@@ -103,8 +103,8 @@ const planos: Record<number, Record<string, string>> = {
   },
   '10': {
     '1-1': 'Nova versão, minha medição',
-    '0-0': 'Sobrescrever, medição da Debinha',
-    '1-0': 'Nova versão, medição da Debinha',
+    '0-0': 'Sobrescrever, medição de Debinha',
+    '1-0': 'Nova versão, medição de Debinha',
   },
   '11': {
     '2-0': 'Adiar animação sem rever o compromisso',

@@ -127,7 +127,7 @@
         ],
         [
           "Versão com autoria",
-          "Abra a revisão da Debinha. Incorpore a medição corrigida, preservando a autoria e a possibilidade de comparar versões.",
+          "Abra a revisão de Debinha. Incorpore a medição corrigida, preservando a autoria e a possibilidade de comparar versões.",
           "Uma correção muda a leitura, não a pessoa que a registrou.",
           "A nova ficha mantém o registro anterior e identifica Debinha como fonte da correção.",
           "Confira se a primeira leitura continua disponível e quem assinou a nova medição."
@@ -135,7 +135,7 @@
         [
           "Prazo revisto",
           "A sonda atrasou um dia. Restam três dias, sem tarefas paralelas. Ajuste o plano e responda à revisão simulada.",
-          "Leia o pedido da Debinha. Ele tem duas partes. Qual tarefa não ajuda em nenhuma delas?",
+          "Leia o pedido de Debinha. Ele tem duas partes. Qual tarefa não ajuda em nenhuma delas?",
           "O plano cabe em três dias. O registro explica por que a animação foi adiada.",
           "Somar as durações não basta. A mostra precisa da validação da bomba e da análise."
         ]
@@ -314,10 +314,10 @@
     "Rega manual, cento e vinte litros. Rega automática, noventa litros.",
     "Procure o defeito em que a leitura fica baixa e não muda.",
     "O limite é de cento e oitenta reais. Inclua quarenta reais para a vistoria e apresente a proposta ao conselho.",
-    "O desenho Canteiro é da Debinha e usa licença Creative Commons Atribuição quatro ponto zero.",
+    "O desenho Canteiro é de Debinha e usa licença Creative Commons Atribuição quatro ponto zero.",
     "O retrato só pode ir ao mural da sala. Os telefones servem para confirmar horários.",
     "Confira a autorização para o áudio antes de escolher o público.",
-    "O desenho é da Debinha e o piloto durou uma semana.",
+    "O desenho é de Debinha e o piloto durou uma semana.",
     "Na semana do teste, o robô usou trinta litros a menos no canteiro.",
     "Visite a tela de dados e retorne à abertura."
   ],
@@ -353,7 +353,9 @@
     ],
     [
       "O relógio informa a hora. O controlador precisa de um valor de umidade.",
-      "A sonda mediu o solo, mas a lâmpada não envia água. Confira a saída do circuito."
+      "A sonda mediu o solo, mas a lâmpada não envia água. Confira a saída do circuito.",
+      "O termômetro mede a temperatura. O controlador precisa da umidade do solo.",
+      "As rodas levam o robô até o canteiro, mas não molham a terra."
     ],
     [
       "A bomba está ligando já em 35%. O programa só deve ligar abaixo dessa leitura.",
@@ -363,7 +365,8 @@
     ],
     [
       "O sensor parou de medir. A umidade passou a ser desconhecida. Evite regar sem saber a umidade.",
-      "A bomba voltou a ligar na segunda leitura ausente. Tempo decorrido não é sinal recuperado."
+      "A bomba voltou a ligar na segunda leitura ausente. Tempo decorrido não é sinal recuperado.",
+      "A última leitura é de antes da falha. A terra pode já estar encharcada, e a bomba continuaria ligada."
     ],
     [
       "A análise não tem um robô para testar. Veja qual entrega precisa vir antes.",
@@ -372,16 +375,20 @@
     ],
     [
       "A correção apagaria a primeira leitura. Como deixar as duas disponíveis para comparar?",
-      "A medição veio da Debinha. Incorporar a sugestão não muda a autoria do dado."
+      "A medição veio de Debinha. Incorporar a sugestão não muda a autoria do dado.",
+      "A média de 53 e 35 mistura o engano com o valor certo. A sonda marcou 35%.",
+      "Você só atualizou a ficha. Quem leu a sonda foi Debinha."
     ],
     [
       "O prazo cabe, mas a bomba ficaria sem teste de segurança.",
       "Sem a análise, a equipe não consegue comparar o consumo.",
-      "O quadro já cabe no prazo. Sua resposta ainda promete a entrega que foi adiada."
+      "O quadro já cabe no prazo. Sua resposta ainda promete a entrega que foi adiada.",
+      "O corte cabe no prazo, mas Debinha continua contando com a animação. O que a equipe precisa dizer?"
     ],
     [
       "O volume economizado é a diferença entre os dois períodos. Compare as pontas das barras.",
-      "A diferença está certa. Uma única comparação prova o que vai acontecer em outras estações?"
+      "A diferença está certa. Uma única comparação prova o que vai acontecer em outras estações?",
+      "Só este canteiro foi medido. Outra horta pode ter outra terra e outro sol."
     ],
     [
       "Sem sinal, a bomba parou no teste. Que defeito mostra um número baixo o tempo todo?",
@@ -391,11 +398,14 @@
     [
       "O custo ultrapassa o orçamento. Reduza a quantidade e mantenha a vistoria.",
       "A proposta não prevê vistoria. Reserve parte do orçamento para conferir a instalação.",
-      "O custo cabe. O conselho ainda precisa ver uma medição antes de aceitar a expansão."
+      "O custo cabe. O conselho ainda precisa ver uma medição antes de aceitar a expansão.",
+      "O conselho não perguntou se sobra dinheiro. Leia de novo a condição para ampliar."
     ],
     [
       "O crédito está sem a referência completa. O visitante precisa localizar a obra e conferir a licença.",
-      "Você identificou a obra, mas o visitante ainda não sabe quais mudanças foram feitas."
+      "Você identificou a obra, mas o visitante ainda não sabe quais mudanças foram feitas.",
+      "A obra e a autora estão certas. Falta a licença, que diz o que pode ser feito com o desenho.",
+      "Mudar as cores não muda quem fez o desenho. O crédito é de Debinha, com aviso da mudança."
     ],
     [
       "O retrato foi autorizado só para o mural da sala. Dar o crédito não aumenta essa autorização.",
@@ -403,15 +413,20 @@
     ],
     [
       "Um site aberto ultrapassa o público autorizado para a voz.",
-      "A autorização da voz prevê a retirada. A pessoa não precisa convencer ninguém. O que a equipe faz?"
+      "A autorização da voz prevê a retirada. A pessoa não precisa convencer ninguém. O que a equipe faz?",
+      "Com a senha, a voz sairia deste aparelho. A autorização vale só para a sala local."
     ],
     [
       "A legenda promete o mesmo resultado em qualquer semana. Volte ao período observado.",
-      "A legenda já delimita o teste. Falta identificar a obra e a licença."
+      "A legenda já delimita o teste. Falta identificar a obra e a licença.",
+      "“Econômico” não diz quanto nem quando. Que legenda o visitante consegue conferir?",
+      "O nome está certo. Falta dizer qual licença permite usar o desenho."
     ],
     [
       "O áudio fala em trinta litros a menos. Sua transcrição apresenta isso como consumo total.",
-      "O texto preserva a fala, mas quem não vê as cores ainda precisa saber os dois volumes."
+      "O texto preserva a fala, mas quem não vê as cores ainda precisa saber os dois volumes.",
+      "Isso é um resumo. A transcrição traz a fala inteira, com o período e o número.",
+      "A descrição diz que há um gráfico, mas não o que ele mostra. Quem não vê precisa dos dois volumes."
     ],
     ["Esse destino leva a voz para fora da sala autorizada. Leia até onde o áudio pode ir."]
   ],

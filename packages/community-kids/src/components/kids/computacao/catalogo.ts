@@ -145,6 +145,8 @@ export const cidadeEmMovimento = [
   'O alcance da divulgação',
   'Quem participa da conversa?',
   'O debate precisa de ajuda',
+  'Dois apps, os mesmos critérios',
+  'Onde a IA falha',
 ] as const
 export const festivalEmDados = [
   'A previsão da fila',

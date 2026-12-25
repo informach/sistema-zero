@@ -12,7 +12,7 @@ export async function carregarTela(signal: AbortSignal, nivel: Nivel = 'basico')
   const path = '/computacao-faisca/'
   const ilhasDoFaisca = !nivel.includes('-')
   // Os níveis com atividades descritas no roteiro (`telas`).
-  const comRodadas = /^(inventor-|arquiteto-(?!basico))/.test(nivel)
+  const comRodadas = /^(inventor-|arquiteto-(?!basico)|visionario-intermediario)/.test(nivel)
   const pastas: Record<Nivel, string> = {
     'realizador-basico': '/computacao-realizador/basico/',
     'realizador-intermediario': '/computacao-realizador/intermediario/',
@@ -80,18 +80,18 @@ export async function carregarTela(signal: AbortSignal, nivel: Nivel = 'basico')
     url(path + 'Nunito.woff2'),
     Promise.all(
       [
-        ...['happy', 'speaking', 'thinking', 'celebrating'].map((name) => [
+        ...['happy', 'speaking', 'thinking', 'celebrating'].map((name): [string, string] => [
           name,
           '/zappy/' + name + '.webp',
         ]),
         ...(ilhasDoFaisca
           ? [
-              ...['debinha', 'dede', 'helena'].map((nome) => [
+              ...['debinha', 'dede', 'helena'].map((nome): [string, string] => [
                 nome,
                 '/ilustra/' + nome + '-flat-busto.webp',
               ]),
-              ['debinhaInteira', '/ilustra/debinha-flat.webp'],
-              ['dedeInteiro', '/ilustra/dede-flat.webp'],
+              ['debinhaInteira', '/ilustra/debinha-flat.webp'] satisfies [string, string],
+              ['dedeInteiro', '/ilustra/dede-flat.webp'] satisfies [string, string],
             ]
           : []),
       ].map(async ([name, arquivo]) => [name, await url(arquivo)]),

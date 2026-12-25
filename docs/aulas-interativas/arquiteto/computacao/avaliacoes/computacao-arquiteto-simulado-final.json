@@ -412,7 +412,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A função soma(n) segue duas regras. soma(0) vale 0. Para os outros números, soma(n) vale n mais soma(n − 1). Quanto vale soma(4)?",
+                    "prompt": "A função soma(n) segue duas regras. soma(0) vale 0. Para os outros números, soma(n) vale n mais soma(n − 1). Quanto vale soma(4)?",
                     "hints": [],
                     "figure": {
                       "title": "A função soma",
@@ -3347,7 +3347,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A função dobra(n) segue duas regras. dobra(0) vale 1. Para os outros números, dobra(n) vale 2 vezes dobra(n − 1). Quanto vale dobra(4)?",
+                    "prompt": "A função dobra(n) segue duas regras. dobra(0) vale 1. Para os outros números, dobra(n) vale 2 vezes dobra(n − 1). Quanto vale dobra(4)?",
                     "hints": [],
                     "figure": {
                       "title": "A função dobra",
@@ -3629,7 +3629,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O desenho mostra como a catraca muda de estado. Ela começa travada. Aconteceu isto, nesta ordem: cartão, cartão, empurrar, empurrar. O que resultou?",
+                    "prompt": "O desenho mostra como a catraca muda de estado. Ela começa travada. Aconteceu isto, nesta ordem: cartão, cartão, empurrar, empurrar. O que aconteceu no fim?",
                     "hints": [],
                     "figure": {
                       "title": "Os estados da catraca",
@@ -6433,7 +6433,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A função soma(n) segue duas regras. soma(0) vale 0. Para os outros números, soma(n) vale n mais soma(n − 1). Quanto vale soma(4)?",
+                    "prompt": "A função soma(n) segue duas regras. soma(0) vale 0. Para os outros números, soma(n) vale n mais soma(n − 1). Quanto vale soma(4)?",
                     "hints": [],
                     "figure": {
                       "title": "A função soma",

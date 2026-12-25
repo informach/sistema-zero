@@ -4846,7 +4846,7 @@
                     "solution": {
                       "answerId": "opcao-3",
                       "feedbackByChoiceId": {
-                        "opcao-1": "Zero é a pontuação do Dedé, que está na lista. O código C9 nem aparece nela.",
+                        "opcao-1": "Zero é a pontuação de Dedé, que está na lista. O código C9 nem aparece nela.",
                         "opcao-2": "Esses pontos são da ficha C7. O 9 de C9 faz parte do código.",
                         "opcao-4": "A lista acabou. Procurar outra vez nas mesmas fichas dá o mesmo resultado.",
                         "blank": "Ficou em branco."
