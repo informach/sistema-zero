@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test'
-import { AVATAR_CATALOG as C, equipPart, withEars } from '@sistemazero/core/avatar'
+import { AVATAR_CATALOG as C } from '@sistemazero/core/avatar'
 import type { ComponentProps } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { AdultAvatarConfigurator } from '../src/components/cosmetics/avatar3d/configurator-adult'
@@ -9,6 +9,7 @@ import { RoomBuilderView } from '../src/components/cosmetics/room/room-builder-v
 import { AdultRoomBuilderView } from '../src/components/cosmetics/room/room-builder-view-adult'
 import {
   ADULT_AVATAR_COPY,
+  ADULT_AVATAR_EXIT_UNSAVED,
   ADULT_ROOM_COPY,
   AVATAR_MESSAGES,
   ROOM_MESSAGES,
@@ -23,6 +24,7 @@ import {
 } from '../src/lib/avatar-pack'
 import { PALAVRAS_DA_ESCOLA } from '../src/lib/lesson-copy-kids'
 import { TROPHY_HINT } from '../src/lib/room-catalog'
+import { BASE, CABELO, CHAPEU_PAGO, editorDeMentira } from './fixtures/avatar-editor'
 
 /**
  * A pele ADULTA dos editores 3D (avatar e espaço). O que este arquivo protege:
@@ -63,6 +65,7 @@ const ADULT_TEXT = [
   ...strings(ADULT_AVATAR_COPY),
   ...strings(ADULT_ROOM_COPY),
   ...strings(AVATAR_MESSAGES.adult),
+  ADULT_AVATAR_EXIT_UNSAVED,
   ...strings(ROOM_MESSAGES.adult),
 ]
 
@@ -88,18 +91,6 @@ describe('pele adulta — o texto', () => {
 
   test('o Kids segue com as frases de sempre', () => {
     expect(TROPHY_HINT['trofeu-diploma']).toBe('Conclua um curso!')
-    expect(AVATAR_MESSAGES.kids).toEqual({
-      notEnoughCoins: 'Você ainda não tem moedas suficientes!',
-      buyRefused: 'Não consegui comprar.',
-      bought: 'Desbloqueado! 🎉',
-      buyFailed: 'Não consegui comprar agora.',
-      photoNotUpdated: 'Avatar salvo, mas a foto não atualizou agora.',
-      photoTaken: 'Foto nova no seu avatar! 📸',
-      savedAndLeaving: 'Avatar salvo! 😄',
-      saved: 'Mudanças salvas! 😄',
-      saveFailed: 'Não consegui salvar agora. Tente de novo!',
-      exitUnsaved: 'Não consegui salvar seu avatar. Toque em voltar de novo para sair assim mesmo.',
-    })
     const kids = ROOM_MESSAGES.kids
     expect(kids.full(40)).toBe('Seu quarto está cheio! Tire algo antes de adicionar mais. 🧹')
     expect(kids.wallFull).toBe('Não cabe mais nada nessa parede! 🧱')
@@ -179,78 +170,12 @@ describe('as duas telas do espaço', () => {
 })
 
 describe('AdultAvatarConfigurator', () => {
-  const noop = () => {}
-  const base = withEars(C, {
-    corpo: C.rules.default.corpo ?? '',
-    rosto: C.rules.default.rosto ?? '',
-  })
-  const cabelo = C.rules.groups.cabelo?.parts.find((id) => C.parts[id]?.tier === 'free') ?? ''
-  const chapeuPago = C.rules.groups.chapeu?.parts.find((id) => C.parts[id]?.tier === 'coins') ?? ''
-  const slots = equipPart(C, base, chapeuPago)
-  const tab = avatarTab('chapeu')
-  const kinds = avatarKinds(C, tab)
-  const kind = kinds[0]
-  const items = kind ? avatarShopItems(C, tab, kind, 'boy', new Set(), slots) : []
-  const pago = items.find((i) => i.id === chapeuPago) ?? null
-  const editor = (over: Partial<AvatarEditor> = {}): AvatarEditor => ({
-    catalog: C,
-    state: {
-      style: 'cute-v1',
-      equipped: base,
-      filter: 'boy',
-      customized: true,
-      owned: [],
-      photoUrl: null,
-      balance: 120,
-    },
-    loadState: 'ready',
-    slots,
-    filter: 'boy',
-    owned: new Set(),
-    balance: 120,
-    coinsUnlimited: false,
-    mode: 'customize',
-    setMode: noop,
-    pose: 'parado_relaxado',
-    poseTake: 0,
-    setPose: noop,
-    tab,
-    chooseTab: noop,
-    kinds,
-    kind,
-    chooseKind: noop,
-    items,
-    busy: null,
-    status: 'preview',
-    pending: pago,
-    notice: {
-      chosen: C.parts[chapeuPago]?.label ?? '',
-      removed: [C.parts[cabelo]?.label ?? ''],
-      undo: base,
-    },
-    photoBusy: false,
-    onReady: noop,
-    retry: () => undefined,
-    retrySave: noop,
-    choose: noop,
-    chooseById: noop,
-    cancelBuy: noop,
-    undoNotice: noop,
-    dismissNotice: noop,
-    randomize: noop,
-    chooseFilter: noop,
-    photoFraming: 'body',
-    choosePhotoFraming: noop,
-    takePhoto: async () => {},
-    finishBeforeExit: async () => ({ ok: true, saved: false }),
-    ...over,
-  })
   const render = (over: Partial<AvatarEditor> = {}, returnTo: '/' | '/perfil' = '/perfil') =>
     renderToStaticMarkup(
       <AdultAvatarConfigurator
-        editor={editor(over)}
+        editor={editorDeMentira(over)}
         returnTo={returnTo}
-        onExit={noop}
+        onExit={() => {}}
         embedded={false}
         dark={false}
       />,
@@ -258,7 +183,7 @@ describe('AdultAvatarConfigurator', () => {
 
   test('título, voltar com texto, sortear, filtro, tipos, a regra à vista e a barra da prévia', () => {
     const html = render()
-    const chapeu = C.parts[chapeuPago]
+    const chapeu = C.parts[CHAPEU_PAGO]
     expect(html).toContain('<h1 class="sz-cos-av-title">Meu avatar 3D</h1>')
     expect(html).toContain('Voltar<span class="sz-cos-narrow-hide"> ao meu perfil</span>')
     expect(html).toContain('Sortear<span class="sz-cos-narrow-hide"> visual</span>')
@@ -266,11 +191,11 @@ describe('AdultAvatarConfigurator', () => {
     expect(html).toContain('Mostrar peças')
     expect(html).toContain('Masculinas')
     expect(html).toContain('Capuz e capacete')
-    expect(html).toContain(`Para usar ${chapeu?.label}, saiu: ${C.parts[cabelo]?.label}.`)
+    expect(html).toContain(`Para usar ${chapeu?.label}, saiu: ${C.parts[CABELO]?.label}.`)
     expect(html).toContain('Desfazer')
     expect(html).toContain(`<strong>Prévia: ${chapeu?.label}.</strong>`)
     expect(html).toContain('Agora não')
-    expect(html).toContain(`Desbloquear por ${pago?.price} moedas`)
+    expect(html).toContain(`Desbloquear por ${chapeu?.price} moedas`)
     expect(html).toContain(`src="/api/avatar3d/${chapeu?.thumb}?cors=1"`)
     expect(EMOJI.test(html)).toBe(false)
   })
@@ -278,7 +203,7 @@ describe('AdultAvatarConfigurator', () => {
   test('salvo: o estado no lugar do antigo botão; a cor do corpo com o nome da cor', () => {
     const corpo = avatarTab('corpo')
     const [k] = avatarKinds(C, corpo)
-    const cores = k ? avatarShopItems(C, corpo, k, 'all', new Set(), base) : []
+    const cores = k ? avatarShopItems(C, corpo, k, 'all', new Set(), BASE) : []
     const html = render({
       status: 'saved',
       pending: null,

@@ -16,6 +16,7 @@ export function Filtro<T extends string>({
   opcoes,
   aberta,
   onAbrir,
+  emLista = false,
   className,
 }: {
   /** "Mostrar", "Ordem". */
@@ -23,11 +24,13 @@ export function Filtro<T extends string>({
   opcoes: readonly { id: T; nome: string }[]
   aberta: T
   onAbrir: (id: T) => void
+  /** Ao lado de outras abas: a lista do aparelho em qualquer largura. */
+  emLista?: boolean
   className?: string
 }) {
   return (
-    <div className={clsx('kz-filtro', className)}>
-      <Abas rotulo={rotulo} abas={opcoes} aberta={aberta} onAbrir={onAbrir} />
+    <div className={clsx('kz-filtro', emLista && 'kz-filtro--lista', className)}>
+      {emLista ? null : <Abas rotulo={rotulo} abas={opcoes} aberta={aberta} onAbrir={onAbrir} />}
       <span className="kz-botao kz-botao--branco kz-filtro__lista">
         <select
           aria-label={rotulo}

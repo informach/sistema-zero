@@ -76,30 +76,15 @@ describe('o Quarto no shell Kids', () => {
 })
 
 describe('o configurador de avatar dentro do layout', () => {
-  // O componente monta three/fiber e um `<Canvas>`: happy-dom não tem WebGL, então o que dá
-  // para travar aqui é a MARCAÇÃO. E é justamente ela o mecanismo.
-  it('é imersivo no celular e entra no fluxo a partir do `md`, nos DOIS ramos', () => {
-    const configurator = source(
-      '../member-shell/src/components/cosmetics/avatar3d/configurator.tsx',
-    )
-    const client = source(
-      '../member-shell/src/components/cosmetics/avatar3d/configurator-client.tsx',
-    )
-    const raiz =
-      'fixed inset-0 z-50 flex flex-col bg-background md:static md:z-auto md:h-full md:min-h-0 md:flex-1'
-
-    expect(configurator).not.toContain('<FocusModeToggle target="nav" />')
+  it('no celular a mesa cobre a tela; do tablet em diante ela entra na página, com o menu à vista', () => {
+    // ⚠️ O par é load-bearing: em fluxo no celular a cena 3D encolhia a ~66px, e a foto do
+    // personagem, que é um recorte da cena, saía borrada. Fixa também no computador, a mesa
+    // tamparia o menu.
+    const pecas = readFileSync(resolve(import.meta.dir, '../../ui/src/kids/pecas.css'), 'utf8')
+    const mesa = pecas.slice(pecas.indexOf('  .kz-montar {'))
+    expect(mesa).toMatch(/^ {2}\.kz-montar \{[^}]*position: fixed;[^}]*inset: 0;/)
+    expect(mesa).toMatch(/@media \(width >= 48rem\) \{\s*\.kz-montar \{\s*position: relative;/)
     expect(source('src/app/(app)/layout.tsx')).toContain('<FocusModeToggle target="nav" />')
-    // ⚠️⚠️ O par é load-bearing e foi MEDIDO. Em fluxo no celular, o painel de baixo mede a
-    // JANELA (`max-h-[26vh]`) enquanto a caixa perdeu 152px para a barra de cima e a de abas:
-    // a cena 3D, que é `flex-1` sem piso, encolhia a ~66px sem erro nenhum — e a foto do avatar
-    // é um recorte do canvas escalado para 512², então ela passaria a ser salva BORRADA a partir
-    // do celular. Sem o `md:static`, o desktop perderia o menu de vista.
-    const ramos = configurator.split(raiz).length - 1
-    expect(ramos).toBe(2)
-    // O esqueleto do `dynamic` segue a mesma regra, senão cobre a barra enquanto o 3D carrega.
-    expect(client).toContain('md:static')
-    expect(client).toContain('fixed inset-0 z-50')
   })
 
   it('a página mora no grupo `(app)`: é o que faz existir um menu para mostrar', () => {

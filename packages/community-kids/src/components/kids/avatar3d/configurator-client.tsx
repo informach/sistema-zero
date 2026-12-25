@@ -2,22 +2,16 @@
 
 import { AvatarConfiguratorClient as Shared } from '@sistemazero/member-shell/components/cosmetics/avatar3d/configurator-client'
 import type { ComponentProps } from 'react'
-import { bandVisual } from '@/lib/band-visual'
-import { KidsCosmetics } from '../cosmetics-presentation'
-import { usePlatformBand } from '../platform-supports'
+import { useFaixa } from '../moldura/faixa'
+import { arteDaFamilia } from '../moldura/familia'
 
-export * from '@sistemazero/member-shell/components/cosmetics/avatar3d/configurator-client'
-
-const ROSTOS = {
-  menina: '/ilustra/debinha-flat-rosto.webp',
-  menino: '/ilustra/dede-flat-rosto.webp',
-}
-
-export function AvatarConfiguratorClient(props: ComponentProps<typeof Shared>) {
-  const explorador = bandVisual(usePlatformBand()) === 'explorador'
-  return (
-    <KidsCosmetics>
-      <Shared {...props} {...(explorador ? { visual: 'explorador', rostos: ROSTOS } : {})} />
-    </KidsCosmetics>
-  )
+export function AvatarConfiguratorClient(
+  props: Omit<ComponentProps<typeof Shared>, 'faixa' | 'rostos' | 'skin'>,
+) {
+  const faixa = useFaixa()
+  const rostos = {
+    menina: arteDaFamilia('rosto-debinha', faixa),
+    menino: arteDaFamilia('rosto-dede', faixa),
+  }
+  return <Shared {...props} faixa={faixa} rostos={rostos} />
 }

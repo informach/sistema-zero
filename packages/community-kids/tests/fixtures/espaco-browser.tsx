@@ -1,4 +1,5 @@
 import { isAgeBand } from '@sistemazero/core/age-bands'
+import { AVATAR_CATALOG, drawAvatar } from '@sistemazero/core/avatar'
 import { desde, Porta, Selo } from '@sistemazero/member-shell/components/kids'
 import type { StudioDrawer } from '@sistemazero/member-shell/server/studio-unlocks'
 import { PecasDoKids } from '@sistemazero/ui/kids'
@@ -6,6 +7,7 @@ import { Award, Medal, Palette } from 'lucide-react'
 import { AppRouterContext } from 'next/dist/shared/lib/app-router-context.shared-runtime'
 import type { ReactNode } from 'react'
 import { createRoot } from 'react-dom/client'
+import { AvatarConfiguratorClient } from '../../src/components/kids/avatar3d/configurator-client'
 import { Adesivos } from '../../src/components/kids/espaco/adesivos'
 import { MeusCertificados } from '../../src/components/kids/espaco/certificados'
 import {
@@ -85,6 +87,20 @@ window.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
       whatsapp: null,
       identityConfirmed: true,
     })
+  if (url.pathname === '/api/members/avatar' && (init?.method ?? 'GET') === 'GET') {
+    if (cena === 'falha') return Response.json({}, { status: 503 })
+    return Response.json({
+      style: 'cute-v1',
+      equipped: drawAvatar(AVATAR_CATALOG, 'lia', { filter: 'girl' }),
+      filter: vazia ? null : 'girl',
+      customized: !vazia,
+      owned: [],
+      photoUrl: FOTO,
+      balance: cena === 'sem-moedas' ? 5 : 120,
+    })
+  }
+  if (url.pathname === '/api/members/avatar' && cena === 'nao-guardou')
+    return Response.json({}, { status: 503 })
   // O que a pessoa muda aqui não vai a lugar nenhum.
   if (url.pathname.startsWith('/api/')) return Response.json({ ok: true })
   return fetchDaPagina(input, init)
@@ -323,6 +339,11 @@ const TELAS: Record<string, () => ReactNode> = {
         }}
       />
     </Pagina>
+  ),
+  personagem: () => (
+    <div className="flex h-dvh min-h-0 flex-col overflow-hidden">
+      <AvatarConfiguratorClient returnTo="/perfil" />
+    </div>
   ),
   ranking: () => (
     <RankingELiga

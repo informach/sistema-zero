@@ -1,4 +1,3 @@
-import { AVATAR_CATALOG, drawAvatar } from '@sistemazero/core/avatar'
 import { createMoradaHouse, MORADA_CATALOG, moradaPrice } from '@sistemazero/core/morada'
 import type { LearnerCatalogView } from '@sistemazero/member-shell/components/live/live-catalog'
 import {
@@ -9,19 +8,18 @@ import { PecasDoKids } from '@sistemazero/ui/kids'
 import { AppRouterContext } from 'next/dist/shared/lib/app-router-context.shared-runtime'
 import type { ReactNode } from 'react'
 import { createRoot } from 'react-dom/client'
-import { AvatarConfiguratorClient } from '../../src/components/kids/avatar3d/configurator-client'
 import { Agenda } from '../../src/components/kids/explorador/espaco/oficinas'
 import { KidsBand } from '../../src/components/kids/kids-band'
 import { AltoDaPagina } from '../../src/components/kids/moldura/alto-da-pagina'
 import { PlatformSupports } from '../../src/components/kids/platform-supports'
 import { RoomBuilder } from '../../src/components/kids/room/room-builder'
 
-/** As oficinas, o quarto e o personagem do Explorador: `?tela=<nome>`. */
+/** As oficinas e o quarto do Explorador: `?tela=<nome>`. */
 const tela = new URLSearchParams(location.search).get('tela') ?? 'oficinas'
 const EU = '33333333-3333-4333-8333-333333333333'
 const nada = () => {}
 
-/** O BFF falso da página: a casa e o personagem, só na memória. */
+/** O BFF falso da página: a casa, só na memória. */
 const cenario = new URLSearchParams(location.search).get('cenario')
 const casa = {
   house: createMoradaHouse(),
@@ -52,24 +50,6 @@ window.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
     moedas -= preco.price
     casa.owned.push(corpo.pieceId)
     return Response.json({ alreadyOwned: false, balance: moedas })
-  }
-  if (url.pathname === '/api/members/avatar' && metodo === 'GET')
-    return Response.json({
-      style: 'cute-v1',
-      equipped: drawAvatar(AVATAR_CATALOG, 'lia', { filter: 'girl' }),
-      filter: cenario === 'primeira-vez' ? null : 'girl',
-      customized: cenario !== 'primeira-vez',
-      owned: [],
-      photoUrl: '/ilustra/debinha-flat-rosto.webp',
-      balance: moedas,
-    })
-  if (url.pathname === '/api/members/avatar')
-    return cenario === 'nao-guardou'
-      ? Response.json({}, { status: 503 })
-      : Response.json({ ok: true })
-  if (url.pathname.startsWith('/api/members/avatar/parts/')) {
-    moedas -= 30
-    return Response.json({ alreadyOwned: false, balance: moedas, granted: [] })
   }
   return fetchDaPagina(input, init)
 }) as typeof window.fetch
@@ -163,11 +143,6 @@ const TELAS: Record<string, () => ReactNode> = {
     <KidsBand tone="branco" innerClassName="max-w-none p-0 md:p-0 lg:p-0">
       <RoomBuilder />
     </KidsBand>
-  ),
-  personagem: () => (
-    <div className="h-dvh">
-      <AvatarConfiguratorClient returnTo="/perfil" />
-    </div>
   ),
 }
 

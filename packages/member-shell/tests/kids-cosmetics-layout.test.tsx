@@ -10,15 +10,6 @@ import { resolve } from 'node:path'
 const source = (relative: string) => readFileSync(resolve(import.meta.dir, '..', relative), 'utf8')
 
 describe('o painel ao lado do 3D', () => {
-  test('o avatar mede o próprio contêiner e põe o painel ao lado a partir de 45rem', () => {
-    const tela = source('src/components/cosmetics/avatar3d/configurator.tsx')
-    expect(tela).toContain('@container/avatar')
-    expect(tela).toContain('@min-[45rem]/avatar:flex-row')
-    // Só a grade de peças rola: ao lado, ela perde o teto de altura e ocupa o resto do painel.
-    expect(tela).toContain('@min-[45rem]/avatar:max-h-none')
-    expect(tela).toContain('@min-[45rem]/avatar:flex-1')
-  })
-
   test('o quarto mede o próprio contêiner, e a bandeja usa o contêiner dela para as colunas', () => {
     const tela = source('src/components/cosmetics/room/room-builder-view.tsx')
     expect(tela).toContain('@container/quarto')

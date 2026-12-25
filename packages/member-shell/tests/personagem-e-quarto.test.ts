@@ -1,4 +1,5 @@
 import { describe, expect, test } from 'bun:test'
+import { AVATAR_CATALOG } from '@sistemazero/core/avatar'
 import { MORADA_CATALOG } from '@sistemazero/core/morada'
 import {
   coresQueMudam,
@@ -8,23 +9,56 @@ import {
 import { nextRoomTurn, ROOM_TURN } from '../src/components/cosmetics/room/room-zoom'
 import { AVATAR_TABS } from '../src/lib/avatar-pack'
 import {
+  fraseDoQueSaiu,
   GRUPOS_DO_PERSONAGEM,
   grupoDaParte,
+  MAIS_PARTES_DA_FAISCA,
+  miniaturaDaParte,
+  nomeDaRoupa,
   PARTES_DO_PERSONAGEM,
-} from '../src/lib/personagem-explorador'
+  parteDaPeca,
+} from '../src/lib/personagem'
 
-describe('personagem do Explorador', () => {
+describe('Meu personagem', () => {
   test('toda parte da loja está em um grupo só e tem nome e convite', () => {
     const partes = GRUPOS_DO_PERSONAGEM.flatMap((g) => g.partes)
     expect([...partes].sort()).toEqual(AVATAR_TABS.map((t) => t.id).sort())
     for (const { id } of AVATAR_TABS) {
       expect(GRUPOS_DO_PERSONAGEM.find((g) => g.id === grupoDaParte(id))?.partes).toContain(id)
       expect(PARTES_DO_PERSONAGEM[id].convite).toMatch(/^Escolha /)
+      expect(PARTES_DO_PERSONAGEM[id].quer).toMatch(/^Quer .+\?$/)
+      expect(PARTES_DO_PERSONAGEM[id].custa).toMatch(/ custam?$/)
     }
+  })
+  test('na Faísca, toda parte que não abre pela família está em "Mais partes", com figura', () => {
+    const aVista = GRUPOS_DO_PERSONAGEM.filter((g) => g.id !== 'enfeite').map((g) => g.partes[0])
+    const todas = [...aVista, ...MAIS_PARTES_DA_FAISCA].sort()
+    expect(todas as string[]).toEqual(AVATAR_TABS.map((t) => t.id).sort())
+    for (const id of MAIS_PARTES_DA_FAISCA)
+      expect([id, miniaturaDaParte(id)]).toEqual([id, expect.any(String)])
+    // A pele mostra uma pele, não a primeira cor da lista.
+    expect(miniaturaDaParte('corpo')).toContain('pele')
+  })
+  test('a pergunta da compra é sobre a peça, mesmo com outra parte aberta', () => {
+    const [blusa = ''] = AVATAR_CATALOG.rules.groups.camiseta?.parts ?? []
+    expect(parteDaPeca({ id: blusa, kind: 'part' })).toBe('roupa_cima')
+    expect(parteDaPeca({ id: 'qualquer', kind: 'set' })).toBe('fantasia')
+  })
+  test('o aviso das regras fala do que saiu', () => {
+    expect(nomeDaRoupa({ label: 'Corpo azul' })).toBe('Azul')
+    expect(fraseDoQueSaiu('Blusa rosa', ['Vestido azul'])).toBe(
+      'Para usar blusa rosa, saiu vestido azul.',
+    )
+    expect(fraseDoQueSaiu('Capacete', ['Óculos', 'Cabelo curto'])).toBe(
+      'Para usar capacete, saíram óculos e cabelo curto.',
+    )
+    expect(fraseDoQueSaiu('Traje', ['A', 'B', 'C'])).toBe(
+      'Para usar traje, saíram 3 peças que não combinam.',
+    )
   })
 })
 
-describe('quarto do Explorador', () => {
+describe('Meu quarto', () => {
   test('o motivo do editor vira a frase da faixa', () => {
     expect(fraseDoQuarto('Ocupa o lugar de cama.')).toBe('Aqui não cabe. No lugar já tem: cama.')
     expect(fraseDoQuarto('Encosta em mesa.')).toBe('Aqui não cabe. No lugar já tem: mesa.')
