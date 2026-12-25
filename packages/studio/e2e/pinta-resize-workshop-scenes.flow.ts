@@ -21,15 +21,12 @@ test('tamanho na oficina: centralizar pixels, desfazer/refazer, salvar e reabrir
   // O Realizador abre a oficina completa com Tamanho e Baixar. O Visionário agora
   // tem uma tela própria de pixel. A tela da Faísca é exercitada no caso seguinte.
   await page.goto(`/?faixa=realizador&namespace=resize-workshop-${crypto.randomUUID()}`)
-  await page
-    .locator('input[type=file]')
-    .first()
-    .setInputFiles({
-      name: 'qa-tamanho.pinta.json',
-      mimeType: 'application/json',
-      buffer: Buffer.from(galleryToPintaJson([asset])),
-    })
-  const open = page.getByRole('button', { name: /^Abrir qa-tamanho / })
+  await page.locator('input[type=file][accept^=".pinta.json"]').setInputFiles({
+    name: 'qa-tamanho.pinta.json',
+    mimeType: 'application/json',
+    buffer: Buffer.from(galleryToPintaJson([asset])),
+  })
+  const open = page.getByRole('button', { name: 'Abrir qa-tamanho', exact: true })
   await open.click()
   const tip = page.getByRole('button', { name: 'Entendi!', exact: true })
   if (await tip.isVisible()) await tip.click()
@@ -78,22 +75,17 @@ test('pixel na Faísca: pintar, desfazer e reabrir o cenário com a alteração 
   // Prepare o arquivo na mesma galeria local antes de entrar na experiência infantil.
   const namespace = `pixel-faisca-${crypto.randomUUID()}`
   await page.goto(`/?faixa=realizador&namespace=${namespace}`)
-  await page
-    .locator('input[type=file]')
-    .first()
-    .setInputFiles({
-      name: 'qa-pixel.pinta.json',
-      mimeType: 'application/json',
-      buffer: Buffer.from(galleryToPintaJson([asset])),
-    })
-  await expect(page.getByRole('button', { name: /^Abrir qa-pixel / })).toBeVisible()
+  await page.locator('input[type=file][accept^=".pinta.json"]').setInputFiles({
+    name: 'qa-pixel.pinta.json',
+    mimeType: 'application/json',
+    buffer: Buffer.from(galleryToPintaJson([asset])),
+  })
+  await expect(page.getByRole('button', { name: 'Abrir qa-pixel', exact: true })).toBeVisible()
   await page.goto(`/?faixa=faisca&namespace=${namespace}`)
-  const open = page
-    .locator('[data-pin-faisca-desenho]')
-    .getByRole('button', { name: /qa[- ]pixel/i })
-    .first()
+  const open = page.getByRole('button', { name: /^Abrir qa[- ]pixel$/i })
   await expect(open).toBeVisible()
-  await expect(page.locator('input[type=file]')).toHaveCount(0)
+  // A Faísca não traz arquivo nem foto: nenhum botão abre a escolha.
+  await expect(page.getByRole('button', { name: /^Trazer/ })).toHaveCount(0)
   await open.click()
   const editor = page.locator('[data-pin-pixel][data-pin-faixa="faisca"]')
   const canvas = editor.locator('.pin-pixel-folha canvas')
