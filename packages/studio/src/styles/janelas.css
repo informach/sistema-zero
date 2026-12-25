@@ -278,6 +278,144 @@
   font-size: var(--fx-cartao);
 }
 
+/* ── Gravar uma fala (Cena Viva) ── */
+.sz-gravar-fala {
+  display: grid;
+  justify-items: center;
+  gap: var(--fx-vao);
+  padding-block: calc(var(--fx-vao) * 0.6);
+}
+.sz-gravar-fala > .kz-ladrilho {
+  width: 7rem;
+  height: 7rem;
+  border-radius: 50%;
+}
+.sz-gravar-fala > .kz-ladrilho > svg {
+  width: 3.5rem;
+  height: 3.5rem;
+}
+.sz-gravar-fala__tempo {
+  overflow: hidden;
+  width: min(100%, 18rem);
+  height: 0.85rem;
+  border-radius: 999px;
+  background: var(--sz-ground-alt);
+}
+.sz-gravar-fala__tempo > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--kz-vermelho);
+  transition: width 200ms linear;
+}
+
+/* ── As peças de um mapa: o tamanho e quais barram o personagem ── */
+.sz-pecas-do-mapa {
+  display: grid;
+  gap: 0.85rem;
+  font-size: 0.875rem;
+}
+.sz-pecas-do-mapa p {
+  margin: 0;
+}
+.sz-pecas-do-mapa button {
+  border: 0;
+  background: var(--color-sz-panel-soft);
+  color: var(--color-sz-fg);
+  cursor: pointer;
+}
+.sz-pecas-do-mapa__tamanho {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+.sz-pecas-do-mapa__tamanho > button {
+  min-height: 2.25rem;
+  padding-inline: 0.8rem;
+  border-radius: 0.6rem;
+}
+.sz-pecas-do-mapa__tamanho > button[aria-pressed="true"] {
+  background: var(--color-sz-accent);
+  color: var(--color-sz-bg);
+}
+.sz-pecas-do-mapa__tamanho > input {
+  width: 4.5rem;
+  min-height: 2.25rem;
+  padding-inline: 0.5rem;
+  border: 2px solid var(--color-sz-border);
+  border-radius: 0.6rem;
+  background: var(--color-sz-bg);
+  color: inherit;
+  font: inherit;
+}
+.sz-pecas-do-mapa__pecas {
+  display: flex;
+  overflow-y: auto;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  max-height: 40vh;
+  padding: 0.4rem;
+}
+.sz-pecas-do-mapa__pecas > button {
+  position: relative;
+  display: grid;
+  gap: 0.15rem;
+  place-items: center;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding: 0.35rem;
+  border-radius: 0.6rem;
+}
+.sz-pecas-do-mapa__pecas > button[aria-pressed="true"] {
+  box-shadow: 0 0 0 3px var(--color-sz-accent);
+}
+.sz-pecas-do-mapa__pecas small {
+  font-size: 0.75rem;
+}
+.sz-pecas-do-mapa__pecas svg {
+  position: absolute;
+  top: -0.4rem;
+  right: -0.4rem;
+  width: 1.25rem;
+  height: 1.25rem;
+  padding: 0.15rem;
+  border-radius: 50%;
+  background: var(--color-sz-accent);
+  color: var(--color-sz-bg);
+}
+[data-sz-kids] .sz-pecas-do-mapa {
+  color: var(--sz-ink);
+  font-weight: 700;
+  font-size: var(--fx-apoio);
+}
+[data-sz-kids] .sz-pecas-do-mapa button {
+  background: var(--sz-ground);
+  color: var(--sz-ink);
+  font: inherit;
+  font-weight: 800;
+}
+[data-sz-kids] .sz-pecas-do-mapa__tamanho > :is(button, input) {
+  min-height: 2.75rem;
+  border-radius: var(--fx-raio);
+}
+[data-sz-kids] .sz-pecas-do-mapa__tamanho > input {
+  border-color: var(--sz-field);
+  background: var(--sz-card);
+}
+[data-sz-kids] .sz-pecas-do-mapa__tamanho > button[aria-pressed="true"] {
+  background: var(--sz-action);
+  color: #fff;
+}
+[data-sz-kids] .sz-pecas-do-mapa__pecas > button[aria-pressed="true"] {
+  background: var(--kz-acao-suave);
+  box-shadow: 0 0 0 3px var(--sz-action);
+}
+[data-sz-kids] .sz-pecas-do-mapa__pecas svg {
+  background: var(--sz-action);
+  color: #fff;
+}
+
 /* ── Os comandos e o mapa do arquivo ── */
 [data-sz-kids] .sz-pro-cmd {
   min-height: 2.75rem;
@@ -299,6 +437,7 @@
 [data-sz-kids]
   :is(
     .sz-pro-cmd,
+    .sz-pecas-do-mapa button,
     .sz-trazer__cartao,
     .sz-trazer__ficha,
     .sz-trazer-m__filtro,

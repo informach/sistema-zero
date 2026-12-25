@@ -1,6 +1,6 @@
 import { isStudioCreationRefusal } from '@sistemazero/core/studio/creation-refusal'
-import { useExploradorHost } from '@sistemazero/ui/creator-gallery-band-host'
-import type { TemaDeNome } from '@sistemazero/ui/creator-gallery-band-nomes'
+import { useExploradorHost } from '@sistemazero/ui/kids/galeria/host'
+import type { TemaDeNome } from '@sistemazero/ui/kids/galeria/nomes'
 import {
   Balao,
   Botao,

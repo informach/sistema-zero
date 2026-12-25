@@ -1,6 +1,7 @@
+import { BrickWall, Check } from 'lucide-react'
 import { type JSX, useEffect, useMemo, useRef, useState } from 'react'
 import type { ProjectAsset } from '#core'
-import { Button, Modal } from '#ui'
+import { Abrindo, BotaoDeDesistir, Button, Modal, NotaDaJanela, PeDaJanela } from '#ui'
 import { useProjectStore } from '../../state/projectStore'
 import {
   imageDataFromDataUrl,
@@ -160,7 +161,7 @@ export function TileConfigDialog({ asset, mode, onClose }: TileConfigDialogProps
       const { meta, tooMany } = await imageToTilemapMeta(asset.dataUrl, tileSize, solidList)
       if (tooMany) {
         setError(
-          `Essa imagem tem peças demais (mais de ${MAX_UNIQUE_TILES}) — mapas são feitos de blocos que se REPETEM. Tente outro tamanho de tile.`,
+          `Essa imagem tem peças demais (mais de ${MAX_UNIQUE_TILES}). Mapas são feitos de blocos que se REPETEM. Tente outro tamanho de tile.`,
         )
         return
       }
@@ -181,29 +182,47 @@ export function TileConfigDialog({ asset, mode, onClose }: TileConfigDialogProps
       ? `Usar "${asset.name}" como conjunto de peças`
       : `Usar "${asset.name}" como mapa de tiles`
 
+  const unicas = slice && !slice.tooMany ? slice.uniqueTiles : []
+  const quantas = mode === 'tileset' ? Math.min(sheetCount, 128) : unicas.length
+
   return (
-    <Modal open onClose={onClose} title={title}>
-      <div className="flex max-h-[70vh] flex-col gap-3 overflow-y-auto p-1 text-sm text-sz-fg">
-        <p className="text-xs leading-relaxed text-sz-fg-soft">
+    <Modal
+      open
+      onClose={onClose}
+      title={title}
+      footer={
+        <PeDaJanela
+          principal={
+            <Button
+              variant="primary"
+              icone={Check}
+              disabled={busy || (mode === 'tilemap' && (slice === null || slice.tooMany))}
+              onClick={() => void save()}
+            >
+              {busy ? 'Salvando…' : 'Salvar'}
+            </Button>
+          }
+          outra={<BotaoDeDesistir size="md" onClick={onClose} />}
+        />
+      }
+    >
+      <div className="sz-pecas-do-mapa">
+        <p>
           {mode === 'tileset'
             ? 'Diga o tamanho de cada peça (em pixels na arte) e toque nas peças que BLOQUEIAM o movimento. Depois use a imagem no bloco "Criar mapa de tiles".'
             : 'O Estúdio corta a imagem em peças, junta as repetidas e monta a grade sozinho. Depois é só usar o bloco "Criar mapa do meu desenho".'}
         </p>
 
-        <div className="flex flex-wrap items-center gap-2">
-          <span className="text-xs font-semibold">Tamanho do tile:</span>
-          {TILE_PRESETS.map((p) => (
+        <div className="sz-pecas-do-mapa__tamanho">
+          <strong>Tamanho do tile:</strong>
+          {TILE_PRESETS.map((preset) => (
             <button
-              key={p}
+              key={preset}
               type="button"
-              onClick={() => setTileSize(p)}
-              className={`rounded border px-2 py-0.5 text-xs ${
-                tileSize === p
-                  ? 'border-sz-accent text-sz-accent'
-                  : 'border-sz-border text-sz-fg-soft'
-              }`}
+              aria-pressed={tileSize === preset}
+              onClick={() => setTileSize(preset)}
             >
-              {p}px
+              {preset}px
             </button>
           ))}
           <input
@@ -218,100 +237,56 @@ export function TileConfigDialog({ asset, mode, onClose }: TileConfigDialogProps
               if (Number.isFinite(n) && n > 0) setTileSize(Math.min(128, n))
             }}
             aria-label="Tamanho do tile em pixels"
-            className="w-16 rounded border border-sz-border bg-sz-bg px-1.5 py-0.5 font-mono text-xs outline-none focus:border-sz-accent"
           />
-          <span className="text-[11px] text-sz-fg-soft">
+          <span>
             {width}×{height} px
           </span>
         </div>
 
         {mode === 'tileset' ? (
-          <div className="flex flex-col gap-1.5">
-            <span className="text-xs text-sz-fg-soft">
-              {sheetCount} peças. Toque nas SÓLIDAS (que barram o personagem):
-            </span>
-            <div className="flex max-h-48 flex-wrap gap-1.5 overflow-y-auto">
-              {Array.from({ length: Math.min(sheetCount, 128) }, (_, idx) => (
-                <button
-                  // biome-ignore lint/suspicious/noArrayIndexKey: o índice É a identidade da peça na folha
-                  key={`${tileSize}:${idx}`}
-                  type="button"
-                  title={`Peça ${idx}`}
-                  onClick={() => toggleSolid(idx)}
-                  className={`relative rounded border-2 p-0.5 ${
-                    solid.has(idx) ? 'border-sz-accent' : 'border-sz-border'
-                  }`}
-                >
+          <p>{sheetCount} peças. Toque nas SÓLIDAS (que barram o personagem):</p>
+        ) : slice === null ? (
+          <Abrindo>Fatiando a imagem…</Abrindo>
+        ) : slice.tooMany ? (
+          <NotaDaJanela tom="falha">
+            Peças demais (acima de {MAX_UNIQUE_TILES}). Mapas são feitos de blocos que se repetem.
+            Tente outro tamanho de tile.
+          </NotaDaJanela>
+        ) : (
+          <p>
+            Grade de {slice.cols}×{slice.rows} com {slice.uniqueTiles.length} peças únicas. Toque
+            nas SÓLIDAS (que barram o personagem):
+          </p>
+        )}
+        {quantas > 0 ? (
+          <div className="sz-pecas-do-mapa__pecas">
+            {Array.from({ length: quantas }, (_, idx) => (
+              <button
+                // biome-ignore lint/suspicious/noArrayIndexKey: o índice é a identidade da peça
+                key={`${tileSize}:${idx}`}
+                type="button"
+                title={`Peça ${idx}`}
+                aria-pressed={solid.has(idx)}
+                onClick={() => toggleSolid(idx)}
+              >
+                {mode === 'tileset' ? (
                   <TileThumb
                     dataUrl={asset.dataUrl}
                     tileSize={tileSize}
                     cols={sheetCols}
                     index={idx}
                   />
-                  {solid.has(idx) ? (
-                    <span className="absolute -right-1.5 -top-1.5 text-xs">🧱</span>
-                  ) : null}
-                  <small className="absolute bottom-0 right-0.5 text-[8px] text-sz-fg-soft">
-                    {idx}
-                  </small>
-                </button>
-              ))}
-            </div>
+                ) : (
+                  <UniqueTileThumb bytes={unicas[idx] as Uint8ClampedArray} tileSize={tileSize} />
+                )}
+                <small>{idx}</small>
+                {solid.has(idx) ? <BrickWall aria-hidden /> : null}
+              </button>
+            ))}
           </div>
-        ) : (
-          <div className="flex flex-col gap-1.5">
-            {slice === null ? (
-              <span className="text-xs text-sz-fg-soft">Fatiando a imagem…</span>
-            ) : slice.tooMany ? (
-              <span className="text-xs text-red-400">
-                Peças demais (acima de {MAX_UNIQUE_TILES}) — mapas são feitos de blocos que se
-                repetem. Tente outro tamanho de tile.
-              </span>
-            ) : (
-              <>
-                <span className="text-xs text-sz-fg-soft">
-                  Grade de {slice.cols}×{slice.rows} com {slice.uniqueTiles.length} peças únicas.
-                  Toque nas SÓLIDAS (que barram o personagem):
-                </span>
-                <div className="flex max-h-48 flex-wrap gap-1.5 overflow-y-auto">
-                  {slice.uniqueTiles.map((bytes, idx) => (
-                    <button
-                      // biome-ignore lint/suspicious/noArrayIndexKey: peças únicas são estáveis por fatia
-                      key={`${tileSize}:${idx}`}
-                      type="button"
-                      title={`Peça ${idx}`}
-                      onClick={() => toggleSolid(idx)}
-                      className={`relative rounded border-2 p-0.5 ${
-                        solid.has(idx) ? 'border-sz-accent' : 'border-sz-border'
-                      }`}
-                    >
-                      <UniqueTileThumb bytes={bytes} tileSize={tileSize} />
-                      {solid.has(idx) ? (
-                        <span className="absolute -right-1.5 -top-1.5 text-xs">🧱</span>
-                      ) : null}
-                      <small className="absolute bottom-0 right-0.5 text-[8px] text-sz-fg-soft">
-                        {idx}
-                      </small>
-                    </button>
-                  ))}
-                </div>
-              </>
-            )}
-          </div>
-        )}
+        ) : null}
 
-        {error ? <p className="text-xs text-red-400">{error}</p> : null}
-
-        <div className="flex justify-end gap-2">
-          <Button onClick={onClose}>Cancelar</Button>
-          <Button
-            variant="primary"
-            disabled={busy || (mode === 'tilemap' && (slice === null || slice.tooMany))}
-            onClick={() => void save()}
-          >
-            {busy ? 'Salvando…' : 'Salvar'}
-          </Button>
-        </div>
+        {error ? <NotaDaJanela tom="falha">{error}</NotaDaJanela> : null}
       </div>
     </Modal>
   )
