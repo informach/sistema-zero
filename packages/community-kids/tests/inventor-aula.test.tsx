@@ -1,9 +1,7 @@
 import { afterEach, expect, test } from 'bun:test'
 import type { ProjectCheckOutcome } from '@sistemazero/member-shell/components/lesson-player-context'
 import { cleanup, fireEvent, render, waitFor } from '@testing-library/react'
-import { ConstrutorRespostaFaixa } from '../src/components/kids/construtor/construtor-aula'
 import {
-  InventorAprendi,
   InventorInvestigacao,
   investigacaoDaAula,
   resultadoDaVerificacao,
@@ -102,77 +100,6 @@ test('sem hipótese escrita a verificação não inventa entrada no diário', ()
   const view = render(<InventorInvestigacao {...props} verificacao={null} />)
   view.rerender(<InventorInvestigacao {...props} verificacao={verificacao(false)} />)
   expect(lerDiario(window.localStorage, chaveDoDiario('v'))).toEqual([])
-})
-
-test('a faixa do Inventor só afirma o que a verificação do projeto comprovou', () => {
-  const certa = render(
-    <ConstrutorRespostaFaixa
-      resposta={verificacao(true)}
-      onFechar={() => {}}
-      inventor
-      continuationAction={<button type="button">Continuar</button>}
-    />,
-  )
-  expect(certa.getByText('O projeto passou nos testes!')).toBeTruthy()
-  expect(certa.queryByText(/hipótese se confirmou|está no seu diário/i)).toBeNull()
-  cleanup()
-  const errada = render(
-    <ConstrutorRespostaFaixa
-      resposta={verificacao(false)}
-      onFechar={() => {}}
-      inventor
-      continuationAction={null}
-    />,
-  )
-  expect(errada.getByText('Ainda não: 1 de 2 casos batem')).toBeTruthy()
-  expect(errada.getByRole('button', { name: /Testar de novo/ })).toBeTruthy()
-})
-
-test('"Conte o que você aprendeu" em três partes vai para a conta, e o que estava no aparelho sobe', async () => {
-  window.localStorage.setItem('sz:aprendi:v:aula-3:sei', 'Velocidade alta pula a checagem.')
-  const enviados: { kind: string; text: string }[] = []
-  const original = globalThis.fetch
-  globalThis.fetch = (async (_url: RequestInfo | URL, init?: RequestInit) => {
-    const corpo = JSON.parse(String(init?.body)) as { kind: string; text: string }
-    enviados.push(corpo)
-    return Response.json({
-      note: {
-        kind: corpo.kind,
-        sectionId: null,
-        text: corpo.text,
-        spoken: false,
-        updatedAt: '2026-12-11T12:00:00.000Z',
-      },
-    })
-  }) as unknown as typeof fetch
-  const guardados: string[] = []
-  try {
-    const view = render(
-      <InventorAprendi
-        viewerId="v"
-        lessonId="aula-3"
-        contexto="Aula"
-        voz={false}
-        textoDe={() => ''}
-        aoGuardar={(nota) => guardados.push(nota.kind)}
-      />,
-    )
-    // A subida: o "Sei" do aparelho foi para a conta e saiu do aparelho.
-    await waitFor(() => expect(view.queryByLabelText('Sei') !== null).toBe(true))
-    expect(enviados[0]).toMatchObject({
-      kind: 'aprendi_sei',
-      text: 'Velocidade alta pula a checagem.',
-    })
-    expect(window.localStorage.getItem('sz:aprendi:v:aula-3:sei')).toBe(null)
-    expect(guardados).toEqual(['aprendi_sei'])
-    fireEvent.change(view.getByLabelText('Suponho'), { target: { value: 'O laço repete rápido' } })
-    fireEvent.click(view.getAllByRole('button', { name: 'Guardar' })[1] as HTMLElement)
-    await waitFor(() => expect(enviados.length).toBe(2))
-    expect(enviados[1]).toMatchObject({ kind: 'aprendi_suponho', text: 'O laço repete rápido' })
-    expect(view.getByLabelText('Vou verificar')).toBeTruthy()
-  } finally {
-    globalThis.fetch = original
-  }
 })
 
 test('com a hipótese guardada, o teste só vai para o diário depois de uma mudança no projeto', async () => {

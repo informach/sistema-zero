@@ -1,19 +1,11 @@
 import { afterEach, beforeEach, expect, test } from 'bun:test'
 import { cleanup, fireEvent, render, waitFor } from '@testing-library/react'
 import {
-  ConstrutorAprendi,
   ConstrutorListaDeCasos,
   ConstrutorPlano,
   ConstrutorPrevisao,
-  ConstrutorRespostaFaixa,
-  casosQueBatem,
   chaveDaPrevisao,
 } from '../src/components/kids/construtor/construtor-aula'
-import {
-  ExploradorAulaConcluida,
-  ExploradorAulaTopo,
-} from '../src/components/kids/explorador/explorador-aula'
-import { ComRota } from './support/rota'
 
 const originalFetch = globalThis.fetch
 beforeEach(() => window.localStorage.clear())
@@ -163,7 +155,6 @@ test('a previsão já guardada na conta aparece ao abrir a parte', () => {
 })
 
 test('a lista de casos: os obrigatórios, se aconteceram, a previsão e o caso que não bateu', () => {
-  expect(casosQueBatem(verificacao(false))).toEqual({ batem: 1, total: 2 })
   const view = render(
     <ConstrutorListaDeCasos resposta={verificacao(false)} previsao="A porta continua fechada." />,
   )
@@ -187,120 +178,4 @@ test('"Aconteceu" mostra o que o jogo mostrou quando a verificação leu; senão
     .map((linha) => linha.querySelectorAll('td')[1]?.textContent)
   // O cabeçalho não tem <td>; o primeiro caso (sem leitura) diz "Sim"; o segundo, o valor.
   expect(celulas).toEqual([undefined, 'Sim', 'fechada'])
-})
-
-test('a faixa: "Quase! 1 de 2 casos batem." com a dica, e "Isso!" quando tudo bate', () => {
-  const quase = render(
-    <ConstrutorRespostaFaixa
-      resposta={verificacao(false)}
-      onFechar={() => {}}
-      continuationAction={null}
-    />,
-  )
-  expect(quase.getByText('Quase! 1 de 2 casos batem.')).toBeTruthy()
-  expect(quase.getByRole('button', { name: 'Testar de novo' })).toBeTruthy()
-  cleanup()
-  const isso = render(
-    <ConstrutorRespostaFaixa
-      resposta={verificacao(true)}
-      onFechar={() => {}}
-      continuationAction={<button type="button">Continuar</button>}
-    />,
-  )
-  expect(isso.getByText('Isso! 2 de 2 casos batem.')).toBeTruthy()
-  expect(isso.getByRole('button', { name: 'Continuar' })).toBeTruthy()
-})
-test('continuar no Construtor preserva a ação real, suas travas e o resultado enquanto o envio falha', () => {
-  let advanced = 0,
-    closed = 0
-  const feedback = (disabled: boolean) => (
-    <ConstrutorRespostaFaixa
-      resposta={verificacao(true)}
-      onFechar={() => {
-        closed++
-      }}
-      continuationAction={
-        <button
-          type="button"
-          disabled={disabled}
-          onClick={() => {
-            advanced++
-          }}
-        >
-          Concluir pela ação real
-        </button>
-      }
-    />
-  )
-  const view = render(feedback(true))
-  fireEvent.click(view.getByRole('button', { name: 'Concluir pela ação real' }))
-  expect(advanced).toBe(0)
-  expect(closed).toBe(0)
-  view.rerender(feedback(false))
-  fireEvent.click(view.getByRole('button', { name: 'Concluir pela ação real' }))
-  expect(advanced).toBe(1)
-  expect(closed).toBe(0)
-  expect(view.getByRole('status').textContent).toContain('Isso!')
-})
-
-test('o topo do Construtor tem o nome da aula; sem o pedido de ajuda na tela, leva ao Como fazer', () => {
-  const view = render(
-    <ExploradorAulaTopo
-      cursoHref="/cursos/c"
-      cursoNome="A chave e a porta"
-      percentual={45}
-      moedas={310}
-      aulaNome="Duas condições"
-    />,
-  )
-  expect(view.getByText('Duas condições')).toBeTruthy()
-  expect(view.getByRole('link', { name: /Como fazer/ }).getAttribute('href')).toBe('/como-fazer')
-})
-
-test('o fim da aula do Construtor: casos testados, sequência e o que aprendeu', async () => {
-  const chamadas = servidor()
-  const view = render(
-    <ExploradorAulaConcluida
-      ganhos={{
-        xpAwarded: 15,
-        totalXp: 300,
-        streak: { current: 10, best: 10, extended: true },
-        badgesUnlocked: [],
-        unitCompleted: false,
-        coinsAwarded: 5,
-      }}
-      previsoes={null}
-      casos={{ batem: 4, total: 4 }}
-      sequencia
-      proximaHref="/cursos/c/aulas/3"
-      cursoHref="/cursos/c"
-      conte={
-        <ConstrutorAprendi
-          chave={`sz:aprendi:v:${AULA}`}
-          lessonId={AULA}
-          viewerId="v"
-          contexto="Aula"
-          voz={false}
-        />
-      }
-      onFechar={() => {}}
-    />,
-    { wrapper: ComRota },
-  )
-  expect(view.getByText('4 de 4')).toBeTruthy()
-  expect(view.getByText('10 dias')).toBeTruthy()
-  fireEvent.change(view.getByLabelText('O que você aprendeu a fazer?'), {
-    target: { value: 'Usar "e" quando as duas coisas precisam valer.' },
-  })
-  fireEvent.click(view.getByRole('button', { name: 'Guardar' }))
-  await waitFor(() => expect(view.getByRole('status').textContent).toBe('Guardado.'))
-  expect(chamadas.map((chamada) => chamada.body)).toEqual([
-    {
-      kind: 'aprendi',
-      sectionId: null,
-      text: 'Usar "e" quando as duas coisas precisam valer.',
-      spoken: false,
-    },
-  ])
-  expect(window.localStorage.getItem(`sz:aprendi:v:${AULA}`)).toBeNull()
 })

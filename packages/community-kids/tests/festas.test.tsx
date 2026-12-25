@@ -20,9 +20,7 @@ const {
   JanelaDaConquista,
 } = await import('../src/components/kids/moldura/festas')
 const { FaixaDaAula } = await import('../src/components/kids/moldura/faixa')
-const { ExploradorAulaConcluida } = await import(
-  '../src/components/kids/explorador/explorador-aula'
-)
+const { FimDaAula } = await import('../src/components/kids/aula/fim')
 
 /** As festas nas sete faixas (canvas de cada faixa, página "Menu, festas e avisos", 24/12/2026). */
 
@@ -289,11 +287,21 @@ test('tocar fora fecha só o cartão do Arquiteto em diante; antes, há o Fechar
 const concluida = (conquistas: string[], curso: boolean, onFechar: () => void) =>
   na(
     'explorador',
-    <ExploradorAulaConcluida
+    <FimDaAula
+      aula="A aula 1"
+      curso={{ href: '/cursos/c', titulo: 'O robô explorador' }}
       ganhos={null}
+      mostrarDias
+      mostrarLiga={false}
       previsoes={null}
+      casos={null}
+      investigacao={null}
+      feitos={[]}
+      conte={null}
+      jogo={null}
+      faltaPublicar={false}
+      progresso={50}
       proximaHref="/cursos/c/aulas/2"
-      cursoHref="/cursos/c"
       depois={{
         conquistas,
         curso: curso

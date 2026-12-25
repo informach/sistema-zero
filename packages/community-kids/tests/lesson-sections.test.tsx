@@ -28,7 +28,7 @@ import {
 import type { LessonDetailView } from '@sistemazero/member-shell/lib/types'
 import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import { useState } from 'react'
-import { FaiscaRespostaFaixa } from '../src/components/kids/faisca/faisca-aula'
+import { RespostaDoProjeto } from '../src/components/kids/aula/resposta'
 import { KidsLessonCopy } from '../src/components/kids/kids-lesson-copy'
 
 import {
@@ -180,10 +180,10 @@ describe('aula por seções', () => {
             feedback
               ? (forwardAction) => (
                   <div data-testid="resposta-faixa">
-                    <FaiscaRespostaFaixa
+                    <RespostaDoProjeto
                       resposta={{ passed: true, objectives: [] }}
                       onFechar={() => {}}
-                      continuationAction={forwardAction}
+                      seguir={forwardAction}
                     />
                   </div>
                 )

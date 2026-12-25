@@ -1,0 +1,200 @@
+/*
+ * A aula nas sete faixas: o alto, o pé, a resposta de cada verificação e o fim. As peças vêm de
+ * `@sistemazero/ui/kids`; aqui fica só o lugar de cada uma, com as medidas da régua (`--fx-*`).
+ *
+ * Fora de `@layer` de propósito: os ganchos `sz-lesson-*` do tema da aula (`creator-theme.css`)
+ * também estão fora, e uma regra em camada perderia para eles.
+ */
+
+/* ── O alto ── */
+.kz-aula-alto {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--fx-vao) * 0.6);
+  width: 100%;
+  color: var(--sz-ink);
+}
+.kz-aula-alto__nome {
+  display: flex;
+  flex: 0 1 auto;
+  flex-direction: column;
+  min-width: 0;
+  max-width: 34%;
+}
+.kz-aula-alto .kz-numero {
+  color: var(--kz-quase-texto);
+  font-weight: 900;
+  font-size: var(--fx-texto);
+}
+.kz-aula-alto :is(.kz-botao, .kz-numero, .kz-estrelas) {
+  flex: none;
+}
+@media (width < 40rem) {
+  .kz-aula-alto__nome {
+    display: none;
+  }
+}
+
+/* ── O rótulo dos blocos interativos ──
+   Eles saem do member-shell sem passar pelos blocos da aula, então a pílula chega por aqui. */
+[data-band] .sz-lesson-sections .sz-lesson-chip[data-chip] {
+  --unit: var(--kz-verde);
+  gap: 0.45em;
+  padding: 0.45em 1em;
+  font-weight: 900;
+  font-size: var(--fx-apoio);
+  line-height: 1.1;
+  letter-spacing: 0.02em;
+}
+[data-band] .sz-lesson-sections .sz-lesson-chip[data-chip="book"] {
+  --unit: var(--kz-azul);
+}
+[data-band] .sz-lesson-sections .sz-lesson-chip > svg {
+  width: 1.35em;
+  height: 1.35em;
+}
+
+/* ── O pé ── */
+.sz-lesson-sections .sz-lesson-nav-immersive:has(.kz-botao) {
+  border-top: 2px solid var(--sz-line);
+  padding: calc(var(--fx-vao) * 0.4) max(1rem, calc(var(--fx-vao) * 0.8));
+}
+[data-band] .sz-lesson-sections .sz-lesson-status {
+  padding: calc(var(--fx-vao) * 0.25) calc(var(--fx-vao) * 0.45);
+  border-radius: var(--fx-raio);
+  background: var(--sz-ground);
+}
+[data-band] .sz-lesson-sections .sz-lesson-nav-inner .sz-lesson-status {
+  flex: 1;
+  width: auto;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  background: none;
+}
+[data-band] .sz-lesson-sections .sz-lesson-status-item {
+  gap: calc(var(--fx-icone) * 0.5);
+  min-height: 0;
+  color: var(--sz-ink);
+  font-weight: 800;
+  font-size: var(--fx-texto);
+  line-height: 1.3;
+}
+[data-band] .sz-lesson-sections .sz-lesson-status-item b {
+  color: inherit;
+  font-weight: 800;
+}
+[data-band] .sz-lesson-sections .sz-lesson-status-icone {
+  width: calc(var(--fx-ladrilho) * 0.8);
+  height: calc(var(--fx-ladrilho) * 0.8);
+  border-radius: calc(var(--fx-ladrilho) * 0.24);
+}
+[data-band] .sz-lesson-sections .sz-lesson-status-icone > svg {
+  width: 56%;
+  height: 56%;
+}
+@media (width < 40rem) {
+  .sz-lesson-nav-inner:has(.kz-botao) .sz-lesson-nav-prev:disabled {
+    display: none;
+  }
+  /* No celular, Anterior e a ajuda viram o quadrado com o desenho. O nome fica para o leitor. */
+  .sz-lesson-nav-inner :is(.sz-lesson-nav-prev, .sz-lesson-nav-help).kz-botao {
+    width: var(--fx-toque);
+    padding-inline: 0;
+  }
+  .sz-lesson-nav-inner :is(.sz-lesson-nav-prev, .sz-lesson-nav-help).kz-botao > span:last-child {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+
+/* ── A resposta da verificação, no lugar do pé ── */
+.kz-aula-resposta {
+  position: fixed;
+  inset-inline: 0;
+  bottom: var(--sz-lesson-tabs-height, calc(3.5rem + env(safe-area-inset-bottom)));
+  z-index: 45;
+  display: grid;
+  min-height: var(--sz-lesson-nav-height, 0);
+  outline: none;
+}
+.kz-aula-resposta > .kz-resposta {
+  padding-inline: max(1rem, calc(var(--fx-vao) * 0.8));
+  border-radius: 0;
+}
+body:has(.kz-aula-resposta) .sz-lesson-nav-immersive {
+  visibility: hidden;
+}
+@media (width >= 48rem) {
+  .kz-aula-resposta {
+    bottom: 0;
+  }
+  .kids-shell-row:has(:is(aside.kids-menu, aside.sz-community-menu):not([aria-hidden="true"]))
+    .kz-aula-resposta {
+    left: var(--sz-community-sidebar-width, var(--kids-menu-width));
+  }
+}
+@media (width >= 64rem) {
+  .kids-aula:has(#kids-lesson-outline:not([aria-hidden="true"])) .kz-aula-resposta {
+    right: var(--lesson-outline-width);
+  }
+}
+
+/* ── O fim ── */
+.kz-fim[data-band="faisca"] {
+  background: var(--sz-card);
+}
+.kz-fim__alto {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--fx-vao) * 0.7);
+  text-align: start;
+}
+.kz-fim__alto > .kz-figura {
+  --kz-vezes: 1.4;
+}
+.kz-fim[data-band="faisca"] .kz-fim__alto {
+  display: grid;
+  grid-template-columns: auto auto;
+  row-gap: calc(var(--fx-vao) * 0.5);
+}
+.kz-fim[data-band="faisca"] .kz-fim__alto > .kz-figura {
+  grid-column: 1 / -1;
+  justify-self: center;
+}
+.kz-fim[data-band="faisca"] .kz-titulo {
+  color: var(--kz-quase-texto);
+}
+.kz-fim[data-band="faisca"] .kz-feitos {
+  max-width: 40rem;
+}
+.kz-fim__mural.kz-nota {
+  width: 100%;
+  background: var(--kz-quase-suave);
+  color: var(--kz-quase-texto);
+}
+.kz-fim__mural > .kz-nota__texto {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(var(--fx-vao) * 0.5);
+}
+.kz-conte {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--fx-vao) * 0.55);
+  width: 100%;
+}
+@media (width < 40rem) {
+  .kz-fim__alto,
+  .kz-fim[data-band="faisca"] .kz-fim__alto {
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+  }
+}
