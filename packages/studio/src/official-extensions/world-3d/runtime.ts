@@ -3260,6 +3260,16 @@ const world3DRuntimeSource = `import * as THREE from 'three';
     ensureJoystick();
   }
 
+  // Na partida compartilhada (o jogador da criança suspenso), o toque é o de quem hospeda a
+  // partida: o joystick daqui some para a tela não ter dois direcionais, e volta quando a
+  // suspensão acaba.
+  var _localTouchParts = [];
+  function setLocalTouchVisible(visible) {
+    for (var i = 0; i < _localTouchParts.length; i++) {
+      _localTouchParts[i].style.display = visible ? '' : 'none';
+    }
+  }
+
   // Joystick virtual (só em toque): direção + paridade das ações do teclado.
   function ensureJoystick() {
     try {
@@ -3338,6 +3348,8 @@ const world3DRuntimeSource = `import * as THREE from 'three';
     frameEl.appendChild(utilities);
     touchKeyButton(utilities, 'M', 'm', 'Abrir mapa', 'rgba(15,23,42,.72)');
     touchKeyButton(utilities, 'P', 'p', 'Abrir pódio', 'rgba(15,23,42,.72)');
+    _localTouchParts.push(stick, actions, utilities);
+    if (_hostPlayer) setLocalTouchVisible(false);
   }
 
   // ---- Tela (stage + letterbox + splash "clique para começar") ----

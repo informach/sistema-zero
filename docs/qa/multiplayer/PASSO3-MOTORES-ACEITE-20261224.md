@@ -87,7 +87,7 @@ estado real do kernel contém somente o privado da própria vaga`, `members-host
 | Moeda concorrente nos três modos, no Bun e nos três navegadores | `adapter-harness.test.ts::game-2d confirma a moeda uma vez nos três modos`; `e2e/multiplayer-adapter-game2d.spec.ts` | a |
 | Entidade, geração, dono, transformação, colisão, replay; câmera local | checagens do harness; `game-2d/__tests__/multiplayerHost.test.ts` | a |
 | Nascer/sumir, pausa, recomeço, fase das regras, física individual intacta, aviso do bloco local | cenários do harness; `multiplayerHost.test.ts::the confirmed pose is the sprite pose…` | a |
-| Respawn no Jogo 2D | sem teste | b |
+| Respawn no Jogo 2D | `adapters/game2dAuthoringSession.test.ts::respawn…` ([lote A JS](PASSO3-JS-LOTE-A-20261225.md)) | a |
 | Cem ciclos, turnos no documento salvo, toque emulado no WebKit | `adapter-cycles.test.ts`; `multiplayer-editor-four.spec.ts` | a |
 | Online: cooperação nos três navegadores, queda da borda, Kids e escola | `e2e/multiplayer-editor-online.spec.ts`, `-kids.spec.ts`, `-school.spec.ts` | a |
 | Online em turnos e em ação | fixtures online só cooperativas | b |
@@ -114,7 +114,7 @@ estado real do kernel contém somente o privado da própria vaga`, `members-host
 | Contrato completo nos três modos; câmera local; descarte | `mp36-integration-review.test.ts`; `game3dCycles.test.ts` | a |
 | Reconexão com entidade removida (local); laboratório; online cooperação | cenário `reconexao`; `multiplayer-editor-lab.spec.ts`; `multiplayer-editor-online.spec.ts` | a |
 | Online em turnos/ação, reconexão online, fim de direito | sem teste | b |
-| Toque | o motor individual também não tem | c |
+| Toque na partida (o individual já tinha pelo editor, Mural, atividades e kits) | `preview/engineTouchControls.test.ts`; `game3dRuntimeBridge.test.ts::toque (MP-36)…`; `e2e/multiplayer-editor-lab.spec.ts` › toque nos motores 3D ([lote A JS](PASSO3-JS-LOTE-A-20261225.md)) | a (aparelho real: d) |
 | Cenário do Molda e página com código | recusados com frase própria | c |
 
 ## MP-37 · Jogo 3D Avançado
@@ -123,11 +123,11 @@ estado real do kernel contém somente o privado da própria vaga`, `members-host
 | --- | --- | --- |
 | Referência de geração encerrada recusada; posse; projétil; rewind; efeito único | `adapters/game3dAdvancedKernel.test.ts` | a |
 | Três modos, replay com atraso e perda, cem ciclos, pausa de quem hospeda | `game3dAdvancedKernel.test.ts`; `game3dAdvancedCycles.test.ts`; `e2e/multiplayer-adapter-game3d-advanced.spec.ts` | a |
-| `nextLevel`/`loadScene` durante a partida | nada | c |
+| `nextLevel`/`loadScene` durante a partida | `game3dAdvancedAuthoringSession.test.ts::a fase nova liga o herói novo…`; `preview/gameKit3DPrelude.test.ts` (o cenário do Molda é recusado antes das telas; no kernel, lote D) ([lote A JS](PASSO3-JS-LOTE-A-20261225.md)) | a |
 | Sem prêmio da plataforma pelo resultado | por construção, sem teste | b |
 | Laboratório e online cooperação nos três navegadores | `multiplayer-editor-lab.spec.ts`; `multiplayer-editor-online.spec.ts` | a |
 | Online em turnos/ação, reconexão online, fim de direito | sem teste | b |
-| Toque | nada | c |
+| Toque na partida | `game3dAdvancedRuntimeBridge.test.ts::toque (MP-37)…`; `e2e/multiplayer-editor-lab.spec.ts` › toque nos motores 3D ([lote A JS](PASSO3-JS-LOTE-A-20261225.md)) | a (aparelho real: d) |
 
 ## MP-38 · Mundo 3D
 
@@ -135,10 +135,10 @@ estado real do kernel contém somente o privado da própria vaga`, `members-host
 | --- | --- | --- |
 | Mundo imutável, mapa fora do estado, chunk atrasado, troca de revisão, reconexão local | `adapters/world3dKernel.test.ts`; `mp38-integration-review.test.ts` | a |
 | Ferramentas, coleta, chegada, estado pessoal; cem ciclos | `world3dKernel.test.ts`; `world3dCycles.test.ts`; `e2e/multiplayer-adapter-world3d.spec.ts` | a |
-| Recusa acima do orçamento com lugar **e sugestão** | o teste afirma o lugar, não a sugestão | b |
+| Recusa acima do orçamento com lugar **e sugestão** | `compiler/world3d.test.ts`; `server/savedProjectRules.test.ts::MP-38…` (laboratório e servidor); `saved-project-origin.test.ts::MP-38…`; `labOnline.test.ts` (frase própria, dica `world-budget`) ([lote A JS](PASSO3-JS-LOTE-A-20261225.md)) | a |
 | Online: foto do mundo no studio-runtime, cooperação | `multiplayer-editor-online.spec.ts`; `studio-runtime/tests/world3d-map.test.ts` | a (ensaio) / d (deploy do Worker) |
 | Água, cenário do Molda, precisão do terreno no kernel | recusados (fail-closed) | c |
-| Toque | nada | c |
+| Toque na partida (o joystick do individual some enquanto a partida manda) | `world3dRuntimeBridge.test.ts::toque (MP-38)` e `no tablet, o joystick…`; `e2e/multiplayer-editor-lab.spec.ts` › toque nos motores 3D ([lote A JS](PASSO3-JS-LOTE-A-20261225.md)) | a (aparelho real: d) |
 | Online em turnos/ação, reconexão online, fim de direito | sem teste | b |
 
 ## MP-39 · Turtle
@@ -226,6 +226,13 @@ vaga, a troca de motor sem vazar memória, o harness comum nos cinco motores Pyt
 resolução, o WebKit do Raylib e a perda do WebGL. Ficou a reconexão ONLINE nos motores Python: o ensaio
 novo achou um defeito no Turtle (detalhes e motivo no recibo).
 
+## Lote A da parte JavaScript (25/12/2026)
+
+O [lote A JS](PASSO3-JS-LOTE-A-20261225.md) fechou o respawn do Jogo 2D (MP-34), `nextLevel`/`loadScene` na partida (MP-37), o toque
+nos três motores 3D na partida (MP-36 a 38) e a sugestão na recusa do mundo grande demais (MP-38).
+O motor individual já tinha toque (editor, Mural, atividades, kits e o joystick do Mundo 3D); o que
+faltava era o toque da partida. Essas linhas saíram da tabela abaixo.
+
 ## O que falta (passo 3)
 
 | MP | Item | Classe | Estimativa |
@@ -242,12 +249,8 @@ novo achou um defeito no Turtle (detalhes e motivo no recibo).
 | MP-33 | `adapter-support.json` por SHA e catálogo só com o homologado | c | 12–16 h |
 | MP-33 | Valores `choice` e `entity-ref` nos cenários | b | 4 h |
 | MP-34 a 38 | Online em turnos e em ação, reconexão online e fim de direito com a tela aberta | b | 12–16 h |
-| MP-34 | Respawn no Jogo 2D | b | 2–3 h |
 | MP-35 | Física de campanha compilada para o kernel e `controller-parity`; estágios durante a partida | c | 22–34 h |
-| MP-36 a 38 | Toque nos motores 3D (o individual também não tem) | c | 8–12 h |
 | MP-36, 38 | Cenário do Molda, água e precisão do terreno no kernel | c | 24 h+ |
-| MP-37 | `nextLevel`/`loadScene` durante a partida | c | 6–10 h |
-| MP-38 | Sugestão na recusa do mundo grande demais | b | 1–2 h |
 | MP-38 | Deploy do Worker com a foto do mundo | d | deploy |
 | MP-39 a 43 | Reconexão, turnos, replay, resolução, WebKit e perda do WebGL nos motores Python | b | 15–20 h |
 | todos | Toque em aparelho real, conferência logada | d | aparelhos e conta de teste |

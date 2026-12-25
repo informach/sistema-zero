@@ -44,13 +44,20 @@ import {
   validatePresentation,
 } from '../adapter-runtime-contract'
 import { movementValues, type SimulatorControls } from '../simulator/rulesControls'
+import {
+  ENGINE_TOUCH_MOVE_CODES,
+  type EngineTouchEvent,
+  type EngineTouchSource,
+  engineTouchButtons,
+} from './engineTouchInput'
 import { type Game3dReplicaShape, game3dModelSize, game3dReplicaShapes } from './game3dPresentation'
 
 export interface Game3dKeyboardLike {
   readonly code?: unknown
   readonly repeat?: unknown
 }
-export interface Game3dEventTarget {
+/** Teclado, perda de foco e visibilidade; o toque chega pela superfície de quem hospeda. */
+export interface Game3dEventTarget extends EngineTouchSource {
   addEventListener(type: string, listener: (event: Game3dKeyboardLike) => void): void
   removeEventListener(type: string, listener: (event: Game3dKeyboardLike) => void): void
 }
@@ -184,6 +191,8 @@ export function createGame3dRuntimeBridge(options: Game3dBridgeOptions): Game3dR
   const inputListeners = new Set<(input: PlayerInput) => void>()
   const lifecycleListeners = new Set<(event: RuntimeLifecycleEvent) => void>()
   const held = new Set<string>()
+  /** As setas seguradas no toque, à parte do teclado: soltar uma não solta a outra. */
+  const touchHeld = new Set<string>()
   let seq = 0
   let lastDirection = '0,0'
 
@@ -217,7 +226,7 @@ export function createGame3dRuntimeBridge(options: Game3dBridgeOptions): Game3dR
     if (stopped) return { x: 0, y: 0 }
     let x = 0
     let y = 0
-    for (const code of held) {
+    for (const code of [...held, ...touchHeld]) {
       const step = MOVE_KEYS[code]
       if (!step) continue
       x += step[0]
@@ -269,6 +278,7 @@ export function createGame3dRuntimeBridge(options: Game3dBridgeOptions): Game3dR
   }
   const releaseAll = () => {
     held.clear()
+    touchHeld.clear()
     emitMovement(false)
   }
 
@@ -546,6 +556,34 @@ export function createGame3dRuntimeBridge(options: Game3dBridgeOptions): Game3dR
   events.addEventListener('keyup', onKeyUp)
   events.addEventListener('blur', releaseAll)
   events.addEventListener('visibilitychange', releaseAll)
+  /**
+   * Toque (MP-36 a MP-38): o mesmo caminho do teclado. O direcional anda, "pular" é o pulso do
+   * pulo e cada botão é uma ação sem argumento das regras, na mesma ordem das teclas.
+   */
+  const onTouch = ({ control, index, pressed }: EngineTouchEvent) => {
+    if (disposed || (pressed && stopped)) return
+    if (control === 'jump') {
+      if (pressed) emitMovement(true)
+      return
+    }
+    if (control === 'button') {
+      const action = controls.buttons[index]
+      if (pressed && index < BUTTON_KEYS.length && action) emitInput(action, [])
+      return
+    }
+    const code = ENGINE_TOUCH_MOVE_CODES[control]
+    if (pressed) touchHeld.add(code)
+    else touchHeld.delete(code)
+    emitMovement(false)
+  }
+  const stopTouch = events.subscribeControls?.(
+    {
+      movement: controls.movement !== null,
+      jump: controls.movement !== null && controls.movement.arity > controls.movement.axes,
+      buttons: engineTouchButtons(Math.min(controls.buttons.length, BUTTON_KEYS.length)),
+    },
+    onTouch,
+  )
   const stopRuntime = api.onLifecycle(onRuntime)
   // Uma cena que já existe é adotada sem aviso: não havia réplica nenhuma.
   scene = api.currentScene()
@@ -726,6 +764,7 @@ export function createGame3dRuntimeBridge(options: Game3dBridgeOptions): Game3dR
       clean(() => events.removeEventListener('keyup', onKeyUp))
       clean(() => events.removeEventListener('blur', releaseAll))
       clean(() => events.removeEventListener('visibilitychange', releaseAll))
+      clean(() => stopTouch?.())
       replicas.clear()
       byEntity.clear()
       inputListeners.clear()

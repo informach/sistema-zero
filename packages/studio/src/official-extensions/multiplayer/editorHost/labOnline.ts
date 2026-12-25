@@ -111,7 +111,7 @@ export const roomCode = {
 }
 
 /** O motivo do Mundo 3D recusado (a foto do mundo no servidor): a tela tem a frase de cada um. */
-const WORLD_HINTS = new Set(['world-pending', 'world', 'page'])
+const WORLD_HINTS = new Set(['world-pending', 'world', 'page', 'world-budget'])
 /** Quanto, no total, a abertura espera o servidor preparar o mapa do mundo. */
 export const ONLINE_PREPARING_LIMIT_MS = 3 * 60_000
 

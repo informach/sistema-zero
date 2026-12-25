@@ -298,7 +298,11 @@ const BUDGETS: readonly {
     // Integração MP-38: mundo publicado somente leitura, foto atual antes da suspensão e anel
     // contado no orçamento (+763 caracteres). Mesmos bytes: 106_781 gzip Linux / 111_054 Windows;
     // recibo MP-38-integracao-payload.json, SHA-256 3bfe4cd6…; demais motores preservados.
-    maxChars: 379_400,
+    // ⚠️ SUBIU no lote A do passo 3 JS (25/12/2026, toque nos motores 3D): com o jogador da
+    // criança suspenso pela partida, o joystick de toque do jogo individual some (a partida tem o
+    // próprio direcional de toque) e volta quando a suspensão acaba (+241 caracteres). Medido:
+    // 379_641 caracteres; gzip Windows 111_486 (Bun 1.3.11). Recibo PASSO3-JS-LOTE-A-20261225.md.
+    maxChars: 379_700,
     maxGzipBytes: 107_240,
     maxGzipBytesWindows: 111_540,
   },
@@ -314,7 +318,9 @@ const BUDGETS: readonly {
     // 03/12 (MP-38, a mesma justificativa do completo): base 23ed806b5 342_602 / Windows 101_147.
     // Medido: 369_770 caracteres; gzip Windows 108_563, Linux 104_412 (SHA-256 2837a978…).
     // Mesmo ajuste: 370_533 caracteres, gzip Linux 104_715 / Windows 108_897 (987f101c…).
-    maxChars: 371_650,
+    // Lote A do passo 3 JS (o mesmo joystick escondido na partida): 371_874 caracteres; gzip
+    // Windows 109_321.
+    maxChars: 371_950,
     maxGzipBytes: 105_190,
     maxGzipBytesWindows: 109_390,
   },

@@ -246,7 +246,10 @@ export function compiledRefusal(
             : {}),
         }
   return compiled.reason === 'rules'
-    ? refused('RULES_INVALID')
+    ? compiled.hint
+      ? // MP-38: o mundo grande demais tem a frase com a sugestão de simplificar.
+        { ok: false, reason: 'RULES_INVALID', hint: compiled.hint }
+      : refused('RULES_INVALID')
     : compiled.reason === 'document'
       ? unresolved
       : refused('ADAPTER_UNSUPPORTED')

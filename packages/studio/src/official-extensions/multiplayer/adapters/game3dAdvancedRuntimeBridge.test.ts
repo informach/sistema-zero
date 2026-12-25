@@ -16,6 +16,7 @@ import {
   type RuntimeLifecycleEvent,
 } from '../adapter-runtime-contract'
 import { simulatorControls } from '../simulator/rulesControls'
+import { touchEvents } from './__fixtures__/engineTouch'
 import {
   GAME_3D_ADVANCED_APPEARANCE,
   GAME_3D_ADVANCED_REACTIONS,
@@ -24,6 +25,7 @@ import {
 } from './__fixtures__/game3dAdvanced/appearance'
 import { createKitWindow, type KitWindow, settle } from './__fixtures__/game3dAdvanced/kitWindow'
 import { game3dAdvancedRules, ADVANCED_KIND as KIND } from './__fixtures__/game3dAdvanced/rules'
+import { engineTouchButtons } from './engineTouchInput'
 import { fitMoldToShape, GAME_3D_ADVANCED_PRESENTATION } from './game3dAdvancedPresentation'
 import {
   createGame3dAdvancedRuntimeBridge,
@@ -406,6 +408,59 @@ describe('ponte do Jogo 3D Avançado · cena e transformações (sem renderizaç
       ['move', 1, 0, 0],
       ['move', 0, 0, 0],
     ])
+  })
+
+  test('toque (MP-37): direcional, pulo e os cinco botões das regras, pelo caminho do teclado', async () => {
+    const window = createKitWindow()
+    const touch = touchEvents(window.events)
+    const controls = simulatorControls(RULES)
+    const bridge = createGame3dAdvancedRuntimeBridge({
+      api: window.api,
+      events: touch.events,
+      rules: RULES,
+      appearance: GAME_3D_ADVANCED_APPEARANCE,
+      reactions: GAME_3D_ADVANCED_REACTIONS,
+      descriptor: GAME_3D_ADVANCED_PRESENTATION,
+      controls,
+      hud: window.hud,
+    })
+    window.run()
+    await settle()
+    await window.loaded()
+    expect(touch.layout()).toEqual({
+      movement: true,
+      jump: true,
+      buttons: engineTouchButtons(Math.min(controls.buttons.length, 5)),
+    })
+    const inputs: PlayerInput[] = []
+    bridge.subscribeInput((input) => inputs.push(input))
+    touch.press('up')
+    touch.press('right')
+    touch.press('jump')
+    for (let index = 0; index < touch.layout()!.buttons.length; index++) {
+      touch.press('button', index)
+      touch.release('button', index)
+    }
+    touch.release('up')
+    touch.release('right')
+    expect(inputs.map((input) => [input.action, ...input.values])).toEqual([
+      ['move', 0, -1, 0],
+      ['move', 1, -1, 0],
+      ['move', 1, -1, 1],
+      ...controls.buttons.slice(0, 5).map((action) => [action]),
+      ['move', 1, 0, 0],
+      ['move', 0, 0, 0],
+    ])
+    // Na pausa de quem hospeda, o toque não manda nada.
+    window.api.pause()
+    await settle()
+    const count = inputs.length
+    touch.press('left')
+    touch.press('button', 0)
+    expect(inputs.length).toBe(count)
+    bridge.dispose()
+    expect(touch.unsubscribed()).toBe(1)
+    window.api.disposeAll()
   })
 
   test('pausa do runtime: a ponte solta as teclas, avisa uma vez e ignora o teclado até retomar', async () => {

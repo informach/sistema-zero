@@ -230,6 +230,94 @@ test('sprite real substitui apenas sua réplica e a entrada só move o que o ker
   }
 })
 
+/**
+ * Respawn no Jogo 2D (MP-34): o kernel devolve o herói ao começo (`transform`, efeito `teleport`)
+ * quando ele passa da linha. O sprite da criança ligado à vaga pula para a pose nova, sem réplica a
+ * mais, e os controles continuam valendo depois.
+ */
+test('respawn: o kernel devolve o herói ao começo e o sprite ligado pula junto, com os controles', async () => {
+  const SPAWN_X = -3
+  const LINE_X = -0.6
+  // O herói do jogador 1 (a entidade 1 da cena da família).
+  const hero = { kind: 'fixed', entityId: 1, generation: 1 }
+  const rule = {
+    id: 'respawn',
+    trigger: 'tick',
+    allowedRoles: [],
+    phaseIds: [],
+    arguments: [],
+    // As regras só têm `lt`: a linha fica menor que o x do herói.
+    when: {
+      kind: 'binary',
+      op: 'lt',
+      left: { kind: 'literal', value: LINE_X },
+      right: { kind: 'position', target: hero, axis: 0 },
+    },
+    effects: [
+      {
+        kind: 'transform',
+        target: hero,
+        position: [
+          { kind: 'literal', value: SPAWN_X },
+          { kind: 'literal', value: 0 },
+          { kind: 'literal', value: 0 },
+        ],
+      },
+    ],
+  }
+  const data = await setup(`mp.rules.action(${JSON.stringify(rule)});`)
+  try {
+    const before = data.observation.liveReplicas().length
+    data.owner.api.bindPlayer(data.sprite, 1)
+    data.controlPlayer(data.sprite)
+    data.owner.start()
+    const pixelX = (x: number) => 240 + x * 12 - 8
+    const own = (snapshot: ConfirmedSnapshot) => {
+      const entity = snapshot.publicState.entities.find((item) => item.entityId === 1)
+      if (!entity) throw new Error('O kernel não confirmou o herói 1')
+      return entity
+    }
+    const teleports: string[] = []
+    let snapshot: ConfirmedSnapshot | null = null
+    data.window.key('ArrowRight', 'keydown')
+    for (let i = 0; i < 90; i++) {
+      // A seta segurada sai uma vez; o kernel continua andando até a seta soltar.
+      if (i === 0) data.owner.flushInput(data.simulation.state.tick + 1)
+      snapshot = await data.step()
+      for (const effect of snapshot.effects)
+        if (effect.kind === 'teleport') teleports.push(effect.effectId)
+      if (own(snapshot).transformEpoch > 1) break
+    }
+    if (!snapshot) throw new Error('Sem estado confirmado')
+    const reborn = own(snapshot)
+    expect(reborn.transformEpoch).toBe(2)
+    expect(reborn.position[0]).toBeCloseTo(SPAWN_X, 6)
+    // O sprite da criança pula para o começo junto com o kernel: nada de ficar na linha.
+    expect(data.sprite.x).toBe(pixelX(reborn.position[0]))
+    // Uma volta só, sem réplica a mais do herói nem sprite novo.
+    expect(new Set(teleports).size).toBe(1)
+    expect(data.observation.liveReplicas()).toHaveLength(before - 1)
+    expect(data.observation.destroyed(data.sprite)).toBe(false)
+
+    // Os controles continuam: solta a seta (o herói para no começo) e aperta de novo.
+    data.window.key('ArrowRight', 'keyup')
+    data.owner.flushInput(data.simulation.state.tick + 1)
+    snapshot = await data.step()
+    const stopped = own(snapshot).position[0]
+    data.window.key('ArrowRight', 'keydown')
+    data.owner.flushInput(data.simulation.state.tick + 1)
+    for (let i = 0; i < 4; i++) snapshot = await data.step()
+    data.window.key('ArrowRight', 'keyup')
+    const moved = own(snapshot)
+    expect(moved.transformEpoch).toBe(2)
+    expect(moved.position[0]).toBeGreaterThan(stopped)
+    expect(data.sprite.x).toBe(pixelX(moved.position[0]))
+    expect(data.errors).toEqual([])
+  } finally {
+    await data.close()
+  }
+}, 60_000)
+
 test('câmera e controles recusam outro jogador, cópia e referência destruída', async () => {
   const data = await setup()
   try {

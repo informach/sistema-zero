@@ -140,7 +140,12 @@ interface NativeEngine {
  * do laboratório entram na falha: o motor 3D carrega em módulo, e sem eles a falha diria só que a
  * fase não chegou a "playing".
  */
-async function nativeLab(page: Page, source: string, engine: NativeEngine) {
+async function nativeLab(
+  page: Page,
+  source: string,
+  engine: NativeEngine,
+  input: 'keyboard' | 'touch' = 'keyboard',
+) {
   test.setTimeout(180_000)
   const errors: string[] = []
   page.on('console', (message) => {
@@ -197,17 +202,44 @@ async function nativeLab(page: Page, source: string, engine: NativeEngine) {
   // A escrita local da criança no personagem vinculado não move nada: a partida decide.
   await frame.evaluate(engine.writeHeroX, -500)
   expect(await heroX()).toBe(before)
-  // O teclado vira entrada da partida; o kernel move e a pose volta ao objeto nativo.
-  await page.locator('iframe[data-player="1"]').click()
-  await page.keyboard.down('ArrowRight')
-  await expect.poll(heroX, { timeout: 15_000 }).toBeGreaterThan(before)
-  await page.keyboard.up('ArrowRight')
+  if (input === 'touch') {
+    // MP-36 a MP-38: no tablet, o direcional de toque da partida (alvos grandes) move pelo kernel.
+    const right = page
+      .frameLocator('iframe[data-player="1"]')
+      .getByRole('button', { name: 'Andar para a direita', exact: true })
+    await expect(right).toBeVisible({ timeout: 15_000 })
+    const box = await right.boundingBox()
+    if (!box) throw new Error('O direcional de toque ficou fora da tela.')
+    expect(box.width).toBeGreaterThanOrEqual(56)
+    expect(box.height).toBeGreaterThanOrEqual(56)
+    // A API de toque do Playwright só toca (tap); o dedo segurado é o ponteiro de verdade.
+    await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2)
+    await page.mouse.down()
+    try {
+      await expect.poll(heroX, { timeout: 15_000 }).toBeGreaterThan(before)
+    } finally {
+      await page.mouse.up()
+    }
+  } else {
+    // O teclado vira entrada da partida; o kernel move e a pose volta ao objeto nativo.
+    await page.locator('iframe[data-player="1"]').click()
+    await page.keyboard.down('ArrowRight')
+    await expect.poll(heroX, { timeout: 15_000 }).toBeGreaterThan(before)
+    await page.keyboard.up('ArrowRight')
+  }
 
   await page.getByRole('button', { name: 'Encerrar' }).click()
   await expect(page.locator('iframe[data-player]')).toHaveCount(0)
 }
 
 type Hero3d = { heroi: { position: { x: number } } }
+const GAME_3D_HERO: NativeEngine = {
+  global: 'SZGame3D',
+  heroX: () => (window as unknown as Hero3d).heroi.position.x,
+  writeHeroX: (value) => {
+    ;(window as unknown as Hero3d).heroi.position.x = value
+  },
+}
 type HeroKit3d = { heroi: { mesh: { position: { x: number } } } }
 type World3d = {
   SZWorld3D: {
@@ -322,3 +354,49 @@ for (const [label, source] of [
     await expect(page.getByRole('dialog').locator('details')).not.toHaveAttribute('open', '')
     await expect(page.locator('iframe[data-player]')).toHaveCount(0)
   })
+
+// MP-36 a MP-38: o toque nos motores 3D. Num aparelho de toque, a tela de cada jogador mostra o
+// direcional da partida enquanto a criança controla o próprio personagem, e ele anda pelo kernel.
+test.describe('toque nos motores 3D', () => {
+  test.use({ hasTouch: true })
+
+  test('Jogo 3D: o direcional de toque move o jogador pela partida', { tag: '@webgl' }, async ({
+    page,
+  }) => {
+    await nativeLab(page, threeDProject, GAME_3D_HERO, 'touch')
+  })
+
+  test('Jogo 3D Avançado: o direcional de toque move o jogador pela partida', {
+    tag: '@webgl',
+  }, async ({ page }) => {
+    await nativeLab(
+      page,
+      threeDAdvancedProject,
+      {
+        global: 'SZGameKit3D',
+        heroX: () => (window as unknown as HeroKit3d).heroi.mesh.position.x,
+        writeHeroX: (value) => {
+          ;(window as unknown as HeroKit3d).heroi.mesh.position.x = value
+        },
+      },
+      'touch',
+    )
+  })
+
+  test('Mundo 3D: o direcional de toque move o jogador pela partida', { tag: '@webgl' }, async ({
+    page,
+  }) => {
+    await nativeLab(
+      page,
+      worldProject,
+      {
+        global: 'SZWorld3D',
+        heroX: () => (window as unknown as World3d).SZWorld3D.playerPos('x'),
+        writeHeroX: (value) => {
+          ;(window as unknown as World3d).SZWorld3D.personPlace(value, 0, 0)
+        },
+      },
+      'touch',
+    )
+  })
+})

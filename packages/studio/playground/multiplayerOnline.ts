@@ -29,7 +29,9 @@ function refusalExtra(error: Record<string, unknown>): { retryAfterMs?: number; 
     ...(typeof retry === 'number' && Number.isInteger(retry) && retry > 0 && retry <= 60_000
       ? { retryAfterMs: retry }
       : {}),
-    ...(hint === 'world-pending' || hint === 'world' || hint === 'page' ? { hint } : {}),
+    ...(hint === 'world-pending' || hint === 'world' || hint === 'page' || hint === 'world-budget'
+      ? { hint }
+      : {}),
   }
 }
 
