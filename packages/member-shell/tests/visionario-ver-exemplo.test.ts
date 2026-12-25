@@ -64,4 +64,5 @@ for (const [tier, games] of edicoes)
         element.remove()
       }
     expect(falhas).toEqual([])
-  })
+    // Monta o jogo inteiro em cada rodada: passa dos 5 s padrão numa máquina ocupada.
+  }, 30_000)

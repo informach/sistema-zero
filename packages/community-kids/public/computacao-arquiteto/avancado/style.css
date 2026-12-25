@@ -802,6 +802,14 @@ textarea {
   width: 7rem;
   margin: 0;
 }
+/* A letra cresce com a largura: numa área pouco mais larga que alta (menu lateral aberto), nome,
+   “Começar” e os cinco controles não cabem na mesma linha. Os dois apoios ficam só com o ícone. */
+@media (max-aspect-ratio: 8 / 5) {
+  .map button.adult span,
+  .map button.journal span {
+    display: none;
+  }
+}
 @media (max-width: 1150px) {
   button.adult span,
   button.journal span {

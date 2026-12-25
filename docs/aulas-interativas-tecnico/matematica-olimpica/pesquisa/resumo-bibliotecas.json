@@ -3,49 +3,49 @@
     "faixa": "faisca",
     "dificuldade": "basic",
     "existentes": 0,
-    "novas": 23,
-    "total": 23,
-    "oficinas": 1
+    "novas": 13,
+    "total": 13,
+    "oficinas": 0
   },
   {
     "faixa": "faisca",
     "dificuldade": "intermediate",
     "existentes": 0,
-    "novas": 20,
-    "total": 20,
-    "oficinas": 1
+    "novas": 13,
+    "total": 13,
+    "oficinas": 0
   },
   {
     "faixa": "faisca",
     "dificuldade": "advanced",
     "existentes": 0,
-    "novas": 17,
-    "total": 17,
-    "oficinas": 1
+    "novas": 13,
+    "total": 13,
+    "oficinas": 0
   },
   {
     "faixa": "explorador",
     "dificuldade": "basic",
-    "existentes": 16,
-    "novas": 66,
-    "total": 82,
-    "oficinas": 1
+    "existentes": 0,
+    "novas": 32,
+    "total": 32,
+    "oficinas": 0
   },
   {
     "faixa": "explorador",
     "dificuldade": "intermediate",
-    "existentes": 32,
-    "novas": 66,
-    "total": 98,
-    "oficinas": 1
+    "existentes": 0,
+    "novas": 32,
+    "total": 32,
+    "oficinas": 0
   },
   {
     "faixa": "explorador",
     "dificuldade": "advanced",
-    "existentes": 4,
-    "novas": 45,
-    "total": 49,
-    "oficinas": 1
+    "existentes": 0,
+    "novas": 32,
+    "total": 32,
+    "oficinas": 0
   },
   {
     "faixa": "construtor",
@@ -99,8 +99,8 @@
     "faixa": "arquiteto",
     "dificuldade": "basic",
     "existentes": 17,
-    "novas": 162,
-    "total": 179,
+    "novas": 179,
+    "total": 196,
     "oficinas": 1
   },
   {
@@ -115,32 +115,32 @@
     "faixa": "arquiteto",
     "dificuldade": "advanced",
     "existentes": 48,
-    "novas": 90,
-    "total": 138,
+    "novas": 126,
+    "total": 174,
     "oficinas": 1
   },
   {
     "faixa": "visionario",
     "dificuldade": "basic",
     "existentes": 21,
-    "novas": 173,
-    "total": 194,
+    "novas": 221,
+    "total": 242,
     "oficinas": 1
   },
   {
     "faixa": "visionario",
     "dificuldade": "intermediate",
     "existentes": 103,
-    "novas": 167,
-    "total": 270,
+    "novas": 184,
+    "total": 287,
     "oficinas": 1
   },
   {
     "faixa": "visionario",
     "dificuldade": "advanced",
     "existentes": 55,
-    "novas": 95,
-    "total": 150,
+    "novas": 106,
+    "total": 161,
     "oficinas": 1
   },
   {

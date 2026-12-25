@@ -2,8 +2,8 @@
  * Importa e publica bibliotecas pelas rotas do próprio Admin, com a sessão de quem está logado.
  * Uso: `docs/operations/publicar-bibliotecas.md`. Roda dentro de uma página do Admin aberto.
  *
- * São duas fases, nesta ordem, porque a prévia vence quando a biblioteca muda:
- *   1. importar todas as partes de todas as bibliotecas;
+ * São duas fases por biblioteca, nesta ordem, porque a prévia vence quando a biblioteca muda:
+ *   1. importar todas as partes dela;
  *   2. por atividade: prévia, revisão e publicação.
  * Pode parar e recomeçar: o que já está publicado com o mesmo conteúdo é pulado.
  */
@@ -131,7 +131,22 @@ export async function publicarAtividade(item, resumo, chamar, novoId = () => cry
   return 'publicada'
 }
 
-/** As duas fases, com até `juntas` atividades ao mesmo tempo. Uma falha não esconde as outras. */
+/** Os arquivos de cada biblioteca juntos, na ordem em que a biblioteca aparece primeiro. */
+function porBiblioteca(manifestos) {
+  const grupos = new Map()
+  manifestos.forEach((m, n) => {
+    const nome = m.library?.slug ?? m.key ?? `arquivo ${n + 1}`
+    grupos.set(nome, [...(grupos.get(nome) ?? []), m])
+  })
+  return [...grupos]
+}
+
+/**
+ * As duas fases, uma biblioteca atrás da outra: enquanto uma é publicada, as próximas já são
+ * importadas (as rotas têm limites separados). Uma biblioteca só entra na fila de publicação depois
+ * de TODAS as partes dela, senão a prévia vence. Até `juntas` atividades ao mesmo tempo. Uma falha de
+ * publicação não esconde as outras; um conflito na importação para as bibliotecas seguintes.
+ */
 export async function publicarTudo({
   manifestos,
   resumo,
@@ -141,31 +156,67 @@ export async function publicarTudo({
 }) {
   const estado = conta ?? {}
   Object.assign(estado, {
-    fase: 'importar',
+    fase: 'publicar',
     partes: 0,
     itens: 0,
     publicada: 0,
     igual: 0,
     falhas: [],
+    bibliotecas: {},
   })
-  const itens = new Map()
-  for (const m of manifestos) {
-    for (const i of (await importar(m, chamar)).itens) itens.set(i.draftId, i)
-    estado.partes++
+  const fila = []
+  let importando = true
+  let parou = null
+  let acordar = []
+  const avisar = () => {
+    for (const ok of acordar) ok()
+    acordar = []
   }
-  estado.itens = itens.size
-  estado.fase = 'publicar'
-  const fila = [...itens.values()]
-  await Promise.all(
-    Array.from({ length: juntas }, async () => {
-      for (let i = fila.shift(); i; i = fila.shift())
-        try {
-          estado[await publicarAtividade(i, resumo, chamar)]++
-        } catch (e) {
-          estado.falhas.push({ key: i.key, erro: String(e.message ?? e) })
+  const importador = async () => {
+    try {
+      for (const [nome, partes] of porBiblioteca(manifestos)) {
+        const itens = new Map()
+        for (const m of partes) {
+          for (const i of (await importar(m, chamar)).itens) itens.set(i.draftId, i)
+          estado.partes++
         }
-    }),
-  )
+        estado.itens += itens.size
+        estado.bibliotecas[nome] = { itens: itens.size, publicada: 0, igual: 0, falhas: 0 }
+        fila.push(...[...itens.values()].map((item) => ({ nome, item })))
+        avisar()
+      }
+    } catch (e) {
+      parou = e
+    } finally {
+      importando = false
+      avisar()
+    }
+  }
+  const publicador = async () => {
+    for (;;) {
+      const vez = fila.shift()
+      if (!vez) {
+        if (!importando) return
+        await new Promise((ok) => acordar.push(ok))
+        continue
+      }
+      const daBiblioteca = estado.bibliotecas[vez.nome]
+      try {
+        const situacao = await publicarAtividade(vez.item, resumo, chamar)
+        estado[situacao]++
+        daBiblioteca[situacao]++
+      } catch (e) {
+        daBiblioteca.falhas++
+        estado.falhas.push({
+          biblioteca: vez.nome,
+          key: vez.item.key,
+          erro: String(e.message ?? e),
+        })
+      }
+    }
+  }
+  await Promise.all([importador(), ...Array.from({ length: juntas }, publicador)])
+  if (parou) throw parou
   estado.fase = 'fim'
   return estado
 }
