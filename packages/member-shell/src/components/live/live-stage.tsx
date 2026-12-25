@@ -184,7 +184,7 @@ export function LiveStage({
     <section
       ref={frame}
       aria-label={`${name} ao vivo`}
-      className={`sz-live-stage overflow-hidden ${moldura} ${enlarged === 'overlay' ? 'fixed inset-0 z-[95] flex flex-col justify-center rounded-none' : enlarged === 'native' ? 'flex flex-col justify-center rounded-none' : ''}`}
+      className={`sz-live-stage overflow-hidden ${moldura} ${enlarged === 'overlay' ? 'fixed inset-0 z-[95] flex flex-col justify-center rounded-none!' : enlarged === 'native' ? 'flex flex-col justify-center rounded-none!' : ''}`}
     >
       <div className={`relative w-full ${enlarged ? 'max-h-dvh flex-1' : 'aspect-video'}`}>
         {main ? (

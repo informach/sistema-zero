@@ -27,8 +27,6 @@ export const memberScopes: readonly ReachabilityScope[] = [
       'lib/guide.ts',
       'lib/lesson-block-content.ts',
       'lib/pensa-capabilities.ts',
-      'components/kids/room/coords.ts',
-      'components/kids/room/placement.ts',
       'lib/study-access-client.ts',
       'lib/entry-destination.ts',
     ],

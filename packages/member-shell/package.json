@@ -69,7 +69,6 @@
     "./components/cosmetics/room/room-canvas-3d": "./src/components/cosmetics/room/room-canvas-3d.tsx",
     "./components/cosmetics/room/room-canvas": "./src/components/cosmetics/room/room-canvas.tsx",
     "./components/cosmetics/room/use-reduced-motion": "./src/components/cosmetics/room/use-reduced-motion.ts",
-    "./components/cosmetics/room/use-responsive-zoom": "./src/components/cosmetics/room/use-responsive-zoom.ts",
     "./components/creator/use-fullscreen": "./src/components/creator/use-fullscreen.ts",
     "./components/creator/gamepad-fullscreen": "./src/components/creator/gamepad-fullscreen.ts",
     "./lib/zappy-video-gate-voice.json": "./src/lib/zappy-video-gate-voice.json",
