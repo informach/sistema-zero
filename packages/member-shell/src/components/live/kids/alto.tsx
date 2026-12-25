@@ -2,9 +2,11 @@
 
 import { RefreshCw, Users, Video } from 'lucide-react'
 import { followLiveSection } from '../../../lib/live/journey'
+import { liveRoomIsOnsite } from '../../../lib/live/onsite'
 import { friendlyWhen } from '../../../lib/live/schedule'
 import { learnerSectionControl } from '../../../lib/live/sections'
-import { Barra, Botao, Selo, Voltar } from '../../kids'
+import { Barra, Botao, desde, Selo, Voltar } from '../../kids'
+import { ZappyOuvirButton } from '../../zappy-ouvir-button'
 import { useSalaDoKids } from '../live-room-options'
 import type { PropsDoAlto } from '../telas-da-sala'
 
@@ -39,7 +41,16 @@ function falaDoAlto({ occurrence, access }: PropsDoAlto['room']): string[] {
   return ['Este encontro está marcado.']
 }
 
+/** Para quem ainda não lê: onde fica cada coisa da barra de baixo, pelo desenho dela. */
+const falaDaSala = (room: PropsDoAlto['room']) => [
+  ...(liveRoomIsOnsite(room) ? [] : ['Na mão, você pede para falar.']),
+  'Na boia, você pede ajuda.',
+  'No balão, você vê a conversa da turma.',
+  'No livro, você acha os materiais.',
+]
+
 function BarraDaSala({ room, stale, outline, currentSection }: PropsDoAlto) {
+  const { faixa } = useSalaDoKids()
   const aoVivo = room.occurrence?.state === 'live'
   return (
     <Barra
@@ -49,7 +60,12 @@ function BarraDaSala({ room, stale, outline, currentSection }: PropsDoAlto) {
       {/* Navegação COMPLETA de propósito: a câmera só é liberada pela política da rota da sala, e o
           cabeçalho vale para o documento carregado. */}
       <Voltar href="/oficinas" rotulo="Sair da sala" />
-      <h1 className="kz-secao m-0 min-w-0 [overflow-wrap:anywhere]">{room.session.title}</h1>
+      <h1 className="kz-secao m-0 min-w-0 [overflow-wrap:anywhere] max-md:flex-[1_1_9rem]">
+        {room.session.title}
+      </h1>
+      {desde(faixa, 'construtor') ? null : (
+        <ZappyOuvirButton textos={falaDaSala(room)} rotulo="Ouvir o que tem na sala" compacto />
+      )}
       <span role="status">
         {stale ? (
           <Selo tipo="lembrete" icone={RefreshCw}>

@@ -6,11 +6,13 @@ import type { Ref } from 'react'
 import { Botao } from './botao'
 import { Abas } from './escolha'
 import { Desenho } from './icone'
+import type { Icone } from './tipos'
 
 /**
  * Mostra só uma parte da lista, ou muda a ordem dela: "Tudo, Estúdio, Pinta", "Mais recentes, Por
  * nome". No tablet e no computador são as `Abas`; no celular, onde elas não cabem numa linha, um
- * botão que abre a lista do aparelho.
+ * botão que abre a lista do aparelho. Na Faísca e no Explorador são sempre as `Abas`, com o desenho
+ * de cada opção: a lista do aparelho esconde as escolhas e só tem palavras.
  */
 export function Filtro<T extends string>({
   rotulo,
@@ -22,7 +24,7 @@ export function Filtro<T extends string>({
 }: {
   /** "Mostrar", "Ordem". */
   rotulo: string
-  opcoes: readonly { id: T; nome: string }[]
+  opcoes: readonly { id: T; nome: string; icone?: Icone }[]
   aberta: T
   onAbrir: (id: T) => void
   /** Ao lado de outras abas: a lista do aparelho em qualquer largura. */

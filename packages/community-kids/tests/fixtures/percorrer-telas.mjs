@@ -1,10 +1,21 @@
 import assert from 'node:assert/strict'
 import { join } from 'node:path'
 
-/** As três larguras de toda tela: computador, tablet e celular. */
-export const LARGURAS = [1280, 768, 390]
-
 const argumento = (nome) => process.argv.find((a) => a.startsWith(`--${nome}=`))?.split('=')[1]
+/** As três telas de sempre: computador, tablet e celular. */
+const DE_SEMPRE = [
+  { width: 1280, height: 900, nome: '1280' },
+  { width: 768, height: 900, nome: '768' },
+  { width: 390, height: 844, nome: '390' },
+]
+/** `--medida=900x640,820x1180` troca as telas: o aparelho deitado é estreito e baixo. */
+const MEDIDAS =
+  argumento('medida')
+    ?.split(',')
+    .map((nome) => {
+      const [width, height] = nome.split('x').map(Number)
+      return { width, height, nome }
+    }) ?? DE_SEMPRE
 /** Um ou vários, separados por vírgula; sem o argumento, todos servem. */
 const serve = (nome) => {
   const pedidos = argumento(nome)?.split(',')
@@ -84,9 +95,9 @@ export async function percorrerTelas({ page, origin, artifacts }, roteiros) {
   page.setDefaultTimeout(8000)
   for (const [faixa, tela, cena, nome, toques] of roteiros) {
     if (!pedido.faixa(faixa) || !pedido.tela(tela) || !pedido.nome(nome)) continue
-    for (const largura of LARGURAS) {
+    for (const { nome: medida, ...tamanho } of MEDIDAS) {
       try {
-        await page.setViewportSize({ width: largura, height: largura < 500 ? 844 : 900 })
+        await page.setViewportSize(tamanho)
         await page.goto(`${origin}/?faixa=${faixa}&tela=${tela}&cena=${cena}`)
         await page.locator('[data-tela] :is(h1, h2)').first().waitFor({ state: 'attached' })
         if (toques) await toques(page)
@@ -94,7 +105,7 @@ export async function percorrerTelas({ page, origin, artifacts }, roteiros) {
         await conferir(page)
       } catch (error) {
         falhas.push(
-          `${faixa}/${nome}/${largura}: ${String(error?.message ?? error)
+          `${faixa}/${nome}/${medida}: ${String(error?.message ?? error)
             .split('\n')
             .slice(0, 6)
             .join(' ')}`,
@@ -103,7 +114,7 @@ export async function percorrerTelas({ page, origin, artifacts }, roteiros) {
       if (pedido.fotos)
         await page.screenshot({
           fullPage: true,
-          path: join(artifacts, `${faixa}-${nome}-${largura}.png`),
+          path: join(artifacts, `${faixa}-${nome}-${medida}.png`),
         })
     }
   }

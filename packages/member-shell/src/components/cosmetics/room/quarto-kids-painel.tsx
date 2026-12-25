@@ -17,16 +17,20 @@ import {
   DoorOpen,
   Eye,
   Footprints,
+  Frame,
   Gift,
   Grid3x3,
   Heart,
   Image as ImageIcon,
+  LampDesk,
   Layers,
+  LayoutGrid,
   Lightbulb,
   List,
   type LucideIcon,
   Move,
   Palette,
+  Sofa,
   Sparkles,
   Square,
   Sun,
@@ -80,11 +84,11 @@ const LUGARES: readonly {
   { id: 'construir', nome: 'Construir', icone: Layers, cor: 'laranja' },
   { id: 'quarto', nome: 'No quarto', icone: List, cor: 'cinza' },
 ]
-const FILTROS: readonly { id: MoradaShopFilter; nome: string }[] = [
-  { id: 'todos', nome: 'Tudo' },
-  { id: 'grandes', nome: 'Grandes' },
-  { id: 'em-cima', nome: 'Em cima' },
-  { id: 'parede', nome: 'Na parede' },
+const FILTROS: readonly { id: MoradaShopFilter; nome: string; icone: LucideIcon }[] = [
+  { id: 'todos', nome: 'Tudo', icone: LayoutGrid },
+  { id: 'grandes', nome: 'Grandes', icone: Sofa },
+  { id: 'em-cima', nome: 'Em cima', icone: LampDesk },
+  { id: 'parede', nome: 'Na parede', icone: Frame },
 ]
 /** Quantas peças aparecem de cada vez: só de móveis são mais de mil. */
 const LEVA = 24

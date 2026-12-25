@@ -21,10 +21,10 @@ import { useBaixarMaterial, useConversa } from '../use-sala'
 
 /**
  * A conversa ou os materiais, ao lado da aula: a sala continua à vista, por isso não é janela. No
- * celular, sobe do pé da tela.
+ * celular, sobe do pé da tela, até onde a tela deixa.
  */
 const LUGAR =
-  'fixed inset-x-0 bottom-[calc(var(--sz-lesson-nav-height,0px)+var(--sz-lesson-tabs-height,0px)+var(--sz-live-bar-height,0px))] z-40 h-auto max-h-[62dvh] rounded-t-(--fx-raio-carta) shadow-2xl md:inset-x-auto md:top-4 md:right-4 md:mb-4 md:max-h-none md:rounded-(--fx-raio-carta) md:w-96'
+  '[--pe:calc(var(--sz-lesson-nav-height,0px)+var(--sz-lesson-tabs-height,0px)+var(--sz-live-bar-height,0px))] fixed inset-x-0 bottom-(--pe) z-40 h-auto max-h-[min(62dvh,100dvh-var(--pe)-0.5rem)] rounded-t-(--fx-raio-carta) shadow-2xl md:inset-x-auto md:top-4 md:right-4 md:mb-4 md:max-h-none md:rounded-(--fx-raio-carta) md:w-96'
 
 export function Painel(props: PropsDoPainel) {
   const { panel, onPanel, room, outline } = props
@@ -65,16 +65,18 @@ function Conversa({
       className={LUGAR}
       pe={
         <form
-          className="flex flex-col gap-[calc(var(--fx-vao)*.5)]"
+          // Em tela baixa ou estreita o Enviar fica ao lado da caixa, para as mensagens caberem.
+          className="flex flex-col gap-[calc(var(--fx-vao)*.5)] max-md:flex-row max-md:flex-wrap max-md:items-end [@media(height<48rem)]:flex-row [@media(height<48rem)]:flex-wrap [@media(height<48rem)]:items-end"
           onSubmit={(event) => void enviar(event)}
         >
           {closedReason ? (
-            <p id={idDoMotivo} className="kz-apoio m-0">
+            <p id={idDoMotivo} className="kz-apoio m-0 basis-full">
               {closedReason}
             </p>
           ) : null}
           <Campo
             rotulo="Escreva para a turma"
+            className="min-w-0 max-md:flex-[1_1_9rem] [@media(height<48rem)]:flex-[1_1_9rem]"
             linhas={2}
             maxLength={500}
             value={message}
@@ -82,7 +84,7 @@ function Conversa({
             onChange={(event) => setMessage(event.currentTarget.value)}
           />
           {reservada ? (
-            <Lista>
+            <Lista className="basis-full">
               <Interruptor
                 icone={LockKeyhole}
                 cor="roxo"

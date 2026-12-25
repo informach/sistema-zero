@@ -29,8 +29,9 @@ export function Fala({
       {minha ? null : rosto}
       <Cartao
         className={cn(
-          'flex min-w-0 max-w-[78%] items-center gap-3',
-          minha ? 'bg-(--kz-acao-suave)' : 'kz-mensagem ms-1',
+          // No celular o Ouvir e o escudo descem: ao lado, sobrava uma palavra por linha.
+          'flex min-w-0 flex-col items-start gap-3 sm:max-w-[78%] sm:flex-row sm:items-center',
+          minha ? 'max-w-[88%] bg-(--kz-acao-suave)' : 'kz-mensagem ms-1',
         )}
       >
         <div className="flex min-w-0 flex-1 flex-col items-start gap-1">

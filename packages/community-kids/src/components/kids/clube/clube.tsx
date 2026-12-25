@@ -172,6 +172,7 @@ export function Clube({
         <JanelaDaConversaNova
           estado={estado}
           canais={ondeComecar}
+          figuraDe={(canal) => figuraDoCanal(canal.slug, channels.indexOf(canal))}
           comJogo={nova === 'jogo'}
           voz={voz}
           onFechar={() => setNova(null)}

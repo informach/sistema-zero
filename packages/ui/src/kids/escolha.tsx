@@ -230,7 +230,8 @@ export function EscolhaCurta<T extends string>({
 
 /**
  * Troca a lista que aparece, sem sair da página: Caminho e Lista, os níveis, liga e mês. De duas a
- * quatro opções. As setas do teclado andam entre elas.
+ * quatro opções. As setas do teclado andam entre elas. Onde nenhum ícone diz o que é (blusa, calça),
+ * `figura` leva a foto pequena de uma peça.
  */
 export function Abas<T extends string>({
   rotulo,
@@ -240,7 +241,7 @@ export function Abas<T extends string>({
   className,
 }: {
   rotulo: string
-  abas: readonly { id: T; nome: string; icone?: Icone }[]
+  abas: readonly { id: T; nome: string; icone?: Icone; figura?: ReactNode }[]
   aberta: T
   onAbrir: (id: T) => void
   className?: string
@@ -261,7 +262,7 @@ export function Abas<T extends string>({
           tabIndex={aba.id === aberta ? 0 : -1}
           onClick={() => onAbrir(aba.id)}
         >
-          {aba.icone ? <Desenho icone={aba.icone} /> : null}
+          {aba.icone ? <Desenho icone={aba.icone} /> : aba.figura}
           {aba.nome}
         </button>
       ))}

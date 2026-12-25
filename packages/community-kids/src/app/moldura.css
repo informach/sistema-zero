@@ -693,9 +693,17 @@
   [data-band="explorador"] .kz-ajuda .kz-escolhas--figura {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  /* A Faísca: três figuras grandes, com a palavra embaixo. */
+  /* A Faísca: três figuras grandes, com a palavra embaixo. No celular, duas e uma. */
   .kz-ajuda__figuras {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  @media (width < 40rem) {
+    .kz-ajuda__figuras {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .kz-ajuda__figuras > :last-child:nth-child(odd) {
+      grid-column: 1 / -1;
+    }
   }
   .kz-ajuda__figuras .kz-escolha {
     flex-direction: column;

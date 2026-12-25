@@ -67,6 +67,7 @@ const SOBRE = 'Sobre o que você quer falar?'
 export function JanelaDaConversaNova({
   estado,
   canais,
+  figuraDe,
   comJogo = false,
   voz,
   onFechar,
@@ -75,6 +76,8 @@ export function JanelaDaConversaNova({
   estado: EstadoDoEspaco
   /** Onde ela pode começar; o primeiro já vem escolhido. */
   canais: readonly HubChannelView[]
+  /** O desenho de cada assunto, o mesmo da lista do Clube; aparece só até o Explorador. */
+  figuraDe?: (canal: HubChannelView) => Figura
   /** Abriu por "Mostrar um jogo". */
   comJogo?: boolean
   voz: boolean
@@ -172,7 +175,11 @@ export function JanelaDaConversaNova({
         <Escolhas
           rotulo="O assunto"
           className="w-full"
-          opcoes={canais.map(({ id, name }) => ({ id, texto: name }))}
+          opcoes={canais.map((canal) => ({
+            id: canal.id,
+            texto: canal.name,
+            figura: crianca ? figuraDe?.(canal) : undefined,
+          }))}
           escolhidas={canalId ? [canalId] : []}
           onEscolher={setCanalId}
         />
