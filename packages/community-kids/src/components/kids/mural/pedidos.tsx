@@ -39,7 +39,13 @@ import { useFaixa } from '../moldura/faixa'
 import { Familia } from '../moldura/familia'
 import { NaoAbriu } from '../moldura/nao-abriu'
 import { voltarPara } from '../nav'
-import { conviteDeMostrar, estudioDoProjeto, jogoNoMural, lugarDaAtividade, MURAL } from './enderecos'
+import {
+  conviteDeMostrar,
+  estudioDoProjeto,
+  jogoNoMural,
+  lugarDaAtividade,
+  MURAL,
+} from './enderecos'
 import { JanelaNoAr } from './janelas'
 import { LinhaDoJogo } from './linha'
 
