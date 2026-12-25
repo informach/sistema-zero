@@ -1,0 +1,1 @@
+[engaging, conversational voice] Em 48 e 18, dá para trocar o 48 pelo resto 12 sem mudar o maior divisor comum. Por que isso sempre funciona? Explique.

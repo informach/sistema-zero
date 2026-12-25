@@ -1,1 +1,0 @@
-[engaging, conversational voice] Você tem duas tiras, de 24 cm e de 36 cm. Quer cortar as duas em pedaços iguais, do maior tamanho inteiro possível, sem sobra. Quantos centímetros tem cada pedaço?

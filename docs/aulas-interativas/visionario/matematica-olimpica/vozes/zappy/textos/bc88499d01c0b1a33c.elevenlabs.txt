@@ -1,0 +1,1 @@
+[engaging, conversational voice] Num quadrado mágico 3 por 3, a soma da linha é sempre 3 vezes o centro: 3 vezes 9 é igual a 27.

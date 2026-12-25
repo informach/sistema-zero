@@ -1,0 +1,1 @@
+[engaging, conversational voice] O robô só anda para os lados e para cima. Ele sai de (2, 1), passa por (5, 4) e termina em (9, 6). Quantas casas, no mínimo, ele anda?

@@ -1,0 +1,1 @@
+[engaging, conversational voice] A roda de um carrinho tem 40 cm de diâmetro. Use pi ≈ 3. Quantos metros o carrinho anda em 10 voltas da roda?

@@ -1,1 +1,0 @@
-[engaging, conversational voice] A posição 51 de um padrão é quadrado. O bloco estrela, círculo, quadrado se repete desde a posição 1. Quantos quadrados há nas posições de 1 a 51?

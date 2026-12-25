@@ -1,0 +1,1 @@
+[engaging, conversational voice] A variância é a média dos quadrados das distâncias até a média. Qual é a variância de 5, 7 e 9? Use uma casa decimal.

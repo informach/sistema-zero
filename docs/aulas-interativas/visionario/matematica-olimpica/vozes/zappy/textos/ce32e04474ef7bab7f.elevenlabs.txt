@@ -1,0 +1,1 @@
+[engaging, conversational voice] Cada jogada troca (a, b) por (a mais 1, b menos 1). Saindo de (3, 9), dá para chegar a (5, 8)? A que outro par dá?

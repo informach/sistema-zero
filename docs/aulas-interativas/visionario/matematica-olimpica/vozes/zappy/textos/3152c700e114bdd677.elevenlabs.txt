@@ -1,0 +1,1 @@
+[engaging, conversational voice] 1, 2, 0, 2, 2, 1, 0, 1, 1, 2… O par 1, 2 volta depois de oito termos. Cada termo depende só dos dois anteriores.
