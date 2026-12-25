@@ -9,4 +9,4 @@ export {
   Rodadas,
   TelaDoJogo,
 } from './tela'
-export { ContaDoMapa, TelaDoMapa } from './tela-do-mapa'
+export { ContaDoMapa, TelaDasParadas, TelaDoMapa } from './tela-do-mapa'

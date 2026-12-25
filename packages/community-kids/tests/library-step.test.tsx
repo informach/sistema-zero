@@ -59,7 +59,9 @@ describe('a etapa biblioteca inteira', () => {
     expect(screen.getByRole('link', { name: 'Fazer de novo: Contar moedas' })).toBeDefined()
     expect(screen.getByRole('link', { name: 'Começar: Tempo acabando' })).toBeDefined()
     expect(
-      screen.getByRole('link', { name: 'Voltar à trilha Criação de Jogos' }).getAttribute('href'),
+      screen
+        .getByRole('link', { name: 'Voltar para a trilha Criação de Jogos' })
+        .getAttribute('href'),
     ).toBe(`/trilhas/${TRACK}`)
   })
 

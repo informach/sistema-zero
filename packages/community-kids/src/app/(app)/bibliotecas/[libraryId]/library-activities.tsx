@@ -6,6 +6,7 @@ import {
   ActivityCataloguePageSchema,
 } from '@sistemazero/core/activity-attempts'
 import { activityLearnerTitle } from '@sistemazero/core/activity-library/activity-title'
+import { ActivityAssessmentList } from '@sistemazero/member-shell/components/activity-library/activity-assessment-list'
 import {
   libraryItemsPageQuery,
   useCataloguePage,
@@ -15,6 +16,8 @@ import { Button } from '@sistemazero/ui/button'
 import { Puzzle } from 'lucide-react'
 import Link from 'next/link'
 import { type ReactNode, useCallback, useEffect, useMemo } from 'react'
+import type { PropsDoMapaDasBibliotecas } from '@/components/kids/bibliotecas/mapa-das-bibliotecas'
+import { MapaDasMissoes } from '@/components/kids/bibliotecas/mapa-das-missoes'
 import { ordemDosJogos } from '@/components/kids/computacao/catalogo'
 import { MapaComputacao } from '@/components/kids/computacao/mapa'
 import { FinanceMap } from '@/components/kids/construtor/financeira'
@@ -34,7 +37,6 @@ import {
   FaiscaVazio,
   FaiscaVerMais,
 } from '@/components/kids/faisca/faisca-estados'
-import { FaiscaBibliotecaMapa } from '@/components/kids/faisca/faisca-mapa'
 import { KidsBand } from '@/components/kids/kids-band'
 import { KidsEmptyState } from '@/components/kids/kids-empty-state'
 import { AltoDaPagina } from '@/components/kids/moldura/alto-da-pagina'
@@ -50,25 +52,33 @@ const activityHref =
 export function LibraryActivities({
   libraryId,
   subjectKey,
-  avaliacoes,
+  comAvaliacoes = false,
   jogo = null,
   trilhaId,
+  final,
   semMapa,
-  voltar = trilhaId ? `/trilhas/${trilhaId}` : '/trilhas',
 }: {
   libraryId: string
   subjectKey: string
-  /** As avaliações da biblioteca: embaixo do mapa ou antes da lista. */
-  avaliacoes?: ReactNode
+  /** Mostrar os diagnósticos e simulados: um botão embaixo do mapa ou, na lista, antes dela. */
+  comAvaliacoes?: boolean
   /** O mapa abre direto neste jogo (`?jogo=NN`, o Treinar do simulado): Matemática do Construtor em diante, Educação financeira e Computação. */
   jogo?: number | null
   /** O mapa aberto por dentro de uma trilha: a saída é a trilha e cada jogo volta para o mapa. */
   trilhaId?: string
+  /** A prova que vem depois desta etapa na trilha. */
+  final?: PropsDoMapaDasBibliotecas['final']
   /** O que mostrar se a biblioteca não abrir mapa nenhum; sem isto, a lista das atividades. */
   semMapa?: ReactNode
-  voltar?: string
 }) {
   const origem = trilhaId ? origemDoMapa(trilhaId) : undefined
+  const saida = trilhaId
+    ? { href: `/trilhas/${trilhaId}`, label: 'Voltar para a trilha' }
+    : { href: '/bibliotecas', label: 'Voltar para as bibliotecas' }
+  const voltar = saida.href
+  const avaliacoes = comAvaliacoes ? (
+    <ActivityAssessmentList libraryId={libraryId} subjectKey={subjectKey} />
+  ) : null
   const load = useCallback(
     async (cursor: ActivityCatalogueCursor | null, signal: AbortSignal) => {
       const response = await fetch(
@@ -164,12 +174,13 @@ export function LibraryActivities({
     )
   if (trilha && !catalog.page?.hasMore)
     return (
-      <FaiscaBibliotecaMapa
+      <MapaDasMissoes
         paradas={trilha}
         libraryId={libraryId}
         href={activityHref(libraryId, origem)}
-        voltar={trilhaId ? { href: voltar, label: 'Voltar à trilha' } : undefined}
-        depois={avaliacoes}
+        voltar={saida}
+        final={final}
+        comAvaliacoes={comAvaliacoes}
       />
     )
   if (semMapa && items) return semMapa

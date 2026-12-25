@@ -1,3 +1,5 @@
+export { NomesDasIlhas } from './legenda'
+export { ListaDoLugar } from './lista'
 export { marcoDoLugar } from './lugares'
 export { type Ligacao, MapaDaBiblioteca } from './mapa'
 export type { NomeDoMarco } from './marcos'

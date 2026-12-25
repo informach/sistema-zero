@@ -1,6 +1,7 @@
 import { Placa } from '../biblioteca'
 import { Botao, BotaoComFigura } from '../botao'
 import { Balao } from '../fala'
+import { iconeDeTexto } from '../icone-de-texto'
 import type { LugarDoPalco } from '../jogo/fundos'
 import {
   type ApoioDoJogo,
@@ -16,7 +17,7 @@ import { type EstadoDoOuvir, Ouvir } from '../ouvir'
 import { Voltar } from '../quadrado'
 import type { CorDeFuncao } from '../regua'
 import { emTexto } from './em-texto'
-import { ICONES, iconeDeTexto, type NomeDoIcone } from './icones'
+import { ICONES, type NomeDoIcone } from './icones'
 
 /** O que o botão carrega para o jogo saber o que foi tocado: `{ 'data-go': 'check' }`. */
 export type Liga = Readonly<Record<string, string | number | boolean | undefined>>

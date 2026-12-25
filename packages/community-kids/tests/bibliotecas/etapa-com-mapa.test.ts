@@ -1,0 +1,88 @@
+import { describe, expect, test } from 'bun:test'
+import {
+  EXPLORADOR_BASICO_STOPS,
+  FAISCA_TRAILS,
+  type FaiscaTrail,
+} from '@sistemazero/core/activity-games'
+import {
+  constructorGames,
+  constructorTitle,
+} from '@sistemazero/core/activity-games/construtor-financas'
+import { VILA_MISSOES, vilaTitle } from '@sistemazero/core/activity-games/vila'
+import type { LearnerTrackItemView } from '@sistemazero/core/band-tracks'
+import { etapaTemMapa, provaDaEtapa } from '../../src/components/kids/bibliotecas/etapa-com-mapa'
+import { catalogues } from '../../src/components/kids/construtor/matematica/niveis'
+
+/** A etapa biblioteca da trilha abre o mesmo mapa da página Bibliotecas, nunca o formulário. */
+const atividades = (titulos: readonly string[]) =>
+  titulos.map((title, i) => ({ id: `a${i}`, title, revisionId: `r${i}` }))
+const daTrilha = (trilha: FaiscaTrail | undefined) => trilha?.stops.map((s) => s.title) ?? []
+
+describe('a etapa biblioteca abre o mapa', () => {
+  test('na Faísca e no Explorador, com a biblioteca completa', () => {
+    const faisca = daTrilha(FAISCA_TRAILS.find((t) => t.perfil === 'faisca'))
+    expect(faisca.length).toBeGreaterThan(0)
+    expect(etapaTemMapa(atividades(faisca))).toBe(true)
+    expect(etapaTemMapa(atividades(EXPLORADOR_BASICO_STOPS.map((s) => s.title)))).toBe(true)
+    expect(etapaTemMapa(atividades(VILA_MISSOES.map((g) => vilaTitle(g.title))))).toBe(true)
+    expect(etapaTemMapa(atividades(VILA_MISSOES.slice(1).map((g) => g.title)))).toBe(false)
+  })
+
+  test('em Matemática do Construtor em diante, em todos os níveis', () => {
+    for (const casos of Object.values(catalogues)) {
+      const completas = [...new Map(casos.map((c) => [c.id, c.atividade]))].map(([id, title]) => ({
+        id,
+        title,
+        revisionId: `r-${id}`,
+      }))
+      expect(etapaTemMapa(completas)).toBe(true)
+      expect(etapaTemMapa(completas.slice(1))).toBe(false)
+    }
+  })
+
+  test('em Educação financeira do Construtor, com todas as missões', () => {
+    const missoes = atividades(constructorGames.map((g) => constructorTitle(g.title)))
+    expect(etapaTemMapa(missoes)).toBe(true)
+    expect(etapaTemMapa(missoes.slice(1))).toBe(false)
+  })
+
+  test('e a biblioteca comum ou vazia segue na lista', () => {
+    expect(etapaTemMapa(atividades(['Contar moedas', 'Placar na tela']))).toBe(false)
+    expect(etapaTemMapa([])).toBe(false)
+  })
+})
+
+const biblioteca = (libraryId: string, titulos: readonly string[], done = 0) =>
+  ({
+    id: libraryId,
+    library: { libraryId, activities: atividades(titulos), done, total: titulos.length },
+  }) as unknown as LearnerTrackItemView
+const curso = { id: 'curso', library: null } as unknown as LearnerTrackItemView
+
+describe('a última ilha do mapa', () => {
+  const mapa = biblioteca('mapa', ['Contar moedas', 'Placar na tela'])
+
+  test('é a prova que vem depois na trilha, com o que já foi feito', () => {
+    const prova = biblioteca('prova', ['Simulado'], 1)
+    expect(provaDaEtapa({ id: 't', items: [mapa, curso, prova] }, mapa)).toEqual({
+      nome: 'Simulado final',
+      href: '/bibliotecas/atividade/a0?revisao=r0&biblioteca=prova&de=trilha-t',
+      feito: true,
+    })
+  })
+
+  test('não existe sem prova, nem quando a prova vem antes', () => {
+    const prova = biblioteca('prova', ['Simulado'])
+    expect(provaDaEtapa({ id: 't', items: [mapa, curso] }, mapa)).toBeNull()
+    expect(provaDaEtapa({ id: 't', items: [prova, mapa] }, mapa)).toBeNull()
+  })
+
+  test('em Educação financeira se chama Revisão final', () => {
+    const vila = biblioteca(
+      'vila',
+      VILA_MISSOES.map((g) => vilaTitle(g.title)),
+    )
+    const prova = biblioteca('prova', ['Revisão'])
+    expect(provaDaEtapa({ id: 't', items: [vila, prova] }, vila)?.nome).toBe('Revisão final')
+  })
+})

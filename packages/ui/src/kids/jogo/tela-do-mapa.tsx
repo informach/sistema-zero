@@ -89,3 +89,26 @@ export function TelaDoMapa({
     </section>
   )
 }
+
+/** "Todas as paradas": a mesma barra do mapa e, embaixo, a busca, os filtros e um cartão por lugar. */
+export function TelaDasParadas({
+  barra,
+  filtros,
+  children,
+  ...resto
+}: {
+  barra: ReactNode
+  filtros: ReactNode
+  /** Os `ListaDoLugar` ou, quando a busca não acha nada, o recado. */
+  children: ReactNode
+} & Omit<ComponentPropsWithoutRef<'section'>, 'children' | 'className'>) {
+  return (
+    <section {...resto} data-ouvir="sempre" className="kz-jogo">
+      {barra}
+      <div className="kz-paradas-em-lista">
+        <div className="kz-paradas-em-lista__filtros">{filtros}</div>
+        {children}
+      </div>
+    </section>
+  )
+}

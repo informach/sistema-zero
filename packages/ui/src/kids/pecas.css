@@ -6964,16 +6964,6 @@
       0 0 6px #fff;
   }
   /* ── O mapa das bibliotecas ── */
-  /* O mar, na cor de cada matéria. */
-  .kz-mar {
-    background: linear-gradient(175deg, #ceeefd 0%, #aae3f6 55%, #92daef 100%);
-  }
-  .kz-mar[data-materia="financas"]:not([data-band="faisca"], [data-band="faisca"] *) {
-    background: linear-gradient(175deg, #d5f5ee 0%, #aee8dd 55%, #93dccf 100%);
-  }
-  .kz-mar[data-materia="computacao"]:not([data-band="faisca"], [data-band="faisca"] *) {
-    background: linear-gradient(175deg, #e0e6ff 0%, #c3d0fb 55%, #aebff6 100%);
-  }
   .kz-mapa {
     position: relative;
   }
@@ -7091,7 +7081,7 @@
     justify-content: center;
     gap: 0.625rem;
     margin: 0;
-    padding: 0;
+    padding: 0 var(--fx-margem) var(--fx-margem);
     list-style: none;
   }
   .kz-mapa__legenda > li {
@@ -7901,6 +7891,16 @@
     background: var(--sz-ground);
     color: var(--sz-ink);
   }
+  /* O mar, na cor de cada matéria. */
+  .kz-mar {
+    background: linear-gradient(175deg, #ceeefd 0%, #aae3f6 55%, #92daef 100%);
+  }
+  .kz-mar[data-materia="financas"]:not([data-band="faisca"], [data-band="faisca"] *) {
+    background: linear-gradient(175deg, #d5f5ee 0%, #aee8dd 55%, #93dccf 100%);
+  }
+  .kz-mar[data-materia="computacao"]:not([data-band="faisca"], [data-band="faisca"] *) {
+    background: linear-gradient(175deg, #e0e6ff 0%, #c3d0fb 55%, #aebff6 100%);
+  }
   .kz-jogo > .kz-barra {
     position: relative;
     z-index: 1;
@@ -8058,8 +8058,11 @@
       flex-wrap: wrap;
     }
     .kz-barra--do-jogo > .kz-placa {
-      flex: 0 1 auto;
-      max-width: calc(100% - 2 * var(--fx-toque) - var(--fx-vao));
+      flex: 1 1 0;
+      max-width: max-content;
+    }
+    .kz-barra--do-jogo > .kz-placa .kz-ladrilho {
+      display: none;
     }
     .kz-barra--do-jogo .kz-placa__lugar {
       display: none;
@@ -8139,6 +8142,16 @@
   .kz-conta-do-mapa > .kz-conta-do-mapa__materia {
     display: none;
   }
+  /* A barra da Faísca não tem fundo: a conta leva a pílula branca. */
+  [data-band="faisca"] .kz-conta-do-mapa {
+    min-height: 3rem;
+    padding: 0 1.1rem;
+    border-radius: 999px;
+    background: #fff;
+    box-shadow:
+      0 0 0 2px var(--sz-line),
+      0 4px 0 2px var(--sz-line-strong, #b9c6d9);
+  }
   .kz-conta-do-mapa__final {
     display: flex;
     color: var(--kz-laranja);
@@ -8178,8 +8191,20 @@
     }
   }
   @container kz-jogo (width < 40rem) {
-    .kz-conta-do-mapa > .kz-conta-do-mapa__materia {
+    .kz-conta-do-mapa:not([data-band="faisca"] *) > .kz-conta-do-mapa__materia {
       display: inline;
+    }
+    /* Os três níveis da Faísca numa linha só. */
+    .kz-alto-do-mapa__niveis .kz-filtro > * {
+      flex: 1;
+    }
+    .kz-alto-do-mapa__niveis .kz-abas {
+      flex-wrap: nowrap;
+    }
+    .kz-alto-do-mapa__niveis .kz-abas > button {
+      flex: 1 1 auto;
+      padding-inline: 0.4em;
+      font-size: 1rem;
     }
     .kz-alto-do-mapa {
       gap: 0.75rem;
@@ -8195,6 +8220,136 @@
     /* Os botões a mais vão de dois em dois; o que sobra sozinho ocupa a linha. */
     .kz-alto-do-mapa > div + div > .kz-botao {
       flex-basis: calc(50% - 0.375rem);
+    }
+  }
+
+  /* Para que serve a parada de agora, ao lado do convite (Realizador). */
+  .kz-alto-do-mapa__serve {
+    flex: 1;
+    min-width: 12.5rem;
+    max-width: 44ch;
+  }
+  .kz-mapa__aviso {
+    margin-inline: auto;
+    padding: 0 var(--fx-margem) calc(var(--fx-vao) * 0.6);
+    text-align: center;
+  }
+
+  /* ── "Todas as paradas": um cartão por lugar do mapa ── */
+  .kz-paradas-em-lista {
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--fx-vao) * 0.8);
+    padding: calc(var(--fx-vao) * 0.9) var(--fx-margem) calc(var(--fx-margem) * 1.2);
+  }
+  .kz-paradas-em-lista__filtros {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: calc(var(--fx-icone) * 0.6);
+  }
+  .kz-paradas-em-lista__filtros > .kz-procurar {
+    flex: 1 1 100%;
+  }
+  .kz-paradas-em-lista__filtros:has(> .kz-filtro--lista) > .kz-procurar {
+    flex: 1 1 15rem;
+  }
+  .kz-todas-as-paradas {
+    columns: 2;
+    column-gap: calc(var(--fx-vao) * 0.8);
+  }
+  .kz-lista-do-lugar {
+    margin-bottom: calc(var(--fx-vao) * 0.8);
+    padding: calc(var(--fx-vao) * 0.6) calc(var(--fx-vao) * 0.5) calc(var(--fx-vao) * 0.4);
+    break-inside: avoid;
+  }
+  .kz-lista-do-lugar__alto {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding-inline: 0.3em;
+  }
+  .kz-lista-do-lugar__alto > span {
+    flex: 1;
+    min-width: 0;
+  }
+  .kz-lista-do-lugar__alto > .kz-progresso {
+    width: 6.5rem;
+  }
+  .kz-lista-do-lugar__figura {
+    flex: none;
+    width: 4.125rem;
+    height: 3.375rem;
+  }
+  .kz-lista-do-lugar > ul {
+    margin: 0.5em 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .kz-lista-do-lugar li {
+    border-top: 1.5px solid var(--sz-line);
+  }
+  .kz-lista-do-lugar__parada {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    width: 100%;
+    min-height: var(--fx-toque);
+    padding: 0.4375rem 0.3em;
+    border: 0;
+    border-radius: 0.75rem;
+    background: none;
+    color: var(--sz-ink);
+    font: inherit;
+    text-align: start;
+    text-decoration: none;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  .kz-lista-do-lugar__parada[aria-current] {
+    background: var(--kz-acao-suave);
+  }
+  .kz-lista-do-lugar__parada > .kz-ladrilho {
+    --kz-lado: 2rem;
+  }
+  .kz-lista-do-lugar__parada > .kz-estrelas {
+    --kz-estrela-lado: 1.125rem;
+    flex: none;
+  }
+  .kz-lista-do-lugar__parada > svg {
+    flex: none;
+    width: 1.125rem;
+    height: 1.125rem;
+  }
+  .kz-lista-do-lugar__numero {
+    flex: none;
+    width: 1.75em;
+    font-weight: 900;
+    text-align: end;
+  }
+  .kz-lista-do-lugar__texto {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+    line-height: 1.3;
+  }
+  .kz-lista-do-lugar__situacao {
+    color: var(--sz-action);
+    font-weight: 900;
+    font-size: var(--fx-apoio);
+  }
+  @container kz-jogo (width < 56.25rem) {
+    .kz-todas-as-paradas {
+      columns: 1;
+    }
+  }
+  @container kz-jogo (width < 40rem) {
+    .kz-paradas-em-lista {
+      padding-inline: 1rem;
+    }
+    .kz-lista-do-lugar__alto > .kz-progresso {
+      width: 4rem;
     }
   }
 

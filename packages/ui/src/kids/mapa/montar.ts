@@ -56,7 +56,12 @@ export function medidasDoMapa(banda: AgeBand): MedidasDoMapa {
 }
 
 /** O desenho do lugar, com o chão em (x, y). */
-export function desenhoDoLugar(lugar: LugarDoMapa, x: number, y: number, s: number): string {
+export function desenhoDoLugar(
+  lugar: Omit<LugarDoMapa, 'paradas'>,
+  x: number,
+  y: number,
+  s: number,
+): string {
   if (!lugar.desenho) return grupo(x, y, s, MARCOS[marcoDoLugar(lugar.marco)])
   return (
     elipse(x, y, 56 * s, 9 * s, '#193e6930') +
