@@ -143,8 +143,8 @@
     },
     {
       "path": "bibliotecas/missao-saber-laboratorios-inventor-02.json",
-      "bytes": 614293,
-      "sha256": "f7effe68917d91a011805e85723fc28966c55992b2e28ce7a9ca8d1974c482ec",
+      "bytes": 613597,
+      "sha256": "b3aad548d3d5542cf79b35bc72dc0eb6b9b26b9eccbe113ded99aea6bbd6313e",
       "activityKeys": [
         "laboratorio.l12.listar-sem-repetir",
         "laboratorio.l12.casos-e-complementar",
@@ -368,8 +368,8 @@
     },
     {
       "path": "bibliotecas/missao-saber-laboratorios-visionario-02.json",
-      "bytes": 985476,
-      "sha256": "b1b853d4991ae8f2ba7722e569d2893e56d171363774d2b63b3195e105963e48",
+      "bytes": 983043,
+      "sha256": "0a851beaafa1e2d84be75c2052378000bd81a43fd8df8b51302a01edc0800540",
       "activityKeys": [
         "laboratorio.l11.vertice-e-extremos",
         "laboratorio.l11.relacoes-e-funcoes",

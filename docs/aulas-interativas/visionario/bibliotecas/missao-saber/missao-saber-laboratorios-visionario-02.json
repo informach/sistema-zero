@@ -3487,7 +3487,7 @@
       "contentVersion": 3,
       "content": {
         "title": "Resultados físicos e cores",
-        "description": "Probabilidade e simulação. Retire duas fichas. Qual é a probabilidade de sair exatamente uma R? Observe que resultados de cores podem ter probabilidades diferentes.",
+        "description": "Probabilidade e simulação. Retire duas fichas. Qual é a probabilidade de sair exatamente uma vermelha?",
         "objectives": [
           {
             "key": "investigar",
@@ -3520,7 +3520,7 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "Retire duas fichas. Qual é a probabilidade de sair exatamente uma R? Observe que resultados de cores podem ter probabilidades diferentes.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
+        "startingInstructions": "Retire duas fichas. Qual é a probabilidade de sair exatamente uma vermelha?\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -3571,7 +3571,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Retire duas fichas. Qual é a probabilidade de sair exatamente uma R? Observe que resultados de cores podem ter probabilidades diferentes.",
+                    "prompt": "Retire duas fichas. Qual é a probabilidade de sair exatamente uma vermelha?",
                     "hints": [],
                     "kind": "lab",
                     "config": {
@@ -3583,7 +3583,7 @@
                       },
                       "activity": {
                         "title": "Resultados físicos e cores",
-                        "prompt": "Retire duas fichas. Qual é a probabilidade de sair exatamente uma R? Observe que resultados de cores podem ter probabilidades diferentes.",
+                        "prompt": "Retire duas fichas. Qual é a probabilidade de sair exatamente uma vermelha?",
                         "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                         "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                         "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
@@ -3609,7 +3609,7 @@
                         },
                         "activity": {
                           "title": "Resultados físicos e cores",
-                          "prompt": "Retire duas fichas. Qual é a probabilidade de sair exatamente uma R? Observe que resultados de cores podem ter probabilidades diferentes.",
+                          "prompt": "Retire duas fichas. Qual é a probabilidade de sair exatamente uma vermelha?",
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
@@ -3698,7 +3698,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Retire duas fichas. Qual é a probabilidade de sair exatamente uma R? Observe que resultados de cores podem ter probabilidades diferentes.",
+                    "prompt": "Retire duas fichas. Qual é a probabilidade de sair exatamente uma vermelha?",
                     "hints": [],
                     "kind": "lab",
                     "config": {
@@ -3710,7 +3710,7 @@
                       },
                       "activity": {
                         "title": "Resultados físicos e cores",
-                        "prompt": "Retire duas fichas. Qual é a probabilidade de sair exatamente uma R? Observe que resultados de cores podem ter probabilidades diferentes.",
+                        "prompt": "Retire duas fichas. Qual é a probabilidade de sair exatamente uma vermelha?",
                         "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                         "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                         "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
@@ -3736,7 +3736,7 @@
                         },
                         "activity": {
                           "title": "Resultados físicos e cores",
-                          "prompt": "Retire duas fichas. Qual é a probabilidade de sair exatamente uma R? Observe que resultados de cores podem ter probabilidades diferentes.",
+                          "prompt": "Retire duas fichas. Qual é a probabilidade de sair exatamente uma vermelha?",
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
@@ -3849,7 +3849,7 @@
       "contentVersion": 3,
       "content": {
         "title": "Contar duplas para calcular chances",
-        "description": "Probabilidade e simulação. Sem reposição, duas fichas são escolhidas. Qual é a chance de ambas serem R? Compare os pares ordenados com as duplas sem ordem.",
+        "description": "Probabilidade e simulação. Duas fichas saem, e nenhuma volta para a urna. Qual é a chance de as duas serem vermelhas?",
         "objectives": [
           {
             "key": "investigar",
@@ -3882,7 +3882,7 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "Sem reposição, duas fichas são escolhidas. Qual é a chance de ambas serem R? Compare os pares ordenados com as duplas sem ordem.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
+        "startingInstructions": "Duas fichas saem, e nenhuma volta para a urna. Qual é a chance de as duas serem vermelhas?\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -3933,7 +3933,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Sem reposição, duas fichas são escolhidas. Qual é a chance de ambas serem R? Compare os pares ordenados com as duplas sem ordem.",
+                    "prompt": "Duas fichas saem, e nenhuma volta para a urna. Qual é a chance de as duas serem vermelhas?",
                     "hints": [],
                     "kind": "lab",
                     "config": {
@@ -3945,7 +3945,7 @@
                       },
                       "activity": {
                         "title": "Contar duplas para calcular chances",
-                        "prompt": "Sem reposição, duas fichas são escolhidas. Qual é a chance de ambas serem R? Compare os pares ordenados com as duplas sem ordem.",
+                        "prompt": "Duas fichas saem, e nenhuma volta para a urna. Qual é a chance de as duas serem vermelhas?",
                         "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                         "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                         "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
@@ -3971,7 +3971,7 @@
                         },
                         "activity": {
                           "title": "Contar duplas para calcular chances",
-                          "prompt": "Sem reposição, duas fichas são escolhidas. Qual é a chance de ambas serem R? Compare os pares ordenados com as duplas sem ordem.",
+                          "prompt": "Duas fichas saem, e nenhuma volta para a urna. Qual é a chance de as duas serem vermelhas?",
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
@@ -4060,7 +4060,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Sem reposição, duas fichas são escolhidas. Qual é a chance de ambas serem R? Compare os pares ordenados com as duplas sem ordem.",
+                    "prompt": "Duas fichas saem, e nenhuma volta para a urna. Qual é a chance de as duas serem vermelhas?",
                     "hints": [],
                     "kind": "lab",
                     "config": {
@@ -4072,7 +4072,7 @@
                       },
                       "activity": {
                         "title": "Contar duplas para calcular chances",
-                        "prompt": "Sem reposição, duas fichas são escolhidas. Qual é a chance de ambas serem R? Compare os pares ordenados com as duplas sem ordem.",
+                        "prompt": "Duas fichas saem, e nenhuma volta para a urna. Qual é a chance de as duas serem vermelhas?",
                         "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                         "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                         "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
@@ -4098,7 +4098,7 @@
                         },
                         "activity": {
                           "title": "Contar duplas para calcular chances",
-                          "prompt": "Sem reposição, duas fichas são escolhidas. Qual é a chance de ambas serem R? Compare os pares ordenados com as duplas sem ordem.",
+                          "prompt": "Duas fichas saem, e nenhuma volta para a urna. Qual é a chance de as duas serem vermelhas?",
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
@@ -4211,7 +4211,7 @@
       "contentVersion": 3,
       "content": {
         "title": "Pelo menos uma, pela união ou pelo complemento",
-        "description": "Probabilidade e simulação. Qual é a probabilidade de pelo menos uma R em duas retiradas? Compare R na primeira, R na segunda e a interseção. Independência só vale com reposição neste modelo.",
+        "description": "Probabilidade e simulação. Em duas retiradas, qual é a probabilidade de sair pelo menos uma vermelha?",
         "objectives": [
           {
             "key": "investigar",
@@ -4244,7 +4244,7 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "Qual é a probabilidade de pelo menos uma R em duas retiradas? Compare R na primeira, R na segunda e a interseção. Independência só vale com reposição neste modelo.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
+        "startingInstructions": "Em duas retiradas, qual é a probabilidade de sair pelo menos uma vermelha?\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -4295,7 +4295,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é a probabilidade de pelo menos uma R em duas retiradas? Compare R na primeira, R na segunda e a interseção. Independência só vale com reposição neste modelo.",
+                    "prompt": "Em duas retiradas, qual é a probabilidade de sair pelo menos uma vermelha?",
                     "hints": [],
                     "kind": "lab",
                     "config": {
@@ -4307,7 +4307,7 @@
                       },
                       "activity": {
                         "title": "Pelo menos uma, pela união ou pelo complemento",
-                        "prompt": "Qual é a probabilidade de pelo menos uma R em duas retiradas? Compare R na primeira, R na segunda e a interseção. Independência só vale com reposição neste modelo.",
+                        "prompt": "Em duas retiradas, qual é a probabilidade de sair pelo menos uma vermelha?",
                         "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                         "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                         "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
@@ -4333,7 +4333,7 @@
                         },
                         "activity": {
                           "title": "Pelo menos uma, pela união ou pelo complemento",
-                          "prompt": "Qual é a probabilidade de pelo menos uma R em duas retiradas? Compare R na primeira, R na segunda e a interseção. Independência só vale com reposição neste modelo.",
+                          "prompt": "Em duas retiradas, qual é a probabilidade de sair pelo menos uma vermelha?",
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
@@ -4422,7 +4422,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é a probabilidade de pelo menos uma R em duas retiradas? Compare R na primeira, R na segunda e a interseção. Independência só vale com reposição neste modelo.",
+                    "prompt": "Em duas retiradas, qual é a probabilidade de sair pelo menos uma vermelha?",
                     "hints": [],
                     "kind": "lab",
                     "config": {
@@ -4434,7 +4434,7 @@
                       },
                       "activity": {
                         "title": "Pelo menos uma, pela união ou pelo complemento",
-                        "prompt": "Qual é a probabilidade de pelo menos uma R em duas retiradas? Compare R na primeira, R na segunda e a interseção. Independência só vale com reposição neste modelo.",
+                        "prompt": "Em duas retiradas, qual é a probabilidade de sair pelo menos uma vermelha?",
                         "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                         "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                         "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
@@ -4460,7 +4460,7 @@
                         },
                         "activity": {
                           "title": "Pelo menos uma, pela união ou pelo complemento",
-                          "prompt": "Qual é a probabilidade de pelo menos uma R em duas retiradas? Compare R na primeira, R na segunda e a interseção. Independência só vale com reposição neste modelo.",
+                          "prompt": "Em duas retiradas, qual é a probabilidade de sair pelo menos uma vermelha?",
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
@@ -4572,8 +4572,8 @@
       "key": "laboratorio.l13.condicional-arvore-tabela",
       "contentVersion": 3,
       "content": {
-        "title": "Sabemos que a primeira foi A",
-        "description": "Probabilidade e simulação. A primeira ficha foi A. Qual é a probabilidade de a segunda ser R? O denominador agora considera somente os caminhos que começam com A.",
+        "title": "Sabemos que a primeira foi azul",
+        "description": "Probabilidade e simulação. A primeira ficha foi azul. Qual é a probabilidade de a segunda ser vermelha?",
         "objectives": [
           {
             "key": "investigar",
@@ -4606,7 +4606,7 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "A primeira ficha foi A. Qual é a probabilidade de a segunda ser R? O denominador agora considera somente os caminhos que começam com A.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
+        "startingInstructions": "A primeira ficha foi azul. Qual é a probabilidade de a segunda ser vermelha?\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -4657,7 +4657,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A primeira ficha foi A. Qual é a probabilidade de a segunda ser R? O denominador agora considera somente os caminhos que começam com A.",
+                    "prompt": "A primeira ficha foi azul. Qual é a probabilidade de a segunda ser vermelha?",
                     "hints": [],
                     "kind": "lab",
                     "config": {
@@ -4668,8 +4668,8 @@
                         "variant": 0
                       },
                       "activity": {
-                        "title": "Sabemos que a primeira foi A",
-                        "prompt": "A primeira ficha foi A. Qual é a probabilidade de a segunda ser R? O denominador agora considera somente os caminhos que começam com A.",
+                        "title": "Sabemos que a primeira foi azul",
+                        "prompt": "A primeira ficha foi azul. Qual é a probabilidade de a segunda ser vermelha?",
                         "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                         "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                         "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
@@ -4694,8 +4694,8 @@
                           "variant": 1
                         },
                         "activity": {
-                          "title": "Sabemos que a primeira foi A",
-                          "prompt": "A primeira ficha foi A. Qual é a probabilidade de a segunda ser R? O denominador agora considera somente os caminhos que começam com A.",
+                          "title": "Sabemos que a primeira foi azul",
+                          "prompt": "A primeira ficha foi azul. Qual é a probabilidade de a segunda ser vermelha?",
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
@@ -4784,7 +4784,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A primeira ficha foi A. Qual é a probabilidade de a segunda ser R? O denominador agora considera somente os caminhos que começam com A.",
+                    "prompt": "A primeira ficha foi azul. Qual é a probabilidade de a segunda ser vermelha?",
                     "hints": [],
                     "kind": "lab",
                     "config": {
@@ -4795,8 +4795,8 @@
                         "variant": 0
                       },
                       "activity": {
-                        "title": "Sabemos que a primeira foi A",
-                        "prompt": "A primeira ficha foi A. Qual é a probabilidade de a segunda ser R? O denominador agora considera somente os caminhos que começam com A.",
+                        "title": "Sabemos que a primeira foi azul",
+                        "prompt": "A primeira ficha foi azul. Qual é a probabilidade de a segunda ser vermelha?",
                         "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                         "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                         "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
@@ -4821,8 +4821,8 @@
                           "variant": 1
                         },
                         "activity": {
-                          "title": "Sabemos que a primeira foi A",
-                          "prompt": "A primeira ficha foi A. Qual é a probabilidade de a segunda ser R? O denominador agora considera somente os caminhos que começam com A.",
+                          "title": "Sabemos que a primeira foi azul",
+                          "prompt": "A primeira ficha foi azul. Qual é a probabilidade de a segunda ser vermelha?",
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
@@ -4935,7 +4935,7 @@
       "contentVersion": 3,
       "content": {
         "title": "Resultado médio e resultado de uma rodada",
-        "description": "Probabilidade e simulação. Uma rodada retira duas fichas. O prêmio só é pago se ambas forem R; a entrada é paga sempre. Qual é o ganho líquido esperado por rodada, em reais? Uma rodada pode terminar com perda mesmo com média positiva.",
+        "description": "Probabilidade e simulação. Cada rodada retira duas fichas. O prêmio só sai se as duas forem vermelhas, e a entrada é paga sempre. Em média, quanto se ganha ou se perde por rodada, em reais?",
         "objectives": [
           {
             "key": "investigar",
@@ -4968,7 +4968,7 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "Uma rodada retira duas fichas. O prêmio só é pago se ambas forem R; a entrada é paga sempre. Qual é o ganho líquido esperado por rodada, em reais? Uma rodada pode terminar com perda mesmo com média positiva.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
+        "startingInstructions": "Cada rodada retira duas fichas. O prêmio só sai se as duas forem vermelhas, e a entrada é paga sempre. Em média, quanto se ganha ou se perde por rodada, em reais?\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -5019,7 +5019,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma rodada retira duas fichas. O prêmio só é pago se ambas forem R; a entrada é paga sempre. Qual é o ganho líquido esperado por rodada, em reais? Uma rodada pode terminar com perda mesmo com média positiva.",
+                    "prompt": "Cada rodada retira duas fichas. O prêmio só sai se as duas forem vermelhas, e a entrada é paga sempre. Em média, quanto se ganha ou se perde por rodada, em reais?",
                     "hints": [],
                     "kind": "lab",
                     "config": {
@@ -5031,7 +5031,7 @@
                       },
                       "activity": {
                         "title": "Resultado médio e resultado de uma rodada",
-                        "prompt": "Uma rodada retira duas fichas. O prêmio só é pago se ambas forem R; a entrada é paga sempre. Qual é o ganho líquido esperado por rodada, em reais? Uma rodada pode terminar com perda mesmo com média positiva.",
+                        "prompt": "Cada rodada retira duas fichas. O prêmio só sai se as duas forem vermelhas, e a entrada é paga sempre. Em média, quanto se ganha ou se perde por rodada, em reais?",
                         "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                         "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                         "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
@@ -5057,7 +5057,7 @@
                         },
                         "activity": {
                           "title": "Resultado médio e resultado de uma rodada",
-                          "prompt": "Uma rodada retira duas fichas. O prêmio só é pago se ambas forem R; a entrada é paga sempre. Qual é o ganho líquido esperado por rodada, em reais? Uma rodada pode terminar com perda mesmo com média positiva.",
+                          "prompt": "Cada rodada retira duas fichas. O prêmio só sai se as duas forem vermelhas, e a entrada é paga sempre. Em média, quanto se ganha ou se perde por rodada, em reais?",
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
@@ -5146,7 +5146,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma rodada retira duas fichas. O prêmio só é pago se ambas forem R; a entrada é paga sempre. Qual é o ganho líquido esperado por rodada, em reais? Uma rodada pode terminar com perda mesmo com média positiva.",
+                    "prompt": "Cada rodada retira duas fichas. O prêmio só sai se as duas forem vermelhas, e a entrada é paga sempre. Em média, quanto se ganha ou se perde por rodada, em reais?",
                     "hints": [],
                     "kind": "lab",
                     "config": {
@@ -5158,7 +5158,7 @@
                       },
                       "activity": {
                         "title": "Resultado médio e resultado de uma rodada",
-                        "prompt": "Uma rodada retira duas fichas. O prêmio só é pago se ambas forem R; a entrada é paga sempre. Qual é o ganho líquido esperado por rodada, em reais? Uma rodada pode terminar com perda mesmo com média positiva.",
+                        "prompt": "Cada rodada retira duas fichas. O prêmio só sai se as duas forem vermelhas, e a entrada é paga sempre. Em média, quanto se ganha ou se perde por rodada, em reais?",
                         "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                         "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                         "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
@@ -5184,7 +5184,7 @@
                         },
                         "activity": {
                           "title": "Resultado médio e resultado de uma rodada",
-                          "prompt": "Uma rodada retira duas fichas. O prêmio só é pago se ambas forem R; a entrada é paga sempre. Qual é o ganho líquido esperado por rodada, em reais? Uma rodada pode terminar com perda mesmo com média positiva.",
+                          "prompt": "Cada rodada retira duas fichas. O prêmio só sai se as duas forem vermelhas, e a entrada é paga sempre. Em média, quanto se ganha ou se perde por rodada, em reais?",
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",

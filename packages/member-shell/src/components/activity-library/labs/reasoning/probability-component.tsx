@@ -40,21 +40,21 @@ export function ProbabilityTool({
   const model = probabilityModel(launch, state)
   const sample = simulateProbability(launch, state)
   const minimum = definition.event === 'red' || state.replacement ? 1 : 2
-  const branches = ['R–R', 'R–A', 'A–R', 'A–A']
-  const redBalls = Array.from({ length: state.red }, (_, index) => `R${index + 1}`)
+  const branches = ['V–V', 'V–A', 'A–V', 'A–A']
+  const redBalls = Array.from({ length: state.red }, (_, index) => `V${index + 1}`)
   const blueBalls = Array.from({ length: state.blue }, (_, index) => `A${index + 1}`)
   return (
     <div className="grid gap-4">
       <Controls>
         <NumberField
-          label="Fichas R (vermelhas)"
+          label="Fichas vermelhas (V)"
           value={state.red}
           min={Math.max(0, minimum - state.blue)}
           max={6}
           onChange={(red) => onChange({ ...state, red, trials: 0 })}
         />
         <NumberField
-          label="Fichas A (azuis)"
+          label="Fichas azuis (A)"
           value={state.blue}
           min={Math.max(definition.event === 'conditional' ? 1 : 0, minimum - state.red)}
           max={6}
@@ -103,7 +103,7 @@ export function ProbabilityTool({
       {definition.event === 'gain' && (
         <Controls>
           <MoneyField
-            label="Prêmio se saírem duas R"
+            label="Prêmio se saírem duas vermelhas"
             cents={state.prizeCents}
             max={10000}
             onChange={(prizeCents) => onChange({ ...state, prizeCents })}

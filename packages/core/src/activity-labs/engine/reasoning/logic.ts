@@ -658,7 +658,7 @@ const deductionTool: ToolModule = {
         answer,
         truthValue(launch, state.p, state.q, state.r) ? 'Verdadeiro' : 'Falso',
         summary,
-        'Confira os valores da expressão na linha escolhida. Uma tabela completa prova uma equivalência entre essas formas proposicionais; exemplos numéricos isolados não provam uma afirmação sobre todos os inteiros.',
+        'Troque cada letra pelo valor dela na linha escolhida e resolva por partes, começando pelos parênteses.',
       )
     if (state.kind === 'quantifier') {
       const expected = quantifierChoices(launch)[launch.mode === 'quantificadores' ? 1 : 2]
