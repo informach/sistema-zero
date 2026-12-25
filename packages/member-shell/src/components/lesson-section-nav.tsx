@@ -2,7 +2,7 @@
 
 import type { AgeBand } from '@sistemazero/core/age-bands'
 import { Button } from '@sistemazero/ui/button'
-import { Botao, BotaoComFigura, usePecasDoKids } from '@sistemazero/ui/kids'
+import { Botao, BotaoComFigura, desde, usePecasDoKids } from '@sistemazero/ui/kids'
 import { ArrowLeft, ArrowRight, CircleHelp, MessageCircle } from 'lucide-react'
 
 /**
@@ -24,6 +24,10 @@ export function BotaoAnterior({ parado, onClick }: { parado: boolean; onClick: (
   )
 }
 
+/**
+ * O pedido de ajuda, sempre ao lado do botão de seguir (25/12/2026): "Me ajuda" até o Explorador,
+ * "Preciso de ajuda" depois. A figura amarela vai até o Inventor.
+ */
 export function BotaoDeAjuda({
   faixa,
   aberta,
@@ -35,7 +39,14 @@ export function BotaoDeAjuda({
 }) {
   const comum = { className: 'sz-lesson-nav-help', 'aria-expanded': aberta, onClick }
   const pecas = usePecasDoKids()
-  if (pecas && faixa === 'faisca') return <BotaoComFigura acao="ajuda" emPeNoCelular {...comum} />
+  if (pecas && (faixa === 'faisca' || faixa === 'explorador'))
+    return <BotaoComFigura acao="ajuda" emPeNoCelular {...comum} />
+  if (pecas && faixa && !desde(faixa, 'arquiteto'))
+    return (
+      <BotaoComFigura acao="ajuda" emPeNoCelular="Ajuda" {...comum}>
+        Preciso de ajuda
+      </BotaoComFigura>
+    )
   return pecas ? (
     <Botao papel="outro" icone={CircleHelp} emPeNoCelular="Ajuda" {...comum}>
       Preciso de ajuda

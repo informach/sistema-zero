@@ -6,8 +6,9 @@ import { act, cleanup, fireEvent, render, waitFor } from '@testing-library/react
 import { type ComponentProps, type ReactNode, useState } from 'react'
 import { fingirNavegacao } from './support/rota'
 
-const push = mock((_href: string) => {})
-await fingirNavegacao({ useRouter: () => ({ push }) })
+await fingirNavegacao({ useRouter: () => ({ push: () => {} }) })
+const { BotaoDeAjuda } = await import('@sistemazero/member-shell/components/lesson-section-nav')
+const { PecasDoKids } = await import('@sistemazero/ui/kids')
 const { AltoDaAula } = await import('../src/components/kids/aula/alto')
 const { Conte } = await import('../src/components/kids/aula/conte')
 const { FimDaAula } = await import('../src/components/kids/aula/fim')
@@ -23,7 +24,6 @@ const { casosQueBatem, respostaDoProjeto } = await import('../src/lib/resposta-d
 const fetchDeVerdade = globalThis.fetch
 beforeEach(() => {
   window.localStorage.clear()
-  push.mockClear()
 })
 afterEach(() => {
   cleanup()
@@ -101,7 +101,6 @@ describe('o alto', () => {
           percentual={50}
           estrelas={1}
           moedas={120}
-          aoPedirAjuda={() => false}
           aulas={{ aberta: false, onAbrir: () => {} }}
           {...mais}
         />,
@@ -185,17 +184,30 @@ describe('o alto', () => {
     }
   })
 
-  test('a ajuda: abre o pedido da parte ou, sem ele, a página; os jovens têm o Como fazer', () => {
-    const pedir = mock(() => true)
-    const explorador = alto('explorador', { aoPedirAjuda: pedir })
-    fireEvent.click(explorador.getByRole('button', { name: 'Me ajuda' }))
-    expect(pedir).toHaveBeenCalledTimes(1)
-    expect(push).not.toHaveBeenCalled()
-    explorador.unmount()
-    const inventor = alto('inventor')
-    fireEvent.click(inventor.getByRole('button', { name: 'Preciso de ajuda' }))
-    expect(push.mock.calls).toEqual([['/como-fazer']])
-    inventor.unmount()
+  test('pedir ajuda mora no pé nas sete faixas; os jovens têm o Como fazer no alto', () => {
+    const nomes = AGE_BANDS.map((faixa) => {
+      const noAlto = alto(faixa)
+      expect(noAlto.queryByRole('button', { name: /ajuda/i }) === null).toBe(true)
+      noAlto.unmount()
+      const abrir = mock(() => {})
+      const { getByRole, unmount } = render(
+        <PecasDoKids>
+          <BotaoDeAjuda faixa={faixa} aberta={false} onClick={abrir} />
+        </PecasDoKids>,
+      )
+      const botao = getByRole('button', { name: /ajuda/i })
+      fireEvent.click(botao)
+      expect(abrir).toHaveBeenCalledTimes(1)
+      // A palavra curta, do celular, vem depois da inteira.
+      const nome = botao.textContent?.replace(/Ajuda$/, '')
+      unmount()
+      return nome
+    })
+    expect(nomes).toEqual([
+      'Me ajuda',
+      'Me ajuda',
+      ...Array.from({ length: 5 }, () => 'Preciso de ajuda'),
+    ])
     for (const faixa of ['arquiteto', 'visionario', 'realizador'] as const) {
       const jovem = alto(faixa)
       const link = jovem.getByRole('link', { name: 'Como fazer' })

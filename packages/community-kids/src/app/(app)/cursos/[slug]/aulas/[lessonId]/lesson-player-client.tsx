@@ -281,7 +281,6 @@ function ResumedLessonPlayer({
     if (outcome.passed) setUltimaCumprida(outcome)
   }, [])
 
-  const helpOpener = useRef<(() => void) | null>(null)
   const posicao = secao ?? posicaoInicial
   const partesDaBarra = useMemo(
     () => estadosDasPartes(lesson.sections, lesson.sectionProgress, posicao),
@@ -379,9 +378,6 @@ function ResumedLessonPlayer({
           temBlocos={lesson.blocks.some((bloco) => bloco.kind === 'studio')}
         />
       ),
-      // Do Explorador ao Inventor quem abre a ajuda é o botão do alto. A Faísca abre pelo pé, e do
-      // Arquiteto em diante o alto tem o "Como fazer".
-      ...(explorador || construtor ? { helpOpener } : {}),
       initialPositionSeconds: lesson.positionSeconds,
       learningProgress: learning.progress,
       onLearningProgress: learning.onProgress,
@@ -551,11 +547,6 @@ function ResumedLessonPlayer({
                 concluida: lesson.completed,
               })}
               moedas={saldo}
-              aoPedirAjuda={() => {
-                if (!helpOpener.current) return false
-                helpOpener.current()
-                return true
-              }}
               aulas={{ aberta: !outlineCollapsed, onAbrir: toggleOutline }}
             />
 
