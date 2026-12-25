@@ -576,10 +576,13 @@ export function TelaResultado({
       <div
         role="group"
         aria-label={`As ${total} questões`}
-        className={retrato ? 'grid justify-center' : 'flex flex-wrap'}
-        style={
-          retrato ? { gridTemplateColumns: 'repeat(5, minmax(0, 56px))', gap: 10 } : { gap: 8 }
+        // Em tela deitada e baixa, dez por linha: com cinco, os botões do fim saíam da tela.
+        className={
+          retrato
+            ? 'grid grid-cols-[repeat(5,minmax(0,56px))] justify-center min-[700px]:grid-cols-[repeat(10,minmax(0,56px))]'
+            : 'flex flex-wrap'
         }
+        style={{ gap: retrato ? 10 : 8 }}
       >
         {correcao.map((c, i) => (
           <button
