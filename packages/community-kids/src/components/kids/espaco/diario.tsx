@@ -104,7 +104,11 @@ export function DiarioCurto({ viewerId }: { viewerId: string }) {
 
 function Nome({ teste }: { teste: EntradaDoDiario }) {
   return teste.href ? (
-    <Link href={teste.href} prefetch={false} className="hover:underline">
+    <Link
+      href={teste.href}
+      prefetch={false}
+      className="-my-2 inline-flex min-h-11 items-center hover:underline"
+    >
       {nomeDo(teste)}
     </Link>
   ) : (
@@ -203,7 +207,10 @@ export function MeuDiario({ viewerId }: { viewerId: string }) {
       ) : vazio ? (
         <Recado
           titulo="Seu diário começa na primeira investigação"
-          ouvir={null}
+          ouvir={[
+            'Seu diário começa na primeira investigação.',
+            'Aqui ficam o que você testou, o que achava e o que aconteceu.',
+          ]}
           acoes={
             <Botao como={Link} href="/trilhas" prefetch={false} papel="seguir">
               Ir para as aulas

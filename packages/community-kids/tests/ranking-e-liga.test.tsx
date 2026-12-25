@@ -169,17 +169,18 @@ test('Explorador: só quem sobe, sem setas, e a própria linha à vista mesmo lo
   expect(some('Colega12')).toBe(false)
 })
 
-test('Arquiteto em diante: sem os riscos; a fileira das ligas some no Visionário', () => {
-  const ligas = (faixa: AgeBand) => {
+test('Arquiteto: só a linha de quem sobe; no Visionário saem ela e a fileira das ligas', () => {
+  const ligas = (faixa: AgeBand, riscos: number) => {
     const { container } = tela(faixa, { liga: lido(prata) })
-    expect(container.querySelectorAll('.kz-risco')).toHaveLength(0)
+    expect(container.querySelectorAll('.kz-risco')).toHaveLength(riscos)
+    expect(container.querySelectorAll('[aria-label="Sobe"]')).toHaveLength(2)
     const quantas = container.querySelectorAll('.kz-ligas > li').length
     cleanup()
     return quantas
   }
-  expect(ligas('arquiteto')).toBe(5)
-  expect(ligas('visionario')).toBe(0)
-  expect(ligas('realizador')).toBe(0)
+  expect(ligas('arquiteto', 1)).toBe(5)
+  expect(ligas('visionario', 0)).toBe(0)
+  expect(ligas('realizador', 0)).toBe(0)
 })
 
 test('mês: o pódio diz o lugar de cada pessoa, e só quem é público leva ao perfil', () => {

@@ -40,12 +40,13 @@ function fraseDaLiga({ acima, sobem }: Pick<ReturnType<typeof noDomingo>, 'acima
 
 /**
  * A liga da semana: o lugar da pessoa, as cinco ligas e o grupo. Quem sobe aparece com a linha
- * verde até o Inventor; as setas de quem sobe e de quem desce entram no Construtor.
+ * verde até o Arquiteto, e quem desce, com a laranja no Construtor e no Inventor. As setas entram no
+ * Construtor.
  */
 export function MinhaLiga({ liga, podePublicar }: { liga: LeagueMeView; podePublicar: boolean }) {
   const faixa = useFaixa() ?? 'construtor'
   const crianca = useCrianca()
-  const jovem = desde(faixa, 'arquiteto')
+  const semLinhas = desde(faixa, 'visionario')
   const [todos, setTodos] = useState(false)
   const domingo = noDomingo(liga)
   const nome = `Liga ${tierInfo(liga.tier).labelPt}`
@@ -71,7 +72,7 @@ export function MinhaLiga({ liga, podePublicar }: { liga: LeagueMeView; podePubl
         </div>
         <ZappyOuvirButton textos={[nome, lugar, frase]} compacto />
       </section>
-      {desde(faixa, 'visionario') ? null : (
+      {semLinhas ? null : (
         <ol aria-label="As ligas" className="kz-ligas">
           {LEAGUE_TIERS.map((tier) => (
             <li
@@ -99,7 +100,7 @@ export function MinhaLiga({ liga, podePublicar }: { liga: LeagueMeView; podePubl
               // A lista é do servidor, ninguém a reordena aqui, e os lugares empatam.
               // biome-ignore lint/suspicious/noArrayIndexKey: ver acima
               <Fragment key={i}>
-                {primeiraQueDesce && domingo.abaixo && !crianca && !jovem ? (
+                {primeiraQueDesce && domingo.abaixo && !crianca && !desde(faixa, 'arquiteto') ? (
                   <li className="kz-risco" data-risco="desce">
                     <Flag strokeWidth={2.4} aria-hidden />
                     Descem para a Liga {tierInfo(domingo.abaixo).labelPt}
@@ -111,7 +112,7 @@ export function MinhaLiga({ liga, podePublicar }: { liga: LeagueMeView; podePubl
                   liga={pessoa.division ?? liga.tier}
                   seta={crianca ? undefined : sobe ? 'sobe' : desce ? 'desce' : 'fica'}
                 />
-                {ultimaQueSobe && domingo.acima && !jovem ? (
+                {ultimaQueSobe && domingo.acima && !semLinhas ? (
                   <li className="kz-risco" data-risco="sobe">
                     <Flag strokeWidth={2.4} aria-hidden />
                     Sobem para a Liga {tierInfo(domingo.acima).labelPt} até aqui
