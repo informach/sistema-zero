@@ -1,6 +1,15 @@
 import { Botao } from '@sistemazero/ui/kids'
 import { Flag } from 'lucide-react'
-import { type JSX, lazy, type ReactNode, Suspense, useEffect, useRef, useState } from 'react'
+import {
+  type CSSProperties,
+  type JSX,
+  lazy,
+  type ReactNode,
+  Suspense,
+  useEffect,
+  useRef,
+  useState,
+} from 'react'
 import type { ImperativePanelGroupHandle } from 'react-resizable-panels'
 import { useShallow } from 'zustand/react/shallow'
 import { cn, IconColumns, IconMaximize, IconMinimize, IconPlay, IconRefresh, IconStop } from '#ui'
@@ -203,7 +212,9 @@ export function ClassicStage({
         )}
         style={
           cena && !claro && width > 0
-            ? { height: Math.round(width * CENA_STAGE_RATIO) + CENA_STAGE_BAR_PX }
+            ? ({
+                '--sz-cena-altura': `${Math.round(width * CENA_STAGE_RATIO) + CENA_STAGE_BAR_PX}px`,
+              } as CSSProperties)
             : undefined
         }
       >
