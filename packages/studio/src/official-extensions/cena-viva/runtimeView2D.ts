@@ -20,7 +20,7 @@ export const cenaView2DSource = `
   function cellY(row) { return TOP + CELL_H * row + CELL_H / 2; }
 
   function viewBuild(box) {
-    var canvas = el('canvas', 'display:block;max-width:90%;max-height:90%;aspect-ratio:1180/600;border-radius:6px;touch-action:none', box);
+    var canvas = el('canvas', veste('__tela', 'display:block;max-width:90%;max-height:90%;aspect-ratio:1180/600;border-radius:6px;touch-action:none'), box);
     canvas.width = W;
     canvas.height = H;
     canvas.id = 'tela';

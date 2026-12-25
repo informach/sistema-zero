@@ -47,7 +47,6 @@ import { useDebounced } from '../../hooks/useDebounced'
 import { buildCenaArrumarRuntime } from '../../official-extensions/cena-viva/arrumacaoAoVivo'
 import { preloadPlayModels } from '../../official-extensions/cena-viva/readyModels'
 import {
-  CENA_VIVA_EXPLORADOR_HINT,
   CENA_VIVA_FAISCA_HINT,
   CENA_VIVA_HOLD_HINT,
 } from '../../official-extensions/cena-viva/stageHint'
@@ -755,6 +754,21 @@ export function PreviewIframe(): JSX.Element {
 
   const gameUiFontReady = gameUiFontState.key === `${debouncedIds}|${gameUiFontId}`
 
+  // O palco claro do Explorador (a dica do jeito, a folha e a letra) só baixa no Estúdio dele.
+  const [palcoExplorador, setPalcoExplorador] = useState<string | null>(null)
+  useEffect(() => {
+    if (!explorador) return
+    let active = true
+    void import('../../official-extensions/cena-viva/palcoExplorador')
+      .then((modulo) => modulo.loadPalcoExplorador(iframeRef.current))
+      .then((script) => {
+        if (active) setPalcoExplorador(script)
+      })
+    return () => {
+      active = false
+    }
+  }, [explorador])
+
   const ownsMaterials =
     extensionRuntimeState.regionalRequest === regionalRequest && !regionalScope?.signal?.aborted
   const extensionRuntimesReady =
@@ -846,7 +860,11 @@ export function PreviewIframe(): JSX.Element {
   const models3dManifest = courseModelsReady ? courseModelState!.manifest! : undefined
   // The document and toolbar share the same asynchronous preparation gate.
   const documentResourcesReady =
-    extensionRuntimesReady && gameUiFontReady && courseModelsReady && (!projectId || storageReady)
+    extensionRuntimesReady &&
+    gameUiFontReady &&
+    courseModelsReady &&
+    (!explorador || palcoExplorador !== null) &&
+    (!projectId || storageReady)
 
   const previewBudgetInput = useMemo(
     () => ({
@@ -995,7 +1013,7 @@ export function PreviewIframe(): JSX.Element {
             : []),
           ...(parentOrigin ? [buildTrocaSemPiscarRuntime(parentOrigin)] : []),
           // O jeito do Explorador no palco da Cena Viva (Começo, número das estrelas, bloco aceso).
-          ...(explorador && cenaInstalledRef.current ? [CENA_VIVA_EXPLORADOR_HINT] : []),
+          ...(explorador && cenaInstalledRef.current && palcoExplorador ? [palcoExplorador] : []),
           // E o da Faísca (F6): o mesmo guia, sem os textos.
           ...(faisca && !explorador && cenaInstalledRef.current ? [CENA_VIVA_FAISCA_HINT] : []),
         ],
@@ -1056,6 +1074,7 @@ export function PreviewIframe(): JSX.Element {
     models3dManifest,
     previewSecurity,
     explorador,
+    palcoExplorador,
     faisca,
     renderNonce,
     execution.editingAccess,

@@ -1,3 +1,5 @@
+import { Botao } from '@sistemazero/ui/kids'
+import { Flag } from 'lucide-react'
 import { type JSX, lazy, type ReactNode, Suspense, useEffect, useRef, useState } from 'react'
 import type { ImperativePanelGroupHandle } from 'react-resizable-panels'
 import { useShallow } from 'zustand/react/shallow'
@@ -13,6 +15,7 @@ import { useStudioConfig } from '../../studio/config'
 import { useT } from '../../studio/i18n'
 import { useStudioLayout } from '../../studio/layoutContext'
 import { proLayoutTier } from '../layout/layoutBreakpoints'
+import { CabecalhoDoJogo } from './CabecalhoDoJogo'
 import { ConstrutorConferencia } from './ConstrutorConferencia'
 import { InventorPartes } from './InventorPartes'
 import { ProStageState, type ProStageSubject } from './ProStageState'
@@ -91,6 +94,9 @@ export function ClassicStage({
   const fullscreen = useFullscreen(card)
   const compact = phone || (width > 0 && width < STAGE_HEAD_COMPACT_MAX_PX)
   const stageLarge = useUIStore((s) => s.stageLarge)
+  // O Explorador tem o lado do jogo claro, nas peças do design system (`CabecalhoDoJogo`,
+  // `UmaMudancaUmTeste`, `ArrumacaoExplorador` e o palco de `palcoExplorador.ts`).
+  const claro = useStudioConfig().explorador && subject === 'game'
   // A Cena Viva: o palco ocupa a largura toda na proporção dele (sem faixas) e a arrumação mora
   // embaixo, no Estúdio. Só no jogo em JavaScript (a extensão não existe no Python).
   const cena = useProjectStore(
@@ -118,42 +124,54 @@ export function ClassicStage({
     <div
       ref={card}
       // A gaveta da Cena Viva (Trazer do Pinta e do Molda) sobe por cima do palco inteiro.
-      className={cn('sz-pro-stage flex h-full min-h-0 flex-col bg-sz-bg', cena && 'relative')}
+      className={cn(
+        'sz-pro-stage flex h-full min-h-0 flex-col',
+        claro ? 'sz-jogo' : 'bg-sz-bg',
+        cena && 'relative',
+      )}
     >
-      <header className={cn('sz-pro-stage__head', cena && 'sz-pro-stage__head--cena')}>
-        <h2 className="sz-pro-stage__title">{t(`pro.stage.title.${subject}`)}</h2>
-        {pill ? (
-          <span role="status" className={cn('sz-pro-pill', pill.tone)}>
-            {t(pill.key)}
-          </span>
-        ) : null}
-        <span className="flex-1" />
-        {cena ? <span aria-hidden="true" className="sz-pro-stage__sep" /> : null}
-        {onToggleLarge && !phone ? (
+      {claro ? (
+        <CabecalhoDoJogo
+          onToggleLarge={phone ? undefined : onToggleLarge}
+          cheia={fullscreen.active}
+          onCheia={() => void fullscreen.toggle().catch(() => undefined)}
+        />
+      ) : (
+        <header className={cn('sz-pro-stage__head', cena && 'sz-pro-stage__head--cena')}>
+          <h2 className="sz-pro-stage__title">{t(`pro.stage.title.${subject}`)}</h2>
+          {pill ? (
+            <span role="status" className={cn('sz-pro-pill', pill.tone)}>
+              {t(pill.key)}
+            </span>
+          ) : null}
+          <span className="flex-1" />
+          {cena ? <span aria-hidden="true" className="sz-pro-stage__sep" /> : null}
+          {onToggleLarge && !phone ? (
+            <button
+              type="button"
+              className={cn('sz-pro-btn sz-pro-btn--sm', compact && 'sz-pro-btn--icon')}
+              aria-pressed={stageLarge}
+              title={compact ? t(stageLarge ? 'stage.smaller' : 'stage.bigger') : undefined}
+              onClick={onToggleLarge}
+            >
+              <IconColumns />
+              {!compact ? <span>{t(stageLarge ? 'stage.smaller' : 'stage.bigger')}</span> : null}
+              {compact ? (
+                <span className="sr-only">{t(stageLarge ? 'stage.smaller' : 'stage.bigger')}</span>
+              ) : null}
+            </button>
+          ) : null}
           <button
             type="button"
-            className={cn('sz-pro-btn sz-pro-btn--sm', compact && 'sz-pro-btn--icon')}
-            aria-pressed={stageLarge}
-            title={compact ? t(stageLarge ? 'stage.smaller' : 'stage.bigger') : undefined}
-            onClick={onToggleLarge}
+            className="sz-pro-btn sz-pro-btn--sm sz-pro-btn--icon"
+            aria-label={t(fullscreen.active ? 'run.exitFullscreen' : 'run.fullscreen')}
+            title={t(fullscreen.active ? 'run.exitFullscreen' : 'run.fullscreen')}
+            onClick={() => void fullscreen.toggle().catch(() => undefined)}
           >
-            <IconColumns />
-            {!compact ? <span>{t(stageLarge ? 'stage.smaller' : 'stage.bigger')}</span> : null}
-            {compact ? (
-              <span className="sr-only">{t(stageLarge ? 'stage.smaller' : 'stage.bigger')}</span>
-            ) : null}
+            {fullscreen.active ? <IconMinimize /> : <IconMaximize />}
           </button>
-        ) : null}
-        <button
-          type="button"
-          className="sz-pro-btn sz-pro-btn--sm sz-pro-btn--icon"
-          aria-label={t(fullscreen.active ? 'run.exitFullscreen' : 'run.fullscreen')}
-          title={t(fullscreen.active ? 'run.exitFullscreen' : 'run.fullscreen')}
-          onClick={() => void fullscreen.toggle().catch(() => undefined)}
-        >
-          {fullscreen.active ? <IconMinimize /> : <IconMaximize />}
-        </button>
-      </header>
+        </header>
+      )}
       {subject === 'game' ? <ConstrutorConferencia /> : null}
       {subject === 'game' ? (
         <>
@@ -164,7 +182,7 @@ export function ClassicStage({
       <div
         className={cn('relative min-h-0', cena ? 'sz-cena-palco' : 'flex-1')}
         style={
-          cena && width > 0
+          cena && !claro && width > 0
             ? { height: Math.round(width * CENA_STAGE_RATIO) + CENA_STAGE_BAR_PX }
             : undefined
         }
@@ -193,7 +211,8 @@ export function ClassicStage({
           </Suspense>
         </div>
       ) : null}
-      {phone ? (
+      {/* No Explorador, o Rodar e o Parar são os do palco, em qualquer tamanho. */}
+      {phone && !(claro && cena) ? (
         <div className="flex shrink-0 items-center justify-center gap-2 border-t border-sz-border bg-sz-panel p-2">
           <button
             type="button"
@@ -324,18 +343,34 @@ export function ClassicRunFab(): JSX.Element {
       canRun: Boolean(s.actions && s.state?.canRun),
     })),
   )
+  const { explorador } = useStudioConfig()
   const key = proRunLabelKey(phase ? { phase, held } : null)
+  const run = () => {
+    const { actions, revealStage } = api.getState()
+    actions?.run()
+    revealStage?.()
+  }
+  // O mesmo Rodar do palco dele: verde, com a bandeira.
+  if (explorador)
+    return (
+      <Botao
+        papel="terminar"
+        icone={Flag}
+        className="sz-jogo__rodar"
+        data-live-target="studio-run"
+        disabled={!canRun}
+        onClick={run}
+      >
+        {t('run.run')}
+      </Botao>
+    )
   return (
     <button
       type="button"
       className="sz-pro-fab"
       data-live-target="studio-run"
       disabled={!canRun}
-      onClick={() => {
-        const { actions, revealStage } = api.getState()
-        actions?.run()
-        revealStage?.()
-      }}
+      onClick={run}
     >
       {key === 'run.runAgain' ? <IconRefresh /> : <IconPlay />}
       <span>{t(key)}</span>

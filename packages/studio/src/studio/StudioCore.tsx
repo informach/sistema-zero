@@ -804,6 +804,10 @@ function StudioCoreBody({
                                                   data-sz-explorador={
                                                     config.explorador ? '' : undefined
                                                   }
+                                                  // A régua do design system também onde a página não a põe (o admin).
+                                                  data-band={
+                                                    config.explorador ? 'explorador' : undefined
+                                                  }
                                                   className={['h-full min-h-0', className]
                                                     .filter(Boolean)
                                                     .join(' ')}

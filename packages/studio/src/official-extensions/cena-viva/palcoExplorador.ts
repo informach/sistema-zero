@@ -1,0 +1,123 @@
+import { loadGameUiFont } from '../gameUiFont'
+import { CENA_VIVA_EXPLORADOR_HINT } from './stageHint'
+
+/**
+ * O lado de dentro do palco do Explorador (canvas do Explorador, página 7c, 24/12/2026): a folha de
+ * estilo que o Estúdio leva à prévia junto da dica do jeito. O motor (`runtimeStage.ts`) só põe as
+ * classes `sz-palco__*`; a cara mora aqui, porque só existe no Estúdio. No player e no site exportado
+ * não há dica nem folha, e o palco é o de sempre.
+ *
+ * As medidas e as cores são as da régua do Explorador (`@sistemazero/ui/kids/regua.css`), escritas
+ * por extenso: a prévia é outro documento e não enxerga a folha da plataforma. `palcoExplorador.test.ts`
+ * confere as duas.
+ */
+
+/** A linha de Rodar, Parar, Começo e estrelas: a altura do botão, o contorno de cima e o vão. */
+export const CENA_BARRA_EXPLORADOR_PX = 70
+/** A folga em volta do que está no documento, para o contorno e o relevo dos botões não cortarem. */
+export const CENA_FOLGA_EXPLORADOR_PX = 6
+
+export const CORES_DO_PALCO = {
+  verde: '#0b7a54',
+  verdeDegrau: '#005639',
+  vermelho: '#cf3f36',
+  vermelhoDegrau: '#8f2620',
+  quaseSuave: '#fff3c4',
+  quaseTexto: '#5c4400',
+  certo: '#005639',
+  naoFoi: '#a32018',
+} as const
+
+const C = CORES_DO_PALCO
+
+/** As cores que mudam com a paleta que a criança escolheu: chegam com o valor de agora. */
+export const TOKENS_DA_PALETA = {
+  '--sz-action': '#1b5cf3',
+  '--sz-ink': '#0f1a33',
+  '--sz-line': '#d6deea',
+  '--sz-card-step': '#b9c6d9',
+  '--sz-ground': '#e9eef6',
+} as const
+
+/** Os desenhos do design system (lucide), no traço das peças. */
+const desenho = (corpo: string, cor: string) =>
+  `url("data:image/svg+xml,${encodeURIComponent(
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="${cor}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">${corpo}</svg>`,
+  )}")`
+const BANDEIRA =
+  '<path d="M4 22V4a1 1 0 0 1 .4-.8A6 6 0 0 1 8 2c3 0 5 2 7.333 2q2 0 3.067-.8A1 1 0 0 1 20 4v10a1 1 0 0 1-.4.8A6 6 0 0 1 16 16c-3 0-5-2-8-2a6 6 0 0 0-4 1.528"/>'
+const QUADRADO = '<rect x="5" y="5" width="14" height="14" rx="2" fill="#fff"/>'
+const VOLTA = '<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>'
+const REPETE =
+  '<path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/>'
+
+export const palcoExploradorCss = `
+body{margin:0;background:#fff;color:var(--sz-ink);font-family:Nunito,system-ui,sans-serif;height:100vh;overflow:hidden}
+.sz-palco{position:relative;display:flex;flex-direction:column;box-sizing:border-box;height:100vh;padding:0 ${CENA_FOLGA_EXPLORADOR_PX}px ${CENA_FOLGA_EXPLORADOR_PX}px;background:#fff}
+.sz-palco__barra{flex:none;display:flex;align-items:flex-start;justify-content:space-between;gap:12px;box-sizing:border-box;height:${CENA_BARRA_EXPLORADOR_PX}px;padding-top:2px}
+.sz-palco__botoes{display:flex;gap:12px}
+.sz-palco__b{display:inline-flex;align-items:center;justify-content:center;gap:11px;min-height:58px;padding:0 23px;border:0;border-radius:18px;background:var(--cor);box-shadow:var(--contorno,0 0),0 5px 0 var(--degrau);color:#fff;font:900 20px/1.1 Nunito,system-ui,sans-serif;cursor:pointer;touch-action:manipulation}
+.sz-palco__b::before{content:"";flex:none;width:26px;height:26px;background:var(--desenho) center/contain no-repeat}
+.sz-palco__b:active{translate:0 5px;box-shadow:var(--contorno,0 0)}
+.sz-palco__b:focus-visible{outline:3px solid var(--sz-ink);outline-offset:-6px}
+.sz-palco__b--rodar{--cor:${C.verde};--degrau:${C.verdeDegrau};--desenho:${desenho(BANDEIRA, '#fff')}}
+.sz-palco__b--parar{--cor:${C.vermelho};--degrau:${C.vermelhoDegrau};--desenho:${desenho(QUADRADO, '#fff')}}
+.sz-palco__b--comeco{--cor:#fff;--degrau:var(--sz-card-step);--contorno:0 0 0 2px var(--sz-line);box-shadow:var(--contorno),0 5px 0 2px var(--degrau);color:var(--sz-action)}
+.sz-palco__b--comeco::before{background:currentColor;mask:${desenho(VOLTA, '#000')} center/contain no-repeat}
+.sz-palco__estrelas{display:flex;align-items:center;gap:6px;height:58px;font-weight:900;font-size:21px}
+.sz-palco__estrelas>div{display:flex;gap:1px}
+.sz-palco__estrelas svg{display:block;width:28px;height:28px}
+.sz-palco__estrelas path{stroke:#c98500}
+.sz-palco__estrelas path[fill="none"]{fill:#fff}
+.sz-palco__avisos{flex:none;display:none;flex-wrap:wrap;align-items:center;gap:8px;padding-bottom:8px;font-weight:800;font-size:16px}
+.sz-palco__observacao{display:flex;align-items:center;gap:6px;box-sizing:border-box;max-width:100%;min-height:44px;padding:2px 12px;border-radius:16px;background:var(--sz-ground)}
+.sz-palco__observacao img{width:40px;height:40px;object-fit:contain}
+.sz-palco__observacao [data-foi]{font-size:22px;line-height:1;color:${C.certo}}
+.sz-palco__observacao [data-foi="nao"]{color:${C.naoFoi}}
+.sz-palco__recado{flex-basis:100%;padding:10px 14px;border-radius:16px;background:${C.quaseSuave};color:${C.quaseTexto};line-height:1.35}
+.sz-palco__area{flex:1 1 auto;min-height:0;display:flex;justify-content:center;container-type:size}
+.sz-palco__cena{position:relative;width:min(100cqw,100cqh*1180/600);aspect-ratio:1180/600;align-self:flex-start;border-radius:16px;overflow:hidden;background:#9fdcff}
+.sz-palco__tela{display:block;width:100%;height:100%;touch-action:none}
+.sz-palco__repetindo{display:none;position:absolute;left:12px;bottom:12px;align-items:center;gap:8px;min-height:44px;box-sizing:border-box;padding:4px 14px 4px 10px;border-radius:999px;background:#fff;font-weight:900;font-size:17px}
+.sz-palco__repetindo::before{content:"";width:24px;height:24px;background:${desenho(REPETE, '#b55a00')} center/contain no-repeat}
+.sz-palco__sem3d{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:24px;background:var(--sz-ground);font-weight:800;font-size:18px;line-height:1.35;text-align:center}
+@media (max-width:560px){
+.sz-palco__botoes{gap:8px}
+.sz-palco__b{gap:7px;padding:0 14px}
+.sz-palco__estrelas{position:absolute;z-index:3;top:${CENA_BARRA_EXPLORADOR_PX + 8}px;right:${CENA_FOLGA_EXPLORADOR_PX + 8}px;height:auto;padding:3px 10px 3px 6px;border-radius:999px;background:#fff}
+}
+@media (max-width:380px){
+.sz-palco__b{gap:5px;padding:0 10px;font-size:19px}
+.sz-palco__b::before{width:22px;height:22px}
+}
+`
+
+/** O texto que a prévia recebe: a dica do jeito, a folha e a letra das peças (Nunito). */
+export function palcoExploradorScript(
+  fonteCss: string,
+  paleta: Readonly<Record<string, string>> = TOKENS_DA_PALETA,
+): string {
+  const tokens = Object.entries(paleta).map(([nome, cor]) => `${nome}:${cor};`)
+  return (
+    `${CENA_VIVA_EXPLORADOR_HINT}(function(){var s=document.createElement("style");` +
+    `s.textContent=${JSON.stringify(`${fonteCss}:root{${tokens.join('')}}${palcoExploradorCss}`)};` +
+    '(document.head||document.documentElement).appendChild(s)})();'
+  )
+}
+
+/** O valor de agora das cores da paleta, só quando é uma cor escrita por extenso. */
+export function paletaDaTela(el: Element | null): Record<string, string> {
+  const estilo = el && typeof getComputedStyle === 'function' ? getComputedStyle(el) : null
+  return Object.fromEntries(
+    Object.entries(TOKENS_DA_PALETA).map(([nome, reserva]) => {
+      const cor = estilo?.getPropertyValue(nome).trim() ?? ''
+      return [nome, /^#[0-9a-f]{3,8}$/i.test(cor) ? cor : reserva]
+    }),
+  )
+}
+
+/** A letra é a dos textos dos jogos e só baixa no Estúdio do Explorador. */
+export async function loadPalcoExplorador(el: Element | null): Promise<string> {
+  const fonte = await loadGameUiFont('nunito', { includeThemeVariable: false })
+  return palcoExploradorScript(fonte.css, paletaDaTela(el))
+}

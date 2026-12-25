@@ -13,6 +13,9 @@
  * do host, para não colidir com `.dark`/tokens próprios dos apps.
  */
 
+/* O lado do jogo do Explorador, claro. */
+@import "./explorador.css";
+
 /*
  * Paleta SISTEMA ZERO (alinhada ao tema kids novo, o mesmo do Funil Kids).
  * Identidade DUAL da marca: o acento é LARANJA no dark e AZUL no light.
@@ -3282,57 +3285,6 @@
     width: 1.25rem;
     height: 1.25rem;
   }
-  /* No Explorador o cabeçalho do jogo guarda os 48px do desenho: a altura que sobra é dos
-     personagens e dos cenários, embaixo. */
-  [data-sz-explorador] .sz-pro-stage__head.sz-pro-stage__head--cena .sz-pro-btn--sm {
-    min-height: 3rem;
-  }
-  /* "Uma mudança, um teste" (Explorador): uma linha só, com os dois botões redondos na ponta
-     (24/12/2026; em duas ou três linhas ele empurrava o jogo e cortava os cenários). */
-  .sz-lembrete {
-    display: flex;
-    flex: none;
-    align-items: center;
-    gap: 0.5rem;
-    min-height: 3.25rem;
-    padding: 0.25rem 0.75rem 0.25rem 1rem;
-    border-bottom: 2px solid #e3e8f2;
-    background: #ffffff;
-    color: #0f1a33;
-  }
-  .sz-lembrete--alerta {
-    background: #fff4d6;
-  }
-  .sz-lembrete__frase {
-    flex: 1 1 auto;
-    min-width: 0;
-    margin: 0;
-    font: 800 1rem / 1.2 var(--font-family-display);
-  }
-  .sz-lembrete__btn {
-    display: grid;
-    flex: none;
-    place-items: center;
-    width: 2.75rem;
-    height: 2.75rem;
-    border: 0;
-    border-radius: 999px;
-    background: #e9eef8;
-    color: #0f1a33;
-    cursor: pointer;
-    touch-action: manipulation;
-  }
-  .sz-lembrete__btn:hover {
-    background: #dbe4f5;
-  }
-  .sz-lembrete__btn:focus-visible {
-    outline: 3px solid #1f6bff;
-    outline-offset: 2px;
-  }
-  .sz-lembrete__btn > svg {
-    width: 1.375rem;
-    height: 1.375rem;
-  }
   .sz-pro-stage__sep {
     width: 2px;
     height: 2.125rem;
@@ -3611,7 +3563,7 @@
       grid-template-columns: repeat(2, auto);
     }
   }
-  /* Na Faísca e no Explorador a ação de tirar fica no cartão. Em um tablet, três cenários
+  /* Na Faísca a ação de tirar fica no cartão. Em um tablet, três cenários
      por linha deixam o cartão visível mesmo depois de trazer um desenho. */
   @container (min-width: 25rem) and (max-width: 42rem) {
     .sz-cena-arrumacao--faixa {
@@ -3661,47 +3613,6 @@
     .sz-cena-arrumacao--faixa .sz-cena-card {
       margin-top: 0.25rem;
       padding-top: 0.25rem;
-    }
-  }
-  /* O Explorador lê o nome embaixo de cada figura: a miniatura do jeito baixo é um pouco maior. */
-  @container (min-width: 25rem) and (max-height: 16rem) {
-    .sz-cena-arrumacao--explorador {
-      --sz-cena-thumb: 3.5rem;
-    }
-    .sz-cena-arrumacao--explorador .sz-cena-thumb {
-      padding: 0.25rem;
-    }
-  }
-  /* Tablet deitado: as duas fileiras empilham, com o título ao lado das figuras, para o cartão do
-     escolhido aparecer sem rolar. */
-  @container (max-width: 30.99rem) and (max-height: 16rem) {
-    .sz-cena-arrumacao--explorador {
-      --sz-cena-thumb: 3.25rem;
-      padding: 0.375rem 0.625rem;
-    }
-    .sz-cena-arrumacao--explorador .sz-cena-arrumacao__rows {
-      row-gap: 0.375rem;
-    }
-    .sz-cena-arrumacao--explorador .sz-cena-row,
-    .sz-cena-arrumacao--explorador .sz-cena-row--cenas {
-      display: grid;
-      grid-template-columns: 5.75rem minmax(0, 1fr);
-      gap: 0.375rem;
-      align-items: center;
-      padding-left: 0;
-    }
-    .sz-cena-arrumacao--explorador .sz-cena-row__items {
-      gap: 0.25rem;
-    }
-    .sz-cena-arrumacao--explorador .sz-cena-thumb--wide {
-      width: var(--sz-cena-thumb);
-    }
-    .sz-cena-arrumacao--explorador .sz-cena-row > :first-child {
-      font-size: 0.9375rem;
-    }
-    .sz-cena-arrumacao--explorador .sz-cena-card {
-      margin-top: 0.375rem;
-      padding-top: 0.375rem;
     }
   }
   /* Bem estreito: as fileiras uma embaixo da outra, sem o traço, e os cenários em linha. O cartão
@@ -3795,7 +3706,8 @@
     }
   }
 
-  /* A gaveta "Trazer do Pinta / do Molda" da Cena Viva (canvas de 16/12/2026). Sobe do palco, por
+  /* A gaveta "Trazer do Pinta / do Molda" da Faísca (canvas de 16/12/2026; a do Explorador é
+     `.sz-trazer-jogo`, em `explorador.css`). Sobe do palco, por
      cima dele inteiro; um véu escurece o palco e um toque nele fecha. */
   .sz-cena-gaveta {
     position: absolute;
@@ -3949,16 +3861,6 @@
     color: #fff;
     box-shadow: 0 3px 0 rgb(0 0 0 / 0.25);
   }
-  .sz-cena-gaveta__nome {
-    max-width: 100%;
-    overflow: hidden;
-    font-family: "Baloo 2", var(--font-family-sans);
-    font-size: 1.25rem;
-    font-weight: 700;
-    line-height: 1.1;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
   .sz-cena-gaveta__vazio,
   .sz-cena-gaveta__aviso {
     display: flex;
@@ -3999,54 +3901,39 @@
     color: #9b1c1c;
     font-weight: 700;
   }
-  .sz-cena-gaveta__status {
-    display: flex;
-    align-items: center;
-    gap: 0.625rem;
-    margin: 0;
-    font-weight: 700;
-  }
-  .sz-cena-gaveta__ponto {
-    flex: none;
-    width: 0.75rem;
-    height: 0.75rem;
-    border-radius: 999px;
-    background: #2fb36b;
-  }
-
-  /* Faísca: escura, figura grande, sem texto para ler. */
-  .sz-cena-gaveta--faisca .sz-cena-gaveta__painel {
+  /* Escura, figura grande, sem texto para ler. */
+  .sz-cena-gaveta__painel {
     background: #24305a;
     color: #fff;
     box-shadow: 0 -10px 30px rgb(0 0 0 / 0.35);
   }
-  .sz-cena-gaveta--faisca .sz-cena-gaveta__alca {
+  .sz-cena-gaveta__alca {
     background: #4a5a8c;
   }
-  .sz-cena-gaveta--faisca .sz-cena-gaveta__titulo {
+  .sz-cena-gaveta__titulo {
     font-size: 2.5rem;
   }
-  .sz-cena-gaveta--faisca .sz-cena-gaveta__ouvir {
+  .sz-cena-gaveta__ouvir {
     background: #ffc21a;
     color: #24305a;
     box-shadow: 0 5px 0 #b8860b;
   }
-  .sz-cena-gaveta--faisca .sz-cena-gaveta__fechar {
+  .sz-cena-gaveta__fechar {
     background: #3a4a7c;
     color: #fff;
   }
-  .sz-cena-gaveta--faisca .sz-cena-gaveta__cartao {
+  .sz-cena-gaveta__cartao {
     padding: 0.75rem;
     border-radius: 24px;
     background: #31406f;
     box-shadow: 0 6px 0 #141c38;
   }
-  .sz-cena-gaveta--faisca .sz-cena-gaveta__cartao.is-no-jogo {
+  .sz-cena-gaveta__cartao.is-no-jogo {
     box-shadow:
       0 0 0 5px #ffc21a,
       0 6px 0 #141c38;
   }
-  .sz-cena-gaveta--faisca .sz-cena-gaveta__novo {
+  .sz-cena-gaveta__novo {
     justify-content: center;
     min-height: 100%;
     aspect-ratio: 1;
@@ -4055,154 +3942,23 @@
     background: rgb(255 194 26 / 0.08);
     color: #ffc21a;
   }
-  .sz-cena-gaveta--faisca.sz-cena-gaveta--molda .sz-cena-gaveta__novo {
+  .sz-cena-gaveta--molda .sz-cena-gaveta__novo {
     border-color: #2ec4a6;
     background: rgb(46 196 166 / 0.1);
     color: #2ec4a6;
   }
-  .sz-cena-gaveta--faisca .sz-cena-gaveta__aviso,
-  .sz-cena-gaveta--faisca .sz-cena-gaveta__vazio {
+  .sz-cena-gaveta__aviso,
+  .sz-cena-gaveta__vazio {
     color: #c8d1ea;
   }
-  .sz-cena-gaveta--faisca .sz-cena-gaveta__vazio p {
+  .sz-cena-gaveta__vazio p {
     font-family: "Baloo 2", var(--font-family-sans);
     font-size: 1.75rem;
     color: #fff;
   }
 
-  /* Explorador: clara, com o nome escrito, o botão "Trazer" e os filtros. */
-  .sz-cena-gaveta--explorador .sz-cena-gaveta__painel {
-    background: #eef3fb;
-    color: #1b2547;
-    box-shadow: 0 -10px 30px rgb(0 0 0 / 0.25);
-  }
-  .sz-cena-gaveta--explorador .sz-cena-gaveta__alca {
-    background: #c9d4ea;
-  }
-  .sz-cena-gaveta--explorador .sz-cena-gaveta__titulo {
-    font-size: 2rem;
-  }
-  .sz-cena-gaveta--explorador .sz-cena-gaveta__ouvir {
-    background: #1b5cf3;
-    color: #fff;
-    box-shadow: 0 4px 0 #0f3aa3;
-  }
-  .sz-cena-gaveta--explorador .sz-cena-gaveta__fechar {
-    background: #dfe6f3;
-    color: #1b2547;
-  }
-  .sz-cena-gaveta__filtros {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-    margin: 0;
-    padding: 0;
-    border: 0;
-  }
-  .sz-cena-gaveta__chip {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.375rem;
-    min-height: 2.75rem;
-    padding: 0 1.125rem;
-    border: 2px solid #c9d4ea;
-    border-radius: 999px;
-    background: #fff;
-    color: #1b2547;
-    font: inherit;
-    font-size: 1.0625rem;
-    font-weight: 800;
-    cursor: pointer;
-  }
-  .sz-cena-gaveta__chip[aria-pressed="true"] {
-    border-color: #1b2547;
-    background: #1b2547;
-    color: #fff;
-  }
-  .sz-cena-gaveta__busca {
-    min-height: 2.75rem;
-    padding: 0 1rem;
-    border: 2px solid #c9d4ea;
-    border-radius: 999px;
-    background: #fff;
-    color: #1b2547;
-    font: inherit;
-    font-size: 1.0625rem;
-    outline: none;
-  }
-  .sz-cena-gaveta__busca:focus {
-    border-color: #1b5cf3;
-  }
-  /* O nome escrito precisa de largura: cartões de pelo menos 9,5rem, o nome em até duas linhas. */
-  .sz-cena-gaveta--explorador .sz-cena-gaveta__grade {
-    grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr));
-  }
-  .sz-cena-gaveta--explorador .sz-cena-gaveta__nome {
-    display: -webkit-box;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 2;
-    line-clamp: 2;
-    white-space: normal;
-    text-align: center;
-    overflow-wrap: anywhere;
-  }
-  .sz-cena-gaveta--explorador .sz-cena-gaveta__cartao {
-    padding: 0.75rem 0.75rem 0.875rem;
-    border-radius: 20px;
-    background: #fff;
-    color: #1b2547;
-    box-shadow: 0 5px 0 #c9d4ea;
-  }
-  .sz-cena-gaveta--explorador .sz-cena-gaveta__figura {
-    border-radius: 14px;
-    background: #f3f6fc;
-  }
-  .sz-cena-gaveta__acao {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 2.5rem;
-    width: 100%;
-    padding: 0.25rem 0.625rem;
-    border-radius: 999px;
-    background: #1b5cf3;
-    color: #fff;
-    font-weight: 800;
-    line-height: 1.1;
-    text-align: center;
-  }
-  .sz-cena-gaveta--molda .sz-cena-gaveta__acao {
-    background: #127a66;
-  }
-  .sz-cena-gaveta .sz-cena-gaveta__acao--no-jogo {
-    background: #e2f6ea;
-    color: #1d6b42;
-  }
-  .sz-cena-gaveta--explorador .sz-cena-gaveta__novo {
-    justify-content: center;
-    min-height: 100%;
-    padding: 0.75rem;
-    border: 3px dashed #1b5cf3;
-    border-radius: 20px;
-    background: rgb(27 92 243 / 0.05);
-    color: #1b5cf3;
-  }
-  .sz-cena-gaveta--explorador.sz-cena-gaveta--molda .sz-cena-gaveta__novo {
-    border-color: #127a66;
-    background: rgb(18 122 102 / 0.06);
-    color: #127a66;
-  }
-  .sz-cena-gaveta--explorador .sz-cena-gaveta__novo .sz-cena-gaveta__nome {
-    white-space: normal;
-    text-align: center;
-  }
-  .sz-cena-gaveta--explorador .sz-cena-gaveta__vazio p {
-    font-family: "Baloo 2", var(--font-family-sans);
-    font-size: 1.5rem;
-  }
   .sz-cena-gaveta__cartao:focus-visible,
   .sz-cena-gaveta__novo:focus-visible,
-  .sz-cena-gaveta__chip:focus-visible,
   .sz-cena-gaveta__ouvir:focus-visible,
   .sz-cena-gaveta__fechar:focus-visible {
     outline: 3px solid #ffc21a;

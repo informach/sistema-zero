@@ -6,6 +6,9 @@ interface RendererOptions {
   antialias: boolean
 }
 
+/** Fora do Explorador, o palco usa o estilo escrito na própria vista. */
+const estiloDeSempre = (_classe: string, estilo: string) => estilo
+
 /** Executa a vista real; a GPU é substituída só na fronteira do construtor do Three. */
 function view(WebGLRenderer: new (options: RendererOptions) => unknown) {
   const el = (tag: string, style: string, parent: HTMLElement) => {
@@ -24,8 +27,9 @@ function view(WebGLRenderer: new (options: RendererOptions) => unknown) {
     'MODELS3D',
     'createSzModels',
     'el',
+    'veste',
     `${cenaView3DSource}\nreturn { create: createViewRenderer, build: viewBuild };`,
-  )({ WebGLRenderer }, { addEventListener: () => {} }, {}, () => ({}), el) as {
+  )({ WebGLRenderer }, { addEventListener: () => {} }, {}, () => ({}), el, estiloDeSempre) as {
     create(canvas: HTMLCanvasElement): unknown
     build(box: HTMLElement): HTMLCanvasElement
   }
