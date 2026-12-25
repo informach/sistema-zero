@@ -19,5 +19,5 @@ Só o tamanho: selo, distância entre as etapas e letra. A curva, as cores e a o
 
 ## No código
 
-- **Parte de:** `faisca-trilha.tsx`, `band-tracks/trail-step.tsx`, `band-tracks/track-chest.tsx`, `trail-unit-body.tsx` e `trilha.css`
+- **Peça:** `Trilha`, em `packages/community-kids/src/components/kids/trilha/tela.tsx`, com o `Caminho` e o `Percurso`
 - **Substitui:** O zigue-zague do Arquiteto e a pilha de cartões do Visionário e do Realizador

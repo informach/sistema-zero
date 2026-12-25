@@ -27,5 +27,5 @@ Diz se deu certo e qual é o próximo passo.
 
 ## No código
 
-- **Parte de:** `faisca-aula.tsx` e `explorador-aula.tsx`
+- **Peça:** `FaixaDeResposta`, em `packages/ui/src/kids/avisos.tsx`. No projeto da aula, `aula/resposta.tsx`, no Kids
 - **Substitui:** As caixas de resposta de cada bloco

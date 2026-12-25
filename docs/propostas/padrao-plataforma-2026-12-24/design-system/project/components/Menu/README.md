@@ -27,5 +27,5 @@ Leva a qualquer parte da plataforma e fica sempre à esquerda.
 
 ## No código
 
-- **Parte de:** `app-sidebar.tsx` e `nav.ts`
+- **Peça:** `MenuLateral`, em `packages/community-kids/src/components/kids/moldura/menu-lateral.tsx`, com o `ItemDoMenu` de `packages/ui/src/kids/menu.tsx`. Os lugares de cada faixa vêm de `packages/core/src/kids-platform`
 - **Substitui:** `aq-menu-item` e `vi-icone` como peças separadas

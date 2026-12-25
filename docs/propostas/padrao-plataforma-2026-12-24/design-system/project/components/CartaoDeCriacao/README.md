@@ -27,5 +27,5 @@ Mostra um jogo, um desenho, um modelo ou um plano, com a arte em primeiro lugar.
 
 ## No código
 
-- **Parte de:** `creator-gallery-band-explorador-galeria.tsx`
+- **Peça:** `CartaoDeCriacao`, em `packages/ui/src/kids/cartao.tsx`. Nas galerias, `CriacoesEmCartoes`, em `packages/ui/src/kids/galeria/cartoes.tsx`
 - **Substitui:** ProjectCard, os dois AssetCard, a linha do Pensa e o cartão do Mural

@@ -15,9 +15,9 @@ Mostra se a criação está guardada.
 
 ## O que muda por faixa
 
-Só o tamanho. No Realizador, dentro das ferramentas vale o aviso original.
+Só o tamanho. 
 
 ## No código
 
-- **Parte de:** `.pin-faisca-selo`
+- **Peça:** `Guardado`, em `packages/ui/src/kids/selo.tsx`
 - **Substitui:** Os 9 desenhos e 4 textos de hoje

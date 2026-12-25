@@ -27,5 +27,5 @@ Comemora o que é raro, em tela cheia.
 
 ## No código
 
-- **Parte de:** FestaDoExplorador (`explorador/momentos.tsx`) e ArquitetoAulaConcluida
+- **Peça:** `Festa` e `Ganhos`, em `packages/ui/src/kids/festa.tsx`. As de cada momento estão em `moldura/festas.tsx`, no Kids
 - **Substitui:** track-celebrations, tools-celebration, mural-celebration e celebration

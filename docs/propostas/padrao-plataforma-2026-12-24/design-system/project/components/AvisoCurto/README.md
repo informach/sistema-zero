@@ -19,5 +19,5 @@ Só o tamanho.
 
 ## No código
 
-- **Parte de:** Aviso das galerias do Explorador
+- **Peça:** `AvisoCurto`, em `packages/ui/src/kids/avisos.tsx`
 - **Substitui:** O Toaster de fábrica

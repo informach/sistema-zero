@@ -27,5 +27,5 @@ Mostra a saída e quanto falta, igual em toda aula.
 
 ## No código
 
-- **Parte de:** FaiscaAulaTopo, ExploradorAulaTopo e ArquitetoAulaTopo, que viram uma peça só
-- **Substitui:** KidsLessonProgress
+- **Peça:** `AltoDaAula`, em `packages/community-kids/src/components/kids/aula/alto.tsx`, com a `BarraDePartes`
+- **Substitui:** Os três altos por faixa e o KidsLessonProgress

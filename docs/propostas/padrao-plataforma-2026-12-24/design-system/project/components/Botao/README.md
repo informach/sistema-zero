@@ -19,5 +19,5 @@ Só o tamanho, o canto e o degrau. "Chamar um adulto" existe na Faísca e no Exp
 
 ## No código
 
-- **Parte de:** `.fx-botao` em `packages/ui/src/styles/faixa-faisca.css`
+- **Peça:** `Botao`, em `packages/ui/src/kids/botao.tsx`. A cor vem do `papel`: seguir, terminar, denovo, projeto, adulto, tirar e outro
 - **Substitui:** `--ex`, `--co`, `--in`, `aq-botao`, `sz-btn-gradient`, `.sz-tool-pill`, BotaoC, Botao3 e os botões próprios das bibliotecas

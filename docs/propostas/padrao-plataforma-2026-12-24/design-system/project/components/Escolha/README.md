@@ -4,12 +4,12 @@
 
 ## Quando usar
 
-- **Usar:** No quiz, no desafio final, no simulado, ao pedir ajuda, ao contar que algo incomodou e ao escolher o jogo que vai para o Mural.
+- **Usar:** No quiz, no desafio final, no simulado, ao pedir ajuda, ao contar que algo incomodou, ao escolher o jogo que vai para o Mural e ao criar um projeto.
 - **Não usar:** Para arrastar peças.
 
 ## Como é
 
-- **Partes:** Figura, letra ou a arte de uma criação, e um texto curto. A escolhida ganha contorno azul e fundo claro; com arte, ganha também o desenho de certo no canto.
+- **Partes:** Figura, letra ou a arte de uma criação, e um texto curto. Numa janela de criar, uma frase embaixo do nome e, se preciso, um botão da própria opção, como "Ver rodando". A pergunta de poucas palavras, como "Em que linguagem?", é a `EscolhaCurta`, com o desenho das abas. Opções em níveis, como os modelos prontos, usam `EscolhasPorNivel`: uma coluna por nível. A escolhida ganha contorno azul e fundo claro; com arte, ganha também o desenho de certo no canto. Poucas opções curtas ficam lado a lado, com a marca redonda.
 - **Texto:** Na Faísca, uma ou duas palavras e sempre uma figura.
 - **Para todos usarem:** O que mostra a escolha é o contorno. A certa e a que ainda falta têm também desenho e palavra.
 
@@ -27,5 +27,5 @@
 
 ## No código
 
-- **Parte de:** `faisca-card.tsx` e OpcoesComFigura
+- **Peça:** `Escolhas`, `EscolhasPorNivel`, `Pergunta` e `EscolhaCurta`, em `packages/ui/src/kids/escolha.tsx`
 - **Substitui:** Alternativas do formulário genérico, `.option` das bibliotecas, chips dos Recados
