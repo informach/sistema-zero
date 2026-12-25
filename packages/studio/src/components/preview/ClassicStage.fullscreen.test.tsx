@@ -3,7 +3,9 @@ import { act, fireEvent, render, screen } from '@testing-library/react'
 import { createEmptyProject } from '#core'
 import { StudioStoresContext } from '../../state/storesContext'
 import { createStudioStores } from '../../state/studioStores'
+import { STANDALONE_CONFIG, StudioConfigProvider } from '../../studio/config'
 import { StudioLayoutProvider } from '../../studio/layoutContext'
+import { StudioExecutionProvider } from '../../studio/observation'
 import { ClassicStage } from './ClassicStage'
 
 /**
@@ -46,7 +48,7 @@ afterEach(() => {
   else delete (document as { fullscreenElement?: unknown }).fullscreenElement
 })
 
-function palco() {
+function palco(faisca = false) {
   const stores = createStudioStores({ persistence: 'none' })
   stores.project.setState({
     project: createEmptyProject('01J0000000000000000000TELA', 'Meu jogo'),
@@ -56,9 +58,21 @@ function palco() {
   render(
     <StudioStoresContext.Provider value={stores}>
       <StudioLayoutProvider value={{ width: 1440, isNarrow: false, isCompact: false }}>
-        <ClassicStage subject="game" phone={false} cards="error">
-          <div />
-        </ClassicStage>
+        <StudioConfigProvider value={{ ...STANDALONE_CONFIG, faisca }}>
+          <StudioExecutionProvider
+            value={{
+              editingAccess: 'author',
+              autoRun: true,
+              requireIsolatedPreview: false,
+              muted: false,
+              soundControl: true,
+            }}
+          >
+            <ClassicStage subject="game" phone={false} cards="error">
+              <div />
+            </ClassicStage>
+          </StudioExecutionProvider>
+        </StudioConfigProvider>
       </StudioLayoutProvider>
     </StudioStoresContext.Provider>,
   )
@@ -103,5 +117,18 @@ describe('a tela cheia do palco', () => {
       avisar()
     })
     expect(screen.getByRole('button', { name: 'Tela cheia' })).toBeTruthy()
+  })
+})
+
+describe('o alto do lado do jogo na Faísca', () => {
+  it('liga e desliga o som do jogo ao lado da tela cheia', () => {
+    palco(true)
+    fireEvent.click(screen.getByRole('button', { name: 'Desligar o som do jogo' }))
+    expect(screen.queryByRole('button', { name: 'Ligar o som do jogo' }) !== null).toBe(true)
+  })
+
+  it('nas outras faixas o botão não aparece', () => {
+    palco()
+    expect(screen.queryByRole('button', { name: 'Desligar o som do jogo' }) === null).toBe(true)
   })
 })

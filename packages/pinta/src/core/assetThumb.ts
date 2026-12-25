@@ -1,7 +1,7 @@
 /**
  * A "cara" de um asset: o que a miniatura da galeria mostra dele.
  *
- * Mora aqui, fora do `AssetCard`, porque não é só do card: o seletor
+ * Mora aqui, fora de `gallery/miniatura.tsx`, porque não é só da galeria: o seletor
  * "Trazer um desenho" do editor de vetor insere EXATAMENTE o que a miniatura
  * mostra (é o que torna o seletor WYSIWYG), e o caminho de inserção precisa
  * destes dois em teste PURO, sem React.

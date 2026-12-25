@@ -402,7 +402,7 @@ test('editor: o jogo D abre nos blocos do Estúdio e roda na prévia', async ({ 
   const erros: string[] = []
   page.on('pageerror', (erro) => erros.push(erro.message))
   await page.goto(`http://127.0.0.1:${process.env.JOGO_D_EDITOR_PORT ?? 5196}/`)
-  await page.getByLabel('Importar projeto').setInputFiles({
+  await page.locator('input[name="project-import-file"]').setInputFiles({
     name: 'jogo-d.szproject.json',
     mimeType: 'application/json',
     buffer: projeto,

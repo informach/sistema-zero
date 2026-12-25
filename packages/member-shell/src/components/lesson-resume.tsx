@@ -21,6 +21,18 @@ interface Props {
  */
 export type RereadLesson = () => Promise<boolean>
 
+/** O que a parte tem de principal: o que a criança faz vem antes do que ela vê e lê. */
+const PRINCIPAL = ['studio', 'pinta', 'molda', 'pensa', 'conheca', 'quiz', 'video']
+
+function conteudoDasPartes({ blocks, sections }: LessonDetailView): string[] | undefined {
+  if (!sections?.length) return undefined
+  const tipos = new Map(blocks.map(({ id, kind }) => [id, kind as string]))
+  return sections.map(({ blockIds, workspaceBlockId }) => {
+    const daParte = [...blockIds, workspaceBlockId ?? ''].map((id) => tipos.get(id) ?? '')
+    return PRINCIPAL.find((tipo) => daParte.includes(tipo)) ?? daParte.find(Boolean) ?? ''
+  })
+}
+
 const semReleitura: RereadLesson = async () => false
 
 function lerAula(
@@ -114,7 +126,7 @@ function ResumeAccountLesson({
         key={result.status}
         estado={result.status === 'error' ? 'falhou' : 'lendo'}
         aula={lesson.title}
-        partes={lesson.sections?.length ?? 1}
+        conteudos={conteudoDasPartes(lesson)}
         voltar={voltar}
         capa={capa}
         tentarDeNovo={onRetry}

@@ -110,22 +110,66 @@ Recibo: `docs/qa/multiplayer/MP-51-REFERENCIAS-20261224.md`; guia da equipe:
   dinâmico de um módulo que o modo já carrega vira um pedaço próprio.
 - Texto da tela da criança: "a sala", "a sua vez", sem "servidor" nem "pais" (o teste confere).
 
-## O Estúdio do Explorador com o desenho novo da Faísca (24/12/2026)
+## O Estúdio nas peças do design system, do Construtor ao Realizador (25/12/2026)
 
-Pedido dela: a tela do Explorador estava diferente da da Faísca. Vale no Estúdio livre e no bloco de aula.
-- **Igual nas duas** (`cenaDrawerCss`, escopo `ambas`): mesa com pontinhos, coluna branca de cantos redondos,
-  zoom em botões redondos (o Explorador tem também o "centralizar", `dressZoomButtons`), lixeira sem cartão, o
-  retorno do encaixe e o "Começar" tracejado na mesa vazia (`attachExploradorEditor`: com a palavra e sem falar
-  sozinho).
-- **Próprio do Explorador:** o nome embaixo da gaveta (quadrado de 72 px; 64 em tela baixa), a palavra nas
-  miniaturas, Blocos e Ponte, Zappy, Versões, ⋯ e "Mais blocos".
-- ⚠️ **A barra de cima tem duas camadas de regra.** Na plataforma o `<html data-band>` aplica as regras
-  `[data-band] .sz-bar …`, mais fortes que as da faixa: por isso as do Explorador usam `.sz-bar.sz-bar` e vêm
-  depois. O playground não tem `data-band`: conferir a tela só nele engana. Ponha
-  `document.documentElement.dataset.band` e o `faixa-tokens.css` do Kids antes de olhar.
-- **"Uma mudança, um teste" é uma linha** (`.sz-lembrete`): frase curta e dois botões redondos (Ouvir, Versões).
-- **Painel de arrumação:** as duas faixas usam `.sz-cena-arrumacao--faixa`; tirar o cenário fica no cartão. No
-  tablet deitado (`--explorador`) os títulos vão ao lado das figuras, e nada rola em 1024 × 768.
+As telas são as dos canvases das faixas ("Editores"). Quem manda é `usePecasDoKids()`: ligado (community-kids,
+playground com `?faixa=`), o Estúdio usa `@sistemazero/ui/kids`; desligado (Admin, Família, testes), o desenho de
+sempre. A barra do alto é a `BarraDaFaixa` nas sete faixas (`useBarraDoKids()`: Faísca e Explorador sempre, as outras
+no Kids). Na Faísca ela leva o Desfazer com a palavra, e "Mais opções" só existe quando algo não coube; dentro
+da aula em tela cheia ela recebe os botões da aula. O miolo (palco claro, mesa, gaveta de baixo) segue
+`useTelaDoKids()`: Explorador sempre, do Construtor em diante só no Kids; a Faísca tem o palco dela.
+
+**Antes de desenhar algo, procure aqui.** Nenhuma tela do Estúdio monta botão, campo, aviso ou espera à mão:
+
+| Para | Use |
+|---|---|
+| Botão | `Button` (`ui-internal`): `variant` diz o papel, `icone` só aparece no Kids e tira o emoji do texto |
+| Janela | `Modal` e `ConfirmDialog`; `kids={{ largura }}` escolhe a medida; o X fecha, então `closeLabel` só vale fora do Kids |
+| Pé da janela | `PeDaJanela` (no Kids o principal vem primeiro) e `BotaoDeDesistir` ("Agora não") |
+| Escrever, escolher numa lista, marcar | `CampoDaJanela`, `ListaDaJanela`, `CaixinhaDaJanela` |
+| Coisas guardadas, uma por linha | `LinhasDaJanela` e `LinhaDaJanela` |
+| Nota e falha numa janela | `NotaDaJanela` |
+| Parte pequena abrindo | `Abrindo`; área inteira é `EditorSkeleton` ou `EsperaDoEstudio` |
+| Recado curto em cima de uma área | `AvisoDaArea`; a área que não abriu é `EstudioNaoAbriu` |
+| Problema do jogo ou do código | `layout/CartaoDeProblema` |
+| Abas da gaveta de baixo | `layout/AbasDaGaveta`, com o conteúdo de `classicDockTabs` ou do `ProDock` |
+| Partes em tela menor (Blocos e Jogo; no Pro do celular, Arquivos, Código, Jogo e Saída) | `AbasDaTela`, por `TabStrip daTela` ou direto |
+| Alto do jogo e Rodar/Parar | `preview/CabecalhoDoJogo`; mostrar ou esconder o jogo é `useLadoDoJogo` |
+| Desenho do tipo de arquivo | `code/LadrilhoDoArquivo` |
+| Materiais do projeto | `assets/tabs/common` (`CartaoDoMaterial`, `GradeDosMateriais`, `AcaoDoMaterial`) |
+| Galerias de trazer | `assets/pecasDaGaleria` (procurar, cartão, "abrindo, não abriu, vazia", revisão do Molda) e `trazer/TrazerPecas` |
+| Extensão ou exemplo em "Mais blocos" | `extensions/CartaoDoConjunto` |
+
+- **CSS:** `styles/kids.css` (barra, jogo, painéis), `gavetas.css` (Blockly), `codigo.css` (Monaco), `pro.css` (Estúdio
+  de código) e `janelas.css`. As quatro últimas ficam fora de `@layer`: o CSS que o Blockly injeta e as utilitárias
+  venceriam. Toda regra que muda uma tela de outros apps começa em `[data-sz-kids]`.
+- **Gavetas:** `blockly/drawerCategory.ts` desenha a linha da coluna, `titledFlyout.ts` abre espaço para o título e
+  `blocks/AltoDaGaveta.tsx` escreve o nome e o "Fechar a gaveta". Os nomes das gavetas não mudam: os cursos gravados
+  falam deles.
+- **Painel do Zappy:** no Kids abre no lugar do jogo (`lugarDoPainel` do `Shell`, por portal), e não por cima.
+- **Textos:** `core/i18n/shared` é só o que a LISTA de projetos usa; o do editor mora em `editor` e o do código em
+  `pro`. Chave do editor em `shared` reprova `initialBundleBudget.test.ts` (120.000 bytes comprimidos).
+- ⚠️ No playground, os blocos Python, o Pro rodando e a imagem do Zappy não existem: fotografe até "Preparando".
+
+## O Estúdio do Explorador no design system (25/12/2026)
+
+É a página 7c do canvas do Explorador. Vale no Estúdio livre e no bloco de aula, com as peças de
+`@sistemazero/ui/kids`. O jogo escuro continua só na Faísca.
+- **Barra:** `layout/topbar/BarraDaFaixa.tsx` sobre a peça `BarraDoEditor`; a `Topbar` guarda o que cada botão
+  faz. Sem espaço, os botões entram em "Mais opções": abaixo de 896px Versões, Apoios e a ajuda; abaixo de 640px,
+  também Desfazer e Refazer (`layoutBreakpoints.ts`). "Mais opções" e a ajuda abrem no lugar do jogo.
+- **Mesa:** Achar os blocos, Aumentar, Diminuir e Lixeira são botões de verdade (`BotoesDaMesa`), fora do SVG. Os
+  controles do Blockly ficam escondidos. A lixeira é `[data-sz-lixeira]`: roteiro e teste procuram por ela, e não
+  por `.blocklyTrash`, que continua nas outras faixas.
+- **Jogo:** `.sz-jogo` em `styles/kids.css`. O selo é `[data-sz-selo-do-jogo]`; o lembrete é o `.sz-lembrete`;
+  Personagens e Cenários estão em `ArrumacaoExplorador.tsx`, com as ações escritas ao lado do título. Quando falta
+  altura, quem diminui é a cena.
+- **Recados por cima do jogo:** `AvisoDaPrevia` (travou, preparando, não abriu) e `ProStageState` (parou). No Kids
+  usam a peça `AvisoNoPalco`; no admin e na Família, o cartão de sempre.
+- **Primeiros passos** (`FirstStepsTour`): dois balões, um ao lado das gavetas e outro ao lado do jogo.
+- **Na aula**, a atividade põe Recomeçar, Reduzir e Enviar na barra pelo `useStudioHostChrome().actions`; depois do
+  envio, "Compartilhar" chama `StudioHandle.openShare()`, só quando a aula deixa compartilhar.
+- ⚠️ O playground só fica igual ao app com `?faixa=explorador`, que liga o `PecasDoKids`, o `data-band` e a régua.
 - ⚠️ O "Começar" pulsa sem parar: no Playwright, toque no ponto da tela (`page.mouse.click`).
 
 ## MP-50: a cópia exportada de um jogo com Multiplayer (24/12/2026)
@@ -205,6 +249,8 @@ Pedido dela: a mesa era 3D e os personagens prontos eram figuras planas em pé. 
   rosto do Carinha. O balão roxo só aparece em quem não tem aquele rosto (Molda e Zappy).
 - **Dois na mesma casa** ficam lado a lado (`sideBySide`, `LADO_A_LADO`), cada um do lado de onde veio. É só o
   desenho: a casa, o Encostar e o estado são os de sempre.
+- **No palco 2D, quem anda passa na frente** (decisão dela, 25/12/2026): `P.frente` é a ordem de desenho e de
+  toque durante o jogo. `P.order` é a ordem da criança ("Pôr atrás", "Pôr na frente"), que volta no recomeço.
 - ⚠️ `runtimeStage.ts` e `runtimeView3D.ts` viram UM texto só, no mesmo escopo: função com o mesmo nome nas duas
   substitui a outra em silêncio (um `animate` da vista apagou a estrela que voa e o pulso dos botões).
 - ⚠️ No Windows, o Chromium do Playwright trava quando é aberto pelo Bun: os roteiros de navegador rodam no Node.
@@ -262,46 +308,34 @@ o toque nele não faz nada. O `project-play-activity.tsx` do member-shell liga s
 ponto da tela (`page.mouse.click`). Prova: `community-kids/e2e-scenes/project-play.spec.ts` (os sete cursos
 da Faísca).
 
-## A galeria do Estúdio da Faísca (18/12/2026)
+## "Meus jogos": uma galeria só para as sete faixas (25/12/2026)
 
-Canvas "Galeria do Estúdio da Faísca (5–6 anos): proposta"
-(https://claude.ai/artifact/PwyWKV3JH8E9KFaq5tyPkD); ela aceitou as cinco recomendações. Só a
-Faísca muda; as outras faixas seguem com a lista de sempre (e os nomes dos e2e).
-- **Onde:** `ProjectList` com `bandVisual === 'faisca'` carrega `projects/faisca/FaiscaGamesGallery.tsx`
-  SOB DEMANDA (a lista está no teto do `initialBundleBudget`). A lógica fica na `ProjectList` (a
-  leitura, `refreshProject`, `openCreation`, a criação); a galeria só desenha. `reload` agora marca
-  `loadFailed` (o cartão "Seus jogos não vieram agora") e lança; quem chama engole.
-- **Peças:** as primitivas da Faísca (`fx-bloco`, `fx-peca`, `fx-balao`, `fx-botao`, `fx-ouvir`,
-  `fx-carta`, a espera) vêm de `@sistemazero/ui/faixa-faisca.css`, as MESMAS do Kids; o arranjo é
-  `.sz-fx-*` no fim do `studio.css`. ⚠️ No Kids o `studio.css` vem ANTES das primitivas: regra que
-  muda um `.fx-*` precisa de duas classes (`.fx-bloco.sz-fx-comeco--branco`).
-- **Tela:** título "Meus jogos" com Ouvir (lê a tela, nunca nome de jogo), o selo de guardar e os
-  Apoios; o Zappy; "Continuar" (o mais recente); "Criar um jogo" e "Começar de um modelo" (só com a
-  Cena Viva oferecida); "Todos os meus jogos" em ladrilhos 4:3, do mais novo ao mais antigo, "Ver
-  mais jogos" depois de 6. Saem Importar, Procurar, chips, ordem, faixa lilás, KitGallery, etiquetas,
-  data e o "Abrir" separado. Projeto preservado/migração pendente segue com o `ProjectCard` de sempre.
-- **Ladrilho:** a foto é o botão (`aria-label` = nome); sem foto, a figura do palco ou da mesa
-  (`StageFigure`/`TableFigure`, exportadas da janela de escolha); selo "No palco"/"Na mesa 3D"/"Outro
-  jogo" (`faiscaPlace.ts`: lê `szCenaViva.palco` da partição de blocos, inclusive no armazenamento
-  regional, sem campo novo no formato); "Minha ideia" para `ideia-<32 hex>`; nome com Ouvir
-  `textoLivre`; "⋯" de 56 px com "Fazer uma cópia" e "Tirar daqui" (segurar 550 ms diz o nome).
-- **Tirar daqui:** some na hora, aviso com "Desfazer" por 6 s (`FAISCA_UNDO_MS`); o `deleteProject`
-  só ao vencer, ao tirar outro, ao abrir um jogo, ao fechar o aviso ou ao desmontar. O apagado fica
-  escondido até a lista reler. "Fazer uma cópia": `duplicateProject(id, {name})` (opção nova da
-  store) com `faiscaCopyName` ("Nave 2", nunca "(cópia)").
-- **Nome que nasce** (`faiscaNames.ts`): Cena Viva 2D "Zappy na praia", 3D "Zappy na mesa", modelo =
-  o nome dele; número se repetir, sem diferença de maiúsculas. Só na Faísca (`createCenaViva`).
-- **Escolha do palco** (`CenaVivaStartDialog`, `mode === 'faisca'`): a caixa `sz-fx-janela` com
-  blocos `fx-bloco`, Ouvir em cada escolha e "Voltar" grande; nomes, falas e `data-sz-start` iguais.
-- **Modelos** (`faiscaModels.ts`, `FaiscaModelsDialog.tsx`): "Pula com a luz", "Dança dos sinos",
-  "Acende e apaga" e "Monte seu céu", achados PELO NOME nos exemplos da Cena Viva, com a fala de cada
-  um para a criança. Decisão dela: só aparecem os que cabem no repertório (`grantedBlockIds`);
-  com o pacote essencial, só os dois primeiros. Cria por `buildProjectFromIR` + `persistProject`
-  (`handleCreateFromModel`), com a oferta, o `authorizeJavaScript('classic')` e a conferência dos blocos.
-- **Voz:** `StudioHostChrome.listen` (novo): o host desenha o Ouvir (o Kids passa o
-  `renderZappyPlatformListen`, a voz do Zappy). Sem ele, a voz do aparelho (`FaiscaListen`).
-- Testes: `projects/__tests__/ProjectList.hostChrome.cases.tsx` ("ProjectList × faixa", os casos da
-  Faísca reescritos: peças, selo, ⋯, cópia, Tirar com Desfazer) e `projects/faisca/*.test.ts`.
+- **Onde:** `ProjectList` lê a lista, confere o direito de criar e grava; `projects/galeria/` diz o que
+  cada toque faz; o desenho é a `Galeria` de `@sistemazero/ui/kids/galeria`, a mesma do Pinta, do
+  Molda e do Pensa. Sem faixa (Família, Escola, playground) é a do Realizador, a original. O que muda
+  de uma faixa para a outra está em `regrasDaGaleria` (`ui/src/kids/galeria/assunto.ts`).
+- ⚠️ A galeria, o "Novo projeto" e os Apoios chegam por `lazy`: as peças e os ícones passariam do teto
+  do `initialBundleBudget`. `ProjectList` não importa `@sistemazero/ui/kids` nem `lucide-react`.
+- **Começar** (`comecar-um-jogo.tsx`, Faísca e Explorador): "Onde vai ser o seu jogo?" (no palco, na
+  mesa 3D ou outro jogo), "Começar de um modelo"/"Mudar um pronto" e "Outros tipos de jogo". Na
+  Faísca o jogo nasce com nome (`nomes.ts`); no Explorador a criança dá o nome. A pergunta da Faísca
+  sai DENTRO do toque (`perguntar-onde.ts`): o iOS só libera a voz assim. Os prontos são achados PELO
+  NOME nos exemplos da Cena Viva (`jogos-prontos.ts`) e só aparecem os que cabem no repertório.
+- **Novo projeto** (`components/projects/NewProjectModal.tsx`), do Construtor em diante e no "Outro
+  jogo": a linguagem, blocos ou código e o ponto de partida. A linguagem, o jeito e o palco são
+  `radio`; os pontos de partida são botões com `aria-pressed`.
+- **Trazer** (`trazer-um-jogo.tsx`): até o Explorador, uma janela com um adulto; depois, direto ao
+  arquivo. `importProjectFile.ts` lê sob demanda e devolve a recusa por chave (`importRefusal.ts`); a
+  frase de cada uma mora em `RECUSAS`. Teste que importa um arquivo carrega o módulo antes.
+- **Jogo antigo** (`jogo-antigo.ts`): "Este jogo é antigo e não abriu", com a cópia guardada e o baixar.
+- **No celular** (menos de 40rem, Explorador), tocar num jogo abre "Jogar" e o aviso de que os blocos se
+  mudam no computador ou no tablet. Python e Pro abrem direto. "Só jogar" e "Ver rodando" são `jogar.tsx`.
+- **O selo do lugar** (`lugares.ts`): lê `szCenaViva.palco` da partição de blocos, também no armazenamento
+  regional, sem campo novo no formato.
+- **Tirar daqui:** some na hora, com 6 s para trazer de volta (`DESFAZER_MS`); depois vira a marca do
+  servidor por 30 dias. Sem as marcas (Família, Escola), a pergunta vem antes e o jogo é apagado de vez.
+- **Voz:** quem hospeda dá o Ouvir (`PecasDoKids`); sem ele, a galeria sai sem o botão.
+- Testes: `projects/__tests__/ProjectList*.cases.tsx` e `projects/galeria/*.test.ts(x)`.
 - **Marcas do host** (lote 2, `projects/gameMarks.ts`, `ProjectListProps.gameMarks`, tipo
   `StudioGameMarksAdapter`): o host (Kids) lê as marcas UMA vez por lista montada, depois da
   primeira leitura. Os tirados somem da lista (todas as faixas; os nomes em uso seguem contando
@@ -363,7 +397,7 @@ editores"). O desenho é compartilhado: `@sistemazero/ui/editor-frame` (`EditorF
 - **Quando**: `StudioHostChrome.frame?: EditorFrameInfo | null` (`studio/host-chrome.ts`, espelho
   do `HostChrome.frame` do member-shell). Só a conta adulta do Família manda (`/estudio` →
   `StudioFullClient` → `useHostChrome`). `components/layout/frame/useStudioFrame.ts` devolve o
-  `frame`, menos na Faísca (barra própria, `null`). Sem `frame` a `Topbar` e o `Shell` são os de
+  `frame`, menos na Faísca (`null`: a barra dela é a do design system). Sem `frame` a `Topbar` e o `Shell` são os de
   sempre, com o mesmo DOM (o Zappy, o ⋯ e o Compartilhar viraram variáveis usadas nos dois ramos).
 - **Cabeçalho marinho** (no lugar da `.sz-bar`): menu do host, `back` do chrome ("Voltar para
   Criar"), o seletor das quatro ferramentas, o título = nome do projeto com o lápis (o `rename` da
@@ -401,7 +435,7 @@ a parte das outras faixas. Decisões dela: a janela única "só 13+"; o "mudou n
 desenho do jogo ainda é diferente.
 - **A lógica de trazer saiu das janelas** (`components/assets/importers/`): `usePintaImporter`,
   `useMoldaImporter` e `useTeamImporter` (lista, cancelamento por projeto, `add`, `busyId`, erro).
-  As janelas antigas usam os mesmos hooks e seguem com os testes de antes. O `add` do Pinta aceita
+  As janelas de uma fonte só usam os mesmos hooks e seguem com os testes de antes. O `add` do Pinta aceita
   `{refresh}` ("Atualizar no jogo": troca a imagem, mantém o nome) e `{background}`; só fecha com
   `closeAfterAdd`. As regras puras moram em `trazer/trazerModel.ts` (busca sem acento, ordem,
   contagens, "mudou" = `drawing.updatedAt > asset.libRevision`, "Novo no Pinta" = fora do jogo e
@@ -420,7 +454,8 @@ desenho do jogo ainda é diferente.
   outros ("3 de 4 trazidos. Não deu certo: …"), o do projeto vira Atualizar, a revisão do Molda
   pergunta na barra. Copiar o nome de código. Abre da "Materiais do jogo" e do trilho do Pro
   (`ProAssetPaths`, só JavaScript).
-- Python, adultos, aulas sem faixa e Admin: as janelas de sempre.
+- Python, adultos, aulas sem faixa e Admin: as janelas `PintaImportDialog`, `MoldaImportDialog` e
+  `TeamImportDialog`, com o cartão e os avisos de `pecasDaGaleria.tsx`.
 - ⚠️ O `Modal` tem `max-w-[640px]` na base e o `cn` só junta classes: janela mais larga precisa do
   `!` (`max-w-[96vw]!`). Sem ele as duas janelas ficavam com 640 px (a prévia ia para cima).
 - ⚠️ O `accent-soft` do tema kids é um azul escuro: ficha escolhida é o azul chapado com texto claro.
@@ -604,19 +639,15 @@ palavra) e as palavras TAMBÉM na Faísca (antes a Faísca era só figura e voz)
   das gavetas branca com os cantos da direita redondos e gavetas de 86 px. O zoom vira botões
   redondos desenhados ATRÁS da figura do Blockly, dentro do grupo de cada botão
   (`dressZoomButtons` em `blockly/workspaceControls.ts`; a figura fica transparente e continua
-  recebendo o toque), com um traço até a lixeira (`sz-dock-traco`) e sem o cartão (desde 24/12/2026
-  também no Explorador).
-- **Barra de cima da Faísca** (`Topbar.tsx` + `[data-sz-faisca] .sz-bar` em `studio.css`): os apoios
-  (`CreatorPresentationControls lado="fim"`) saem da esquerda e vão para a direita, entre o som e o
-  desfazer; quadrados brancos de cantos 16 com fio e degrau; marca de 2rem; nome e "Salvo" em
-  pílulas; o Compartilhar amarelo com degrau. As classes não mudaram (os testes conferem a
-  `className` exata dos botões).
+  recebendo o toque), com um traço até a lixeira (`sz-dock-traco`) e sem o cartão. O Explorador tem
+  botões próprios (`BotoesDaMesa`).
+- **Barra de cima da Faísca**: desde 25/12/2026 é a `BarraDaFaixa` do design system, a mesma das outras
+  faixas (ver a seção das peças). O som do jogo mora no alto do palco (`SomDoJogo.tsx`), junto da tela cheia.
 - **Palco escuro** (`runtimeStage.ts`, `runtimeView2D.ts`): fundo `#1b2547`, botões redondos com
   degrau (Rodar verde, Parar vermelho, Começo azul), estrelas douradas vazadas; o tabuleiro cobre a
   cena inteira (`LEFT = TOP = 0`, `CELL_W = W/6`, `CELL_H = H/4`), com a grade tracejada branca e,
   parado, a casa do escolhido dourada. Catraca do motor: 72.252 (teto 73.150 mantido).
-  Cabeçalho do palco (`sz-pro-stage__head--cena`): título maior, pílula com bolinha, traço antes do
-  "Jogo maior". Na Faísca o palco nasce com 44% da largura (`BlocksMode`, `[56, 44]`).
+  O alto do palco é o `CabecalhoDoJogo` das outras faixas. Na Faísca o palco nasce com 44% da largura (`BlocksMode`, `[56, 44]`).
 - **Painel de arrumação escuro** (`CenaArrumacao.tsx` + `.sz-cena-*`): o painel vai até o fim da tela
   (pedido dela). Duas colunas em grade: Personagens (as miniaturas QUEBRAM LINHA, nada escondido numa
   rolagem de lado; com rolagem o tracejado do "+" saía cortado) e Cenários com o traço.
@@ -678,10 +709,10 @@ palavra) e as palavras TAMBÉM na Faísca (antes a Faísca era só figura e voz)
 - **Parado** (F2): o Parar e o Começo do palco mandam `{acao: 'parar'}`; a prévia guarda
   `cenaHeld` e publica `ProRunState.held` (pílula "Parado", botão "Rodar", sem o cartão por cima).
   Arrumar, pelo palco ou pelo painel (a prévia escuta as filas), também segura o jogo.
-- **Controles do Blockly** (A6): na Faísca e no Explorador, zoom e lixeira num cartão
-  (`DockCard`, `.sz-dock-card`); a Faísca sem o botão de centralizar. **Tocar para pôr** (F5):
+- **Controles do Blockly** (A6): na Faísca, zoom e lixeira sem o botão de centralizar; no Explorador,
+  `BotoesDaMesa`. **Tocar para pôr** (F5):
   `revealBox` rola o mínimo, fora do cartão, e numa pilha mais alta que a tela mostra o fim dela.
-- **Som** (F10): o botão de som da barra da Faísca (`uiStore.soundOff`) só aparece quando o host
+- **Som** (F10): o botão de som do palco da Faísca (`uiStore.soundOff`) só aparece quando o host
   não passa `projectMuted` (que continua mandando; `StudioExecutionPolicy.soundControl`).
 - Catraca do motor (`cena-viva/__tests__/runtime.test.ts`): 66.947 antes da proposta, 65.550
   depois do L2 (a faixa saiu do jogo), **68.224 depois do L4**, 68.461 com a conferência
@@ -775,12 +806,11 @@ palavra) e as palavras TAMBÉM na Faísca (antes a Faísca era só figura e voz)
   `pensaIdeaProjectsExisting(boardIds, {namespace, signal})` (15/12/2026) devolve os quadros que já
   têm o projeto `ideia-<quadro>` neste aparelho: o selo "No Estúdio" da galeria do Pensa. Só lê.
 - Prop `pensaIdea?: StudioPensaIdea {story, projectId, onBack?}`: com o projeto aberto igual a
-  `projectId`, o `StudioCore` mostra a faixa `studio/IdeaStrip.tsx` (carregada sob demanda, fora do
-  pacote de abertura): o palco e os três passos com o ícone da ação e "Feito", recolhível, com
-  "Voltar ao meu plano" (`onBack`). CSS `.sz-idea-*` em `styles/studio.css`.
-- Leitura que falhou (16/12/2026, Estados da Faísca parte 2): `story: null` com `retry` mostra a
-  faixa no estado `data-idea-state="failed"`, com "Sua ideia não veio agora" (`IDEIA_NAO_VEIO`,
-  `.sz-idea-failed`) e "Tentar de novo". Quadro que não é dela continua sem faixa (o host não passa
+  `projectId`, o `StudioCore` mostra "Minha ideia" (`studio/IdeaStrip.tsx`, sob demanda), a mesma peça
+  da missão (`PainelComResumo`): o palco, os três passos com "Feito" e "Voltar ao meu plano" (`onBack`,
+  que guarda antes de sair). "Mais opções" ocupa o mesmo lugar (`use-lugar-das-opcoes.ts`).
+- Leitura que falhou: `story: null` com `retry` mostra a linha do pé com "Sua ideia não veio agora"
+  (`IDEIA_NAO_VEIO`) e "Tentar de novo". Quadro que não é dela continua sem nada (o host não passa
   `pensaIdea`).
 - Testes: `cena-viva/__tests__/pensaStory.test.ts`, `projects/pensaCenaProject.test.ts` e
   `studio/IdeaStrip.test.tsx`.
@@ -1062,12 +1092,9 @@ transporte canônico, com as mesmas marcas. Detalhes: `docs/implantacao/escola/R
   em `allowExtensions` (quem ganhou os blocos dela). Colar blocos `sz_cv_*` num projeto sem ela
   continua recusado (`blockClipboard.ts`).
 - **Nova criação** (`ProjectList.cenaVivaCreation?: 'faisca' | 'explorador'`, decidido pelo host):
-  com a Cena Viva em `allowedExtensions` e o JavaScript liberado, "Novo projeto" (cabeçalho e
-  cartão) abre `components/projects/CenaVivaStartDialog.tsx` (sob demanda): "No palco" ou "Na mesa
-  3D", pela figura (as artes prontas do palco) e com "Ouvir" (`core/deviceSpeech.ts`, a voz do
-  aparelho, a mesma do "segurar para ouvir"); na Faísca a pergunta é dita ao abrir e não há texto
-  de dica. O Explorador tem "Outro jogo", que abre o `NewProjectModal` de sempre. A escolha vira
-  `NewProjectCreateOptions { kind: 'cena-viva', palco }`: passa pelo `authorizeJavaScript('classic')`
+  com a Cena Viva em `allowedExtensions` e o JavaScript liberado, começar um jogo abre a escolha do
+  lugar (`projects/galeria/comecar-um-jogo.tsx`): "No palco" ou "Na mesa 3D" e, quando há outros,
+  "Outro jogo", que abre os outros tipos ou o `NewProjectModal`. A escolha do palco: passa pelo `authorizeJavaScript('classic')`
   do host e cria pelo `projectStore.createProjectFromIR` com `cena-viva/starter.ts`
   (`cenaVivaStarterIR`: o palco nos dados `szCenaViva`, o gato pronto em cena e escolhido, nenhum
   chapéu). O nome é o padrão da lista ("Meu projeto N").
@@ -1584,7 +1611,8 @@ hosts. Só CSS e API pública do Blockly 12 dentro dos blocos.
   selo "Salvo"
   (único; a frase da nuvem do host vai na dica, e a nuvem só aparece com aviso/erro), rótulos do
   Compartilhar, `iframe[title="Pré-visualização"]`, "Organizar blocos", o TEXTO dos rótulos das
-  categorias (ícones vêm por classe/`::before`, nunca no texto), `.blocklyTrash`, um
+  categorias (ícones vêm por classe/`::before`, nunca no texto), `.blocklyTrash` (no Explorador,
+  `[data-sz-lixeira]`), um
   `studio-run` e um `studio-stop` visíveis.
 - **Gaveta** `ClassicDock` (sempre à vista, fechada com contadores; no estreito vira a aba
   "Mensagens"): Mensagens do jogo (sem os erros, no JS) e Problemas (erro do jogo, código da
@@ -2053,7 +2081,7 @@ Editor com 3 modos — Blocos (Blockly), Código (Monaco) e Ponte (sync bidireci
 
 A sessão não é latchada no `StudioCore`: uma atualização do progresso substitui o painel sem remontar o editor. O host abre `/estudio?missao=<id>` ou `/estudio/pro/<id>?missao=<id>`, sempre no jogo canônico `pensa-<32 hex>`. A entrada, saída ou troca de jogo Pro usa troca completa de documento; trocar apenas a missão no mesmo jogo mantém o editor montado. O Pro não instala extensões de blocos.
 
-CSS, estados, recolhimento e acessibilidade vêm de `@sistemazero/ui/pensa-mission-panel` e `tool-chrome.css`. Testes: `src/studio/TaskGuidePanel.test.tsx`; salvamento/navegação canônicos ficam em `community-kids/tests/pensa-mission-session.test.tsx`. Especificação: [reestruturação do Pensa](../../docs/plans/2026-10-16-pensa-reestruturacao-spec.md).
+O desenho, os estados e a acessibilidade vêm de `@sistemazero/ui/pensa-mission-panel`. "Mais opções" ocupa o mesmo lugar (`use-lugar-das-opcoes.ts`): enquanto ela está aberta, a missão é a linha do pé. Testes: `src/studio/TaskGuidePanel.test.tsx`; salvamento/navegação canônicos ficam em `community-kids/tests/pensa-mission-session.test.tsx`. Especificação: [reestruturação do Pensa](../../docs/plans/2026-10-16-pensa-reestruturacao-spec.md).
 
 **API pública** (`src/index.ts` — TUDO fora dela é interno; Fase 5 somou
 **`importProjectSnapshot(raw, {name?})`** — `src/projects/importSnapshot.ts`, importa um snapshot
@@ -2071,6 +2099,10 @@ autostart, SEM editor — para a página PÚBLICA de jogar do community-kids; su
 **i18n por instância:** `StudioI18nProvider` cria um tradutor puro para cada
 `StudioCore`; `locale="en"` usa o dicionário inglês real e duas instâncias na
 mesma página não disputam singleton. A store recebe o mesmo tradutor na factory.
+O inglês não vem com o Estúdio: `StudioCore` carrega `core/i18n/ingles.ts` sob demanda (nenhum app usa,
+e ele pesava no editor de toda criança). Teste que lê o inglês sem o `StudioCore`
+chama `acrescentarIngles`. Import dinâmico que alcança o `StudioCore` muda a divisão dos arquivos e
+engorda o modo Blocos: meça com `initialBundleBudget.test.ts`.
 
 **Núcleo + dois componentes** (`src/studio/`): `StudioCore.tsx` é o motor (provider de stores POR INSTÂNCIA + corpo: resolução de config, memoização de chave primitiva `allowedModesKey`/`resolvedModesKey`, sanitize/hydrate, `StudioHandle`, locale latch). A resolução de config (`resolveStudioConfig`/`resolveLearning`/`resolvePreviewSecurity`) fica AQUI; os wrappers só passam props cruas + defaults — duplicar a resolução re-hidrataria por cima das edições do aluno (guardado em `Studio.test.tsx`, que segue testando o `StudioCore` pelo alias). A **atividade com auto-correção** (fase 2) entra por contexto próprio (`src/studio/activity.ts`: tipos `LessonActivity`/`ActivityCheck` — união `structure`/`behavior`/`testcase`/`code` — + `StudioActivityProvider`/`useStudioActivity`, default `null`); o `ActivityPanel` é self-gating → `<StudioEditor>` nunca provê o contexto, então o editor puro não paga pela feature de aula. É **responsivo e montado nos DOIS layouts** (6º review): coluna lateral `w-80` no wide, faixa de topo `w-full max-h-[45%]` no narrow — sem isso o aluno em tela estreita (kids no celular) ficava sem "Verificar" e o gate reprovava em silêncio. O enunciado é markdown (autorado no admin/TipTap) renderizado por `renderLessonMarkdown` (`components/layout/lessonMarkdown.ts`, puro, escape-FIRST + subconjunto seguro). **Runner** (`src/activity/`): `structure.ts` (anda o IR, PURO — espelhado no members p/ recálculo server-side, mesmas fixtures), `harness.ts` (STRING pura injetada no sandbox: roda behavior/testcase/code no `load` e posta `checkResult`), `sandbox.ts` (iframe OCULTO via `buildPreviewDoc`, autentica por `ev.source`), `grade.ts` (nota ponderada), `useActivityRunner` (botão "Verificar" → `checksStore` por instância; `StudioCore` zera o `lastResult` no hydrate/unload p/ não vazar nota entre projetos). `StudioHandle.getActivityResult()` expõe o último resultado p/ o host anexar no envio (correção híbrida). Canal `checkResult` em `src/preview/types.ts`. Só CLÁSSICO (pro/WebContainer fora). ⚠️ **A CSP do preview NÃO libera `'unsafe-eval'`** (só `'unsafe-inline'`): por isso o harness roda o `code` do professor e LÊ globais (`readGlobal`) via `<script>` INLINE injetado (`createElement('script')`+`textContent`) — NUNCA `eval`/`new Function` (bloqueados pela CSP) — e isso também alcança as globais LÉXICAS (`let`/`const` de topo, que NÃO viram `window[...]`). Mexeu no harness? Re-verifique num BROWSER real (o `bun test` não enforça CSP). ⚠️ As definições da atividade VÃO ao aluno (feedback instantâneo) — anti-cola do gate é o `structure` recalculado no servidor.
 
@@ -6813,8 +6845,8 @@ SAÍRAM (o `tokens.test.ts` trava que nenhuma regra volte). Detalhes que custara
   Com o selo em `warn` ou `danger` ("Sem internet agora", "Não consegui guardar") também
   "neste aparelho": a cópia local sempre existe, e o cartão logo abaixo do selo não pode dizer o
   contrário dele (full review de 11/09/2026).
-- **Seta de voltar** (`components/layout/HostBackLink.tsx`): o quadrado `.sz-tool-back` com
-  `IconArrowLeft` ao lado do menu, `<a href>` com o nome no `aria-label`; clique simples chama
+- **Seta de voltar** (`VoltarDaPlataforma`, da galeria única em `ui/src/kids/galeria`): `<a href>` com o
+  nome no `aria-label`; clique simples chama
   `back.onNavigate()` (sem recarregar), com Ctrl/Cmd/Shift/Alt ou botão do meio o navegador cuida.
 - **Cartão do projeto**: `.sz-tool-card` (branco, 20px, sem borda aparente), título
   `.sz-tool-card-title` (Baloo 800 de 15px, a receita comum das galerias), "⋯" com `-mt-2.5 -mr-2.5`
@@ -6996,17 +7028,3 @@ Lumis do Arquipélago, que mora no member-shell (`components/arquipelago-rotina/
 morar aqui como `./lumi-editor` e saiu no mesmo dia: o Estúdio não depende de pacote de jogo
 (`@sistemazero/arquipelago-contracts` saiu das dependências). Ferramenta de jogo que precisar de
 Blockly fica na plataforma e pede só o visual por esta entrada.
-
-## "Meus jogos" do Explorador (24/12/2026)
-
-- Mora em `src/projects/explorador/` e chega por `lazy` no `ProjectList`; só com `bandVisual === 'explorador'`.
-- `ExploradorGamesGallery` monta a galeria comum de `@sistemazero/ui/creator-gallery-band-explorador-galeria`.
-- `ExploradorPlay` tem "Ver um pronto" e "Só jogar" (blocos e JavaScript clássico; Python e Pro não).
-- No celular (menos de 40rem), tocar num jogo mostra "Jogar" e o aviso de que os blocos se mudam no computador
-  ou no tablet; o editor segue a um toque. Python e Pro abrem direto.
-- "Tirar daqui" usa `gameMarks.ts`: a marca `removed` esconde por 30 dias; "Trazer de volta" resolve com `restored`.
-- A leitura do arquivo importado mora em `components/projects/importProjectFile.ts`, sob demanda, por causa do
-  `initialBundleBudget` (120.000 bytes gzip). Não a traga de volta para o `ImportButton`. Teste que importa
-  arquivo pré-carrega esse módulo, senão o `act` não o alcança.
-- Consumidor novo sob demanda pode partir pedaços dos modos (teto de 20 arquivos): ver os grupos em
-  `playground/vite.config.ts`.

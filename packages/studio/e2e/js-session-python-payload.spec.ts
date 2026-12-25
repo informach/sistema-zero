@@ -24,7 +24,7 @@ async function recordScripts(page: Page) {
 
 async function openNewProject(page: Page, pro: boolean) {
   await page.goto('/')
-  await page.getByRole('button', { name: '+ Novo projeto' }).first().click()
+  await page.getByRole('button', { name: 'Novo projeto' }).first().click()
   if (pro) await page.getByRole('dialog').getByText('Com código', { exact: true }).click()
   await page.getByRole('button', { name: 'Criar e abrir' }).click()
   await expect(page).toHaveURL(/\/editor\//)

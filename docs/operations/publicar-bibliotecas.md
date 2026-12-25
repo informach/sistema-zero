@@ -21,6 +21,11 @@ São milhares de atividades, e o gateway aceita 20 publicações por minuto: con
 deixe a aba à vista ou, melhor, use `publicar-bibliotecas.mjs`, na mesma pasta: ele roda no Node, abre uma
 aba só dele no Chrome já logado (com porta de depuração) e pode parar e recomeçar.
 
+No fim, rode `node docs/aulas-interativas-tecnico/qa/recibo-das-bibliotecas.mjs lista.json`: ele só lê o
+Admin, confere se cada atividade dos arquivos está publicada com o título certo e se nenhuma que saiu
+continua no ar, e grava os recibos (`qa/bibliotecas-na-staging.json` e os `cadastro-staging.json` da
+Matemática). Guarde os recibos num commit.
+
 O roteiro `docs/aulas-interativas-tecnico/qa/publicar-bibliotecas-no-admin.js`
 roda dentro da página do Admin, com a sessão de quem está logado, e usa as mesmas rotas dos botões:
 

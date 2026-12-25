@@ -1,0 +1,151 @@
+import assert from 'node:assert/strict'
+import { join } from 'node:path'
+import { runKidsComponentBrowser } from './fixtures/kids-component-browser.mjs'
+
+/**
+ * A moldura do Kids nas sete faixas: o menu do lado, o alto e a barra do celular e a conta, medidos
+ * e fotografados no computador, no tablet em pé e no celular. Só algumas: `FAIXA=inventor,faisca`.
+ */
+const LARGURA_DO_MENU = {
+  faisca: 276,
+  explorador: 268,
+  construtor: 260,
+  inventor: 252,
+  arquiteto: 240,
+  visionario: 236,
+  realizador: 232,
+}
+const faixas = process.env.FAIXA ? process.env.FAIXA.split(',') : Object.keys(LARGURA_DO_MENU)
+const perguntaAntes = ['faisca', 'explorador', 'construtor']
+
+await runKidsComponentBrowser(
+  {
+    entry: 'tests/fixtures/moldura-browser.tsx',
+    artifacts: 'moldura',
+    sessionId: '33333333-3333-4333-8333-333333333333',
+    async api(_pedido, url, send) {
+      if (url.pathname.endsWith('/unread-count')) return send({ count: 2 })
+      return send({ error: { code: 'UNAVAILABLE' } }, 503)
+    },
+  },
+  async ({ page, origin, artifacts, assertFonts }) => {
+    const janela = page.locator('dialog[open]')
+    const visivel = (alvo) => alvo.filter({ visible: true })
+    const conta = visivel(page.getByRole('button', { name: /^Menu da conta/ }))
+    const navegacao = visivel(page.getByRole('navigation', { name: 'Navegação principal' }))
+    for (const faixa of faixas) {
+      const foto = (nome) => page.screenshot({ path: join(artifacts, `${faixa}-${nome}.png`) })
+      const abrir = async (rota, largura, altura, jogo = '&jogo') => {
+        await page.setViewportSize({ width: largura, height: altura })
+        await page.goto(`${origin}${rota}?faixa=${faixa}${jogo}`)
+        await page.getByRole('heading', { name: 'Página de exemplo' }).waitFor()
+        await visivel(page.locator('.kz-contagem')).first().waitFor({ state: 'attached' })
+        // A faixa chega à raiz depois do primeiro quadro.
+        await page.waitForFunction((f) => document.documentElement.dataset.band === f, faixa)
+        assert.equal(
+          await page.evaluate(() => document.documentElement.scrollWidth > innerWidth),
+          false,
+          `${faixa} ${largura}: a página rola de lado`,
+        )
+        assert.equal(await navegacao.count(), 1, `${faixa} ${largura}: um menu só`)
+      }
+      const dedo = async (nome) => {
+        const pequenos = await visivel(
+          page.locator('.kz-menu :is(a, button, summary)'),
+        ).evaluateAll((nos) =>
+          nos
+            .map((no) => ({ nome: no.textContent, caixa: no.getBoundingClientRect() }))
+            .filter(({ caixa }) => caixa.height < 36 || caixa.width < 44)
+            .map(({ nome, caixa }) => `${nome} ${caixa.width}x${caixa.height}`),
+        )
+        assert.deepEqual(pequenos, [], `${faixa} ${nome}: alvo pequeno`)
+      }
+
+      // ── Computador ──
+      await abrir('/', 1440, 900)
+      if (faixa === faixas[0]) await assertFonts()
+      const menu = page.locator('#kids-app-sidebar')
+      assert.equal(Math.round((await menu.boundingBox()).width), LARGURA_DO_MENU[faixa])
+      await dedo('computador')
+      await foto('computador')
+      await conta.click()
+      await janela.waitFor()
+      await foto('conta')
+      await janela.getByRole('button', { name: 'Sair', exact: true }).click()
+      if (perguntaAntes.includes(faixa)) {
+        await page.getByText('Quer sair agora?').waitFor()
+        await foto('sair')
+        await janela.getByRole('button', { name: 'Sair', exact: true }).click()
+      }
+      await page.getByText('Não deu para sair agora').waitFor()
+      await foto('nao-saiu')
+      await janela.getByRole('button', { name: 'Continuar aqui' }).click()
+      assert.equal(await janela.count(), 0)
+      await conta.click()
+      if (faixa === 'faisca') {
+        await janela.getByRole('button', { name: 'Só para adultos' }).click()
+        await foto('adultos')
+      }
+      await janela.getByRole('button', { name: 'Esquecer este aparelho' }).click()
+      await page.getByText('Esquecer este aparelho?').waitFor()
+      await foto('esquecer')
+      await page.keyboard.press('Escape')
+      assert.equal(await janela.count(), 0)
+
+      // ── Um grupo aberto e a alça ──
+      if (!['faisca', 'explorador'].includes(faixa)) {
+        await navegacao.getByText('Criar', { exact: true }).click()
+        await navegacao.getByRole('link', { name: 'Pinta' }).waitFor()
+        await foto('grupo')
+      }
+      await abrir('/quarto', 1440, 900).catch((causa) => {
+        // Recolhido, o menu do lado não conta como navegação à vista.
+        if (!String(causa).includes('um menu só')) throw causa
+      })
+      await foto('recolhido')
+      await page.getByRole('button', { name: 'Mostrar menu' }).click()
+      await foto('alca')
+
+      // ── Na galeria o menu fica; na criação aberta, sai ──
+      await abrir('/pinta', 1440, 900)
+      await page.getByRole('button', { name: 'Abrir criação' }).click()
+      await page.waitForFunction(
+        () => document.getElementById('kids-app-sidebar').offsetWidth === 0,
+      )
+
+      // ── Tablet em pé e celular ──
+      for (const [nome, largura, altura] of [
+        ['tablet', 820, 1180],
+        ['celular', 390, 844],
+        ['celular-pequeno', 320, 640],
+      ]) {
+        // Com o Arquipélago (só da equipe) são seis lugares, e o celular pequeno não tem espaço.
+        await abrir('/', largura, altura, nome === 'celular-pequeno' ? '' : '&jogo')
+        await dedo(nome)
+        const cortados = await navegacao
+          .locator('.kz-menu__nome')
+          .evaluateAll((nos) =>
+            nos.filter((no) => no.scrollWidth > no.clientWidth + 1).map((no) => no.textContent),
+          )
+        assert.deepEqual(cortados, [], `${faixa} ${nome}: nome cortado na barra`)
+        await foto(nome)
+        if (nome === 'celular-pequeno') continue
+        await conta.click()
+        await janela.waitFor()
+        await foto(`${nome}-conta`)
+        await page.keyboard.press('Escape')
+        if (!['faisca', 'explorador'].includes(faixa)) {
+          await navegacao.getByRole('button', { name: 'Criar' }).click()
+          await janela.getByRole('link', { name: 'Pinta' }).waitFor()
+          await foto(`${nome}-gaveta`)
+          if (nome === 'tablet') {
+            // O tablet girou: a barra saiu, e a gaveta não fica presa sobre a página.
+            await page.setViewportSize({ width: altura, height: largura })
+            await janela.waitFor({ state: 'detached' })
+          }
+        }
+      }
+    }
+  },
+)
+console.log(`Moldura conferida no navegador: ${faixas.join(', ')}.`)

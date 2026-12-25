@@ -3,16 +3,12 @@ import { join } from 'node:path'
 import { Hand } from 'lucide-react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import {
-  Dias,
-  diaPorExtenso,
   Escolha,
   faixaPequena,
   Interruptor,
   jeitoDoIcone,
   LinhaInterruptor,
   ListaDaEscolha,
-  proximosDias,
-  tocarDia,
 } from '../src/components/ui/band-controls'
 
 const nada = () => {}
@@ -109,50 +105,6 @@ describe('Escolha', () => {
     // O botão mostra a opção marcada e a lista começa fechada.
     expect(html).toContain('<b>Opção c</b>')
     expect(html).toMatch(/role="listbox"[^>]*hidden=""|hidden=""[^>]*role="listbox"/)
-  })
-})
-
-describe('Dias', () => {
-  const hoje = new Date(2027, 2, 11) // quinta, 11 de março de 2027
-
-  test('a fila dos próximos 14 dias, com o dia por extenso como nome', () => {
-    const dias = proximosDias(hoje, 14)
-    expect(dias).toHaveLength(14)
-    expect(dias[0]).toBe('2027-03-11')
-    expect(dias[13]).toBe('2027-03-24')
-    expect(diaPorExtenso('2027-03-13')).toBe('sábado, 13 de março')
-    // A virada do mês também.
-    expect(proximosDias(new Date(2027, 0, 30), 3)).toEqual([
-      '2027-01-30',
-      '2027-01-31',
-      '2027-02-01',
-    ])
-  })
-
-  test('tocar marca o começo, depois o fim; antes do começo, os dois trocam; o terceiro recomeça', () => {
-    let periodo = tocarDia({ inicio: null, fim: null }, '2027-03-15')
-    expect(periodo).toEqual({ inicio: '2027-03-15', fim: null })
-    expect(tocarDia(periodo, '2027-03-13')).toEqual({ inicio: '2027-03-13', fim: '2027-03-15' })
-    periodo = tocarDia(periodo, '2027-03-16')
-    expect(periodo).toEqual({ inicio: '2027-03-15', fim: '2027-03-16' })
-    expect(tocarDia(periodo, '2027-03-20')).toEqual({ inicio: '2027-03-20', fim: null })
-  })
-
-  test('as pontas e o meio ficam marcados (aria-pressed) e o resto não', () => {
-    const html = renderToStaticMarkup(
-      <Dias
-        rotulo="Próximos 14 dias"
-        hoje={hoje}
-        periodo={{ inicio: '2027-03-13', fim: '2027-03-16' }}
-        faixa="faisca"
-        onMudar={nada}
-      />,
-    )
-    expect(html.match(/data-ponta="true"/g)?.length).toBe(2)
-    expect(html.match(/data-meio="true"/g)?.length).toBe(2)
-    expect(html.match(/aria-pressed="true"/g)?.length).toBe(4)
-    expect(html.match(/aria-pressed="false"/g)?.length).toBe(10)
-    expect(html).toContain('aria-label="sábado, 13 de março"')
   })
 })
 

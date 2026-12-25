@@ -26,6 +26,7 @@ import type { CourseAudience, CourseLevel, CourseTrack } from '../../../domain/c
 import type { BadgeSlug } from '../../../domain/gamification/badges'
 import {
   applyDailyCap,
+  contaNoTeto,
   DAILY_COIN_CAP,
   streakMilestoneCoins,
 } from '../../../domain/gamification/coins'
@@ -128,7 +129,7 @@ const COIN_TYPE_FOR_XP: Partial<Record<XpSourceType, CoinSourceTypeValue>> = {
   track_complete: 'track_complete',
   challenge_bonus: 'challenge_bonus',
   challenge_extra: 'challenge_extra',
-  // Marco B (B5): o baú da unidade da trilha.
+  // Marco B (B5): o baú da unidade da trilha, fora do teto diário.
   track_chest: 'track_chest',
 }
 
@@ -600,8 +601,8 @@ export class DrizzleGamificationRepository implements GamificationRepository {
         totalXp += xpAwarded
 
         // ── Carteira Zappy: faucet desta ação, sob o MESMO advisory lock ───────
-        // ROTINA (conta no teto): cada evento novo com `coins`. MARCO de streak
-        // (EXEMPTO do teto — raro, não-grindável) só quando o streak avançou.
+        // ROTINA (conta no teto, menos o baú): cada evento novo com `coins`. MARCO de
+        // streak (EXEMPTO do teto — raro, não-grindável) só quando o streak avançou.
         // `newEvents` vem do RETURNING (sem `coins`) → reidrata pelo input por source.
         const coinsBySource = new Map(
           input.events.map((e) => [`${e.sourceType}:${e.sourceId}`, e.coins ?? 0]),
@@ -636,7 +637,8 @@ export class DrizzleGamificationRepository implements GamificationRepository {
                   inArray(
                     coinEvents.sourceType,
                     Object.values(COIN_TYPE_FOR_XP).filter(
-                      (value): value is CoinSourceTypeValue => value !== undefined,
+                      (value): value is CoinSourceTypeValue =>
+                        value !== undefined && contaNoTeto(value),
                     ),
                   ),
                   sql`(${coinEvents.createdAt} at time zone 'America/Sao_Paulo')::date = ${input.today}::date`,
@@ -648,17 +650,11 @@ export class DrizzleGamificationRepository implements GamificationRepository {
           : profile?.coinsEarnedDate === input.today
             ? (profile.coinsEarnedToday ?? 0)
             : 0
-        const cap = applyDailyCap(
-          routine.map((c) => c.amount),
-          earnedTodayBase,
-          DAILY_COIN_CAP,
-        )
+        const cap = applyDailyCap(routine, earnedTodayBase, DAILY_COIN_CAP)
         coinsCapped = cap.capped
-        const grants: { sourceType: CoinSourceTypeValue; sourceId: string; amount: number }[] = []
-        routine.forEach((c, i) => {
-          const give = cap.granted[i] ?? 0
-          if (give > 0) grants.push({ ...c, amount: give })
-        })
+        const grants: { sourceType: CoinSourceTypeValue; sourceId: string; amount: number }[] = [
+          ...cap.grants,
+        ]
         // `streakMilestoneCoins` re-emite TODOS os marcos `<= current` (não só o recém-
         // cruzado); os já creditados em dias anteriores conflitam e são descartados pelo
         // `onConflictDoNothing`. Filtrar os já existentes ANTES de acumular o `balance_after`
@@ -723,7 +719,7 @@ export class DrizzleGamificationRepository implements GamificationRepository {
             : []
         coinsAwarded = insertedCoins.reduce((sum, r) => sum + r.amount, 0)
         coinBalance = (profile?.coinBalance ?? 0) + coinsAwarded
-        const earnedTodayNext = earnedTodayBase + cap.totalGranted
+        const earnedTodayNext = earnedTodayBase + cap.counted
         const newLifetime = (profile?.lifetimeCoinsEarned ?? 0) + coinsAwarded
 
         // Valores absolutos calculados sob o lock — o upsert não precisa de
@@ -1974,8 +1970,11 @@ export async function claimMissionInTransaction(
   // Moedas do prêmio CONTAM no teto diário (anti-bypass ético).
   const earnedTodayBase =
     profile?.coinsEarnedDate === input.today ? (profile?.coinsEarnedToday ?? 0) : 0
-  const cap = applyDailyCap([input.rewardCoins], earnedTodayBase, DAILY_COIN_CAP)
-  const coinsAwarded = cap.totalGranted
+  const coinsAwarded = applyDailyCap(
+    [{ sourceType: 'mission_reward', amount: input.rewardCoins }],
+    earnedTodayBase,
+    DAILY_COIN_CAP,
+  ).counted
   const coinBalance = balance + coinsAwarded
   const newLifetime = (profile?.lifetimeCoinsEarned ?? 0) + coinsAwarded
   if (coinsAwarded > 0) {

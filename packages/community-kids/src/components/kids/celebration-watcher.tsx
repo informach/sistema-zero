@@ -5,6 +5,7 @@ import type { AgeBandsCatalog } from '@sistemazero/core/band-authoring'
 import type { LearnerTracksView } from '@sistemazero/core/band-tracks'
 import { sessionFetch as fetch } from '@sistemazero/member-shell/lib/session-fetch'
 import { useEffect, useRef, useState } from 'react'
+import { bandName, mainTrack } from '@/lib/band-tracks'
 import {
   diffDrawerSnapshots,
   isDrawerSnapshotList,
@@ -14,6 +15,8 @@ import {
   toolsSnapshot,
 } from '@/lib/tools-gain'
 import {
+  dadosDaTrilha,
+  dadosDoDesafio,
   type PendingCelebration,
   parseSeen,
   pendingCelebrations,
@@ -22,20 +25,12 @@ import {
 } from '@/lib/track-celebrations'
 import type { GamificationMeView } from '@/lib/types'
 import {
-  ChegouAoExplorador,
-  FerramentaNovaDoExplorador,
-  FoiAlemDoExplorador,
-  TrilhaCompletaDoExplorador,
-} from './explorador/momentos'
+  FestaDaFaixaNova,
+  FestaDaFerramenta,
+  FestaDaTrilha,
+  FestaDoDesafio,
+} from './moldura/festas'
 import { useChildOverlayState } from './platform-renovation-notice'
-import { ToolsCelebration } from './tools-celebration'
-import {
-  BandNewCelebration,
-  dadosDaTrilha,
-  dadosDoDesafio,
-  TrackCompleteCelebration,
-  WentBeyondCelebration,
-} from './track-celebrations'
 
 interface DrawerSnapshotResponse {
   drawers: unknown
@@ -119,7 +114,6 @@ export function CelebrationWatcher({
   view = null,
   catalog = null,
   rankingShown = true,
-  explorador = false,
 }: {
   toolsRevision: string | null
   /** `null` = consulta desconhecida; `false` = produto não adquirido. */
@@ -135,8 +129,6 @@ export function CelebrationWatcher({
   view?: LearnerTracksView | null
   catalog?: AgeBandsCatalog | null
   rankingShown?: boolean
-  /** A criança está no Explorador: as festas são as da faixa (24/12/2026). */
-  explorador?: boolean
 }) {
   const [queue, setQueue] = useState<PendingCelebration[]>([])
   // O que já foi celebrado nesta aba: com o armazenamento do aparelho bloqueado, a festa fechada
@@ -185,65 +177,36 @@ export function CelebrationWatcher({
       markSeen(profileKey, current.keys)
       setQueue((items) => items.slice(1))
     }
-    if (current.kind === 'band' && current.band.band === 'explorador')
+    if (current.kind === 'band') {
+      const { band } = current
+      const trilha = view?.band.band === band.band ? mainTrack(view) : null
       return (
-        <ChegouAoExplorador
-          faixa={current.band}
+        <FestaDaFaixaNova
+          chegada={band}
+          nomeDaFaixa={bandName(band.band, catalog)}
           nome={name}
+          trilha={trilha && { nome: trilha.name, feitas: trilha.done }}
           mostraLiga={rankingShown}
-          onClose={close}
+          onFechar={close}
         />
       )
-    if (current.kind === 'track' && explorador)
-      return (
-        <TrilhaCompletaDoExplorador
-          reward={current.reward}
-          {...dadosDaTrilha(current.reward, view, badges)}
-          onClose={close}
-        />
-      )
-    if (current.kind === 'challenge' && explorador)
-      return (
-        <FoiAlemDoExplorador
-          reward={current.reward}
-          {...dadosDoDesafio(current.reward, view, catalog, badges)}
-          onClose={close}
-        />
-      )
-    if (current.kind === 'band')
-      return (
-        <BandNewCelebration
-          band={current.band}
-          name={name}
-          view={view}
-          catalog={catalog}
-          rankingShown={rankingShown}
-          onClose={close}
-        />
-      )
-    if (current.kind === 'track')
-      return (
-        <TrackCompleteCelebration
-          reward={current.reward}
-          view={view}
-          catalog={catalog}
-          badges={badges}
-          onClose={close}
-        />
-      )
-    return (
-      <WentBeyondCelebration
-        reward={current.reward}
-        view={view}
-        catalog={catalog}
-        badges={badges}
-        onClose={close}
+    }
+    const { reward } = current
+    return current.kind === 'track' ? (
+      <FestaDaTrilha
+        premio={reward}
+        {...dadosDaTrilha(reward, view, catalog, badges)}
+        onFechar={close}
+      />
+    ) : (
+      <FestaDoDesafio
+        premio={reward}
+        {...dadosDoDesafio(reward, view, catalog, badges)}
+        onFechar={close}
       />
     )
   }
-  if (toolsGain) {
-    const Festa = explorador ? FerramentaNovaDoExplorador : ToolsCelebration
-    return <Festa gain={toolsGain} onClose={() => setToolsGain(null)} />
-  }
-  return null
+  return toolsGain ? (
+    <FestaDaFerramenta ganho={toolsGain} onFechar={() => setToolsGain(null)} />
+  ) : null
 }

@@ -23,7 +23,7 @@ export default async function ArquipelagoPage() {
       {session.kids ? (
         <>
           <meta name="sz-session" content={session.kids.sessionId} />
-          <SessionBoundary kind="student" />
+          <SessionBoundary />
         </>
       ) : null}
       <PintaAccountSession audience="kids" session={session}>

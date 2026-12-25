@@ -12,6 +12,7 @@ import {
   type SectionPendingItem,
   type SectionProgressRecord,
   type SectionProgressView,
+  type SectionStep,
   sectionCompletionIssues,
   sectionProgressView,
   submissionFreshness,
@@ -176,6 +177,7 @@ export function calculateSectionProgress(input: CalculateSectionProgressInput): 
         ? structure.sections.findIndex((s) => s.id === settle.before)
         : -1
   const pending = new Map<string, SectionPendingItem[]>()
+  const steps = new Map<string, SectionStep[]>()
   const newlyComplete: SectionProgressRecord[] = []
   let reachable = true
   // Depois de uma parte "envio em dia" que fechou só na tela, nada mais é gravado nesta leitura.
@@ -202,7 +204,7 @@ export function calculateSectionProgress(input: CalculateSectionProgressInput): 
         pensaState: { submitted: submissions.has(b.id) },
         certificateState: { issued: certificateIssued },
       }))
-    const missing: SectionPendingItem[] = lessonCompletionRequirements({
+    const requirements = lessonCompletionRequirements({
       completed: false,
       blocks,
       learningProgress: learning,
@@ -221,8 +223,19 @@ export function calculateSectionProgress(input: CalculateSectionProgressInput): 
           ? criteria?.blockIds
           : [],
     })
+    const missing: SectionPendingItem[] = requirements
       .filter((r) => !r.complete)
       .map((r) => ({ kind: r.reason, text: r.action }))
+    // Os mesmos pedidos, feitos ou não, na ordem de fazer: o envio é sempre o último passo.
+    const doing: SectionStep[] = []
+    const sending: SectionStep[] = []
+    for (const r of requirements)
+      (r.reason.endsWith('_NOT_SUBMITTED') ? sending : doing).push({
+        kind: r.reason,
+        text: r.action,
+        done: r.complete,
+        blockId: r.blockId,
+      })
     // ⚠️ Mensagem de AUTORIA (`authoring`): é para o professor; a faixa do rodapé a troca por
     // "Esta parte ainda está sendo preparada" fora do ensaio do admin.
     if (
@@ -237,24 +250,29 @@ export function calculateSectionProgress(input: CalculateSectionProgressInput): 
         kind: 'authoring',
         text: 'A verificação desta seção precisa ser configurada pelo professor.',
       })
-    if (criteria?.platformAction)
-      missing.push({
+    if (criteria?.platformAction) {
+      const action: SectionPendingItem = {
         kind: 'platform-action',
         // Os rótulos das ações são infinitivos ("Personalizar o avatar"): a frase os leva sem
         // conjugar, e o botão citado é o do `SectionPlatformAction` do member-shell.
         text: `Depois de ${minuscula(PLATFORM_ACTION_LABELS[criteria.platformAction])}, toque em "Verificar minha ação"`,
-      })
+      }
+      missing.push(action)
+      doing.push({ ...action, done: false })
+    }
     // Só os OBRIGATÓRIOS trancam: uma parte só com desafios extras (mais outro critério, como
     // um quiz) fecharia nunca, porque sem obrigatório a verificação nunca "passa".
-    if (
-      requiredProjectChecks(criteria?.projectChecks ?? []).length &&
-      !records.some((r) => r.sectionId === section.id && r.revision === revision && r.projectPassed)
-    )
-      missing.push({
+    if (requiredProjectChecks(criteria?.projectChecks ?? []).length) {
+      const check: SectionPendingItem = {
         kind: 'project-check',
-        // Neutro: o botão é "Verificar esta parte" no Kids e "Verificar esta etapa" no adulto.
         text: 'Cumpra os objetivos e verifique o seu projeto',
-      })
+      }
+      const done = records.some(
+        (r) => r.sectionId === section.id && r.revision === revision && r.projectPassed,
+      )
+      if (!done) missing.push(check)
+      doing.push({ ...check, done })
+    }
     const workspace = upToDateWorkspaces.get(section.id)
     if (workspace) {
       const sent = submissions.get(workspace.blockId)
@@ -272,23 +290,32 @@ export function calculateSectionProgress(input: CalculateSectionProgressInput): 
             : workspace.kind === 'pensa'
               ? 'quadro'
               : 'desenho'
-      if (freshness === 'missing')
-        missing.push({
-          kind:
-            workspace.kind === 'studio'
-              ? 'STUDIO_GATE_NOT_SUBMITTED'
-              : workspace.kind === 'molda'
-                ? 'MOLDA_GATE_NOT_SUBMITTED'
-                : workspace.kind === 'pensa'
-                  ? 'PENSA_GATE_NOT_SUBMITTED'
-                  : 'PINTA_GATE_NOT_SUBMITTED',
-          text: `Envie seu ${trabalho} para o professor`,
-        })
-      else if (freshness === 'outdated')
-        missing.push({
-          kind: 'submission-outdated',
-          text: `Você mudou o ${trabalho} depois de enviar. Envie de novo`,
-        })
+      const send: SectionPendingItem =
+        freshness === 'outdated'
+          ? {
+              kind: 'submission-outdated',
+              text: `Você mudou o ${trabalho} depois de enviar. Envie de novo`,
+            }
+          : {
+              kind:
+                workspace.kind === 'studio'
+                  ? 'STUDIO_GATE_NOT_SUBMITTED'
+                  : workspace.kind === 'molda'
+                    ? 'MOLDA_GATE_NOT_SUBMITTED'
+                    : workspace.kind === 'pensa'
+                      ? 'PENSA_GATE_NOT_SUBMITTED'
+                      : 'PINTA_GATE_NOT_SUBMITTED',
+              text: `Envie seu ${trabalho} para o professor`,
+            }
+      const done = freshness === 'fresh'
+      if (!done) missing.push(send)
+      // O mesmo editor pode já ter pedido o envio como bloco da parte: o passo é um só.
+      const same = sending.findIndex((step) => step.blockId === workspace.blockId)
+      sending.splice(same < 0 ? sending.length : same, same < 0 ? 0 : 1, {
+        ...send,
+        done,
+        blockId: workspace.blockId,
+      })
     }
     missing.push(
       ...issues
@@ -296,6 +323,7 @@ export function calculateSectionProgress(input: CalculateSectionProgressInput): 
         .map((i) => ({ kind: 'authoring' as const, text: i.message })),
     )
     pending.set(section.id, missing)
+    steps.set(section.id, [...doing, ...sending])
     if (reachable && !missing.length) {
       completed.add(section.id)
       const settles = !workspace || index < settleBefore
@@ -313,6 +341,7 @@ export function calculateSectionProgress(input: CalculateSectionProgressInput): 
     view: sectionProgressView(structure.revision, structure.sections, completed, pending, {
       freeOrder,
       objectiveResults,
+      steps,
     }),
     newlyComplete,
   }

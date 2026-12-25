@@ -1,84 +1,62 @@
 'use client'
 
 import { useCallback, useRef, useState } from 'react'
-import { toast } from 'sonner'
-import { type ApiError, apiSend } from '@/lib/api'
+import { apiSend } from '@/lib/api'
+import type { AlvoNoHub, EstadoDoEspaco } from './convivio/tipos'
 
-type ReportTarget = {
-  target: 'threads' | 'comments'
-  id: string
-  operationId: string
-}
+type Alvo = { target: AlvoNoHub; id: string; operationId: string }
 
 /**
- * Estado e comando da denúncia; mantém a moderação fora do orquestrador do espaço.
- *
- * `naTela` (Explorador, 24/12/2026): a janela dela mostra o "Obrigado por avisar" e a falha, no lugar
- * do aviso flutuante. O motivo vem pronto em `onSubmitReason` (a opção tocada e o que ela contou).
+ * "Algo me incomodou": o relato vai para a equipe de proteção. O motivo chega pronto da janela, e o
+ * "Obrigado por avisar" e a falha aparecem nela mesma. Uma nova tentativa é o MESMO relato
+ * (`operationId` e motivo), para a equipe não receber dois.
  */
-export function useKidsSpaceReport(naTela = false) {
-  const [target, setTarget] = useState<ReportTarget | null>(null)
-  const [reason, setReason] = useState('')
-  const [busy, setBusy] = useState(false)
+export function useKidsSpaceReport(): {
+  onReport: EstadoDoEspaco['discussion']['onReport']
+  report: EstadoDoEspaco['report']
+} {
+  const [alvo, setAlvo] = useState<Alvo | null>(null)
+  const [ocupado, setOcupado] = useState(false)
   const [foi, setFoi] = useState(false)
-  const [erro, setErro] = useState<string | null>(null)
-  const submitted = useRef<{ operationId: string; reason: string } | null>(null)
+  const [falhou, setFalhou] = useState(false)
+  const enviado = useRef<{ operationId: string; reason: string } | null>(null)
 
-  const onReport = useCallback((kind: ReportTarget['target'], id: string) => {
-    submitted.current = null
-    setReason('')
+  const onReport = useCallback((target: AlvoNoHub, id: string) => {
+    enviado.current = null
     setFoi(false)
-    setErro(null)
-    setTarget({ target: kind, id, operationId: crypto.randomUUID() })
+    setFalhou(false)
+    setAlvo({ target, id, operationId: crypto.randomUUID() })
   }, [])
 
-  async function submit(value: string) {
-    if (!target || busy) return
-    const trimmedReason = value.trim()
-    if (!trimmedReason) {
-      toast.error('Conta pra gente o que aconteceu. ✏️')
-      return
-    }
-    const intent = submitted.current ?? { operationId: target.operationId, reason: trimmedReason }
-    submitted.current = intent
-    setBusy(true)
-    setErro(null)
+  async function enviar(motivo: string) {
+    const reason = motivo.trim()
+    if (!alvo || ocupado || !reason) return
+    const relato = enviado.current ?? { operationId: alvo.operationId, reason }
+    enviado.current = relato
+    setOcupado(true)
+    setFalhou(false)
     try {
-      await apiSend(`/api/hub/${target.target}/${encodeURIComponent(target.id)}/report`, 'POST', {
-        operationId: intent.operationId,
-        reason: intent.reason,
-      })
-      if (naTela) {
-        setFoi(true)
-        return
-      }
-      toast.success('Avisamos a equipe. Obrigado! 💙')
-      setTarget(null)
-    } catch (error) {
-      if (naTela) setErro('Não deu para avisar agora. Tente de novo ou chame um adulto.')
-      else toast.error((error as ApiError).message ?? 'Não consegui avisar.')
+      await apiSend(`/api/hub/${alvo.target}/${encodeURIComponent(alvo.id)}/report`, 'POST', relato)
+      setFoi(true)
+    } catch {
+      setFalhou(true)
     } finally {
-      setBusy(false)
+      setOcupado(false)
     }
   }
 
   return {
     onReport,
     report: {
-      reportOpen: target !== null,
-      reportReason: reason,
-      reportBusy: busy,
-      onReportReasonChange: (value: string) => {
-        if (!submitted.current) setReason(value)
+      aberto: alvo !== null,
+      travado: enviado.current !== null,
+      ocupado,
+      foi,
+      falhou,
+      onFechar: () => {
+        if (!ocupado) setAlvo(null)
       },
-      reportReasonLocked: submitted.current !== null,
-      onCloseReport: () => {
-        if (!busy) setTarget(null)
-      },
-      onSubmitReport: () => void submit(reason),
-      onSubmitReason: (value: string) => void submit(value),
-      reportFoi: foi,
-      reportErro: erro,
+      onEnviar: (motivo) => void enviar(motivo),
     },
   }
 }

@@ -16,7 +16,7 @@ export const read = (path: string) => readFileSync(path, 'utf8').replaceAll('\r'
 export const sha = (s: string | Buffer) => createHash('sha256').update(s).digest('hex')
 export const save = (file: string, value: unknown) =>
   writeFileSync(file, JSON.stringify(value, null, 2) + '\n')
-const css = read(join(root, 'packages/community-kids/src/app/faixa-tokens.css'))
+const css = read(join(root, 'packages/ui/src/kids/regua.css'))
 export function kit(
   band: string,
   role: string,

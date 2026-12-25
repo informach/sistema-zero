@@ -9,7 +9,7 @@ Mostra uma fala curta do Zappy ou de alguém da família.
 
 ## Como é
 
-- **Partes:** Personagem, caixa e bico. O bico continua a caixa: mesma cor, mesma linha.
+- **Partes:** Personagem, caixa e bico. O bico continua a caixa: mesma cor, mesma linha. Nos jogos, a pergunta fica na primeira linha e a dica ou o retorno entra embaixo dela.
 - **Texto:** Uma frase. Na Faísca, uma instrução por vez.
 - **Para todos usarem:** O bico é enfeite; o texto segue a ordem normal da tela.
 
@@ -27,5 +27,5 @@ Mostra uma fala curta do Zappy ou de alguém da família.
 
 ## No código
 
-- **Parte de:** ZappyFala (`faisca-parts.tsx`) com o bico de `dialogue-block.tsx`
+- **Peça:** `Balao` e `Figura`, em `packages/ui/src/kids/fala.tsx`
 - **Substitui:** Os 17 desenhos de balão

@@ -6,6 +6,7 @@ import {
 } from '@sistemazero/member-shell/components/lesson-sections'
 import { KIDS_LESSON_COPY } from '@sistemazero/member-shell/lib/lesson-copy-kids'
 import type { LessonDetailView } from '@sistemazero/member-shell/lib/types'
+import { PecasDoKids } from '@sistemazero/ui/kids'
 import { createRoot } from 'react-dom/client'
 import cade from '../../../../docs/aulas-interativas/arquivados/cade-todo-mundo/cade-todo-mundo-certificado.manifesto.json'
 import nave from '../../../../docs/aulas-interativas/construtor/nave-contra-asteroides/nave-contra-asteroides-dia-5.manifesto.json'
@@ -24,6 +25,13 @@ type QuestaoComGabarito = Record<string, unknown> & {
 }
 const pedido = new URLSearchParams(location.search)
 const doExplorador = pedido.get('explorador')
+// A Nave é um curso do Construtor. A previsão do Cadê fica sem faixa, como nasceu.
+const faixa = doExplorador
+  ? 'explorador'
+  : pedido.get('flow') === 'prediction'
+    ? undefined
+    : 'construtor'
+if (faixa) document.documentElement.dataset.band = faixa
 type Manifesto = { courseSlug: string; blocks: { content?: { kind?: string } }[] }
 const manifesto: Manifesto = doExplorador
   ? await (await fetch(`/manifesto/explorador/criacao-de-jogos/${doExplorador}`)).json()
@@ -80,16 +88,13 @@ const lesson = {
 function Fixture() {
   const learning = useLessonLearning(lesson, 'crianca')
   return (
-    <main
-      className="kids-aula mx-auto max-w-[1400px] p-4"
-      data-sz-faixa={doExplorador ? 'explorador' : undefined}
-    >
+    <main className="kids-aula mx-auto max-w-[1400px] p-4" data-sz-faixa={faixa}>
       <LessonPlayerProvider
         value={{
           lessonId: lesson.id,
           courseSlug: lesson.courseSlug,
           viewerId: 'crianca',
-          creatorBand: doExplorador ? 'explorador' : undefined,
+          creatorBand: faixa,
           viewerWatermark: null,
           initialPositionSeconds: null,
           showActivityRequirement: false,
@@ -112,7 +117,9 @@ function Fixture() {
 const root = document.getElementById('root')
 if (!root) throw new Error('Raiz ausente')
 createRoot(root).render(
-  <LessonCopyProvider value={KIDS_LESSON_COPY}>
-    <Fixture />
-  </LessonCopyProvider>,
+  <PecasDoKids>
+    <LessonCopyProvider value={KIDS_LESSON_COPY}>
+      <Fixture />
+    </LessonCopyProvider>
+  </PecasDoKids>,
 )

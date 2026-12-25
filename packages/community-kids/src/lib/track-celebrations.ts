@@ -1,8 +1,13 @@
 import {
   type BandCelebrationView,
+  compareAgeBands,
   TRACK_REWARD_CELEBRATION_DAYS,
   type TrackRewardView,
 } from '@sistemazero/core/age-bands'
+import type { AgeBandsCatalog } from '@sistemazero/core/band-authoring'
+import type { LearnerTracksView, LearnerTrackView } from '@sistemazero/core/band-tracks'
+import { areaName, bandName, challengeGroups } from './band-tracks'
+import type { GamificationMeView } from './types'
 
 /**
  * Trilhas por faixa (U1, pranchas GK-FaixaNova, GK-Trilha e GK-FoiAlem): o que celebrar ao abrir o
@@ -75,3 +80,96 @@ export function serializeSeen(seen: ReadonlySet<string>, added: readonly string[
 }
 
 export const seenStorageKey = (profileKey: string) => `sz:kids:celebrated:${profileKey}`
+
+type Conquistas = GamificationMeView['badges']
+
+/** O prêmio e a conquista nascem do mesmo award, com segundos de distância. */
+const MESMO_PREMIO_MS = 5 * 60_000
+
+function conquistaJunto(
+  conquistas: Conquistas,
+  slugs: readonly string[],
+  quando: string,
+): string | null {
+  const hora = Date.parse(quando)
+  return (
+    conquistas.find(
+      (conquista) =>
+        slugs.includes(conquista.slug) &&
+        conquista.unlockedAt !== null &&
+        Math.abs(Date.parse(conquista.unlockedAt) - hora) <= MESMO_PREMIO_MS,
+    )?.slug ?? null
+  )
+}
+
+const todasAsTrilhas = (view: LearnerTracksView): readonly LearnerTrackView[] => [
+  ...view.official,
+  ...view.review,
+  ...view.free,
+]
+
+export interface DadosDaTrilha {
+  readonly trilha: LearnerTrackView | null
+  /** A primeira trilha completa traz o troféu do quarto. */
+  readonly trofeu: boolean
+  /** Os desafios do mesmo ensino que ainda esperam. */
+  readonly desafios: { readonly quantos: number; readonly ensino: string } | null
+}
+
+/** O que a festa da trilha completa conta além do prêmio. */
+export function dadosDaTrilha(
+  premio: TrackRewardView,
+  view: LearnerTracksView | null,
+  catalogo: AgeBandsCatalog | null,
+  conquistas: Conquistas,
+): DadosDaTrilha {
+  const trilha = view ? (todasAsTrilhas(view).find(({ id }) => id === premio.id) ?? null) : null
+  const ensino = trilha ? areaName(trilha.areaSlug, catalogo) : null
+  const quantos =
+    view && trilha
+      ? challengeGroups(view)
+          .filter((grupo) => grupo.areaSlug === trilha.areaSlug)
+          .flatMap((grupo) => grupo.items)
+          .filter((item) => !item.done).length
+      : 0
+  return {
+    trilha,
+    trofeu: conquistaJunto(conquistas, ['track-complete'], premio.at) !== null,
+    desafios: ensino && quantos > 0 ? { quantos, ensino } : null,
+  }
+}
+
+const FOI_ALEM = ['went-beyond', 'went-beyond-3', 'went-beyond-10'] as const
+
+export interface DadosDoDesafio {
+  readonly titulo: string | null
+  /** A faixa de onde o desafio vem, só quando ela ainda está à frente da faixa de agora. */
+  readonly faixaDoDesafio: string | null
+  /** A conquista que nasceu junto. */
+  readonly conquista: string | null
+}
+
+/** O desafio feito: ele está nos desafios ou, depois da faixa nova, na trilha oficial. */
+export function dadosDoDesafio(
+  premio: TrackRewardView,
+  view: LearnerTracksView | null,
+  catalogo: AgeBandsCatalog | null,
+  conquistas: Conquistas,
+): DadosDoDesafio {
+  const item = view
+    ? [
+        ...(view.challenges?.items ?? []),
+        ...todasAsTrilhas(view).flatMap((trilha) => trilha.items),
+      ].find(({ id }) => id === premio.id)
+    : undefined
+  const faixa = item?.ageBand ?? null
+  const atual = view?.band.band ?? null
+  return {
+    titulo: item?.title ?? null,
+    faixaDoDesafio:
+      faixa && (atual === null || compareAgeBands(faixa, atual) > 0)
+        ? bandName(faixa, catalogo)
+        : null,
+    conquista: conquistaJunto(conquistas, FOI_ALEM, premio.at),
+  }
+}

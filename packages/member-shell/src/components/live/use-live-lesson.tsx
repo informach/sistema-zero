@@ -4,6 +4,7 @@ import { type ReactNode, useCallback, useEffect, useMemo, useRef, useState } fro
 import { LiveRequestError, liveRequest } from '../../lib/live/client'
 import type { LiveLessonSlotProps } from '../../lib/live/lesson-slot'
 import type { LessonDetailView } from '../../lib/types'
+import { Recado, usePecasDoKids } from '../kids'
 
 /** As partes que a criança já concluiu (o progresso real da aula), para os cartões da professora. */
 export function completedSectionIds(lesson: LessonDetailView | null): string[] {
@@ -146,19 +147,29 @@ export function useLiveLesson(slot: LiveLessonSlotProps, initial?: LessonDetailV
  * transmissão no lugar e um recado de espera. Nada de erro: ela abre sozinha no horário.
  */
 export function LiveLessonClosed({ stage }: { stage: ReactNode }) {
+  const kids = usePecasDoKids()
   return (
     <div className="mx-auto w-full max-w-[860px] space-y-6">
       <div className="mx-auto w-full max-w-[max(18rem,calc((100dvh-24rem)*16/9))]">{stage}</div>
-      <section
-        role="status"
-        className="sz-live-lesson-closed space-y-1.5 rounded-2xl border bg-card p-5 text-center"
-      >
-        <h2 className="sz-display text-xl">O encontro ainda vai abrir</h2>
-        <p className="font-medium text-muted-foreground">
-          Ele abre no dia marcado, para quem tem vaga na turma. Quando abrir, tudo aparece aqui, sem
-          precisar recarregar a página.
-        </p>
-      </section>
+      {kids ? (
+        <div role="status">
+          <Recado titulo="O encontro ainda vai abrir" ouvir={null}>
+            Ele abre no dia marcado, para quem tem vaga na turma. Quando abrir, tudo aparece aqui,
+            sem precisar recarregar a página.
+          </Recado>
+        </div>
+      ) : (
+        <section
+          role="status"
+          className="sz-live-lesson-closed space-y-1.5 rounded-2xl border bg-card p-5 text-center"
+        >
+          <h2 className="sz-display text-xl">O encontro ainda vai abrir</h2>
+          <p className="font-medium text-muted-foreground">
+            Ele abre no dia marcado, para quem tem vaga na turma. Quando abrir, tudo aparece aqui,
+            sem precisar recarregar a página.
+          </p>
+        </section>
+      )}
     </div>
   )
 }

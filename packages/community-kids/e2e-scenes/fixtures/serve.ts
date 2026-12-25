@@ -55,7 +55,7 @@ const trailBundle = await Bun.build({
     {
       name: 'server-component-fixture',
       setup(build) {
-        // CourseTrail roda no servidor no Next; neste ensaio isolado os dados são locais.
+        // A trilha do curso roda no servidor no Next; neste ensaio isolado os dados são locais.
         build.onLoad({ filter: /server-only[\\/]index\.js$/ }, () => ({
           contents: '',
           loader: 'js',

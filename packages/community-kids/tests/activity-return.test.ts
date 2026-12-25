@@ -12,11 +12,11 @@ describe('atividade aberta por uma trilha', () => {
     )
     expect(activityBackTarget('biblioteca', origin)).toEqual({
       href: `/trilhas/${TRACK}`,
-      label: 'Voltar à trilha',
+      label: 'Voltar para a trilha',
     })
     expect(activityBackTarget('biblioteca', 'desafio')).toEqual({
       href: '/trilhas/desafio',
-      label: 'Voltar aos desafios',
+      label: 'Voltar para os desafios',
     })
   })
 

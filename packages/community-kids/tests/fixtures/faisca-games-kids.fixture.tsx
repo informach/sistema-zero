@@ -10,13 +10,14 @@ import { EXPLORADOR_BASICO_ACTIVITIES } from '@sistemazero/core/activity-games/c
 import { FAISCA_FINANCAS_BASICO_ACTIVITIES } from '@sistemazero/core/activity-games/catalog-financas'
 import { FAISCA_INTERMEDIARIO_ACTIVITIES } from '@sistemazero/core/activity-games/catalog-intermediario'
 import { ACTIVITY_INTERACTION_VERSION } from '@sistemazero/core/activity-interactions'
-import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
+import { cleanup, fireEvent, screen, waitFor, within } from '@testing-library/react'
 import type { ReactNode } from 'react'
 import { PLAYER_IDS, playerView } from './activity-player-view'
 
 // Os jogos da Faísca no Kids: a abertura da atividade e a trilha da biblioteca, com HTTP de mentira.
 const pushes: string[] = []
 mock.module('next/navigation', () => ({
+  usePathname: () => '/bibliotecas',
   useRouter: () => ({ push: (url: string) => pushes.push(url), refresh() {} }),
 }))
 mock.module('next/link', () => ({
@@ -36,6 +37,8 @@ mock.module('next/link', () => ({
   ),
 }))
 mock.module('@/components/kids/mascot', () => ({ KidsMascot: () => null }))
+const { renderNaFaixa } = await import('../support/plataforma')
+const render = renderNaFaixa('faisca')
 const { ActivitySheet } = await import(
   '../../src/app/(app)/bibliotecas/atividade/[activityId]/activity-sheet'
 )
@@ -541,13 +544,15 @@ test('a biblioteca do Avançado vira o mapa lilás, com as 13 paradas e a fala d
   ).toBeTruthy()
 })
 
-/** Uma página do acervo, de 20 em 20, como o servidor manda. */
+/** Uma página do acervo, do tamanho pedido em `limit`, como o servidor manda. */
 function paginaDoAcervo<T extends { activityId: string }>(url: string, items: readonly T[]) {
-  const depois = new URL(url, 'http://kids.test').searchParams.get('after')
+  const pedido = new URL(url, 'http://kids.test').searchParams
+  const depois = pedido.get('after')
+  const limite = Number(pedido.get('limit') ?? 20)
   const inicio = depois ? items.findIndex((i) => i.activityId === JSON.parse(depois).id) + 1 : 0
-  const pagina = items.slice(inicio, inicio + 20)
+  const pagina = items.slice(inicio, inicio + limite)
   const ultimo = pagina.at(-1)
-  const hasMore = inicio + 20 < items.length
+  const hasMore = inicio + limite < items.length
   return {
     items: pagina,
     hasMore,

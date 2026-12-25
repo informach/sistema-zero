@@ -198,7 +198,7 @@ const LogEntryItem = memo(function LogEntryItem({ entry }: { entry: LogEntry }) 
         <button
           type="button"
           onClick={() => setCursor('script.js', entry.errorLine ?? 1, entry.errorCol ?? undefined)}
-          className="ml-2 mt-1 rounded border border-sz-border px-2 py-0.5 text-[11px] text-sz-fg-soft hover:border-sz-accent hover:text-sz-fg"
+          className="sz-code-btn ml-2 mt-1 rounded border border-sz-border px-2 py-0.5 text-[11px] text-sz-fg-soft hover:border-sz-accent hover:text-sz-fg"
         >
           <span aria-hidden>🧩</span> {t('console.showBlock')}
         </button>

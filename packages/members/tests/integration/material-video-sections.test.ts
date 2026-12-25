@@ -255,9 +255,9 @@ describe('material and watching are distinct section criteria', () => {
       'PUT',
       {
         revision,
-        answers: { videoDuration: 100, videoRanges: ['0:90'] },
+        answers: { videoDuration: 100, videoRanges: ['0:95'] },
         hintsUsed: 0,
-        positionSeconds: 90,
+        positionSeconds: 95,
       },
     )
     expect(watched.status).toBe(200)
@@ -278,12 +278,14 @@ describe('material and watching are distinct section criteria', () => {
       expect((await ctx.complete()).status).toBe(200)
     }
   })
-  test('a new isolated video requires 90% played, including after reopening', async () => {
+  test('a new isolated video requires 95% played, including after reopening', async () => {
     const ctx = setup(false)
     expect((await ctx.save({ videoDuration: 100, videoRanges: ['90:100'] })).status).toBe(200)
     expect((await ctx.read()).sectionProgress?.completed).toBe(0)
     expect((await ctx.complete()).status).not.toBe(200)
-    expect((await ctx.save({ videoDuration: 100, videoRanges: ['0:80'] })).status).toBe(200)
+    expect((await ctx.save({ videoDuration: 100, videoRanges: ['0:84'] })).status).toBe(200)
+    expect((await ctx.read()).sectionProgress?.completed).toBe(0)
+    expect((await ctx.save({ videoDuration: 100, videoRanges: ['84:85'] })).status).toBe(200)
     expect((await ctx.read()).sectionProgress?.completed).toBe(1)
     expect((await ctx.complete()).status).toBe(200)
   })

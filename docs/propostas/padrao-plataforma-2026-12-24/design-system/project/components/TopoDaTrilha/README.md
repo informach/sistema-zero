@@ -19,5 +19,5 @@ Estrelas na Faísca e barra do Explorador em diante, como já é hoje. O resto s
 
 ## No código
 
-- **Parte de:** `FaiscaTrilha` e `TrailSwitch`
+- **Peça:** `AltoDaTrilha`, em `packages/community-kids/src/components/kids/trilha/alto.tsx`, com as `Abas` na troca
 - **Substitui:** O banner roxo do Inventor e os títulos soltos do Arquiteto em diante

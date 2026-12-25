@@ -18,6 +18,7 @@ import { InteractiveLessonBlock } from '@sistemazero/member-shell/components/lea
 import { LessonCopyProvider } from '@sistemazero/member-shell/components/lesson-copy-context'
 import { LessonPreviewProvider } from '@sistemazero/member-shell/components/lesson-preview-context'
 import { KIDS_LESSON_COPY } from '@sistemazero/member-shell/lib/lesson-copy-kids'
+import { PecasDoKids } from '@sistemazero/ui/kids'
 import { useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { bandVisual } from '../../src/lib/band-visual'
@@ -155,7 +156,9 @@ function FacaVoceFixture() {
 }
 
 createRoot(root).render(
-  <LessonCopyProvider value={KIDS_LESSON_COPY}>
-    <FacaVoceFixture />
-  </LessonCopyProvider>,
+  <PecasDoKids>
+    <LessonCopyProvider value={KIDS_LESSON_COPY}>
+      <FacaVoceFixture />
+    </LessonCopyProvider>
+  </PecasDoKids>,
 )

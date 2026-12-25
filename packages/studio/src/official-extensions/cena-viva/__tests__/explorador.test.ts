@@ -213,11 +213,11 @@ describe('palco no jeito do Explorador', () => {
     return { api, forwarded }
   }
 
-  test('Rodar, Parar e Começo com o nome embaixo; "Estrelas" com o número ao lado', async () => {
+  test('Rodar, Parar e Começo com a palavra; as estrelas com o número ao lado', async () => {
     boot(true)
     expect(byLabel('Voltar ao começo')).not.toBeNull()
     const text = document.body.textContent ?? ''
-    for (const word of ['Rodar', 'Parar', 'Começo', 'Estrelas']) expect(text).toContain(word)
+    for (const word of ['Rodar', 'Parar', 'Começo']) expect(text).toContain(word)
     await wait(80)
     expect(byLabel('Placar: 1 de 3 estrelas')).not.toBeNull()
     expect(document.querySelector('[data-sz-cena-estrelas]')?.textContent).toBe('1')

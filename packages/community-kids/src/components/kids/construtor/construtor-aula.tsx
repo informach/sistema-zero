@@ -3,16 +3,11 @@
 import type { LessonLearnerNote } from '@sistemazero/core/learning/lesson-learner-notes'
 import type { ProjectCheckOutcome } from '@sistemazero/member-shell/components/lesson-player-context'
 import { VoiceInputButton } from '@sistemazero/member-shell/components/voice-input/voice-input-button'
-import { Check, ClipboardList, Eye, RotateCcw } from 'lucide-react'
-import { type CSSProperties, type ReactNode, useEffect, useId, useRef, useState } from 'react'
+import { Check, ClipboardList } from 'lucide-react'
+import { type CSSProperties, useId, useState } from 'react'
 import { cn } from '@/lib/cn'
 import type { PassoDoPlano } from '../explorador/explorador-aula'
-import {
-  ContarNoFim,
-  RecadoDoTexto,
-  TEXTO_DA_CRIANCA_MAX,
-  useTextoDaCrianca,
-} from '../texto-da-crianca'
+import { RecadoDoTexto, TEXTO_DA_CRIANCA_MAX, useTextoDaCrianca } from '../texto-da-crianca'
 
 export { TEXTO_DA_CRIANCA_MAX } from '../texto-da-crianca'
 
@@ -179,12 +174,6 @@ export function ConstrutorPrevisao({
   )
 }
 
-/** Quantos dos objetivos obrigatórios da verificação aconteceram. */
-export function casosQueBatem(resposta: ProjectCheckOutcome) {
-  const casos = resposta.objectives.filter((objetivo) => !objetivo.optional)
-  return { batem: casos.filter((caso) => caso.passed).length, total: casos.length }
-}
-
 /**
  * A lista de conferência da parte depois de cada verificação (prancha P6): cada objetivo como um
  * caso, o que se esperava (o objetivo), o que aconteceu e se bate; com a previsão escrita ao lado.
@@ -279,136 +268,5 @@ export function ConstrutorListaDeCasos({
         </div>
       ) : null}
     </section>
-  )
-}
-
-/**
- * A faixa de baixo depois da verificação do Construtor (prancha P6): "Isso! 4 de 4 batem." ou
- * "Quase! 3 de 4 batem.", com a dica do caso que não bateu.
- */
-export function ConstrutorRespostaFaixa({
-  resposta,
-  onFechar,
-  continuationAction,
-  inventor = false,
-}: {
-  resposta: ProjectCheckOutcome
-  onFechar: () => void
-  continuationAction: ReactNode
-  /**
-   * A faixa informa o resultado do projeto. Só a investigação sabe se houve
-   * uma hipótese e se o resultado foi registrado no diário.
-   */
-  inventor?: boolean
-}) {
-  const faixa = useRef<HTMLDivElement>(null)
-  useEffect(() => {
-    faixa.current?.focus()
-  }, [])
-  const { batem, total } = casosQueBatem(resposta)
-  const falta = resposta.objectives.find((objetivo) => !objetivo.optional && !objetivo.passed)
-  const titulo = inventor
-    ? resposta.passed
-      ? 'O projeto passou nos testes!'
-      : `Ainda não: ${batem} de ${total} ${total === 1 ? 'caso bate' : 'casos batem'}`
-    : `${resposta.passed ? 'Isso!' : 'Quase!'} ${batem} de ${total} ${total === 1 ? 'caso bate' : 'casos batem'}.`
-  return (
-    <div
-      ref={faixa}
-      tabIndex={-1}
-      role="status"
-      aria-live="polite"
-      className={cn(
-        'fixed inset-x-0 z-[45] flex flex-wrap items-center gap-4 px-6 py-4 outline-none md:px-10',
-        resposta.passed
-          ? 'bg-[#d7ffb8] shadow-[0_-2px_0_#a5e37a]'
-          : 'bg-[#fff3c4] shadow-[0_-2px_0_#f1d98a]',
-      )}
-      style={{ bottom: 'var(--sz-lesson-nav-height, 0px)' }}
-    >
-      <span
-        aria-hidden
-        className={cn(
-          'grid size-14 shrink-0 place-items-center rounded-full bg-white',
-          resposta.passed ? 'text-[#58a700]' : 'text-[#b98100]',
-        )}
-      >
-        {resposta.passed ? (
-          <Check className="size-8" strokeWidth={3.5} />
-        ) : (
-          <Eye className="size-8" strokeWidth={2.5} />
-        )}
-      </span>
-      <div className="min-w-0 flex-1">
-        <p
-          className={cn(
-            'sz-display text-2xl',
-            resposta.passed ? 'text-[#2b7000]' : 'text-[#5c4400]',
-          )}
-        >
-          {titulo}
-        </p>
-        <p className={cn('font-bold', resposta.passed ? 'text-[#2b7000]' : 'text-[#5c4400]')}>
-          {inventor
-            ? resposta.passed
-              ? 'Compare o resultado com o que você esperava. Confira as partes que usam o que você mudou.'
-              : `${falta?.hint ?? `O caso "${falta?.label ?? ''}" ainda falha.`} Mude uma coisa e teste o mesmo caso.`
-            : resposta.passed
-              ? 'Compare com a sua previsão e siga para a próxima parte.'
-              : `${falta?.hint ?? `Olhe o caso "${falta?.label ?? ''}".`} Mude uma coisa e teste de novo.`}
-        </p>
-      </div>
-      {resposta.passed ? (
-        continuationAction
-      ) : (
-        <button
-          type="button"
-          onClick={onFechar}
-          className={`fx-botao ${inventor ? 'fx-botao--in' : 'fx-botao--co'} fx-botao--g`}
-          style={
-            { '--fx-cor': '#ffc02e', '--fx-degrau': '#c98c00', color: '#3d2c00' } as CSSProperties
-          }
-        >
-          <RotateCcw className="size-5" aria-hidden />
-          Testar de novo
-        </button>
-      )}
-    </div>
-  )
-}
-
-/**
- * "O que você aprendeu a fazer?" no fim da aula (prancha P7), escrito ou falado e guardado na conta
- * (11/12/2026); o aparelho fica só como reserva se a gravação falhar.
- */
-export function ConstrutorAprendi({
-  chave,
-  lessonId,
-  viewerId,
-  contexto,
-  voz,
-  inicial = '',
-  aoGuardar,
-}: {
-  /** A reserva neste aparelho; `null` sem perfil. */
-  chave: string | null
-  lessonId: string
-  viewerId: string | null
-  contexto: string
-  voz: boolean
-  inicial?: string
-  aoGuardar?: (nota: LessonLearnerNote) => void
-}) {
-  return (
-    <ContarNoFim
-      titulo="O que você aprendeu a fazer?"
-      destino={chave ? { lessonId, sectionId: null, kind: 'aprendi' } : null}
-      reserva={chave}
-      viewerId={viewerId}
-      contexto={contexto}
-      voz={voz}
-      inicial={inicial}
-      aoGuardar={aoGuardar}
-    />
   )
 }

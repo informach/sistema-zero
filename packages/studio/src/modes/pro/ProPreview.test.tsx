@@ -158,13 +158,11 @@ describe('ProPreview — install órfão no cancelamento', () => {
     await act(async () => {
       await undoProApplication(store, project.id, application.record.operationId)
     })
-    await waitFor(() =>
-      expect(screen.getByRole('button', { name: 'Tentar novamente' })).toBeTruthy(),
-    )
+    await waitFor(() => expect(screen.getByRole('button', { name: 'Tentar de novo' })).toBeTruthy())
     expect(useProjectStore.getState().project!.tree).toEqual(project.tree)
     expect(view.container.querySelector('iframe')).toBeNull()
     expect(prepare.mock.calls.length).toBe(beforeUndoCalls)
-    fireEvent.click(screen.getByRole('button', { name: 'Tentar novamente' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Tentar de novo' }))
     await waitFor(() =>
       expect(view.container.querySelector('iframe')?.srcdoc).toContain('Ambiente atualizado'),
     )

@@ -146,7 +146,7 @@ export function EditorTopBar({
         {actions ? <div className="flex shrink-0 items-center gap-1">{actions}</div> : null}
         {history}
         <SaveBadge state={saveState} error={saveError} />
-        {hostChrome?.status ? <HostCloudStatus status={hostChrome.status} variant="bar" /> : null}
+        {hostChrome?.status ? <HostCloudStatus status={hostChrome.status} /> : null}
       </div>
     </header>
   )

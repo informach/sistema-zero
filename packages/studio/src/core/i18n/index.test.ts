@@ -1,18 +1,22 @@
 import { describe, expect, it } from 'bun:test'
 import { en as editorVocabulary } from './editor/en'
-import { createTranslator, en, type Locale, ptBR, t, translate } from './index'
+import { en } from './en'
+import { acrescentarIngles, createTranslator, type Locale, ptBR, t, translate } from './index'
+import * as ingles from './ingles'
 import { createSharedTranslator } from './shared'
+
+acrescentarIngles(ingles)
 
 describe('i18n t()', () => {
   it('substitui placeholders {nome} pelas vars', () => {
-    expect(t('projects.confirmDelete', { name: 'X' })).toContain('X')
+    expect(t('projects.importWarn.locked', { names: 'X' })).toContain('X')
   })
 
   it('cai em pt-BR (sem lançar) quando o locale está fora do enum (C1)', () => {
     const locale = 'fr-FR' as unknown as Locale
-    expect(() => translate(locale, 'projects.rename')).not.toThrow()
+    expect(() => translate(locale, 'project.new')).not.toThrow()
     // Renderiza o texto pt-BR em vez da chave crua.
-    expect(translate(locale, 'projects.rename')).toBe('Renomear')
+    expect(translate(locale, 'project.new')).toBe('Novo projeto')
     // Chave inexistente continua devolvendo a própria chave (não lança).
     expect(translate(locale, 'chave.que.nao.existe')).toBe('chave.que.nao.existe')
   })
@@ -42,11 +46,11 @@ describe('i18n t()', () => {
           key.startsWith('pro.') || Object.hasOwn(editorVocabulary, key) ? key : text,
         )
       }
-      expect(shared('projects.confirmDelete', { name: 'Meu jogo' })).toBe(
-        full('projects.confirmDelete', { name: 'Meu jogo' }),
+      expect(shared('projects.importWarn.locked', { names: 'Jogo 2D' })).toBe(
+        full('projects.importWarn.locked', { names: 'Jogo 2D' }),
       )
     }
-    expect(createSharedTranslator('fr' as Locale)('projects.rename')).toBe('Renomear')
+    expect(createSharedTranslator('fr' as Locale)('project.new')).toBe('Novo projeto')
     expect(t('pro.files')).toBe('Arquivos')
     expect(createTranslator('en')('pro.files')).toBe('Files')
   })
@@ -79,8 +83,8 @@ it('terminal and import dialogs load with the editor while both full translators
       expect(createTranslator(locale)(key)).not.toBe(key)
     }
     expect(createSharedTranslator(locale)('moldaScenes.title')).toBe('moldaScenes.title')
-    expect(createSharedTranslator(locale)('projects.rename')).toBe(
-      createTranslator(locale)('projects.rename'),
+    expect(createSharedTranslator(locale)('project.new')).toBe(
+      createTranslator(locale)('project.new'),
     )
   }
 })

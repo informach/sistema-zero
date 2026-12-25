@@ -1035,7 +1035,8 @@ export function paginaDe(doc: Document): PaginaDoPalco {
     },
 
     lixeira() {
-      const lixo = doc.querySelector('.blocklyTrash')
+      // No Explorador a lixeira é um botão do design system; nas outras faixas, a do Blockly.
+      const lixo = doc.querySelector('[data-sz-lixeira]') ?? doc.querySelector('.blocklyTrash')
       if (!lixo || !visivel(lixo)) return null
       const r = lixo.getBoundingClientRect()
       // O corpo da lixeira, abaixo da tampa: é ali que o bloco solto cai dentro.

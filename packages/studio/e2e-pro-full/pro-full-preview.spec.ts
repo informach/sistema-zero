@@ -30,7 +30,7 @@ test('Pro project runs, reflects edits, uses the real terminal and reopens with 
   page.on('pageerror', (error) => errors.push(error.message))
 
   await page.goto('/')
-  await page.getByRole('button', { name: '+ Novo projeto' }).first().click()
+  await page.getByRole('button', { name: 'Novo projeto' }).first().click()
   await page.getByRole('dialog').getByText('Com código', { exact: true }).click()
   await page.getByRole('button', { name: 'Criar e abrir' }).click()
   await expect(page).toHaveURL(/\/editor\//)
@@ -97,7 +97,7 @@ test('Pro project with a real npm dependency: install, import, build and reopen'
   page.on('pageerror', (error) => errors.push(error.message))
 
   await page.goto('/')
-  await page.getByRole('button', { name: '+ Novo projeto' }).first().click()
+  await page.getByRole('button', { name: 'Novo projeto' }).first().click()
   await page.getByRole('dialog').getByText('Com código', { exact: true }).click()
   await page.getByRole('button', { name: 'Criar e abrir' }).click()
   await expect(page).toHaveURL(/\/editor\//)

@@ -71,6 +71,7 @@ import {
 import { saveWorkspaceState } from '../../blockly/savedWorkspaceState'
 import { SearchAwareHorizontalFlyout } from '../../blockly/searchHorizontalFlyout'
 import { attachTapToPlace } from '../../blockly/tapToPlace'
+import { TitledVerticalFlyout } from '../../blockly/titledFlyout'
 import {
   differsOnlyInStackPositions,
   forgetShownWhenTouched,
@@ -117,6 +118,7 @@ import { useStudioPortalContainer } from '../../studio/portal-container'
 import { useStudioRecordedSpeech } from '../../studio/recorded-speech'
 import { useStudioTheme } from '../../studio/theme'
 import { useStudioTutor } from '../../studio/tutor'
+import { useTelaDoKids } from '../../studio/useTelaDoKids'
 import { INVENTOR_COPY } from '../inventor/inventorCopy'
 import { Spinner } from '../layout/LoadingViews'
 import { STUDIO_COMPACT_MAX_PX } from '../layout/layoutBreakpoints'
@@ -132,7 +134,6 @@ import {
 } from './faiscaEditor'
 import { InventorQuemMaisUsa } from './InventorQuemMaisUsa'
 import { openTutorCategory } from './tutorCategory'
-import { ZappyDicaDaFaixa } from './ZappyDicaDaFaixa'
 
 ensureBlocklyInitialized()
 
@@ -144,6 +145,8 @@ function blocklyWorkspaceConfiguration(
   /** Container do canvas: de onde as cores do tema vigente são LIDAS. */
   root: Element | null,
   largeControls = false,
+  /** Os controles do canto são os do Blockly; no Kids são os `BotoesDaMesa`. */
+  nativeControls = true,
 ): Blockly.BlocklyOptions {
   return {
     media: BLOCKLY_MEDIA_PATH,
@@ -153,7 +156,7 @@ function blocklyWorkspaceConfiguration(
     // D8 (redesenho de 11/2026): zoom inicial 1,0 no computador, o tamanho em que os blocos foram
     // desenhados; no celular (a paleta em faixa) um pouco menor, para caber uma linha de bloco.
     zoom: {
-      controls: true,
+      controls: nativeControls,
       wheel: true,
       startScale: largeControls ? (horizontalLayout ? 1 : 1.15) : horizontalLayout ? 0.8 : 1,
       minScale: 0.4,
@@ -170,6 +173,7 @@ function blocklyWorkspaceConfiguration(
     plugins: {
       connectionChecker: HTMLConnectionChecker,
       flyoutsHorizontalToolbox: SearchAwareHorizontalFlyout,
+      flyoutsVerticalToolbox: TitledVerticalFlyout,
     },
     // `sounds:false` DESLIGA o preload automático do Blockly, que — sem `media`
     // configurado — baixaria click/disconnect/delete .mp3 do servidor demo
@@ -385,6 +389,11 @@ export interface BlocklyPanelProps {
 
 // Procurar no programa: só em projeto grande, baixado sob demanda (fora do pacote de abertura).
 const WorkspaceSearch = lazy(() => import('./WorkspaceSearch'))
+const BotoesDaMesa = lazy(() => import('./BotoesDaMesa').then((m) => ({ default: m.BotoesDaMesa })))
+const AltoDaGaveta = lazy(() => import('./AltoDaGaveta').then((m) => ({ default: m.AltoDaGaveta })))
+const ZappyDicaDaFaixa = lazy(() =>
+  import('./ZappyDicaDaFaixa').then((m) => ({ default: m.ZappyDicaDaFaixa })),
+)
 
 export function BlocklyPanel({ className, onWorkspaceReady }: BlocklyPanelProps): JSX.Element {
   const presentation = useCreatorPresentation()
@@ -570,6 +579,8 @@ export function BlocklyPanel({ className, onWorkspaceReady }: BlocklyPanelProps)
   const faiscaRef = useRef(studioConfig.faisca)
   const blockWordsRef = useRef(studioConfig.blockWords)
   const exploradorRef = useRef(studioConfig.explorador)
+  const telaDoKids = useTelaDoKids()
+  const telaDoKidsRef = useRef(telaDoKids)
   // O "toc" do encaixe da Faísca obedece ao som do Estúdio (lido na hora: o botão muda em uso).
   const execution = useStudioExecution()
   const mutedRef = useRef(execution.muted)
@@ -1714,6 +1725,7 @@ export function BlocklyPanel({ className, onWorkspaceReady }: BlocklyPanelProps)
         horizontalToolbox,
         container,
         largeControlsRef.current,
+        !telaDoKidsRef.current,
       ),
       toolbox: initialToolbox,
     })
@@ -1818,14 +1830,9 @@ export function BlocklyPanel({ className, onWorkspaceReady }: BlocklyPanelProps)
     })
     // Sons de encaixar/desconectar/descartar bloco, servidos pelo host (mesma origem).
     preloadBlockSounds(injected)
-    // Lixeira e zoom mais para cima (ver `cornerSpacer.ts`). Faísca e Explorador: os dois num
-    // cartão só (A6 da proposta do canvas da Faísca); na Faísca sem o "centralizar".
-    installCornerSpacer(
-      injected,
-      faiscaRef.current || exploradorRef.current
-        ? { dock: { withoutReset: faiscaRef.current } }
-        : undefined,
-    )
+    // Lixeira e zoom mais para cima (ver `cornerSpacer.ts`). Faísca: os dois num cartão só (A6 da
+    // proposta do canvas dela), sem o "centralizar". No Kids são os `BotoesDaMesa`.
+    if (!telaDoKidsRef.current) installCornerSpacer(injected, { dock: faiscaRef.current })
     // Corrida de fonte web: o Blockly mede a geometria dos blocos com a fonte
     // vigente NO RENDER; se Baloo 2/Nunito ainda não aplicaram, o texto mede
     // errado e os blocos saem tortos/colapsados — e o load da fonte NÃO muda o
@@ -1958,7 +1965,16 @@ export function BlocklyPanel({ className, onWorkspaceReady }: BlocklyPanelProps)
       ) : (
         <div ref={blocklyRef} className="h-full w-full" />
       )}
-      <ZappyDicaDaFaixa workspace={workspace} />
+      {telaDoKids && workspace && !restoreFailed ? (
+        <Suspense fallback={null}>
+          <BotoesDaMesa workspace={workspace} />
+          {studioConfig.explorador ? (
+            <ZappyDicaDaFaixa workspace={workspace} />
+          ) : (
+            <AltoDaGaveta workspace={workspace} />
+          )}
+        </Suspense>
+      ) : null}
       {/* O Inventor vê as outras pilhas que usam o nome do bloco escolhido (prancha P5). */}
       {inventor && workspace && !restoreFailed ? (
         <InventorQuemMaisUsa workspace={workspace} />

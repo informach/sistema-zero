@@ -49,15 +49,12 @@ test('arquivo editável: Vila e cabana completas, restauro e reabertura sem perd
 }, info) => {
   test.setTimeout(90000)
   await page.goto(`/?faixa=arquiteto&namespace=native-world-${info.project.name}-${Date.now()}`)
-  await page
-    .locator('input[type=file]')
-    .first()
-    .setInputFiles({
-      name: 'mundo.pinta.json',
-      mimeType: 'application/json',
-      buffer: Buffer.from(seed),
-    })
-  const open = page.getByRole('button', { name: 'Abrir vila-e-floresta (Mapa)', exact: true })
+  await page.locator('input[type=file][accept^=".pinta.json"]').setInputFiles({
+    name: 'mundo.pinta.json',
+    mimeType: 'application/json',
+    buffer: Buffer.from(seed),
+  })
+  const open = page.getByRole('button', { name: 'Abrir vila-e-floresta', exact: true })
   await open.click()
   const tip = page.getByRole('button', { name: 'Entendi!', exact: true })
   if (await tip.isVisible()) await tip.click()
@@ -84,18 +81,15 @@ test('arquivo editável: Vila e cabana completas, restauro e reabertura sem perd
     await restored.goto(
       `/?faixa=arquiteto&namespace=native-world-restored-${info.project.name}-${Date.now()}`,
     )
-    await restored
-      .locator('input[type=file]')
-      .first()
-      .setInputFiles({
-        name: 'mundo-restaurado.pinta.json',
-        mimeType: 'application/json',
-        buffer: Buffer.from(JSON.stringify(before.content)),
-      })
+    await restored.locator('input[type=file][accept^=".pinta.json"]').setInputFiles({
+      name: 'mundo-restaurado.pinta.json',
+      mimeType: 'application/json',
+      buffer: Buffer.from(JSON.stringify(before.content)),
+    })
     await expect(
-      restored.getByRole('button', { name: 'Abrir vila-e-floresta (Mapa)', exact: true }),
+      restored.getByRole('button', { name: 'Abrir vila-e-floresta', exact: true }),
     ).toBeVisible()
-    await restored.getByRole('button', { name: 'Abrir cabana (Mapa)', exact: true }).click()
+    await restored.getByRole('button', { name: 'Abrir cabana', exact: true }).click()
     await expect(restored.getByRole('img', { name: 'Grade do mapa', exact: true })).toBeVisible()
     const cabana = await backup(restored)
     expect(cabana.content.assets).toHaveLength(6)

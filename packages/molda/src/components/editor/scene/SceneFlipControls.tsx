@@ -1,3 +1,4 @@
+import { Caixinha } from '@sistemazero/ui/kids'
 import { useMemo, useState } from 'react'
 import { COPY } from '../../../core/copy'
 import { evaluateSceneNodeFlags } from '../../../scene/evaluate'
@@ -22,16 +23,13 @@ export function SceneFlipControls({ workshop }: { workshop: ReturnType<typeof us
       </summary>
       <fieldset disabled={disabled} aria-label={copy.flipTitle} className="space-y-2 px-1 pb-2">
         <p className="text-sm text-mld-muted">{inPlace ? copy.flipInPlaceHint : copy.flipHint}</p>
-        <label className="flex min-h-11 cursor-pointer items-center gap-2 text-sm text-mld-text">
-          <input
-            type="checkbox"
-            name="flip-in-place"
-            className="size-5 accent-mld-accent"
-            checked={inPlace}
-            onChange={(event) => setInPlace(event.target.checked)}
-          />
+        <Caixinha
+          name="flip-in-place"
+          checked={inPlace}
+          onChange={(event) => setInPlace(event.target.checked)}
+        >
           {copy.flipInPlace}
-        </label>
+        </Caixinha>
         <div className="grid grid-cols-3 gap-2">
           {(['x', 'y', 'z'] as const).map((axis) => (
             <Button

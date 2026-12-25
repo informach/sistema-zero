@@ -4,7 +4,7 @@ import {
   VIDEO_WATCH_THRESHOLD,
   videoWatchedFraction,
 } from '@sistemazero/core/learning'
-import { ehAtividadeDeSecao, type SplitBlock } from './lesson-split'
+import { ehAtividadeDeSecao, ehEditorDeSecao, type SplitBlock } from './lesson-split'
 import { parseVimeo, youtubeId } from './video-ids'
 
 /**
@@ -30,15 +30,6 @@ export type VideoGate = {
 const ABERTA: VideoGate = { locked: false, videoBlockId: null, watchedFraction: 0 }
 
 /**
- * Só o JOGO PRONTO e a EXPERIÊNCIA trancam (decisão da dona, 06/10/2026). Neles o vídeo mostra e
- * explica, e a criança precisa ouvir o porquê antes de brincar ou testar. No Estúdio e no Pinta o
- * vídeo é passo a passo, para montar JUNTO: trancar obrigava a ver tudo uma vez e depois de novo.
- * A prévia de livro e a entrega por galeria moram na direita, mas não são atividade.
- * ⚠️ Numa seção MISTA (editor + cena) a tranca vale e cobre o painel inteiro; hoje nenhum curso tem.
- */
-const trancavel = (block: GateBlock): boolean => ehAtividadeDeSecao(block)
-
-/**
  * Um vídeo que o `LessonVideo` desenha COM player (o mesmo critério dele). Um bloco de vídeo sem
  * `src`, ou com um link do YouTube/Vimeo que não se lê, vira o recado "Vídeo indisponível": como
  * "primeiro vídeo da parte" ele trancaria a atividade para sempre e roubaria o flutuante de um
@@ -62,7 +53,7 @@ export type LocalWatched = Record<string, { revision: string; fraction: number }
  *
  * Relato dela: a faixa dizia "você já viu 0%" o vídeo inteiro e só no fim pulava para concluído.
  * A frase vem do members (`pendingItems`), e a página só relê o progresso do servidor quando o
- * vídeo cruza os 90%: a gravação de 10 em 10 s não atualiza a aula. Aqui a porcentagem da frase
+ * vídeo cruza os 95%: a gravação de 10 em 10 s não atualiza a aula. Aqui a porcentagem da frase
  * passa a ser a maior entre a guardada e a medida neste aparelho (`localWatched`).
  *
  * `videos` são os vídeos OBRIGATÓRIOS da parte, na ordem da aula (a mesma em que o core escreve os
@@ -144,7 +135,8 @@ export function videoGateFor({
   sectionCompleted: boolean
 }): VideoGate {
   if (!enabled || sectionCompleted) return ABERTA
-  if (!blocks.some(trancavel)) return ABERTA
+  // A mesma classificação que põe os blocos à direita deixa a leitura e a galeria livres.
+  if (!blocks.some(ehAtividadeDeSecao) && !blocks.some(ehEditorDeSecao)) return ABERTA
   // O primeiro vídeo que o progresso consegue acompanhar: sem revisão, nada é guardado e a
   // tranca nunca abriria.
   const video = blocks.find((b) => isPlayableVideo(b) && Boolean(b.blockRevision))

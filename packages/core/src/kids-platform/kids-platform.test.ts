@@ -17,8 +17,10 @@ describe('apresentação da plataforma Kids', () => {
     expect(kidsPlatformPresentation(null).showCommunity).toBe(false)
   })
   test('entradas iniciais são diretas e Oficinas ganha entrada a partir de Inventor', () => {
-    expect(kidsPlatformPresentation('faisca').showCommunity).toBe(false)
-    expect(kidsPlatformPresentation('explorador').communityLabel).toBe('Mural')
+    for (const band of ['faisca', 'explorador'] as const) {
+      expect(kidsPlatformPresentation(band).showCommunity).toBe(true)
+      expect(kidsPlatformPresentation(band).communityLabel).toBe('Mural')
+    }
     expect(kidsPlatformPresentation('construtor').showWorkshops).toBe(false)
     expect(kidsPlatformPresentation('inventor').showWorkshops).toBe(true)
     expect(kidsPlatformPresentation('realizador').directNavigation).toBe(false)

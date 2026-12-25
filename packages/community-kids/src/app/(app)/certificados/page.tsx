@@ -1,90 +1,50 @@
-import { OwnCertificates } from '@sistemazero/member-shell/components/own-certificates'
 import { studyCoursesOf } from '@sistemazero/member-shell/lib/course-view'
-import Link from 'next/link'
-import { Certificados } from '@/components/kids/explorador/espaco/certificados'
-import { EspacoTopo } from '@/components/kids/explorador/espaco/pecas'
-import { ConstrutorTopo } from '@/components/kids/explorador/explorador-parts'
-import { FaiscaCabecalho } from '@/components/kids/faisca/faisca-parts'
+import { MeusCertificados } from '@/components/kids/espaco/certificados'
 import { KidsBand } from '@/components/kids/kids-band'
-import { bandVisual, jeitoDeProjeto } from '@/lib/band-visual'
+import { AltoDaPagina } from '@/components/kids/moldura/alto-da-pagina'
+import { voltarPara } from '@/components/kids/nav'
 import { courseState, pickContinueCourse } from '@/lib/course-state'
 import { getHomeCourseCollection } from '@/server/home-data'
 import { bandTracksReadonly } from '@/server/members'
-import { getKidsPlatformContext } from '@/server/platform-context'
 
 export const dynamic = 'force-dynamic'
-export default async function CertificatesPage() {
-  const { presentationBand: band } = await getKidsPlatformContext()
-  const visual = bandVisual(band)
-  if (visual === 'explorador') return <CertificadosDoExplorador />
-  const young = band === 'faisca'
-  const frase = young
-    ? 'Veja os certificados do que você já fez. Você pode pedir ajuda para abrir ou guardar.'
-    : 'Consulte os certificados disponíveis. Cada um registra a conclusão indicada; seus projetos e testes continuam no acervo.'
-  if (visual)
-    // Os certificados no jeito da faixa (redesenho por faixa, 11/12/2026): a volta ao Meu espaço,
-    // o topo da faixa e a lista dentro do cartão.
-    return (
-      <KidsBand tone="creme" innerClassName="flex flex-col gap-7">
-        <Link
-          href="/perfil"
-          prefetch={false}
-          className="fx-botao fx-botao--branco w-fit min-h-12 px-5 text-lg"
-        >
-          ‹ Meu espaço
-        </Link>
-        {jeitoDeProjeto(visual) ? (
-          <ConstrutorTopo titulo="Certificados" frase={frase} />
-        ) : (
-          <FaiscaCabecalho titulo="Certificados" fala={['Meus certificados', frase]} />
-        )}
-        <section className="fx-carta p-5 md:p-6">
-          <OwnCertificates skin="kids" />
-        </section>
-      </KidsBand>
-    )
-  return (
-    <KidsBand tone="creme">
-      <header className="py-6">
-        <h1 className="sz-display text-3xl">Meus certificados</h1>
-        <p className="mt-3 text-lg text-muted-foreground">{frase}</p>
-      </header>
-      <OwnCertificates skin="kids" copyLink={band === 'arquiteto'} />
-    </KidsBand>
-  )
-}
+const FRASE = 'Um para cada curso que você terminou.'
 
-/** O Explorador (proposta de 24/12/2026): os certificados com a capa do curso e o próximo. */
-async function CertificadosDoExplorador() {
+export default async function CertificatesPage() {
   const [colecao, trilhas] = await Promise.all([
     getHomeCourseCollection().catch(() => null),
     bandTracksReadonly().catch(() => null),
   ])
   const cursos = (colecao?.status === 200 ? studyCoursesOf(colecao.body) : null) ?? []
-  const proximo = pickContinueCourse(cursos, trilhas)
-  const faltam = proximo ? proximo.progress.totalLessons - proximo.progress.completedLessons : 0
+  const curso = pickContinueCourse(cursos, trilhas)
+  const faltam = curso ? curso.progress.totalLessons - curso.progress.completedLessons : 0
+  const comecado = curso ? courseState(curso) === 'continue' : false
+  const pagina = curso ? `/cursos/${encodeURIComponent(curso.courseSlug)}` : ''
   return (
-    <KidsBand tone="creme" innerClassName="flex flex-col gap-7">
-      <EspacoTopo
+    <KidsBand tone="creme" innerClassName="flex flex-col gap-(--fx-vao)">
+      <AltoDaPagina
         titulo="Meus certificados"
-        fala={['Meus certificados', 'Cada curso que você termina vira um certificado.']}
-        voltar={{ href: '/perfil', rotulo: 'Voltar para Meu espaço' }}
+        frase={FRASE}
+        fala={['Meus certificados', FRASE]}
+        voltar={voltarPara('/perfil')}
       />
-      <Certificados
+      <MeusCertificados
         capas={Object.fromEntries(
-          cursos.flatMap((curso) =>
-            curso.coverImageUrl ? [[curso.title, curso.coverImageUrl]] : [],
+          cursos.flatMap(({ title, coverImageUrl }) =>
+            coverImageUrl ? [[title, coverImageUrl]] : [],
           ),
         )}
         proximo={
-          proximo && faltam > 0
+          curso && faltam > 0
             ? {
-                titulo: proximo.title,
+                titulo: curso.title,
+                capa: curso.coverImageUrl ?? null,
                 faltam,
                 href:
-                  courseState(proximo) === 'continue' && proximo.continueLessonId
-                    ? `/cursos/${encodeURIComponent(proximo.courseSlug)}/aulas/${encodeURIComponent(proximo.continueLessonId)}`
-                    : `/cursos/${encodeURIComponent(proximo.courseSlug)}`,
+                  comecado && curso.continueLessonId
+                    ? `${pagina}/aulas/${encodeURIComponent(curso.continueLessonId)}`
+                    : pagina,
+                comecado,
               }
             : null
         }

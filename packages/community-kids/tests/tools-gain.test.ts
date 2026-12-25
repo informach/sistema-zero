@@ -7,7 +7,6 @@ import {
   type ToolsGain,
   toolsGainFamily,
   toolsGainHeadline,
-  toolsGainInline,
   toolsGainSubline,
   toolsSnapshot,
 } from '../src/lib/tools-gain'
@@ -221,17 +220,5 @@ describe('toolsGainFamily', () => {
         cresceram: [{ ...ref('B', 'Programação'), added: 1 }],
       }),
     ).toBeNull()
-  })
-})
-
-describe('toolsGainInline', () => {
-  test('encaixa numa frase maior sem enumerar', () => {
-    expect(toolsGainInline({ novas: [ref('💥 Colisões')], cresceram: [] })).toBe('💥 Colisões')
-    expect(toolsGainInline({ novas: [ref('A'), ref('B'), ref('C')], cresceram: [] })).toBe(
-      '3 ferramentas novas',
-    )
-    expect(toolsGainInline({ novas: [], cresceram: [{ ...ref('❤️ Vida'), added: 3 }] })).toBe(
-      '❤️ Vida',
-    )
   })
 })

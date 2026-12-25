@@ -1,7 +1,7 @@
 import { afterEach, expect, test } from 'bun:test'
-import { act, cleanup, render, waitFor } from '@testing-library/react'
+import { act, cleanup, type RenderResult, render, waitFor } from '@testing-library/react'
 import { PathnameContext } from 'next/dist/shared/lib/hooks-client-context.shared-runtime'
-import { RecadosBell } from '../src/components/kids/recados-bell'
+import { AtalhoDosRecados } from '../src/components/kids/moldura/atalhos'
 import { KidsTeacherUnreadProvider } from '../src/components/kids/teacher-unread-provider'
 
 const originalFetch = globalThis.fetch
@@ -9,6 +9,10 @@ afterEach(() => {
   cleanup()
   globalThis.fetch = originalFetch
 })
+
+/** Quantos lugares (o menu do lado e o alto do celular) dizem que há `novos` recados. */
+const links = (view: RenderResult, novos: number) =>
+  view.queryAllByRole('link', { name: new RegExp(`^Recados ?, ${novos} novos$`) }).length
 
 test('as duas apresentações dos recados compartilham uma consulta', async () => {
   let reads = 0
@@ -22,22 +26,17 @@ test('as duas apresentações dos recados compartilham uma consulta', async () =
   const view = render(
     <PathnameContext.Provider value="/criar">
       <KidsTeacherUnreadProvider viewerId="perfil-a">
-        <RecadosBell variant="pill" />
-        <RecadosBell />
+        <AtalhoDosRecados no="menu" pathname="/criar" />
+        <AtalhoDosRecados no="topo" pathname="/criar" />
       </KidsTeacherUnreadProvider>
     </PathnameContext.Provider>,
   )
   await waitFor(() => expect(reads).toBe(1))
-  await waitFor(() =>
-    expect(view.queryByRole('link', { name: '3 recados novos da equipe' }) !== null).toBe(true),
-  )
-  expect(view.queryByRole('link', { name: /^Recados da equipe\s*,\s*3 novos$/ }) !== null).toBe(
-    true,
-  )
+  await waitFor(() => expect(links(view, 3)).toBe(2))
   await act(async () => window.dispatchEvent(new Event('sz:teacher-unread')))
   expect(reads).toBe(2)
   await act(async () => window.dispatchEvent(new Event('sz:session-changed')))
-  expect(view.queryByRole('link', { name: '3 recados novos da equipe' }) === null).toBe(true)
+  expect(links(view, 3)).toBe(0)
   await act(async () => window.dispatchEvent(new Event('sz:teacher-unread')))
   expect(reads).toBe(2)
 })
@@ -55,21 +54,19 @@ test('a resposta tardia do perfil anterior não altera os dois selos do perfil a
   const chrome = (viewerId: string) => (
     <PathnameContext.Provider value="/criar">
       <KidsTeacherUnreadProvider viewerId={viewerId}>
-        <RecadosBell variant="pill" />
-        <RecadosBell />
+        <AtalhoDosRecados no="menu" pathname="/criar" />
+        <AtalhoDosRecados no="topo" pathname="/criar" />
       </KidsTeacherUnreadProvider>
     </PathnameContext.Provider>
   )
   const view = render(chrome('perfil-a'))
   expect(reads).toBe(1)
   view.rerender(chrome('perfil-b'))
-  await waitFor(() =>
-    expect(view.queryByRole('link', { name: '2 recados novos da equipe' }) !== null).toBe(true),
-  )
+  await waitFor(() => expect(links(view, 2)).toBe(2))
   await act(async () => first.resolve(Response.json({ count: 7 })))
   expect(reads).toBe(2)
-  expect(view.queryByRole('link', { name: '7 recados novos da equipe' }) === null).toBe(true)
-  expect(view.queryByRole('link', { name: '2 recados novos da equipe' }) !== null).toBe(true)
+  expect(links(view, 7)).toBe(0)
+  expect(links(view, 2)).toBe(2)
 })
 
 test('foco e visibilidade compartilham a leitura em andamento, mas ler um recado força nova consulta', async () => {
@@ -89,7 +86,7 @@ test('foco e visibilidade compartilham a leitura em andamento, mas ler um recado
   const view = render(
     <PathnameContext.Provider value="/criar">
       <KidsTeacherUnreadProvider viewerId="perfil-a">
-        <RecadosBell />
+        <AtalhoDosRecados no="topo" pathname="/criar" />
       </KidsTeacherUnreadProvider>
     </PathnameContext.Provider>,
   )
@@ -102,5 +99,5 @@ test('foco e visibilidade compartilham a leitura em andamento, mas ler um recado
   expect(reads).toBe(2)
   expect(signal?.aborted).toBe(true)
   await act(async () => first.resolve(Response.json({ count: 7 })))
-  expect(view.queryByRole('link', { name: '2 recados novos da equipe' }) !== null).toBe(true)
+  expect(links(view, 2)).toBe(1)
 })

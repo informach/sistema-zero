@@ -2,7 +2,7 @@ import {
   CreatorPresentationActionsProvider,
   CreatorPresentationProvider,
 } from '@sistemazero/ui/creator-presentation'
-import { PensaMissionLayout } from '@sistemazero/ui/pensa-mission-panel'
+import { usePecasDoKids } from '@sistemazero/ui/kids'
 import type { JSX } from 'react'
 import {
   lazy,
@@ -19,7 +19,9 @@ import { type IDEMode, modesForKind } from '#core'
 import { ErrorBoundary } from '#ui'
 import { RootErrorFallback } from '../components/layout/ErrorViews'
 import { Shell } from '../components/layout/Shell'
+import { EstudioBloqueado, EstudioPreparando } from '../components/layout/TelasDoEstudio'
 import { isPythonProject, type EditableStudioProject as Project } from '../core/editableProject'
+import { acrescentarIngles } from '../core/i18n'
 import { PRIVATE_REGIONAL_PROJECT } from '../core/pintaRegionalReference'
 import { captureAndStoreProjectThumb } from '../cover/thumbCapture'
 import { createCodeObservationRegistry } from '../monaco/codeObservation'
@@ -41,7 +43,7 @@ import {
   useStudioPersistence,
   useStudioRuntimeCapture,
 } from '../state/studioStores'
-import { useUIStore } from '../state/uiStore'
+import { useUIStore, useUIStoreApi } from '../state/uiStore'
 import { resolveAuthoring, type StudioGuidedActivity, StudioGuidedProvider } from './authoring'
 import { StudioCloudSyncProvider } from './cloud-sync'
 import { StudioCodeObservationProvider, useStudioCodeObservation } from './code-observation'
@@ -87,6 +89,13 @@ import { StudioTeamLibraryProvider } from './team-library'
 import { StudioThemeProvider } from './theme'
 import { StudioTutorProvider } from './tutor'
 import type { StudioCoreProps, StudioHandle } from './types'
+import { telaDoKids } from './useTelaDoKids'
+
+/** O mesmo Estúdio, depois de carregar os textos em inglês. */
+const StudioEmIngles = lazy(async () => {
+  acrescentarIngles(await import('../core/i18n/ingles'))
+  return { default: StudioNoIdioma }
+})
 
 /** Host curation applies both on opening and on every observed document. */
 function projectInAllowedMode(
@@ -130,6 +139,16 @@ function projectInAllowedMode(
  * no Astro.
  */
 export function StudioCore(props: StudioCoreProps): JSX.Element {
+  // Só o português vem com o Estúdio: o inglês é carregado antes de a instância nascer.
+  if (props.locale !== 'en') return <StudioNoIdioma {...props} />
+  return (
+    <Suspense fallback={null}>
+      <StudioEmIngles {...props} />
+    </Suspense>
+  )
+}
+
+function StudioNoIdioma(props: StudioCoreProps): JSX.Element {
   const [codeObservation] = useState(createCodeObservationRegistry)
   // 1x por instância; StrictMode-safe (re-render descarta a duplicata).
   // `persistence` e `limits` são estáticos por instância (lidos só aqui).
@@ -349,6 +368,7 @@ function StudioCoreBody({
   // `previewSecurity`/`learning` saem de fora do BaseStudioConfig de propósito
   // (ver config.ts) e são anexados SÓ aqui — a anotação ResolvedStudioConfig
   // torna os dois obrigatórios neste call site.
+  const kids = usePecasDoKids()
   const config = useMemo(
     (): ResolvedStudioConfig => ({ ...baseConfig, previewSecurity, learning }),
     [baseConfig, previewSecurity, learning],
@@ -473,6 +493,7 @@ function StudioCoreBody({
     Boolean(pensaIdea && s.project?.id === pensaIdea.projectId),
   )
   const hasProject = useProjectStore((s) => Boolean(s.project))
+  const uiStoreApi = useUIStoreApi()
   const setPreviewRunning = useUIStore((s) => s.setPreviewRunning)
   // O som do jogo: o host que passa `projectMuted` manda (a sala ao vivo, a aula); sem ele, vale o
   // botão de som da barra (F10 da proposta do canvas da Faísca, `uiStore.soundOff`).
@@ -570,10 +591,12 @@ function StudioCoreBody({
       },
       setMode: (mode) => projectStoreApi.getState().setMode(mode),
       isDirty: () => projectStoreApi.getState().isDirty,
+      openShare: () => uiStoreApi.setState({ compartilhando: true }),
     }),
     [
       codeObservation,
       projectStoreApi,
+      uiStoreApi,
       persistence,
       pendingEditorEdits,
       setPreviewRunning,
@@ -804,6 +827,14 @@ function StudioCoreBody({
                                                   data-sz-explorador={
                                                     config.explorador ? '' : undefined
                                                   }
+                                                  // E com as peças do design system do Kids.
+                                                  data-sz-kids={
+                                                    telaDoKids(config, kids) ? '' : undefined
+                                                  }
+                                                  // A régua do design system também onde a página não a põe (o admin).
+                                                  data-band={
+                                                    config.explorador ? 'explorador' : undefined
+                                                  }
                                                   className={['h-full min-h-0', className]
                                                     .filter(Boolean)
                                                     .join(' ')}
@@ -819,42 +850,12 @@ function StudioCoreBody({
                                                   }}
                                                 >
                                                   {sanitized === null ? (
-                                                    <div className="flex h-full flex-col items-center justify-center gap-2 bg-sz-bg text-sz-fg-soft">
-                                                      <p className="text-sm">
-                                                        {preparationError ??
-                                                          'Preparando seu projeto…'}
-                                                      </p>
-                                                      {preparationError && onExit ? (
-                                                        <button
-                                                          type="button"
-                                                          className="rounded-lg bg-sz-accent px-4 py-2 font-semibold text-sm text-white"
-                                                          onClick={onExit}
-                                                        >
-                                                          Voltar
-                                                        </button>
-                                                      ) : null}
-                                                    </div>
+                                                    <EstudioPreparando
+                                                      erro={preparationError}
+                                                      onExit={onExit}
+                                                    />
                                                   ) : projectAccessBlocked ? (
-                                                    <div className="flex h-full flex-col items-center justify-center gap-3 bg-sz-bg px-6 text-center text-sz-fg-soft">
-                                                      <p className="text-base font-semibold text-sz-fg">
-                                                        Este projeto usa ferramentas que você ainda
-                                                        vai conquistar
-                                                      </p>
-                                                      <p className="max-w-md text-sm">
-                                                        Continue avançando na Jornada do Criador. O
-                                                        projeto ficou guardado e abrirá normalmente
-                                                        quando essas ferramentas forem liberadas.
-                                                      </p>
-                                                      {onExit ? (
-                                                        <button
-                                                          type="button"
-                                                          className="rounded-lg bg-sz-accent px-4 py-2 font-semibold text-sm text-white"
-                                                          onClick={onExit}
-                                                        >
-                                                          Voltar
-                                                        </button>
-                                                      ) : null}
-                                                    </div>
+                                                    <EstudioBloqueado onExit={onExit} />
                                                   ) : hasProject ? (
                                                     <ErrorBoundary
                                                       fallback={(p) => (
@@ -867,67 +868,62 @@ function StudioCoreBody({
                                                         inert={isObserver}
                                                         className="flex h-full min-h-0 flex-col"
                                                       >
-                                                        {/* A missão do Pensa é uma coluna PRÓPRIA à direita (ou
-                                              uma faixa embaixo, na tela estreita): nunca cobre o
-                                              editor, e o editor se mede no espaço que sobra. */}
-                                                        <PensaMissionLayout
-                                                          panel={
-                                                            sessaoDoGuia ? (
-                                                              <TaskGuidePanel
-                                                                session={sessaoDoGuia}
-                                                              />
-                                                            ) : pensaIdea && ideaOpen ? (
-                                                              <Suspense fallback={null}>
-                                                                <IdeaStrip
-                                                                  idea={pensaIdea}
-                                                                  save={async () => {
-                                                                    const project =
-                                                                      projectStoreApi.getState()
-                                                                        .project
-                                                                    if (
-                                                                      project?.id !==
-                                                                      pensaIdea.projectId
-                                                                    )
-                                                                      throw new Error(
-                                                                        'O jogo mudou',
-                                                                      )
-                                                                    await persistence.save()
-                                                                    await pensaIdea.sync?.()
-                                                                    const latest =
-                                                                      projectStoreApi.getState()
-                                                                    if (
-                                                                      latest.project?.id !==
-                                                                        pensaIdea.projectId ||
-                                                                      latest.isDirty
-                                                                    )
-                                                                      throw new Error(
-                                                                        'O jogo mudou',
-                                                                      )
-                                                                  }}
-                                                                />
-                                                              </Suspense>
-                                                            ) : null
-                                                          }
-                                                        >
-                                                          <div className="min-h-0 min-w-0 flex-1">
-                                                            <Shell
-                                                              key={observationViewVersion}
-                                                              onExit={onExit}
-                                                              onPromoteToPro={onPromoteToPro}
-                                                              canToggleTheme={theme === undefined}
-                                                              onRenderError={(area, error) =>
-                                                                onError?.({
-                                                                  kind: 'render',
-                                                                  area,
-                                                                  message: error.message,
-                                                                  ...(error.stack
-                                                                    ? { stack: error.stack }
-                                                                    : {}),
-                                                                })
-                                                              }
+                                                        <div className="min-h-0 min-w-0 flex-1">
+                                                          <Shell
+                                                            key={observationViewVersion}
+                                                            onExit={onExit}
+                                                            onPromoteToPro={onPromoteToPro}
+                                                            canToggleTheme={theme === undefined}
+                                                            onRenderError={(area, error) =>
+                                                              onError?.({
+                                                                kind: 'render',
+                                                                area,
+                                                                message: error.message,
+                                                                ...(error.stack
+                                                                  ? { stack: error.stack }
+                                                                  : {}),
+                                                              })
+                                                            }
+                                                          />
+                                                        </div>
+                                                        {/* Aberta, a missão vai para o lugar da ajuda; fechada, fica aqui embaixo. */}
+                                                        {sessaoDoGuia ? (
+                                                          <TaskGuidePanel
+                                                            session={
+                                                              isObserver
+                                                                ? {
+                                                                    ...sessaoDoGuia,
+                                                                    collapsed: true,
+                                                                  }
+                                                                : sessaoDoGuia
+                                                            }
+                                                          />
+                                                        ) : pensaIdea && ideaOpen ? (
+                                                          <Suspense fallback={null}>
+                                                            <IdeaStrip
+                                                              idea={pensaIdea}
+                                                              save={async () => {
+                                                                const project =
+                                                                  projectStoreApi.getState().project
+                                                                if (
+                                                                  project?.id !==
+                                                                  pensaIdea.projectId
+                                                                )
+                                                                  throw new Error('O jogo mudou')
+                                                                await persistence.save()
+                                                                await pensaIdea.sync?.()
+                                                                const latest =
+                                                                  projectStoreApi.getState()
+                                                                if (
+                                                                  latest.project?.id !==
+                                                                    pensaIdea.projectId ||
+                                                                  latest.isDirty
+                                                                )
+                                                                  throw new Error('O jogo mudou')
+                                                              }}
                                                             />
-                                                          </div>
-                                                        </PensaMissionLayout>
+                                                          </Suspense>
+                                                        ) : null}
                                                       </div>
                                                     </ErrorBoundary>
                                                   ) : null}

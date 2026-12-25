@@ -221,7 +221,7 @@ export function ImpersonationBanner({
                 type="button"
                 onClick={() => changeMode('readonly')}
                 disabled={busy}
-                className="inline-flex min-h-9 items-center gap-1 rounded-md border border-white/60 px-3 font-semibold hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white disabled:opacity-60"
+                className="inline-flex min-h-11 items-center gap-1 rounded-md border border-white/60 px-3 font-semibold hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white disabled:opacity-60"
               >
                 <ShieldAlert className="size-3.5" aria-hidden />
                 Desativar edição
@@ -234,7 +234,7 @@ export function ImpersonationBanner({
                   setConfirmOpen(true)
                 }}
                 disabled={busy}
-                className="inline-flex min-h-9 items-center gap-1 rounded-md border border-amber-700/50 px-3 font-semibold hover:bg-amber-500/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-700 disabled:opacity-60 dark:border-amber-300/60"
+                className="inline-flex min-h-11 items-center gap-1 rounded-md border border-amber-700/50 px-3 font-semibold hover:bg-amber-500/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-700 disabled:opacity-60 dark:border-amber-300/60"
               >
                 <Pencil className="size-3.5" aria-hidden />
                 Ativar edição
@@ -246,8 +246,8 @@ export function ImpersonationBanner({
               disabled={busy}
               className={
                 writable
-                  ? 'inline-flex min-h-9 items-center gap-1 rounded-md px-3 font-medium hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white disabled:opacity-60'
-                  : 'inline-flex min-h-9 items-center gap-1 rounded-md px-3 font-medium hover:bg-amber-500/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-700 disabled:opacity-60'
+                  ? 'inline-flex min-h-11 items-center gap-1 rounded-md px-3 font-medium hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white disabled:opacity-60'
+                  : 'inline-flex min-h-11 items-center gap-1 rounded-md px-3 font-medium hover:bg-amber-500/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-700 disabled:opacity-60'
               }
             >
               <LogOut className="size-3.5" aria-hidden />

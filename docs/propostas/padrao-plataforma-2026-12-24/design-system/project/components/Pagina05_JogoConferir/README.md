@@ -25,8 +25,8 @@ Resolver uma rodada mexendo no palco e conferir a resposta.
 ## Regras
 
 - A instrução fica sempre no balão, no mesmo lugar.
-- O pé tem sempre a mesma ordem.
-- Dica, certo e quase falam no próprio balão. Nada cobre o palco.
+- O pé tem sempre a mesma ordem. O botão da ação nunca fica desligado: tocado antes da hora, ele diz o que falta.
+- A pergunta não sai do balão. A dica, o certo e o quase entram embaixo dela, no mesmo balão. Nada cobre o palco.
 - A cena ocupa a maior parte da tela, em flat 2D.
 - O menu continua à vista.
 - No tablet e no celular, o exemplo desce para o pé.

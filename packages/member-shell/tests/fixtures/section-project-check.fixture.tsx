@@ -55,6 +55,7 @@ async function harness(
     resumeAuthorship: () => {},
     setMode: () => {},
     isDirty: () => false,
+    openShare: () => {},
   }
   const ref: { current: StudioHandle | null } = { current: handle }
   const received: unknown[] = []

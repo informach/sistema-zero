@@ -1,6 +1,6 @@
 import { afterEach, expect, mock, test } from 'bun:test'
 import { fireEvent, render, waitFor } from '@testing-library/react'
-import { type Ref, useImperativeHandle } from 'react'
+import { type Ref, useImperativeHandle, useState } from 'react'
 
 // O desenho como resposta do "Conte o que você mudou" (Explorador, prancha P7, 11/12/2026). O
 // happy-dom não tem `getContext` nem `toBlob`: o quadro do Pinta entra como um dublê que risca
@@ -29,8 +29,9 @@ mock.module('@sistemazero/pinta/quadro', () => ({
   },
 }))
 
-const { ExploradorConte } = await import('../src/components/kids/explorador/explorador-aula')
+const { Conte } = await import('../src/components/kids/aula/conte')
 const { DesenhoNoFim } = await import('../src/components/kids/desenho-da-crianca')
+const { FaixaDaAula } = await import('../src/components/kids/moldura/faixa')
 
 const AULA = '33333333-3333-4333-8333-333333333333'
 const URL_CURTA = 'https://r2.example/desenho.png?assinado=1'
@@ -46,6 +47,19 @@ const originalFetch = globalThis.fetch
 afterEach(() => {
   globalThis.fetch = originalFetch
 })
+
+/** Quem abre e fecha o quadro é o botão Desenhar do cartão. */
+function Cartao() {
+  const [aberto, setAberto] = useState(false)
+  return (
+    <>
+      <button type="button" onClick={() => setAberto(true)}>
+        Desenhar
+      </button>
+      <DesenhoNoFim lessonId={AULA} viewerId="v" aberto={aberto} onAberto={setAberto} />
+    </>
+  )
+}
 
 type Chamada = { url: string; method: string; headers: Headers; body: unknown }
 function servidor(responder: (chamada: Chamada) => Response) {
@@ -70,7 +84,7 @@ test('desenhar e guardar: o PNG vai para a conta e o desenho guardado aparece', 
       drawing: chamada.method === 'PUT' ? visto() : null,
     }),
   )
-  const view = render(<DesenhoNoFim lessonId={AULA} viewerId="v" />)
+  const view = render(<Cartao />)
   await waitFor(() => expect(chamadas).toHaveLength(1))
   expect(chamadas[0]?.url).toBe(`/api/members/lessons/${AULA}/learner-drawing`)
   expect(chamadas[0]?.headers.get('x-sz-viewer')).toBe('v')
@@ -92,16 +106,14 @@ test('desenhar e guardar: o PNG vai para a conta e o desenho guardado aparece', 
   expect(new Uint8Array(await (envio?.body as Blob).arrayBuffer())).toEqual(PNG)
   const imagem = view.getByRole('img', { name: 'Seu desenho guardado' })
   expect(imagem.getAttribute('src')).toBe(URL_CURTA)
-  expect(view.getByRole('button', { name: 'Desenhar de novo' })).toBeTruthy()
 })
 
-test('o desenho que já está na conta aparece ao abrir, com "Desenhar de novo"', async () => {
+test('o desenho que já está na conta aparece ao abrir', async () => {
   servidor(() => Response.json({ lessonId: AULA, drawing: visto() }))
-  const view = render(<DesenhoNoFim lessonId={AULA} viewerId="v" />)
+  const view = render(<Cartao />)
   await waitFor(() =>
     expect(view.queryByRole('img', { name: 'Seu desenho guardado' }) !== null).toBe(true),
   )
-  expect(view.getByRole('button', { name: 'Desenhar de novo' })).toBeTruthy()
 })
 
 test('sem a conta: a tela diz e o quadro continua aberto para tentar de novo', async () => {
@@ -110,7 +122,7 @@ test('sem a conta: a tela diz e o quadro continua aberto para tentar de novo', a
       ? new Response('{}', { status: 503 })
       : Response.json({ lessonId: AULA, drawing: null }),
   )
-  const view = render(<DesenhoNoFim lessonId={AULA} viewerId="v" />)
+  const view = render(<Cartao />)
   fireEvent.click(view.getByRole('button', { name: 'Desenhar' }))
   fireEvent.click(view.getByRole('button', { name: 'Seu desenho' }))
   fireEvent.click(view.getByRole('button', { name: 'Guardar desenho' }))
@@ -121,18 +133,24 @@ test('sem a conta: a tela diz e o quadro continua aberto para tentar de novo', a
   expect(view.queryByRole('img', { name: 'Seu desenho guardado' }) === null).toBe(true)
 })
 
-test('o "Conte o que você mudou" abre o desenho no próprio cartão; sem perfil, nada', () => {
+test('o "Conte o que você mudou" abre o desenho no próprio cartão', () => {
   servidor(() => Response.json({ lessonId: AULA, drawing: null }))
   const comDesenho = render(
-    <ExploradorConte lessonId={AULA} viewerId="v" contexto="Aula" voz={false} />,
+    <FaixaDaAula band="explorador">
+      <Conte
+        lessonId={AULA}
+        viewerId="v"
+        contexto="Aula"
+        voz={false}
+        textoDe={() => ''}
+        aoGuardar={() => {}}
+      />
+    </FaixaDaAula>,
   )
   const desenhar = comDesenho.getByRole('button', { name: 'Desenhar' })
   expect(comDesenho.queryByRole('button', { name: 'Seu desenho' }) === null).toBe(true)
   fireEvent.click(desenhar)
   expect(desenhar.getAttribute('aria-expanded')).toBe('true')
   expect(comDesenho.getByRole('button', { name: 'Seu desenho' })).toBeTruthy()
-  expect(comDesenho.getByLabelText('Conte o que você mudou')).toBeTruthy()
-  comDesenho.unmount()
-  const semPerfil = render(<DesenhoNoFim lessonId={AULA} viewerId={null} />)
-  expect(semPerfil.container.innerHTML).toBe('')
+  expect(comDesenho.getByLabelText('Conte com as suas palavras')).toBeTruthy()
 })

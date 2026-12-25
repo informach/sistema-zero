@@ -1,3 +1,4 @@
+import { PecasDoKids } from '@sistemazero/ui/kids'
 import './edisvg-process.js'
 import { BUILTIN_ART } from '@sistemazero/edisvg/builtins'
 import { EdiAnimation } from '@sistemazero/edisvg/react'
@@ -7,7 +8,7 @@ import { AppRouterContext } from 'next/dist/shared/lib/app-router-context.shared
 import { StrictMode, useRef, useState, version } from 'react'
 import { createRoot } from 'react-dom/client'
 import { KidsMascotAnimated } from '../../../src/components/kids/mascot-animated'
-import { TrailChest } from '../../../src/components/kids/trail-chest'
+import { BauDaUnidade } from '../../../src/components/kids/trilha/bau'
 
 const router = {
   bfcacheId: 'edisvg-qa',
@@ -84,12 +85,19 @@ function Fixture() {
         <main>
           <Voice />
           <section id="chest" style={{ position: 'relative', height: 180, width: 360 }}>
-            <TrailChest
-              courseSlug="qa"
-              moduleId="00000000-0000-4000-8000-000000000001"
-              unitNumber={1}
-              offset={0}
-              chest={{ unlocked: true, claimed: params.get('opened') === '1', xp: 25, coins: 15 }}
+            <BauDaUnidade
+              alvo={{
+                trackId: '00000000-0000-4000-8000-000000000001',
+                trackName: 'Criação de Jogos',
+                unitId: '00000000-0000-4000-8000-000000000002',
+                unitTitle: 'Primeiros jogos',
+                last: false,
+              }}
+              chest={{
+                state: params.get('opened') === '1' ? 'aberto' : 'pronto',
+                xp: 25,
+                coins: 15,
+              }}
             />
           </section>
           <section id="art" style={{ width: 200, height: 200 }}>
@@ -113,7 +121,9 @@ function Fixture() {
 const root = document.querySelector('#root')
 if (!root) throw new Error('Fixture root missing')
 createRoot(root).render(
-  <StrictMode>
-    <Fixture />
-  </StrictMode>,
+  <PecasDoKids>
+    <StrictMode>
+      <Fixture />
+    </StrictMode>
+  </PecasDoKids>,
 )

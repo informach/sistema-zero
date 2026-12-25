@@ -15,30 +15,56 @@ export const RAIZ = '/api/activity-library'
  */
 export const POR_MINUTO = [
   [/^POST .*\/manifests\/apply$/, 9],
-  [/^POST .*\/publish$/, 19],
+  [/^POST .*\/publish$/, 18],
   [/^POST .*\/manifests\/preview$/, 28],
   [/^POST .*\/reviews$/, 28],
   [/^POST .*\/previews$/, 56],
   [/^GET /, 110],
 ]
 
-/** Segura cada chamada até a vez dela, para não bater no limite do gateway. */
+/** O erro de quem foi recusado por excesso de pedidos. */
+export function recusado(mensagem) {
+  return Object.assign(Error(mensagem), { status: 429 })
+}
+
+/**
+ * Segura cada chamada até a vez dela, para não bater no limite do gateway. O gateway conta também o
+ * pedido recusado: se cada chamada repetisse por si, o limite nunca esvaziaria. Por isso, numa recusa,
+ * TODAS as chamadas daquela rota param por uma janela inteira e voltam em fila, no mesmo ritmo.
+ */
 export function comRitmo(
   chamar,
   agora = Date.now,
   esperar = (ms) => new Promise((ok) => setTimeout(ok, ms)),
 ) {
   const vez = new Map()
+  const pausa = new Map()
+  const JANELA = 61_000
+  const minhaVez = async (conta, porMinuto) => {
+    for (;;) {
+      const quando = Math.max(agora(), vez.get(conta) ?? 0, pausa.get(conta) ?? 0)
+      vez.set(conta, quando + 60_000 / porMinuto)
+      if (quando > agora()) await esperar(quando - agora())
+      // Uma recusa que chegou durante a espera manda de volta para a fila.
+      if (agora() >= (pausa.get(conta) ?? 0)) return
+    }
+  }
   return async (caminho, metodo = 'GET', corpo) => {
     const regra = POR_MINUTO.find(([rota]) => rota.test(`${metodo} ${caminho}`))
-    if (regra) {
-      // Cada leitura tem o seu limite: rascunho, revisões e prévia não dividem a mesma conta.
-      const conta = metodo === 'GET' ? caminho.replace(/[0-9a-f-]{36}/g, ':id') : String(regra[0])
-      const quando = Math.max(agora(), vez.get(conta) ?? 0)
-      vez.set(conta, quando + 60_000 / regra[1])
-      if (quando > agora()) await esperar(quando - agora())
+    // Cada leitura tem o seu limite: rascunho, revisões e prévia não dividem a mesma conta.
+    const conta =
+      !regra || metodo === 'GET'
+        ? `${metodo} ${caminho.replace(/[0-9a-f-]{36}/g, ':id')}`
+        : String(regra[0])
+    for (let tentativa = 1; ; tentativa++) {
+      await minhaVez(conta, regra?.[1] ?? 600)
+      try {
+        return await chamar(caminho, metodo, corpo)
+      } catch (e) {
+        if (e?.status !== 429 || tentativa >= 10) throw e
+        pausa.set(conta, agora() + JANELA)
+      }
     }
-    return chamar(caminho, metodo, corpo)
   }
 }
 
@@ -49,8 +75,9 @@ export async function chamarAdmin(caminho, metodo = 'GET', corpo) {
       headers: { 'content-type': 'application/json' },
       body: corpo === undefined ? undefined : JSON.stringify(corpo),
     })
-    // Muitas chamadas seguidas ou serviço reiniciando: espera e repete o MESMO pedido (o requestId protege).
-    if ([429, 502, 503, 504].includes(r.status) && tentativa < 9) {
+    if (r.status === 429) throw recusado(`${metodo} ${caminho}: 429`)
+    // Serviço reiniciando: espera e repete o MESMO pedido (o requestId protege).
+    if ([502, 503, 504].includes(r.status) && tentativa < 9) {
       await new Promise((ok) => setTimeout(ok, 2500 * tentativa))
       continue
     }
@@ -65,12 +92,27 @@ export async function chamarAdmin(caminho, metodo = 'GET', corpo) {
   }
 }
 
-/** Fase 1: aplica um manifesto. Conflito para tudo: ninguém decide sozinho o que substituir. */
+/**
+ * Os dados que estão lá são iguais aos do arquivo, e só falta o nome da criança (`learner`)? Então
+ * substituir não apaga nada de ninguém. Qualquer outra diferença é decisão de uma pessoa.
+ */
+function soFaltaONomeDaCrianca({ current, incoming }) {
+  if (!current || !incoming || current.learner) return false
+  const campos = new Set([...Object.keys(current), ...Object.keys(incoming)])
+  campos.delete('learner')
+  return [...campos].every(
+    (c) => JSON.stringify(current[c] ?? null) === JSON.stringify(incoming[c] ?? null),
+  )
+}
+
+/** Fase 1: aplica um manifesto. Conflito para a biblioteca: o roteiro não decide o que substituir. */
 export async function importar(manifesto, chamar, novoId = () => crypto.randomUUID()) {
   const alvo = { manifest: manifesto, targetLibraryId: null }
   const previa = await chamar('/manifests/preview', 'POST', alvo)
+  const b = previa.library
+  const seguro = b.status === 'conflict' && soFaltaONomeDaCrianca(b)
   const conflitos = [
-    ...(previa.library.status === 'conflict' ? [previa.library] : []),
+    ...(b.status === 'conflict' && !seguro ? [b] : []),
     ...previa.items.filter((i) => i.status === 'conflict'),
   ]
   if (conflitos.length)
@@ -82,7 +124,9 @@ export async function importar(manifesto, chamar, novoId = () => crypto.randomUU
     ...alvo,
     operationId: novoId(),
     expectedFingerprint: previa.fingerprint,
-    resolutions: [],
+    resolutions: seguro
+      ? [{ kind: 'library', sourceNamespace: b.sourceNamespace, key: b.key, action: 'replace' }]
+      : [],
   })
   return { biblioteca: feito.libraryId, itens: feito.items }
 }
@@ -144,8 +188,8 @@ function porBiblioteca(manifestos) {
 /**
  * As duas fases, uma biblioteca atrás da outra: enquanto uma é publicada, as próximas já são
  * importadas (as rotas têm limites separados). Uma biblioteca só entra na fila de publicação depois
- * de TODAS as partes dela, senão a prévia vence. Até `juntas` atividades ao mesmo tempo. Uma falha de
- * publicação não esconde as outras; um conflito na importação para as bibliotecas seguintes.
+ * de TODAS as partes dela, senão a prévia vence. Até `juntas` atividades ao mesmo tempo. Uma falha, de
+ * importação ou de publicação, fica em `falhas` na hora e não segura as outras bibliotecas.
  */
 export async function publicarTudo({
   manifestos,
@@ -166,15 +210,14 @@ export async function publicarTudo({
   })
   const fila = []
   let importando = true
-  let parou = null
   let acordar = []
   const avisar = () => {
     for (const ok of acordar) ok()
     acordar = []
   }
   const importador = async () => {
-    try {
-      for (const [nome, partes] of porBiblioteca(manifestos)) {
+    for (const [nome, partes] of porBiblioteca(manifestos)) {
+      try {
         const itens = new Map()
         for (const m of partes) {
           for (const i of (await importar(m, chamar)).itens) itens.set(i.draftId, i)
@@ -184,13 +227,12 @@ export async function publicarTudo({
         estado.bibliotecas[nome] = { itens: itens.size, publicada: 0, igual: 0, falhas: 0 }
         fila.push(...[...itens.values()].map((item) => ({ nome, item })))
         avisar()
+      } catch (e) {
+        estado.falhas.push({ biblioteca: nome, key: 'importação', erro: String(e.message ?? e) })
       }
-    } catch (e) {
-      parou = e
-    } finally {
-      importando = false
-      avisar()
     }
+    importando = false
+    avisar()
   }
   const publicador = async () => {
     for (;;) {
@@ -216,7 +258,6 @@ export async function publicarTudo({
     }
   }
   await Promise.all([importador(), ...Array.from({ length: juntas }, publicador)])
-  if (parou) throw parou
   estado.fase = 'fim'
   return estado
 }

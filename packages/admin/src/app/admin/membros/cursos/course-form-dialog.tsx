@@ -730,7 +730,7 @@ export function CourseFormDialog({
             <Field
               label="Ver o vídeo antes de fazer a parte"
               htmlFor="cvideobeforeactivity"
-              hint="Bom para quem está começando. Na parte que tem vídeo e um jogo pronto ou uma experiência, a atividade abre depois que o vídeo é visto até o fim uma vez. Parte só com Estúdio ou Pinta não tranca: dá para montar junto com o vídeo. A equipe e a prévia veem tudo aberto."
+              hint="Em qualquer faixa, o jogo, a experiência ou o editor (Estúdio, Pinta, Molda e Pensa) abre depois que o aluno assiste a 95% do vídeo da parte. Depois, ele pode rever o vídeo enquanto pratica. Desmarque para permitir que pratique desde o início. A prévia do Admin fica livre."
             >
               <label
                 htmlFor="cvideobeforeactivity"

@@ -46,10 +46,9 @@ test('biblioteca: arrastar arte real e conjunto, cancelar, desfazer e reabrir', 
   await cdp.send('Emulation.setCPUThrottlingRate', { rate: cpuSlowdown })
   await page.goto(`/?faixa=construtor&namespace=library-${info.project.name}-${Date.now()}`)
   await page
-    .locator('input[type=file]')
-    .first()
+    .locator('input[type=file][accept^=".pinta.json"]')
     .setInputFiles(resolve(directory, 'biblioteca.pinta.json'))
-  await page.getByRole('button', { name: 'Abrir vila-da-biblioteca (Mapa)', exact: true }).click()
+  await page.getByRole('button', { name: 'Abrir vila-da-biblioteca', exact: true }).click()
   const tip = page.getByRole('button', { name: 'Entendi!', exact: true })
   if (await tip.isVisible()) await tip.click()
   if (isMobile) await page.getByText('Peças, camadas e detalhes', { exact: true }).click()
@@ -165,7 +164,7 @@ test('biblioteca: arrastar arte real e conjunto, cancelar, desfazer e reabrir', 
   await page.getByRole('button', { name: 'Voltar', exact: true }).click()
   await expect(page.getByRole('button', { name: 'Novo projeto', exact: true })).toBeVisible()
   await page.reload()
-  await page.getByRole('button', { name: 'Abrir vila-da-biblioteca (Mapa)', exact: true }).click()
+  await page.getByRole('button', { name: 'Abrir vila-da-biblioteca', exact: true }).click()
   expect(objects(await backup(page))).toEqual(objects(final))
   await info.attach('ambiente', {
     body: JSON.stringify({ isMobile, cpuSlowdown, physicalPhones: false }),

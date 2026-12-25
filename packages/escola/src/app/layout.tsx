@@ -36,6 +36,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       data-sz-palette="blue"
       // O público deste app: os papéis dos tokens da paleta (`@sistemazero/ui/system-escola.css`).
       data-sz-system="escola"
+      // As ferramentas de criar aparecem como as originais, as do Realizador: é a medida das peças.
+      data-band="realizador"
       className={`${displayFont.variable} ${bodyFont.variable}`}
     >
       <body className="min-h-screen bg-background font-sans text-foreground antialiased">

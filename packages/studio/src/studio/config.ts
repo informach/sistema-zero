@@ -175,7 +175,7 @@ export interface LearningConfigInput {
 /**
  * Fronteira ÚNICA de normalização do nível: TODA prop `level` pública passa por
  * aqui (StudioEditor/StudioLesson/StudioCore chamam 1× por instância), então os
- * consumidores internos (toolbox, ExtensionsPanel, SettingsDrawer) leem
+ * consumidores internos (toolbox, ExtensionsPanel) leem
  * `config.learning.level` JÁ normalizado — não re-normalize lá.
  */
 export function resolveLearning(input?: LearningConfigInput): LearningConfig {

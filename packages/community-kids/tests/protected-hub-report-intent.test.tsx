@@ -1,5 +1,6 @@
 import { afterEach, expect, test } from 'bun:test'
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
+import { useState } from 'react'
 import { useKidsSpaceReport } from '../src/components/kids/use-kids-space-report'
 
 const realFetch = globalThis.fetch
@@ -9,25 +10,32 @@ afterEach(() => {
 })
 function Form() {
   const { onReport, report } = useKidsSpaceReport()
+  const [motivo, setMotivo] = useState('')
   return (
     <>
-      <button onClick={() => onReport('threads', '7d3a5b07-8cab-4508-873f-11c44088e137')}>
+      <button
+        type="button"
+        onClick={() => onReport('threads', '7d3a5b07-8cab-4508-873f-11c44088e137')}
+      >
         Abrir
       </button>
-      {report.reportOpen && (
+      {report.aberto ? (
         <>
+          {report.foi ? <p>Foi</p> : null}
           <input
             aria-label="Relato"
-            readOnly={report.reportReasonLocked}
-            value={report.reportReason}
-            onChange={(e) => report.onReportReasonChange(e.target.value)}
+            readOnly={report.travado}
+            value={motivo}
+            onChange={(e) => setMotivo(e.target.value)}
           />
-          <button onClick={() => report.onSubmitReport()} disabled={report.reportBusy}>
+          <button type="button" onClick={() => report.onEnviar(motivo)} disabled={report.ocupado}>
             Enviar
           </button>
-          <button onClick={report.onCloseReport}>Fechar</button>
+          <button type="button" onClick={report.onFechar}>
+            Fechar
+          </button>
         </>
-      )}
+      ) : null}
     </>
   )
 }
@@ -59,7 +67,10 @@ test('resposta perdida mantém mesma chave e texto no retry; novo relato explíc
   expect(commands).toHaveLength(2)
   expect(commands[0]).toEqual(commands[1])
   expect(commands[0]).toMatchObject({ reason: 'Relato privado' })
-  expect(screen.queryByLabelText('Relato')).toBeNull()
+  // A janela fica aberta para agradecer; fechar e abrir de novo é outro relato.
+  expect(screen.getByText('Foi')).toBeTruthy()
+  fireEvent.click(screen.getByText('Fechar'))
+  expect(screen.queryByLabelText('Relato') === null).toBe(true)
   fireEvent.click(screen.getByText('Abrir'))
   fireEvent.change(screen.getByLabelText('Relato'), { target: { value: 'Novo relato' } })
   await act(async () => {

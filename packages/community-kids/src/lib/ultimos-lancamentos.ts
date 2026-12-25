@@ -46,7 +46,7 @@ export function ultimosLancamentos<T extends MyCourseView>(
 /** O botão do cartão: a mesma régua do cartão de curso de sempre. */
 export function acaoDoLancamento(course: MyCourseView): string {
   const state = courseState(course)
-  if (state === 'review') return 'Revisar curso'
+  if (state === 'review') return 'Rever o curso'
   return state === 'continue' ? 'Continuar' : 'Começar agora'
 }
 

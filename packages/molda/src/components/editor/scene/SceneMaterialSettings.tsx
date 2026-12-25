@@ -1,3 +1,4 @@
+import { Caixinha } from '@sistemazero/ui/kids'
 import { COPY } from '../../../core/copy'
 import { patchSceneMaterial } from '../../../scene/appearanceCommands'
 import type { SceneMaterial } from '../../../scene/document'
@@ -67,15 +68,9 @@ export function SceneMaterialSettings({
             </label>
           ))}
         </div>
-        <label className="flex min-h-11 items-center gap-2 text-sm">
-          <input
-            name="doubleSided"
-            type="checkbox"
-            defaultChecked={material.doubleSided}
-            className="size-5 accent-mld-accent"
-          />
+        <Caixinha name="doubleSided" defaultChecked={material.doubleSided}>
           {copy.materialDoubleSided}
-        </label>
+        </Caixinha>
         <Button type="submit" className="w-full text-sm">
           {copy.materialApply}
         </Button>

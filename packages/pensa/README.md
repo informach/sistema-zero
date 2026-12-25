@@ -10,7 +10,7 @@ O plano pode começar com a preparação das extensões oficiais recomendadas. A
 - `PensaApp` é a única interface: meus jogos, conversa, definição, revisão de mudanças, plano, equipe e pontos de proteção.
 - `PensaHostAdapter` fornece `transport`, identidade, tema, voz/narração e navegação `onOpenMission`/`onOpenGame`. O host prefixa as chamadas com `/api/pensa`.
 - Recusas HTTP do transporte usam `PensaApiError`, preservando status e código. Falhas de conexão permanecem incertas; ações de proteção conservam o pedido para repetir com segurança.
-- `PensaMissionHandoff` leva uma missão completa para a oficina. `PensaMissionSession`, `PensaMissionContent` e `PensaMissionPanel` vivem em `@sistemazero/ui` e são compartilhados entre Estúdio, Pinta e o host do Molda.
+- `PensaMissionHandoff` leva uma missão completa para a oficina. `PensaMissionSession` e `PensaMissionPanel` vivem em `@sistemazero/ui` e são compartilhados entre Estúdio, Pinta e o host do Molda.
 
 Planos aceitos são revisões imutáveis. Uma mudança cria um rascunho com impacto, exige aceite e pode pedir nova conferência de resultados anteriores. Abrir uma missão futura permite ler a especificação; executá-la depende da disponibilidade autorizada. A próxima ação sempre vem do servidor.
 

@@ -1,3 +1,4 @@
+import { Box, Upload, Users } from 'lucide-react'
 import { type JSX, useEffect, useState } from 'react'
 import type { ProjectAsset } from '#core'
 import { Button } from '#ui'
@@ -15,6 +16,7 @@ import {
   type AssetsTabCommon,
   DeleteAssetButton,
   EmptyHint,
+  ParteDosMateriais,
 } from './common'
 
 export interface Models3DTabProps extends AssetsTabCommon {
@@ -140,7 +142,7 @@ export function Models3DTab({
       {onOpenMolda || onOpenTeam || (allowUpload && has3DExtension) ? (
         <div className="flex flex-wrap items-center gap-3">
           {onOpenMolda ? (
-            <Button variant="primary" size="sm" onClick={onOpenMolda}>
+            <Button variant="primary" papel="projeto" icone={Box} size="sm" onClick={onOpenMolda}>
               {t('moldaImport.button')}
             </Button>
           ) : null}
@@ -148,6 +150,7 @@ export function Models3DTab({
             <Button
               variant={onOpenMolda ? 'subtle' : 'primary'}
               size="sm"
+              icone={Users}
               className="min-h-11"
               onClick={onOpenTeam}
             >
@@ -158,6 +161,7 @@ export function Models3DTab({
             <Button
               variant={onOpenMolda || onOpenTeam ? 'subtle' : 'primary'}
               size="sm"
+              icone={Upload}
               disabled={busy}
               title={raylib ? t('models3d.raylibUploadTitle') : t('models3d.uploadTitle')}
               onClick={onUpload}
@@ -177,10 +181,7 @@ export function Models3DTab({
         <p className="text-xs text-sz-fg-mute">{t(creation3DNoteKey(gate))}</p>
       ) : null}
 
-      <section>
-        <h3 className="mb-2 text-xs font-semibold uppercase tracking-wide text-sz-fg-mute">
-          No projeto
-        </h3>
+      <ParteDosMateriais titulo="No projeto">
         {models3d.length === 0 ? (
           <EmptyHint>
             {!raylib && !has3DExtension && !gate.full3DOffer
@@ -251,7 +252,7 @@ export function Models3DTab({
             </ul>
           </>
         )}
-      </section>
+      </ParteDosMateriais>
       {dadosDeCenario.length > 0 && (
         <details className="rounded-md border border-sz-border p-3">
           <summary className="text-xs font-semibold text-sz-fg-soft">

@@ -1,6 +1,7 @@
 'use client'
 
 import { Button } from '@sistemazero/ui/button'
+import { Botao, Progresso, usePecasDoKids } from '@sistemazero/ui/kids'
 import { Play } from 'lucide-react'
 import { type ReactNode, useEffect, useId, useRef, useState } from 'react'
 import { cn } from '../lib/cn'
@@ -13,10 +14,8 @@ export const VIDEO_GATE_DONE_MS = 8000
 
 /**
  * "Assistir ao vídeo antes da atividade" (03/10/2026): a atividade da direita trancada, com um
- * aviso por cima, até a criança ver o vídeo da parte uma vez. Decisão da dona, a partir de uma
- * criança testando o Cadê Todo Mundo?: ela quis fazer junto já na primeira vez e se perdeu. Desde
- * 06/10/2026 a tranca vale só para o jogo pronto e a experiência, onde o vídeo é uma demonstração
- * que explica: primeiro ela entende, depois é a vez dela. No Estúdio e no Pinta ela monta junto.
+ * aviso por cima até a criança ver o vídeo. Com a opção ligada, a espera vale para
+ * os editores, os jogos prontos e as experiências em qualquer faixa.
  *
  * ⚠️ O invólucro existe SEMPRE (com a tranca desligada ele só passa os filhos): ele embrulha os
  * editores da aula, que ficam montados entre as partes, e trocar a árvore os remontaria.
@@ -29,6 +28,7 @@ export function LessonVideoGate({
   kids,
   mascot,
   audioUrl,
+  comConta = false,
   sectionId,
   onWatch,
   children,
@@ -38,12 +38,15 @@ export function LessonVideoGate({
   mascot?: ReactNode
   /** Gravação do aviso, fornecida pelo app que possui o arquivo do Zappy. */
   audioUrl?: string
+  /** No Kids, o número ao lado da barra do vídeo. Só do Inventor em diante. */
+  comConta?: boolean
   sectionId: string
   /** "Ver o vídeo": leva a criança até ele (e tenta dar play). */
   onWatch: (videoBlockId: string) => void
   children: ReactNode
 }) {
   const titleId = useId()
+  const pecas = usePecasDoKids()
   const percent = Math.floor(gate.watchedFraction * 100)
   const videoBlockId = gate.videoBlockId
 
@@ -68,7 +71,7 @@ export function LessonVideoGate({
             <h3 id={titleId} className="sz-lesson-video-gate-title font-semibold text-xl">
               {kids ? (
                 <>
-                  {KIDS_VIDEO_GATE_COPY.title} <span aria-hidden>🎬</span>
+                  {KIDS_VIDEO_GATE_COPY.title} {pecas ? null : <span aria-hidden>🎬</span>}
                 </>
               ) : (
                 'Assista ao vídeo primeiro'
@@ -88,21 +91,35 @@ export function LessonVideoGate({
                 rotulo="Ouvir a orientação"
               />
             ) : null}
-            {percent > 0 ? (
+            {percent > 0 && pecas ? (
+              <Progresso
+                feito={percent}
+                total={100}
+                rotulo="Quanto do vídeo você já viu"
+                conta={comConta ? `${percent}%` : null}
+                className="w-full max-w-sm"
+              />
+            ) : percent > 0 ? (
               <p className="sz-lesson-video-gate-progress rounded-full bg-muted px-3 py-1 font-semibold text-sm">
                 {kids
                   ? `Você já viu ${percent}% do vídeo`
                   : `Você já assistiu ${percent}% do vídeo`}
               </p>
             ) : null}
-            <Button
-              type="button"
-              className="sz-lesson-video-gate-action min-h-11 gap-2"
-              onClick={() => onWatch(videoBlockId)}
-            >
-              <Play aria-hidden className="size-4" />
-              Ver o vídeo
-            </Button>
+            {pecas ? (
+              <Botao papel="seguir" icone={Play} onClick={() => onWatch(videoBlockId)}>
+                Ver o vídeo
+              </Botao>
+            ) : (
+              <Button
+                type="button"
+                className="sz-lesson-video-gate-action min-h-11 gap-2"
+                onClick={() => onWatch(videoBlockId)}
+              >
+                <Play aria-hidden className="size-4" />
+                Ver o vídeo
+              </Button>
+            )}
           </section>
         </div>
       ) : null}
@@ -113,8 +130,7 @@ export function LessonVideoGate({
 /**
  * O "Pronto! Agora é a sua vez" que acende quando a atividade ABRE nesta visita (a transição
  * trancada → aberta NA MESMA SEÇÃO; abrir a aula já destrancada ou trocar de seção não acende
- * nada). Só a cena e o jogo pronto trancam (06/10/2026): o vídeo mostrou e explicou, e quem testa
- * agora é ela.
+ * nada).
  *
  * ⚠️⚠️ Fica FORA do fluxo e FORA do painel da atividade (full review de 03/10/2026). Dentro do
  * fluxo, sumir no primeiro toque puxava a atividade ~60px para cima entre o toque e o soltar, e o
@@ -131,6 +147,7 @@ export function LessonVideoGateDone({
   sectionId: string
   kids: boolean
 }) {
+  const pecas = usePecasDoKids()
   const [opened, setOpened] = useState<string | null>(null)
   const before = useRef({ sectionId, locked: gate.locked })
   useEffect(() => {
@@ -160,9 +177,7 @@ export function LessonVideoGateDone({
       {done ? (
         <p className="sz-lesson-video-gate-done flex items-center gap-2 rounded-xl border border-border bg-card px-4 py-3 font-medium shadow-lg">
           {kids ? (
-            <>
-              Pronto! Agora é a sua vez <span aria-hidden>🎉</span>
-            </>
+            <>Pronto! Agora é a sua vez {pecas ? null : <span aria-hidden>🎉</span>}</>
           ) : (
             'Atividade liberada.'
           )}

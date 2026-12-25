@@ -93,7 +93,10 @@ bun scripts/multiplayer/release-artifacts.ts --python <CPython 3.14.2>   # MP-53
   - `member-shell`: route handlers, proxy anti-CSRF e componentes de aula compartilhados por
     familia e community-kids. Os `route.ts` dos apps são atalhos de 1 a 3 linhas
     (`export const { POST } = shell.routes.x`);
-  - `ui`: componentes e temas;
+  - `ui`: componentes e temas. O design system do Kids nas sete faixas é `ui/src/kids` (régua e peças
+    `kz-*`): tela do Kids só se monta com essas peças, e a trava
+    `community-kids/tests/design-system` reprova desenho novo por fora. Ver "As peças do Kids" em
+    `packages/ui/CLAUDE.md`;
   - os editores infantis `studio` (IDE de blocos/código), `pinta` (arte 2D), `molda` (modelos 3D),
     `pensa` (planejamento) e `molda-cenarios`.
 

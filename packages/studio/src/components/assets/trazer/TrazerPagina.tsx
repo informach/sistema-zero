@@ -1,4 +1,6 @@
-import { type JSX, type ReactNode, useId, useMemo, useState } from 'react'
+import { AvisoDeFalha, BotaoDePainel, usePecasDoKids } from '@sistemazero/ui/kids'
+import { ArrowLeft, Download } from 'lucide-react'
+import { type JSX, type ReactNode, useMemo, useState } from 'react'
 import type { ProjectAsset } from '#core'
 import { Button } from '#ui'
 import { personalIdOf } from '../../../asset-library/personalSync'
@@ -8,7 +10,9 @@ import type { StudioPintaDrawingSummary } from '../../../studio/pinta-library'
 import { creation3DNoteKey, creationBlockedFor3D } from '../has3DConsumer'
 import { useMoldaImporter } from '../importers/useMoldaImporter'
 import { usePintaImporter } from '../importers/usePintaImporter'
-import { Miniatura, SeloDoItem, tipoComDetalhe } from './TrazerPecas'
+import { EstadoDaGaleria, RevisaoDaCriacao, textosDaGaleria } from '../pecasDaGaleria'
+import { EmptyHint } from '../tabs/common'
+import { BarraDoTrazer, FiltroDeTipo, Miniatura, SeloDoItem, tipoComDetalhe } from './TrazerPecas'
 import {
   assetDoItem,
   combinaComABusca,
@@ -137,13 +141,6 @@ function PaginaDoPinta({
       itens={itens}
       assets={pinta.assets}
       fase={pinta.load.phase}
-      textos={{
-        loading: t('pintaImport.loading'),
-        loadError: t('pintaImport.loadError'),
-        empty: t('pintaImport.empty'),
-        noResults: t('pintaImport.noResults'),
-        retry: t('pintaImport.retry'),
-      }}
       onRetry={pinta.reload}
       inventor={inventor}
       erro={pinta.error}
@@ -202,32 +199,17 @@ function PaginaDoMolda({
 
   const review = molda.review
   const revisao = review ? (
-    <section aria-label={t('moldaImport.review.title')} className="sz-trazer__revisao">
-      <p className="font-semibold text-sz-fg">{t('moldaImport.review.title')}</p>
-      <p>{t('moldaImport.review.hint')}</p>
-      <ul className="list-disc pl-5">
-        {review.losses.map((loss) => (
-          <li key={loss}>{loss}</li>
-        ))}
-      </ul>
-      <div className="flex flex-wrap gap-2">
-        <Button
-          variant="primary"
-          size="sm"
-          disabled={molda.busyId !== null}
-          onClick={() =>
-            void molda.add(review.creation, review.token).then((fim) => {
-              if (fim === 'ok') onBrought(review.creation.name)
-            })
-          }
-        >
-          {t('moldaImport.review.accept')}
-        </Button>
-        <Button variant="ghost" size="sm" onClick={() => molda.setReview(null)}>
-          {t('moldaImport.review.cancel')}
-        </Button>
-      </div>
-    </section>
+    <RevisaoDaCriacao
+      nome={review.creation.name}
+      perdas={review.losses}
+      ocupado={molda.busyId !== null}
+      onAceitar={() =>
+        void molda.add(review.creation, review.token).then((fim) => {
+          if (fim === 'ok') onBrought(review.creation.name)
+        })
+      }
+      onDesistir={() => molda.setReview(null)}
+    />
   ) : null
 
   return (
@@ -244,13 +226,6 @@ function PaginaDoMolda({
       itens={itens}
       assets={molda.assets}
       fase={molda.load.phase}
-      textos={{
-        loading: t('moldaImport.loading'),
-        loadError: t('moldaImport.loadError'),
-        empty: t('moldaImport.empty'),
-        noResults: t('moldaImport.noResults'),
-        retry: t('moldaImport.retry'),
-      }}
       onRetry={molda.reload}
       inventor={inventor}
       erro={molda.error}
@@ -279,7 +254,6 @@ interface PaginaLayoutProps {
   itens: readonly ItemTrazer[]
   assets: readonly ProjectAsset[]
   fase: 'loading' | 'error' | 'ready'
-  textos: { loading: string; loadError: string; empty: string; noResults: string; retry: string }
   onRetry: () => void
   inventor: boolean
   erro: string | null
@@ -298,7 +272,6 @@ function PaginaLayout({
   itens,
   assets,
   fase,
-  textos,
   onRetry,
   inventor,
   erro,
@@ -308,7 +281,7 @@ function PaginaLayout({
   onBack,
 }: PaginaLayoutProps): JSX.Element {
   const t = useT()
-  const ordemId = useId()
+  const kids = usePecasDoKids()
   const [busca, setBusca] = useState('')
   const [ordem, setOrdem] = useState<TrazerOrdem>('novos')
   const [vista, setVista] = useState<TrazerVista>(inventor ? 'lista' : 'grade')
@@ -342,106 +315,59 @@ function PaginaLayout({
       aria-label={titulo}
     >
       <div className="sz-trazer__topo">
-        <button
-          type="button"
-          className="sz-trazer__voltar"
-          aria-label={t('trazer.voltar')}
-          onClick={onBack}
-        >
-          <span aria-hidden="true">←</span> {t('trazer.materiais')}
-        </button>
-        <span aria-hidden="true" className="text-sz-fg-soft">
-          /
-        </span>
+        {kids ? (
+          <BotaoDePainel icone={ArrowLeft} aria-label={t('trazer.voltar')} onClick={onBack}>
+            {t('trazer.materiais')}
+          </BotaoDePainel>
+        ) : (
+          <>
+            <button
+              type="button"
+              className="sz-trazer__voltar"
+              aria-label={t('trazer.voltar')}
+              onClick={onBack}
+            >
+              <span aria-hidden="true">←</span> {t('trazer.materiais')}
+            </button>
+            <span aria-hidden="true" className="text-sz-fg-soft">
+              /
+            </span>
+          </>
+        )}
         <h3 className="sz-trazer__titulo">{titulo}</h3>
         {fase === 'ready' ? <span className="sz-trazer__contagem">{contagem}</span> : null}
       </div>
 
-      <div className="sz-trazer__barra">
-        <input
-          type="search"
-          name="trazer-busca"
-          autoComplete="off"
-          value={busca}
-          onChange={(e) => setBusca(e.currentTarget.value)}
-          aria-label={buscaPlaceholder}
-          placeholder={buscaPlaceholder}
-          className="sz-trazer__busca"
-        />
-        <label htmlFor={ordemId} className="sz-trazer__rotulo">
-          {t('trazer.ordem')}
-        </label>
-        <select
-          id={ordemId}
-          value={ordem}
-          onChange={(e) => setOrdem(e.currentTarget.value as TrazerOrdem)}
-          className="sz-trazer__ordem"
-        >
-          <option value="novos">{t('trazer.ordem.novos')}</option>
-          <option value="antigos">{t('trazer.ordem.antigos')}</option>
-          <option value="nome">{t('trazer.ordem.nome')}</option>
-        </select>
-        <fieldset className="sz-trazer__grupo sz-trazer__vistas">
-          <legend className="sr-only">{t('trazer.vista')}</legend>
-          {(['grade', 'lista'] as const).map((v) => (
-            <button
-              key={v}
-              type="button"
-              aria-pressed={vista === v}
-              onClick={() => setVista(v)}
-              className="sz-trazer__vista"
-            >
-              {t(`trazer.vista.${v}`)}
-            </button>
-          ))}
-        </fieldset>
-      </div>
+      <BarraDoTrazer
+        nome="trazer-busca"
+        rotulo={buscaPlaceholder}
+        busca={busca}
+        onBusca={setBusca}
+        ordem={ordem}
+        onOrdem={setOrdem}
+        vista={vista}
+        onVista={setVista}
+        nomeDaVista={(v) => t(`trazer.vista.${v}`)}
+      />
 
-      <fieldset className="sz-trazer__grupo sz-trazer__fichas">
-        <legend className="sr-only">{t('trazer.tipos')}</legend>
-        <button
-          type="button"
-          aria-pressed={tipo === null}
-          onClick={() => setTipo(null)}
-          className="sz-trazer__ficha"
-        >
-          {t('trazer.todos')} <span className="sz-trazer__numero">{itens.length}</span>
-        </button>
-        {tipos.map((cada) => (
-          <button
-            key={cada}
-            type="button"
-            aria-pressed={tipo === cada}
-            onClick={() => setTipo(tipo === cada ? null : cada)}
-            className="sz-trazer__ficha"
-          >
-            {t(`trazer.tipos.${cada}`)}{' '}
-            <span className="sz-trazer__numero">{contagens.get(cada) ?? 0}</span>
-          </button>
-        ))}
-      </fieldset>
+      <FiltroDeTipo
+        legenda={t('trazer.tipos')}
+        tipos={tipos}
+        total={itens.length}
+        contagens={contagens}
+        tipo={tipo}
+        onTipo={setTipo}
+      />
 
       <div className="sz-trazer__corpo">
         <div className="sz-trazer__galeria">
-          {fase === 'loading' ? (
-            <p role="status" className="text-sm text-sz-fg-soft">
-              {textos.loading}
-            </p>
-          ) : null}
-          {fase === 'error' ? (
-            <div role="alert" className="flex flex-wrap items-center gap-2">
-              <p className="text-sm text-sz-fg-soft">{textos.loadError}</p>
-              <Button variant="subtle" size="sm" onClick={onRetry}>
-                {textos.retry}
-              </Button>
-            </div>
-          ) : null}
-          {fase === 'ready' && itens.length === 0 ? (
-            <p className="text-sm text-sz-fg-soft">{textos.empty}</p>
-          ) : null}
-          {fase === 'ready' && itens.length > 0 && visiveis.length === 0 ? (
-            <p className="text-sm text-sz-fg-soft">{textos.noResults}</p>
-          ) : null}
+          <EstadoDaGaleria
+            fase={fase}
+            quantos={itens.length}
+            visiveis={visiveis.length}
+            textos={textosDaGaleria(t, `${fonte}Import`)}
+            onRetry={onRetry}
+          />
           {visiveis.length > 0 ? (
             <ul
               className={vista === 'grade' ? 'sz-trazer__grade' : 'sz-trazer__lista'}
@@ -499,7 +425,7 @@ function PaginaLayout({
               extra={extraDaPrevia}
             />
           ) : (
-            <p className="text-sm text-sz-fg-soft">{t('trazer.previa.vazia')}</p>
+            <EmptyHint>{t('trazer.previa.vazia')}</EmptyHint>
           )}
         </aside>
       </div>
@@ -529,6 +455,7 @@ function Previa({
   extra?: ReactNode
 }): JSX.Element {
   const t = useT()
+  const kids = usePecasDoKids()
   // O nome de código é o do material no projeto (pode ter ganhado sufixo); fora dele, o da galeria.
   const nomeDeCodigo =
     assets.find((asset) => item.libId && personalIdOf(asset) === item.libId)?.name ?? item.name
@@ -564,21 +491,26 @@ function Previa({
       </dl>
       <p className="sz-trazer__dica">{dica}</p>
       {erro ? (
-        <p role="alert" className="sz-trazer__erro">
-          {erro}
-        </p>
+        kids ? (
+          <AvisoDeFalha>{erro}</AvisoDeFalha>
+        ) : (
+          <p role="alert" className="sz-trazer__erro">
+            {erro}
+          </p>
+        )
       ) : null}
       {extra ?? (
         <>
           <Button
             variant="primary"
+            icone={Download}
             disabled={acao.disabled}
             onClick={acao.onClick}
             className="sz-trazer__acao"
           >
             {acao.label}
           </Button>
-          {acao.nota ? <p className="text-xs text-sz-fg-soft">{acao.nota}</p> : null}
+          {acao.nota ? <EmptyHint>{acao.nota}</EmptyHint> : null}
         </>
       )}
     </div>

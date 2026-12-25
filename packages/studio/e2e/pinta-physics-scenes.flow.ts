@@ -28,10 +28,9 @@ test('plataforma precisa: salvar, reabrir, pousar e pular no teste lateral', asy
 }, info) => {
   await page.goto(`/?faixa=arquiteto&namespace=platforms-${Date.now()}`)
   await page
-    .locator('input[type=file]')
-    .first()
+    .locator('input[type=file][accept^=".pinta.json"]')
     .setInputFiles(resolve(directory, 'platforms/platforms.pinta.json'))
-  const open = page.getByRole('button', { name: 'Abrir plataformas-precisas (Mapa)', exact: true })
+  const open = page.getByRole('button', { name: 'Abrir plataformas-precisas', exact: true })
   await open.click()
   const tip = page.getByRole('button', { name: 'Entendi!', exact: true })
   if (await tip.isVisible()) await tip.click()
@@ -80,10 +79,9 @@ test('contornos autorais: editar colisão, desfazer, refazer e reabrir', async (
 }, info) => {
   await page.goto(`/?faixa=arquiteto&namespace=object-physics-${Date.now()}`)
   await page
-    .locator('input[type=file]')
-    .first()
+    .locator('input[type=file][accept^=".pinta.json"]')
     .setInputFiles(resolve(directory, 'contornos-do-cenario.pinta.json'))
-  const open = page.getByRole('button', { name: 'Abrir contornos-do-cenario (Mapa)', exact: true })
+  const open = page.getByRole('button', { name: 'Abrir contornos-do-cenario', exact: true })
   await open.click()
   const tip = page.getByRole('button', { name: 'Entendi!', exact: true })
   if (await tip.isVisible()) await tip.click()
@@ -120,10 +118,9 @@ test('o personagem para na peça fina de um conjunto, salva e reabre o mapa sem 
 }, testInfo) => {
   await page.goto(`/?faixa=arquiteto&namespace=physics-${Date.now()}`)
   await page
-    .locator('input[type=file]')
-    .first()
+    .locator('input[type=file][accept^=".pinta.json"]')
     .setInputFiles(resolve(directory, 'geometria-fisica.pinta.json'))
-  const open = page.getByRole('button', { name: 'Abrir geometria-fisica (Mapa)', exact: true })
+  const open = page.getByRole('button', { name: 'Abrir geometria-fisica', exact: true })
   await open.click()
   const tip = page.getByRole('button', { name: 'Entendi!', exact: true })
   if (await tip.isVisible()) await tip.click()

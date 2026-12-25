@@ -480,7 +480,7 @@ test('trocar endpoint aposenta respostas antigas; recusa escolar não tenta outr
   await respond(1, { error: { code: 'SCHOOL_SESSION_REQUIRED' } }, 401)
   expect(current.errorCode).toBe('SCHOOL_SESSION_REQUIRED')
   expect(current.canSave).toBe(false)
-  expect(button('Tentar novamente').disabled).toBe(false)
+  expect(button('Tentar de novo').disabled).toBe(false)
   expect(calls.map((call) => call.url)).toEqual([
     '/api/members/preferences',
     '/api/escola/membros/preferences',
@@ -492,7 +492,7 @@ test('indisponibilidade escolar mantém tentativa no mesmo endpoint, sem pedir n
   await respond(0, { error: { code: 'SCHOOL_SESSION_UNAVAILABLE' } }, 503)
   expect(current.errorCode).toBe('SCHOOL_SESSION_UNAVAILABLE')
   expect(host!.textContent).not.toContain('Atualizar página')
-  await act(async () => button('Tentar novamente').click())
+  await act(async () => button('Tentar de novo').click())
   expect(calls[1]!.url).toBe('/api/escola/membros/preferences')
   await respond(1, snapshot())
   expect(current.status).toBe('ready')

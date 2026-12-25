@@ -1,5 +1,6 @@
 // A página do ensaio da vaga de arte: os componentes reais do player da aula e dos blocos de
 // Pinta, Molda e Estúdio do member-shell, com a aula vinda do members (ver `serve.ts`).
+
 import { DialogueBlockView } from '@sistemazero/member-shell/components/dialogue-block'
 import { InteractiveLessonBlock } from '@sistemazero/member-shell/components/learning-activity'
 import { LessonCopyProvider } from '@sistemazero/member-shell/components/lesson-copy-context'
@@ -13,7 +14,6 @@ import { createAdultLessonDraftScope } from '@sistemazero/member-shell/lib/adult
 import { KIDS_LESSON_COPY } from '@sistemazero/member-shell/lib/lesson-copy-kids'
 import { loadPintaLessonDelivery } from '@sistemazero/member-shell/lib/pinta-lesson-document'
 import { lessonStudioProjectId } from '@sistemazero/member-shell/lib/studio-project-id'
-
 import type {
   DialogueBlock,
   LessonBlockView,
@@ -23,6 +23,7 @@ import type {
   PintaBlock,
   StudioBlock,
 } from '@sistemazero/member-shell/lib/types'
+import { PecasDoKids } from '@sistemazero/ui/kids'
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { resumoDoDesenho } from './pinta-delivery-summary'
@@ -304,9 +305,11 @@ if (!root) throw new Error('Raiz ausente')
 const fixture = (await (await fetch(`/fixture.json${window.location.search}`)).json()) as Fixture
 Object.assign(window, { __ensaio: atalhosDoEnsaio(fixture) })
 createRoot(root).render(
-  <main className="kids-aula mx-auto max-w-[1400px] p-4">
-    <LessonCopyProvider value={KIDS_LESSON_COPY}>
-      <Aula fixture={fixture} />
-    </LessonCopyProvider>
-  </main>,
+  <PecasDoKids>
+    <main className="kids-aula mx-auto max-w-[1400px] p-4">
+      <LessonCopyProvider value={KIDS_LESSON_COPY}>
+        <Aula fixture={fixture} />
+      </LessonCopyProvider>
+    </main>
+  </PecasDoKids>,
 )

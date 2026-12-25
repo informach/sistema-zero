@@ -59,6 +59,9 @@ function lessonApiTarget(url: URL): URL | null {
   return target
 }
 
+/** `entrar`: passou do tempo, é preciso entrar de novo. `mudou`: outra pessoa entrou no navegador. */
+export type MotivoDaSessao = 'entrar' | 'mudou'
+
 export async function sessionFetch(
   input: RequestInfo | URL,
   init?: RequestInit,
@@ -80,7 +83,9 @@ export async function sessionFetch(
       .json()
       .catch(() => null)
     if (response.status === 401 || body?.error?.code === 'SESSION_CHANGED') {
-      window.dispatchEvent(new Event('sz:session-changed'))
+      // A sessão venceu, ou outra pessoa entrou: a janela que cobre a tela conta qual dos dois foi.
+      const motivo: MotivoDaSessao = response.status === 401 ? 'entrar' : 'mudou'
+      window.dispatchEvent(new CustomEvent('sz:session-changed', { detail: { motivo } }))
     }
   }
   return response

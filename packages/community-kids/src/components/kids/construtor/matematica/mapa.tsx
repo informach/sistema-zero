@@ -1,12 +1,13 @@
 'use client'
 import type { ActivityCataloguePage } from '@sistemazero/core/activity-attempts'
 import { EsperaDaFaixa } from '@sistemazero/member-shell/components/estados/estados-da-faixa'
+import { Voltar } from '@sistemazero/member-shell/components/kids'
 import { useNarracaoZappy } from '@sistemazero/member-shell/components/use-narracao-zappy'
+import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { type ReactNode, useEffect, useRef, useState } from 'react'
-import { KidsBackButton } from '@/components/kids/back-button'
 import { enderecoDaTentativa } from '@/components/kids/explorador/volta-ao-mapa'
-import { KidsAccessUnavailable } from '@/components/kids/kids-access-unavailable'
+import { MapaNaoAbriu } from '@/components/kids/moldura/nao-abriu'
 import { gameDocument, mathBand, mathLibraryName } from './tela'
 import { connect, constructorLevel } from './tentativas'
 
@@ -14,19 +15,22 @@ export function ConstructorMap({
   library,
   subject,
   items,
+  voltar,
   extra,
   jogo = null,
-  voltar,
+  naTrilha = false,
   origin,
 }: {
   library: string
   subject: string
   items: ActivityCataloguePage['items']
+  /** Para onde se volta: a trilha ou as bibliotecas. */
+  voltar: string
   extra?: ReactNode
   /** Abrir direto neste jogo do mapa, vindo do "Treinar" do simulado. */
   jogo?: number | null
-  /** A saída do mapa aberto por dentro de uma trilha. */
-  voltar?: { href: string; label: string }
+  /** O mapa aberto por dentro de uma trilha tem o botão de voltar para ela. */
+  naTrilha?: boolean
   /** De onde o mapa abriu (`mapa-<trilha>`): o laboratório volta para ele. */
   origin?: string
 }) {
@@ -178,9 +182,9 @@ export function ConstructorMap({
   }, [items, library, subject, retry, router, level, band, falar, parar, narracao, jogo, origin])
   if (failure)
     return (
-      <KidsAccessUnavailable
-        title="Não deu para abrir o mapa agora."
-        onRetry={() => {
+      <MapaNaoAbriu
+        voltar={voltar}
+        tentarDeNovo={() => {
           fail(false)
           reload((n) => n + 1)
         }}
@@ -189,9 +193,9 @@ export function ConstructorMap({
   return (
     <>
       <div className="relative flex h-[calc(100dvh-9.5rem)] flex-col overflow-hidden md:h-dvh">
-        {voltar && pronto && !jogando ? (
+        {naTrilha && pronto && !jogando ? (
           <div className="px-4 py-2">
-            <KidsBackButton href={voltar.href} label={voltar.label} showLabel />
+            <Voltar como={Link} href={voltar} rotulo="Voltar para a trilha" prefetch={false} />
           </div>
         ) : null}
         {pronto ? null : <EsperaDaFaixa ferramenta="mapa" />}

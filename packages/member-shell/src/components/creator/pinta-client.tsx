@@ -12,7 +12,6 @@ import type {
   PintaInitialIntent,
 } from '@sistemazero/pinta'
 import type { PintaWorkshopAsset } from '@sistemazero/pinta/assets'
-import { RefreshCw } from 'lucide-react'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { concluirPinta } from '../../lib/arquipelago-pinta'
@@ -40,14 +39,18 @@ import { recordPintaImageExport } from '../../lib/pinta-image-export'
 import { pintaRecoveryHelpFor } from '../../lib/pinta-recovery-help'
 import { PINTA_WORKSHOP_CAPABILITIES } from '../../lib/pinta-workshop-capabilities'
 import { createStudioGameMarks, PINTA_DRAWING_MARKS_API } from '../../lib/studio-game-marks'
-import { NaoAbriuDaFaixa } from '../estados/estados-da-faixa'
+import { ComAjudaAoLado, useAjudaAoLado } from './ajuda-ao-lado'
 import { EMBEDDED_APP_FRAME, EmbeddedAppLoadingBody } from './embedded-app-loading'
 import { ExploradorHostDaFerramenta } from './explorador-host'
-import { useFaiscaEditorHost } from './faisca-editor-help'
 import { quietGuardianInbox } from './faisca-tool-host'
 import { useFocusMode } from './focus-mode'
 import { inventorVoiceInput } from './inventor-host'
-import { PensaMissionBlocked } from './pensa-mission-blocked'
+import {
+  enderecoDoPlano,
+  FerramentaNaoAbriu,
+  MissaoDeOutraPessoa,
+  MissaoNaoAbriu,
+} from './nao-abriu'
 import { usePintaAccount } from './pinta-account-scope'
 import { savePintaStudioBundle } from './save-pinta-studio-bundle'
 import { sendPintaGameToStudio } from './send-pinta-game-to-studio'
@@ -228,10 +231,11 @@ export function PintaClient({
   const { setWorkspaceActive } = useFocusMode()
   // A tela da Faísca: o "Me ajuda" na barra e, com o editor aberto, sem o menu do Kids.
   const [workspaceOpen, setWorkspaceOpen] = useState(false)
-  const { askHelp, askGuidance, helpDialog } = useFaiscaEditorHost(
+  const { askHelp, askGuidance, ajuda } = useAjudaAoLado(
     'pinta',
     presentation?.band,
     workspaceOpen,
+    viewerId,
   )
   const onWorkspaceChange = useCallback(
     (active: boolean) => {
@@ -586,52 +590,22 @@ export function PintaClient({
     // comunidade, e idêntica à da espera anterior — é o que faz a troca ser
     // invisível em vez de um piscar.
     <div className={EMBEDDED_APP_FRAME}>
-      {helpDialog}
       {handoffStatus === 'error' ? (
-        <div className="grid flex-1 place-items-center p-6 text-center">
-          <div className="flex max-w-sm flex-col items-center gap-3">
-            <p className="font-semibold">{handoffError}</p>
-            <button
-              type="button"
-              onClick={retryHandoff}
-              className="inline-flex min-h-11 items-center gap-2 rounded-full bg-primary px-4 font-bold text-primary-foreground"
-            >
-              <RefreshCw className="size-4" /> Tentar de novo
-            </button>
-          </div>
-        </div>
+        <MissaoNaoAbriu motivo={handoffError} tentarDeNovo={retryHandoff} />
       ) : handoff && !canOpenPensaMission(handoff) ? (
         // A missão é de quem programa (ou de outra artista que já começou): sem o brief e
         // sem concluir, com o caminho de volta ao plano.
-        <PensaMissionBlocked
-          reason={handoff.availability.message}
-          onBackToPlan={() => router.push(`/pensa?plano=${encodeURIComponent(handoff.project.id)}`)}
+        <MissaoDeOutraPessoa
+          motivo={handoff.availability.message}
+          aoVoltar={() => router.push(enderecoDoPlano(handoff.project.id))}
         />
       ) : current?.status === 'error' ? (
-        <NaoAbriuDaFaixa
+        <FerramentaNaoAbriu
           ferramenta="pinta"
           {...(pensaBoardId
             ? { titulo: 'Seu desenho não veio', detalhe: 'Seu desenho continua no Pensa.' }
             : {})}
           tentarDeNovo={() => setAttempt((value) => value + 1)}
-          padrao={
-            <div className="grid flex-1 place-items-center p-6 text-center">
-              <div className="flex max-w-sm flex-col items-center gap-3">
-                <p className="font-semibold">
-                  {pensaBoardId
-                    ? 'Seu desenho continua no Pensa.'
-                    : 'Não consegui carregar o Pinta.'}
-                </p>
-                <button
-                  type="button"
-                  onClick={() => setAttempt((value) => value + 1)}
-                  className="inline-flex min-h-11 items-center gap-2 rounded-full bg-primary px-4 font-bold text-primary-foreground"
-                >
-                  <RefreshCw className="size-4" /> Tentar de novo
-                </button>
-              </div>
-            </div>
-          }
         />
       ) : // Espera do brief (deep link do Pensa) e espera do pacote viram UMA só:
       // os dois fetches correm em paralelo, e mostrar dois textos diferentes em
@@ -650,19 +624,21 @@ export function PintaClient({
               voice={voiceInputEnabled}
               context="Pinta: o nome do meu desenho"
             >
-              <mod.PintaHostChromeProvider value={pintaChrome}>
-                <mod.PintaApp
-                  key={`${loadKey}:${handoff?.mission.id ?? 'free'}`}
-                  adapter={adapter}
-                  // Só a missão que conclui pela oficina (Arquipélago) pede o controle; sem ela, a
-                  // galeria pode abrir o cenário grande pela janela focal.
-                  {...(onCompletionControlChange
-                    ? { onCompletionControlChange: registrarControle }
-                    : {})}
-                  onWorkspaceChange={onWorkspaceChange}
-                  {...(persistence ? { persistence } : {})}
-                />
-              </mod.PintaHostChromeProvider>
+              <ComAjudaAoLado ajuda={ajuda}>
+                <mod.PintaHostChromeProvider value={pintaChrome}>
+                  <mod.PintaApp
+                    key={`${loadKey}:${handoff?.mission.id ?? 'free'}`}
+                    adapter={adapter}
+                    // Só a missão que conclui pela oficina (Arquipélago) pede o controle; sem ela, a
+                    // galeria pode abrir o cenário grande pela janela focal.
+                    {...(onCompletionControlChange
+                      ? { onCompletionControlChange: registrarControle }
+                      : {})}
+                    onWorkspaceChange={onWorkspaceChange}
+                    {...(persistence ? { persistence } : {})}
+                  />
+                </mod.PintaHostChromeProvider>
+              </ComAjudaAoLado>
             </ExploradorHostDaFerramenta>
           </div>
         </>

@@ -103,7 +103,7 @@ import { createEmptyProject, type StudioHandle } from '@sistemazero/studio'
   allowedModes={['blocks', 'bridge']}       // esconde modos; modo salvo fora da lista cai no 1º permitido
   theme="dark"                              // sem a prop: toggle interno (Topbar) + Settings
   onExit={() => router.back()}
-  ref={handleRef}                           // StudioHandle: getProject/save/replaceProject/setMode/isDirty
+  ref={handleRef}                           // StudioHandle: getProject/save/replaceProject/setMode/isDirty/openShare
   className="h-[80vh]"                      // o Studio preenche 100% do container
 />
 ```

@@ -79,6 +79,7 @@ mock.module('@sistemazero/studio', () => ({
       resumeAuthorship: () => {},
       setMode: () => {},
       isDirty: () => false,
+      openShare: () => {},
     }))
     useEffect(() => {
       props.onReady()

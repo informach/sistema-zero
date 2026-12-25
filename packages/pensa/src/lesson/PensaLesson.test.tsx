@@ -74,7 +74,7 @@ test('falha ao abrir a aula não oferece criar um quadro livre', async () => {
   )
   expect(screen.queryByRole('button', { name: 'Nova ideia' })).toBeNull()
   expect(screen.queryByRole('button', { name: 'Abrir cópia de um quadro' })).toBeNull()
-  expect(screen.getByRole('button', { name: 'Tentar novamente' })).toBeTruthy()
+  expect(screen.getByRole('button', { name: 'Tentar de novo' })).toBeTruthy()
 })
 
 test('mudar a faixa preserva o documento; trocar de aluno abre outro contexto', async () => {

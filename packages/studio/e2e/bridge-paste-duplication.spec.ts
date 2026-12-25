@@ -88,7 +88,7 @@ test.describe('Ponte — colar por cima do defineShape vazio (workspace vivo)', 
     page.on('pageerror', (error) => consoleErrors.push(`[pageerror] ${error.message}`))
 
     await page.goto('/')
-    await page.getByRole('button', { name: '+ Novo projeto' }).first().click()
+    await page.getByRole('button', { name: 'Novo projeto' }).first().click()
     await page.getByRole('button', { name: 'Criar e abrir' }).click()
     await expect(page).toHaveURL(/\/editor\//)
 

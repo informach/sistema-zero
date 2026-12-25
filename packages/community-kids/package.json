@@ -9,6 +9,7 @@
     "start": "next start -p 3008",
     "typecheck": "tsc --noEmit",
     "test": "bun test tests",
+    "ds:trava": "bun scripts/ds-trava.ts",
     "test:coverage": "bun test tests --coverage && bun run test:reachability",
     "test:reachability": "bun ../../scripts/ci/report-test-reachability.ts kids",
     "e2e": "playwright test",

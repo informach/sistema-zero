@@ -1,10 +1,10 @@
 'use client'
-import { Button } from '@sistemazero/ui'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { liveRequest } from '../../lib/live/client'
 import { readReplayProgress, writeReplayProgress } from '../../lib/live/replay-progress'
 import { EsperaDaFaixa } from '../estados/estados-da-faixa'
 import type { LessonVideoControls } from '../lesson-player-context'
+import { DeNovo } from './de-novo'
 
 export function LiveReplay({
   sessionId,
@@ -147,9 +147,7 @@ export function LiveReplay({
           }
         >
           <p>{error}</p>
-          <Button className="mt-2" variant="outline" onClick={() => setRetry((value) => value + 1)}>
-            Tentar novamente
-          </Button>
+          <DeNovo className="mt-2" onClick={() => setRetry((value) => value + 1)} />
         </div>
       ) : source ? (
         // biome-ignore lint/a11y/useMediaCaption: Live recordings do not yet have reviewed caption assets; do not create empty or inaccurate captions.

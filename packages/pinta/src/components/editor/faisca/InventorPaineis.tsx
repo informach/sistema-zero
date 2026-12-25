@@ -28,7 +28,7 @@ import {
 } from '../../../core/project'
 import type { PintaHostAdapter } from '../../../core/types'
 import { VectorFrameSvg } from '../../../vector/VectorFrameSvg'
-import { AssetThumb } from '../../gallery/AssetCard'
+import { AssetThumb } from '../../gallery/miniatura'
 import { Painel, quadroDoRetrato } from './ConstrutorPaineis'
 import type { DesenhoComCamadas } from './camadas'
 import { quando } from './construtor'

@@ -1,12 +1,13 @@
 import { afterEach, expect, mock, test } from 'bun:test'
-import { act, cleanup, render, screen } from '@testing-library/react'
+import { act, cleanup, render, screen, waitFor } from '@testing-library/react'
 import type { HubThreadView } from '../src/lib/types'
+import { convivio } from './support/convivio'
+import { naFaixa } from './support/plataforma'
+import { fingirNavegacao } from './support/rota'
 
-const navigation = await import('next/navigation')
-mock.module('next/navigation', () => ({
-  ...navigation,
+await fingirNavegacao({
   useRouter: () => ({ push() {}, replace() {}, refresh() {}, back() {} }),
-}))
+})
 const { KidsSpaceViewClient } = await import('../src/components/kids/kids-space-view-client')
 const originalFetch = globalThis.fetch
 const channelId = 'review-channel'
@@ -107,12 +108,13 @@ for (const initialBand of ['realizador', 'visionario'] as const) {
           slug="mural"
           viewerId="viewer"
           mode="wall"
-          challenge={{ key: 'm:2026-12', title: 'Tema', emoji: '⭐' }}
+          lockedView={null}
+          convivio={convivio()}
+          challenge={{ key: 'm:2026-12', title: 'Tema' }}
         />,
+        { wrapper: naFaixa('construtor') },
       )
-      await screen.findByText(
-        `Mural · ${initialBand === 'realizador' ? 'Realizador' : 'Visionário'}`,
-      )
+      await waitFor(() => expect([feedCalls, shelfCalls]).toEqual([1, 1]))
       await act(async () => {
         if (first === 'feed')
           feed.resolve(page([thread('new', 'Projeto da faixa atual')], 'realizador'))

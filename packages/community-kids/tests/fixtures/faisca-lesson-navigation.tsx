@@ -1,14 +1,12 @@
+import type { AgeBand } from '@sistemazero/core/age-bands'
 import { LessonPlayerProvider } from '@sistemazero/member-shell/components/lesson-player-context'
 import { LessonSections } from '@sistemazero/member-shell/components/lesson-sections'
 import type { LessonDetailView } from '@sistemazero/member-shell/lib/types'
 import { useState } from 'react'
-import { ArquitetoAulaConcluida } from '../../src/components/kids/arquiteto/arquiteto-aula'
-import { ConstrutorRespostaFaixa } from '../../src/components/kids/construtor/construtor-aula'
-import {
-  FaiscaAulaConcluida,
-  FaiscaRespostaFaixa,
-} from '../../src/components/kids/faisca/faisca-aula'
+import { FimDaAula } from '../../src/components/kids/aula/fim'
+import { RespostaDoProjeto } from '../../src/components/kids/aula/resposta'
 import { KidsLessonCopy } from '../../src/components/kids/kids-lesson-copy'
+import { FaixaDaAula } from '../../src/components/kids/moldura/faixa'
 
 const lesson: LessonDetailView = {
   id: 'faisca-navigation',
@@ -28,14 +26,7 @@ const lesson: LessonDetailView = {
 }
 
 /** Player real com resultado/transportes controlados; não qualifica avaliação nem autorização. */
-export function LessonNavigationFixture({
-  viewerId,
-  feedbackVariant,
-}: {
-  viewerId: string
-  feedbackVariant: 'faisca' | 'construtor'
-}) {
-  const Feedback = feedbackVariant === 'construtor' ? ConstrutorRespostaFaixa : FaiscaRespostaFaixa
+export function LessonNavigationFixture({ viewerId, band }: { viewerId: string; band: AgeBand }) {
   const [feedback, setFeedback] = useState(false)
   const [ready, setReady] = useState(false)
   const [completed, setCompleted] = useState(false)
@@ -47,6 +38,7 @@ export function LessonNavigationFixture({
         viewerId,
         viewerWatermark: null,
         initialPositionSeconds: null,
+        creatorBand: band,
       }}
     >
       <KidsLessonCopy>
@@ -83,11 +75,13 @@ export function LessonNavigationFixture({
           renderFeedback={(forwardAction) =>
             feedback ? (
               <div data-testid="resposta-faixa">
-                <Feedback
-                  resposta={{ passed: true, objectives: [] }}
-                  onFechar={() => setFeedback(false)}
-                  continuationAction={forwardAction}
-                />
+                <FaixaDaAula band={band}>
+                  <RespostaDoProjeto
+                    resposta={{ passed: true, objectives: [] }}
+                    onFechar={() => setFeedback(false)}
+                    seguir={forwardAction}
+                  />
+                </FaixaDaAula>
               </div>
             ) : null
           }
@@ -97,7 +91,8 @@ export function LessonNavigationFixture({
   )
 }
 
-export function FaiscaCompletionFixture() {
+/** O fim da aula aberto por um botão, para a prova medir foco, camada e tamanho. */
+export function CompletionFixture({ band, feitos }: { band: AgeBand; feitos: string[] }) {
   const [open, setOpen] = useState(false)
   return (
     <>
@@ -105,42 +100,34 @@ export function FaiscaCompletionFixture() {
         Comemorar conclusão
       </button>
       {open ? (
-        <FaiscaAulaConcluida
-          feitos={[
-            'O gato chegou até a estrela',
-            'Usou os blocos para pular e voltar',
-            'Conferiu o resultado do projeto com calma',
-          ]}
-          proximaHref="/curso"
-          cursoHref="/curso"
-          onFechar={() => setOpen(false)}
-        />
+        <FaixaDaAula band={band}>
+          <FimDaAula
+            aula="Duas soluções"
+            curso={{ href: '/curso', titulo: 'Meu jogo' }}
+            ganhos={null}
+            mostrarDias={false}
+            mostrarLiga
+            previsoes={null}
+            casos={null}
+            investigacao={null}
+            feitos={feitos}
+            conte={null}
+            jogo={null}
+            faltaPublicar={false}
+            progresso={50}
+            proximaHref={band === 'arquiteto' ? null : '/curso'}
+            depois={null}
+            onFechar={() => setOpen(false)}
+          />
+        </FaixaDaAula>
       ) : null}
     </>
   )
 }
 
-export function ArquitetoCompletionFixture() {
-  const [open, setOpen] = useState(false)
-  return (
-    <>
-      <button type="button" onClick={() => setOpen(true)}>
-        Comemorar conclusão Arquiteto
-      </button>
-      {open ? (
-        <ArquitetoAulaConcluida
-          aula="Duas soluções"
-          curso="Meu jogo"
-          ganhos={null}
-          mostrarDias={false}
-          mostrarLiga
-          feitos={[]}
-          publicacaoPendente={false}
-          proximaHref={null}
-          cursoHref="/curso"
-          onFechar={() => setOpen(false)}
-        />
-      ) : null}
-    </>
-  )
-}
+/** O tanto de texto que "O que você fez" costuma ter. */
+export const FEITOS = [
+  'O gato chegou até a estrela',
+  'Usou os blocos para pular e voltar',
+  'Conferiu o resultado do projeto com calma',
+]

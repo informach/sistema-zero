@@ -1,3 +1,4 @@
+import { Caixinha } from '@sistemazero/ui/kids'
 import { clsx } from 'clsx'
 import { useMemo, useState } from 'react'
 import { COPY } from '../../../core/copy'
@@ -146,23 +147,20 @@ export function SceneGlbExportPanel({
         </fieldset>
       )}
       {interop && rigged && format !== 'obj' && (
-        <label className="flex min-h-11 cursor-pointer items-start gap-3 rounded-xl border border-mld-border bg-mld-bg p-3 text-sm">
-          <input
-            type="checkbox"
-            name="glbStandardBones"
-            className="mt-0.5 size-5 shrink-0 accent-mld-accent"
-            checked={chosenBones}
-            onChange={(event) => {
-              // Outros nomes, outra cópia: o que já estava preparado não vale mais.
-              setStandardBones(event.target.checked)
-              if (state.status === 'busy' || state.status === 'ready') task.cancel()
-            }}
-          />
+        <Caixinha
+          name="glbStandardBones"
+          checked={chosenBones}
+          onChange={(event) => {
+            // Outros nomes, outra cópia: o que já estava preparado não vale mais.
+            setStandardBones(event.target.checked)
+            if (state.status === 'busy' || state.status === 'ready') task.cancel()
+          }}
+        >
           <span>
             <span className="font-bold">{copy.boneNames}</span>
             <span className="block text-mld-muted">{copy.boneNamesHint}</span>
           </span>
-        </label>
+        </Caixinha>
       )}
       <p role="status" aria-atomic="true" className="font-bold">
         {state.status === 'busy'
@@ -217,21 +215,13 @@ export function SceneGlbExportPanel({
           {state.result.issues.length ? (
             <>
               <ExportChanges issues={state.result.issues} />
-              <label
-                className={clsx(
-                  'flex min-h-11 cursor-pointer items-start gap-3 rounded-xl p-3 text-sm',
-                  'focus-within:outline-2 focus-within:outline-mld-accent',
-                )}
+              <Caixinha
+                name="acceptGlbChanges"
+                checked={state.accepted}
+                onChange={(event) => task.accept(event.target.checked)}
               >
-                <input
-                  name="acceptGlbChanges"
-                  type="checkbox"
-                  className="mt-0.5 size-5 shrink-0 accent-mld-accent"
-                  checked={state.accepted}
-                  onChange={(event) => task.accept(event.target.checked)}
-                />
                 {copy.accept}
-              </label>
+              </Caixinha>
             </>
           ) : (
             <p className="text-sm">{copy.noChanges}</p>

@@ -15,9 +15,8 @@ import {
   faiscaPagina,
 } from '@sistemazero/core/activity-games'
 import type { LearnerActivityContent } from '@sistemazero/core/activity-library'
-import { cataloguePageQuery } from '@sistemazero/member-shell/components/activity-library/catalogue-page'
+import { libraryItemsPageQuery } from '@sistemazero/member-shell/components/activity-library/catalogue-page'
 import {
-  FAISCA_OUVIR_BARRA,
   FaiscaAdultDrawer,
   FaiscaGameBar,
   type FaiscaGameChrome,
@@ -857,7 +856,7 @@ export function FaiscaJogoFim({
               {proxima.feitas} de {proxima.total}
             </span>
           ) : null}
-          <ZappyOuvirButton textos={[fala]} className={FAISCA_OUVIR_BARRA} />
+          <ZappyOuvirButton textos={[fala]} />
         </div>
         <div
           className="mt-2 flex items-end gap-2 sm:gap-4"
@@ -1032,13 +1031,13 @@ function activityHrefDe(
   return `/bibliotecas/atividade/${encodeURIComponent(item.activityId)}?${query}`
 }
 
-/** O acervo inteiro da biblioteca, página a página (vem de 20 em 20, e há trilha de 32 paradas). */
+/** O acervo inteiro da biblioteca, página a página. */
 async function acervoInteiro(libraryId: string, signal: AbortSignal) {
   const items: ActivityCataloguePage['items'] = []
   let cursor: ActivityCatalogueCursor | null = null
   do {
     const response = await fetch(
-      `/api/bibliotecas/acervo/${encodeURIComponent(libraryId)}?${cataloguePageQuery(cursor)}`,
+      `/api/bibliotecas/acervo/${encodeURIComponent(libraryId)}?${libraryItemsPageQuery(cursor)}`,
       { cache: 'no-store', signal },
     )
     if (!response.ok) return []

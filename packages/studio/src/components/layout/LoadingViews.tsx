@@ -1,4 +1,6 @@
+import { type Icone, usePecasDoKids } from '@sistemazero/ui/kids'
 import type { JSX } from 'react'
+import { EsperaDoEstudio } from './TelasDoEstudio'
 
 /**
  * Estados de carregamento reusáveis e acessíveis. `LoadingScreen` é o feedback
@@ -35,7 +37,15 @@ export function LoadingScreen({ message }: { message: string }): JSX.Element {
   )
 }
 
-export function EditorSkeleton({ message }: { message: string }): JSX.Element {
+/** No Kids, `kids` diz o que está abrindo e com que desenho: é a espera da plataforma. */
+export function EditorSkeleton({
+  message,
+  kids,
+}: {
+  message: string
+  kids: { titulo: string; icone: Icone }
+}): JSX.Element {
+  if (usePecasDoKids()) return <EsperaDoEstudio {...kids} />
   return (
     <div aria-busy="true" className="flex h-full w-full flex-col bg-sz-bg">
       {/* Barra de abas fantasma */}

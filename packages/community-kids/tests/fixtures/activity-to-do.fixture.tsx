@@ -7,7 +7,10 @@ import { type ReactNode, useLayoutEffect } from 'react'
  * Kids → Atividades (proposta Família, Etapa 3): Minhas bibliotecas, Para fazer e Continuar. O
  * "Para fazer" lista o que os responsáveis sugeriram, sem prazo, nota nem nome do adulto.
  */
-mock.module('next/navigation', () => ({ useRouter: () => ({ push() {}, refresh() {} }) }))
+mock.module('next/navigation', () => ({
+  usePathname: () => '/bibliotecas',
+  useRouter: () => ({ push() {}, refresh() {} }),
+}))
 mock.module('next/link', () => ({
   default: ({
     href,

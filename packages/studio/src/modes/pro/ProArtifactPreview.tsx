@@ -1,6 +1,7 @@
 import { GAME_FRAME_FOCUS_ALLOW } from '@sistemazero/core/studio/frame-permissions'
 import { isStudioProArtifact, type StudioProArtifact } from '@sistemazero/core/studio/pro-artifact'
 import { type Ref, useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { Abrindo, AvisoDaArea } from '#ui'
 import { isProConsoleMessage, type ProConsoleMessage } from './proConsoleBridge'
 import type { ProStorageBackend } from './proStorageHost'
 import { createEphemeralProStorage, useProStorageBridge } from './useProStorageBridge'
@@ -117,21 +118,16 @@ function ArtifactSession({
   }, [running])
   if (!running)
     return (
-      <div
-        role="status"
-        className="flex h-full items-center justify-center p-4 text-center text-sm text-sz-fg-soft"
-      >
-        {status === 'expired' ? 'Esta prévia expirou.' : 'Não foi possível abrir esta prévia.'}{' '}
-        {recoveryHint}
+      <div className="grid h-full place-content-center p-4">
+        <AvisoDaArea>
+          {status === 'expired' ? 'Esta prévia expirou.' : 'Não foi possível abrir esta prévia.'}{' '}
+          {recoveryHint}
+        </AvisoDaArea>
       </div>
     )
   return (
     <div className="flex h-full min-h-0 flex-col">
-      {status === 'loading' && (
-        <p role="status" className="px-3 py-1 text-xs text-sz-fg-soft">
-          Carregando prévia…
-        </p>
-      )}
+      {status === 'loading' && <Abrindo>Carregando prévia…</Abrindo>}
       <iframe
         ref={assignFrame}
         name={binding}

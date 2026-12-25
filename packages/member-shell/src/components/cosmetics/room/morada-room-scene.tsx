@@ -38,8 +38,7 @@ import { nextRoomTurn, ROOM_ZOOM_MAX, ROOM_ZOOM_STEP, type RoomZoomRequest } fro
 import { useReducedMotion } from './use-reduced-motion'
 
 /**
- * A câmera ortográfica encaixa o quarto no espaço que ele tem (a mesma conta do
- * `useResponsiveZoom`) e guarda o zoom da criança POR CIMA do encaixe: redimensionar a janela
+ * A câmera ortográfica encaixa o quarto no espaço que ele tem e guarda o zoom da criança POR CIMA do encaixe: redimensionar a janela
  * ou abrir o menu reencaixa sem perder o zoom. A rodinha e o gesto de pinça são do
  * OrbitControls (limitados entre o encaixe e `ROOM_ZOOM_MAX`); os botões chegam por `request`.
  * Desde 01/12/2026 o pedido pode trazer um `target` (o centro da vista vai até ele: a peça

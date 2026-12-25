@@ -63,10 +63,7 @@ const lesson: LessonDetailView = {
   ],
 }
 
-/**
- * A tranca vale só para o jogo pronto e a experiência (06/10/2026): a mesma aula com um JOGO
- * PRONTO de verdade no lugar do Estúdio. No Estúdio a criança monta junto com o vídeo.
- */
+/** Mesma aula com jogo pronto no lugar do Estúdio. */
 const projetoPronto = createEmptyProject('jardim', 'Jardim pronto')
 projetoPronto.mode = 'code'
 projetoPronto.files = {
@@ -242,7 +239,7 @@ describe('assistir ao vídeo antes da atividade', () => {
     expect(screen.getByRole('button', { name: 'tocar' }).closest('[inert]')).toBeNull()
   })
 
-  test('abre na hora em que o vídeo passa de 90%, com o "Pronto!", sem remontar a atividade', () => {
+  test('abre na hora em que o vídeo chega a 95%, com o "Pronto!", sem remontar a atividade', () => {
     render(<Aula aula={jogoPronto} />)
     const atividade = screen.getByRole('button', { name: 'Ampliar jogo', hidden: true })
     act(() => avancar?.(assistiu(0.45)))
@@ -298,8 +295,28 @@ describe('assistir ao vídeo antes da atividade', () => {
     expect(screen.queryByRole('heading', { name: 'Primeiro, assista ao vídeo' })).toBeNull()
   })
 
-  test('o Estúdio não tranca: a criança monta junto com o vídeo, já na primeira vez', () => {
-    render(<Aula />)
+  test('a opção também tranca o Estúdio vinculado à parte e libera sem reiniciar o editor', () => {
+    const aula = {
+      ...lesson,
+      sections: [{ ...lesson.sections![0]!, blockIds: ['video'], workspaceBlockId: 'jogo' }],
+    }
+    render(<Aula aula={aula} base={{ videoGateAudioUrl: '/zappy.mp3' }} />)
+    const editor = screen.getByTestId('barra-da-atividade')
+    expect(editor.closest('[inert]')).not.toBeNull()
+    expect(screen.getByTestId('zappy')).toBeDefined()
+    expect(screen.getByRole('button', { name: 'Ouvir a orientação' })).toBeDefined()
+    expect(screen.getByRole('button', { name: 'tocar' }).closest('[inert]')).toBeNull()
+    act(() => avancar?.(assistiu(0.94)))
+    expect(editor.closest('[inert]')).not.toBeNull()
+    act(() => avancar?.(assistiu(0.95)))
+    expect(screen.getByTestId('barra-da-atividade')).toBe(editor)
+    expect(editor.closest('[inert]')).toBeNull()
+    expect(screen.getByRole('button', { name: 'tocar' })).toBeDefined()
+    expect(screen.getByText(/Pronto! Agora é a sua vez/)).toBeDefined()
+  })
+
+  test('com a opção desligada, o Estúdio fica aberto para montar junto', () => {
+    render(<Aula aula={{ ...lesson, videoBeforeActivity: false }} />)
     expect(screen.queryByRole('heading', { name: 'Primeiro, assista ao vídeo' })).toBeNull()
     expect(screen.getByRole('button', { name: 'Ampliar jogo' }).closest('[inert]')).toBeNull()
   })

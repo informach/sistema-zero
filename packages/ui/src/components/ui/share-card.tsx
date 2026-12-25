@@ -95,7 +95,7 @@ function CardPreview({
         <div role="alert" className="space-y-3">
           <p>Não foi possível gerar o cartão. Tente novamente.</p>
           <Button type="button" onClick={() => setAttempt((value) => value + 1)}>
-            Tentar novamente
+            Tentar de novo
           </Button>
         </div>
       ) : (

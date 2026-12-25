@@ -1,403 +1,588 @@
-.trilha-selo {
-  position: relative;
-  display: grid;
-  place-items: center;
-  border-radius: 50%;
-  width: 7rem;
-  height: 7rem;
-  flex-shrink: 0;
-  --selo-degrau: #aebbd0;
-  --selo-borda: #d7dfeb;
-  background: var(--selo-borda);
-  box-shadow: 0 9px var(--selo-degrau);
-}
-.trilha-selo:before {
-  content: "";
-  position: absolute;
-  inset: 7%;
-  border-radius: 50%;
-  background: white;
-}
-.trilha-selo > img {
-  position: relative;
-  width: 74%;
-  height: 74%;
-  max-height: 5.15rem;
-  object-fit: contain;
-}
-.trilha-selo.jogando {
-  --selo-borda: var(--sz-action);
-  --selo-degrau: var(--sz-action-step);
-  width: 9rem;
-  height: 9rem;
-}
-.trilha-selo.feito {
-  --selo-borda: var(--sz-yellow);
-  --selo-degrau: #b98100;
-}
-.trilha-selo.mini {
-  width: 4rem;
-  height: 4rem;
-  box-shadow: 0 5px var(--selo-degrau);
-}
-.trilha-selo.mini img {
-  max-height: 2.95rem;
-}
-.trilha-selo.jogando.normal > img {
-  max-height: 6.7rem;
-}
-.trilha-selo.jogando > [data-anel-atual] {
-  position: absolute;
-  pointer-events: none;
-  inset: -15px -15px -23px;
-  border: 4px solid var(--sz-action);
-  border-radius: 50%;
-}
-.trilha-bolinha {
-  position: absolute;
-  bottom: -0.35em;
-  right: -0.12em;
-  z-index: 2;
-  display: grid;
-  place-items: center;
-  border-radius: 50%;
-  width: 2.7rem;
-  height: 2.7rem;
-  box-shadow: 0 3px var(--selo-degrau);
-  border: 4px solid white;
-  background: var(--selo-borda);
-  color: white;
-}
-.feito .trilha-bolinha {
-  color: #7a4a00;
-}
-.mini .trilha-bolinha {
-  transform: scale(0.7);
-  transform-origin: bottom right;
-}
-.trilha-balao {
-  position: absolute;
-  bottom: calc(100% + 2.5rem);
-  left: 50%;
-  transform: translateX(-50%);
-  white-space: nowrap;
-  background: white;
-  padding: 0.75rem 1.5rem;
-  border-radius: 1.1rem;
-  color: var(--sz-action);
-  font-size: 1.5rem;
-  font-weight: 900;
-  box-shadow:
-    0 0 0 2px var(--sz-line),
-    0 5px 0 2px var(--sz-card-step);
-}
-.trilha-modal {
-  margin: auto;
-  position: fixed;
-  inset: 0;
-  padding: 26px;
-  text-align: center;
-  z-index: 50;
-
-  max-height: 90dvh;
-  overflow: auto;
-
-  width: min(90vw, 440px);
-  overscroll-behavior: contain;
-  overflow-wrap: anywhere;
-}
-.trilha-modal::backdrop {
-  background: #0f1a3388;
-}
-.trilha-modal p {
-  font-weight: 800;
-  font-size: 18px;
-  margin: 10px auto;
-}
-.trilha-modal .trilha-arte {
-  height: 132px;
-  max-width: 90%;
-  object-fit: contain;
-  margin: auto;
-
-  display: grid;
-  place-items: center;
-  width: 132px;
-}
-.trilha-modal .trilha-capa {
-  width: 100%;
-  border-radius: 16px;
-}
-
-@media (max-width: 625px) {
-  .trilha-cabecalho {
-    gap: 14px;
-    padding: 21px 20px;
-  }
-  .trilha-cabecalho > div:first-child {
-    flex-basis: 100%;
-  }
-  .trilha-cabecalho > div:last-child {
-    flex-direction: row;
+/* ============================================================
+   A TRILHA E O CURSO: o bloco verde, Caminho ou Lista, os selos, o caminho em "S", o baú e as aulas.
+   O desenho é o mesmo nas sete faixas; o tamanho vem da régua (`--fx-selo`, `--fx-selo-agora`, `--fx-trilha`).
+   ============================================================ */
+@layer components {
+  /* ── O bloco verde ── */
+  .kz-trilha-alto {
+    display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    gap: 12px;
+    gap: calc(var(--fx-vao) * 0.7) calc(var(--fx-vao) * 1.2);
+    padding: calc(var(--fx-vao) * 0.9) calc(var(--fx-vao) * 1.1);
+    border-radius: var(--fx-raio-carta);
+    background: var(--kz-verde);
+    box-shadow: 0 calc(var(--fx-relevo) + 1px) 0 var(--kz-verde-degrau);
+    color: #fff;
+    font-weight: 800;
+    font-size: var(--fx-texto);
+    line-height: 1.35;
   }
-  .trilha-cabecalho h1 {
-    font-size: clamp(26px, 6.8vw, 34px);
-    line-height: 1.07;
+  .kz-trilha-alto__texto {
+    display: flex;
+    flex: 1 1 18rem;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5em;
+    min-width: 0;
   }
-  .trilha-cabecalho p {
-    font-size: 17px;
+  .kz-trilha-alto__texto > p {
+    max-width: 42rem;
+    margin: 0;
   }
-  .trilha-cabecalho > div:last-child svg {
-    width: 30px;
-    height: 30px;
+  .kz-trilha-alto__rotulo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5em;
+    padding: 0.35em 1em;
+    border-radius: 999px;
+    background: rgb(255 255 255 / 0.2);
+    font-weight: 900;
+    font-size: max(0.8125rem, calc(var(--fx-apoio) * 0.8));
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
   }
-  .trilha-cabecalho > div:last-child span {
-    font-size: 16px;
+  .kz-trilha-alto__rotulo > svg {
+    width: 1.25em;
+    height: 1.25em;
   }
-  .trilha-cabecalho > div:first-child > div {
-    gap: 9px;
+  .kz-trilha-alto__nome {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 0.875rem;
+    min-width: 0;
+    max-width: 100%;
   }
-}
-@media (max-width: 360px) {
-  .trilha-selo.jogando.normal {
-    width: 8rem;
-    height: 8rem;
-  }
-  .trilha-selo.jogando.normal > [data-anel-atual] {
-    inset: -10px -10px -18px;
-  }
-  .trilha-balao {
-    font-size: 20px;
-  }
-  .trilha-selo.jogando.normal img {
-    max-height: 5.6rem;
-  }
-  .trilha-coluna span[data-trail-obstacle] {
+  .kz-trilha-alto__nome > h1 {
+    min-width: 0;
+    font-size: calc(var(--fx-titulo) * 0.82);
     overflow-wrap: anywhere;
   }
-  .trilha-cabecalho > div:last-child {
-    gap: 5px;
+  .kz-trilha-alto__conta {
+    display: flex;
+    flex: 0 1 14.375rem;
+    flex-direction: column;
+    gap: 0.5rem;
   }
-  .trilha-cabecalho p {
-    font-size: 16px;
+  .kz-trilha-alto__conta[data-estrelas] {
+    --kz-estrela-vazia: rgb(255 255 255 / 0.7);
+    --kz-estrela-lado: 2.375rem;
+    flex: none;
+    align-items: flex-end;
   }
-}
-@media (max-width: 390px) {
-  .trilha-coluna span[data-trail-obstacle].bg-white {
-    padding-inline: 8px;
-    font-size: 15px;
-    overflow-wrap: normal;
-    hyphens: auto;
+  .kz-trilha-alto .kz-progresso__trilho {
+    height: calc(var(--fx-ladrilho) * 0.4);
+    background: rgb(255 255 255 / 0.25);
   }
-  .trilha-coluna span[data-trail-obstacle] span {
-    padding-inline: 3px;
-    overflow-wrap: normal;
-    font-size: 12px;
+  @media (width < 40rem) {
+    .kz-trilha-alto {
+      padding-inline: calc(var(--fx-vao) * 0.8);
+    }
+    .kz-trilha-alto__texto,
+    .kz-trilha-alto__conta {
+      flex-basis: 100%;
+    }
+    .kz-trilha-alto__conta[data-estrelas] {
+      --kz-estrela-lado: 2rem;
+      align-items: flex-start;
+    }
   }
-  .trilha-cabecalho h1 {
-    font-size: 25px;
-  }
-}
-@media (max-width: 360px) {
-  .trilha-cabecalho > div:first-child > div {
-    gap: 6px;
-  }
-  .trilha-cabecalho > div:first-child > span {
-    font-size: 12px;
-  }
-}
 
-.trilha-coluna {
-  width: 100%;
-  max-width: 720px;
-  margin-inline: auto;
-  min-width: 0;
-}
-.trilha-troca {
-  display: flex;
-  justify-content: center;
-  margin: 1px auto -5px;
-  max-width: 100%;
-}
-.trilha-troca > div {
-  background: white;
-  box-shadow:
-    0 0 0 2px var(--sz-line),
-    0 5px 0 2px var(--sz-card-step);
-  border-radius: 30px;
-  padding: 7px 8px 10px;
-  gap: 4px;
-  max-width: 100%;
-}
-.trilha-troca button {
-  border: 0;
-  background: white;
-  box-shadow: none;
-  font:
-    800 23px / 1.2 var(--font-baloo),
-    sans-serif;
-  color: #354768;
-  letter-spacing: -0.02em;
-  padding: 0 24px;
-  gap: 10px;
-  height: 56px;
-  min-width: 160px;
-  border-radius: 24px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-}
-.trilha-troca button svg {
-  width: 29px;
-  height: 29px;
-  stroke-width: 2.6;
-}
-.trilha-troca button:not([aria-pressed="true"]):hover {
-  background: #eef3fa;
-}
-.trilha-troca button[aria-pressed="true"] {
-  background: var(--sz-action);
-  color: white;
-  box-shadow: 0 5px 0 var(--sz-action-step);
-}
-.trilha-troca button:active {
-  transform: translateY(3px);
-  box-shadow: none;
-}
-.trilha-troca button:focus-visible {
-  outline: 3px solid var(--sz-ink);
-  outline-offset: 4px;
-}
-@media (max-width: 480px) {
-  .trilha-troca button {
-    min-width: auto;
-    padding: 0 14px;
-    gap: 7px;
-    font-size: 20px;
-    height: 50px;
-    flex: auto;
+  /* ── Caminho ou Lista: aqui o desenho ajuda em todas as faixas ── */
+  .kz-trilha-troca {
+    display: flex;
+    justify-content: center;
   }
-  .trilha-troca button svg {
-    width: 24px;
-    height: 24px;
+  .kz-trilha-troca button {
+    min-width: min(calc(var(--fx-toque) * 2.6), 41vw);
   }
-  .trilha-troca {
-    margin: 0 auto -16px;
+  :is(.kz-trilha-troca, .kz-troca-com-desenho) .kz-abas button > svg {
+    display: block;
   }
-  .trilha-troca > div {
-    border-radius: 28px;
-  }
-}
-@media (max-width: 355px) {
-  .trilha-troca button {
-    font-size: 18px;
-    gap: 5px;
-    padding: 0 12px;
-  }
-  .trilha-troca button svg {
-    width: 22px;
-    height: 22px;
-  }
-}
-@media (max-width: 360px) {
-  .trilha-selo .trilha-balao {
-    font-size: 17px;
-    padding: 0.6rem 0.85rem;
-  }
-  .trilha-coluna span[data-trail-obstacle] {
-    font-size: 15px;
-  }
-  .trilha-coluna span[data-trail-obstacle].bg-white {
-    padding-inline: 7px;
-  }
-  .trilha-coluna span[data-trail-obstacle].bg-white > span {
-    padding-inline: 5px;
-  }
-  .trilha-coluna span[data-trail-obstacle] > span {
-    font-size: 12px;
-  }
-}
 
-@media (max-width: 355px) {
-  .trilha-modal {
-    padding: 19px;
+  /* ── O começo da unidade ── */
+  .kz-unidade {
+    display: flex;
+    align-items: center;
+    gap: calc(var(--fx-vao) * 0.6);
+    padding: calc(var(--fx-vao) * 0.5) calc(var(--fx-vao) * 0.75);
   }
-  .trilha-modal p {
-    font-size: 16px;
+  .kz-unidade__conta {
+    margin: 0;
+    color: var(--sz-ink-muted);
+    font-weight: 900;
+    font-size: max(0.8125rem, calc(var(--fx-apoio) * 0.8));
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
   }
-}
 
-.trilha-modal .trilha-arte img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-}
-.trilha-selo > svg {
-  position: relative;
-}
-.trilha-selo > img.object-cover {
-  width: 86%;
-  height: 86%;
-  max-height: none;
-  object-fit: cover;
-}
-.trilha-selo.jogando.normal > img.object-cover {
-  max-height: none;
-}
-.trilha-selo.compacto {
-  width: 6rem;
-  height: 6rem;
-}
-.trilha-selo.compacto.jogando {
-  width: 7rem;
-  height: 7rem;
-}
-.trilha-selo.compacto.jogando > [data-anel-atual] {
-  inset: -12px -12px -20px;
-}
-.trilha-selo.compacto .trilha-balao {
-  bottom: calc(100% + 2.25rem);
-  font-size: 1.25rem;
-  padding: 0.5rem 1.25rem;
-}
-.trilha-selo.mapa {
-  width: 4rem;
-  height: 4rem;
-  box-shadow: 0 5px var(--selo-degrau);
-}
-.trilha-selo.mapa.jogando > [data-anel-atual] {
-  inset: -7px -7px -12px;
-  border-width: 3px;
-}
-.trilha-selo.mapa .trilha-bolinha {
-  transform: scale(0.7);
-  transform-origin: bottom right;
-}
-@media (max-width: 480px) {
-  .trilha-coluna span[data-trail-obstacle].bg-white {
-    padding-inline: 8px;
+  /* ── O selo da etapa ── */
+  .kz-etapa-selo {
+    --kz-disco: var(--fx-selo);
+    --kz-aro: #d7dfeb;
+    --kz-aro-degrau: #aebbd0;
+    position: relative;
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: var(--kz-disco);
+    height: var(--kz-disco);
+    border-radius: 50%;
+    background: var(--kz-aro);
+    box-shadow: 0 max(4px, calc(var(--kz-disco) * 0.08)) 0 var(--kz-aro-degrau);
   }
-  .trilha-coluna span[data-trail-obstacle] span {
-    padding-inline: 4px;
-    font-size: 12px;
+  .kz-etapa-selo::before {
+    position: absolute;
+    inset: 7%;
+    border-radius: 50%;
+    background: #fff;
+    content: "";
+  }
+  .kz-etapa-selo > :is(img, svg) {
+    position: relative;
+  }
+  .kz-etapa-selo > img.object-cover {
+    width: 86%;
+    height: 86%;
+  }
+  .kz-etapa-selo[data-estado="feita"] {
+    --kz-aro: var(--kz-amarelo);
+    --kz-aro-degrau: var(--kz-amarelo-degrau);
+  }
+  .kz-etapa-selo[data-estado="agora"] {
+    --kz-aro: var(--sz-action);
+    --kz-aro-degrau: var(--sz-action-step);
+  }
+  .kz-etapa-selo[data-estado="agora"][data-lugar="caminho"] {
+    --kz-disco: var(--fx-selo-agora);
+  }
+  .kz-etapa-selo[data-lugar="lista"] {
+    --kz-disco: calc(var(--fx-selo) * 0.8);
+  }
+  .kz-etapa-selo[data-lugar="janela"] {
+    --kz-disco: calc(var(--fx-selo) * 1.46);
+  }
+  .kz-etapa-selo[data-lugar="meta"] {
+    --kz-disco: calc(var(--fx-selo) * 0.6);
+    box-shadow: none;
+    background: none;
+  }
+  .kz-etapa-selo[data-lugar="bau"] {
+    --kz-disco: var(--kz-bau-selo, 4rem);
+  }
+  .kz-etapa-selo__anel {
+    position: absolute;
+    inset: calc(var(--kz-disco) * -0.12) calc(var(--kz-disco) * -0.12) calc(var(--kz-disco) * -0.19);
+    border: max(3px, calc(var(--kz-disco) * 0.028)) solid var(--sz-action);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+  .kz-etapa-selo__marca {
+    position: absolute;
+    right: -2%;
+    bottom: -5%;
+    display: grid;
+    place-items: center;
+    width: max(1.625rem, calc(var(--kz-disco) * 0.36));
+    height: max(1.625rem, calc(var(--kz-disco) * 0.36));
+    border: max(3px, calc(var(--kz-disco) * 0.034)) solid #fff;
+    border-radius: 50%;
+    background: var(--kz-aro);
+    box-shadow: 0 3px 0 var(--kz-aro-degrau);
+    color: #fff;
+  }
+  .kz-etapa-selo[data-estado="feita"] > .kz-etapa-selo__marca {
+    color: #7a4a00;
+  }
+  .kz-etapa-selo:not([data-estado]) > .kz-etapa-selo__marca {
+    background: var(--sz-ink-muted);
+  }
+  .kz-etapa-selo__marca > svg {
+    width: 62%;
+    height: 62%;
+  }
+  .kz-etapa-selo__balao {
+    position: absolute;
+    bottom: calc(100% + max(25px, calc(var(--fx-selo) * 0.32)));
+    left: 50%;
+    padding: 0.45em 1em;
+    border-radius: 1.1rem;
+    background: var(--sz-card);
+    box-shadow:
+      0 0 0 2px var(--sz-line),
+      0 5px 0 2px var(--sz-card-step);
+    color: var(--sz-action);
+    font-weight: 900;
+    font-size: calc(var(--fx-texto) * 1.05);
+    line-height: 1.3;
+    white-space: nowrap;
+    transform: translateX(-50%);
+  }
+
+  /* ── O caminho em "S" ── */
+  .kz-caminho-unidade {
+    width: 100%;
+    max-width: 45rem;
+    margin-inline: auto;
+  }
+  .kz-caminho {
+    position: relative;
+    width: 100%;
+    max-width: 40rem;
+    margin-inline: auto;
+    container-type: inline-size;
+  }
+  .kz-caminho__paradas {
+    /* Do centro até o selo: a mesma conta de `amplitudeDoCaminho`, em `lib/caminho.ts`. */
+    --kz-amplitude: clamp(64px, 22cqw, 150px);
+    --kz-passo: var(--fx-trilha);
+    --kz-folga: 0px;
+    --kz-ate-o-nome: calc(var(--fx-selo) * 0.18);
+    --kz-ate-o-agora: calc(var(--fx-selo) * 0.29);
+    position: relative;
+    z-index: 1;
+    height: calc(var(--kz-passo) * var(--kz-quantas) + var(--kz-folga));
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  /* O balão "Começar" em cima da primeira etapa pede lugar. */
+  .kz-caminho__paradas[data-balao] {
+    --kz-folga: max(3.2rem, calc(var(--fx-selo) * 0.6));
+  }
+  @container (width < 31.25rem) {
+    .kz-caminho__paradas {
+      --kz-passo: calc(var(--fx-trilha) * 0.94);
+      --kz-ate-o-nome: 13px;
+      --kz-ate-o-agora: 22px;
+    }
+    [data-band="faisca"] .kz-caminho__paradas {
+      --fx-selo: 6rem;
+      --fx-selo-agora: 7.75rem;
+    }
+    [data-band="explorador"] .kz-caminho__paradas {
+      --fx-selo: 5.625rem;
+      --fx-selo-agora: 6.5rem;
+    }
+  }
+  .kz-parada-da-trilha {
+    position: absolute;
+    top: calc(var(--kz-folga) + var(--kz-passo) * (var(--kz-ordem) + 0.5));
+    left: calc(50% + var(--kz-amplitude));
+    transform: translate(-50%, -50%);
+  }
+  .kz-parada-da-trilha[data-lado="esquerda"] {
+    left: calc(50% - var(--kz-amplitude));
+  }
+  .kz-parada-toque {
+    position: relative;
+    display: flex;
+    align-items: center;
+    padding: 0;
+    border: 0;
+    border-radius: 999px;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: inherit;
+    outline: none;
+  }
+  :is(a, button).kz-parada-toque {
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  :is(a, button).kz-parada-toque:focus-visible {
+    outline: 4px solid var(--sz-ink);
+    outline-offset: 4px;
+  }
+  @media (hover: hover) {
+    :is(a, button).kz-parada-toque:hover > :is(.kz-etapa-selo, .kz-bau-disco) {
+      filter: brightness(1.03);
+    }
+  }
+  :is(a, button).kz-parada-toque:active > :is(.kz-etapa-selo, .kz-bau-disco) {
+    translate: 0 3px;
+  }
+  /* O nome fica do lado do centro e nunca passa da borda do caminho. */
+  .kz-parada-nome {
+    --kz-distancia: calc(50% + var(--fx-selo) / 2 + var(--kz-ate-o-nome));
+    position: absolute;
+    top: 50%;
+    left: var(--kz-distancia);
+    width: max-content;
+    max-width: clamp(
+      5.75rem,
+      50cqw +
+      var(--kz-amplitude) -
+      var(--fx-selo) /
+      2 -
+      var(--kz-ate-o-nome) -
+      8px,
+      15rem
+    );
+    color: var(--sz-ink-muted);
+    font-weight: 900;
+    font-size: calc(var(--fx-texto) * 0.95);
+    line-height: 1.25;
+    text-align: left;
     overflow-wrap: anywhere;
+    transform: translateY(-50%);
+  }
+  .kz-parada-nome[data-lado="esquerda"] {
+    right: var(--kz-distancia);
+    left: auto;
+    text-align: right;
+  }
+  .kz-parada-nome[data-agora] {
+    --kz-distancia: calc(50% + var(--fx-selo-agora) / 2 + var(--kz-ate-o-agora));
+    max-width: clamp(
+      5.75rem,
+      50cqw +
+      var(--kz-amplitude) -
+      var(--fx-selo-agora) /
+      2 -
+      var(--kz-ate-o-agora) -
+      8px,
+      15rem
+    );
+    padding: 0.5em 0.95em;
+    border-radius: 1rem;
+    background: var(--sz-card);
+    box-shadow: 0 3px 0 rgb(15 23 42 / 0.06);
+    color: var(--sz-ink);
+  }
+  .kz-parada-nome__linha {
+    display: block;
+    font-weight: 700;
+    font-size: max(0.875rem, 0.82em);
+  }
+  .kz-etapa-biblioteca {
+    display: flex;
+    align-items: center;
+    gap: 0.4em;
+    width: fit-content;
+    max-width: 100%;
+    margin-top: 5px;
+    padding: 2px 0.75em;
+    border-radius: 999px;
+    background: var(--kz-roxo);
+    color: #fff;
+    font-weight: 800;
+    font-size: 0.875rem;
+    line-height: 1.4;
+  }
+  .kz-parada-nome[data-lado="esquerda"] > .kz-etapa-biblioteca {
+    margin-left: auto;
+  }
+  .kz-etapa-biblioteca > svg {
+    flex: none;
+    width: 1.1em;
+    height: 1.1em;
+  }
+  @container (width < 31.25rem) {
+    .kz-parada-nome {
+      font-size: min(1.0625rem, var(--fx-texto));
+    }
+    .kz-parada-nome[data-agora] {
+      padding-inline: 0.7em;
+    }
+    .kz-etapa-biblioteca {
+      padding-inline: 0.6em;
+      font-size: 0.8125rem;
+    }
+  }
+  .kz-caminho__faixa {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 0;
+    fill: none;
+    stroke: #c9d5e6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    pointer-events: none;
+  }
+  .kz-caminho__faixa > path + path {
+    stroke: #fff;
+  }
+
+  /* ── O baú, parada do caminho ou linha da lista ── */
+  .kz-bau-disco {
+    position: relative;
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: var(--kz-bau-lado, var(--fx-selo));
+    height: var(--kz-bau-lado, var(--fx-selo));
+    border: 2px dashed #b9c6d9;
+    border-radius: 50%;
+    background: var(--sz-card);
+    box-shadow: 0 3px 0 var(--sz-card-step);
+  }
+  .kz-bau-disco:is([data-estado="pronto"], [data-estado="aberto"]) {
+    border: 3px solid var(--kz-amarelo);
+  }
+  .kz-bau-disco[data-estado="pronto"] {
+    box-shadow:
+      0 6px 0 var(--kz-amarelo-degrau),
+      0 0 0 calc(var(--fx-selo) * 0.09) color-mix(in srgb, var(--kz-amarelo) 25%, transparent);
+  }
+  .kz-bau-arte {
+    position: relative;
+    display: block;
+    width: 72%;
+    height: 72%;
+    animation: kids-float 4s ease-in-out infinite;
+  }
+  .kz-bau-arte[data-parado] {
+    animation: none;
+  }
+  .kz-bau-arte[data-sacode] {
+    animation: kids-chest-shake 0.52s ease-in-out;
+  }
+
+  /* O "Abrir" ao lado do baú, no caminho: parece o botão, e quem recebe o toque é o baú inteiro. */
+  .kz-bau-abrir {
+    width: max-content;
+    margin-top: 6px;
+  }
+  .kz-bau-linha {
+    display: flex;
+    flex: 1;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: calc(var(--fx-vao) * 0.45) calc(var(--fx-vao) * 0.7);
+    min-width: 0;
+    outline: none;
+  }
+  .kz-bau-linha__texto {
+    display: flex;
+    flex: 1 1 9rem;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  /* ── A lista ── */
+  .kz-etapas {
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--fx-vao) * 0.45);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .kz-etapa-linha {
+    --kz-bau-lado: calc(var(--fx-selo) * 0.8);
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: calc(var(--fx-vao) * 0.45) calc(var(--fx-vao) * 0.7);
+    padding: calc(var(--fx-vao) * 0.5) calc(var(--fx-vao) * 0.7);
+  }
+  .kz-etapa-linha > .kz-etapa-selo[data-estado="agora"] {
+    margin: calc(var(--fx-selo) * 0.08) calc(var(--fx-selo) * 0.08) calc(var(--fx-selo) * 0.13);
+  }
+  .kz-etapa-linha > svg {
+    flex: none;
+    width: var(--fx-icone);
+    height: var(--fx-icone);
+  }
+  .kz-etapa-linha__texto {
+    display: flex;
+    flex: 1 1 9rem;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.15em;
+    min-width: 0;
+  }
+  .kz-etapa-linha__frase {
+    margin: 0;
+  }
+  .kz-etapa-linha__toda {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: start;
+    cursor: pointer;
+  }
+  .kz-etapa-linha__toda::after {
+    position: absolute;
+    inset: 0;
+    border-radius: var(--fx-raio-carta);
+    content: "";
+  }
+  .kz-etapa-linha__toda:focus-visible {
+    outline: none;
+  }
+  .kz-etapa-linha__toda:focus-visible::after {
+    outline: 3px solid var(--sz-ink);
+    outline-offset: 2px;
+  }
+  @media (width < 40rem) {
+    .kz-etapa-linha__frase {
+      display: none;
+    }
+    .kz-etapa-linha > .kz-botao {
+      flex: 1 1 auto;
+    }
+  }
+
+  /* ── A janela da etapa ── */
+  .kz-etapa-figura {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: calc(var(--fx-vao) * 0.6);
+    padding-top: calc(var(--fx-vao) * 0.2);
+  }
+  .kz-etapa-figura > .kz-etapa-selo[data-estado="agora"] {
+    margin-block: calc(var(--fx-selo) * 0.12) calc(var(--fx-selo) * 0.2);
+  }
+  .kz-etapa-tipo--curso {
+    background: var(--kz-guardado-suave);
+    color: var(--kz-guardado-texto);
+  }
+  .kz-etapa-tipo--biblioteca {
+    background: color-mix(in srgb, var(--kz-roxo) 14%, #fff);
+    color: var(--kz-roxo-degrau);
+  }
+  .kz-etapa-tipo--desafio {
+    background: var(--kz-noite);
+    color: #fff;
+  }
+  /* ── As aulas do curso ── */
+  .kz-aula-agora {
+    box-shadow:
+      0 0 0 3px var(--kz-verde),
+      0 calc(var(--fx-relevo) + 1px) 0 3px var(--kz-verde-degrau);
+  }
+  .kz-aula-numero {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: var(--fx-ladrilho);
+    height: var(--fx-ladrilho);
+    border-radius: calc(var(--fx-raio) * 0.7);
+    background: var(--sz-ground-alt);
+    color: var(--sz-ink);
+    font-weight: 900;
+  }
+
+  .kz-etapa-janela .kz-acoes:has(> .kz-botao--cheio) {
+    align-self: stretch;
   }
 }
-@media (max-width: 390px) {
-  .trilha-selo.normal,
-  .trilha-selo.normal .trilha-bolinha {
-    padding-inline: 3px;
-    font-size: 12px;
-  }
-  .trilha-selo.normal > [data-anel-atual] {
-    font-size: 12px;
+
+/* "Menos movimento": o baú fica parado e abre direto na pose aberta. */
+@media (prefers-reduced-motion: reduce) {
+  .kz-bau-arte {
+    animation: none;
   }
 }
-@media (min-width: 361px) and (max-width: 390px) {
-  .trilha-selo.normal .trilha-balao {
-    font-size: 12px;
-    padding-inline: 3px;
-  }
+[data-sz-reduced-motion="true"] .kz-bau-arte {
+  animation: none;
 }

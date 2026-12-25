@@ -1,3 +1,4 @@
+import { Caixinha } from '@sistemazero/ui/kids'
 import { useState } from 'react'
 import { COPY } from '../../../core/copy'
 import type { SceneRgba } from '../../../scene/composite'
@@ -113,15 +114,9 @@ export function SceneImageLayers({
             className={field}
           />
         </label>
-        <label className="flex min-h-11 items-center gap-2 text-sm">
-          <input
-            name="layerVisible"
-            type="checkbox"
-            defaultChecked={layer.visible}
-            className="size-5 accent-mld-accent"
-          />
+        <Caixinha name="layerVisible" defaultChecked={layer.visible}>
           {copy.imageLayerVisible}
-        </label>
+        </Caixinha>
         <Button type="submit" className="w-full text-sm">
           {copy.imageLayerApply}
         </Button>

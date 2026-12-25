@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 import { renderToStaticMarkup } from 'react-dom/server'
-import { UltimosLancamentos } from '../src/components/kids/home/ultimos-lancamentos'
+import { CursosNovos } from '../src/components/kids/inicio/cursos-novos'
 import type { MyCourseView } from '../src/lib/types'
 import {
   acaoDoLancamento,
@@ -99,7 +99,7 @@ describe('acaoDoLancamento e cursoDoDestaque', () => {
       acaoDoLancamento(
         curso('a', null, { progress: { completedLessons: 13, totalLessons: 13, percent: 100 } }),
       ),
-    ).toBe('Revisar curso')
+    ).toBe('Rever o curso')
   })
 
   test('o curso do destaque sai do link dele', () => {
@@ -112,35 +112,27 @@ describe('acaoDoLancamento e cursoDoDestaque', () => {
   })
 })
 
-describe('UltimosLancamentos', () => {
-  test('título, "Ver todos" para as trilhas e o cartão com capa, aulas e o botão', () => {
-    const html = renderToStaticMarkup(
-      <UltimosLancamentos
-        courses={[curso('novo', '2026-12-01T00:00:00.000Z')]}
-        look={{ kind: 'faixa', visual: 'faisca' }}
-      />,
-    )
+describe('CursosNovos', () => {
+  const cursos = (n: number) =>
+    Array.from({ length: n }, (_, i) => curso(`novo-${i + 1}`, '2026-12-01T00:00:00.000Z'))
+
+  test('do Construtor em diante: até três cartões, com "Ver todos" e a ação de cada um', () => {
+    const html = renderToStaticMarkup(<CursosNovos faixa="construtor" courses={cursos(5)} />)
     expect(html).toContain('Últimos lançamentos')
-    expect(html).toMatch(/href="\/trilhas"[^>]*>Ver todos</)
-    expect(html).toContain('src="/capa-novo.png"')
-    expect(html).toContain('Curso novo')
-    expect(html).toContain('0 de 13 aulas')
-    const botao = html.match(/<a [^>]*href="\/cursos\/novo\?de=inicio"[^>]*>/)?.[0] ?? ''
-    expect(botao).toMatch(/class="[^"]*fx-botao[^"]*w-full/)
-    expect(html).toContain('Começar agora')
-    expect(html).not.toContain('Outros cursos')
+    expect(html).toMatch(/<a [^>]*href="\/trilhas"[^>]*>(?:(?!<\/a>).)*Ver todos</)
+    expect(html).toContain('src="/capa-novo-1.png"')
+    expect(html).toContain('13 aulas')
+    expect(html).toContain('href="/cursos/novo-1?de=inicio"')
+    expect(html).toContain('aria-label="Começar agora: Curso novo-1"')
+    expect(html).toContain('Curso novo-3')
+    expect(html).not.toContain('Curso novo-4')
   })
 
-  test('as peças do Arquiteto e as de sempre; sem curso, nada', () => {
-    const cursos = [curso('novo', '2026-12-01T00:00:00.000Z')]
-    expect(
-      renderToStaticMarkup(<UltimosLancamentos courses={cursos} look={{ kind: 'arquiteto' }} />),
-    ).toContain('aq-carta')
-    expect(
-      renderToStaticMarkup(<UltimosLancamentos courses={cursos} look={{ kind: 'kids' }} />),
-    ).toContain('kids-carta')
-    expect(renderToStaticMarkup(<UltimosLancamentos courses={[]} look={{ kind: 'kids' }} />)).toBe(
-      '',
-    )
+  test('até o Explorador, uma novidade por vez; sem curso, nada', () => {
+    const html = renderToStaticMarkup(<CursosNovos faixa="faisca" courses={cursos(3)} />)
+    expect(html).toContain('Novidade!')
+    expect(html).toContain('href="/cursos/novo-1?de=inicio"')
+    expect(html).not.toContain('Curso novo-2')
+    expect(renderToStaticMarkup(<CursosNovos faixa="construtor" courses={[]} />)).toBe('')
   })
 })

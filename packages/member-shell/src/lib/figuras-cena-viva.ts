@@ -1,4 +1,5 @@
 import { cenaReadyArt } from '@sistemazero/core/cena-art'
+import { CENA_DRAWER_COLOURS as CORES } from '@sistemazero/core/cena-art/drawers'
 import { CENA_ICONS, CENA_SIGNAL_ICONS, type CenaIcon } from '@sistemazero/core/cena-art/icons'
 import { escurecer, LAMPADA_APAGADA } from './luz-apagada'
 
@@ -47,16 +48,6 @@ interface PalcoDesenhado {
   estrelasAntes?: number
   escuro?: true
 }
-
-/** As cores das gavetas do Estúdio (`CENA_DRAWERS`; o teste confere). */
-export const CORES = {
-  quando: '#e0960a',
-  mover: '#2f6fe0',
-  jeito: '#7b4fd6',
-  som: '#c93d78',
-  repetir: '#e0701a',
-  cena: '#15935a',
-} as const
 
 export interface PerguntaDesenhada {
   id: string

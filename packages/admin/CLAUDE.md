@@ -2538,10 +2538,8 @@ Dockerfile: valida e só então importa o `server.js` standalone).
   Body de curso também aceita **`videoBeforeActivity`** (boolean, 03/10/2026): checkbox "Assistir
   ao vídeo antes da atividade" logo abaixo da trava sequencial, **desligado por padrão** (é para
   os cursos de quem está começando) e **sempre enviado** (o members preserva quando ausente).
-  Ligado, em cada seção com vídeo e jogo pronto ou experiência (desde 06/10/2026 o Estúdio e o
-  Pinta sozinhos NÃO trancam), o player do aluno tranca a atividade até o vídeo
-  ser visto uma vez (90%), nos DOIS públicos (o texto da dica é neutro por isso); a equipe e a
-  prévia do admin veem tudo liberado (para conferir a tranca é preciso uma conta de aluno: o
+  Ligado, o painel de jogos, experiências ou editores aguarda 95% do vídeo da parte em todas
+  as faixas. A equipe e a prévia do admin veem tudo liberado (para conferir a tranca é preciso uma conta de aluno: o
   "Ver como aluno" usa a conta da equipe). Trava: `tests/course-form-default.test.tsx`. `CourseView.videoBeforeActivity`
   é OPCIONAL (members antigo sem o campo → checkbox nasce desmarcado). ⚠️ Deploy: members antes.
   Body de curso também aceita **`level`** (`iniciante`|`intermediario`|`avancado`) **+ `track`**
@@ -2867,7 +2865,7 @@ O JSON é declarativo: o servidor não executa SVG, HTML, JSX nem scripts enviad
 
 O editor `SectionCompletionEditor` permite escolher arquivos `file` individualmente em um bloco
 `materials`. Selecionar o primeiro item inclui o bloco em `blockIds`; desmarcar o último o remove.
-`materialItems` guarda apenas IDs de itens exigidos e pode coexistir com o vídeo a 90%; arquivos
+`materialItems` guarda apenas IDs de itens exigidos e pode coexistir com o vídeo a 95%; arquivos
 restantes são opcionais. `suggestedCompletion` nunca ativa downloads obrigatórios sozinho. A
 publicação valida a seleção pelo `sectionCompletionIssues` compartilhado com o members.
 

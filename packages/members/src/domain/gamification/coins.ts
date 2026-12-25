@@ -10,13 +10,13 @@
  * calibráveis aqui — mudar é trivial.
  */
 
-/** Valores de moeda por atividade (faucets de rotina — contam no teto diário). */
+/** Valores de moeda por atividade (faucets de rotina; o baú é o único que não conta no teto diário). */
 export const COIN_VALUES = {
   LESSON_COMPLETE: 5,
   QUIZ_PASSED_BASE: 10,
   /** Bônus proporcional à nota do quiz/estúdio aprovado (nota 100 → +5). */
   QUIZ_SCORE_BONUS_MAX: 5,
-  /** Baú de fim de unidade (todas as aulas publicadas do módulo concluídas). */
+  /** Baú de fim de unidade (todas as aulas publicadas do módulo concluídas). Fora do teto. */
   UNIT_COMPLETE: 15,
   /** Pensa: marco do plano funcional — conta no teto diário. */
   PENSA_STAGE_COMPLETE: 5,
@@ -60,30 +60,46 @@ export function streakMilestoneCoins(current: number): CoinMilestoneReward[] {
   }))
 }
 
-export interface DailyCapResult {
-  /** Valor efetivamente concedido por candidato, na ordem (≤ pedido). */
-  granted: number[]
-  totalGranted: number
+/**
+ * O baú (o do fim da unidade do curso e o da trilha) entra inteiro e não gasta o limite do dia: ele é
+ * um prêmio único que a criança acabou de abrir, e a tela mostra o valor prometido (25/12/2026).
+ */
+const FORA_DO_TETO: ReadonlySet<string> = new Set(['unit_complete', 'track_chest'])
+
+/** As moedas desta fonte gastam o limite do dia? */
+export const contaNoTeto = (sourceType: string) => !FORA_DO_TETO.has(sourceType)
+
+export interface DailyCapResult<T> {
+  /** O que entra na carteira, na ordem, já com o valor cortado pelo teto (sem os que zeraram). */
+  grants: T[]
+  /** Quanto disso gastou o limite do dia. */
+  counted: number
   /** `true` quando algo foi cortado pelo teto (feedback gentil "limite do dia"). */
   capped: boolean
 }
 
 /**
- * Aplica o teto DIÁRIO a candidatos que contam no teto, em ordem: cada um é concedido até o que
- * resta do teto; o excedente é descartado (perdido: o teto é um limite duro de GANHO por dia).
- * Contam: aula, quiz, Estúdio, baú, Pensa, publicar no Mural e o prêmio das MISSÕES
- * (`claimMission`). Só os marcos de sequência ficam fora e são concedidos inteiros. As moedas do
- * Arquipélago também não passam por aqui: têm o teto SEMANAL próprio
+ * Aplica o teto DIÁRIO aos ganhos, em ordem: cada um é concedido até o que resta do teto; o
+ * excedente é descartado (perdido: o teto é um limite duro de GANHO por dia). Contam: aula, quiz,
+ * Estúdio, Pensa, publicar no Mural, a trilha e os desafios, e o prêmio das MISSÕES
+ * (`claimMission`). Ficam fora, inteiros, o baú (`contaNoTeto`) e os marcos de sequência, que nem
+ * passam por aqui. As moedas do Arquipélago também não: têm o teto SEMANAL próprio
  * (`ARQUIPELAGO_TETO_SEMANAL_DE_MOEDAS`, na porta de moedas do jogo).
  */
-export function applyDailyCap(amounts: number[], earnedToday: number, cap: number): DailyCapResult {
-  let room = Math.max(0, cap - Math.max(0, earnedToday))
+export function applyDailyCap<T extends { sourceType: string; amount: number }>(
+  coins: readonly T[],
+  earnedToday: number,
+  cap: number,
+): DailyCapResult<T> {
+  let counted = 0
   let capped = false
-  const granted = amounts.map((a) => {
-    const give = Math.max(0, Math.min(a, room))
-    if (give < a) capped = true
-    room -= give
-    return give
+  const grants = coins.flatMap((coin) => {
+    if (!contaNoTeto(coin.sourceType)) return coin.amount > 0 ? [coin] : []
+    const room = Math.max(0, cap - Math.max(0, earnedToday) - counted)
+    const amount = Math.max(0, Math.min(coin.amount, room))
+    if (amount < coin.amount) capped = true
+    counted += amount
+    return amount > 0 ? [{ ...coin, amount }] : []
   })
-  return { granted, totalGranted: granted.reduce((s, g) => s + g, 0), capped }
+  return { grants, counted, capped }
 }

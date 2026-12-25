@@ -4,6 +4,7 @@ import {
   ActivityAttemptCardSchema,
   ActivityCataloguePageSchema,
   ActivityCatalogueQuerySchema,
+  ActivityLibraryItemsQuerySchema,
   ActivityMeasurementsCommandSchema,
   ActivityMeasurementsReceiptSchema,
   ActivityPlayerViewSchema,
@@ -157,13 +158,16 @@ const CommitSchema = z.object({
   sha256: z.string().regex(/^[0-9a-f]{64}$/),
 })
 
-function pageQuery(request: Request): Record<string, string> | Response {
+function pageQuery(
+  request: Request,
+  schema: typeof ActivityCatalogueQuerySchema = ActivityCatalogueQuerySchema,
+): Record<string, string> | Response {
   const params = new URL(request.url).searchParams
   let repeated = false
   params.forEach((_value, key) => {
     if (params.getAll(key).length > 1) repeated = true
   })
-  const parsed = ActivityCatalogueQuerySchema.safeParse(Object.fromEntries(params))
+  const parsed = schema.safeParse(Object.fromEntries(params))
   if (repeated || !parsed.success) return failure('INVALID_PAGE', 'Página inválida.', 400)
   const data = parsed.data
   return { limit: String(data.limit), ...(data.after === undefined ? {} : { after: data.after }) }
@@ -457,7 +461,7 @@ export function createActivityPlayerRoutes(deps: {
         if (denied) return denied
         const { libraryId } = await params
         if (!uuid(libraryId)) return failure('NOT_FOUND', 'Biblioteca não encontrada.', 404)
-        const query = pageQuery(request)
+        const query = pageQuery(request, ActivityLibraryItemsQuerySchema)
         if (query instanceof Response) return query
         return guarded(
           request,

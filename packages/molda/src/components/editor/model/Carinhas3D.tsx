@@ -1,6 +1,7 @@
 import { type CharacterFace, type Expression, newFace } from '@sistemazero/core/character-face'
 import { FaceChoices, FaceOptions, type Tab } from '@sistemazero/ui/character-face'
 import { useCreatorPresentation } from '@sistemazero/ui/creator-presentation'
+import { Dizer } from '@sistemazero/ui/kids/galeria'
 import { Check, Expand, Maximize2, Move, Rotate3D, RotateCw, Smile, Trash2 } from 'lucide-react'
 import { type PointerEvent, useEffect, useRef, useState } from 'react'
 import {
@@ -14,7 +15,6 @@ import { evaluateSceneNodeFlags } from '../../../scene/evaluate'
 import { indexSceneNodes } from '../../../scene/graph'
 import type { FaceStudio } from '../../../viewport/faceStudio'
 import { useOptionalMoldaApp } from '../../appContext'
-import { OuvirDaPlataforma } from '../../gallery/faisca/FaiscaModelsGallery'
 import { Dialog } from '../../ui/Dialog'
 import { useMoldaFaixaNaAulaValue } from '../scene/faisca/faixaNaAula'
 
@@ -278,7 +278,7 @@ function Carinhas3D({
         <footer>
           {young &&
             (app ? (
-              <OuvirDaPlataforma textos={[title]} rotulo="Ouvir" />
+              <Dizer frases={[title]} rotulo="Ouvir" />
             ) : (
               aula.listen?.({ textos: [title], rotulo: 'Ouvir' })
             ))}
