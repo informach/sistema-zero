@@ -260,6 +260,48 @@
     height: 2px;
     background: #17223f;
   }
+
+  /* "Meus planos de jogos": a barra some no celular, onde a frase já diz quanto falta. */
+  .pz-plano > .kz-foto {
+    width: calc(var(--fx-toque) * 2);
+  }
+  .pz-plano__barra {
+    flex: none;
+    width: 11rem;
+  }
+  .pz-plano__resumo {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .pz-planejar {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.7em;
+    height: 100%;
+  }
+  .pz-planejar > .kz-campo {
+    width: 100%;
+  }
+  .pz-codigo {
+    display: grid;
+    justify-items: center;
+    gap: 0.2em;
+    width: min(100%, 26rem);
+    padding: calc(var(--fx-vao) * 0.6);
+    border-radius: var(--fx-raio-carta);
+    background: var(--sz-ground);
+  }
+  .pz-codigo > strong {
+    letter-spacing: 0.06em;
+  }
+  @media (width < 40rem) {
+    .pz-plano__barra {
+      display: none;
+    }
+  }
 }
 
 /* == títulos == */
@@ -298,10 +340,6 @@
   font-size: 2rem;
   line-height: 1.1;
 }
-.pz-title--card {
-  font-size: 1.45rem;
-  line-height: 1.15;
-}
 .pz-title--question {
   margin-top: 6px;
   font-size: 1.5rem;
@@ -331,14 +369,10 @@
   color: var(--pz-muted);
   font-size: 13px;
 }
-.pz-kicker,
-.pz-head__kicker {
+.pz-kicker {
   color: var(--pz-amber-ink);
   font-size: 14px;
   font-weight: 800;
-}
-.pz-amber-text {
-  color: var(--pz-amber-ink);
 }
 .pz-label {
   font-size: 16px;
@@ -432,9 +466,6 @@
   padding: 0 16px;
   font-size: 14px;
 }
-.pz-btn--block {
-  width: 100%;
-}
 .pz-btn--icon {
   width: 44px;
   padding: 0;
@@ -470,7 +501,6 @@
 }
 
 /* O voltar do host (receita do tool-chrome) veste o quadrado branco do Canvas. */
-.pensa-planner .pz-head .sz-tool-back,
 .pensa-planner .pz-head .sz-tool-btn-menu {
   width: 44px;
   height: 44px;
@@ -694,23 +724,6 @@
   color: var(--pz-on-amber);
   box-shadow: 0 3px 0 var(--pz-amber-step);
 }
-.pz-mark--lg {
-  width: 56px;
-  height: 56px;
-  border-radius: 16px;
-  box-shadow: 0 4px 0 var(--pz-amber-step);
-}
-.pz-mark--sm {
-  width: 34px;
-  height: 34px;
-  border-radius: 10px;
-}
-.pz-mark--plus {
-  width: 52px;
-  height: 52px;
-  border-radius: 16px;
-  box-shadow: 0 4px 0 var(--pz-amber-step);
-}
 .pz-mascot {
   display: block;
   flex: none;
@@ -911,9 +924,6 @@
   gap: 14px 18px;
   padding: 20px var(--pz-gutter);
 }
-.pz-head--lg {
-  padding-top: 32px;
-}
 .pz-head__lead {
   display: flex;
   flex-wrap: wrap;
@@ -925,9 +935,6 @@
   display: flex;
   flex-direction: column;
   min-width: 0;
-}
-.pz-head--lg .pz-head__title .pz-title--hero {
-  font-size: clamp(2rem, 3.2cqw, 2.6rem);
 }
 .pz-head__actions {
   display: flex;
@@ -1041,194 +1048,6 @@
   background: var(--pz-amber);
   box-shadow: 0 3px 0 var(--pz-amber-step);
   color: var(--pz-on-amber);
-}
-
-/* == Meus jogos == */
-.pz-list__body {
-  display: flex;
-  flex-direction: column;
-  gap: 28px;
-  width: 100%;
-  padding: 0 var(--pz-gutter) 56px;
-}
-.pz-list__body > .pz-lead {
-  margin-top: -16px;
-}
-.pz-tabs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-.pz-tab {
-  min-height: 40px;
-  padding: 0 18px;
-  border: 0;
-  border-radius: 9999px;
-  background: var(--pz-surface);
-  color: var(--pz-ink);
-  font: inherit;
-  font-size: 15px;
-  font-weight: 800;
-  cursor: pointer;
-}
-.pz-tab[aria-selected="true"] {
-  background: var(--pz-menu);
-  color: white;
-}
-.pz-games {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
-  gap: 22px;
-}
-.pz-new-card {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  padding: 24px;
-  border-radius: var(--pz-radius);
-  background: var(--pz-yellow-tint);
-  box-shadow: inset 0 0 0 2px var(--pz-yellow-line);
-}
-.pz-new-card > p {
-  color: var(--pz-on-amber);
-  font-size: 16px;
-}
-.pz-new-card__top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  min-height: 84px;
-}
-.pz-game {
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-}
-.pz-game__cover {
-  position: relative;
-  display: flex;
-  align-items: flex-end;
-  gap: 8px;
-  height: 92px;
-  padding: 0 22px 14px;
-}
-.pz-game__cover.is-studio {
-  --pz-cover-step: var(--pz-studio-step);
-  background: var(--pz-studio);
-}
-.pz-game__cover.is-molda {
-  --pz-cover-step: var(--pz-purple-step);
-  background: var(--pz-purple);
-}
-.pz-game__cover.is-pinta {
-  --pz-cover-step: var(--pz-red-step);
-  background: var(--pz-red);
-}
-.pz-game__shape {
-  width: 40px;
-  height: 52px;
-  border-radius: 8px;
-  background: var(--pz-surface);
-  box-shadow: 0 3px 0 var(--pz-cover-step);
-}
-.pz-game__shape.is-a {
-  transform: rotate(-8deg);
-}
-.pz-game__shape.is-b {
-  background: var(--pz-yellow);
-  box-shadow: 0 3px 0 var(--pz-amber-step);
-  transform: rotate(4deg);
-}
-.pz-game__shape.is-c {
-  transform: rotate(10deg);
-}
-.pz-game__status {
-  position: absolute;
-  top: 14px;
-  right: 14px;
-}
-.pz-game__status.pz-chip--action {
-  background: var(--pz-surface);
-}
-.pz-game__body {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  gap: 10px;
-  padding: 20px 22px 22px;
-}
-.pz-game__meta-top {
-  display: none;
-}
-.pz-game__summary {
-  color: var(--pz-muted);
-  font-size: 15px;
-}
-.pz-game__line {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  color: var(--pz-muted);
-  font-size: 14px;
-}
-.pz-game__progress {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-.pz-game__progress-text {
-  display: flex;
-  justify-content: space-between;
-  font-size: 14px;
-  font-weight: 800;
-}
-.pz-game__foot {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  margin-top: auto;
-  padding-top: 6px;
-}
-.pz-game__edited {
-  color: var(--pz-faint);
-  font-size: 13px;
-}
-.pz-empty {
-  grid-column: 1 / -1;
-  padding: 22px 24px;
-  color: var(--pz-muted);
-}
-.pz-join {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 18px;
-  padding: 22px 24px;
-}
-.pz-join__text {
-  display: flex;
-  flex: 1 1 260px;
-  flex-direction: column;
-  min-width: 0;
-}
-.pz-join__text > span {
-  color: var(--pz-muted);
-  font-size: 15px;
-}
-.pz-join__input {
-  flex: 0 1 220px;
-  width: auto;
-  min-width: 0;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-}
-.pz-join__error {
-  flex-basis: 100%;
-}
-.pz-list__sticky {
-  display: none;
 }
 
 /* == Nova ideia == */
@@ -2855,22 +2674,6 @@
   align-items: center;
   gap: 16px;
 }
-.pz-skeleton__lines {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  gap: 10px;
-}
-.pz-skeleton__card {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  overflow: hidden;
-  padding-bottom: 22px;
-}
-.pz-skeleton__card .pz-skeleton__lines {
-  padding: 0 22px;
-}
 .pz-skeleton__cols {
   display: flex;
   flex-wrap: wrap;
@@ -3270,82 +3073,6 @@
   }
   .pz-project.is-narrow .pz-project__panel:has(> .pz-chat) {
     padding-top: 0;
-  }
-  .pz-list .pz-head--lg {
-    padding-top: 20px;
-  }
-  .pz-list .pz-head .pz-mark--lg {
-    width: 34px;
-    height: 34px;
-    border-radius: 10px;
-    box-shadow: 0 3px 0 var(--pz-amber-step);
-  }
-  .pz-list .pz-head .pz-mark--lg svg {
-    width: 18px;
-    height: 18px;
-  }
-  .pz-list .pz-head__kicker,
-  .pz-list__body > .pz-lead,
-  .pz-list .pz-new-card {
-    display: none;
-  }
-  .pz-list .pz-head__title .pz-title--hero {
-    font-size: 1.625rem;
-  }
-  .pz-list__body {
-    gap: 12px;
-    padding: 0 14px 24px;
-  }
-  .pz-games {
-    gap: 12px;
-  }
-  .pz-tab {
-    min-height: 44px;
-    padding: 0 14px;
-    font-size: 13px;
-  }
-  .pz-game__cover,
-  .pz-game__foot .pz-game__edited,
-  .pz-game__summary {
-    display: none;
-  }
-  .pz-game__meta-top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-  }
-  .pz-game__body {
-    gap: 8px;
-    padding: 16px;
-  }
-  .pz-game .pz-title--card {
-    font-size: 1.25rem;
-  }
-  .pz-game__foot .pz-btn {
-    width: 100%;
-  }
-  .pz-list__sticky {
-    position: sticky;
-    bottom: 0;
-    z-index: 10;
-    display: block;
-    padding: 12px 14px 14px;
-    background: linear-gradient(
-      180deg,
-      color-mix(in oklab, var(--pz-bg) 0%, transparent),
-      var(--pz-bg) 30%
-    );
-  }
-  .pz-list__sticky .pz-btn {
-    margin: 0;
-  }
-  .pz-join {
-    gap: 12px;
-    padding: 16px;
-  }
-  .pz-join__input {
-    flex: 1 1 160px;
   }
   .pz-head {
     gap: 10px 12px;

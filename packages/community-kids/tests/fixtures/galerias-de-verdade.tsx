@@ -359,10 +359,11 @@ function pensa(cena: string, faixa: AgeBand): ReactNode {
       }
       if (path === '/projects/join') throw new PensaApiError('não vale', 404, 'NOT_FOUND')
       if (path.startsWith('/projects?status=active'))
-        return responder([
-          plano(1, 'Chuva de estrelas', 1, 0),
-          plano(2, 'A volta do cachorro', 3, 1),
-        ])
+        return responder(
+          cena === 'desligado' && faixa !== 'explorador'
+            ? []
+            : [plano(1, 'Chuva de estrelas', 1, 0), plano(2, 'A volta do cachorro', 3, 1)],
+        )
       if (path.startsWith('/projects?')) return responder([])
       throw new PensaApiError('fora', 503, 'X')
     },

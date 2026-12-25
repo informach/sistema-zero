@@ -13,7 +13,13 @@ export {
 } from './assunto'
 export { JanelaCheia, JanelaDePasso, JanelaNaoCriou } from './criar'
 export { EsperaCheia } from './espera-cheia'
-export { AltoDaGaleria, EsperaDaGaleria, Galeria, type PropsDaGaleria } from './galeria'
+export {
+  AltoDaGaleria,
+  EsperaDaGaleria,
+  Galeria,
+  type PropsDaGaleria,
+  VoltarDaPlataforma,
+} from './galeria'
 export { JanelaDoNome } from './janela-do-nome'
 export {
   type AltoDaPlataforma,

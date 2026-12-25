@@ -184,8 +184,8 @@ export function careMenuItems({
       title: view.project.status === 'active' ? 'Mover para Guardados' : 'Trazer de volta',
       text:
         view.project.status === 'active'
-          ? 'Sai de Em andamento. Dá para trazer de volta.'
-          : 'Volta para Em andamento.',
+          ? 'Sai de Fazendo. Dá para trazer de volta.'
+          : 'Volta para Fazendo.',
       onSelect: onArchive,
     })
   }

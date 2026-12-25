@@ -5,12 +5,10 @@ import {
   type PensaNarratableRef,
   type PensaPendingChoice,
 } from '@sistemazero/core/pensa'
-import { useCreatorGalleryBand } from '@sistemazero/ui/creator-gallery-band'
+import { useCreatorPresentation } from '@sistemazero/ui/creator-presentation'
 import {
-  lazy,
   type ReactNode,
   type RefObject,
-  Suspense,
   useCallback,
   useEffect,
   useId,
@@ -36,10 +34,10 @@ import { GameCard } from './GameCard'
 import { AlertIcon, CloseIcon } from './icons'
 import type { RenderListen } from './MissionBrief'
 import { MissionDialog } from './MissionDialog'
+import { MeusPlanos } from './meus-planos'
 import { PensaTeamDialog } from './PensaTeamDialog'
 import {
   IdeasExhausted,
-  ListSkeleton,
   LoadError,
   OperationFailed,
   type PensaToast,
@@ -50,7 +48,6 @@ import {
 } from './States'
 import { ChangeReview } from './screens/ChangeReview'
 import { Clarify } from './screens/Clarify'
-import { GameList } from './screens/GameList'
 import { Generating } from './screens/Generating'
 import { NewIdea } from './screens/NewIdea'
 import { type ProjectTab, ProjectWorkspace } from './screens/ProjectWorkspace'
@@ -58,12 +55,6 @@ import { Proposal } from './screens/Proposal'
 import { ScreenHeader } from './screens/ScreenHeader'
 import { Mascot } from './ui'
 import { isReadOnlyRefusal, usePensaProject } from './usePensaProject'
-
-// Só baixa quando a faixa é a do Explorador.
-const LazyExploradorPlanos = lazy(async () => {
-  const module = await import('./explorador/ExploradorPlanos')
-  return { default: module.ExploradorPlanos }
-})
 
 export function PensaApp(props: {
   adapter: PensaHostAdapter
@@ -164,7 +155,7 @@ function PensaWorkspace({
   )
   const root = useRef<HTMLDivElement>(null)
   const narrow = useNarrow(root)
-  const explorador = useCreatorGalleryBand() === 'explorador'
+  const explorador = useCreatorPresentation()?.band === 'explorador'
   const [creating, setCreating] = useState<boolean | null>(initialProjectId ? false : null)
   useEffect(() => {
     if (creating !== null || !state.counts) return
@@ -502,7 +493,7 @@ function PensaWorkspace({
           </>
         ) : (
           <button type="button" className="pz-btn pz-btn--card" onClick={goHome}>
-            Ver os meus jogos
+            Ver os meus planos
           </button>
         )
       }
@@ -524,45 +515,11 @@ function PensaWorkspace({
             onRetry={() => openProject(lastOpened.current!)}
           />
           <button type="button" className="pz-link-btn pz-self-center" onClick={goHome}>
-            Ver os meus jogos
+            Ver os meus planos
           </button>
         </div>
       )
-    else if (explorador && !creating)
-      screen = (
-        <Suspense fallback={null}>
-          <LazyExploradorPlanos
-            projects={projects}
-            listState={state.listState}
-            onRetry={() => void state.reloadList()}
-            archived={state.archived}
-            onArchived={state.setArchived}
-            onOpen={openProject}
-            onNew={() => {
-              setKind('planning')
-              setCreating(true)
-            }}
-            onJoin={join}
-            joinError={joinError}
-            joinWrongCode={joinWrongCode}
-            joining={joining}
-            onClearJoinError={() => setJoinError(null)}
-            onOpenBoards={onOpenBoards}
-          />
-        </Suspense>
-      )
-    else if (state.listState === 'loading') screen = <ListSkeleton />
-    else if (state.listState === 'failed')
-      screen = (
-        <div className="pz-screen pz-column pz-column--900">
-          <LoadError
-            title="O Pensa não abriu agora"
-            text="Os seus jogos e as suas missões estão guardados. Tente de novo daqui a pouco."
-            onRetry={() => void state.reloadList()}
-          />
-        </div>
-      )
-    else if (creating && adapter.aiAllowed !== false)
+    else if (creating && adapter.aiAllowed !== false && state.listState === 'ready')
       screen = (
         <NewIdea
           title={null}
@@ -575,10 +532,10 @@ function PensaWorkspace({
       )
     else
       screen = (
-        <GameList
-          onOpenBoards={onOpenBoards}
+        <MeusPlanos
           projects={projects}
-          counts={state.counts}
+          listState={state.listState}
+          onRetry={() => void state.reloadList()}
           archived={state.archived}
           onArchived={state.setArchived}
           onOpen={openProject}
@@ -588,7 +545,10 @@ function PensaWorkspace({
           }}
           onJoin={join}
           joinError={joinError}
+          joinWrongCode={joinWrongCode}
           joining={joining}
+          onClearJoinError={() => setJoinError(null)}
+          onOpenBoards={onOpenBoards}
         />
       )
   } else if (!accepted) {
@@ -610,7 +570,7 @@ function PensaWorkspace({
           <ScreenHeader
             titleAs="strong"
             title={view.project.name}
-            back={{ label: 'Voltar aos meus jogos', onClick: goHome }}
+            back={{ label: 'Voltar para Meus planos de jogos', onClick: goHome }}
           />
           <div className="pz-column pz-column--860">
             <OperationFailed

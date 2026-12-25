@@ -101,22 +101,27 @@ export interface PropsDaGaleria extends DadosDaGaleria {
 }
 
 /** Um clique comum troca de página por dentro; com Ctrl ou o botão do meio, abre como link. */
-function linkDaPlataforma(volta: NonNullable<AltoDaPlataforma['back']>) {
-  return {
-    href: volta.href,
-    onClick: (evento: MouseEvent) => {
-      if (
-        evento.button !== 0 ||
-        evento.metaKey ||
-        evento.ctrlKey ||
-        evento.shiftKey ||
-        evento.altKey
-      )
-        return
-      evento.preventDefault()
-      volta.onNavigate()
-    },
-  }
+/** A seta de volta à página de onde a ferramenta foi aberta. O host diz qual é e troca de página. */
+export function VoltarDaPlataforma({ alto }: { alto: AltoDaPlataforma | null | undefined }) {
+  const volta = alto?.back
+  return volta ? (
+    <Voltar
+      href={volta.href}
+      rotulo={volta.label}
+      onClick={(evento: MouseEvent) => {
+        if (
+          evento.button !== 0 ||
+          evento.metaKey ||
+          evento.ctrlKey ||
+          evento.shiftKey ||
+          evento.altKey
+        )
+          return
+        evento.preventDefault()
+        volta.onNavigate()
+      }}
+    />
+  ) : null
 }
 
 /** O alto da galeria e das telas que abrem dentro dela. */
@@ -220,10 +225,7 @@ export function Galeria(props: PropsDaGaleria) {
   const { jovem } = regras
   const assunto = ASSUNTO[ferramenta]
   const continuarId = useId()
-  const volta = alto?.back
-  const voltarParaCriar = volta ? (
-    <Voltar {...linkDaPlataforma(volta)} rotulo={volta.label} />
-  ) : null
+  const voltarParaCriar = <VoltarDaPlataforma alto={alto} />
   const novo =
     faixa === 'faisca' || faixa === 'explorador' || faixa === 'construtor'
       ? assunto.novo[faixa]

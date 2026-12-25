@@ -47,6 +47,18 @@ const trazerFoto =
     for (const nome of daJanela) await botao(p.getByRole('dialog').last(), nome).click()
     await p.getByRole('heading', { name: titulo }).waitFor()
   }
+/** No Explorador os quadros de cada ideia são lidos depois que o cartão aparece. */
+const quadrosLidos = async (p) => {
+  const explorador = await p
+    .locator('html[data-band="explorador"], [data-band="explorador"]')
+    .count()
+  if (explorador) await p.locator('.pz-tres .pz-cena').first().waitFor()
+}
+const opcoesDaIdeia = async (p) => {
+  await quadrosLidos(p)
+  await botao(p, 'Mais opções de O sapo e o robô').click()
+  await p.getByRole('button', { name: /^Fazer uma cópia/ }).waitFor()
+}
 const ONDE = 'Onde vai ser o seu jogo?'
 const FAZER = 'O que você quer fazer?'
 const CRIAR = 'O que você quer criar?'
@@ -422,80 +434,78 @@ const TELAS = [
       await botao(p, 'Ver todos').waitFor()
     },
   ],
-  // O Pensa ainda com a galeria própria do Explorador.
-  ['pensa', 'cheia', 'Pensa', async (p) => p.locator('.xg-cena').first().waitFor(), LARGURAS],
-  ['pensa', 'vazia', 'PensaVazio', null, LARGURAS],
-  ['pensa', 'falha', 'PensaFalha'],
-  ['pensa', 'sumiu', 'PensaSumiu'],
-  ['pensa', 'cheia', 'PensaProntas', async (p) => botao(p, 'Mudar uma pronta').click(), LARGURAS],
+  ['pensa', 'cheia', 'Pensa', TODAS, quadrosLidos, LARGURAS],
+  ['pensa', 'vazia', 'PensaVazio', TODAS, null, LARGURAS],
+  ['pensa', 'falha', 'PensaFalha', ['explorador', 'realizador']],
+  ['pensa', 'sumiu', 'PensaSumiu', ['explorador', 'construtor']],
+  [
+    'pensa',
+    'cheia',
+    'PensaProntas',
+    ['explorador'],
+    abrir('Qual história você continua?', /^Mudar uma pronta/),
+    LARGURAS,
+  ],
+  [
+    'pensa',
+    'cheia',
+    'PensaProntas',
+    ['faisca'],
+    abrir('Escolha uma história', /^Começar de uma história/),
+    LARGURAS,
+  ],
   [
     'pensa',
     'pronta',
     'PensaPronta',
+    ['explorador'],
     async (p) => {
-      await p.locator('.xg-quadros .xg-cena').nth(2).waitFor()
-      await botao(p, 'Continuar Festa dos peixes').click()
-      await botao(p, 'Fazer no Estúdio').waitFor()
+      await quadrosLidos(p)
+      await abrir('Sua ideia está pronta!', 'Continuar')(p)
     },
-    LARGURAS,
   ],
-  [
-    'pensa',
-    'cheia',
-    'PensaOpcoes',
-    async (p) => {
-      await p.locator('.xg-tira .xg-cena').first().waitFor()
-      await p.locator('.xg-mais').first().click()
-    },
-    LARGURAS,
-  ],
+  ['pensa', 'cheia', 'PensaOpcoes', ['faisca', 'explorador'], opcoesDaIdeia, LARGURAS],
   [
     'pensa',
     'cheia',
     'PensaFaltaUm',
+    ['explorador'],
     async (p) => {
-      await p.locator('.xg-tira .xg-cena').first().waitFor()
-      await p.locator('.xg-mais').first().click()
-      await botao(p, 'Fazer no Estúdio', false).click()
+      await opcoesDaIdeia(p)
+      await botao(p, /^Fazer no Estúdio/).click()
+      await p.getByRole('heading', { name: 'Falta desenhar o final' }).waitFor()
     },
   ],
   [
     'pensa',
     'cheia',
     'PensaNome',
+    ['explorador'],
     async (p) => {
-      await p.locator('.xg-tira .xg-cena').first().waitFor()
-      await p.locator('.xg-mais').first().click()
-      await botao(p, 'Mudar o nome', false).click()
+      await opcoesDaIdeia(p)
+      await botao(p, /^Mudar o nome/).click()
+      await p.getByRole('textbox').waitFor()
     },
   ],
-  [
-    'pensa',
-    'cheia',
-    'PensaTirei',
-    async (p) => {
-      await p.locator('.xg-mais').nth(1).click()
-      await botao(p, 'Tirar daqui', false).click()
-      await p.locator('.xg-aviso').waitFor()
-    },
-  ],
-  ['pensa', 'cheia', 'PensaCaixa', async (p) => botao(p, 'Ver e trazer de volta').click()],
   [
     'pensa',
     'cheia',
     'PensaTrazer',
-    async (p) => botao(p, 'Tem uma ideia num arquivo?', false).click(),
+    ['explorador'],
+    abrir('Trazer uma ideia', /^Tem uma ideia num arquivo/),
     LARGURAS,
   ],
   [
     'pensa',
     'cheia',
     'PensaNaoTrouxe',
+    ['explorador', 'realizador'],
     async (p) => {
-      await botao(p, 'Tem uma ideia num arquivo?', false).click()
-      await p
-        .getByLabel('Arquivo da ideia')
-        .setInputFiles({ name: 'x.json', mimeType: 'application/json', buffer: Buffer.from('{}') })
+      await p.locator('input[name="pensa-quadro"]').setInputFiles({
+        name: 'x.json',
+        mimeType: 'application/json',
+        buffer: Buffer.from('{}'),
+      })
       await botao(p, 'Escolher outro').waitFor()
     },
   ],
@@ -503,23 +513,40 @@ const TELAS = [
     'pensa',
     'naocriou',
     'PensaNaoCriou',
-    async (p) => {
-      await botao(p, 'Do começo').click()
-      await p.getByText('Não deu para criar a ideia agora.').waitFor()
-    },
+    ['explorador'],
+    abrir('Não deu para criar uma ideia nova agora', /^Do começo/),
   ],
-  ['pensa', 'planos', 'PensaPlanos', null, LARGURAS],
+  ['pensa', 'planos', 'PensaPlanos', TODAS.slice(1), null, LARGURAS],
   [
     'pensa',
     'planos',
     'PensaCodigoNao',
+    ['explorador'],
     async (p) => {
       await p.getByLabel('Escreva o código que o amigo passou').fill('ABD 123')
       await botao(p, 'Entrar').click()
-      await p.getByText('Esse código não abre nenhum jogo.').waitFor()
+      await p.getByRole('heading', { name: 'Esse código não abre nenhum jogo' }).waitFor()
     },
   ],
-  ['pensa', 'desligado', 'PensaDesligado', async (p) => botao(p, 'Começar').click()],
+  [
+    'pensa',
+    'planos',
+    'PensaCodigoNao',
+    JOVENS,
+    async (p) => {
+      await p.getByLabel('Código do jogo').fill('ZAP-ABD123')
+      await botao(p, 'Entrar').click()
+      await p.getByText('Este código não abriu um projeto.').waitFor()
+    },
+  ],
+  [
+    'pensa',
+    'desligado',
+    'PensaDesligado',
+    ['explorador'],
+    abrir('A conversa com o Zappy está desligada', 'Começar'),
+  ],
+  ['pensa', 'desligado', 'PensaDesligado', JOVENS],
 ].map(([ferramenta, cena, nome, ...resto]) =>
   Array.isArray(resto[0])
     ? { ferramenta, cena, nome, faixas: resto[0], toques: resto[1], larguras: resto[2] ?? DUAS }
