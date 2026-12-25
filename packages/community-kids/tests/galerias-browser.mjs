@@ -3,11 +3,13 @@ import { runKidsComponentBrowser } from './fixtures/kids-component-browser.mjs'
 
 /**
  * A galeria das quatro ferramentas nas sete faixas, no Chromium. `--fotos` guarda tudo em
- * `.cache/fase1-familias/galerias/`; `--so=pinta` roda uma ferramenta e `--faixa=faisca`, uma faixa.
+ * `.cache/fase1-familias/galerias/`; `--so=pinta` roda uma ferramenta, `--faixa=faisca`, uma faixa, e
+ * `--nome=GalBusca`, uma tela.
  */
 const valor = (nome) => process.argv.find((a) => a.startsWith(`--${nome}=`))?.split('=')[1]
 const so = valor('so')
 const soFaixa = valor('faixa')
+const soNome = valor('nome')
 const FAIXAS = [
   'faisca',
   'explorador',
@@ -108,15 +110,16 @@ await runKidsComponentBrowser(
     conferirTelas(navegador, {
       fotos: process.argv.includes('--fotos'),
       pausa: 450,
-      roteiros: TELAS.filter(([ferramenta]) => !so || ferramenta === so).flatMap(
-        ([ferramenta, cena, nome, faixas, toques]) =>
-          faixas
-            .filter((faixa) => !soFaixa || faixa === soFaixa)
-            .map((faixa) => ({
-              nome: `${nome}-${faixa}`,
-              endereco: `faixa=${faixa}&ferramenta=${ferramenta}&cena=${cena}`,
-              toques,
-            })),
+      roteiros: TELAS.filter(
+        ([ferramenta, , nome]) => (!so || ferramenta === so) && (!soNome || nome === soNome),
+      ).flatMap(([ferramenta, cena, nome, faixas, toques]) =>
+        faixas
+          .filter((faixa) => !soFaixa || faixa === soFaixa)
+          .map((faixa) => ({
+            nome: `${nome}-${faixa}`,
+            endereco: `faixa=${faixa}&ferramenta=${ferramenta}&cena=${cena}`,
+            toques,
+          })),
       ),
     }),
 )

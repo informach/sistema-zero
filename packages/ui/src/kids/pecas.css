@@ -848,6 +848,7 @@
   }
   .kz-escolhas--linha {
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+    width: 100%;
   }
   /* Uma preferência: as opções lado a lado, cada uma com a bolinha do escolhido. */
   .kz-escolhas--lado {
@@ -3571,8 +3572,17 @@
     justify-content: flex-end;
     gap: calc(var(--fx-vao) * 0.45);
   }
-  .kz-galeria__lado:empty {
+  .kz-galeria__lado:empty,
+  [data-band="faisca"] .kz-galeria__guardado:not([data-pede]) {
     display: none;
+  }
+  @media (width < 40rem) {
+    .kz-galeria__lado {
+      justify-content: flex-start;
+    }
+    .kz-galeria__guardado:not([data-pede]) {
+      display: none;
+    }
   }
   .kz-galeria__grupo {
     display: flex;
@@ -3778,6 +3788,21 @@
     height: 1.125rem;
     flex: none;
   }
+  /* No cartão estreito, o desenho sobe para cima da palavra em vez de a terceira ação vazar. */
+  .kz-criacao__acoes:has(> .kz-tres-acoes) {
+    container: kz-acoes / inline-size;
+  }
+  @container kz-acoes (width < 15.5rem) {
+    .kz-tres-acoes {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.35rem;
+    }
+    .kz-tres-acoes > button {
+      flex-direction: column;
+      gap: 0.15em;
+      padding: 0.35rem 0;
+    }
+  }
   .kz-cresce {
     flex: 1 1 auto;
   }
@@ -3873,12 +3898,15 @@
     cursor: default;
   }
   .kz-sugestoes {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+    display: flex;
+    flex-wrap: wrap;
     gap: calc(var(--fx-vao) * 0.4);
     margin: 0;
     padding: 0;
     border: 0;
+  }
+  .kz-sugestoes > button {
+    flex: 1 1 auto;
   }
   .kz-sugestoes > button:not(.kz-botao) {
     min-height: var(--fx-toque);

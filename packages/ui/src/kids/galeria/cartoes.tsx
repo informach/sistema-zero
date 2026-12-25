@@ -303,12 +303,13 @@ export function CriacoesEmTabela(props: PropsDasCriacoes) {
         </button>
       ),
       nome: nomeOuCampo(props, item),
-      resumo: item.antiga ? undefined : (
-        <>
-          {comTipo && item.tipo ? `${item.tipo}, ` : null}
-          {quando}
-        </>
-      ),
+      resumo:
+        item.antiga || editando(g, item) ? undefined : (
+          <>
+            {comTipo && item.tipo ? `${item.tipo}, ` : null}
+            {quando}
+          </>
+        ),
       celulas: comTipo ? [item.antiga ? '' : item.tipo, quando] : [quando],
       ...(g.regras.acoes !== 'a-vista' && !g.marcadas && !item.antiga
         ? {

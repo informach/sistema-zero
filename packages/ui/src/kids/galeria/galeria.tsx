@@ -24,6 +24,7 @@ import { Comeco, ContinuarCriacao } from '../comeco'
 import { ZappyDaCasa } from '../contexto'
 import { Destaque } from '../destaque'
 import { Balao } from '../fala'
+import { FiguraDaFerramenta } from '../figura-da-ferramenta'
 import { Filtro, Procurar } from '../filtro'
 import { Foto } from '../foto'
 import { Janela } from '../janela'
@@ -361,9 +362,21 @@ export function Galeria(props: PropsDaGaleria) {
   const ultimo = jovem ? null : (visiveis.find((item) => !item.antiga) ?? null)
   const osComecos = (
     <ul className="kz-comecos" data-quantos={comecos.length}>
-      {comecos.map(({ id, aoEscolher, ...comeco }) => (
+      {comecos.map(({ id, aoEscolher, arte, ...comeco }) => (
         <li key={id}>
-          <Comeco {...comeco} cor={assunto.cor} onClick={aoEscolher} />
+          <Comeco
+            {...comeco}
+            cor={assunto.cor}
+            // Na Faísca, começar do zero é o desenho da própria ferramenta.
+            arte={
+              faixa === 'faisca' && !comeco.claro ? (
+                <FiguraDaFerramenta ferramenta={ferramenta} />
+              ) : (
+                arte
+              )
+            }
+            onClick={aoEscolher}
+          />
         </li>
       ))}
     </ul>

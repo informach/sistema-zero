@@ -1,9 +1,10 @@
 import type { AgeBand } from '@sistemazero/core/age-bands'
 import { Blocks, Box, Lightbulb, Palette } from 'lucide-react'
+import type { FerramentaDeCriar } from '../figura-da-ferramenta'
 import { type CorDeFuncao, desde, passo } from '../regua'
 import type { Icone } from '../tipos'
 
-export type FerramentaDeCriar = 'estudio' | 'pinta' | 'molda' | 'pensa'
+export type { FerramentaDeCriar }
 
 interface Palavras {
   nome: string

@@ -95,11 +95,17 @@ const ESTADO: Record<'muted' | 'ok' | 'warn' | 'danger', EstadoDoGuardado> = {
   danger: 'falhou',
 }
 
+/** Na Faísca e no celular só aparece quando algo não foi guardado na conta. */
 export function GuardadoDaPlataforma({ alto }: { alto: AltoDaPlataforma | null }) {
   if (!alto?.status && !alto?.account) return null
+  const estado = alto.status ? ESTADO[alto.status.tone] : 'guardado'
   return (
-    <span title={alto.status?.text}>
-      <Guardado estado={alto.status ? ESTADO[alto.status.tone] : 'guardado'} naBarra />
+    <span
+      className="kz-galeria__guardado"
+      title={alto.status?.text}
+      data-pede={estado === 'aqui' || estado === 'falhou' || undefined}
+    >
+      <Guardado estado={estado} naBarra />
     </span>
   )
 }

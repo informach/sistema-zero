@@ -1,3 +1,4 @@
+import type { AgeBand } from '@sistemazero/core/age-bands'
 import type { ReactNode } from 'react'
 import { MoldaHostChromeProvider } from '../../../molda/src/components/hostChrome'
 import { MoldaApp } from '../../../molda/src/components/MoldaApp'
@@ -82,7 +83,7 @@ function desenhos(): PintaAsset[] {
   return [...saida, ...fase]
 }
 
-function pinta(cena: string): ReactNode {
+function pinta(cena: string, faixa: AgeBand): ReactNode {
   const todos = cena === 'vazia' ? [] : desenhos()
   const base = createMemoryPersistence(
     cena === 'muitos'
@@ -121,7 +122,7 @@ function pinta(cena: string): ReactNode {
       <PintaApp
         persistence={persistence}
         adapter={{
-          presentation: creatorPedagogicalPresentation('pinta', 'explorador'),
+          presentation: creatorPedagogicalPresentation('pinta', faixa),
           studioOwned: true,
           onOpenStudio() {},
           sendToStudio: async () => ({ ok: true }),
@@ -143,7 +144,7 @@ function pinta(cena: string): ReactNode {
 }
 
 /* ---------------------------------------------------------------- Estúdio */
-async function estudio(cena: string): Promise<ReactNode> {
+async function estudio(cena: string, faixa: AgeBand): Promise<ReactNode> {
   const nomes = [
     'O robô e o foguete',
     'Chuva de estrelas',
@@ -172,8 +173,12 @@ async function estudio(cena: string): Promise<ReactNode> {
         <ProjectList
           onOpenProject={() => {}}
           theme="light"
-          cenaVivaCreation="explorador"
-          allowedExtensions={['cena-viva', 'game-2d', 'game-3d']}
+          {...(faixa === 'faisca' || faixa === 'explorador'
+            ? {
+                cenaVivaCreation: faixa,
+                allowedExtensions: ['cena-viva', 'game-2d', 'game-3d'],
+              }
+            : {})}
           gameMarks={marcasDeMentira(cena === 'vazia' || !ultimo ? [] : [ultimo])}
         />
       </div>
@@ -182,7 +187,7 @@ async function estudio(cena: string): Promise<ReactNode> {
 }
 
 /* ------------------------------------------------------------------ Molda */
-function molda(cena: string): ReactNode {
+function molda(cena: string, faixa: AgeBand): ReactNode {
   const nomes = ['casa-da-praia', 'carro-azul', 'arvore-grande', 'foguete-veloz', 'meus-cristais']
   const ordem = ['casa', 'carro', 'arvore', 'nave', 'cristal', 'personagem'] as const
   const modelos =
@@ -232,9 +237,10 @@ function molda(cena: string): ReactNode {
       <MoldaApp
         persistence={persistence}
         adapter={{
-          presentation: creatorPedagogicalPresentation('molda', 'explorador'),
+          presentation: creatorPedagogicalPresentation('molda', faixa),
           studioOwned: true,
           onOpenStudio() {},
+          onOpenCenarios: faixa === 'faisca' || faixa === 'explorador' ? undefined : () => {},
           modelMarks: marcasDeMentira(tirado ? [tirado] : []),
           ...(cena === 'sumiu' ? { initialAssetId: 'nao-existe' } : {}),
         }}
@@ -268,7 +274,7 @@ function historia(i: number, titulo: string, acontece?: string, final?: string) 
   if (final) doc = comFigura(doc, 'Final', final)
   return doc
 }
-function pensa(cena: string): ReactNode {
+function pensa(cena: string, faixa: AgeBand): ReactNode {
   const docs =
     cena === 'vazia'
       ? []
@@ -369,7 +375,7 @@ function pensa(cena: string): ReactNode {
       ) : (
         <PensaBoardApp
           adapter={adapter}
-          presentation={creatorPedagogicalPresentation('pensa', 'explorador')}
+          presentation={creatorPedagogicalPresentation('pensa', faixa)}
           aiAllowed
           initialBoardId={cena === 'sumiu' ? uuid(99) : null}
           onOpenPlanner={() => {}}
@@ -379,5 +385,7 @@ function pensa(cena: string): ReactNode {
   )
 }
 
-export const TELAS_DAS_GALERIAS: Record<string, (cena: string) => ReactNode | Promise<ReactNode>> =
-  { estudio, pinta, molda, pensa }
+export const TELAS_DAS_GALERIAS: Record<
+  string,
+  (cena: string, faixa: AgeBand) => ReactNode | Promise<ReactNode>
+> = { estudio, pinta, molda, pensa }

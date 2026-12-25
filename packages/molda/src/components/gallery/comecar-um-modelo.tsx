@@ -331,6 +331,7 @@ export function ComecarUmModelo({
         escolhidas={[oque]}
         onEscolher={setOQue}
         colunas={jovem ? 4 : 3}
+        emLinha={!comDesenho}
       />
       {jovem ? (
         <Botao papel="outro" icone={ChevronDown} onClick={() => setPasso('detalhe')}>

@@ -178,7 +178,8 @@ export async function runKidsComponentBrowser(options, verify) {
     })
     page = await context.newPage()
     page.setDefaultTimeout(15000)
-    page.on('pageerror', (cause) => errors.push(cause))
+    // Do contexto: a prova que abre outras páginas também mostra os erros delas.
+    context.on('weberror', (erro) => errors.push(erro.error()))
     await verify({
       page,
       origin,

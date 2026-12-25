@@ -4,20 +4,23 @@ import { join } from 'node:path'
 /**
  * Passa por cada tela nas três larguras e confere o que vale para todas: nada passa da largura, as
  * imagens existem, os botões têm 44 px e há no máximo um botão amarelo. Com uma janela aberta, só ela
- * conta: a página de trás está coberta. `roteiros`: `{ nome, endereco, toques }`.
+ * conta: a página de trás está coberta. `roteiros`: `{ nome, endereco, toques, larguras }`. Cada
+ * tela abre numa página só dela, fechada no fim: a memória do navegador não acumula.
  */
 export async function conferirTelas(
-  { page, origin, artifacts },
-  { roteiros, fotos = false, larguras = [1440, 768, 390], pausa = 250 },
+  { page: primeira, origin, artifacts },
+  { roteiros, fotos = false, larguras: deTodas = [1440, 768, 390], pausa = 250 },
 ) {
   const falhas = []
-  page.setDefaultTimeout(8000)
-  for (const { nome, endereco, toques, amarelos = 1 } of roteiros)
+  const contexto = primeira.context()
+  for (const { nome, endereco, toques, amarelos = 1, larguras = deTodas } of roteiros) {
+    const page = await contexto.newPage()
+    page.setDefaultTimeout(8000)
     for (const largura of larguras) {
       try {
         await page.setViewportSize({ width: largura, height: largura < 500 ? 844 : 900 })
         await page.goto(`${origin}/?${endereco}`)
-        await page.locator('[data-tela] h1').first().waitFor()
+        await page.locator('[data-tela] :is(h1, h2)').first().waitFor()
         if (toques) await toques(page)
         await page.waitForTimeout(pausa)
         const medida = await page.evaluate(medir)
@@ -39,6 +42,8 @@ export async function conferirTelas(
           fullPage: (await page.locator('[role="dialog"], dialog[open]').count()) === 0,
         })
     }
+    await page.close()
+  }
   assert.deepEqual(falhas, [])
 }
 
@@ -67,7 +72,7 @@ function medir() {
       .filter(visivel)
       .filter((el) => el.getBoundingClientRect().height < 43.5)
       .map(nomeDe),
-    amarelos: [...caixa.querySelectorAll('.kz-botao')].filter(
+    amarelos: [...caixa.querySelectorAll('.kz-botao, .fx-botao')].filter(
       (el) => visivel(el) && getComputedStyle(el).backgroundColor === 'rgb(255, 191, 46)',
     ).length,
   }

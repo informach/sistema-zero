@@ -311,7 +311,7 @@ export function GaleriaDeJogos({
           icone: Plus,
           nome: faisca ? 'Criar um jogo' : 'Começar do zero',
           frase: faisca ? 'No palco ou na mesa' : 'Palco vazio, você monta',
-          arte: <ArteDoEstudio nome={faisca ? 'c-meujogo' : 'v-palco'} />,
+          arte: <ArteDoEstudio nome="v-palco" />,
           aoEscolher: comecarDoZero,
         },
         ...(criar.cenaViva

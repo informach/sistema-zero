@@ -15,7 +15,8 @@ export interface OpcaoSuspensa {
 
 /**
  * O menu pequeno que abre junto do botão "⋯", do Construtor em diante. Fecha no Esc, com um toque
- * fora e quando a página rola, e o foco volta para o botão. Quem chama só monta enquanto está aberto.
+ * fora e quando a página rola e o botão sai do lugar; o foco volta para o botão. Quem chama só monta
+ * enquanto está aberto.
  */
 export function Suspenso({
   rotulo,
@@ -43,16 +44,20 @@ export function Suspenso({
     const cabe = botao.bottom + 6 + altura <= window.innerHeight
     menu.style.left = `${Math.max(8, botao.right - largura)}px`
     menu.style.top = `${cabe ? botao.bottom + 6 : Math.max(8, botao.top - 6 - altura)}px`
-  }, [de])
-  useEffect(() => {
-    const fechar = () => ref.current?.close()
-    window.addEventListener('scroll', fechar, true)
+    const fechar = () => menu.close()
+    // No celular, o aviso de rolagem ainda chega depois do toque que abriu: sem o botão sair do
+    // lugar, não é para fechar.
+    const rolou = () => {
+      const agora = de.getBoundingClientRect()
+      if (Math.abs(agora.top - botao.top) > 1 || Math.abs(agora.left - botao.left) > 1) fechar()
+    }
+    window.addEventListener('scroll', rolou, true)
     window.addEventListener('resize', fechar)
     return () => {
-      window.removeEventListener('scroll', fechar, true)
+      window.removeEventListener('scroll', rolou, true)
       window.removeEventListener('resize', fechar)
     }
-  }, [])
+  }, [de])
   return (
     <dialog
       ref={ref}

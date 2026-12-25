@@ -1,3 +1,4 @@
+import type { AgeBand } from '@sistemazero/core/age-bands'
 import { creatorPedagogicalPresentation } from '@sistemazero/core/creator-tools'
 import { ExploradorHostDaFerramenta } from '@sistemazero/member-shell/components/creator/explorador-host'
 import { CreatorPresentationProvider } from '@sistemazero/ui/creator-presentation'
@@ -7,18 +8,20 @@ import { SearchParamsContext } from 'next/dist/shared/lib/hooks-client-context.s
 import type { ReactNode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { PlatformSupports } from '../../src/components/kids/platform-supports'
-import { TELAS_DAS_GALERIAS } from './explorador-criar-galerias'
+import { TELAS_DAS_GALERIAS } from './galerias-de-verdade'
 
 /**
- * As quatro galerias do Explorador, sozinhas: `?tela=<estudio|pinta|…>&cena=<cheia|vazia|…>`.
+ * As galerias das quatro ferramentas, com a ferramenta inteira por trás:
+ * `?faixa=<faisca|…>&tela=<estudio|pinta|…>&cena=<cheia|vazia|…>`.
  * Dados de exemplo; a gravação é a de verdade de cada ferramenta (o armazenamento do navegador).
  */
 const params = new URLSearchParams(location.search)
 const tela = params.get('tela') ?? 'estudio'
 const cena = params.get('cena') ?? 'cheia'
+const faixa = (params.get('faixa') ?? 'explorador') as AgeBand
 const VIEWER = '11111111-1111-4111-8111-111111111111'
 const router = {
-  bfcacheId: 'explorador-criar-qa',
+  bfcacheId: 'galerias-de-verdade-qa',
   back() {},
   forward() {},
   refresh() {},
@@ -30,18 +33,18 @@ const router = {
 
 const montar = TELAS_DAS_GALERIAS[tela]
 if (!montar) throw Error(`Tela desconhecida: ${tela}`)
-const conteudo: ReactNode = await montar(cena)
+const conteudo: ReactNode = await montar(cena, faixa)
 
 const root = document.getElementById('root')
 if (!root) throw Error('Missing visual qualification root')
 // A faixa na raiz, como o menu faz no app: o CSS comum das faixas depende dela.
-document.documentElement.dataset.szFaixaPlataforma = 'explorador'
+document.documentElement.dataset.szFaixaPlataforma = faixa
 
 createRoot(root).render(
   <PecasDoKids>
     <AppRouterContext.Provider value={router}>
       <SearchParamsContext.Provider value={new URLSearchParams()}>
-        <PlatformSupports band="explorador" viewerId={VIEWER} readOnly={false}>
+        <PlatformSupports band={faixa} viewerId={VIEWER} readOnly={false}>
           {/* O lugar do menu lateral no computador, para a página ter a largura do app. */}
           <main
             data-sz-pagina
@@ -51,7 +54,7 @@ createRoot(root).render(
             <CreatorPresentationProvider
               value={creatorPedagogicalPresentation(
                 tela === 'estudio' ? 'studio' : (tela as 'pinta' | 'molda' | 'pensa'),
-                'explorador',
+                faixa,
               )}
             >
               <ExploradorHostDaFerramenta
