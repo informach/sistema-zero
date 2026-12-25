@@ -62,7 +62,6 @@ export function FaiscaCabecalho({
    */
   compactoNoCelular?: boolean
 }) {
-  const pilula = 'fx-ouvir min-h-14 px-6 text-xl [&_svg]:size-6'
   return (
     <header
       className={cn(
@@ -80,20 +79,11 @@ export function FaiscaCabecalho({
       </h1>
       {compactoNoCelular ? (
         <>
-          <ZappyOuvirButton
-            textos={fala}
-            saudacao={saudacao}
-            compacto
-            className="fx-ouvir sm:hidden"
-          />
-          <ZappyOuvirButton
-            textos={fala}
-            saudacao={saudacao}
-            className={cn(pilula, 'max-sm:hidden')}
-          />
+          <ZappyOuvirButton textos={fala} saudacao={saudacao} compacto className="sm:hidden" />
+          <ZappyOuvirButton textos={fala} saudacao={saudacao} className="max-sm:hidden" />
         </>
       ) : (
-        <ZappyOuvirButton textos={fala} saudacao={saudacao} className={pilula} />
+        <ZappyOuvirButton textos={fala} saudacao={saudacao} />
       )}
       {extra ? <div className="ml-auto flex items-center gap-3">{extra}</div> : null}
     </header>
@@ -119,7 +109,7 @@ export function ZappyFala({
         <p className="min-w-0 flex-1 basis-40 break-words font-extrabold text-xl leading-snug md:text-2xl">
           {texto}
         </p>
-        <ZappyOuvirButton textos={[texto]} rotulo="Ouvir o Zappy" className="fx-ouvir shrink-0" />
+        <ZappyOuvirButton textos={[texto]} rotulo="Ouvir o Zappy" />
       </div>
     </div>
   )

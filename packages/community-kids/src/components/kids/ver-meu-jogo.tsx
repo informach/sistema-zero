@@ -50,12 +50,7 @@ export function ConviteVerMeuJogo({
     <div className="mr-auto flex items-center gap-4">
       <div className="hidden items-center gap-3 lg:flex">
         <p className="font-black text-[#5c4400] text-lg">{FALA_VER_MEU_JOGO}</p>
-        <ZappyOuvirButton
-          textos={[FALA_VER_MEU_JOGO]}
-          rotulo="Ouvir o convite"
-          compacto
-          className="fx-ouvir"
-        />
+        <ZappyOuvirButton textos={[FALA_VER_MEU_JOGO]} rotulo="Ouvir o convite" compacto />
       </div>
       <VerMeuJogo
         jogo={jogo}

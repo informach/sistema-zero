@@ -1,0 +1,144 @@
+import { clsx } from 'clsx'
+import { ChevronRight, Ellipsis } from 'lucide-react'
+import type { ComponentPropsWithoutRef, ElementType, ReactNode } from 'react'
+import { Desenho } from './icone'
+import { Ladrilho } from './ladrilho'
+import { BotaoDeDesenho } from './quadrado'
+import type { CorDeFuncao } from './regua'
+import { type Icone, tinta } from './tipos'
+
+/** Junta tudo o que é de um assunto. Nunca um cartão dentro de outro. */
+export function Cartao<C extends ElementType = 'div'>({
+  como,
+  solto = false,
+  className,
+  children,
+  ...resto
+}: {
+  como?: C
+  /** Sem o respiro de dentro: para foto, tabela ou lista que encosta na borda. */
+  solto?: boolean
+  className?: string
+  children?: ReactNode
+} & Omit<ComponentPropsWithoutRef<C>, 'como' | 'solto' | 'className' | 'children'>) {
+  const Etiqueta: ElementType = como ?? 'div'
+  return (
+    <Etiqueta {...resto} className={clsx('kz-carta', !solto && 'kz-carta--cheia', className)}>
+      {children}
+    </Etiqueta>
+  )
+}
+
+/**
+ * O atalho grande que leva a um lugar (Criar, Meu espaço, Comunidade). Na Faísca é um bloco da cor
+ * do lugar com a arte grande; nas outras, cartão branco com o quadrado colorido.
+ */
+export function Porta<C extends ElementType = 'a'>({
+  como,
+  nome,
+  frase,
+  icone,
+  cor,
+  arte,
+  className,
+  ...resto
+}: {
+  como?: C
+  nome: string
+  /** Do Explorador em diante: "12 criações". */
+  frase?: ReactNode
+  icone: Icone
+  cor: CorDeFuncao
+  /** A arte da Faísca, no lugar do quadrado. */
+  arte?: ReactNode
+  className?: string
+} & Omit<
+  ComponentPropsWithoutRef<C>,
+  'como' | 'nome' | 'frase' | 'icone' | 'cor' | 'arte' | 'className' | 'children'
+>) {
+  const Etiqueta: ElementType = como ?? 'a'
+  return (
+    <Etiqueta {...resto} className={clsx('kz-carta kz-porta', className)} style={tinta(cor)}>
+      {arte ? (
+        <span className="kz-porta__arte" aria-hidden>
+          {arte}
+        </span>
+      ) : null}
+      <Ladrilho icone={icone} cor={cor} />
+      <span className="kz-porta__texto">
+        <span className="kz-nome">{nome}</span>
+        {frase ? <span className="kz-apoio">{frase}</span> : null}
+      </span>
+      <span className="kz-porta__seta kz-linha" aria-hidden>
+        <Desenho icone={ChevronRight} traco={3} />
+      </span>
+    </Etiqueta>
+  )
+}
+
+/**
+ * Um jogo, um desenho, um modelo ou um plano, com a arte em primeiro lugar. O cartão abre pela
+ * foto; não existe um "Abrir" repetido dentro dele.
+ */
+export function CartaoDeCriacao({
+  nome,
+  quando,
+  tipo,
+  corDoTipo = 'noite',
+  foto,
+  abrir,
+  opcoes,
+  lado,
+  children,
+  className,
+}: {
+  nome: string
+  /** "ontem", "há 3 dias" ou "de Dedé". */
+  quando?: ReactNode
+  tipo?: string
+  corDoTipo?: CorDeFuncao
+  /** O link ou botão que abre, com a foto dentro. */
+  abrir: (foto: ReactNode, classe: string, rotulo: string) => ReactNode
+  foto: ReactNode
+  /** Abre o menu "Mais opções". */
+  opcoes?: { aberto?: boolean; onAbrir: () => void }
+  /** O que vai ao lado do nome (o Ouvir da Faísca). */
+  lado?: ReactNode
+  children?: ReactNode
+  className?: string
+}) {
+  return (
+    <article className={clsx('kz-carta kz-criacao', className)}>
+      {abrir(
+        <>
+          {foto}
+          {tipo ? (
+            <span className="kz-criacao__tipo" style={tinta(corDoTipo)}>
+              {tipo}
+            </span>
+          ) : null}
+        </>,
+        'kz-criacao__foto',
+        `Abrir ${nome}`,
+      )}
+      <div className="kz-criacao__pe">
+        <div className="kz-criacao__texto">
+          <h3 className="kz-nome">{nome}</h3>
+          {quando ? <p className="kz-apoio">{quando}</p> : null}
+        </div>
+        {lado}
+        {opcoes ? (
+          <BotaoDeDesenho
+            menor
+            icone={Ellipsis}
+            rotulo={`Mais opções de ${nome}`}
+            aria-haspopup="menu"
+            aria-expanded={opcoes.aberto ?? false}
+            onClick={opcoes.onAbrir}
+          />
+        ) : null}
+      </div>
+      {children}
+    </article>
+  )
+}

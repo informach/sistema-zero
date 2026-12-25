@@ -93,11 +93,7 @@ export function FaiscaRetornoDoPedido({ retorno }: { retorno: RetornoDoPedido })
           <p className="mt-0.5 font-bold text-(--sz-ink-muted) text-lg">{detalhe}</p>
         ) : null}
       </div>
-      <ZappyOuvirButton
-        textos={detalhe ? [titulo, detalhe] : [titulo]}
-        compacto
-        className="fx-ouvir"
-      />
+      <ZappyOuvirButton textos={detalhe ? [titulo, detalhe] : [titulo]} compacto />
       {retorno.tipo === 'enviado' && retorno.href ? (
         <Link href={retorno.href} className="fx-botao" style={corDa('aprender')}>
           <MessageCircle className="size-7" strokeWidth={2.5} aria-hidden />

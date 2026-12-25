@@ -1,0 +1,86 @@
+import {
+  CORES,
+  ESTADOS,
+  FAISCA_MAIOR,
+  FAIXAS,
+  MARGEM_NO_TABLET,
+  NO_CELULAR,
+  type NomeDaMedida,
+  REGUA,
+} from './regua'
+
+const MEDIDAS = Object.entries(REGUA) as [NomeDaMedida, (typeof REGUA)[NomeDaMedida]][]
+
+function valor(nome: NomeDaMedida, px: number): string {
+  if ('px' in REGUA[nome]) return `${px}px`
+  return `${Number((px / 16).toFixed(4))}rem`
+}
+
+/** "Botões maiores": a medida da primeira faixa para trás que tenha o botão maior que o desta. */
+function degrauAcima(indice: number): number {
+  const toque = REGUA.toque.valores
+  for (let i = indice - 1; i >= 0; i--) if ((toque[i] ?? 0) > (toque[indice] ?? 0)) return i
+  return indice
+}
+
+function bloco(seletor: string, linhas: string[], recuo = ''): string {
+  return `${recuo}${seletor} {\n${linhas.map((l) => `${recuo}  ${l}`).join('\n')}\n${recuo}}`
+}
+
+/** O `regua.css` inteiro. Só propriedades personalizadas, sem camada: vale em qualquer `data-band`. */
+export function reguaCss(): string {
+  const partes = [
+    `/*
+ * A RÉGUA DAS SETE FAIXAS. ARQUIVO GERADO, NÃO EDITE À MÃO.
+ *
+ * Fonte: \`packages/ui/src/kids/regua.ts\`. Mudou lá, rode \`bun run regua:gen\` no \`packages/ui\`.
+ * O \`PlatformSupports\` põe a faixa em \`data-band\` no <html>; o menu e a janela também a carregam.
+ * \`--fx-cor\` e \`--fx-degrau\` não são da régua: são a cor de cada peça antiga \`fx-*\`.
+ */`,
+    bloco(':root', [
+      ...Object.entries(CORES).flatMap(([nome, [base, degrau]]) => [
+        `--kz-${nome}: ${base};`,
+        `--kz-${nome}-degrau: ${degrau};`,
+      ]),
+      ...Object.entries(ESTADOS).map(([nome, cor]) => `--kz-${nome}: ${cor};`),
+    ]),
+  ]
+  FAIXAS.forEach((faixa, i) => {
+    partes.push(
+      bloco(
+        `[data-band="${faixa}"]`,
+        MEDIDAS.map(([nome, m]) => `${m.variavel}: ${valor(nome, m.valores[i] ?? 0)};`),
+      ),
+    )
+  })
+  partes.push(
+    '/* "Botões maiores" (Apoios): o que se toca passa ao tamanho da faixa anterior. O atributo pode\n   estar no mesmo elemento da faixa ou acima dela (o menu e as janelas). */',
+  )
+  FAIXAS.forEach((faixa, i) => {
+    const acima = degrauAcima(i)
+    const linhas = MEDIDAS.filter(([, m]) => 'sobe' in m).flatMap(([nome, m]) => {
+      const px = i === 0 ? FAISCA_MAIOR[nome] : m.valores[acima]
+      return px === undefined || px === m.valores[i] ? [] : [`${m.variavel}: ${valor(nome, px)};`]
+    })
+    partes.push(
+      bloco(
+        `:is(\n  [data-sz-large-controls="true"][data-band="${faixa}"],\n  [data-sz-large-controls="true"] [data-band="${faixa}"]\n)`,
+        linhas,
+      ),
+    )
+  })
+  partes.push(
+    `@media (width < 64rem) {\n${bloco('[data-band]', [`--fx-margem: ${valor('margem', MARGEM_NO_TABLET)};`], '  ')}\n}`,
+  )
+  const celular = FAIXAS.map((faixa, i) =>
+    bloco(
+      `[data-band="${faixa}"]`,
+      (Object.entries(NO_CELULAR) as [NomeDaMedida, readonly number[]][]).map(
+        ([nome, v]) => `${REGUA[nome].variavel}: ${valor(nome, v[i] ?? 0)};`,
+      ),
+      '  ',
+    ),
+  )
+  partes.push(`@media (width < 40rem) {\n${celular.join('\n')}\n}`)
+  return `${partes.join('\n')}\n`
+}

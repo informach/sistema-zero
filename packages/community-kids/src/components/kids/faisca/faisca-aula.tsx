@@ -139,7 +139,7 @@ export function FaiscaRespostaFaixa({
         >
           {texto}
         </p>
-        <ZappyOuvirButton textos={[texto]} className="fx-ouvir shrink-0" />
+        <ZappyOuvirButton textos={[texto]} />
       </div>
       {resposta.passed ? (
         continuationAction
@@ -197,10 +197,7 @@ export function FaiscaAulaConcluida({
           <h2 id={titleId} className="sz-display text-5xl text-[#b98100] outline-none md:text-6xl">
             Você conseguiu!
           </h2>
-          <ZappyOuvirButton
-            textos={jogo ? [fala, FALA_VER_MEU_JOGO] : [fala]}
-            className="fx-ouvir"
-          />
+          <ZappyOuvirButton textos={jogo ? [fala, FALA_VER_MEU_JOGO] : [fala]} />
         </div>
         <FaiscaEstrelas acesas={3} className="size-20" />
         {feitos.length ? (

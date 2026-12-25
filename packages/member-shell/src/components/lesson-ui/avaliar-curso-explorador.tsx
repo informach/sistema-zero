@@ -90,7 +90,6 @@ export function AvaliarCursoExplorador({
                 ? [titulo, ...PORQUES.map(({ texto }) => texto)]
                 : [titulo, 'Sua opinião deixa os cursos mais legais.']
           }
-          className="fx-ouvir shrink-0"
         />
       </div>
       {passo === 1 ? (

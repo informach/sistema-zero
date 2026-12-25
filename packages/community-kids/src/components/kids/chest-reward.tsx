@@ -103,7 +103,6 @@ export function ChestReward({
                 `${xp} XP${coins > 0 ? ` e ${coins} ${coins === 1 ? 'moeda' : 'moedas'}` : ''}.`,
               ]}
               compacto
-              className="fx-ouvir shrink-0"
             />
           </div>
         ) : (

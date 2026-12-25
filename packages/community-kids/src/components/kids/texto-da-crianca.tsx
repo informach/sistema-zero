@@ -264,11 +264,7 @@ export function ContarNoFim({
             <h3 id={`${id}-frases`} className="font-black text-base">
               Ou escolha uma frase
             </h3>
-            <ZappyOuvirButton
-              textos={frases}
-              rotulo="Ouvir as frases"
-              className="fx-ouvir min-h-11 px-3"
-            />
+            <ZappyOuvirButton textos={frases} rotulo="Ouvir as frases" />
           </div>
           <div className="flex flex-wrap gap-3">
             {frases.map((frase) => (

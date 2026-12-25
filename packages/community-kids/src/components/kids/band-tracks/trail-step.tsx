@@ -236,7 +236,6 @@ function StepDialog({
               ? [explorador.tipo, item.title, frase]
               : [item.title, item.subtitle ?? '', status.line, action]
           }
-          className="fx-ouvir shrink-0 px-5"
         />
         <Button
           type="button"

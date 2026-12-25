@@ -307,12 +307,7 @@ function OpcoesDaCriacao({ criacao, onClose }: { criacao: HomeCreation; onClose:
         </>
       }
     >
-      <ZappyOuvirButton
-        textos={[nome]}
-        textoLivre
-        rotulo="Ouvir o nome"
-        className="fx-ouvir min-h-13 w-fit px-5"
-      />
+      <ZappyOuvirButton textos={[nome]} textoLivre rotulo="Ouvir o nome" />
     </JanelaDoExplorador>
   )
 }

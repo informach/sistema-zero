@@ -121,7 +121,7 @@ function FestaDoExplorador({
           </p>
         ) : null}
         {children}
-        <div className="flex w-full flex-wrap items-center justify-center gap-4 max-sm:[&>a]:w-full max-sm:[&>button:not(.fx-ouvir)]:w-full">
+        <div className="flex w-full flex-wrap items-center justify-center gap-4 max-sm:[&>a]:w-full max-sm:[&>button:not(.kz-ouvir)]:w-full">
           {acoes}
           <OuvirRedondo textos={ouvir} />
         </div>

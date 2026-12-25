@@ -63,7 +63,7 @@ Pedido dela: a tela do Explorador estava diferente da da Faísca. Vale no Estúd
 - ⚠️ **A barra de cima tem duas camadas de regra.** Na plataforma o `<html data-band>` aplica as regras
   `[data-band] .sz-bar …`, mais fortes que as da faixa: por isso as do Explorador usam `.sz-bar.sz-bar` e vêm
   depois. O playground não tem `data-band`: conferir a tela só nele engana. Ponha
-  `document.documentElement.dataset.band` e o `faixa-tokens.css` do Kids antes de olhar.
+  `document.documentElement.dataset.band` e o `regua.css` do Kids (`packages/ui/src/kids`) antes de olhar.
 - **"Uma mudança, um teste" é uma linha** (`.sz-lembrete`): frase curta e dois botões redondos (Ouvir, Versões).
 - **Painel de arrumação:** as duas faixas usam `.sz-cena-arrumacao--faixa`; tirar o cenário fica no cartão. No
   tablet deitado (`--explorador`) os títulos vão ao lado das figuras, e nada rola em 1024 × 768.

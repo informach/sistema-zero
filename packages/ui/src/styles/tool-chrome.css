@@ -38,7 +38,7 @@
      ponteiro é o dedo (o bloco `any-pointer: coarse` logo abaixo). O alvo de toque da casa
      continua 44; no mouse o desenho manda.
      ⭐ Nas faixas (12/12/2026) o alvo é o token de toque da faixa, `--fx-toque`, que o host põe no
-     <html> (`community-kids/src/app/faixa-tokens.css`): 68px na Faísca, 40px no Realizador, um
+     <html> (`ui/src/kids/regua.css`): 68px na Faísca, 44px no Realizador, um
      degrau acima com "Botões maiores". Sem host com faixa, os 40px de sempre. */
   --sz-tool-hit: var(--fx-toque, 2.5rem);
   --sz-tool-border: 2px; /* o fio do cartão `.pin-panel` do Pinta, que o lê com reserva */
@@ -2141,8 +2141,8 @@
      A proposta "Atividades, perfil, apoios e ferramentas nas 7 faixas" levada às receitas: tudo
      escopado pelo `data-band` que a plataforma põe no <html>, lendo os tokens do Marco A
      (`--fx-toque`, `--fx-toque-g`, `--fx-raio`, `--fx-relevo`, `--fx-contorno`). Sem host com
-     faixa, nada daqui vale. `--fx-letra` é a letra dos botões da faixa (só das ferramentas, por
-     isso mora aqui e não no `faixa-tokens.css`).
+     faixa, nada daqui vale. Tudo vem da régua (`ui/src/kids/regua.css`),
+     inclusive `--fx-letra`, a letra dos botões.
      - Cartões, blocos e linhas com o contorno e o degrau da faixa, no raio da carta.
      - Um padrão de botão: o secundário é a superfície com o contorno da faixa, no toque da faixa
        e com o degrau (nas galerias); a única cor é o botão de começar.
@@ -2150,25 +2150,9 @@
      - Rótulos sem caixa-alta até o Arquiteto; versalete discreto no Visionário e no Realizador.
      - Visionário: portfólio (miniatura larga, 3 colunas a 1440). Realizador: tabela com o Tipo
        e os filtros numa linha só.
-     ⚠️ Os tamanhos (`--fx-toque`, `--fx-raio`...) moram no `faixa-tokens.css` do Kids. O Família
+     ⚠️ Os tamanhos (`--fx-toque`, `--fx-raio`...) moram na régua do Kids. O Família
        marca a raiz com `data-band="realizador"` sem esse arquivo: cada `var(--fx-*)` leva a
        reserva do Realizador, senão o `min-height` fica inválido e o botão encolhe até o texto. */
-  [data-band="faisca"] {
-    --fx-letra: 1.25rem;
-  }
-  [data-band="explorador"] {
-    --fx-letra: 1.125rem;
-  }
-  [data-band="construtor"] {
-    --fx-letra: 1.0625rem;
-  }
-  [data-band="inventor"] {
-    --fx-letra: 1rem;
-  }
-  :is([data-band="arquiteto"], [data-band="visionario"], [data-band="realizador"]) {
-    --fx-letra: 0.9375rem;
-  }
-
   [data-band]
     .sz-tool-bands
     :is(.sz-tool-card:not(.sz-tool-card--new), .sz-tool-block, .sz-tool-row) {
@@ -2205,7 +2189,7 @@
     background: var(--sz-tool-surface);
     color: var(--sz-tool-ink);
     --sz-3d-contorno: var(--fx-contorno, 1px);
-    font-size: var(--fx-letra);
+    font-size: var(--fx-letra, 0.9375rem);
   }
   [data-band] .sz-tool-bands :is(.sz-tool-btn-menu, .sz-tool-icon-btn, .sz-tool-band-more) {
     min-width: var(--fx-toque, var(--sz-tool-hit));
@@ -2226,14 +2210,14 @@
     border-color: transparent;
     background-color: var(--sz-tool-surface);
     box-shadow: inset 0 0 0 var(--fx-contorno, 1px) var(--sz-tool-line);
-    font-size: var(--fx-letra);
+    font-size: var(--fx-letra, 0.9375rem);
   }
   [data-band] .sz-tool-bands .sz-tool-chip {
     min-height: var(--fx-toque, var(--sz-tool-hit));
     border-color: transparent;
     background: var(--sz-tool-surface);
     box-shadow: inset 0 0 0 var(--fx-contorno, 1px) var(--sz-tool-line);
-    font-size: var(--fx-letra);
+    font-size: var(--fx-letra, 0.9375rem);
   }
   [data-band] .sz-tool-bands .sz-tool-chip[aria-pressed="true"],
   [data-band] .sz-tool-bands .sz-tool-chip[aria-pressed="true"]:hover:not(:disabled) {

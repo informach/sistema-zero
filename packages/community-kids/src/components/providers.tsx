@@ -1,6 +1,7 @@
 'use client'
 
 import { StudioPreviewShellProvider } from '@sistemazero/studio/preview-shell'
+import { PecasDoKids } from '@sistemazero/ui/kids'
 import { Toaster } from 'sonner'
 
 /**
@@ -22,7 +23,7 @@ export function Providers({
 }) {
   return (
     <StudioPreviewShellProvider value={previewShellUrl}>
-      {children}
+      <PecasDoKids>{children}</PecasDoKids>
       <Toaster position="top-right" richColors closeButton />
     </StudioPreviewShellProvider>
   )

@@ -238,7 +238,6 @@ export function AvatarConfiguratorExplorador({
                   textos={['Você está experimentando. Toque em Quero ou em Tirar.']}
                   rotulo="Ouvir"
                   compacto
-                  className="fx-ouvir shrink-0"
                 />
               </div>
             ) : (

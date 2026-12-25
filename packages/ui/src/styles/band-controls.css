@@ -5,7 +5,7 @@
  * os playgrounds).
  *
  * As medidas vêm dos tokens da faixa que o host põe no <html> (`community-kids/src/app/
- * faixa-tokens.css`): `--fx-int-w/-h/-p` (o trilho), `--fx-toque` (a altura da opção), `--fx-raio`,
+ * ui/src/kids/regua.css`): `--fx-int-w/-h/-p` (o trilho), `--fx-toque` (a altura da opção), `--fx-raio`,
  * `--fx-relevo` e `--fx-contorno`. Sem eles, as medidas do Construtor. As cores são as da paleta
  * (`--sz-action`, `--sz-line`…), com reserva literal para o host sem paleta. O que muda de desenho
  * por faixa vem de `data-faixa` no próprio controle.

@@ -287,7 +287,6 @@ function Quarto({
                     ]}
                     rotulo="Ouvir"
                     compacto
-                    className="fx-ouvir shrink-0"
                   />
                 </div>
               ) : c.naMao ? (
@@ -950,7 +949,6 @@ function PainelDaPeca({
           textos={['Arraste a peça ou use os botões.', 'Quando acabar, toque em Pronto.']}
           rotulo="Ouvir"
           compacto
-          className="fx-ouvir shrink-0"
         />
       </div>
       <div

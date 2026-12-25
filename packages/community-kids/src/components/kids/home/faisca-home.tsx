@@ -166,12 +166,7 @@ function Retomar({
           <div className="absolute top-3 left-3 flex max-w-[calc(100%-1.5rem)] items-center gap-2 rounded-full bg-white py-1.5 pr-1.5 pl-1.5 text-(--sz-ink) shadow-[0_4px_0_rgb(0_0_0/0.18)] lg:hidden">
             <KidsMascot expression="speaking" className="size-11 shrink-0" />
             <p className="min-w-0 font-extrabold text-lg leading-tight">{pergunta}</p>
-            <ZappyOuvirButton
-              textos={[fala]}
-              rotulo="Ouvir o Zappy"
-              compacto
-              className="fx-ouvir bg-[color-mix(in_oklab,var(--sz-action)_12%,white)]"
-            />
+            <ZappyOuvirButton textos={[fala]} rotulo="Ouvir o Zappy" compacto />
           </div>
         </div>
         <div className="flex min-w-0 flex-col gap-5 p-5 sm:p-6 md:p-8 lg:order-1 lg:gap-6 lg:p-10">
@@ -179,12 +174,7 @@ function Retomar({
             <KidsMascot expression="speaking" className="size-20 shrink-0 xl:size-24" />
             <div className="flex min-w-0 items-center gap-3 rounded-[1.5rem] bg-white py-3 pr-3 pl-5 text-(--sz-ink)">
               <p className="min-w-0 font-extrabold text-xl leading-tight xl:text-2xl">{pergunta}</p>
-              <ZappyOuvirButton
-                textos={[fala]}
-                rotulo="Ouvir o Zappy"
-                compacto
-                className="fx-ouvir bg-[color-mix(in_oklab,var(--sz-action)_12%,white)]"
-              />
+              <ZappyOuvirButton textos={[fala]} rotulo="Ouvir o Zappy" compacto />
             </div>
           </div>
           <h2
@@ -363,7 +353,6 @@ export function CriacaoLadrilho({ creation }: { creation: HomeCreation }) {
           rotulo={`Ouvir ${creation.title}`}
           textoLivre
           compacto
-          className="fx-ouvir"
         />
       </div>
     </>
@@ -377,12 +366,7 @@ function MinhasCriacoes({ creations }: { creations: readonly HomeCreation[] }) {
         <h2 id="faisca-criacoes" className="sz-display text-3xl md:text-4xl">
           Minhas criações
         </h2>
-        <ZappyOuvirButton
-          textos={['Minhas criações']}
-          rotulo="Ouvir: Minhas criações"
-          compacto
-          className="fx-ouvir"
-        />
+        <ZappyOuvirButton textos={['Minhas criações']} rotulo="Ouvir: Minhas criações" compacto />
         {creations.length ? (
           <Link
             href="/criar"
@@ -473,7 +457,7 @@ function FaiscaNovidade({ course }: { course: MyCourseView }) {
         textos={[`Novidade! ${course.title}.`]}
         rotulo="Ouvir a novidade"
         compacto
-        className="fx-ouvir relative z-10 bg-[color-mix(in_oklab,var(--sz-action)_12%,white)]"
+        className="relative z-10"
       />
       <span
         aria-hidden

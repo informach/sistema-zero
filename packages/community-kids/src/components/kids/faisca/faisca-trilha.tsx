@@ -243,10 +243,7 @@ export function FaiscaTrilha({
             >
               {track.name}
             </h1>
-            <ZappyOuvirButton
-              textos={[track.name, track.objective ?? '']}
-              className="fx-ouvir shrink-0 px-5"
-            />
+            <ZappyOuvirButton textos={[track.name, track.objective ?? '']} />
           </div>
           {track.objective ? (
             <p className="max-w-2xl font-bold text-lg opacity-95">{track.objective}</p>

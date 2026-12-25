@@ -277,7 +277,7 @@ export function RecadoThreadClient({
                             rotulo="Ouvir o recado"
                             // O recado é texto de uma pessoa: nunca vai ao ElevenLabs.
                             textoLivre
-                            className="fx-ouvir mt-2 px-4"
+                            className="mt-2"
                           />
                         ) : null}
                       </div>

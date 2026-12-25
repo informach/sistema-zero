@@ -441,11 +441,7 @@ function BauNaoAbriuFala() {
           {BAU_PREMIO_CONTINUA}
         </span>
       </span>
-      <ZappyOuvirButton
-        textos={[BAU_NAO_ABRIU, BAU_PREMIO_CONTINUA]}
-        compacto
-        className="fx-ouvir shrink-0"
-      />
+      <ZappyOuvirButton textos={[BAU_NAO_ABRIU, BAU_PREMIO_CONTINUA]} compacto />
     </span>
   )
 }

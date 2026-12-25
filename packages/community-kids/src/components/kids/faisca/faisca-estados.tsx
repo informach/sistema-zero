@@ -101,7 +101,7 @@ export function FaiscaNaoAbriu({
         <KidsMascot expression="thinking" className="size-36 md:size-40" />
         <div className="flex flex-wrap items-center justify-center gap-4">
           <h2 className="sz-display text-4xl md:text-5xl">{titulo}</h2>
-          <ZappyOuvirButton textos={fala} className="fx-ouvir" />
+          <ZappyOuvirButton textos={fala} />
         </div>
         {detalhe ? (
           <p className="font-extrabold text-(--sz-ink-muted) text-2xl">{detalhe}</p>
@@ -142,7 +142,7 @@ export function FaiscaPedacoNaoVeio({
       <div className="flex min-w-0 flex-1 basis-56 flex-col items-start gap-4">
         <div className="flex flex-wrap items-center gap-3">
           <p className="sz-display text-2xl leading-tight md:text-3xl">{titulo}</p>
-          {ouvir ? <ZappyOuvirButton textos={[titulo]} compacto className="fx-ouvir" /> : null}
+          {ouvir ? <ZappyOuvirButton textos={[titulo]} compacto /> : null}
         </div>
         <TentarDeNovo grande={false} onClick={tentarDeNovo ?? (() => router.refresh())} />
       </div>
@@ -180,7 +180,7 @@ export function FaiscaVazio({
       <KidsMascot expression={adulto ? 'thinking' : 'happy'} className="size-28 md:size-32" />
       <div className="flex flex-wrap items-center justify-center gap-4">
         <p className="sz-display text-3xl leading-tight md:text-4xl">{frase}</p>
-        <ZappyOuvirButton textos={detalhe ? [frase, detalhe] : [frase]} className="fx-ouvir" />
+        <ZappyOuvirButton textos={detalhe ? [frase, detalhe] : [frase]} />
       </div>
       {detalhe ? (
         <p className="font-extrabold text-(--sz-ink-muted) text-xl md:text-2xl">{detalhe}</p>
@@ -227,7 +227,7 @@ export function FaiscaCarregandoPedaco({
       <div className="flex min-w-0 flex-1 basis-56 flex-col items-start gap-3">
         <div className="flex flex-wrap items-center gap-3">
           <p className="sz-display text-2xl leading-tight md:text-3xl">{frase}</p>
-          <ZappyOuvirButton textos={[frase]} compacto className="fx-ouvir" />
+          <ZappyOuvirButton textos={[frase]} compacto />
         </div>
         <span aria-hidden className="fx-pontos">
           <span />

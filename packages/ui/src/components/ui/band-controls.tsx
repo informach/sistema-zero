@@ -21,7 +21,7 @@ import {
  * 12/12/2026): o `Interruptor` no lugar da caixa de marcar, a `Escolha` no lugar da lista de
  * escolha e do rádio, e os `Dias` no lugar da data nativa. Um desenho para cada faixa, nas medidas
  * dos tokens que o host põe no <html> (`--fx-int-w`, `--fx-toque`, `--fx-raio`, `--fx-relevo`; ver
- * `community-kids/src/app/faixa-tokens.css`). Sem host com faixa, valem as medidas do meio da
+ * `ui/src/kids/regua.css`). Sem host com faixa, valem as medidas do meio da
  * escala. O desenho mora em `src/styles/band-controls.css` (importada pelo `tool-chrome.css`).
  *
  * `faixa` só escolhe o que muda de ESTRUTURA: o "Ligado/Desligado" escrito (Faísca e Explorador),

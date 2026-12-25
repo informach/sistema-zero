@@ -146,7 +146,6 @@ function Frase({
       <ZappyOuvirButton
         textos={detalhe ? [titulo, detalhe] : [titulo]}
         compacto={!jeitoPequeno(faixa)}
-        className="fx-ouvir shrink-0"
       />
     </div>
   )

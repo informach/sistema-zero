@@ -81,11 +81,7 @@ export function DuasVersoesDoExplorador({
         <p className="min-w-0 flex-1 font-extrabold text-lg">
           {pergunta} {guardada}
         </p>
-        <ZappyOuvirButton
-          compacto
-          textos={[titulo, pergunta, 'O daqui ou o outro?', guardada]}
-          className="fx-ouvir shrink-0"
-        />
+        <ZappyOuvirButton compacto textos={[titulo, pergunta, 'O daqui ou o outro?', guardada]} />
       </div>
       <fieldset className="m-0 mt-4 grid min-w-0 gap-4 border-0 p-0 sm:grid-cols-2">
         <legend className="sr-only">{pergunta}</legend>

@@ -48,7 +48,7 @@ export function FaiscaCursoHeroi({
           <h1 id="faisca-curso" className="sz-display text-4xl md:text-5xl">
             {titulo}
           </h1>
-          <ZappyOuvirButton textos={[titulo, frase ?? '']} className="fx-ouvir" />
+          <ZappyOuvirButton textos={[titulo, frase ?? '']} />
         </div>
         {frase ? (
           <p className="rounded-full bg-white/85 px-5 py-2 font-black text-(--sz-ink) text-xl">

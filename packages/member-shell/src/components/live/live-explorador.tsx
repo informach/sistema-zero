@@ -97,7 +97,6 @@ export function PrepararOficina({
         <ZappyOuvirButton
           textos={[TITULO, 'Teste o microfone e o som. A câmera começa desligada.', ADULTO]}
           compacto
-          className="fx-ouvir shrink-0"
         />
       </header>
       <p className="-mt-4 m-0 font-extrabold text-lg text-white/85">{encontro}</p>
@@ -314,7 +313,7 @@ export function FimDaOficina({
         </p>
         <p className="m-0 font-bold text-(--sz-ink-muted)">Fica aberto até {ate}.</p>
       </div>
-      <ZappyOuvirButton textos={[frase]} compacto className="fx-ouvir shrink-0" />
+      <ZappyOuvirButton textos={[frase]} compacto />
       <div className="flex flex-wrap gap-3">
         {gravacao === 'pronta' ? (
           <BotaoDoExplorador cor="amarelo" icone={Play} onClick={() => irPara('.sz-lesson-stage')}>

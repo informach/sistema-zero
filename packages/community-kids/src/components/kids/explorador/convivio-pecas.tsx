@@ -77,15 +77,7 @@ export function TopoConvivio({
 
 /** O Ouvir de um texto que uma pessoa escreveu: fica na voz do aparelho, nunca no serviço de voz. */
 export function OuvirTexto({ texto, rotulo = 'Ouvir' }: { texto: string; rotulo?: string }) {
-  return (
-    <ZappyOuvirButton
-      textos={[texto]}
-      rotulo={rotulo}
-      textoLivre
-      compacto
-      className="fx-ouvir shrink-0"
-    />
-  )
+  return <ZappyOuvirButton textos={[texto]} rotulo={rotulo} textoLivre compacto />
 }
 
 /** A janela da convivência: o cartão branco no meio, com a figura, o título, o Ouvir e o fechar. */

@@ -1,0 +1,356 @@
+/**
+ * A página de amostra: toda peça da plataforma Kids nas sete faixas, com os mesmos exemplos das
+ * fichas do design system. `bun run pecas:amostra` escreve `.cache/pecas/index.html`; com
+ * `--conferir`, abre o navegador, mede cada peça ao lado da ficha e aponta a diferença.
+ */
+import {
+  Accessibility,
+  BookOpen,
+  Check,
+  Coins,
+  Flag,
+  Gamepad2,
+  House,
+  Lightbulb,
+  Lock,
+  Map as Mapa,
+  Play,
+  Smartphone,
+  Sparkles,
+  Trash2,
+  Users,
+} from 'lucide-react'
+import { Fragment, type ReactNode } from 'react'
+import {
+  Abas,
+  AvisoCurto,
+  Balao,
+  Barra,
+  Botao,
+  BotaoComFigura,
+  Cabecalho,
+  Campo,
+  Cartao,
+  CartaoDeCriacao,
+  Convite,
+  Desenho,
+  desde,
+  Escolhas,
+  Espera,
+  Estrelas,
+  FAIXAS,
+  FaixaDeResposta,
+  Fechar,
+  Festa,
+  Guardado,
+  Ouvir,
+  Parada,
+  Placa,
+  Porta,
+  Recado,
+  Selo,
+  TelaDoAdulto,
+  Voltar,
+} from '../src/kids'
+
+type Faixa = (typeof FAIXAS)[number]
+const nada = () => {}
+const zappy = (
+  <svg viewBox="0 0 10 10" aria-hidden>
+    <circle cx="5" cy="5" r="5" fill="#6d3bf5" />
+  </svg>
+)
+const foto = (
+  <svg viewBox="0 0 4 3" aria-hidden>
+    <rect width="4" height="3" fill="#bfe3ff" />
+  </svg>
+)
+
+export const FICHAS: Record<string, (faixa: Faixa) => ReactNode> = {
+  Botao: () => (
+    <>
+      <Botao papel="seguir" grande>
+        Continuar
+      </Botao>
+      <Botao papel="terminar" grande>
+        Conferir
+      </Botao>
+      <Botao papel="outro" grande icone={Mapa}>
+        Voltar ao mapa
+      </Botao>
+      <Botao papel="denovo">Tentar de novo</Botao>
+      <Botao papel="adulto">Chamar um adulto</Botao>
+      <Botao papel="seguir" disabled>
+        Desligado
+      </Botao>
+    </>
+  ),
+  BotaoComFigura: (faixa) => (
+    <>
+      <BotaoComFigura acao="dica" />
+      <BotaoComFigura acao="recomecar" />
+      <BotaoComFigura acao="desfazer" />
+      <BotaoComFigura acao="ajuda">
+        {desde(faixa, 'construtor') ? 'Ajuda' : undefined}
+      </BotaoComFigura>
+      <BotaoComFigura acao="tirar" />
+    </>
+  ),
+  Voltar: () => <Voltar href="#" para="Aprender" />,
+  Fechar: () => <Fechar />,
+  Ouvir: () => (
+    <>
+      <Ouvir />
+      <Ouvir redondo />
+    </>
+  ),
+  Abas: () => (
+    <>
+      <Abas
+        rotulo="Como ver"
+        aberta="caminho"
+        onAbrir={nada}
+        abas={[
+          { id: 'caminho', nome: 'Caminho', icone: Mapa },
+          { id: 'lista', nome: 'Lista', icone: BookOpen },
+        ]}
+      />
+      <Abas
+        rotulo="Nível"
+        aberta="intermediario"
+        onAbrir={nada}
+        abas={[
+          { id: 'basico', nome: 'Básico' },
+          { id: 'intermediario', nome: 'Intermediário' },
+          { id: 'avancado', nome: 'Avançado' },
+        ]}
+      />
+    </>
+  ),
+  Campo: () => (
+    <>
+      <Campo rotulo="Nome da criação" defaultValue="Meu sapinho" />
+      <Campo rotulo="Nome da criação" erro="Escreva um nome." />
+    </>
+  ),
+  Selo: () => (
+    <>
+      <Selo tipo="feito" icone={Check}>
+        Feita
+      </Selo>
+      <Selo tipo="agora" icone={Play}>
+        Agora
+      </Selo>
+      <Selo icone={Lock}>Trancada</Selo>
+      <Selo tipo="novo">Novo</Selo>
+      <Selo tipo="premio" icone={Coins}>
+        120 moedas
+      </Selo>
+      <Estrelas acesas={2} />
+    </>
+  ),
+  Guardado: () => (
+    <>
+      <Guardado estado="guardado" />
+      <Guardado estado="guardando" />
+      <Guardado estado="aqui" />
+      <Guardado estado="falhou" onTentar={nada} />
+    </>
+  ),
+  Escolha: (faixa) => {
+    const figura = !desde(faixa, 'arquiteto')
+    const opcoes = [
+      { id: 'qr', texto: 'Ler o QR', icone: Smartphone, cor: 'azul' },
+      { id: 'adulto', texto: 'Falar com um adulto', icone: Users, cor: 'verde' },
+      { id: 'foto', texto: 'Apagar a foto', icone: Trash2, cor: 'laranja' },
+    ] as const
+    return (
+      <Escolhas
+        rotulo="O que fazer?"
+        escolhidas={['adulto']}
+        onEscolher={nada}
+        opcoes={opcoes.map(({ id, texto, icone, cor }, i) =>
+          figura ? { id, texto, figura: { icone, cor } } : { id, texto, letra: 'ABC'[i] },
+        )}
+      />
+    )
+  },
+  Balao: () => (
+    <>
+      <Balao quem={zappy} ouvir={<Ouvir redondo />}>
+        Escolha uma cor e desenhe.
+      </Balao>
+      <Balao quem={zappy} emCima>
+        Escolha uma cor e desenhe.
+      </Balao>
+      <Balao quem={zappy} largo resposta={{ tipo: 'dica', texto: 'Conte os vagões vazios.' }}>
+        Quantos vagões faltam?
+      </Balao>
+    </>
+  ),
+  Cabecalho: () => (
+    <Cabecalho
+      titulo="Minhas criações"
+      frase="Tudo o que você fez nas ferramentas."
+      voltar={<Voltar href="#" para="Criar" />}
+      ouvir={<Ouvir />}
+      apoios={
+        <button type="button" className="kz-ouvir kz-ouvir--apoios">
+          <Desenho icone={Accessibility} />
+          Apoios
+        </button>
+      }
+    />
+  ),
+  Cartao: () => (
+    <Cartao>
+      <h3 className="kz-nome">Meu dia</h3>
+      <p className="kz-texto">Você abriu o Pinta e fez uma parada.</p>
+      <p className="kz-apoio">hoje</p>
+    </Cartao>
+  ),
+  Porta: () => <Porta href="#" nome="Criar" frase="12 criações" icone={Sparkles} cor="roxo" />,
+  CartaoDeCriacao: (faixa) => (
+    <CartaoDeCriacao
+      nome="Pega-estrela"
+      quando={faixa === 'faisca' ? undefined : 'ontem'}
+      foto={foto}
+      tipo="Jogo"
+      corDoTipo="azul"
+      lado={faixa === 'faisca' ? <Ouvir redondo rotulo="Ouvir Pega-estrela" /> : undefined}
+      opcoes={{ onAbrir: nada }}
+      abrir={(dentro, classe, rotulo) => (
+        <a href="#pega" className={classe} aria-label={rotulo}>
+          {dentro}
+        </a>
+      )}
+    />
+  ),
+  Janela: () => (
+    /* O `<dialog>` só abre com JavaScript: aqui o mesmo miolo, dentro de uma caixa da mesma classe. */
+    <div className="kz-janela" style={{ position: 'relative' }}>
+      <Fechar className="kz-janela__fechar" />
+      <div className="kz-janela__miolo">
+        <span className="kz-figura kz-janela__figura" data-zappy="true">
+          {zappy}
+        </span>
+        <div className="kz-janela__titulo">
+          <h2 className="kz-secao">Tirar o desenho daqui?</h2>
+          <Ouvir redondo />
+        </div>
+        <p className="kz-janela__frase">Ele fica guardado por 30 dias. Dá para trazer de volta.</p>
+        <div className="kz-acoes">
+          <BotaoComFigura acao="tirar" />
+          <Botao papel="outro">Agora não</Botao>
+        </div>
+      </div>
+    </div>
+  ),
+  Recado: (faixa) => (
+    <Recado
+      titulo="O Mural não abriu agora"
+      figura={zappy}
+      ouvir={<Ouvir redondo />}
+      acoes={
+        <>
+          <Botao papel="denovo">Tentar de novo</Botao>
+          {desde(faixa, 'construtor') ? null : <Botao papel="adulto">Chamar um adulto</Botao>}
+        </>
+      }
+    >
+      As suas criações continuam guardadas.
+    </Recado>
+  ),
+  Espera: () => <Espera titulo="Abrindo o jogo" zappy={zappy} icone={Gamepad2} cor="azul" />,
+  AvisoCurto: () => (
+    <AvisoCurto acao={{ nome: 'Trazer de volta', onClick: nada }}>
+      Tirei o desenho daqui.
+    </AvisoCurto>
+  ),
+  FaixaDeResposta: () => (
+    <>
+      <FaixaDeResposta
+        certa
+        ouvir={<Ouvir redondo />}
+        acao={<Botao papel="seguir">Continuar</Botao>}
+      >
+        O passarinho chegou ao ninho.
+      </FaixaDeResposta>
+      <FaixaDeResposta
+        certa={false}
+        ouvir={<Ouvir redondo />}
+        acao={<Botao papel="denovo">Tentar de novo</Botao>}
+      >
+        Veja a cor do ninho e tente outra vez.
+      </FaixaDeResposta>
+    </>
+  ),
+  Parada: () => (
+    <>
+      <Parada nome="Acenda o farol" numero={1} icone={Lightbulb} cor="verde" estrelas={3} />
+      <Parada nome="Onde guardar?" numero={2} icone={House} cor="roxo" estrelas={1} agora />
+      <Parada nome="Desafio final" icone={Flag} cor="laranja" estrelas={0} />
+      <Convite href="#" acao="Continuar" nome="Onde guardar?" />
+    </>
+  ),
+  BarraDoLugar: () => (
+    <Barra rotulo="Mapa">
+      <Voltar href="#" para="as bibliotecas" />
+      <Placa nome="Vila da Computação" lugar="Computação, nível básico" cor="roxo" icone={House} />
+      <span className="kz-linha kz-solto">
+        <button type="button" className="kz-ouvir kz-ouvir--apoios">
+          <Desenho icone={Users} />
+          Para o adulto
+        </button>
+        <Ouvir redondo />
+      </span>
+    </Barra>
+  ),
+  Festa: () => (
+    <Festa
+      titulo="Você completou a trilha!"
+      figura={zappy}
+      acoes={
+        <Botao papel="seguir" grande>
+          Continuar
+        </Botao>
+      }
+    />
+  ),
+  TelaDoAdulto: () => (
+    <TelaDoAdulto
+      acoes={
+        <>
+          <Botao papel="outro">Um adulto está aqui</Botao>
+          <Botao papel="outro">Não precisa mais</Botao>
+        </>
+      }
+    >
+      Esta ferramenta abre com a assinatura.
+    </TelaDoAdulto>
+  ),
+}
+
+export function Amostra({ so }: { so?: readonly string[] }) {
+  return (
+    <main>
+      {Object.entries(FICHAS)
+        .filter(([nome]) => !so?.length || so.includes(nome))
+        .map(([nome, ficha]) => (
+          <section key={nome} id={nome}>
+            <h2>{nome}</h2>
+            <div className="grade">
+              {FAIXAS.map((faixa) => (
+                <Fragment key={faixa}>
+                  <div className="cel" data-band={faixa}>
+                    <small>{faixa}</small>
+                    <div className="exemplos">{ficha(faixa)}</div>
+                  </div>
+                </Fragment>
+              ))}
+            </div>
+          </section>
+        ))}
+    </main>
+  )
+}

@@ -487,11 +487,7 @@ export function StudentEntry({
         >
           Quem vai criar hoje?
         </h1>
-        <ZappyOuvirButton
-          textos={['Quem vai criar hoje?', 'Aperte o seu nome.']}
-          compacto
-          className="fx-ouvir shrink-0"
-        />
+        <ZappyOuvirButton textos={['Quem vai criar hoje?', 'Aperte o seu nome.']} compacto />
       </div>
       <div ref={gridRef} className="flex w-full flex-col items-center gap-8">
         <ul className="m-0 flex list-none flex-wrap justify-center gap-4 p-0 md:gap-7">

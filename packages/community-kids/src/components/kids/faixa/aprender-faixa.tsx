@@ -355,7 +355,7 @@ function TrilhaCartao({
           {p.ouvir ? (
             <ZappyOuvirButton
               textos={[track.name, etapasFalada(track.done, track.total), proxima ?? '']}
-              className="fx-ouvir absolute top-3 right-3"
+              className="absolute top-3 right-3"
             />
           ) : null}
         </div>
@@ -417,7 +417,6 @@ function TrilhaCartao({
         {p.ouvir ? (
           <ZappyOuvirButton
             textos={[track.name, etapasFalada(track.done, track.total), proxima ?? '']}
-            className="fx-ouvir shrink-0"
           />
         ) : null}
       </div>
@@ -522,7 +521,7 @@ function TrilhaDestaque({
               etapasFalada(track.done, track.total),
               proxima ?? '',
             ]}
-            className="fx-ouvir absolute top-4 right-4"
+            className="absolute top-4 right-4"
           />
         ) : null}
       </li>

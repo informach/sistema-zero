@@ -173,7 +173,7 @@ export function bolinhasVisiveis(done: number, total: number): number[] {
 }
 
 function OuvirRedondo({ textos, rotulo }: { textos: readonly string[]; rotulo: string }) {
-  return <ZappyOuvirButton textos={textos} rotulo={rotulo} compacto className="fx-ouvir" />
+  return <ZappyOuvirButton textos={textos} rotulo={rotulo} compacto />
 }
 
 /** As bolinhas do caminho, como no mapa da trilha: feitas, a atual e as que faltam. */
@@ -268,12 +268,7 @@ function TrilhaHeroi({
         <div className="absolute bottom-3 left-3 flex max-w-[calc(100%-1.5rem)] items-center gap-1.5 rounded-full bg-white py-1 pr-1.5 pl-1 text-(--sz-ink) shadow-[0_4px_0_rgb(0_0_0/0.18)] lg:hidden">
           <KidsMascot expression={pose} className="size-11 shrink-0" />
           <p className="m-0 min-w-0 font-black text-base leading-tight">{fala}</p>
-          <ZappyOuvirButton
-            textos={ouvir}
-            rotulo="Ouvir o Zappy"
-            compacto
-            className="fx-ouvir size-11!"
-          />
+          <ZappyOuvirButton textos={ouvir} rotulo="Ouvir o Zappy" compacto />
         </div>
       </div>
       <div className="flex min-w-0 flex-1 flex-col gap-3 px-[1.125rem] pt-4 pb-5 lg:order-1 lg:gap-[1.125rem] lg:p-9 lg:pt-8">
@@ -281,7 +276,7 @@ function TrilhaHeroi({
           <KidsMascot expression={pose} className="size-[5.25rem] shrink-0" />
           <div className="flex min-w-0 items-center gap-3.5 rounded-[1.625rem] bg-white py-2.5 pr-2.5 pl-[1.375rem] text-(--sz-ink)">
             <p className="m-0 min-w-0 font-black text-2xl leading-tight">{fala}</p>
-            <ZappyOuvirButton textos={ouvir} rotulo="Ouvir o Zappy" compacto className="fx-ouvir" />
+            <ZappyOuvirButton textos={ouvir} rotulo="Ouvir o Zappy" compacto />
           </div>
         </div>
         <div className="flex flex-col gap-1.5">

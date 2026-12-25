@@ -684,7 +684,7 @@ export function FaiscaMapaBarra({
       <ZappyOuvirButton
         textos={[fala]}
         rotulo="Ouvir o Zappy"
-        className="min-h-14 shrink-0 gap-2 !rounded-[1.1rem] !border-0 !bg-[#ffc02e] px-5 font-black !text-[#0f1a33] text-xl shadow-[0_6px_0_#b98100] hover:!bg-[#ffcb52] max-sm:w-14 max-sm:px-0 sm:min-h-[4.25rem] sm:!rounded-[1.4rem] [&>svg]:size-6 max-sm:[&>span]:sr-only"
+        className="max-sm:[&>span]:sr-only"
       />
     </div>
   )

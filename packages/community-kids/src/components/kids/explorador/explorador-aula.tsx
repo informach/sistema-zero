@@ -235,10 +235,7 @@ export function ExploradorPlano({ passos }: { passos: readonly PassoDoPlano[] })
         <h2 className="font-black text-(--sz-ink-muted) text-sm uppercase tracking-[0.08em]">
           Seu plano
         </h2>
-        <ZappyOuvirButton
-          textos={passos.map((passo, index) => `${index + 1}. ${passo.texto}`)}
-          className="fx-ouvir min-h-10 px-3"
-        />
+        <ZappyOuvirButton textos={passos.map((passo, index) => `${index + 1}. ${passo.texto}`)} />
       </div>
       <ol className="m-0 grid list-none gap-2 p-0 md:grid-cols-2 xl:grid-cols-3">
         {passos.map((passo, index) => (
@@ -341,11 +338,7 @@ export function ExploradorConte({
         <label htmlFor={`${id}-texto`} className="sz-display flex-1 text-[1.75rem] leading-tight">
           Conte o que você mudou
         </label>
-        <ZappyOuvirButton
-          compacto
-          textos={['Conte o que você mudou.', ...FRASES_DO_EXPLORADOR]}
-          className="fx-ouvir shrink-0"
-        />
+        <ZappyOuvirButton compacto textos={['Conte o que você mudou.', ...FRASES_DO_EXPLORADOR]} />
       </div>
       <EscolhasComFigura
         rotulo="Escolha uma frase"
@@ -522,7 +515,6 @@ export function ExploradorAulaConcluida({
               'Aula concluída!',
               `Você ganhou ${ganhos?.xpAwarded ?? 0} XP e ${ganhos?.coinsAwarded ?? 0} moedas.`,
             ]}
-            className="fx-ouvir shrink-0"
           />
         ) : null}
       </div>

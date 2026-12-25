@@ -240,7 +240,6 @@ export function MuralMostrarFaixas({
                     : 'Antes de mostrar, confira com um adulto:',
                   ...COMBINADOS_DO_MURAL.map((item) => `${item.titulo}. ${item.texto}`),
                 ]}
-                className="fx-ouvir px-5"
               />
             </div>
             <p className="font-extrabold text-xl">

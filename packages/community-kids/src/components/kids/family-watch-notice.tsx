@@ -49,7 +49,6 @@ export function FamilyWatchNotice({
           textos={[FAISCA_FAMILY_WATCH_TEXT]}
           rotulo="Ouvir o aviso da família"
           compacto
-          className="fx-ouvir"
         />
       </section>
     )

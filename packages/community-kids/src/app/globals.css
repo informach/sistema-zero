@@ -33,8 +33,9 @@
    receitas são os do Molda, importados logo acima. O arquivo registra as próprias fontes. */
 @import "../../../molda-cenarios/src/oficina/oficina-regras.css";
 @import "@sistemazero/ui/styles/creator-theme.css";
-/* Os tokens de cada uma das 7 faixas (toque, raio, relevo, interruptor), em `[data-band]`. */
-@import "./faixa-tokens.css";
+/* O design system no código: a régua das 7 faixas (`--fx-*`, em `[data-band]`) e as peças `kz-*`. */
+@import "@sistemazero/ui/kids/regua.css";
+@import "@sistemazero/ui/kids/pecas.css";
 /* A apresentação da Faísca (5–6 anos): peças `fx-*`, só nas telas dessa faixa. */
 /* As primitivas da Faísca (bloco, peça, balão, botão, Ouvir, carta, espera) moram no ui, para o
    Estúdio desenhar as mesmas peças; o faisca.css vem depois (os modificadores por faixa). */
@@ -45,7 +46,6 @@
 @import "./visionario.css";
 @import "./realizador.css";
 @import "./trilha.css";
-@import "./explorador.css";
 @import "./explorador-aula.css";
 @import "./explorador-bibliotecas.css";
 @import "./explorador-criar.css";
@@ -91,7 +91,7 @@
    APOIOS DE USO (menu único, 12/12/2026; `PlatformSupports` põe os atributos no <html>).
 
    "Botões maiores" (`data-sz-large-controls`): os tokens da faixa sobem um degrau
-   (`faixa-tokens.css`) e as peças que medem por eles crescem junto, inclusive os controles das
+   (`ui/src/kids/regua.css`) e as peças que medem por eles crescem junto, inclusive os controles das
    ferramentas (`--sz-tool-hit`). Aqui ficam as peças com medida PRÓPRIA: cada uma vai ao toque da
    faixa sem nunca ficar menor que a sua medida de sempre (`max()`), e a letra sobe 2px. Em camada,
    para a utilitária de quem chama continuar valendo (era fora de camada e encolhia o `.fx-botao`
@@ -177,9 +177,9 @@
   }
 }
 
-/* "Botão para ouvir" desligado de propósito: o Ouvir das telas some (sem escolha, fica o padrão de
-   cada tela). Fora de camada: o `inline-flex` do botão vem de uma utilitária. */
-html[data-sz-ouvir="false"] :is(.sz-zappy-ouvir, .fx-ouvir) {
+/* "Botão para ouvir" desligado de propósito: some o Ouvir que as ferramentas ainda desenham por
+   conta própria (o da plataforma é a peça `kz-ouvir`, que já faz isso). Fora de camada: o `inline-flex` do botão vem de uma utilitária. */
+html[data-sz-ouvir="false"] .fx-ouvir {
   display: none;
 }
 

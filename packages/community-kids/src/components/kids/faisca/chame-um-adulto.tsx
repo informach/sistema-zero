@@ -84,7 +84,7 @@ export function ChameUmAdulto({
             <h2 id={titulo} className="sz-display text-4xl md:text-5xl">
               Chame um adulto
             </h2>
-            <ZappyOuvirButton textos={[FALA]} className="fx-ouvir" />
+            <ZappyOuvirButton textos={[FALA]} />
           </div>
           <p className="font-extrabold text-(--sz-ink-muted) text-2xl">
             Um adulto vai ver com você.

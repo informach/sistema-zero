@@ -83,7 +83,6 @@ export function JaMontouBlocos({
           textos={['Você já montou blocos de programação antes?']}
           rotulo="Ouvir a pergunta"
           compacto
-          className="fx-ouvir"
         />
       )}
       <div className="flex flex-wrap gap-3" role="group" aria-label="Sua resposta">

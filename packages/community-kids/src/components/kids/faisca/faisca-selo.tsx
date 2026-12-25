@@ -88,7 +88,7 @@ function CartaoDoSelo({
           <span className="sz-display text-(--sz-ink) text-2xl leading-tight md:text-3xl">
             {titulo}
           </span>
-          <ZappyOuvirButton textos={[titulo, detalhe]} compacto className="fx-ouvir shrink-0" />
+          <ZappyOuvirButton textos={[titulo, detalhe]} compacto />
         </span>
         <span className="font-extrabold text-(--sz-ink-muted) text-xl">{detalhe}</span>
       </span>

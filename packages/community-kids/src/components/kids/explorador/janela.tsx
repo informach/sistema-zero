@@ -65,11 +65,7 @@ export function JanelaDoExplorador({
             </h2>
             {texto ? <p className="m-0 mt-1 font-extrabold text-lg leading-snug">{texto}</p> : null}
           </div>
-          <ZappyOuvirButton
-            textos={ouvir ?? [titulo, texto ?? '']}
-            compacto
-            className="fx-ouvir shrink-0"
-          />
+          <ZappyOuvirButton textos={ouvir ?? [titulo, texto ?? '']} compacto />
           <button
             type="button"
             aria-label="Fechar"

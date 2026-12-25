@@ -56,7 +56,7 @@ Criar" e o menu das ferramentas (`EditorFrameNav` do ui, `molduraDoEditor` de `l
 embaixo, a ferramenta com a barra dela. Os clients recebem `hostBack={false}` (sem a segunda seta)
 e NÃO recebem mais `frame`: a moldura do lote D (barra e rodapé no lugar dos da ferramenta) fica só
 no Pensa. Sem apresentação por faixa (regra do core `creatorToolIsOriginalForBand`).
-⚠️ A raiz tem `data-band="realizador"` sem o `faixa-tokens.css` do Kids: as regras de faixa do
+⚠️ A raiz tem `data-band="realizador"` sem o `regua.css` do Kids (`packages/ui/src/kids`): as regras de faixa do
 `tool-chrome.css` leem `var(--fx-*, <valor do Realizador>)`; sem a reserva, os botões das galerias
 encolhiam até o texto. A prova `ferramenta-original-browser.mjs` reprova controle abaixo de 36 px.
 

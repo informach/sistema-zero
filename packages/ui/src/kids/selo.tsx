@@ -1,0 +1,100 @@
+import { clsx } from 'clsx'
+import { Check, Monitor, RefreshCw, Star } from 'lucide-react'
+import type { CSSProperties, ReactNode } from 'react'
+import { Botao } from './botao'
+import { Desenho } from './icone'
+import type { Icone } from './tipos'
+
+/** `feito` verde, `agora` azul, `novo` amarelo, `premio` moedas e dias, `lembrete` azul claro. */
+export type TipoDoSelo = 'feito' | 'agora' | 'novo' | 'premio' | 'lembrete' | 'neutro'
+
+/** Conta um estado em uma ou duas palavras: Feita, Agora, Trancada, Novo. Nunca é botão. */
+export function Selo({
+  tipo = 'neutro',
+  icone,
+  className,
+  children,
+}: {
+  tipo?: TipoDoSelo
+  icone?: Icone
+  className?: string
+  children: ReactNode
+}) {
+  return (
+    <span className={clsx('kz-selo', tipo !== 'neutro' && `kz-selo--${tipo}`, className)}>
+      {icone ? <Desenho icone={icone} traco={3} /> : null}
+      {children}
+    </span>
+  )
+}
+
+export type EstadoDoGuardado = 'guardado' | 'guardando' | 'aqui' | 'falhou'
+
+/**
+ * Se a criação está guardada, com as mesmas quatro palavras nas quatro ferramentas e nos
+ * personagens. Quando falha, vira botão.
+ */
+export function Guardado({
+  estado,
+  onTentar,
+  className,
+}: {
+  estado: EstadoDoGuardado
+  onTentar?: () => void
+  className?: string
+}) {
+  if (estado === 'falhou')
+    return (
+      <Botao papel="denovo" onClick={onTentar} className={className}>
+        Não guardou. Tentar de novo
+      </Botao>
+    )
+  return (
+    <span role="status" className={className}>
+      {estado === 'guardado' ? (
+        <Selo tipo="feito" icone={Check}>
+          Guardado
+        </Selo>
+      ) : estado === 'guardando' ? (
+        <Selo icone={RefreshCw}>Guardando</Selo>
+      ) : (
+        <Selo tipo="lembrete" icone={Monitor}>
+          Guardado neste computador
+        </Selo>
+      )}
+    </span>
+  )
+}
+
+/** As estrelas do jogo: "2 de 3 estrelas". */
+export function Estrelas({
+  acesas,
+  total = 3,
+  lado,
+  className,
+}: {
+  acesas: number
+  total?: number
+  /** Medida em CSS, sempre a partir da régua: `var(--fx-ladrilho)`. */
+  lado?: string
+  className?: string
+}) {
+  return (
+    <span
+      role="img"
+      aria-label={`${acesas} de ${total} estrelas`}
+      className={clsx('kz-estrelas', className)}
+      style={lado ? ({ '--kz-estrela-lado': lado } as CSSProperties) : undefined}
+    >
+      {Array.from({ length: total }, (_, i) => (
+        <Star
+          // biome-ignore lint/suspicious/noArrayIndexKey: posição fixa da estrela
+          key={i}
+          aria-hidden
+          strokeWidth={1.8}
+          data-cheia={i < acesas || undefined}
+        />
+      ))}
+    </span>
+  )
+}

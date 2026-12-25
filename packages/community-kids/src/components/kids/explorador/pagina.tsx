@@ -128,11 +128,7 @@ export function LinhaDoTopo({
         >
           {titulo}
         </h1>
-        <ZappyOuvirButton
-          textos={fala}
-          saudacao={saudacao}
-          className="fx-ouvir fx-ouvir--topo min-h-13 shrink-0 px-5"
-        />
+        <ZappyOuvirButton textos={fala} saudacao={saudacao} />
         <div className="contents sm:ml-auto sm:flex sm:min-w-0 sm:flex-wrap sm:items-center sm:justify-end sm:gap-2.5">
           {direita ? (
             <div
@@ -240,7 +236,7 @@ export function OuvirRedondo({
   textos: readonly string[]
   rotulo?: string
 }) {
-  return <ZappyOuvirButton textos={textos} rotulo={rotulo} compacto className="fx-ouvir shrink-0" />
+  return <ZappyOuvirButton textos={textos} rotulo={rotulo} compacto />
 }
 
 /**

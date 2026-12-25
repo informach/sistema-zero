@@ -1,10 +1,7 @@
 'use client'
 import { BUILTIN_ART } from '@sistemazero/edisvg/builtins'
 import { FaiscaFinArt } from '@sistemazero/member-shell/components/activity-library/games/faisca-fin-art'
-import {
-  FAISCA_OUVIR_BARRA,
-  FaiscaAdultDrawer,
-} from '@sistemazero/member-shell/components/activity-library/games/faisca-game-chrome'
+import { FaiscaAdultDrawer } from '@sistemazero/member-shell/components/activity-library/games/faisca-game-chrome'
 import { FiguraPlano } from '@sistemazero/member-shell/components/activity-library/games/plano-pecas'
 import { ZappyStill } from '@sistemazero/member-shell/components/lesson-ui/mascot'
 import { ZappyOuvirButton } from '@sistemazero/member-shell/components/zappy-ouvir-button'
@@ -150,7 +147,7 @@ export function MapaDosPlanos({ paradas, situacoes, estrelas, href, fala, header
             <Users />
             <span>Para o adulto</span>
           </button>
-          <ZappyOuvirButton textos={[msg, group.title]} className={FAISCA_OUVIR_BARRA} />
+          <ZappyOuvirButton textos={[msg, group.title]} />
         </div>
       )}
       <div className="fp-route">

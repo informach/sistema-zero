@@ -393,7 +393,6 @@ export function PassosDaAjuda({
                 textos={[passo.titulo, passo.fala].filter(Boolean)}
                 rotulo={`Ouvir o passo ${indice + 1}`}
                 compacto
-                className="fx-ouvir shrink-0"
               />
             </div>
           </li>

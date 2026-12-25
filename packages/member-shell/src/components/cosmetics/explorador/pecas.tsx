@@ -160,12 +160,7 @@ export function JanelaDoExplorador({
             ) : null}
           </div>
           <span className="ml-auto flex shrink-0 items-center gap-3">
-            <ZappyOuvirButton
-              textos={frases ?? [titulo, texto ?? '']}
-              rotulo="Ouvir"
-              compacto
-              className="fx-ouvir"
-            />
+            <ZappyOuvirButton textos={frases ?? [titulo, texto ?? '']} rotulo="Ouvir" compacto />
             {semFechar ? null : (
               <button
                 type="button"
@@ -316,7 +311,7 @@ export function TopoDoPalco({
       >
         {titulo}
       </h1>
-      <ZappyOuvirButton textos={frases} rotulo="Ouvir" compacto className="fx-ouvir shrink-0" />
+      <ZappyOuvirButton textos={frases} rotulo="Ouvir" compacto />
     </div>
   )
 }

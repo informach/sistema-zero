@@ -210,7 +210,6 @@ export function LessonSectionStatus({
             compacto
             rotulo="Ouvir o que falta"
             textos={['Para seguir:', ...unicos.map(frase)]}
-            className="fx-ouvir shrink-0"
           />
         </div>
       </div>

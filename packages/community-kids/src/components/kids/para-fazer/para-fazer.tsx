@@ -672,7 +672,6 @@ function PedidosFaisca({
           textos={['Pedidos para você.', ...pedidos.map(falaDoPedido)]}
           rotulo="Ouvir os pedidos"
           compacto
-          className="fx-ouvir"
         />
         <Link
           href="/atividades"
