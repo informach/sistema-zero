@@ -176,6 +176,8 @@ export interface HostSessionConfig {
   sleep?: (ms: number, signal: AbortSignal) => Promise<void>
   /** Só testes: o prazo da saída consentida (padrão `LEAVE_TIMEOUT_MS`). */
   leaveTimeoutMs?: number
+  /** Só testes: o relógio (ms) do controle repetido com a sala em silêncio. */
+  now?: () => number
   /**
    * MP-21: a suspensão e a volta da aba. Padrão: a página do navegador (`browserPageLifecycle`);
    * fora do navegador, nada. `null` desliga (o host fora de uma página).
@@ -207,6 +209,16 @@ export const DEFAULT_RECONNECT_DELAYS_MS: readonly number[] = (() => {
 const LEAVE_TIMEOUT_MS = 2_000
 /** A saída consentida do Colyseus (`CloseCode.CONSENTED`). */
 const CONSENTED = 4000
+/**
+ * MP-57: a sala manda o estado a cada dois ticks (15 por segundo). Sem estado novo por 1 s, a rede
+ * parou: o controle IGUAL ao último não sai de novo até a sala voltar a responder (o que mudou sai).
+ * Antes, o controle saía 30 vezes por segundo também na rede parada; o TCP guardava tudo e, na
+ * volta, entregava de uma vez. Uma parada de uns 2 s passava da rajada da borda (60 mensagens) e
+ * a borda fechava o socket por excesso (4429): a pessoa saía da partida e entrava de novo (CI de
+ * 25/12/2026, celular na rede móvel fraca, nos três navegadores). Repetido, ele chegaria velho
+ * (a sala usa um controle por tick e descarta os de mais de 2 s).
+ */
+export const STALLED_STATE_MS = 1_000
 /**
  * Falhas passageiras: o bilhete que venceu, o serviço ou a borda fora e o limite de pedidos. O
  * adaptador do BFF diz `HTTP_<status>` quando a resposta não traz o código do contrato.
@@ -355,6 +367,7 @@ export async function createHostSession(config: HostSessionConfig): Promise<Host
   const delays = config.reconnectDelaysMs ?? DEFAULT_RECONNECT_DELAYS_MS
   const sleep = config.sleep ?? defaultSleep
   const leaveTimeoutMs = config.leaveTimeoutMs ?? LEAVE_TIMEOUT_MS
+  const now = config.now ?? (() => Date.now())
   const lifetime = new AbortController()
   const signal = lifetime.signal
   let status: HostSessionStatus = 'connected'
@@ -576,10 +589,19 @@ export async function createHostSession(config: HostSessionConfig): Promise<Host
   }
 
   const live = () => (status === 'connected' && !done && connection ? connection : null)
+  /** Desde quando o estado mais novo é este (o silêncio da sala), e o último controle que saiu. */
+  let silence: { snapshot: ConfirmedSnapshot; since: number } | null = null
+  let lastInput: string | null = null
   const bridge: HostSessionBridge = Object.freeze({
     sendInput(intent: BridgeIntent) {
       const target = live()
       if (!target || !latest) return false
+      const at = now()
+      if (silence?.snapshot !== latest) silence = { snapshot: latest, since: at }
+      const key = `${intent.action}:${JSON.stringify(intent.values)}`
+      // A sala em silêncio: o mesmo controle já está a caminho (ou chegaria velho).
+      if (key === lastInput && at - silence.since >= STALLED_STATE_MS) return true
+      lastInput = key
       seq = Math.max(seq, latest.privateState.lastInputSeq ?? 0) + 1
       target.send(ROOM_CLIENT_MESSAGES.input, {
         seq,

@@ -96,6 +96,39 @@ describe('host do navegador (MP-21): a sala online pela borda', () => {
     await session.close()
   })
 
+  test('MP-57: com a sala em silêncio (a rede parou), o controle igual não se repete; o que muda sai e a sala de volta libera', async () => {
+    let clock = 0
+    const r = rig({ now: () => clock })
+    const session = await createHostSession(r.config)
+    const room = r.connections[0]!
+    const sent = () => room.ofType(ROOM_CLIENT_MESSAGES.input).length
+    room.emit(ROOM_SERVER_MESSAGES.snapshot, confirmedSnapshot({ tick: 10, revision: 1 }))
+    const right = { action: 'move', values: [1, 0] }
+    // Um controle a cada 40 ms, sem estado novo da sala por 3,6 s: só o primeiro segundo sai.
+    for (let n = 0; n < 90; n++) {
+      expect(session.bridge.sendInput(right)).toBe(true)
+      clock += 40
+    }
+    expect(sent()).toBe(25)
+    // O controle que muda sai na hora, mesmo com a sala em silêncio; repetido, não.
+    expect(session.bridge.sendInput({ action: 'move', values: [0, 0] })).toBe(true)
+    expect(session.bridge.sendInput({ action: 'move', values: [0, 0] })).toBe(true)
+    expect(sent()).toBe(26)
+    // A sala responde de novo: o controle volta a sair a cada tick.
+    room.emit(ROOM_SERVER_MESSAGES.snapshot, confirmedSnapshot({ tick: 120, revision: 1 }))
+    session.bridge.sendInput({ action: 'move', values: [0, 0] })
+    clock += 40
+    session.bridge.sendInput({ action: 'move', values: [0, 0] })
+    expect(sent()).toBe(28)
+    expect(room.ofType(ROOM_CLIENT_MESSAGES.input).at(-1)).toEqual({
+      seq: 28,
+      tick: 120,
+      action: 'move',
+      values: [0, 0],
+    })
+    await session.close()
+  })
+
   test('a queda pede admissão NOVA, conserva a sequência acima da confirmada e descarta o que chega no meio', async () => {
     const r = rig()
     const session = await createHostSession(r.config)
