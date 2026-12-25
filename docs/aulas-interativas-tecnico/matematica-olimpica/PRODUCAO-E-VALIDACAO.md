@@ -10,6 +10,17 @@ O painel **Minha representação com peças** oferece círculos, quadrados, tri�
 
 ## Receita visual aplicada
 
+**Faísca e Explorador têm o Caderno da família** (`materiais/caderno-da-familia.pdf`), no lugar dos cadernos antigos de atividades e resoluções. É uma página por jogo, com a foto de cada rodada, a pergunta, a dica, como ajudar, o que observar e as respostas. Ele é material da área da família: não vai anexado nas aulas. Mudou um jogo, uma pergunta ou uma resposta dessas duas bibliotecas? Refaça o caderno, com a bancada no ar (`packages/community-kids/qa/bibliotecas/`):
+
+```bash
+cd docs/aulas-interativas-tecnico/matematica-olimpica/producao/caderno-da-familia
+BANCADA=http://127.0.0.1:5311 node fotos.mjs faisca/matematica/basico 4.3   # só as rodadas mexidas (ou 1-13)
+bun gerar.ts faisca explorador        # textos vêm dos manifestos e do Core
+python imprimir.py faisca explorador  # reprova página que passa do rodapé
+```
+
+A solução escrita das rodadas em que o Zappy só comemora fica em `complementos.ts`, e ela se confere pela configuração da rodada.
+
 O gerador usa diretamente [visual.ts](../recursos/caderno-visual/visual.ts) e a [receita de capa e seções](../recursos/caderno-visual/README.md): `capaHtml`, `cssDoCaderno`, `cabecalho`, `caixa`, `passo`, `nota`, `entrega`, `icone` e `rodape`. A capa conserva arte superior, painel, pílula, título em duas cores e marca canônica. O nome do material é Apostila do curso, porque a preparação não é um projeto de jogo. As marcas adultas usam os arquivos canônicos correspondentes, sem recolorir.
 
 A adaptação por perfil altera densidade, fonte, apoio visual, mediação e forma de resposta. Faísca tem ilustração dominante e comando curto. Nas faixas seguintes, diagramas conectam casos, registros e relações. No Realizador, a apresentação e o tratamento são adultos. [Didática por perfil](PERFIS-E-DIDATICA.md), [continuidade dos personagens](IDENTIDADE-E-PERSONAGENS.md).

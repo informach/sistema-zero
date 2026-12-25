@@ -7,39 +7,11 @@
     "output": "docs/aulas-interativas/faisca/matematica-olimpica/materiais/apostila.pdf"
   },
   {
-    "band": "faisca",
-    "stem": "atividades",
-    "html": "docs/aulas-interativas/faisca/matematica-olimpica/materiais/atividades.html",
-    "conteudo": "docs/aulas-interativas/faisca/matematica-olimpica/materiais/atividades.conteudo.json",
-    "output": "docs/aulas-interativas/faisca/matematica-olimpica/materiais/atividades.pdf"
-  },
-  {
-    "band": "faisca",
-    "stem": "resolucoes",
-    "html": "docs/aulas-interativas/faisca/matematica-olimpica/materiais/resolucoes.html",
-    "conteudo": "docs/aulas-interativas/faisca/matematica-olimpica/materiais/resolucoes.conteudo.json",
-    "output": "docs/aulas-interativas/faisca/matematica-olimpica/materiais/resolucoes.pdf"
-  },
-  {
     "band": "explorador",
     "stem": "apostila",
     "html": "docs/aulas-interativas/explorador/matematica-olimpica/materiais/apostila.html",
     "conteudo": "docs/aulas-interativas/explorador/matematica-olimpica/materiais/apostila.conteudo.json",
     "output": "docs/aulas-interativas/explorador/matematica-olimpica/materiais/apostila.pdf"
-  },
-  {
-    "band": "explorador",
-    "stem": "atividades",
-    "html": "docs/aulas-interativas/explorador/matematica-olimpica/materiais/atividades.html",
-    "conteudo": "docs/aulas-interativas/explorador/matematica-olimpica/materiais/atividades.conteudo.json",
-    "output": "docs/aulas-interativas/explorador/matematica-olimpica/materiais/atividades.pdf"
-  },
-  {
-    "band": "explorador",
-    "stem": "resolucoes",
-    "html": "docs/aulas-interativas/explorador/matematica-olimpica/materiais/resolucoes.html",
-    "conteudo": "docs/aulas-interativas/explorador/matematica-olimpica/materiais/resolucoes.conteudo.json",
-    "output": "docs/aulas-interativas/explorador/matematica-olimpica/materiais/resolucoes.pdf"
   },
   {
     "band": "explorador",

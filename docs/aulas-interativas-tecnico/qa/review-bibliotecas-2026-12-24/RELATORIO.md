@@ -300,7 +300,7 @@ Falta ensinar:
 
 ## Consertos já feitos
 
-711 de 739 pontos fechados, 28 em parte. O que mudou em cada um, com a prova, está em `consertos/`, um arquivo por frente.
+712 de 739 pontos fechados, 27 em parte. O que mudou em cada um, com a prova, está em `consertos/`, um arquivo por frente.
 
 | Grupo de pontos | Total | Fechados | Em parte |
 | --- | ---: | ---: | ---: |
@@ -322,6 +322,6 @@ Falta ensinar:
 | missao-saber | 4 | 4 | 0 |
 | realizador-financeira | 34 | 33 | 1 |
 | realizador-matematica | 24 | 22 | 2 |
-| visionario-financeira | 41 | 40 | 1 |
+| visionario-financeira | 41 | 41 | 0 |
 | visionario-matematica-1 | 36 | 30 | 6 |
 | visionario-matematica-2 | 34 | 33 | 1 |

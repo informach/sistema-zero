@@ -8,42 +8,10 @@
     "receita": "caderno-visual adaptado em OOXML; texto editável e capa ilustrada"
   },
   {
-    "course": "faisca",
-    "book": "atividades",
-    "arquivo": "docs\\aulas-interativas\\faisca\\matematica-olimpica\\materiais\\atividades.docx",
-    "paginasPlanejadas": 59,
-    "rodapeReservadoMm": 26,
-    "receita": "caderno-visual adaptado em OOXML; texto editável e capa ilustrada"
-  },
-  {
-    "course": "faisca",
-    "book": "resolucoes",
-    "arquivo": "docs\\aulas-interativas\\faisca\\matematica-olimpica\\materiais\\resolucoes.docx",
-    "paginasPlanejadas": 59,
-    "rodapeReservadoMm": 26,
-    "receita": "caderno-visual adaptado em OOXML; texto editável e capa ilustrada"
-  },
-  {
     "course": "explorador",
     "book": "apostila",
     "arquivo": "docs\\aulas-interativas\\explorador\\matematica-olimpica\\materiais\\apostila.docx",
     "paginasPlanejadas": 91,
-    "rodapeReservadoMm": 26,
-    "receita": "caderno-visual adaptado em OOXML; texto editável e capa ilustrada"
-  },
-  {
-    "course": "explorador",
-    "book": "atividades",
-    "arquivo": "docs\\aulas-interativas\\explorador\\matematica-olimpica\\materiais\\atividades.docx",
-    "paginasPlanejadas": 117,
-    "rodapeReservadoMm": 26,
-    "receita": "caderno-visual adaptado em OOXML; texto editável e capa ilustrada"
-  },
-  {
-    "course": "explorador",
-    "book": "resolucoes",
-    "arquivo": "docs\\aulas-interativas\\explorador\\matematica-olimpica\\materiais\\resolucoes.docx",
-    "paginasPlanejadas": 114,
     "rodapeReservadoMm": 26,
     "receita": "caderno-visual adaptado em OOXML; texto editável e capa ilustrada"
   },
