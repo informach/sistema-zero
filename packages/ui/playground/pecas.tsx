@@ -3,6 +3,9 @@
  * fichas do design system. `bun run pecas:amostra` escreve `.cache/pecas/index.html`; com
  * `--conferir`, abre o navegador, mede cada peça ao lado da ficha e aponta a diferença.
  */
+import { cenaReadyArt, svgDataUrl } from '@sistemazero/core/cena-art'
+import { cenaIconColour } from '@sistemazero/core/cena-art/drawers'
+import { CENA_ICONS, type CenaIcon } from '@sistemazero/core/cena-art/icons'
 import {
   Accessibility,
   Award,
@@ -10,9 +13,11 @@ import {
   Check,
   ChevronDown,
   CircleUserRound,
+  Clapperboard,
   Coins,
   Flag,
   Gamepad2,
+  Hand,
   Heart,
   House,
   Lightbulb,
@@ -24,9 +29,11 @@ import {
   Puzzle,
   Redo2,
   Route,
+  Send,
   Smartphone,
   Smile,
   Sparkles,
+  Target,
   Trash2,
   Undo2,
   Users,
@@ -67,6 +74,8 @@ import {
   Ladrilho,
   Linha,
   Lista,
+  ObjetivosDoProjeto,
+  OQueFalta,
   Ouvir,
   Parada,
   Passos,
@@ -570,6 +579,78 @@ export const FICHAS: Record<string, (faixa: Faixa) => ReactNode> = {
       </div>
     </nav>
   ),
+  OQueFalta: (faixa) => {
+    const primeiras = !desde(faixa, 'construtor')
+    const ouvir = primeiras ? <Ouvir redondo /> : null
+    const comConta = desde(faixa, 'inventor')
+    const VIDEO = { id: 'video', icone: Clapperboard, cor: 'azul', nome: 'Assista' } as const
+    const FACA = { id: 'faca', icone: Hand, cor: 'verde', nome: 'Faça você' } as const
+    const ALVO = { id: 'alvo', icone: Target, cor: 'roxo', nome: 'Objetivos' } as const
+    const ENVIE = { id: 'envie', icone: Send, cor: 'azul', nome: 'Envie' } as const
+    return (
+      <>
+        <OQueFalta
+          passos={[
+            { ...VIDEO, estado: 'agora', quanto: 0.4 },
+            { ...FACA, estado: 'depois' },
+          ]}
+          frase="Veja o vídeo até o fim"
+          conta={comConta ? '40%' : null}
+          ouvir={ouvir}
+        />
+        <OQueFalta
+          passos={[
+            { ...VIDEO, estado: 'feito', quanto: 1 },
+            { ...ALVO, estado: 'agora' },
+            { ...ENVIE, estado: 'depois' },
+          ]}
+          frase="Cumpra os objetivos e verifique o seu projeto"
+          ouvir={ouvir}
+        />
+        <OQueFalta
+          pronta
+          figura={{ icone: Check, cor: 'verde' }}
+          frase="Tudo pronto nesta parte. Pode seguir!"
+          ouvir={ouvir}
+        />
+      </>
+    )
+  },
+  Objetivos: (faixa) => {
+    const primeiras = !desde(faixa, 'construtor')
+    const ouvir = primeiras ? <Ouvir /> : null
+    const itens = (
+      [
+        ['a', 'O gato chegou à estrela.', ['pronta:gato', 'encostar', 'pronta:estrela'], 'feito'],
+        ['b', 'O gato pula quando você toca nele.', ['pronta:gato', 'toque', 'pular'], 'quase'],
+        ['c', 'O pulo está dentro do Repetir.', ['repetir', 'pular'], 'falta'],
+      ] as const
+    ).map(([id, texto, nomes, estado]) => ({
+      id,
+      texto,
+      estado,
+      lido: 'estado',
+      figuras: primeiras ? figuras(...nomes) : undefined,
+      ouvir: primeiras ? <Ouvir redondo /> : undefined,
+    }))
+    const comum = {
+      titulo: 'Objetivos do projeto',
+      conta: '1 de 3 cumpridos',
+      onAbrir: () => {},
+      comSelo: !primeiras,
+      comFiguras: primeiras,
+      objetivos: itens,
+      ouvir,
+      acao: <Botao papel="projeto">Verificar projeto</Botao>,
+    }
+    return (
+      <>
+        <ObjetivosDoProjeto {...comum} aberta={false} verificado={false} />
+        <ObjetivosDoProjeto {...comum} aberta verificado />
+        <ObjetivosDoProjeto {...comum} cheia aberta={false} verificado />
+      </>
+    )
+  },
   MenuDoCelular: () => (
     <nav
       aria-label="Menu"
@@ -584,6 +665,23 @@ export const FICHAS: Record<string, (faixa: Faixa) => ReactNode> = {
     </nav>
   ),
 }
+
+/** O objetivo em figuras: o personagem e os blocos, na cor da gaveta de cada um. */
+const figuras = (...nomes: readonly string[]) =>
+  nomes.map((nome) => {
+    const arte = cenaReadyArt(nome)
+    return arte ? (
+      <img key={nome} src={svgDataUrl(arte.svg)} alt="" />
+    ) : (
+      <span
+        key={nome}
+        className="kz-ladrilho"
+        style={{ background: cenaIconColour(nome as CenaIcon) }}
+      >
+        <img src={CENA_ICONS[nome as CenaIcon]} alt="" />
+      </span>
+    )
+  })
 
 export function Amostra({ so }: { so?: readonly string[] }) {
   return (

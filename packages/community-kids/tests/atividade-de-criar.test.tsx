@@ -186,6 +186,16 @@ describe('o que aconteceu com o envio', () => {
     expect(view.getByRole('alert').textContent).toBe('Seu projeto está muito grande para enviar.')
   })
 
+  test('antes do envio, a Faísca e o Explorador não recebem frase, só o motivo de não dar para enviar', () => {
+    const frase = 'Continue construindo.'
+    expect(naAula('explorador', estado({ frase })).queryByText(frase) === null).toBe(true)
+    cleanup()
+    expect(naAula('construtor', estado({ frase })).queryByText(frase) === null).toBe(false)
+    cleanup()
+    const motivo = 'Aqui o desenho não é enviado.'
+    expect(naAula('faisca', estado({ semEnvio: motivo })).queryByText(motivo) === null).toBe(false)
+  })
+
   test('na tela toda, só aparece o que aconteceu', () => {
     const view = naAula('construtor', estado({ cheia: true }))
     expect(view.queryByText('Envie o seu projeto.') === null).toBe(true)

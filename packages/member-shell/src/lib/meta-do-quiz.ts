@@ -28,10 +28,10 @@ export const contaPorAcertos = (faixa: AgeBand | null | undefined): boolean =>
  * O que falta no pé da aula, com a meta do quiz em acertos. O servidor manda só a nota mínima; o número
  * de perguntas vem do quiz da parte. Com dois quizzes de tamanhos diferentes, a frase fica sem a meta.
  */
-export function pendenciasEmAcertos(
-  itens: readonly SectionPendingItem[],
+export function pendenciasEmAcertos<T extends SectionPendingItem>(
+  itens: readonly T[],
   blocos: readonly Pick<LessonBlockView, 'kind' | 'content'>[],
-): SectionPendingItem[] {
+): T[] {
   return itens.map((item) => {
     const meta = item.kind === 'QUIZ_GATE_NOT_PASSED' && /(\d+)\s*%/.exec(item.text)?.[1]
     if (!meta) return item

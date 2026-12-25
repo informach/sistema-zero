@@ -850,7 +850,9 @@ function MoldaBlockSession({
             : player?.submissionAllowedBlockIds &&
                 !player.submissionAllowedBlockIds.includes(blockId)
               ? molda.continueModelando
-              : molda.paraConcluir
+              : kids
+                ? null
+                : molda.paraConcluir
         }
         mudou={mudouDepoisDoEnvio ? rascunho.mudouModelo : null}
         conta={contaNote}

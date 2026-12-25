@@ -1,12 +1,13 @@
 'use client'
 
 import type { SectionPendingItem, SectionPendingKind } from '@sistemazero/core/learning'
+import { OQueFalta, usePecasDoKids } from '@sistemazero/ui/kids'
 import {
   Award,
   Backpack,
   BookOpenText,
   Box,
-  type Check,
+  Check,
   Clapperboard,
   Code2,
   Flag,
@@ -14,6 +15,7 @@ import {
   Hammer,
   ListChecks,
   Lock,
+  type LucideIcon,
   Palette,
   RefreshCw,
   Sparkles,
@@ -22,6 +24,7 @@ import {
 } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { ADULT_LESSON_COPY, type LessonCopy } from '../lib/lesson-copy'
+import type { PassoDaParte } from '../lib/passos-da-parte'
 import { useLessonCopy } from './lesson-copy-context'
 import { ZappyOuvirButton } from './zappy-ouvir-button'
 
@@ -45,7 +48,7 @@ import { ZappyOuvirButton } from './zappy-ouvir-button'
  * `sz-lesson-status-mais`, `data-state` e `data-kind`; o adulto fica com a linha sóbria.
  */
 
-const ICONE: Record<SectionPendingKind, typeof Check> = {
+const ICONE: Record<SectionPendingKind, LucideIcon> = {
   // A parte como um todo (o motivo do "Concluir aula" quando uma parte não fechou).
   SECTION_GATE_INCOMPLETE: Flag,
   VIDEO_GATE_NOT_WATCHED: Clapperboard,
@@ -98,23 +101,20 @@ const SEM_PREFIXO: ReadonlySet<SectionPendingKind> = new Set([
 const prefixoDe = (item: SectionPendingItem) =>
   SEM_PREFIXO.has(item.kind) ? undefined : 'Para seguir:'
 
-/** "(você já viu 40%)": a conta do vídeo, que o Explorador ainda não lê (24/12/2026). */
+/** "(você já viu 40%)": no Kids a conta do vídeo é a barra do caminho. */
 const SEM_PORCENTAGEM = /\s*\(você já viu \d+%\)/
 
 function Item({
   item,
   prefixo,
   preview,
-  simples = false,
 }: {
   item: SectionPendingItem
   prefixo?: string
   preview: boolean
-  simples?: boolean
 }) {
   const Icone = iconeDe(item)
-  const inteiro = textoDoItem(item, preview, useLessonCopy())
-  const texto = simples ? inteiro.replace(SEM_PORCENTAGEM, '') : inteiro
+  const texto = textoDoItem(item, preview, useLessonCopy())
   return (
     <span className="sz-lesson-status-item inline-flex items-center gap-2" data-kind={item.kind}>
       <span className="sz-lesson-status-icone inline-grid shrink-0 place-items-center" aria-hidden>
@@ -128,17 +128,13 @@ function Item({
   )
 }
 
-export function LessonSectionStatus({
-  items,
-  completed,
-  fallback,
-  preview = false,
-  className,
-  ultima = false,
-  ouvir = false,
-}: {
-  /** Com o Ouvir ao lado da frase e sem porcentagem (o Explorador, 24/12/2026). */
+interface StatusDaParte {
+  /** Com o Ouvir ao lado da frase e sem porcentagem (Faísca e Explorador). */
   ouvir?: boolean
+  /** Tudo o que a parte pede, feito ou não: o caminho de desenhos do Kids. */
+  passos?: readonly PassoDaParte[]
+  /** O quanto do vídeo já foi visto, em número (do Inventor em diante). */
+  comConta?: boolean
   /** O que falta na seção ATUAL, tipado pelo members. */
   items: readonly SectionPendingItem[]
   /** A parte atual já está concluída. */
@@ -154,22 +150,98 @@ export function LessonSectionStatus({
   className?: string
   /** A última seção: "Pode seguir!" não faz sentido ao lado de "Concluir aula". */
   ultima?: boolean
-}) {
+}
+
+export function LessonSectionStatus(props: StatusDaParte) {
+  return usePecasDoKids() ? <CaminhoDaParte {...props} /> : <FaixaDaParte {...props} />
+}
+
+/** No Kids: a peça `OQueFalta` do design system, com um desenho por passo. */
+function CaminhoDaParte({
+  items,
+  passos = [],
+  completed,
+  fallback,
+  preview = false,
+  ultima = false,
+  ouvir = false,
+  comConta = false,
+  className,
+}: StatusDaParte) {
+  const copy = useLessonCopy()
+  const frase = (item: SectionPendingItem) =>
+    textoDoItem(item, preview, copy).replace(SEM_PORCENTAGEM, '')
+  const falar = (rotulo: string, textos: string[]) =>
+    ouvir ? <ZappyOuvirButton compacto rotulo={rotulo} textos={textos} /> : null
+  if (completed) {
+    const texto = ultima ? copy.secoes.prontaUltima : copy.secoes.pronta
+    return (
+      <OQueFalta
+        className={className}
+        pronta
+        figura={{ icone: Check, cor: 'verde' }}
+        frase={texto}
+        ouvir={falar('Ouvir o recado', [texto])}
+      />
+    )
+  }
+  if (passos.length > 0) {
+    const faltam = passos.filter((passo) => !passo.done)
+    const [agora] = faltam
+    return (
+      <OQueFalta
+        className={className}
+        passos={passos.map((passo) => ({
+          id: passo.nome,
+          icone: passo.icone,
+          cor: passo.cor,
+          nome: passo.nome,
+          estado: passo.done ? 'feito' : passo === agora ? 'agora' : 'depois',
+          quanto: passo.quanto,
+        }))}
+        frase={agora ? frase(agora) : copy.secoes.guardandoFeito}
+        conta={
+          comConta && agora?.quanto !== undefined ? `${Math.floor(agora.quanto * 100)}%` : null
+        }
+        ouvir={agora ? falar('Ouvir o que falta', ['Para seguir:', ...faltam.map(frase)]) : null}
+      />
+    )
+  }
+  const frases = [...new Set(items.map(frase))]
+  if (frases.length === 0 && !fallback) return null
+  if (frases.length === 0 && typeof fallback !== 'string')
+    return (
+      <div className={className} role="status">
+        {fallback}
+      </div>
+    )
+  const textos = frases.length > 0 ? frases : [String(fallback)]
+  return (
+    <OQueFalta
+      className={className}
+      figura={{ icone: items[0] ? iconeDe(items[0]) : Flag, cor: 'laranja' }}
+      frase={textos.join(' · ')}
+      ouvir={falar('Ouvir o que falta', textos)}
+    />
+  )
+}
+
+/** Na Família, na Escola e no ensaio do admin: a linha sóbria, com um item e o "+N". */
+function FaixaDaParte({
+  items,
+  completed,
+  fallback,
+  preview = false,
+  className,
+  ultima = false,
+}: StatusDaParte) {
   const copy = useLessonCopy()
   const raiz = `sz-lesson-status text-sm${className ? ` ${className}` : ''}`
   if (completed) {
     const text = ultima ? copy.secoes.prontaUltima : copy.secoes.pronta
-    const pronta = <Item item={{ kind: 'lesson', text }} preview={preview} />
     return (
       <div className={raiz} data-state="pronto" role="status">
-        {ouvir ? (
-          <div className="flex items-center gap-3">
-            <div className="min-w-0 flex-1">{pronta}</div>
-            <ZappyOuvirButton compacto rotulo="Ouvir o recado" textos={[text]} />
-          </div>
-        ) : (
-          pronta
-        )}
+        <Item item={{ kind: 'lesson', text }} preview={preview} />
       </div>
     )
   }
@@ -196,29 +268,6 @@ export function LessonSectionStatus({
         {fallback}
       </div>
     )
-  if (ouvir) {
-    const frase = (item: SectionPendingItem) =>
-      textoDoItem(item, preview, copy).replace(SEM_PORCENTAGEM, '')
-    return (
-      <div className={raiz} data-state="pendente" role="status">
-        <div className="flex items-center gap-3">
-          <div className="min-w-0 flex-1">
-            <Item item={primeiro} prefixo={prefixoDe(primeiro)} preview={preview} simples />
-            {resto.map((item) => (
-              <div key={`${item.kind}:${item.text}`}>
-                <Item item={item} preview={preview} simples />
-              </div>
-            ))}
-          </div>
-          <ZappyOuvirButton
-            compacto
-            rotulo="Ouvir o que falta"
-            textos={['Para seguir:', ...unicos.map(frase)]}
-          />
-        </div>
-      </div>
-    )
-  }
   return (
     <div className={raiz} data-state="pendente" role="status">
       {resto.length === 0 ? (

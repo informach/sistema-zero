@@ -5,6 +5,7 @@ import { type CenaVivaResultRule, isCenaVivaResultRule } from './cena-viva-resul
 import type { ChangedGamePositionRule, CollectionMemoryRule } from './collection-memory'
 import { type GameCausalityRule, isGameCausalityRule } from './game-causality'
 import { isInteractiveBlock, type LessonSection } from './index'
+import { type ObjectiveSymbol, projectObjectiveSymbols } from './objective-symbols'
 import { isPlatformAction, type PlatformAction } from './platform-action'
 import {
   EXECUTION_LIMITS,
@@ -163,9 +164,22 @@ export function projectObjectiveView(check: SectionProjectCheck): ProjectObjecti
   }
 }
 
+/**
+ * O objetivo dentro da aula, que leva também as figuras. Fica fora de `ProjectObjectiveView` porque o
+ * contrato do Arquipélago recusa campo a mais.
+ */
+export interface LessonObjectiveView extends ProjectObjectiveView {
+  symbols?: ObjectiveSymbol[]
+}
+
+export function lessonObjectiveView(check: SectionProjectCheck): LessonObjectiveView {
+  const symbols = check.programmingLanguage === 'python' ? [] : projectObjectiveSymbols(check.rule)
+  return { ...projectObjectiveView(check), ...(symbols.length ? { symbols } : {}) }
+}
+
 /** A conclusão como a criança a recebe: a mesma, com os objetivos trocados pela vista. */
 export type SectionCompletionView = Omit<SectionCompletion, 'projectChecks'> & {
-  projectChecks?: ProjectObjectiveView[]
+  projectChecks?: LessonObjectiveView[]
 }
 
 export function sectionCompletionView(completion: SectionCompletion): SectionCompletionView {
@@ -183,7 +197,7 @@ export function sectionCompletionView(completion: SectionCompletion): SectionCom
     ...(completion.platformAction ? { platformAction: completion.platformAction } : {}),
     ...(completion.submissionUpToDate ? { submissionUpToDate: completion.submissionUpToDate } : {}),
     ...(completion.projectChecks
-      ? { projectChecks: completion.projectChecks.map(projectObjectiveView) }
+      ? { projectChecks: completion.projectChecks.map(lessonObjectiveView) }
       : {}),
   }
 }
@@ -258,6 +272,15 @@ export interface SectionPendingItem {
   text: string
 }
 
+/**
+ * Um passo da parte, feito ou por fazer: o caminho "o que falta para seguir" do Kids. O `blockId` é
+ * o bloco que pede o passo (num vídeo, é com ele que a aula mostra quanto a criança já viu).
+ */
+export interface SectionStep extends SectionPendingItem {
+  done: boolean
+  blockId?: string
+}
+
 export interface SectionProgressView {
   revision: string
   completed: number
@@ -271,6 +294,8 @@ export interface SectionProgressView {
     pending: string[]
     /** As mesmas frases, com o `kind`: é o que a faixa do rodapé lê. */
     pendingItems: SectionPendingItem[]
+    /** Tudo o que a parte pede, na ordem de fazer. Só na parte aberta que ainda não fechou. */
+    steps?: SectionStep[]
     /** O resultado de cada objetivo na última "Verificar esta parte" desta revisão. */
     objectives?: ProjectObjectiveResult[]
   }>
@@ -875,6 +900,8 @@ export function sectionProgressView(
     freeOrder?: boolean
     /** O último resultado de cada objetivo por seção (só os da revisão atual). */
     objectiveResults?: ReadonlyMap<string, readonly ProjectObjectiveResult[]>
+    /** Os passos de cada parte, feitos e por fazer. */
+    steps?: ReadonlyMap<string, readonly SectionStep[]>
   } = {},
 ): SectionProgressView {
   let available = true
@@ -906,12 +933,14 @@ export function sectionProgressView(
               typeof item === 'string' ? { kind: 'other', text: item } : item,
             ),
           )
+    const passos = status === 'available' ? options.steps?.get(s.id) : undefined
     return {
       id: s.id,
       title: s.title,
       status,
       pending: itens.map((item) => item.text),
       pendingItems: itens,
+      ...(passos?.length ? { steps: [...passos] } : {}),
       ...(status === 'locked' ? {} : objetivos(s.id)),
     }
   })

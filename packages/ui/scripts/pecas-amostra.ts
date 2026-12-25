@@ -39,7 +39,7 @@ main { display: grid; gap: 48px }
 .grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(560px, 1fr)); gap: 20px; margin-top: 12px }
 .cel { min-width: 0; padding: 20px; border: 1px dashed #b9c6d9; border-radius: 12px }
 .exemplos { display: flex; flex-wrap: wrap; align-items: center; gap: 20px; margin-top: 12px }
-.exemplos > :is(section, fieldset, header, article, .kz-campo, .kz-carta:not(.kz-parada, .kz-convite), .kz-barra, .kz-resposta) { flex: 1 1 100% }
+.exemplos > :is(section, fieldset, header, article, .kz-campo, .kz-carta:not(.kz-parada, .kz-convite), .kz-barra, .kz-resposta, .kz-falta) { flex: 1 1 100% }
 </style>
 </head>
 <body>${pagina}</body>
