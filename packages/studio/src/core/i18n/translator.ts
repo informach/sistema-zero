@@ -4,9 +4,13 @@ export type Translator = ((key: string, vars?: Record<string, string | number>) 
   readonly locale?: Locale
 }
 
+/** Só o português vem com o Estúdio. O inglês entra quando `ingles.ts` é carregado. */
+export type Dicionarios = Record<'pt-BR', Record<string, string>> &
+  Partial<Record<Locale, Record<string, string>>>
+
 /** Tradução pura: cada instância conserva o idioma, sem registro global de textos. */
 export function createDictionaryTranslator(
-  dictionaries: Record<Locale, Record<string, string>>,
+  dictionaries: Dicionarios,
   locale: Locale = 'pt-BR',
 ): Translator {
   const dictionary = dictionaries[locale] ?? dictionaries['pt-BR']

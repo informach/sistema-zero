@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'bun:test'
 import { en as editorVocabulary } from './editor/en'
-import { createTranslator, en, type Locale, ptBR, t, translate } from './index'
+import { en } from './en'
+import { createTranslator, type Locale, ptBR, t, translate } from './index'
+import './ingles'
 import { createSharedTranslator } from './shared'
 
 describe('i18n t()', () => {

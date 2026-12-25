@@ -1,5 +1,6 @@
 import { expect, test } from 'bun:test'
 import { render } from '@testing-library/react'
+import '../core/i18n/ingles'
 import { StudioI18nProvider, useT } from './i18n'
 import { useSharedT } from './shared-i18n'
 

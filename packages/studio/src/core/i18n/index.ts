@@ -1,13 +1,14 @@
-import { en } from './en'
 import { ptBR } from './pt-BR'
-import { createDictionaryTranslator, type Locale, type Translator } from './translator'
+import {
+  createDictionaryTranslator,
+  type Dicionarios,
+  type Locale,
+  type Translator,
+} from './translator'
 
 export type { Locale, Translator } from './translator'
 
-const DICT: Record<Locale, Record<string, string>> = {
-  'pt-BR': ptBR,
-  en,
-}
+export const DICIONARIOS: Dicionarios = { 'pt-BR': ptBR }
 
 /**
  * Tradução pura e segura para hosts JS sem tipagem. Um locale desconhecido cai
@@ -22,10 +23,10 @@ export function translate(
 }
 
 export function createTranslator(locale: Locale = 'pt-BR'): Translator {
-  return createDictionaryTranslator(DICT, locale)
+  return createDictionaryTranslator(DICIONARIOS, locale)
 }
 
 /** Tradução padrão para telas avulsas que não pertencem a uma instância Studio. */
 export const t = createTranslator('pt-BR')
 
-export { en, ptBR }
+export { ptBR }

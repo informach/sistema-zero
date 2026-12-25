@@ -90,6 +90,10 @@ import { StudioTutorProvider } from './tutor'
 import type { StudioCoreProps, StudioHandle } from './types'
 import { telaDoKids } from './useTelaDoKids'
 
+const StudioEmIngles = lazy(() =>
+  import('./StudioEmIngles').then((m) => ({ default: m.StudioEmIngles })),
+)
+
 /** Host curation applies both on opening and on every observed document. */
 function projectInAllowedMode(
   project: Project,
@@ -132,6 +136,16 @@ function projectInAllowedMode(
  * no Astro.
  */
 export function StudioCore(props: StudioCoreProps): JSX.Element {
+  // Só o português vem com o Estúdio: o inglês é carregado antes de a instância nascer.
+  if (props.locale !== 'en') return <StudioNoIdioma {...props} />
+  return (
+    <Suspense fallback={null}>
+      <StudioEmIngles {...props} />
+    </Suspense>
+  )
+}
+
+export function StudioNoIdioma(props: StudioCoreProps): JSX.Element {
   const [codeObservation] = useState(createCodeObservationRegistry)
   // 1x por instância; StrictMode-safe (re-render descarta a duplicata).
   // `persistence` e `limits` são estáticos por instância (lidos só aqui).
