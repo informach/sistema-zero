@@ -50,6 +50,10 @@
   font-size: inherit;
   line-height: inherit;
 }
+/* A letra da peça já é 800: o negrito do `.lesson-prose` (700) sairia mais fino que o resto. */
+:is(.kz-balao__texto, .kz-quiz-porque) > .lesson-prose strong {
+  font-weight: 900;
+}
 :is(.kz-balao__texto, .kz-quiz-porque) > .lesson-prose :is(p, ul, ol) {
   margin-block: 0.35em;
 }
@@ -96,6 +100,10 @@
   margin: 0;
   padding: 0;
   background: none;
+}
+/* O aviso divide a linha com os botões e quebra dentro dela; só desce quando sobra menos que isto. */
+.sz-lesson-nav-inner:has(.kz-botao) > div:first-child:has(.sz-lesson-status) {
+  flex: 1 1 15rem;
 }
 [data-band] .sz-lesson-sections .sz-lesson-status-item {
   gap: calc(var(--fx-icone) * 0.5);

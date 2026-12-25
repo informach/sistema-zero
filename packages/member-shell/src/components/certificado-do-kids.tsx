@@ -172,7 +172,7 @@ export function CertificadoDoKids({
             <ZappyDaCasa jeito="celebrating" />
           </Figura>
         )}
-        <div className={naFaisca ? undefined : 'min-w-0 text-start'}>
+        <div className={naFaisca ? undefined : 'min-w-0 text-start max-sm:text-center'}>
           <h2 className="kz-secao m-0">{PRONTO}</h2>
           <p className="kz-apoio m-0">{QUANTAS}</p>
         </div>

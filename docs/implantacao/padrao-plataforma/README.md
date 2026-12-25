@@ -22,7 +22,7 @@ Aprovado pela Helena em 24/12/2026: visual das sete faixas, lista do que muda de
 | 1 | Régua das sete faixas, peças de base, Ouvir único, página de amostra e trava | pronto na branch `qa/padrao-plataforma-20261224` |
 | 2 | Moldura: menu, barra do celular, cabeçalho, janelas, Apoios, avisos, esperas, festas | pronto na branch `qa/padrao-plataforma-20261224`: menu, conta, Apoios, janelas, avisos, festas, baú, ajuda da aula, esperas, falhas e o alto das páginas |
 | 3 | Mural da Faísca e baú fora do limite | pronto na branch `qa/padrao-plataforma-20261224`: servidor, menu, baú e as telas do Mural, as mesmas para a Faísca e o Explorador |
-| 4 | Início, Aprender, trilha, curso e aula | a fazer |
+| 4 | Início, Aprender, trilha, curso e aula | pronto na branch `qa/padrao-plataforma-20261224`: as mesmas telas para as sete faixas, com o quiz, o certificado, a lista de aulas, a retomada e o fim da aula |
 | 5 | Bibliotecas: mapas, jogos, simulados | espera o aviso da sessão dos conteúdos |
 | 6 | Criar, galerias e dentro das ferramentas | em andamento na branch: Estúdio do Explorador (página 7c) e a atividade "Crie" da aula nas sete faixas prontos |
 | 7 | Meu espaço, Mural, Recados, ajuda e Oficinas | a fazer |
@@ -30,10 +30,11 @@ Aprovado pela Helena em 24/12/2026: visual das sete faixas, lista do que muda de
 
 ## O que já se sabe de cada lote
 
-- **2.** A cópia da janela na member-shell (`cosmetics/explorador/pecas.tsx`) sai no lote 7. A `AjudaDaAula` ainda precisa chegar à sala das Oficinas (lote 7) e ao tablet da escola (`school-lesson-player.tsx`, lote 4).
+- **2.** A cópia da janela na member-shell (`cosmetics/explorador/pecas.tsx`) sai no lote 7. A `AjudaDaAula` ainda precisa chegar à sala das Oficinas (lote 7). No tablet da escola ela não entra: lá a aula não oferece o pedido à equipe, e a ajuda é "Chamar a professora".
   O alto das páginas (`AltoDaPagina`) já é um só; os títulos à mão que sobraram estão no destaque do curso, no perfil público, no quarto, na sondagem, na entrada e nos mapas, e saem no lote de cada tela.
 - **3.** Telas em `community-kids/src/components/kids/{mural,convivio}`. Servidor: `cohortAllows` em `hub/src/application/access/access-resolution.service.ts` (a Faísca participa do Mural e só lê o Clube) e a frase pronta obrigatória em `thread.service.ts`; baú em `members/src/domain/gamification/coins.ts` e no repositório de gamificação.
-- **4.** Duas funções se perderam no app e voltam aqui: o baú animado do ediSVG (`ChestAnimation`, hoje só no `trail-chest.tsx`, que nenhuma página usa) e o "Acesso até tal dia" do curso com prazo (`CourseAccessExpiry`, hoje só no `course-card.tsx`, também sem uso). Só depois disso os dois arquivos antigos e o `continue-hero.tsx` saem.
+- **4.** Telas em `community-kids/src/components/kids/{inicio,aprender,para-fazer,trilha,curso,aula}`, com as contas em `src/lib` (`inicio`, `aprender`, `trilha`, `curso`, `andamento-da-aula`) e o lugar de cada peça em `src/app/{aula,trilha}.css`. Voltaram o baú animado e o prazo de acesso do curso. Quem sai do fim da aula por um link deixa o fim na tela até a página trocar; a atualização do menu é da troca de página (`lesson-completion-refresh`). A prova de navegador é `tests/jornada-browser.mjs` (`--so`, `--faixa` e `--larguras` aceitam listas).
+  Sem prancha, ficaram como estavam: o tablet da escola (`KidsLessonProgress`) e o palco de gravação (`KidsLessonProgress` e `LessonCelebration`).
 - **5.** Outra sessão está corrigindo os conteúdos dos jogos em `member-shell/src/components/activity-library`, `public/mat-construtor` e `public/computacao-*`. O design só entra ali depois do aviso dela, com o commit na staging. Combinado com ela: a pergunta fica fixa no balão do Zappy; a dica e o retorno entram embaixo, no mesmo balão; e o botão da ação não fica desligado: tocado antes da hora, diz o que falta. Estes arquivos ficam fora da trava até lá.
 - **6.** No Criar do Construtor em diante, com "Continuar" na tela, o "Novo projeto" do alto passa a branco: só um botão amarelo por tela. O Estúdio, o Pinta, o Molda e o Pensa ainda desenham o próprio Ouvir (`FaiscaListen`, `FaiscaZappy`, `pin-fx-ouvir`) e botões `fx-*`. As mesmas peças entram neles.
 
