@@ -87,8 +87,8 @@
                     "version": 1,
                     "prompt": "Hoje é segunda-feira. Que dia da semana será daqui a 24 dias?",
                     "hints": [
-                      "A cada 7 dias volta a ser segunda-feira. Separe as semanas inteiras e veja quantos dias sobram.",
-                      "Ande só os dias que sobraram, começando depois da segunda-feira."
+                      "Uma semana tem 7 dias. Quantas semanas cabem em 24 dias?",
+                      "24 dias são 3 semanas e mais 3 dias. Ande 3 dias depois de segunda-feira."
                     ],
                     "kind": "choice",
                     "config": {
@@ -264,8 +264,8 @@
                     "version": 1,
                     "prompt": "Hoje é segunda-feira. Que dia da semana será daqui a 34 dias?",
                     "hints": [
-                      "A cada 7 dias volta a ser segunda-feira. Separe as semanas inteiras e veja quantos dias sobram.",
-                      "Ande só os dias que sobraram, começando depois da segunda-feira."
+                      "Uma semana tem 7 dias. Quantas semanas cabem em 34 dias?",
+                      "34 dias são 4 semanas e mais 6 dias. Ande 6 dias depois de segunda-feira."
                     ],
                     "kind": "choice",
                     "config": {
@@ -439,10 +439,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é o maior número de três algarismos formado usando 0, 2 e 3 uma única vez?",
+                    "prompt": "Use as cartas 0, 2 e 3, uma vez cada. Qual é o maior número de três algarismos?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "A primeira carta vale mais. Qual é a maior carta?",
+                      "O 3 vai na frente. Das que sobraram, a maior vem em seguida."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -450,10 +450,31 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 320.0,
+                      "value": 320,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "A centena recebe 3, a dezena 2 e a unidade zero."
+                      "misreads": [
+                        {
+                          "value": 302,
+                          "feedback": "Em 302, o 2 está nas unidades. Ele vale mais nas dezenas."
+                        },
+                        {
+                          "value": 230,
+                          "feedback": "230 começa com 2. Há uma carta maior."
+                        },
+                        {
+                          "value": 203,
+                          "feedback": "203 começa com 2. Há uma carta maior."
+                        },
+                        {
+                          "value": 32,
+                          "feedback": "Com zero na frente, 032 é só 32. Ele tem dois algarismos."
+                        },
+                        {
+                          "value": 23,
+                          "feedback": "Com zero na frente, 023 é só 23. Ele tem dois algarismos."
+                        }
+                      ],
+                      "explanation": "O maior algarismo vai na frente: 3 centenas. Depois o 2 e o 0: 320."
                     },
                     "representationTools": "math-board"
                   }
@@ -592,10 +613,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é o maior número de três algarismos formado usando 0, 3 e 4 uma única vez?",
+                    "prompt": "Use as cartas 0, 4, 5 e 7, uma vez cada. Qual é o menor número de quatro algarismos?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "O zero não pode ir na frente. Qual é a menor carta que pode?",
+                      "O 4 vai na frente. Das que sobraram, a menor vem em seguida."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -603,10 +624,31 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 430.0,
+                      "value": 4057,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "A centena recebe 4, a dezena 3 e a unidade zero."
+                      "misreads": [
+                        {
+                          "value": 457,
+                          "feedback": "Com zero na frente, 0457 é só 457. Ele tem três algarismos."
+                        },
+                        {
+                          "value": 4075,
+                          "feedback": "Em 4.075, o 7 está nas dezenas. Um algarismo menor cabe ali."
+                        },
+                        {
+                          "value": 4507,
+                          "feedback": "Em 4.507, o 5 está nas centenas. Um algarismo menor cabe ali."
+                        },
+                        {
+                          "value": 5047,
+                          "feedback": "5.047 começa com 5. Há uma carta menor que pode ir na frente."
+                        },
+                        {
+                          "value": 7540,
+                          "feedback": "7.540 é o maior número. A pergunta quer o menor."
+                        }
+                      ],
+                      "explanation": "O zero não pode ir na frente. Vai o 4, depois o 0, o 5 e o 7: 4.057."
                     },
                     "representationTools": "math-board"
                   }
@@ -745,10 +787,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é o maior número de três algarismos formado usando 0, 4 e 5 uma única vez?",
+                    "prompt": "Use as cartas 0, 4 e 5, uma vez cada. Qual é o maior número de três algarismos?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "A primeira carta vale mais. Qual é a maior carta?",
+                      "O 5 vai na frente. Das que sobraram, a maior vem em seguida."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -756,10 +798,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 540.0,
+                      "value": 540,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "A centena recebe 5, a dezena 4 e a unidade zero."
+                      "misreads": [
+                        {
+                          "value": 54,
+                          "feedback": "Em 54 faltou usar o zero."
+                        },
+                        {
+                          "value": 504,
+                          "feedback": "Em 504, o 4 está nas unidades. Ele vale mais nas dezenas."
+                        },
+                        {
+                          "value": 405,
+                          "feedback": "405 é o menor, não o maior."
+                        },
+                        {
+                          "value": 450,
+                          "feedback": "450 começa com 4. O 5 vale mais nas centenas."
+                        }
+                      ],
+                      "explanation": "O maior algarismo vai na frente: 5. Depois o 4 e o 0: 540."
                     },
                     "representationTools": "math-board"
                   }
@@ -898,10 +957,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é o maior número de três algarismos formado usando 0, 5 e 6 uma única vez?",
+                    "prompt": "Use as cartas 0, 3, 5 e 8, uma vez cada. Qual é o maior número ímpar de quatro algarismos?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Um número ímpar termina em 1, 3, 5, 7 ou 9. Quais cartas servem para o fim?",
+                      "O 8 vai na frente. Compare terminar em 3 e terminar em 5."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -909,10 +968,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 650.0,
+                      "value": 8503,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "A centena recebe 6, a dezena 5 e a unidade zero."
+                      "misreads": [
+                        {
+                          "value": 8530,
+                          "feedback": "8.530 termina em 0. Ele é par."
+                        },
+                        {
+                          "value": 8305,
+                          "feedback": "8.305 é ímpar, mas há um maior. O 5 vale mais nas centenas."
+                        },
+                        {
+                          "value": 5803,
+                          "feedback": "5.803 começa com 5. Há uma carta maior."
+                        },
+                        {
+                          "value": 853,
+                          "feedback": "Em 853 faltou usar o zero."
+                        }
+                      ],
+                      "explanation": "Para ser ímpar, termina em 3 ou em 5. O maior é 8.503."
                     },
                     "representationTools": "math-board"
                   }
@@ -1051,10 +1127,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um polígono convexo tem 5 lados. Em quantos triângulos ele se divide ao traçar todas as diagonais a partir de um vértice?",
+                    "prompt": "Uma figura tem 5 cantos. Do canto dourado saem linhas até os cantos que não são vizinhos dele. Quantos triângulos aparecem?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Ligue o ponto dourado aos cantos que não estão ao lado dele.",
+                      "Agora conte os pedaços, um por um, de um lado até o outro."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1062,10 +1138,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 3.0,
+                      "value": 3,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "De um vértice, a divisão produz n−2: 5−2=3."
+                      "misreads": [
+                        {
+                          "value": 2,
+                          "feedback": "2 é o número de linhas. Conte os pedaços."
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "5 é o número de cantos."
+                        },
+                        {
+                          "value": 4,
+                          "feedback": "4 é um pedaço a mais. Conte de novo, um por um."
+                        }
+                      ],
+                      "explanation": "São sempre 2 a menos que o número de lados: 5 − 2 = 3."
                     },
                     "representationTools": "math-board"
                   }
@@ -1204,10 +1293,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um polígono convexo tem 6 lados. Em quantos triângulos ele se divide ao traçar todas as diagonais a partir de um vértice?",
+                    "prompt": "Uma figura tem 6 cantos. Do canto dourado saem linhas até os cantos que não são vizinhos dele. Quantos triângulos aparecem?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Ligue o ponto dourado aos cantos que não estão ao lado dele.",
+                      "Agora conte os pedaços, um por um, de um lado até o outro."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1215,10 +1304,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 4.0,
+                      "value": 4,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "De um vértice, a divisão produz n−2: 6−2=4."
+                      "misreads": [
+                        {
+                          "value": 3,
+                          "feedback": "3 é o número de linhas. Conte os pedaços."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "6 é o número de cantos."
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "5 é um pedaço a mais. Conte de novo, um por um."
+                        }
+                      ],
+                      "explanation": "São sempre 2 a menos que o número de lados: 6 − 2 = 4."
                     },
                     "representationTools": "math-board"
                   }
@@ -1357,10 +1459,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um polígono convexo tem 7 lados. Em quantos triângulos ele se divide ao traçar todas as diagonais a partir de um vértice?",
+                    "prompt": "Uma figura tem 8 cantos. Do canto dourado saem linhas até os cantos que não são vizinhos dele. Quantos triângulos aparecem?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "O canto dourado não se liga aos 2 vizinhos nem a ele mesmo.",
+                      "São 5 linhas. Quantos pedaços 5 linhas formam?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1368,10 +1470,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 5.0,
+                      "value": 6,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "De um vértice, a divisão produz n−2: 7−2=5."
+                      "misreads": [
+                        {
+                          "value": 5,
+                          "feedback": "5 é o número de linhas. Conte os pedaços."
+                        },
+                        {
+                          "value": 8,
+                          "feedback": "8 é o número de cantos."
+                        },
+                        {
+                          "value": 7,
+                          "feedback": "7 é um pedaço a mais. O canto dourado e os 2 vizinhos dele não têm linha."
+                        },
+                        {
+                          "value": 4,
+                          "feedback": "4 são os triângulos de uma figura de 6 cantos."
+                        }
+                      ],
+                      "explanation": "São sempre 2 a menos que o número de lados: 8 − 2 = 6."
                     },
                     "representationTools": "math-board"
                   }
@@ -1510,10 +1629,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um polígono convexo tem 8 lados. Em quantos triângulos ele se divide ao traçar todas as diagonais a partir de um vértice?",
+                    "prompt": "Numa figura, as linhas que saem do canto dourado formaram 7 triângulos. Quantos cantos a figura tem?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Com 5 cantos aparecem 3 triângulos. Com 6 cantos, 4.",
+                      "Os triângulos são sempre 2 a menos que os cantos."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1521,10 +1640,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 6.0,
+                      "value": 9,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "De um vértice, a divisão produz n−2: 8−2=6."
+                      "misreads": [
+                        {
+                          "value": 7,
+                          "feedback": "7 é o número de triângulos. A pergunta quer os cantos."
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "5 é 7 menos 2. A figura tem mais cantos do que triângulos."
+                        },
+                        {
+                          "value": 8,
+                          "feedback": "Com 8 cantos aparecem 6 triângulos."
+                        },
+                        {
+                          "value": 10,
+                          "feedback": "Com 10 cantos aparecem 8 triângulos."
+                        }
+                      ],
+                      "explanation": "Os triângulos são 2 a menos que os cantos: 9 − 2 = 7."
                     },
                     "representationTools": "math-board"
                   }
@@ -1663,10 +1799,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Você distribui 3 peças em 2 caixas. Qual é a menor quantidade que alguma caixa certamente terá, ou mais?",
+                    "prompt": "Guarde 3 bolinhas em 2 caixas. A caixa mais cheia deve ter o menor número possível. Quantas bolinhas ela terá?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Ponha uma bolinha em cada caixa. Quantas sobraram?",
+                      "Sobrou 1 bolinha. Ela entra em qualquer uma das caixas."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1674,10 +1810,15 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 2.0,
+                      "value": 2,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Se cada caixa tivesse no máximo uma, só caberiam 2 peças."
+                      "misreads": [
+                        {
+                          "value": 3,
+                          "feedback": "Uma caixa ficou com 3. Dá para ficar com menos."
+                        }
+                      ],
+                      "explanation": "Uma em cada caixa são 2. A terceira vai para uma delas: 2 bolinhas."
                     },
                     "representationTools": "math-board"
                   }
@@ -1816,10 +1957,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Você distribui 4 peças em 3 caixas. Qual é a menor quantidade que alguma caixa certamente terá, ou mais?",
+                    "prompt": "Guarde 7 bolinhas em 3 caixas. A caixa mais cheia deve ter o menor número possível. Quantas bolinhas ela terá?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Ponha uma em cada caixa e repita. Quantas sobram no fim?",
+                      "Com 2 em cada caixa já foram 6. Falta guardar 1."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1827,10 +1968,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 2.0,
+                      "value": 3,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Se cada caixa tivesse no máximo uma, só caberiam 3 peças."
+                      "misreads": [
+                        {
+                          "value": 4,
+                          "feedback": "Uma caixa ficou com 4. Dá para ficar com menos."
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "Uma caixa ficou com 5. Dá para ficar com menos."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "Uma caixa ficou com 6. Dá para ficar com menos."
+                        },
+                        {
+                          "value": 7,
+                          "feedback": "Todas ficaram na mesma caixa. Dá para ficar com menos."
+                        }
+                      ],
+                      "explanation": "Com 2 em cada caixa cabem 6. A outra vai para uma delas: 3 bolinhas."
                     },
                     "representationTools": "math-board"
                   }
@@ -1969,10 +2127,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Você distribui 5 peças em 4 caixas. Qual é a menor quantidade que alguma caixa certamente terá, ou mais?",
+                    "prompt": "Guarde 13 bolinhas em 4 caixas. A caixa mais cheia deve ter o menor número possível. Quantas bolinhas ela terá?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Reparta por igual primeiro. Quantas cabem em cada caixa?",
+                      "Com 3 em cada caixa já foram 12. Falta guardar 1."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1980,10 +2138,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 2.0,
+                      "value": 4,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Se cada caixa tivesse no máximo uma, só caberiam 4 peças."
+                      "misreads": [
+                        {
+                          "value": 3,
+                          "feedback": "Com 3 em cada caixa cabem 12. São 13 bolinhas."
+                        },
+                        {
+                          "value": 13,
+                          "feedback": "Com 13, todas estão na mesma caixa. Dá para ficar com menos."
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "Com 5 na mais cheia, outra caixa tem menos de 3. Dá para repartir melhor."
+                        },
+                        {
+                          "value": 9,
+                          "feedback": "9 é 13 menos 4. Reparta as bolinhas entre as caixas."
+                        }
+                      ],
+                      "explanation": "Com 3 em cada caixa cabem 12. A outra vai para uma delas: 4 bolinhas."
                     },
                     "representationTools": "math-board"
                   }
@@ -2122,10 +2297,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Você distribui 6 peças em 5 caixas. Qual é a menor quantidade que alguma caixa certamente terá, ou mais?",
+                    "prompt": "Há 15 crianças na sala. A semana tem 7 dias. Pelo menos quantas delas nasceram no mesmo dia da semana?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Espalhe as crianças pelos 7 dias, o mais igual que der.",
+                      "Com 2 em cada dia já foram 14. Falta 1 criança."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2133,10 +2308,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 2.0,
+                      "value": 3,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Se cada caixa tivesse no máximo uma, só caberiam 5 peças."
+                      "misreads": [
+                        {
+                          "value": 2,
+                          "feedback": "Com 2 em cada dia são só 14 crianças. São 15."
+                        },
+                        {
+                          "value": 7,
+                          "feedback": "7 é o número de dias da semana."
+                        },
+                        {
+                          "value": 8,
+                          "feedback": "8 é 15 menos 7. Reparta as crianças entre os dias."
+                        },
+                        {
+                          "value": 15,
+                          "feedback": "Todas no mesmo dia pode acontecer, mas não é certeza."
+                        }
+                      ],
+                      "explanation": "Com 2 em cada dia da semana são 14 crianças. A outra repete um dia: 3."
                     },
                     "representationTools": "math-board"
                   }
@@ -2234,7 +2426,7 @@
           },
           {
             "key": "transferir",
-            "statement": "Aplicar a relação em um caso diferente e justificar por fala, desenho ou escrita.",
+            "statement": "Registrar a resposta e observar a devolutiva para revisar a estratégia.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -2291,10 +2483,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Antes de montar, as peças têm, respectivamente, 5, 1, 6 unidades. Quantas unidades há ao todo? Conte todas as camadas.",
+                    "prompt": "Um bloco foi feito com 3 peças. Elas têm 5, 1 e 6 cubinhos. Quantos cubinhos tem o bloco?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Olhe uma peça de cada vez. Quantos cubinhos tem cada uma?",
+                      "As peças têm 5, 1 e 6 cubinhos. Junte os três números."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2302,10 +2494,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 12.0,
+                      "value": 12,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Some as células de cada peça. O alvo completo tem 3×2×2=12 unidades."
+                      "misreads": [
+                        {
+                          "value": 3,
+                          "feedback": "3 é o número de peças. A pergunta quer os cubinhos."
+                        },
+                        {
+                          "value": 11,
+                          "feedback": "11 junta só as peças de 5 e de 6. Falta a de 1."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "6 é só a peça maior."
+                        }
+                      ],
+                      "explanation": "Junte os cubinhos das 3 peças: 5 + 1 + 6 = 12."
                     },
                     "representationTools": "math-board",
                     "figure": {
@@ -2455,11 +2660,10 @@
                   "interaction": {
                     "version": 1,
                     "kind": "pieces",
-                    "prompt": "Cubra o alvo com todas as peças, sem sobreposição e sem espaços vazios.",
+                    "prompt": "Complete o bloco com as peças 2 e 3. Nenhum lugar pode ficar vazio.",
                     "hints": [
-                      "Procure os cantos e as bordas do alvo.",
-                      "Compare a peça escolhida em outra orientação.",
-                      "Nos sólidos, confira também uma vista diferente antes de concluir."
+                      "Comece pela peça maior. Ela só cabe de um jeito.",
+                      "A Peça 3 fica na direita e no fundo de cima. A Peça 2 fecha o lugar que sobrar."
                     ],
                     "config": {
                       "challenge": {
@@ -2582,24 +2786,40 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Duas construções diferentes podem ter a mesma vista de frente? Mostre um exemplo e diga qual outra informação ajudaria a distingui-las.",
+                    "prompt": "Uma peça está com a ponta vermelha para a direita. Ela dá meia volta. Para onde a ponta aponta agora?",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Meia volta são 2 quartos de volta. Dê o primeiro.",
+                      "Depois de 1 quarto, a ponta está para baixo. Gire mais 1 quarto."
                     ],
-                    "kind": "justification",
+                    "kind": "choice",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Para baixo"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Para a direita"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Para a esquerda"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "Para cima"
+                        }
+                      ]
                     },
                     "solution": {
-                      "sampleResponse": "Sim. Uma fileira de dois cubos e duas fileiras idênticas colocadas uma atrás da outra têm a mesma vista frontal de altura um. Uma vista superior ou lateral pode revelar a profundidade.",
-                      "rubric": [
-                        "Constrói ou descreve dois exemplos válidos.",
-                        "Confere a mesma projeção frontal.",
-                        "Aponta uma informação que distingue os exemplos."
-                      ],
-                      "explanation": "Sim. Uma fileira de dois cubos e duas fileiras idênticas colocadas uma atrás da outra têm a mesma vista frontal de altura um. Uma vista superior ou lateral pode revelar a profundidade."
+                      "answerId": "opcao-3",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Para baixo é só 1 quarto de volta. Meia volta gira mais.",
+                        "opcao-2": "Para a direita é como ela estava no começo.",
+                        "opcao-4": "Para cima são 3 quartos de volta. Meia volta gira menos."
+                      },
+                      "explanation": "Meia volta são 2 quartos: da direita para baixo e de baixo para a esquerda."
                     },
                     "representationTools": "math-board"
                   }

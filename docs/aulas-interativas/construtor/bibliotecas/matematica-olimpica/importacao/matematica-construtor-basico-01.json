@@ -164,11 +164,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Em uma caixa há 6 pares de meias. Quantas meias há na caixa?",
+                    "prompt": "Há 6 pares de meias na caixa. Quantas meias há ao todo?",
                     "hints": [
-                      "Leia de novo: o que a pergunta quer saber?",
-                      "Lembre o que a missão explicou. Para não errar a contagem, escolha uma ordem e siga sempre ela.",
-                      "Veja como se resolve. Cada par tem 2 meias: 2, 4, 6, 8, 10, 12."
+                      "Marque um par. Já são 2 meias.",
+                      "Continue de 2 em 2, um par de cada vez, até o sexto par."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -181,7 +180,11 @@
                       "misreads": [
                         {
                           "value": 6,
-                          "feedback": "6 é o número de pares; cada par tem 2 meias."
+                          "feedback": "6 é o número de pares. Cada par tem 2 meias."
+                        },
+                        {
+                          "value": 8,
+                          "feedback": "8 é 6 mais 2. São 6 pares, e cada um tem 2 meias."
                         }
                       ],
                       "explanation": "Cada par tem 2 meias: 2, 4, 6, 8, 10, 12."
@@ -214,36 +217,35 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Lia contou os dedos de 4 mãos. Qual é a forma mais rápida de saber o total?",
+                    "prompt": "Debinha quer contar os dedos de 4 mãos bem depressa. Qual é o melhor jeito?",
                     "hints": [
-                      "Leia de novo: o que a pergunta quer saber?",
-                      "Lembre o que a missão explicou. Para não errar a contagem, escolha uma ordem e siga sempre ela.",
-                      "Veja como se resolve. Cada mão tem 5 dedos; 4 mãos dão 20 dedos."
+                      "Olhe uma mão só. Quantos dedos ela tem?",
+                      "Cada mão aumenta a conta em 5. Qual jeito anda de 5 em 5?"
                     ],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
-                          "id": "opcao-6bdf18c85fd161459b6f024d",
-                          "label": "Contar de 2 em 2 até 8"
+                          "id": "opcao-1",
+                          "label": "Contar de 2 em 2: 2, 4, 6, 8"
                         },
                         {
-                          "id": "opcao-f1e10d23fc97ad2773df9318",
-                          "label": "Contar de 1 em 1 até 4"
-                        },
-                        {
-                          "id": "opcao-005b4ad7db4daee4d10c110b",
+                          "id": "opcao-2",
                           "label": "Contar de 5 em 5: 5, 10, 15, 20"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Contar as mãos: 1, 2, 3, 4"
                         }
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-005b4ad7db4daee4d10c110b",
+                      "answerId": "opcao-2",
                       "feedbackByChoiceId": {
-                        "opcao-6bdf18c85fd161459b6f024d": "Contar de 2 em 2 até 8 daria 8 dedos, mas cada mão tem 5. Cada mão tem 5 dedos; 4 mãos dão 20 dedos.",
-                        "opcao-f1e10d23fc97ad2773df9318": "Contar até 4 conta as mãos, não os dedos. Cada mão tem 5 dedos; 4 mãos dão 20 dedos."
+                        "opcao-1": "Assim cada mão fica com 2 dedos. Ela tem 5.",
+                        "opcao-3": "4 é o número de mãos. A pergunta quer os dedos."
                       },
-                      "explanation": "Cada mão tem 5 dedos; 4 mãos dão 20 dedos."
+                      "explanation": "Cada mão tem 5 dedos. De 5 em 5, as 4 mãos dão 20 dedos."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -273,11 +275,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Em uma estante há 3 prateleiras com 10 livros em cada uma. Quantos livros há na estante?",
+                    "prompt": "Uma estante tem 3 prateleiras. Em cada uma há 10 livros. Quantos livros há ao todo?",
                     "hints": [
-                      "Leia de novo: o que a pergunta quer saber?",
-                      "Lembre o que a missão explicou. Para não errar a contagem, escolha uma ordem e siga sempre ela.",
-                      "Veja como se resolve. 10, 20, 30: três grupos de 10."
+                      "Marque a primeira prateleira. Já são 10 livros.",
+                      "Cada prateleira aumenta a conta em 10. Ainda faltam 2."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -290,10 +291,18 @@
                       "misreads": [
                         {
                           "value": 13,
-                          "feedback": "Somou 3 com 10; são 3 grupos de 10 livros."
+                          "feedback": "13 é 10 mais 3. São 3 prateleiras, e cada uma tem 10 livros."
+                        },
+                        {
+                          "value": 10,
+                          "feedback": "10 são os livros de 1 prateleira só."
+                        },
+                        {
+                          "value": 20,
+                          "feedback": "20 são os livros de 2 prateleiras. A estante tem 3."
                         }
                       ],
-                      "explanation": "10, 20, 30: três grupos de 10."
+                      "explanation": "São 3 grupos de 10: 10, 20, 30 livros."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -323,36 +332,35 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Pedro quer contar as cadeiras de uma sala sem se perder. O que ele deve fazer?",
+                    "prompt": "Dedé quer contar as cadeiras da sala sem se perder. O que ele deve fazer?",
                     "hints": [
-                      "Leia de novo: o que a pergunta quer saber?",
-                      "Lembre o que a missão explicou. Para não errar a contagem, escolha uma ordem e siga sempre ela.",
-                      "Veja como se resolve. Uma ordem fixa evita pular ou repetir cadeiras."
+                      "Marque as fileiras no desenho. Dá para ver quais já foram contadas?",
+                      "Procure o jeito que diz por onde começar e para onde ir depois."
                     ],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
-                          "id": "opcao-d5d7adc17115c16473ed184f",
-                          "label": "Contar as cadeiras que estão mais perto primeiro"
+                          "id": "opcao-1",
+                          "label": "Começar pelas cadeiras mais perto"
                         },
                         {
-                          "id": "opcao-8c7764381a9db8aa46b78b2c",
-                          "label": "Contar bem rápido para não esquecer"
+                          "id": "opcao-2",
+                          "label": "Contar bem rápido"
                         },
                         {
-                          "id": "opcao-0d5e8757279ca8cc0e2655b3",
-                          "label": "Contar fileira por fileira, sempre na mesma ordem"
+                          "id": "opcao-3",
+                          "label": "Contar uma fileira de cada vez, na ordem"
                         }
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-0d5e8757279ca8cc0e2655b3",
+                      "answerId": "opcao-3",
                       "feedbackByChoiceId": {
-                        "opcao-d5d7adc17115c16473ed184f": "Começar pelas mais perto mistura as fileiras e alguma cadeira pode ficar de fora. Uma ordem fixa evita pular ou repetir cadeiras.",
-                        "opcao-8c7764381a9db8aa46b78b2c": "Contar rápido sem ordem é o jeito mais fácil de errar. Uma ordem fixa evita pular ou repetir cadeiras."
+                        "opcao-1": "As mais perto estão em fileiras diferentes. Alguma cadeira pode ficar de fora.",
+                        "opcao-2": "Contar rápido não mostra quais cadeiras já foram contadas."
                       },
-                      "explanation": "Uma ordem fixa evita pular ou repetir cadeiras."
+                      "explanation": "Com uma fileira de cada vez, nenhuma cadeira fica de fora nem é contada de novo."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -382,11 +390,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um triciclo tem 3 rodas. Quantas rodas têm 5 triciclos?",
+                    "prompt": "Na garagem há 4 triciclos e 3 bicicletas. Quantas rodas há ao todo?",
                     "hints": [
-                      "Leia de novo: o que a pergunta quer saber?",
-                      "Lembre o que a missão explicou. Para não errar a contagem, escolha uma ordem e siga sempre ela.",
-                      "Veja como se resolve. 3, 6, 9, 12, 15."
+                      "Conte primeiro só os triciclos, de 3 em 3.",
+                      "Os triciclos têm 12 rodas. Agora continue com as bicicletas, de 2 em 2."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -394,15 +401,27 @@
                       "acceptedForms": ["integer", "decimal"]
                     },
                     "solution": {
-                      "value": 15,
+                      "value": 18,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 8,
-                          "feedback": "Somou 3 com 5; são 5 grupos de 3 rodas."
+                          "value": 21,
+                          "feedback": "21 conta 3 rodas em todos. A bicicleta tem 2."
+                        },
+                        {
+                          "value": 7,
+                          "feedback": "7 é o número de brinquedos. A pergunta quer as rodas."
+                        },
+                        {
+                          "value": 14,
+                          "feedback": "14 conta 2 rodas em todos. O triciclo tem 3."
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "12 são só as rodas dos triciclos."
                         }
                       ],
-                      "explanation": "3, 6, 9, 12, 15."
+                      "explanation": "Triciclos: 4 × 3 = 12 rodas. Bicicletas: 3 × 2 = 6 rodas. 12 + 6 = 18."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -432,36 +451,35 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Ana contou as pernas de 4 cachorros e chegou a 16. Como ela pode conferir?",
+                    "prompt": "Debinha contou as pernas de 4 cachorros e achou 16. Como ela pode conferir?",
                     "hints": [
-                      "Leia de novo: o que a pergunta quer saber?",
-                      "Lembre o que a missão explicou. Para não errar a contagem, escolha uma ordem e siga sempre ela.",
-                      "Veja como se resolve. Cada cachorro tem 4 pernas; 4 grupos de 4 são 16."
+                      "Olhe um cachorro só. Quantas pernas ele tem?",
+                      "Cada cachorro aumenta a conta em 4. Qual jeito anda de 4 em 4?"
                     ],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
-                          "id": "opcao-b7cd7a1d1024fb31a641bfa9",
-                          "label": "Contar os cachorros de novo: 1, 2, 3, 4"
-                        },
-                        {
-                          "id": "opcao-da19aba73d34eb0fc6660dd3",
-                          "label": "Contar de 2 em 2: 2, 4, 6, 8"
-                        },
-                        {
-                          "id": "opcao-6d4c9d454867db9132751e96",
+                          "id": "opcao-1",
                           "label": "Contar de 4 em 4: 4, 8, 12, 16"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Contar os cachorros: 1, 2, 3, 4"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Contar de 2 em 2: 2, 4, 6, 8"
                         }
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-6d4c9d454867db9132751e96",
+                      "answerId": "opcao-1",
                       "feedbackByChoiceId": {
-                        "opcao-b7cd7a1d1024fb31a641bfa9": "Contar os cachorros confere quantos animais há, não quantas pernas. Cada cachorro tem 4 pernas; 4 grupos de 4 são 16.",
-                        "opcao-da19aba73d34eb0fc6660dd3": "2, 4, 6, 8 são as pernas de 4 pessoas; cachorro tem 4 pernas, então os grupos são de 4. Cada cachorro tem 4 pernas; 4 grupos de 4 são 16."
+                        "opcao-2": "4 é o número de cachorros. A conta dela foi de pernas.",
+                        "opcao-3": "Assim cada cachorro fica com 2 pernas. Ele tem 4."
                       },
-                      "explanation": "Cada cachorro tem 4 pernas; 4 grupos de 4 são 16."
+                      "explanation": "Cada cachorro tem 4 pernas. De 4 em 4, os 4 cachorros dão 16."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -491,11 +509,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Em uma fila há 8 crianças. Entre cada duas crianças vizinhas há um espaço. Quantos espaços há na fila?",
+                    "prompt": "Há 8 crianças em fila. Entre duas crianças vizinhas há um espaço. Quantos espaços há na fila?",
                     "hints": [
-                      "Leia de novo: o que a pergunta quer saber?",
-                      "Lembre o que a missão explicou. Para não errar a contagem, escolha uma ordem e siga sempre ela.",
-                      "Veja como se resolve. 8 crianças formam 7 espaços entre vizinhas: sempre um a menos."
+                      "Com 2 crianças há 1 espaço. E com 3 crianças?",
+                      "Toque nos espaços do desenho. Não conte as pontas da fila."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -508,10 +525,18 @@
                       "misreads": [
                         {
                           "value": 8,
-                          "feedback": "Os espaços ficam entre as crianças; são um a menos do que elas."
+                          "feedback": "8 é o número de crianças. Depois da última não há espaço."
+                        },
+                        {
+                          "value": 9,
+                          "feedback": "9 conta as duas pontas da fila. Lá não há criança dos dois lados."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "6 deixa um espaço sem contar."
                         }
                       ],
-                      "explanation": "8 crianças formam 7 espaços entre vizinhas: sempre um a menos."
+                      "explanation": "Cada espaço fica entre 2 crianças. Com 8 crianças são 7 espaços."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -541,36 +566,40 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Em uma caixa há 2 dúzias de ovos. Quantos ovos são?",
+                    "prompt": "Há 2 dúzias de ovos na mesa. Quantos ovos são?",
                     "hints": [
-                      "Leia de novo: o que a pergunta quer saber?",
-                      "Lembre o que a missão explicou. Para não errar a contagem, escolha uma ordem e siga sempre ela.",
-                      "Veja como se resolve. Uma dúzia são 12; duas dúzias são 12 + 12 = 24."
+                      "Uma dúzia são 12. Marque a primeira caixa.",
+                      "Agora junte os 12 da outra caixa: 12 + 12."
                     ],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
-                          "id": "opcao-c2356069e9d1e79ca9243781",
-                          "label": "24"
-                        },
-                        {
-                          "id": "opcao-6b51d431df5d7f141cbececc",
+                          "id": "opcao-1",
                           "label": "12"
                         },
                         {
-                          "id": "opcao-f5ca38f748a1d6eaf726b8a4",
+                          "id": "opcao-2",
+                          "label": "24"
+                        },
+                        {
+                          "id": "opcao-3",
                           "label": "20"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "14"
                         }
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-c2356069e9d1e79ca9243781",
+                      "answerId": "opcao-2",
                       "feedbackByChoiceId": {
-                        "opcao-6b51d431df5d7f141cbececc": "12 é uma dúzia só. Uma dúzia são 12; duas dúzias são 12 + 12 = 24.",
-                        "opcao-f5ca38f748a1d6eaf726b8a4": "Uma dúzia tem 12, não 10. Uma dúzia são 12; duas dúzias são 12 + 12 = 24."
+                        "opcao-1": "12 é 1 dúzia só. São 2 dúzias.",
+                        "opcao-3": "20 é 10 mais 10. Uma dúzia tem 12 ovos.",
+                        "opcao-4": "14 é 12 mais 2. São 2 grupos de 12."
                       },
-                      "explanation": "Uma dúzia são 12; duas dúzias são 12 + 12 = 24."
+                      "explanation": "Uma dúzia são 12 ovos. Duas dúzias: 12 + 12 = 24."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -627,11 +656,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Em uma caixa há 6 pares de meias. Quantas meias há na caixa?",
+                    "prompt": "Há 6 pares de meias na caixa. Quantas meias há ao todo?",
                     "hints": [
-                      "Leia de novo: o que a pergunta quer saber?",
-                      "Lembre o que a missão explicou. Para não errar a contagem, escolha uma ordem e siga sempre ela.",
-                      "Veja como se resolve. Cada par tem 2 meias: 2, 4, 6, 8, 10, 12."
+                      "Marque um par. Já são 2 meias.",
+                      "Continue de 2 em 2, um par de cada vez, até o sexto par."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -644,7 +672,11 @@
                       "misreads": [
                         {
                           "value": 6,
-                          "feedback": "6 é o número de pares; cada par tem 2 meias."
+                          "feedback": "6 é o número de pares. Cada par tem 2 meias."
+                        },
+                        {
+                          "value": 8,
+                          "feedback": "8 é 6 mais 2. São 6 pares, e cada um tem 2 meias."
                         }
                       ],
                       "explanation": "Cada par tem 2 meias: 2, 4, 6, 8, 10, 12."
@@ -677,36 +709,35 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Lia contou os dedos de 4 mãos. Qual é a forma mais rápida de saber o total?",
+                    "prompt": "Debinha quer contar os dedos de 4 mãos bem depressa. Qual é o melhor jeito?",
                     "hints": [
-                      "Leia de novo: o que a pergunta quer saber?",
-                      "Lembre o que a missão explicou. Para não errar a contagem, escolha uma ordem e siga sempre ela.",
-                      "Veja como se resolve. Cada mão tem 5 dedos; 4 mãos dão 20 dedos."
+                      "Olhe uma mão só. Quantos dedos ela tem?",
+                      "Cada mão aumenta a conta em 5. Qual jeito anda de 5 em 5?"
                     ],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
-                          "id": "opcao-6bdf18c85fd161459b6f024d",
-                          "label": "Contar de 2 em 2 até 8"
+                          "id": "opcao-1",
+                          "label": "Contar de 2 em 2: 2, 4, 6, 8"
                         },
                         {
-                          "id": "opcao-f1e10d23fc97ad2773df9318",
-                          "label": "Contar de 1 em 1 até 4"
-                        },
-                        {
-                          "id": "opcao-005b4ad7db4daee4d10c110b",
+                          "id": "opcao-2",
                           "label": "Contar de 5 em 5: 5, 10, 15, 20"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Contar as mãos: 1, 2, 3, 4"
                         }
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-005b4ad7db4daee4d10c110b",
+                      "answerId": "opcao-2",
                       "feedbackByChoiceId": {
-                        "opcao-6bdf18c85fd161459b6f024d": "Contar de 2 em 2 até 8 daria 8 dedos, mas cada mão tem 5. Cada mão tem 5 dedos; 4 mãos dão 20 dedos.",
-                        "opcao-f1e10d23fc97ad2773df9318": "Contar até 4 conta as mãos, não os dedos. Cada mão tem 5 dedos; 4 mãos dão 20 dedos."
+                        "opcao-1": "Assim cada mão fica com 2 dedos. Ela tem 5.",
+                        "opcao-3": "4 é o número de mãos. A pergunta quer os dedos."
                       },
-                      "explanation": "Cada mão tem 5 dedos; 4 mãos dão 20 dedos."
+                      "explanation": "Cada mão tem 5 dedos. De 5 em 5, as 4 mãos dão 20 dedos."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -736,11 +767,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Em uma estante há 3 prateleiras com 10 livros em cada uma. Quantos livros há na estante?",
+                    "prompt": "Uma estante tem 3 prateleiras. Em cada uma há 10 livros. Quantos livros há ao todo?",
                     "hints": [
-                      "Leia de novo: o que a pergunta quer saber?",
-                      "Lembre o que a missão explicou. Para não errar a contagem, escolha uma ordem e siga sempre ela.",
-                      "Veja como se resolve. 10, 20, 30: três grupos de 10."
+                      "Marque a primeira prateleira. Já são 10 livros.",
+                      "Cada prateleira aumenta a conta em 10. Ainda faltam 2."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -753,10 +783,18 @@
                       "misreads": [
                         {
                           "value": 13,
-                          "feedback": "Somou 3 com 10; são 3 grupos de 10 livros."
+                          "feedback": "13 é 10 mais 3. São 3 prateleiras, e cada uma tem 10 livros."
+                        },
+                        {
+                          "value": 10,
+                          "feedback": "10 são os livros de 1 prateleira só."
+                        },
+                        {
+                          "value": 20,
+                          "feedback": "20 são os livros de 2 prateleiras. A estante tem 3."
                         }
                       ],
-                      "explanation": "10, 20, 30: três grupos de 10."
+                      "explanation": "São 3 grupos de 10: 10, 20, 30 livros."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -786,36 +824,35 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Pedro quer contar as cadeiras de uma sala sem se perder. O que ele deve fazer?",
+                    "prompt": "Dedé quer contar as cadeiras da sala sem se perder. O que ele deve fazer?",
                     "hints": [
-                      "Leia de novo: o que a pergunta quer saber?",
-                      "Lembre o que a missão explicou. Para não errar a contagem, escolha uma ordem e siga sempre ela.",
-                      "Veja como se resolve. Uma ordem fixa evita pular ou repetir cadeiras."
+                      "Marque as fileiras no desenho. Dá para ver quais já foram contadas?",
+                      "Procure o jeito que diz por onde começar e para onde ir depois."
                     ],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
-                          "id": "opcao-d5d7adc17115c16473ed184f",
-                          "label": "Contar as cadeiras que estão mais perto primeiro"
+                          "id": "opcao-1",
+                          "label": "Começar pelas cadeiras mais perto"
                         },
                         {
-                          "id": "opcao-8c7764381a9db8aa46b78b2c",
-                          "label": "Contar bem rápido para não esquecer"
+                          "id": "opcao-2",
+                          "label": "Contar bem rápido"
                         },
                         {
-                          "id": "opcao-0d5e8757279ca8cc0e2655b3",
-                          "label": "Contar fileira por fileira, sempre na mesma ordem"
+                          "id": "opcao-3",
+                          "label": "Contar uma fileira de cada vez, na ordem"
                         }
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-0d5e8757279ca8cc0e2655b3",
+                      "answerId": "opcao-3",
                       "feedbackByChoiceId": {
-                        "opcao-d5d7adc17115c16473ed184f": "Começar pelas mais perto mistura as fileiras e alguma cadeira pode ficar de fora. Uma ordem fixa evita pular ou repetir cadeiras.",
-                        "opcao-8c7764381a9db8aa46b78b2c": "Contar rápido sem ordem é o jeito mais fácil de errar. Uma ordem fixa evita pular ou repetir cadeiras."
+                        "opcao-1": "As mais perto estão em fileiras diferentes. Alguma cadeira pode ficar de fora.",
+                        "opcao-2": "Contar rápido não mostra quais cadeiras já foram contadas."
                       },
-                      "explanation": "Uma ordem fixa evita pular ou repetir cadeiras."
+                      "explanation": "Com uma fileira de cada vez, nenhuma cadeira fica de fora nem é contada de novo."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -845,11 +882,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um triciclo tem 3 rodas. Quantas rodas têm 5 triciclos?",
+                    "prompt": "Na garagem há 4 triciclos e 3 bicicletas. Quantas rodas há ao todo?",
                     "hints": [
-                      "Leia de novo: o que a pergunta quer saber?",
-                      "Lembre o que a missão explicou. Para não errar a contagem, escolha uma ordem e siga sempre ela.",
-                      "Veja como se resolve. 3, 6, 9, 12, 15."
+                      "Conte primeiro só os triciclos, de 3 em 3.",
+                      "Os triciclos têm 12 rodas. Agora continue com as bicicletas, de 2 em 2."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -857,15 +893,27 @@
                       "acceptedForms": ["integer", "decimal"]
                     },
                     "solution": {
-                      "value": 15,
+                      "value": 18,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 8,
-                          "feedback": "Somou 3 com 5; são 5 grupos de 3 rodas."
+                          "value": 21,
+                          "feedback": "21 conta 3 rodas em todos. A bicicleta tem 2."
+                        },
+                        {
+                          "value": 7,
+                          "feedback": "7 é o número de brinquedos. A pergunta quer as rodas."
+                        },
+                        {
+                          "value": 14,
+                          "feedback": "14 conta 2 rodas em todos. O triciclo tem 3."
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "12 são só as rodas dos triciclos."
                         }
                       ],
-                      "explanation": "3, 6, 9, 12, 15."
+                      "explanation": "Triciclos: 4 × 3 = 12 rodas. Bicicletas: 3 × 2 = 6 rodas. 12 + 6 = 18."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -895,36 +943,35 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Ana contou as pernas de 4 cachorros e chegou a 16. Como ela pode conferir?",
+                    "prompt": "Debinha contou as pernas de 4 cachorros e achou 16. Como ela pode conferir?",
                     "hints": [
-                      "Leia de novo: o que a pergunta quer saber?",
-                      "Lembre o que a missão explicou. Para não errar a contagem, escolha uma ordem e siga sempre ela.",
-                      "Veja como se resolve. Cada cachorro tem 4 pernas; 4 grupos de 4 são 16."
+                      "Olhe um cachorro só. Quantas pernas ele tem?",
+                      "Cada cachorro aumenta a conta em 4. Qual jeito anda de 4 em 4?"
                     ],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
-                          "id": "opcao-b7cd7a1d1024fb31a641bfa9",
-                          "label": "Contar os cachorros de novo: 1, 2, 3, 4"
-                        },
-                        {
-                          "id": "opcao-da19aba73d34eb0fc6660dd3",
-                          "label": "Contar de 2 em 2: 2, 4, 6, 8"
-                        },
-                        {
-                          "id": "opcao-6d4c9d454867db9132751e96",
+                          "id": "opcao-1",
                           "label": "Contar de 4 em 4: 4, 8, 12, 16"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Contar os cachorros: 1, 2, 3, 4"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Contar de 2 em 2: 2, 4, 6, 8"
                         }
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-6d4c9d454867db9132751e96",
+                      "answerId": "opcao-1",
                       "feedbackByChoiceId": {
-                        "opcao-b7cd7a1d1024fb31a641bfa9": "Contar os cachorros confere quantos animais há, não quantas pernas. Cada cachorro tem 4 pernas; 4 grupos de 4 são 16.",
-                        "opcao-da19aba73d34eb0fc6660dd3": "2, 4, 6, 8 são as pernas de 4 pessoas; cachorro tem 4 pernas, então os grupos são de 4. Cada cachorro tem 4 pernas; 4 grupos de 4 são 16."
+                        "opcao-2": "4 é o número de cachorros. A conta dela foi de pernas.",
+                        "opcao-3": "Assim cada cachorro fica com 2 pernas. Ele tem 4."
                       },
-                      "explanation": "Cada cachorro tem 4 pernas; 4 grupos de 4 são 16."
+                      "explanation": "Cada cachorro tem 4 pernas. De 4 em 4, os 4 cachorros dão 16."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -954,11 +1001,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Em uma fila há 8 crianças. Entre cada duas crianças vizinhas há um espaço. Quantos espaços há na fila?",
+                    "prompt": "Há 8 crianças em fila. Entre duas crianças vizinhas há um espaço. Quantos espaços há na fila?",
                     "hints": [
-                      "Leia de novo: o que a pergunta quer saber?",
-                      "Lembre o que a missão explicou. Para não errar a contagem, escolha uma ordem e siga sempre ela.",
-                      "Veja como se resolve. 8 crianças formam 7 espaços entre vizinhas: sempre um a menos."
+                      "Com 2 crianças há 1 espaço. E com 3 crianças?",
+                      "Toque nos espaços do desenho. Não conte as pontas da fila."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -971,10 +1017,18 @@
                       "misreads": [
                         {
                           "value": 8,
-                          "feedback": "Os espaços ficam entre as crianças; são um a menos do que elas."
+                          "feedback": "8 é o número de crianças. Depois da última não há espaço."
+                        },
+                        {
+                          "value": 9,
+                          "feedback": "9 conta as duas pontas da fila. Lá não há criança dos dois lados."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "6 deixa um espaço sem contar."
                         }
                       ],
-                      "explanation": "8 crianças formam 7 espaços entre vizinhas: sempre um a menos."
+                      "explanation": "Cada espaço fica entre 2 crianças. Com 8 crianças são 7 espaços."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -1004,36 +1058,40 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Em uma caixa há 2 dúzias de ovos. Quantos ovos são?",
+                    "prompt": "Há 2 dúzias de ovos na mesa. Quantos ovos são?",
                     "hints": [
-                      "Leia de novo: o que a pergunta quer saber?",
-                      "Lembre o que a missão explicou. Para não errar a contagem, escolha uma ordem e siga sempre ela.",
-                      "Veja como se resolve. Uma dúzia são 12; duas dúzias são 12 + 12 = 24."
+                      "Uma dúzia são 12. Marque a primeira caixa.",
+                      "Agora junte os 12 da outra caixa: 12 + 12."
                     ],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
-                          "id": "opcao-c2356069e9d1e79ca9243781",
-                          "label": "24"
-                        },
-                        {
-                          "id": "opcao-6b51d431df5d7f141cbececc",
+                          "id": "opcao-1",
                           "label": "12"
                         },
                         {
-                          "id": "opcao-f5ca38f748a1d6eaf726b8a4",
+                          "id": "opcao-2",
+                          "label": "24"
+                        },
+                        {
+                          "id": "opcao-3",
                           "label": "20"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "14"
                         }
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-c2356069e9d1e79ca9243781",
+                      "answerId": "opcao-2",
                       "feedbackByChoiceId": {
-                        "opcao-6b51d431df5d7f141cbececc": "12 é uma dúzia só. Uma dúzia são 12; duas dúzias são 12 + 12 = 24.",
-                        "opcao-f5ca38f748a1d6eaf726b8a4": "Uma dúzia tem 12, não 10. Uma dúzia são 12; duas dúzias são 12 + 12 = 24."
+                        "opcao-1": "12 é 1 dúzia só. São 2 dúzias.",
+                        "opcao-3": "20 é 10 mais 10. Uma dúzia tem 12 ovos.",
+                        "opcao-4": "14 é 12 mais 2. São 2 grupos de 12."
                       },
-                      "explanation": "Uma dúzia são 12; duas dúzias são 12 + 12 = 24."
+                      "explanation": "Uma dúzia são 12 ovos. Duas dúzias: 12 + 12 = 24."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -1223,11 +1281,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Há 7 bicicletas, cada uma com 2 rodas. Quantas rodas há?",
+                    "prompt": "Há 7 bicicletas. Cada uma tem 2 rodas. Quantas rodas há ao todo?",
                     "hints": [
-                      "Conte um grupo e veja quantos grupos há.",
-                      "Multiplique o tamanho do grupo pela quantidade de grupos.",
-                      "7 grupos de 2 rodas dão 14."
+                      "Marque uma bicicleta. Já são 2 rodas.",
+                      "Continue de 2 em 2 até a sétima bicicleta."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1237,8 +1294,21 @@
                     "solution": {
                       "value": 14,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "7 grupos de 2 rodas dão 14."
+                      "misreads": [
+                        {
+                          "value": 9,
+                          "feedback": "9 é 7 mais 2. São 7 bicicletas com 2 rodas cada uma."
+                        },
+                        {
+                          "value": 7,
+                          "feedback": "7 é o número de bicicletas. A pergunta quer as rodas."
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "12 são as rodas de 6 bicicletas. Falta uma."
+                        }
+                      ],
+                      "explanation": "São 7 grupos de 2 rodas: 2, 4, 6, 8, 10, 12, 14."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -1268,11 +1338,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Vinte e sete figurinhas são repartidas igualmente por 3 crianças. Quantas cada uma recebe?",
+                    "prompt": "27 figurinhas são repartidas igualmente entre 3 crianças. Quantas figurinhas cada uma recebe?",
                     "hints": [
-                      "Todos devem receber a mesma quantidade.",
-                      "Divida o total pelo número de grupos.",
-                      "27 ÷ 3 = 9."
+                      "Dê 5 para cada criança. Quantas sobram?",
+                      "Com 5 para cada uma vão 15. Sobram 12 para repartir entre as 3."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1282,8 +1351,21 @@
                     "solution": {
                       "value": 9,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "27 ÷ 3 = 9."
+                      "misreads": [
+                        {
+                          "value": 24,
+                          "feedback": "24 é 27 menos 3. Aqui as figurinhas são repartidas."
+                        },
+                        {
+                          "value": 8,
+                          "feedback": "Com 8 para cada uma vão 24. Ainda sobram 3."
+                        },
+                        {
+                          "value": 10,
+                          "feedback": "Com 10 para cada uma seriam 30. Só há 27."
+                        }
+                      ],
+                      "explanation": "3 crianças com 9 figurinhas: 27 ÷ 3 = 9."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -1313,11 +1395,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Há 3 tipos de pão e 3 recheios. Quantos sanduíches diferentes usam um pão e um recheio?",
+                    "prompt": "Há 3 tipos de pão e 3 recheios. Cada sanduíche leva 1 pão e 1 recheio. Quantos sanduíches diferentes dá para montar?",
                     "hints": [
-                      "Cada opção da primeira lista combina com cada opção da segunda.",
-                      "Faça uma lista para cada primeira escolha.",
-                      "Para cada um dos 3 pães há 3 recheios: 9."
+                      "Escolha um pão. Com quantos recheios ele combina?",
+                      "Cada pão faz 3 sanduíches. São 3 pães."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1327,8 +1408,21 @@
                     "solution": {
                       "value": 9,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Para cada um dos 3 pães há 3 recheios: 9."
+                      "misreads": [
+                        {
+                          "value": 6,
+                          "feedback": "6 é 3 mais 3. Cada pão combina com os 3 recheios."
+                        },
+                        {
+                          "value": 3,
+                          "feedback": "3 usa cada pão uma vez só."
+                        },
+                        {
+                          "value": 8,
+                          "feedback": "8 deixa um lugar vazio na tabela."
+                        }
+                      ],
+                      "explanation": "Cada um dos 3 pães combina com 3 recheios: 3 + 3 + 3 = 9."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -1385,11 +1479,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Há 7 bicicletas, cada uma com 2 rodas. Quantas rodas há?",
+                    "prompt": "Há 7 bicicletas. Cada uma tem 2 rodas. Quantas rodas há ao todo?",
                     "hints": [
-                      "Conte um grupo e veja quantos grupos há.",
-                      "Multiplique o tamanho do grupo pela quantidade de grupos.",
-                      "7 grupos de 2 rodas dão 14."
+                      "Marque uma bicicleta. Já são 2 rodas.",
+                      "Continue de 2 em 2 até a sétima bicicleta."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1399,8 +1492,21 @@
                     "solution": {
                       "value": 14,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "7 grupos de 2 rodas dão 14."
+                      "misreads": [
+                        {
+                          "value": 9,
+                          "feedback": "9 é 7 mais 2. São 7 bicicletas com 2 rodas cada uma."
+                        },
+                        {
+                          "value": 7,
+                          "feedback": "7 é o número de bicicletas. A pergunta quer as rodas."
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "12 são as rodas de 6 bicicletas. Falta uma."
+                        }
+                      ],
+                      "explanation": "São 7 grupos de 2 rodas: 2, 4, 6, 8, 10, 12, 14."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -1430,11 +1536,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Vinte e sete figurinhas são repartidas igualmente por 3 crianças. Quantas cada uma recebe?",
+                    "prompt": "27 figurinhas são repartidas igualmente entre 3 crianças. Quantas figurinhas cada uma recebe?",
                     "hints": [
-                      "Todos devem receber a mesma quantidade.",
-                      "Divida o total pelo número de grupos.",
-                      "27 ÷ 3 = 9."
+                      "Dê 5 para cada criança. Quantas sobram?",
+                      "Com 5 para cada uma vão 15. Sobram 12 para repartir entre as 3."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1444,8 +1549,21 @@
                     "solution": {
                       "value": 9,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "27 ÷ 3 = 9."
+                      "misreads": [
+                        {
+                          "value": 24,
+                          "feedback": "24 é 27 menos 3. Aqui as figurinhas são repartidas."
+                        },
+                        {
+                          "value": 8,
+                          "feedback": "Com 8 para cada uma vão 24. Ainda sobram 3."
+                        },
+                        {
+                          "value": 10,
+                          "feedback": "Com 10 para cada uma seriam 30. Só há 27."
+                        }
+                      ],
+                      "explanation": "3 crianças com 9 figurinhas: 27 ÷ 3 = 9."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -1475,11 +1593,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Há 3 tipos de pão e 3 recheios. Quantos sanduíches diferentes usam um pão e um recheio?",
+                    "prompt": "Há 3 tipos de pão e 3 recheios. Cada sanduíche leva 1 pão e 1 recheio. Quantos sanduíches diferentes dá para montar?",
                     "hints": [
-                      "Cada opção da primeira lista combina com cada opção da segunda.",
-                      "Faça uma lista para cada primeira escolha.",
-                      "Para cada um dos 3 pães há 3 recheios: 9."
+                      "Escolha um pão. Com quantos recheios ele combina?",
+                      "Cada pão faz 3 sanduíches. São 3 pães."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1489,8 +1606,21 @@
                     "solution": {
                       "value": 9,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Para cada um dos 3 pães há 3 recheios: 9."
+                      "misreads": [
+                        {
+                          "value": 6,
+                          "feedback": "6 é 3 mais 3. Cada pão combina com os 3 recheios."
+                        },
+                        {
+                          "value": 3,
+                          "feedback": "3 usa cada pão uma vez só."
+                        },
+                        {
+                          "value": 8,
+                          "feedback": "8 deixa um lugar vazio na tabela."
+                        }
+                      ],
+                      "explanation": "Cada um dos 3 pães combina com 3 recheios: 3 + 3 + 3 = 9."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -1680,11 +1810,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma bandeja tem 5 fileiras de 4 pães. Quantos pães há?",
+                    "prompt": "Uma bandeja tinha 5 fileiras de 4 pães. As crianças comeram 3 pães. Quantos pães sobraram?",
                     "hints": [
-                      "Conte um grupo e veja quantos grupos há.",
-                      "Multiplique o tamanho do grupo pela quantidade de grupos.",
-                      "5 × 4 = 20 pães."
+                      "Descubra primeiro quantos pães cabem na bandeja cheia.",
+                      "A bandeja cheia tinha 20 pães. Agora tire os 3 que foram comidos."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1692,10 +1821,27 @@
                       "acceptedForms": ["integer", "decimal"]
                     },
                     "solution": {
-                      "value": 20,
+                      "value": 17,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "5 × 4 = 20 pães."
+                      "misreads": [
+                        {
+                          "value": 20,
+                          "feedback": "20 é a bandeja cheia. 3 pães já foram comidos."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "6 é 5 mais 4 menos 3. São 5 fileiras, e cada uma tinha 4 pães."
+                        },
+                        {
+                          "value": 23,
+                          "feedback": "23 junta os 3 pães. Eles foram comidos."
+                        },
+                        {
+                          "value": 13,
+                          "feedback": "13 são os pães de 4 fileiras menos 3. A bandeja tinha 5."
+                        }
+                      ],
+                      "explanation": "A bandeja cheia tinha 5 × 4 = 20 pães. 20 − 3 = 17."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -1725,11 +1871,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Quarenta botões enchem igualmente 8 saquinhos. Quantos botões vão em cada um?",
+                    "prompt": "40 botões são repartidos igualmente em 8 saquinhos. Quantos botões vão em cada um?",
                     "hints": [
-                      "Todos devem receber a mesma quantidade.",
-                      "Divida o total pelo número de grupos.",
-                      "40 ÷ 8 = 5."
+                      "Ponha 1 botão em cada saquinho. Quantos sobram?",
+                      "A cada vez saem 8 botões. Quantas vezes 8 cabe em 40?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1739,8 +1884,21 @@
                     "solution": {
                       "value": 5,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "40 ÷ 8 = 5."
+                      "misreads": [
+                        {
+                          "value": 32,
+                          "feedback": "32 é 40 menos 8. Aqui os botões são repartidos."
+                        },
+                        {
+                          "value": 4,
+                          "feedback": "Com 4 em cada saquinho vão 32. Ainda sobram 8."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "Com 6 em cada saquinho seriam 48. Só há 40."
+                        }
+                      ],
+                      "explanation": "8 saquinhos com 5 botões: 40 ÷ 8 = 5."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -1770,11 +1928,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um convite pode ter 4 cores de papel e 2 desenhos. Quantos modelos usam uma cor e um desenho?",
+                    "prompt": "Um convite usa 1 cor e 1 desenho. Há 4 cores e 2 desenhos. Quantos convites diferentes dá para fazer?",
                     "hints": [
-                      "Cada opção da primeira lista combina com cada opção da segunda.",
-                      "Faça uma lista para cada primeira escolha.",
-                      "Quatro cores com dois desenhos dão 8 modelos."
+                      "Escolha uma cor. Com quantos desenhos ela combina?",
+                      "Cada cor faz 2 convites. São 4 cores."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1784,8 +1941,21 @@
                     "solution": {
                       "value": 8,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Quatro cores com dois desenhos dão 8 modelos."
+                      "misreads": [
+                        {
+                          "value": 6,
+                          "feedback": "6 é 4 mais 2. Cada cor combina com os 2 desenhos."
+                        },
+                        {
+                          "value": 4,
+                          "feedback": "4 usa um desenho só. São 2 desenhos."
+                        },
+                        {
+                          "value": 7,
+                          "feedback": "7 deixa um lugar vazio na tabela."
+                        }
+                      ],
+                      "explanation": "Cada uma das 4 cores combina com 2 desenhos: 2 + 2 + 2 + 2 = 8."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -1842,11 +2012,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma bandeja tem 5 fileiras de 4 pães. Quantos pães há?",
+                    "prompt": "Uma bandeja tinha 5 fileiras de 4 pães. As crianças comeram 3 pães. Quantos pães sobraram?",
                     "hints": [
-                      "Conte um grupo e veja quantos grupos há.",
-                      "Multiplique o tamanho do grupo pela quantidade de grupos.",
-                      "5 × 4 = 20 pães."
+                      "Descubra primeiro quantos pães cabem na bandeja cheia.",
+                      "A bandeja cheia tinha 20 pães. Agora tire os 3 que foram comidos."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1854,10 +2023,27 @@
                       "acceptedForms": ["integer", "decimal"]
                     },
                     "solution": {
-                      "value": 20,
+                      "value": 17,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "5 × 4 = 20 pães."
+                      "misreads": [
+                        {
+                          "value": 20,
+                          "feedback": "20 é a bandeja cheia. 3 pães já foram comidos."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "6 é 5 mais 4 menos 3. São 5 fileiras, e cada uma tinha 4 pães."
+                        },
+                        {
+                          "value": 23,
+                          "feedback": "23 junta os 3 pães. Eles foram comidos."
+                        },
+                        {
+                          "value": 13,
+                          "feedback": "13 são os pães de 4 fileiras menos 3. A bandeja tinha 5."
+                        }
+                      ],
+                      "explanation": "A bandeja cheia tinha 5 × 4 = 20 pães. 20 − 3 = 17."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -1887,11 +2073,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Quarenta botões enchem igualmente 8 saquinhos. Quantos botões vão em cada um?",
+                    "prompt": "40 botões são repartidos igualmente em 8 saquinhos. Quantos botões vão em cada um?",
                     "hints": [
-                      "Todos devem receber a mesma quantidade.",
-                      "Divida o total pelo número de grupos.",
-                      "40 ÷ 8 = 5."
+                      "Ponha 1 botão em cada saquinho. Quantos sobram?",
+                      "A cada vez saem 8 botões. Quantas vezes 8 cabe em 40?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1901,8 +2086,21 @@
                     "solution": {
                       "value": 5,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "40 ÷ 8 = 5."
+                      "misreads": [
+                        {
+                          "value": 32,
+                          "feedback": "32 é 40 menos 8. Aqui os botões são repartidos."
+                        },
+                        {
+                          "value": 4,
+                          "feedback": "Com 4 em cada saquinho vão 32. Ainda sobram 8."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "Com 6 em cada saquinho seriam 48. Só há 40."
+                        }
+                      ],
+                      "explanation": "8 saquinhos com 5 botões: 40 ÷ 8 = 5."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -1932,11 +2130,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um convite pode ter 4 cores de papel e 2 desenhos. Quantos modelos usam uma cor e um desenho?",
+                    "prompt": "Um convite usa 1 cor e 1 desenho. Há 4 cores e 2 desenhos. Quantos convites diferentes dá para fazer?",
                     "hints": [
-                      "Cada opção da primeira lista combina com cada opção da segunda.",
-                      "Faça uma lista para cada primeira escolha.",
-                      "Quatro cores com dois desenhos dão 8 modelos."
+                      "Escolha uma cor. Com quantos desenhos ela combina?",
+                      "Cada cor faz 2 convites. São 4 cores."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1946,8 +2143,21 @@
                     "solution": {
                       "value": 8,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Quatro cores com dois desenhos dão 8 modelos."
+                      "misreads": [
+                        {
+                          "value": 6,
+                          "feedback": "6 é 4 mais 2. Cada cor combina com os 2 desenhos."
+                        },
+                        {
+                          "value": 4,
+                          "feedback": "4 usa um desenho só. São 2 desenhos."
+                        },
+                        {
+                          "value": 7,
+                          "feedback": "7 deixa um lugar vazio na tabela."
+                        }
+                      ],
+                      "explanation": "Cada uma das 4 cores combina com 2 desenhos: 2 + 2 + 2 + 2 = 8."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -2125,11 +2335,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Registro de empréstimos: segunda 13, terça 21, quarta 16. Quantos foram feitos na terça?",
+                    "prompt": "Empréstimos da biblioteca: segunda 13, terça 21, quarta 16.\n\nQuantos livros foram emprestados na terça?",
                     "hints": [
-                      "Encontre a categoria pedida antes de fazer contas.",
-                      "Use o valor associado à categoria, sem misturar linhas.",
-                      "O valor associado à terça é 21."
+                      "A pergunta quer um dia só. Ache o nome dele na tabela.",
+                      "Leia o número que está na linha da terça."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2139,8 +2348,21 @@
                     "solution": {
                       "value": 21,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "O valor associado à terça é 21."
+                      "misreads": [
+                        {
+                          "value": 13,
+                          "feedback": "13 é o número da segunda-feira."
+                        },
+                        {
+                          "value": 16,
+                          "feedback": "16 é o número da quarta-feira."
+                        },
+                        {
+                          "value": 50,
+                          "feedback": "50 junta os três dias. A pergunta quer só a terça."
+                        }
+                      ],
+                      "explanation": "Na linha da terça está o 21."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -2170,11 +2392,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Em uma votação, gato recebeu 12 votos, cão 17 e peixe 5. Cada pessoa votou uma vez. Quantas pessoas votaram?",
+                    "prompt": "Votos no bicho preferido: gato 12, cão 17, peixe 5. Cada criança votou uma vez.\n\nQuantas crianças votaram?",
                     "hints": [
-                      "O total reúne todas as categorias pedidas.",
-                      "Some os valores sem contar uma categoria duas vezes.",
-                      "12 + 17 + 5 = 34."
+                      "Cada voto é de uma criança. Quais linhas entram na conta?",
+                      "Entram as três linhas. Some 12 e 17. Depois junte 5."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2184,8 +2405,21 @@
                     "solution": {
                       "value": 34,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "12 + 17 + 5 = 34."
+                      "misreads": [
+                        {
+                          "value": 29,
+                          "feedback": "29 junta só o gato e o cão. Falta o peixe."
+                        },
+                        {
+                          "value": 24,
+                          "feedback": "24 perdeu uma dezena. 2 + 7 + 5 dá 14, não 4."
+                        },
+                        {
+                          "value": 17,
+                          "feedback": "17 são só os votos do cão."
+                        }
+                      ],
+                      "explanation": "Junte os três números: 12 + 17 + 5 = 34."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -2215,11 +2449,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma tabela de frutas registra 15 maçãs, algumas peras e 37 frutas ao todo. Quantas peras há?",
+                    "prompt": "Frutas da cesta: 15 maçãs e algumas peras. São 37 frutas ao todo.\n\nQuantas peras há?",
                     "hints": [
-                      "Um valor desconhecido pode ser obtido pelo total.",
-                      "Retire do total os valores conhecidos.",
-                      "37 − 15 = 22."
+                      "Os 37 são maçãs e peras juntas. Quais você já conhece?",
+                      "Tire as 15 maçãs do total de 37."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2229,8 +2462,21 @@
                     "solution": {
                       "value": 22,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "37 − 15 = 22."
+                      "misreads": [
+                        {
+                          "value": 52,
+                          "feedback": "52 é 37 mais 15. Os 37 já contam as maçãs."
+                        },
+                        {
+                          "value": 37,
+                          "feedback": "37 são todas as frutas, com as maçãs."
+                        },
+                        {
+                          "value": 23,
+                          "feedback": "Com 23 peras e 15 maçãs seriam 38 frutas."
+                        }
+                      ],
+                      "explanation": "Tire as maçãs do total: 37 − 15 = 22 peras."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -2287,11 +2533,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Registro de empréstimos: segunda 13, terça 21, quarta 16. Quantos foram feitos na terça?",
+                    "prompt": "Empréstimos da biblioteca: segunda 13, terça 21, quarta 16.\n\nQuantos livros foram emprestados na terça?",
                     "hints": [
-                      "Encontre a categoria pedida antes de fazer contas.",
-                      "Use o valor associado à categoria, sem misturar linhas.",
-                      "O valor associado à terça é 21."
+                      "A pergunta quer um dia só. Ache o nome dele na tabela.",
+                      "Leia o número que está na linha da terça."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2301,8 +2546,21 @@
                     "solution": {
                       "value": 21,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "O valor associado à terça é 21."
+                      "misreads": [
+                        {
+                          "value": 13,
+                          "feedback": "13 é o número da segunda-feira."
+                        },
+                        {
+                          "value": 16,
+                          "feedback": "16 é o número da quarta-feira."
+                        },
+                        {
+                          "value": 50,
+                          "feedback": "50 junta os três dias. A pergunta quer só a terça."
+                        }
+                      ],
+                      "explanation": "Na linha da terça está o 21."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -2332,11 +2590,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Em uma votação, gato recebeu 12 votos, cão 17 e peixe 5. Cada pessoa votou uma vez. Quantas pessoas votaram?",
+                    "prompt": "Votos no bicho preferido: gato 12, cão 17, peixe 5. Cada criança votou uma vez.\n\nQuantas crianças votaram?",
                     "hints": [
-                      "O total reúne todas as categorias pedidas.",
-                      "Some os valores sem contar uma categoria duas vezes.",
-                      "12 + 17 + 5 = 34."
+                      "Cada voto é de uma criança. Quais linhas entram na conta?",
+                      "Entram as três linhas. Some 12 e 17. Depois junte 5."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2346,8 +2603,21 @@
                     "solution": {
                       "value": 34,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "12 + 17 + 5 = 34."
+                      "misreads": [
+                        {
+                          "value": 29,
+                          "feedback": "29 junta só o gato e o cão. Falta o peixe."
+                        },
+                        {
+                          "value": 24,
+                          "feedback": "24 perdeu uma dezena. 2 + 7 + 5 dá 14, não 4."
+                        },
+                        {
+                          "value": 17,
+                          "feedback": "17 são só os votos do cão."
+                        }
+                      ],
+                      "explanation": "Junte os três números: 12 + 17 + 5 = 34."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -2377,11 +2647,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma tabela de frutas registra 15 maçãs, algumas peras e 37 frutas ao todo. Quantas peras há?",
+                    "prompt": "Frutas da cesta: 15 maçãs e algumas peras. São 37 frutas ao todo.\n\nQuantas peras há?",
                     "hints": [
-                      "Um valor desconhecido pode ser obtido pelo total.",
-                      "Retire do total os valores conhecidos.",
-                      "37 − 15 = 22."
+                      "Os 37 são maçãs e peras juntas. Quais você já conhece?",
+                      "Tire as 15 maçãs do total de 37."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2391,8 +2660,21 @@
                     "solution": {
                       "value": 22,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "37 − 15 = 22."
+                      "misreads": [
+                        {
+                          "value": 52,
+                          "feedback": "52 é 37 mais 15. Os 37 já contam as maçãs."
+                        },
+                        {
+                          "value": 37,
+                          "feedback": "37 são todas as frutas, com as maçãs."
+                        },
+                        {
+                          "value": 23,
+                          "feedback": "Com 23 peras e 15 maçãs seriam 38 frutas."
+                        }
+                      ],
+                      "explanation": "Tire as maçãs do total: 37 − 15 = 22 peras."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -2570,11 +2852,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma lista mostra: suco 8 copos, água 14 copos, leite 6 copos. Quantos copos de água foram servidos?",
+                    "prompt": "Copos servidos na festa: suco 8, água 14, leite 6.\n\nQuantos copos de água foram servidos?",
                     "hints": [
-                      "Encontre a categoria pedida antes de fazer contas.",
-                      "Use o valor associado à categoria, sem misturar linhas.",
-                      "Na categoria água aparecem 14 copos."
+                      "A pergunta quer uma bebida só. Ache o nome dela na tabela.",
+                      "Leia o número que está na linha da água."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2584,8 +2865,21 @@
                     "solution": {
                       "value": 14,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Na categoria água aparecem 14 copos."
+                      "misreads": [
+                        {
+                          "value": 8,
+                          "feedback": "8 é o número de copos de suco."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "6 é o número de copos de leite."
+                        },
+                        {
+                          "value": 28,
+                          "feedback": "28 junta as três bebidas. A pergunta quer só a água."
+                        }
+                      ],
+                      "explanation": "Na linha da água está o 14."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -2615,11 +2909,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A oficina usou 23 folhas na manhã e 18 na tarde. Quantas folhas usou no dia?",
+                    "prompt": "Folhas usadas na oficina: 23 de manhã e 18 à tarde.\n\nQuantas folhas foram usadas no dia todo?",
                     "hints": [
-                      "O total reúne todas as categorias pedidas.",
-                      "Some os valores sem contar uma categoria duas vezes.",
-                      "23 + 18 = 41."
+                      "O dia todo tem manhã e tarde. Quais números entram na conta?",
+                      "Some 23 e 18. As unidades dão 11: escreva 1 e junte 1 dezena."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2629,8 +2922,21 @@
                     "solution": {
                       "value": 41,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "23 + 18 = 41."
+                      "misreads": [
+                        {
+                          "value": 31,
+                          "feedback": "31 perdeu uma dezena. 3 + 8 dá 11, não 1."
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "5 é quanto a manhã usou a mais que a tarde."
+                        },
+                        {
+                          "value": 23,
+                          "feedback": "23 são só as folhas da manhã."
+                        }
+                      ],
+                      "explanation": "O dia todo é manhã e tarde: 23 + 18 = 41."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -2660,11 +2966,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "No sábado venderam-se 26 ingressos. No fim de semana inteiro foram 60. Quantos foram vendidos no domingo?",
+                    "prompt": "Ingressos vendidos: 26 no sábado e 60 nos dois dias juntos.\n\nQuantos foram vendidos no domingo?",
                     "hints": [
-                      "Um valor desconhecido pode ser obtido pelo total.",
-                      "Retire do total os valores conhecidos.",
-                      "60 − 26 = 34."
+                      "Os 60 são sábado e domingo juntos. Qual dia você já conhece?",
+                      "Tire os 26 do sábado dos 60."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2674,8 +2979,21 @@
                     "solution": {
                       "value": 34,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "60 − 26 = 34."
+                      "misreads": [
+                        {
+                          "value": 86,
+                          "feedback": "86 é 60 mais 26. Os 60 já contam o sábado."
+                        },
+                        {
+                          "value": 44,
+                          "feedback": "Com 44 no domingo, os dois dias dariam 70."
+                        },
+                        {
+                          "value": 60,
+                          "feedback": "60 são os dois dias juntos."
+                        }
+                      ],
+                      "explanation": "Tire o sábado do total: 60 − 26 = 34."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -2732,11 +3050,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma lista mostra: suco 8 copos, água 14 copos, leite 6 copos. Quantos copos de água foram servidos?",
+                    "prompt": "Copos servidos na festa: suco 8, água 14, leite 6.\n\nQuantos copos de água foram servidos?",
                     "hints": [
-                      "Encontre a categoria pedida antes de fazer contas.",
-                      "Use o valor associado à categoria, sem misturar linhas.",
-                      "Na categoria água aparecem 14 copos."
+                      "A pergunta quer uma bebida só. Ache o nome dela na tabela.",
+                      "Leia o número que está na linha da água."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2746,8 +3063,21 @@
                     "solution": {
                       "value": 14,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Na categoria água aparecem 14 copos."
+                      "misreads": [
+                        {
+                          "value": 8,
+                          "feedback": "8 é o número de copos de suco."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "6 é o número de copos de leite."
+                        },
+                        {
+                          "value": 28,
+                          "feedback": "28 junta as três bebidas. A pergunta quer só a água."
+                        }
+                      ],
+                      "explanation": "Na linha da água está o 14."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -2777,11 +3107,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A oficina usou 23 folhas na manhã e 18 na tarde. Quantas folhas usou no dia?",
+                    "prompt": "Folhas usadas na oficina: 23 de manhã e 18 à tarde.\n\nQuantas folhas foram usadas no dia todo?",
                     "hints": [
-                      "O total reúne todas as categorias pedidas.",
-                      "Some os valores sem contar uma categoria duas vezes.",
-                      "23 + 18 = 41."
+                      "O dia todo tem manhã e tarde. Quais números entram na conta?",
+                      "Some 23 e 18. As unidades dão 11: escreva 1 e junte 1 dezena."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2791,8 +3120,21 @@
                     "solution": {
                       "value": 41,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "23 + 18 = 41."
+                      "misreads": [
+                        {
+                          "value": 31,
+                          "feedback": "31 perdeu uma dezena. 3 + 8 dá 11, não 1."
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "5 é quanto a manhã usou a mais que a tarde."
+                        },
+                        {
+                          "value": 23,
+                          "feedback": "23 são só as folhas da manhã."
+                        }
+                      ],
+                      "explanation": "O dia todo é manhã e tarde: 23 + 18 = 41."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -2822,11 +3164,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "No sábado venderam-se 26 ingressos. No fim de semana inteiro foram 60. Quantos foram vendidos no domingo?",
+                    "prompt": "Ingressos vendidos: 26 no sábado e 60 nos dois dias juntos.\n\nQuantos foram vendidos no domingo?",
                     "hints": [
-                      "Um valor desconhecido pode ser obtido pelo total.",
-                      "Retire do total os valores conhecidos.",
-                      "60 − 26 = 34."
+                      "Os 60 são sábado e domingo juntos. Qual dia você já conhece?",
+                      "Tire os 26 do sábado dos 60."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2836,8 +3177,21 @@
                     "solution": {
                       "value": 34,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "60 − 26 = 34."
+                      "misreads": [
+                        {
+                          "value": 86,
+                          "feedback": "86 é 60 mais 26. Os 60 já contam o sábado."
+                        },
+                        {
+                          "value": 44,
+                          "feedback": "Com 44 no domingo, os dois dias dariam 70."
+                        },
+                        {
+                          "value": 60,
+                          "feedback": "60 são os dois dias juntos."
+                        }
+                      ],
+                      "explanation": "Tire o sábado do total: 60 − 26 = 34."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -7907,10 +8261,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um número tem 2 centenas, 6 dezenas e 2 unidades. Qual é ele?",
+                    "prompt": "Um número tem 2 centenas, 6 dezenas e 2 unidades. Que número é esse?",
                     "hints": [
-                      "Relacione cada algarismo ao valor da posição que ocupa.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "2 centenas são 200. Agora ponha as dezenas.",
+                      "6 dezenas são 60. Junte 200, 60 e 2."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -7918,10 +8272,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 262.0,
+                      "value": 262,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "2×100+6×10+2=262."
+                      "misreads": [
+                        {
+                          "value": 226,
+                          "feedback": "226 tem 2 dezenas e 6 unidades."
+                        },
+                        {
+                          "value": 10,
+                          "feedback": "10 é 2 mais 6 mais 2. Uma centena vale 100 e uma dezena vale 10."
+                        },
+                        {
+                          "value": 622,
+                          "feedback": "622 tem 6 centenas e 2 dezenas."
+                        }
+                      ],
+                      "explanation": "2 centenas são 200. 6 dezenas são 60. 200 + 60 + 2 = 262."
                     },
                     "representationTools": "math-board",
                     "figure": {
@@ -8203,10 +8570,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um número tem 3 centenas, 3 dezenas e 2 unidades. Qual é ele?",
+                    "prompt": "Um número tem 4 milhares, 3 dezenas e 2 unidades. Que número é esse?",
                     "hints": [
-                      "Relacione cada algarismo ao valor da posição que ocupa.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "4 milhares são 4.000. Quanto são 3 dezenas?",
+                      "Não há centenas. Ponha um zero no lugar delas."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -8214,10 +8581,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 332.0,
+                      "value": 4032,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "3×100+3×10+2=332."
+                      "misreads": [
+                        {
+                          "value": 432,
+                          "feedback": "432 tem 4 centenas. O número tem 4 milhares."
+                        },
+                        {
+                          "value": 4320,
+                          "feedback": "4.320 tem 3 centenas e 2 dezenas."
+                        },
+                        {
+                          "value": 4302,
+                          "feedback": "4.302 tem 3 centenas. O número tem 3 dezenas."
+                        }
+                      ],
+                      "explanation": "4.000 + 30 + 2 = 4.032. O zero mostra que não há centenas."
                     },
                     "representationTools": "math-board",
                     "figure": {
@@ -8469,10 +8849,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um número tem 4 centenas, 4 dezenas e 2 unidades. Qual é ele?",
+                    "prompt": "Um número tem 3 dezenas de milhar, 4 milhares, 5 dezenas e 2 unidades. Que número é esse?",
                     "hints": [
-                      "Relacione cada algarismo ao valor da posição que ocupa.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "3 dezenas de milhar são 30.000. Junte os 4 milhares.",
+                      "Já são 34.000. Não há centenas. Junte 50 e 2."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -8480,10 +8860,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 442.0,
+                      "value": 34052,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "4×100+4×10+2=442."
+                      "misreads": [
+                        {
+                          "value": 3452,
+                          "feedback": "3.452 não tem dezenas de milhar. Falta um lugar."
+                        },
+                        {
+                          "value": 34502,
+                          "feedback": "34.502 tem 5 centenas. O número tem 5 dezenas."
+                        },
+                        {
+                          "value": 30452,
+                          "feedback": "30.452 tem 4 centenas. O número tem 4 milhares."
+                        },
+                        {
+                          "value": 340052,
+                          "feedback": "340.052 tem zeros a mais."
+                        }
+                      ],
+                      "explanation": "30.000 + 4.000 + 50 + 2 = 34.052. O zero mostra que não há centenas."
                     },
                     "representationTools": "math-board",
                     "figure": {
@@ -8765,10 +9162,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um número tem 5 centenas, 5 dezenas e 2 unidades. Qual é ele?",
+                    "prompt": "Um número tem 2 milhares, 13 centenas e 5 unidades. Que número é esse?",
                     "hints": [
-                      "Relacione cada algarismo ao valor da posição que ocupa.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Troque 10 centenas por 1 milhar.",
+                      "Agora são 3 milhares, 3 centenas e 5 unidades."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -8776,10 +9173,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 552.0,
+                      "value": 3305,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "5×100+5×10+2=552."
+                      "misreads": [
+                        {
+                          "value": 2135,
+                          "feedback": "2.135 junta os números escritos. 13 centenas não são 1 centena e 3 dezenas."
+                        },
+                        {
+                          "value": 2305,
+                          "feedback": "2.305 perdeu 1.000. 13 centenas passam de 1 milhar."
+                        },
+                        {
+                          "value": 21305,
+                          "feedback": "21.305 escreveu o 13 inteiro. Cada lugar guarda um algarismo só."
+                        },
+                        {
+                          "value": 3350,
+                          "feedback": "3.350 tem 5 dezenas. O número tem 5 unidades."
+                        }
+                      ],
+                      "explanation": "10 centenas fazem 1 milhar. São 3 milhares e 3 centenas: 3.000 + 300 + 5 = 3.305."
                     },
                     "representationTools": "math-board",
                     "figure": {
@@ -9091,10 +9505,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "2+□=8. Qual é o número escondido?",
+                    "prompt": "A balança tem 2 bolinhas de um lado e 8 do outro. Quantas bolinhas faltam no lado mais leve para equilibrar?",
                     "hints": [
-                      "Mostre o que os dois lados representam e preserve a equivalência.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Ponha bolinhas no lado que tem 2 e olhe a balança.",
+                      "Conte de 2 até 8. Quantas bolinhas você pôs?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -9102,10 +9516,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 6.0,
+                      "value": 6,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "8−2=6."
+                      "misreads": [
+                        {
+                          "value": 10,
+                          "feedback": "10 é 2 mais 8. Com mais 10, esse lado passaria do outro."
+                        },
+                        {
+                          "value": 8,
+                          "feedback": "Com mais 8, esse lado ficaria com 10. O outro tem 8."
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "Com mais 5, esse lado ficaria com 7. O outro tem 8."
+                        }
+                      ],
+                      "explanation": "2 + 6 = 8. Os dois lados ficam com 8 bolinhas."
                     },
                     "representationTools": "math-board"
                   }
@@ -9244,10 +9671,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "3+□=6. Qual é o número escondido?",
+                    "prompt": "Um pacote e um peso de 35 g equilibram 80 g. Quantos gramas pesa o pacote?",
                     "hints": [
-                      "Mostre o que os dois lados representam e preserve a equivalência.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "O pacote mais 35 tem que dar 80. Teste 40 no pacote.",
+                      "Com 40 dá 75. Quanto falta para 80?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -9255,10 +9682,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 3.0,
+                      "value": 45,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "6−3=3."
+                      "misreads": [
+                        {
+                          "value": 115,
+                          "feedback": "115 é 80 mais 35. O pacote é mais leve que os 80 g."
+                        },
+                        {
+                          "value": 55,
+                          "feedback": "55 + 35 dá 90. O outro lado tem 80."
+                        },
+                        {
+                          "value": 35,
+                          "feedback": "35 g é o peso que já está ao lado do pacote."
+                        }
+                      ],
+                      "explanation": "O pacote é o que falta de 35 para 80: 80 − 35 = 45 g."
                     },
                     "representationTools": "math-board"
                   }
@@ -9397,10 +9837,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "4+□=8. Qual é o número escondido?",
+                    "prompt": "3 caixas iguais e 5 bolinhas pesam o mesmo que 26 bolinhas. Uma caixa pesa quantas bolinhas?",
                     "hints": [
-                      "Mostre o que os dois lados representam e preserve a equivalência.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Tire 5 bolinhas de cada lado. A balança continua reta.",
+                      "Sobraram 3 caixas de um lado e 21 bolinhas do outro. Reparta."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -9408,10 +9848,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 4.0,
+                      "value": 7,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "8−4=4."
+                      "misreads": [
+                        {
+                          "value": 21,
+                          "feedback": "21 é o peso das 3 caixas juntas. A pergunta quer uma só."
+                        },
+                        {
+                          "value": 31,
+                          "feedback": "31 é 26 mais 5. As 5 bolinhas já estão junto das caixas."
+                        },
+                        {
+                          "value": 8,
+                          "feedback": "Com 8 em cada caixa, esse lado daria 29. O outro tem 26."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "Com 6 em cada caixa, esse lado daria 23. O outro tem 26."
+                        }
+                      ],
+                      "explanation": "Tire 5 bolinhas dos dois lados: 26 − 5 = 21. As 3 caixas pesam 21: cada uma, 7."
                     },
                     "representationTools": "math-board"
                   }
@@ -9550,10 +10007,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "5+□=10. Qual é o número escondido?",
+                    "prompt": "3 caixas iguais pesam o mesmo que 1 caixa e 10 bolinhas. Uma caixa pesa quantas bolinhas?",
                     "hints": [
-                      "Mostre o que os dois lados representam e preserve a equivalência.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Os dois lados têm caixa. Tire 1 caixa de cada lado.",
+                      "Sobraram 2 caixas de um lado e 10 bolinhas do outro. Reparta."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -9561,10 +10018,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 5.0,
+                      "value": 5,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "10−5=5."
+                      "misreads": [
+                        {
+                          "value": 10,
+                          "feedback": "10 é o peso de 2 caixas juntas. A pergunta quer uma só."
+                        },
+                        {
+                          "value": 3,
+                          "feedback": "3 é o número de caixas de um lado."
+                        },
+                        {
+                          "value": 30,
+                          "feedback": "30 é 3 vezes 10. As 10 bolinhas não são o peso de uma caixa."
+                        },
+                        {
+                          "value": 4,
+                          "feedback": "Com 4 em cada caixa, um lado daria 12 e o outro, 14."
+                        }
+                      ],
+                      "explanation": "Tire 1 caixa de cada lado. Sobram 2 caixas e 10 bolinhas: cada caixa pesa 5."
                     },
                     "representationTools": "math-board"
                   }
@@ -9703,10 +10177,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A sequência começa em 2 e aumenta sempre de 3 em 3. Qual é o quarto termo?",
+                    "prompt": "Uma fila de números começa no 2 e sobe de 3 em 3. Qual é o quarto número?",
                     "hints": [
-                      "Marque o bloco declarado e relacione a posição ao lugar dentro dele.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "O 2 já é o primeiro número. Qual é o segundo?",
+                      "A fila começa assim: 2, 5, 8. Some 3 mais uma vez."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -9714,10 +10188,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 11.0,
+                      "value": 11,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Existem três saltos: 2+3×3=11."
+                      "misreads": [
+                        {
+                          "value": 14,
+                          "feedback": "14 é o quinto número. O 2 já é o primeiro."
+                        },
+                        {
+                          "value": 8,
+                          "feedback": "8 é o terceiro número. Falta mais um salto."
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "12 é 4 vezes 3. A fila começa no 2, não no zero."
+                        }
+                      ],
+                      "explanation": "O 2 é o primeiro. Depois vêm 5, 8 e 11. O quarto é o 11."
                     },
                     "representationTools": "math-board"
                   }
@@ -9856,10 +10343,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A sequência começa em 3 e aumenta sempre de 3 em 3. Qual é o quarto termo?",
+                    "prompt": "Uma fila de números começa no 5 e sobe de 4 em 4. Qual é o sexto número?",
                     "hints": [
-                      "Marque o bloco declarado e relacione a posição ao lugar dentro dele.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "O 5 já é o primeiro. Quantos saltos faltam para chegar ao sexto?",
+                      "São 5 saltos de 4. Quanto dá 5 vezes 4? Depois some o 5 do começo."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -9867,10 +10354,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 12.0,
+                      "value": 25,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Existem três saltos: 3+3×3=12."
+                      "misreads": [
+                        {
+                          "value": 29,
+                          "feedback": "29 é o sétimo número. O 5 já é o primeiro."
+                        },
+                        {
+                          "value": 24,
+                          "feedback": "24 é 6 vezes 4. A fila começa no 5, não no zero."
+                        },
+                        {
+                          "value": 21,
+                          "feedback": "21 é o quinto número. Falta mais um salto."
+                        }
+                      ],
+                      "explanation": "Do primeiro ao sexto são 5 saltos de 4: 5 + 20 = 25."
                     },
                     "representationTools": "math-board"
                   }
@@ -10009,10 +10509,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A sequência começa em 4 e aumenta sempre de 3 em 3. Qual é o quarto termo?",
+                    "prompt": "Uma fila de números começa no 7 e sobe de 6 em 6. Qual é o décimo número?",
                     "hints": [
-                      "Marque o bloco declarado e relacione a posição ao lugar dentro dele.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "O 7 já é o primeiro. Quantos saltos faltam para chegar ao décimo?",
+                      "São 9 saltos de 6. Quanto dá 9 vezes 6? Depois some o 7 do começo."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -10020,10 +10520,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 13.0,
+                      "value": 61,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Existem três saltos: 4+3×3=13."
+                      "misreads": [
+                        {
+                          "value": 60,
+                          "feedback": "60 é 10 vezes 6. A fila começa no 7, não no zero."
+                        },
+                        {
+                          "value": 67,
+                          "feedback": "67 é o número 11 da fila. O 7 já é o primeiro."
+                        },
+                        {
+                          "value": 54,
+                          "feedback": "54 são só os 9 saltos de 6. Falta o 7 do começo."
+                        },
+                        {
+                          "value": 55,
+                          "feedback": "55 é o nono número. Falta mais um salto."
+                        }
+                      ],
+                      "explanation": "Do primeiro ao décimo são 9 saltos de 6: 54. Com o 7 do começo: 61."
                     },
                     "representationTools": "math-board"
                   }
@@ -10162,10 +10679,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A sequência começa em 5 e aumenta sempre de 3 em 3. Qual é o quarto termo?",
+                    "prompt": "Uma fila de números começa no 50 e desce de 4 em 4. Qual é o sexto número?",
                     "hints": [
-                      "Marque o bloco declarado e relacione a posição ao lugar dentro dele.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "O 50 já é o primeiro. O segundo é 50 menos 4.",
+                      "São 5 saltos de 4 para baixo. Tire 5 vezes 4 de 50."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -10173,10 +10690,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 14.0,
+                      "value": 30,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Existem três saltos: 5+3×3=14."
+                      "misreads": [
+                        {
+                          "value": 26,
+                          "feedback": "26 é o sétimo número. O 50 já é o primeiro."
+                        },
+                        {
+                          "value": 70,
+                          "feedback": "70 está subindo. A fila desce de 4 em 4."
+                        },
+                        {
+                          "value": 34,
+                          "feedback": "34 é o quinto número. Falta mais um salto."
+                        },
+                        {
+                          "value": 24,
+                          "feedback": "24 é 6 vezes 4. A fila desce a partir do 50."
+                        }
+                      ],
+                      "explanation": "Do primeiro ao sexto são 5 saltos de 4 para baixo: 50 − 20 = 30."
                     },
                     "representationTools": "math-board"
                   }
@@ -10315,10 +10849,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Há 12 pessoas em fila. Uma está em terceiro lugar da esquerda. Quantas estão antes dela?",
+                    "prompt": "Há 12 crianças em fila. Debinha é a terceira. Quantas estão na frente dela?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Ache Debinha na fila. Ela é a terceira a partir da frente.",
+                      "Marque só quem está entre a frente da fila e Debinha."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -10326,10 +10860,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 2.0,
+                      "value": 2,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Antes da terceira posição existem duas posições."
+                      "misreads": [
+                        {
+                          "value": 3,
+                          "feedback": "3 conta a própria Debinha."
+                        },
+                        {
+                          "value": 9,
+                          "feedback": "9 são as crianças que estão atrás dela."
+                        },
+                        {
+                          "value": 11,
+                          "feedback": "11 são todas as outras crianças da fila."
+                        }
+                      ],
+                      "explanation": "Na frente da terceira estão a primeira e a segunda: 2 crianças."
                     },
                     "representationTools": "math-board"
                   }
@@ -10468,10 +11015,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Há 13 pessoas em fila. Uma está em terceiro lugar da esquerda. Quantas estão antes dela?",
+                    "prompt": "Há 14 crianças em fila. Dedé é o quinto. Quantas estão atrás dele?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Ache Dedé na fila. Ele é o quinto a partir da frente.",
+                      "Até Dedé são 5 crianças. As outras das 14 estão atrás."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -10479,10 +11026,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 2.0,
+                      "value": 9,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Antes da terceira posição existem duas posições."
+                      "misreads": [
+                        {
+                          "value": 10,
+                          "feedback": "10 conta o próprio Dedé."
+                        },
+                        {
+                          "value": 4,
+                          "feedback": "4 são as crianças que estão na frente dele."
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "5 é o lugar dele na fila."
+                        }
+                      ],
+                      "explanation": "Até Dedé são 5 crianças. Atrás dele ficam 14 − 5 = 9."
                     },
                     "representationTools": "math-board"
                   }
@@ -10621,10 +11181,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Há 14 pessoas em fila. Uma está em terceiro lugar da esquerda. Quantas estão antes dela?",
+                    "prompt": "Na fila, Debinha tem 6 crianças na frente e 4 atrás. Quantas crianças há na fila?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Desenhe a fila com os botões: quem está na frente e quem está atrás.",
+                      "Junte as 6 da frente e as 4 de trás. Depois conte a Debinha."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -10632,10 +11192,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 2.0,
+                      "value": 11,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Antes da terceira posição existem duas posições."
+                      "misreads": [
+                        {
+                          "value": 10,
+                          "feedback": "10 esquece a Debinha."
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "12 conta a Debinha duas vezes."
+                        },
+                        {
+                          "value": 2,
+                          "feedback": "2 é 6 menos 4. A fila tem todas as crianças."
+                        }
+                      ],
+                      "explanation": "São 6 na frente, a Debinha e 4 atrás: 6 + 1 + 4 = 11."
                     },
                     "representationTools": "math-board"
                   }
@@ -10774,10 +11347,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Há 15 pessoas em fila. Uma está em terceiro lugar da esquerda. Quantas estão antes dela?",
+                    "prompt": "Há 15 crianças em fila. Dedé é o quarto a partir da frente. Debinha é a terceira a partir do fim. Quantas crianças há entre os dois?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Ache Dedé contando a partir da frente. Ache Debinha contando a partir do fim.",
+                      "Tire da fila os 4 que vão até Dedé e os 3 que começam em Debinha."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -10785,10 +11358,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 2.0,
+                      "value": 8,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Antes da terceira posição existem duas posições."
+                      "misreads": [
+                        {
+                          "value": 9,
+                          "feedback": "9 conta a própria Debinha."
+                        },
+                        {
+                          "value": 10,
+                          "feedback": "10 conta Dedé e Debinha."
+                        },
+                        {
+                          "value": 7,
+                          "feedback": "7 é 4 mais 3: as pontas da fila, com os dois."
+                        }
+                      ],
+                      "explanation": "Até Dedé são 4. De Debinha até o fim são 3. Sobram 15 − 4 − 3 = 8."
                     },
                     "representationTools": "math-board"
                   }
@@ -10927,21 +11513,40 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma tarefa começa às 9h e dura 20 minutos. Quantos minutos depois das 9h ela termina?",
+                    "prompt": "A pintura começou às 9h e durou 25 minutos. A que horas terminou?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "De um número do relógio até o outro passam 5 minutos.",
+                      "Ande de 5 em 5 a partir das 9h: 5, 10, 15… Pare no 25."
                     ],
-                    "kind": "numeric",
+                    "kind": "choice",
                     "config": {
-                      "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"]
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "9h05"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "9h25"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "10h25"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "9h20"
+                        }
+                      ]
                     },
                     "solution": {
-                      "value": 20.0,
-                      "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Termina às 9h20; o intervalo é 20 minutos."
+                      "answerId": "opcao-2",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "9h05 é o ponteiro grande no 1. No 5 já passaram mais minutos.",
+                        "opcao-3": "10h25 é 1 hora e 25 minutos depois das 9h.",
+                        "opcao-4": "9h20 é só 20 minutos depois das 9h."
+                      },
+                      "explanation": "O ponteiro grande anda 25 minutos e para no 5. São 9h25."
                     },
                     "representationTools": "math-board"
                   }

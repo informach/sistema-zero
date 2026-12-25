@@ -85,21 +85,40 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma tarefa começa às 9h e dura 25 minutos. Quantos minutos depois das 9h ela termina?",
+                    "prompt": "O filme começou às 9h40 e durou 35 minutos. A que horas terminou?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Primeiro ande até as 10h. Quantos minutos já passaram?",
+                      "Até as 10h foram 20 minutos. Ande os que faltam para 35."
                     ],
-                    "kind": "numeric",
+                    "kind": "choice",
                     "config": {
-                      "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"]
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "9h75"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "10h05"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "10h15"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "9h15"
+                        }
+                      ]
                     },
                     "solution": {
-                      "value": 25.0,
-                      "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Termina às 9h25; o intervalo é 25 minutos."
+                      "answerId": "opcao-3",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "9h75 não existe. Com 60 minutos começa outra hora.",
+                        "opcao-2": "10h05 é só 25 minutos depois das 9h40.",
+                        "opcao-4": "9h15 é antes das 9h40. O filme ainda nem tinha começado."
+                      },
+                      "explanation": "Das 9h40 às 10h são 20 minutos. Faltam 15: 10h15."
                     },
                     "representationTools": "math-board"
                   }
@@ -238,21 +257,45 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma tarefa começa às 9h e dura 30 minutos. Quantos minutos depois das 9h ela termina?",
+                    "prompt": "O treino começou às 9h50 e terminou às 10h20. Quanto tempo durou?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Quanto falta para dar 10h, saindo das 9h50?",
+                      "Até as 10h são 10 minutos. Junte os minutos das 10h às 10h20."
                     ],
-                    "kind": "numeric",
+                    "kind": "choice",
                     "config": {
-                      "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"]
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "70 minutos"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "20 minutos"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "1 hora e 30 minutos"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "40 minutos"
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "30 minutos"
+                        }
+                      ]
                     },
                     "solution": {
-                      "value": 30.0,
-                      "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Termina às 9h30; o intervalo é 30 minutos."
+                      "answerId": "opcao-5",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "70 é 50 mais 20. Das 9h50 às 10h não passam 50 minutos.",
+                        "opcao-2": "20 minutos é só a parte depois das 10h.",
+                        "opcao-3": "1 hora e 30 minutos depois das 9h50 já são 11h20.",
+                        "opcao-4": "40 minutos depois das 9h50 já são 10h30."
+                      },
+                      "explanation": "Das 9h50 às 10h são 10 minutos. Das 10h às 10h20 são 20. 10 + 20 = 30 minutos."
                     },
                     "representationTools": "math-board"
                   }
@@ -391,21 +434,45 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma tarefa começa às 9h e dura 35 minutos. Quantos minutos depois das 9h ela termina?",
+                    "prompt": "A aula de música terminou às 10h10. Ela durou 35 minutos. A que horas começou?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Volte primeiro das 10h10 até as 10h. Quantos minutos foram?",
+                      "Você já voltou 10 minutos. Volte mais 25 a partir das 10h."
                     ],
-                    "kind": "numeric",
+                    "kind": "choice",
                     "config": {
-                      "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"]
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "10h45"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "9h35"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "9h45"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "9h25"
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "10h25"
+                        }
+                      ]
                     },
                     "solution": {
-                      "value": 35.0,
-                      "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Termina às 9h35; o intervalo é 35 minutos."
+                      "answerId": "opcao-2",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "10h45 é depois do fim da aula. O começo vem antes.",
+                        "opcao-3": "Das 9h45 às 10h10 são 25 minutos. A aula durou 35.",
+                        "opcao-4": "Das 9h25 às 10h10 são 45 minutos. A aula durou 35.",
+                        "opcao-5": "10h25 é depois das 10h10. A aula já tinha terminado."
+                      },
+                      "explanation": "Volte 10 minutos: 10h. Volte mais 25: 9h35."
                     },
                     "representationTools": "math-board"
                   }
@@ -544,10 +611,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma fita começa na marca 2 e termina na marca 8 de uma régua em centímetros. Quanto mede?",
+                    "prompt": "Uma fita começa na marca 3 da régua e termina na marca 9. Quantos centímetros ela mede?",
                     "hints": [
-                      "Use a mesma unidade e observe a diferença entre início e fim.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Marque os espaços da régua que ficam embaixo da fita.",
+                      "Comece no espaço entre o 3 e o 4. Pare no 9."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -558,10 +625,23 @@
                       }
                     },
                     "solution": {
-                      "value": 6.0,
+                      "value": 6,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "8−2=6 cm."
+                      "misreads": [
+                        {
+                          "value": 9,
+                          "feedback": "9 é onde a fita termina. Ela não começa no zero."
+                        },
+                        {
+                          "value": 7,
+                          "feedback": "7 é o número de marcas. Entre elas há um espaço a menos."
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "12 é 3 mais 9. A fita vai de uma marca até a outra."
+                        }
+                      ],
+                      "explanation": "Do 3 ao 9 são 6 espaços de 1 cm: 9 − 3 = 6 cm."
                     },
                     "representationTools": "math-board",
                     "figure": {
@@ -847,10 +927,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma fita começa na marca 3 e termina na marca 6 de uma régua em centímetros. Quanto mede?",
+                    "prompt": "Uma fita começa na marca 2 da régua e termina na marca 7. Quantos centímetros ela mede?",
                     "hints": [
-                      "Use a mesma unidade e observe a diferença entre início e fim.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Marque os espaços da régua que ficam embaixo da fita.",
+                      "Comece no espaço entre o 2 e o 3. Pare no 7."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -861,10 +941,23 @@
                       }
                     },
                     "solution": {
-                      "value": 3.0,
+                      "value": 5,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "6−3=3 cm."
+                      "misreads": [
+                        {
+                          "value": 7,
+                          "feedback": "7 é onde a fita termina. Ela não começa no zero."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "6 é o número de marcas. Entre elas há um espaço a menos."
+                        },
+                        {
+                          "value": 9,
+                          "feedback": "9 é 2 mais 7. A fita vai de uma marca até a outra."
+                        }
+                      ],
+                      "explanation": "Do 2 ao 7 são 5 espaços de 1 cm: 7 − 2 = 5 cm."
                     },
                     "representationTools": "math-board",
                     "figure": {
@@ -1124,10 +1217,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma fita começa na marca 4 e termina na marca 8 de uma régua em centímetros. Quanto mede?",
+                    "prompt": "Uma fita começa na marca 7 da régua e termina na marca 16. Quantos centímetros ela mede?",
                     "hints": [
-                      "Use a mesma unidade e observe a diferença entre início e fim.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Marque os espaços da régua que ficam embaixo da fita.",
+                      "Do 7 ao 10 são 3. Continue até o 16."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1138,10 +1231,23 @@
                       }
                     },
                     "solution": {
-                      "value": 4.0,
+                      "value": 9,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "8−4=4 cm."
+                      "misreads": [
+                        {
+                          "value": 16,
+                          "feedback": "16 é onde a fita termina. Ela não começa no zero."
+                        },
+                        {
+                          "value": 10,
+                          "feedback": "10 é o número de marcas. Entre elas há um espaço a menos."
+                        },
+                        {
+                          "value": 23,
+                          "feedback": "23 é 7 mais 16. A fita vai de uma marca até a outra."
+                        }
+                      ],
+                      "explanation": "Do 7 ao 16 são 9 espaços de 1 cm: 16 − 7 = 9 cm."
                     },
                     "representationTools": "math-board",
                     "figure": {
@@ -1427,10 +1533,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma fita começa na marca 5 e termina na marca 10 de uma régua em centímetros. Quanto mede?",
+                    "prompt": "Uma fita de 8 cm começa na marca 5 da régua. Em que marca ela termina?",
                     "hints": [
-                      "Use a mesma unidade e observe a diferença entre início e fim.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Ponha o começo da fita no 5. Ela vai para a direita.",
+                      "Marque 8 espaços a partir do 5. Em que marca você parou?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1441,10 +1547,23 @@
                       }
                     },
                     "solution": {
-                      "value": 5.0,
+                      "value": 13,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "10−5=5 cm."
+                      "misreads": [
+                        {
+                          "value": 8,
+                          "feedback": "8 é o tamanho da fita. Ela começa no 5, não no zero."
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "Do 5 ao 12 são só 7 cm. A fita tem 8."
+                        },
+                        {
+                          "value": 3,
+                          "feedback": "3 é 8 menos 5. A fita começa no 5 e vai para a direita."
+                        }
+                      ],
+                      "explanation": "Do 5, ande 8 cm para a direita: 5 + 8 = 13."
                     },
                     "representationTools": "math-board",
                     "figure": {
@@ -1756,10 +1875,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma fita de 12 cm é repartida em seis partes iguais. Quanto mede cada parte?",
+                    "prompt": "Uma fita de 12 cm foi cortada em 6 partes iguais. Quanto mede cada parte?",
                     "hints": [
-                      "Marque qual é o todo antes e depois de cada ação.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Comece com 1 cm em cada parte. As 6 partes cobrem a fita toda?",
+                      "Compare as 6 partes com a fita de 12 cm. Elas têm que terminar juntas."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1770,10 +1889,23 @@
                       }
                     },
                     "solution": {
-                      "value": 2.0,
+                      "value": 2,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "12÷6=2 cm."
+                      "misreads": [
+                        {
+                          "value": 1,
+                          "feedback": "6 partes de 1 cm fazem só 6 cm. A fita tem 12."
+                        },
+                        {
+                          "value": 3,
+                          "feedback": "6 partes de 3 cm fazem 18 cm. A fita tem 12."
+                        },
+                        {
+                          "value": 4,
+                          "feedback": "6 partes de 4 cm fazem 24 cm. A fita tem 12."
+                        }
+                      ],
+                      "explanation": "6 partes de 2 cm fazem 12 cm: 12 ÷ 6 = 2."
                     },
                     "representationTools": "math-board"
                   }
@@ -1912,10 +2044,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma fita de 18 cm é repartida em seis partes iguais. Quanto mede cada parte?",
+                    "prompt": "Uma fita de 18 cm foi cortada em 6 partes iguais. Quanto mede cada parte?",
                     "hints": [
-                      "Marque qual é o todo antes e depois de cada ação.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Teste 2 cm em cada parte. Quanto medem as 6 partes juntas?",
+                      "Com 2 cm são 12 cm. Aumente 1 cm em cada parte."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1926,10 +2058,23 @@
                       }
                     },
                     "solution": {
-                      "value": 3.0,
+                      "value": 3,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "18÷6=3 cm."
+                      "misreads": [
+                        {
+                          "value": 4,
+                          "feedback": "6 partes de 4 cm fazem 24 cm. A fita tem 18."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "6 é o número de partes. A pergunta quer o tamanho de uma."
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "12 é 18 menos 6. Aqui a fita é repartida em 6."
+                        }
+                      ],
+                      "explanation": "6 partes de 3 cm fazem 18 cm: 18 ÷ 6 = 3."
                     },
                     "representationTools": "math-board"
                   }
@@ -2068,10 +2213,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma fita de 24 cm é repartida em seis partes iguais. Quanto mede cada parte?",
+                    "prompt": "Uma fita de 48 cm foi cortada em 8 partes iguais. Quanto medem 3 partes juntas?",
                     "hints": [
-                      "Marque qual é o todo antes e depois de cada ação.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Descubra primeiro quanto mede uma parte: 48 dividido por 8.",
+                      "Cada parte mede 6 cm. Agora junte 3 partes."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2082,10 +2227,27 @@
                       }
                     },
                     "solution": {
-                      "value": 4.0,
+                      "value": 18,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "24÷6=4 cm."
+                      "misreads": [
+                        {
+                          "value": 6,
+                          "feedback": "6 cm é uma parte só. São 3 partes juntas."
+                        },
+                        {
+                          "value": 16,
+                          "feedback": "16 é 48 dividido por 3. A fita foi cortada em 8 partes."
+                        },
+                        {
+                          "value": 24,
+                          "feedback": "24 cm são 4 partes. A pergunta quer 3."
+                        },
+                        {
+                          "value": 11,
+                          "feedback": "11 é 8 mais 3. Falta descobrir quanto mede cada parte."
+                        }
+                      ],
+                      "explanation": "Cada parte mede 48 ÷ 8 = 6 cm. 3 partes: 6 + 6 + 6 = 18 cm."
                     },
                     "representationTools": "math-board"
                   }
@@ -2224,10 +2386,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma fita de 30 cm é repartida em seis partes iguais. Quanto mede cada parte?",
+                    "prompt": "Uma fita foi cortada em 6 partes iguais. 3 partes juntas medem 15 cm. Quanto media a fita inteira?",
                     "hints": [
-                      "Marque qual é o todo antes e depois de cada ação.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Descubra primeiro quanto mede uma parte. 3 partes medem 15 cm.",
+                      "Cada parte mede 5 cm. Agora junte as 6 partes."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2238,10 +2400,27 @@
                       }
                     },
                     "solution": {
-                      "value": 5.0,
+                      "value": 30,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "30÷6=5 cm."
+                      "misreads": [
+                        {
+                          "value": 90,
+                          "feedback": "90 é 15 vezes 6. Os 15 cm já são 3 partes."
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "5 cm é uma parte só. A pergunta quer a fita inteira."
+                        },
+                        {
+                          "value": 18,
+                          "feedback": "18 é 15 mais 3. O 3 é o número de partes, não de centímetros."
+                        },
+                        {
+                          "value": 45,
+                          "feedback": "45 cm são 9 partes. A fita tinha 6."
+                        }
+                      ],
+                      "explanation": "Cada parte mede 15 ÷ 3 = 5 cm. A fita inteira: 6 × 5 = 30 cm."
                     },
                     "representationTools": "math-board"
                   }
@@ -2380,10 +2559,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Quanto é 25% de 40?",
+                    "prompt": "25% é 1 de 4 partes iguais. Quanto é 25% de 40?",
                     "hints": [
-                      "Diga a qual quantidade a porcentagem se refere em cada etapa.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Reparta os 40 em 4 partes iguais.",
+                      "Pense no número que, repetido 4 vezes, dá 40."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2391,10 +2570,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 10.0,
+                      "value": 10,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "25% é um quarto: 40÷4=10."
+                      "misreads": [
+                        {
+                          "value": 4,
+                          "feedback": "4 é o número de partes. A pergunta quer quanto há em uma."
+                        },
+                        {
+                          "value": 20,
+                          "feedback": "20 é a metade de 40: são 2 das 4 partes."
+                        },
+                        {
+                          "value": 15,
+                          "feedback": "4 partes de 15 dão 60. O total é 40."
+                        }
+                      ],
+                      "explanation": "40 em 4 partes iguais: 40 ÷ 4 = 10. Cada parte é 25%."
                     },
                     "representationTools": "math-board"
                   }
@@ -2533,10 +2725,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Quanto é 25% de 60?",
+                    "prompt": "50% são 2 de 4 partes iguais, ou a metade. Quanto é 50% de 60?",
                     "hints": [
-                      "Diga a qual quantidade a porcentagem se refere em cada etapa.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Reparta os 60 em 4 partes iguais. Quanto há em cada uma?",
+                      "Cada parte tem 15. 50% são 2 partes."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2544,10 +2736,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 15.0,
+                      "value": 30,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "25% é um quarto: 60÷4=15."
+                      "misreads": [
+                        {
+                          "value": 15,
+                          "feedback": "15 é uma parte só: 25%."
+                        },
+                        {
+                          "value": 50,
+                          "feedback": "50 é o número da porcentagem. O total é 60."
+                        },
+                        {
+                          "value": 45,
+                          "feedback": "45 são 3 das 4 partes: 75%."
+                        }
+                      ],
+                      "explanation": "50% é a metade: 60 ÷ 2 = 30."
                     },
                     "representationTools": "math-board"
                   }
@@ -2686,10 +2891,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Quanto é 25% de 80?",
+                    "prompt": "75% são 3 de 4 partes iguais. Quanto é 75% de 80?",
                     "hints": [
-                      "Diga a qual quantidade a porcentagem se refere em cada etapa.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Reparta os 80 em 4 partes iguais. Quanto há em cada uma?",
+                      "Cada parte tem 20. 75% são 3 partes."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2697,10 +2902,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 20.0,
+                      "value": 60,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "25% é um quarto: 80÷4=20."
+                      "misreads": [
+                        {
+                          "value": 20,
+                          "feedback": "20 é uma parte só: 25%."
+                        },
+                        {
+                          "value": 40,
+                          "feedback": "40 é a metade: 50%."
+                        },
+                        {
+                          "value": 75,
+                          "feedback": "75 é o número da porcentagem. O total é 80."
+                        },
+                        {
+                          "value": 80,
+                          "feedback": "80 são as 4 partes: 100%."
+                        }
+                      ],
+                      "explanation": "Cada parte tem 80 ÷ 4 = 20. 3 partes: 20 + 20 + 20 = 60."
                     },
                     "representationTools": "math-board"
                   }
@@ -2839,10 +3061,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Quanto é 25% de 100?",
+                    "prompt": "10% é 1 de 10 partes iguais. Quanto é 10% de 70?",
                     "hints": [
-                      "Diga a qual quantidade a porcentagem se refere em cada etapa.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Reparta os 70 em 10 partes iguais.",
+                      "Pense no número que, repetido 10 vezes, dá 70."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2850,10 +3072,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 25.0,
+                      "value": 7,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "25% é um quarto: 100÷4=25."
+                      "misreads": [
+                        {
+                          "value": 10,
+                          "feedback": "10 é o número de partes. A pergunta quer quanto há em uma."
+                        },
+                        {
+                          "value": 60,
+                          "feedback": "60 é 70 menos 10. Aqui os 70 se repartem em 10 partes."
+                        },
+                        {
+                          "value": 35,
+                          "feedback": "35 é a metade de 70: 50%."
+                        },
+                        {
+                          "value": 14,
+                          "feedback": "14 são 2 das 10 partes: 20%."
+                        }
+                      ],
+                      "explanation": "70 em 10 partes iguais: 70 ÷ 10 = 7."
                     },
                     "representationTools": "math-board"
                   }
@@ -2992,10 +3231,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Para cada 2 peças claras há 6 escuras. Se há 4 claras, quantas escuras mantêm a razão?",
+                    "prompt": "Para cada 2 peças claras há 6 escuras. Com 4 peças claras, quantas são as escuras?",
                     "hints": [
-                      "Mantenha as grandezas e a unidade identificadas ao comparar a razão.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Ponha mais um modelo igual. Quantas claras há agora?",
+                      "As claras dobraram. As escuras também dobram."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3003,10 +3242,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 12.0,
+                      "value": 12,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Dobrar uma quantidade exige dobrar a outra para conservar a razão."
+                      "misreads": [
+                        {
+                          "value": 6,
+                          "feedback": "6 são as escuras de 1 modelo. Com 4 claras são 2 modelos."
+                        },
+                        {
+                          "value": 8,
+                          "feedback": "8 só soma 2 às escuras. Cada modelo novo traz mais 6."
+                        },
+                        {
+                          "value": 10,
+                          "feedback": "10 é 4 mais 6. A pergunta quer só as escuras."
+                        }
+                      ],
+                      "explanation": "4 claras são 2 modelos. Cada um tem 6 escuras: 6 + 6 = 12."
                     },
                     "representationTools": "math-board"
                   }
@@ -3145,10 +3397,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Para cada 3 peças claras há 3 escuras. Se há 6 claras, quantas escuras mantêm a razão?",
+                    "prompt": "Para cada 3 peças claras há 5 escuras. Com 9 peças claras, quantas são as escuras?",
                     "hints": [
-                      "Mantenha as grandezas e a unidade identificadas ao comparar a razão.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Ponha modelos iguais até ter 9 peças claras. Quantos modelos são?",
+                      "São 3 modelos. Cada um tem 5 escuras."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3156,10 +3408,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 6.0,
+                      "value": 15,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Dobrar uma quantidade exige dobrar a outra para conservar a razão."
+                      "misreads": [
+                        {
+                          "value": 11,
+                          "feedback": "11 só soma 2 às claras. Cada modelo traz 3 claras e 5 escuras."
+                        },
+                        {
+                          "value": 10,
+                          "feedback": "10 são as escuras de 2 modelos. Com 9 claras são 3."
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "5 são as escuras de 1 modelo só."
+                        }
+                      ],
+                      "explanation": "9 claras são 3 modelos. Cada um tem 5 escuras: 3 × 5 = 15."
                     },
                     "representationTools": "math-board"
                   }
@@ -3298,10 +3563,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Para cada 4 peças claras há 4 escuras. Se há 8 claras, quantas escuras mantêm a razão?",
+                    "prompt": "Para cada 2 peças claras há 7 escuras. Com 8 peças claras, quantas são as escuras?",
                     "hints": [
-                      "Mantenha as grandezas e a unidade identificadas ao comparar a razão.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Cada modelo tem 2 claras. Quantos modelos dão 8 claras?",
+                      "São 4 modelos. Cada um tem 7 escuras."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3309,10 +3574,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 8.0,
+                      "value": 28,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Dobrar uma quantidade exige dobrar a outra para conservar a razão."
+                      "misreads": [
+                        {
+                          "value": 13,
+                          "feedback": "13 só soma 5 às claras. Cada modelo traz 2 claras e 7 escuras."
+                        },
+                        {
+                          "value": 21,
+                          "feedback": "21 são as escuras de 3 modelos. Com 8 claras são 4."
+                        },
+                        {
+                          "value": 56,
+                          "feedback": "56 é 7 vezes 8. As 8 claras não são 8 modelos."
+                        },
+                        {
+                          "value": 14,
+                          "feedback": "14 são as escuras de 2 modelos. Com 8 claras são 4."
+                        }
+                      ],
+                      "explanation": "8 claras são 4 modelos. Cada um tem 7 escuras: 4 × 7 = 28."
                     },
                     "representationTools": "math-board"
                   }
@@ -3451,10 +3733,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Para cada 5 peças claras há 5 escuras. Se há 10 claras, quantas escuras mantêm a razão?",
+                    "prompt": "Para cada 4 peças claras há 3 escuras. Com 15 peças escuras, quantas são as claras?",
                     "hints": [
-                      "Mantenha as grandezas e a unidade identificadas ao comparar a razão.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Cada modelo tem 3 escuras. Quantos modelos dão 15 escuras?",
+                      "São 5 modelos. Cada um tem 4 claras."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3462,10 +3744,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 10.0,
+                      "value": 20,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Dobrar uma quantidade exige dobrar a outra para conservar a razão."
+                      "misreads": [
+                        {
+                          "value": 16,
+                          "feedback": "16 só soma 1 às escuras. Cada modelo traz 4 claras e 3 escuras."
+                        },
+                        {
+                          "value": 60,
+                          "feedback": "60 é 4 vezes 15. As 15 escuras não são 15 modelos."
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "12 são as claras de 3 modelos. Com 15 escuras são 5."
+                        },
+                        {
+                          "value": 24,
+                          "feedback": "24 são as claras de 6 modelos. Com 15 escuras são 5."
+                        }
+                      ],
+                      "explanation": "15 escuras são 5 modelos. Cada um tem 4 claras: 5 × 4 = 20."
                     },
                     "representationTools": "math-board"
                   }
@@ -3604,10 +3903,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um retângulo tem lados 2 cm e 6 cm. Qual é o perímetro?",
+                    "prompt": "Um cartão mede 5 cm de largura e 2 cm de altura. Quanto mede o contorno?",
                     "hints": [
-                      "Acompanhe somente o contorno externo; observe bordas compartilhadas.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Toque nos lados, um por um, até dar a volta.",
+                      "São 2 lados de 5 cm e 2 lados de 2 cm. Junte os quatro."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3618,10 +3917,23 @@
                       }
                     },
                     "solution": {
-                      "value": 16.0,
+                      "value": 14,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "2+6+2+6=16 cm."
+                      "misreads": [
+                        {
+                          "value": 7,
+                          "feedback": "7 é uma largura e uma altura. O contorno tem 4 lados."
+                        },
+                        {
+                          "value": 10,
+                          "feedback": "10 é a parte de dentro: 2 fileiras de 5. O contorno é só a borda."
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "12 são 3 lados. Falta 1 lado de 2 cm."
+                        }
+                      ],
+                      "explanation": "São 4 lados: 5 + 2 + 5 + 2 = 14 cm."
                     },
                     "representationTools": "math-board",
                     "figure": {
@@ -3791,10 +4103,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um retângulo tem lados 3 cm e 3 cm. Qual é o perímetro?",
+                    "prompt": "Um cartão quadrado tem 3 cm em cada lado. Quanto mede o contorno?",
                     "hints": [
-                      "Acompanhe somente o contorno externo; observe bordas compartilhadas.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Toque nos lados, um por um, até dar a volta.",
+                      "São 4 lados de 3 cm. Junte os quatro."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3805,10 +4117,23 @@
                       }
                     },
                     "solution": {
-                      "value": 12.0,
+                      "value": 12,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "3+3+3+3=12 cm."
+                      "misreads": [
+                        {
+                          "value": 9,
+                          "feedback": "9 são 3 lados. O quadrado tem 4."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "6 são só 2 lados. O quadrado tem 4."
+                        },
+                        {
+                          "value": 3,
+                          "feedback": "3 cm é um lado só."
+                        }
+                      ],
+                      "explanation": "O quadrado tem 4 lados iguais: 3 + 3 + 3 + 3 = 12 cm."
                     },
                     "representationTools": "math-board",
                     "figure": {
@@ -3978,10 +4303,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um retângulo tem lados 4 cm e 4 cm. Qual é o perímetro?",
+                    "prompt": "Um cartão mede 5 cm por 3 cm. Quanto mede o contorno?",
                     "hints": [
-                      "Acompanhe somente o contorno externo; observe bordas compartilhadas.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "O cartão tem 2 lados de 5 cm e 2 lados de 3 cm.",
+                      "Uma largura e uma altura dão 8. Faltam os outros 2 lados."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3992,10 +4317,27 @@
                       }
                     },
                     "solution": {
-                      "value": 16.0,
+                      "value": 16,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "4+4+4+4=16 cm."
+                      "misreads": [
+                        {
+                          "value": 8,
+                          "feedback": "8 é uma largura e uma altura. O contorno tem 4 lados."
+                        },
+                        {
+                          "value": 15,
+                          "feedback": "15 é a parte de dentro: 3 fileiras de 5. O contorno é só a borda."
+                        },
+                        {
+                          "value": 13,
+                          "feedback": "13 são 3 lados. Falta 1 lado de 3 cm."
+                        },
+                        {
+                          "value": 11,
+                          "feedback": "11 são 3 lados. Falta 1 lado de 5 cm."
+                        }
+                      ],
+                      "explanation": "São 4 lados: 5 + 3 + 5 + 3 = 16 cm."
                     },
                     "representationTools": "math-board",
                     "figure": {
@@ -4165,10 +4507,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um retângulo tem lados 5 cm e 5 cm. Qual é o perímetro?",
+                    "prompt": "O contorno de um quadrado mede 20 cm. Quanto mede cada lado?",
                     "hints": [
-                      "Acompanhe somente o contorno externo; observe bordas compartilhadas.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "O quadrado tem 4 lados iguais. Juntos, eles medem 20 cm.",
+                      "Reparta 20 em 4 partes iguais."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4179,10 +4521,27 @@
                       }
                     },
                     "solution": {
-                      "value": 20.0,
+                      "value": 5,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "5+5+5+5=20 cm."
+                      "misreads": [
+                        {
+                          "value": 4,
+                          "feedback": "4 é o número de lados. A pergunta quer a medida de um."
+                        },
+                        {
+                          "value": 10,
+                          "feedback": "10 cm são 2 lados juntos."
+                        },
+                        {
+                          "value": 80,
+                          "feedback": "80 é 4 vezes 20. Um lado é menor que o contorno."
+                        },
+                        {
+                          "value": 16,
+                          "feedback": "16 é 20 menos 4. Aqui os 20 cm se repartem nos 4 lados."
+                        }
+                      ],
+                      "explanation": "Os 20 cm se repartem em 4 lados iguais: 20 ÷ 4 = 5 cm."
                     },
                     "representationTools": "math-board",
                     "figure": {
@@ -4352,10 +4711,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um retângulo tem 2 linhas e 6 colunas de quadradinhos unitários. Qual é a área?",
+                    "prompt": "O chão tem 2 fileiras com 6 quadradinhos cada uma. Quantos quadradinhos cobrem o chão?",
                     "hints": [
-                      "Marque a superfície contada e explique a unidade quadrada.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Pinte a primeira fileira. Já são 6 quadradinhos.",
+                      "A outra fileira também tem 6. Junte as duas."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4363,10 +4722,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 12.0,
+                      "value": 12,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "2×6=12 unidades quadradas."
+                      "misreads": [
+                        {
+                          "value": 8,
+                          "feedback": "8 é 2 mais 6. São 2 fileiras, e cada uma tem 6."
+                        },
+                        {
+                          "value": 16,
+                          "feedback": "16 é a medida do contorno. A pergunta quer o chão todo."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "6 é uma fileira só. São 2."
+                        }
+                      ],
+                      "explanation": "São 2 fileiras de 6: 6 + 6 = 12 quadradinhos."
                     },
                     "representationTools": "math-board",
                     "figure": {
@@ -4610,10 +4982,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um retângulo tem 3 linhas e 3 colunas de quadradinhos unitários. Qual é a área?",
+                    "prompt": "O chão tem 3 fileiras com 5 quadradinhos cada uma. Quantos quadradinhos cobrem o chão?",
                     "hints": [
-                      "Marque a superfície contada e explique a unidade quadrada.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Pinte uma fileira. Já são 5 quadradinhos.",
+                      "Cada fileira aumenta a conta em 5. São 3 fileiras."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4621,10 +4993,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 9.0,
+                      "value": 15,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "3×3=9 unidades quadradas."
+                      "misreads": [
+                        {
+                          "value": 8,
+                          "feedback": "8 é 3 mais 5. São 3 fileiras, e cada uma tem 5."
+                        },
+                        {
+                          "value": 10,
+                          "feedback": "10 são 2 fileiras. O chão tem 3."
+                        },
+                        {
+                          "value": 16,
+                          "feedback": "16 é a medida do contorno. A pergunta quer o chão todo."
+                        }
+                      ],
+                      "explanation": "São 3 fileiras de 5: 3 × 5 = 15 quadradinhos."
                     },
                     "representationTools": "math-board",
                     "figure": {
@@ -4844,10 +5229,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um retângulo tem 4 linhas e 4 colunas de quadradinhos unitários. Qual é a área?",
+                    "prompt": "O chão tem 4 fileiras com 6 quadradinhos cada uma. Um tapete cobre 5 deles. Quantos quadradinhos ficam à vista?",
                     "hints": [
-                      "Marque a superfície contada e explique a unidade quadrada.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Descubra primeiro o chão todo: 4 fileiras de 6.",
+                      "O chão todo tem 24. Tire os 5 que o tapete cobre."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4855,10 +5240,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 16.0,
+                      "value": 19,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "4×4=16 unidades quadradas."
+                      "misreads": [
+                        {
+                          "value": 24,
+                          "feedback": "24 é o chão todo. O tapete cobre 5."
+                        },
+                        {
+                          "value": 29,
+                          "feedback": "29 é 24 mais 5. O tapete esconde quadradinhos."
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "5 são os que estão embaixo do tapete."
+                        }
+                      ],
+                      "explanation": "O chão tem 4 × 6 = 24 quadradinhos. 24 − 5 = 19 à vista."
                     },
                     "representationTools": "math-board",
                     "figure": {
@@ -5134,10 +5532,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um retângulo tem 5 linhas e 5 colunas de quadradinhos unitários. Qual é a área?",
+                    "prompt": "Um chão teria 5 fileiras com 5 quadradinhos, mas falta um canto de 2 fileiras com 2. Quantos quadradinhos ele tem?",
                     "hints": [
-                      "Marque a superfície contada e explique a unidade quadrada.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Imagine o quadrado inteiro: 5 fileiras de 5.",
+                      "O quadrado inteiro teria 25. O canto que falta tem 4."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5145,10 +5543,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 25.0,
+                      "value": 21,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "5×5=25 unidades quadradas."
+                      "misreads": [
+                        {
+                          "value": 25,
+                          "feedback": "25 é o quadrado inteiro. Falta um canto."
+                        },
+                        {
+                          "value": 23,
+                          "feedback": "23 tira só 2. O canto que falta tem 2 fileiras de 2."
+                        },
+                        {
+                          "value": 29,
+                          "feedback": "29 junta o canto. Ele está faltando no chão."
+                        }
+                      ],
+                      "explanation": "O quadrado inteiro teria 25. O canto tem 2 × 2 = 4. 25 − 4 = 21."
                     },
                     "representationTools": "math-board",
                     "figure": {
@@ -5496,10 +5907,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um bloco tem 2 cubinhos de comprimento, 2 de largura e 2 de altura, sem vazios. Quantos cubinhos há?",
+                    "prompt": "Um bloco tem 2 cubinhos de comprimento, 2 de largura e 2 de altura. Quantos cubinhos ele tem?",
                     "hints": [
-                      "Diferencie cubos, faces e vistas; confira o que pode ficar escondido.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Separe as camadas. Quantos cubinhos há na de baixo?",
+                      "A camada de baixo tem 4. A de cima é igual."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5507,10 +5918,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 8.0,
+                      "value": 8,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "São duas camadas com 4 cubos: 8."
+                      "misreads": [
+                        {
+                          "value": 7,
+                          "feedback": "7 são os que aparecem no desenho. Há 1 cubinho escondido."
+                        },
+                        {
+                          "value": 4,
+                          "feedback": "4 cubinhos são uma camada só. O bloco tem 2 camadas."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "6 é 2 mais 2 mais 2. Conte os cubinhos de cada camada."
+                        }
+                      ],
+                      "explanation": "Cada camada tem 2 × 2 = 4 cubinhos. São 2 camadas: 4 + 4 = 8."
                     },
                     "representationTools": "math-board",
                     "figure": {
@@ -5697,10 +6121,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um bloco tem 3 cubinhos de comprimento, 2 de largura e 2 de altura, sem vazios. Quantos cubinhos há?",
+                    "prompt": "Um bloco tem 3 cubinhos de comprimento, 2 de largura e 2 de altura. Quantos cubinhos ele tem?",
                     "hints": [
-                      "Diferencie cubos, faces e vistas; confira o que pode ficar escondido.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Separe as camadas. Quantos cubinhos há na de baixo?",
+                      "A camada de baixo tem 6. A de cima é igual."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5708,10 +6132,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 12.0,
+                      "value": 12,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "São duas camadas com 6 cubos: 12."
+                      "misreads": [
+                        {
+                          "value": 10,
+                          "feedback": "10 são os que aparecem no desenho. Há 2 cubinhos escondidos."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "6 cubinhos são uma camada só. O bloco tem 2 camadas."
+                        },
+                        {
+                          "value": 7,
+                          "feedback": "7 é 3 mais 2 mais 2. Conte os cubinhos de cada camada."
+                        }
+                      ],
+                      "explanation": "Cada camada tem 3 × 2 = 6 cubinhos. São 2 camadas: 6 + 6 = 12."
                     },
                     "representationTools": "math-board",
                     "figure": {
@@ -5898,10 +6335,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um bloco tem 4 cubinhos de comprimento, 2 de largura e 2 de altura, sem vazios. Quantos cubinhos há?",
+                    "prompt": "Um bloco tem 4 cubinhos de comprimento, 2 de largura e 3 de altura. Quantos cubinhos ele tem?",
                     "hints": [
-                      "Diferencie cubos, faces e vistas; confira o que pode ficar escondido.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Quantos cubinhos cabem na camada de baixo? São 2 fileiras de 4.",
+                      "Cada camada tem 8 cubinhos. Junte as 3 camadas."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5909,10 +6346,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 16.0,
+                      "value": 24,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "São duas camadas com 8 cubos: 16."
+                      "misreads": [
+                        {
+                          "value": 9,
+                          "feedback": "9 é 4 mais 2 mais 3. Conte os cubinhos de cada camada."
+                        },
+                        {
+                          "value": 18,
+                          "feedback": "18 são os que aparecem no desenho. Há 6 cubinhos escondidos."
+                        },
+                        {
+                          "value": 8,
+                          "feedback": "8 cubinhos são uma camada só. O bloco tem 3 camadas."
+                        },
+                        {
+                          "value": 16,
+                          "feedback": "16 são 2 camadas. O bloco tem 3."
+                        }
+                      ],
+                      "explanation": "Cada camada tem 4 × 2 = 8 cubinhos. São 3 camadas: 8 + 8 + 8 = 24."
                     },
                     "representationTools": "math-board",
                     "figure": {
@@ -6099,10 +6553,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um bloco tem 5 cubinhos de comprimento, 2 de largura e 2 de altura, sem vazios. Quantos cubinhos há?",
+                    "prompt": "Uma caixa mede 5 cubinhos de comprimento, 2 de largura e 2 de altura. Já há 12 cubinhos dentro. Quantos ainda cabem?",
                     "hints": [
-                      "Diferencie cubos, faces e vistas; confira o que pode ficar escondido.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Descubra primeiro quantos cubinhos cabem na caixa vazia.",
+                      "Na caixa cabem 20. Tire os 12 que já estão dentro."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -6110,10 +6564,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 20.0,
+                      "value": 8,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "São duas camadas com 10 cubos: 20."
+                      "misreads": [
+                        {
+                          "value": 20,
+                          "feedback": "20 é a caixa cheia. Já há 12 cubinhos dentro."
+                        },
+                        {
+                          "value": 32,
+                          "feedback": "32 é 20 mais 12. Os 12 já ocupam lugar na caixa."
+                        },
+                        {
+                          "value": 10,
+                          "feedback": "10 é uma camada só. Falta descontar os 12."
+                        },
+                        {
+                          "value": 9,
+                          "feedback": "9 é 5 mais 2 mais 2. Conte os cubinhos de cada camada."
+                        }
+                      ],
+                      "explanation": "Na caixa cabem 5 × 2 × 2 = 20 cubinhos. Já há 12: 20 − 12 = 8."
                     },
                     "representationTools": "math-board",
                     "figure": {
@@ -6300,21 +6771,40 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma seta aponta para cima. Quantos quartos de volta no mesmo sentido a trazem à direção inicial?",
+                    "prompt": "Uma seta aponta para a direita. Ela dá 7 quartos de volta, no sentido do relógio. Para onde aponta no fim?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Com 4 quartos a seta dá a volta inteira e aponta para a direita de novo.",
+                      "Dos 7 quartos, tire os 4 da volta inteira. Gire só os 3 que sobram."
                     ],
-                    "kind": "numeric",
+                    "kind": "choice",
                     "config": {
-                      "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"]
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Para a direita"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Para cima"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Para baixo"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "Para a esquerda"
+                        }
+                      ]
                     },
                     "solution": {
-                      "value": 4.0,
-                      "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Quatro quartos de volta completam uma volta."
+                      "answerId": "opcao-2",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Para a direita é com 4 ou com 8 quartos. Foram 7.",
+                        "opcao-3": "Para baixo é com 1 ou com 5 quartos. Foram 7.",
+                        "opcao-4": "Para a esquerda é com 2 ou com 6 quartos. Foram 7."
+                      },
+                      "explanation": "4 quartos dão a volta inteira. Faltam 3: para baixo, para a esquerda, para cima."
                     },
                     "representationTools": "math-board"
                   }
@@ -6453,10 +6943,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um grupo tem 8 participantes; 2 usam somente A e os demais somente B. Quantos usam B?",
+                    "prompt": "5 crianças jogam bola e 4 nadam. 1 delas faz os dois. Quantas crianças há no clube?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Ache o nome que está nas duas listas.",
+                      "Conte cada nome uma vez só, mesmo o que está nas duas listas."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -6464,10 +6954,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 6.0,
+                      "value": 8,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "8−2=6."
+                      "misreads": [
+                        {
+                          "value": 9,
+                          "feedback": "9 conta duas vezes quem faz os dois."
+                        },
+                        {
+                          "value": 10,
+                          "feedback": "10 é 5 mais 4 mais 1. Quem faz os dois já está nas duas listas."
+                        },
+                        {
+                          "value": 7,
+                          "feedback": "7 deixa de fora quem faz os dois."
+                        }
+                      ],
+                      "explanation": "5 + 4 = 9, mas uma criança foi contada duas vezes: 9 − 1 = 8."
                     },
                     "representationTools": "math-board"
                   }
@@ -6606,10 +7109,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um grupo tem 6 participantes; 3 usam somente A e os demais somente B. Quantos usam B?",
+                    "prompt": "6 crianças jogam bola e 5 nadam. 2 delas fazem os dois. Quantas crianças há no clube?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Ache os nomes que estão nas duas listas.",
+                      "As duas listas somam 11 nomes. 2 deles estão repetidos."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -6617,10 +7120,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 3.0,
+                      "value": 9,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "6−3=3."
+                      "misreads": [
+                        {
+                          "value": 11,
+                          "feedback": "11 conta duas vezes quem faz os dois."
+                        },
+                        {
+                          "value": 13,
+                          "feedback": "13 é 6 mais 5 mais 2. Quem faz os dois já está nas duas listas."
+                        },
+                        {
+                          "value": 7,
+                          "feedback": "7 deixa de fora quem faz os dois."
+                        }
+                      ],
+                      "explanation": "6 + 5 = 11, mas 2 crianças foram contadas duas vezes: 11 − 2 = 9."
                     },
                     "representationTools": "math-board"
                   }
@@ -6759,10 +7275,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um grupo tem 8 participantes; 4 usam somente A e os demais somente B. Quantos usam B?",
+                    "prompt": "O clube tem 12 crianças. 7 jogam bola, 6 nadam e 3 fazem os dois. Quantas não fazem nenhum dos dois?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Descubra quantas fazem alguma coisa. Quem faz os dois conta uma vez só.",
+                      "10 crianças fazem alguma coisa. O clube tem 12."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -6770,10 +7286,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 4.0,
+                      "value": 2,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "8−4=4."
+                      "misreads": [
+                        {
+                          "value": 10,
+                          "feedback": "10 são as crianças que jogam bola, nadam ou fazem os dois."
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "5 não jogam bola, mas algumas delas nadam."
+                        },
+                        {
+                          "value": 9,
+                          "feedback": "9 é 12 menos 3. Falta contar quem faz só um dos dois."
+                        },
+                        {
+                          "value": 3,
+                          "feedback": "3 são as que fazem os dois."
+                        }
+                      ],
+                      "explanation": "7 + 6 − 3 = 10 crianças fazem alguma coisa. 12 − 10 = 2 não fazem."
                     },
                     "representationTools": "math-board"
                   }

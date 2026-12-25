@@ -835,16 +835,6 @@
       "rodadas": [
         [
           {
-            "chave": "laboratorio.l04.escolher-unidade",
-            "etapa": 1,
-            "caso": 25
-          },
-          {
-            "chave": "laboratorio.l04.massas-capacidades",
-            "etapa": 1,
-            "caso": 26
-          },
-          {
             "chave": "mo.construtor.regua.basic.1",
             "etapa": 1,
             "caso": 53
@@ -853,6 +843,16 @@
             "chave": "mo.construtor.regua.basic.2",
             "etapa": 1,
             "caso": 54
+          },
+          {
+            "chave": "laboratorio.l04.escolher-unidade",
+            "etapa": 1,
+            "caso": 25
+          },
+          {
+            "chave": "laboratorio.l04.massas-capacidades",
+            "etapa": 1,
+            "caso": 26
           }
         ],
         [

@@ -21,12 +21,12 @@ const docs = resolve(
   '../../../docs/aulas-interativas/construtor/bibliotecas/matematica-olimpica',
 )
 const read = (path: string) => readFile(resolve(docs, path), 'utf8')
-// Uma resposta certa de cada jeito de responder; o 141 é o de montar as peças e o 19 só registra.
+// Uma resposta certa de cada jeito de responder; o 141 é o de montar as peças.
 const respostas: Record<number, string> = {
   2: '3',
   8: '[3,0,1,2]',
   9: 'Porque saiu o mesmo peso dos dois lados',
-  19: 'Autoavaliação · Comparei as duas dobras.',
+  19: '4',
   46: 'Escola em E4, padaria em E2, praça em B1',
   47: '[2,3,0,1]',
   141: '',
@@ -106,9 +106,7 @@ test('25 jogos do Avançado cobrem as 143 etapas publicadas e preservam o contra
             },
             cases,
           )
-          expect(evaluateActivityInteraction(interaction, state).result).toBe(
-            n === 19 ? 'recorded' : 'passed',
-          )
+          expect(evaluateActivityInteraction(interaction, state).result).toBe('passed')
         }
         if (n >= 75 && n <= 77) {
           const state = answerState(

@@ -85,10 +85,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um grupo tem 10 participantes; 5 usam somente A e os demais somente B. Quantos usam B?",
+                    "prompt": "O clube tem 10 crianças. Todas jogam bola ou nadam. 7 jogam bola e 5 nadam. Quantas fazem os dois?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Junte as duas listas: 7 mais 5. Passou de 10?",
+                      "As listas somam 12 nomes, mas há 10 crianças. Quantos nomes repetem?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -96,10 +96,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 5.0,
+                      "value": 2,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "10−5=5."
+                      "misreads": [
+                        {
+                          "value": 12,
+                          "feedback": "12 é 7 mais 5. É mais do que as crianças do clube."
+                        },
+                        {
+                          "value": 3,
+                          "feedback": "3 é 10 menos 7: as que só nadam."
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "5 são todas as que nadam."
+                        },
+                        {
+                          "value": 1,
+                          "feedback": "Com 1 repetida, seriam 11 crianças. O clube tem 10."
+                        }
+                      ],
+                      "explanation": "7 + 5 = 12, mas só há 10 crianças. 12 − 10 = 2 foram contadas duas vezes."
                     },
                     "representationTools": "math-board"
                   }
@@ -238,10 +255,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Há 2 símbolos e 6 molduras. Cada símbolo pode usar qualquer moldura. Quantos pares diferentes existem?",
+                    "prompt": "Um adesivo usa 1 símbolo e 1 moldura. Há 2 símbolos e 6 molduras. Quantos adesivos diferentes dá para fazer?",
                     "hints": [
-                      "Defina o que distingue dois resultados e organize os casos sem repetição.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Complete a linha do primeiro símbolo. Quantos adesivos ela tem?",
+                      "Cada linha tem 6 adesivos. São 2 linhas."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -249,10 +266,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 12.0,
+                      "value": 12,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Para cada símbolo há 6 molduras; 2×6=12."
+                      "misreads": [
+                        {
+                          "value": 8,
+                          "feedback": "8 é 2 mais 6. Cada símbolo usa as 6 molduras."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "6 é só a primeira linha."
+                        },
+                        {
+                          "value": 11,
+                          "feedback": "11 deixa um lugar vazio na tabela."
+                        }
+                      ],
+                      "explanation": "Cada um dos 2 símbolos usa 6 molduras: 6 + 6 = 12."
                     },
                     "representationTools": "math-board",
                     "figure": {
@@ -503,10 +533,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Há 3 símbolos e 3 molduras. Cada símbolo pode usar qualquer moldura. Quantos pares diferentes existem?",
+                    "prompt": "Um adesivo usa 1 símbolo e 1 moldura. Há 3 símbolos e 5 molduras. Quantos adesivos diferentes dá para fazer?",
                     "hints": [
-                      "Defina o que distingue dois resultados e organize os casos sem repetição.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Complete a linha do primeiro símbolo. Quantos adesivos ela tem?",
+                      "Cada linha tem 5 adesivos. São 3 linhas."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -514,10 +544,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 9.0,
+                      "value": 15,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Para cada símbolo há 3 molduras; 3×3=9."
+                      "misreads": [
+                        {
+                          "value": 8,
+                          "feedback": "8 é 3 mais 5. Cada símbolo usa as 5 molduras."
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "5 é só a primeira linha."
+                        },
+                        {
+                          "value": 10,
+                          "feedback": "10 são 2 linhas. A tabela tem 3."
+                        }
+                      ],
+                      "explanation": "Cada um dos 3 símbolos usa 5 molduras: 3 × 5 = 15."
                     },
                     "representationTools": "math-board",
                     "figure": {
@@ -744,10 +787,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Há 4 símbolos e 4 molduras. Cada símbolo pode usar qualquer moldura. Quantos pares diferentes existem?",
+                    "prompt": "Um adesivo usa 1 símbolo e 1 moldura. Há 4 símbolos e 4 molduras. Quantos adesivos diferentes dá para fazer?",
                     "hints": [
-                      "Defina o que distingue dois resultados e organize os casos sem repetição.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Pense em um símbolo só. Com quantas molduras ele combina?",
+                      "Cada símbolo faz 4 adesivos. São 4 símbolos."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -755,10 +798,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 16.0,
+                      "value": 16,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Para cada símbolo há 4 molduras; 4×4=16."
+                      "misreads": [
+                        {
+                          "value": 4,
+                          "feedback": "4 é só a primeira linha."
+                        },
+                        {
+                          "value": 8,
+                          "feedback": "Você somou 4 e 4. Cada símbolo usa as 4 molduras."
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "Em 12 faltou uma linha inteira."
+                        },
+                        {
+                          "value": 20,
+                          "feedback": "20 tem uma linha a mais. São 4 símbolos."
+                        }
+                      ],
+                      "explanation": "Cada um dos 4 símbolos usa 4 molduras: 4 × 4 = 16."
                     },
                     "representationTools": "math-board",
                     "figure": {
@@ -1041,10 +1101,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Há 5 símbolos e 5 molduras. Cada símbolo pode usar qualquer moldura. Quantos pares diferentes existem?",
+                    "prompt": "Há 5 símbolos e 4 molduras. A estrela não pode usar a moldura redonda. Quantos adesivos diferentes dá para fazer?",
                     "hints": [
-                      "Defina o que distingue dois resultados e organize os casos sem repetição.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Conte primeiro todos os pares, sem pensar na estrela.",
+                      "Sem a regra são 20 pares. Quantos deles não valem?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1052,10 +1112,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 25.0,
+                      "value": 19,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Para cada símbolo há 5 molduras; 5×5=25."
+                      "misreads": [
+                        {
+                          "value": 20,
+                          "feedback": "20 conta a estrela com a moldura redonda. Esse par não vale."
+                        },
+                        {
+                          "value": 9,
+                          "feedback": "9 é 5 mais 4. Cada símbolo combina com várias molduras."
+                        },
+                        {
+                          "value": 16,
+                          "feedback": "16 deixa a estrela de fora. Ela combina com outras 3 molduras."
+                        },
+                        {
+                          "value": 15,
+                          "feedback": "15 tira a moldura redonda de todos. Só a estrela não pode usar."
+                        }
+                      ],
+                      "explanation": "Sem a regra seriam 5 × 4 = 20 pares. Um não vale: 20 − 1 = 19."
                     },
                     "representationTools": "math-board",
                     "figure": {
@@ -1410,10 +1487,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um trajeto tem 2 passos para a direita e 2 para cima, sem voltas. Quantos passos tem?",
+                    "prompt": "O robô anda uma casa por vez e não passa pelas pedras. A estrela está 5 casas para a direita e 2 para cima. Quantos passos tem o caminho mais curto?",
                     "hints": [
-                      "Marque partida, destino e movimentos permitidos antes de contar.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Ande para a direita ou para cima. Se houver pedra, use a outra seta.",
+                      "Conte os passos para a direita e os passos para cima. Depois junte."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1421,10 +1498,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 4.0,
+                      "value": 7,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "2+2=4."
+                      "misreads": [
+                        {
+                          "value": 8,
+                          "feedback": "8 conta a casa da saída. O primeiro passo já chega em outra casa."
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "5 são só os passos para a direita."
+                        },
+                        {
+                          "value": 9,
+                          "feedback": "9 passos dão uma volta a mais. Há um caminho mais curto."
+                        }
+                      ],
+                      "explanation": "São 5 passos para a direita e 2 para cima: 5 + 2 = 7. Dá para desviar das pedras sem voltar."
                     },
                     "representationTools": "math-board"
                   }
@@ -1563,21 +1653,45 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um trajeto tem 3 passos para a direita e 2 para cima, sem voltas. Quantos passos tem?",
+                    "prompt": "O robô está na casa B2. Ele anda 3 casas para a direita e 2 para cima. Em que casa ele para?",
                     "hints": [
-                      "Marque partida, destino e movimentos permitidos antes de contar.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Ande primeiro para a direita. A partir de B vem a letra C.",
+                      "Depois de 3 casas para a direita ele está em E2. Agora suba 2."
                     ],
-                    "kind": "numeric",
+                    "kind": "choice",
                     "config": {
-                      "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"]
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "D4"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "E3"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "D5"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "E4"
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "F4"
+                        }
+                      ]
                     },
                     "solution": {
-                      "value": 5.0,
-                      "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "3+2=5."
+                      "answerId": "opcao-4",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Em D4 ele andou só 2 casas para a direita.",
+                        "opcao-2": "Em E3 ele subiu só 1 casa.",
+                        "opcao-3": "D5 troca os números: 2 para a direita e 3 para cima.",
+                        "opcao-5": "Em F4 ele andou 4 casas para a direita."
+                      },
+                      "explanation": "Para a direita: C, D, E. Para cima: 3, 4. Ele para em E4."
                     },
                     "representationTools": "math-board"
                   }
@@ -1716,10 +1830,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um trajeto tem 4 passos para a direita e 2 para cima, sem voltas. Quantos passos tem?",
+                    "prompt": "O robô vai da casa C1 até a casa F4 e anda uma casa por vez. Quantos passos tem o caminho mais curto?",
                     "hints": [
-                      "Marque partida, destino e movimentos permitidos antes de contar.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Quantos passos há da letra C até a letra F?",
+                      "São 3 para a direita. Agora conte quantos faltam para subir do 1 ao 4."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1727,10 +1841,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 6.0,
+                      "value": 6,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "4+2=6."
+                      "misreads": [
+                        {
+                          "value": 7,
+                          "feedback": "7 conta a casa da saída. O primeiro passo já chega em outra casa."
+                        },
+                        {
+                          "value": 3,
+                          "feedback": "3 são só os passos para a direita."
+                        },
+                        {
+                          "value": 8,
+                          "feedback": "8 passos dão uma volta a mais. Há um caminho mais curto."
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "Com 5 passos ele para uma casa antes de F4."
+                        }
+                      ],
+                      "explanation": "De C até F são 3 passos. De 1 até 4 são mais 3. 3 + 3 = 6."
                     },
                     "representationTools": "math-board"
                   }
@@ -1812,7 +1943,7 @@
         "criteria": [
           {
             "key": "resposta",
-            "statement": "Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "statement": "Registrar a resposta e observar a devolutiva para revisar a estratégia.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -1869,20 +2000,40 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Todos os cartões triangulares são listrados. Um cartão é triangular. O que se pode concluir?",
+                    "prompt": "Ana, Bia, Caio e Davi estão em fila. Ana está logo atrás de Davi. Bia é a última. Caio está na frente de Davi. Quem é o segundo da fila?",
                     "hints": [
-                      "Confira cada pista sem trocar possível por necessário.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Comece pela pista mais certa: Bia é a última.",
+                      "Ponha Davi e Ana juntos, nessa ordem. Caio vem antes deles."
                     ],
-                    "kind": "justification",
+                    "kind": "choice",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Ana"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Bia"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Davi"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "Caio"
+                        }
+                      ]
                     },
                     "solution": {
-                      "sampleResponse": "Ele é listrado.",
-                      "rubric": ["Aplica a implicação na direção dada."],
-                      "explanation": "Ele é listrado."
+                      "answerId": "opcao-3",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Ana está logo atrás de Davi, e Caio também está na frente dela.",
+                        "opcao-2": "Bia é a última da fila.",
+                        "opcao-4": "Caio está na frente de Davi. Ninguém fica na frente dele."
+                      },
+                      "explanation": "A ordem é Caio, Davi, Ana e Bia. O segundo é Davi."
                     },
                     "representationTools": "math-board"
                   }
@@ -2021,10 +2172,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma tabela tem frequências 2, 6 e 3 em categorias exclusivas. Qual é o total?",
+                    "prompt": "Num gráfico de colunas, as linhas vão de 2 em 2. A coluna da pipa para no meio, entre o 6 e o 8.\n\nQuantas crianças escolheram a pipa?",
                     "hints": [
-                      "Leia categorias, unidade e escala antes de comparar números.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Vá do alto da coluna da pipa até os números da esquerda.",
+                      "A coluna para entre o 6 e o 8. Que número fica no meio?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2032,10 +2183,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 11.0,
+                      "value": 7,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Somando as três frequências: 11."
+                      "misreads": [
+                        {
+                          "value": 6,
+                          "feedback": "6 é a linha de baixo. A coluna passa dela."
+                        },
+                        {
+                          "value": 8,
+                          "feedback": "8 é a linha de cima. A coluna não chega nela."
+                        },
+                        {
+                          "value": 4,
+                          "feedback": "4 é a coluna da bola."
+                        }
+                      ],
+                      "explanation": "A coluna para no meio, entre o 6 e o 8. Esse número é o 7."
                     },
                     "representationTools": "math-board"
                   }
@@ -2174,10 +2338,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma tabela tem frequências 3, 3 e 3 em categorias exclusivas. Qual é o total?",
+                    "prompt": "Num gráfico de votos, a coluna da bola para no 4, a da boneca no 10 e a da pipa no 7.\n\nQuantas crianças votaram?",
                     "hints": [
-                      "Leia categorias, unidade e escala antes de comparar números.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Leia uma coluna de cada vez, começando pela bola.",
+                      "A bola tem 4 votos e a boneca tem 10. Falta ler a pipa e juntar."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2185,10 +2349,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 9.0,
+                      "value": 21,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Somando as três frequências: 9."
+                      "misreads": [
+                        {
+                          "value": 20,
+                          "feedback": "20 lê a pipa como 6. A coluna passa do 6."
+                        },
+                        {
+                          "value": 14,
+                          "feedback": "14 junta só a bola e a boneca. Falta a pipa."
+                        },
+                        {
+                          "value": 22,
+                          "feedback": "22 lê a pipa como 8. A coluna não chega no 8."
+                        }
+                      ],
+                      "explanation": "Leia as três colunas e junte: 4 + 10 + 7 = 21."
                     },
                     "representationTools": "math-board"
                   }
@@ -2327,10 +2504,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma tabela tem frequências 4, 4 e 3 em categorias exclusivas. Qual é o total?",
+                    "prompt": "O gráfico mostra os livros lidos: 6 em março, 9 em abril e 14 em maio.\n\nQuantos livros foram lidos a mais em maio do que em março?",
                     "hints": [
-                      "Leia categorias, unidade e escala antes de comparar números.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Leia as duas colunas da pergunta: a de maio e a de março.",
+                      "Maio tem 14 e março tem 6. Quanto falta de 6 para 14?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2338,10 +2515,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 11.0,
+                      "value": 8,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Somando as três frequências: 11."
+                      "misreads": [
+                        {
+                          "value": 14,
+                          "feedback": "14 são todos os livros de maio."
+                        },
+                        {
+                          "value": 20,
+                          "feedback": "20 é maio mais março. A pergunta quer a diferença."
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "5 é a diferença entre maio e abril."
+                        },
+                        {
+                          "value": 3,
+                          "feedback": "3 é a diferença entre abril e março."
+                        }
+                      ],
+                      "explanation": "Maio tem 14 e março tem 6. 14 − 6 = 8 livros a mais."
                     },
                     "representationTools": "math-board"
                   }
@@ -2480,10 +2674,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma tabela tem frequências 5, 5 e 3 em categorias exclusivas. Qual é o total?",
+                    "prompt": "Numa votação, 30 crianças escolheram uma cor: verde 7, azul 12, rosa 5 e as outras laranja.\n\nQuantas escolheram laranja?",
                     "hints": [
-                      "Leia categorias, unidade e escala antes de comparar números.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Junte as três cores que você já conhece.",
+                      "As três cores somam 24. Quanto falta para 30?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2491,10 +2685,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 13.0,
+                      "value": 6,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Somando as três frequências: 13."
+                      "misreads": [
+                        {
+                          "value": 24,
+                          "feedback": "24 são as que escolheram verde, azul ou rosa."
+                        },
+                        {
+                          "value": 54,
+                          "feedback": "54 é 30 mais 24. Os 30 já são todas as crianças."
+                        },
+                        {
+                          "value": 11,
+                          "feedback": "11 esquece a cor rosa."
+                        },
+                        {
+                          "value": 30,
+                          "feedback": "30 são todas as crianças."
+                        }
+                      ],
+                      "explanation": "Verde, azul e rosa: 7 + 12 + 5 = 24. Faltam 30 − 24 = 6."
                     },
                     "representationTools": "math-board"
                   }
@@ -2633,10 +2844,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Há 2 caixas com 6 peças em cada. Quantas peças há ao todo?",
+                    "prompt": "Há 2 caixas com 6 peças em cada uma. Quantas peças há ao todo?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Marque a primeira caixa. Já são 6 peças.",
+                      "A outra caixa também tem 6. Junte as duas."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2644,10 +2855,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 12.0,
+                      "value": 12,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "2 grupos de 6: 2×6=12."
+                      "misreads": [
+                        {
+                          "value": 8,
+                          "feedback": "8 é 2 mais 6. São 2 caixas, e cada uma tem 6 peças."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "6 são as peças de 1 caixa só."
+                        },
+                        {
+                          "value": 4,
+                          "feedback": "4 é 6 menos 2. Aqui as caixas se juntam."
+                        }
+                      ],
+                      "explanation": "São 2 grupos de 6: 2 × 6 = 12."
                     },
                     "representationTools": "math-board"
                   }
@@ -2786,10 +3010,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Há 3 caixas com 3 peças em cada. Quantas peças há ao todo?",
+                    "prompt": "Há 4 caixas com 5 peças em cada uma. Quantas peças há ao todo?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Marque uma caixa. Já são 5 peças.",
+                      "Cada caixa aumenta a conta em 5. São 4 caixas."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2797,10 +3021,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 9.0,
+                      "value": 20,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "3 grupos de 3: 3×3=9."
+                      "misreads": [
+                        {
+                          "value": 9,
+                          "feedback": "9 é 4 mais 5. São 4 caixas, e cada uma tem 5 peças."
+                        },
+                        {
+                          "value": 15,
+                          "feedback": "15 são as peças de 3 caixas. São 4."
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "5 são as peças de 1 caixa só."
+                        }
+                      ],
+                      "explanation": "São 4 grupos de 5: 4 × 5 = 20."
                     },
                     "representationTools": "math-board"
                   }
@@ -2939,10 +3176,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Há 4 caixas com 4 peças em cada. Quantas peças há ao todo?",
+                    "prompt": "Helena comprou 7 caixas com 24 lápis em cada uma. Quantos lápis são ao todo?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Faça em duas partes: 7 caixas de 20 e 7 vezes 4.",
+                      "7 × 20 dá 140. Agora faça 7 × 4 e junte."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2950,10 +3187,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 16.0,
+                      "value": 168,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "4 grupos de 4: 4×4=16."
+                      "misreads": [
+                        {
+                          "value": 31,
+                          "feedback": "31 é 7 mais 24. São 7 caixas, e cada uma tem 24 lápis."
+                        },
+                        {
+                          "value": 148,
+                          "feedback": "148 perdeu 2 dezenas. 7 × 4 dá 28, não 8."
+                        },
+                        {
+                          "value": 144,
+                          "feedback": "144 são os lápis de 6 caixas. São 7."
+                        },
+                        {
+                          "value": 140,
+                          "feedback": "140 é só 7 × 20. Faltam os 4 de cada caixa."
+                        }
+                      ],
+                      "explanation": "7 × 20 = 140 e 7 × 4 = 28. 140 + 28 = 168."
                     },
                     "representationTools": "math-board"
                   }
@@ -3092,10 +3346,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Há 5 caixas com 5 peças em cada. Quantas peças há ao todo?",
+                    "prompt": "Júlio comprou 6 caixas com 25 cadernos em cada uma e mais 14 cadernos soltos. Quantos cadernos são ao todo?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Descubra primeiro quantos cadernos há nas 6 caixas.",
+                      "2 caixas têm 50 cadernos. 6 caixas têm 150. Agora junte os 14 soltos."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3103,10 +3357,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 25.0,
+                      "value": 164,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "5 grupos de 5: 5×5=25."
+                      "misreads": [
+                        {
+                          "value": 150,
+                          "feedback": "150 são os das caixas. Faltam os soltos."
+                        },
+                        {
+                          "value": 45,
+                          "feedback": "45 é 6 mais 25 mais 14. São 6 caixas, e cada uma tem 25."
+                        },
+                        {
+                          "value": 234,
+                          "feedback": "234 põe 14 soltos em cada caixa. Eles são só 14."
+                        },
+                        {
+                          "value": 136,
+                          "feedback": "136 tira os 14 soltos. Eles entram na conta."
+                        }
+                      ],
+                      "explanation": "Nas caixas: 6 × 25 = 150. Com os 14 soltos: 150 + 14 = 164."
                     },
                     "representationTools": "math-board"
                   }
@@ -3245,10 +3516,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Calcule 1227+2368, mostrando as trocas entre ordens.",
+                    "prompt": "Some 1.227 e 2.368. Junte 10 unidades para formar 1 dezena. Quanto dá?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Comece pelas unidades: 7 + 8. Dá para trocar 10?",
+                      "São 15 unidades: ficam 5 e vai 1 dezena. Some as dezenas com ela."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3256,10 +3527,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 3595.0,
+                      "value": 3595,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Unidades: 7+8=15, que se trocam por uma dezena e cinco unidades. Somando as ordens, o total é 3595."
+                      "misreads": [
+                        {
+                          "value": 3585,
+                          "feedback": "3.585 perdeu uma dezena. 7 + 8 dá 15."
+                        },
+                        {
+                          "value": 35815,
+                          "feedback": "35.815 escreveu o 15 inteiro. No lugar das unidades cabe um algarismo."
+                        },
+                        {
+                          "value": 3695,
+                          "feedback": "3.695 tem uma centena a mais."
+                        }
+                      ],
+                      "explanation": "Unidades: 7 + 8 = 15, que são 1 dezena e 5 unidades. O total é 3.595."
                     },
                     "representationTools": "math-board"
                   }
@@ -3398,10 +3682,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Calcule 1237+2338, mostrando as trocas entre ordens.",
+                    "prompt": "Some 1.357 e 2.468. Faça as trocas que precisar. Quanto dá?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Comece pelas unidades: 7 + 8 = 15. Vai 1 dezena.",
+                      "Nas dezenas são 1 + 5 + 6 = 12. Vai 1 centena."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3409,10 +3693,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 3575.0,
+                      "value": 3825,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Unidades: 7+8=15, que se trocam por uma dezena e cinco unidades. Somando as ordens, o total é 3575."
+                      "misreads": [
+                        {
+                          "value": 3715,
+                          "feedback": "3.715 esquece as duas trocas."
+                        },
+                        {
+                          "value": 3815,
+                          "feedback": "3.815 esquece a dezena que veio das unidades."
+                        },
+                        {
+                          "value": 3725,
+                          "feedback": "3.725 esquece a centena que veio das dezenas."
+                        }
+                      ],
+                      "explanation": "7 + 8 = 15: vai 1 dezena. 1 + 5 + 6 = 12: vai 1 centena. O total é 3.825."
                     },
                     "representationTools": "math-board"
                   }
@@ -3551,10 +3848,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Calcule 1247+2348, mostrando as trocas entre ordens.",
+                    "prompt": "Quanto é 5.003 menos 2.748?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Não dá para tirar 8 de 3. Troque 1 milhar por 10 centenas e siga até as unidades.",
+                      "Agora em cima há 4, 9, 9 e 13. Tire 2, 7, 4 e 8."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3562,10 +3859,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 3595.0,
+                      "value": 2255,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Unidades: 7+8=15, que se trocam por uma dezena e cinco unidades. Somando as ordens, o total é 3595."
+                      "misreads": [
+                        {
+                          "value": 3745,
+                          "feedback": "3.745 tira sempre o menor do maior. Só dá para tirar do número de cima."
+                        },
+                        {
+                          "value": 2355,
+                          "feedback": "2.355 esquece a centena que virou 10 dezenas."
+                        },
+                        {
+                          "value": 3255,
+                          "feedback": "3.255 esquece o milhar que virou 10 centenas."
+                        },
+                        {
+                          "value": 2265,
+                          "feedback": "2.265 esquece a dezena que virou 10 unidades."
+                        }
+                      ],
+                      "explanation": "Trocando, 5.003 vira 4 milhares, 9 centenas, 9 dezenas e 13 unidades. Tirando 2.748, ficam 2.255."
                     },
                     "representationTools": "math-board"
                   }
@@ -3704,10 +4018,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Calcule 1257+2358, mostrando as trocas entre ordens.",
+                    "prompt": "Dedé tinha 1.257 pontos. No fim do jogo ficou com 3.600. Quantos pontos ele ganhou?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Pense no que falta de 1.257 para chegar a 3.600. A conta é de menos.",
+                      "Troque 1 centena por 10 dezenas e 1 dezena por 10 unidades. Agora tire 1.257."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3715,10 +4029,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 3615.0,
+                      "value": 2343,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Unidades: 7+8=15, que se trocam por uma dezena e cinco unidades. Somando as ordens, o total é 3615."
+                      "misreads": [
+                        {
+                          "value": 4857,
+                          "feedback": "4.857 é 3.600 mais 1.257. Ele ganhou menos do que o total."
+                        },
+                        {
+                          "value": 2457,
+                          "feedback": "2.457 tira sempre o menor do maior. Só dá para tirar do número de cima."
+                        },
+                        {
+                          "value": 2443,
+                          "feedback": "2.443 esquece a centena que virou 10 dezenas."
+                        },
+                        {
+                          "value": 2353,
+                          "feedback": "2.353 esquece a dezena que virou 10 unidades."
+                        }
+                      ],
+                      "explanation": "Ele ganhou a diferença: 3.600 − 1.257 = 2.343."
                     },
                     "representationTools": "math-board"
                   }
@@ -3857,10 +4188,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Calcule 22×16 decompondo o segundo fator em 10+6.",
+                    "prompt": "Faça 22 × 16 em duas partes: 22 × 10 e 22 × 6. Quanto dá?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Abra as duas partes. Quanto dá cada uma?",
+                      "As partes dão 220 e 132. Junte as duas."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3868,10 +4199,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 352.0,
+                      "value": 352,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "22×10=220 e 22×6=132; total 352."
+                      "misreads": [
+                        {
+                          "value": 220,
+                          "feedback": "220 é só 22 × 10. Falta a outra parte."
+                        },
+                        {
+                          "value": 132,
+                          "feedback": "132 é só 22 × 6. Falta a outra parte."
+                        },
+                        {
+                          "value": 342,
+                          "feedback": "342 perdeu 1 dezena. 6 × 2 dá 12."
+                        }
+                      ],
+                      "explanation": "22 × 10 = 220 e 22 × 6 = 132. 220 + 132 = 352."
                     },
                     "representationTools": "math-board"
                   }
@@ -4010,10 +4354,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Calcule 23×13 decompondo o segundo fator em 10+3.",
+                    "prompt": "Faça 23 × 13 em duas partes: 23 × 10 e 23 × 3. Quanto dá?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Abra as duas partes. Quanto dá cada uma?",
+                      "As partes dão 230 e 69. Junte as duas."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4021,10 +4365,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 299.0,
+                      "value": 299,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "23×10=230 e 23×3=69; total 299."
+                      "misreads": [
+                        {
+                          "value": 230,
+                          "feedback": "230 é só 23 × 10. Falta a outra parte."
+                        },
+                        {
+                          "value": 253,
+                          "feedback": "253 junta só mais 23. Faltam 3 vezes 23."
+                        },
+                        {
+                          "value": 69,
+                          "feedback": "69 é só 23 × 3. Falta a outra parte."
+                        }
+                      ],
+                      "explanation": "23 × 10 = 230 e 23 × 3 = 69. 230 + 69 = 299."
                     },
                     "representationTools": "math-board"
                   }
@@ -4163,10 +4520,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Calcule 24×14 decompondo o segundo fator em 10+4.",
+                    "prompt": "Quanto é 34 × 27? Faça em duas partes: 34 × 20 e 34 × 7.",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "34 × 2 dá 68. Então 34 × 20 dá 680.",
+                      "Agora faça 34 × 7: 210 mais 28. Junte com 680."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4174,10 +4531,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 336.0,
+                      "value": 918,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "24×10=240 e 24×4=96; total 336."
+                      "misreads": [
+                        {
+                          "value": 680,
+                          "feedback": "680 é só 34 × 20. Falta a outra parte."
+                        },
+                        {
+                          "value": 578,
+                          "feedback": "578 usa 34 × 10. O 2 de 27 vale 20."
+                        },
+                        {
+                          "value": 898,
+                          "feedback": "898 perdeu 2 dezenas. 7 × 4 dá 28."
+                        },
+                        {
+                          "value": 238,
+                          "feedback": "238 é só 34 × 7. Falta a outra parte."
+                        }
+                      ],
+                      "explanation": "34 × 20 = 680 e 34 × 7 = 238. 680 + 238 = 918."
                     },
                     "representationTools": "math-board"
                   }
@@ -4316,10 +4690,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Calcule 25×15 decompondo o segundo fator em 10+5.",
+                    "prompt": "Um ônibus leva 45 crianças. Quantas crianças cabem em 16 ônibus?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Faça em duas partes: 10 ônibus e mais 6 ônibus.",
+                      "10 ônibus levam 450. 6 ônibus levam 270. Junte as partes."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4327,10 +4701,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 375.0,
+                      "value": 720,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "25×10=250 e 25×5=125; total 375."
+                      "misreads": [
+                        {
+                          "value": 61,
+                          "feedback": "61 é 45 mais 16. São 16 ônibus com 45 crianças em cada um."
+                        },
+                        {
+                          "value": 450,
+                          "feedback": "450 é o que cabe em 10 ônibus."
+                        },
+                        {
+                          "value": 690,
+                          "feedback": "690 perdeu 3 dezenas. 6 × 5 dá 30."
+                        },
+                        {
+                          "value": 270,
+                          "feedback": "270 é o que cabe em 6 ônibus."
+                        }
+                      ],
+                      "explanation": "45 × 10 = 450 e 45 × 6 = 270. 450 + 270 = 720."
                     },
                     "representationTools": "math-board"
                   }
@@ -4469,10 +4860,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é o quociente inteiro de 1046 dividido por 7?",
+                    "prompt": "São 96 ovos. Cada caixa leva 6. Quantas caixas ficam cheias?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Encha 10 caixas de uma vez. Quantos ovos sobram?",
+                      "10 caixas levam 60. Quantas caixas de 6 dá para encher com os 36 que sobraram?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4480,10 +4871,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 149.0,
+                      "value": 16,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "1046=7×149+3; o resto é menor que sete."
+                      "misreads": [
+                        {
+                          "value": 90,
+                          "feedback": "90 é 96 menos 6. Uma caixa só tira 6 ovos."
+                        },
+                        {
+                          "value": 15,
+                          "feedback": "15 caixas levam 90 ovos. Ainda dá para encher mais uma."
+                        },
+                        {
+                          "value": 17,
+                          "feedback": "17 caixas pedem 102 ovos. Só há 96."
+                        }
+                      ],
+                      "explanation": "10 caixas levam 60 ovos. Sobram 36, que enchem mais 6. São 16 caixas."
                     },
                     "representationTools": "math-board"
                   }
@@ -4622,10 +5026,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é o quociente inteiro de 1063 dividido por 7?",
+                    "prompt": "São 75 crianças. Cada van leva 8. Quantas vans são necessárias para levar todas?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Encha as vans, uma por uma, até sobrarem menos de 8 crianças.",
+                      "9 vans levam 72 crianças. E as 3 que sobraram?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4633,10 +5037,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 151.0,
+                      "value": 10,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "1063=7×151+6; o resto é menor que sete."
+                      "misreads": [
+                        {
+                          "value": 9,
+                          "feedback": "9 vans levam 72. Ainda ficam 3 crianças."
+                        },
+                        {
+                          "value": 8,
+                          "feedback": "8 é quantas crianças cabem em uma van."
+                        },
+                        {
+                          "value": 67,
+                          "feedback": "67 é 75 menos 8. Uma van só leva 8 crianças."
+                        }
+                      ],
+                      "explanation": "9 vans levam 72 crianças. As 3 que sobram precisam de mais uma: 10 vans."
                     },
                     "representationTools": "math-board"
                   }
@@ -4775,10 +5192,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é o quociente inteiro de 1084 dividido por 7?",
+                    "prompt": "Quantos grupos completos de 7 cabem em 1.046?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Comece com 100 grupos: são 700. Quanto sobra?",
+                      "Sobram 346. Mais 40 grupos são 280. Continue com os 66 que sobram."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4786,10 +5203,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 154.0,
+                      "value": 149,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "1084=7×154+6; o resto é menor que sete."
+                      "misreads": [
+                        {
+                          "value": 150,
+                          "feedback": "150 grupos pedem 1.050. Só há 1.046."
+                        },
+                        {
+                          "value": 148,
+                          "feedback": "Com 148 grupos ainda sobram 10. Cabe mais um."
+                        },
+                        {
+                          "value": 1039,
+                          "feedback": "1.039 é 1.046 menos 7. Isso tira um grupo só."
+                        },
+                        {
+                          "value": 104,
+                          "feedback": "104 é o número de grupos de 10. Aqui os grupos são de 7."
+                        }
+                      ],
+                      "explanation": "149 × 7 = 1.043. Sobram 3, que não fazem outro grupo."
                     },
                     "representationTools": "math-board"
                   }
@@ -4928,10 +5362,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é o quociente inteiro de 1105 dividido por 7?",
+                    "prompt": "São 1.105 figurinhas em pacotes de 7. Quantas ficam fora dos pacotes cheios?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Encha 100 pacotes: são 700. Quantas figurinhas sobram?",
+                      "Sobram 405. 50 pacotes levam 350. Continue com as 55 que sobram."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4939,10 +5373,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 157.0,
+                      "value": 6,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "1105=7×157+6; o resto é menor que sete."
+                      "misreads": [
+                        {
+                          "value": 157,
+                          "feedback": "157 é o número de pacotes cheios."
+                        },
+                        {
+                          "value": 7,
+                          "feedback": "Com 7 de fora dá para encher mais um pacote."
+                        },
+                        {
+                          "value": 13,
+                          "feedback": "Com 13 de fora ainda dá para encher mais um pacote."
+                        },
+                        {
+                          "value": 0,
+                          "feedback": "Os pacotes não levam todas. Sobra um pouco."
+                        }
+                      ],
+                      "explanation": "157 pacotes levam 157 × 7 = 1.099. Sobram 1.105 − 1.099 = 6."
                     },
                     "representationTools": "math-board"
                   }
@@ -5081,10 +5532,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "2 metros correspondem a quantos centímetros?",
+                    "prompt": "2 metros são quantos centímetros?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "1 metro são 100 centímetros. Marque a primeira barra.",
+                      "Junte um grupo de 100 para cada metro. São 2 metros."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5095,10 +5546,23 @@
                       }
                     },
                     "solution": {
-                      "value": 200.0,
+                      "value": 200,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Cada metro tem 100 cm: 2×100=200."
+                      "misreads": [
+                        {
+                          "value": 102,
+                          "feedback": "102 é 100 mais 2. São 2 grupos de 100."
+                        },
+                        {
+                          "value": 20,
+                          "feedback": "20 conta 10 em cada metro. Um metro tem 100 centímetros."
+                        },
+                        {
+                          "value": 2000,
+                          "feedback": "2.000 conta 1.000 em cada metro. Um metro tem 100 centímetros."
+                        }
+                      ],
+                      "explanation": "1 metro são 100 centímetros. 2 metros: 100 + 100 = 200."
                     },
                     "representationTools": "math-board"
                   }
@@ -5237,10 +5701,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "3 metros correspondem a quantos centímetros?",
+                    "prompt": "3 metros e 40 centímetros são quantos centímetros?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Troque primeiro os 3 metros por centímetros. Cada metro são 100.",
+                      "3 metros são 300. Junte os 40 centímetros."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5251,10 +5715,23 @@
                       }
                     },
                     "solution": {
-                      "value": 300.0,
+                      "value": 340,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Cada metro tem 100 cm: 3×100=300."
+                      "misreads": [
+                        {
+                          "value": 43,
+                          "feedback": "43 é 3 mais 40. Cada metro tem 100 centímetros."
+                        },
+                        {
+                          "value": 300,
+                          "feedback": "300 são só os 3 metros. Faltam os 40 centímetros."
+                        },
+                        {
+                          "value": 3040,
+                          "feedback": "3.040 conta 1.000 em cada metro. Um metro tem 100 centímetros."
+                        }
+                      ],
+                      "explanation": "3 metros são 300 centímetros. 300 + 40 = 340."
                     },
                     "representationTools": "math-board"
                   }
@@ -5393,10 +5870,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "4 metros correspondem a quantos centímetros?",
+                    "prompt": "Uma corda de 4 metros foi cortada em pedaços de 50 centímetros. Quantos pedaços são?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Comece por 1 metro. Ele tem 100 cm. Quantos pedaços de 50 cabem nele?",
+                      "Cada metro dá 2 pedaços. São 4 metros."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5407,10 +5884,27 @@
                       }
                     },
                     "solution": {
-                      "value": 400.0,
+                      "value": 8,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Cada metro tem 100 cm: 4×100=400."
+                      "misreads": [
+                        {
+                          "value": 4,
+                          "feedback": "4 é o número de metros. Cada metro dá mais de um pedaço."
+                        },
+                        {
+                          "value": 200,
+                          "feedback": "200 é 4 vezes 50. A pergunta quer o número de pedaços."
+                        },
+                        {
+                          "value": 2,
+                          "feedback": "2 pedaços fazem só 1 metro. A corda tem 4."
+                        },
+                        {
+                          "value": 46,
+                          "feedback": "46 é 50 menos 4. Os metros e os centímetros estão misturados."
+                        }
+                      ],
+                      "explanation": "Cada metro dá 2 pedaços de 50 cm. 4 metros: 4 × 2 = 8 pedaços."
                     },
                     "representationTools": "math-board"
                   }
@@ -5549,10 +6043,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "5 metros correspondem a quantos centímetros?",
+                    "prompt": "Uma fita tinha 5 metros. Debinha usou 365 centímetros. Quantos centímetros sobraram?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Troque os 5 metros por centímetros. Cada metro são 100.",
+                      "A fita tinha 500 cm. Quanto falta de 365 para 500?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5563,10 +6057,27 @@
                       }
                     },
                     "solution": {
-                      "value": 500.0,
+                      "value": 135,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Cada metro tem 100 cm: 5×100=500."
+                      "misreads": [
+                        {
+                          "value": 360,
+                          "feedback": "360 é 365 menos 5. Os 5 são metros, não centímetros."
+                        },
+                        {
+                          "value": 235,
+                          "feedback": "365 + 235 dá 600. A fita tinha 500 centímetros."
+                        },
+                        {
+                          "value": 145,
+                          "feedback": "365 + 145 dá 510. A fita tinha 500 centímetros."
+                        },
+                        {
+                          "value": 865,
+                          "feedback": "865 é 500 mais 365. Ela usou os 365."
+                        }
+                      ],
+                      "explanation": "5 metros são 500 centímetros. 500 − 365 = 135."
                     },
                     "representationTools": "math-board"
                   }
@@ -5707,8 +6218,8 @@
                     "version": 1,
                     "prompt": "Hoje é segunda-feira. Que dia da semana será daqui a 16 dias?",
                     "hints": [
-                      "A cada 7 dias volta a ser segunda-feira. Separe as semanas inteiras e veja quantos dias sobram.",
-                      "Ande só os dias que sobraram, começando depois da segunda-feira."
+                      "Uma semana tem 7 dias e termina no mesmo dia em que começou. Separe as semanas.",
+                      "16 dias são 2 semanas e mais 2 dias. Ande 2 dias depois de segunda-feira."
                     ],
                     "kind": "choice",
                     "config": {
@@ -5884,8 +6395,8 @@
                     "version": 1,
                     "prompt": "Hoje é segunda-feira. Que dia da semana será daqui a 18 dias?",
                     "hints": [
-                      "A cada 7 dias volta a ser segunda-feira. Separe as semanas inteiras e veja quantos dias sobram.",
-                      "Ande só os dias que sobraram, começando depois da segunda-feira."
+                      "Uma semana tem 7 dias e termina no mesmo dia em que começou. Separe as semanas.",
+                      "18 dias são 2 semanas e mais 4 dias. Ande 4 dias depois de segunda-feira."
                     ],
                     "kind": "choice",
                     "config": {

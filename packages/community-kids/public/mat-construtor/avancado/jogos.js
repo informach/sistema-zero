@@ -1,6 +1,52 @@
-// Conferência feita na própria tela: devolve o que falta acertar, ou nada quando está certo.
-let conferir = null
-const ESCOLA = [4, 4],
+// Conferência feita na própria tela: devolve o engano e o próximo passo, ou nada quando está certo.
+// `quase` faz o mesmo para a alternativa marcada nos casos em que a tela corrige.
+let conferir = null,
+  quase = null
+// Os caminhos já escritos do jogo 12: falta um dos 10.
+const LISTA = ['DDDCC', 'DDCDC', 'DDCCD', 'DCDDC', 'DCDCD', 'DCCDD', 'CDDDC', 'CDDCD', 'CDCDD']
+// Os números de cada brinquedo moram aqui: assim a pergunta pode ser escrita em palavras.
+const DADOS = {
+    78: [0, 2, 3],
+    79: [0, 3, 4],
+    80: [0, 4, 5],
+    81: [0, 5, 6],
+    82: [2],
+    83: [3],
+    84: [4],
+    85: [5],
+    86: [28],
+    87: [29],
+    88: [1],
+    89: [31],
+    91: [4, 6],
+    92: [5, 3],
+    93: [6, 4],
+    94: [7, 5],
+    96: [24],
+    97: [36],
+    98: [48],
+    99: [60],
+    102: [4],
+    103: [6],
+    104: [8],
+    105: [10],
+    109: [20, 9, 12, 3],
+    110: [18, 10, 9, 3],
+    111: [20, 11, 10, 3],
+    112: [22, 12, 11, 3],
+    113: [4],
+    114: [5],
+    115: [6],
+    116: [7],
+    117: [2],
+    118: [3],
+    119: [4],
+    136: [6, 2],
+    137: [3, 3],
+    138: [4, 4],
+    139: [5, 5],
+  },
+  ESCOLA = [4, 4],
   LUGARES = [
     {
       tipo: 'escola',
@@ -9,7 +55,7 @@ const ESCOLA = [4, 4],
       de: [2, 1],
       ponto: 'da casa',
       pista: '3 quadras ao norte e 2 a leste da casa',
-      passo: 'Saia da casa. Suba 3 quadras e ande 2 para a direita.',
+      passo: 'Saia da casa. O norte é para cima, e o leste é para a direita.',
     },
     {
       tipo: 'padaria',
@@ -18,7 +64,7 @@ const ESCOLA = [4, 4],
       de: ESCOLA,
       ponto: 'da escola',
       pista: '2 quadras ao sul da escola',
-      passo: 'Saia da escola. Desça 2 quadras.',
+      passo: 'Saia da escola. O sul é para baixo.',
     },
     {
       tipo: 'praca',
@@ -27,7 +73,7 @@ const ESCOLA = [4, 4],
       de: [2, 1],
       ponto: 'da casa',
       pista: '1 quadra a oeste da casa',
-      passo: 'Saia da casa. Ande 1 quadra para a esquerda.',
+      passo: 'O oeste é o lado esquerdo do mapa. Saia da casa e conte 1 quadra.',
     },
   ],
   CASA = ['casa', 'Casa', [2, 1]],
@@ -38,36 +84,27 @@ const ESCOLA = [4, 4],
     54: [12, 8, 15, 10, 20, 5, 14],
   }
 function render() {
-  let [q, v, exp, hints, opts, , kind, title, rubric] = data[i],
+  let [q, v, exp, hints, opts, , kind, title] = data[i],
     nums = (q.match(/\d+/g) || []).map(Number),
-    [x, y, z, w] = nums
+    [x, y, z, w] = DADOS[i] ?? nums
   let { n, m, a, b, k, l } = s,
     L = a.length,
     H = '',
     ins = '',
-    tip = questions[game],
-    g = game,
-    lab = kind === 'lab',
-    home = i >= 40 && i <= 54
+    g = game
   correct = null
   why = exp
   need = ''
   conferir = null
-  oral = kind === 'justification'
+  quase = null
+  dicas = hints
   sortMode = kind === 'ordering'
-  cardMode = round === 2 && !trial && !oral && !sortMode && i !== 141
+  cardMode = round === 2 && !trial && !sortMode && i !== 141
   const plus = (t, max, step = 1) => counter(t, 'n', max, step),
     reset = (t) => tap(t, 's.a=[]'),
-    mark = (items, t) => mat(cap(t) + selectMark(items) + note(L + ' pistas marcadas')),
-    bar = (amount, total, color = mint) => tape([[amount, color, amount]], total)
-  // A história e a pergunta ficam juntas; nas investigações abertas, a história é a dica.
-  if (home && !oral) q = q.replace('\n\n', ' ')
-  else if (home) {
-    let parts = q.split('\n\n')
-    q = parts.pop()
-    tip = parts.join(' ')
-    why = (rubric[(i - 40) % 3] || rubric[0]).replace(/ \(0–\d\)/g, '') + '.'
-  }
+    bar = (amount, total, color = mint, texto = amount) => tape([[amount, color, texto]], total)
+  // A história e a pergunta ficam juntas.
+  q = q.replace('\n\n', ' ')
   if (sortMode) {
     // Um projeto guardado antes da troca do caso pode trazer marcas que não são passos.
     if (new Set(a).size !== L || a.some((j) => !(j in opts))) {
@@ -91,23 +128,21 @@ function render() {
       ins = 'Toque nos cartões na ordem certa. Toque de novo para tirar.'
       need = L !== opts.length ? 'Ainda há cartões sem número. Toque em todos.' : ''
       conferir = () => {
-        const jaErrou = attempts > 0
         s.marks = [a.join()]
         change()
         if (!noInicio)
-          return jaErrou
-            ? 'Comece pelo cartão que diz de onde o robô sai e para onde ele olha.'
-            : 'O robô ainda não está no mapa. Ele não sabe de onde sai.'
+          return [
+            'O robô ainda não está no mapa. Ele não sabe de onde sai.',
+            'Comece pelo cartão que diz de onde o robô sai e para onde ele olha.',
+          ]
         const parou = trilha.at(-1)
         if (!fora && quadrado(parou) === quadrado(ESCOLA)) return ''
-        return (
+        return [
           (fora
             ? 'O robô passou de ' + quadrado(parou) + ' e saiu do mapa.'
-            : 'O robô parou em ' + quadrado(parou) + '.') +
-          (jaErrou
-            ? ' Primeiro ele precisa andar 3 quadras para o norte. Que cartão faz isso?'
-            : ' A escola fica em E4.')
-        )
+            : 'O robô parou em ' + quadrado(parou) + '.') + ' A escola fica em E4.',
+          'Primeiro ele precisa andar 3 quadras para o norte. Que cartão faz isso?',
+        ]
       }
     }
     if (i === 63)
@@ -161,22 +196,21 @@ function render() {
     conferir = () => {
       const j = LUGARES.findIndex((lugar, k) => s.p[k].join() !== lugar.onde.join())
       if (j < 0) return ''
-      const { nome, de, ponto, passo } = LUGARES[j],
-        jaErrou = s.marks.includes(j)
+      const { nome, de, ponto, pista, passo } = LUGARES[j]
       s.k = j
-      if (!jaErrou) s.marks.push(j)
       change()
-      return jaErrou
-        ? passo
-        : 'A ' +
-            nome.toLowerCase() +
-            ' está em ' +
-            quadrado(s.p[j]) +
-            '. Aí ela fica ' +
-            distancia(de, s.p[j]) +
-            ' ' +
-            ponto +
-            '.'
+      return [
+        'A ' +
+          nome.toLowerCase() +
+          ' fica ' +
+          pista +
+          '. Você pôs ' +
+          distancia(de, s.p[j]) +
+          ' ' +
+          ponto +
+          '. Olhe a bússola.',
+        passo,
+      ]
     }
   } else if (i === 48) {
     const cartoes = [n ? 2 : 3, m ? 'direita' : 'esquerda', k ? 3 : 2],
@@ -301,39 +335,43 @@ function render() {
           )
           .join(' · '),
       )
-    ins = 'Escolha dois objetos e registre o resultado. Quem pode ser o mais pesado?'
+    ins = 'Toque em dois para pesar e anote. Quem ainda pode ser o mais pesado?'
   } else if (g === 2) {
-    let start = n + 1,
-      move = Math.min(m, start * 3)
+    const [maior, menor] = {
+        82: ['Debinha', 'Dedé'],
+        83: ['Caixa azul', 'Caixa amarela'],
+        84: ['Debinha', 'Dedé'],
+        85: ['Pilha maior', 'Pilha menor'],
+      }[i],
+      start = n + 1,
+      move = Math.min(m, start * 3),
+      valor = (t) => (cardMode ? '' : t)
     H = mat(
-      cap('Coleção A') +
-        bar(3 * start - move, 4 * start) +
-        cap('Coleção B') +
-        bar(start + move, 4 * start, gold) +
+      cap(maior) +
+        bar(3 * start - move, 4 * start, mint, valor(3 * start - move)) +
+        cap(menor) +
+        bar(start + move, 4 * start, gold, valor(start + move)) +
         cards(
-          tap('−', 's.n=Math.max(0,s.n-1);s.m=0') +
-            num('B começa com ' + start) +
-            tap('+', 's.n=Math.min(8,s.n+1);s.m=0'),
+          tap('−', 's.n=Math.max(0,s.n-1);s.m=0', false, 'aria-label="Começar com menos"') +
+            num(cardMode ? 'Quantas no começo?' : 'Começo: ' + start) +
+            tap('+', 's.n=Math.min(8,s.n+1);s.m=0', false, 'aria-label="Começar com mais"'),
         ) +
         tap(
-          m ? 'Desfazer troca' : 'Passar ' + x + ' de A para B',
+          m ? 'Desfazer a troca' : 'Passar ' + x + ' para baixo',
           's.m=s.m?0:' + x,
           m,
           3 * start < x ? 'disabled' : '',
         ),
     )
-    ins = 'Escolha o tamanho inicial de B. Faça a transferência e compare as barras.'
-    if (!m || start !== x)
-      need = !m
-        ? 'Passe as peças de A para B e compare as barras.'
-        : start > x
-          ? 'A ainda tem mais. Experimente um início menor.'
-          : 'B ficou com mais. Experimente um início maior.'
+    ins =
+      'Use − e + para mudar o começo da barra de baixo. A de cima tem sempre o triplo. Passe ' +
+      x +
+      ' e compare as duas.'
   } else if (i === 33 || (i >= 125 && i <= 128) || i === 131) {
     if (i === 131) {
       let left = Math.max(0, 1234 - 7 * n)
       H = mat(
-        cap('Veículos · ' + n) +
+        cap('Vans: ' + n) +
           bar(1234 - left, 1234) +
           cards(
             [100, 10, 1, -1, -10]
@@ -342,12 +380,12 @@ function render() {
               )
               .join(''),
           ) +
-          note('Aguardando · ' + left + '　Lugares livres · ' + Math.max(0, 7 * n - 1234)),
+          note('Esperando: ' + left + '. Lugares livres: ' + Math.max(0, 7 * n - 1234) + '.'),
       )
-      ins = 'Teste o número de veículos. Será que todos embarcaram?'
+      ins = 'Mude o número de vans. Todos os passageiros conseguiram lugar?'
     } else if (i === 33) {
-      H = mat(cap('Balões disponíveis') + cards(dots(30 - n * 2)) + plus('crianças', 15))
-      ins = 'Entregue pares até sobrarem quatro balões.'
+      H = mat(cap('Balões que sobram') + cards(dots(30 - n * 2)) + plus('crianças', 15))
+      ins = 'Entregue 2 balões para cada criança. Pare quando sobrarem 4.'
     } else {
       const [sobra, pote] = {
         125: ['as bolinhas', 'saquinho'],
@@ -365,19 +403,25 @@ function render() {
       if (!n) need = 'Toque em “Pôr em um ' + pote + '” e veja se ele enche.'
     }
   } else if (g === 4) {
-    let counts = range(y).map((j) => a.filter((t) => t === j).length)
+    const nome = i === 138 ? 'Envelope ' : 'Caixa ',
+      counts = range(y).map((j) => a.filter((t) => t === j).length)
     H = mat(
       cards(
         counts
-          .map((t, j) => tap('Caixa ' + (j + 1) + '<br>' + t, 's.a.push(' + j + ')', t >= x))
+          .map((t, j) => tap(nome + (j + 1) + '<br>' + t, 's.a.push(' + j + ')', t >= x))
           .join(''),
       ) +
-        cards(tap('↶', 's.a.pop()') + num(L + ' peças')) +
-        note('Meta · ' + x + ' na mesma caixa'),
+        cards(tap('Tirar a última', 's.a.pop()', false, L ? '' : 'disabled')) +
+        note('Quantas ao todo? Conte você.'),
     )
-    ins = 'Distribua sem atingir a meta. Depois acrescente só mais uma peça.'
-    if (!counts.some((t) => t >= x) || L !== (x - 1) * y + 1 || !counts.every((t) => t >= x - 1))
-      need = 'Deixe ' + (x - 1) + ' peças em cada caixa. O que acontece com a próxima?'
+    ins =
+      'Toque para pôr uma ' +
+      (i === 138 ? 'carta' : 'peça') +
+      ' de cada vez. Quantas dá para pôr sem nenhum' +
+      (i === 138 ? ' envelope' : 'a caixa') +
+      ' chegar a ' +
+      x +
+      '?'
   } else if ([10, 11, 12, 13, 14, 15, 16, 17, 29].includes(i)) {
     let [cols, rows, t] = {
       10: [6, 4, 2],
@@ -424,7 +468,7 @@ function render() {
     let draw = (id, small = false) => {
       let p = a.findIndex((v) => v.includes(id))
       return btn(
-        p < 0 ? '·' : p + 1,
+        p < 0 ? '·' : 'ABCDEFGHIJKL'[p],
         'tileAt(' + id + ')',
         false,
         p < 0
@@ -449,28 +493,31 @@ function render() {
               .join(''),
           ) +
             ([2, 3, 5].includes(t) ? tap('Girar', 's.n++') : '') +
-            num(L + ' peças'),
+            num([10, 12, 14, 16].includes(i) ? 'Peças: ?' : L + (L === 1 ? ' peça' : ' peças')),
         ) +
-        note(cols * rows - a.flat().length + ' casas livres'),
+        note('Casas livres: ' + (cols * rows - a.flat().length)),
     )
     ins =
-      'Toque onde vai a primeira casa da linha de cima da peça. Toque nela para retirar.' +
-      (i === 14 ? ' Cada casa mede 20 cm de lado.' : '')
+      'Toque no tabuleiro para pôr uma peça. Toque nela de novo para tirar.' +
+      (i === 14 ? ' Cada casa mede 20 centímetros de lado.' : '')
   } else if (i === 19) {
+    // No cartão a folha já está dobrada e furada; quem abre é a criança, no brinquedo.
+    const dobras = cardMode ? 2 : n
     H =
       svg(
         330,
         160,
-        rect(13, 12, 304 / 2 ** n, 135, '#b9ddff') +
-          rep(2 ** (2 - n), (j) => (m ? pt(51 + j * 76, 75, 8, red) : '')),
+        '<path d="M13 12H317V147H13Z" stroke-dasharray="5 5" stroke="#7891bc"/>' +
+          rect(13, 12, 304 / 2 ** dobras, 135, '#b9ddff', 0) +
+          rep(2 ** (2 - dobras), (j) => (m || cardMode ? pt(51 + j * 76, 75, 8, red) : '')),
       ) +
       cards(
-        tap('Dobrar', 's.n=Math.min(2,s.n+1)') +
+        tap('Dobrar', 's.n=Math.min(2,s.n+1)', false, n === 2 ? 'disabled' : '') +
           tap('Furar', 's.m=1', m, n === 2 ? '' : 'disabled') +
-          tap('Abrir', 's.n=Math.max(0,s.n-1)'),
-      )
+          tap('Abrir', 's.n=Math.max(0,s.n-1)', false, n ? '' : 'disabled'),
+      ) +
+      note(cardMode ? 'A folha dobrada, com o furo. O pontilhado é a folha aberta.' : '')
     ins = 'Dobre duas vezes, fure e abra aos poucos.'
-    if (!m || n) need = 'Faça o furo e abra a folha até o fim.'
   } else if (i === 26) {
     const L = [
         [0, 0],
@@ -532,156 +579,167 @@ function render() {
         cards(
           tap('Girar ¼', 's.a.push(0)') +
             tap('Espelhar', 's.a.push(1)') +
-            tap(
-              'Guardar',
-              's.b=s.a;s.a=[]',
-              false,
-              i === 108 && !['01', '10'].includes(a.join('')) ? 'disabled' : '',
-            ),
+            (i === 108
+              ? tap(
+                  'Guardar',
+                  's.b=s.a;s.a=[]',
+                  false,
+                  ['01', '10'].includes(a.join('')) ? '' : 'disabled',
+                )
+              : tap('Voltar ao começo', 's.a=[]', false, L ? '' : 'disabled')),
         ) +
-        note('À direita · ' + a.map((j) => (j ? 'espelho' : '¼')).join(' → ')),
+        note(
+          i === 27
+            ? '4 quadradinhos. O contorno tem 10 lados.'
+            : L
+              ? 'Você fez: ' + a.map((j) => (j ? 'espelhar' : 'girar')).join(', depois ') + '.'
+              : 'A peça da direita ainda não mudou.',
+        ),
     )
-    ins = 'Transforme a peça e guarde a primeira montagem. Compare com outra ordem.'
-  } else if ([21, 25, 43, 44, 45].includes(i)) {
-    let count = i === 25 ? 3 : 4
+    ins = {
+      20: 'Meia volta são dois giros de ¼. Gire a peça da direita e compare com a da esquerda.',
+      22: 'Gire a fila da direita e compare com a da esquerda.',
+      27: 'Gire e espelhe a peça da direita. O número de quadradinhos mudou? E o contorno?',
+    }[i]
+  } else if (i === 21 || i === 25) {
+    const count = i === 25 ? 3 : 4
     H = mat(
-      paint(i === 45 ? 5 : 4, 4, 50) +
+      paint(4, 4, 50) +
         cards(tap('Guardar forma', 'saveShape(' + count + ')') + reset('Limpar')) +
-        note('Formas distintas · ' + b.length + '　Contorno · ' + rimCount(a, i === 45 ? 5 : 4)),
+        (L ? '' : note('As formas que você guardar ficam aqui embaixo.')) +
+        cards(
+          b
+            .map((forma) => {
+              const casas = forma.split(',').map((t) => [t % 4, Math.floor(t / 4)])
+              return pecaSolta(casas)
+            })
+            .join(''),
+        ),
     )
-    ins =
-      i === 45
-        ? 'Use as peças de papel. Marque na tela as casas cobertas e registre no papel o que sobrou.'
-        : 'Monte ' + count + ' casas unidas pelos lados. Giros e reflexos contam como uma forma.'
-    if (i === 45) {
-      q =
-        'Dá para cobrir o tabuleiro 4 × 5 com as cinco peças? Conte quantas casas claras e escuras cada peça cobre.'
-      const set = [
-          [
-            [0, 0],
-            [1, 0],
-            [2, 0],
-            [3, 0],
-          ],
-          [
-            [0, 0],
-            [1, 0],
-            [0, 1],
-            [1, 1],
-          ],
-          [
-            [0, 0],
-            [1, 0],
-            [2, 0],
-            [1, 1],
-          ],
-          [
-            [0, 0],
-            [0, 1],
-            [0, 2],
-            [1, 2],
-          ],
-          [
-            [1, 0],
-            [2, 0],
-            [0, 1],
-            [1, 1],
-          ],
-        ],
-        colors = ['#a9ddff', '#b5edc9', '#ffd877', '#ffc1ba', '#d6c4ff'],
-        names = 'IOTLS'
-      const rotated = set[s.pick].map(([u, t]) => {
+    ins = 'Toque em ' + count + ' casas que se encostam por um lado. Depois guarde a forma.'
+  } else if (i === 43) {
+    H = mat(
+      cards(
+        PECAS.map(([nome, casas], j) =>
+          tap(
+            pecaSolta(meiaVolta(casas, s.v[j]), casas) + nome,
+            's.v[' + j + ']=1-(s.v[' + j + ']||0)',
+            !!s.v[j],
+            'aria-label="' + nome + (s.v[j] ? ', com meia volta' : '') + '"',
+          ),
+        ).join(''),
+      ) + note('A sombra pontilhada mostra como a peça estava.'),
+    )
+    ins = 'Toque em cada peça para dar meia volta. Ela cobre a sombra inteira?'
+  } else if (i === 44) {
+    const [nome, casas] = PECAS[s.pick],
+      tem = (u, t) => casas.some(([c, l]) => c === u && l === t),
+      X = (u) => 45 + 50 * u,
+      Y = (t) => 20 + 50 * t
+    H = mat(
+      cards(PECAS.map(([t], j) => tap(t, 's.pick=' + j, j === s.pick)).join('')) +
+        svg(
+          290,
+          190,
+          casas.map(([u, t]) => rect(X(u), Y(t), 50, 50, '#cfe1ff', 0)).join('') +
+            '<g stroke="#bf2363" stroke-width="6">' +
+            casas
+              .map(
+                ([u, t]) =>
+                  (tem(u, t - 1) ? '' : path('M' + (X(u) + 5) + ' ' + Y(t) + 'h40')) +
+                  (tem(u, t + 1) ? '' : path('M' + (X(u) + 5) + ' ' + Y(t + 1) + 'h40')) +
+                  (tem(u - 1, t) ? '' : path('M' + X(u) + ' ' + (Y(t) + 5) + 'v40')) +
+                  (tem(u + 1, t) ? '' : path('M' + X(u + 1) + ' ' + (Y(t) + 5) + 'v40')),
+              )
+              .join('') +
+            '</g>',
+        ) +
+        note(nome + '. Cada risco vermelho é 1 lado do contorno.'),
+    )
+    ins = 'Toque em uma peça e conte os riscos vermelhos. Compare as cinco.'
+  } else if (i === 45) {
+    const cores = ['#a9ddff', '#b5edc9', '#ffd877', '#ffc1ba', '#d6c4ff'],
+      virada = PECAS[s.pick][1].map(([u, t]) => {
         for (let j = 0; j < n % 4; j++) [u, t] = [-t, u]
         return [m ? -u : u, t]
-      })
-      const top = Math.min(...rotated.map((t) => t[1])),
-        left = Math.min(...rotated.filter((t) => t[1] === top).map((t) => t[0]))
-      const coords = rotated.map(([u, t]) => [u - left, t - top]),
-        shift = 12 - 23 * Math.min(...coords.map((t) => t[0]))
-      const onDark = (arr) => arr.filter((t) => t % 2 === 0).length
-      window.lay = (j) => {
-        let old = s.pieces.findIndex((t) => t?.includes(j))
-        if (old >= 0) {
-          delete s.pieces[old]
-          s.pick = old
-          change()
-          return
-        }
-        const pts = coords.map(([u, v]) => [(j % 5) + u, Math.floor(j / 5) + v]),
-          ids = pts.map(([u, v]) => v * 5 + u)
-        if (
-          pts.some(([u, v]) => u < 0 || u >= 5 || v >= 4) ||
-          s.pieces.some((p, t) => t !== s.pick && p?.some((z) => ids.includes(z)))
-        )
-          return msg('A peça não cabe aqui. Gire ou tente outra casa para a estrela.')
-        s.pieces[s.pick] = ids
-        s.n = s.m = 0
-        s.pick = range(5).find((t) => !s.pieces[t]) ?? s.pick
+      }),
+      topo = Math.min(...virada.map((t) => t[1])),
+      esquerda = Math.min(...virada.filter((t) => t[1] === topo).map((t) => t[0])),
+      casas = virada.map(([u, t]) => [u - esquerda, t - topo]),
+      recuo = 12 - 23 * Math.min(...casas.map((t) => t[0]))
+    window.lay = (j) => {
+      const posta = s.pieces.findIndex((t) => t?.includes(j))
+      if (posta >= 0) {
+        delete s.pieces[posta]
+        s.pick = posta
         change()
+        return
       }
-      const filled = s.pieces.flat().filter(Number.isInteger),
-        dark = onDark(filled)
-      H = mat(
-        cards(
-          rep(5, (j) =>
-            tap(names[j] + (s.pieces[j] ? ' ✓' : ''), 's.pick=' + j + ';s.m=s.n=0', j === s.pick),
-          ),
-        ) +
-          cards(
-            '<span class="previewPiece">' +
-              svg(
-                120,
-                108,
-                coords
-                  .map(([u, v]) => rect(shift + 23 * u, 8 + 23 * v, 23, 23, colors[s.pick], 1))
-                  .join('') + tx(shift + 12, 26, '★', 16),
-              ) +
-              '</span>' +
-              tap('Girar', 's.n++') +
-              tap('Espelhar', 's.m=1-s.m'),
-          ) +
-          grid(
-            5,
-            rep(20, (j) => {
-              const id = s.pieces.findIndex((t) => t?.includes(j))
-              return btn(
-                id < 0 ? '·' : names[id],
-                'lay(' + j + ')',
-                false,
-                'aria-label="Casa ' +
-                  (j + 1) +
-                  (j % 2 ? ' clara' : ' escura') +
-                  '" style="color:#152943;background:' +
-                  (id >= 0 ? colors[id] : j % 2 ? 'white' : '#b7cbee') +
-                  ';' +
-                  (j % 2 ? '' : 'box-shadow:inset 0 -5px #40578c') +
-                  '"',
-              )
-            }),
-            46,
-          ) +
-          note(
-            'Cobertas · ' +
-              dark +
-              ' escuras e ' +
-              (filled.length - dark) +
-              ' claras. Livres · ' +
-              (20 - filled.length),
-          ),
+      const pts = casas.map(([u, v]) => [(j % 5) + u, Math.floor(j / 5) + v]),
+        ids = pts.map(([u, v]) => v * 5 + u)
+      if (
+        pts.some(([u, v]) => u < 0 || u >= 5 || v >= 4) ||
+        s.pieces.some((p, t) => t !== s.pick && p?.some((z) => ids.includes(z)))
       )
-      ins = 'Toque onde vai ★. Toque na peça para retirar. A faixa marca as casas escuras.'
-      if (!s.pieces[2]) need = 'Encaixe a peça T e conte as cores das quatro casas que ela cobre.'
-      why =
-        'A peça T cobre três casas de uma cor e uma da outra. Cada uma das outras quatro peças cobre duas de cada cor. O total seria 11 de uma cor e 9 da outra. O tabuleiro tem 10 de cada, por isso sempre sobra ou falta espaço.'
+        return msg('A peça não cabe aqui. Gire ou escolha outra casa.')
+      s.pieces[s.pick] = ids
+      s.n = s.m = 0
+      s.pick = range(5).find((t) => !s.pieces[t]) ?? s.pick
+      change()
     }
-    if (i === 43 || i === 44)
-      H += cards(
-        b
-          .map((shape, j) =>
-            tap('Peça ' + (j + 1), 's.a=s.b[' + j + '].split(String.fromCharCode(44)).map(Number)'),
-          )
-          .join(''),
-      )
+    const cobertas = s.pieces.flat().filter(Number.isInteger),
+      escuras = cobertas.filter((t) => t % 2 === 0).length
+    H = mat(
+      cards(
+        PECAS.map(([nome], j) =>
+          tap(nome + (s.pieces[j] ? ' ✓' : ''), 's.pick=' + j + ';s.m=s.n=0', j === s.pick),
+        ).join(''),
+      ) +
+        cards(
+          '<span class="previewPiece">' +
+            svg(
+              120,
+              108,
+              casas
+                .map(([u, v]) => rect(recuo + 23 * u, 8 + 23 * v, 23, 23, cores[s.pick], 1))
+                .join('') + tx(recuo + 12, 26, '★', 16),
+            ) +
+            '</span>' +
+            tap('Girar', 's.n++') +
+            tap('Espelhar', 's.m=1-s.m'),
+        ) +
+        grid(
+          5,
+          rep(20, (j) => {
+            const id = s.pieces.findIndex((t) => t?.includes(j))
+            return btn(
+              id < 0 ? '·' : PECAS[id][0][0],
+              'lay(' + j + ')',
+              false,
+              'aria-label="Casa ' +
+                (j + 1) +
+                (j % 2 ? ' clara' : ' escura') +
+                '" style="color:#152943;background:' +
+                (id >= 0 ? cores[id] : j % 2 ? 'white' : '#b7cbee') +
+                ';' +
+                (j % 2 ? '' : 'box-shadow:inset 0 -5px #40578c') +
+                '"',
+            )
+          }),
+          46,
+        ) +
+        note(
+          'Cobertas: ' +
+            escuras +
+            ' escuras e ' +
+            (cobertas.length - escuras) +
+            ' claras. Livres: ' +
+            (20 - cobertas.length) +
+            '.',
+        ),
+    )
+    ins =
+      'Escolha uma peça e toque onde vai a estrela dela. Toque na peça do tabuleiro para tirar. As casas escuras têm uma faixa azul.'
   } else if (i === 23 || i === 24 || i === 106) {
     H =
       i === 23
@@ -690,7 +748,7 @@ function render() {
               n ? 6 : 3,
               rep(6, (j) => num('■', j < 3)),
               53,
-            ) + tap('Reorganizar', 's.n=1-s.n'),
+            ) + tap('Mover os pedaços', 's.n=1-s.n'),
           )
         : svg(
             330,
@@ -708,14 +766,17 @@ function render() {
             path('M28 164L78 14H178V164Z', mint) +
             path(n ? 'M178 164V14H228Z' : 'M28 164V14H78Z', gold),
         ) + tap(n ? 'Repor recorte' : 'Mover recorte', 's.n=1-s.n')
-    ins = 'Compare as partes antes e depois. Houve perda ou sobreposição?'
+    ins =
+      i === 23
+        ? 'Mova os pedaços e conte os quadradinhos outra vez.'
+        : 'Mova o recorte e compare as duas figuras.'
     if (i === 106) {
       ins = 'Junte uma cópia do triângulo. Que figura as duas peças formam?'
       if (!n) need = 'Toque em “Juntar uma cópia” e compare com o retângulo.'
     }
   } else if (i === 140) {
     H = cubes([1, 1, 2, 3, 5]) + selectMark([1, 1, 2, 3, 5])
-    ins = 'Marque cada coluna uma vez enquanto soma.'
+    ins = 'Toque no número de cada peça enquanto soma.'
   } else if (i === 141) {
     const shape = [[0], [0], [0, 1], [0, 1, 7], [0, 1, 7, 2, 8]]
     const layer = (off, example) =>
@@ -760,7 +821,7 @@ function render() {
             s.pieces.some((u, l) => l !== s.pick && u?.includes(j)),
         )
       )
-        return msg('A peça não cabe aí. Tente outra posição para a estrela.')
+        return msg('A peça ' + (s.pick + 1) + ' não cabe aí. Escolha outro lugar para a estrela.')
       s.pieces[s.pick] = cells
       s.pick = range(5).find((j) => !s.pieces[j]) ?? s.pick
       change()
@@ -779,12 +840,10 @@ function render() {
       tap('Retirar peça', 'delete s.pieces[s.pick]')
     ins =
       'Escolha a peça e toque onde fica o cubo ★. A miniatura mostra a base à esquerda e o topo à direita.'
-    tip = 'Comece com a peça 5 na linha inferior da base.'
-    need =
-      s.pieces.flat().filter((j) => j != null).length === 12
-        ? ''
-        : 'Cubra as duas camadas sem sobrepor peças.'
-    why = 'As cinco peças preenchem 3 × 2 × 2 cubinhos.'
+    const falta = range(5).find((j) => !s.pieces[j])
+    if (falta !== undefined) need = 'Falta pôr a peça ' + (falta + 1) + ' na caixa.'
+    why =
+      'As duas camadas ficaram cheias. São 3 × 2 = 6 cubinhos em cada uma: 6 + 6 = 12 cubinhos, sem sobrar espaço.'
   } else if (i === 107 || i === 142) {
     let u = s.stack.slice(0, 4),
       front = [Math.max(u[0], u[2]), Math.max(u[1], u[3])],
@@ -799,26 +858,27 @@ function render() {
         box('Frente', cubes(front)) +
         box('Lado', cubes(side)) +
         '</div>' +
-        tap('Guardar vista', 's.b=s.stack.slice(0,4)') +
+        tap('Guardar esta montagem', 's.b=s.stack.slice(0,4)') +
         note(
-          'Agora · ' +
-            u.reduce((a, b) => a + b) +
-            ' cubos' +
-            (b.length ? '　Antes · ' + b.join(' / ') : ''),
+          cardMode
+            ? 'Os números mostram a altura das pilhas, vistas de cima.'
+            : b.length
+              ? 'A frente ' +
+                (front.join() === [Math.max(b[0], b[2]), Math.max(b[1], b[3])].join()
+                  ? 'está igual à da montagem guardada'
+                  : 'mudou') +
+                '. Antes eram ' +
+                b.reduce((p, t) => p + t) +
+                ' cubos. Agora são ' +
+                u.reduce((p, t) => p + t) +
+                '.'
+              : 'Agora são ' + u.reduce((p, t) => p + t) + ' cubos.',
         ),
     )
-    ins = 'Toque para mudar a altura das pilhas. Guarde uma montagem e compare com outra.'
-    if (!b.length || b.join() === u.join())
-      need = 'Guarde uma montagem e altere pelo menos uma pilha.'
-    else if (front.join() !== [Math.max(b[0], b[2]), Math.max(b[1], b[3])].join())
-      need = 'Compare as alturas da frente. Elas precisam continuar iguais.'
-    else if (
-      i === 107 &&
-      [...front, ...side, Math.max(b[0], b[1]), Math.max(b[2], b[3])].some((v) => v !== 2)
-    )
-      need = 'As duas vistas de cada montagem precisam mostrar duas colunas de altura 2.'
-    tip =
-      'Experimente colocar pilhas de altura 2 nos cantos de uma diagonal. Guarde e acrescente uma pilha.'
+    ins =
+      i === 107
+        ? 'Toque em uma pilha para mudar a altura. A frente e o lado precisam continuar com duas torres de 2.'
+        : 'Os números mostram a altura das pilhas, vistas de cima. Guarde uma montagem. Depois mude uma pilha e olhe a frente.'
   } else if (i === 57 || i === 59) {
     H = mat(
       cap('↑ Norte') +
@@ -834,7 +894,7 @@ function render() {
         ) +
         cap('Sul ↓'),
     )
-    ins = 'Marque o caminho do início ao destino.'
+    ins = 'Toque nos lugares por onde Iris passa, na ordem.'
   } else if (i === 64) {
     const pessoa = (x0, nome, olha) =>
       '<g transform="translate(' +
@@ -881,23 +941,40 @@ function render() {
     ins = 'Azul é a frente e vermelho é a sua direita. Mude a direção inicial.'
   } else if (g >= 10 && g <= 13) {
     let [cols, rows] =
-      i === 58 ? [2, 4] : i === 61 ? [4, 1] : i === 76 ? [2, 2] : g === 13 ? [nums[2], 2] : [3, 2]
+      i === 58 ? [2, 4] : i === 61 ? [4, 0] : i === 76 ? [2, 2] : g === 13 ? [x, 2] : [3, 2]
     H = route(cols, rows)
     ins =
       g === 13
-        ? 'Guarde rotas diferentes. Separe as que passam pelo ponto rosa das que evitam o ponto.'
-        : g === 11
-          ? 'Use → e ↑. Guarde cada percurso diferente até a estrela.'
-          : i === 76
-            ? 'Desvie das pedras escuras. Use ↶ para desfazer um passo.'
-            : 'Use as setas para traçar o percurso. O norte fica para cima.'
-    if (i === 42) ins = 'Escolha o ponto rosa e compare as rotas guardadas. Quantas passam por ele?'
+        ? 'Trace um caminho e guarde. Depois faça outro diferente.'
+        : i === 41
+          ? 'Trace um caminho com → e ↑. As letras dele aparecem embaixo do mapa.'
+          : g === 11
+            ? 'Trace um caminho com → e ↑ e guarde. Depois faça outro diferente.'
+            : i === 76
+              ? 'Desvie das pedras escuras. Use ↶ para desfazer um passo.'
+              : 'Use as setas para traçar o caminho. O norte fica para cima.'
     if (i === 58)
-      ins = 'Use as setas na ordem dada. Compare a altura final com o ponto verde de partida.'
-    if (i === 61) H += note('Cada trecho vale 100 m.')
+      ins = 'Use as setas na ordem da pergunta. A bolinha verde mostra onde você começou.'
+    if (i === 61) {
+      ins = 'Ande da escola até a biblioteca. Conte 100 metros a cada passo.'
+      H += note('Cada passo vale 100 metros.')
+    }
+    if (i === 41)
+      H +=
+        grid(3, LISTA.map((t) => '<b>' + [...t].join(' ') + '</b>').join(''), 120) +
+        note('Os 9 caminhos que a Debinha escreveu.')
     if (i === 76) {
+      q =
+        'Vá da bolinha verde até a estrela, sem passar pelas pedras. Qual é o menor número de passos?'
       correct = 4
-      why = 'São dois passos ao norte e dois a leste. Não há como usar menos.'
+      why =
+        'A estrela fica 2 quadras acima e 2 à direita. Todo caminho usa pelo menos 2 + 2 = 4 passos.'
+      quase = (t) =>
+        t < 4
+          ? 'Com ' +
+            t +
+            ' passos você ainda não chega. A estrela fica 2 para cima e 2 para a direita.'
+          : 'Dá para chegar com menos de ' + t + ' passos.'
     }
   } else if (i === 35) {
     H = mat(
@@ -908,7 +985,7 @@ function render() {
         48,
       ),
     )
-    ins = 'Marque as segundas-feiras.'
+    ins = 'Toque nas segundas-feiras. O dia 1 é a primeira.'
   } else if (i === 133) {
     const X = (j) => 36 + j * 62,
       quadro = cardMode ? (h) => h : mat
@@ -942,48 +1019,92 @@ function render() {
     )
     ins = 'Pule de uma data para a outra até 3 de maio. Conte os saltos.'
   } else if (g === 14 || i === 74) {
-    let count = i === 30 ? 5 : i === 34 ? 7 : i === 74 ? 10 : x,
-      step = i === 30 ? 10 : i === 34 ? 2 : i === 74 ? 4 : y,
-      base = i === 74 ? 5 : 0
+    const [total, passo, base = 0] = { 30: [5, 10], 34: [7, 2], 74: [10, 4, 5] }[i] ?? [x, y],
+      // Quando a pergunta é quantas marcas ou quantos saltos, elas aparecem conforme a criança anda.
+      conta = [30, 34, 94].includes(i),
+      fim = base + (total - 1) * passo,
+      texto = (j) =>
+        conta
+          ? base + j * passo
+          : i === 92
+            ? j === 0
+              ? '0 s'
+              : j === total - 1
+                ? '12 s'
+                : ''
+            : j < (i === 74 ? 3 : 2)
+              ? base + j * passo
+              : '?'
     H = mat(
       svg(
         360,
         105,
-        rep(count, (j) => {
-          let dx = 310 / (count - 1),
-            u = 25 + dx * j
-          return (
-            (j ? path('M' + (u - dx) + ' 53H' + u) : '') +
-            pt(u, 53, 11, j <= n ? gold : 'white') +
-            tx(u, j % 2 ? 90 : 24, base + j * step, 16)
-          )
-        }),
+        (conta ? path('M25 53H335') + tx(335, 90, fim, 16) : '') +
+          rep(total, (j) => {
+            const dx = 310 / (total - 1),
+              u = 25 + dx * j
+            if (conta && j > n) return ''
+            return (
+              (j && !conta ? path('M' + (u - dx) + ' 53H' + u) : '') +
+              pt(u, 53, 11, j <= n ? gold : 'white') +
+              (conta && j === total - 1 ? '' : tx(u, j % 2 ? 90 : 24, texto(j), 16))
+            )
+          }),
       ) +
         cards(
-          tap('↶', 's.n=Math.max(0,s.n-1)') +
-            tap('Avançar', 's.n=Math.min(' + (count - 1) + ',s.n+1)'),
+          tap('↶', 's.n=Math.max(0,s.n-1)', false, n ? '' : 'disabled') +
+            tap(
+              i === 30
+                ? 'Próxima árvore'
+                : i === 34
+                  ? 'Mais um passo'
+                  : i === 74
+                    ? 'Mais um salto'
+                    : i === 92
+                      ? 'Próxima piscada'
+                      : 'Próximo toque',
+              's.n=Math.min(' + (total - 1) + ',s.n+1)',
+              false,
+              n < total - 1 ? '' : 'disabled',
+            ),
         ) +
-        note(n + ' intervalos · ' + (n + 1) + ' marcas'),
+        (conta || cardMode
+          ? ''
+          : note((i === 74 ? 'Saltos' : 'Intervalos') + ' até aqui: ' + n + '.')),
     )
-    ins = 'Avance uma marca de cada vez. Compare o número de marcas com o de intervalos.'
+    ins = {
+      30: 'Plante de 10 em 10 metros até o fim da rua. Depois conte as árvores.',
+      34: 'Suba de 2 em 2 degraus até o 12. Depois conte os passos, sem contar o chão.',
+      74: 'Dê um salto de cada vez até o 10º número.',
+      92: 'Avance uma piscada de cada vez até o fim dos 12 segundos.',
+      94: 'Avance de 5 em 5 segundos até o 30. Depois conte os toques.',
+    }[i]
+    if (!ins)
+      ins = 'Avance um toque de cada vez até o ' + total + 'º. Quanto tempo dura cada intervalo?'
   } else if (g === 15) {
     if ([65, 66, 71].includes(i)) {
-      let cols = i === 71 ? 7 : 5
+      const mes = i === 71,
+        aberto = mes ? 7 : 15
       H = mat(
         grid(
-          cols,
-          rep(cols * (i === 71 ? 4 : 7), (j) => btn(j + 1, 'toggle(' + j + ')', a.includes(j))),
+          mes ? 7 : 5,
+          (mes ? ['S', 'D', 'S', 'T', 'Q', 'Q', 'S'].map((t) => '<b>' + t + '</b>').join('') : '') +
+            rep(mes ? 30 : 35, (j) =>
+              btn(j < aberto ? j + 1 : '·', 'toggle(' + j + ')', a.includes(j)),
+            ),
           54,
         ),
       )
-      ins = 'Marque as casas que ajudam a responder. Compare linhas e colunas.'
+      ins = mes
+        ? 'Só a primeira semana está escrita. Marque as terças-feiras a partir do dia 4.'
+        : 'Só as três primeiras linhas estão escritas. Descubra como as outras continuam.'
     } else {
       let size = 1 + n
       let art =
         i === 68
           ? paint(size, size, 35)
           : i === 69
-            ? cards(rep(size, (j) => num(6 * (j + 1))))
+            ? cards(rep(size, (j) => num(j < 4 ? 6 * (j + 1) : '?')))
             : i === 70
               ? rep(size, (j) => cards(dots(j + 1)))
               : svg(
@@ -1003,81 +1124,126 @@ function render() {
         art +
           cards(
             tap('−', 's.n=Math.max(0,s.n-1)') +
-              num('Etapa ' + size) +
+              num((i === 69 ? 'Número ' : i === 70 ? 'Andar ' : 'Etapa ') + size) +
               tap('+', 's.n=Math.min(' + (i === 68 ? 4 : 7) + ',s.n+1)'),
           ),
       )
-      ins = 'Avance uma etapa. Qual parte se repete e qual é nova?'
+      ins = {
+        68: 'Avance uma etapa de cada vez. Quantos canteiros entram?',
+        69: 'Ande até o 8º número. Some 6 a cada passo.',
+        70: 'Ponha um andar de cada vez e conte as latas.',
+      }[i]
+      if (!ins) ins = 'Ponha um quadrado de cada vez. Quantos palitos novos ele usa?'
     }
   } else if (g === 16) {
-    let symbols = ['★', '●', '■', '▲']
-    if (home) {
-      H = mat(
-        cap('Seu bloco') +
-          cards(
-            symbols
-              .map((t, j) => tap(t, 's.a.push(' + j + ')', false, L === 6 ? 'disabled' : ''))
-              .join('') + tap('↶', 's.a.pop()'),
-          ) +
-          cards(a.map((j) => num(symbols[j])).join('')) +
-          plus('saltos', 30) +
-          tap('Pular um bloco', 's.n=Math.min(30,s.n+s.a.length)') +
-          note('Posição ' + (n + 1) + ' · ' + (L ? symbols[a[n % L]] : '?')),
-      )
-      ins = 'Monte uma sequência curta. Confira o que aparece na posição escolhida.'
-    } else {
-      H = mat(
-        cards(
-          symbols
-            .slice(0, 3)
-            .map((t) => num(t))
-            .join(''),
+    const figuras = ['?', '★', '●', '■']
+    if (i < 52) {
+      const tabuas = Math.min(12, 6 + 3 * n)
+      H =
+        svg(
+          tabuas * 30 + 16,
+          112,
+          rect(4, 34, tabuas * 30 + 8, 9, '#c79a6b', 0) +
+            rect(4, 66, tabuas * 30 + 8, 9, '#c79a6b', 0) +
+            rep(
+              tabuas,
+              (j) =>
+                path('M' + (11 + 30 * j) + ' 22l12 -14l12 14v66h-24Z', j % 3 === 2 ? gold : blue) +
+                tx(23 + 30 * j, 107, j + 1, 14),
+            ),
         ) +
+        cards(tap('Mais 3 tábuas', 's.n=Math.min(2,s.n+1)', false, tabuas < 12 ? '' : 'disabled'))
+      ins = 'Olhe as cores, uma tábua de cada vez. A cerca continua sempre do mesmo jeito.'
+    } else {
+      window.trocaFigura = (j) => {
+        s.v[j] = ((s.v[j] || 0) + 1) % 4
+        change()
+      }
+      H = mat(
+        cap('O padrão') +
+          cards([1, 2, 3].map((t) => num(figuras[t])).join('')) +
           grid(
             3,
             rep(6, (j) =>
-              btn(
-                x + j + ' ' + (m ? symbols[(x + j - 1) % 3] : '?'),
-                'toggle(' + j + ')',
-                a.includes(j),
-              ),
+              j
+                ? btn(
+                    x + j + 'ª ' + figuras[s.v[j] || 0],
+                    'trocaFigura(' + j + ')',
+                    !!s.v[j],
+                    'aria-label="Posição ' +
+                      (x + j) +
+                      ', ' +
+                      ['vazia', 'estrela', 'círculo', 'quadrado'][s.v[j] || 0] +
+                      '"',
+                  )
+                : '<b>' + x + 'ª ' + figuras[1 + ((x - 1) % 3)] + '</b>',
             ),
             88,
-          ) +
-          tap(m ? 'Ocultar símbolos' : 'Testar previsão', 's.m=1-s.m'),
+          ),
       )
-      ins = 'Marque as posições com o mesmo símbolo da primeira. Depois teste a previsão.'
-      if (a.slice().sort().join() !== '0,3')
-        need = 'Observe o intervalo entre duas aparições do mesmo símbolo.'
+      ins =
+        'A figura da ' + x + 'ª posição já está pronta. Toque nas outras para continuar o padrão.'
     }
   } else if (i === 31) {
     H = mat(
       cards(rep(12, (j) => btn(j + 1, 'toggle(' + j + ')', a.includes(j)))) +
-        cap(a.reduce((p, t) => p + String(t + 1).length, 0) + ' algarismos marcados'),
+        note('Marque o que quiser separar.'),
     )
-    ins = 'Marque as páginas. O que muda depois do 9?'
+    ins = 'Toque nas páginas que têm 2 algarismos. As outras têm só 1.'
   } else if (g === 17) {
+    window.guardarNumero = () => {
+      const t = a.join('')
+      if (L < 3) return msg('Escolha os 3 algarismos primeiro.')
+      if (b.includes(t)) return msg('O ' + t + ' já está na lista.')
+      if (!a[0] && i !== 81)
+        return msg(
+          i === 80
+            ? 'O Dedé não contou o ' + t + '. Quantas centenas ele tem?'
+            : 'Com o zero na frente, ' + t + ' é o mesmo que ' + Number(t) + '.',
+        )
+      b.push(t)
+      s.a = []
+      change()
+    }
     H = mat(
-      cap('Centena · Dezena · Unidade') +
+      cap(i === 81 ? 'A senha' : 'Centena, dezena, unidade') +
         cards(rep(3, (j) => num(a[j] ?? '?'))) +
         cards(
-          nums
-            .slice(0, 3)
-            .map((t) => btn(t, 'toggle(' + t + ')', a.includes(t)))
-            .join(''),
+          DADOS[i].map((t) => btn(t, 'toggle(' + t + ')', a.includes(t))).join('') +
+            btn('Guardar', 'guardarNumero()'),
         ) +
-        tap(
-          'Guardar número',
-          's.b.push(s.a.join(""));s.a=[]'.replaceAll('"', "'"),
-          false,
-          L === 3 && a[0] && !b.includes(a.join('')) ? '' : 'disabled',
-        ) +
-        cards(b.map((t) => num(t)).join('')),
+        (b.length ? cards(b.map((t) => num(t)).join('')) : ''),
     )
-    ins = 'Monte todos os números diferentes. A primeira carta não pode ser zero.'
-    if (b.length !== 4)
-      need =
-        'Fixe o primeiro algarismo e inverta os outros dois. Explore os dois começos possíveis.'
+    ins =
+      'Toque nos algarismos para ' +
+      (i === 81 ? 'formar uma senha' : 'formar um número') +
+      ' e guarde. Depois forme outro.'
+  } else if (i === 37) {
+    H = mat(
+      grid(
+        4,
+        '<b></b>' +
+          rep(3, (j) => '<b>Bermuda ' + (j + 1) + '</b>') +
+          rep(
+            2,
+            (j) =>
+              '<b>Camiseta ' +
+              (j + 1) +
+              '</b>' +
+              rep(3, (t) => {
+                const id = 3 * j + t
+                return btn(
+                  a.includes(id) ? '✓' : '·',
+                  'toggle(' + id + ')',
+                  a.includes(id),
+                  'aria-label="Camiseta ' + (j + 1) + ' com bermuda ' + (t + 1) + '"',
+                )
+              }),
+          ),
+        86,
+      ),
+    )
+    ins = 'Cada casa é uma roupa: uma camiseta com uma bermuda. Marque as que dá para montar.'
   } else if (i === 39) {
     const amigos = 'ABCD'
     window.amigo = (j) => {
@@ -1113,52 +1279,85 @@ function render() {
     ins = 'Toque em dois amigos para formar uma dupla. Ache todas, sem repetir.'
     if (!b.length) need = 'Toque em dois amigos para formar a primeira dupla.'
   } else if (g === 18) {
-    let size = x,
-      abc = 'ABCDEFG'
+    const abc = 'ABCDEFG',
+      dupla = i === 114 || i === 116 || (i === 115 && m),
+      valem = (j) => range(x).filter((t) => t !== j && (!dupla || t > j))
+    window.linhaToda = (j) => {
+      const ids = valem(j).map((t) => j * x + t)
+      s.a = ids.every((t) => a.includes(t))
+        ? a.filter((t) => !ids.includes(t))
+        : [...new Set([...a, ...ids])]
+      change()
+    }
     H = mat(
-      cap(m ? 'Sem ordem · AB = BA' : 'Com ordem · AB ≠ BA') +
+      cap(
+        i === 116
+          ? 'A com B é o mesmo jogo que B com A'
+          : dupla
+            ? 'AB e BA são a mesma dupla'
+            : 'AB e BA são códigos diferentes',
+      ) +
         grid(
-          size + 1,
+          x + 1,
           '<b></b>' +
-            rep(size, (j) => '<b>' + abc[j] + '</b>') +
+            rep(x, (j) => '<b>' + abc[j] + '</b>') +
             rep(
-              size,
+              x,
               (j) =>
-                '<b>' +
-                abc[j] +
-                '</b>' +
-                rep(size, (t) => {
-                  let id = j * size + t
+                (valem(j).length && !cardMode
+                  ? btn(
+                      abc[j],
+                      'linhaToda(' + j + ')',
+                      false,
+                      'aria-label="Marcar a linha toda da letra ' + abc[j] + '"',
+                    )
+                  : '<b>' + abc[j] + '</b>') +
+                rep(x, (t) => {
+                  const id = j * x + t
                   return btn(
-                    j === t ? '×' : a.includes(id) ? '✓' : '·',
+                    a.includes(id) ? '✓' : valem(j).includes(t) ? '·' : '×',
                     'toggle(' + id + ')',
                     a.includes(id),
-                    j === t || (m && j > t) ? 'disabled' : 'aria-label="' + abc[j] + abc[t] + '"',
+                    valem(j).includes(t) ? 'aria-label="' + abc[j] + abc[t] + '"' : 'disabled',
                   )
                 }),
             ),
           43,
         ) +
-        cards(tap('Trocar regra', '[s.a,s.b]=[s.b,s.a];s.m=1-s.m') + num(L + ' pares')),
+        (i === 115
+          ? tap(m ? 'Separar AB e BA' : 'Juntar AB com BA', '[s.a,s.b]=[s.b,s.a];s.m=1-s.m')
+          : ''),
     )
-    ins = 'Escolha a primeira letra na linha e a segunda na coluna. Compare as duas regras.'
+    ins =
+      'Cada casa junta a letra da linha com a da coluna. Toque na letra da linha para marcar a linha toda.'
   } else if (i === 77) {
-    opts = ['Sim, sempre', 'Não, faltam dados', 'Só nos sábados']
+    q =
+      'A tabela mostra os livros que duas salas pegaram em três dias. A sala B pegou mais no total. Dá para ter certeza de que ela vai pegar mais também na quinta-feira?'
+    opts = [
+      'Sim, porque ela tem o maior total',
+      'Não, faltam os dados de quinta',
+      'Só se quinta for igual a quarta',
+    ]
     correct = 1
-    why = 'Os três dias contam o que ocorreu. Um novo dia pode mudar a tendência.'
+    why =
+      'A tabela conta só o que já aconteceu em três dias. Na quinta, qualquer uma das duas salas pode pegar mais.'
+    quase = (t) =>
+      t === opts[0]
+        ? 'O total é de segunda a quarta. A quinta ainda não está na tabela.'
+        : 'Na quarta foi a sala A que pegou mais: 14 contra 10.'
     H = mat(
       table(
-        ['Dia', 'A', 'B'],
+        ['Dia', 'Sala A', 'Sala B'],
         [
           ['Seg', 8, 12],
           ['Ter', 6, 9],
           ['Qua', 14, 10],
         ],
       ) +
-        note('Hipótese para quinta-feira') +
-        tap(n ? 'A · 0　B · 20' : 'A · 20　B · 0', 's.n=1-s.n'),
+        note('Uma quinta-feira possível. Toque para ver outra:') +
+        tap(n ? 'Sala A: 0, sala B: 20' : 'Sala A: 20, sala B: 0', 's.n=1-s.n'),
     )
-    ins = 'Troque os valores de quinta. Qualquer uma das duas hipóteses seria possível?'
+    ins = 'Toque na quinta-feira para trocar os números. As duas podem acontecer?'
   } else if (i === 52) {
     const v = SEMANA[52].map((_, d) => Math.min(8, s.v[d] || 0)),
       errada = v.findIndex((t, d) => t !== SEMANA[52][d])
@@ -1230,100 +1429,149 @@ function render() {
           note(L ? 'Nos dias marcados, ela leu ' + soma + ' páginas.' : 'Nenhum dia marcado.'))
     ins = 'Marque os dias que você quer somar. Depois compare as duas partes da semana.'
   } else if (g === 19) {
-    let values = m ? [x, y, z, w] : [x, y, z],
-      mean = values.reduce((p, t) => p + t) / values.length,
-      median = m ? (y + z) / 2 : y,
-      fmt = (t) => String(t).replace('.', ',')
+    // Repartir por igual: cada quadradinho é uma página, ou um gol.
+    const coisa = i === 122 ? 'gol' : 'página',
+      nomes = i === 122 ? ['Jogo 1', 'Jogo 2', 'Jogo 3'] : ['1º dia', '2º dia', '3º dia', '4º dia'],
+      inicio = { 121: [2, 4, 9], 122: [3, 5, 10], 123: [4, 6, 14, 0], 124: [5, 7, n] }[i],
+      dias = i === 124 ? inicio : inicio.map((t, j) => s.v[j] ?? t),
+      topo = 210,
+      altura = 13
+    window.mover = (j) => {
+      s.v = dias.slice()
+      if (k) s.v[j]++
+      else if (!dias[j]) return msg('Aí não tem ' + coisa + ' para pegar. Toque em outra coluna.')
+      else s.v[j]--
+      s.k = 1 - k
+      change()
+    }
     H = mat(
-      cards(values.map((t) => num(t)).join('')) +
-        tap(m ? 'Retirar ' + w : 'Incluir ' + w, 's.m=1-s.m') +
-        cards(tap('Média', 's.n=1-s.n', n) + tap('Mediana', 's.k=1-s.k', k)) +
-        grid(
-          3,
-          [
-            'Medida',
-            'Antes',
-            'Agora',
-            'Média',
-            n ? fmt((x + y + z) / 3) : '?',
-            n ? fmt(mean) : '?',
-            'Mediana',
-            k ? y : '?',
-            k ? fmt(median) : '?',
-          ]
-            .map((t) => '<b>' + t + '</b>')
-            .join(''),
-          112,
-        ) +
-        (n ? note('Média · (' + values.join(' + ') + ') ÷ ' + values.length) : '') +
-        (k ? note('Centro · ' + (m ? '(' + y + ' + ' + z + ') ÷ 2' : y)) : ''),
+      svg(
+        70 * dias.length + 20,
+        topo + 26,
+        dias
+          .map(
+            (t, j) =>
+              rep(t, (l) =>
+                rect(22 + 70 * j, topo - altura * (l + 1), 46, altura, j % 2 ? gold : mint, 0),
+              ) + tx(45 + 70 * j, topo + 20, i === 124 && j === 2 && !t ? '?' : t, 16),
+          )
+          .join('') +
+          path('M10 ' + topo + 'H' + (70 * dias.length + 10)) +
+          (i === 124
+            ? '<path d="M10 ' +
+              (topo - 8 * altura) +
+              'H220" stroke="#bf2363" stroke-width="3" stroke-dasharray="7 5"/>'
+            : ''),
+      ) +
+        (i === 124
+          ? cards(
+              tap('−', 's.n=Math.max(0,s.n-1)', false, 'aria-label="Menos uma página"') +
+                num('3º dia') +
+                tap('+', 's.n=Math.min(14,s.n+1)', false, 'aria-label="Mais uma página"'),
+            ) + note('A linha marca 8 páginas.')
+          : cards(
+              nomes
+                .slice(0, dias.length)
+                .map((t, j) => btn(t, 'mover(' + j + ')'))
+                .join(''),
+            ) +
+            note(
+              k
+                ? 'Você pegou 1 ' + coisa + '. Toque em quem vai receber.'
+                : 'Toque em uma coluna para pegar 1 ' + coisa + '.',
+            )),
     )
-    ins = 'Abra as duas medidas. Compare os resultados antes e depois de incluir ' + w + '.'
+    ins =
+      i === 124
+        ? 'Aumente o 3º dia. O que passa da linha precisa completar o que falta nos outros dias.'
+        : 'Passe de uma coluna para a outra até todas ficarem iguais.'
   } else if (i === 32) {
     H = mat(
       grid(
         8,
         rep(48, (j) => btn(j < n ? '●' : '·', 's.n=' + (j + 1) + ';change()', j < n)),
         39,
-      ) + note(n + ' lugares ocupados'),
+      ) + note('Cadeiras ocupadas: ' + n + '.'),
     )
-    ins = 'Toque na última cadeira ocupada para preencher as anteriores.'
+    ins = 'Toque em uma cadeira. Ela e todas as de antes ficam ocupadas.'
   } else if (i === 36 || i === 90) {
     let size = i === 36 ? 4 + n : 5 + n,
       pos = i === 36 ? 4 : 5
     H = mat(
       cards(rep(size, (j) => num(j === pos - 1 ? '★' : j + 1, j === pos - 1))) +
         plus('atrás', 10) +
-        note('Da direita · ' + (size - pos + 1) + 'ª posição'),
+        note(
+          i === 36
+            ? 'A frente da corrida fica à esquerda.'
+            : 'Contando de trás, a estrela é a ' + (size - pos + 1) + 'ª.',
+        ),
     )
-    ins = 'A estrela indica a pessoa. Ajuste a fila depois dela.'
+    ins =
+      i === 36
+        ? 'A estrela é o Dedé, em 4º lugar. Ponha as crianças que chegaram atrás dele.'
+        : 'A estrela é a Debinha, a 5ª da frente. Ponha crianças atrás até ela ser a 7ª de trás.'
   } else if (g === 20) {
+    const [primeiro, segundo] = {
+        109: ['Bola', 'Natação'],
+        110: ['Desenho', 'Canto'],
+        111: ['Xadrez', 'Damas'],
+        112: ['Gato', 'Cachorro'],
+      }[i],
+      fora = x - y - z + n
     H =
       svg(
-        320,
-        180,
-        pt(110, 90, 78, '#8dc1ff') +
+        330,
+        196,
+        pt(115, 112, 78, '#8dc1ff') +
           '<g opacity=".65">' +
-          pt(210, 90, 78, mint) +
+          pt(215, 112, 78, mint) +
           '</g>' +
-          tx(76, 68, 'A') +
-          tx(246, 68, 'B') +
-          tx(75, 105, y - n, 25) +
-          tx(245, 105, z - n, 25) +
-          tx(160, 103, n, 26),
+          tx(92, 24, primeiro, 17) +
+          tx(238, 24, segundo, 17) +
+          tx(78, 120, i === 110 ? '?' : y - n, 25) +
+          tx(252, 120, z - n, 25) +
+          tx(165, 120, n, 26),
       ) +
-      plus('nos dois', Math.min(y, z)) +
-      cap(
-        x - y - z + n < 0
-          ? 'Há mais pessoas que o total.'
-          : 'Fora dos círculos · ' + (x - y - z + n),
+      counter('nos dois', 'n', Math.min(y, z)) +
+      note(
+        i === 109
+          ? 'Fora dos dois círculos: ?'
+          : fora < 0
+            ? 'Assim há mais alunos que os ' + x + ' da turma.'
+            : 'Fora dos dois círculos: ' + fora + '.',
       )
-    ins = 'Ajuste a interseção. Todos os grupos precisam caber no total.'
-    if (n !== w) need = 'Coloque no centro o número de pessoas que usam ambos.'
+    ins =
+      i === 112
+        ? 'Mude o número do meio até ficarem 2 alunos fora dos círculos.'
+        : 'Ponha no meio quem faz as duas coisas. Os outros números mudam junto.'
   } else if (i === 95 || i === 132) {
     let small = 12,
       big = i === 95 ? 8 : 6
     H = mat(
-      cap(i === 95 ? 'Peças de 10 cm' : 'Unidades pequenas') +
+      cap(i === 95 ? 'Peças de 10 centímetros' : 'Clipes pequenos') +
         tape(
           range(small).map((j) => [1, j < n ? mint : '#f2f5ff', '']),
           small,
         ) +
-        cap(i === 95 ? 'Peças de 15 cm' : 'Unidades grandes') +
+        cap(i === 95 ? 'Peças de 15 centímetros' : 'Clipes grandes') +
         tape(
           range(big).map((j) => [1, j < m ? gold : '#f2f5ff', '']),
           big,
         ) +
         cards(
-          tap('+ pequena', 's.n=Math.min(12,s.n+1)') +
-            tap('+ grande', 's.m=Math.min(' + big + ',s.m+1)'),
-        ) +
-        note(n + ' pequenas · ' + m + ' grandes'),
+          tap(i === 95 ? '+ 1 peça de 10' : '+ 1 pequeno', 's.n=Math.min(12,s.n+1)') +
+            tap(i === 95 ? '+ 1 peça de 15' : '+ 1 grande', 's.m=Math.min(' + big + ',s.m+1)'),
+        ),
     )
-    ins = 'Preencha as duas fitas. Compare o tamanho da unidade e a contagem.'
+    ins = 'Preencha as duas fitas, uma peça de cada vez. Veja onde as peças terminam juntas.'
+    if (i === 132)
+      ins = ins
+        .replace('uma peça', 'um clipe')
+        .replace('as peças', 'os clipes')
+        .replace('juntas', 'juntos')
   } else if (g === 21) {
     let total = i === 134 ? 12 : x,
-      widths = i === 134 ? [12, 6, 4] : [total, total / 2],
+      widths = i === 134 ? [4, 6, 12] : i === 105 ? [10] : [total, total / 2],
       cols = widths[n % widths.length],
       rows = total / cols
     H = mat(
@@ -1339,15 +1587,23 @@ function render() {
           rows * 26 +
           '" stroke="#bf2363" stroke-width="4"/>',
       ) +
-        cap(cols + ' × ' + rows) +
-        cards(
-          tap('Mudar forma', 's.n++') +
-            tap('Medir borda', 'if(!s.b.includes(' + cols + '))s.b.push(' + cols + ')'),
-        ) +
-        note(b.map((t) => t + ' × ' + total / t + ' → ' + 2 * (t + total / t)).join('　')),
+        cap(rows + ' por ' + cols) +
+        (i === 105
+          ? note('O contorno está em vermelho.')
+          : cards(
+              tap('Mudar a forma', 's.n++') +
+                tap('Medir o contorno', 'if(!s.b.includes(' + cols + '))s.b.push(' + cols + ')'),
+            ) +
+            note(
+              b
+                .map((t) => total / t + ' por ' + t + ': contorno ' + 2 * (t + total / t))
+                .join('. '),
+            )),
     )
-    ins = 'Meça cada contorno. A quantidade de quadradinhos muda?'
-    if (b.length < widths.length) need = 'Use “Medir borda” em cada formato antes de comparar.'
+    ins =
+      i === 105
+        ? 'Conte os lados vermelhos: em cima, embaixo e nas pontas.'
+        : 'Meça o contorno de cada forma. O número de quadradinhos é sempre ' + total + '.'
   } else if (i === 129) {
     H = mat(
       cap(n ? '1 centena e 10 dezenas' : '2 centenas') +
@@ -1376,28 +1632,58 @@ function render() {
     ins = 'Toque em cada parte para ver quanto ela vale. Depois junte as duas.'
     if (!n || !m) need = 'Abra as duas partes antes de juntar.'
   } else if (i === 100) {
+    const partes = (valor, cor, tirou) =>
+      tape(
+        range(5).map((j) => [valor / 5, tirou && j === 4 ? '#f2f5ff' : cor, valor / 5]),
+        120,
+      )
     H = mat(
-      cap('Exemplo · 100') +
-        bar(100, 120) +
-        tap('Aumentar 20%', 's.n=1', n) +
-        (n ? bar(120, 120, gold) + tap('Reduzir 20%', 's.m=1', m) : '') +
-        (m ? bar(96, 120) + note('Retiramos 24 de 120.') : ''),
+      cap('O preço: 100 reais') +
+        partes(100, mint) +
+        tap('Subir 20%', 's.n=1', n) +
+        (n
+          ? cap('O preço novo: 120 reais') +
+            partes(120, gold, m) +
+            tap(m ? 'Desfazer' : 'Cortar 20%', 's.m=1-s.m', m)
+          : '') +
+        note('20% é uma de 5 partes iguais.'),
     )
-    ins = 'Aplique as duas mudanças. De qual valor você tirou os 20%?'
-    if (!m) need = 'Faça o aumento e depois a redução.'
+    ins = 'Suba o preço e depois corte. A parte cortada é igual à que entrou?'
   } else if (g === 23) {
+    const metadeAntes = [x, x / 2, x / 3],
+      tercoAntes = [x, (x * 2) / 3, x / 3],
+      // O que a pergunta quer saber fica com "?".
+      texto = (lista, passo) =>
+        i === 99 ? (passo === 2 ? 20 : '?') : i !== 98 && passo === 2 ? '?' : lista[passo],
+      barra = (nome, lista, passo, chave, botoes, cor) =>
+        cap(nome) +
+        bar(lista[passo], x, cor, texto(lista, passo)) +
+        tap(botoes[passo], 's.' + chave + '=(s.' + chave + '+1)%3')
     H = mat(
-      cap('A · metade, depois um terço') +
-        bar([x, x / 2, x / 3][n], x) +
-        tap(['Tirar metade', 'Tirar um terço', 'Repetir A'][n], 's.n=(s.n+1)%3') +
-        cap('B · um terço, depois metade') +
-        bar([x, (x * 2) / 3, x / 3][m], x, gold) +
-        tap(['Tirar um terço', 'Tirar metade', 'Repetir B'][m], 's.m=(s.m+1)%3'),
+      (i === 99
+        ? ''
+        : barra(
+            i === 98 ? 'Debinha' : 'Dedé',
+            metadeAntes,
+            n,
+            'n',
+            ['Usar a metade', 'Usar um terço do que sobrou', 'Começar de novo'],
+            mint,
+          )) +
+        (i === 97 || i === 99
+          ? barra(
+              i === 97 ? 'Debinha' : 'Dedé',
+              tercoAntes,
+              m,
+              'm',
+              ['Usar um terço', 'Usar a metade do que sobrou', 'Começar de novo'],
+              gold,
+            )
+          : ''),
     )
-    ins = 'Experimente as duas ordens. Compare as sobras em cada passo.'
-    if (n !== 2 || m !== 2) need = 'Complete as duas etapas de A e de B.'
+    ins = 'Faça uma parte de cada vez. Olhe quanto da barra continua colorido.'
   } else if (i === 75) {
-    q = 'Quantos quadrados de todos os tamanhos cabem na parte colorida da malha?'
+    q = 'Conte todos os quadrados da parte azul, pequenos e grandes. Quantos são?'
     let side = 3 + n
     let positions = range(side).map((t) =>
       range((side - t) ** 2)
@@ -1438,19 +1724,32 @@ function render() {
         46,
       ) +
         cards(
-          tap('Malha ' + side + ' × ' + side, 's.n=1-s.n;s.k=s.m=0;s.a=[];picked=null') +
-            tap('Lado ' + (m + 1), 's.m=(s.m+1)%' + side + ';s.k=0') +
-            tap('Mover', 's.k++', false, matches.length < 2 ? 'disabled' : ''),
+          tap('Mudar o tamanho', 's.m=(s.m+1)%' + side + ';s.k=0') +
+            tap('Mover', 's.k++', false, matches.length < 2 ? 'disabled' : '') +
+            tap(n ? 'Malha menor' : 'Malha maior', 's.n=1-s.n;s.k=s.m=0;s.a=[];picked=null'),
         ) +
-        note(matches.length ? 'Em amarelo · lado ' + (m + 1) : 'Não há quadrado desse tamanho.'),
+        note(
+          matches.length
+            ? 'Em amarelo, um quadrado de lado ' + (m + 1) + '.'
+            : 'Não há quadrado de lado ' + (m + 1) + '.',
+        ),
     )
-    ins = 'Toque para incluir ou retirar casas. Varie o lado e mova o quadrado amarelo.'
+    ins = 'Mova o quadrado amarelo e conte os lugares dele. Depois mude o tamanho e conte de novo.'
+    quase = (t) =>
+      t === positions[0].length
+        ? 'Esses são só os quadrados de lado 1. Há quadrados maiores.'
+        : t < correct
+          ? 'Ainda faltam quadrados. Conte cada tamanho separado.'
+          : 'São menos que ' + t + '. Algum quadrado foi contado duas vezes.'
     why =
-      positions.map((p, j) => 'Lado ' + (j + 1) + ' · ' + p.length).join(' / ') +
+      positions
+        .filter((p) => p.length)
+        .map((p, j) => 'De lado ' + (j + 1) + (p.length > 1 ? ' são ' : ' é ') + p.length)
+        .join('. ') +
       '. Ao todo, ' +
       correct +
-      ' quadrados.'
-    if (!correct) need = 'Preencha ao menos uma casa para começar.'
+      (correct > 1 ? ' quadrados.' : ' quadrado.')
+    if (!correct) need = 'A figura está vazia. Pinte pelo menos uma casa.'
   } else if (i === 101) {
     H = mat(
       svg(
@@ -1538,147 +1837,24 @@ function render() {
         )
     ins = 'Toque em um cartão para tirar ou pôr as listras. Quando a frase fica falsa?'
   }
-  if (i === 41 && b.length < 10)
-    need = 'Há caminhos por descobrir. Consulte “Ver rotas” e troque a posição de uma subida.'
-  if (i === 43 && !b.length) need = 'Guarde uma forma de quatro casas antes de comparar.'
-  if (i === 44 && (L !== 4 || !connected(a)))
-    need = 'Monte uma peça de quatro casas ou toque em uma forma guardada.'
-  if (i === 29 && L < 4)
-    need = 'Encaixe quatro dominós. Se ficar sem espaço, toque em uma peça para reposicioná-la.'
   if (i === 108) {
-    const pair = [a.join(''), b.join('')].sort().join('/')
-    ins = 'Gire ¼ e espelhe. Guarde. Agora espelhe e gire ¼. Onde está a marca amarela?'
-    if (pair !== '01/10')
-      need = b.length
-        ? 'À direita, faça as duas operações na ordem inversa. Use ↶ para desfazer.'
-        : 'Faça um giro e uma reflexão. Guarde essa primeira montagem.'
-    H += cards(tap('↶ Desfazer', 's.a.pop()') + tap('Limpar direita', 's.a=[]'))
+    ins =
+      'Na peça da direita, gire e espelhe. Guarde. Depois espelhe e gire. Onde ficou a marca amarela?'
+    H += cards(
+      tap('Desfazer', 's.a.pop()', false, L ? '' : 'disabled') +
+        tap('Recomeçar a peça', 's.a=[]', false, L ? '' : 'disabled'),
+    )
   }
-  if (i === 131 && n !== 177)
-    need = n < 177 ? 'Verifique se ainda há passageiros aguardando.' : 'Tente usar menos veículos.'
-  if (i === 90 && n !== 6) need = 'Confira a posição da estrela contando da direita.'
-  if (i >= 91 && i <= 94 && n !== x - 1)
-    need = 'Avance até o último toque. Quantos intervalos você percorreu?'
-  if (i === 74 && n !== 9) need = 'Avance até a décima marca.'
-  if (i === 95 || i === 132) {
-    if (n !== 12 || m !== (i === 95 ? 8 : 6)) need = 'Complete as duas fileiras para comparar.'
-  }
-  if (i >= 121 && i <= 124 && (!m || !n || !k))
-    need = 'Inclua o valor distante e abra as duas medidas para comparar.'
-  if (i >= 113 && i <= 116 && (!a.length || !b.length))
-    need = 'Marque ao menos um par com cada regra. Use “Trocar regra” e veja o que muda.'
-  if (i >= 49 && i <= 51 && L < 2) need = 'Escolha pelo menos dois símbolos para formar seu bloco.'
-  if (i === 50 && n !== 19) need = 'Avance até a posição 20 para conferir sua previsão.'
-  if (home && oral)
-    ins +=
-      ' ' +
-      {
-        11: 'Em papel, use uma malha 2 por 3.',
-        8: i === 45 ? '' : 'Recorte as formas em papel.',
-        16: 'Procure um padrão ao seu redor.',
-      }[g]
-  if (oral && i !== 45 && !need && !n && !m && !k && !L && !b.length && !s.v.length)
-    need = 'Experimente uma mudança no material antes de explicar.'
-  if (g === 2)
-    why =
-      'Imagine três montinhos iguais de um lado e um do outro. Passe um montinho para o outro lado. Ficam dois de cada lado. Cada montinho tem ' +
-      x +
-      ' peças. No início havia ' +
-      3 * x +
-      ' e ' +
-      x +
-      '.'
-  if (g === 13) {
-    const cols = nums[2],
-      total = ((cols + 2) * (cols + 1)) / 2
-    why =
-      'Até o ponto rosa há ' +
-      cols +
-      ' jeitos de escolher quando subir. Depois dele, você pode subir primeiro ou ir para a direita primeiro. Assim, ' +
-      cols +
-      ' × 2 = ' +
-      2 * cols +
-      ' caminhos passam pelo ponto. Dos ' +
-      total +
-      ' caminhos possíveis, ' +
-      (total - 2 * cols) +
-      ' passam por fora.'
-  }
-  if (g === 23)
-    why =
-      'A começa com ' +
-      x +
-      ', fica com ' +
-      x / 2 +
-      ' e termina com ' +
-      x / 3 +
-      '. B começa com ' +
-      x +
-      ', fica com ' +
-      (2 * x) / 3 +
-      ' e termina com ' +
-      x / 3 +
-      '. Nos dois casos sobra um terço do total. Trocar a ordem dos fatores ½ e ⅔ não muda o produto.'
-  if (i === 100)
-    why =
-      'Começando com 100, você ganha 20 e chega a 120. Agora 20% de 120 são 24. Ao retirar 24, fica com 96. Os fatores confirmam a queda de 4% porque 1,2 × 0,8 = 0,96.'
-  if (i >= 109 && i <= 112)
-    why =
-      'Coloque ' +
-      w +
-      ' pessoas no centro. Ficam ' +
-      (y - w) +
-      ' só em A e ' +
-      (z - w) +
-      ' só em B. São ' +
-      (y + z - w) +
-      ' pessoas nos círculos. Das ' +
-      x +
-      ' pessoas do grupo, ' +
-      (x - y - z + w) +
-      ' estão fora dos dois.'
-  if (i >= 121 && i <= 124)
-    why =
-      'O novo valor entra inteiro na soma da média. Para a mediana, olhe os dois lugares do meio e encontre o ponto entre eles. ' +
-      why
-        .replace(/(\d+)\.0\b/g, '$1')
-        .replace(/(\d)\.(\d)/g, '$1,$2')
-        .replaceAll(';', ',')
-  if (i >= 136 && i <= 139)
-    why =
-      'Com ' +
-      (x - 1) +
-      ' peças em cada uma das ' +
-      y +
-      ' caixas, há ' +
-      (x - 1) * y +
-      ' peças e nenhuma caixa atingiu ' +
-      x +
-      '. A próxima peça completa uma das caixas, seja qual for a escolha. Por isso o mínimo é ' +
-      ((x - 1) * y + 1) +
-      '.'
-  if (i >= 113 && i <= 116)
-    why =
-      'Há ' +
-      x +
-      ' escolhas para a primeira letra e ' +
-      (x - 1) +
-      ' para a outra. São ' +
-      x * (x - 1) +
-      ' códigos. Sem ordem, AB e BA contam uma vez só. Cada dupla aparecia duas vezes, então ficam ' +
-      (x * (x - 1)) / 2 +
-      ' duplas.'
   pose(0)
   stats()
   check.classList.remove('passed')
-  check.innerText = trial ? 'Voltar ao cartão' : oral ? 'Explicar' : 'Conferir'
+  check.innerText = trial ? 'Voltar ao cartão' : 'Conferir'
   bulb.disabled = false
-  bulb.setAttribute('aria-pressed', 'false')
   board.inert = false
   answer.inert = false
   target = null
   options = []
-  if (!trial && !oral && !sortMode && i !== 141 && i !== 46) {
+  if (!trial && !sortMode && i !== 141 && i !== 46) {
     if (kind === 'numeric') options = v
     else if (opts.length) {
       options = opts
@@ -1706,22 +1882,13 @@ function render() {
     }
   }
   normal.innerText = q
-  hint.innerText =
-    (!oral && !lab && hints[1] && !hints[1].startsWith('Lembre o que a missão explicou. Na missão')
-      ? hints[1].replace(/^Lembre o que a missão explicou. /, '')
-      : tip) || tip
-  if (oral || i === 141) hint.innerText = tip
   question.innerText = cardMode
     ? 'Cartão de desafio'
     : trial
       ? 'Teste sua ideia'
       : sortMode
         ? 'Organize as etapas'
-        : oral
-          ? round === 2
-            ? 'Cartão de desafio'
-            : 'Sua estratégia'
-          : ''
+        : ''
   instruction.innerText = cardMode
     ? 'Escolha uma resposta. Você pode testar sua ideia antes de conferir.'
     : ins
@@ -1788,11 +1955,13 @@ function verify() {
     pose(1)
     return msg(need)
   }
-  if (options.length && j == null) return msg('Escolha uma resposta antes de conferir.')
+  if (options.length && j == null) {
+    pose(1)
+    return msg('Falta escolher uma resposta.')
+  }
   const engano = conferir?.()
-  if (engano) return wrong(engano)
-  if (oral) return compareIdea()
-  if (target != null && options.length && j !== target) return wrong()
+  if (engano) return wrong(...engano)
+  if (target != null && options.length && j !== target) return wrong(quase?.(options[j]))
   if (
     i === 76 &&
     (preview?.a.length !== 4 ||
@@ -1800,7 +1969,7 @@ function verify() {
       preview.a.filter((t) => t === 1).length !== 2)
   ) {
     openTest()
-    return msg('Trace o caminho mais curto até a estrela. Depois volte ao cartão para conferir.')
+    return msg('Mostre o caminho: trace os passos até a estrela. Depois volte ao cartão e confira.')
   }
   submitCase()
 }
@@ -1814,13 +1983,6 @@ function submitCase() {
     answer = LUGARES.map(
       ({ nome }, k) => (k ? nome.toLowerCase() : nome) + ' em ' + quadrado(s.p[k]),
     ).join(', ')
-  if (oral) {
-    const strategies =
-      i >= 40 && i <= 54
-        ? ['Fiz a experiência', 'Revisei meu registro', 'Expliquei o resultado']
-        : ['Mostrei um exemplo', 'Expliquei a regra', 'Comparei duas ideias']
-    answer = 'Autoavaliação · ' + strategies[s.strategy] + '. ' + evidence().slice(0, 600)
-  }
   get('play').inert = true
   check.innerText = 'Conferindo…'
   send({
@@ -1832,17 +1994,22 @@ function submitCase() {
     model: i === 76 ? preview : s,
   })
 }
-function wrong(message) {
-  const j = cardMode ? choice : picked
+// O primeiro erro diz só o engano. Do segundo em diante vem também o próximo passo.
+function wrong(engano, passo) {
+  const j = cardMode ? choice : picked,
+    novo = engano && !ditas.includes(engano),
+    fala = novo ? [dizer(engano)] : []
   attempts++
+  erros++
   remember()
   get('op' + j)?.classList.add('bad')
   pose(1)
-  msg(message || hint.innerText)
+  if (erros > 1 || !novo) fala.push(proxima([passo, ...dicas].filter(Boolean)))
+  msg(fala.join(' '))
 }
 function result({ error, passed, feedback, lab }) {
   get('play').inert = false
-  check.innerText = oral ? 'Explicar' : 'Conferir'
+  check.innerText = 'Conferir'
   if (error) return msg('Não consegui salvar. Confira a conexão e toque de novo.')
   if (!passed) return wrong(feedback)
   if (lab) activeLabs.add(i)

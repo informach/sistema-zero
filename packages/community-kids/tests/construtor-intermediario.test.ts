@@ -84,7 +84,7 @@ test('25 jogos do Intermediário cobrem as 397 etapas publicadas e preservam o c
         } as unknown as ActivityPlayerView
         if (n === 58 || n === 102 || n === 395 || n === 293 || n === 294) {
           const answer =
-            n === 58 ? '[3,0,1,2]' : n === 102 ? '[0,3,1,2]' : n === 293 ? '320' : '430'
+            n === 58 ? '[3,0,1,2]' : n === 102 ? '[0,3,1,2]' : n === 293 ? '320' : '403'
           const state = answerState(
             view,
             {

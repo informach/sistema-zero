@@ -247,22 +247,22 @@
   {
     "atividade": "Básico · Desafio 17",
     "etapa": 0,
-    "tipo": "numeric"
+    "tipo": "choice"
   },
   {
     "atividade": "Básico · Desafio 18",
     "etapa": 0,
-    "tipo": "numeric"
+    "tipo": "choice"
   },
   {
     "atividade": "Básico · Desafio 19",
     "etapa": 0,
-    "tipo": "numeric"
+    "tipo": "choice"
   },
   {
     "atividade": "Básico · Desafio 20",
     "etapa": 0,
-    "tipo": "numeric"
+    "tipo": "choice"
   },
   {
     "atividade": "Básico · Desafio 21",
@@ -407,7 +407,7 @@
   {
     "atividade": "Básico · Desafio 49",
     "etapa": 0,
-    "tipo": "numeric"
+    "tipo": "choice"
   },
   {
     "atividade": "Básico · Desafio 50",
@@ -457,7 +457,7 @@
   {
     "atividade": "Básico · Desafio 59",
     "etapa": 0,
-    "tipo": "numeric"
+    "tipo": "choice"
   },
   {
     "atividade": "Básico · Desafio 60",
@@ -467,7 +467,7 @@
   {
     "atividade": "Básico · Desafio 61",
     "etapa": 0,
-    "tipo": "justification"
+    "tipo": "choice"
   },
   {
     "atividade": "Básico · Desafio 62",
@@ -682,6 +682,6 @@
   {
     "atividade": "Oficina de peças · Básico",
     "etapa": 2,
-    "tipo": "justification"
+    "tipo": "choice"
   }
 ]

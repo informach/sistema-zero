@@ -1101,6 +1101,7 @@ button {
   height: 100dvh;
   min-height: 0;
   display: grid;
+  justify-content: stretch;
   grid-template-rows: auto auto minmax(0, 1fr) auto;
   gap: 16px;
   padding: 20px 24px 24px;

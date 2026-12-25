@@ -845,11 +845,6 @@
         ],
         [
           {
-            "chave": "mo.construtor.fila.advanced.1",
-            "etapa": 1,
-            "caso": 90
-          },
-          {
             "chave": "mo.construtor.conjuntos.advanced.1",
             "etapa": 1,
             "caso": 109
@@ -858,6 +853,11 @@
             "chave": "mo.construtor.conjuntos.advanced.2",
             "etapa": 1,
             "caso": 110
+          },
+          {
+            "chave": "mo.construtor.fila.advanced.1",
+            "etapa": 1,
+            "caso": 90
           }
         ],
         [
@@ -998,14 +998,14 @@
         ],
         [
           {
-            "chave": "mo.construtor.area.advanced.1",
-            "etapa": 1,
-            "caso": 106
-          },
-          {
             "chave": "mo.construtor.poligonos.advanced.1",
             "etapa": 1,
             "caso": 135
+          },
+          {
+            "chave": "mo.construtor.area.advanced.1",
+            "etapa": 1,
+            "caso": 106
           }
         ],
         [

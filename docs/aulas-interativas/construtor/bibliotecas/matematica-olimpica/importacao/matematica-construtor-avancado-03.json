@@ -28,7 +28,7 @@
         "criteria": [
           {
             "key": "resposta",
-            "statement": "Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "statement": "Registrar a resposta e observar a devolutiva para revisar a estratégia.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -85,24 +85,40 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Encontrar uma montagem de perímetro 14 com doze quadradinhos prova que 14 é o menor perímetro de um retângulo de lados inteiros? O que falta conferir?",
+                    "prompt": "O Dedé montou retângulos com 12 quadradinhos. O de 3 por 4 tem contorno 14. Ele quer ter certeza de que esse é o menor contorno. O que falta fazer?",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Que outros retângulos usam exatamente 12 quadradinhos?",
+                      "Procure dois números que, multiplicados, dão 12."
                     ],
-                    "kind": "justification",
+                    "kind": "choice",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Nada. 14 já é um contorno pequeno"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Medir também o de 1 por 12 e o de 2 por 6"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Medir um retângulo de 5 por 3"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "Medir de novo o de 3 por 4, virado"
+                        }
+                      ]
                     },
                     "solution": {
-                      "sampleResponse": "É preciso examinar todos os pares de fatores de doze ou provar um limite. Os pares 1×12, 2×6, 3×4 esgotam os retângulos, com perímetros 26,16,14.",
-                      "rubric": [
-                        "Distingue exemplo de prova do mínimo.",
-                        "Esgota os pares ou prova limite.",
-                        "Mantém o domínio de lados inteiros."
-                      ],
-                      "explanation": "É preciso examinar todos os pares de fatores de doze ou provar um limite. Os pares 1×12, 2×6, 3×4 esgotam os retângulos, com perímetros 26,16,14."
+                      "answerId": "opcao-2",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Ele mediu só um retângulo. Pode haver outro com contorno menor.",
+                        "opcao-3": "5 por 3 são 15 quadradinhos. Ele só tem 12.",
+                        "opcao-4": "Virado, ele continua com o mesmo contorno."
+                      },
+                      "explanation": "Com 12 quadradinhos só há três retângulos. O de 1 por 12 mede 26, o de 2 por 6 mede 16 e o de 3 por 4 mede 14. Medindo todos, ele tem certeza."
                     },
                     "representationTools": "math-board"
                   }
@@ -351,7 +367,7 @@
         "criteria": [
           {
             "key": "resposta",
-            "statement": "Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "statement": "Registrar a resposta e observar a devolutiva para revisar a estratégia.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -408,24 +424,34 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é a menor quantidade de peças que garante pelo menos 6 numa das 2 caixas? Prove que sua quantidade garante e que uma a menos não garante.",
+                    "prompt": "Você vai pôr peças em 2 caixas. Quantas peças são necessárias, no mínimo, para ter certeza de que uma caixa fica com 6 ou mais?",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Tente encher as caixas sem deixar nenhuma chegar a 6.",
+                      "Quando as duas caixas têm 5, onde cabe a próxima peça?"
                     ],
-                    "kind": "justification",
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "sampleResponse": "11. Sem 6, cada caixa comporta no máximo 5, total 10. Essa distribuição é possível; acrescentar uma força o objetivo.",
-                      "rubric": [
-                        "Calcula o limite do pior caso.",
-                        "Prova a garantia.",
-                        "Constrói distribuição que falha com uma peça a menos."
+                      "value": 11,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 6,
+                          "feedback": "Com 6 peças, dá para pôr 3 em cada caixa."
+                        },
+                        {
+                          "value": 10,
+                          "feedback": "Com 10 peças, dá para pôr 5 em cada caixa. Nenhuma chega a 6."
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "12 funciona, mas existe um número menor que também funciona."
+                        }
                       ],
-                      "explanation": "11. Sem 6, cada caixa comporta no máximo 5, total 10. Essa distribuição é possível; acrescentar uma força o objetivo."
+                      "explanation": "Dá para pôr 5 em cada caixa sem chegar a 6: são 10 peças. A próxima completa 6 em uma delas: 10 + 1 = 11."
                     },
                     "representationTools": "math-board"
                   }
@@ -507,7 +533,7 @@
         "criteria": [
           {
             "key": "resposta",
-            "statement": "Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "statement": "Registrar a resposta e observar a devolutiva para revisar a estratégia.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -564,24 +590,34 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é a menor quantidade de peças que garante pelo menos 3 numa das 3 caixas? Prove que sua quantidade garante e que uma a menos não garante.",
+                    "prompt": "São 3 caixas. Quantas peças são necessárias, no mínimo, para ter certeza de que uma caixa fica com 3 ou mais?",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Quantas peças cabem em cada caixa sem chegar a 3?",
+                      "Deixe 2 em cada caixa. O que acontece com a próxima peça?"
                     ],
-                    "kind": "justification",
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "sampleResponse": "7. Sem 3, cada caixa comporta no máximo 2, total 6. Essa distribuição é possível; acrescentar uma força o objetivo.",
-                      "rubric": [
-                        "Calcula o limite do pior caso.",
-                        "Prova a garantia.",
-                        "Constrói distribuição que falha com uma peça a menos."
+                      "value": 7,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 3,
+                          "feedback": "Com 3 peças, dá para pôr 1 em cada caixa."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "Com 6 peças, dá para pôr 2 em cada caixa. Nenhuma chega a 3."
+                        },
+                        {
+                          "value": 9,
+                          "feedback": "9 funciona, mas existe um número menor que também funciona."
+                        }
                       ],
-                      "explanation": "7. Sem 3, cada caixa comporta no máximo 2, total 6. Essa distribuição é possível; acrescentar uma força o objetivo."
+                      "explanation": "Dá para pôr 2 em cada uma das 3 caixas: são 6 peças, e nenhuma chegou a 3. A próxima completa 3 em uma delas: 6 + 1 = 7."
                     },
                     "representationTools": "math-board"
                   }
@@ -663,7 +699,7 @@
         "criteria": [
           {
             "key": "resposta",
-            "statement": "Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "statement": "Registrar a resposta e observar a devolutiva para revisar a estratégia.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -720,24 +756,35 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é a menor quantidade de peças que garante pelo menos 4 numa das 4 caixas? Prove que sua quantidade garante e que uma a menos não garante.",
+                    "prompt": "O Dedé vai guardar cartas em 4 envelopes. Ele quer ter certeza de que um envelope fica com 4 ou mais. Por que 12 cartas não bastam?",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Tente arrumar as 12 cartas sem nenhum envelope chegar a 4.",
+                      "Reparta as cartas por igual nos 4 envelopes. Quantas ficam em cada um?"
                     ],
-                    "kind": "justification",
+                    "kind": "choice",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Dá para pôr 3 cartas em cada envelope"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "12 cartas nunca deixam 4 no mesmo envelope"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "12 é um número par"
+                        }
+                      ]
                     },
                     "solution": {
-                      "sampleResponse": "13. Sem 4, cada caixa comporta no máximo 3, total 12. Essa distribuição é possível; acrescentar uma força o objetivo.",
-                      "rubric": [
-                        "Calcula o limite do pior caso.",
-                        "Prova a garantia.",
-                        "Constrói distribuição que falha com uma peça a menos."
-                      ],
-                      "explanation": "13. Sem 4, cada caixa comporta no máximo 3, total 12. Essa distribuição é possível; acrescentar uma força o objetivo."
+                      "answerId": "opcao-1",
+                      "feedbackByChoiceId": {
+                        "opcao-2": "Podem deixar, sim. Mas ele quer ter certeza, seja qual for a arrumação.",
+                        "opcao-3": "Ser par não muda nada aqui. Tente arrumar as 12 cartas sem chegar a 4."
+                      },
+                      "explanation": "Com 3 em cada um dos 4 envelopes, são 12 cartas e nenhum chegou a 4. Só com a 13ª carta ele tem certeza."
                     },
                     "representationTools": "math-board"
                   }
@@ -819,7 +866,7 @@
         "criteria": [
           {
             "key": "resposta",
-            "statement": "Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "statement": "Registrar a resposta e observar a devolutiva para revisar a estratégia.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -876,24 +923,34 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é a menor quantidade de peças que garante pelo menos 5 numa das 5 caixas? Prove que sua quantidade garante e que uma a menos não garante.",
+                    "prompt": "São 5 caixas. Quantas peças são necessárias, no mínimo, para ter certeza de que uma caixa fica com 5 ou mais?",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Quantas peças cabem em cada caixa sem chegar a 5?",
+                      "Deixe 4 em cada uma das 5 caixas. Quantas peças são? O que acontece com a próxima?"
                     ],
-                    "kind": "justification",
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "sampleResponse": "21. Sem 5, cada caixa comporta no máximo 4, total 20. Essa distribuição é possível; acrescentar uma força o objetivo.",
-                      "rubric": [
-                        "Calcula o limite do pior caso.",
-                        "Prova a garantia.",
-                        "Constrói distribuição que falha com uma peça a menos."
+                      "value": 21,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 5,
+                          "feedback": "Com 5 peças, dá para pôr 1 em cada caixa."
+                        },
+                        {
+                          "value": 20,
+                          "feedback": "Com 20 peças, dá para pôr 4 em cada caixa. Nenhuma chega a 5."
+                        },
+                        {
+                          "value": 25,
+                          "feedback": "25 funciona, mas existe um número menor que também funciona."
+                        }
                       ],
-                      "explanation": "21. Sem 5, cada caixa comporta no máximo 4, total 20. Essa distribuição é possível; acrescentar uma força o objetivo."
+                      "explanation": "Dá para pôr 4 em cada uma das 5 caixas: são 20 peças, e nenhuma chegou a 5. A próxima completa 5 em uma delas: 20 + 1 = 21."
                     },
                     "representationTools": "math-board"
                   }
@@ -991,7 +1048,7 @@
           },
           {
             "key": "transferir",
-            "statement": "Aplicar a relação em um caso diferente e justificar por fala, desenho ou escrita.",
+            "statement": "Registrar a resposta e observar a devolutiva para revisar a estratégia.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -1048,10 +1105,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Antes de montar, as peças têm, respectivamente, 1, 1, 2, 3, 5 unidades. Quantas unidades há ao todo? Conte todas as camadas.",
+                    "prompt": "Cinco peças vão encher uma caixa. Elas têm 1, 1, 2, 3 e 5 cubinhos. Quantos cubinhos há ao todo?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Marque cada peça uma vez, enquanto soma.",
+                      "Junte primeiro 5, 3 e 2. Depois some as duas peças de 1."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1059,10 +1116,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 12.0,
+                      "value": 12,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Some as células de cada peça. O alvo completo tem 3×2×2=12 unidades."
+                      "misreads": [
+                        {
+                          "value": 11,
+                          "feedback": "Duas peças têm 1 cubinho. Conte as duas."
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "5 é o número de peças. Também é o tamanho da maior. Some os cubinhos de todas."
+                        },
+                        {
+                          "value": 10,
+                          "feedback": "10 é 2 mais 3 mais 5. Faltam as duas peças de 1 cubinho."
+                        }
+                      ],
+                      "explanation": "1 + 1 + 2 + 3 + 5 = 12 cubinhos. É o que cabe na caixa de 3 por 2 com 2 camadas."
                     },
                     "representationTools": "math-board",
                     "figure": {
@@ -1226,11 +1296,10 @@
                   "interaction": {
                     "version": 1,
                     "kind": "pieces",
-                    "prompt": "Cubra o alvo com todas as peças, sem sobreposição e sem espaços vazios.",
+                    "prompt": "Encha a caixa com as 5 peças. Não pode sobrar espaço, e uma peça não pode entrar na outra.",
                     "hints": [
-                      "Procure os cantos e as bordas do alvo.",
-                      "Compare a peça escolhida em outra orientação.",
-                      "Nos sólidos, confira também uma vista diferente antes de concluir."
+                      "Comece com a peça 5. Ponha a estrela no canto de baixo da base.",
+                      "Depois ponha a peça 4. Deixe as peças de 1 cubinho para o fim."
                     ],
                     "config": {
                       "challenge": {
@@ -1382,24 +1451,35 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Duas construções diferentes podem ter a mesma vista de frente? Mostre um exemplo e diga qual outra informação ajudaria a distingui-las.",
+                    "prompt": "Duas montagens de cubos têm a mesma vista de frente. Elas são iguais?",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Teste no brinquedo: guarde uma montagem e mude só uma pilha de trás.",
+                      "Onde fica o cubo que você não vê de frente?"
                     ],
-                    "kind": "justification",
+                    "kind": "choice",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Não. Pode haver cubos atrás que a frente esconde"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Sim. A vista de frente mostra todos os cubos"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Sim. Vista igual quer dizer a mesma quantidade"
+                        }
+                      ]
                     },
                     "solution": {
-                      "sampleResponse": "Sim. Uma fileira de dois cubos e duas fileiras idênticas colocadas uma atrás da outra têm a mesma vista frontal de altura um. Uma vista superior ou lateral pode revelar a profundidade.",
-                      "rubric": [
-                        "Constrói ou descreve dois exemplos válidos.",
-                        "Confere a mesma projeção frontal.",
-                        "Aponta uma informação que distingue os exemplos."
-                      ],
-                      "explanation": "Sim. Uma fileira de dois cubos e duas fileiras idênticas colocadas uma atrás da outra têm a mesma vista frontal de altura um. Uma vista superior ou lateral pode revelar a profundidade."
+                      "answerId": "opcao-1",
+                      "feedbackByChoiceId": {
+                        "opcao-2": "A frente mostra só a pilha mais alta de cada coluna. O que está atrás dela não aparece.",
+                        "opcao-3": "Teste no brinquedo: tire um cubo de trás. A frente mudou?"
+                      },
+                      "explanation": "De frente, uma pilha alta esconde a que está atrás dela. Dá para tirar um cubo de trás, e a vista continua a mesma. Para ter certeza, é preciso olhar de outro lado."
                     },
                     "representationTools": "math-board"
                   }

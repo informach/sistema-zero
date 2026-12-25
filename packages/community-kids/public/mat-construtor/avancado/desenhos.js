@@ -185,7 +185,7 @@ function beam(l, r, text, fill) {
 function route(x, y) {
   let [px, py] = [0, 0],
     trace = [[px, py]],
-    record = [11, 13].includes(game),
+    record = [11, 13].includes(game) && i !== 41,
     focus = game === 13 || i === 42
   let blocks = i === 76 ? ['1,0', '1,1'] : [],
     dirs = [
@@ -202,7 +202,7 @@ function route(x, y) {
   const unit = Math.min(78, 326 / x, 190 / y),
     X = (u) => 26 + u * unit,
     Y = (v) => 28 + (y - v) * unit
-  const point = i === 42 ? 1 + s.m : x - 1,
+  const point = i === 42 ? 1 : x - 1,
     through = (t) => t.slice(0, point + 1).split('1').length === 2
   let h =
     rep(x + 1, (k) => path('M' + X(k) + ' 28V' + Y(0))) +
@@ -217,9 +217,12 @@ function route(x, y) {
       ),
     ),
   )
-  h += pt(X(0), Y(0), 8, '#46cdad')
+  // A bolinha verde aparece em volta do rosto enquanto ele ainda não saiu.
+  h += pt(X(0), Y(0), s.a.length ? 8 : 18, '#46cdad')
   if (i !== 58) h += tx(X(x), Y(y) - 7, '★', 24, '#bb7100')
   if (i === 58) h += tx(25, 16, 'N ↑', 16)
+  if (game === 11) h += tx(X(0) + 40, Y(0) + 21, 'Casa', 15) + tx(X(x) - 38, 17, 'Escola', 15)
+  if (i === 42) h += tx(X(1) + 30, Y(1) - 14, 'Praça', 15)
   h +=
     '<polyline points="' +
     trace.map(([u, v]) => X(u) + ',' + Y(v)).join(' ') +
@@ -232,7 +235,7 @@ function route(x, y) {
   let controls =
     dirs
       .map(([u, v], j) =>
-        record && j > 1
+        (record || i === 41) && j > 1
           ? ''
           : tap(
               '<span class=arrow>' + '→↑←↓'[j] + '</span>',
@@ -263,34 +266,22 @@ function route(x, y) {
       false,
       end && !seen ? '' : 'disabled',
     )
-    let pass = s.b.filter(through).length
-    if (!s.b.length) need = 'Chegue à estrela e guarde um caminho.'
-    if (game === 13 && (!pass || pass === s.b.length))
-      need = 'Guarde ao menos um caminho pelo ponto rosa e um por fora.'
-    let label = focus
-      ? 'Pelo ponto · ' + pass + '　Por fora · ' + (s.b.length - pass)
-      : 'Rotas guardadas · ' + s.b.length
     window.routesList = () => {
       library.className = 'adult explain'
       library.innerHTML =
-        '<div class=panelHead><h2>Rotas guardadas</h2>' +
+        '<div class=panelHead><h2>Caminhos guardados</h2>' +
         btn('×', 'library.close()', false, 'aria-label="Fechar"') +
-        '</div><section><p>' +
-        label +
-        '</p><div class=caseList>' +
+        '</div><section><div class=caseList>' +
         s.b
           .map((t, j) =>
             btn(
-              j +
-                1 +
-                ' · ' +
-                [...t].map((z) => 'DC'[z]).join(' ') +
-                (focus ? (through(t) ? ' · pelo ponto' : ' · por fora') : ''),
+              [...t].map((z) => 'DC'[z]).join(' ') +
+                (focus ? (through(t) ? ' · pelo ponto rosa' : ' · por fora') : ''),
               'library.close();s.a=[...s.b[' + j + ']].map(Number);change()',
             ),
           )
           .join('') +
-        '</div><p>D é direita e C é cima. Toque em uma rota para ver o traçado.</p></section>'
+        '</div><p>D é direita e C é cima. Toque em um caminho para ver o desenho dele.</p></section>'
       library.showModal()
       library.scrollTop = 0
     }
@@ -298,24 +289,23 @@ function route(x, y) {
       image +
       cards(controls) +
       cards(
-        (i === 42 ? tap('Mudar ponto', 's.m=1-s.m') : '') +
-          (s.b.length ? btn('Ver rotas (' + s.b.length + ')', 'routesList()') : '') +
-          (s.a.length ? tap('Início', 's.a=[]') : ''),
+        (s.b.length ? btn('Ver os guardados', 'routesList()') : '') +
+          (s.a.length ? tap('Voltar ao começo', 's.a=[]') : ''),
       ) +
-      note(label)
+      note(
+        s.b.length
+          ? 'Já guardou todos os caminhos? Conte em “Ver os guardados”.'
+          : 'Chegue à estrela e guarde o caminho.',
+      )
     )
   }
   return (
     image +
     cards(controls) +
     note(
-      'Passos · ' +
-        s.a.length +
-        '　' +
-        s.a
-          .slice(-12)
-          .map((j) => '→↑←↓'[j])
-          .join(''),
+      s.a.length
+        ? 'Seu caminho: ' + s.a.map((j) => (i === 41 ? 'DC' : '→↑←↓')[j]).join(i === 41 ? ' ' : '')
+        : 'Comece pela bolinha verde.',
     )
   )
 }
@@ -560,6 +550,70 @@ function pecasDeFora(caso, quantas) {
     rep(quantas, (j) => peca(120 + (j - (quantas - 1) / 2) * 38)),
   )
 }
+// As cinco peças de 4 quadradinhos, cada casa em [coluna, linha].
+const PECAS = [
+  [
+    'Fila',
+    [
+      [0, 0],
+      [1, 0],
+      [2, 0],
+      [3, 0],
+    ],
+  ],
+  [
+    'Quadrado',
+    [
+      [0, 0],
+      [1, 0],
+      [0, 1],
+      [1, 1],
+    ],
+  ],
+  [
+    'T',
+    [
+      [0, 0],
+      [1, 0],
+      [2, 0],
+      [1, 1],
+    ],
+  ],
+  [
+    'L',
+    [
+      [0, 0],
+      [0, 1],
+      [0, 2],
+      [1, 2],
+    ],
+  ],
+  [
+    'S',
+    [
+      [1, 0],
+      [2, 0],
+      [0, 1],
+      [1, 1],
+    ],
+  ],
+]
+function meiaVolta(casas, virou) {
+  const c = Math.max(...casas.map((t) => t[0])),
+    l = Math.max(...casas.map((t) => t[1]))
+  return virou ? casas.map(([u, t]) => [c - u, l - t]) : casas
+}
+// Uma peça pequena, com a sombra de onde ela estava quando for o caso.
+function pecaSolta(casas, sombra = []) {
+  const desenho = (lista, cor, extra = '') =>
+    lista
+      .map(
+        ([u, t]) =>
+          `<rect x="${3 + 14 * u}" y="${3 + 14 * t}" width="14" height="14" fill="${cor}" ${extra}/>`,
+      )
+      .join('')
+  return `<svg viewBox="0 0 62 48" stroke="#172541" stroke-width="1.6" aria-hidden="true">${desenho(sombra, '#dfe6f3', 'stroke-dasharray="3 3"')}${desenho(casas, gold, 'fill-opacity=".85"')}</svg>`
+}
 function chooseSteps(labels) {
   return (
     '<div class=notes>' +
@@ -634,24 +688,16 @@ function chooseCase() {
   library.showModal()
   library.scrollTop = 0
 }
-function rimCount(a, w) {
-  return (
-    4 * a.length -
-    2 *
-      a.reduce(
-        (sum, j) => sum + Number(j % w !== 0 && a.includes(j - 1)) + Number(a.includes(j - w)),
-        0,
-      )
-  )
-}
 function saveShape(size) {
   let a = s.a
-  if (a.length !== size) return msg('Escolha exatamente ' + size + ' casas.')
+  if (a.length !== size)
+    return msg('A peça precisa ter ' + size + ' casas. Você marcou ' + a.length + '.')
   let seen = new Set([a[0]])
   for (let j of seen)
     for (let v of a)
       if (Math.abs((v % 4) - (j % 4)) + Math.abs((v >> 2) - (j >> 2)) === 1) seen.add(v)
-  if (seen.size < size) return msg('As casas precisam se tocar por um lado.')
+  if (seen.size < size)
+    return msg('Tem casa solta. Todas precisam se encostar por um lado inteiro.')
   let ids = range(8)
     .map((r) => {
       let coords = a.map((j) => {
@@ -667,178 +713,9 @@ function saveShape(size) {
         .join(',')
     })
     .sort()[0]
-  if (s.b.includes(ids)) return msg('Você já guardou essa forma. Tente mudar o encaixe.')
+  if (s.b.includes(ids))
+    return msg('Essa forma já está guardada. Girada ou espelhada, ela conta como a mesma.')
   s.b.push(ids)
   s.a = []
   change()
 }
-function connected(a) {
-  let found = new Set([a[0]])
-  for (let j of found)
-    for (let v of a)
-      if (Math.abs((v % 4) - (j % 4)) + Math.abs((v >> 2) - (j >> 2)) === 1) found.add(v)
-  return found.size === a.length
-}
-function evidence() {
-  const { a, b, n, m, k } = s,
-    nums = (data[i][0].match(/\d+/g) || []).map(Number),
-    [x, y, z, w] = nums
-  if (game === 2)
-    return (
-      'Antes · ' +
-      3 * (n + 1) +
-      ' e ' +
-      (n + 1) +
-      ' peças. Depois · ' +
-      (3 * (n + 1) - m) +
-      ' e ' +
-      (n + 1 + m) +
-      '.'
-    )
-  if (game === 4)
-    return (
-      'Você distribuiu ' +
-      a.length +
-      ' peças. Por caixa · ' +
-      range(y)
-        .map((j) => a.filter((t) => t === j).length)
-        .join(' + ') +
-      '.'
-    )
-  if (i === 45) {
-    let d = s.pieces[2].filter((t) => t % 2 === 0).length
-    return 'Na peça T · ' + d + ' escuras e ' + (4 - d) + ' claras.'
-  }
-  if (i === 43 || i === 44)
-    return (
-      b.length +
-      ' formas guardadas.' +
-      (a.length ? ' Contorno da montagem · ' + rimCount(a, 4) + '.' : '')
-    )
-  if (i === 19) return 'Duas dobras e um furo. Ao abrir, você viu quatro marcas.'
-  if (i === 131) return n + ' veículos · ' + 7 * n + ' lugares para 1.234 passageiros.'
-  if (i === 29) return a.length + ' dominós cobriram ' + 2 * a.length + ' das 9 casas.'
-  if (i === 108)
-    return [b, a].map((seq) => seq.map((j) => (j ? 'Espelho' : 'Giro')).join(' → ')).join('　/　')
-  if (i === 107 || i === 142)
-    return (
-      'Cubos na primeira montagem · ' +
-      b.reduce((p, v) => p + v, 0) +
-      '. Na segunda · ' +
-      s.stack.slice(0, 4).reduce((p, v) => p + v, 0) +
-      '.'
-    )
-  if (i === 41 || i === 40) return b.length + ' de 10 caminhos guardados.'
-  if (game === 13 || i === 42) {
-    const point = i === 42 ? 1 + m : nums[2] - 1,
-      through = b.filter((t) => t.slice(0, point + 1).split('1').length === 2).length
-    return (
-      'Nas rotas que você guardou, ' +
-      through +
-      ' pelo ponto e ' +
-      (b.length - through) +
-      ' por fora. Confira se sua lista está completa.'
-    )
-  }
-  if (i >= 91 && i <= 94) return n + 1 + ' toques · ' + n + ' intervalos de ' + y + ' segundos.'
-  if (i === 74) return 'Você avançou ' + n + ' vezes a partir de 5.'
-  if (i >= 86 && i <= 89)
-    return (
-      'Posições marcadas · ' +
-      a
-        .map((j) => j + x)
-        .sort((a, b) => a - b)
-        .join(' e ') +
-      '.'
-    )
-  if (i >= 49 && i <= 51)
-    return (
-      'Seu bloco · ' +
-      a.map((j) => '★●■▲'[j]).join(' ') +
-      '　Posição ' +
-      (n + 1) +
-      ' · ' +
-      '★●■▲'[a[n % a.length]]
-    )
-  if (game === 17) return 'Sua lista · ' + b.join(', ') + '.'
-  if (game === 18)
-    return (
-      'Pares que você marcou · ' +
-      (m ? b.length : a.length) +
-      ' com ordem e ' +
-      (m ? a.length : b.length) +
-      ' sem ordem.'
-    )
-  if (i >= 121 && i <= 124) return 'Você incluiu ' + w + ' no grupo ' + [x, y, z].join(', ') + '.'
-  if (i === 90)
-    return 'Na sua fila, a estrela ocupa a 5ª posição de um lado e a ' + (n + 1) + 'ª do outro.'
-  if (game === 20)
-    return (
-      'Só A · ' +
-      (y - n) +
-      '　Nos dois · ' +
-      n +
-      '　Só B · ' +
-      (z - n) +
-      '　Fora · ' +
-      (x - y - z + n)
-    )
-  if (i === 95 || i === 132) return n + ' blocos pequenos e ' + m + ' grandes.'
-  if (game === 21) {
-    let total = i === 134 ? 12 : x
-    return b.map((t) => t + ' × ' + total / t + ' → ' + 2 * (t + total / t)).join('　')
-  }
-  if (i === 100) return 'Seu percurso · 100 → 120 → 96'
-  if (game === 23) return 'Restaram ' + x / 3 + ' com A e ' + x / 3 + ' com B.'
-  return board.innerText.replace(/\n+/g, ' · ').slice(0, 145)
-}
-function compareIdea() {
-  library.className = 'adult explain'
-  const close = btn('Voltar à montagem', 'library.close()')
-  let steps = ['Mostrei um exemplo', 'Expliquei a regra', 'Comparei duas ideias']
-  if (i >= 40 && i <= 54)
-    steps = ['Fiz a experiência', 'Revisei meu registro', 'Expliquei o resultado']
-  library.innerHTML =
-    '<div class=panelHead><h2>Como você pensou?</h2>' +
-    btn('×', 'library.close()', false, 'aria-label="Fechar"') +
-    '</div><section><p>' +
-    normal.innerText +
-    '</p><div class=proof>' +
-    evidence() +
-    '</div><p>Mostre ou conte como resolveu. Depois escolha o que fez.</p><div class=caseList>' +
-    steps.map((t, j) => btn(t, 'reviewIdea(' + j + ')')).join('') +
-    '</div></section><div class=panelFoot>' +
-    close +
-    '</div>'
-  library.showModal()
-  library.scrollTop = 0
-}
-function reviewIdea(j) {
-  s.strategy = j
-  library.innerHTML =
-    '<div class=panelHead><h2>Compare sua ideia</h2>' +
-    (narracao ? btn('Ouvir', 'readReview()') : '') +
-    '</div><section><h3>Sua experiência</h3><div class=proof>' +
-    evidence() +
-    '</div><h3>' +
-    (i >= 40 && i <= 54 ? 'Confira seu registro' : 'Uma resposta possível') +
-    '</h3><p>' +
-    why +
-    '</p><p>' +
-    [
-      'Seu exemplo mostra por que isso acontece?',
-      'Sua regra vale se os números mudarem?',
-      'O que as duas maneiras têm em comum?',
-    ][j] +
-    '</p></section><div class=panelFoot>' +
-    btn('Rever montagem', 'library.close()') +
-    btn('Revisei minha ideia', 'library.close();submitCase()') +
-    '</div>'
-  library.scrollTop = 0
-}
-function readReview() {
-  if (narracao) send({ type: 'narrate', text: (evidence() + '. ' + why).slice(0, 2000) })
-}
-library.addEventListener('close', () => {
-  if (narracao) send({ type: 'stopNarration' })
-})

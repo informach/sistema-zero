@@ -87,8 +87,8 @@
                     "version": 1,
                     "prompt": "As figuras se repetem assim: estrela, círculo, quadrado. Qual figura fica na posição 30?",
                     "hints": [
-                      "O bloco tem 3 figuras e acaba no quadrado. O quadrado fica nas posições 3, 6, 9…",
-                      "Conte de 3 em 3 até chegar perto de 30. Em qual figura cada bloco acaba?"
+                      "Conte de 3 em 3. Você cai no 30?",
+                      "Que figura fecha cada grupo de 3?"
                     ],
                     "kind": "choice",
                     "config": {
@@ -104,26 +104,16 @@
                         {
                           "id": "opcao-3",
                           "label": "Quadrado"
-                        },
-                        {
-                          "id": "opcao-4",
-                          "label": "Triângulo"
-                        },
-                        {
-                          "id": "opcao-5",
-                          "label": "Losango"
                         }
                       ]
                     },
                     "solution": {
                       "answerId": "opcao-3",
                       "feedbackByChoiceId": {
-                        "opcao-1": "Estrela está na posição 31. A pergunta é sobre a posição 30.",
-                        "opcao-2": "Círculo está na posição 29. A pergunta é sobre a posição 30.",
-                        "opcao-4": "O bloco só tem estrela, círculo e quadrado.",
-                        "opcao-5": "O bloco só tem estrela, círculo e quadrado."
+                        "opcao-1": "A estrela começa cada grupo. Veja onde o 30 cai ao contar de 3 em 3.",
+                        "opcao-2": "O círculo fica no meio de cada grupo. Veja onde o 30 cai ao contar de 3 em 3."
                       },
-                      "explanation": "30 é múltiplo de 3, então na posição 30 acaba um bloco: é o quadrado."
+                      "explanation": "De 3 em 3 se chega certinho a 30. Ali um grupo acaba: quadrado."
                     },
                     "representationTools": "math-board"
                   }
@@ -264,8 +254,8 @@
                     "version": 1,
                     "prompt": "As figuras se repetem assim: estrela, círculo, quadrado. Qual figura fica na posição 31?",
                     "hints": [
-                      "O bloco tem 3 figuras e acaba no quadrado. O quadrado fica nas posições 3, 6, 9…",
-                      "Conte de 3 em 3 até chegar perto de 31. Qual figura vem logo depois?"
+                      "Conte de 3 em 3 até chegar perto de 31.",
+                      "Na 30ª um grupo acabou. Que figura vem logo depois?"
                     ],
                     "kind": "choice",
                     "config": {
@@ -281,26 +271,16 @@
                         {
                           "id": "opcao-3",
                           "label": "Quadrado"
-                        },
-                        {
-                          "id": "opcao-4",
-                          "label": "Triângulo"
-                        },
-                        {
-                          "id": "opcao-5",
-                          "label": "Losango"
                         }
                       ]
                     },
                     "solution": {
                       "answerId": "opcao-1",
                       "feedbackByChoiceId": {
-                        "opcao-2": "Círculo está na posição 32. A pergunta é sobre a posição 31.",
-                        "opcao-3": "Quadrado está na posição 30. A pergunta é sobre a posição 31.",
-                        "opcao-4": "O bloco só tem estrela, círculo e quadrado.",
-                        "opcao-5": "O bloco só tem estrela, círculo e quadrado."
+                        "opcao-2": "O círculo é o 2º de cada grupo. Na 30ª um grupo acabou.",
+                        "opcao-3": "O quadrado fecha cada grupo: 3, 6, 9… O 31 não está nessa lista."
                       },
-                      "explanation": "30 é múltiplo de 3, então na posição 30 acaba um bloco, com o quadrado. A posição 31 é a primeira do bloco seguinte: estrela."
+                      "explanation": "Na 30ª um grupo acabou. A 31ª começa outro: estrela."
                     },
                     "representationTools": "math-board"
                   }
@@ -439,10 +419,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Numa fila de 12 pessoas, A está na posição 3 da esquerda e B na posição 4 da direita. Quantas pessoas há entre elas?",
+                    "prompt": "A fila tem 12 crianças. A Debinha é a 3ª da esquerda para a direita. O Dedé é o 4º da direita para a esquerda. Quantas crianças há entre eles?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Ache o lugar do Dedé contando da esquerda.",
+                      "Agora conte só quem ficou no meio, sem a Debinha e sem o Dedé."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -450,10 +430,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 5.0,
+                      "value": 5,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "B está na posição 9 da esquerda. Entre eles: 9−3−1=5."
+                      "misreads": [
+                        {
+                          "value": 7,
+                          "feedback": "7 é 3 mais 4. Esses são os lugares das pontas, não as crianças do meio."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "6 conta também a Debinha ou o Dedé. Conte só quem ficou no meio."
+                        },
+                        {
+                          "value": 9,
+                          "feedback": "9 é o lugar do Dedé contando da esquerda."
+                        }
+                      ],
+                      "explanation": "Contando da esquerda, o Dedé é o 9º. Entre a 3ª e o 9º estão 4, 5, 6, 7 e 8: 5 crianças."
                     },
                     "representationTools": "math-board"
                   }
@@ -592,10 +585,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Numa fila de 13 pessoas, A está na posição 3 da esquerda e B na posição 4 da direita. Quantas pessoas há entre elas?",
+                    "prompt": "Na fila há 3 crianças antes da Debinha, 6 entre ela e o Dedé e 3 depois dele. Quantas crianças há na fila?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Monte a fila em ordem: antes, a Debinha, o meio, o Dedé, depois.",
+                      "Você contou a Debinha e o Dedé?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -603,10 +596,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 6.0,
+                      "value": 14,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "B está na posição 10 da esquerda. Entre eles: 10−3−1=6."
+                      "misreads": [
+                        {
+                          "value": 12,
+                          "feedback": "12 soma 3, 6 e 3. Faltam a Debinha e o Dedé."
+                        },
+                        {
+                          "value": 13,
+                          "feedback": "Falta 1. A Debinha e o Dedé também estão na fila."
+                        },
+                        {
+                          "value": 9,
+                          "feedback": "9 é só de um lado até o meio. Continue até o fim da fila."
+                        }
+                      ],
+                      "explanation": "3 + 1 + 6 + 1 + 3 = 14 crianças, com a Debinha e o Dedé."
                     },
                     "representationTools": "math-board"
                   }
@@ -745,10 +751,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Numa fila de 14 pessoas, A está na posição 3 da esquerda e B na posição 4 da direita. Quantas pessoas há entre elas?",
+                    "prompt": "A fila tem 14 crianças. A Debinha é a 10ª da esquerda para a direita. O Dedé é o 9º da direita para a esquerda. Quantas crianças há entre eles?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Conte da esquerda o lugar do Dedé. Há 8 crianças à direita dele.",
+                      "Agora conte quem está entre os dois lugares."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -756,10 +762,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 7.0,
+                      "value": 3,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "B está na posição 11 da esquerda. Entre eles: 11−3−1=7."
+                      "misreads": [
+                        {
+                          "value": 1,
+                          "feedback": "1 é 10 menos 9. Os dois lugares são contados de lados diferentes."
+                        },
+                        {
+                          "value": 4,
+                          "feedback": "4 conta também a Debinha ou o Dedé. Conte só quem ficou no meio."
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "5 é 10 mais 9 menos 14. Esse número conta os dois."
+                        }
+                      ],
+                      "explanation": "Contando da esquerda, o Dedé é o 6º. Entre o 6º e a 10ª estão 7, 8 e 9: 3 crianças."
                     },
                     "representationTools": "math-board"
                   }
@@ -898,10 +917,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Numa fila de 15 pessoas, A está na posição 3 da esquerda e B na posição 4 da direita. Quantas pessoas há entre elas?",
+                    "prompt": "A fila tem 15 crianças. O Dedé está bem no meio. Quantas crianças estão na frente dele?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Tire o Dedé da fila. Quantas crianças sobram?",
+                      "No meio, há tantas na frente quantas atrás."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -909,10 +928,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 8.0,
+                      "value": 7,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "B está na posição 12 da esquerda. Entre eles: 12−3−1=8."
+                      "misreads": [
+                        {
+                          "value": 8,
+                          "feedback": "8 é o lugar do Dedé. Ele não está na frente dele mesmo."
+                        },
+                        {
+                          "value": 14,
+                          "feedback": "14 são todas as outras. Metade está atrás."
+                        },
+                        {
+                          "value": 15,
+                          "feedback": "15 é a fila inteira."
+                        }
+                      ],
+                      "explanation": "Tirando o Dedé, sobram 14. Metade fica na frente: 7 crianças."
                     },
                     "representationTools": "math-board"
                   }
@@ -1051,10 +1083,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma sessão começa às 8h20 e termina às 10h10. Quantos minutos dura?",
+                    "prompt": "Um passeio começa às 8h20 e termina às 10h10. Quantos minutos ele dura?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Quantos minutos faltam das 8h20 até as 9h?",
+                      "Some os 60 das 9h às 10h e os que passam das 10h."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1065,10 +1097,23 @@
                       }
                     },
                     "solution": {
-                      "value": 110.0,
+                      "value": 110,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Das 8h20 às 9h são 40 minutos; mais 70 até 10h10: 110."
+                      "misreads": [
+                        {
+                          "value": 190,
+                          "feedback": "190 é 1010 menos 820. Uma hora tem 60 minutos, não 100."
+                        },
+                        {
+                          "value": 50,
+                          "feedback": "50 são só os pedaços do começo e do fim. Falta a hora do meio."
+                        },
+                        {
+                          "value": 130,
+                          "feedback": "130 conta 60 minutos das 8h às 9h. O passeio começou às 8h20."
+                        }
+                      ],
+                      "explanation": "Das 8h20 às 9h são 40 minutos. Das 9h às 10h, 60. Mais 10: 110."
                     },
                     "representationTools": "math-board"
                   }
@@ -1207,24 +1252,40 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma sessão começa às 8h25 e termina às 10h10. Quantos minutos dura?",
+                    "prompt": "Uma aula de natação começa às 8h25 e termina às 10h10. Quanto tempo ela dura?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Ande 1 hora a partir das 8h25. Que horas são?",
+                      "Agora conte os minutos até as 10h e os que passam."
                     ],
-                    "kind": "numeric",
+                    "kind": "choice",
                     "config": {
-                      "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"],
-                      "unit": {
-                        "symbol": "min"
-                      }
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "1 hora e 15 minutos"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "1 hora e 45 minutos"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "2 horas e 15 minutos"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "1 hora e 85 minutos"
+                        }
+                      ]
                     },
                     "solution": {
-                      "value": 105.0,
-                      "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Das 8h25 às 9h são 35 minutos; mais 70 até 10h10: 105."
+                      "answerId": "opcao-2",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Isso leva só até 9h40. Falta meia hora.",
+                        "opcao-3": "Isso leva até 10h40. Passou meia hora.",
+                        "opcao-4": "85 minutos já passam de 1 hora. Falta trocar 60 deles."
+                      },
+                      "explanation": "Das 8h25 às 9h25 é 1 hora. Das 9h25 às 10h são 35 minutos. Mais 10: 1 hora e 45 minutos."
                     },
                     "representationTools": "math-board"
                   }
@@ -1363,10 +1424,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma sessão começa às 8h30 e termina às 10h10. Quantos minutos dura?",
+                    "prompt": "Uma oficina começa às 8h30 e termina às 10h10. No meio há 20 minutos de lanche. Quantos minutos sobram para a oficina?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Quantos minutos vão do começo até o fim?",
+                      "Agora tire os 20 minutos do lanche."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1377,10 +1438,23 @@
                       }
                     },
                     "solution": {
-                      "value": 100.0,
+                      "value": 80,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Das 8h30 às 9h são 30 minutos; mais 70 até 10h10: 100."
+                      "misreads": [
+                        {
+                          "value": 100,
+                          "feedback": "100 conta também o lanche. A pergunta quer só a oficina."
+                        },
+                        {
+                          "value": 120,
+                          "feedback": "120 soma o lanche duas vezes. Ele sai da conta."
+                        },
+                        {
+                          "value": 160,
+                          "feedback": "160 vem de 1010 menos 830. Uma hora tem 60 minutos, não 100."
+                        }
+                      ],
+                      "explanation": "Das 8h30 às 10h10 são 100 minutos. Sem o lanche: 100 − 20 = 80."
                     },
                     "representationTools": "math-board"
                   }
@@ -1519,10 +1593,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma sessão começa às 8h35 e termina às 10h10. Quantos minutos dura?",
+                    "prompt": "O treino de vôlei vai das 8h35 às 10h10. O de futebol dura 80 minutos. Quantos minutos o de vôlei tem a mais?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Quantos minutos dura o treino de vôlei?",
+                      "Compare com os 80 minutos do futebol."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1533,10 +1607,23 @@
                       }
                     },
                     "solution": {
-                      "value": 95.0,
+                      "value": 15,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Das 8h35 às 9h são 25 minutos; mais 70 até 10h10: 95."
+                      "misreads": [
+                        {
+                          "value": 95,
+                          "feedback": "95 é o treino de vôlei inteiro. Falta comparar com 80."
+                        },
+                        {
+                          "value": 175,
+                          "feedback": "175 é 1010 menos 835. Uma hora tem 60 minutos, não 100."
+                        },
+                        {
+                          "value": 35,
+                          "feedback": "35 são os minutos que já tinham passado das 8h."
+                        }
+                      ],
+                      "explanation": "Das 8h35 às 10h10 são 25 + 60 + 10 = 95 minutos. 95 − 80 = 15."
                     },
                     "representationTools": "math-board"
                   }
@@ -1675,10 +1762,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma fita mede 2 metros e outra mede 235 centímetros. Qual é a diferença, em centímetros?",
+                    "prompt": "Uma fita mede 2 metros. Outra mede 235 centímetros. Quantos centímetros uma tem a mais que a outra?",
                     "hints": [
-                      "Use a mesma unidade e observe a diferença entre início e fim.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "1 metro são 100 centímetros. Passe a primeira fita para centímetros.",
+                      "Agora as duas estão em centímetros. Compare."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1689,10 +1776,23 @@
                       }
                     },
                     "solution": {
-                      "value": 35.0,
+                      "value": 35,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "2 m=200 cm; a diferença é 35 cm."
+                      "misreads": [
+                        {
+                          "value": 233,
+                          "feedback": "233 é 235 menos 2. Os 2 são metros. Passe para centímetros."
+                        },
+                        {
+                          "value": 435,
+                          "feedback": "435 junta as duas fitas. A pergunta quer a diferença."
+                        },
+                        {
+                          "value": 135,
+                          "feedback": "135 seria se a primeira tivesse 1 metro. Ela tem 2."
+                        }
+                      ],
+                      "explanation": "2 metros são 200 centímetros. 235 − 200 = 35."
                     },
                     "representationTools": "math-board"
                   }
@@ -1831,24 +1931,35 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma fita mede 3 metros e outra mede 335 centímetros. Qual é a diferença, em centímetros?",
+                    "prompt": "Uma fita azul mede 3 metros. Uma rosa mede 280 centímetros. Qual é a mais comprida?",
                     "hints": [
-                      "Use a mesma unidade e observe a diferença entre início e fim.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "1 metro são 100 centímetros. Quantos há em 3 metros?",
+                      "Compare esse número com 280."
                     ],
-                    "kind": "numeric",
+                    "kind": "choice",
                     "config": {
-                      "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"],
-                      "unit": {
-                        "symbol": "cm"
-                      }
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "A azul"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "A rosa, porque 280 é maior que 3"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "As duas medem o mesmo"
+                        }
+                      ]
                     },
                     "solution": {
-                      "value": 35.0,
-                      "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "3 m=300 cm; a diferença é 35 cm."
+                      "answerId": "opcao-1",
+                      "feedbackByChoiceId": {
+                        "opcao-2": "O 3 são metros e o 280 são centímetros. Passe para a mesma unidade.",
+                        "opcao-3": "3 metros não são 280 centímetros. Faça a troca."
+                      },
+                      "explanation": "3 metros são 300 centímetros. É mais que 280."
                     },
                     "representationTools": "math-board"
                   }
@@ -1987,10 +2098,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma fita mede 4 metros e outra mede 435 centímetros. Qual é a diferença, em centímetros?",
+                    "prompt": "Uma fita mede 380 centímetros. Quantos centímetros faltam para ela ter 4 metros?",
                     "hints": [
-                      "Use a mesma unidade e observe a diferença entre início e fim.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Quantos centímetros há em 4 metros?",
+                      "Quanto falta de 380 até esse número?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2001,10 +2112,23 @@
                       }
                     },
                     "solution": {
-                      "value": 35.0,
+                      "value": 20,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "4 m=400 cm; a diferença é 35 cm."
+                      "misreads": [
+                        {
+                          "value": 376,
+                          "feedback": "376 é 380 menos 4. Os 4 são metros. Passe para centímetros."
+                        },
+                        {
+                          "value": 120,
+                          "feedback": "Com mais 120 ela teria 5 metros."
+                        },
+                        {
+                          "value": 80,
+                          "feedback": "80 é o que ela já tem depois dos 3 metros."
+                        }
+                      ],
+                      "explanation": "4 metros são 400 centímetros. 400 − 380 = 20."
                     },
                     "representationTools": "math-board"
                   }
@@ -2143,24 +2267,35 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma fita mede 5 metros e outra mede 535 centímetros. Qual é a diferença, em centímetros?",
+                    "prompt": "Três pedaços de fita medem 80 centímetros cada um. Juntos eles passam de 2 metros?",
                     "hints": [
-                      "Use a mesma unidade e observe a diferença entre início e fim.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Quanto medem 2 pedaços juntos? E 3?",
+                      "2 metros são 200 centímetros. Compare."
                     ],
-                    "kind": "numeric",
+                    "kind": "choice",
                     "config": {
-                      "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"],
-                      "unit": {
-                        "symbol": "cm"
-                      }
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Não, eles medem 83 centímetros"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Não, eles medem 160 centímetros"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Sim, eles medem 240 centímetros"
+                        }
+                      ]
                     },
                     "solution": {
-                      "value": 35.0,
-                      "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "5 m=500 cm; a diferença é 35 cm."
+                      "answerId": "opcao-3",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "83 é 80 mais 3. O 3 é o número de pedaços.",
+                        "opcao-2": "160 são só 2 pedaços. São 3."
+                      },
+                      "explanation": "80 + 80 + 80 = 240 centímetros. 2 metros são 200."
                     },
                     "representationTools": "math-board"
                   }
@@ -2299,10 +2434,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma coleção tem 12 peças. Usa-se metade dela e depois um terço do que restou. Quantas peças sobram?",
+                    "prompt": "Uma coleção tem 12 peças. O Dedé usa metade. Depois usa um terço do que sobrou. Quantas peças sobram no fim?",
                     "hints": [
-                      "Marque qual é o todo antes e depois de cada ação.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Primeiro tire a metade. Quantas sobram?",
+                      "O um terço é só do que sobrou. Reparta em 3 partes e tire uma."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2310,10 +2445,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 4.0,
+                      "value": 4,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Após usar metade, restam 6. Um terço dessas é 2; sobram 4."
+                      "misreads": [
+                        {
+                          "value": 2,
+                          "feedback": "2 é 12 menos 6 menos 4. O um terço é só do que sobrou, não das 12."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "6 é depois de usar a metade. Ele usou mais."
+                        },
+                        {
+                          "value": 8,
+                          "feedback": "8 são as peças que ele usou. A pergunta quer as que sobram."
+                        }
+                      ],
+                      "explanation": "Metade de 12 é 6: sobram 6. Um terço de 6 é 2: 6 − 2 = 4."
                     },
                     "representationTools": "math-board"
                   }
@@ -2452,10 +2600,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma coleção tem 18 peças. Usa-se metade dela e depois um terço do que restou. Quantas peças sobram?",
+                    "prompt": "Uma coleção tem 18 peças. A Debinha usa metade. Depois usa um terço do que sobrou. Quantas peças ela usou ao todo?",
                     "hints": [
-                      "Marque qual é o todo antes e depois de cada ação.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Quantas peças ela usou na primeira vez? Quantas sobraram?",
+                      "Reparta as que sobraram em 3. Some uma parte ao que ela já usou."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2463,10 +2611,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 6.0,
+                      "value": 12,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Após usar metade, restam 9. Um terço dessas é 3; sobram 6."
+                      "misreads": [
+                        {
+                          "value": 6,
+                          "feedback": "6 são as peças que sobram. A pergunta quer as que ela usou."
+                        },
+                        {
+                          "value": 9,
+                          "feedback": "9 é só a metade do começo. Ela usou mais."
+                        },
+                        {
+                          "value": 15,
+                          "feedback": "15 é 9 mais 6. O um terço é das 9 que sobraram, não das 18."
+                        }
+                      ],
+                      "explanation": "Metade de 18 é 9. Um terço das outras 9 é 3. 9 + 3 = 12."
                     },
                     "representationTools": "math-board"
                   }
@@ -2605,10 +2766,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma coleção tem 24 peças. Usa-se metade dela e depois um terço do que restou. Quantas peças sobram?",
+                    "prompt": "Uma coleção tem 24 peças. O Dedé usa um terço. Depois usa metade do que sobrou. Quantas peças sobram no fim?",
                     "hints": [
-                      "Marque qual é o todo antes e depois de cada ação.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Reparta as 24 em 3 partes e tire uma. Quantas sobram?",
+                      "Agora tire metade do que sobrou."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2616,10 +2777,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 8.0,
+                      "value": 8,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Após usar metade, restam 12. Um terço dessas é 4; sobram 8."
+                      "misreads": [
+                        {
+                          "value": 4,
+                          "feedback": "4 é 24 menos 8 menos 12. A metade é só do que sobrou, não das 24."
+                        },
+                        {
+                          "value": 16,
+                          "feedback": "16 é depois de usar o um terço. Ele usou mais."
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "12 é a metade de 24. Primeiro ele usou um terço."
+                        }
+                      ],
+                      "explanation": "Um terço de 24 é 8: sobram 16. Metade de 16 é 8: sobram 8."
                     },
                     "representationTools": "math-board"
                   }
@@ -2758,10 +2932,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma coleção tem 30 peças. Usa-se metade dela e depois um terço do que restou. Quantas peças sobram?",
+                    "prompt": "A Debinha usou metade das peças. Depois usou um terço do que sobrou. No fim sobraram 10 peças. Quantas havia no começo?",
                     "hints": [
-                      "Marque qual é o todo antes e depois de cada ação.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Comece pelo fim. As 10 peças são 2 de 3 partes iguais. Quanto vale uma?",
+                      "Você achou quantas havia antes do um terço. Isso era metade do começo."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2769,10 +2943,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 10.0,
+                      "value": 30,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Após usar metade, restam 15. Um terço dessas é 5; sobram 10."
+                      "misreads": [
+                        {
+                          "value": 20,
+                          "feedback": "20 é o dobro de 10. Antes dele houve a parte do um terço."
+                        },
+                        {
+                          "value": 15,
+                          "feedback": "15 é o que havia depois da primeira vez. Volte mais um passo."
+                        },
+                        {
+                          "value": 60,
+                          "feedback": "60 é demais. Metade seria 30, e sobrariam 20 no fim."
+                        }
+                      ],
+                      "explanation": "As 10 são 2 das 3 partes: cada parte tem 5, e eram 15. As 15 são metade: eram 30."
                     },
                     "representationTools": "math-board"
                   }
@@ -2911,10 +3098,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma quantidade de 200 aumenta 20% e depois diminui 25% do novo valor. Qual é o resultado?",
+                    "prompt": "Um jogo custa 80 reais e está com 25% de desconto. 25% é o mesmo que um quarto. De quantos reais é o desconto?",
                     "hints": [
-                      "Diga a qual quantidade a porcentagem se refere em cada etapa.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Reparta os 80 reais em 4 partes iguais.",
+                      "Metade de 80 é 40. Quanto é metade de 40?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2922,10 +3109,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 180.0,
+                      "value": 20,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "200×1,2×0,75=180."
+                      "misreads": [
+                        {
+                          "value": 25,
+                          "feedback": "25% não são 25 reais. É um quarto do preço."
+                        },
+                        {
+                          "value": 60,
+                          "feedback": "60 é o que se paga depois do desconto. A pergunta quer o desconto."
+                        },
+                        {
+                          "value": 40,
+                          "feedback": "40 é a metade do preço. O desconto é um quarto."
+                        }
+                      ],
+                      "explanation": "Um quarto de 80 é 80 ÷ 4 = 20 reais."
                     },
                     "representationTools": "math-board"
                   }
@@ -3064,10 +3264,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma quantidade de 300 aumenta 20% e depois diminui 25% do novo valor. Qual é o resultado?",
+                    "prompt": "O jogo custa 80 reais e está com 25% de desconto. 25% é o mesmo que um quarto. Quantos reais você paga?",
                     "hints": [
-                      "Diga a qual quantidade a porcentagem se refere em cada etapa.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Reparta os 80 reais em 4 partes. Uma delas é o desconto.",
+                      "Tire o desconto do preço."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3075,10 +3275,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 270.0,
+                      "value": 60,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "300×1,2×0,75=270."
+                      "misreads": [
+                        {
+                          "value": 20,
+                          "feedback": "20 é o desconto. A pergunta quer o que você paga."
+                        },
+                        {
+                          "value": 55,
+                          "feedback": "55 é 80 menos 25. 25% não são 25 reais."
+                        },
+                        {
+                          "value": 100,
+                          "feedback": "Com desconto o preço fica menor que 80."
+                        }
+                      ],
+                      "explanation": "Um quarto de 80 é 20. 80 − 20 = 60 reais."
                     },
                     "representationTools": "math-board"
                   }
@@ -3217,10 +3430,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma quantidade de 400 aumenta 20% e depois diminui 25% do novo valor. Qual é o resultado?",
+                    "prompt": "Um brinquedo custava 200 reais. O preço subiu 20%. Depois caiu 25% do preço novo. Quanto ele custa agora?",
                     "hints": [
-                      "Diga a qual quantidade a porcentagem se refere em cada etapa.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "10% de 200 são 20 reais. Quanto são 20%? Some ao preço.",
+                      "25% é um quarto. Ache um quarto do preço novo e tire."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3228,10 +3441,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 360.0,
+                      "value": 180,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "400×1,2×0,75=360."
+                      "misreads": [
+                        {
+                          "value": 190,
+                          "feedback": "190 usa 25% de 200. A queda é sobre o preço novo."
+                        },
+                        {
+                          "value": 240,
+                          "feedback": "240 é depois de subir. O preço ainda caiu."
+                        },
+                        {
+                          "value": 195,
+                          "feedback": "195 é 200 mais 20 menos 25. Esses números são %, não reais."
+                        }
+                      ],
+                      "explanation": "20% de 200 é 40: fica 240. 25% de 240 é 60: fica 180 reais."
                     },
                     "representationTools": "math-board"
                   }
@@ -3370,10 +3596,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma quantidade de 500 aumenta 20% e depois diminui 25% do novo valor. Qual é o resultado?",
+                    "prompt": "Uma mochila custava 100 reais. O preço subiu 50%. Depois caiu 50% do preço novo. Quanto ela custa agora?",
                     "hints": [
-                      "Diga a qual quantidade a porcentagem se refere em cada etapa.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "50% é a metade. Some metade de 100 ao preço.",
+                      "Agora tire metade do preço novo."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3381,10 +3607,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 450.0,
+                      "value": 75,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "500×1,2×0,75=450."
+                      "misreads": [
+                        {
+                          "value": 100,
+                          "feedback": "A subida foi sobre 100. A queda foi sobre um preço maior."
+                        },
+                        {
+                          "value": 150,
+                          "feedback": "150 é depois de subir. O preço ainda caiu."
+                        },
+                        {
+                          "value": 50,
+                          "feedback": "50 é metade de 100. A queda é metade do preço novo."
+                        }
+                      ],
+                      "explanation": "50% é metade. Metade de 100 é 50: fica 150. Metade de 150 é 75."
                     },
                     "representationTools": "math-board"
                   }
@@ -3523,10 +3762,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um mapa tem escala 1:2000. Um segmento de 3 cm representa quantos metros?",
+                    "prompt": "Neste mapa, cada 1 cm vale 20 metros de verdade. A rua mede 3 cm no mapa. Quantos metros ela tem?",
                     "hints": [
-                      "Mantenha as grandezas e a unidade identificadas ao comparar a razão.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Quantos metros vale 1 cm do mapa?",
+                      "Some 20 metros para cada centímetro da rua."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3537,10 +3776,23 @@
                       }
                     },
                     "solution": {
-                      "value": 60.0,
+                      "value": 60,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "3×2000 cm=6000 cm=60 m."
+                      "misreads": [
+                        {
+                          "value": 23,
+                          "feedback": "23 é 20 mais 3. Cada centímetro vale 20 metros."
+                        },
+                        {
+                          "value": 20,
+                          "feedback": "20 metros são só 1 cm do mapa. A rua tem 3."
+                        },
+                        {
+                          "value": 3,
+                          "feedback": "3 é a medida no mapa. A pergunta quer a rua de verdade."
+                        }
+                      ],
+                      "explanation": "São 3 pedaços de 20 metros: 20 + 20 + 20 = 60."
                     },
                     "representationTools": "math-board"
                   }
@@ -3679,11 +3931,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um mapa tem escala 1:3000. Um segmento de 3 cm representa quantos metros?",
-                    "hints": [
-                      "Mantenha as grandezas e a unidade identificadas ao comparar a razão.",
-                      "Procure a relação que permanece ou organize os casos."
-                    ],
+                    "prompt": "Neste mapa, cada 1 cm vale 30 metros de verdade. A rua mede 4 cm no mapa. Quantos metros ela tem?",
+                    "hints": ["Quantos metros vale 1 cm do mapa?", "2 cm valem 60 metros. E 4 cm?"],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
@@ -3693,10 +3942,23 @@
                       }
                     },
                     "solution": {
-                      "value": 90.0,
+                      "value": 120,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "3×3000 cm=9000 cm=90 m."
+                      "misreads": [
+                        {
+                          "value": 34,
+                          "feedback": "34 é 30 mais 4. Cada centímetro vale 30 metros."
+                        },
+                        {
+                          "value": 90,
+                          "feedback": "90 metros são 3 cm. A rua tem 4."
+                        },
+                        {
+                          "value": 30,
+                          "feedback": "30 metros são só 1 cm do mapa."
+                        }
+                      ],
+                      "explanation": "São 4 pedaços de 30 metros: 30 + 30 + 30 + 30 = 120."
                     },
                     "representationTools": "math-board"
                   }
@@ -3835,10 +4097,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um mapa tem escala 1:4000. Um segmento de 3 cm representa quantos metros?",
+                    "prompt": "Neste mapa, cada 1 cm vale 40 metros de verdade. Uma rua tem 120 metros. Quantos centímetros ela mede no mapa?",
                     "hints": [
-                      "Mantenha as grandezas e a unidade identificadas ao comparar a razão.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "1 cm vale 40 metros. Quanto valem 2 cm?",
+                      "Continue até chegar a 120 metros."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3849,10 +4111,23 @@
                       }
                     },
                     "solution": {
-                      "value": 120.0,
+                      "value": 3,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "3×4000 cm=12000 cm=120 m."
+                      "misreads": [
+                        {
+                          "value": 80,
+                          "feedback": "80 é 120 menos 40. Veja quantos pedaços de 40 cabem em 120."
+                        },
+                        {
+                          "value": 4,
+                          "feedback": "4 cm valem 160 metros. Passou."
+                        },
+                        {
+                          "value": 120,
+                          "feedback": "120 é a rua de verdade. No mapa ela fica bem menor."
+                        }
+                      ],
+                      "explanation": "40 + 40 + 40 = 120. São 3 cm no mapa."
                     },
                     "representationTools": "math-board"
                   }
@@ -3991,10 +4266,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um mapa tem escala 1:5000. Um segmento de 3 cm representa quantos metros?",
+                    "prompt": "Neste mapa, cada 1 cm vale 50 metros de verdade. O caminho tem um pedaço de 2 cm e outro de 3 cm. Quantos metros ele tem ao todo?",
                     "hints": [
-                      "Mantenha as grandezas e a unidade identificadas ao comparar a razão.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Quantos centímetros tem o caminho todo?",
+                      "Some 50 metros para cada centímetro."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4005,10 +4280,23 @@
                       }
                     },
                     "solution": {
-                      "value": 150.0,
+                      "value": 250,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "3×5000 cm=15000 cm=150 m."
+                      "misreads": [
+                        {
+                          "value": 150,
+                          "feedback": "150 metros são só o pedaço de 3 cm. Falta o outro."
+                        },
+                        {
+                          "value": 55,
+                          "feedback": "55 é 50 mais 5. Cada centímetro vale 50 metros."
+                        },
+                        {
+                          "value": 100,
+                          "feedback": "100 metros são só o pedaço de 2 cm. Falta o outro."
+                        }
+                      ],
+                      "explanation": "São 2 + 3 = 5 cm. Cada um vale 50 metros: 5 × 50 = 250."
                     },
                     "representationTools": "math-board"
                   }
@@ -4147,10 +4435,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Dois quadrados de lado 2 cm são unidos por um lado inteiro. Qual é o perímetro externo?",
+                    "prompt": "Duas mesas quadradas de lado 2 m estão encostadas, lado com lado. Quantos metros de fita dão a volta por fora?",
                     "hints": [
-                      "Acompanhe somente o contorno externo; observe bordas compartilhadas.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Siga só a volta de fora. Quantos lados sobraram?",
+                      "Cada lado mede 2 m. Some os lados de fora."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4161,10 +4449,23 @@
                       }
                     },
                     "solution": {
-                      "value": 12.0,
+                      "value": 12,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "A soma dos perímetros é 16; o lado compartilhado foi contado duas vezes: 16−4=12."
+                      "misreads": [
+                        {
+                          "value": 16,
+                          "feedback": "16 junta as voltas das duas mesas. Os lados encostados ficaram por dentro."
+                        },
+                        {
+                          "value": 14,
+                          "feedback": "14 tira um lado só. Cada mesa tem um lado encostado."
+                        },
+                        {
+                          "value": 8,
+                          "feedback": "8 é a volta de uma mesa só."
+                        }
+                      ],
+                      "explanation": "Por fora ficam 6 lados de 2 m: 2 + 2 + 2 + 2 + 2 + 2 = 12 metros."
                     },
                     "representationTools": "math-board"
                   }
@@ -4303,10 +4604,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Dois quadrados de lado 3 cm são unidos por um lado inteiro. Qual é o perímetro externo?",
+                    "prompt": "Três mesas quadradas de lado 2 m estão em fila, encostadas. Quantos metros de fita dão a volta por fora?",
                     "hints": [
-                      "Acompanhe somente o contorno externo; observe bordas compartilhadas.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Conte os lados de fora: em cima, embaixo e nas pontas.",
+                      "Cada lado mede 2 m. Some todos."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4317,10 +4618,23 @@
                       }
                     },
                     "solution": {
-                      "value": 18.0,
+                      "value": 16,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "A soma dos perímetros é 24; o lado compartilhado foi contado duas vezes: 24−6=18."
+                      "misreads": [
+                        {
+                          "value": 24,
+                          "feedback": "24 junta as voltas das três mesas. Há lados que ficaram por dentro."
+                        },
+                        {
+                          "value": 20,
+                          "feedback": "20 tira só um encontro. Na fila há 2."
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "12 é a volta de duas mesas. Falta uma."
+                        }
+                      ],
+                      "explanation": "Por fora ficam 8 lados de 2 m: 3 em cima, 3 embaixo e 2 nas pontas. 8 × 2 = 16 metros."
                     },
                     "representationTools": "math-board"
                   }
@@ -4459,10 +4773,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Dois quadrados de lado 4 cm são unidos por um lado inteiro. Qual é o perímetro externo?",
+                    "prompt": "Dois tapetes quadrados iguais estão encostados, lado com lado. A volta por fora mede 24 m. Quantos metros tem o lado de um tapete?",
                     "hints": [
-                      "Acompanhe somente o contorno externo; observe bordas compartilhadas.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Quantos lados ficaram por fora?",
+                      "Reparta os 24 m entre esses lados."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4473,10 +4787,23 @@
                       }
                     },
                     "solution": {
-                      "value": 24.0,
+                      "value": 4,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "A soma dos perímetros é 32; o lado compartilhado foi contado duas vezes: 32−8=24."
+                      "misreads": [
+                        {
+                          "value": 3,
+                          "feedback": "3 é 24 repartido em 8 lados. Dois deles ficaram por dentro."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "6 é o número de lados de fora. A pergunta quer a medida de um."
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "12 é metade da volta. Ela tem mais do que 2 lados."
+                        }
+                      ],
+                      "explanation": "Por fora ficam 6 lados iguais. 24 ÷ 6 = 4 metros."
                     },
                     "representationTools": "math-board"
                   }
@@ -4615,10 +4942,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Dois quadrados de lado 5 cm são unidos por um lado inteiro. Qual é o perímetro externo?",
+                    "prompt": "Três tapetes quadrados de lado 5 m formam um L. Quantos metros tem a volta por fora?",
                     "hints": [
-                      "Acompanhe somente o contorno externo; observe bordas compartilhadas.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Siga a volta de fora e conte os lados. Não pule a parte que entra no L.",
+                      "Cada lado mede 5 m. Some todos."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4629,10 +4956,23 @@
                       }
                     },
                     "solution": {
-                      "value": 30.0,
+                      "value": 40,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "A soma dos perímetros é 40; o lado compartilhado foi contado duas vezes: 40−10=30."
+                      "misreads": [
+                        {
+                          "value": 60,
+                          "feedback": "60 conta os 12 lados. Os encostados ficaram por dentro."
+                        },
+                        {
+                          "value": 30,
+                          "feedback": "30 é a volta de dois tapetes. São três."
+                        },
+                        {
+                          "value": 35,
+                          "feedback": "Falta 1 lado. Confira a parte que entra no L."
+                        }
+                      ],
+                      "explanation": "Por fora ficam 8 lados de 5 m: 8 × 5 = 40 metros."
                     },
                     "representationTools": "math-board"
                   }
@@ -4771,10 +5111,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "De um retângulo 5 por 8, retira-se um retângulo 3 por 2, sem sobreposição adicional. Qual área sobra?",
+                    "prompt": "O piso tem 8 por 5 ladrilhos. Tiraram um pedaço de 3 por 2. Quantos ladrilhos ficaram?",
                     "hints": [
-                      "Marque a superfície contada e explique a unidade quadrada.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Quantos ladrilhos tem o piso inteiro?",
+                      "Quantos há no pedaço de 3 por 2? Tire esses."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4782,10 +5122,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 34.0,
+                      "value": 34,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Área total 40, menos 6: 34."
+                      "misreads": [
+                        {
+                          "value": 40,
+                          "feedback": "40 é o piso inteiro. Falta tirar o pedaço."
+                        },
+                        {
+                          "value": 35,
+                          "feedback": "35 tira só 5. Um pedaço de 3 por 2 tem mais ladrilhos."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "6 são os ladrilhos que saíram."
+                        }
+                      ],
+                      "explanation": "O piso tem 8 × 5 = 40 ladrilhos. O pedaço tem 3 × 2 = 6. 40 − 6 = 34."
                     },
                     "representationTools": "math-board"
                   }
@@ -4924,10 +5277,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "De um retângulo 6 por 5, retira-se um retângulo 3 por 2, sem sobreposição adicional. Qual área sobra?",
+                    "prompt": "O piso tem 6 por 5 ladrilhos. Tiraram um pedaço quadrado de 2 por 2. Quantos ladrilhos ficaram?",
                     "hints": [
-                      "Marque a superfície contada e explique a unidade quadrada.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Quantos ladrilhos tem o piso inteiro?",
+                      "Quantos há no quadrado de 2 por 2? Tire esses."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4935,10 +5288,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 24.0,
+                      "value": 26,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Área total 30, menos 6: 24."
+                      "misreads": [
+                        {
+                          "value": 30,
+                          "feedback": "30 é o piso inteiro. Falta tirar o pedaço."
+                        },
+                        {
+                          "value": 28,
+                          "feedback": "28 tira só 2. O quadrado de 2 por 2 tem mais ladrilhos."
+                        },
+                        {
+                          "value": 4,
+                          "feedback": "4 são os ladrilhos que saíram."
+                        }
+                      ],
+                      "explanation": "O piso tem 6 × 5 = 30 ladrilhos. O pedaço tem 2 × 2 = 4. 30 − 4 = 26."
                     },
                     "representationTools": "math-board"
                   }
@@ -5077,10 +5443,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "De um retângulo 7 por 6, retira-se um retângulo 3 por 2, sem sobreposição adicional. Qual área sobra?",
+                    "prompt": "O piso tem 7 por 6 ladrilhos. Tiraram dois pedaços, cada um de 3 por 2. Quantos ladrilhos ficaram?",
                     "hints": [
-                      "Marque a superfície contada e explique a unidade quadrada.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Quantos ladrilhos há em um pedaço de 3 por 2?",
+                      "São dois pedaços. Tire os dois do piso inteiro."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5088,10 +5454,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 36.0,
+                      "value": 30,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Área total 42, menos 6: 36."
+                      "misreads": [
+                        {
+                          "value": 36,
+                          "feedback": "36 tira só um pedaço. São dois."
+                        },
+                        {
+                          "value": 42,
+                          "feedback": "42 é o piso inteiro. Falta tirar os pedaços."
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "12 são os ladrilhos que saíram."
+                        }
+                      ],
+                      "explanation": "O piso tem 7 × 6 = 42. Cada pedaço tem 6, e os dois têm 12. 42 − 12 = 30."
                     },
                     "representationTools": "math-board"
                   }
@@ -5230,10 +5609,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "De um retângulo 8 por 7, retira-se um retângulo 3 por 2, sem sobreposição adicional. Qual área sobra?",
+                    "prompt": "O piso tem 8 por 7 ladrilhos. Tiraram um pedaço e ficaram 50. Quantos ladrilhos tinha o pedaço?",
                     "hints": [
-                      "Marque a superfície contada e explique a unidade quadrada.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Quantos ladrilhos tinha o piso inteiro?",
+                      "Compare com os 50 que ficaram. Quantos faltam?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5241,10 +5620,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 50.0,
+                      "value": 6,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Área total 56, menos 6: 50."
+                      "misreads": [
+                        {
+                          "value": 50,
+                          "feedback": "50 são os que ficaram. A pergunta quer os que saíram."
+                        },
+                        {
+                          "value": 56,
+                          "feedback": "56 é o piso inteiro. Nem tudo saiu."
+                        },
+                        {
+                          "value": 35,
+                          "feedback": "35 é 50 menos 15. O piso tem 8 vezes 7 ladrilhos, não 8 mais 7."
+                        }
+                      ],
+                      "explanation": "O piso inteiro tem 8 × 7 = 56 ladrilhos. 56 − 50 = 6 saíram."
                     },
                     "representationTools": "math-board"
                   }
@@ -5383,10 +5775,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma construção tem três colunas de alturas 2, 3 e 4, todas apoiadas na mesa e completas. Quantos cubinhos há?",
+                    "prompt": "Três torres de cubinhos têm alturas 2, 3 e 4. Quantos cubinhos há ao todo?",
                     "hints": [
-                      "Diferencie cubos, faces e vistas; confira o que pode ficar escondido.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Comece pela torre mais alta.",
+                      "Some as outras duas, uma de cada vez."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5394,10 +5786,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 9.0,
+                      "value": 9,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Somando as alturas: 2+3+4=9."
+                      "misreads": [
+                        {
+                          "value": 24,
+                          "feedback": "24 é 2 vezes 3 vezes 4. As torres estão uma ao lado da outra."
+                        },
+                        {
+                          "value": 4,
+                          "feedback": "4 é só a torre mais alta."
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "5 são só as duas primeiras. Falta a terceira."
+                        }
+                      ],
+                      "explanation": "2 + 3 + 4 = 9 cubinhos."
                     },
                     "representationTools": "math-board",
                     "figure": {

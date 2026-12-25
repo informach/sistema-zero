@@ -85,10 +85,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma construção tem três colunas de alturas 3, 4 e 5, todas apoiadas na mesa e completas. Quantos cubinhos há?",
+                    "prompt": "As torres têm 3, 4 e 5 cubinhos. Quantos cubinhos faltam para as três ficarem com 5?",
                     "hints": [
-                      "Diferencie cubos, faces e vistas; confira o que pode ficar escondido.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Quantos cubinhos faltam na torre de 3?",
+                      "Veja também a torre de 4. Junte os que faltam."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -96,10 +96,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 12.0,
+                      "value": 3,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Somando as alturas: 3+4+5=12."
+                      "misreads": [
+                        {
+                          "value": 12,
+                          "feedback": "12 são os cubinhos que já estão nas torres."
+                        },
+                        {
+                          "value": 2,
+                          "feedback": "2 é o que falta na primeira torre. Há outra incompleta."
+                        },
+                        {
+                          "value": 15,
+                          "feedback": "15 seriam todos os cubinhos no final."
+                        }
+                      ],
+                      "explanation": "Na primeira faltam 2. Na segunda falta 1. A terceira está pronta. 2 + 1 = 3."
                     },
                     "representationTools": "math-board",
                     "figure": {
@@ -364,10 +377,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma construção tem três colunas de alturas 4, 5 e 6, todas apoiadas na mesa e completas. Quantos cubinhos há?",
+                    "prompt": "As torres têm 4, 5 e 6 cubinhos. Você passa cubinhos de uma para outra até as três ficarem iguais. Que altura elas têm no fim?",
                     "hints": [
-                      "Diferencie cubos, faces e vistas; confira o que pode ficar escondido.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Qual torre pode dar um cubinho? Qual precisa de um?",
+                      "Passe 1 cubinho da mais alta para a mais baixa."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -375,10 +388,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 15.0,
+                      "value": 5,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Somando as alturas: 4+5+6=15."
+                      "misreads": [
+                        {
+                          "value": 15,
+                          "feedback": "15 são todos os cubinhos juntos. Eles se repartem em 3 torres."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "Com 6 em cada uma seriam 18 cubinhos. Há menos."
+                        },
+                        {
+                          "value": 4,
+                          "feedback": "Com 4 em cada uma sobrariam cubinhos fora."
+                        }
+                      ],
+                      "explanation": "São 4 + 5 + 6 = 15 cubinhos em 3 torres: 5 em cada uma."
                     },
                     "representationTools": "math-board",
                     "figure": {
@@ -667,10 +693,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma construção tem três colunas de alturas 5, 6 e 7, todas apoiadas na mesa e completas. Quantos cubinhos há?",
+                    "prompt": "A primeira torre tem 5 cubinhos. Cada torre tem 1 a mais que a anterior. São 3 torres. Quantos cubinhos há ao todo?",
                     "hints": [
-                      "Diferencie cubos, faces e vistas; confira o que pode ficar escondido.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Quantos cubinhos tem a segunda torre? E a terceira?",
+                      "Some as três torres."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -678,10 +704,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 18.0,
+                      "value": 18,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Somando as alturas: 5+6+7=18."
+                      "misreads": [
+                        {
+                          "value": 15,
+                          "feedback": "15 seriam três torres de 5. A segunda e a terceira são maiores."
+                        },
+                        {
+                          "value": 7,
+                          "feedback": "7 é só a última torre."
+                        },
+                        {
+                          "value": 16,
+                          "feedback": "16 soma 1 só uma vez. A terceira torre cresce mais 1."
+                        }
+                      ],
+                      "explanation": "As torres têm 5, 6 e 7 cubinhos: 5 + 6 + 7 = 18."
                     },
                     "representationTools": "math-board",
                     "figure": {
@@ -996,8 +1035,8 @@
                     "version": 1,
                     "prompt": "A roda-gigante tem 4 cabines. A cada toque, ela gira um quarto de volta no sentido do relógio. A cabine azul está em cima. Depois de 13 toques, onde ela está?",
                     "hints": [
-                      "Com 4 toques, a roda dá uma volta inteira.",
-                      "Conte de 4 em 4 até chegar perto de 13. Em cada um desses números a cabine azul está em cima."
+                      "A cada 4 toques a cabine azul volta para cima. Conte 4, 8, 12.",
+                      "Depois de 12 toques ela está em cima. Quantos toques faltam para 13?"
                     ],
                     "kind": "choice",
                     "config": {
@@ -1168,8 +1207,8 @@
                     "version": 1,
                     "prompt": "A roda-gigante tem 4 cabines. A cada toque, ela gira um quarto de volta no sentido do relógio. A cabine azul está em cima. Depois de 18 toques, onde ela está?",
                     "hints": [
-                      "Com 4 toques, a roda dá uma volta inteira.",
-                      "Conte de 4 em 4 até chegar perto de 18. Em cada um desses números a cabine azul está em cima."
+                      "A cada 4 toques a cabine azul volta para cima. Conte de 4 em 4 até perto de 18.",
+                      "Depois de 16 toques ela está em cima. Dê os que faltam."
                     ],
                     "kind": "choice",
                     "config": {
@@ -1340,8 +1379,8 @@
                     "version": 1,
                     "prompt": "A roda-gigante tem 4 cabines. A cada toque, ela gira um quarto de volta no sentido do relógio. A cabine azul está em cima. Depois de 27 toques, onde ela está?",
                     "hints": [
-                      "Com 4 toques, a roda dá uma volta inteira.",
-                      "Conte de 4 em 4 até chegar perto de 27. Em cada um desses números a cabine azul está em cima."
+                      "A cada 4 toques a cabine azul volta para cima. Conte de 4 em 4 até perto de 27.",
+                      "Depois de 24 toques ela está em cima. Dê os que faltam."
                     ],
                     "kind": "choice",
                     "config": {
@@ -1512,8 +1551,8 @@
                     "version": 1,
                     "prompt": "A roda-gigante tem 4 cabines. A cada toque, ela gira um quarto de volta no sentido do relógio. A cabine azul está em cima. Depois de 40 toques, onde ela está?",
                     "hints": [
-                      "Com 4 toques, a roda dá uma volta inteira.",
-                      "Conte de 4 em 4 até chegar perto de 40. Em cada um desses números a cabine azul está em cima."
+                      "A cada 4 toques a cabine azul volta para cima.",
+                      "Conte de 4 em 4. Você cai certinho no 40 ou sobra algum toque?"
                     ],
                     "kind": "choice",
                     "config": {
@@ -1682,10 +1721,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "9 pessoas usam A, 12 usam B e 3 usam ambos. Quantas usam pelo menos um?",
+                    "prompt": "No clube, todas as crianças jogam bola ou xadrez. 9 jogam bola, 12 jogam xadrez e 3 jogam os dois. Quantas crianças há no clube?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Some os dois grupos. Quem foi contado duas vezes?",
+                      "Tire uma vez as crianças que jogam os dois."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1693,10 +1732,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 18.0,
+                      "value": 18,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Some e retire a interseção: 9+12−3=18."
+                      "misreads": [
+                        {
+                          "value": 21,
+                          "feedback": "21 conta duas vezes as 3 crianças que jogam os dois."
+                        },
+                        {
+                          "value": 24,
+                          "feedback": "24 soma as 3 mais uma vez. Elas já estão nos dois grupos."
+                        },
+                        {
+                          "value": 15,
+                          "feedback": "15 tira as 3 crianças duas vezes. Elas também são do clube."
+                        }
+                      ],
+                      "explanation": "9 + 12 = 21, mas 3 foram contadas duas vezes. 21 − 3 = 18."
                     },
                     "representationTools": "math-board"
                   }
@@ -1835,21 +1887,31 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "10 pessoas usam A, 9 usam B e 3 usam ambos. Quantas usam pelo menos um?",
-                    "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
-                    ],
+                    "prompt": "Na turma, 10 crianças têm gato, 9 têm cachorro e 3 têm os dois. Quantas crianças têm só gato?",
+                    "hints": ["Ache no desenho quem tem gato.", "Tire quem tem os dois."],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 16.0,
+                      "value": 7,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Some e retire a interseção: 10+9−3=16."
+                      "misreads": [
+                        {
+                          "value": 10,
+                          "feedback": "10 conta também quem tem gato e cachorro."
+                        },
+                        {
+                          "value": 13,
+                          "feedback": "13 é 10 mais 3. As 3 já estão entre as 10."
+                        },
+                        {
+                          "value": 1,
+                          "feedback": "1 é 10 menos 9. Os cachorros não entram nesta pergunta."
+                        }
+                      ],
+                      "explanation": "Das 10 que têm gato, 3 também têm cachorro. 10 − 3 = 7."
                     },
                     "representationTools": "math-board"
                   }
@@ -1988,10 +2050,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "11 pessoas usam A, 10 usam B e 3 usam ambos. Quantas usam pelo menos um?",
+                    "prompt": "Todas as crianças da sala gostam de manga ou de uva. 11 gostam de manga, 10 gostam de uva e 3 gostam das duas. Quantas gostam de uma fruta só?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Quantas gostam só de manga?",
+                      "Quantas gostam só de uva? Junte os dois grupos."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1999,10 +2061,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 18.0,
+                      "value": 15,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Some e retire a interseção: 11+10−3=18."
+                      "misreads": [
+                        {
+                          "value": 18,
+                          "feedback": "18 são todas as crianças. Tire as que gostam das duas."
+                        },
+                        {
+                          "value": 21,
+                          "feedback": "21 conta duas vezes quem gosta das duas."
+                        },
+                        {
+                          "value": 8,
+                          "feedback": "8 são só as que gostam apenas de manga. Faltam as da uva."
+                        }
+                      ],
+                      "explanation": "Só manga: 11 − 3 = 8. Só uva: 10 − 3 = 7. 8 + 7 = 15."
                     },
                     "representationTools": "math-board"
                   }
@@ -2141,10 +2216,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "12 pessoas usam A, 11 usam B e 3 usam ambos. Quantas usam pelo menos um?",
+                    "prompt": "Na turma há 20 crianças. Todas nadam ou correm. 12 nadam e 11 correm. Quantas fazem os dois?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Some as que nadam com as que correm. Deu mais que a turma?",
+                      "Quem foi contado duas vezes faz os dois."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2152,10 +2227,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 20.0,
+                      "value": 3,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Some e retire a interseção: 12+11−3=20."
+                      "misreads": [
+                        {
+                          "value": 23,
+                          "feedback": "23 é 12 mais 11. A turma tem só 20 crianças."
+                        },
+                        {
+                          "value": 1,
+                          "feedback": "1 é 12 menos 11. Compare a soma com a turma."
+                        },
+                        {
+                          "value": 8,
+                          "feedback": "8 são as que não nadam. Elas só correm."
+                        }
+                      ],
+                      "explanation": "12 + 11 = 23. São 3 a mais que 20. Essas 3 foram contadas duas vezes."
                     },
                     "representationTools": "math-board"
                   }
@@ -2294,10 +2382,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Há 2 símbolos e 6 molduras. Exatamente um par é proibido e todos os outros são permitidos. Quantos pares podem ser feitos?",
+                    "prompt": "A Debinha faz crachás com 2 desenhos e 6 molduras. Só a estrela na moldura 1 não pode. Quantos crachás diferentes ela pode fazer?",
                     "hints": [
-                      "Defina o que distingue dois resultados e organize os casos sem repetição.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Conte primeiro todos os pares, como se tudo pudesse.",
+                      "Quantos pares têm a estrela na moldura 1? Tire esses."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2305,10 +2393,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 11.0,
+                      "value": 11,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "12 pares totais menos um proibido: 11."
+                      "misreads": [
+                        {
+                          "value": 12,
+                          "feedback": "12 conta também a estrela na moldura 1. Esse não pode."
+                        },
+                        {
+                          "value": 8,
+                          "feedback": "8 é 2 mais 6. Cada desenho combina com várias molduras."
+                        },
+                        {
+                          "value": 10,
+                          "feedback": "10 tira 2 crachás. Só um não pode."
+                        }
+                      ],
+                      "explanation": "2 desenhos com 6 molduras dão 6 + 6 = 12. Tirando o que não pode, ficam 11."
                     },
                     "representationTools": "math-board",
                     "figure": {
@@ -2559,10 +2660,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Há 3 símbolos e 3 molduras. Exatamente um par é proibido e todos os outros são permitidos. Quantos pares podem ser feitos?",
+                    "prompt": "O Dedé pinta 3 desenhos com 3 cores. O círculo não pode ser vermelho. Cada figura leva 1 desenho e 1 cor. Quantas figuras diferentes dá para fazer?",
                     "hints": [
-                      "Defina o que distingue dois resultados e organize os casos sem repetição.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Conte as cores de cada desenho, um de cada vez.",
+                      "Quantas cores o círculo pode ter?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2570,10 +2671,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 8.0,
+                      "value": 8,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "9 pares totais menos um proibido: 8."
+                      "misreads": [
+                        {
+                          "value": 9,
+                          "feedback": "9 conta também o círculo vermelho. Esse não pode."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "6 tira as 3 figuras do círculo. Só a vermelha não pode."
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "5 é bem menos. Conte cada desenho com as cores que ele pode ter."
+                        }
+                      ],
+                      "explanation": "A estrela tem 3 cores, o losango tem 3 e o círculo só 2. 3 + 3 + 2 = 8 figuras."
                     },
                     "representationTools": "math-board",
                     "figure": {
@@ -2800,10 +2914,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Há 4 símbolos e 4 molduras. Exatamente um par é proibido e todos os outros são permitidos. Quantos pares podem ser feitos?",
+                    "prompt": "Cada crachá leva 1 desenho e 1 moldura. São 4 desenhos e 4 molduras. A estrela não pode usar as molduras 1 e 2. Quantos crachás diferentes dá para fazer?",
                     "hints": [
-                      "Defina o que distingue dois resultados e organize os casos sem repetição.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Conte todos os pares, como se tudo pudesse.",
+                      "A estrela perdeu quantas molduras? Tire esses pares."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2811,10 +2925,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 15.0,
+                      "value": 14,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "16 pares totais menos um proibido: 15."
+                      "misreads": [
+                        {
+                          "value": 16,
+                          "feedback": "16 conta também os 2 crachás que não podem."
+                        },
+                        {
+                          "value": 15,
+                          "feedback": "15 tira só 1. São duas molduras que a estrela não pode usar."
+                        },
+                        {
+                          "value": 8,
+                          "feedback": "8 é 4 mais 4. Cada desenho combina com várias molduras."
+                        }
+                      ],
+                      "explanation": "Sem regra seriam 4 × 4 = 16. A estrela perde 2 molduras: 16 − 2 = 14 crachás."
                     },
                     "representationTools": "math-board",
                     "figure": {
@@ -3097,10 +3224,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Há 5 símbolos e 5 molduras. Exatamente um par é proibido e todos os outros são permitidos. Quantos pares podem ser feitos?",
+                    "prompt": "São 5 times. Cada time joga uma vez contra cada um dos outros. Quantos jogos acontecem?",
                     "hints": [
-                      "Defina o que distingue dois resultados e organize os casos sem repetição.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Comece pelo time A. Contra quantos ele joga?",
+                      "Passe para o time B. O jogo contra A já foi contado. Quantos são novos?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3108,10 +3235,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 24.0,
+                      "value": 10,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "25 pares totais menos um proibido: 24."
+                      "misreads": [
+                        {
+                          "value": 20,
+                          "feedback": "20 conta cada jogo duas vezes. A contra B é o mesmo jogo que B contra A."
+                        },
+                        {
+                          "value": 25,
+                          "feedback": "25 põe até um time contra ele mesmo."
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "5 é o número de times. Cada time joga 4 vezes."
+                        }
+                      ],
+                      "explanation": "O 1º time joga com 4. O 2º tem 3 jogos novos, o 3º tem 2 e o 4º tem 1. 4 + 3 + 2 + 1 = 10 jogos."
                     },
                     "representationTools": "math-board",
                     "figure": {
@@ -3466,10 +3606,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Numa malha sem obstáculos, quantos caminhos usam exatamente 2 passos para a direita e 2 para cima, em qualquer ordem?",
+                    "prompt": "O robô vai até a estrela só para a direita e para cima. São 2 passos para cada lado. O ponto escuro está fechado. Quantos caminhos sobram?",
                     "hints": [
-                      "Marque partida, destino e movimentos permitidos antes de contar.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Ache todos os caminhos que começam para cima. Nenhum passa pelo ponto fechado.",
+                      "Agora comece para a direita. Quais dão certo?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3477,10 +3617,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 6.0,
+                      "value": 5,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Escolha as 2 posições dos passos para cima entre 4: C(4,2)=6."
+                      "misreads": [
+                        {
+                          "value": 6,
+                          "feedback": "6 são todos os caminhos. Um deles passa pelo ponto fechado."
+                        },
+                        {
+                          "value": 4,
+                          "feedback": "Só um caminho passa pelo ponto fechado. Confira os outros."
+                        },
+                        {
+                          "value": 3,
+                          "feedback": "3 são só os que começam para cima. Falta contar os outros."
+                        }
+                      ],
+                      "explanation": "Sem o ponto fechado seriam 6. Só →→↑↑ passa por ele. Sobram 5."
                     },
                     "representationTools": "math-board"
                   }
@@ -3619,10 +3772,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Numa malha sem obstáculos, quantos caminhos usam exatamente 3 passos para a direita e 2 para cima, em qualquer ordem?",
+                    "prompt": "O robô vai até a estrela só para a direita e para cima. São 3 passos para a direita e 2 para cima. Quantos caminhos diferentes existem?",
                     "hints": [
-                      "Marque partida, destino e movimentos permitidos antes de contar.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Comece para a direita. O que falta é uma malha de 2 por 2.",
+                      "Agora comece para cima. Falta 1 passo para cima entre 3 para a direita."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3630,10 +3783,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 10.0,
+                      "value": 10,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Escolha as 2 posições dos passos para cima entre 5: C(5,2)=10."
+                      "misreads": [
+                        {
+                          "value": 5,
+                          "feedback": "5 é o número de passos de cada caminho."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "6 são os caminhos quando há só 2 passos para a direita. Aqui são 3."
+                        },
+                        {
+                          "value": 9,
+                          "feedback": "Falta 1. Separe os que começam para a direita dos que começam para cima."
+                        }
+                      ],
+                      "explanation": "Começando para a direita há 6 caminhos. Começando para cima há 4. 6 + 4 = 10."
                     },
                     "representationTools": "math-board"
                   }
@@ -3772,10 +3938,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Numa malha sem obstáculos, quantos caminhos usam exatamente 4 passos para a direita e 2 para cima, em qualquer ordem?",
+                    "prompt": "O robô vai até a estrela só para a direita e para cima. Ele precisa passar pelo ponto rosa. Quantos caminhos diferentes existem?",
                     "hints": [
-                      "Marque partida, destino e movimentos permitidos antes de contar.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Conte os caminhos do começo até o ponto rosa.",
+                      "Conte os do ponto rosa até a estrela. Cada começo combina com cada fim."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3783,10 +3949,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 15.0,
+                      "value": 6,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Escolha as 2 posições dos passos para cima entre 6: C(6,2)=15."
+                      "misreads": [
+                        {
+                          "value": 5,
+                          "feedback": "5 soma os caminhos antes e depois do ponto rosa. Cada começo combina com cada fim."
+                        },
+                        {
+                          "value": 3,
+                          "feedback": "3 são só os caminhos até o ponto rosa."
+                        },
+                        {
+                          "value": 10,
+                          "feedback": "10 são todos os caminhos da malha. Alguns não passam pelo ponto rosa."
+                        }
+                      ],
+                      "explanation": "Há 3 caminhos até o ponto rosa e 2 dele até a estrela. 3 × 2 = 6."
                     },
                     "representationTools": "math-board"
                   }
@@ -3868,7 +4047,7 @@
         "criteria": [
           {
             "key": "resposta",
-            "statement": "Resolver e conferir a resposta; justificativas abertas exigem revisão humana.",
+            "statement": "Registrar a resposta e observar a devolutiva para revisar a estratégia.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -3925,23 +4104,35 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Todos os cartões triangulares são listrados. Um cartão é listrado. Ele precisa ser triangular? Dê uma justificativa.",
+                    "prompt": "Regra do jogo: todo cartão de triângulo é listrado. O Dedé pegou um cartão listrado. Ele é de triângulo com certeza?",
                     "hints": [
-                      "Confira cada pista sem trocar possível por necessário.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "A regra diz alguma coisa sobre os quadrados?",
+                      "Ponha listras no quadrado. A regra foi quebrada?"
                     ],
-                    "kind": "justification",
+                    "kind": "choice",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Sim"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Não, pode ser um quadrado listrado"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Não dá para existir cartão listrado"
+                        }
+                      ]
                     },
                     "solution": {
-                      "sampleResponse": "Não. Pode existir cartão quadrado listrado; isso respeita a regra sobre os triângulos.",
-                      "rubric": [
-                        "Não inverte a implicação.",
-                        "Constrói um contraexemplo permitido."
-                      ],
-                      "explanation": "Não. Pode existir cartão quadrado listrado; isso respeita a regra sobre os triângulos."
+                      "answerId": "opcao-2",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "A regra fala dos triângulos. Ela não diz que só eles têm listras.",
+                        "opcao-3": "Dá, sim. Os triângulos são todos listrados."
+                      },
+                      "explanation": "A regra não proíbe listras nas outras figuras. Um quadrado listrado também respeita a regra."
                     },
                     "representationTools": "math-board"
                   }
@@ -4080,21 +4271,35 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "As medidas são 2, 4 e 9. Qual é a mediana?",
+                    "prompt": "Ana, Bia e Caio têm um bicho cada: gato, peixe e cão. Ana não tem gato. O bicho de Bia mora na água. Quem tem o cão?",
                     "hints": [
-                      "Leia categorias, unidade e escala antes de comparar números.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Comece pela pista de Bia. Que bicho mora na água?",
+                      "Sobram gato e cão. Ana não tem gato."
                     ],
-                    "kind": "numeric",
+                    "kind": "choice",
                     "config": {
-                      "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"]
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Ana"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Bia"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Caio"
+                        }
+                      ]
                     },
                     "solution": {
-                      "value": 4.0,
-                      "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Os valores estão em ordem; a mediana é o central."
+                      "answerId": "opcao-1",
+                      "feedbackByChoiceId": {
+                        "opcao-2": "O cão não mora na água. Bia tem outro bicho.",
+                        "opcao-3": "Se o cão fosse de Caio, Ana ficaria com o gato. A pista diz que não."
+                      },
+                      "explanation": "O peixe é de Bia. Ana não tem gato, então tem o cão. O gato é de Caio."
                     },
                     "representationTools": "math-board"
                   }
@@ -4233,21 +4438,40 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "As medidas são 3, 5 e 10. Qual é a mediana?",
+                    "prompt": "Quatro crianças correram. Ana chegou antes de Bia. Caio chegou depois de Bia. Davi chegou em primeiro. Quem chegou em segundo?",
                     "hints": [
-                      "Leia categorias, unidade e escala antes de comparar números.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Ponha Davi no primeiro lugar.",
+                      "Ana vem antes de Bia, e Caio vem depois. Quem fica logo atrás de Davi?"
                     ],
-                    "kind": "numeric",
+                    "kind": "choice",
                     "config": {
-                      "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"]
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Davi"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Ana"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Bia"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "Caio"
+                        }
+                      ]
                     },
                     "solution": {
-                      "value": 5.0,
-                      "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Os valores estão em ordem; a mediana é o central."
+                      "answerId": "opcao-2",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Davi foi o primeiro.",
+                        "opcao-3": "Ana chegou antes de Bia. E Davi chegou antes das duas.",
+                        "opcao-4": "Caio chegou depois de Bia, que veio depois de Ana."
+                      },
+                      "explanation": "A ordem é Davi, Ana, Bia e Caio. Ana foi a segunda."
                     },
                     "representationTools": "math-board"
                   }
@@ -4386,21 +4610,35 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "As medidas são 4, 6 e 11. Qual é a mediana?",
+                    "prompt": "A bola está em uma de três caixas. Azul diz: \"A bola está aqui.\" Verde diz: \"A bola não está aqui.\" Rosa diz: \"A bola não está na azul.\" Só uma das frases é verdadeira. Onde está a bola?",
                     "hints": [
-                      "Leia categorias, unidade e escala antes de comparar números.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Ponha a bola em uma caixa e leia as três frases.",
+                      "Conte quantas são verdadeiras. Precisa ser só uma."
                     ],
-                    "kind": "numeric",
+                    "kind": "choice",
                     "config": {
-                      "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"]
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Na azul"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Na verde"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Na rosa"
+                        }
+                      ]
                     },
                     "solution": {
-                      "value": 6.0,
-                      "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Os valores estão em ordem; a mediana é o central."
+                      "answerId": "opcao-2",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Com a bola na azul, as frases da azul e da verde são verdadeiras. São duas.",
+                        "opcao-3": "Com a bola na rosa, as frases da verde e da rosa são verdadeiras. São duas."
+                      },
+                      "explanation": "Com a bola na verde, só a frase da rosa é verdadeira. As outras duas são falsas."
                     },
                     "representationTools": "math-board"
                   }
@@ -4539,21 +4777,35 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "As medidas são 5, 7 e 12. Qual é a mediana?",
+                    "prompt": "Dedé, Debinha e Lia tomaram sucos diferentes: uva, manga e limão. Dedé não tomou uva nem limão. Lia não tomou uva. Quem tomou uva?",
                     "hints": [
-                      "Leia categorias, unidade e escala antes de comparar números.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Marque o que as pistas proíbem.",
+                      "Se dois não tomaram uva, quem sobrou?"
                     ],
-                    "kind": "numeric",
+                    "kind": "choice",
                     "config": {
-                      "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"]
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Dedé"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Debinha"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Lia"
+                        }
+                      ]
                     },
                     "solution": {
-                      "value": 7.0,
-                      "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Os valores estão em ordem; a mediana é o central."
+                      "answerId": "opcao-2",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "A pista diz que Dedé não tomou uva.",
+                        "opcao-3": "A pista diz que Lia não tomou uva."
+                      },
+                      "explanation": "Dedé tomou manga. Lia não tomou uva, então tomou limão. A uva ficou com Debinha."
                     },
                     "representationTools": "math-board"
                   }
@@ -4692,10 +4944,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Guarde 13 peças em caixas que comportam no máximo 6. Qual é a menor quantidade de caixas para guardar todas?",
+                    "prompt": "Cada caixa guarda 6 bolas. Quantas caixas são precisas para guardar 13 bolas?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Encha uma caixa de cada vez.",
+                      "Sobrou bola fora? Ela também precisa de uma caixa."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4703,10 +4955,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 3.0,
+                      "value": 3,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "2 caixas guardam 12, mas sobra uma peça. É necessária a caixa 3."
+                      "misreads": [
+                        {
+                          "value": 2,
+                          "feedback": "2 caixas guardam 12 bolas. Falta 1 bola."
+                        },
+                        {
+                          "value": 1,
+                          "feedback": "1 é a bola que fica de fora. A pergunta quer caixas."
+                        },
+                        {
+                          "value": 7,
+                          "feedback": "7 é 13 menos 6, o que resta depois de 1 caixa."
+                        }
+                      ],
+                      "explanation": "2 caixas guardam 12 bolas. A que falta também precisa de caixa. São 3."
                     },
                     "representationTools": "math-board"
                   }
@@ -4845,10 +5110,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Guarde 10 peças em caixas que comportam no máximo 3. Qual é a menor quantidade de caixas para guardar todas?",
+                    "prompt": "O barco leva 3 crianças por vez. 10 crianças vão atravessar. Quantas viagens o barco faz?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Leve 3 crianças em cada viagem. Conte quantas já foram.",
+                      "Ficou alguém esperando? O barco volta para buscar."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4856,10 +5121,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 4.0,
+                      "value": 4,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "3 caixas guardam 9, mas sobra uma peça. É necessária a caixa 4."
+                      "misreads": [
+                        {
+                          "value": 3,
+                          "feedback": "Em 3 viagens vão só 9 crianças. Falta 1."
+                        },
+                        {
+                          "value": 1,
+                          "feedback": "1 é a criança que fica para a última viagem. A pergunta quer viagens."
+                        },
+                        {
+                          "value": 7,
+                          "feedback": "7 é o que falta depois da primeira viagem."
+                        }
+                      ],
+                      "explanation": "3 viagens levam 9 crianças. A última precisa de mais uma: 4 viagens."
                     },
                     "representationTools": "math-board"
                   }
@@ -4998,10 +5276,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Guarde 17 peças em caixas que comportam no máximo 4. Qual é a menor quantidade de caixas para guardar todas?",
+                    "prompt": "São 17 figurinhas. Cada página cheia leva 4. Quantas figurinhas faltam para encher a última página?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Encha as páginas de 4 em 4. Quantas figurinhas ficam na última?",
+                      "A última página leva 4. Quanto falta para chegar lá?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5009,10 +5287,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 5.0,
+                      "value": 3,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "4 caixas guardam 16, mas sobra uma peça. É necessária a caixa 5."
+                      "misreads": [
+                        {
+                          "value": 1,
+                          "feedback": "1 é a figurinha que já está na última página. Faltam as outras."
+                        },
+                        {
+                          "value": 4,
+                          "feedback": "4 enchem uma página vazia. Na última já há uma figurinha."
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "5 é o número de páginas usadas. A pergunta quer figurinhas."
+                        }
+                      ],
+                      "explanation": "4 páginas cheias levam 16. Sobra 1 na última. 4 − 1 = 3 figurinhas faltam."
                     },
                     "representationTools": "math-board"
                   }
@@ -5151,10 +5442,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Guarde 26 peças em caixas que comportam no máximo 5. Qual é a menor quantidade de caixas para guardar todas?",
+                    "prompt": "Cada mesa tem 5 lugares. 26 crianças vão sentar. Quantos lugares ficam vazios na última mesa?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Conte de 5 em 5 até chegar perto de 26.",
+                      "Quantas crianças sentam na última mesa? Ela tem 5 lugares."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5162,10 +5453,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 6.0,
+                      "value": 4,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "5 caixas guardam 25, mas sobra uma peça. É necessária a caixa 6."
+                      "misreads": [
+                        {
+                          "value": 1,
+                          "feedback": "1 é a criança que senta na última mesa. A pergunta quer os lugares vazios."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "6 é o número de mesas usadas."
+                        },
+                        {
+                          "value": 0,
+                          "feedback": "26 crianças não enchem as mesas certinho. A última fica com lugares vazios."
+                        }
+                      ],
+                      "explanation": "5 mesas levam 25 crianças. Na sexta senta só 1. 5 − 1 = 4 lugares vazios."
                     },
                     "representationTools": "math-board"
                   }
@@ -5304,10 +5608,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Calcule 4002−1766 e confira pela operação inversa.",
+                    "prompt": "Faça a conta: 4.002 − 1.766. Quanto dá?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Nas unidades não dá para tirar 6 de 2. Troque uma casa maior.",
+                      "As dezenas e as centenas estão em zero. A troca começa no milhar."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5315,10 +5619,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 2236.0,
+                      "value": 2236,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Reagrupe pelas ordens e subtraia. O resultado é 2236; somando o que foi retirado, reconstrói 4002."
+                      "misreads": [
+                        {
+                          "value": 3764,
+                          "feedback": "3.764 tira o menor do maior em cada coluna. Quando falta, é preciso trocar."
+                        },
+                        {
+                          "value": 2246,
+                          "feedback": "Uma dezena foi trocada por 10 unidades. Ela precisa sair das dezenas."
+                        },
+                        {
+                          "value": 5768,
+                          "feedback": "5.768 é a soma. A conta é de tirar."
+                        }
+                      ],
+                      "explanation": "4.002 − 1.766 = 2.236. Conferindo: 2.236 + 1.766 = 4.002."
                     },
                     "representationTools": "math-board"
                   }
@@ -5457,10 +5774,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Calcule 4003−1736 e confira pela operação inversa.",
+                    "prompt": "Um álbum tem lugar para 4.003 figurinhas. O Dedé já colou 1.736. Quantas faltam?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "O que falta é a diferença entre 4.003 e 1.736.",
+                      "Nas unidades não dá para tirar 6 de 3. A troca começa no milhar."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5468,10 +5785,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 2267.0,
+                      "value": 2267,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Reagrupe pelas ordens e subtraia. O resultado é 2267; somando o que foi retirado, reconstrói 4003."
+                      "misreads": [
+                        {
+                          "value": 5739,
+                          "feedback": "5.739 é a soma. A pergunta quer o que falta."
+                        },
+                        {
+                          "value": 3733,
+                          "feedback": "3.733 tira o menor do maior em cada coluna. Quando falta, é preciso trocar."
+                        },
+                        {
+                          "value": 2277,
+                          "feedback": "Uma dezena foi trocada por 10 unidades. Ela precisa sair das dezenas."
+                        }
+                      ],
+                      "explanation": "4.003 − 1.736 = 2.267. Conferindo: 2.267 + 1.736 = 4.003."
                     },
                     "representationTools": "math-board"
                   }
@@ -5610,10 +5940,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Calcule 4004−1746 e confira pela operação inversa.",
+                    "prompt": "Uma cidade tinha 4.004 árvores. Depois de uma chuva forte, ficaram 1.746. Quantas árvores caíram?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Tire as que ficaram do total.",
+                      "Nas unidades não dá para tirar 6 de 4. A troca começa no milhar."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5621,10 +5951,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 2258.0,
+                      "value": 2258,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Reagrupe pelas ordens e subtraia. O resultado é 2258; somando o que foi retirado, reconstrói 4004."
+                      "misreads": [
+                        {
+                          "value": 3742,
+                          "feedback": "3.742 tira o menor do maior em cada coluna. Quando falta, é preciso trocar."
+                        },
+                        {
+                          "value": 5750,
+                          "feedback": "5.750 é a soma. As que ficaram fazem parte das 4.004."
+                        },
+                        {
+                          "value": 2268,
+                          "feedback": "Uma dezena foi trocada por 10 unidades. Ela precisa sair das dezenas."
+                        }
+                      ],
+                      "explanation": "4.004 − 1.746 = 2.258. Conferindo: 2.258 + 1.746 = 4.004."
                     },
                     "representationTools": "math-board"
                   }
@@ -5763,10 +6106,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Calcule 4005−1756 e confira pela operação inversa.",
+                    "prompt": "Dois números somam 4.005. Um deles é 1.756. Qual é o outro?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Se você tira um dos números da soma, sobra o outro.",
+                      "Nas unidades não dá para tirar 6 de 5. A troca começa no milhar."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5774,10 +6117,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 2249.0,
+                      "value": 2249,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Reagrupe pelas ordens e subtraia. O resultado é 2249; somando o que foi retirado, reconstrói 4005."
+                      "misreads": [
+                        {
+                          "value": 5761,
+                          "feedback": "5.761 é maior que a soma. O outro número faz parte dos 4.005."
+                        },
+                        {
+                          "value": 3751,
+                          "feedback": "3.751 tira o menor do maior em cada coluna. Quando falta, é preciso trocar."
+                        },
+                        {
+                          "value": 2259,
+                          "feedback": "Uma dezena foi trocada por 10 unidades. Ela precisa sair das dezenas."
+                        }
+                      ],
+                      "explanation": "4.005 − 1.756 = 2.249. Conferindo: 2.249 + 1.756 = 4.005."
                     },
                     "representationTools": "math-board"
                   }
@@ -5916,10 +6272,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um retângulo mede 22 por 16. Divida os dois lados em dezenas e unidades. Qual é a soma das quatro áreas?",
+                    "prompt": "Um canteiro mede 22 por 16 metros. Corte os lados em dezenas e unidades: ficam 4 partes. Quantos metros quadrados tem o canteiro todo?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Comece pela parte maior: 20 por 10.",
+                      "Faça as outras três partes e some as quatro."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5927,10 +6283,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 352.0,
+                      "value": 352,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "As parcelas são 200, 120, 20 e 12; a soma é 352."
+                      "misreads": [
+                        {
+                          "value": 212,
+                          "feedback": "212 junta só as partes A e D. Faltam B e C."
+                        },
+                        {
+                          "value": 38,
+                          "feedback": "38 é 22 mais 16. O canteiro tem 22 fileiras de 16."
+                        },
+                        {
+                          "value": 320,
+                          "feedback": "320 é 20 vezes 16. O lado mede 22."
+                        }
+                      ],
+                      "explanation": "A = 20 × 10 = 200. B = 2 × 10 = 20. C = 20 × 6 = 120. D = 2 × 6 = 12. Tudo junto: 352."
                     },
                     "representationTools": "math-board"
                   }
@@ -6069,10 +6438,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um retângulo mede 23 por 13. Divida os dois lados em dezenas e unidades. Qual é a soma das quatro áreas?",
+                    "prompt": "Um pátio mede 23 por 13 metros. Corte os lados em dezenas e unidades: ficam 4 partes. Quantos metros quadrados tem o pátio todo?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Comece pela parte maior: 20 por 10.",
+                      "Faça as outras três partes e some as quatro."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -6080,10 +6449,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 299.0,
+                      "value": 299,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "As parcelas são 200, 60, 30 e 9; a soma é 299."
+                      "misreads": [
+                        {
+                          "value": 209,
+                          "feedback": "209 junta só as partes A e D. Faltam B e C."
+                        },
+                        {
+                          "value": 260,
+                          "feedback": "260 é 20 vezes 13. O lado mede 23."
+                        },
+                        {
+                          "value": 36,
+                          "feedback": "36 é 23 mais 13. O pátio tem 23 fileiras de 13."
+                        }
+                      ],
+                      "explanation": "A = 20 × 10 = 200. B = 3 × 10 = 30. C = 20 × 3 = 60. D = 3 × 3 = 9. Tudo junto: 299."
                     },
                     "representationTools": "math-board"
                   }
@@ -6222,10 +6604,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um retângulo mede 24 por 14. Divida os dois lados em dezenas e unidades. Qual é a soma das quatro áreas?",
+                    "prompt": "O Dedé fez 24 × 14 assim: 20 × 10 = 200 e 4 × 4 = 16. Ele esqueceu as partes B e C. Quanto elas somam juntas?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "A parte B mede 4 por 10. Quanto dá?",
+                      "A parte C mede 20 por 4. Some com a B."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -6233,10 +6615,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 336.0,
+                      "value": 120,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "As parcelas são 200, 80, 40 e 16; a soma é 336."
+                      "misreads": [
+                        {
+                          "value": 80,
+                          "feedback": "80 é só a parte C, de 20 por 4."
+                        },
+                        {
+                          "value": 40,
+                          "feedback": "40 é só a parte B, de 4 por 10."
+                        },
+                        {
+                          "value": 216,
+                          "feedback": "216 é o que o Dedé já tinha somado."
+                        }
+                      ],
+                      "explanation": "B = 4 × 10 = 40. C = 20 × 4 = 80. 40 + 80 = 120. Com os 216 dele, 24 × 14 = 336."
                     },
                     "representationTools": "math-board"
                   }
@@ -6375,10 +6770,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um retângulo mede 25 por 15. Divida os dois lados em dezenas e unidades. Qual é a soma das quatro áreas?",
+                    "prompt": "Um painel tem 25 por 15 azulejos. Corte os lados em dezenas e unidades: ficam 4 partes. Quantos azulejos há no painel?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Comece pela parte maior: 20 por 10.",
+                      "Faça as outras três partes e some as quatro."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -6386,10 +6781,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 375.0,
+                      "value": 375,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "As parcelas são 200, 100, 50 e 25; a soma é 375."
+                      "misreads": [
+                        {
+                          "value": 225,
+                          "feedback": "225 junta só as partes A e D. Faltam B e C."
+                        },
+                        {
+                          "value": 300,
+                          "feedback": "300 é 20 vezes 15. O lado tem 25."
+                        },
+                        {
+                          "value": 40,
+                          "feedback": "40 é 25 mais 15. O painel tem 25 fileiras de 15."
+                        }
+                      ],
+                      "explanation": "A = 20 × 10 = 200. B = 5 × 10 = 50. C = 20 × 5 = 100. D = 5 × 5 = 25. Tudo junto: 375."
                     },
                     "representationTools": "math-board"
                   }

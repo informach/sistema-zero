@@ -1273,11 +1273,6 @@
         ],
         [
           {
-            "chave": "mo.construtor.oficina-pecas.intermediate",
-            "etapa": 2,
-            "caso": 395
-          },
-          {
             "chave": "laboratorio.l19.vistas",
             "etapa": 1,
             "caso": 292
@@ -1286,6 +1281,11 @@
             "chave": "mo.construtor.oficina-pecas.intermediate",
             "etapa": 3,
             "caso": 396
+          },
+          {
+            "chave": "mo.construtor.oficina-pecas.intermediate",
+            "etapa": 2,
+            "caso": 395
           }
         ],
         [
@@ -1997,6 +1997,11 @@
       "rodadas": [
         [
           {
+            "chave": "laboratorio.l04.regua-e-comprimentos",
+            "etapa": 1,
+            "caso": 275
+          },
+          {
             "chave": "tempo-e-medidas-3",
             "etapa": 1,
             "caso": 237
@@ -2037,16 +2042,6 @@
             "caso": 244
           },
           {
-            "chave": "tempo-e-medidas-3",
-            "etapa": 9,
-            "caso": 245
-          },
-          {
-            "chave": "laboratorio.l04.regua-e-comprimentos",
-            "etapa": 1,
-            "caso": 275
-          },
-          {
             "chave": "tempo-e-medidas-5",
             "etapa": 7,
             "caso": 263
@@ -2065,6 +2060,11 @@
             "chave": "tempo-e-medidas-recuperacao-2",
             "etapa": 2,
             "caso": 271
+          },
+          {
+            "chave": "tempo-e-medidas-3",
+            "etapa": 9,
+            "caso": 245
           }
         ],
         [

@@ -105,7 +105,7 @@
     "id": "3d386ce1-007f-5f05-a045-150401392a1d",
     "atividade": "O peso escondido",
     "etapa": 9,
-    "tipo": "justification"
+    "tipo": "choice"
   },
   {
     "id": "04496291-7f09-5dfb-9048-cf3e815bfbe6",
@@ -165,7 +165,7 @@
     "id": "04496291-7f09-5dfb-9048-cf3e815bfbe6",
     "atividade": "Balanças com números",
     "etapa": 9,
-    "tipo": "justification"
+    "tipo": "choice"
   },
   {
     "id": "caf01fbb-4d7e-58d2-9bd1-0c3af1dade12",
@@ -357,7 +357,7 @@
     "id": "775a19e6-ea53-5e1a-af1a-c32db1fa799a",
     "atividade": "Caminhos com regras",
     "etapa": 9,
-    "tipo": "justification"
+    "tipo": "choice"
   },
   {
     "id": "4b1ccf0d-1b58-5a52-8a95-7a8207d78b73",
@@ -417,7 +417,7 @@
     "id": "4b1ccf0d-1b58-5a52-8a95-7a8207d78b73",
     "atividade": "Labirintos e becos",
     "etapa": 9,
-    "tipo": "justification"
+    "tipo": "choice"
   },
   {
     "id": "1ee7edf2-8d8f-584e-923c-ca45726bc8f0",
@@ -477,7 +477,7 @@
     "id": "1ee7edf2-8d8f-584e-923c-ca45726bc8f0",
     "atividade": "Escolher o caminho",
     "etapa": 9,
-    "tipo": "justification"
+    "tipo": "choice"
   },
   {
     "id": "ac513fa0-1ec9-574a-afaa-5941d5a174de",
@@ -621,7 +621,7 @@
     "id": "bc359594-6be9-530f-9de2-53c67ff28cc0",
     "atividade": "Dobrar, cortar e abrir",
     "etapa": 9,
-    "tipo": "justification"
+    "tipo": "choice"
   },
   {
     "id": "df68e482-ca31-5cbe-9ee8-1075e7b93716",
@@ -765,61 +765,61 @@
     "id": "61f2fe9f-1075-5928-bdc3-145b3c360b99",
     "atividade": "De quantas maneiras?",
     "etapa": 9,
-    "tipo": "justification"
+    "tipo": "numeric"
   },
   {
     "id": "847ef170-b69c-520e-8e3e-4a897903cd76",
     "atividade": "A balança de cabide",
     "etapa": 0,
-    "tipo": "justification"
+    "tipo": "choice"
   },
   {
     "id": "847ef170-b69c-520e-8e3e-4a897903cd76",
     "atividade": "A balança de cabide",
     "etapa": 1,
-    "tipo": "justification"
+    "tipo": "numeric"
   },
   {
     "id": "847ef170-b69c-520e-8e3e-4a897903cd76",
     "atividade": "A balança de cabide",
     "etapa": 2,
-    "tipo": "justification"
+    "tipo": "ordering"
   },
   {
     "id": "f9af3a48-a400-518c-84fb-c9f6b21cb915",
     "atividade": "A contagem da casa",
     "etapa": 0,
-    "tipo": "justification"
+    "tipo": "numeric"
   },
   {
     "id": "f9af3a48-a400-518c-84fb-c9f6b21cb915",
     "atividade": "A contagem da casa",
     "etapa": 1,
-    "tipo": "justification"
+    "tipo": "numeric"
   },
   {
     "id": "f9af3a48-a400-518c-84fb-c9f6b21cb915",
     "atividade": "A contagem da casa",
     "etapa": 2,
-    "tipo": "justification"
+    "tipo": "numeric"
   },
   {
     "id": "85387bbf-2a6e-52c1-aee5-c53150185fd2",
     "atividade": "Um dia medido",
     "etapa": 0,
-    "tipo": "justification"
+    "tipo": "choice"
   },
   {
     "id": "85387bbf-2a6e-52c1-aee5-c53150185fd2",
     "atividade": "Um dia medido",
     "etapa": 1,
-    "tipo": "justification"
+    "tipo": "numeric"
   },
   {
     "id": "85387bbf-2a6e-52c1-aee5-c53150185fd2",
     "atividade": "Um dia medido",
     "etapa": 2,
-    "tipo": "justification"
+    "tipo": "choice"
   },
   {
     "id": "5b176c11-7b14-5f90-8428-065783c4243e",
@@ -975,7 +975,7 @@
     "id": "02de76f6-7970-5c96-9547-51a8da9dd50a",
     "atividade": "Giros e voltas",
     "etapa": 9,
-    "tipo": "justification"
+    "tipo": "choice"
   },
   {
     "id": "ddab3072-fef0-565a-8b82-90a5ca6a40d5",
@@ -1071,7 +1071,7 @@
     "id": "81c0afd4-093f-5f64-b2ed-a627f448b822",
     "atividade": "Padrões que dão voltas",
     "etapa": 9,
-    "tipo": "justification"
+    "tipo": "choice"
   },
   {
     "id": "e609df72-c4f0-53ce-a13e-6a41126398e8",
@@ -1263,7 +1263,7 @@
     "id": "99fbb73a-4db3-5cbc-83dd-03fff63bd1bd",
     "atividade": "Completar a tabela",
     "etapa": 9,
-    "tipo": "justification"
+    "tipo": "choice"
   },
   {
     "id": "67355956-9acb-5757-90d8-fa8db64e6367",
@@ -1323,7 +1323,7 @@
     "id": "67355956-9acb-5757-90d8-fa8db64e6367",
     "atividade": "Perguntas para a tabela",
     "etapa": 9,
-    "tipo": "justification"
+    "tipo": "choice"
   },
   {
     "id": "d1487c29-7d4b-5c17-ad96-625b447f247d",
@@ -1353,7 +1353,7 @@
     "id": "d1487c29-7d4b-5c17-ad96-625b447f247d",
     "atividade": "Horas e minutos",
     "etapa": 4,
-    "tipo": "numeric"
+    "tipo": "choice"
   },
   {
     "id": "d1487c29-7d4b-5c17-ad96-625b447f247d",
@@ -1479,7 +1479,7 @@
     "id": "c489b148-c837-5bdf-9a8c-3dec9de0dc49",
     "atividade": "Comprimentos",
     "etapa": 9,
-    "tipo": "justification"
+    "tipo": "choice"
   },
   {
     "id": "f48c33a1-b407-5669-96e5-07f0e270ec64",
@@ -1539,7 +1539,7 @@
     "id": "f48c33a1-b407-5669-96e5-07f0e270ec64",
     "atividade": "Peso e capacidade",
     "etapa": 9,
-    "tipo": "justification"
+    "tipo": "choice"
   },
   {
     "id": "1b268860-87ca-5e13-a0b0-84f56d6fa05a",
@@ -1599,7 +1599,7 @@
     "id": "1b268860-87ca-5e13-a0b0-84f56d6fa05a",
     "atividade": "Medir para resolver",
     "etapa": 9,
-    "tipo": "justification"
+    "tipo": "numeric"
   },
   {
     "id": "910c38d5-f1e0-51a6-ac22-4e41df215aef",
@@ -1623,7 +1623,7 @@
     "id": "29d8b24a-2c23-5fd9-9074-04b58e3f3c63",
     "atividade": "Tempo e medidas: novo encontro 2",
     "etapa": 0,
-    "tipo": "numeric"
+    "tipo": "choice"
   },
   {
     "id": "29d8b24a-2c23-5fd9-9074-04b58e3f3c63",
@@ -1863,7 +1863,7 @@
     "id": "1db61ccc-5aee-5a03-b2b3-12fd7582f070",
     "atividade": "Intermediário · Desafio 18",
     "etapa": 0,
-    "tipo": "numeric"
+    "tipo": "choice"
   },
   {
     "id": "b34a8871-c15f-50bc-a3eb-1ccaef4072e6",
@@ -1887,7 +1887,7 @@
     "id": "db06159e-4f52-52b9-8caf-a1adab82a380",
     "atividade": "Intermediário · Desafio 22",
     "etapa": 0,
-    "tipo": "numeric"
+    "tipo": "choice"
   },
   {
     "id": "2f4d0970-72f1-519d-9eda-e16f13e23846",
@@ -1899,7 +1899,7 @@
     "id": "8986340e-b66f-5d03-9930-5c63c98abddd",
     "atividade": "Intermediário · Desafio 24",
     "etapa": 0,
-    "tipo": "numeric"
+    "tipo": "choice"
   },
   {
     "id": "99bfab37-7e22-5fa2-85bc-fc4e60d1ce5d",
@@ -2139,31 +2139,31 @@
     "id": "6a08cac9-2d47-5e2c-8544-9ef848e55f9b",
     "atividade": "Intermediário · Desafio 64",
     "etapa": 0,
-    "tipo": "justification"
+    "tipo": "choice"
   },
   {
     "id": "0e95fc73-421e-5111-bfa2-ffe0f73bc8fd",
     "atividade": "Intermediário · Desafio 65",
     "etapa": 0,
-    "tipo": "numeric"
+    "tipo": "choice"
   },
   {
     "id": "1b96fe11-7100-5108-a016-07d8bee0c4a7",
     "atividade": "Intermediário · Desafio 66",
     "etapa": 0,
-    "tipo": "numeric"
+    "tipo": "choice"
   },
   {
     "id": "067c23c3-0d65-506e-b765-efa1ddf40e88",
     "atividade": "Intermediário · Desafio 67",
     "etapa": 0,
-    "tipo": "numeric"
+    "tipo": "choice"
   },
   {
     "id": "d9bc1f13-9ac8-57a7-9d52-d1ab8b69d396",
     "atividade": "Intermediário · Desafio 68",
     "etapa": 0,
-    "tipo": "numeric"
+    "tipo": "choice"
   },
   {
     "id": "27796ca0-f8b1-5952-8181-0bb7c041300e",
@@ -2289,25 +2289,25 @@
     "id": "afcac001-c8f7-5ec2-9731-f25bbf63c4ae",
     "atividade": "Intermediário · Desafio 89",
     "etapa": 0,
-    "tipo": "numeric"
+    "tipo": "choice"
   },
   {
     "id": "2ba65380-e8c4-5384-959e-a2b4c613c915",
     "atividade": "Intermediário · Desafio 90",
     "etapa": 0,
-    "tipo": "numeric"
+    "tipo": "choice"
   },
   {
     "id": "faba73b7-0b3b-5f11-a71e-637bc0ae92ba",
     "atividade": "Intermediário · Desafio 91",
     "etapa": 0,
-    "tipo": "numeric"
+    "tipo": "choice"
   },
   {
     "id": "51a5346c-1ecc-535e-a6e4-8d290805eb54",
     "atividade": "Intermediário · Desafio 92",
     "etapa": 0,
-    "tipo": "numeric"
+    "tipo": "choice"
   },
   {
     "id": "ed8db0cf-3544-5109-a319-36e851ff67d0",
@@ -2319,7 +2319,7 @@
     "id": "828c812b-c037-520f-a8c6-eb725109adaf",
     "atividade": "Intermediário · Desafio 94",
     "etapa": 0,
-    "tipo": "numeric"
+    "tipo": "choice"
   },
   {
     "id": "3a2bd381-f9c4-5367-a3cf-829c02dd3d8c",
@@ -2337,7 +2337,7 @@
     "id": "5bc37072-17ef-50c6-9d00-b4f49a8abd96",
     "atividade": "Intermediário · Desafio 97",
     "etapa": 0,
-    "tipo": "numeric"
+    "tipo": "choice"
   },
   {
     "id": "ce090af0-57f6-505a-af88-bebbeed6d695",
@@ -2379,6 +2379,6 @@
     "id": "d1f91fee-1b5d-5880-ab07-0ff7d88fbcfd",
     "atividade": "Oficina de peças · Intermediário",
     "etapa": 2,
-    "tipo": "justification"
+    "tipo": "choice"
   }
 ]

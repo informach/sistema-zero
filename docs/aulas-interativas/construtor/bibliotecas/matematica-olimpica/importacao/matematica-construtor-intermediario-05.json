@@ -85,10 +85,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é o resto de 1046 dividido por 7?",
+                    "prompt": "São 1.046 adesivos em pacotes de 7. Quantos adesivos sobram depois de encher todos os pacotes que der?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "100 pacotes levam 700 adesivos. Tire 700 e veja quanto resta.",
+                      "Tire agora grupos de 70 e depois de 7, até restar menos que 7."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -96,10 +96,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 3.0,
+                      "value": 3,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "1046=7×149+3."
+                      "misreads": [
+                        {
+                          "value": 149,
+                          "feedback": "149 é o número de pacotes cheios. A pergunta quer os que sobram."
+                        },
+                        {
+                          "value": 4,
+                          "feedback": "4 é o que falta para encher mais um pacote."
+                        },
+                        {
+                          "value": 10,
+                          "feedback": "Com 10 ainda dá para encher mais um pacote de 7."
+                        }
+                      ],
+                      "explanation": "149 pacotes de 7 usam 1.043 adesivos. 1.046 − 1.043 = 3 sobram."
                     },
                     "representationTools": "math-board"
                   }
@@ -238,10 +251,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é o resto de 1063 dividido por 7?",
+                    "prompt": "São 1.063 adesivos em pacotes de 7. Quantos pacotes ficam cheios?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "100 pacotes levam 700 adesivos. Restam 363.",
+                      "50 pacotes levam 350. Quantos adesivos restam? Dá para mais um pacote?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -249,10 +262,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 6.0,
+                      "value": 151,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "1063=7×151+6."
+                      "misreads": [
+                        {
+                          "value": 6,
+                          "feedback": "6 são os adesivos que sobram. A pergunta quer pacotes."
+                        },
+                        {
+                          "value": 152,
+                          "feedback": "152 pacotes pedem 1.064 adesivos. Falta 1."
+                        },
+                        {
+                          "value": 150,
+                          "feedback": "150 pacotes usam 1.050. Restam 13, e ainda dá para encher mais."
+                        }
+                      ],
+                      "explanation": "151 pacotes de 7 usam 1.057 adesivos. Sobram 6, que não enchem outro."
                     },
                     "representationTools": "math-board"
                   }
@@ -391,10 +417,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é o resto de 1084 dividido por 7?",
+                    "prompt": "São 1.084 adesivos em pacotes de 7. O último pacote não ficou cheio. Quantos adesivos faltam para encher esse pacote?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Tire grupos de 7 até restar menos que 7. Quantos adesivos restam?",
+                      "Os que restaram estão no último pacote. Quanto falta para 7?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -402,10 +428,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 6.0,
+                      "value": 1,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "1084=7×154+6."
+                      "misreads": [
+                        {
+                          "value": 6,
+                          "feedback": "6 são os adesivos que já estão no último pacote."
+                        },
+                        {
+                          "value": 7,
+                          "feedback": "O último pacote já tem alguns. Não faltam os 7."
+                        },
+                        {
+                          "value": 154,
+                          "feedback": "154 é o número de pacotes cheios."
+                        }
+                      ],
+                      "explanation": "154 pacotes usam 1.078. Restam 6 no último. 7 − 6 = 1 adesivo falta."
                     },
                     "representationTools": "math-board"
                   }
@@ -544,10 +583,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é o resto de 1105 dividido por 7?",
+                    "prompt": "São 1.105 adesivos. Cada envelope leva 7. Quantos envelopes são precisos para guardar todos?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Forme os grupos de 7. Quantos grupos cheios você fez?",
+                      "Restou adesivo? Ele também precisa de um envelope."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -555,10 +594,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 6.0,
+                      "value": 158,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "1105=7×157+6."
+                      "misreads": [
+                        {
+                          "value": 157,
+                          "feedback": "157 envelopes guardam 1.099. Ainda há adesivos de fora."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "6 são os adesivos do último envelope."
+                        },
+                        {
+                          "value": 150,
+                          "feedback": "150 envelopes guardam 1.050. Faltam 55 adesivos."
+                        }
+                      ],
+                      "explanation": "157 envelopes guardam 1.099. Os 6 que restam precisam de mais um: 158."
                     },
                     "representationTools": "math-board"
                   }
@@ -697,10 +749,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma caixa suporta 2 kg. Já contém 1650 g. Quantos gramas ainda pode receber?",
+                    "prompt": "Uma caixa aguenta 2 quilos. Já há 1.650 gramas dentro dela. Quantos gramas ainda cabem?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Passe os 2 quilos para gramas.",
+                      "Quanto falta de 1.650 até esse número?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -711,10 +763,23 @@
                       }
                     },
                     "solution": {
-                      "value": 350.0,
+                      "value": 350,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "O limite é 2000 g; subtraindo a massa presente, sobram 350 g."
+                      "misreads": [
+                        {
+                          "value": 1648,
+                          "feedback": "1.648 é 1.650 menos 2. Os 2 são quilos. Passe para gramas."
+                        },
+                        {
+                          "value": 450,
+                          "feedback": "1.650 mais 450 dá 2.100. Passou de 2 quilos."
+                        },
+                        {
+                          "value": 3650,
+                          "feedback": "3.650 junta tudo. A pergunta quer quanto ainda cabe."
+                        }
+                      ],
+                      "explanation": "2 quilos são 2.000 gramas. 2.000 − 1.650 = 350."
                     },
                     "representationTools": "math-board"
                   }
@@ -853,10 +918,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma caixa suporta 3 kg. Já contém 2650 g. Quantos gramas ainda pode receber?",
+                    "prompt": "Uma mochila aguenta 3 quilos. Dentro há dois livros de 1.200 gramas cada um. Quantos gramas ainda cabem?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Quanto pesam os dois livros juntos?",
+                      "3 quilos são 3.000 gramas. Quanto falta?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -867,10 +932,23 @@
                       }
                     },
                     "solution": {
-                      "value": 350.0,
+                      "value": 600,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "O limite é 3000 g; subtraindo a massa presente, sobram 350 g."
+                      "misreads": [
+                        {
+                          "value": 1800,
+                          "feedback": "1.800 tira só um livro. São dois."
+                        },
+                        {
+                          "value": 2400,
+                          "feedback": "2.400 é o peso dos dois livros. Quanto falta para 3 quilos?"
+                        },
+                        {
+                          "value": 400,
+                          "feedback": "400 falta de 2.600 até 3.000. Os livros pesam 2.400."
+                        }
+                      ],
+                      "explanation": "Os livros pesam 2.400 gramas. 3 quilos são 3.000. 3.000 − 2.400 = 600."
                     },
                     "representationTools": "math-board"
                   }
@@ -1009,10 +1087,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma caixa suporta 4 kg. Já contém 3650 g. Quantos gramas ainda pode receber?",
+                    "prompt": "Uma sacola aguenta 4 quilos. Já há 3.650 gramas nela. Cada pacote de biscoito pesa 100 gramas. Quantos pacotes inteiros ainda cabem?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "4 quilos são 4.000 gramas. Quanto ainda cabe?",
+                      "Ponha um pacote de 100 de cada vez, sem passar."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1023,10 +1101,23 @@
                       }
                     },
                     "solution": {
-                      "value": 350.0,
+                      "value": 3,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "O limite é 4000 g; subtraindo a massa presente, sobram 350 g."
+                      "misreads": [
+                        {
+                          "value": 350,
+                          "feedback": "350 são os gramas que ainda cabem. A pergunta quer pacotes."
+                        },
+                        {
+                          "value": 4,
+                          "feedback": "Com 4 pacotes a sacola passa de 4 quilos."
+                        },
+                        {
+                          "value": 2,
+                          "feedback": "Depois de 2 pacotes ainda cabem 150 gramas."
+                        }
+                      ],
+                      "explanation": "Faltam 350 gramas para 4 quilos. Cabem 3 pacotes de 100, e sobram 50 gramas."
                     },
                     "representationTools": "math-board"
                   }
@@ -1165,10 +1256,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma caixa suporta 5 kg. Já contém 4650 g. Quantos gramas ainda pode receber?",
+                    "prompt": "Uma caixa aguenta 5 quilos. Já há 4.650 gramas nela. O Dedé quer pôr um livro de 500 gramas. De quantos gramas o peso vai passar?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Quanto pesa tudo junto, com o livro?",
+                      "5 quilos são 5.000 gramas. Quanto passou?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1179,10 +1270,23 @@
                       }
                     },
                     "solution": {
-                      "value": 350.0,
+                      "value": 150,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "O limite é 5000 g; subtraindo a massa presente, sobram 350 g."
+                      "misreads": [
+                        {
+                          "value": 350,
+                          "feedback": "350 é o que ainda cabia. O livro pesa mais que isso."
+                        },
+                        {
+                          "value": 500,
+                          "feedback": "500 é o livro inteiro. Uma parte do peso ainda cabia."
+                        },
+                        {
+                          "value": 5150,
+                          "feedback": "5.150 é o peso todo. A pergunta quer quanto passa de 5 quilos."
+                        }
+                      ],
+                      "explanation": "4.650 + 500 = 5.150 gramas. 5 quilos são 5.000. Passa 150."
                     },
                     "representationTools": "math-board"
                   }
@@ -1321,24 +1425,40 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um evento começa às 9h45 e dura 70 minutos. Em quantos minutos passa das 10h?",
+                    "prompt": "O jogo começou às 9h45 e durou 70 minutos. A que horas acabou?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Quantos minutos faltam das 9h45 até as 10h?",
+                      "Dos 70, quantos ainda sobram depois das 10h?"
                     ],
-                    "kind": "numeric",
+                    "kind": "choice",
                     "config": {
-                      "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"],
-                      "unit": {
-                        "symbol": "min"
-                      }
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "10h15"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "10h55"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "11h15"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "9h115"
+                        }
+                      ]
                     },
                     "solution": {
-                      "value": 55.0,
-                      "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Faltam 15 minutos para as dez. Restam 70−15=55 minutos."
+                      "answerId": "opcao-2",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "10h15 é só 30 minutos depois. Faltam 40.",
+                        "opcao-3": "11h15 é 90 minutos depois. Passou 20.",
+                        "opcao-4": "Não existe 9h115. Depois de 60 minutos começa outra hora."
+                      },
+                      "explanation": "Das 9h45 às 10h são 15 minutos. Faltam 55: 10h55."
                     },
                     "representationTools": "math-board"
                   }
@@ -1477,24 +1597,37 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um evento começa às 9h45 e dura 75 minutos. Em quantos minutos passa das 10h?",
-                    "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
-                    ],
-                    "kind": "numeric",
+                    "prompt": "Uma peça de teatro começou às 9h45 e durou 1 hora e 15 minutos. A que horas acabou?",
+                    "hints": ["Ande 1 hora a partir das 9h45.", "Some os 15 minutos que faltam."],
+                    "kind": "choice",
                     "config": {
-                      "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"],
-                      "unit": {
-                        "symbol": "min"
-                      }
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "10h45"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "10h60"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "11h"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "11h15"
+                        }
+                      ]
                     },
                     "solution": {
-                      "value": 60.0,
-                      "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Faltam 15 minutos para as dez. Restam 75−15=60 minutos."
+                      "answerId": "opcao-3",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "10h45 é 1 hora depois. Faltam 15 minutos.",
+                        "opcao-2": "Não existe 10h60. Quando chegam 60 minutos, começa outra hora.",
+                        "opcao-4": "11h15 é 1 hora e meia depois. Passou 15 minutos."
+                      },
+                      "explanation": "1 hora depois são 10h45. Mais 15 minutos: 11h."
                     },
                     "representationTools": "math-board"
                   }
@@ -1633,24 +1766,40 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um evento começa às 9h45 e dura 80 minutos. Em quantos minutos passa das 10h?",
+                    "prompt": "Um filme durou 80 minutos e acabou às 11h05. A que horas ele começou?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "80 minutos são 1 hora e 20. Volte 1 hora a partir das 11h05.",
+                      "Agora volte os 20 minutos que faltam."
                     ],
-                    "kind": "numeric",
+                    "kind": "choice",
                     "config": {
-                      "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"],
-                      "unit": {
-                        "symbol": "min"
-                      }
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "10h25"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "9h45"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "12h25"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "10h05"
+                        }
+                      ]
                     },
                     "solution": {
-                      "value": 65.0,
-                      "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Faltam 15 minutos para as dez. Restam 80−15=65 minutos."
+                      "answerId": "opcao-2",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Das 10h25 às 11h05 são 40 minutos. O filme durou 80.",
+                        "opcao-3": "12h25 é depois do fim. Ande para trás.",
+                        "opcao-4": "Das 10h05 às 11h05 é 1 hora. Faltam 20 minutos."
+                      },
+                      "explanation": "Voltando 1 hora: 10h05. Voltando mais 20 minutos: 9h45."
                     },
                     "representationTools": "math-board"
                   }
@@ -1789,24 +1938,40 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um evento começa às 9h45 e dura 85 minutos. Em quantos minutos passa das 10h?",
+                    "prompt": "Um ônibus sai às 9h45. Ele roda 85 minutos e faz uma parada de 10 minutos no meio. A que horas ele chega?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "A parada também conta. Quantos minutos são ao todo?",
+                      "Leve o relógio até as 10h e veja quantos minutos sobram."
                     ],
-                    "kind": "numeric",
+                    "kind": "choice",
                     "config": {
-                      "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"],
-                      "unit": {
-                        "symbol": "min"
-                      }
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "11h10"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "11h"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "11h20"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "10h95"
+                        }
+                      ]
                     },
                     "solution": {
-                      "value": 70.0,
-                      "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Faltam 15 minutos para as dez. Restam 85−15=70 minutos."
+                      "answerId": "opcao-3",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "11h10 esquece a parada de 10 minutos.",
+                        "opcao-2": "11h tira a parada. O ônibus fica parado, e o tempo passa.",
+                        "opcao-4": "Não existe 10h95. Depois de 60 minutos começa outra hora."
+                      },
+                      "explanation": "Ao todo são 85 + 10 = 95 minutos. 15 levam até as 10h. Faltam 80: 11h20."
                     },
                     "representationTools": "math-board"
                   }
@@ -1945,10 +2110,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Com 12 quadradinhos, forme um retângulo com lados inteiros. Qual é o menor perímetro?",
+                    "prompt": "Com 12 quadradinhos, monte um retângulo sem sobrar nenhum. Qual é o menor contorno que ele pode ter?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Mude o formato e conte o contorno de cada um.",
+                      "O contorno diminui quando os lados ficam quase iguais. Teste."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1956,10 +2121,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 14.0,
+                      "value": 14,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Os pares de lados são 1×12, 2×6 e 3×4, com perímetros 26, 16 e 14."
+                      "misreads": [
+                        {
+                          "value": 26,
+                          "feedback": "26 é o contorno da fila de 12. É o maior de todos."
+                        },
+                        {
+                          "value": 16,
+                          "feedback": "16 é o do retângulo de 2 por 6. Há um menor."
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "12 é o número de quadradinhos. Conte a linha de fora."
+                        }
+                      ],
+                      "explanation": "1 por 12 tem contorno 26. 2 por 6 tem 16. 3 por 4 tem 14, o menor."
                     },
                     "representationTools": "math-board"
                   }
@@ -2098,21 +2276,35 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é a soma dos ângulos internos de um polígono convexo com 5 lados?",
+                    "prompt": "Dobre a folha duas vezes, bem alinhada. O canto que se forma cabe certinho no canto de um quadrado?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Dobre duas vezes e ponha o quadrado amarelo no canto.",
+                      "Sobra espaço entre os dois ou eles se encaixam?"
                     ],
-                    "kind": "numeric",
+                    "kind": "choice",
                     "config": {
-                      "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"]
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Não, ele é mais aberto"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Não, ele é mais fechado"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Sim, é um canto reto"
+                        }
+                      ]
                     },
                     "solution": {
-                      "value": 540.0,
-                      "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "São 3 triângulos de 180°: 540°."
+                      "answerId": "opcao-3",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Compare com o canto da folha. A dobra ficou bem alinhada.",
+                        "opcao-2": "Mais fechado seria dobrar também pela diagonal."
+                      },
+                      "explanation": "As duas dobras repartem a volta inteira em 4 partes iguais. Cada parte é um canto reto, como o do quadrado."
                     },
                     "representationTools": "math-board"
                   }
@@ -2251,10 +2443,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é a soma dos ângulos internos de um polígono convexo com 6 lados?",
+                    "prompt": "Quantos cantos retos tem esta figura?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Canto reto é igual ao canto de um quadrado. Teste cada um.",
+                      "Toque nos cantos. O quadrado amarelo mostra se encaixa."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2262,10 +2454,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 720.0,
+                      "value": 2,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "São 4 triângulos de 180°: 720°."
+                      "misreads": [
+                        {
+                          "value": 5,
+                          "feedback": "5 são todos os cantos. Nem todos são retos."
+                        },
+                        {
+                          "value": 3,
+                          "feedback": "O canto de cima é mais aberto que o do quadrado."
+                        },
+                        {
+                          "value": 4,
+                          "feedback": "Os dois cantos do lado do telhado são mais abertos que o do quadrado."
+                        }
+                      ],
+                      "explanation": "Só os dois cantos de baixo encaixam no canto do quadrado: 2 cantos retos."
                     },
                     "representationTools": "math-board"
                   }
@@ -2404,10 +2609,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é a soma dos ângulos internos de um polígono convexo com 7 lados?",
+                    "prompt": "Cortaram uma ponta deste quadrado. Quantos cantos retos ficaram?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Teste primeiro os cantos longe do corte.",
+                      "Agora teste os dois cantos novos. Eles encaixam no quadrado?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2415,10 +2620,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 900.0,
+                      "value": 3,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "São 5 triângulos de 180°: 900°."
+                      "misreads": [
+                        {
+                          "value": 4,
+                          "feedback": "4 eram os cantos do quadrado inteiro. Um foi cortado."
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "5 são todos os cantos da figura nova. Dois são mais abertos."
+                        },
+                        {
+                          "value": 2,
+                          "feedback": "Falta 1. Teste os cantos longe do corte."
+                        }
+                      ],
+                      "explanation": "O corte tirou 1 canto reto e fez dois mais abertos. Ficaram 3 cantos retos."
                     },
                     "representationTools": "math-board"
                   }
@@ -2557,21 +2775,40 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é a soma dos ângulos internos de um polígono convexo com 8 lados?",
+                    "prompt": "Quais destas figuras têm 4 cantos retos?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Toque numa figura para testar um canto dela.",
+                      "Teste também a figura inclinada. O quadrado amarelo gira junto."
                     ],
-                    "kind": "numeric",
+                    "kind": "choice",
                     "config": {
-                      "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"]
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Só a figura C"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "As figuras A e C"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "As figuras B e D"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "Todas as quatro"
+                        }
+                      ]
                     },
                     "solution": {
-                      "value": 1080.0,
-                      "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "São 6 triângulos de 180°: 1080°."
+                      "answerId": "opcao-2",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "A figura A está inclinada. Girar não muda os cantos dela.",
+                        "opcao-3": "Teste os cantos delas. Uns são mais fechados e outros mais abertos.",
+                        "opcao-4": "Todas têm 4 cantos. Nem todos são retos."
+                      },
+                      "explanation": "A é um quadrado inclinado e C é um retângulo. Os cantos das duas são retos."
                     },
                     "representationTools": "math-board"
                   }
@@ -2710,10 +2947,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é a menor quantidade de peças que garante pelo menos quatro numa mesma caixa, usando 2 caixas?",
+                    "prompt": "O Dedé guarda bolinhas em 2 caixas, sem olhar. Quantas bolinhas ele precisa guardar para ter certeza de que uma das caixas ficou com 4 ou mais?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Pense no maior azar: quantas cabem sem nenhuma caixa chegar a 4?",
+                      "E se vier mais uma bolinha?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2721,10 +2958,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 7.0,
+                      "value": 7,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Sem quatro, cabem no máximo três por caixa: 6; mais uma garante quatro."
+                      "misreads": [
+                        {
+                          "value": 4,
+                          "feedback": "Com 4, podem ficar 2 em cada caixa."
+                        },
+                        {
+                          "value": 8,
+                          "feedback": "Com 7 já dá certeza. Tente pôr 7 sem deixar 4 juntas."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "Com 6, podem ficar 3 em cada caixa."
+                        }
+                      ],
+                      "explanation": "No maior azar ficam 3 em cada caixa: 6. A próxima faz 4 em uma delas: 7."
                     },
                     "representationTools": "math-board"
                   }
@@ -2863,10 +3113,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é a menor quantidade de peças que garante pelo menos quatro numa mesma caixa, usando 3 caixas?",
+                    "prompt": "A Debinha guarda bolinhas em 3 caixas, sem olhar. Quantas bolinhas ela precisa guardar para ter certeza de que uma das caixas ficou com 4 ou mais?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Pense no maior azar: quantas cabem sem nenhuma caixa chegar a 4?",
+                      "E se vier mais uma bolinha?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2874,10 +3124,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 10.0,
+                      "value": 10,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Sem quatro, cabem no máximo três por caixa: 9; mais uma garante quatro."
+                      "misreads": [
+                        {
+                          "value": 9,
+                          "feedback": "Com 9, podem ficar 3 em cada caixa."
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "Com 10 já dá certeza. Tente pôr 10 sem deixar 4 juntas."
+                        },
+                        {
+                          "value": 4,
+                          "feedback": "Com 4, elas podem ficar espalhadas pelas caixas."
+                        }
+                      ],
+                      "explanation": "No maior azar ficam 3 em cada caixa: 9. A próxima faz 4 em uma delas: 10."
                     },
                     "representationTools": "math-board"
                   }
@@ -3016,10 +3279,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é a menor quantidade de peças que garante pelo menos quatro numa mesma caixa, usando 4 caixas?",
+                    "prompt": "Numa gaveta há muitas meias de 4 cores. O Dedé tira meias sem olhar. Quantas ele precisa tirar para ter certeza de ter 3 da mesma cor?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Pense no maior azar: quantas podem sair sem ter 3 da mesma cor?",
+                      "E se ele tirar mais uma?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3027,10 +3290,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 13.0,
+                      "value": 9,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Sem quatro, cabem no máximo três por caixa: 12; mais uma garante quatro."
+                      "misreads": [
+                        {
+                          "value": 3,
+                          "feedback": "As 3 primeiras podem ser de cores diferentes."
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "Com 9 já dá certeza. Tente tirar 9 sem ter 3 iguais."
+                        },
+                        {
+                          "value": 8,
+                          "feedback": "Com 8, podem sair 2 de cada cor."
+                        }
+                      ],
+                      "explanation": "No maior azar saem 2 de cada cor: 8. A próxima faz 3 da mesma cor: 9."
                     },
                     "representationTools": "math-board"
                   }
@@ -3169,10 +3445,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é a menor quantidade de peças que garante pelo menos quatro numa mesma caixa, usando 5 caixas?",
+                    "prompt": "Um pote tem muitas balas de 5 sabores. A Debinha tira balas sem olhar. Quantas ela precisa tirar para ter certeza de ter 2 do mesmo sabor?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Pense no maior azar: quantas podem sair sem repetir o sabor?",
+                      "E se ela tirar mais uma?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3180,10 +3456,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 16.0,
+                      "value": 6,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Sem quatro, cabem no máximo três por caixa: 15; mais uma garante quatro."
+                      "misreads": [
+                        {
+                          "value": 2,
+                          "feedback": "As 2 primeiras podem ser de sabores diferentes."
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "Com 5, pode sair uma de cada sabor."
+                        },
+                        {
+                          "value": 10,
+                          "feedback": "Com 6 já dá certeza. Tente tirar 6 sem repetir o sabor."
+                        }
+                      ],
+                      "explanation": "No maior azar sai uma de cada sabor: 5. A próxima repete algum: 6."
                     },
                     "representationTools": "math-board"
                   }
@@ -3281,7 +3570,7 @@
           },
           {
             "key": "transferir",
-            "statement": "Aplicar a relação em um caso diferente e justificar por fala, desenho ou escrita.",
+            "statement": "Registrar a resposta e observar a devolutiva para revisar a estratégia.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -3338,21 +3627,31 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Antes de montar, as peças têm, respectivamente, 3, 6, 2, 1 unidades. Quantas unidades há ao todo? Conte todas as camadas.",
-                    "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
-                    ],
+                    "prompt": "As peças têm 3, 6, 2 e 1 cubinhos. Quantos cubinhos há ao todo?",
+                    "hints": ["Junte as duas peças maiores.", "Some as duas que faltam."],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 12.0,
+                      "value": 12,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Some as células de cada peça. O alvo completo tem 3×2×2=12 unidades."
+                      "misreads": [
+                        {
+                          "value": 4,
+                          "feedback": "4 é o número de peças. Conte os cubinhos de cada uma."
+                        },
+                        {
+                          "value": 11,
+                          "feedback": "Falta 1. Há uma peça de 1 cubinho só."
+                        },
+                        {
+                          "value": 9,
+                          "feedback": "9 são só as duas primeiras peças."
+                        }
+                      ],
+                      "explanation": "3 + 6 + 2 + 1 = 12 cubinhos."
                     },
                     "representationTools": "math-board",
                     "figure": {
@@ -3509,11 +3808,10 @@
                   "interaction": {
                     "version": 1,
                     "kind": "pieces",
-                    "prompt": "Cubra o alvo com todas as peças, sem sobreposição e sem espaços vazios.",
+                    "prompt": "Encha a caixa com as 4 peças. Não pode sobrar buraco nem pôr uma peça em cima da outra.",
                     "hints": [
-                      "Procure os cantos e as bordas do alvo.",
-                      "Compare a peça escolhida em outra orientação.",
-                      "Nos sólidos, confira também uma vista diferente antes de concluir."
+                      "A peça 2 já está no lugar. Olhe os buracos que ficaram em cada andar.",
+                      "Ponha a estrela da peça 1 no andar de cima, na fileira de baixo, à esquerda."
                     ],
                     "config": {
                       "challenge": {
@@ -3654,24 +3952,35 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Duas construções diferentes podem ter a mesma vista de frente? Mostre um exemplo e diga qual outra informação ajudaria a distingui-las.",
+                    "prompt": "Vistas de frente, estas duas construções são iguais. Que outra vista mostra a diferença entre elas?",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Toque em \"Ver de cima\" e compare as duas.",
+                      "Alguma tem cubos escondidos atrás?"
                     ],
-                    "kind": "justification",
+                    "kind": "choice",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "A vista de cima"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Nenhuma: elas são iguais"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "A vista de frente, mais de perto"
+                        }
+                      ]
                     },
                     "solution": {
-                      "sampleResponse": "Sim. Uma fileira de dois cubos e duas fileiras idênticas colocadas uma atrás da outra têm a mesma vista frontal de altura um. Uma vista superior ou lateral pode revelar a profundidade.",
-                      "rubric": [
-                        "Constrói ou descreve dois exemplos válidos.",
-                        "Confere a mesma projeção frontal.",
-                        "Aponta uma informação que distingue os exemplos."
-                      ],
-                      "explanation": "Sim. Uma fileira de dois cubos e duas fileiras idênticas colocadas uma atrás da outra têm a mesma vista frontal de altura um. Uma vista superior ou lateral pode revelar a profundidade."
+                      "answerId": "opcao-1",
+                      "feedbackByChoiceId": {
+                        "opcao-2": "Uma tem 2 cubos e a outra tem 4. Mude a vista e compare.",
+                        "opcao-3": "De perto ou de longe, a frente das duas é a mesma."
+                      },
+                      "explanation": "De frente aparecem 2 quadrados nas duas. De cima, uma mostra 2 e a outra mostra 4."
                     },
                     "representationTools": "math-board"
                   }

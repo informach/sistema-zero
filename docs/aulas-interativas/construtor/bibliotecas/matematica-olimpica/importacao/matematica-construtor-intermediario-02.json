@@ -111,7 +111,7 @@
           },
           {
             "key": "resposta.tempo-e-medidas-3-10",
-            "statement": "Registrar uma explicação própria e comparar com os critérios de revisão.",
+            "statement": "Registrar a resposta e observar a devolutiva para revisar a estratégia.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -182,11 +182,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma fita tem 2 metros. Cortam-se 60 centímetros. Quantos centímetros sobram?",
+                    "prompt": "Uma fita tem 2 metros. Cortaram 60 centímetros. Quantos centímetros sobraram?",
                     "hints": [
-                      "Leia de novo: o que a pergunta quer saber?",
-                      "Lembre o que a missão explicou. Um metro tem 100 centímetros.",
-                      "Veja como se resolve. 2 metros = 200 centímetros; 200 − 60 = 140."
+                      "Cada metro tem 100 centímetros. Quantos há em 2 metros?",
+                      "Tire os 60 que foram cortados."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -199,10 +198,18 @@
                       "misreads": [
                         {
                           "value": 58,
-                          "feedback": "Subtraiu como se 2 metros fossem 2 centímetros; 2 metros são 200 centímetros."
+                          "feedback": "58 parece ser 60 menos 2. Os 2 são metros. Passe para centímetros."
+                        },
+                        {
+                          "value": 260,
+                          "feedback": "260 junta o pedaço cortado. Ele saiu da fita."
+                        },
+                        {
+                          "value": 40,
+                          "feedback": "40 seria se a fita tivesse 1 metro. Ela tem 2."
                         }
                       ],
-                      "explanation": "2 metros = 200 centímetros; 200 − 60 = 140."
+                      "explanation": "2 metros são 200 centímetros. 200 − 60 = 140."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -232,36 +239,35 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é o mais comprido: um lápis de 15 centímetros, um barbante de meio metro ou um clipe de 3 centímetros?",
+                    "prompt": "Um lápis tem 15 centímetros. Um barbante tem meio metro. Um clipe tem 3 centímetros. Qual é o mais comprido?",
                     "hints": [
-                      "Leia de novo: o que a pergunta quer saber?",
-                      "Lembre o que a missão explicou. Um metro tem 100 centímetros.",
-                      "Veja como se resolve. Meio metro = 50 centímetros, mais que 15 e que 3."
+                      "Passe tudo para centímetros. Um metro tem 100.",
+                      "Quantos centímetros há em meio metro?"
                     ],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
-                          "id": "opcao-30de998f6512cbdfba3dad74",
+                          "id": "opcao-1",
                           "label": "O clipe"
                         },
                         {
-                          "id": "opcao-edff1fd0be19f75f4f45504e",
-                          "label": "O barbante: meio metro são 50 centímetros"
+                          "id": "opcao-2",
+                          "label": "O barbante"
                         },
                         {
-                          "id": "opcao-3aa19d4d6fcf329a45bc1939",
-                          "label": "O lápis, porque 15 é o maior número"
+                          "id": "opcao-3",
+                          "label": "O lápis"
                         }
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-edff1fd0be19f75f4f45504e",
+                      "answerId": "opcao-2",
                       "feedbackByChoiceId": {
-                        "opcao-30de998f6512cbdfba3dad74": "3 centímetros é o menor dos três. Meio metro = 50 centímetros, mais que 15 e que 3.",
-                        "opcao-3aa19d4d6fcf329a45bc1939": "Compare na mesma unidade: meio metro são 50 centímetros, mais que 15. Meio metro = 50 centímetros, mais que 15 e que 3."
+                        "opcao-1": "O clipe tem só 3 centímetros.",
+                        "opcao-3": "O lápis tem 15 centímetros. Quantos tem meio metro?"
                       },
-                      "explanation": "Meio metro = 50 centímetros, mais que 15 e que 3."
+                      "explanation": "Meio metro são 50 centímetros. É mais que 15 e que 3."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -291,12 +297,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Três tábuas de 40 centímetros são colocadas em fila, uma encostada na outra. Qual é o comprimento total, em centímetros?",
-                    "hints": [
-                      "Leia de novo: o que a pergunta quer saber?",
-                      "Lembre o que a missão explicou. Um metro tem 100 centímetros.",
-                      "Veja como se resolve. 3 × 40 = 120."
-                    ],
+                    "prompt": "Três tábuas de 40 centímetros estão em fila, uma encostada na outra. Quantos centímetros elas medem juntas?",
+                    "hints": ["Quanto medem 2 tábuas?", "Some a terceira."],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
@@ -308,10 +310,18 @@
                       "misreads": [
                         {
                           "value": 43,
-                          "feedback": "Somou 3 com 40; são três tábuas de 40."
+                          "feedback": "43 é 40 mais 3. O 3 é o número de tábuas."
+                        },
+                        {
+                          "value": 80,
+                          "feedback": "80 são só 2 tábuas. Falta 1."
+                        },
+                        {
+                          "value": 40,
+                          "feedback": "40 é uma tábua só."
                         }
                       ],
-                      "explanation": "3 × 40 = 120."
+                      "explanation": "40 + 40 + 40 = 120 centímetros."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -343,9 +353,8 @@
                     "version": 1,
                     "prompt": "Uma corda de 6 metros é cortada em pedaços de 1 metro e meio. Quantos pedaços saem?",
                     "hints": [
-                      "Leia de novo: o que a pergunta quer saber?",
-                      "Lembre o que a missão explicou. Um metro tem 100 centímetros.",
-                      "Veja como se resolve. 1 metro e meio + 1 metro e meio = 3 metros; 3 + 3 = 6 metros. São 4 pedaços."
+                      "Quantos metros medem 2 pedaços juntos?",
+                      "Quantas vezes essa medida cabe em 6 metros?"
                     ],
                     "kind": "choice",
                     "config": {
@@ -367,10 +376,10 @@
                     "solution": {
                       "answerId": "opcao-4b227777d4dd1fc61c6f884f",
                       "feedbackByChoiceId": {
-                        "opcao-4e07408562bedb8b60ce05c1": "3 pedaços de 1 metro e meio dão 4 metros e meio. 1 metro e meio + 1 metro e meio = 3 metros; 3 + 3 = 6 metros. São 4 pedaços.",
-                        "opcao-e7f6c011776e8db7cd330b54": "6 seria com pedaços de 1 metro. 1 metro e meio + 1 metro e meio = 3 metros; 3 + 3 = 6 metros. São 4 pedaços."
+                        "opcao-4e07408562bedb8b60ce05c1": "3 pedaços usam 4 metros e meio. Ainda há corda.",
+                        "opcao-e7f6c011776e8db7cd330b54": "6 pedaços seriam de 1 metro. Estes são maiores."
                       },
-                      "explanation": "1 metro e meio + 1 metro e meio = 3 metros; 3 + 3 = 6 metros. São 4 pedaços."
+                      "explanation": "2 pedaços medem 3 metros. A corda tem duas vezes isso: 4 pedaços."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -400,11 +409,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma formiga anda 25 centímetros, para, e anda mais 35 centímetros na mesma direção. Quantos centímetros faltam para completar 1 metro?",
+                    "prompt": "Uma formiga anda 25 centímetros e depois mais 35. Quantos centímetros faltam para 1 metro?",
                     "hints": [
-                      "Leia de novo: o que a pergunta quer saber?",
-                      "Lembre o que a missão explicou. Um metro tem 100 centímetros.",
-                      "Veja como se resolve. 25 + 35 = 60; 100 − 60 = 40."
+                      "Quantos centímetros ela já andou?",
+                      "1 metro são 100 centímetros. Quanto falta?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -417,10 +425,18 @@
                       "misreads": [
                         {
                           "value": 60,
-                          "feedback": "60 é o que já andou; faltam 40 para 100."
+                          "feedback": "60 é o que ela já andou."
+                        },
+                        {
+                          "value": 75,
+                          "feedback": "75 é 100 menos 25. Falta contar os outros 35."
+                        },
+                        {
+                          "value": 65,
+                          "feedback": "65 é 100 menos 35. Falta contar os outros 25."
                         }
                       ],
-                      "explanation": "25 + 35 = 60; 100 − 60 = 40."
+                      "explanation": "Ela andou 25 + 35 = 60. Para 100 faltam 40."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -450,11 +466,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um lápis mede 12 centímetros e uma borracha 4 centímetros. Quantas borrachas em fila têm o comprimento do lápis?",
+                    "prompt": "Um lápis mede 12 centímetros. Uma borracha mede 4. Quantas borrachas em fila têm o tamanho do lápis?",
                     "hints": [
-                      "Leia de novo: o que a pergunta quer saber?",
-                      "Lembre o que a missão explicou. Um metro tem 100 centímetros.",
-                      "Veja como se resolve. 4 + 4 + 4 = 12."
+                      "Ponha uma borracha no começo do lápis.",
+                      "Ponha outra logo depois. Quantos centímetros já foram?"
                     ],
                     "kind": "choice",
                     "config": {
@@ -476,10 +491,10 @@
                     "solution": {
                       "answerId": "opcao-4e07408562bedb8b60ce05c1",
                       "feedbackByChoiceId": {
-                        "opcao-4b227777d4dd1fc61c6f884f": "4 borrachas dariam 16 centímetros. 4 + 4 + 4 = 12.",
-                        "opcao-2c624232cdd221771294dfbb": "8 é a diferença entre 12 e 4, não a quantidade. 4 + 4 + 4 = 12."
+                        "opcao-4b227777d4dd1fc61c6f884f": "4 borrachas medem 16 centímetros. Passou do lápis.",
+                        "opcao-2c624232cdd221771294dfbb": "8 é 12 menos 4. A pergunta quer quantas borrachas cabem."
                       },
-                      "explanation": "4 + 4 + 4 = 12."
+                      "explanation": "4 + 4 + 4 = 12. São 3 borrachas."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -509,12 +524,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um caminho tem 1 quilômetro. Um menino já andou 400 metros. Quantos metros faltam?",
-                    "hints": [
-                      "Leia de novo: o que a pergunta quer saber?",
-                      "Lembre o que a missão explicou. Um metro tem 100 centímetros.",
-                      "Veja como se resolve. 1 quilômetro = 1.000 metros; 1.000 − 400 = 600."
-                    ],
+                    "prompt": "Um caminho tem 1 quilômetro. O Dedé já andou 400 metros. Quantos metros faltam?",
+                    "hints": ["1 quilômetro são 1.000 metros.", "Quanto falta de 400 até 1.000?"],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
@@ -526,10 +537,18 @@
                       "misreads": [
                         {
                           "value": 399,
-                          "feedback": "Um quilômetro são 1.000 metros, não 1 metro."
+                          "feedback": "399 é 400 menos 1. Passe o quilômetro para metros."
+                        },
+                        {
+                          "value": 1400,
+                          "feedback": "1.400 junta o que ele já andou. A pergunta quer o que falta."
+                        },
+                        {
+                          "value": 500,
+                          "feedback": "Com mais 500 ele chega a 900 metros. Ainda falta."
                         }
                       ],
-                      "explanation": "1 quilômetro = 1.000 metros; 1.000 − 400 = 600."
+                      "explanation": "1 quilômetro são 1.000 metros. 1.000 − 400 = 600."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -559,11 +578,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Para medir o comprimento de uma sala, a melhor unidade é:",
+                    "prompt": "Qual é a melhor unidade para medir o comprimento de uma sala?",
                     "hints": [
-                      "Leia de novo: o que a pergunta quer saber?",
-                      "Lembre o que a missão explicou. Um metro tem 100 centímetros.",
-                      "Veja como se resolve. A sala tem alguns metros; centímetros dariam números enormes e quilômetros, números minúsculos."
+                      "Pense em uma porta. Ela tem uns 2 metros de altura.",
+                      "Que unidade dá um número nem muito grande nem muito pequeno?"
                     ],
                     "kind": "choice",
                     "config": {
@@ -585,10 +603,10 @@
                     "solution": {
                       "answerId": "opcao-be618b93a8fe9af73430ca93",
                       "feedbackByChoiceId": {
-                        "opcao-0ad09f79595d1865b1c3f0d4": "Centímetro serve para coisas pequenas, como um lápis. A sala tem alguns metros; centímetros dariam números enormes e quilômetros, números minúsculos.",
-                        "opcao-166c6a3008de405712a0fc9c": "Quilômetro serve para distâncias entre lugares. A sala tem alguns metros; centímetros dariam números enormes e quilômetros, números minúsculos."
+                        "opcao-0ad09f79595d1865b1c3f0d4": "Dá para usar, mas o número fica muito grande.",
+                        "opcao-166c6a3008de405712a0fc9c": "O quilômetro serve para estradas. A sala é bem menor."
                       },
-                      "explanation": "A sala tem alguns metros; centímetros dariam números enormes e quilômetros, números minúsculos."
+                      "explanation": "A sala tem alguns metros. O número fica fácil de ler."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -620,9 +638,8 @@
                     "version": 1,
                     "prompt": "Coloque em ordem os passos para calcular a que horas algo termina.",
                     "hints": [
-                      "O que você faz primeiro?",
-                      "O primeiro passo é anotar o horário de início.",
-                      "A ordem completa é: anotar o horário de início, depois somar os minutos até completar a hora seguinte, depois somar o tempo que ainda falta depois da hora cheia, depois conferir se os minutos ficaram abaixo de 60."
+                      "O que você precisa saber antes de somar o tempo?",
+                      "A hora cheia vem no meio. A conferência fica para o fim."
                     ],
                     "kind": "ordering",
                     "config": {
@@ -648,7 +665,7 @@
                     "solution": {
                       "mode": "exact",
                       "order": ["understand", "represent", "solve", "verify"],
-                      "explanation": "Passar pela hora cheia evita errar com minutos acima de 60; a conferência pega o erro de 11 h 75."
+                      "explanation": "Primeiro o começo, depois a hora cheia, depois o que falta. No fim se confere se os minutos ficaram abaixo de 60."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -672,31 +689,41 @@
               },
               {
                 "key": "tempo-e-medidas-3-10",
-                "title": "10. Conte como pensou",
+                "title": "10. Escolha e confira",
                 "learnerDocument": null,
                 "workspace": {
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Explique como descobrir quanto tempo passou das 7 h 40 até as 8 h 10, sem usar '110 − 40'.",
+                    "prompt": "Lia saiu às 7h40 e chegou às 8h10. Como achar quantos minutos passaram?",
                     "hints": [
-                      "Comece dizendo qual ideia você usou.",
-                      "Mostre um exemplo ou uma conta que ajude a entender.",
-                      "Termine respondendo à pergunta."
+                      "Leve o relógio das 7h40 até a hora cheia.",
+                      "Depois ande da hora cheia até a chegada."
                     ],
-                    "kind": "justification",
+                    "kind": "choice",
                     "config": {
-                      "answerLabel": "Escreva sua explicação. Se quiser, fale e um adulto escreve para você.",
-                      "maxLength": 800
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Fazer 810 − 740 = 70"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Ir até as 8h e depois até 8h10: 20 + 10"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Somar 40 e 10 = 50"
+                        }
+                      ]
                     },
                     "solution": {
-                      "sampleResponse": "Das 7 h 40 até as 8 h em ponto faltam 20 minutos, porque 40 + 20 = 60. Das 8 h até as 8 h 10 são mais 10 minutos. Então 20 + 10 = 30 minutos. Fazer 110 − 40 trata a hora como se tivesse 100 minutos, e ela tem 60.",
-                      "rubric": [
-                        "Usa bem a ideia da missão: a unidade e a passagem pela hora cheia.",
-                        "Mostra um exemplo ou uma conta.",
-                        "Termina respondendo à pergunta."
-                      ],
-                      "explanation": "Uma boa explicação diz qual ideia você usou, mostra um exemplo ou uma conta e termina respondendo à pergunta."
+                      "answerId": "opcao-2",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Uma hora tem 60 minutos, não 100. Essa conta engana.",
+                        "opcao-3": "Os 40 minutos passaram antes de ela sair."
+                      },
+                      "explanation": "Das 7h40 às 8h são 20 minutos. Das 8h às 8h10, mais 10. São 30."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -753,11 +780,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma fita tem 2 metros. Cortam-se 60 centímetros. Quantos centímetros sobram?",
+                    "prompt": "Uma fita tem 2 metros. Cortaram 60 centímetros. Quantos centímetros sobraram?",
                     "hints": [
-                      "Leia de novo: o que a pergunta quer saber?",
-                      "Lembre o que a missão explicou. Um metro tem 100 centímetros.",
-                      "Veja como se resolve. 2 metros = 200 centímetros; 200 − 60 = 140."
+                      "Cada metro tem 100 centímetros. Quantos há em 2 metros?",
+                      "Tire os 60 que foram cortados."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -770,10 +796,18 @@
                       "misreads": [
                         {
                           "value": 58,
-                          "feedback": "Subtraiu como se 2 metros fossem 2 centímetros; 2 metros são 200 centímetros."
+                          "feedback": "58 parece ser 60 menos 2. Os 2 são metros. Passe para centímetros."
+                        },
+                        {
+                          "value": 260,
+                          "feedback": "260 junta o pedaço cortado. Ele saiu da fita."
+                        },
+                        {
+                          "value": 40,
+                          "feedback": "40 seria se a fita tivesse 1 metro. Ela tem 2."
                         }
                       ],
-                      "explanation": "2 metros = 200 centímetros; 200 − 60 = 140."
+                      "explanation": "2 metros são 200 centímetros. 200 − 60 = 140."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -803,36 +837,35 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é o mais comprido: um lápis de 15 centímetros, um barbante de meio metro ou um clipe de 3 centímetros?",
+                    "prompt": "Um lápis tem 15 centímetros. Um barbante tem meio metro. Um clipe tem 3 centímetros. Qual é o mais comprido?",
                     "hints": [
-                      "Leia de novo: o que a pergunta quer saber?",
-                      "Lembre o que a missão explicou. Um metro tem 100 centímetros.",
-                      "Veja como se resolve. Meio metro = 50 centímetros, mais que 15 e que 3."
+                      "Passe tudo para centímetros. Um metro tem 100.",
+                      "Quantos centímetros há em meio metro?"
                     ],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
-                          "id": "opcao-30de998f6512cbdfba3dad74",
+                          "id": "opcao-1",
                           "label": "O clipe"
                         },
                         {
-                          "id": "opcao-edff1fd0be19f75f4f45504e",
-                          "label": "O barbante: meio metro são 50 centímetros"
+                          "id": "opcao-2",
+                          "label": "O barbante"
                         },
                         {
-                          "id": "opcao-3aa19d4d6fcf329a45bc1939",
-                          "label": "O lápis, porque 15 é o maior número"
+                          "id": "opcao-3",
+                          "label": "O lápis"
                         }
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-edff1fd0be19f75f4f45504e",
+                      "answerId": "opcao-2",
                       "feedbackByChoiceId": {
-                        "opcao-30de998f6512cbdfba3dad74": "3 centímetros é o menor dos três. Meio metro = 50 centímetros, mais que 15 e que 3.",
-                        "opcao-3aa19d4d6fcf329a45bc1939": "Compare na mesma unidade: meio metro são 50 centímetros, mais que 15. Meio metro = 50 centímetros, mais que 15 e que 3."
+                        "opcao-1": "O clipe tem só 3 centímetros.",
+                        "opcao-3": "O lápis tem 15 centímetros. Quantos tem meio metro?"
                       },
-                      "explanation": "Meio metro = 50 centímetros, mais que 15 e que 3."
+                      "explanation": "Meio metro são 50 centímetros. É mais que 15 e que 3."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -862,12 +895,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Três tábuas de 40 centímetros são colocadas em fila, uma encostada na outra. Qual é o comprimento total, em centímetros?",
-                    "hints": [
-                      "Leia de novo: o que a pergunta quer saber?",
-                      "Lembre o que a missão explicou. Um metro tem 100 centímetros.",
-                      "Veja como se resolve. 3 × 40 = 120."
-                    ],
+                    "prompt": "Três tábuas de 40 centímetros estão em fila, uma encostada na outra. Quantos centímetros elas medem juntas?",
+                    "hints": ["Quanto medem 2 tábuas?", "Some a terceira."],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
@@ -879,10 +908,18 @@
                       "misreads": [
                         {
                           "value": 43,
-                          "feedback": "Somou 3 com 40; são três tábuas de 40."
+                          "feedback": "43 é 40 mais 3. O 3 é o número de tábuas."
+                        },
+                        {
+                          "value": 80,
+                          "feedback": "80 são só 2 tábuas. Falta 1."
+                        },
+                        {
+                          "value": 40,
+                          "feedback": "40 é uma tábua só."
                         }
                       ],
-                      "explanation": "3 × 40 = 120."
+                      "explanation": "40 + 40 + 40 = 120 centímetros."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -914,9 +951,8 @@
                     "version": 1,
                     "prompt": "Uma corda de 6 metros é cortada em pedaços de 1 metro e meio. Quantos pedaços saem?",
                     "hints": [
-                      "Leia de novo: o que a pergunta quer saber?",
-                      "Lembre o que a missão explicou. Um metro tem 100 centímetros.",
-                      "Veja como se resolve. 1 metro e meio + 1 metro e meio = 3 metros; 3 + 3 = 6 metros. São 4 pedaços."
+                      "Quantos metros medem 2 pedaços juntos?",
+                      "Quantas vezes essa medida cabe em 6 metros?"
                     ],
                     "kind": "choice",
                     "config": {
@@ -938,10 +974,10 @@
                     "solution": {
                       "answerId": "opcao-4b227777d4dd1fc61c6f884f",
                       "feedbackByChoiceId": {
-                        "opcao-4e07408562bedb8b60ce05c1": "3 pedaços de 1 metro e meio dão 4 metros e meio. 1 metro e meio + 1 metro e meio = 3 metros; 3 + 3 = 6 metros. São 4 pedaços.",
-                        "opcao-e7f6c011776e8db7cd330b54": "6 seria com pedaços de 1 metro. 1 metro e meio + 1 metro e meio = 3 metros; 3 + 3 = 6 metros. São 4 pedaços."
+                        "opcao-4e07408562bedb8b60ce05c1": "3 pedaços usam 4 metros e meio. Ainda há corda.",
+                        "opcao-e7f6c011776e8db7cd330b54": "6 pedaços seriam de 1 metro. Estes são maiores."
                       },
-                      "explanation": "1 metro e meio + 1 metro e meio = 3 metros; 3 + 3 = 6 metros. São 4 pedaços."
+                      "explanation": "2 pedaços medem 3 metros. A corda tem duas vezes isso: 4 pedaços."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -971,11 +1007,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma formiga anda 25 centímetros, para, e anda mais 35 centímetros na mesma direção. Quantos centímetros faltam para completar 1 metro?",
+                    "prompt": "Uma formiga anda 25 centímetros e depois mais 35. Quantos centímetros faltam para 1 metro?",
                     "hints": [
-                      "Leia de novo: o que a pergunta quer saber?",
-                      "Lembre o que a missão explicou. Um metro tem 100 centímetros.",
-                      "Veja como se resolve. 25 + 35 = 60; 100 − 60 = 40."
+                      "Quantos centímetros ela já andou?",
+                      "1 metro são 100 centímetros. Quanto falta?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -988,10 +1023,18 @@
                       "misreads": [
                         {
                           "value": 60,
-                          "feedback": "60 é o que já andou; faltam 40 para 100."
+                          "feedback": "60 é o que ela já andou."
+                        },
+                        {
+                          "value": 75,
+                          "feedback": "75 é 100 menos 25. Falta contar os outros 35."
+                        },
+                        {
+                          "value": 65,
+                          "feedback": "65 é 100 menos 35. Falta contar os outros 25."
                         }
                       ],
-                      "explanation": "25 + 35 = 60; 100 − 60 = 40."
+                      "explanation": "Ela andou 25 + 35 = 60. Para 100 faltam 40."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -1021,11 +1064,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um lápis mede 12 centímetros e uma borracha 4 centímetros. Quantas borrachas em fila têm o comprimento do lápis?",
+                    "prompt": "Um lápis mede 12 centímetros. Uma borracha mede 4. Quantas borrachas em fila têm o tamanho do lápis?",
                     "hints": [
-                      "Leia de novo: o que a pergunta quer saber?",
-                      "Lembre o que a missão explicou. Um metro tem 100 centímetros.",
-                      "Veja como se resolve. 4 + 4 + 4 = 12."
+                      "Ponha uma borracha no começo do lápis.",
+                      "Ponha outra logo depois. Quantos centímetros já foram?"
                     ],
                     "kind": "choice",
                     "config": {
@@ -1047,10 +1089,10 @@
                     "solution": {
                       "answerId": "opcao-4e07408562bedb8b60ce05c1",
                       "feedbackByChoiceId": {
-                        "opcao-4b227777d4dd1fc61c6f884f": "4 borrachas dariam 16 centímetros. 4 + 4 + 4 = 12.",
-                        "opcao-2c624232cdd221771294dfbb": "8 é a diferença entre 12 e 4, não a quantidade. 4 + 4 + 4 = 12."
+                        "opcao-4b227777d4dd1fc61c6f884f": "4 borrachas medem 16 centímetros. Passou do lápis.",
+                        "opcao-2c624232cdd221771294dfbb": "8 é 12 menos 4. A pergunta quer quantas borrachas cabem."
                       },
-                      "explanation": "4 + 4 + 4 = 12."
+                      "explanation": "4 + 4 + 4 = 12. São 3 borrachas."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -1080,12 +1122,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um caminho tem 1 quilômetro. Um menino já andou 400 metros. Quantos metros faltam?",
-                    "hints": [
-                      "Leia de novo: o que a pergunta quer saber?",
-                      "Lembre o que a missão explicou. Um metro tem 100 centímetros.",
-                      "Veja como se resolve. 1 quilômetro = 1.000 metros; 1.000 − 400 = 600."
-                    ],
+                    "prompt": "Um caminho tem 1 quilômetro. O Dedé já andou 400 metros. Quantos metros faltam?",
+                    "hints": ["1 quilômetro são 1.000 metros.", "Quanto falta de 400 até 1.000?"],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
@@ -1097,10 +1135,18 @@
                       "misreads": [
                         {
                           "value": 399,
-                          "feedback": "Um quilômetro são 1.000 metros, não 1 metro."
+                          "feedback": "399 é 400 menos 1. Passe o quilômetro para metros."
+                        },
+                        {
+                          "value": 1400,
+                          "feedback": "1.400 junta o que ele já andou. A pergunta quer o que falta."
+                        },
+                        {
+                          "value": 500,
+                          "feedback": "Com mais 500 ele chega a 900 metros. Ainda falta."
                         }
                       ],
-                      "explanation": "1 quilômetro = 1.000 metros; 1.000 − 400 = 600."
+                      "explanation": "1 quilômetro são 1.000 metros. 1.000 − 400 = 600."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -1130,11 +1176,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Para medir o comprimento de uma sala, a melhor unidade é:",
+                    "prompt": "Qual é a melhor unidade para medir o comprimento de uma sala?",
                     "hints": [
-                      "Leia de novo: o que a pergunta quer saber?",
-                      "Lembre o que a missão explicou. Um metro tem 100 centímetros.",
-                      "Veja como se resolve. A sala tem alguns metros; centímetros dariam números enormes e quilômetros, números minúsculos."
+                      "Pense em uma porta. Ela tem uns 2 metros de altura.",
+                      "Que unidade dá um número nem muito grande nem muito pequeno?"
                     ],
                     "kind": "choice",
                     "config": {
@@ -1156,10 +1201,10 @@
                     "solution": {
                       "answerId": "opcao-be618b93a8fe9af73430ca93",
                       "feedbackByChoiceId": {
-                        "opcao-0ad09f79595d1865b1c3f0d4": "Centímetro serve para coisas pequenas, como um lápis. A sala tem alguns metros; centímetros dariam números enormes e quilômetros, números minúsculos.",
-                        "opcao-166c6a3008de405712a0fc9c": "Quilômetro serve para distâncias entre lugares. A sala tem alguns metros; centímetros dariam números enormes e quilômetros, números minúsculos."
+                        "opcao-0ad09f79595d1865b1c3f0d4": "Dá para usar, mas o número fica muito grande.",
+                        "opcao-166c6a3008de405712a0fc9c": "O quilômetro serve para estradas. A sala é bem menor."
                       },
-                      "explanation": "A sala tem alguns metros; centímetros dariam números enormes e quilômetros, números minúsculos."
+                      "explanation": "A sala tem alguns metros. O número fica fácil de ler."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -1191,9 +1236,8 @@
                     "version": 1,
                     "prompt": "Coloque em ordem os passos para calcular a que horas algo termina.",
                     "hints": [
-                      "O que você faz primeiro?",
-                      "O primeiro passo é anotar o horário de início.",
-                      "A ordem completa é: anotar o horário de início, depois somar os minutos até completar a hora seguinte, depois somar o tempo que ainda falta depois da hora cheia, depois conferir se os minutos ficaram abaixo de 60."
+                      "O que você precisa saber antes de somar o tempo?",
+                      "A hora cheia vem no meio. A conferência fica para o fim."
                     ],
                     "kind": "ordering",
                     "config": {
@@ -1219,7 +1263,7 @@
                     "solution": {
                       "mode": "exact",
                       "order": ["understand", "represent", "solve", "verify"],
-                      "explanation": "Passar pela hora cheia evita errar com minutos acima de 60; a conferência pega o erro de 11 h 75."
+                      "explanation": "Primeiro o começo, depois a hora cheia, depois o que falta. No fim se confere se os minutos ficaram abaixo de 60."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -1243,31 +1287,41 @@
               },
               {
                 "key": "tempo-e-medidas-3-10",
-                "title": "10. Conte como pensou",
+                "title": "10. Escolha e confira",
                 "learnerDocument": null,
                 "workspace": {
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Explique como descobrir quanto tempo passou das 7 h 40 até as 8 h 10, sem usar '110 − 40'.",
+                    "prompt": "Lia saiu às 7h40 e chegou às 8h10. Como achar quantos minutos passaram?",
                     "hints": [
-                      "Comece dizendo qual ideia você usou.",
-                      "Mostre um exemplo ou uma conta que ajude a entender.",
-                      "Termine respondendo à pergunta."
+                      "Leve o relógio das 7h40 até a hora cheia.",
+                      "Depois ande da hora cheia até a chegada."
                     ],
-                    "kind": "justification",
+                    "kind": "choice",
                     "config": {
-                      "answerLabel": "Escreva sua explicação. Se quiser, fale e um adulto escreve para você.",
-                      "maxLength": 800
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Fazer 810 − 740 = 70"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Ir até as 8h e depois até 8h10: 20 + 10"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Somar 40 e 10 = 50"
+                        }
+                      ]
                     },
                     "solution": {
-                      "sampleResponse": "Das 7 h 40 até as 8 h em ponto faltam 20 minutos, porque 40 + 20 = 60. Das 8 h até as 8 h 10 são mais 10 minutos. Então 20 + 10 = 30 minutos. Fazer 110 − 40 trata a hora como se tivesse 100 minutos, e ela tem 60.",
-                      "rubric": [
-                        "Usa bem a ideia da missão: a unidade e a passagem pela hora cheia.",
-                        "Mostra um exemplo ou uma conta.",
-                        "Termina respondendo à pergunta."
-                      ],
-                      "explanation": "Uma boa explicação diz qual ideia você usou, mostra um exemplo ou uma conta e termina respondendo à pergunta."
+                      "answerId": "opcao-2",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Uma hora tem 60 minutos, não 100. Essa conta engana.",
+                        "opcao-3": "Os 40 minutos passaram antes de ela sair."
+                      },
+                      "explanation": "Das 7h40 às 8h são 20 minutos. Das 8h às 8h10, mais 10. São 30."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -1443,7 +1497,7 @@
           },
           {
             "key": "resposta.tempo-e-medidas-4-10",
-            "statement": "Registrar uma explicação própria e comparar com os critérios de revisão.",
+            "statement": "Registrar a resposta e observar a devolutiva para revisar a estratégia.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -1508,12 +1562,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um pacote de arroz tem 1 quilo e um de feijão tem 500 gramas. Quantos gramas pesam os dois juntos?",
-                    "hints": [
-                      "Leia de novo: o que a pergunta quer saber?",
-                      "Lembre o que a missão explicou. Um quilo tem 1.000 gramas e um litro tem 1.000 mililitros.",
-                      "Veja como se resolve. 1.000 + 500 = 1.500 gramas."
-                    ],
+                    "prompt": "Um pacote de arroz tem 1 quilo. Um de feijão tem 500 gramas. Quantos gramas pesam os dois juntos?",
+                    "hints": ["Quantos gramas tem 1 quilo?", "Some os 500 gramas do feijão."],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
@@ -1525,10 +1575,18 @@
                       "misreads": [
                         {
                           "value": 501,
-                          "feedback": "1 quilo são 1.000 gramas, não 1 grama."
+                          "feedback": "501 é 500 mais 1. O 1 é quilo. Passe para gramas."
+                        },
+                        {
+                          "value": 600,
+                          "feedback": "1 quilo não são 100 gramas. É mais."
+                        },
+                        {
+                          "value": 1000,
+                          "feedback": "1.000 é só o arroz. Falta o feijão."
                         }
                       ],
-                      "explanation": "1.000 + 500 = 1.500 gramas."
+                      "explanation": "1 quilo são 1.000 gramas. 1.000 + 500 = 1.500."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -1560,9 +1618,8 @@
                     "version": 1,
                     "prompt": "Uma jarra tem 2 litros. Quantos copos de 250 mililitros ela enche?",
                     "hints": [
-                      "Leia de novo: o que a pergunta quer saber?",
-                      "Lembre o que a missão explicou. Um quilo tem 1.000 gramas e um litro tem 1.000 mililitros.",
-                      "Veja como se resolve. 2 litros = 2.000 mililitros; 2.000 ÷ 250 = 8."
+                      "Quantos copos de 250 fazem 1.000 mililitros?",
+                      "A jarra tem 2 litros. Faça para os dois."
                     ],
                     "kind": "choice",
                     "config": {
@@ -1584,10 +1641,10 @@
                     "solution": {
                       "answerId": "opcao-2c624232cdd221771294dfbb",
                       "feedbackByChoiceId": {
-                        "opcao-4b227777d4dd1fc61c6f884f": "4 copos seriam 1 litro. 2 litros = 2.000 mililitros; 2.000 ÷ 250 = 8.",
-                        "opcao-d4735e3a265e16eee03f5971": "2 é o número de litros, não de copos. 2 litros = 2.000 mililitros; 2.000 ÷ 250 = 8."
+                        "opcao-4b227777d4dd1fc61c6f884f": "4 copos fazem só 1 litro. A jarra tem 2.",
+                        "opcao-d4735e3a265e16eee03f5971": "2 é o número de litros. Em cada litro cabem vários copos."
                       },
-                      "explanation": "2 litros = 2.000 mililitros; 2.000 ÷ 250 = 8."
+                      "explanation": "4 copos fazem 1 litro. Em 2 litros são 8 copos."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -1617,12 +1674,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma caixa vazia pesa 300 gramas. Dentro dela há 4 latas de 200 gramas. Quanto pesa a caixa cheia, em gramas?",
-                    "hints": [
-                      "Leia de novo: o que a pergunta quer saber?",
-                      "Lembre o que a missão explicou. Um quilo tem 1.000 gramas e um litro tem 1.000 mililitros.",
-                      "Veja como se resolve. 4 × 200 = 800; 800 + 300 = 1.100 gramas."
-                    ],
+                    "prompt": "Uma caixa vazia pesa 300 gramas. Dentro dela há 4 latas de 200 gramas. Quantos gramas pesa a caixa cheia?",
+                    "hints": ["Quanto pesam as 4 latas juntas?", "Some o peso da caixa vazia."],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
@@ -1634,10 +1687,18 @@
                       "misreads": [
                         {
                           "value": 800,
-                          "feedback": "800 é só o peso das latas; a caixa vazia pesa 300."
+                          "feedback": "800 são só as latas. A caixa também pesa."
+                        },
+                        {
+                          "value": 500,
+                          "feedback": "500 é a caixa com 1 lata. São 4 latas."
+                        },
+                        {
+                          "value": 1000,
+                          "feedback": "1.000 conta 5 latas. A caixa vazia pesa 300, não 200."
                         }
                       ],
-                      "explanation": "4 × 200 = 800; 800 + 300 = 1.100 gramas."
+                      "explanation": "As latas pesam 200 + 200 + 200 + 200 = 800. Com a caixa: 800 + 300 = 1.100."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -1669,9 +1730,8 @@
                     "version": 1,
                     "prompt": "O que pesa mais: 1 quilo de algodão ou 1 quilo de pregos?",
                     "hints": [
-                      "Leia de novo: o que a pergunta quer saber?",
-                      "Lembre o que a missão explicou. Um quilo tem 1.000 gramas e um litro tem 1.000 mililitros.",
-                      "Veja como se resolve. 1 quilo é 1 quilo; o algodão só ocupa mais espaço."
+                      "Leia o peso dos dois montes.",
+                      "Ponha os dois na balança. Que lado desce?"
                     ],
                     "kind": "choice",
                     "config": {
@@ -1693,10 +1753,10 @@
                     "solution": {
                       "answerId": "opcao-5f0b30bafb9bef863142c0d8",
                       "feedbackByChoiceId": {
-                        "opcao-e624c95146faee3f4fdc0098": "O algodão é maior em tamanho, não em peso. 1 quilo é 1 quilo; o algodão só ocupa mais espaço.",
-                        "opcao-08e7edb0e346383130db1fd0": "Os pregos são pesados para o tamanho deles, mas a quantidade é a mesma: 1 quilo. 1 quilo é 1 quilo; o algodão só ocupa mais espaço."
+                        "opcao-e624c95146faee3f4fdc0098": "O algodão ocupa mais espaço. Isso não quer dizer que pese mais.",
+                        "opcao-08e7edb0e346383130db1fd0": "São poucos pregos no monte. Mas os dois montes têm 1 quilo."
                       },
-                      "explanation": "1 quilo é 1 quilo; o algodão só ocupa mais espaço."
+                      "explanation": "Os dois montes têm 1 quilo. A balança fica reta."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -1726,11 +1786,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma garrafa de 1 litro e meio é dividida igualmente em 3 copos. Quantos mililitros vão em cada copo?",
+                    "prompt": "Uma garrafa tem 1 litro e meio. A água vai para 3 copos, a mesma quantidade em cada um. Quantos mililitros vão em cada copo?",
                     "hints": [
-                      "Leia de novo: o que a pergunta quer saber?",
-                      "Lembre o que a missão explicou. Um quilo tem 1.000 gramas e um litro tem 1.000 mililitros.",
-                      "Veja como se resolve. 1.500 ÷ 3 = 500 mililitros."
+                      "1 litro são 1.000 mililitros. Quanto é 1 litro e meio?",
+                      "Reparta essa quantidade em 3 partes iguais."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1743,10 +1802,18 @@
                       "misreads": [
                         {
                           "value": 5,
-                          "feedback": "1 litro e meio são 1.500 mililitros, não 15."
+                          "feedback": "5 mililitros enchem só uma colher pequena."
+                        },
+                        {
+                          "value": 1500,
+                          "feedback": "1.500 é a garrafa inteira. A água vai para 3 copos."
+                        },
+                        {
+                          "value": 750,
+                          "feedback": "750 seria com 2 copos. São 3."
                         }
                       ],
-                      "explanation": "1.500 ÷ 3 = 500 mililitros."
+                      "explanation": "1 litro e meio são 1.500 mililitros. 1.500 ÷ 3 = 500."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -1776,11 +1843,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma balança de dois pratos está equilibrada com uma melancia de um lado e, do outro, dois pesos de 2 quilos e um de 500 gramas. Quanto pesa a melancia?",
+                    "prompt": "A balança está equilibrada. De um lado há uma melancia. Do outro, dois pesos de 2 quilos e um de 500 gramas. Quanto pesa a melancia?",
                     "hints": [
-                      "Leia de novo: o que a pergunta quer saber?",
-                      "Lembre o que a missão explicou. Um quilo tem 1.000 gramas e um litro tem 1.000 mililitros.",
-                      "Veja como se resolve. 2 + 2 = 4 quilos; mais 500 gramas: 4 quilos e meio."
+                      "Some os dois pesos de 2 quilos.",
+                      "500 gramas são meio quilo. Junte."
                     ],
                     "kind": "choice",
                     "config": {
@@ -1802,10 +1868,10 @@
                     "solution": {
                       "answerId": "opcao-614a71036f8508e3814505cb",
                       "feedbackByChoiceId": {
-                        "opcao-65aa3cf780c5b7cfe084fc98": "Esqueceu os 500 gramas. 2 + 2 = 4 quilos; mais 500 gramas: 4 quilos e meio.",
-                        "opcao-b4df520fcab8ec6da76f7ece": "Contou só um peso de 2 quilos. 2 + 2 = 4 quilos; mais 500 gramas: 4 quilos e meio."
+                        "opcao-65aa3cf780c5b7cfe084fc98": "4 quilos são só os dois pesos grandes. Falta o pequeno.",
+                        "opcao-b4df520fcab8ec6da76f7ece": "Aí há só um peso de 2 quilos. São dois."
                       },
-                      "explanation": "2 + 2 = 4 quilos; mais 500 gramas: 4 quilos e meio."
+                      "explanation": "2 + 2 = 4 quilos. 500 gramas são meio quilo. São 4 quilos e meio."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -1835,11 +1901,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um balde de 10 litros é enchido com uma caneca de 500 mililitros. Quantas canecas são necessárias?",
+                    "prompt": "Você enche um balde de 10 litros com uma caneca de 500 mililitros. Quantas canecas são precisas?",
                     "hints": [
-                      "Leia de novo: o que a pergunta quer saber?",
-                      "Lembre o que a missão explicou. Um quilo tem 1.000 gramas e um litro tem 1.000 mililitros.",
-                      "Veja como se resolve. 10 litros = 10.000 mililitros; 10.000 ÷ 500 = 20."
+                      "Quantas canecas fazem 1 litro?",
+                      "O balde tem 10 litros. Faça para todos."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1852,10 +1917,18 @@
                       "misreads": [
                         {
                           "value": 2,
-                          "feedback": "2 canecas dão só 1 litro."
+                          "feedback": "2 canecas dão só 1 litro. O balde tem 10."
+                        },
+                        {
+                          "value": 10,
+                          "feedback": "10 canecas dão 5 litros. É só a metade."
+                        },
+                        {
+                          "value": 50,
+                          "feedback": "50 canecas dão 25 litros. Passa do balde."
                         }
                       ],
-                      "explanation": "10 litros = 10.000 mililitros; 10.000 ÷ 500 = 20."
+                      "explanation": "2 canecas fazem 1 litro. Para 10 litros: 10 × 2 = 20 canecas."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -1885,35 +1958,35 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Em qual recipiente cabe mais água: um copo de 300 mililitros, uma garrafa de meio litro ou uma xícara de 200 mililitros?",
+                    "prompt": "Onde cabe mais água: num copo de 300 mililitros, numa garrafa de meio litro ou numa xícara de 200 mililitros?",
                     "hints": [
-                      "Um litro tem 1.000 mililitros.",
-                      "Passe meio litro para mililitros. Depois compare os três números."
+                      "1 litro são 1.000 mililitros. Quanto é meio litro?",
+                      "Agora compare os três números."
                     ],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Na garrafa de meio litro"
+                          "label": "Na garrafa"
                         },
                         {
                           "id": "opcao-2",
-                          "label": "No copo de 300 mililitros"
+                          "label": "No copo"
                         },
                         {
                           "id": "opcao-3",
-                          "label": "Na xícara de 200 mililitros"
+                          "label": "Na xícara"
                         }
                       ]
                     },
                     "solution": {
                       "answerId": "opcao-1",
                       "feedbackByChoiceId": {
-                        "opcao-2": "300 é o maior número escrito, mas a garrafa está em litros. Quantos mililitros tem meio litro?",
-                        "opcao-3": "Na xícara cabem 200 mililitros. No copo já cabe mais do que isso."
+                        "opcao-2": "O copo leva 300 mililitros. Quantos há em meio litro?",
+                        "opcao-3": "A xícara leva 200 mililitros. O copo já leva mais."
                       },
-                      "explanation": "Um litro tem 1.000 mililitros, então meio litro tem 500. Como 500 é maior que 300 e que 200, cabe mais água na garrafa."
+                      "explanation": "Meio litro são 500 mililitros. É mais que 300 e que 200."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -1945,8 +2018,8 @@
                     "version": 1,
                     "prompt": "Uma jarra tem 2 litros de suco. Cada copo leva 250 mililitros. Coloque em ordem os passos para saber quantos copos dá para encher.",
                     "hints": [
-                      "A jarra está em litros e o copo está em mililitros.",
-                      "Deixe tudo em mililitros e descubra quantos copos fazem 1.000. Só depois dobre."
+                      "Que passos dá para fazer sem saber nada antes?",
+                      "Dobrar só serve depois de saber quantos copos fazem 1.000."
                     ],
                     "kind": "ordering",
                     "config": {
@@ -1976,7 +2049,7 @@
                         ["passo-4", "passo-1"],
                         ["passo-1", "passo-3"]
                       ],
-                      "explanation": "2 litros são 2.000 mililitros. Com 4 copos vão 1.000 mililitros, então com 8 vão 2.000. Os dois primeiros passos podem trocar de lugar."
+                      "explanation": "Trocar litros e contar 4 copos podem vir em qualquer ordem. Depois se dobra, e a resposta fecha."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -2000,31 +2073,41 @@
               },
               {
                 "key": "tempo-e-medidas-4-10",
-                "title": "10. Conte como pensou",
+                "title": "10. Escolha e confira",
                 "learnerDocument": null,
                 "workspace": {
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Por que 1 quilo de algodão pesa o mesmo que 1 quilo de pregos? Explique com suas palavras.",
+                    "prompt": "1 quilo de algodão ocupa bem mais espaço que 1 quilo de pregos. Por que os dois pesam o mesmo?",
                     "hints": [
-                      "Comece dizendo qual ideia você usou.",
-                      "Mostre um exemplo ou uma conta que ajude a entender.",
-                      "Termine respondendo à pergunta."
+                      "Quantos gramas há em 1 quilo de algodão? E de pregos?",
+                      "O que muda entre os dois montes: o peso ou o tamanho?"
                     ],
-                    "kind": "justification",
+                    "kind": "choice",
                     "config": {
-                      "answerLabel": "Escreva sua explicação. Se quiser, fale e um adulto escreve para você.",
-                      "maxLength": 800
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Porque o algodão é fofo"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Porque os dois têm 1.000 gramas"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Porque há mais pregos que algodão"
+                        }
+                      ]
                     },
                     "solution": {
-                      "sampleResponse": "Quilo é uma medida de peso, e 1 quilo é sempre 1 quilo. O algodão é fofo e ocupa um saco enorme; os pregos ficam num saquinho. Muda o tamanho, não o peso. Na balança os dois ficam equilibrados.",
-                      "rubric": [
-                        "Usa bem a ideia da missão: a unidade e a passagem pela hora cheia.",
-                        "Mostra um exemplo ou uma conta.",
-                        "Termina respondendo à pergunta."
-                      ],
-                      "explanation": "Uma boa explicação diz qual ideia você usou, mostra um exemplo ou uma conta e termina respondendo à pergunta."
+                      "answerId": "opcao-2",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Ser fofo muda o tamanho do monte. O peso é outra coisa.",
+                        "opcao-3": "Contar pedaços não diz o peso. Leia a medida dos dois."
+                      },
+                      "explanation": "1 quilo são 1.000 gramas, seja do que for. O espaço que ocupa é outra medida."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -2081,12 +2164,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um pacote de arroz tem 1 quilo e um de feijão tem 500 gramas. Quantos gramas pesam os dois juntos?",
-                    "hints": [
-                      "Leia de novo: o que a pergunta quer saber?",
-                      "Lembre o que a missão explicou. Um quilo tem 1.000 gramas e um litro tem 1.000 mililitros.",
-                      "Veja como se resolve. 1.000 + 500 = 1.500 gramas."
-                    ],
+                    "prompt": "Um pacote de arroz tem 1 quilo. Um de feijão tem 500 gramas. Quantos gramas pesam os dois juntos?",
+                    "hints": ["Quantos gramas tem 1 quilo?", "Some os 500 gramas do feijão."],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
@@ -2098,10 +2177,18 @@
                       "misreads": [
                         {
                           "value": 501,
-                          "feedback": "1 quilo são 1.000 gramas, não 1 grama."
+                          "feedback": "501 é 500 mais 1. O 1 é quilo. Passe para gramas."
+                        },
+                        {
+                          "value": 600,
+                          "feedback": "1 quilo não são 100 gramas. É mais."
+                        },
+                        {
+                          "value": 1000,
+                          "feedback": "1.000 é só o arroz. Falta o feijão."
                         }
                       ],
-                      "explanation": "1.000 + 500 = 1.500 gramas."
+                      "explanation": "1 quilo são 1.000 gramas. 1.000 + 500 = 1.500."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -2133,9 +2220,8 @@
                     "version": 1,
                     "prompt": "Uma jarra tem 2 litros. Quantos copos de 250 mililitros ela enche?",
                     "hints": [
-                      "Leia de novo: o que a pergunta quer saber?",
-                      "Lembre o que a missão explicou. Um quilo tem 1.000 gramas e um litro tem 1.000 mililitros.",
-                      "Veja como se resolve. 2 litros = 2.000 mililitros; 2.000 ÷ 250 = 8."
+                      "Quantos copos de 250 fazem 1.000 mililitros?",
+                      "A jarra tem 2 litros. Faça para os dois."
                     ],
                     "kind": "choice",
                     "config": {
@@ -2157,10 +2243,10 @@
                     "solution": {
                       "answerId": "opcao-2c624232cdd221771294dfbb",
                       "feedbackByChoiceId": {
-                        "opcao-4b227777d4dd1fc61c6f884f": "4 copos seriam 1 litro. 2 litros = 2.000 mililitros; 2.000 ÷ 250 = 8.",
-                        "opcao-d4735e3a265e16eee03f5971": "2 é o número de litros, não de copos. 2 litros = 2.000 mililitros; 2.000 ÷ 250 = 8."
+                        "opcao-4b227777d4dd1fc61c6f884f": "4 copos fazem só 1 litro. A jarra tem 2.",
+                        "opcao-d4735e3a265e16eee03f5971": "2 é o número de litros. Em cada litro cabem vários copos."
                       },
-                      "explanation": "2 litros = 2.000 mililitros; 2.000 ÷ 250 = 8."
+                      "explanation": "4 copos fazem 1 litro. Em 2 litros são 8 copos."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -2190,12 +2276,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma caixa vazia pesa 300 gramas. Dentro dela há 4 latas de 200 gramas. Quanto pesa a caixa cheia, em gramas?",
-                    "hints": [
-                      "Leia de novo: o que a pergunta quer saber?",
-                      "Lembre o que a missão explicou. Um quilo tem 1.000 gramas e um litro tem 1.000 mililitros.",
-                      "Veja como se resolve. 4 × 200 = 800; 800 + 300 = 1.100 gramas."
-                    ],
+                    "prompt": "Uma caixa vazia pesa 300 gramas. Dentro dela há 4 latas de 200 gramas. Quantos gramas pesa a caixa cheia?",
+                    "hints": ["Quanto pesam as 4 latas juntas?", "Some o peso da caixa vazia."],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
@@ -2207,10 +2289,18 @@
                       "misreads": [
                         {
                           "value": 800,
-                          "feedback": "800 é só o peso das latas; a caixa vazia pesa 300."
+                          "feedback": "800 são só as latas. A caixa também pesa."
+                        },
+                        {
+                          "value": 500,
+                          "feedback": "500 é a caixa com 1 lata. São 4 latas."
+                        },
+                        {
+                          "value": 1000,
+                          "feedback": "1.000 conta 5 latas. A caixa vazia pesa 300, não 200."
                         }
                       ],
-                      "explanation": "4 × 200 = 800; 800 + 300 = 1.100 gramas."
+                      "explanation": "As latas pesam 200 + 200 + 200 + 200 = 800. Com a caixa: 800 + 300 = 1.100."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -2242,9 +2332,8 @@
                     "version": 1,
                     "prompt": "O que pesa mais: 1 quilo de algodão ou 1 quilo de pregos?",
                     "hints": [
-                      "Leia de novo: o que a pergunta quer saber?",
-                      "Lembre o que a missão explicou. Um quilo tem 1.000 gramas e um litro tem 1.000 mililitros.",
-                      "Veja como se resolve. 1 quilo é 1 quilo; o algodão só ocupa mais espaço."
+                      "Leia o peso dos dois montes.",
+                      "Ponha os dois na balança. Que lado desce?"
                     ],
                     "kind": "choice",
                     "config": {
@@ -2266,10 +2355,10 @@
                     "solution": {
                       "answerId": "opcao-5f0b30bafb9bef863142c0d8",
                       "feedbackByChoiceId": {
-                        "opcao-e624c95146faee3f4fdc0098": "O algodão é maior em tamanho, não em peso. 1 quilo é 1 quilo; o algodão só ocupa mais espaço.",
-                        "opcao-08e7edb0e346383130db1fd0": "Os pregos são pesados para o tamanho deles, mas a quantidade é a mesma: 1 quilo. 1 quilo é 1 quilo; o algodão só ocupa mais espaço."
+                        "opcao-e624c95146faee3f4fdc0098": "O algodão ocupa mais espaço. Isso não quer dizer que pese mais.",
+                        "opcao-08e7edb0e346383130db1fd0": "São poucos pregos no monte. Mas os dois montes têm 1 quilo."
                       },
-                      "explanation": "1 quilo é 1 quilo; o algodão só ocupa mais espaço."
+                      "explanation": "Os dois montes têm 1 quilo. A balança fica reta."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -2299,11 +2388,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma garrafa de 1 litro e meio é dividida igualmente em 3 copos. Quantos mililitros vão em cada copo?",
+                    "prompt": "Uma garrafa tem 1 litro e meio. A água vai para 3 copos, a mesma quantidade em cada um. Quantos mililitros vão em cada copo?",
                     "hints": [
-                      "Leia de novo: o que a pergunta quer saber?",
-                      "Lembre o que a missão explicou. Um quilo tem 1.000 gramas e um litro tem 1.000 mililitros.",
-                      "Veja como se resolve. 1.500 ÷ 3 = 500 mililitros."
+                      "1 litro são 1.000 mililitros. Quanto é 1 litro e meio?",
+                      "Reparta essa quantidade em 3 partes iguais."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2316,10 +2404,18 @@
                       "misreads": [
                         {
                           "value": 5,
-                          "feedback": "1 litro e meio são 1.500 mililitros, não 15."
+                          "feedback": "5 mililitros enchem só uma colher pequena."
+                        },
+                        {
+                          "value": 1500,
+                          "feedback": "1.500 é a garrafa inteira. A água vai para 3 copos."
+                        },
+                        {
+                          "value": 750,
+                          "feedback": "750 seria com 2 copos. São 3."
                         }
                       ],
-                      "explanation": "1.500 ÷ 3 = 500 mililitros."
+                      "explanation": "1 litro e meio são 1.500 mililitros. 1.500 ÷ 3 = 500."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -2349,11 +2445,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma balança de dois pratos está equilibrada com uma melancia de um lado e, do outro, dois pesos de 2 quilos e um de 500 gramas. Quanto pesa a melancia?",
+                    "prompt": "A balança está equilibrada. De um lado há uma melancia. Do outro, dois pesos de 2 quilos e um de 500 gramas. Quanto pesa a melancia?",
                     "hints": [
-                      "Leia de novo: o que a pergunta quer saber?",
-                      "Lembre o que a missão explicou. Um quilo tem 1.000 gramas e um litro tem 1.000 mililitros.",
-                      "Veja como se resolve. 2 + 2 = 4 quilos; mais 500 gramas: 4 quilos e meio."
+                      "Some os dois pesos de 2 quilos.",
+                      "500 gramas são meio quilo. Junte."
                     ],
                     "kind": "choice",
                     "config": {
@@ -2375,10 +2470,10 @@
                     "solution": {
                       "answerId": "opcao-614a71036f8508e3814505cb",
                       "feedbackByChoiceId": {
-                        "opcao-65aa3cf780c5b7cfe084fc98": "Esqueceu os 500 gramas. 2 + 2 = 4 quilos; mais 500 gramas: 4 quilos e meio.",
-                        "opcao-b4df520fcab8ec6da76f7ece": "Contou só um peso de 2 quilos. 2 + 2 = 4 quilos; mais 500 gramas: 4 quilos e meio."
+                        "opcao-65aa3cf780c5b7cfe084fc98": "4 quilos são só os dois pesos grandes. Falta o pequeno.",
+                        "opcao-b4df520fcab8ec6da76f7ece": "Aí há só um peso de 2 quilos. São dois."
                       },
-                      "explanation": "2 + 2 = 4 quilos; mais 500 gramas: 4 quilos e meio."
+                      "explanation": "2 + 2 = 4 quilos. 500 gramas são meio quilo. São 4 quilos e meio."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -2408,11 +2503,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um balde de 10 litros é enchido com uma caneca de 500 mililitros. Quantas canecas são necessárias?",
+                    "prompt": "Você enche um balde de 10 litros com uma caneca de 500 mililitros. Quantas canecas são precisas?",
                     "hints": [
-                      "Leia de novo: o que a pergunta quer saber?",
-                      "Lembre o que a missão explicou. Um quilo tem 1.000 gramas e um litro tem 1.000 mililitros.",
-                      "Veja como se resolve. 10 litros = 10.000 mililitros; 10.000 ÷ 500 = 20."
+                      "Quantas canecas fazem 1 litro?",
+                      "O balde tem 10 litros. Faça para todos."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2425,10 +2519,18 @@
                       "misreads": [
                         {
                           "value": 2,
-                          "feedback": "2 canecas dão só 1 litro."
+                          "feedback": "2 canecas dão só 1 litro. O balde tem 10."
+                        },
+                        {
+                          "value": 10,
+                          "feedback": "10 canecas dão 5 litros. É só a metade."
+                        },
+                        {
+                          "value": 50,
+                          "feedback": "50 canecas dão 25 litros. Passa do balde."
                         }
                       ],
-                      "explanation": "10 litros = 10.000 mililitros; 10.000 ÷ 500 = 20."
+                      "explanation": "2 canecas fazem 1 litro. Para 10 litros: 10 × 2 = 20 canecas."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -2458,35 +2560,35 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Em qual recipiente cabe mais água: um copo de 300 mililitros, uma garrafa de meio litro ou uma xícara de 200 mililitros?",
+                    "prompt": "Onde cabe mais água: num copo de 300 mililitros, numa garrafa de meio litro ou numa xícara de 200 mililitros?",
                     "hints": [
-                      "Um litro tem 1.000 mililitros.",
-                      "Passe meio litro para mililitros. Depois compare os três números."
+                      "1 litro são 1.000 mililitros. Quanto é meio litro?",
+                      "Agora compare os três números."
                     ],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "opcao-1",
-                          "label": "Na garrafa de meio litro"
+                          "label": "Na garrafa"
                         },
                         {
                           "id": "opcao-2",
-                          "label": "No copo de 300 mililitros"
+                          "label": "No copo"
                         },
                         {
                           "id": "opcao-3",
-                          "label": "Na xícara de 200 mililitros"
+                          "label": "Na xícara"
                         }
                       ]
                     },
                     "solution": {
                       "answerId": "opcao-1",
                       "feedbackByChoiceId": {
-                        "opcao-2": "300 é o maior número escrito, mas a garrafa está em litros. Quantos mililitros tem meio litro?",
-                        "opcao-3": "Na xícara cabem 200 mililitros. No copo já cabe mais do que isso."
+                        "opcao-2": "O copo leva 300 mililitros. Quantos há em meio litro?",
+                        "opcao-3": "A xícara leva 200 mililitros. O copo já leva mais."
                       },
-                      "explanation": "Um litro tem 1.000 mililitros, então meio litro tem 500. Como 500 é maior que 300 e que 200, cabe mais água na garrafa."
+                      "explanation": "Meio litro são 500 mililitros. É mais que 300 e que 200."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -2518,8 +2620,8 @@
                     "version": 1,
                     "prompt": "Uma jarra tem 2 litros de suco. Cada copo leva 250 mililitros. Coloque em ordem os passos para saber quantos copos dá para encher.",
                     "hints": [
-                      "A jarra está em litros e o copo está em mililitros.",
-                      "Deixe tudo em mililitros e descubra quantos copos fazem 1.000. Só depois dobre."
+                      "Que passos dá para fazer sem saber nada antes?",
+                      "Dobrar só serve depois de saber quantos copos fazem 1.000."
                     ],
                     "kind": "ordering",
                     "config": {
@@ -2549,7 +2651,7 @@
                         ["passo-4", "passo-1"],
                         ["passo-1", "passo-3"]
                       ],
-                      "explanation": "2 litros são 2.000 mililitros. Com 4 copos vão 1.000 mililitros, então com 8 vão 2.000. Os dois primeiros passos podem trocar de lugar."
+                      "explanation": "Trocar litros e contar 4 copos podem vir em qualquer ordem. Depois se dobra, e a resposta fecha."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -2573,31 +2675,41 @@
               },
               {
                 "key": "tempo-e-medidas-4-10",
-                "title": "10. Conte como pensou",
+                "title": "10. Escolha e confira",
                 "learnerDocument": null,
                 "workspace": {
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Por que 1 quilo de algodão pesa o mesmo que 1 quilo de pregos? Explique com suas palavras.",
+                    "prompt": "1 quilo de algodão ocupa bem mais espaço que 1 quilo de pregos. Por que os dois pesam o mesmo?",
                     "hints": [
-                      "Comece dizendo qual ideia você usou.",
-                      "Mostre um exemplo ou uma conta que ajude a entender.",
-                      "Termine respondendo à pergunta."
+                      "Quantos gramas há em 1 quilo de algodão? E de pregos?",
+                      "O que muda entre os dois montes: o peso ou o tamanho?"
                     ],
-                    "kind": "justification",
+                    "kind": "choice",
                     "config": {
-                      "answerLabel": "Escreva sua explicação. Se quiser, fale e um adulto escreve para você.",
-                      "maxLength": 800
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Porque o algodão é fofo"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Porque os dois têm 1.000 gramas"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Porque há mais pregos que algodão"
+                        }
+                      ]
                     },
                     "solution": {
-                      "sampleResponse": "Quilo é uma medida de peso, e 1 quilo é sempre 1 quilo. O algodão é fofo e ocupa um saco enorme; os pregos ficam num saquinho. Muda o tamanho, não o peso. Na balança os dois ficam equilibrados.",
-                      "rubric": [
-                        "Usa bem a ideia da missão: a unidade e a passagem pela hora cheia.",
-                        "Mostra um exemplo ou uma conta.",
-                        "Termina respondendo à pergunta."
-                      ],
-                      "explanation": "Uma boa explicação diz qual ideia você usou, mostra um exemplo ou uma conta e termina respondendo à pergunta."
+                      "answerId": "opcao-2",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Ser fofo muda o tamanho do monte. O peso é outra coisa.",
+                        "opcao-3": "Contar pedaços não diz o peso. Leia a medida dos dois."
+                      },
+                      "explanation": "1 quilo são 1.000 gramas, seja do que for. O espaço que ocupa é outra medida."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -2773,7 +2885,7 @@
           },
           {
             "key": "resposta.tempo-e-medidas-5-10",
-            "statement": "Registrar uma explicação própria e comparar com os critérios de revisão.",
+            "statement": "Registrar a resposta e observar a devolutiva para revisar a estratégia.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -2850,12 +2962,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma receita pede 250 gramas de farinha. O pacote tem 1 quilo. Quantas receitas dá para fazer com o pacote?",
-                    "hints": [
-                      "Leia de novo: o que a pergunta quer saber?",
-                      "Lembre o que a missão explicou. Um problema de medida pede três decisões: que grandeza é (tempo, comprimento, peso, capacidade), que unidade usar e que conta fazer.",
-                      "Veja como se resolve. 1.000 ÷ 250 = 4."
-                    ],
+                    "prompt": "Uma receita leva 250 gramas de farinha. O pacote tem 1 quilo. Quantas receitas dá para fazer?",
+                    "hints": ["1 quilo são 1.000 gramas.", "Quanto gastam 2 receitas? E 4?"],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
@@ -2867,10 +2975,18 @@
                       "misreads": [
                         {
                           "value": 250,
-                          "feedback": "250 é a quantidade por receita; o pacote tem 1.000 gramas."
+                          "feedback": "250 são os gramas de uma receita. A pergunta quer quantas receitas."
+                        },
+                        {
+                          "value": 750,
+                          "feedback": "750 é o que sobra depois da primeira receita."
+                        },
+                        {
+                          "value": 2,
+                          "feedback": "2 receitas usam 500 gramas. É só metade do pacote."
                         }
                       ],
-                      "explanation": "1.000 ÷ 250 = 4."
+                      "explanation": "250 + 250 + 250 + 250 = 1.000 gramas. São 4 receitas."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -2900,11 +3016,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um ônibus passa a cada 20 minutos. O primeiro passa às 6 horas. Quantos ônibus passam até as 8 horas, contando o das 6 e o das 8?",
+                    "prompt": "Um ônibus passa a cada 20 minutos. O primeiro passa às 6h. Quantos ônibus passam das 6h às 8h, contando o das 6h e o das 8h?",
                     "hints": [
-                      "Leia de novo: o que a pergunta quer saber?",
-                      "Lembre o que a missão explicou. Um problema de medida pede três decisões: que grandeza é (tempo, comprimento, peso, capacidade), que unidade usar e que conta fazer.",
-                      "Veja como se resolve. Das 6 às 8 são 120 minutos, 6 intervalos de 20: 6 + 1 = 7 ônibus."
+                      "Comece às 6h e ande de 20 em 20 minutos.",
+                      "Conte os ônibus, e não os espaços entre eles."
                     ],
                     "kind": "choice",
                     "config": {
@@ -2926,10 +3041,10 @@
                     "solution": {
                       "answerId": "opcao-7902699be42c8a8e46fbbb45",
                       "feedbackByChoiceId": {
-                        "opcao-2c624232cdd221771294dfbb": "8 contaria um ônibus depois das 8 horas. Das 6 às 8 são 120 minutos, 6 intervalos de 20: 6 + 1 = 7 ônibus.",
-                        "opcao-e7f6c011776e8db7cd330b54": "6 é o número de intervalos; há um ônibus a mais que intervalos. Das 6 às 8 são 120 minutos, 6 intervalos de 20: 6 + 1 = 7 ônibus."
+                        "opcao-2c624232cdd221771294dfbb": "Escreva os horários: 6h, 6h20, 6h40… São menos de 8.",
+                        "opcao-e7f6c011776e8db7cd330b54": "6 são os intervalos de 20 minutos. Falta contar o ônibus das 6h."
                       },
-                      "explanation": "Das 6 às 8 são 120 minutos, 6 intervalos de 20: 6 + 1 = 7 ônibus."
+                      "explanation": "6h, 6h20, 6h40, 7h, 7h20, 7h40 e 8h: são 7 ônibus."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -2959,11 +3074,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma piscina infantil recebe 30 litros por minuto. Quantos minutos leva para colocar 600 litros?",
+                    "prompt": "Uma piscina recebe 30 litros de água por minuto. Quantos minutos leva para entrar 600 litros?",
                     "hints": [
-                      "Leia de novo: o que a pergunta quer saber?",
-                      "Lembre o que a missão explicou. Um problema de medida pede três decisões: que grandeza é (tempo, comprimento, peso, capacidade), que unidade usar e que conta fazer.",
-                      "Veja como se resolve. 600 ÷ 30 = 20 minutos."
+                      "Quantos litros entram em 10 minutos?",
+                      "600 é quantas vezes essa quantidade?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2976,10 +3090,18 @@
                       "misreads": [
                         {
                           "value": 570,
-                          "feedback": "Subtraiu; a pergunta é quantos grupos de 30 cabem em 600."
+                          "feedback": "570 é 600 menos 30. É o que falta depois de 1 minuto."
+                        },
+                        {
+                          "value": 2,
+                          "feedback": "Em 2 minutos entram só 60 litros."
+                        },
+                        {
+                          "value": 200,
+                          "feedback": "Em 200 minutos entrariam 6.000 litros. É demais."
                         }
                       ],
-                      "explanation": "600 ÷ 30 = 20 minutos."
+                      "explanation": "Em 10 minutos entram 300 litros. Em 20, entram 600."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -3009,10 +3131,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um cachorro pesa 12 quilos e um gato pesa 4 quilos. O peso do cachorro é quantas vezes o peso do gato?",
+                    "prompt": "Um cachorro pesa 12 quilos. Um gato pesa 4. O cachorro pesa quantas vezes o peso do gato?",
                     "hints": [
-                      "O gato pesa 4 quilos.",
-                      "Junte gatos de 4 quilos até chegar a 12. Quantos você usou?"
+                      "Ponha o cachorro num prato e um gato no outro.",
+                      "Ponha mais gatos até a balança ficar reta."
                     ],
                     "kind": "choice",
                     "config": {
@@ -3034,10 +3156,10 @@
                     "solution": {
                       "answerId": "opcao-1",
                       "feedbackByChoiceId": {
-                        "opcao-2": "8 é a diferença: 12 menos 4. A pergunta quer quantos pesos do gato cabem no peso do cachorro.",
-                        "opcao-3": "16 é a soma dos dois pesos. A pergunta quer quantos pesos do gato cabem no peso do cachorro."
+                        "opcao-2": "8 é 12 menos 4. A pergunta quer quantos gatos equilibram o cachorro.",
+                        "opcao-3": "16 é 12 mais 4. A pergunta quer quantos gatos equilibram o cachorro."
                       },
-                      "explanation": "Três gatos de 4 quilos pesam 4 + 4 + 4 = 12 quilos, o mesmo que o cachorro. O peso do cachorro é 3 vezes o peso do gato."
+                      "explanation": "4 + 4 + 4 = 12. O cachorro pesa 3 vezes o peso do gato."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -3067,11 +3189,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma corrida começa às 9 horas. Bia terminou 1 hora e 20 minutos depois; Caio terminou às 10 horas e 5 minutos. Quantos minutos antes de Bia Caio terminou?",
+                    "prompt": "Uma corrida começou às 9h. Bia terminou 1 hora e 20 minutos depois. Caio terminou às 10h05. Caio chegou quantos minutos antes de Bia?",
                     "hints": [
-                      "Leia de novo: o que a pergunta quer saber?",
-                      "Lembre o que a missão explicou. Um problema de medida pede três decisões: que grandeza é (tempo, comprimento, peso, capacidade), que unidade usar e que conta fazer.",
-                      "Veja como se resolve. Bia terminou às 10 h 20; Caio às 10 h 05: 15 minutos antes."
+                      "A que horas Bia terminou?",
+                      "Quantos minutos vão das 10h05 até esse horário?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3084,10 +3205,18 @@
                       "misreads": [
                         {
                           "value": 5,
-                          "feedback": "5 são os minutos do horário de Caio; a diferença para 10 h 20 é 15."
+                          "feedback": "5 são os minutos do horário de Caio. Falta comparar com Bia."
+                        },
+                        {
+                          "value": 20,
+                          "feedback": "20 vão das 10h até a chegada de Bia. Caio não chegou às 10h."
+                        },
+                        {
+                          "value": 25,
+                          "feedback": "25 é 20 mais 5. A pergunta quer a diferença."
                         }
                       ],
-                      "explanation": "Bia terminou às 10 h 20; Caio às 10 h 05: 15 minutos antes."
+                      "explanation": "Bia terminou às 10h20 e Caio às 10h05. De 5 até 20 são 15 minutos."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -3117,36 +3246,35 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma estimativa: quanto pesa uma maçã comum?",
+                    "prompt": "Quanto pesa uma maçã, mais ou menos?",
                     "hints": [
-                      "Leia de novo: o que a pergunta quer saber?",
-                      "Lembre o que a missão explicou. Um problema de medida pede três decisões: que grandeza é (tempo, comprimento, peso, capacidade), que unidade usar e que conta fazer.",
-                      "Veja como se resolve. Seis ou sete maçãs dão um quilo; cada uma tem em torno de 150 gramas."
+                      "Quantas maçãs você acha que fazem 1 quilo?",
+                      "Compare a maçã com o copo de água de 200 gramas."
                     ],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
-                          "id": "opcao-b9377bbf368bdb20f0168b7e",
-                          "label": "Cerca de 1 quilo e meio"
+                          "id": "opcao-1",
+                          "label": "1 quilo e meio"
                         },
                         {
-                          "id": "opcao-deb4d5893ef465cfe27659e5",
-                          "label": "Cerca de 15 gramas"
+                          "id": "opcao-2",
+                          "label": "15 gramas"
                         },
                         {
-                          "id": "opcao-7286fee82af9db5c8626fd71",
-                          "label": "Cerca de 150 gramas"
+                          "id": "opcao-3",
+                          "label": "150 gramas"
                         }
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-7286fee82af9db5c8626fd71",
+                      "answerId": "opcao-3",
                       "feedbackByChoiceId": {
-                        "opcao-b9377bbf368bdb20f0168b7e": "1 quilo e meio é o peso de uma melancia pequena. Seis ou sete maçãs dão um quilo; cada uma tem em torno de 150 gramas.",
-                        "opcao-deb4d5893ef465cfe27659e5": "15 gramas é o peso de uma colher de açúcar. Seis ou sete maçãs dão um quilo; cada uma tem em torno de 150 gramas."
+                        "opcao-1": "Esse é o peso de um melão pequeno.",
+                        "opcao-2": "15 gramas é o peso de 2 ou 3 moedas."
                       },
-                      "explanation": "Seis ou sete maçãs dão um quilo; cada uma tem em torno de 150 gramas."
+                      "explanation": "Umas 6 ou 7 maçãs fazem 1 quilo. Cada uma pesa perto de 150 gramas."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -3176,11 +3304,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma fita de 3 metros será cortada em pedaços de 50 centímetros para laços. Quantos laços saem?",
+                    "prompt": "Uma fita de 3 metros vai ser cortada em pedaços de 50 centímetros. Quantos pedaços saem?",
                     "hints": [
-                      "Leia de novo: o que a pergunta quer saber?",
-                      "Lembre o que a missão explicou. Um problema de medida pede três decisões: que grandeza é (tempo, comprimento, peso, capacidade), que unidade usar e que conta fazer.",
-                      "Veja como se resolve. 300 ÷ 50 = 6."
+                      "Quantos pedaços de 50 cabem em 1 metro?",
+                      "A fita tem 3 metros. Conte os pedaços de cada um."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3193,10 +3320,18 @@
                       "misreads": [
                         {
                           "value": 60,
-                          "feedback": "3 metros são 300 centímetros, e 300 ÷ 50 = 6."
+                          "feedback": "60 divide 3.000 por 50. São 3 metros: 300 centímetros."
+                        },
+                        {
+                          "value": 3,
+                          "feedback": "3 são os metros. Em cada metro cabe mais de um pedaço."
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "5 pedaços usam 250 centímetros. Ainda há fita."
                         }
                       ],
-                      "explanation": "300 ÷ 50 = 6."
+                      "explanation": "Em 1 metro cabem 2 pedaços de 50. Em 3 metros cabem 6."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -3226,36 +3361,35 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um menino disse que sua sala de aula tem 8 centímetros de comprimento. O que está errado?",
+                    "prompt": "O Dedé disse que a sala dele tem 8 centímetros de comprimento. O que está errado?",
                     "hints": [
-                      "Leia de novo: o que a pergunta quer saber?",
-                      "Lembre o que a missão explicou. Um problema de medida pede três decisões: que grandeza é (tempo, comprimento, peso, capacidade), que unidade usar e que conta fazer.",
-                      "Veja como se resolve. Estimar antes de medir evita trocar metro por centímetro."
+                      "Mostre com os dedos quanto são 8 centímetros.",
+                      "Que unidade serve para o tamanho de uma sala?"
                     ],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
-                          "id": "opcao-2d534558288decd9bbf0dd7b",
-                          "label": "A unidade: uma sala tem cerca de 8 metros; 8 centímetros é o tamanho de um dedo"
+                          "id": "opcao-1",
+                          "label": "A unidade: o certo é 8 metros"
                         },
                         {
-                          "id": "opcao-b49a9bacfed5e3fd6e0fa8cb",
-                          "label": "Nada; salas pequenas têm 8 centímetros"
+                          "id": "opcao-2",
+                          "label": "Nada, há salas de 8 centímetros"
                         },
                         {
-                          "id": "opcao-913a06f94794e7cf7b51d3f5",
-                          "label": "O número: deveria ser 800 centímetros de largura, não de comprimento"
+                          "id": "opcao-3",
+                          "label": "O número: o certo é 80 centímetros"
                         }
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-2d534558288decd9bbf0dd7b",
+                      "answerId": "opcao-1",
                       "feedbackByChoiceId": {
-                        "opcao-b49a9bacfed5e3fd6e0fa8cb": "Em 8 centímetros não cabe nem uma cadeira. Estimar antes de medir evita trocar metro por centímetro.",
-                        "opcao-913a06f94794e7cf7b51d3f5": "800 centímetros é o mesmo que 8 metros; o erro é a unidade, não a direção. Estimar antes de medir evita trocar metro por centímetro."
+                        "opcao-2": "8 centímetros é menor que a sua mão.",
+                        "opcao-3": "80 centímetros é a largura de uma porta. A sala é maior."
                       },
-                      "explanation": "Estimar antes de medir evita trocar metro por centímetro."
+                      "explanation": "Uma sala tem alguns metros. 8 centímetros é o tamanho de um dedo."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -3287,8 +3421,8 @@
                     "version": 1,
                     "prompt": "Uma fita tem 1 metro e 40 centímetros. A Debinha quer pedaços de 20 centímetros. Coloque em ordem os passos para saber quantos pedaços ela corta.",
                     "hints": [
-                      "A fita mistura metro e centímetro.",
-                      "Passe a fita inteira para centímetros antes de dividir."
+                      "A fita e os pedaços precisam estar na mesma unidade.",
+                      "Só dá para dividir depois de saber quantos centímetros a fita tem."
                     ],
                     "kind": "ordering",
                     "config": {
@@ -3314,7 +3448,7 @@
                     "solution": {
                       "mode": "exact",
                       "order": ["passo-2", "passo-4", "passo-1", "passo-3"],
-                      "explanation": "1 metro são 100 centímetros. Com mais 40, a fita tem 140. Depois, 140 ÷ 20 = 7 pedaços. Para conferir, 7 × 20 = 140."
+                      "explanation": "1 metro são 100 centímetros. Com mais 40 são 140. 140 ÷ 20 = 7 pedaços. Conferindo: 7 × 20 = 140."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -3338,31 +3472,40 @@
               },
               {
                 "key": "tempo-e-medidas-5-10",
-                "title": "10. Conte como pensou",
+                "title": "10. Encontre o valor",
                 "learnerDocument": null,
                 "workspace": {
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um mês de 30 dias começa numa segunda. Explique como descobrir quantas segundas ele tem.",
+                    "prompt": "Um mês de 30 dias começa numa segunda-feira. Quantas segundas-feiras ele tem?",
                     "hints": [
-                      "Comece dizendo qual ideia você usou.",
-                      "Mostre um exemplo ou uma conta que ajude a entender.",
-                      "Termine respondendo à pergunta."
+                      "A primeira segunda é o dia 1. Ande de 7 em 7.",
+                      "Pare antes de passar do 30 e conte os dias marcados."
                     ],
-                    "kind": "justification",
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Escreva sua explicação. Se quiser, fale e um adulto escreve para você.",
-                      "maxLength": 800
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "sampleResponse": "As segundas ficam de 7 em 7 dias: 1, 8, 15, 22, 29. A próxima seria 36, e o mês só vai até 30. Então são 5 segundas. Dá para conferir: 4 semanas são 28 dias e sobram os dias 29 e 30, que são segunda e terça.",
-                      "rubric": [
-                        "Usa bem a ideia da missão: a unidade e a passagem pela hora cheia.",
-                        "Mostra um exemplo ou uma conta.",
-                        "Termina respondendo à pergunta."
+                      "value": 5,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 4,
+                          "feedback": "4 semanas são 28 dias. O dia 29 ainda está no mês."
+                        },
+                        {
+                          "value": 7,
+                          "feedback": "7 é o número de dias da semana. Conte as segundas."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "A sexta segunda seria o dia 36. O mês acaba no 30."
+                        }
                       ],
-                      "explanation": "Uma boa explicação diz qual ideia você usou, mostra um exemplo ou uma conta e termina respondendo à pergunta."
+                      "explanation": "As segundas são 1, 8, 15, 22 e 29. São 5."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -3419,12 +3562,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma receita pede 250 gramas de farinha. O pacote tem 1 quilo. Quantas receitas dá para fazer com o pacote?",
-                    "hints": [
-                      "Leia de novo: o que a pergunta quer saber?",
-                      "Lembre o que a missão explicou. Um problema de medida pede três decisões: que grandeza é (tempo, comprimento, peso, capacidade), que unidade usar e que conta fazer.",
-                      "Veja como se resolve. 1.000 ÷ 250 = 4."
-                    ],
+                    "prompt": "Uma receita leva 250 gramas de farinha. O pacote tem 1 quilo. Quantas receitas dá para fazer?",
+                    "hints": ["1 quilo são 1.000 gramas.", "Quanto gastam 2 receitas? E 4?"],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
@@ -3436,10 +3575,18 @@
                       "misreads": [
                         {
                           "value": 250,
-                          "feedback": "250 é a quantidade por receita; o pacote tem 1.000 gramas."
+                          "feedback": "250 são os gramas de uma receita. A pergunta quer quantas receitas."
+                        },
+                        {
+                          "value": 750,
+                          "feedback": "750 é o que sobra depois da primeira receita."
+                        },
+                        {
+                          "value": 2,
+                          "feedback": "2 receitas usam 500 gramas. É só metade do pacote."
                         }
                       ],
-                      "explanation": "1.000 ÷ 250 = 4."
+                      "explanation": "250 + 250 + 250 + 250 = 1.000 gramas. São 4 receitas."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -3469,11 +3616,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um ônibus passa a cada 20 minutos. O primeiro passa às 6 horas. Quantos ônibus passam até as 8 horas, contando o das 6 e o das 8?",
+                    "prompt": "Um ônibus passa a cada 20 minutos. O primeiro passa às 6h. Quantos ônibus passam das 6h às 8h, contando o das 6h e o das 8h?",
                     "hints": [
-                      "Leia de novo: o que a pergunta quer saber?",
-                      "Lembre o que a missão explicou. Um problema de medida pede três decisões: que grandeza é (tempo, comprimento, peso, capacidade), que unidade usar e que conta fazer.",
-                      "Veja como se resolve. Das 6 às 8 são 120 minutos, 6 intervalos de 20: 6 + 1 = 7 ônibus."
+                      "Comece às 6h e ande de 20 em 20 minutos.",
+                      "Conte os ônibus, e não os espaços entre eles."
                     ],
                     "kind": "choice",
                     "config": {
@@ -3495,10 +3641,10 @@
                     "solution": {
                       "answerId": "opcao-7902699be42c8a8e46fbbb45",
                       "feedbackByChoiceId": {
-                        "opcao-2c624232cdd221771294dfbb": "8 contaria um ônibus depois das 8 horas. Das 6 às 8 são 120 minutos, 6 intervalos de 20: 6 + 1 = 7 ônibus.",
-                        "opcao-e7f6c011776e8db7cd330b54": "6 é o número de intervalos; há um ônibus a mais que intervalos. Das 6 às 8 são 120 minutos, 6 intervalos de 20: 6 + 1 = 7 ônibus."
+                        "opcao-2c624232cdd221771294dfbb": "Escreva os horários: 6h, 6h20, 6h40… São menos de 8.",
+                        "opcao-e7f6c011776e8db7cd330b54": "6 são os intervalos de 20 minutos. Falta contar o ônibus das 6h."
                       },
-                      "explanation": "Das 6 às 8 são 120 minutos, 6 intervalos de 20: 6 + 1 = 7 ônibus."
+                      "explanation": "6h, 6h20, 6h40, 7h, 7h20, 7h40 e 8h: são 7 ônibus."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -3528,11 +3674,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma piscina infantil recebe 30 litros por minuto. Quantos minutos leva para colocar 600 litros?",
+                    "prompt": "Uma piscina recebe 30 litros de água por minuto. Quantos minutos leva para entrar 600 litros?",
                     "hints": [
-                      "Leia de novo: o que a pergunta quer saber?",
-                      "Lembre o que a missão explicou. Um problema de medida pede três decisões: que grandeza é (tempo, comprimento, peso, capacidade), que unidade usar e que conta fazer.",
-                      "Veja como se resolve. 600 ÷ 30 = 20 minutos."
+                      "Quantos litros entram em 10 minutos?",
+                      "600 é quantas vezes essa quantidade?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3545,10 +3690,18 @@
                       "misreads": [
                         {
                           "value": 570,
-                          "feedback": "Subtraiu; a pergunta é quantos grupos de 30 cabem em 600."
+                          "feedback": "570 é 600 menos 30. É o que falta depois de 1 minuto."
+                        },
+                        {
+                          "value": 2,
+                          "feedback": "Em 2 minutos entram só 60 litros."
+                        },
+                        {
+                          "value": 200,
+                          "feedback": "Em 200 minutos entrariam 6.000 litros. É demais."
                         }
                       ],
-                      "explanation": "600 ÷ 30 = 20 minutos."
+                      "explanation": "Em 10 minutos entram 300 litros. Em 20, entram 600."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -3578,10 +3731,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um cachorro pesa 12 quilos e um gato pesa 4 quilos. O peso do cachorro é quantas vezes o peso do gato?",
+                    "prompt": "Um cachorro pesa 12 quilos. Um gato pesa 4. O cachorro pesa quantas vezes o peso do gato?",
                     "hints": [
-                      "O gato pesa 4 quilos.",
-                      "Junte gatos de 4 quilos até chegar a 12. Quantos você usou?"
+                      "Ponha o cachorro num prato e um gato no outro.",
+                      "Ponha mais gatos até a balança ficar reta."
                     ],
                     "kind": "choice",
                     "config": {
@@ -3603,10 +3756,10 @@
                     "solution": {
                       "answerId": "opcao-1",
                       "feedbackByChoiceId": {
-                        "opcao-2": "8 é a diferença: 12 menos 4. A pergunta quer quantos pesos do gato cabem no peso do cachorro.",
-                        "opcao-3": "16 é a soma dos dois pesos. A pergunta quer quantos pesos do gato cabem no peso do cachorro."
+                        "opcao-2": "8 é 12 menos 4. A pergunta quer quantos gatos equilibram o cachorro.",
+                        "opcao-3": "16 é 12 mais 4. A pergunta quer quantos gatos equilibram o cachorro."
                       },
-                      "explanation": "Três gatos de 4 quilos pesam 4 + 4 + 4 = 12 quilos, o mesmo que o cachorro. O peso do cachorro é 3 vezes o peso do gato."
+                      "explanation": "4 + 4 + 4 = 12. O cachorro pesa 3 vezes o peso do gato."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -3636,11 +3789,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma corrida começa às 9 horas. Bia terminou 1 hora e 20 minutos depois; Caio terminou às 10 horas e 5 minutos. Quantos minutos antes de Bia Caio terminou?",
+                    "prompt": "Uma corrida começou às 9h. Bia terminou 1 hora e 20 minutos depois. Caio terminou às 10h05. Caio chegou quantos minutos antes de Bia?",
                     "hints": [
-                      "Leia de novo: o que a pergunta quer saber?",
-                      "Lembre o que a missão explicou. Um problema de medida pede três decisões: que grandeza é (tempo, comprimento, peso, capacidade), que unidade usar e que conta fazer.",
-                      "Veja como se resolve. Bia terminou às 10 h 20; Caio às 10 h 05: 15 minutos antes."
+                      "A que horas Bia terminou?",
+                      "Quantos minutos vão das 10h05 até esse horário?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3653,10 +3805,18 @@
                       "misreads": [
                         {
                           "value": 5,
-                          "feedback": "5 são os minutos do horário de Caio; a diferença para 10 h 20 é 15."
+                          "feedback": "5 são os minutos do horário de Caio. Falta comparar com Bia."
+                        },
+                        {
+                          "value": 20,
+                          "feedback": "20 vão das 10h até a chegada de Bia. Caio não chegou às 10h."
+                        },
+                        {
+                          "value": 25,
+                          "feedback": "25 é 20 mais 5. A pergunta quer a diferença."
                         }
                       ],
-                      "explanation": "Bia terminou às 10 h 20; Caio às 10 h 05: 15 minutos antes."
+                      "explanation": "Bia terminou às 10h20 e Caio às 10h05. De 5 até 20 são 15 minutos."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -3686,36 +3846,35 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma estimativa: quanto pesa uma maçã comum?",
+                    "prompt": "Quanto pesa uma maçã, mais ou menos?",
                     "hints": [
-                      "Leia de novo: o que a pergunta quer saber?",
-                      "Lembre o que a missão explicou. Um problema de medida pede três decisões: que grandeza é (tempo, comprimento, peso, capacidade), que unidade usar e que conta fazer.",
-                      "Veja como se resolve. Seis ou sete maçãs dão um quilo; cada uma tem em torno de 150 gramas."
+                      "Quantas maçãs você acha que fazem 1 quilo?",
+                      "Compare a maçã com o copo de água de 200 gramas."
                     ],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
-                          "id": "opcao-b9377bbf368bdb20f0168b7e",
-                          "label": "Cerca de 1 quilo e meio"
+                          "id": "opcao-1",
+                          "label": "1 quilo e meio"
                         },
                         {
-                          "id": "opcao-deb4d5893ef465cfe27659e5",
-                          "label": "Cerca de 15 gramas"
+                          "id": "opcao-2",
+                          "label": "15 gramas"
                         },
                         {
-                          "id": "opcao-7286fee82af9db5c8626fd71",
-                          "label": "Cerca de 150 gramas"
+                          "id": "opcao-3",
+                          "label": "150 gramas"
                         }
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-7286fee82af9db5c8626fd71",
+                      "answerId": "opcao-3",
                       "feedbackByChoiceId": {
-                        "opcao-b9377bbf368bdb20f0168b7e": "1 quilo e meio é o peso de uma melancia pequena. Seis ou sete maçãs dão um quilo; cada uma tem em torno de 150 gramas.",
-                        "opcao-deb4d5893ef465cfe27659e5": "15 gramas é o peso de uma colher de açúcar. Seis ou sete maçãs dão um quilo; cada uma tem em torno de 150 gramas."
+                        "opcao-1": "Esse é o peso de um melão pequeno.",
+                        "opcao-2": "15 gramas é o peso de 2 ou 3 moedas."
                       },
-                      "explanation": "Seis ou sete maçãs dão um quilo; cada uma tem em torno de 150 gramas."
+                      "explanation": "Umas 6 ou 7 maçãs fazem 1 quilo. Cada uma pesa perto de 150 gramas."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -3745,11 +3904,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma fita de 3 metros será cortada em pedaços de 50 centímetros para laços. Quantos laços saem?",
+                    "prompt": "Uma fita de 3 metros vai ser cortada em pedaços de 50 centímetros. Quantos pedaços saem?",
                     "hints": [
-                      "Leia de novo: o que a pergunta quer saber?",
-                      "Lembre o que a missão explicou. Um problema de medida pede três decisões: que grandeza é (tempo, comprimento, peso, capacidade), que unidade usar e que conta fazer.",
-                      "Veja como se resolve. 300 ÷ 50 = 6."
+                      "Quantos pedaços de 50 cabem em 1 metro?",
+                      "A fita tem 3 metros. Conte os pedaços de cada um."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3762,10 +3920,18 @@
                       "misreads": [
                         {
                           "value": 60,
-                          "feedback": "3 metros são 300 centímetros, e 300 ÷ 50 = 6."
+                          "feedback": "60 divide 3.000 por 50. São 3 metros: 300 centímetros."
+                        },
+                        {
+                          "value": 3,
+                          "feedback": "3 são os metros. Em cada metro cabe mais de um pedaço."
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "5 pedaços usam 250 centímetros. Ainda há fita."
                         }
                       ],
-                      "explanation": "300 ÷ 50 = 6."
+                      "explanation": "Em 1 metro cabem 2 pedaços de 50. Em 3 metros cabem 6."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -3795,36 +3961,35 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um menino disse que sua sala de aula tem 8 centímetros de comprimento. O que está errado?",
+                    "prompt": "O Dedé disse que a sala dele tem 8 centímetros de comprimento. O que está errado?",
                     "hints": [
-                      "Leia de novo: o que a pergunta quer saber?",
-                      "Lembre o que a missão explicou. Um problema de medida pede três decisões: que grandeza é (tempo, comprimento, peso, capacidade), que unidade usar e que conta fazer.",
-                      "Veja como se resolve. Estimar antes de medir evita trocar metro por centímetro."
+                      "Mostre com os dedos quanto são 8 centímetros.",
+                      "Que unidade serve para o tamanho de uma sala?"
                     ],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
-                          "id": "opcao-2d534558288decd9bbf0dd7b",
-                          "label": "A unidade: uma sala tem cerca de 8 metros; 8 centímetros é o tamanho de um dedo"
+                          "id": "opcao-1",
+                          "label": "A unidade: o certo é 8 metros"
                         },
                         {
-                          "id": "opcao-b49a9bacfed5e3fd6e0fa8cb",
-                          "label": "Nada; salas pequenas têm 8 centímetros"
+                          "id": "opcao-2",
+                          "label": "Nada, há salas de 8 centímetros"
                         },
                         {
-                          "id": "opcao-913a06f94794e7cf7b51d3f5",
-                          "label": "O número: deveria ser 800 centímetros de largura, não de comprimento"
+                          "id": "opcao-3",
+                          "label": "O número: o certo é 80 centímetros"
                         }
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-2d534558288decd9bbf0dd7b",
+                      "answerId": "opcao-1",
                       "feedbackByChoiceId": {
-                        "opcao-b49a9bacfed5e3fd6e0fa8cb": "Em 8 centímetros não cabe nem uma cadeira. Estimar antes de medir evita trocar metro por centímetro.",
-                        "opcao-913a06f94794e7cf7b51d3f5": "800 centímetros é o mesmo que 8 metros; o erro é a unidade, não a direção. Estimar antes de medir evita trocar metro por centímetro."
+                        "opcao-2": "8 centímetros é menor que a sua mão.",
+                        "opcao-3": "80 centímetros é a largura de uma porta. A sala é maior."
                       },
-                      "explanation": "Estimar antes de medir evita trocar metro por centímetro."
+                      "explanation": "Uma sala tem alguns metros. 8 centímetros é o tamanho de um dedo."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -3856,8 +4021,8 @@
                     "version": 1,
                     "prompt": "Uma fita tem 1 metro e 40 centímetros. A Debinha quer pedaços de 20 centímetros. Coloque em ordem os passos para saber quantos pedaços ela corta.",
                     "hints": [
-                      "A fita mistura metro e centímetro.",
-                      "Passe a fita inteira para centímetros antes de dividir."
+                      "A fita e os pedaços precisam estar na mesma unidade.",
+                      "Só dá para dividir depois de saber quantos centímetros a fita tem."
                     ],
                     "kind": "ordering",
                     "config": {
@@ -3883,7 +4048,7 @@
                     "solution": {
                       "mode": "exact",
                       "order": ["passo-2", "passo-4", "passo-1", "passo-3"],
-                      "explanation": "1 metro são 100 centímetros. Com mais 40, a fita tem 140. Depois, 140 ÷ 20 = 7 pedaços. Para conferir, 7 × 20 = 140."
+                      "explanation": "1 metro são 100 centímetros. Com mais 40 são 140. 140 ÷ 20 = 7 pedaços. Conferindo: 7 × 20 = 140."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -3907,31 +4072,40 @@
               },
               {
                 "key": "tempo-e-medidas-5-10",
-                "title": "10. Conte como pensou",
+                "title": "10. Encontre o valor",
                 "learnerDocument": null,
                 "workspace": {
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um mês de 30 dias começa numa segunda. Explique como descobrir quantas segundas ele tem.",
+                    "prompt": "Um mês de 30 dias começa numa segunda-feira. Quantas segundas-feiras ele tem?",
                     "hints": [
-                      "Comece dizendo qual ideia você usou.",
-                      "Mostre um exemplo ou uma conta que ajude a entender.",
-                      "Termine respondendo à pergunta."
+                      "A primeira segunda é o dia 1. Ande de 7 em 7.",
+                      "Pare antes de passar do 30 e conte os dias marcados."
                     ],
-                    "kind": "justification",
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Escreva sua explicação. Se quiser, fale e um adulto escreve para você.",
-                      "maxLength": 800
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "sampleResponse": "As segundas ficam de 7 em 7 dias: 1, 8, 15, 22, 29. A próxima seria 36, e o mês só vai até 30. Então são 5 segundas. Dá para conferir: 4 semanas são 28 dias e sobram os dias 29 e 30, que são segunda e terça.",
-                      "rubric": [
-                        "Usa bem a ideia da missão: a unidade e a passagem pela hora cheia.",
-                        "Mostra um exemplo ou uma conta.",
-                        "Termina respondendo à pergunta."
+                      "value": 5,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 4,
+                          "feedback": "4 semanas são 28 dias. O dia 29 ainda está no mês."
+                        },
+                        {
+                          "value": 7,
+                          "feedback": "7 é o número de dias da semana. Conte as segundas."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "A sexta segunda seria o dia 36. O mês acaba no 30."
+                        }
                       ],
-                      "explanation": "Uma boa explicação diz qual ideia você usou, mostra um exemplo ou uma conta e termina respondendo à pergunta."
+                      "explanation": "As segundas são 1, 8, 15, 22 e 29. São 5."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -4117,9 +4291,8 @@
                     "version": 1,
                     "prompt": "Uma oficina começa às 14h35 e termina às 15h20 no mesmo dia. Quantos minutos dura?",
                     "hints": [
-                      "Separe o tempo até a próxima hora e o restante.",
-                      "Uma hora equivale a 60 minutos.",
-                      "Até 15h são 25 minutos; mais 20, total 45."
+                      "Quantos minutos faltam das 14h35 até as 15h?",
+                      "Some os que passam das 15h."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4129,8 +4302,21 @@
                     "solution": {
                       "value": 45,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Até 15h são 25 minutos; mais 20, total 45."
+                      "misreads": [
+                        {
+                          "value": 85,
+                          "feedback": "85 é 1520 menos 1435. Uma hora tem 60 minutos, não 100."
+                        },
+                        {
+                          "value": 55,
+                          "feedback": "55 é 35 mais 20. Os 35 passaram antes do começo."
+                        },
+                        {
+                          "value": 25,
+                          "feedback": "25 vão até as 15h. Ainda falta até 15h20."
+                        }
+                      ],
+                      "explanation": "Das 14h35 às 15h são 25 minutos. Mais 20: 45 minutos."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -4160,12 +4346,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma fita de 2 m perde um pedaço de 35 cm. Quantos centímetros restam?",
-                    "hints": [
-                      "Use a mesma unidade antes de comparar.",
-                      "Um metro tem 100 centímetros.",
-                      "2 m = 200 cm; 200 − 35 = 165."
-                    ],
+                    "prompt": "Uma fita de 2 metros perde um pedaço de 35 centímetros. Quantos centímetros sobram?",
+                    "hints": ["Passe os 2 metros para centímetros.", "Tire 30 e depois mais 5."],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
@@ -4174,8 +4356,21 @@
                     "solution": {
                       "value": 165,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "2 m = 200 cm; 200 − 35 = 165."
+                      "misreads": [
+                        {
+                          "value": 235,
+                          "feedback": "235 soma os dois. O pedaço saiu da fita."
+                        },
+                        {
+                          "value": 175,
+                          "feedback": "175 é 210 menos 35. A fita tem 200 centímetros."
+                        },
+                        {
+                          "value": 33,
+                          "feedback": "33 é 35 menos 2. Os 2 são metros. Passe para centímetros."
+                        }
+                      ],
+                      "explanation": "2 metros são 200 centímetros. 200 − 35 = 165."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -4205,11 +4400,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Quantos copos de 200 mL são necessários para completar 2 litros, sem derramar?",
+                    "prompt": "Quantos copos de 200 mililitros enchem uma jarra de 2 litros?",
                     "hints": [
-                      "Compare a capacidade de um recipiente com o total.",
-                      "Um litro equivale a 1.000 mL.",
-                      "2.000 ÷ 200 = 10."
+                      "Passe os 2 litros para mililitros.",
+                      "Quantos copos de 200 fazem 1.000? Depois faça para 2.000."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4219,8 +4413,21 @@
                     "solution": {
                       "value": 10,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "2.000 ÷ 200 = 10."
+                      "misreads": [
+                        {
+                          "value": 5,
+                          "feedback": "5 copos fazem só 1 litro. A jarra tem 2."
+                        },
+                        {
+                          "value": 100,
+                          "feedback": "100 divide 20.000 por 200. 2 litros são 2.000 mililitros."
+                        },
+                        {
+                          "value": 4,
+                          "feedback": "4 copos fazem 800 mililitros. Falta bastante."
+                        }
+                      ],
+                      "explanation": "2 litros são 2.000 mililitros. 10 copos de 200 fazem 2.000."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -4279,9 +4486,8 @@
                     "version": 1,
                     "prompt": "Uma oficina começa às 14h35 e termina às 15h20 no mesmo dia. Quantos minutos dura?",
                     "hints": [
-                      "Separe o tempo até a próxima hora e o restante.",
-                      "Uma hora equivale a 60 minutos.",
-                      "Até 15h são 25 minutos; mais 20, total 45."
+                      "Quantos minutos faltam das 14h35 até as 15h?",
+                      "Some os que passam das 15h."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4291,8 +4497,21 @@
                     "solution": {
                       "value": 45,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Até 15h são 25 minutos; mais 20, total 45."
+                      "misreads": [
+                        {
+                          "value": 85,
+                          "feedback": "85 é 1520 menos 1435. Uma hora tem 60 minutos, não 100."
+                        },
+                        {
+                          "value": 55,
+                          "feedback": "55 é 35 mais 20. Os 35 passaram antes do começo."
+                        },
+                        {
+                          "value": 25,
+                          "feedback": "25 vão até as 15h. Ainda falta até 15h20."
+                        }
+                      ],
+                      "explanation": "Das 14h35 às 15h são 25 minutos. Mais 20: 45 minutos."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -4322,12 +4541,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma fita de 2 m perde um pedaço de 35 cm. Quantos centímetros restam?",
-                    "hints": [
-                      "Use a mesma unidade antes de comparar.",
-                      "Um metro tem 100 centímetros.",
-                      "2 m = 200 cm; 200 − 35 = 165."
-                    ],
+                    "prompt": "Uma fita de 2 metros perde um pedaço de 35 centímetros. Quantos centímetros sobram?",
+                    "hints": ["Passe os 2 metros para centímetros.", "Tire 30 e depois mais 5."],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
@@ -4336,8 +4551,21 @@
                     "solution": {
                       "value": 165,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "2 m = 200 cm; 200 − 35 = 165."
+                      "misreads": [
+                        {
+                          "value": 235,
+                          "feedback": "235 soma os dois. O pedaço saiu da fita."
+                        },
+                        {
+                          "value": 175,
+                          "feedback": "175 é 210 menos 35. A fita tem 200 centímetros."
+                        },
+                        {
+                          "value": 33,
+                          "feedback": "33 é 35 menos 2. Os 2 são metros. Passe para centímetros."
+                        }
+                      ],
+                      "explanation": "2 metros são 200 centímetros. 200 − 35 = 165."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -4367,11 +4595,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Quantos copos de 200 mL são necessários para completar 2 litros, sem derramar?",
+                    "prompt": "Quantos copos de 200 mililitros enchem uma jarra de 2 litros?",
                     "hints": [
-                      "Compare a capacidade de um recipiente com o total.",
-                      "Um litro equivale a 1.000 mL.",
-                      "2.000 ÷ 200 = 10."
+                      "Passe os 2 litros para mililitros.",
+                      "Quantos copos de 200 fazem 1.000? Depois faça para 2.000."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4381,8 +4608,21 @@
                     "solution": {
                       "value": 10,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "2.000 ÷ 200 = 10."
+                      "misreads": [
+                        {
+                          "value": 5,
+                          "feedback": "5 copos fazem só 1 litro. A jarra tem 2."
+                        },
+                        {
+                          "value": 100,
+                          "feedback": "100 divide 20.000 por 200. 2 litros são 2.000 mililitros."
+                        },
+                        {
+                          "value": 4,
+                          "feedback": "4 copos fazem 800 mililitros. Falta bastante."
+                        }
+                      ],
+                      "explanation": "2 litros são 2.000 mililitros. 10 copos de 200 fazem 2.000."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -4560,28 +4800,46 @@
             "steps": [
               {
                 "key": "tempo-e-medidas-recuperacao-2-1",
-                "title": "1. Encontre o valor",
+                "title": "1. Escolha e confira",
                 "learnerDocument": null,
                 "workspace": {
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um filme de 85 minutos começa às 10h. Quantos minutos passam das 11h quando termina?",
+                    "prompt": "Um filme de 85 minutos começa às 10h. A que horas ele termina?",
                     "hints": [
-                      "Separe o tempo até a próxima hora e o restante.",
-                      "Uma hora equivale a 60 minutos.",
-                      "Após os primeiros 60 minutos, restam 25; termina às 11h25."
+                      "Tire 60 minutos dos 85. Que horas são?",
+                      "Some os minutos que sobraram."
                     ],
-                    "kind": "numeric",
+                    "kind": "choice",
                     "config": {
-                      "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal"]
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "10h85"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "11h25"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "11h15"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "11h45"
+                        }
+                      ]
                     },
                     "solution": {
-                      "value": 25,
-                      "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Após os primeiros 60 minutos, restam 25; termina às 11h25."
+                      "answerId": "opcao-2",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Não existe 10h85. Depois de 60 minutos começa outra hora.",
+                        "opcao-3": "11h15 é depois de 75 minutos. Faltam 10.",
+                        "opcao-4": "11h45 é depois de 105 minutos. Passou 20."
+                      },
+                      "explanation": "60 minutos levam até as 11h. Faltam 25: 11h25."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -4611,11 +4869,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um caminho mede 125 cm e outro 75 cm. Juntos, quantos metros medem?",
+                    "prompt": "Um caminho mede 125 centímetros. Outro mede 75. Quantos metros os dois medem juntos?",
                     "hints": [
-                      "Use a mesma unidade antes de comparar.",
-                      "Um metro tem 100 centímetros.",
-                      "125 + 75 = 200 cm = 2 m."
+                      "Some os dois caminhos em centímetros.",
+                      "Cada 100 centímetros fazem 1 metro."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4625,8 +4882,21 @@
                     "solution": {
                       "value": 2,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "125 + 75 = 200 cm = 2 m."
+                      "misreads": [
+                        {
+                          "value": 200,
+                          "feedback": "200 é a soma em centímetros. A pergunta quer metros."
+                        },
+                        {
+                          "value": 50,
+                          "feedback": "50 é a diferença. Os caminhos se juntam."
+                        },
+                        {
+                          "value": 1,
+                          "feedback": "1 metro são só 100 centímetros. Há mais."
+                        }
+                      ],
+                      "explanation": "125 + 75 = 200 centímetros. São 2 metros."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -4656,11 +4926,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma garrafa tinha 1 litro. Foram servidos 3 copos de 150 mL. Quantos mL sobraram?",
+                    "prompt": "Uma garrafa tinha 1 litro de suco. Foram servidos 3 copos de 150 mililitros. Quantos mililitros sobraram?",
                     "hints": [
-                      "Compare a capacidade de um recipiente com o total.",
-                      "Um litro equivale a 1.000 mL.",
-                      "1.000 − 3 × 150 = 550."
+                      "Quantos mililitros foram nos 3 copos?",
+                      "A garrafa tinha 1.000. Tire o que foi servido."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4670,8 +4939,21 @@
                     "solution": {
                       "value": 550,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "1.000 − 3 × 150 = 550."
+                      "misreads": [
+                        {
+                          "value": 450,
+                          "feedback": "450 é o que foi servido. A pergunta quer o que sobrou."
+                        },
+                        {
+                          "value": 850,
+                          "feedback": "850 tira só 1 copo. Foram 3."
+                        },
+                        {
+                          "value": 700,
+                          "feedback": "700 tira 2 copos. Foram 3."
+                        }
+                      ],
+                      "explanation": "3 copos levam 450 mililitros. 1.000 − 450 = 550."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -4722,28 +5004,46 @@
             "steps": [
               {
                 "key": "tempo-e-medidas-recuperacao-2-1",
-                "title": "1. Encontre o valor",
+                "title": "1. Escolha e confira",
                 "learnerDocument": null,
                 "workspace": {
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um filme de 85 minutos começa às 10h. Quantos minutos passam das 11h quando termina?",
+                    "prompt": "Um filme de 85 minutos começa às 10h. A que horas ele termina?",
                     "hints": [
-                      "Separe o tempo até a próxima hora e o restante.",
-                      "Uma hora equivale a 60 minutos.",
-                      "Após os primeiros 60 minutos, restam 25; termina às 11h25."
+                      "Tire 60 minutos dos 85. Que horas são?",
+                      "Some os minutos que sobraram."
                     ],
-                    "kind": "numeric",
+                    "kind": "choice",
                     "config": {
-                      "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal"]
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "10h85"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "11h25"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "11h15"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "11h45"
+                        }
+                      ]
                     },
                     "solution": {
-                      "value": 25,
-                      "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Após os primeiros 60 minutos, restam 25; termina às 11h25."
+                      "answerId": "opcao-2",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Não existe 10h85. Depois de 60 minutos começa outra hora.",
+                        "opcao-3": "11h15 é depois de 75 minutos. Faltam 10.",
+                        "opcao-4": "11h45 é depois de 105 minutos. Passou 20."
+                      },
+                      "explanation": "60 minutos levam até as 11h. Faltam 25: 11h25."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -4773,11 +5073,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um caminho mede 125 cm e outro 75 cm. Juntos, quantos metros medem?",
+                    "prompt": "Um caminho mede 125 centímetros. Outro mede 75. Quantos metros os dois medem juntos?",
                     "hints": [
-                      "Use a mesma unidade antes de comparar.",
-                      "Um metro tem 100 centímetros.",
-                      "125 + 75 = 200 cm = 2 m."
+                      "Some os dois caminhos em centímetros.",
+                      "Cada 100 centímetros fazem 1 metro."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4787,8 +5086,21 @@
                     "solution": {
                       "value": 2,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "125 + 75 = 200 cm = 2 m."
+                      "misreads": [
+                        {
+                          "value": 200,
+                          "feedback": "200 é a soma em centímetros. A pergunta quer metros."
+                        },
+                        {
+                          "value": 50,
+                          "feedback": "50 é a diferença. Os caminhos se juntam."
+                        },
+                        {
+                          "value": 1,
+                          "feedback": "1 metro são só 100 centímetros. Há mais."
+                        }
+                      ],
+                      "explanation": "125 + 75 = 200 centímetros. São 2 metros."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -4818,11 +5130,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma garrafa tinha 1 litro. Foram servidos 3 copos de 150 mL. Quantos mL sobraram?",
+                    "prompt": "Uma garrafa tinha 1 litro de suco. Foram servidos 3 copos de 150 mililitros. Quantos mililitros sobraram?",
                     "hints": [
-                      "Compare a capacidade de um recipiente com o total.",
-                      "Um litro equivale a 1.000 mL.",
-                      "1.000 − 3 × 150 = 550."
+                      "Quantos mililitros foram nos 3 copos?",
+                      "A garrafa tinha 1.000. Tire o que foi servido."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4832,8 +5143,21 @@
                     "solution": {
                       "value": 550,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "1.000 − 3 × 150 = 550."
+                      "misreads": [
+                        {
+                          "value": 450,
+                          "feedback": "450 é o que foi servido. A pergunta quer o que sobrou."
+                        },
+                        {
+                          "value": 850,
+                          "feedback": "850 tira só 1 copo. Foram 3."
+                        },
+                        {
+                          "value": 700,
+                          "feedback": "700 tira 2 copos. Foram 3."
+                        }
+                      ],
+                      "explanation": "3 copos levam 450 mililitros. 1.000 − 450 = 550."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -12523,10 +12847,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Forme o maior número de três algarismos usando uma vez cada um: 0, 2, 3.",
+                    "prompt": "Use os algarismos 0, 2 e 3, uma vez cada um. Qual é o maior número de três algarismos que dá para formar?",
                     "hints": [
-                      "Relacione cada algarismo ao valor da posição que ocupa.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Qual algarismo deve ficar nas centenas para o número ser grande?",
+                      "Dos dois que sobraram, qual vai nas dezenas?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -12534,10 +12858,31 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 320.0,
+                      "value": 320,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "A maior ordem recebe 3, depois 2; zero fica na unidade."
+                      "misreads": [
+                        {
+                          "value": 302,
+                          "feedback": "302 já começa com o 3. Troque o que vem depois."
+                        },
+                        {
+                          "value": 230,
+                          "feedback": "230 começa com 2. Há um algarismo maior para as centenas."
+                        },
+                        {
+                          "value": 203,
+                          "feedback": "203 começa com 2. Há um algarismo maior para as centenas."
+                        },
+                        {
+                          "value": 32,
+                          "feedback": "Com zero na frente, 032 é só 32. Ele tem dois algarismos."
+                        },
+                        {
+                          "value": 23,
+                          "feedback": "Com zero na frente, 023 é só 23. Ele tem dois algarismos."
+                        }
+                      ],
+                      "explanation": "O 3 vai nas centenas e o 2 nas dezenas. O 0 fica no fim: 320."
                     },
                     "representationTools": "math-board"
                   }
@@ -12676,10 +13021,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Forme o maior número de três algarismos usando uma vez cada um: 0, 3, 4.",
+                    "prompt": "Use os algarismos 0, 3 e 4, uma vez cada um. Qual é o maior número ímpar de três algarismos que dá para formar?",
                     "hints": [
-                      "Relacione cada algarismo ao valor da posição que ocupa.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Um número é ímpar ou par por causa do último algarismo. Qual destes serve?",
+                      "O último é o 3. Arrume o 4 e o 0 nos outros lugares."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -12687,10 +13032,31 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 430.0,
+                      "value": 403,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "A maior ordem recebe 4, depois 3; zero fica na unidade."
+                      "misreads": [
+                        {
+                          "value": 430,
+                          "feedback": "430 é o maior de todos. Mas ele é par, porque acaba em 0."
+                        },
+                        {
+                          "value": 304,
+                          "feedback": "304 acaba em 4. Ele é par."
+                        },
+                        {
+                          "value": 340,
+                          "feedback": "340 acaba em 0. Ele é par."
+                        },
+                        {
+                          "value": 43,
+                          "feedback": "Com zero na frente, 043 é só 43. Ele tem dois algarismos."
+                        },
+                        {
+                          "value": 34,
+                          "feedback": "Com zero na frente, 034 é só 34. Ele tem dois algarismos."
+                        }
+                      ],
+                      "explanation": "Para ser ímpar, o número acaba em 3. Sobram o 4 e o 0: 403."
                     },
                     "representationTools": "math-board"
                   }
@@ -12829,10 +13195,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Forme o maior número de três algarismos usando uma vez cada um: 0, 4, 5.",
+                    "prompt": "Use os algarismos 0, 4 e 5, uma vez cada um. Qual é o menor número de três algarismos que dá para formar?",
                     "hints": [
-                      "Relacione cada algarismo ao valor da posição que ocupa.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "O 0 pode ficar nas centenas?",
+                      "Dos outros dois, qual deixa o número menor? Depois ponha o 0."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -12840,10 +13206,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 540.0,
+                      "value": 405,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "A maior ordem recebe 5, depois 4; zero fica na unidade."
+                      "misreads": [
+                        {
+                          "value": 45,
+                          "feedback": "Com zero na frente, 045 é só 45. Ele tem dois algarismos."
+                        },
+                        {
+                          "value": 450,
+                          "feedback": "450 já começa com o 4. Troque o que vem depois."
+                        },
+                        {
+                          "value": 540,
+                          "feedback": "540 é o maior. A pergunta quer o menor."
+                        }
+                      ],
+                      "explanation": "O 0 não pode ir na frente. O 4 vai nas centenas e o 0 nas dezenas: 405."
                     },
                     "representationTools": "math-board"
                   }
@@ -12982,10 +13361,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Forme o maior número de três algarismos usando uma vez cada um: 0, 5, 6.",
+                    "prompt": "Use os algarismos 0, 5 e 6, uma vez cada um. Quantos números de três algarismos dá para formar?",
                     "hints": [
-                      "Relacione cada algarismo ao valor da posição que ocupa.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Escreva os números que começam com 5.",
+                      "Agora os que começam com 6. O 0 pode começar?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -12993,10 +13372,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 650.0,
+                      "value": 4,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "A maior ordem recebe 6, depois 5; zero fica na unidade."
+                      "misreads": [
+                        {
+                          "value": 6,
+                          "feedback": "6 conta 056 e 065. Com zero na frente, eles têm só dois algarismos."
+                        },
+                        {
+                          "value": 2,
+                          "feedback": "2 são só os que começam com 5. Faltam os outros."
+                        },
+                        {
+                          "value": 3,
+                          "feedback": "3 é a quantidade de algarismos. Escreva os números."
+                        }
+                      ],
+                      "explanation": "São 506, 560, 605 e 650: 4 números."
                     },
                     "representationTools": "math-board"
                   }
@@ -13135,10 +13527,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Duas peças iguais e mais 2 unidades somam 14. Quanto vale cada peça?",
+                    "prompt": "Duas caixas iguais e mais 2 valem 14. Quanto vale cada caixa?",
                     "hints": [
-                      "Mostre o que os dois lados representam e preserve a equivalência.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Tire dos dois lados o 2 que está fora das caixas.",
+                      "Sobrou só o valor das duas caixas. Reparta ao meio."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -13146,10 +13538,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 6.0,
+                      "value": 6,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Retire 2: sobram 12; divida por duas peças: 6."
+                      "misreads": [
+                        {
+                          "value": 12,
+                          "feedback": "12 é o valor das duas caixas juntas."
+                        },
+                        {
+                          "value": 7,
+                          "feedback": "7 é metade de 14. Antes tire o 2 que está fora das caixas."
+                        },
+                        {
+                          "value": 8,
+                          "feedback": "Duas caixas de 8 já dão 16. Passou de 14."
+                        }
+                      ],
+                      "explanation": "Tire 2 dos dois lados: 14 − 2 = 12. São duas caixas iguais: 12 ÷ 2 = 6."
                     },
                     "representationTools": "math-board"
                   }
@@ -13288,10 +13693,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Duas peças iguais e mais 3 unidades somam 9. Quanto vale cada peça?",
+                    "prompt": "Três caixas iguais e mais 3 valem 18. Quanto vale cada caixa?",
                     "hints": [
-                      "Mostre o que os dois lados representam e preserve a equivalência.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Tire dos dois lados o 3 que está fora das caixas.",
+                      "O que sobrou é de três caixas iguais. Reparta em 3."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -13299,10 +13704,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 3.0,
+                      "value": 5,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Retire 3: sobram 6; divida por duas peças: 3."
+                      "misreads": [
+                        {
+                          "value": 6,
+                          "feedback": "6 é 18 dividido por 3. Antes tire o 3 que está fora das caixas."
+                        },
+                        {
+                          "value": 15,
+                          "feedback": "15 é o valor das três caixas juntas."
+                        },
+                        {
+                          "value": 7,
+                          "feedback": "Três caixas de 7 já dão 21. Passou de 18."
+                        }
+                      ],
+                      "explanation": "Tire 3 dos dois lados: 18 − 3 = 15. São três caixas iguais: 15 ÷ 3 = 5."
                     },
                     "representationTools": "math-board"
                   }
@@ -13441,10 +13859,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Duas peças iguais e mais 4 unidades somam 12. Quanto vale cada peça?",
+                    "prompt": "De um lado há duas caixas iguais e mais 4. Do outro, 1 caixa igual e mais 12. Os dois lados valem o mesmo. Quanto vale a caixa?",
                     "hints": [
-                      "Mostre o que os dois lados representam e preserve a equivalência.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Há caixa nos dois lados. Tire 1 de cada um.",
+                      "Agora tire 4 dos dois lados."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -13452,10 +13870,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 4.0,
+                      "value": 8,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Retire 4: sobram 8; divida por duas peças: 4."
+                      "misreads": [
+                        {
+                          "value": 4,
+                          "feedback": "Com 4, um lado vale 12 e o outro vale 16."
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "Tirando 1 caixa de cada lado, fica caixa + 4 igual a 12. Falta tirar o 4."
+                        },
+                        {
+                          "value": 16,
+                          "feedback": "16 é 12 mais 4. O 4 está do lado das duas caixas. Ele sai."
+                        }
+                      ],
+                      "explanation": "Tire 1 caixa de cada lado: caixa + 4 = 12. Tire 4 dos dois lados: caixa = 8."
                     },
                     "representationTools": "math-board"
                   }
@@ -13594,10 +14025,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Duas peças iguais e mais 5 unidades somam 15. Quanto vale cada peça?",
+                    "prompt": "Pensei em um número. Dobrei e tirei 5. Deu 15. Em que número pensei?",
                     "hints": [
-                      "Mostre o que os dois lados representam e preserve a equivalência.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "O último passo foi tirar 5. Desfaça esse primeiro.",
+                      "Você achou o número já dobrado. Agora volte à metade."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -13605,10 +14036,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 5.0,
+                      "value": 10,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Retire 5: sobram 10; divida por duas peças: 5."
+                      "misreads": [
+                        {
+                          "value": 20,
+                          "feedback": "20 é o número já dobrado. Falta voltar mais um passo."
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "5 dobrado é 10. Tirando 5, dá 5."
+                        },
+                        {
+                          "value": 25,
+                          "feedback": "25 dobrado é 50. É muito mais do que 15."
+                        }
+                      ],
+                      "explanation": "Volte de trás para a frente. Devolva o 5: 15 + 5 = 20. Desfaça o dobro: 20 ÷ 2 = 10."
                     },
                     "representationTools": "math-board"
                   }
@@ -13749,8 +14193,8 @@
                     "version": 1,
                     "prompt": "As figuras se repetem assim: estrela, círculo, quadrado. Qual figura fica na posição 28?",
                     "hints": [
-                      "O bloco tem 3 figuras e acaba no quadrado. O quadrado fica nas posições 3, 6, 9…",
-                      "Conte de 3 em 3 até chegar perto de 28. Qual figura vem logo depois?"
+                      "Conte de 3 em 3 até chegar perto de 28.",
+                      "Na 27ª um grupo acabou. Que figura vem logo depois?"
                     ],
                     "kind": "choice",
                     "config": {
@@ -13766,26 +14210,16 @@
                         {
                           "id": "opcao-3",
                           "label": "Quadrado"
-                        },
-                        {
-                          "id": "opcao-4",
-                          "label": "Triângulo"
-                        },
-                        {
-                          "id": "opcao-5",
-                          "label": "Losango"
                         }
                       ]
                     },
                     "solution": {
                       "answerId": "opcao-1",
                       "feedbackByChoiceId": {
-                        "opcao-2": "Círculo está na posição 29. A pergunta é sobre a posição 28.",
-                        "opcao-3": "Quadrado está na posição 27. A pergunta é sobre a posição 28.",
-                        "opcao-4": "O bloco só tem estrela, círculo e quadrado.",
-                        "opcao-5": "O bloco só tem estrela, círculo e quadrado."
+                        "opcao-2": "O círculo é o 2º de cada grupo. Na 27ª um grupo acabou.",
+                        "opcao-3": "O quadrado fecha cada grupo: 3, 6, 9… O 28 não está nessa lista."
                       },
-                      "explanation": "27 é múltiplo de 3, então na posição 27 acaba um bloco, com o quadrado. A posição 28 é a primeira do bloco seguinte: estrela."
+                      "explanation": "De 3 em 3 se chega a 27: um grupo acabou. A 28ª começa outro: estrela."
                     },
                     "representationTools": "math-board"
                   }
@@ -13926,8 +14360,8 @@
                     "version": 1,
                     "prompt": "As figuras se repetem assim: estrela, círculo, quadrado. Qual figura fica na posição 29?",
                     "hints": [
-                      "O bloco tem 3 figuras e acaba no quadrado. O quadrado fica nas posições 3, 6, 9…",
-                      "Conte de 3 em 3 até chegar perto de 29. Quais figuras vêm depois?"
+                      "Conte de 3 em 3 até chegar perto de 29.",
+                      "Na 27ª um grupo acabou. Quais são as duas figuras seguintes?"
                     ],
                     "kind": "choice",
                     "config": {
@@ -13943,26 +14377,16 @@
                         {
                           "id": "opcao-3",
                           "label": "Quadrado"
-                        },
-                        {
-                          "id": "opcao-4",
-                          "label": "Triângulo"
-                        },
-                        {
-                          "id": "opcao-5",
-                          "label": "Losango"
                         }
                       ]
                     },
                     "solution": {
                       "answerId": "opcao-2",
                       "feedbackByChoiceId": {
-                        "opcao-1": "Estrela está na posição 28. A pergunta é sobre a posição 29.",
-                        "opcao-3": "Quadrado está na posição 30. A pergunta é sobre a posição 29.",
-                        "opcao-4": "O bloco só tem estrela, círculo e quadrado.",
-                        "opcao-5": "O bloco só tem estrela, círculo e quadrado."
+                        "opcao-1": "A estrela começa cada grupo. Na 27ª um grupo acabou. Conte a partir daí.",
+                        "opcao-3": "O quadrado fecha cada grupo: 3, 6, 9… O 29 não está nessa lista."
                       },
-                      "explanation": "27 é múltiplo de 3, então na posição 27 acaba um bloco, com o quadrado. Depois vêm a estrela, na 28, e o círculo, na 29."
+                      "explanation": "Na 27ª um grupo acabou. Depois vêm a estrela, na 28ª, e o círculo, na 29ª."
                     },
                     "representationTools": "math-board"
                   }
