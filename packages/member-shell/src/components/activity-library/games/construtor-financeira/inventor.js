@@ -260,14 +260,14 @@ section[data-theme="2"] {
 .reserve strong,.reserve small{display:block;font-weight:850}
 .reserve img{width:49px;height:49px}
 .predict{color:var(--dark);font-size:15px;line-height:1.25}
-#library .journal textarea{font-family:Nunito,sans-serif;font-weight:650}
+#library .journal textarea{font-family:var(--font-nunito,Nunito),sans-serif;font-weight:650}
 @media(max-width:1000px){.stock button{gap:3px;padding-inline:8px}.stock svg{width:17px}.crate{gap:6px;padding:6px}}
 @media(max-width:740px){.stock{gap:9px}#work .stock img{width:40px}.stock button{min-height:70px;padding:6px;gap:4px}.stock b,.stock strong{font-size:15px}.stock svg{display:none}.stock button.active{box-shadow:inset 0 -4px var(--berry)}.crate{flex-wrap:wrap;min-height:60px}#work .crate img{width:32px;height:32px}.crate button{min-width:44px}.crate b,.crate small{font-size:14px}.reserve{min-height:60px}.reserve img{width:34px;height:34px}#play #notebook{min-width:44px}.predict{font-size:14px}}
 #work .stock button.active b{color:inherit}
 .robotBox,.pixCheck,.contrastLab,.gainChart{background:var(--paper);border:2px solid var(--edge);border-radius:20px;color:var(--dark);padding:14px 18px}
 .robotBox{display:flex;align-items:center;gap:16px;justify-content:center}
 #play .robotBox svg{width:clamp(90px,10vw,140px);height:auto;flex:none}
-.robotBox b{font:800 clamp(19px,1.8vw,26px)/1.08 Baloo}
+.robotBox b{font:800 clamp(19px,1.8vw,26px)/1.08 var(--font-baloo,Baloo),sans-serif}
 .robotBox div div{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
 .robotBox span{background:#e5e7f1;color:#364264;font-size:16px;font-weight:900;padding:4px 9px;border-radius:12px}
 .robotBox .fitted{background:#d1f5e7;color:#005841}.robotBox .over{background:#ffe1c9;color:#872f0d}
@@ -379,7 +379,7 @@ section[data-theme="2"] {
 #play .side .demoBox h2{display:none}
 #play .bottom{margin-top:3px}
 }
-#trail .groupStars{display:block;font:900 14px/1.2 Nunito;letter-spacing:.2px;color:var(--dark);margin:6px auto 0}
+#trail .groupStars{display:block;font:900 14px/1.2 var(--font-nunito,Nunito),sans-serif;letter-spacing:.2px;color:var(--dark);margin:6px auto 0}
 #library .wordActions{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:stretch}
 #library .wordActions button{width:100%;min-width:0;max-width:none;white-space:nowrap;justify-self:stretch}
 #library .wordActions button:before{display:none}

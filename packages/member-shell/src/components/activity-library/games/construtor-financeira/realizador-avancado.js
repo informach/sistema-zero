@@ -10,7 +10,7 @@ export const stylesRA = `.dualRA,.jumpRA,.rkey{display:flex;align-items:center;g
 #library .raPair button{margin-left:auto;min-height:40px;flex-shrink:0;font-size:14px}
 #library .curveRA{background:#f2f6ff;border:1px solid #b4ccfb;padding:10px 14px;border-radius:14px;color:#173971}
 .curveRA summary{cursor:pointer;font-size:17px;font-weight:850;padding:5px 0}
-#library .curveRA svg{width:100%;display:block;max-height:220px;max-width:620px; margin:auto;fill:#15356a;font:bold 16px Nunito,sans-serif}
+#library .curveRA svg{width:100%;display:block;max-height:220px;max-width:620px; margin:auto;fill:#15356a;font:bold 16px var(--font-nunito,Nunito),sans-serif}
 .curveRA .rkey,.jumpRA{justify-content:center;color:#184dc0;font-size:16px;margin:7px auto}
 .rkey b:nth-child(2){color:#7828b8}.rkey b:last-child{color:#006047}
 .curveRA small,#readRA{display:block;text-align:center;font-weight:850}
@@ -25,7 +25,7 @@ export const stylesRA = `.dualRA,.jumpRA,.rkey{display:flex;align-items:center;g
 #library .calcRA{padding:10px 14px;background:#f2f6ff;border:1px solid #adcaff;border-radius:15px;color:#133d97;text-align:left}
 #library .calcRA summary{font-size:17px;font-weight:850;cursor:pointer;padding:3px 0}
 #library .calcRA .exprRA{display:grid;grid-template-columns:1fr minmax(64px,25%) 1fr;gap:6px;margin:10px 0}
-#library .calcRA :is(select,input){width:100%;min-width:0;border:1px solid #87aaf1;border-radius:12px;background:white;font:800 17px Nunito,sans-serif;padding:5px 7px;color:#11347d;text-align:center;min-height:44px}
+#library .calcRA :is(select,input){width:100%;min-width:0;border:1px solid #87aaf1;border-radius:12px;background:white;font:800 17px var(--font-nunito,Nunito),sans-serif;padding:5px 7px;color:#11347d;text-align:center;min-height:44px}
 #library .calcRA .sumRA{display:flex;flex-wrap:wrap;align-items:center;gap:7px}
 #library .calcRA button{width:auto;min-height:44px;font-size:15px}
 #library .calcRA output{margin-right:auto;overflow-wrap:anywhere;color:#133871;font-size:17px;font-weight:800}
