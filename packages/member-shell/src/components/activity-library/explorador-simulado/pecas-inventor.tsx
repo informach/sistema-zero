@@ -189,6 +189,8 @@ export function BarraDoInventor({
   saindo,
   faixa = 'Simulado do Inventor',
   extra,
+  estreita = false,
+  semPlano = false,
 }: Readonly<{
   retrato: boolean
   titulo: string
@@ -214,7 +216,34 @@ export function BarraDoInventor({
   saindo: boolean
   /** Visionário: o botão da folha de consulta (antes do tempo e do Ouvir). */
   extra?: ReactNode
+  /** Do Arquiteto ao Realizador, no computador estreito: só "21 de 30", sem a barra de progresso. */
+  estreita?: boolean
+  /** O plano ao lado está recolhido: o contador abre o plano, como no celular. */
+  semPlano?: boolean
 }>) {
+  const botaoDoPlano = (texto: string) => (
+    <button
+      type="button"
+      onClick={onPlano}
+      disabled={!onPlano}
+      aria-label={`${contadorLongo}. Ver o plano da prova`}
+      className="inline-flex shrink-0 cursor-pointer items-center active:translate-y-[3px]"
+      style={{
+        minHeight: 44,
+        border: 0,
+        borderRadius: 999,
+        padding: '0 12px',
+        gap: 6,
+        fontWeight: 900,
+        fontSize: 15,
+        color: C.acaoEscura,
+        background: C.sobre,
+      }}
+    >
+      {texto}
+      <IconeMenu />
+    </button>
+  )
   const sair = (
     <button
       type="button"
@@ -265,29 +294,7 @@ export function BarraDoInventor({
             {tempo?.minutos ?? titulo}
           </b>
           <div className="flex-1" />
-          {contador ? (
-            <button
-              type="button"
-              onClick={onPlano}
-              disabled={!onPlano}
-              aria-label={`${contadorLongo}. Ver o plano da prova`}
-              className="inline-flex shrink-0 cursor-pointer items-center active:translate-y-[3px]"
-              style={{
-                minHeight: 44,
-                border: 0,
-                borderRadius: 999,
-                padding: '0 12px',
-                gap: 6,
-                fontWeight: 900,
-                fontSize: 15,
-                color: C.acaoEscura,
-                background: C.sobre,
-              }}
-            >
-              {contador}
-              <IconeMenu />
-            </button>
-          ) : null}
+          {contador ? botaoDoPlano(contador) : null}
           {extra}
           {botaoOuvir}
         </div>
@@ -324,20 +331,28 @@ export function BarraDoInventor({
         </span>
         <b style={{ fontSize: 18 }}>{titulo}</b>
       </div>
-      <div
-        role="img"
-        aria-label={contadorLongo}
-        className="flex min-w-0 flex-1 items-center"
-        style={{ gap: 3, padding: '0 6px' }}
-      >
-        <Segmentos estados={estados} inicios={inicios} retrato={false} />
-      </div>
-      <span
-        aria-hidden="true"
-        style={{ fontWeight: 900, fontSize: 16, color: C.cinza, whiteSpace: 'nowrap' }}
-      >
-        {contadorLongo}
-      </span>
+      {estreita ? (
+        <div className="flex-1" />
+      ) : (
+        <div
+          role="img"
+          aria-label={contadorLongo}
+          className="flex min-w-0 flex-1 items-center"
+          style={{ gap: 3, padding: '0 6px' }}
+        >
+          <Segmentos estados={estados} inicios={inicios} retrato={false} />
+        </div>
+      )}
+      {estreita && semPlano ? (
+        botaoDoPlano(contadorLongo.replace('Questão ', ''))
+      ) : (
+        <span
+          aria-hidden={estreita ? undefined : 'true'}
+          style={{ fontWeight: 900, fontSize: 16, color: C.cinza, whiteSpace: 'nowrap' }}
+        >
+          {estreita ? contadorLongo.replace('Questão ', '') : contadorLongo}
+        </span>
+      )}
       {extra}
       {tempo ? (
         <BotaoDoTempo aVista={tempo.aVista} texto={tempo.texto} onAlternar={tempo.onAlternar} />
@@ -494,6 +509,12 @@ export function PlanoDoInventor({
         {encerrada ? (
           <>
             <Legenda cor={{ background: C.verde }} texto="acertou" />
+            {estados.some((e) => e?.estado === 'em parte') ? (
+              <Legenda
+                cor={{ background: C.sobre, boxShadow: `inset 0 0 0 2px ${C.acao}` }}
+                texto="falta a sua nota"
+              />
+            ) : null}
             <Legenda
               cor={{ background: '#fff', boxShadow: `inset 0 0 0 2px ${C.linha}` }}
               texto="vale treinar"

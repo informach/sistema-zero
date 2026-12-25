@@ -3753,7 +3753,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 37",
-        "description": "Resolver, conferir e explicar: garantir uma quantidade.",
+        "description": "Resolver, conferir e explicar: o maior divisor primo.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3821,10 +3821,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Você guarda 9 peças em 4 caixas, do jeito que quiser. Uma das caixas sempre fica com pelo menos quantas peças?",
+                    "prompt": "O 84 tem vários divisores. Qual é o maior deles que também é número primo?",
                     "hints": [
-                      "Espalhe o mais igual que der. Com 2 em cada caixa, quantas peças você já usou?",
-                      "Com 2 em cada uma, foram 8 peças. Onde vai a que falta?"
+                      "Número primo tem só dois divisores: o 1 e ele mesmo. Divida o 84 por 2 enquanto der.",
+                      "84 ÷ 2 ÷ 2 = 21. Quais números primos dividem o 21?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3832,27 +3832,35 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 3,
+                      "value": 7,
                       "tolerance": 0,
                       "misreads": [
                         {
+                          "value": 84,
+                          "feedback": "O 84 não é primo: o 2 também divide ele."
+                        },
+                        {
+                          "value": 42,
+                          "feedback": "O 42 divide o 84, mas não é primo: ele é 2 × 21."
+                        },
+                        {
+                          "value": 21,
+                          "feedback": "O 21 divide o 84, mas não é primo: ele é 3 × 7."
+                        },
+                        {
+                          "value": 14,
+                          "feedback": "O 14 divide o 84, mas não é primo: ele é 2 × 7."
+                        },
+                        {
+                          "value": 3,
+                          "feedback": "O 3 é primo e divide o 84. Existe um primo maior que também divide."
+                        },
+                        {
                           "value": 2,
-                          "feedback": "Com 2 em cada caixa cabem só 8 peças. Falta guardar uma."
-                        },
-                        {
-                          "value": 5,
-                          "feedback": "5 pode acontecer, mas não é sempre. Espalhe melhor."
-                        },
-                        {
-                          "value": 9,
-                          "feedback": "Pôr tudo numa caixa é um jeito. A pergunta é o que acontece sempre."
-                        },
-                        {
-                          "value": 1,
-                          "feedback": "Com 1 em cada caixa, ainda sobram 5 peças."
+                          "feedback": "O 2 é primo e divide o 84. Existe um primo maior que também divide."
                         }
                       ],
-                      "explanation": "Com 2 em cada caixa vão 8 peças. A 9ª faz uma caixa ficar com 3."
+                      "explanation": "84 = 2 × 2 × 3 × 7. Os primos dessa conta são 2, 3 e 7, e o maior é 7."
                     },
                     "representationTools": "math-board"
                   }

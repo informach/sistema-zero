@@ -14,6 +14,11 @@ funções, combinatória, probabilidade, dados, lógica, orçamento, finanças, 
 - `engine/`: matemática e avaliadores privados da fonte. Os 48 arquivos preservam o programa
   original; `capture-labs.ts --check` compara hashes de origem e código transpilado, permitindo
   somente diferenças de comentários, TypeScript e formatação.
+- `client/inventor.ts` e `engine/inventor.ts`: casos próprios do Sistema Zero para a Matemática do
+  Inventor. Entram do ano 8 em diante em quatro modos (`combinacoes-visuais`, `listar-sem-repetir`,
+  `pistas-com-desenho` e `pistas-e-eliminacao`); até o ano 7 vale o caso da fonte. As mesmas pistas
+  estão em `mat-construtor/inventor-intermediario/desenhos.js`, e `inventor-respostas.test.ts` do Kids
+  confere que a tela e o servidor respondem igual.
 - `editorial.ts`: cria a definição com os dois casos, rubricas separadas e proveniência. Somente
   o Admin e os geradores usam essa entrada.
 - `evaluate.ts`: avalia no servidor contra a definição da revisão fixada. Recebe estado e respostas,

@@ -1028,7 +1028,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 56",
-        "description": "Resolver, conferir e explicar: volta da roda com π.",
+        "description": "Resolver, conferir e explicar: eixos de simetria de um triângulo.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1096,10 +1096,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma roda tem 50 cm de diâmetro. Use π ≈ 3. Quantos centímetros ela anda em 1 volta?",
+                    "prompt": "Eixo de simetria é a linha de dobra em que os dois lados se encaixam. Um triângulo tem os 3 lados iguais. Quantos eixos de simetria ele tem?",
                     "hints": [
-                      "Em uma volta, a roda anda o tamanho do contorno dela. Quantos diâmetros são?",
-                      "O contorno mede mais ou menos 3 diâmetros: 3 × 50 = ?"
+                      "Dobre de uma ponta até o meio do lado em frente. Os dois lados se encaixam?",
+                      "A dobra que sai da ponta de cima serve. Gire o triângulo e olhe as outras pontas."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1107,31 +1107,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 150,
+                      "value": 3,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 50,
-                          "feedback": "50 é a roda de um lado ao outro. O contorno é maior."
+                          "value": 1,
+                          "feedback": "Essa é a dobra de uma ponta só. Os três lados são iguais."
                         },
                         {
-                          "value": 75,
-                          "feedback": "75 é 3 × 25, com o raio. Use o diâmetro, 50."
+                          "value": 2,
+                          "feedback": "Falta a dobra de uma das pontas."
                         },
                         {
-                          "value": 100,
-                          "feedback": "100 são 2 diâmetros. A volta tem 3."
+                          "value": 6,
+                          "feedback": "Você contou cada dobra duas vezes: ela passa por uma ponta e pelo meio de um lado."
                         },
                         {
-                          "value": 53,
-                          "feedback": "53 somou 3. π multiplica o diâmetro."
-                        },
-                        {
-                          "value": 300,
-                          "feedback": "300 dobrou. O diâmetro já é a roda inteira."
+                          "value": 0,
+                          "feedback": "Dobre da ponta de cima até o meio do lado de baixo: os dois lados se encaixam."
                         }
                       ],
-                      "explanation": "A volta mede 3 × 50 = 150 cm. É isso que a roda anda."
+                      "explanation": "De cada ponta sai uma dobra até o meio do lado em frente. São 3 pontas, então são 3 eixos."
                     },
                     "representationTools": "math-board"
                   }

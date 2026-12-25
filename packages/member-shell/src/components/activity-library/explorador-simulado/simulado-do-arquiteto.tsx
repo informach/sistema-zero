@@ -11,7 +11,16 @@ import {
   ASSESSMENT_PLAN_DEFAULT,
   type AssessmentShareLevel,
 } from '@sistemazero/core/activity-learning'
-import { type ReactNode, type Ref, useEffect, useMemo, useRef, useState } from 'react'
+import {
+  type ReactNode,
+  type Ref,
+  type RefObject,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+} from 'react'
 import { FONTE_NUNITO, useRetrato } from '../games/explorador/m1-pecas'
 import type { ResumoDoSimulado } from './api-do-realizador'
 import { CalculadoraDoRealizador } from './calculadora-realizador'
@@ -32,6 +41,7 @@ import {
   type Correcao,
   EXPLICACAO_VAZIA,
   type Explicacao,
+  explicacaoFeita,
   lerSimulado,
   type NotaDoItem,
   PARTES_VAZIAS,
@@ -43,26 +53,33 @@ import {
 } from './modelo'
 import { jogoDaAulaDoArquiteto } from './modelo-arquiteto'
 import {
+  aberturaDoArquiteto,
   avisoDeEntregaDoArquiteto,
   caminhosDaCorrecao,
   comoConferiuNaCorrecao,
   comoConferiuNoResultado,
   type Estrategia,
   ehCanguru,
+  ehSegundaFase,
   enganosDoResultado,
   estrategiasDaProva,
+  fraseDaMeta,
   leituraDaCorrecaoDoArquiteto,
   limiteDaParte,
   type Meta,
+  metasDoArquiteto,
   metodosDaProva,
+  type NotasDaRevisao,
   naOBMEP,
   nomeDoMetodo,
   planoEOQueAconteceu,
+  pontosNoCanguru,
+  pontosPorTrecho,
   porQueAsOutras,
+  resumoDosItensC,
   rotuloDoTreinoDoArquiteto,
   suaRespostaNoArquiteto,
   textoDaPrimeiraVolta,
-  textosDaAberturaDoArquiteto,
   textosDaPausaDoArquiteto,
   tituloDaAberturaDoArquiteto,
   valeTreinarNoArquiteto,
@@ -73,6 +90,7 @@ import {
   ehDeComputacao,
   FALA_DA_CONSULTA_DE_COMPUTACAO,
   lembreteDeComputacao,
+  rotuloDeSeguir,
 } from './modelo-computacao'
 import {
   leituraDaQuestaoDoInventor,
@@ -131,6 +149,7 @@ import {
   textoDoNivel,
   textosDaAberturaDoVisionario,
 } from './modelo-visionario'
+import { useNotasDaRevisao } from './notas-da-revisao'
 import { BotaoC, C, TecladoDeNumero } from './pecas-construtor'
 import {
   BarraDoInventor,
@@ -160,6 +179,7 @@ import {
   ArgumentoEmPartes,
   BotaoVerificar,
   ChipsDeMetodo,
+  Escolha,
   RevisaoComCriterios,
   TelaCorrecaoDoArquiteto,
   TelaCorrecaoDosItensDoArquiteto,
@@ -178,6 +198,7 @@ import {
   TelaPlanoDoInventor,
   type TreinoDaCorrecao,
 } from './telas-inventor'
+import { rotuloDoJogo } from './treino-computacao'
 
 /**
  * A casca do Arquiteto (13 e 14 anos) do player de prova, fiel ao protótipo do canvas do simulado
@@ -209,6 +230,10 @@ import {
  */
 
 const LARGURA_ARQUITETO = 980
+/** Abaixo disto a barra de cima mostra só "21 de 30" e a estimativa abre com um toque. */
+const LARGURA_ESTREITA = 1100
+/** A questão em itens só tem duas colunas ao lado do plano daqui para cima; abaixo, o plano recolhe. */
+const LARGURA_DOS_ITENS = 1160
 const RESPIRE =
   'Levante, estique os braços, beba água. Se quiser parar, pode sair: fica tudo guardado.'
 const SEM_PLANO = 'Não deu para guardar agora. Tente de novo.'
@@ -248,6 +273,25 @@ function questoesDoTrecho(unidades: readonly Unidade[], trecho: number): string 
   return a === b ? `questão ${a}` : `questões ${a} a ${b}`
 }
 
+/** A largura da casca está abaixo de cada limite? (sem medida, como no servidor, não está). */
+function useAbaixoDe(ref: RefObject<HTMLDivElement | null>, ...limites: readonly number[]) {
+  const [largura, setLargura] = useState(0)
+  useLayoutEffect(() => {
+    const el = ref.current
+    if (!el) return
+    const medir = () => setLargura(el.clientWidth)
+    medir()
+    window.addEventListener('resize', medir)
+    const observador = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(medir)
+    observador?.observe(el)
+    return () => {
+      window.removeEventListener('resize', medir)
+      observador?.disconnect()
+    }
+  }, [ref])
+  return limites.map((limite) => largura > 0 && largura < limite)
+}
+
 /** O invólucro (computador e celular em pé) com a barra, o plano e os botões. */
 function Casca({
   retrato,
@@ -261,6 +305,7 @@ function Casca({
   refDoPalco,
   visionario = false,
   realizador = false,
+  semPlano = false,
   lado,
   sobre,
 }: Readonly<{
@@ -277,6 +322,8 @@ function Casca({
   visionario?: boolean
   /** Realizador: a casca do Visionário, marcada como do Realizador. */
   realizador?: boolean
+  /** Computador estreito, na questão em itens: o plano recolhe e abre pelo contador da barra. */
+  semPlano?: boolean
   /** Visionário: a folha de consulta no lugar do plano ao lado (computador). */
   lado?: ReactNode
   /** Visionário: a folha de consulta por cima do enunciado (itens) ou da tela (celular). */
@@ -324,7 +371,7 @@ function Casca({
         </>
       ) : (
         <div className="flex flex-1">
-          {lado ?? plano}
+          {lado ?? (semPlano ? null : plano)}
           <main className="flex min-w-0 flex-1 flex-col" style={{ padding: '22px 26px' }}>
             <div
               className="relative mx-auto flex w-full flex-1 flex-col"
@@ -333,6 +380,11 @@ function Casca({
               {children}
               {sobre}
               {recado}
+              {semPlano ? (
+                <span className="sr-only" aria-live="polite">
+                  {fala}
+                </span>
+              ) : null}
               {botoes ? (
                 <div
                   data-rodape=""
@@ -547,7 +599,14 @@ export function PlayerDoArquiteto({
   /** A prova de Computação: sem conta, sem calculadora, sem meta de tempo e com a consulta dela. */
   const computacao = ehDeComputacao(simulado)
   const olimpica = realizador && ehProvaOlimpica(simulado)
+  /** A prova de Matemática (Arquiteto e Visionário): as metas e os pontos são os de cada prova. */
+  const matematica = !realizador && !educacaoFinanceira && !computacao
   const [ref, retrato] = useRetrato(LARGURA_ARQUITETO)
+  const [estreita = false, itensEstreitos = false] = useAbaixoDe(
+    ref,
+    LARGURA_ESTREITA,
+    LARGURA_DOS_ITENS,
+  )
   const unidades = useMemo(() => unidadesDaProva(simulado), [simulado])
   const daUnidade = useMemo(() => unidadeDoPasso(unidades), [unidades])
   const verificarRef = useRef(0)
@@ -564,8 +623,11 @@ export function PlayerDoArquiteto({
     return realizador ? { ...doArquiteto, tempo: falaDoTempoDoRealizador } : doArquiteto
   }, [unidades, daUnidade, simulado, realizador])
   const regua = useMemo(
-    () => metasDaProva({ realizador, financas: educacaoFinanceira }),
-    [realizador, educacaoFinanceira],
+    () =>
+      matematica
+        ? metasDoArquiteto(simulado)
+        : metasDaProva({ realizador, financas: educacaoFinanceira }),
+    [matematica, simulado, realizador, educacaoFinanceira],
   )
   const doPlano = usePlanoDaProva(planoApi, regua)
   const { plano } = doPlano
@@ -621,6 +683,10 @@ export function PlayerDoArquiteto({
   const meta = computacao ? 0 : plano.goalMinutes
   const duas = plano.strategy === 'two_passes'
   const canguru = ehCanguru(simulado)
+  // Arquiteto e Visionário: a nota do item c é a da própria pessoa e entra no resultado. No
+  // Realizador, a tela só mostra a que a pessoa se deu.
+  const revisao = useNotasDaRevisao(props.initial.attempt.id, simulado, explicacoes)
+  const notas: NotasDaRevisao = realizador ? simulado.questoes.map(() => null) : revisao.notas
   // Realizador: a calculadora (desligada só na olímpica "como na OBMEP"), "Ler em partes" e o visor.
   const calculadoraLigada = realizador && !computacao && !(olimpica && plano.calculator === 'off')
   const [partesAbertas, setPartesAbertas] = useState(false)
@@ -699,6 +765,8 @@ export function PlayerDoArquiteto({
     )
   }
   const pular = visionario ? pedirMotivo : estado.pular
+  /** Computador estreito: a questão com a estimativa aberta (fechada, é uma linha só). */
+  const [estimandoEm, setEstimandoEm] = useState<number | null>(null)
   /** Na correção: o valor do Investigue de cada questão (null = o da questão). */
   const [investigados, setInvestigados] = useState<Record<string, number>>({})
 
@@ -847,8 +915,17 @@ export function PlayerDoArquiteto({
     const verificar = u.passos.some((i) => resp[i] && marcadas[i])
     const conferi = !verificar && feitos === u.passos.length && u.passos.every((i) => conferidas[i])
     const certa = correcao
-      ? u.passos.every((i) => simulado.questoes[i]?.tipo === 'explicacao' || correcao[i]?.acertou)
+      ? u.passos.every((i) =>
+          simulado.questoes[i]?.tipo === 'explicacao'
+            ? realizador || (notas[i] ?? 10) > 2
+            : correcao[i]?.acertou,
+        )
       : false
+    /** Arquiteto e Visionário: os itens a e b certos, e o item c ainda sem a nota da pessoa. */
+    const semNota =
+      certa &&
+      !realizador &&
+      u.passos.some((i) => simulado.questoes[i]?.tipo === 'explicacao' && notas[i] === null)
     const e: EstadoDaUnidade['estado'] = correcao
       ? certa
         ? 'certa'
@@ -862,7 +939,9 @@ export function PlayerDoArquiteto({
             : 'sem resposta'
     const dito =
       e === 'certa'
-        ? 'acertou'
+        ? semNota
+          ? 'acertou a e b, falta a sua nota no c'
+          : 'acertou'
         : e === 'errada'
           ? 'vale treinar'
           : e === 'em parte'
@@ -888,18 +967,21 @@ export function PlayerDoArquiteto({
     if (encerrada) return estado.verCorrecao(u.passos[0])
     estado.irQuestao(u.passos.find((i) => !resp[i]) ?? (u.passos[0] as number))
   }
+  // No Canguru: quanto vale cada questão do trecho, junto da meta.
+  const valores = matematica ? pontosPorTrecho(simulado) : null
   const trechosDoPlano: TrechoDoPlano[] = simulado.trechos.map((_, t) => {
     const daqui = unidades.flatMap((u, k) => (u.trecho === t ? [k] : []))
+    const valor = valores ? `vale ${valores[t]} · ` : ''
     const atual = comQuestao && questao.trecho === t
     return {
       nome: trechos > 1 ? `Trecho ${t + 1}` : 'Questões',
       lado:
         tempoAVista && atual && !encerrada
           ? meta
-            ? `${Math.floor(msDoTrecho(t) / 60_000)} de ${meta} min`
+            ? `${valor}${Math.floor(msDoTrecho(t) / 60_000)} de ${meta} min`
             : `${Math.floor(msDoTrecho(t) / 60_000)} min`
           : meta
-            ? `meta ${meta} min`
+            ? `${valor}meta ${meta} min`
             : computacao
               ? questoesDoTrecho(unidades, t)
               : 'sem meta',
@@ -912,8 +994,8 @@ export function PlayerDoArquiteto({
   const abertura = realizador
     ? textosDaAberturaDoRealizador(simulado, planoDoDia)
     : visionario
-      ? textosDaAberturaDoVisionario(simulado)
-      : { ...textosDaAberturaDoArquiteto(simulado), adulto: undefined }
+      ? aberturaDoArquiteto(simulado, textosDaAberturaDoVisionario(simulado))
+      : { ...aberturaDoArquiteto(simulado), adulto: undefined }
   // Uma questão só (a questão aberta do Realizador): sem estratégia de voltas.
   const estrategias = M > 1 ? estrategiasDaProva(M) : []
   const hojeEuFaco = planoDoDia ? (
@@ -949,7 +1031,10 @@ export function PlayerDoArquiteto({
       ? { metas: [] }
       : realizador
         ? { metas: regua.metas, tituloDaMeta: 'Meta de tempo por trecho (opcional)' }
-        : { metas: regua.metas }),
+        : {
+            metas: regua.metas,
+            ...(matematica ? { fraseDaMeta: fraseDaMeta(simulado, meta) } : {}),
+          }),
     extra:
       hojeEuFaco || escolhaDaCalculadora ? (
         <>
@@ -1001,24 +1086,29 @@ export function PlayerDoArquiteto({
   const corrigiveis = simulado.questoes.flatMap((x, i) => (x.tipo === 'explicacao' ? [] : [i]))
   const acertos = correcao ? corrigiveis.filter((i) => correcao[i]?.acertou).length : 0
   const explicadas = simulado.questoes.length - corrigiveis.length
-  const acertosTxt = `Acertou ${acertos} de ${corrigiveis.length}`
+  const acertosTxt =
+    !realizador && ehSegundaFase(simulado)
+      ? `Itens a e b: ${acertos} de ${corrigiveis.length}`
+      : `Acertou ${acertos} de ${corrigiveis.length}`
   const pontosDaProva = textoDosPontos(correcao)
   const resultadoTxt = pontosDaProva ? `${acertosTxt} · ${pontosDaProva}` : acertosTxt
+  // Embaixo dos acertos: os itens c; no Canguru do Arquiteto e do Visionário, os pontos da prova.
   const adulto = realizador
     ? itemCNoResultado(explicadas)
-    : explicadas
-      ? explicadas === 1
-        ? 'O item c o adulto confere pela rubrica.'
-        : `Os ${explicadas} itens c o adulto confere pela rubrica.`
-      : null
+    : (resumoDosItensC(simulado, notas) ??
+      (matematica && correcao ? pontosNoCanguru(simulado, correcao) : null))
   const tempoFinal = estado.relogioFoiVisto
     ? realizador
       ? tempoFinalDoRealizador(minutos)
       : `em ${minutos} min, de ${simulado.minutos}`
     : null
-  const conferidoNoArquiteto = correcao
+  const conferidoNaProva = correcao
     ? comoConferiuNoResultado(simulado, correcao, metodos, marcadas, riscadas)
     : { linhas: [], riscou: '' }
+  // Na 2ª fase não há alternativa, então nada sobre riscar.
+  const conferidoNoArquiteto = ehSegundaFase(simulado)
+    ? { ...conferidoNaProva, riscou: '' }
+    : conferidoNaProva
   const conferiu =
     visionario && correcao
       ? {
@@ -1060,7 +1150,13 @@ export function PlayerDoArquiteto({
       ? jogoDaAulaDoVisionario
       : jogoDaAulaDoArquiteto
   const treinos = correcao
-    ? valeTreinarNoArquiteto(simulado, correcao, retrato ? 3 : 4, jogoDaAula)
+    ? valeTreinarNoArquiteto(
+        simulado,
+        correcao,
+        retrato ? 3 : 4,
+        jogoDaAula,
+        realizador ? undefined : notas,
+      )
     : []
   const quadrados: QuadradoDoResultado[] = simulado.questoes.map((x, i) => {
     const n = unidades[daUnidade[i] ?? 0]?.numero ?? i + 1
@@ -1073,7 +1169,9 @@ export function PlayerDoArquiteto({
         explicada
           ? realizador
             ? 'você confere pela rubrica'
-            : 'o adulto confere'
+            : notas[i] === null
+              ? 'falta a sua nota'
+              : `você se deu ${notas[i]}`
           : certa
             ? 'acertou'
             : 'vale treinar'
@@ -1088,18 +1186,24 @@ export function PlayerDoArquiteto({
         onAlternar: () => {
           const ligar = !doPlano.ref.current.shareProcess
           doPlano.mudar({ shareProcess: ligar })
-          estado.setFala(
-            ligar
-              ? 'O adulto vai ver como você conferiu e o que riscou.'
-              : 'Como você conferiu e o que riscou ficam só com você.',
-          )
+          const [mostra, guarda] = conferiu.riscou
+            ? [
+                'O adulto vai ver como você conferiu e o que riscou.',
+                'Como você conferiu e o que riscou ficam só com você.',
+              ]
+            : ['O adulto vai ver como você conferiu.', 'Como você conferiu fica só com você.']
+          estado.setFala(ligar ? mostra : guarda)
         },
       }
     : null
 
   // ── A correção ──
   const corr = correcao?.[q]
-  const treinoDa = ({ aula, missao }: Correcao): TreinoDaCorrecao | null => {
+  const treinoDa = ({ aula, missao, jogo: daProva }: Correcao): TreinoDaCorrecao | null => {
+    if (daProva) {
+      const href = treino?.[daProva.chave]
+      return href ? { rotulo: rotuloDoJogo(daProva), href } : null
+    }
     if (missao) {
       const href = treino?.[missao]
       return href ? { rotulo: rotuloDaMissao(missao), href } : null
@@ -1158,7 +1262,7 @@ export function PlayerDoArquiteto({
 
   const ouvir: string[] =
     tela === 'inicio'
-      ? abertura.ouvir
+      ? [...abertura.ouvir, ...(matematica ? [fraseDaMeta(simulado, meta)] : [])]
       : tela === 'questao'
         ? realizador && partesAbertas && questao.leitura && !questao.item
           ? leituraDasPartes(questao)
@@ -1175,7 +1279,7 @@ export function PlayerDoArquiteto({
                     `${resultadoTxt}.`,
                     ...(adulto ? [adulto] : []),
                     ...conferiu.linhas,
-                    conferiu.riscou,
+                    ...(conferiu.riscou ? [conferiu.riscou] : []),
                     ...planoReal,
                     ...enganos,
                     'Vale treinar:',
@@ -1219,7 +1323,7 @@ export function PlayerDoArquiteto({
             key={questao.stepId}
             valor={resp[q] ?? ''}
             unidade={questao.unidade}
-            retrato={retrato}
+            retrato={retrato || itensEstreitos}
             disabled={entrega.enviando}
             onMudar={(novo) => estado.responder(novo || null)}
           />
@@ -1325,7 +1429,7 @@ export function PlayerDoArquiteto({
               estado.setFala(
                 realizador
                   ? falaDaNotaDoRealizador(nota)
-                  : `Anotado: você se deu ${nota}. Depois de entregar, compare com a nota do adulto.`,
+                  : `Anotado: você se deu ${nota}. Depois de entregar, compare com um jeito de resolver: dá para mudar a nota.`,
               )
             }}
           />
@@ -1380,6 +1484,7 @@ export function PlayerDoArquiteto({
     ) : null
 
   const metodoAqui = metodos[q] ?? null
+  const estimada = estado.estimativas[q] ?? null
   const chips =
     !encerrada && resp[q] && !questao.item ? (
       <ChipsDeMetodo
@@ -1428,7 +1533,12 @@ export function PlayerDoArquiteto({
         tempo={tempo}
         acao={{
           rotulo: retrato ? 'Começar' : 'Começar o simulado',
-          onClick: () => estado.irQuestao(0),
+          onClick: () => {
+            // A meta marcada desta prova não é a que o servidor supõe: grava a que está na tela.
+            if (matematica && regua.padrao !== ASSESSMENT_PLAN_DEFAULT.goalMinutes)
+              doPlano.mudar({ goalMinutes: plano.goalMinutes })
+            estado.irQuestao(0)
+          },
         }}
       />
     ) : tela === 'questao' ? (
@@ -1454,8 +1564,24 @@ export function PlayerDoArquiteto({
           extra={chips}
           lembrete={lembreteDaVolta}
           partes={partesDaQuestao}
+          estreita={estreita}
           antes={
-            visionario && questao.estimativa ? (
+            visionario && questao.estimativa && estreita && estimandoEm !== q ? (
+              <div className="flex flex-wrap" style={{ gap: 6 }}>
+                <Escolha
+                  rotulo={
+                    estimada === null
+                      ? 'Estimar antes, se quiser'
+                      : `Sua estimativa: ${questao.estimativa[estimada]}`
+                  }
+                  ligado={estimada !== null}
+                  onClick={() => setEstimandoEm(q)}
+                  disabled={entrega.enviando}
+                  fonte={13}
+                  altura={44}
+                />
+              </div>
+            ) : visionario && questao.estimativa ? (
               <Estimativa
                 titulo={calculadoraLigada ? 'Antes da calculadora: quanto deve dar?' : undefined}
                 retrato={retrato}
@@ -1464,6 +1590,7 @@ export function PlayerDoArquiteto({
                 disabled={entrega.enviando}
                 onEstimar={(faixa) => {
                   estado.estimar(faixa)
+                  setEstimandoEm(null)
                   estado.setFala(
                     estado.estimativas[q] === faixa
                       ? 'Essa já é a sua estimativa. Dá para trocar de faixa até entregar.'
@@ -1610,7 +1737,24 @@ export function PlayerDoArquiteto({
             : null
         }
         eSe={itemC ? eSeDe(itemC.questao.stepId, itemC.correcao) : null}
-        nota={indiceDoC >= 0 ? (explicacoes[indiceDoC]?.nota ?? null) : null}
+        nota={
+          indiceDoC < 0
+            ? null
+            : realizador
+              ? (explicacoes[indiceDoC]?.nota ?? null)
+              : (notas[indiceDoC] ?? null)
+        }
+        revisao={
+          realizador || !itemC
+            ? null
+            : {
+                emBranco: !explicacaoFeita(itemC.explicacao),
+                onNota: (nota) => {
+                  revisao.mudar(itemC.questao.stepId, nota)
+                  estado.setFala(`Anotado: você se deu ${nota}. O seu resultado já conta com ela.`)
+                },
+              }
+        }
         treino={treinoDa(corr)}
         midia={midia}
         onTreinar={onTreinar}
@@ -1680,7 +1824,7 @@ export function PlayerDoArquiteto({
         ? 'Próximo item'
         : retrato && semResposta
           ? 'Pular'
-          : 'Próxima'
+          : rotuloDeSeguir(simulado, !semResposta, retrato)
   const seguir = () => {
     if (itemC_ && !revisandoAqui) {
       setRevisando((antes) => ({ ...antes, [questao.stepId]: true }))
@@ -1810,11 +1954,14 @@ export function PlayerDoArquiteto({
         : {})}
     />
   ) : null
+  /** A questão em itens no computador estreito: o plano recolhe e as duas colunas cabem. */
+  const semPlano = !retrato && itensEstreitos && tela === 'questao' && !!questao.item
   return (
     <Casca
       refDoPalco={ref}
       retrato={retrato}
       tela={tela}
+      semPlano={semPlano}
       fala={fala}
       aviso={estado.aviso}
       botoes={botoes}
@@ -1840,6 +1987,8 @@ export function PlayerDoArquiteto({
           estados={estados}
           inicios={inicios}
           contador={!encerrada && tela !== 'inicio' ? `${unidade.numero}/${M}` : null}
+          estreita={estreita || semPlano}
+          semPlano={semPlano}
           contadorLongo={
             comQuestao
               ? `Questão ${unidade.numero} de ${M}`
@@ -1910,8 +2059,13 @@ export function AberturaDoArquiteto({
   const abertura = realizador
     ? textosDaAberturaDoRealizador(simulado, temPlanoDoDia(simulado))
     : visionario
-      ? textosDaAberturaDoVisionario(simulado)
-      : { ...textosDaAberturaDoArquiteto(simulado), adulto: undefined }
+      ? aberturaDoArquiteto(simulado, textosDaAberturaDoVisionario(simulado))
+      : { ...aberturaDoArquiteto(simulado), adulto: undefined }
+  const matematica = !realizador && !computacao && !ehDeFinancas(simulado)
+  const valores = matematica ? pontosPorTrecho(simulado) : null
+  const metaMarcada = matematica
+    ? metasDoArquiteto(simulado).padrao
+    : metasDaProva({ realizador, financas: ehDeFinancas(simulado) }).padrao
   const estados: EstadoDaUnidade[] = unidades.map((u) => ({
     numero: u.numero,
     estado: 'sem resposta',
@@ -1964,7 +2118,7 @@ export function AberturaDoArquiteto({
               ? questoesDoTrecho(unidades, t)
               : realizador
                 ? 'sem meta'
-                : `meta ${metasDaProva({ realizador, financas: ehDeFinancas(simulado) }).padrao} min`,
+                : `${valores ? `vale ${valores[t]} · ` : ''}meta ${metaMarcada} min`,
             atual: false,
             unidades: unidades.flatMap((u, k) => (u.trecho === t ? [k] : [])),
           }))}

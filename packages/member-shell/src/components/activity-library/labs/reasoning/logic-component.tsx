@@ -1,5 +1,6 @@
 /** Adaptado de informach-apps/apps/missao-saber reasoning/logic-component.tsx; fonte e26917c48774e10cd3587b060056de831790f597. Interface com componentes e tokens do Sistema Zero. */
 'use client'
+import { casoDoInventor } from '@sistemazero/core/activity-labs/client/inventor'
 import {
   allOrders,
   counterexample,
@@ -15,10 +16,22 @@ import { processTool } from '@sistemazero/core/activity-labs/client/reasoning/pr
 import type { LabToolProps } from '@sistemazero/core/activity-labs/types'
 import { Button } from '@sistemazero/ui/button'
 import { buttonClass, NumberField, panelClass, Stat, Toggle } from './controls'
+import { LaboratorioDoInventor } from './inventor-component'
 import { MatchingTool } from './matching-component'
 import { ProcessTool } from './process-component'
 
 export function LogicTool({ launch, state: raw, onChange, hideResults = false }: LabToolProps) {
+  const caso = casoDoInventor(launch)
+  if (caso)
+    return (
+      <LaboratorioDoInventor
+        caso={caso}
+        launch={launch}
+        state={raw}
+        onChange={onChange}
+        hideResults={hideResults}
+      />
+    )
   if (matchingTool.modes.includes(launch.mode))
     return (
       <MatchingTool launch={launch} state={raw} onChange={onChange} hideResults={hideResults} />

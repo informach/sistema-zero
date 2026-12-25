@@ -10,6 +10,13 @@ import {
   type ActivityInteractionDefinition,
   evaluateActivityInteraction,
 } from '@sistemazero/core/activity-interactions/evaluate'
+import {
+  casoDoInventor,
+  PESSOAS_DA_FILA,
+  paresDaLista,
+  parseLista,
+  pistaQueFalta,
+} from '@sistemazero/core/activity-labs/client/inventor'
 import { parseActivityManifestJson } from '@sistemazero/core/activity-manifests'
 import basic from '../src/components/kids/construtor/matematica/inventor.json'
 import advanced from '../src/components/kids/construtor/matematica/inventor-avancado.json'
@@ -342,4 +349,52 @@ test('todo caso tem duas ajudas diferentes, sem nome interno nem recado vazio', 
       expect(`${q} ${hint} ${step}`, q).not.toMatch(/relação central|relação pedida|—|undefined/)
     }
   }
+})
+
+describe('os laboratórios próprios conferem igual na tela e no servidor', () => {
+  const laboratorio = (caso: number, novo: boolean) => {
+    const interacao = doIntermediario(caso)
+    if (interacao.kind !== 'lab') throw new Error('Laboratório ausente.')
+    return novo ? interacao.config.transfer : interacao.config
+  }
+  type Pessoa = (typeof PESSOAS_DA_FILA)[number]
+  const permutar = (nomes: readonly Pessoa[]): Pessoa[][] =>
+    nomes.length < 2
+      ? [[...nomes]]
+      : nomes.flatMap((nome) =>
+          permutar(nomes.filter((outro) => outro !== nome)).map((resto) => [nome, ...resto]),
+        )
+
+  for (const caso of [260, 261, 262, 263])
+    test(`fila do caso ${caso}`, () => {
+      const { launch } = laboratorio(caso, caso % 2 === 1)
+      const fila = casoDoInventor(launch)
+      if (fila?.kind !== 'order') throw new Error('Fila ausente.')
+      const ordens = permutar(PESSOAS_DA_FILA)
+      const tela = naTela<(string | null)[]>(
+        'inventor-intermediario',
+        `const { i, launch } = data[${caso}]
+        return ${JSON.stringify(ordens)}.map((o) => queueBroken(i, launch.variant, o) ?? null)`,
+      )
+      expect(tela).toEqual(ordens.map((ordem) => pistaQueFalta(fila, ordem) ?? null))
+    })
+
+  for (const caso of [11, 12, 13, 14])
+    test(`lista do caso ${caso}`, () => {
+      const { launch, initialState } = laboratorio(caso, caso % 2 === 0)
+      const estado = parseLista(launch, initialState)
+      const pares = paresDaLista(launch, estado)
+      const podem = pares.filter((par) => par.allowed).map((par) => par.id)
+      const tela = naTela<{ podem: string[]; pronto: string; conta: string; launch: unknown }>(
+        'inventor-intermediario',
+        `D = data[${caso}]
+        const olha = (selected) => { S = { ...D.lab, selected, touched: true }; ready = ''; lab(D.i); return ready }
+        const podem = ${JSON.stringify(pares.map((par) => par.id))}.filter((id) => !olha([id]).startsWith('Desmarque'))
+        return { podem, pronto: olha(podem), conta: talk.done, launch: D.launch }`,
+      )
+      expect(tela.podem).toEqual(podem)
+      expect(tela.pronto).toBe('')
+      expect(tela.conta).toEndWith(` = ${podem.length}.`)
+      expect(tela.launch).toEqual(launch)
+    })
 })

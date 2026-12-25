@@ -1552,19 +1552,19 @@
                       "choices": [
                         {
                           "id": "a",
-                          "label": "Só a Debinha"
+                          "label": "Só Debinha"
                         },
                         {
                           "id": "b",
-                          "label": "Só o Dedé"
+                          "label": "Só Dedé"
                         },
                         {
                           "id": "c",
-                          "label": "Só o Júlio"
+                          "label": "Só Júlio"
                         },
                         {
                           "id": "d",
-                          "label": "A Debinha e o Júlio"
+                          "label": "Debinha e Júlio"
                         },
                         {
                           "id": "e",
@@ -1580,12 +1580,12 @@
                       "answerId": "b",
                       "feedbackByChoiceId": {
                         "blank": "Ficou em branco.",
-                        "a": "Se só a Debinha dissesse a verdade, o Júlio mentiria, e o Dedé, ao dizer “Júlio mente”, diria a verdade.",
-                        "c": "Se só o Júlio dissesse a verdade, o Dedé mentiria, e a Debinha, ao dizer “Dedé mente”, diria a verdade.",
-                        "d": "O Júlio diz que a Debinha mente. Os dois não podem dizer a verdade juntos.",
-                        "e": "Se todos mentissem, “Dedé mente” seria verdade, e a Debinha não mentiria."
+                        "a": "Se só Debinha dissesse a verdade, Júlio mentiria, e Dedé, ao dizer “Júlio mente”, diria a verdade.",
+                        "c": "Se só Júlio dissesse a verdade, Dedé mentiria, e Debinha, ao dizer “Dedé mente”, diria a verdade.",
+                        "d": "Júlio diz que Debinha mente. Os dois não podem dizer a verdade juntos.",
+                        "e": "Se todos mentissem, “Dedé mente” seria verdade, e Debinha não mentiria."
                       },
-                      "explanation": "Teste a Debinha. Se ela diz a verdade, o Dedé mente; então o Júlio diz a verdade, mas o Júlio diz que a Debinha mente: não dá. Então a Debinha mente, o Dedé diz a verdade e o Júlio mente. Confira o Júlio: não é verdade que Debinha e Dedé mentem, então ele mente mesmo. Só o Dedé."
+                      "explanation": "Teste Debinha. Se ela diz a verdade, Dedé mente; então Júlio diz a verdade, mas Júlio diz que Debinha mente: não dá. Então Debinha mente, Dedé diz a verdade e Júlio mente. Confira Júlio: não é verdade que Debinha e Dedé mentem, então ele mente mesmo. Só Dedé."
                     },
                     "figure": {
                       "kind": "explorador",

@@ -4461,7 +4461,7 @@
       "contentVersion": 3,
       "content": {
         "title": "Quem vem antes?",
-        "description": "Lógica, argumentos e provas. Troque os bichos de lugar até a fila seguir as duas pistas. Quem fica no meio?",
+        "description": "Lógica, argumentos e provas. Cinco pessoas correram. Troque os lugares até a chegada seguir as 4 pistas. Quem chegou em 3º lugar?",
         "objectives": [
           {
             "key": "investigar",
@@ -4494,7 +4494,7 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "Troque os bichos de lugar até a fila seguir as duas pistas. Quem fica no meio?\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
+        "startingInstructions": "Cinco pessoas correram. Troque os lugares até a chegada seguir as 4 pistas. Quem chegou em 3º lugar?\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -4505,7 +4505,7 @@
           "Uma previsão diferente do resultado é parte da investigação. Pergunte o que mudou e dê tempo para testar outra ideia; o registro de apoio não reduz o valor da participação."
         ],
         "professionalGuidance": [
-          "Habilidade de referência: Lógica e argumentos. O ano inicial é o 6º ano, escolhido a partir dos vínculos curriculares reais da fonte. O editor permite adaptar o ano e as montagens.",
+          "Habilidade de referência: Lógica e argumentos. O ano inicial é o 6º ano, escolhido a partir dos vínculos curriculares reais da fonte. O editor permite adaptar o ano e as montagens. Esta versão usa o ano 8 do laboratório, que traz o caso próprio do Inventor, com mais condições.",
           "A conclusão registra a investigação. Explicações abertas não recebem nota automática nem comprovação de domínio; use as rubricas dos dois casos para conversar sobre o raciocínio.",
           "Na prática, o aluno pode observar medidas produzidas pela ferramenta. Em avaliação, resultados derivados ficam ocultos até o encerramento; os dados e os controles de construção continuam disponíveis.",
           "Faixa, área e mediação são propostas editoriais, separadas das permissões. Revise os textos, as rubricas e a adequação à turma antes de publicar; nenhuma referência BNCC foi inferida."
@@ -4545,50 +4545,48 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Troque os bichos de lugar até a fila seguir as duas pistas. Quem fica no meio?",
+                    "prompt": "Cinco pessoas correram. Troque os lugares até a chegada seguir as 4 pistas. Quem chegou em 3º lugar?",
                     "hints": [],
                     "kind": "lab",
                     "config": {
                       "launch": {
                         "family": "L15",
                         "mode": "pistas-com-desenho",
-                        "grade": 6,
+                        "grade": 8,
                         "variant": 0
                       },
                       "activity": {
                         "title": "Quem vem antes?",
-                        "prompt": "Troque os bichos de lugar até a fila seguir as duas pistas. Quem fica no meio?",
+                        "prompt": "Cinco pessoas correram. Troque os lugares até a chegada seguir as 4 pistas. Quem chegou em 3º lugar?",
                         "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                         "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                         "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
-                        "answerLabel": "Quem fica no meio",
-                        "choices": ["Gato", "Panda", "Raposa"]
+                        "answerLabel": "Quem chegou em 3º lugar",
+                        "choices": ["Ana", "Beto", "Caio", "Duda", "Eva"]
                       },
                       "initialState": {
                         "kind": "order",
-                        "order": ["Raposa", "Panda", "Gato"],
-                        "eliminated": []
+                        "order": ["Ana", "Beto", "Caio", "Duda", "Eva"]
                       },
                       "transfer": {
                         "launch": {
                           "family": "L15",
                           "mode": "pistas-com-desenho",
-                          "grade": 6,
+                          "grade": 8,
                           "variant": 1
                         },
                         "activity": {
                           "title": "Quem vem antes?",
-                          "prompt": "As pistas mudaram. Troque os bichos de lugar até a fila seguir as duas. Quem fica no meio?",
+                          "prompt": "As pistas mudaram. Troque os lugares até a chegada seguir as 4 pistas. Quem chegou em 3º lugar?",
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
-                          "answerLabel": "Quem fica no meio",
-                          "choices": ["Gato", "Panda", "Raposa"]
+                          "answerLabel": "Quem chegou em 3º lugar",
+                          "choices": ["Ana", "Beto", "Caio", "Duda", "Eva"]
                         },
                         "initialState": {
                           "kind": "order",
-                          "order": ["Panda", "Gato", "Raposa"],
-                          "eliminated": []
+                          "order": ["Caio", "Ana", "Eva", "Beto", "Duda"]
                         }
                       }
                     },
@@ -4596,14 +4594,14 @@
                       "engineVersion": "missao-saber-labs-e26917c-v1",
                       "explanation": "Sua investigação foi registrada. Compare a montagem e o novo caso com os pontos para reflexão.",
                       "rubric": [
-                        "Respeitar todas as pistas ou hipóteses",
-                        "Distinguir um caso de uma afirmação universal",
-                        "Justificar a conclusão"
+                        "Seguir as quatro pistas ao mesmo tempo",
+                        "Usar cada pista para tirar lugares",
+                        "Mostrar que só uma ordem serve"
                       ],
                       "transferRubric": [
-                        "Respeitar todas as pistas ou hipóteses",
-                        "Distinguir um caso de uma afirmação universal",
-                        "Justificar a conclusão"
+                        "Seguir as quatro pistas ao mesmo tempo",
+                        "Usar cada pista para tirar lugares",
+                        "Mostrar que só uma ordem serve"
                       ]
                     },
                     "provenance": {
@@ -4662,50 +4660,48 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Troque os bichos de lugar até a fila seguir as duas pistas. Quem fica no meio?",
+                    "prompt": "Cinco pessoas correram. Troque os lugares até a chegada seguir as 4 pistas. Quem chegou em 3º lugar?",
                     "hints": [],
                     "kind": "lab",
                     "config": {
                       "launch": {
                         "family": "L15",
                         "mode": "pistas-com-desenho",
-                        "grade": 6,
+                        "grade": 8,
                         "variant": 0
                       },
                       "activity": {
                         "title": "Quem vem antes?",
-                        "prompt": "Troque os bichos de lugar até a fila seguir as duas pistas. Quem fica no meio?",
+                        "prompt": "Cinco pessoas correram. Troque os lugares até a chegada seguir as 4 pistas. Quem chegou em 3º lugar?",
                         "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                         "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                         "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
-                        "answerLabel": "Quem fica no meio",
-                        "choices": ["Gato", "Panda", "Raposa"]
+                        "answerLabel": "Quem chegou em 3º lugar",
+                        "choices": ["Ana", "Beto", "Caio", "Duda", "Eva"]
                       },
                       "initialState": {
                         "kind": "order",
-                        "order": ["Raposa", "Panda", "Gato"],
-                        "eliminated": []
+                        "order": ["Ana", "Beto", "Caio", "Duda", "Eva"]
                       },
                       "transfer": {
                         "launch": {
                           "family": "L15",
                           "mode": "pistas-com-desenho",
-                          "grade": 6,
+                          "grade": 8,
                           "variant": 1
                         },
                         "activity": {
                           "title": "Quem vem antes?",
-                          "prompt": "As pistas mudaram. Troque os bichos de lugar até a fila seguir as duas. Quem fica no meio?",
+                          "prompt": "As pistas mudaram. Troque os lugares até a chegada seguir as 4 pistas. Quem chegou em 3º lugar?",
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
-                          "answerLabel": "Quem fica no meio",
-                          "choices": ["Gato", "Panda", "Raposa"]
+                          "answerLabel": "Quem chegou em 3º lugar",
+                          "choices": ["Ana", "Beto", "Caio", "Duda", "Eva"]
                         },
                         "initialState": {
                           "kind": "order",
-                          "order": ["Panda", "Gato", "Raposa"],
-                          "eliminated": []
+                          "order": ["Caio", "Ana", "Eva", "Beto", "Duda"]
                         }
                       }
                     },
@@ -4713,14 +4709,14 @@
                       "engineVersion": "missao-saber-labs-e26917c-v1",
                       "explanation": "Sua investigação foi registrada. Compare a montagem e o novo caso com os pontos para reflexão.",
                       "rubric": [
-                        "Respeitar todas as pistas ou hipóteses",
-                        "Distinguir um caso de uma afirmação universal",
-                        "Justificar a conclusão"
+                        "Seguir as quatro pistas ao mesmo tempo",
+                        "Usar cada pista para tirar lugares",
+                        "Mostrar que só uma ordem serve"
                       ],
                       "transferRubric": [
-                        "Respeitar todas as pistas ou hipóteses",
-                        "Distinguir um caso de uma afirmação universal",
-                        "Justificar a conclusão"
+                        "Seguir as quatro pistas ao mesmo tempo",
+                        "Usar cada pista para tirar lugares",
+                        "Mostrar que só uma ordem serve"
                       ]
                     },
                     "provenance": {
@@ -4768,7 +4764,7 @@
               },
               "status": "reviewed",
               "rationale": "Combina pistas de posição e ajusta uma fila para satisfazê-las simultaneamente.",
-              "objective": "Investigar a situação proposta: Troque os bichos de lugar até a fila seguir as duas pistas. Quem fica no meio?",
+              "objective": "Investigar a situação proposta: Cinco pessoas correram. Troque os lugares até a chegada seguir as 4 pistas. Quem chegou em 3º lugar?",
               "prerequisites": [
                 "Compreender as pistas ou hipóteses fornecidas e distinguir uma afirmação de sua negação."
               ],
@@ -4803,7 +4799,7 @@
       "contentVersion": 3,
       "content": {
         "title": "Eliminar com uma razão",
-        "description": "Lógica, argumentos e provas. Use as duas pistas para montar a fila. Quem fica no meio?",
+        "description": "Lógica, argumentos e provas. Cinco pessoas estão numa fila. Troque os lugares até a fila seguir as 4 pistas. Quem está no meio?",
         "objectives": [
           {
             "key": "investigar",
@@ -4830,7 +4826,7 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "Use as duas pistas para montar a fila. Quem fica no meio?\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
+        "startingInstructions": "Cinco pessoas estão numa fila. Troque os lugares até a fila seguir as 4 pistas. Quem está no meio?\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -4841,7 +4837,7 @@
           "Uma previsão diferente do resultado é parte da investigação. Pergunte o que mudou e dê tempo para testar outra ideia; o registro de apoio não reduz o valor da participação."
         ],
         "professionalGuidance": [
-          "Habilidade de referência: Lógica e argumentos. O ano inicial é o 7º ano, escolhido a partir dos vínculos curriculares reais da fonte. O editor permite adaptar o ano e as montagens.",
+          "Habilidade de referência: Lógica e argumentos. O ano inicial é o 7º ano, escolhido a partir dos vínculos curriculares reais da fonte. O editor permite adaptar o ano e as montagens. Esta versão usa o ano 8 do laboratório, que traz o caso próprio do Inventor, com mais condições.",
           "A conclusão registra a investigação. Explicações abertas não recebem nota automática nem comprovação de domínio; use as rubricas dos dois casos para conversar sobre o raciocínio.",
           "Na prática, o aluno pode observar medidas produzidas pela ferramenta. Em avaliação, resultados derivados ficam ocultos até o encerramento; os dados e os controles de construção continuam disponíveis.",
           "Faixa, área e mediação são propostas editoriais, separadas das permissões. Revise os textos, as rubricas e a adequação à turma antes de publicar; nenhuma referência BNCC foi inferida."
@@ -4881,50 +4877,48 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Use as duas pistas para montar a fila. Quem fica no meio?",
+                    "prompt": "Cinco pessoas estão numa fila. Troque os lugares até a fila seguir as 4 pistas. Quem está no meio?",
                     "hints": [],
                     "kind": "lab",
                     "config": {
                       "launch": {
                         "family": "L15",
                         "mode": "pistas-e-eliminacao",
-                        "grade": 7,
+                        "grade": 8,
                         "variant": 0
                       },
                       "activity": {
                         "title": "Eliminar com uma razão",
-                        "prompt": "Use as duas pistas para montar a fila. Quem fica no meio?",
+                        "prompt": "Cinco pessoas estão numa fila. Troque os lugares até a fila seguir as 4 pistas. Quem está no meio?",
                         "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                         "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                         "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
-                        "answerLabel": "Quem fica no meio",
-                        "choices": ["Gato", "Panda", "Raposa"]
+                        "answerLabel": "Quem está no meio",
+                        "choices": ["Ana", "Beto", "Caio", "Duda", "Eva"]
                       },
                       "initialState": {
                         "kind": "order",
-                        "order": ["Raposa", "Panda", "Gato"],
-                        "eliminated": []
+                        "order": ["Beto", "Duda", "Ana", "Caio", "Eva"]
                       },
                       "transfer": {
                         "launch": {
                           "family": "L15",
                           "mode": "pistas-e-eliminacao",
-                          "grade": 7,
+                          "grade": 8,
                           "variant": 1
                         },
                         "activity": {
                           "title": "Eliminar com uma razão",
-                          "prompt": "Com as pistas novas, monte a fila outra vez. Quem fica no meio?",
+                          "prompt": "Agora as pistas são outras. Monte a fila de novo. Quem está no meio?",
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
-                          "answerLabel": "Quem fica no meio",
-                          "choices": ["Gato", "Panda", "Raposa"]
+                          "answerLabel": "Quem está no meio",
+                          "choices": ["Ana", "Beto", "Caio", "Duda", "Eva"]
                         },
                         "initialState": {
                           "kind": "order",
-                          "order": ["Panda", "Gato", "Raposa"],
-                          "eliminated": []
+                          "order": ["Beto", "Caio", "Eva", "Ana", "Duda"]
                         }
                       }
                     },
@@ -4932,14 +4926,14 @@
                       "engineVersion": "missao-saber-labs-e26917c-v1",
                       "explanation": "Sua investigação foi registrada. Compare a montagem e o novo caso com os pontos para reflexão.",
                       "rubric": [
-                        "Respeitar todas as pistas ou hipóteses",
-                        "Distinguir um caso de uma afirmação universal",
-                        "Justificar a conclusão"
+                        "Seguir as quatro pistas ao mesmo tempo",
+                        "Usar cada pista para tirar lugares",
+                        "Mostrar que só uma ordem serve"
                       ],
                       "transferRubric": [
-                        "Respeitar todas as pistas ou hipóteses",
-                        "Distinguir um caso de uma afirmação universal",
-                        "Justificar a conclusão"
+                        "Seguir as quatro pistas ao mesmo tempo",
+                        "Usar cada pista para tirar lugares",
+                        "Mostrar que só uma ordem serve"
                       ]
                     },
                     "provenance": {
@@ -4998,50 +4992,48 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Use as duas pistas para montar a fila. Quem fica no meio?",
+                    "prompt": "Cinco pessoas estão numa fila. Troque os lugares até a fila seguir as 4 pistas. Quem está no meio?",
                     "hints": [],
                     "kind": "lab",
                     "config": {
                       "launch": {
                         "family": "L15",
                         "mode": "pistas-e-eliminacao",
-                        "grade": 7,
+                        "grade": 8,
                         "variant": 0
                       },
                       "activity": {
                         "title": "Eliminar com uma razão",
-                        "prompt": "Use as duas pistas para montar a fila. Quem fica no meio?",
+                        "prompt": "Cinco pessoas estão numa fila. Troque os lugares até a fila seguir as 4 pistas. Quem está no meio?",
                         "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                         "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                         "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
-                        "answerLabel": "Quem fica no meio",
-                        "choices": ["Gato", "Panda", "Raposa"]
+                        "answerLabel": "Quem está no meio",
+                        "choices": ["Ana", "Beto", "Caio", "Duda", "Eva"]
                       },
                       "initialState": {
                         "kind": "order",
-                        "order": ["Raposa", "Panda", "Gato"],
-                        "eliminated": []
+                        "order": ["Beto", "Duda", "Ana", "Caio", "Eva"]
                       },
                       "transfer": {
                         "launch": {
                           "family": "L15",
                           "mode": "pistas-e-eliminacao",
-                          "grade": 7,
+                          "grade": 8,
                           "variant": 1
                         },
                         "activity": {
                           "title": "Eliminar com uma razão",
-                          "prompt": "Com as pistas novas, monte a fila outra vez. Quem fica no meio?",
+                          "prompt": "Agora as pistas são outras. Monte a fila de novo. Quem está no meio?",
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
-                          "answerLabel": "Quem fica no meio",
-                          "choices": ["Gato", "Panda", "Raposa"]
+                          "answerLabel": "Quem está no meio",
+                          "choices": ["Ana", "Beto", "Caio", "Duda", "Eva"]
                         },
                         "initialState": {
                           "kind": "order",
-                          "order": ["Panda", "Gato", "Raposa"],
-                          "eliminated": []
+                          "order": ["Beto", "Caio", "Eva", "Ana", "Duda"]
                         }
                       }
                     },
@@ -5049,14 +5041,14 @@
                       "engineVersion": "missao-saber-labs-e26917c-v1",
                       "explanation": "Sua investigação foi registrada. Compare a montagem e o novo caso com os pontos para reflexão.",
                       "rubric": [
-                        "Respeitar todas as pistas ou hipóteses",
-                        "Distinguir um caso de uma afirmação universal",
-                        "Justificar a conclusão"
+                        "Seguir as quatro pistas ao mesmo tempo",
+                        "Usar cada pista para tirar lugares",
+                        "Mostrar que só uma ordem serve"
                       ],
                       "transferRubric": [
-                        "Respeitar todas as pistas ou hipóteses",
-                        "Distinguir um caso de uma afirmação universal",
-                        "Justificar a conclusão"
+                        "Seguir as quatro pistas ao mesmo tempo",
+                        "Usar cada pista para tirar lugares",
+                        "Mostrar que só uma ordem serve"
                       ]
                     },
                     "provenance": {
@@ -5104,7 +5096,7 @@
               },
               "status": "reviewed",
               "rationale": "Associa cada exclusão a uma pista e mantém a coerência do conjunto antes de concluir uma posição.",
-              "objective": "Investigar a situação proposta: Use as duas pistas para montar a fila. Quem fica no meio?",
+              "objective": "Investigar a situação proposta: Cinco pessoas estão numa fila. Troque os lugares até a fila seguir as 4 pistas. Quem está no meio?",
               "prerequisites": [
                 "Compreender as pistas ou hipóteses fornecidas e distinguir uma afirmação de sua negação."
               ],

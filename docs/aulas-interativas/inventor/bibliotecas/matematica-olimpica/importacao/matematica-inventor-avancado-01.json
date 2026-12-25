@@ -7160,10 +7160,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "São 12 grupos. Qual é o menor número de pessoas que garante algum grupo com pelo menos 5?",
+                    "prompt": "Os cartões vão de 1 a 20. Quantos você tira, sem olhar, para garantir dois números com soma par?",
                     "hints": [
-                      "Encha os grupos sem deixar nenhum chegar a 5 pessoas.",
-                      "4 pessoas em cada grupo são 12 × 4 = 48. E se vier mais uma?"
+                      "Par com par dá soma par. Ímpar com ímpar também dá. E par com ímpar?",
+                      "No maior azar, saem um par e um ímpar. E o próximo cartão?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -7171,27 +7171,35 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 49,
+                      "value": 3,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 48,
-                          "feedback": "Com 48, dá para pôr 4 pessoas em cada grupo."
+                          "value": 2,
+                          "feedback": "Podem sair um par e um ímpar, como 4 e 7. A soma é 11."
                         },
                         {
-                          "value": 60,
-                          "feedback": "Com 60 acontece, mas dá para garantir com menos."
+                          "value": 11,
+                          "feedback": "11 garante dois números seguidos. Aqui a pergunta é outra: soma par."
                         },
                         {
-                          "value": 13,
-                          "feedback": "Com 13 você garante só um grupo com 2 pessoas."
+                          "value": 12,
+                          "feedback": "12 garante, mas dá para garantir com menos."
                         },
                         {
-                          "value": 5,
-                          "feedback": "5 pessoas podem ir para grupos diferentes."
+                          "value": 4,
+                          "feedback": "4 garante, mas dá para garantir com menos."
+                        },
+                        {
+                          "value": 21,
+                          "feedback": "São só 20 cartões."
+                        },
+                        {
+                          "value": 20,
+                          "feedback": "Tirar todos garante, mas dá para garantir com bem menos."
                         }
                       ],
-                      "explanation": "O pior caso é 4 em cada grupo: 48 pessoas. A próxima deixa um grupo com 5: 49."
+                      "explanation": "Dois cartões podem ser um par e um ímpar. O terceiro repete um dos dois tipos, e números do mesmo tipo têm soma par."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
@@ -7802,10 +7810,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "São 12 grupos. Qual é o menor número de pessoas que garante algum grupo com pelo menos 5?",
+                    "prompt": "Os cartões vão de 1 a 20. Quantos você tira, sem olhar, para garantir dois números com soma par?",
                     "hints": [
-                      "Encha os grupos sem deixar nenhum chegar a 5 pessoas.",
-                      "4 pessoas em cada grupo são 12 × 4 = 48. E se vier mais uma?"
+                      "Par com par dá soma par. Ímpar com ímpar também dá. E par com ímpar?",
+                      "No maior azar, saem um par e um ímpar. E o próximo cartão?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -7813,27 +7821,35 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 49,
+                      "value": 3,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 48,
-                          "feedback": "Com 48, dá para pôr 4 pessoas em cada grupo."
+                          "value": 2,
+                          "feedback": "Podem sair um par e um ímpar, como 4 e 7. A soma é 11."
                         },
                         {
-                          "value": 60,
-                          "feedback": "Com 60 acontece, mas dá para garantir com menos."
+                          "value": 11,
+                          "feedback": "11 garante dois números seguidos. Aqui a pergunta é outra: soma par."
                         },
                         {
-                          "value": 13,
-                          "feedback": "Com 13 você garante só um grupo com 2 pessoas."
+                          "value": 12,
+                          "feedback": "12 garante, mas dá para garantir com menos."
                         },
                         {
-                          "value": 5,
-                          "feedback": "5 pessoas podem ir para grupos diferentes."
+                          "value": 4,
+                          "feedback": "4 garante, mas dá para garantir com menos."
+                        },
+                        {
+                          "value": 21,
+                          "feedback": "São só 20 cartões."
+                        },
+                        {
+                          "value": 20,
+                          "feedback": "Tirar todos garante, mas dá para garantir com bem menos."
                         }
                       ],
-                      "explanation": "O pior caso é 4 em cada grupo: 48 pessoas. A próxima deixa um grupo com 5: 49."
+                      "explanation": "Dois cartões podem ser um par e um ímpar. O terceiro repete um dos dois tipos, e números do mesmo tipo têm soma par."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",

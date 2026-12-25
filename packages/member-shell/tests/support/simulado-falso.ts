@@ -323,10 +323,17 @@ export function simuladoDoInventorDeTeste(): ActivityPublicationContent {
   })
   const contexto =
     'Mesas quadradas são juntadas em fila. Cada mesa tem uma cadeira em cima e uma embaixo, e há uma cadeira em cada ponta da fila.'
-  const passos: { tema: string; aula: number; interaction: Record<string, unknown> }[] = [
+  /** `da`: a questão publicada de onde a interação veio, com o "Treinar" que ela mesma escreve. */
+  const passos: {
+    tema: string
+    aula: number
+    da?: number
+    interaction: Record<string, unknown>
+  }[] = [
     {
       tema: 'Comparar frações de um mesmo inteiro',
       aula: 2,
+      da: 0,
       interaction: base(0).workspace.interaction,
     },
     {
@@ -339,7 +346,7 @@ export function simuladoDoInventorDeTeste(): ActivityPublicationContent {
         '10% de 80 é 8 e 5% é 4: o desconto é 12. Fica 80 − 12 = 68.\n\nEm símbolos: 80 × 0,85 = 68',
       ),
     },
-    { tema: 'Porcentagem', aula: 3, interaction: base(1).workspace.interaction },
+    { tema: 'Porcentagem', aula: 3, da: 1, interaction: base(1).workspace.interaction },
     {
       tema: 'Mesas em fila (item a)',
       aula: 9,
@@ -384,7 +391,7 @@ export function simuladoDoInventorDeTeste(): ActivityPublicationContent {
         figure: figura,
       },
     },
-    { tema: 'Números negativos', aula: 21, interaction: base(2).workspace.interaction },
+    { tema: 'Números negativos', aula: 21, da: 2, interaction: base(2).workspace.interaction },
     {
       tema: 'Medir com a régua',
       aula: 30,
@@ -395,7 +402,7 @@ export function simuladoDoInventorDeTeste(): ActivityPublicationContent {
         'Do 3 ao 15 são 12 centímetros: conte os espaços, não as marcas.',
       ),
     },
-    { tema: 'Coordenadas', aula: 10, interaction: base(3).workspace.interaction },
+    { tema: 'Coordenadas', aula: 10, da: 3, interaction: base(3).workspace.interaction },
   ]
   const chave = (i: number) => `questao-${String(i + 1).padStart(2, '0')}`
   const steps = passos.map((p, i) => ({
@@ -408,6 +415,9 @@ export function simuladoDoInventorDeTeste(): ActivityPublicationContent {
       ...base(i % 4).learning,
       skillKey: `inventor-aula-${String(p.aula).padStart(2, '0')}`,
       sourceItemId: `exam.mo.teste.v2.${i + 1}`,
+      // A questão escrita aqui não tem destino próprio: o "Treinar" dela sai da aula.
+      problemFamilyKey:
+        p.da === undefined ? 'simulado-inventor:teste' : base(p.da).learning.problemFamilyKey,
     },
   }))
   const criterio = content.criteria[0] ?? {}

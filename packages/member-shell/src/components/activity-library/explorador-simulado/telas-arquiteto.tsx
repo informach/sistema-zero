@@ -20,6 +20,7 @@ import {
   type Meta,
   PARTES_DO_ARGUMENTO,
   PRIVACIDADE_DO_PROCESSO,
+  PRIVACIDADE_SEM_RISCO,
   textoDaNotaSugerida,
 } from './modelo-arquiteto-telas'
 import { rubricaEmNiveis } from './modelo-inventor-telas'
@@ -143,6 +144,8 @@ export type EscolhasDoPlano = Readonly<{
   /** Realizador: as metas (com "Sem meta", o 0) e o título "(opcional)"; vazio, sem meta. */
   metas?: readonly Meta[]
   tituloDaMeta?: string
+  /** Arquiteto: "Com 33 minutos por trecho, você termina em 1h39.", embaixo das metas. */
+  fraseDaMeta?: string
 }>
 
 const rotuloDaMeta = (m: Meta) => (m ? `${m} min` : 'Sem meta')
@@ -207,6 +210,9 @@ function EscolhasDoPlanoDaProva({
               />
             ) : null}
           </div>
+          {plano.fraseDaMeta ? (
+            <span style={cinza(retrato, 14, 13)}>{plano.fraseDaMeta}</span>
+          ) : null}
         </>
       ) : null}
       {plano.extra}
@@ -440,6 +446,7 @@ export function TelaQuestaoDoArquiteto({
   lembrete,
   antes,
   partes,
+  estreita = false,
 }: Readonly<{
   retrato: boolean
   questao: Questao
@@ -459,6 +466,8 @@ export function TelaQuestaoDoArquiteto({
    * painel cobre a figura; sem figura, os dois ficam acima das alternativas.
    */
   partes?: Readonly<{ botao: ReactNode; painel: ReactNode }>
+  /** Computador estreito: as alternativas começam no alto, para a última caber acima dos botões. */
+  estreita?: boolean
 }>) {
   const n = questao.enunciado.length
   const topo = (
@@ -604,7 +613,10 @@ export function TelaQuestaoDoArquiteto({
         {topo}
         {figura}
       </div>
-      <div className="flex min-w-0 flex-col justify-center" style={{ gap: 10 }}>
+      <div
+        className={estreita ? 'flex min-w-0 flex-col' : 'flex min-w-0 flex-col justify-center'}
+        style={{ gap: 10 }}
+      >
         {antes}
         {alternativas}
         <span style={{ fontSize: 12, fontWeight: 800, color: C.cinza }}>
@@ -972,7 +984,9 @@ export function TelaResultadoDoArquiteto({
               boxShadow: `inset 0 0 0 2px ${C.linha}`,
             }}
           >
-            <span style={cinza(retrato, 14, 13)}>{PRIVACIDADE_DO_PROCESSO}</span>
+            <span style={cinza(retrato, 14, 13)}>
+              {conferiu.riscou ? PRIVACIDADE_DO_PROCESSO : PRIVACIDADE_SEM_RISCO}
+            </span>
             {mostrar ? (
               <div className="flex flex-wrap items-center" style={{ gap: 10 }}>
                 <button
@@ -1469,6 +1483,13 @@ export type ComparacaoDaCorrecao = Readonly<{
   onEscolher: (k: 0 | 1) => void
 }>
 
+/** Arquiteto e Visionário: a nota do item c é da própria pessoa, e dá para mudar vendo o modelo. */
+export type RevisaoDoItemC = Readonly<{
+  /** O item c ficou em branco: vale 0, sem nota para escolher. */
+  emBranco: boolean
+  onNota: (n: NotaDoItem) => void
+}>
+
 export function TelaCorrecaoDosItensDoArquiteto({
   retrato,
   rotulo,
@@ -1483,6 +1504,7 @@ export function TelaCorrecaoDosItensDoArquiteto({
   investigue,
   depoisDoESe,
   realizador = false,
+  revisao = null,
 }: Readonly<{
   retrato: boolean
   rotulo: string
@@ -1505,6 +1527,8 @@ export function TelaCorrecaoDosItensDoArquiteto({
    * compartilhar" ao lado da sua nota e a rubrica é dela (sem "adulto").
    */
   realizador?: boolean
+  /** Arquiteto e Visionário: a pessoa confere o item c e dá (ou muda) a nota aqui, com o modelo à vista. */
+  revisao?: RevisaoDoItemC | null
 }>) {
   const primeiro = itens[0]?.questao
   if (!primeiro) return null
@@ -1525,9 +1549,7 @@ export function TelaCorrecaoDosItensDoArquiteto({
         const letra = item.questao.item?.letra ?? ''
         const explicada = item.questao.tipo === 'explicacao'
         const tag = explicada
-          ? realizador
-            ? 'você confere'
-            : 'o adulto confere'
+          ? 'você confere'
           : item.correcao.acertou
             ? 'certa'
             : item.correcao.escolha
@@ -1732,13 +1754,42 @@ export function TelaCorrecaoDosItensDoArquiteto({
         const sua = (
           <div style={caixa}>
             <span style={{ display: 'block', fontSize: 12, fontWeight: 900, color: C.cinza }}>
-              {nota === null ? 'SUA NOTA' : 'VOCÊ SE DEU'}
+              {nota === null || revisao?.emBranco ? 'SUA NOTA' : 'VOCÊ SE DEU'}
             </span>
             <b data-sua-nota="" style={{ fontFamily: FONTE_BALOO, fontSize: 24 }}>
               {nota === null ? 'Pendente' : String(nota)}
             </b>
           </div>
         )
+        if (revisao)
+          return (
+            <>
+              {sua}
+              {revisao.emBranco ? null : (
+                <div
+                  role="group"
+                  aria-label="A sua nota para o item c"
+                  className="flex flex-wrap items-center"
+                  style={{ gap: 6 }}
+                >
+                  <span style={{ fontSize: 13, fontWeight: 900, color: C.cinza }}>
+                    Compare com “Um jeito de resolver” e dê a sua nota:
+                  </span>
+                  {NOTAS_DO_ITEM.map((n) => (
+                    <Escolha
+                      key={n}
+                      rotulo={String(n)}
+                      aria={`Me dou ${n}`}
+                      ligado={nota === n}
+                      onClick={() => revisao.onNota(n)}
+                      fonte={14}
+                      cor="tinta"
+                    />
+                  ))}
+                </div>
+              )}
+            </>
+          )
         if (!realizador) return sua
         return (
           <div className="flex" style={{ gap: 8 }}>
@@ -1755,7 +1806,9 @@ export function TelaCorrecaoDosItensDoArquiteto({
       <span style={cinza(retrato, 13, 13)}>
         {realizador
           ? 'A rubrica é sua: compare a sua resposta com a resposta-modelo. Se você compartilhar o resumo, quem acompanha pode dar a nota também.'
-          : 'Comparar a sua nota com a do adulto é parte do treino: onde vocês discordam, vale conversar.'}
+          : revisao?.emBranco
+            ? 'Em branco, o item c vale 0. Leia “Um jeito de resolver” e tente dizer o porquê com as suas palavras.'
+            : 'Você confere pela rubrica. A nota entra no seu resultado, e dá para mudar quando quiser.'}
       </span>
       {treino ? <BotaoDoTreino treino={treino} retrato={retrato} onTreinar={onTreinar} /> : null}
     </div>

@@ -11,6 +11,7 @@ import { ratiosTool } from './elementary/ratios'
 import { routesTool } from './elementary/routes'
 import { solidsTool } from './elementary/solids'
 import { transformsTool } from './elementary/transforms'
+import { comCasosDoInventor } from './inventor'
 import { budgetTool } from './reasoning/budget'
 import { combinatoricsTool } from './reasoning/combinatorics'
 import { dataTool } from './reasoning/data'
@@ -31,10 +32,10 @@ const tools: Record<ToolFamilyId, ToolModule> = {
   L09: sequencesFamilyTool,
   L10: numbersTool,
   L11: functionsFamilyTool,
-  L12: combinatoricsTool,
+  L12: comCasosDoInventor(combinatoricsTool),
   L13: probabilityTool,
   L14: dataTool,
-  L15: logicTool,
+  L15: comCasosDoInventor(logicTool),
   L16: budgetTool,
   L17: financeTool,
   L18: trianglesFamilyTool,

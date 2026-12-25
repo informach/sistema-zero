@@ -1728,14 +1728,14 @@
   },
   {
     "topic": "gavetas",
-    "prompt": "Você guarda 9 peças em 4 caixas, do jeito que quiser. Uma das caixas sempre fica com pelo menos quantas peças?",
-    "answer": "3",
-    "value": 3,
+    "prompt": "O 84 tem vários divisores. Qual é o maior deles que também é número primo?",
+    "answer": "7",
+    "value": 7,
     "kind": "numeric",
-    "solution": "Com 2 em cada caixa vão 8 peças. A 9ª faz uma caixa ficar com 3.",
+    "solution": "84 = 2 × 2 × 3 × 7. Os primos dessa conta são 2, 3 e 7, e o maior é 7.",
     "hints": [
-      "Espalhe o mais igual que der. Com 2 em cada caixa, quantas peças você já usou?",
-      "Com 2 em cada uma, foram 8 peças. Onde vai a que falta?"
+      "Número primo tem só dois divisores: o 1 e ele mesmo. Divida o 84 por 2 enquanto der.",
+      "84 ÷ 2 ÷ 2 = 21. Quais números primos dividem o 21?"
     ],
     "id": "mo.inventor.gavetas.basic.1",
     "band": "inventor",
@@ -1880,14 +1880,14 @@
   },
   {
     "topic": "gavetas",
-    "prompt": "Qual é o menor número de peças que garante pelo menos 5 numa das 4 caixas?",
-    "answer": "17",
-    "value": 17,
+    "prompt": "Uma gaveta tem 6 meias azuis e algumas pretas. O menor número de meias que garante uma de cada cor é 10. Quantas pretas há?",
+    "answer": "9",
+    "value": 9,
     "kind": "numeric",
-    "solution": "O pior caso é 4 em cada caixa: 16 peças. A próxima deixa uma caixa com 5: 17.",
+    "solution": "No maior azar saem todas as pretas antes da primeira azul. São 9 pretas, e a 10ª meia é azul.",
     "hints": [
-      "Encha as caixas sem deixar nenhuma com 5 peças.",
-      "4 em cada caixa são 4 × 4 = 16. E se vier mais uma?"
+      "No maior azar, as primeiras meias saem todas da mesma cor. Pode ser a azul?",
+      "A 10ª meia trouxe a outra cor. Quantas iguais saíram antes dela? Azuis só há 6."
     ],
     "id": "mo.inventor.gavetas.advanced.1",
     "band": "inventor",
@@ -1898,14 +1898,14 @@
   },
   {
     "topic": "gavetas",
-    "prompt": "Nenhuma caixa pode ficar com 6 peças. São 5 caixas. Quantas peças dá para guardar, no máximo?",
-    "answer": "25",
-    "value": 25,
+    "prompt": "Cada uma de 5 chaves abre um de 5 cadeados. Testar é pôr uma chave num cadeado. Qual é o menor número de testes que garante saber a chave de cada cadeado?",
+    "answer": "10",
+    "value": 10,
     "kind": "numeric",
-    "solution": "Cada caixa guarda no máximo 5 peças: 5 × 5 = 25. Com 26, alguma chegaria a 6.",
+    "solution": "A 1ª chave pede 4 testes, a 2ª pede 3, a 3ª pede 2 e a 4ª pede 1. A 5ª é a que sobrou: 4 + 3 + 2 + 1 = 10.",
     "hints": [
-      "Encha cada caixa até o limite, sem chegar a 6.",
-      "Cabem 5 peças em cada caixa. São 5 caixas: 5 × 5 = ?"
+      "Fique com uma chave só. No maior azar, quantos cadeados você testa com ela?",
+      "Se 4 cadeados não abrem, a 1ª chave é do 5º. Foram 4 testes. Sobram 4 chaves e 4 cadeados."
     ],
     "id": "mo.inventor.gavetas.advanced.2",
     "band": "inventor",
@@ -2713,14 +2713,14 @@
   },
   {
     "topic": "circulo",
-    "prompt": "Uma roda tem 50 cm de diâmetro. Use π ≈ 3. Quantos centímetros ela anda em 1 volta?",
-    "answer": "150",
-    "value": 150,
+    "prompt": "Eixo de simetria é a linha de dobra em que os dois lados se encaixam. Um triângulo tem os 3 lados iguais. Quantos eixos de simetria ele tem?",
+    "answer": "3",
+    "value": 3,
     "kind": "numeric",
-    "solution": "A volta mede 3 × 50 = 150 cm. É isso que a roda anda.",
+    "solution": "De cada ponta sai uma dobra até o meio do lado em frente. São 3 pontas, então são 3 eixos.",
     "hints": [
-      "Em uma volta, a roda anda o tamanho do contorno dela. Quantos diâmetros são?",
-      "O contorno mede mais ou menos 3 diâmetros: 3 × 50 = ?"
+      "Dobre de uma ponta até o meio do lado em frente. Os dois lados se encaixam?",
+      "A dobra que sai da ponta de cima serve. Gire o triângulo e olhe as outras pontas."
     ],
     "unit": "cm",
     "id": "mo.inventor.circulo.basic.4",

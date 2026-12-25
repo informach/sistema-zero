@@ -3,12 +3,16 @@ import {
   type Correcao,
   EM_BRANCO,
   missaoNoResumo,
+  type NotaDoItem,
   type Questao,
   quantasAlternativas,
   type Simulado,
 } from './modelo'
 import { ehDeComputacao, quaisFaltam, valeTreinarEmComputacao } from './modelo-computacao'
 import { JOGOS_DO_INVENTOR, jogoDaAulaDoInventor } from './modelo-inventor'
+
+/** A nota de cada passo na revisão da pessoa (`notas-da-revisao.tsx`); null = falta dar. */
+type Notas = readonly (NotaDoItem | null)[]
 
 /**
  * Os textos e as contas da casca do Inventor (canvas do simulado do Inventor, 18/12/2026: `sim.py`
@@ -288,8 +292,8 @@ export function conferiuESupos(
 
 /**
  * O "Vale treinar" do resultado: "3. Porcentagem · jogo 04", até `limite`, e "e mais N: veja na
- * correção"; acertou todas: "Nada. Você acertou todas!". O item c (o adulto confere) não entra: com ele na
- * prova, a frase fala só das que a tela confere.
+ * correção"; acertou todas: "Nada. Você acertou todas!". Na prova com item c, a lista é a do Arquiteto
+ * (`valeTreinarNoArquiteto`, com a nota que a pessoa se deu), depois do `conviteAComparar`.
  */
 export function valeTreinarNoInventor(
   simulado: Simulado,
@@ -309,12 +313,47 @@ export function valeTreinarNoInventor(
     const treino = c?.jogo?.curto ?? (jogo ? `jogo ${nn(jogo)}` : null)
     return [`${rotulo}. ${tema}${treino ? ` · ${treino}` : missaoNoResumo(c)}`]
   })
-  if (!erradas.length)
-    return simulado.questoes.some((questao) => questao.tipo === 'explicacao')
-      ? ['Nada nos itens que a tela confere.']
-      : ['Nada. Você acertou todas!']
+  if (!erradas.length) return ['Nada. Você acertou todas!']
   const mais = erradas.length - limite
   return [...erradas.slice(0, limite), ...(mais > 0 ? [`e mais ${mais}: veja na correção`] : [])]
+}
+
+/**
+ * Na 2ª fase, com os itens a e b todos certos e nenhuma nota dada no c: "Você acertou os 12 itens de
+ * conta. Agora compare as suas 6 explicações." (null: há o que treinar ou a comparação já começou).
+ */
+export function conviteAComparar(
+  simulado: Simulado,
+  correcao: readonly Correcao[],
+  notas: Notas,
+): string | null {
+  const passos = simulado.questoes.map((_, i) => i)
+  const contas = passos.filter((i) => simulado.questoes[i]?.tipo !== 'explicacao')
+  const explicadas = passos.filter((i) => simulado.questoes[i]?.tipo === 'explicacao')
+  if (!explicadas.length || explicadas.some((i) => (notas[i] ?? null) !== null)) return null
+  if (contas.some((i) => !correcao[i]?.acertou)) return null
+  const acertou = contas.length === 1 ? 'o item de conta' : `os ${contas.length} itens de conta`
+  const compare =
+    explicadas.length === 1 ? 'a sua explicação' : `as suas ${explicadas.length} explicações`
+  return `Você acertou ${acertou}. Agora compare ${compare}.`
+}
+
+/** A soma da 2ª fase: "106 de 120 pontos" (a vale 4, b vale 6 e c, a nota que a pessoa se deu). */
+export function somaDaSegundaFase(
+  simulado: Simulado,
+  correcao: readonly Correcao[],
+  notas: Notas,
+): string {
+  let pontos = 0
+  let total = 0
+  for (const [i, { item, tipo }] of simulado.questoes.entries()) {
+    if (!item) continue
+    const vale = PONTOS_DO_ITEM[item.letra]
+    total += vale
+    if (tipo === 'explicacao') pontos += notas[i] ?? 0
+    else if (correcao[i]?.acertou) pontos += vale
+  }
+  return `${pontos} de ${total} pontos`
 }
 
 /** A rubrica do item c em níveis: "10 pontos: …" → { pontos: '10 pts', texto: '…' }. */

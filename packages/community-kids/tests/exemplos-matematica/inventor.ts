@@ -57,7 +57,20 @@ export const contas: (() => number | string)[] = [
   },
   () => [3, 7, 3, 7].reduce((total, lado) => total + lado),
   () => ate(180).find((graus) => 50 + 72 + graus === 180) ?? 0,
-  () => [20, 20, 20].reduce((volta, diametro) => volta + diametro),
+  () => {
+    // A dobra que sai de uma ponta só encaixa se as outras duas estão à mesma distância dela.
+    const pontas = [
+      [-1.8, 0],
+      [1.8, 0],
+      [0, 6],
+    ] as const
+    return pontas.filter(([x, y]) => {
+      const longe = pontas
+        .map(([a, b]) => Math.hypot(a - x, b - y))
+        .filter((distancia) => distancia > 0)
+      return longe[0] === longe[1]
+    }).length
+  },
   () => {
     const [x, y, espelho] = [4, 2, 0]
     return `(−${Math.abs(espelho - (x - espelho))}, ${y})`

@@ -5,6 +5,10 @@ import type { Valores } from './formas'
  * Os desenhos da prova OBMEP 1 · 1ª fase do Inventor (canvas revisado), todos numa área de
  * 520 × 300, no traço do protótipo. Cada desenho é de uma questão só e mostra só o que o enunciado
  * já diz (os números estão no próprio desenho; os valores do conteúdo ficam vazios).
+ *
+ * `in-barras`, `in-notas` e `in-falas` são da primeira versão publicada, com Ana, Beto, Lia, Bia e Caio
+ * também no enunciado: ficam assim para as tentativas dela. A versão de hoje usa `coe-murais`,
+ * `inb-colunas` e `ine-ilha`, que recebem os nomes da questão.
  */
 
 function BarrasFracao(_props: Readonly<{ v: Valores }>) {

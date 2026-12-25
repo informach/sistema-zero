@@ -6,9 +6,17 @@ import {
   JUSTIFICATION_PART_LABELS,
 } from '@sistemazero/core/activity-interactions'
 import {
+  ASSESSMENT_PLAN_DEFAULT,
+  type ASSESSMENT_PLAN_GOALS,
+  CANGURU_SCORING,
+  canguruScore,
+  OBMEP_ITEM_POINTS,
+} from '@sistemazero/core/activity-learning'
+import {
   type Correcao,
   EM_BRANCO,
   missaoNoResumo,
+  type NotaDoItem,
   type Questao,
   quantasAlternativas,
   type Simulado,
@@ -39,8 +47,11 @@ import {
 
 export type Estrategia = 'order' | 'two_passes'
 /** A meta por trecho; `0` = sem meta (só no Realizador, o padrão dele). */
-export type Meta = 0 | 20 | 25 | 30 | 38 | 45
+export type Meta = (typeof ASSESSMENT_PLAN_GOALS)[number]
 export const METAS: readonly Meta[] = [30, 38, 45]
+/** O Canguru (três trechos, 1h40) e a 2ª fase da OBMEP (três trechos, 3h), no Arquiteto e no Visionário. */
+export const METAS_DO_CANGURU: readonly Meta[] = [25, 33, 40]
+export const METAS_DA_SEGUNDA_FASE: readonly Meta[] = [45, 60, 75]
 /** Educação financeira: 100 minutos em quatro trechos dão 25 por trecho. */
 export const METAS_DE_FINANCAS: readonly Meta[] = [20, 25, 30]
 
@@ -95,6 +106,73 @@ export function rotuloDoTreinoDoArquiteto(jogo: number): string {
 /** A prova é do Canguru (a errada desconta)? Pelo título: a família das questões não chega ao player. */
 export const ehCanguru = (simulado: Simulado) => /canguru/i.test(simulado.titulo)
 
+/** A prova é toda em itens (a 2ª fase da OBMEP): não tem alternativa para riscar. */
+export const ehSegundaFase = (simulado: Simulado) =>
+  simulado.questoes.length > 0 && simulado.questoes.every((q) => q.item)
+
+/** As metas por trecho da prova de Matemática (Arquiteto e Visionário), com a do meio já marcada. */
+export function metasDoArquiteto(
+  simulado: Simulado,
+): Readonly<{ metas: readonly Meta[]; padrao: Meta }> {
+  if (ehCanguru(simulado)) return { metas: METAS_DO_CANGURU, padrao: 33 }
+  if (ehSegundaFase(simulado)) return { metas: METAS_DA_SEGUNDA_FASE, padrao: 60 }
+  return { metas: METAS, padrao: ASSESSMENT_PLAN_DEFAULT.goalMinutes }
+}
+
+/** "Com 33 minutos por trecho, você termina em 1h39." (e o aviso quando passa do tempo da prova). */
+export function fraseDaMeta(simulado: Simulado, meta: Meta): string {
+  const total = meta * simulado.trechos.length
+  const frase = `Com ${meta} minutos por trecho, você termina em ${duracaoDaProva(total)}.`
+  return total > simulado.minutos + 5
+    ? `${frase} A prova de verdade dá menos tempo: essa meta é para treinar com calma.`
+    : frase
+}
+
+// ── Os pontos do Canguru ──────────────────────────────────────────────────────────────────
+
+const PONTOS_DO_CANGURU = [3, 4, 5] as const
+
+/**
+ * Canguru: quanto vale cada questão de cada trecho (3, 4 e 5, um terço da prova cada). A família das
+ * questões, que guarda os pontos, não chega ao player; o teste confere os dois.
+ */
+export function pontosPorTrecho(simulado: Simulado): readonly number[] | null {
+  const porTrecho = simulado.trechos.map(
+    (_, t) => simulado.questoes.filter((q) => q.trecho === t).length,
+  )
+  return ehCanguru(simulado) &&
+    porTrecho.length === PONTOS_DO_CANGURU.length &&
+    porTrecho.every((n) => n === porTrecho[0]) &&
+    simulado.questoes.every((q) => q.tipo === 'escolha')
+    ? PONTOS_DO_CANGURU
+    : null
+}
+
+/** A regra dos pontos, na abertura do Canguru. */
+export function regraDoCanguru(simulado: Simulado): string | null {
+  if (!pontosPorTrecho(simulado)) return null
+  const n = simulado.questoes.length / PONTOS_DO_CANGURU.length
+  return `As ${n} primeiras valem 3 pontos, as ${n} do meio valem 4 e as ${n} últimas valem 5. Errar tira um quarto do valor da questão; deixar em branco não tira nada. Todos começam com ${CANGURU_SCORING.higherBase} pontos.`
+}
+
+const decimal = (n: number) =>
+  n.toLocaleString('pt-BR', { maximumFractionDigits: 2 }).replace('-', '−')
+
+/** "Pelas regras do Canguru: 113,75 de 120 pontos…" (a mesma conta do relatório, `canguruScore`). */
+export function pontosNoCanguru(simulado: Simulado, correcao: readonly Correcao[]): string | null {
+  const pontos = pontosPorTrecho(simulado)
+  if (!pontos) return null
+  const conta = canguruScore(
+    simulado.questoes.map((q, i) => ({
+      points: pontos[q.trecho] ?? null,
+      outcome: correcao[i]?.acertou ? 'correct' : respondida(correcao[i]) ? 'wrong' : 'blank',
+    })),
+    CANGURU_SCORING.higherBase,
+  )
+  if (!conta) return null
+  return `Pelas regras do Canguru: ${decimal(conta.points - conta.base)} de ${conta.maximum - conta.base} pontos. Com os ${conta.base} que todos ganham no começo, ${decimal(conta.points)} de ${conta.maximum}.`
+}
+
 // ── A abertura ────────────────────────────────────────────────────────────────────────────
 
 /** "OBMEP, nível 2: antes de começar, o seu plano" (no celular, "Antes de começar: o seu plano"). */
@@ -134,7 +212,12 @@ export function textosDaAberturaDoArquiteto(simulado: Simulado) {
   const cartoes: readonly (readonly [string, string])[] = computacao
     ? CARTOES_DE_COMPUTACAO
     : [
-        ['Riscar alternativas', 'Risque as que você já descartou, como no papel.'],
+        ehSegundaFase(simulado)
+          ? [
+              'Escrever a explicação',
+              'Diga o que vai mostrar, por que e como conferiu. Dá para desenhar também.',
+            ]
+          : ['Riscar alternativas', 'Risque as que você já descartou.'],
         [
           'Como conferi',
           'Diga como conferiu: conta de volta, estimativa, outro caminho ou um caso.',
@@ -153,6 +236,21 @@ export function textosDaAberturaDoArquiteto(simulado: Simulado) {
     guardado,
   ]
   return { subtitulo, subtituloCurto, cartoes, guardado, ouvir }
+}
+
+/** A abertura do Arquiteto (ou a `textos` do Visionário): no Canguru, conta também a regra dos pontos. */
+export function aberturaDoArquiteto<T extends ReturnType<typeof textosDaAberturaDoArquiteto>>(
+  simulado: Simulado,
+  textos: T = textosDaAberturaDoArquiteto(simulado) as T,
+): T {
+  const regra = regraDoCanguru(simulado)
+  if (!regra) return textos
+  return {
+    ...textos,
+    subtitulo: `${textos.subtitulo} ${regra}`,
+    subtituloCurto: `${textos.subtituloCurto} ${regra}`,
+    ouvir: textos.ouvir.flatMap((linha) => (linha === textos.subtitulo ? [linha, regra] : [linha])),
+  }
 }
 
 // ── O que o Zappy lê na correção ──────────────────────────────────────────────────────────
@@ -437,9 +535,38 @@ export function enganosDoResultado(simulado: Simulado, correcao: readonly Correc
   return linhas
 }
 
+/** A nota de cada passo na revisão da pessoa: só o item c tem; null = falta dar a nota. */
+export type NotasDaRevisao = readonly (NotaDoItem | null)[]
+
+/** "3c", "3c e 5c", "1c, 3c e 5c". */
+const emSerie = (nomes: readonly string[]) =>
+  nomes.length < 2
+    ? nomes.join('')
+    : `${nomes.slice(0, -1).join(', ')} e ${nomes[nomes.length - 1]}`
+
+const itensC = (simulado: Simulado) =>
+  simulado.questoes.flatMap((q, i) => (q.tipo === 'explicacao' ? [i] : []))
+
+/** Os itens c somados pela nota que a pessoa se deu (10, 6, 2 ou 0). */
+export function resumoDosItensC(simulado: Simulado, notas: NotasDaRevisao): string | null {
+  const lista = itensC(simulado)
+  if (!lista.length) return null
+  const rotulos = rotulosDosPassos(simulado)
+  const faltam = lista.filter((i) => (notas[i] ?? null) === null)
+  const onde = 'na correção, compare com “Um jeito de resolver”.'
+  if (faltam.length === lista.length)
+    return `${lista.length === 1 ? 'Falta a sua nota no item c' : `Falta a sua nota nos ${lista.length} itens c`}: ${onde}`
+  const soma = lista.reduce((s, i) => s + (notas[i] ?? 0), 0)
+  const conta = `${lista.length === 1 ? 'Item c' : 'Itens c'}: ${soma} de ${lista.length * OBMEP_ITEM_POINTS.c} pontos, pela sua revisão.`
+  return faltam.length
+    ? `${conta} Falta a sua nota em ${emSerie(faltam.map((i) => rotulos[i] ?? ''))}: ${onde}`
+    : conta
+}
+
 /**
  * "Vale treinar": "3. Porcentagem · jogo 07", até `limite`, e "e mais N: veja na correção";
- * acertou todas: "Nada. Você acertou todas!". O item c (o adulto confere) não entra.
+ * acertou todas: "Nada. Você acertou todas!". O item c só entra com as `notas` da revisão
+ * (Arquiteto): 0 ou 2 vale treinar, e com nota faltando a tela não diz que acertou todas.
  */
 export function valeTreinarNoArquiteto(
   simulado: Simulado,
@@ -447,18 +574,31 @@ export function valeTreinarNoArquiteto(
   limite: number,
   /** O jogo do Básico da faixa para a aula (Visionário: `jogoDaAulaDoVisionario`). */
   jogoDaAula: (aula: number | null) => number | null = jogoDaAulaDoArquiteto,
+  notas?: NotasDaRevisao,
 ): string[] {
-  if (ehDeComputacao(simulado)) return valeTreinarEmComputacao(simulado, correcao)
+  if (ehDeComputacao(simulado)) return valeTreinarEmComputacao(simulado, correcao, limite)
   const rotulos = rotulosDosPassos(simulado)
-  const erradas = corrigiveis(simulado).flatMap((i) => {
+  const daRevisao = notas ? itensC(simulado) : []
+  const fracos = daRevisao.filter((i) => (notas?.[i] ?? 10) <= 2)
+  const lista = [...corrigiveis(simulado), ...fracos].sort((a, b) => a - b)
+  const erradas = lista.flatMap((i) => {
     const c = correcao[i]
     if (c?.acertou) return []
     const questao = simulado.questoes[i] as Questao
     const tema = temaSemItem(questao.tema) ?? `Questão ${rotulos[i]}`
     const jogo = jogoDaAula(c?.aula ?? null)
-    return [`${rotulos[i]}. ${tema}${jogo ? ` · jogo ${nn(jogo)}` : missaoNoResumo(c)}`]
+    const treino = c?.jogo?.curto ?? (jogo ? `jogo ${nn(jogo)}` : null)
+    return [`${rotulos[i]}. ${tema}${treino ? ` · ${treino}` : missaoNoResumo(c)}`]
   })
-  if (!erradas.length) return ['Nada. Você acertou todas!']
+  if (!erradas.length) {
+    const nomes = (is: number[]) => emSerie(is.map((i) => rotulos[i] ?? ''))
+    const semNota = daRevisao.filter((i) => (notas?.[i] ?? null) === null)
+    if (semNota.length) return [`Por enquanto, nada. Falta a sua nota em ${nomes(semNota)}.`]
+    const quase = daRevisao.filter((i) => (notas?.[i] ?? 10) < 10)
+    if (quase.length)
+      return [`Nada para refazer. Dá para melhorar a explicação em ${nomes(quase)}.`]
+    return ['Nada. Você acertou todas!']
+  }
   const mais = erradas.length - limite
   return [...erradas.slice(0, limite), ...(mais > 0 ? [`e mais ${mais}: veja na correção`] : [])]
 }
@@ -466,6 +606,9 @@ export function valeTreinarNoArquiteto(
 /** O texto da privacidade do resultado. */
 export const PRIVACIDADE_DO_PROCESSO =
   'Este resumo é seu. O adulto vê os acertos, o tempo e os enganos; como você conferiu e o que riscou só se você mostrar.'
+/** A mesma, na 2ª fase: não há alternativa para riscar. */
+export const PRIVACIDADE_SEM_RISCO =
+  'Este resumo é seu. O adulto vê os acertos, o tempo e os enganos; como você conferiu só se você mostrar.'
 
 // ── O item c em partes ────────────────────────────────────────────────────────────────────
 

@@ -1,22 +1,32 @@
 import { expect, test } from 'bun:test'
 import { resolve } from 'node:path'
 import { justificationPartsAnswer } from '@sistemazero/core/activity-interactions'
+import { canguruBaseOf, canguruQuestionPoints } from '@sistemazero/core/activity-learning'
 import {
   aulaDaHabilidade,
+  type Correcao,
   corrigir,
   EXPLICADA,
   estadoDaResposta,
   lerSimulado,
+  type NotaDoItem,
 } from '../src/components/activity-library/explorador-simulado/modelo'
 import {
+  aberturaDoArquiteto,
   avisoDeEntregaDoArquiteto,
   enganosDoResultado,
+  fraseDaMeta,
   limiteDaParte,
+  metasDoArquiteto,
   notaSugerida,
   planoEOQueAconteceu,
+  pontosNoCanguru,
+  pontosPorTrecho,
+  resumoDosItensC,
   rotuloDoTreinoDoArquiteto,
   textoDaNotaSugerida,
   textosDaPausaDoArquiteto,
+  valeTreinarNoArquiteto,
 } from '../src/components/activity-library/explorador-simulado/modelo-arquiteto-telas'
 import {
   manifestoDoSimulado,
@@ -160,6 +170,129 @@ test('as provas v2 do Arquiteto que já existem abrem no player', () => {
     expect(view.content.ageBand, prova).toBe('arquiteto')
     expect(lerSimulado(view.content), prova).not.toBeNull()
   }
+})
+
+const prova = (nome: (typeof PROVAS_DO_ARQUITETO)[number]) => {
+  const publicacao = simuladoPublicado(nome)
+  const simulado = lerSimulado(tentativaDoSimulado(publicacao).view().content)
+  if (!simulado) throw new Error(`Não abriu: ${nome}`)
+  return { publicacao, simulado }
+}
+
+test('a meta de tempo é a de cada prova e a frase diz quando ela termina', () => {
+  const metas = (nome: (typeof PROVAS_DO_ARQUITETO)[number]) => {
+    const { simulado } = prova(nome)
+    const regua = metasDoArquiteto(simulado)
+    return { ...regua, frases: regua.metas.map((m) => fraseDaMeta(simulado, m)) }
+  }
+  const CALMA = ' A prova de verdade dá menos tempo: essa meta é para treinar com calma.'
+  for (const canguru of ['arquiteto/canguru-b', 'arquiteto/canguru-c'] as const)
+    expect(metas(canguru)).toEqual({
+      metas: [25, 33, 40],
+      padrao: 33,
+      frases: [
+        'Com 25 minutos por trecho, você termina em 1h15.',
+        'Com 33 minutos por trecho, você termina em 1h39.',
+        `Com 40 minutos por trecho, você termina em 2h.${CALMA}`,
+      ],
+    })
+  expect(metas('arquiteto/obmep-2-fase-1')).toEqual({
+    metas: [30, 38, 45],
+    padrao: 38,
+    frases: [
+      'Com 30 minutos por trecho, você termina em 2h.',
+      'Com 38 minutos por trecho, você termina em 2h32.',
+      `Com 45 minutos por trecho, você termina em 3h.${CALMA}`,
+    ],
+  })
+  expect(metas('arquiteto/obmep-2-fase-2')).toEqual({
+    metas: [45, 60, 75],
+    padrao: 60,
+    frases: [
+      'Com 45 minutos por trecho, você termina em 2h15.',
+      'Com 60 minutos por trecho, você termina em 3h.',
+      `Com 75 minutos por trecho, você termina em 3h45.${CALMA}`,
+    ],
+  })
+})
+
+test('Canguru: quanto vale cada trecho é o que está no banco, e o resultado faz a conta do desconto', () => {
+  for (const nome of ['arquiteto/canguru-b', 'arquiteto/canguru-c'] as const) {
+    const { publicacao, simulado } = prova(nome)
+    const familias = (publicacao.variants[0]?.steps ?? []).map((s) => s.learning?.problemFamilyKey)
+    const pontos = pontosPorTrecho(simulado)
+    expect(simulado.questoes.map((q) => pontos?.[q.trecho] ?? null)).toEqual(
+      familias.map(canguruQuestionPoints),
+    )
+    expect(canguruBaseOf(familias)).toBe(30)
+    const { subtitulo, subtituloCurto, ouvir } = aberturaDoArquiteto(simulado)
+    const regra =
+      'As 10 primeiras valem 3 pontos, as 10 do meio valem 4 e as 10 últimas valem 5. Errar tira um quarto do valor da questão; deixar em branco não tira nada. Todos começam com 30 pontos.'
+    for (const texto of [subtitulo, subtituloCurto, ouvir.join(' ')]) expect(texto).toContain(regra)
+    const feita = (erradas: number[], brancos: number[] = []) =>
+      simulado.questoes.map(
+        (_, i) =>
+          ({
+            escolha: brancos.includes(i) ? null : 'a',
+            acertou: !erradas.includes(i) && !brancos.includes(i),
+          }) as Correcao,
+      )
+    expect(pontosNoCanguru(simulado, feita([]))).toBe(
+      'Pelas regras do Canguru: 120 de 120 pontos. Com os 30 que todos ganham no começo, 150 de 150.',
+    )
+    // Só a 30 errada: 115 − 1,25.
+    expect(pontosNoCanguru(simulado, feita([29]))).toBe(
+      'Pelas regras do Canguru: 113,75 de 120 pontos. Com os 30 que todos ganham no começo, 143,75 de 150.',
+    )
+    expect(pontosNoCanguru(simulado, feita([], [29]))).toContain(': 115 de 120 pontos.')
+    expect(pontosNoCanguru(simulado, feita(simulado.questoes.map((_, i) => i)))).toBe(
+      'Pelas regras do Canguru: −30 de 120 pontos. Com os 30 que todos ganham no começo, 0 de 150.',
+    )
+  }
+  const { simulado } = prova('arquiteto/obmep-2-fase-1')
+  expect(pontosPorTrecho(simulado)).toBeNull()
+  expect(aberturaDoArquiteto(simulado).subtitulo).not.toContain('valem')
+})
+
+test('2ª fase: a abertura fala da explicação, e o item c conta pela nota da própria pessoa', () => {
+  const { simulado } = prova('arquiteto/obmep-2-fase-2')
+  const nomes = aberturaDoArquiteto(simulado).cartoes.map(([nome]) => nome)
+  expect(nomes).toContain('Escrever a explicação')
+  expect(nomes).not.toContain('Riscar alternativas')
+  expect(
+    aberturaDoArquiteto(prova('arquiteto/obmep-2-fase-1').simulado).cartoes.map(([nome]) => nome),
+  ).toContain('Riscar alternativas')
+
+  const certas = simulado.questoes.map(
+    (q) => ({ escolha: '1', acertou: q.tipo !== 'explicacao', aula: null }) as unknown as Correcao,
+  )
+  const com = (daVez: (NotaDoItem | null)[]) => {
+    let k = 0
+    return simulado.questoes.map((q) =>
+      q.tipo === 'explicacao' ? (daVez[k++] as NotaDoItem | null) : null,
+    )
+  }
+  const vale = (notas: (NotaDoItem | null)[]) =>
+    valeTreinarNoArquiteto(simulado, certas, 4, () => null, notas)
+  const semNotas = com([null, null, null, null, null, null])
+  expect(resumoDosItensC(simulado, semNotas)).toBe(
+    'Falta a sua nota nos 6 itens c: na correção, compare com “Um jeito de resolver”.',
+  )
+  expect(vale(semNotas)).toEqual([
+    'Por enquanto, nada. Falta a sua nota em 1c, 2c, 3c, 4c, 5c e 6c.',
+  ])
+  const parte = com([10, 6, null, 2, null, 0])
+  expect(resumoDosItensC(simulado, parte)).toBe(
+    'Itens c: 18 de 60 pontos, pela sua revisão. Falta a sua nota em 3c e 5c: na correção, compare com “Um jeito de resolver”.',
+  )
+  // Nota 2 ou 0 vale treinar, com o tema da questão.
+  expect(vale(parte)).toHaveLength(2)
+  expect(vale(parte)[0]).toMatch(/^4c\. /)
+  expect(vale(parte)[1]).toMatch(/^6c\. /)
+  const quase = com([10, 6, 10, 10, 10, 10])
+  expect(resumoDosItensC(simulado, quase)).toBe('Itens c: 56 de 60 pontos, pela sua revisão.')
+  expect(vale(quase)).toEqual(['Nada para refazer. Dá para melhorar a explicação em 2c.'])
+  expect(vale(com([10, 10, 10, 10, 10, 10]))).toEqual(['Nada. Você acertou todas!'])
 })
 
 // HappyDOM só no processo filho, como no Simulado do Inventor.

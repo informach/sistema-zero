@@ -21,23 +21,27 @@ import {
   type Correcao,
   EXPLICACAO_VAZIA,
   type Explicacao,
+  explicacaoFeita,
   lerSimulado,
   type Questao,
   rotuloDaMissao,
   type Simulado,
   textoDosPontos,
 } from './modelo'
+import { ehSegundaFase, resumoDosItensC, valeTreinarNoArquiteto } from './modelo-arquiteto-telas'
 import { rotuloDeSeguir } from './modelo-computacao'
 import { suaRespostaNoConstrutor } from './modelo-construtor'
 import { jogoDaAulaDoInventor } from './modelo-inventor'
 import {
   avisoDeEntregaDoInventor,
   conferiuESupos,
+  conviteAComparar,
   leituraDaCorrecaoDoInventor,
   leituraDaQuestaoDoInventor,
   ritmoDosTrechos,
   rotuloDoTreinoDoInventor,
   separarSimbolos,
+  somaDaSegundaFase,
   textosDaAberturaDoInventor,
   tituloDaAbertura,
   type Unidade,
@@ -46,6 +50,7 @@ import {
   valeTreinarNoInventor,
   verificarNaPausa,
 } from './modelo-inventor-telas'
+import { useNotasDaRevisao } from './notas-da-revisao'
 import { BotaoC, C, TecladoDeNumero } from './pecas-construtor'
 import {
   BarraDoInventor,
@@ -57,6 +62,7 @@ import {
 import { TelaQuestaoDoConstrutor } from './telas-construtor'
 import {
   type AbaDoItem,
+  compararComASua,
   type ItemCorrigido,
   type QuadradoDoResultado,
   TelaCorrecaoDoInventor,
@@ -78,7 +84,8 @@ import { rotuloDoJogo } from './treino-computacao'
  * com o Zappy, o resultado com "O que você conferiu e o que supôs", a correção com "Em símbolos" e
  * o "Treinar: jogo NN" do Básico do Inventor. A 2ª fase é a questão em itens: abas a, b e c, a e b
  * no teclado da tela, c explicado escrevendo, desenhando ou falando (Falar só com a permissão dos
- * pais). O estado e o servidor são os do `estado.tsx` (com o "conferi" e o relógio).
+ * pais). Depois da entrega, a própria pessoa compara o c com a rubrica e se dá a nota (a mesma conta e
+ * a mesma guarda do Arquiteto, `notas-da-revisao.tsx`). O estado e o servidor são os do `estado.tsx` (com o "conferi" e o relógio).
  */
 
 const LARGURA_INVENTOR = 980
@@ -306,6 +313,9 @@ export function PlayerDoInventor({
     tempoAVista,
   } = estado
   verificarRef.current = quantasMarcadas
+  // O item c é conferido pela própria pessoa: a nota dela entra na soma e na cor da questão.
+  const revisao = useNotasDaRevisao(props.initial.attempt.id, simulado, explicacoes)
+  const notas = revisao.notas
   const M = unidades.length
   const questao = simulado.questoes[q] as Questao
   const unidadeAtual = daUnidade[q] ?? 0
@@ -446,13 +456,19 @@ export function PlayerDoInventor({
     const feitos = u.passos.filter((i) => resp[i]).length
     const verificar = u.passos.some((i) => resp[i] && marcadas[i])
     const conferi = !verificar && feitos === u.passos.length && u.passos.every((i) => conferidas[i])
-    const certa = correcao
-      ? u.passos.every((i) => simulado.questoes[i]?.tipo === 'explicacao' || correcao[i]?.acertou)
+    const doC = u.passos.find((i) => simulado.questoes[i]?.tipo === 'explicacao')
+    const contas = correcao
+      ? u.passos.every((i) => i === doC || correcao[i]?.acertou === true)
       : false
+    // Verde só com os três itens prontos: a e b certos e a nota do c dada (10 ou 6).
+    const semNota = contas && doC !== undefined && notas[doC] === null
+    const certa = contas && !semNota && (doC === undefined || (notas[doC] ?? 0) > 2)
     const e: EstadoDaUnidade['estado'] = correcao
       ? certa
         ? 'certa'
-        : 'errada'
+        : semNota
+          ? 'em parte'
+          : 'errada'
       : feitos === u.passos.length
         ? 'respondida'
         : feitos > 0
@@ -465,9 +481,11 @@ export function PlayerDoInventor({
         ? 'acertou'
         : e === 'errada'
           ? 'vale treinar'
-          : e === 'em parte'
-            ? `${feitos} de ${u.passos.length} itens`
-            : e
+          : semNota
+            ? 'acertou a e b, falta a sua nota no c'
+            : e === 'em parte'
+              ? `${feitos} de ${u.passos.length} itens`
+              : e
     return {
       numero: u.numero,
       estado: e,
@@ -507,19 +525,27 @@ export function PlayerDoInventor({
   const corrigiveis = simulado.questoes.flatMap((x, i) => (x.tipo === 'explicacao' ? [] : [i]))
   const acertos = correcao ? corrigiveis.filter((i) => correcao[i]?.acertou).length : 0
   const explicadas = simulado.questoes.length - corrigiveis.length
-  const acertosTxt = `Acertou ${acertos} de ${corrigiveis.length}`
-  const pontosDaProva = textoDosPontos(correcao)
+  const segundaFase = ehSegundaFase(simulado)
+  const acertosTxt = `${segundaFase ? 'Itens a e b:' : 'Acertou'} ${acertos} de ${corrigiveis.length}`
+  const pontosDaProva =
+    segundaFase && correcao
+      ? somaDaSegundaFase(simulado, correcao, notas)
+      : textoDosPontos(correcao)
   const resultadoTxt = pontosDaProva ? `${acertosTxt} · ${pontosDaProva}` : acertosTxt
-  const adulto = explicadas
-    ? explicadas === 1
-      ? 'O item c o adulto confere pela rubrica.'
-      : `Os ${explicadas} itens c o adulto confere pela rubrica.`
-    : null
+  const itensC = resumoDosItensC(simulado, notas)
   const tempoFinal = estado.relogioFoiVisto ? `em ${minutos} min, de ${simulado.minutos}` : null
   const conferiu: readonly [string, string] = correcao
     ? conferiuESupos(simulado, correcao, conferidas, marcadas)
     : ['', '']
-  const treinos = correcao ? valeTreinarNoInventor(simulado, correcao, retrato ? 3 : 4) : []
+  const convite = correcao ? conviteAComparar(simulado, correcao, notas) : null
+  const noResumo = retrato ? 3 : 4
+  const treinos = !correcao
+    ? []
+    : convite
+      ? [convite]
+      : explicadas
+        ? valeTreinarNoArquiteto(simulado, correcao, noResumo, jogoDaAulaDoInventor, notas)
+        : valeTreinarNoInventor(simulado, correcao, noResumo)
   const quadrados: QuadradoDoResultado[] = simulado.questoes.map((x, i) => {
     const n = unidades[daUnidade[i] ?? 0]?.numero ?? i + 1
     const explicada = x.tipo === 'explicacao'
@@ -528,7 +554,13 @@ export function PlayerDoInventor({
       rotulo: x.item ? `${n}${x.item.letra}` : `${n}`,
       estado: explicada ? 'adulto' : certa ? 'certa' : 'errada',
       aria: `Questão ${n}${x.item ? `, item ${x.item.letra}` : ''}, ${
-        explicada ? 'o adulto confere' : certa ? 'acertou' : 'vale treinar'
+        explicada
+          ? notas[i] === null
+            ? 'falta a sua nota'
+            : `você se deu ${notas[i]}`
+          : certa
+            ? 'acertou'
+            : 'vale treinar'
       }`,
       onClick: () => estado.verCorrecao(i),
     }
@@ -567,6 +599,8 @@ export function PlayerDoInventor({
           }
         })
       : []
+  const itemC = itensCorrigidos.find((it) => it.questao.tipo === 'explicacao')
+  const cEmBranco = !explicacaoFeita(itemC?.explicacao)
 
   const ouvir: string[] =
     tela === 'inicio'
@@ -581,7 +615,7 @@ export function PlayerDoInventor({
               ? [
                   'Você entregou o simulado.',
                   `${resultadoTxt}.`,
-                  ...(adulto ? [adulto] : []),
+                  ...(itensC ? [itensC] : []),
                   ...conferiu,
                   'Vale treinar:',
                   ...treinos,
@@ -592,6 +626,13 @@ export function PlayerDoInventor({
                     ...itensCorrigidos.flatMap((it) =>
                       leituraDaCorrecaoDoInventor(it.questao, it.correcao),
                     ),
+                    ...(itemC
+                      ? [
+                          'Compare com a sua.',
+                          compararComASua(cEmBranco),
+                          ...(itemC.correcao.rubrica ?? []),
+                        ]
+                      : []),
                   ]
                 : corr
                   ? leituraDaCorrecaoDoInventor(questao, corr)
@@ -600,28 +641,18 @@ export function PlayerDoInventor({
   const rotuloDoTrecho = trechos > 1 ? `Trecho ${questao.trecho + 1} de ${trechos} · ` : ''
   const rotuloDaQuestao = `${rotuloDoTrecho}Questão ${unidade.numero} de ${M}`
 
-  /** O conteúdo do item aberto da questão em itens. */
-  function conteudoDoItem(): ReactNode {
-    const item = questao.item
-    if (!item) return null
-    const pergunta = (
-      <p style={{ ...ESTILO_DO_ITEM, fontSize: retrato ? 19 : 23 }}>
-        {`${item.letra}) ${item.pergunta}`}
-      </p>
-    )
+  /** A resposta do item aberto da questão em itens (a pergunta fica embaixo da história). */
+  function respostaDoItem(): ReactNode {
     if (questao.tipo !== 'explicacao')
       return (
-        <>
-          {pergunta}
-          <TecladoDeNumero
-            key={questao.stepId}
-            valor={resp[q] ?? ''}
-            unidade={questao.unidade}
-            retrato={retrato}
-            disabled={entrega.enviando}
-            onMudar={(novo) => estado.responder(novo || null)}
-          />
-        </>
+        <TecladoDeNumero
+          key={questao.stepId}
+          valor={resp[q] ?? ''}
+          unidade={questao.unidade}
+          retrato={retrato}
+          disabled={entrega.enviando}
+          onMudar={(novo) => estado.responder(novo || null)}
+        />
       )
     const index = q
     const stepId = questao.stepId
@@ -635,7 +666,6 @@ export function PlayerDoInventor({
     const quadro = quadros[stepId] ?? { tracos: [], versao: 0 }
     return (
       <>
-        {pergunta}
         <ModosDaExplicacao
           modos={disponiveis}
           modo={modo}
@@ -727,8 +757,13 @@ export function PlayerDoInventor({
           rotulo={`${rotuloDaQuestao} · itens a, b e c`}
           questao={questao}
           abas={abas}
+          pergunta={
+            <p style={{ ...ESTILO_DO_ITEM, fontSize: retrato ? 19 : 23 }}>
+              {`${questao.item.letra}) ${questao.item.pergunta}`}
+            </p>
+          }
         >
-          {conteudoDoItem()}
+          {respostaDoItem()}
         </TelaItensDoInventor>
       ) : (
         <TelaQuestaoDoConstrutor
@@ -769,7 +804,7 @@ export function PlayerDoInventor({
       <TelaResultadoDoInventor
         retrato={retrato}
         acertos={resultadoTxt}
-        adulto={adulto}
+        itensC={itensC}
         tempoFinal={tempoFinal}
         quadrados={quadrados}
         conferiu={conferiu}
@@ -781,6 +816,12 @@ export function PlayerDoInventor({
         retrato={retrato}
         rotulo={`Correção · Questão ${unidade.numero} de ${M}`}
         itens={itensCorrigidos}
+        nota={itemC ? (notas[simulado.questoes.indexOf(itemC.questao)] ?? null) : null}
+        onNota={(nota) => {
+          if (!itemC) return
+          revisao.mudar(itemC.questao.stepId, nota)
+          estado.setFala(`Anotado: você se deu ${nota}. O seu resultado já conta com ela.`)
+        }}
         treino={treinoDa(corr)}
         midia={midia}
         onTreinar={onTreinar}

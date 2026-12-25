@@ -3405,7 +3405,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Avançado · Desafio 19",
-        "description": "Resolver, conferir e explicar uma relação de gavetas.",
+        "description": "Resolver, conferir e explicar: quantas pretas havia.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3473,10 +3473,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é o menor número de peças que garante pelo menos 5 numa das 4 caixas?",
+                    "prompt": "Uma gaveta tem 6 meias azuis e algumas pretas. O menor número de meias que garante uma de cada cor é 10. Quantas pretas há?",
                     "hints": [
-                      "Encha as caixas sem deixar nenhuma com 5 peças.",
-                      "4 em cada caixa são 4 × 4 = 16. E se vier mais uma?"
+                      "No maior azar, as primeiras meias saem todas da mesma cor. Pode ser a azul?",
+                      "A 10ª meia trouxe a outra cor. Quantas iguais saíram antes dela? Azuis só há 6."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3484,23 +3484,31 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 17,
+                      "value": 9,
                       "tolerance": 0,
                       "misreads": [
                         {
+                          "value": 10,
+                          "feedback": "A 10ª meia já é da outra cor. Conte as que saíram antes dela."
+                        },
+                        {
+                          "value": 4,
+                          "feedback": "Você fez 10 − 6. No maior azar, as azuis não saem primeiro."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "Com 6 pretas, 7 meias já garantiriam uma de cada cor."
+                        },
+                        {
                           "value": 16,
-                          "feedback": "Com 16, dá para pôr 4 em cada caixa."
+                          "feedback": "Você somou 10 e 6. As 10 meias já incluem o maior azar."
                         },
                         {
-                          "value": 20,
-                          "feedback": "Com 20 acontece, mas dá para garantir com menos."
-                        },
-                        {
-                          "value": 5,
-                          "feedback": "Com 5 você garante só 2 numa caixa."
+                          "value": 3,
+                          "feedback": "Com 3 pretas, o maior azar seria tirar as 6 azuis primeiro. Bastariam 7 meias."
                         }
                       ],
-                      "explanation": "O pior caso é 4 em cada caixa: 16 peças. A próxima deixa uma caixa com 5: 17."
+                      "explanation": "No maior azar saem todas as pretas antes da primeira azul. São 9 pretas, e a 10ª meia é azul."
                     },
                     "representationTools": "math-board"
                   }
@@ -3571,7 +3579,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Avançado · Desafio 20",
-        "description": "Resolver, conferir e explicar uma relação de gavetas.",
+        "description": "Resolver, conferir e explicar: testes no maior azar.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3639,10 +3647,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Nenhuma caixa pode ficar com 6 peças. São 5 caixas. Quantas peças dá para guardar, no máximo?",
+                    "prompt": "Cada uma de 5 chaves abre um de 5 cadeados. Testar é pôr uma chave num cadeado. Qual é o menor número de testes que garante saber a chave de cada cadeado?",
                     "hints": [
-                      "Encha cada caixa até o limite, sem chegar a 6.",
-                      "Cabem 5 peças em cada caixa. São 5 caixas: 5 × 5 = ?"
+                      "Fique com uma chave só. No maior azar, quantos cadeados você testa com ela?",
+                      "Se 4 cadeados não abrem, a 1ª chave é do 5º. Foram 4 testes. Sobram 4 chaves e 4 cadeados."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3650,27 +3658,31 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 25,
+                      "value": 10,
                       "tolerance": 0,
                       "misreads": [
                         {
-                          "value": 30,
-                          "feedback": "30 é 5 × 6. Nenhuma caixa pode ter 6 peças."
+                          "value": 25,
+                          "feedback": "25 é testar toda chave em todo cadeado. Cada par que você descobre sai da conta."
                         },
                         {
-                          "value": 26,
-                          "feedback": "Com 26, alguma caixa já fica com 6."
+                          "value": 15,
+                          "feedback": "Você somou 5 + 4 + 3 + 2 + 1. Se 4 cadeados não abrem, o 5º nem precisa de teste."
                         },
                         {
-                          "value": 10,
-                          "feedback": "10 é 5 + 5. Cada uma das 5 caixas guarda 5 peças."
+                          "value": 20,
+                          "feedback": "Você contou 4 testes para cada chave. A cada par descoberto, sobra um cadeado a menos."
                         },
                         {
-                          "value": 11,
-                          "feedback": "11 é 6 + 5. Encha uma caixa de cada vez."
+                          "value": 4,
+                          "feedback": "Com 4 testes você garante só a 1ª chave."
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "Um teste por chave só dá certo com muita sorte."
                         }
                       ],
-                      "explanation": "Cada caixa guarda no máximo 5 peças: 5 × 5 = 25. Com 26, alguma chegaria a 6."
+                      "explanation": "A 1ª chave pede 4 testes, a 2ª pede 3, a 3ª pede 2 e a 4ª pede 1. A 5ª é a que sobrou: 4 + 3 + 2 + 1 = 10."
                     },
                     "representationTools": "math-board"
                   }

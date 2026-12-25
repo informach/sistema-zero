@@ -520,16 +520,16 @@ export const CANGURU_E: ProvaDoInventor = {
           falas: ['Dedé mente.', 'Júlio mente.', 'Debinha e Dedé mentem.'],
         },
       },
-      alternativas: ['Só a Debinha', 'Só o Dedé', 'Só o Júlio', 'A Debinha e o Júlio', 'Ninguém'],
+      alternativas: ['Só Debinha', 'Só Dedé', 'Só Júlio', 'Debinha e Júlio', 'Ninguém'],
       certa: 1,
       porques: {
-        0: 'Se só a Debinha dissesse a verdade, o Júlio mentiria, e o Dedé, ao dizer “Júlio mente”, diria a verdade.',
-        2: 'Se só o Júlio dissesse a verdade, o Dedé mentiria, e a Debinha, ao dizer “Dedé mente”, diria a verdade.',
-        3: 'O Júlio diz que a Debinha mente. Os dois não podem dizer a verdade juntos.',
-        4: 'Se todos mentissem, “Dedé mente” seria verdade, e a Debinha não mentiria.',
+        0: 'Se só Debinha dissesse a verdade, Júlio mentiria, e Dedé, ao dizer “Júlio mente”, diria a verdade.',
+        2: 'Se só Júlio dissesse a verdade, Dedé mentiria, e Debinha, ao dizer “Dedé mente”, diria a verdade.',
+        3: 'Júlio diz que Debinha mente. Os dois não podem dizer a verdade juntos.',
+        4: 'Se todos mentissem, “Dedé mente” seria verdade, e Debinha não mentiria.',
       },
       comoPensar:
-        'Teste a Debinha. Se ela diz a verdade, o Dedé mente; então o Júlio diz a verdade, mas o Júlio diz que a Debinha mente: não dá. Então a Debinha mente, o Dedé diz a verdade e o Júlio mente. Confira o Júlio: não é verdade que Debinha e Dedé mentem, então ele mente mesmo. Só o Dedé.',
+        'Teste Debinha. Se ela diz a verdade, Dedé mente; então Júlio diz a verdade, mas Júlio diz que Debinha mente: não dá. Então Debinha mente, Dedé diz a verdade e Júlio mente. Confira Júlio: não é verdade que Debinha e Dedé mentem, então ele mente mesmo. Só Dedé.',
     },
     {
       tema: 'O que não muda: o resto por 3',

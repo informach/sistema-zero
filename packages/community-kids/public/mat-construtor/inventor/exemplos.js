@@ -337,23 +337,41 @@ const exemplos = [
     ],
   },
   {
-    como: 162,
-    q: 'Uma roda tem 20 cm de diâmetro. Use π ≈ 3. Quantos centímetros mede a volta dela?',
-    r: '60',
-    dados: { fig: { t: 'roda', cap: 'A volta da roda, aberta', d: 20, unid: 'cm', mede: true } },
+    como: 165,
+    q: 'Um triângulo tem só dois lados iguais. Quantos eixos de simetria ele tem?',
+    r: '1',
+    dados: {
+      fig: {
+        t: 'figura',
+        cap: 'Só dois lados iguais',
+        lados: [8, 6.8],
+        malha: false,
+        pol: [
+          [
+            [
+              [2.2, 0.4],
+              [5.8, 0.4],
+              [4, 6.4],
+            ],
+            'var(--ground)',
+          ],
+        ],
+        riscos: [[4, 0.4, 4, 6.4]],
+        outra: { riscos: [[2.2, 0.4, 4.9, 3.4]] },
+        botao: ['Testar outra dobra', 'Voltar à 1ª dobra'],
+      },
+    },
     passos: [
       {
-        fala: 'A linha de baixo é a volta da roda, aberta. Meça com o diâmetro, que tem 20 cm.',
-        tela: { fk: 0 },
+        fala: 'Dobre da ponta de cima até o meio do lado de baixo. Os dois lados se encaixam: é um eixo.',
       },
       {
-        fala: 'O diâmetro coube 3 vezes, e sobrou um pedacinho. Por isso usamos π ≈ 3.',
-        tela: { fk: 3 },
+        fala: 'Agora dobre a partir de uma ponta de baixo. Os lados são diferentes e não se encaixam.',
+        tela: { fo: true },
       },
       {
-        fala: 'São 3 diâmetros de 20 cm: 3 × 20 = 60. A volta mede mais ou menos 60 cm.',
-        tela: { fk: 3 },
-        desenho: () => tool() + big('3 × 20 = 60'),
+        fala: 'Na outra ponta de baixo acontece o mesmo. Só uma dobra serve: 1 eixo de simetria.',
+        desenho: () => tool() + big('1 eixo'),
       },
     ],
   },

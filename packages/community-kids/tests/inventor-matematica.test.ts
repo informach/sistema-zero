@@ -1053,8 +1053,8 @@ test('Realizador Avançado verifica o painel da explicação e os encaixes da of
 
 for (const [slug, label, opened, total] of [
   ['basico', 'Básico', 3, 5],
-  ['intermediario', 'Intermediário', 9, 11],
-  ['avancado', 'Avançado', 108, 231],
+  ['intermediario', 'Intermediário', 9, 14],
+  ['avancado', 'Avançado', 108, 290],
 ] as const) {
   test(`Realizador ${label} confere as respostas curtas das ${opened} perguntas abertas antes da explicação`, async () => {
     const path = resolve(import.meta.dirname, `../public/mat-construtor/realizador-${slug}`)

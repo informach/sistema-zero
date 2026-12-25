@@ -1,6 +1,7 @@
 import { expect, test } from 'bun:test'
 import { resolve } from 'node:path'
 import {
+  type Correcao,
   EXPLICADA,
   estadoDaResposta,
   lerSimulado,
@@ -11,11 +12,13 @@ import {
 } from '../src/components/activity-library/explorador-simulado/modelo-inventor'
 import {
   avisoDeEntregaDoInventor,
+  conviteAComparar,
   duracaoDaProva,
   ritmoDosTrechos,
   rotuloDoTreinoDoInventor,
   rubricaEmNiveis,
   separarSimbolos,
+  somaDaSegundaFase,
   textosDaAberturaDoInventor,
   unidadesDaProva,
 } from '../src/components/activity-library/explorador-simulado/modelo-inventor-telas'
@@ -129,6 +132,30 @@ test('as provas v2 do Inventor que já existem abrem no player: 1ª fase em 4 tr
   }
 })
 
+test('2ª fase: a soma vai até 120 e o convite a comparar só sai com as contas certas e nenhuma nota dada', () => {
+  const simulado = lerSimulado(
+    tentativaDoSimulado(simuladoPublicado('inventor/obmep-1-fase-2')).view().content,
+  )!
+  const correcao = (erradas: readonly number[]) =>
+    simulado.questoes.map((q, i) => ({
+      acertou: q.tipo !== 'explicacao' && !erradas.includes(i),
+    })) as unknown as Correcao[]
+  const notas = (porQuestao: readonly (10 | 6 | 2 | 0 | null)[]) =>
+    simulado.questoes.map((_, i) => (i % 3 === 2 ? (porQuestao[(i - 2) / 3] ?? null) : null))
+  const nenhuma = notas([])
+  expect(conviteAComparar(simulado, correcao([]), nenhuma)).toBe(
+    'Você acertou os 12 itens de conta. Agora compare as suas 6 explicações.',
+  )
+  expect(conviteAComparar(simulado, correcao([4]), nenhuma)).toBeNull()
+  expect(conviteAComparar(simulado, correcao([]), notas([null, 6]))).toBeNull()
+  // a vale 4, b vale 6 e c, a nota da pessoa.
+  expect(somaDaSegundaFase(simulado, correcao([]), nenhuma)).toBe('60 de 120 pontos')
+  expect(somaDaSegundaFase(simulado, correcao([0, 4]), nenhuma)).toBe('50 de 120 pontos')
+  expect(somaDaSegundaFase(simulado, correcao([]), notas([10, 10, 10, 10, 10, 10]))).toBe(
+    '120 de 120 pontos',
+  )
+})
+
 // HappyDOM só no processo filho, como no Simulado do Construtor.
 test('Simulado do Inventor: as telas só com toques, conferi e vou verificar, o relógio, a questão em itens e a correção, num DOM isolado', async () => {
   const child = Bun.spawn(
@@ -151,7 +178,7 @@ test('Simulado do Inventor: as telas só com toques, conferi e vou verificar, o 
     ])
     const output = `${out}${err}`.slice(-16_000)
     expect(code, output).toBe(0)
-    expect(output).toMatch(/\b3 pass\b/)
+    expect(output).toMatch(/\b4 pass\b/)
     expect(output).toMatch(/\b0 fail\b/)
   } finally {
     clearTimeout(timer)

@@ -2,7 +2,7 @@
 from datetime import date, timedelta
 from fractions import Fraction
 from itertools import combinations, combinations_with_replacement, count, permutations, product
-from math import acos, atan2, cos, degrees, hypot, pi, sin
+from math import acos, atan2, cos, degrees, hypot, inf, pi, sin
 
 F = Fraction
 
@@ -335,6 +335,54 @@ def direita(lugar):
     return -y, x
 
 
+def melhor_das_chaves(n):
+    """O menor número de testes que garante casar n chaves com n cadeados: melhor teste contra o pior azar.
+
+    Com 5 leva meio minuto e dá 10; por isso a conta do banco compara os dois jeitos até 4.
+    """
+    from functools import lru_cache
+
+    def forma(nao):
+        """O mesmo quadro de “não abriu”, sem ligar para a ordem das linhas e das colunas."""
+        k = len(nao)
+        return min(tuple(sorted(tuple(nao[l][c] for l in ls) for c in range(k))) for ls in permutations(range(k)))
+
+    @lru_cache(None)
+    def pior(nao):
+        k = len(nao)
+        if sum(not any(nao[i][p[i]] for i in range(k)) for p in permutations(range(k))) <= 1:
+            return 0
+        melhor = inf
+        for i, j in product(range(k), repeat=2):
+            if nao[i][j]:
+                continue
+            falhou = [list(l) for l in nao]
+            falhou[i][j] = 1
+            abriu = [[x for c, x in enumerate(l) if c != j] for r, l in enumerate(nao) if r != i]
+            ramos = [q for q in (falhou, abriu) if any(all(not q[a][p[a]] for a in range(len(q))) for p in permutations(range(len(q))))]
+            melhor = min(melhor, 1 + max(pior(forma(q)) for q in ramos))
+        return melhor
+
+    return pior(forma([[0] * n for _ in range(n)]))
+
+
+def azar_das_chaves(n):
+    """Testa uma chave de cada vez, sem repetir o que já se sabe, em todos os casamentos: o que mais demora."""
+
+    def testes(dono):
+        livres, total = set(range(n)), 0
+        for chave in range(n):
+            resto = sorted(livres)
+            for cadeado in resto[:-1]:
+                total += 1
+                if dono[chave] == cadeado:
+                    break
+            livres.remove(dono[chave])
+        return total
+
+    return max(testes(dono) for dono in permutations(range(n)))
+
+
 DADO = range(1, 7)
 
 REFERENCIAS = {
@@ -405,17 +453,15 @@ REFERENCIAS = {
     'Três fitas medem 12 cm, 18 cm e 30 cm. Você corta todas em pedaços iguais, os maiores possíveis, sem sobra. Quantos pedaços saem ao todo?': lambda: sum(k // maior_pedaco(maior_pedaco(12, 18), 30) for k in (12, 18, 30)),
     'Qual é o primeiro número maior que 40 que deixa resto 5 na divisão por 6?': lambda: primeiro(lambda n: divide(n, 6)[1] == 5, 41),
     'Um tabuleiro de 4 por 4, pintado como o de xadrez, perdeu 3 casas claras. Cada dominó cobre 2 casas vizinhas. Quantos dominós cabem, no máximo?': lambda: dominos(casas_do((4, 4), (0, 0, 1, 1), (3, 1, 1, 1), (1, 3, 1, 1))),
-    'Você guarda 9 peças em 4 caixas, do jeito que quiser. Uma das caixas sempre fica com pelo menos quantas peças?': lambda: min(max(j) for j in product(range(10), repeat=4) if sum(j) == 9),
+    'O 84 tem vários divisores. Qual é o maior deles que também é número primo?': lambda: max(p for p in range(2, 85) if 84 % p == 0 and all(p % k for k in range(2, p))),
     'Você guarda 17 peças em 5 caixas, do jeito que quiser. Uma das caixas sempre fica com pelo menos quantas peças?': lambda: min(max(j) for j in product(range(6), repeat=5) if sum(j) == 17),
     'São 4 caixas. Quantas peças, no mínimo, garantem que alguma caixa fique com 3 peças?': lambda: garante(4, 3),
     'Uma gaveta tem 6 meias azuis e 8 pretas. No escuro, quantas meias é preciso tirar para garantir 2 azuis?': lambda: pior_caso((6, 8), (2, 0)),
     'Para garantir 4 peças numa mesma caixa, foi preciso guardar 16 peças. Quantas caixas havia?': lambda: primeiro(lambda c: garante(c, 4) == 16, 1),
     'Um estojo fechado tem 5 lápis azuis, 4 verdes e 3 vermelhos. No escuro, quantos lápis é preciso tirar para garantir um de cada cor?': lambda: pior_caso((5, 4, 3), (1, 1, 1)),
     'Uma sacola tem 5 bolas azuis, 4 verdes e 1 vermelha. No escuro, quantas bolas é preciso tirar para garantir 3 da mesma cor?': lambda: next(n for n in range(1, 11) if all(max(t) >= 3 for t in product(range(6), range(5), range(2)) if sum(t) == n)),
-    'Qual é o menor número de peças que garante pelo menos 5 numa das 4 caixas?': lambda: garante(4, 5),
-    'Nenhuma caixa pode ficar com 6 peças. São 5 caixas. Quantas peças dá para guardar, no máximo?': lambda: max(
-        sem_chegar(5, 6)
-    ),
+    'Uma gaveta tem 6 meias azuis e algumas pretas. O menor número de meias que garante uma de cada cor é 10. Quantas pretas há?': lambda: next(p for p in count(1) if next(n for n in range(1, 7 + p) if all(len(set(c)) == 2 for c in combinations("a" * 6 + "p" * p, n))) == 10),
+    'Cada uma de 5 chaves abre um de 5 cadeados. Testar é pôr uma chave num cadeado. Qual é o menor número de testes que garante saber a chave de cada cadeado?': lambda: azar_das_chaves(5) if all(azar_das_chaves(k) == melhor_das_chaves(k) for k in (2, 3, 4)) else None,
     'Com 7 números inteiros quaisquer, dois deles têm sempre o mesmo resto na divisão por um certo número. Qual é o maior número que garante isso?': lambda: max(d for d in range(1, 20) if garante(d, 2) <= 7),
     'Um saco tem 6 balas de uva, 5 de limão e 4 de coco. Quantas você tira, sem olhar, para garantir 2 de uva e 1 de limão?': lambda: pior_caso((6, 5, 4), (2, 1, 0)),
     'Resolva 3x + 4 = 19.': lambda: primeiro(lambda x: x + x + x + 4 == 19),
@@ -449,7 +495,7 @@ REFERENCIAS = {
         angulo_de_fora(50, 60)
     ),
     'O raio de um círculo mede 4 cm. Quantos centímetros mede o diâmetro?': lambda: max(x for x in range(20) if abs(x - 4) <= 4),
-    'Uma roda tem 50 cm de diâmetro. Use π ≈ 3. Quantos centímetros ela anda em 1 volta?': lambda: sum(50 for _ in range(3)),
+    'Eixo de simetria é a linha de dobra em que os dois lados se encaixam. Um triângulo tem os 3 lados iguais. Quantos eixos de simetria ele tem?': lambda: sum({(2 * k - t) % 360 for t in (90, 210, 330)} == {90, 210, 330} for k in range(180)),
     'Uma pizza redonda foi cortada em 8 fatias iguais. Quantos graus tem o ângulo de cada fatia?': lambda: giro(direcao(0), (0, 0), direcao(360 / 8)),
     'Cada fatia de um círculo tem um ângulo de 60°. Quantas fatias iguais a essa completam o círculo?': lambda: primeiro(lambda n: anda(0, *[60] * n) == 360, 1),
     'O gráfico mostra como 36 alunos vão à escola. A fatia de quem vai de ônibus tem 90°. Quantos alunos vão de ônibus?': lambda: sum(k * 360 < 90 * 36 for k in range(36)),

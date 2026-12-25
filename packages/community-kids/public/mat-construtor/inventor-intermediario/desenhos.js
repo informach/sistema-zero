@@ -268,6 +268,7 @@ const snack = [
     ['Azul', 'Verde', 'Rosa'],
     ['liso', 'listrado', 'preto', 'branco'],
   ]
+const coins = (n) => n + (n > 1 ? ' moedas' : ' moeda')
 function caseName(i, v) {
   if (v === '∅') return 'Nenhum'
   if (i === 74) return [...v].join(' + ')
@@ -275,7 +276,7 @@ function caseName(i, v) {
   const [a, b] = v.split(',').map(Number)
   if (i === 65) return snack[0][a - 1] + ' + ' + snack[1][b - 1]
   if (i === 67) return outfit[0][a - 1] + ' + ' + outfit[1][b - 1]
-  if (i === 68) return 'A' + a + ' + B' + b
+  if (i === 68) return a + ' + ' + b
   return a + ' e ' + b
 }
 // Na tela, a resposta do laboratório de regras usa as palavras da história.
@@ -301,7 +302,7 @@ function lab(i) {
   if (i === 76 || i === 78) return diceLab(i, s)
   if (i <= 79) return urnLab(i, s)
   if (s.kind === 'truth') return ruleLab(i, s)
-  if (s.kind === 'order') return queueLab(s, v)
+  if (s.kind === 'order') return queueLab(i, s, v)
   return exceptionLab(i, s, v)
 }
 function stripLab(i, s) {
@@ -973,9 +974,17 @@ function planeLab(i, s) {
     }
   } else {
     if (!old) ready = 'O ponto está em cima do espelho. Leve-o para outro lugar.'
+    // Aqui a pergunta diz onde pôr o ponto e qual espelho usar.
+    if (i === 56 && D.launch.variant) {
+      if (h) ready = 'Use o espelho em pé: toque em “Espelho vertical”.'
+      else if (x !== -4) ready = 'O ponto precisa ficar 4 casas à esquerda do espelho em pé.'
+    } else if (i === 56) {
+      if (x >= 0 || y >= 0) ready = 'Leve o ponto para onde o x e o y são negativos.'
+      else if (!h) ready = 'Use o espelho deitado: toque em “Espelho horizontal”.'
+    }
     tip = 'O reflexo fica do outro lado do espelho, à mesma distância.'
     talk = {
-      label: h ? 'O y do reflexo' : 'O x do reflexo',
+      label: (i === 56 ? !D.launch.variant : h) ? 'O y do reflexo' : 'O x do reflexo',
       step:
         'O ponto está ' +
         far +
@@ -1254,7 +1263,15 @@ function countLab(i, s) {
     const ar = countCases(D.launch, native()),
       sel = s.selected,
       fine = ({ id }) =>
-        i === 66 ? id[0] !== id[2] : i === 72 ? id.split(',').includes('1') : true,
+        i === 66
+          ? id[0] !== id[2]
+          : i === 67
+            ? id !== '1,2' && (a < 3 || id !== '3,3')
+            : i === 68
+              ? +id[0] + +id[2] <= b + 1
+              : i === 72
+                ? id.split(',').includes('1')
+                : true,
       extra = ar.find((x) => sel.includes(x.id) && !fine(x)),
       lost = ar.find((x) => fine(x) && !sel.includes(x.id)),
       r = ar.filter(fine).length
@@ -1262,7 +1279,13 @@ function countLab(i, s) {
       ready =
         'Desmarque ' +
         caseName(i, extra.id) +
-        (i === 66 ? ': os dois números são iguais.' : ': nenhum dos dois é 1.')
+        (i === 66
+          ? ': os dois números são iguais.'
+          : i === 67
+            ? ': eles não combinam.'
+            : i === 68
+              ? ': custa ' + (+extra.id[0] + +extra.id[2]) + ' moedas, e você tem ' + (b + 1) + '.'
+              : ': nenhum dos dois é 1.')
     else if (lost && s.touched)
       ready =
         i === 65
@@ -1272,9 +1295,11 @@ function countLab(i, s) {
           : i === 67
             ? 'Falta conjunto com a camiseta ' +
               outfit[0][lost.id[0] - 1].toLowerCase() +
-              '. Veja se ela foi com todos os bonés.'
+              '. Olhe os bonés dela de novo.'
             : i === 68
-              ? 'Falta par com o A' + lost.id[0] + '. Veja se ele foi com todos os B.'
+              ? 'Falta compra com o chaveiro de ' +
+                coins(+lost.id[0]) +
+                '. Olhe os adesivos dele de novo.'
               : i === 73
                 ? 'Falta marcar uma ' + (lost.id[0] === 'A' ? 'fruta.' : 'bebida.')
                 : i === 74
@@ -1285,12 +1310,9 @@ function countLab(i, s) {
                   : 'Falta par que começa com ' + lost.id[0] + '. Olhe essa linha de novo.'
     const each = {
       65: ['fruta', 'frutas', 'as bebidas', 'bebidas', 'a'],
-      67: ['camiseta', 'camisetas', 'os bonés', 'bonés', 'a'],
-      68: ['item da lista A', 'itens da lista A', 'os itens da lista B', 'itens da lista B', ''],
     }[i]
     if (each) {
-      tip = 'Cada ' + each[0] + ' combina com todos os itens da outra lista.'
-      if (i !== 68) tip = 'Cada ' + each[0] + ' combina com tod' + each[2][0] + 's ' + each[2] + '.'
+      tip = 'Cada ' + each[0] + ' combina com tod' + each[2][0] + 's ' + each[2] + '.'
       talk = {
         step:
           'São ' + a + ' ' + each[1] + ' e ' + b + ' ' + each[3] + ': ' + a + ' × ' + b + ' = ?',
@@ -1329,7 +1351,71 @@ function countLab(i, s) {
           r +
           '.',
       }
-      if (i === 68) talk.slips[1][1] = b + ' é só com um item da lista A.'
+    } else if (i === 67) {
+      const no = a * b - r
+      tip =
+        'Conte todos os conjuntos. Depois tire ' +
+        (no > 1 ? 'os que não combinam.' : 'o que não combina.')
+      talk = {
+        step: a + ' × ' + b + ' = ' + a * b + ' conjuntos ao todo. Quantos deles não combinam?',
+        slips: [
+          [
+            a * b,
+            a * b +
+              ' são todos os conjuntos. Tire ' +
+              (no > 1 ? 'os que não combinam.' : 'o que não combina.'),
+          ],
+          [no, 'Esse é o número dos que não combinam. A pergunta quer os que podem.'],
+          [a + b, a + b + ' é ' + a + ' + ' + b + '. Cada camiseta vai com mais de um boné.'],
+          [
+            r - 1,
+            'Você tirou um a mais. Só ' +
+              (no > 1 ? 'dois conjuntos não combinam.' : 'um conjunto não combina.'),
+          ],
+        ],
+        done:
+          a +
+          ' × ' +
+          b +
+          ' = ' +
+          a * b +
+          ' conjuntos ao todo. ' +
+          (no > 1 ? no + ' não combinam: ' : '1 não combina: ') +
+          a * b +
+          ' − ' +
+          no +
+          ' = ' +
+          r +
+          '.',
+      }
+    } else if (i === 68) {
+      const m = b + 1,
+        each = range(a).map((k) => m - k - 1)
+      tip = 'Comece pelo chaveiro de 1 moeda. Quantas moedas sobram para o adesivo?'
+      talk = {
+        step:
+          'Com o chaveiro de 1 moeda, são ' +
+          each[0] +
+          ' compras. Com o de 2, sobram ' +
+          (m - 2) +
+          ' moedas. Conte assim até o de ' +
+          a +
+          ' e some.',
+        slips: [
+          [a * b, a * b + ' são todos os pares. Alguns custam mais de ' + m + ' moedas.'],
+          [r - a, 'Gastar as ' + m + ' moedas também vale. Conte essas compras.'],
+          [each[0], 'Essas são só as compras com o chaveiro de 1 moeda.'],
+          [a, 'Essas são só as compras que gastam as ' + m + ' moedas.'],
+        ],
+        done:
+          range(a)
+            .map((k) => 'Chaveiro de ' + (k + 1) + ': ' + each[k] + ' compras. ')
+            .join('') +
+          each.join(' + ') +
+          ' = ' +
+          r +
+          '.',
+      }
     } else if (i === 66) {
       const eq = Math.min(a, b)
       tip = 'Conte todos os pares. Depois tire os que têm números iguais.'
@@ -1438,7 +1524,7 @@ function countLab(i, s) {
         65: 'Fruta + bebida',
         66: 'Um número de cada lista',
         67: 'Camiseta + boné',
-        68: 'Lista A + lista B',
+        68: 'Preço do chaveiro + preço do adesivo',
         72: 'Pelo menos um número 1',
         73: 'Uma fruta ou uma bebida',
         74: n + ' adesivos: ' + [...'ABCD'].slice(0, n).join(', '),
@@ -1885,32 +1971,82 @@ function ruleLab(i, s) {
     ),
   )
 }
-function queueLab(s, v) {
-  const clues = v
-      ? [
-          ['Panda', 'Raposa', 'O panda vem antes da raposa.'],
-          ['Raposa', 'Gato', 'O gato vem depois da raposa.'],
-        ]
-      : [
-          ['Gato', 'Panda', 'O gato vem antes do panda.'],
-          ['Panda', 'Raposa', 'A raposa vem depois do panda.'],
-        ],
-    broken = clues.find(([a, b]) => s.order.indexOf(a) > s.order.indexOf(b)),
-    [x, y, z] = s.order
-  if (s.touched && broken) ready = 'Esta pista ainda não vale: “' + broken[2] + '”'
-  tip = 'Confira uma pista de cada vez. Depois veja quem tem um bicho de cada lado.'
-  talk = {
-    step: 'A fila ficou assim: ' + x + ', ' + y + ', ' + z + '. Quem é o segundo?',
-    slips: [
-      [x, x + ' é o primeiro da fila.'],
-      [z, z + ' é o último da fila.'],
+// As mesmas pistas do laboratório, em `activity-labs/client/inventor.ts`. Um teste confere as duas.
+const queueClues = {
+  83: [
+    [
+      ['Beto chegou logo depois de Ana.', (p) => p.Beto === p.Ana + 1],
+      ['Caio chegou em 2º lugar.', (p) => p.Caio === 2],
+      ['Duda chegou antes de Caio.', (p) => p.Duda < p.Caio],
+      ['Eva não chegou em último.', (p) => p.Eva !== 5],
     ],
-    done: 'A fila é ' + x + ', ' + y + ', ' + z + '. ' + y + ' fica no meio.',
+    [
+      ['Eva chegou logo antes de Caio.', (p) => p.Eva === p.Caio - 1],
+      ['Entre Duda e Caio chegaram duas pessoas.', (p) => Math.abs(p.Duda - p.Caio) === 3],
+      ['Duda chegou antes de Eva.', (p) => p.Duda < p.Eva],
+      ['Beto chegou antes de Duda.', (p) => p.Beto < p.Duda],
+    ],
+  ],
+  84: [
+    [
+      ['Ana está em uma das pontas.', (p) => p.Ana === 1 || p.Ana === 5],
+      ['Duda está logo atrás de Eva.', (p) => p.Duda === p.Eva + 1],
+      ['Beto e Caio não estão lado a lado.', (p) => Math.abs(p.Beto - p.Caio) > 1],
+      ['Caio está na frente de Ana e também de Beto.', (p) => p.Caio < p.Ana && p.Caio < p.Beto],
+    ],
+    [
+      ['Caio está em uma das pontas.', (p) => p.Caio === 1 || p.Caio === 5],
+      ['Caio está logo atrás de Eva.', (p) => p.Caio === p.Eva + 1],
+      ['Beto não está em nenhuma ponta.', (p) => p.Beto > 1 && p.Beto < 5],
+      ['Ana e Beto não estão lado a lado.', (p) => Math.abs(p.Ana - p.Beto) > 1],
+    ],
+  ],
+}
+const queueBroken = (i, v, order) => {
+  const place = Object.fromEntries(order.map((name, k) => [name, k + 1]))
+  return queueClues[i][v].find(([, ok]) => !ok(place))?.[0]
+}
+const queueTips = {
+  83: [
+    'Comece por Caio, que já tem lugar. Quem só pode chegar antes dele?',
+    'Entre Duda e Caio há duas pessoas. Em quais lugares os dois podem ficar?',
+  ],
+  84: [
+    'Pense em Caio: ele fica na frente de Ana e de Beto. Ana pode estar na frente de todos?',
+    'Caio está logo atrás de alguém. Em qual das pontas ele pode ficar?',
+  ],
+}
+function queueLab(i, s, v) {
+  const broken = queueBroken(i, v, s.order),
+    race = i === 83,
+    mid = s.order[2]
+  if (s.touched && broken) ready = 'Esta pista ainda não vale: “' + broken + '”'
+  tip = queueTips[i][v]
+  talk = {
+    step:
+      (race ? 'A chegada' : 'A fila') + ' ficou assim: ' + s.order.join(', ') + '. Quem é o 3º?',
+    slips: s.order.flatMap((name, k) =>
+      k === 2
+        ? []
+        : [
+            [
+              name,
+              name +
+                (race ? ' chegou em ' + (k + 1) + 'º lugar.' : ' está em ' + (k + 1) + 'º lugar.'),
+            ],
+          ],
+    ),
+    done:
+      (race ? 'A chegada foi ' : 'A fila é ') +
+      s.order.join(', ') +
+      '. ' +
+      (race ? mid + ' chegou em 3º lugar.' : mid + ' está no meio.'),
   }
   return panel(
-    clues.map((c) => c[2]).join(' '),
-    flex(s.order.map((a, j) => btn(a, 'swap(' + j + ')', s.pick === j)).join('')),
-    'Toque em dois bichos para trocá-los de lugar.',
+    race ? 'A chegada, do 1º ao 5º' : 'A fila: o 1º está na frente',
+    queueClues[i][v].map(([text], k) => '<div>' + (k + 1) + '. ' + text + '</div>').join('') +
+      flex(s.order.map((a, j) => btn(j + 1 + 'º ' + a, 'swap(' + j + ')', s.pick === j)).join('')),
+    'Toque em duas pessoas para trocá-las de lugar.',
   )
 }
 function exceptionLab(i, s, v) {
